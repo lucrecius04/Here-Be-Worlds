@@ -10,7 +10,9 @@ import { chapters } from '../../lib/worlds';
 import { kinWorlds as worlds } from '../../lib/kin-worlds';
 import { kinshipRanking } from '../../lib/compare';
 import { ICONIC } from '../../lib/sky';
-import { islandRadius, isArchipelago, regionLines, depthLines } from '../../lib/sea-chart';
+import { islandRadius, isArchipelago, regionLines, depthLines, onLand, seededRandom, CHART_W, CHART_H } from '../../lib/sea-chart';
+import { voyageLog } from '../../lib/voyage-log';
+import { trailImages } from '../../lib/trail-images';
 import type { FogLevel } from '../../lib/sea-chart';
 import { TRAILS, trailSlug } from '../../lib/trails';
 import { publishedEssayFor } from '../../lib/trail-pages';
@@ -46,6 +48,9 @@ const trails = TRAILS.map((trail) => {
     question: { cs: essay?.tagline ?? uiT(trail.descKey, 'cs'), en: uiT(trail.descKey, 'en') },
     minutes: essay?.minutes ?? null,
     stops: order.map((k) => members[k]),
+    /* lodní deník (citace z eseje a kronik) a kresby putování pro vinětky; jen u schválené eseje */
+    log: essay ? voyageLog(essay, order.map((k) => published.find((w) => w.id === members[k])!)) : null,
+    images: essay ? trailImages(base, trail.id) : [],
   };
 }).filter((trail) => trail.stops.length >= 2);
 
@@ -98,6 +103,27 @@ const regions = chapters
     };
   });
 
+/* Drobné vlnky na volném moři (rytecká kresba, jemně se pohupují), jen mimo ostrovy a jejich hloubky. */
+const chartIslands = islands.map((i) => ({ id: i.id, x: i.x, y: i.y, r: i.r + 18 + i.depth * 2.5, arch: i.arch }));
+const rnd = seededRandom('vlnky');
+const waves: Array<[number, number]> = [];
+for (let gy = 70; gy < CHART_H - 60; gy += 62) {
+  for (let gx = 70; gx < CHART_W - 60; gx += 86) {
+    const x = Math.round(gx + (rnd() - 0.5) * 50);
+    const y = Math.round(gy + (rnd() - 0.5) * 34);
+    if (rnd() < 0.42) continue;
+    if (onLand([x, y], chartIslands, 6)) continue;
+    // mimo popisky krajů, kartuši, růžici a „zde budou světy“
+    if (regions.some((r) => Math.abs(x - r.x) < 175 && Math.abs(y - r.y) < 44)) continue;
+    if (x < 450 && y > 790) continue;
+    const [rx, ry] = chart.rose as [number, number];
+    if (Math.hypot(x - rx, y - ry) < 110) continue;
+    const [ex, ey] = chart.empty as [number, number];
+    if (Math.abs(x - ex) < 120 && Math.abs(y - ey) < 30) continue;
+    waves.push([x, y]);
+  }
+}
+
 const today = new Date();
 const stamp = `${today.getDate()}. ${today.getMonth() + 1}. ${today.getFullYear()}`;
 ---
@@ -115,6 +141,7 @@ const stamp = `${today.getDate()}. ${today.getMonth() + 1}. ${today.getFullYear(
     trails={trails}
     rose={chart.rose as [number, number]}
     empty={chart.empty as [number, number]}
+    waves={waves}
     stamp={stamp}
   />
 </BaseLayout>

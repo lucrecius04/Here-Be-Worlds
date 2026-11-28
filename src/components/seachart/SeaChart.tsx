@@ -18,6 +18,8 @@ import { CHART_W, CHART_H, harbourPlan, islandShape, REGION_FONT, REGION_TRACK, 
 import type { FogLevel, Harbour, IslandShape } from '../../lib/sea-chart';
 import '../../styles/sea-chart.css';
 import { BOAT_TRANSFORM, FEATHER, HULL, OPEN_RING, WAVE, WAVE_TRANSFORM } from '../../lib/brand-mark';
+import type { VoyageLog } from '../../lib/voyage-log';
+import type { TrailImage } from '../../lib/trail-images';
 
 type Island = {
   id: string;
@@ -52,7 +54,26 @@ type Trail = {
   minutes: number | null;
   /** Světy v pořadí plavby. */
   stops: string[];
+  /** Lodní deník (citace z eseje a kronik), jen u schválené eseje. */
+  log: VoyageLog | null;
+  /** Kresby putování (vinětky v deníku). */
+  images: TrailImage[];
 };
+
+/** Stránka lodního deníku: vyplutí, ostrov, volné moře mezi ostrovy k a k+1, přistání. */
+type LogStep = { kind: 'prolog' } | { kind: 'stop'; k: number } | { kind: 'sea'; k: number } | { kind: 'epilog' };
+
+function logSteps(tr: Trail): LogStep[] {
+  const out: LogStep[] = [{ kind: 'prolog' }];
+  tr.stops.forEach((_, k) => {
+    out.push({ kind: 'stop', k });
+    if (k < tr.stops.length - 1) out.push({ kind: 'sea', k });
+  });
+  out.push({ kind: 'epilog' });
+  return out;
+}
+
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 type Region = {
   id: string;
@@ -74,6 +95,8 @@ type Props = {
   trails: Trail[];
   rose: [number, number];
   empty: [number, number];
+  /** Drobné vlnky na volném moři. */
+  waves: Array<[number, number]>;
   stamp: string;
 };
 
@@ -287,7 +310,7 @@ const Harbours = memo(function Harbours({ plan, styles, focusIds, voyage, detail
         const dim = focusIds ? !focusIds.has(islandId) : false;
         return (
           <g key={islandId} className={dim ? 'is-dim' : undefined} style={styles.get(islandId)}>
-            {list.map((h) => (
+            {list.filter((h) => !voyage || h.trail === voyage).map((h) => (
               <g
                 key={h.trail}
                 className={`sc-harbour${voyage === h.trail ? ' is-on' : ''}`}
@@ -316,7 +339,203 @@ const Harbours = memo(function Harbours({ plan, styles, focusIds, voyage, detail
 
 /* ---------- Hlavní komponenta ---------- */
 
-export default function SeaChart({ base, islands, regions, trails, rose, empty, stamp }: Props) {
+/** Drobné vlnky na volném moři: rytecké obloučky, které se pomalu pohupují (při omezeném pohybu stojí). */
+const SeaWaves = memo(function SeaWaves({ waves }: { waves: Array<[number, number]> }) {
+  return (
+    <g className="sc-waves" aria-hidden="true">
+      {waves.map(([x, y], k) => (
+        <path
+          key={k}
+          d={`M${x - 9} ${y}q2.25 -2.6 4.5 0t4.5 0t4.5 0t4.5 0`}
+          style={{ animationDelay: `${-((k * 0.73) % 7).toFixed(2)}s` }}
+        />
+      ))}
+    </g>
+  );
+});
+
+/** Mořská příšera ze starých map (tam, kde mapy kreslily draky, má atlas hádanku). Kresba v poli asi 30 × 20. */
+function SeaSerpent() {
+  return (
+    <g className="sc-seamark__art">
+      <path className="sc-seamark__fill" d="M-13 3c1.6-5.4 4.4-6.6 6.2-1.1M-4.6 3.2c1.4-6.4 5-7.4 6.6-.8M4.4 3c1-4.6 2.4-7.4 4.6-8.6 1.3-.7 2.9-.4 3.8.6l1.6 1.9-2.4.4c-.9.1-1.6.7-1.9 1.6L9.2 3" />
+      <path className="sc-seamark__line" d="M8.6-4.6l-1.4-2.7M10.7-6l.1-2.9" />
+      <circle className="sc-seamark__eye" cx={11.4} cy={-3.9} r={0.75} />
+      <path className="sc-seamark__sea" d="M-16 4.6q2.4-1.8 4.8 0t4.8 0t4.8 0t4.8 0t4.8 0t4.8 0t4.8 0" />
+      <path className="sc-seamark__sea is-soft" d="M-11 8.2q2.2-1.5 4.4 0t4.4 0t4.4 0t4.4 0t4.4 0" />
+    </g>
+  );
+}
+
+/** Láhev se vzkazem na vlnách. */
+function Bottle() {
+  return (
+    <g className="sc-seamark__art">
+      <g transform="rotate(-22)">
+        <rect className="sc-seamark__fill" x={-9} y={-3.6} width={12.5} height={7.2} rx={3.4} />
+        <path className="sc-seamark__fill" d="M3.2-2.2h4.6v4.4H3.2" />
+        <rect className="sc-seamark__cork" x={7.6} y={-2.6} width={2.4} height={5.2} rx={0.6} />
+        <path className="sc-seamark__line" d="M-6.4-1.2h7M-6.4 1.2h5" />
+      </g>
+      <path className="sc-seamark__sea" d="M-15 5.6q2.4-1.8 4.8 0t4.8 0t4.8 0t4.8 0t4.8 0t4.8 0" />
+      <path className="sc-seamark__sea is-soft" d="M-9 9q2.2-1.5 4.4 0t4.4 0t4.4 0t4.4 0" />
+    </g>
+  );
+}
+
+/** Kresba v deníku: vpíjí se do papíru maskou podle tuše jako obrázky putování. Bez kresby jen tečkovaný ovál. */
+function Vignette({ img, empty }: { img: TrailImage | null; empty?: string }) {
+  if (!img) return empty ? <div className="sc-log__vignette is-empty"><span>{empty}</span></div> : null;
+  const vars = {
+    '--pv-mask': `url("${img.mask}")`,
+    ...(img.ink ? { '--pv-mask-ink': `url("${img.ink}")`, '--pv-mask-ink-light': `url("${img.inkLight ?? img.ink}")` } : {}),
+  } as CSSProperties;
+  return (
+    <figure className="sc-log__vignette">
+      <img className={`sc-log__img${img.ink ? ' has-ink' : ''}${img.dark ? ' has-dark' : ''}`} src={img.src} alt="" loading="lazy" style={vars} />
+      {img.dark ? <img className="sc-log__img sc-log__img--dark" src={img.dark} alt="" loading="lazy" style={vars} /> : null}
+    </figure>
+  );
+}
+
+const capital = (s: string) => (s ? s[0].toLocaleUpperCase('cs') + s.slice(1) : s);
+const islandsWord = (n: number, cs: boolean) => (cs ? (n >= 5 ? `${n} ostrovů` : `${n} ostrovy`) : `${n} islands`);
+
+/** Jedna stránka lodního deníku (citace z eseje a kronik, viz src/lib/voyage-log.ts). */
+function LogPage({
+  trail,
+  step,
+  byId,
+  regionById,
+  base,
+  locale,
+}: {
+  trail: Trail;
+  step: LogStep;
+  byId: Map<string, Island>;
+  regionById: Map<string, Region>;
+  base: string;
+  locale: 'cs' | 'en';
+}) {
+  const cs = locale === 'cs';
+  const log = trail.log;
+  const n = trail.stops.length;
+  const essayHref = (anchor?: string | null) => withBase(base, `/putovani/${trail.slug}/${anchor ? `#${anchor}` : ''}`);
+
+  if (step.kind === 'prolog') {
+    return (
+      <>
+        <Vignette img={trail.images[0] ?? null} />
+        <p className="sc-log__date">
+          {cs ? 'Vyplutí' : 'Setting sail'} · {islandsWord(n, cs)}
+          {trail.minutes ? ` · ${cs ? 'esej' : 'essay'} ${trail.minutes} min` : ''}
+        </p>
+        <h2 className="sc-log__title">{t(trail.title, locale)}</h2>
+        <p className="sc-log__question">{t(trail.question, locale)}</p>
+        {log?.intro ? (
+          <blockquote className="sc-log__quote">
+            <p>„{log.intro.quote}“</p>
+            <cite>{log.intro.source}</cite>
+          </blockquote>
+        ) : null}
+      </>
+    );
+  }
+
+  if (step.kind === 'epilog') {
+    return (
+      <>
+        <p className="sc-log__date">{cs ? 'Přistání' : 'Landfall'}</p>
+        <h3 className="sc-log__island">{cs ? 'Odpověď putování' : 'The journey’s answer'}</h3>
+        <p className="sc-log__question is-small">{t(trail.question, locale)}</p>
+        {log?.outro ? <p className="sc-log__text">{log.outro}</p> : null}
+        <a className="sc-log__go" href={essayHref()}>
+          {uiT('home2.journeyGo', locale)} <span aria-hidden="true">→</span>
+        </a>
+      </>
+    );
+  }
+
+  if (step.kind === 'sea') {
+    const sea = log?.seas[step.k];
+    const from = byId.get(trail.stops[step.k]);
+    return (
+      <>
+        <p className="sc-log__date">
+          {cs ? 'Na volném moři' : 'On the open sea'} · {cs ? 'za ostrovem' : 'beyond'} {from ? t(from.title, locale) : ''}
+        </p>
+        {sea ? (
+          <>
+            <p className="sc-log__bridge">
+              <span>{cs ? sea.bridge.label : 'What they share'}</span>
+              {sea.bridge.text}
+            </p>
+            <div className={`sc-log__event sc-log__event--${sea.event.kind}`}>
+              <svg viewBox="-17 -12 34 24" className="sc-log__event-art" aria-hidden="true">
+                {sea.event.kind === 'riddle' ? <SeaSerpent /> : <Bottle />}
+              </svg>
+              <div>
+                <p className="sc-log__event-h">
+                  {sea.event.kind === 'riddle' ? (cs ? 'Hádanka na vlnách' : 'Riddle on the waves') : cs ? 'Láhev se vzkazem' : 'Message in a bottle'}
+                </p>
+                {sea.event.kind === 'riddle' ? (
+                  <>
+                    <p className="sc-log__event-q">{cs ? 'Ke kterému ostrovu plujeme? Jeho prvotní hřích zní:' : 'Which island are we sailing to? Its original sin:'}</p>
+                    <p className="sc-log__clue">{sea.event.clue}</p>
+                  </>
+                ) : (
+                  <p className="sc-log__clue">{sea.event.text}</p>
+                )}
+              </div>
+            </div>
+          </>
+        ) : null}
+      </>
+    );
+  }
+
+  const id = trail.stops[step.k];
+  const isl = byId.get(id)!;
+  const r = regionById.get(isl.chapterId)!;
+  const entry = log?.stops[id];
+  const prevSea = step.k > 0 ? log?.seas[step.k - 1] : undefined;
+  const img = step.k === Math.floor(n / 2) ? (trail.images[1] ?? null) : null;
+  return (
+    <div style={hueStyle(r.light, r.dark)}>
+      <p className="sc-log__date is-hue">
+        {cs ? 'Zápis' : 'Entry'} {ROMAN[step.k] ?? step.k + 1} · {t(r.short ?? r.title, locale)}
+      </p>
+      <h3 className="sc-log__island">{t(isl.title, locale)}</h3>
+      {entry?.heading ? <p className="sc-log__sub">{capital(entry.heading)}</p> : null}
+      {prevSea?.event.kind === 'riddle' ? (
+        <p className="sc-log__answer">
+          {cs ? 'Hádanka z moře: hledaný ostrov je ' : 'The riddle from the sea: the island is '}
+          <strong>{t(isl.title, locale)}</strong>.
+        </p>
+      ) : null}
+      <Vignette img={img} empty={cs ? 'zde bude kresba zastávky' : 'a drawing of this stop will go here'} />
+      <p className="sc-log__text">{entry ? entry.excerpt : t(isl.core, locale)}</p>
+      {entry?.motto ? (
+        <blockquote className="sc-log__motto">
+          <p>„{entry.motto.text}“</p>
+          <cite>
+            {cs ? 'Kronika' : 'Chronicle'} · {entry.motto.chapter}
+          </cite>
+        </blockquote>
+      ) : null}
+      <p className="sc-log__links">
+        <a href={essayHref(entry?.anchor)}>
+          {cs ? 'Číst v eseji' : 'Read in the essay'} <span aria-hidden="true">→</span>
+        </a>
+        <a href={withBase(base, `/worlds/${id}/?view=chronicle${entry?.motto ? `#${entry.motto.anchor}` : ''}`)}>
+          {cs ? 'Kronika' : 'Chronicle'} <span aria-hidden="true">→</span>
+        </a>
+      </p>
+    </div>
+  );
+}
+
+export default function SeaChart({ base, islands, regions, trails, rose, empty, waves, stamp }: Props) {
   const locale = useLocale();
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -341,6 +560,10 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
   const [boat, setBoat] = useState<[number, number] | null>(null);
   const [sailing, setSailing] = useState(false);
   const [legend, setLegend] = useState(false);
+  /* lodní deník: stránka, brázda za lodí, místa na moři (střed každého úseku) */
+  const [page, setPage] = useState(0);
+  const [wake, setWake] = useState<Array<[number, number]>>([]);
+  const [seaMarks, setSeaMarks] = useState<Array<[number, number] | null>>([]);
   const sailRun = useRef(0);
   const legRefs = useRef<Array<SVGPathElement | null>>([]);
 
@@ -365,6 +588,41 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
   const trailTitles = useMemo(() => Object.fromEntries(trails.map((tr) => [tr.id, t(tr.title, locale)])), [trails, locale]);
   const activeTrail = voyage ? (trailById.get(voyage) ?? null) : null;
   const legs = useMemo(() => (activeTrail ? voyageLegs(activeTrail, islands, plan) : []), [activeTrail, islands, plan]);
+  const steps = useMemo(() => (activeTrail ? logSteps(activeTrail) : []), [activeTrail]);
+  /* místa na volném moři: střed každého úseku trasy (tam loď mezi ostrovy zastaví) */
+  useEffect(() => {
+    if (!legs.length) {
+      setSeaMarks([]);
+      return;
+    }
+    const id = requestAnimationFrame(() => {
+      setSeaMarks(
+        legs.map((_, k) => {
+          const el = legRefs.current[k];
+          if (!el) return null;
+          const L = el.getTotalLength();
+          const p = el.getPointAtLength(L / 2);
+          const q = el.getPointAtLength(Math.min(L, L / 2 + 2));
+          const tl = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+          const nx = -(q.y - p.y) / tl;
+          const ny = (q.x - p.x) / tl;
+          /* značka stranou od trasy (loď ji míjí), na tu stranu, kde je dál od ostrovů */
+          let best: [number, number] = [p.x, p.y];
+          let score = -Infinity;
+          for (const off of [17, -17, 24, -24]) {
+            const c: [number, number] = [p.x + nx * off, p.y + ny * off];
+            const room = Math.min(...islands.map((i) => Math.hypot(c[0] - i.x, c[1] - i.y) - i.r - 6 - i.depth * 2.5));
+            if (room > score + 0.5) {
+              score = room;
+              best = c;
+            }
+          }
+          return best;
+        }),
+      );
+    });
+    return () => cancelAnimationFrame(id);
+  }, [legs, islands]);
   const styles = useMemo(
     () =>
       new Map(
@@ -569,7 +827,11 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
   }, []);
 
   /** Místo karty plavby v pohledu: na počítači vlevo, na telefonu pruh nahoře. */
-  const voyagePad = useCallback(() => ({ left: narrow ? 0 : 350, top: narrow ? 104 : 0 }), [narrow]);
+  /** Místo lodního deníku v pohledu: na počítači sloupec vlevo, na telefonu list zespodu. */
+  const voyagePad = useCallback(
+    () => ({ left: narrow ? 0 : 432, top: 0, bottom: narrow ? Math.round(size.h * 0.5) : 0 }),
+    [narrow, size.h],
+  );
 
   /** Pohled na jedno místo plavby (ostrov nebo loď), vedle karty plavby. */
   const stopView = useCallback(
@@ -579,7 +841,7 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
       const pad = voyagePad();
       return {
         x: x - w / 2 - (pad.left * u) / 2,
-        y: y - (w * aspect) / 2 - (pad.top * u) / 2,
+        y: y - (w * aspect) / 2 - (pad.top * u) / 2 + (pad.bottom * u) / 2,
         w,
       };
     },
@@ -596,11 +858,15 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
       const y1 = Math.max(...group.map((g) => g.y + g.r * 1.5 + 24));
       const pad = voyagePad();
       const edge = narrow ? 46 : 64;
-      const u = Math.max((x1 - x0 + 2 * edge) / Math.max(200, size.w - pad.left), (y1 - y0 + 2 * edge) / Math.max(160, size.h - pad.top), (narrow ? 420 : 620) / size.w);
+      const u = Math.max(
+        (x1 - x0 + 2 * edge) / Math.max(200, size.w - pad.left),
+        (y1 - y0 + 2 * edge) / Math.max(160, size.h - pad.top - pad.bottom),
+        (narrow ? 420 : 620) / size.w,
+      );
       const w = u * size.w;
       return {
         x: (x0 + x1) / 2 - (pad.left * u) / 2 - w / 2,
-        y: (y0 + y1) / 2 - (pad.top * u) / 2 - (w * aspect) / 2,
+        y: (y0 + y1) / 2 - (pad.top * u) / 2 + (pad.bottom * u) / 2 - (w * aspect) / 2,
         w,
       };
     },
@@ -622,6 +888,8 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
       const tr = id ? (trailById.get(id) ?? null) : null;
       setVoyage(tr ? tr.id : null);
       setStop(0);
+      setPage(0);
+      setWake([]);
       setBoat(null);
       setSelected(null);
       setRegion(null);
@@ -632,73 +900,104 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
     [stopSail, trailById, flyTo, routeView, fitAll],
   );
 
-  const goStop = useCallback(
-    (k: number) => {
-      if (!activeTrail) return;
-      stopSail();
-      const n = activeTrail.stops.length;
-      const index = Math.min(n - 1, Math.max(0, k));
-      const at = roadstead(activeTrail.id, activeTrail.stops[index]);
-      setStop(index);
-      setBoat(null);
-      setSelected(null);
-      if (at) flyTo(stopView(at[0], at[1]));
+  /** Loď propluje kus úseku k (od t0 do t1, 0 = výchozí přístav, 1 = cílový), pohled ji sleduje a za ní zůstává brázda. */
+  const sailLeg = useCallback(
+    async (k: number, t0: number, t1: number, alive: () => boolean) => {
+      const el = legRefs.current[k];
+      const len = el ? el.getTotalLength() : 0;
+      if (!el || len <= 0) return;
+      if (reduced()) {
+        const pt = el.getPointAtLength(len * t1);
+        setBoat([pt.x, pt.y]);
+        setView(clamp(stopView(pt.x, pt.y)));
+        return;
+      }
+      const dur = Math.min(3200, Math.max(1500, len * Math.abs(t1 - t0) * 6));
+      await new Promise<void>((resolve) => {
+        const start = performance.now();
+        const tick = (now: number) => {
+          if (!alive()) return resolve();
+          const q = Math.min(1, (now - start) / dur);
+          const e = q < 0.5 ? 2 * q * q : 1 - (-2 * q + 2) ** 2 / 2;
+          const pt = el.getPointAtLength(len * (t0 + (t1 - t0) * e));
+          setBoat([pt.x, pt.y]);
+          setWake((w) => [...w.slice(-34), [pt.x, pt.y]]);
+          setView(clamp(stopView(pt.x, pt.y)));
+          if (q < 1) requestAnimationFrame(tick);
+          else resolve();
+        };
+        requestAnimationFrame(tick);
+      });
     },
-    [activeTrail, stopSail, roadstead, flyTo, stopView],
+    [clamp, stopView],
   );
 
-  /** Vyplout: loď propluje trasu od aktuální zastávky do konce, pohled ji sleduje. */
-  const setSail = useCallback(() => {
-    if (!activeTrail || legs.length === 0) return;
-    stopAnim();
-    const run = (sailRun.current += 1);
-    const alive = () => sailRun.current === run;
-    const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-    const still = reduced();
-    const first = stop >= activeTrail.stops.length - 1 ? 0 : stop;
-    setSailing(true);
-    setSelected(null);
-    setTouched(true);
-    void (async () => {
-      const start = roadstead(activeTrail.id, activeTrail.stops[first]);
-      setStop(first);
-      setBoat(null);
-      if (start) flyTo(stopView(start[0], start[1]));
-      await wait(still ? 500 : 1150);
-      for (let k = first; k < legs.length; k += 1) {
-        if (!alive()) return;
-        const el = legRefs.current[k];
-        const len = el ? el.getTotalLength() : 0;
-        if (el && len > 0 && !still) {
-          const dur = Math.min(2800, Math.max(1200, len * 4.4));
-          await new Promise<void>((resolve) => {
-            const t0 = performance.now();
-            const tick = (now: number) => {
-              if (!alive()) return resolve();
-              const q = Math.min(1, (now - t0) / dur);
-              const e = q < 0.5 ? 2 * q * q : 1 - (-2 * q + 2) ** 2 / 2;
-              const pt = el.getPointAtLength(len * e);
-              setBoat([pt.x, pt.y]);
-              setView(clamp(stopView(pt.x, pt.y)));
-              if (q < 1) requestAnimationFrame(tick);
-              else resolve();
-            };
-            requestAnimationFrame(tick);
-          });
-        } else {
-          const at = roadstead(activeTrail.id, activeTrail.stops[k + 1]);
-          if (at) setView(clamp(stopView(at[0], at[1])));
-        }
-        if (!alive()) return;
-        setBoat(null);
-        setStop(k + 1);
-        await wait(still ? 1400 : 1500);
-      }
-      if (!alive()) return;
+  /**
+   * Přejít na stránku deníku. Krok dopředu z ostrova na moře a z moře na další ostrov loď propluje
+   * (zastaví uprostřed úseku), ostatní skoky jsou okamžité.
+   */
+  const goPage = useCallback(
+    (target: number, animate = true) => {
+      if (!activeTrail) return;
+      const all = logSteps(activeTrail);
+      const to = Math.min(all.length - 1, Math.max(0, target));
+      const from = page;
+      const step = all[to];
+      stopAnim();
+      const run = (sailRun.current += 1);
+      const alive = () => sailRun.current === run;
+      const forward = animate && to === from + 1;
+      setSelected(null);
+      setTouched(true);
+      setPage(to);
       setSailing(false);
-      flyTo(routeView(activeTrail));
-    })();
-  }, [activeTrail, legs, stop, roadstead, flyTo, stopView, clamp, routeView]);
+      if (step.kind === 'prolog' || step.kind === 'epilog') {
+        setStop(step.kind === 'prolog' ? 0 : activeTrail.stops.length - 1);
+        setBoat(null);
+        setWake([]);
+        flyTo(routeView(activeTrail));
+        return;
+      }
+      if (step.kind === 'stop') {
+        if (forward && all[from]?.kind === 'sea') {
+          setSailing(true);
+          void (async () => {
+            await sailLeg(step.k - 1, 0.5, 1, alive);
+            if (!alive()) return;
+            setBoat(null);
+            setWake([]);
+            setStop(step.k);
+            setSailing(false);
+          })();
+          return;
+        }
+        setStop(step.k);
+        setBoat(null);
+        setWake([]);
+        const at = roadstead(activeTrail.id, activeTrail.stops[step.k]);
+        if (at) flyTo(stopView(at[0], at[1]));
+        return;
+      }
+      /* volné moře */
+      setStop(step.k);
+      if (forward && all[from]?.kind === 'stop') {
+        setSailing(true);
+        void (async () => {
+          await sailLeg(step.k, 0, 0.5, alive);
+          if (alive()) setSailing(false);
+        })();
+        return;
+      }
+      const el = legRefs.current[step.k];
+      const mid = el ? el.getPointAtLength(el.getTotalLength() / 2) : null;
+      setWake([]);
+      setBoat(mid ? [mid.x, mid.y] : null);
+      if (mid) flyTo(stopView(mid.x, mid.y));
+    },
+    [activeTrail, page, sailLeg, roadstead, flyTo, stopView, routeView],
+  );
+
+  const goStop = useCallback((k: number) => goPage(1 + 2 * k, false), [goPage]);
 
   /* ---------- přiblížení a posun ---------- */
   const zoomAt = useCallback(
@@ -983,7 +1282,6 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
   /* loď: při plavbě tam, kde právě pluje, jinak kotví na rejdě aktuální zastávky; velikost stálá na obrazovce */
   const boatAt = activeTrail ? (boat ?? roadstead(activeTrail.id, activeTrail.stops[stop])) : null;
   const boatSize = 34 * upp;
-  const lastStop = activeTrail ? stop >= activeTrail.stops.length - 1 : false;
   const viewBox = `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.w.toFixed(2)} ${(view.w * aspect).toFixed(2)}`;
   const selRegion = sel ? regionById.get(sel.chapterId) : null;
   const total = islands.length;
@@ -1111,6 +1409,7 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
           <rect className="sc-sea" x={-4000} y={-4000} width={CHART_W + 8000} height={CHART_H + 8000} />
           <rect className="sc-chart" x={0} y={0} width={CHART_W} height={CHART_H} />
           <Rhumbs rose={rose} />
+          <SeaWaves waves={waves} />
           <Neatline />
 
           <g className={`sc-regions${focusIds ? ' is-muted' : ''}`} style={{ opacity: regionLabelOpacity }} aria-hidden="true">
@@ -1183,12 +1482,50 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
 
           <Harbours plan={plan} styles={styles} focusIds={focusIds} voyage={voyage} detail={upp < 0.8} titles={trailTitles} />
 
+          {/* místa na volném moři: mořská příšera = hádanka, láhev = vzkaz z Hlubiny času */}
+          {activeTrail && activeTrail.log ? (
+            <g className="sc-seamarks">
+              {seaMarks.map((m, k) => {
+                if (!m) return null;
+                const ev = activeTrail.log!.seas[k]?.event.kind ?? 'riddle';
+                const here = steps[page]?.kind === 'sea' && (steps[page] as { k: number }).k === k;
+                const past = page > 2 + 2 * k;
+                return (
+                  <g
+                    key={k}
+                    className={`sc-seamark sc-seamark--${ev}${here ? ' is-here' : ''}${past ? ' is-past' : ''}`}
+                    transform={`translate(${m[0].toFixed(1)} ${m[1].toFixed(1)}) scale(${(upp * 1.15).toFixed(4)})`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      goPage(2 + 2 * k, false);
+                    }}
+                    role="button"
+                    aria-label={ev === 'riddle' ? (locale === 'cs' ? 'Hádanka na vlnách' : 'Riddle on the waves') : locale === 'cs' ? 'Láhev se vzkazem' : 'Message in a bottle'}
+                  >
+                    <circle r={15} className="sc-seamark__hit" />
+                    {ev === 'riddle' ? <SeaSerpent /> : <Bottle />}
+                  </g>
+                );
+              })}
+            </g>
+          ) : null}
+
+          {activeTrail && wake.length > 1 ? (
+            <path
+              className="sc-wake"
+              d={`M${wake.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')}`}
+              vectorEffect="non-scaling-stroke"
+              aria-hidden="true"
+            />
+          ) : null}
+
           {activeTrail && boatAt ? (
             <g
               className="sc-boat"
               aria-hidden="true"
               transform={`translate(${(boatAt[0] - boatSize / 2).toFixed(2)} ${(boatAt[1] - boatSize * 0.62).toFixed(2)}) scale(${(boatSize / 18.6).toFixed(4)})`}
             >
+              <g className={`sc-boat__bob${sailing ? ' is-sailing' : ''}`}>
               <g transform={BOAT_TRANSFORM}>
                 <path d={FEATHER} className="sc-boat__edge" />
                 <path d={HULL} className="sc-boat__edge" />
@@ -1197,6 +1534,7 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
                 <g transform={WAVE_TRANSFORM}>
                   <path d={WAVE} className="sc-boat__wave" fillRule="evenodd" />
                 </g>
+              </g>
               </g>
             </g>
           ) : null}
@@ -1291,74 +1629,73 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
         ) : null}
 
         {activeTrail ? (
-          <aside className={`sc-voyage${sel ? ' is-behind' : ''}`} aria-live="polite">
-            <button type="button" className="sc-card__close" onClick={() => startVoyage(null)} aria-label={locale === 'cs' ? 'Ukončit plavbu' : 'End the voyage'}>
-              ×
-            </button>
-            <p className="sc-voyage__kicker">
-              {locale === 'cs' ? 'Plavba po putování' : 'Voyage along a journey'}
-              {activeTrail.minutes ? ` · ${locale === 'cs' ? 'esej' : 'essay'} ${activeTrail.minutes} min` : ''}
-            </p>
-            <h2 className="sc-voyage__title">{t(activeTrail.title, locale)}</h2>
-            <p className="sc-voyage__question">{t(activeTrail.question, locale)}</p>
-            <ol className="sc-voyage__stops">
+          <aside className={`sc-log${sel ? ' is-behind' : ''}`} aria-label={locale === 'cs' ? 'Lodní deník' : 'Ship’s log'}>
+            <header className="sc-log__head">
+              <p className="sc-log__kicker">
+                {locale === 'cs' ? 'Lodní deník' : 'Ship’s log'} · {locale === 'cs' ? 'plavba po putování' : 'voyage along a journey'}
+              </p>
+              <button type="button" className="sc-log__close" onClick={() => startVoyage(null)} aria-label={locale === 'cs' ? 'Ukončit plavbu' : 'End the voyage'}>
+                ×
+              </button>
+            </header>
+            <ol className="sc-log__route" aria-label={locale === 'cs' ? 'Zastávky plavby' : 'Stops of the voyage'}>
               {activeTrail.stops.map((id, k) => {
                 const isl = byId.get(id);
                 if (!isl) return null;
                 const r = regionById.get(isl.chapterId)!;
+                const cur = steps[page];
+                const here = cur?.kind === 'stop' && cur.k === k;
+                const done = page > 1 + 2 * k || cur?.kind === 'epilog';
                 return (
-                  <li key={id} style={hueStyle(r.light, r.dark)} className={k === stop ? 'is-here' : k < stop ? 'is-done' : undefined}>
-                    <button type="button" onClick={() => goStop(k)} aria-current={k === stop ? 'step' : undefined}>
-                      <span className="sc-voyage__mark" aria-hidden="true" />
-                      <span className="sc-voyage__name">{t(isl.title, locale)}</span>
-                      <span className="sc-voyage__arch">{t(r.short ?? r.title, locale)}</span>
+                  <li key={id} style={hueStyle(r.light, r.dark)} className={`${here ? 'is-here' : ''}${done ? ' is-done' : ''}`}>
+                    <button type="button" onClick={() => goStop(k)} aria-current={here ? 'step' : undefined} title={t(isl.title, locale)}>
+                      <span className="sc-log__dot" aria-hidden="true" />
+                      <span className="sc-visually-hidden">{t(isl.title, locale)}</span>
                     </button>
                   </li>
                 );
               })}
             </ol>
-            <p className="sc-voyage__here" aria-hidden="true">
-              <span>
-                {stop + 1} / {activeTrail.stops.length}
-              </span>
-              {t(byId.get(activeTrail.stops[stop])!.title, locale)}
-            </p>
-            <div className="sc-voyage__actions">
-              <button type="button" className="sc-voyage__sail" onClick={sailing ? stopSail : setSail}>
-                {sailing
-                  ? locale === 'cs'
-                    ? 'Zastavit'
-                    : 'Stop'
-                  : lastStop
-                    ? locale === 'cs'
-                      ? 'Vyplout znovu'
-                      : 'Sail again'
-                    : locale === 'cs'
-                      ? 'Vyplout'
-                      : 'Set sail'}
-              </button>
+            <div className="sc-log__page" key={`${activeTrail.id}-${page}`} aria-live="polite">
+              <LogPage
+                trail={activeTrail}
+                step={steps[page] ?? { kind: 'prolog' }}
+                byId={byId}
+                regionById={regionById}
+                base={base}
+                locale={locale}
+              />
+            </div>
+            <nav className="sc-log__nav">
               <button
                 type="button"
-                className="sc-voyage__step"
-                onClick={() => goStop(stop - 1)}
-                disabled={stop === 0}
-                aria-label={locale === 'cs' ? 'Předchozí zastávka' : 'Previous stop'}
+                className="sc-log__prev"
+                onClick={() => goPage(page - 1, false)}
+                disabled={page === 0}
+                aria-label={locale === 'cs' ? 'Předchozí zápis' : 'Previous entry'}
               >
                 ‹
               </button>
+              <span className="sc-log__count">
+                {page + 1} / {steps.length}
+              </span>
               <button
                 type="button"
-                className="sc-voyage__step"
-                onClick={() => goStop(stop + 1)}
-                disabled={lastStop}
-                aria-label={locale === 'cs' ? 'Další zastávka' : 'Next stop'}
+                className="sc-log__next"
+                onClick={() => (page >= steps.length - 1 ? goPage(0, false) : goPage(page + 1))}
+                disabled={sailing}
               >
-                ›
+                {(() => {
+                  const cur = steps[page];
+                  const cs = locale === 'cs';
+                  if (!cur || cur.kind === 'prolog') return cs ? 'Vyplout' : 'Set sail';
+                  if (cur.kind === 'epilog') return cs ? 'Vyplout znovu' : 'Sail again';
+                  if (cur.kind === 'stop' && cur.k === activeTrail.stops.length - 1) return cs ? 'Přistát' : 'Make landfall';
+                  return cs ? 'Plout dál' : 'Sail on';
+                })()}{' '}
+                <span aria-hidden="true">{page >= steps.length - 1 ? '↺' : '→'}</span>
               </button>
-            </div>
-            <a className="sc-card__go" href={withBase(base, `/putovani/${activeTrail.slug}/`)}>
-              {uiT('home2.journeyGo', locale)} <span aria-hidden="true">→</span>
-            </a>
+            </nav>
           </aside>
         ) : null}
 

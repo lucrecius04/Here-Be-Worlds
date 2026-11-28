@@ -97,3 +97,9 @@ Naposledy aktualizováno: 2026-11-27.
 - **Styl nalezený (2026-11-23, páté kolo):** pravidla a prompt v `docs/obrazky-putovani.md`, vzor `public/navrh-obrazku/25-styl-vicko.jpg`. Další krok: vymyslet motivy pro 22 putování (z otázky a jádra každé eseje).
 - Čtvrté kolo (2026-11-23): **monotypie s kresbou** (tmavá monotypie tuší na krémovém papíře jako Degasovy monotypie, měkká mlha otisknutá a setřená, pár jistých tahů uhlem a tuší, indigo a noční modř, jedno zlaté světlo, okraj se rozpíjí do papíru, bez rámečku). Obrázky 23 (dům) a 24 (katedrála ze žeber, zatím nejlepší). Styl drží i u jiného motivu. K doladění: linka lámanější a různě silná (ne tabletové pero), mlha otisknutá se šmouhami místo spreje. Zvažovaná pomůcka pro jednotnou řadu: přikládat vybraný obrázek jako stylovou referenci.
 - Favorit po dvou kolech (před kresbou): noční grafika (mezzotinta + noční rytina, jedno zlaté světlo, malý poutník). Až majitel vybere, náhledové stránky a zkušební obrázky smazat a obrázky dát natrvalo ke stezkám.
+
+## Mapa známých světů: lodní deník (2026-11-28)
+
+- Obloha a moře: obloha (titulní strana, témata) ukazuje třídění podle archetypu, mapa ostrovů blízkost podle příbuznosti; klik na hvězdu dál vede na spis světa, ze spisu se na mapu půjde odkazem. Náhled Hvězdného atlasu `/navrh-hvezdne-mapy/` zůstává jen jako zkouška.
+- Plavba po putování má lodní deník (citace z eseje a kronik, `src/lib/voyage-log.ts`), místa na moři (hádanka = mořská příšera, láhev = vzkaz), vlnky, pohupující se loď a brázdu. Zatím náhled `/navrh-mapy/?plavba=<slug>`.
+- **Zbývá:** kresby pro každou zastávku (majitel, prompty dodat jako celé bloky), případně vlastní texty deníku, odkaz ze spisu světa na mapu, jméno stránky a zveřejnění.
