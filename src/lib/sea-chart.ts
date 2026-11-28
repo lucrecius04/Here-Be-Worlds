@@ -128,6 +128,10 @@ export const depthOffset = (k: number) => 3 + 2.5 * k;
 export const depthReach = (lines: number, myth: boolean) => (lines ? depthOffset(lines - 1) : 0) + (myth ? 4 : 0);
 
 export type FogLevel = 'dense' | 'thinning' | 'wisps';
+/** Kdo drží mezeru hlavního tajemství (id z `triad-types.json`): určuje, jak kartograf mlhu zakreslil. */
+export type FogHolder = 'zamceno-tvurci' | 'ceka-na-pokracovani' | 'otevreno-vykladu';
+/** Mlha: polovina úhlu zakrytého břehu (z Poznatelnosti) a kdo mezeru drží. */
+export type FogSpec = { half: number; holder: FogHolder | null };
 
 export type IslandShape = {
   /** Pobřeží (jeden nebo víc kusů země). */
@@ -140,6 +144,15 @@ export type IslandShape = {
   fog: FogBank | null;
   /** Nejnižší bod ostrova pod středem (kam patří jméno). */
   foot: number;
+  /** Pata dominanty (nejvyšší místo ostrova) a její velikost. */
+  crest: [number, number];
+  crestSize: number;
+  /** Střed znaku podnebí (nad ostrovem, na opačné straně než mlha). */
+  sky: [number, number];
+  /** Úskalí (Morálka) kolem ostrova. */
+  reefs: Array<[number, number]>;
+  /** Malá růžice s bludným kompasem (Realita), jihozápadně v moři. */
+  compass: [number, number];
 };
 
 type Piece = { x: number; y: number; r: number; seed: string };
@@ -199,38 +212,110 @@ export type FogBank = {
   ry: number;
   /** Nezmapovaný úsek pobřeží pod závojem (kreslí se tečkovaně, jako na starých mapách). */
   shore: string;
+  /** Kde končí známý břeh (praporek zeměměřiče u tajemství, které čeká na pokračování). */
+  end: [number, number];
+  /** Směr mlhy od středu ostrova (radiány). */
+  angle: number;
+  /** Jiná pobřeží, jak je zakreslili jiní kartografové (tajemství otevřené výkladu). */
+  alts: string[];
+  /** Kam v mlze patří znak druhu tajemství. */
+  mark: [number, number];
+  markSize: number;
 };
 
-/** Jak velký kus pobřeží mlha zakryje (polovina úhlu v radiánech). */
-const FOG_HALF: Record<FogLevel, number> = { dense: 0.95, thinning: 0.6, wisps: 0.32 };
+/** Jak velký kus pobřeží mlha zakryje (polovina úhlu v radiánech) – starší stupnice podle toho, kdo mezeru drží. */
+export const FOG_HALF: Record<FogLevel, number> = { dense: 0.95, thinning: 0.6, wisps: 0.32 };
 
 /**
  * Mlha = nezmapované místo na severu ostrova (jméno je na jihu). Závoj v barvě papíru nechá kus země
  * zmizet a pobřeží pod ním pokračuje jen tečkovaně, jako neprozkoumaný břeh na starých mapách. `dense` zakryje skoro třetinu
  * pobřeží, `thinning` pětinu, `wisps` jen krátký úsek.
  */
-function fogBank(id: string, cx: number, cy: number, r: number, archipelago: boolean, level: FogLevel): FogBank {
+function fogBank(id: string, cx: number, cy: number, r: number, archipelago: boolean, spec: FogSpec): FogBank {
   const rand = seededRandom(`${id}:mlha`);
   const main = pieces(id, cx, cy, r, archipelago)[0];
   const prof = profile(main.seed, rough(main));
   const angle = -Math.PI / 2 + (rand() - 0.5) * 1.3; // sever, nejvýš 37° do stran
-  const half = FOG_HALF[level];
-  const all = ring(main.x, main.y, main.r, prof, 0, 180);
-  const off = (p: [number, number]) => {
+  const half = spec.half;
+  const offOf = (p: [number, number]) => {
     const d = Math.atan2(p[1] - main.y, p[0] - main.x) - angle;
     return Math.atan2(Math.sin(d), Math.cos(d));
   };
-  const arc = all.filter((p) => Math.abs(off(p)) <= half).sort((p, q) => off(p) - off(q));
+  const arcOf = (pr: ReturnType<typeof profile>, grow = 0) =>
+    ring(main.x, main.y, main.r, pr, grow, 180)
+      .filter((p) => Math.abs(offOf(p)) <= half)
+      .sort((p, q) => offOf(p) - offOf(q));
+  const arc = arcOf(prof);
   const [sx, sy] = shorePoint(main, angle, 0);
   // závoj musí pokrýt celý nezmapovaný úsek
   const span = Math.max(...arc.map((p) => Math.hypot(p[0] - sx, p[1] - sy)), 5);
   const rx = span * 1.22 + 2.5;
   const ry = rx * 0.78;
   const f = (v: number) => Math.round(v * 10) / 10;
-  return { cx: f(sx), cy: f(sy), rx: f(rx), ry: f(ry), shore: openPath(arc.filter((_, k) => k % 2 === 0)) };
+  // otevřeno výkladu: dvě další pobřeží od jiných „kartografů“ (jiný tvar, stejné místo)
+  const alts =
+    spec.holder === 'otevreno-vykladu'
+      ? [1, 2].map((k) => {
+          const pr = profile(`${main.seed}:vyklad${k}`, rough(main) * 1.4);
+          return openPath(arcOf(pr, k === 1 ? 2.2 : -1.6).filter((_, j) => j % 2 === 0));
+        })
+      : [];
+  // znak druhu tajemství: v mlze kus nad nezmapovaným břehem
+  const markSize = Math.max(5, Math.min(9, rx * 0.36, main.r * 0.42));
+  // na zahalené zemi kousek pod nezmapovaným břehem (jako by v mlze něco prosvítalo)
+  const inward = Math.min(main.r * 0.42, ry * 0.42);
+  const mark: [number, number] = [f(sx - Math.cos(angle) * inward), f(sy - Math.sin(angle) * inward)];
+  const end = arc[0] ?? [sx, sy];
+  return {
+    cx: f(sx),
+    cy: f(sy),
+    rx: f(rx),
+    ry: f(ry),
+    shore: openPath(arc.filter((_, k) => k % 2 === 0)),
+    end: [f(end[0]), f(end[1])],
+    angle,
+    alts,
+    mark,
+    markSize: f(markSize),
+  };
 }
 
-export type IslandOptions = { depth?: number; myth?: boolean; fog?: FogLevel | null };
+export type IslandOptions = {
+  depth?: number;
+  myth?: boolean;
+  fog?: FogSpec | FogLevel | null;
+  /** Kolik úskalí leží kolem ostrova (Morálka). */
+  reefs?: number;
+  /** Úhly přístavů (úskalí se jim vyhnou). */
+  harbours?: number[];
+};
+
+/** Úskalí kolem ostrova: ve dvou až třech shlucích, mimo jižní výseč se jménem, mimo přístavy a mlhu. */
+function reefPoints(id: string, land: Piece[], cx: number, cy: number, r: number, archipelago: boolean, count: number, avoid: number[]): Array<[number, number]> {
+  if (count <= 0) return [];
+  const rand = seededRandom(`${id}:uskali`);
+  const clusters = count <= 2 ? 1 : count <= 6 ? 2 : 3;
+  const free = (a: number) =>
+    Math.abs(norm(a - Math.PI / 2)) > 0.75 && avoid.every((b) => Math.abs(norm(a - b)) > 0.42);
+  const centres: number[] = [];
+  for (let tries = 0; centres.length < clusters && tries < 80; tries += 1) {
+    const a = norm(rand() * TAU);
+    if (free(a) && centres.every((c) => Math.abs(norm(a - c)) > 0.9)) centres.push(a);
+  }
+  const out: Array<[number, number]> = [];
+  const f = (v: number) => Math.round(v * 10) / 10;
+  for (let k = 0; k < count && centres.length; k += 1) {
+    const c = centres[k % centres.length];
+    const a = c + (rand() - 0.5) * 0.55;
+    if (!free(a)) continue;
+    const [x, y] = archipelago
+      ? [cx + Math.cos(a) * (r * 1.28 + 3 + rand() * 5), cy + Math.sin(a) * (r * 1.28 + 3 + rand() * 5)]
+      : shorePoint(land[0], a, 3.2 + rand() * 6);
+    if (out.some((p) => Math.hypot(p[0] - x, p[1] - y) < 2.6)) continue;
+    out.push([f(x), f(y)]);
+  }
+  return out;
+}
 
 export function islandShape(id: string, cx: number, cy: number, r: number, archipelago: boolean, opts: IslandOptions = {}): IslandShape {
   const land = pieces(id, cx, cy, r, archipelago);
@@ -246,7 +331,25 @@ export function islandShape(id: string, cx: number, cy: number, r: number, archi
   land.forEach((p, i) => {
     for (const [x, y] of ring(p.x, p.y, p.r, profs[i], 0, 36)) if (Math.abs(x - cx) < r * 0.8 && y > foot) foot = y;
   });
-  return { coast, depths, myth, fog: opts.fog ? fogBank(id, cx, cy, r, archipelago, opts.fog) : null, foot };
+  const spec: FogSpec | null =
+    typeof opts.fog === 'string' ? { half: FOG_HALF[opts.fog], holder: null } : (opts.fog ?? null);
+  const fog = spec ? fogBank(id, cx, cy, r, archipelago, spec) : null;
+  const f = (v: number) => Math.round(v * 10) / 10;
+  // dominanta: na nejvyšším místě hlavního ostrova, kousek pod středem (mlha je na severu, jméno pod ostrovem)
+  const main = land[0];
+  const crestSize = f(Math.max(6.5, Math.min(12.5, main.r * 0.4)));
+  const crest: [number, number] = [f(main.x), f(main.y + main.r * 0.18)];
+  // podnebí: nad ostrovem na straně, kde není mlha
+  const fogAngle = fog ? fog.angle : -Math.PI / 2;
+  const skyAngle = fogAngle < -Math.PI / 2 ? -0.62 : -Math.PI + 0.62;
+  const reach = depthReach(lines, Boolean(opts.myth));
+  const edge = archipelago ? r * 1.3 : r * 1.02;
+  const sky: [number, number] = [f(cx + Math.cos(skyAngle) * (edge + reach * 0.5 + 9)), f(cy + Math.sin(skyAngle) * (edge + reach * 0.5 + 9))];
+  const compassAngle = 2.95; // západně, mimo jméno pod ostrovem
+  const compass: [number, number] = [f(cx + Math.cos(compassAngle) * (edge + reach + 10)), f(cy + Math.sin(compassAngle) * (edge + reach + 10))];
+  const avoid = [...(opts.harbours ?? []), ...(fog ? [fog.angle, fog.angle - spec!.half, fog.angle + spec!.half] : [])];
+  const reefs = reefPoints(id, land, cx, cy, r, archipelago, opts.reefs ?? 0, avoid);
+  return { coast, depths, myth, fog, foot, crest, crestSize, sky, reefs, compass };
 }
 
 /** Obal ostrova pro výpočet rozmístění: poloměr i s linkami vody a jménem pod ostrovem. */

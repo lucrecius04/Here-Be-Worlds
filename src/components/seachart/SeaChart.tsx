@@ -15,7 +15,13 @@ import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { CHART_W, CHART_H, harbourPlan, islandShape, REGION_FONT, REGION_TRACK, voyageLegs } from '../../lib/sea-chart';
-import type { FogLevel, Harbour, IslandShape } from '../../lib/sea-chart';
+import type { FogSpec, FogHolder, Harbour, IslandShape } from '../../lib/sea-chart';
+import { CLIMATES, LANDMARKS, FOG_WORDS, REEF_WORDS, COMPASS_WORDS } from '../../lib/sea-signs';
+import type { Climate, Landmark } from '../../lib/sea-signs';
+import { ClimateGlyph, Compass, LandmarkGlyph, MysteryGlyph, Reef, Seal, SurveyFlag } from './glyphs';
+import type { MysteryKind } from './glyphs';
+import { DeckView } from './DeckView';
+import { windingPath } from '../../lib/sky';
 import '../../styles/sea-chart.css';
 import { BOAT_TRANSFORM, FEATHER, HULL, OPEN_RING, WAVE, WAVE_TRANSFORM } from '../../lib/brand-mark';
 import type { VoyageLog } from '../../lib/voyage-log';
@@ -37,11 +43,31 @@ type Island = {
   depth: number;
   myth: boolean;
   memory: LocalizedString | null;
-  fog: FogLevel | null;
+  /** Mlha: velikost z Poznatelnosti a kdo mezeru drží. */
+  fog: FogSpec | null;
+  /** Poznatelnost 0–4 (slovo v deníku). */
+  known: number;
   mystery: {
+    id: string;
     kind: LocalizedString | null;
     holder: LocalizedString | null;
+    /** Hlavní tajemství z triády (autorský text, beze změny). */
+    question: LocalizedString;
   } | null;
+  /** Podnebí z hlavní nálady a obě nálady slovy. */
+  climate: Climate | null;
+  mood: { main: LocalizedString; second: LocalizedString | null };
+  /** Dominanta z původu moci. */
+  landmark: Landmark | null;
+  power: LocalizedString;
+  /** Úskalí (Morálka): počet a stupeň 0–4. */
+  reefs: number;
+  moral: number;
+  /** Bludný kompas (Realita): stupeň 0–4 a odchylka střelky ve stupních. */
+  real: number;
+  deviation: number;
+  /** Témata (proudy). */
+  themes: string[];
   /** Putování, která světem procházejí. */
   trails: string[];
 };
@@ -88,11 +114,15 @@ type Region = {
   count: number;
 };
 
+type Theme = { slug: string; label: LocalizedString; count: number };
+
 type Props = {
   base: string;
   islands: Island[];
   regions: Region[];
   trails: Trail[];
+  /** Témata pro mořské proudy (sdílí je aspoň tři ostrovy). */
+  themes: Theme[];
   rose: [number, number];
   empty: [number, number];
   /** Drobné vlnky na volném moři. */
@@ -219,6 +249,11 @@ const Rose = memo(function Rose({ at }: { at: [number, number] }) {
 /* ---------- Ostrovy ---------- */
 
 type IslandsProps = {
+  /** Přiblížená mapa: ukážou se dominanty a znaky v mlze; `close` = ještě blíž, přibude podnebí a úskalí. */
+  detail: boolean;
+  close: boolean;
+  /** Ostrov, u kterého se ukáže bludný kompas (vybraný nebo zastávka plavby). */
+  compassFor: string | null;
   islands: Island[];
   shapes: Map<string, IslandShape>;
   styles: Map<string, CSSProperties>;
@@ -230,7 +265,7 @@ type IslandsProps = {
   onHover: (id: string | null) => void;
 };
 
-const Islands = memo(function Islands({ islands, shapes, styles, focusIds, selected, hovered, labels, onPick, onHover }: IslandsProps) {
+const Islands = memo(function Islands({ detail, close, compassFor, islands, shapes, styles, focusIds, selected, hovered, labels, onPick, onHover }: IslandsProps) {
   const dimmed = (id: string) => (focusIds ? !focusIds.has(id) : false);
   // Moře mělčích ostrovů se kreslí přes moře hlubších, takže se linky sousedů nekříží.
   const seaOrder = useMemo(() => [...islands].sort((a, b) => b.depth - a.depth || (b.myth ? 1 : 0) - (a.myth ? 1 : 0)), [islands]);
@@ -249,7 +284,7 @@ const Islands = memo(function Islands({ islands, shapes, styles, focusIds, selec
           );
         })}
       </g>
-      <g className="sc-islands">
+      <g className={`sc-islands${detail ? ' is-detail' : ''}${close ? ' is-close' : ''}`}>
         {islands.map((i) => {
           const sh = shapes.get(i.id)!;
           const cls = ['sc-island', dimmed(i.id) ? 'is-dim' : '', selected === i.id ? 'is-selected' : '', hovered === i.id ? 'is-hover' : ''].join(' ');
@@ -277,10 +312,53 @@ const Islands = memo(function Islands({ islands, shapes, styles, focusIds, selec
             >
               <path d={sh.coast} className="sc-shade" transform="translate(0.9 1.1)" />
               <path d={sh.coast} className="sc-land" />
-              {sh.fog ? (
-                <g className={`sc-fog sc-fog--${i.fog}`}>
+              {/* úskalí (Morálka): hvězdičky „skála pod hladinou“ u břehu */}
+              {sh.reefs.length ? (
+                <g className="sc-detail sc-close sc-reefs" aria-hidden="true">
+                  {sh.reefs.map(([x, y], k) => (
+                    <Reef key={k} x={x} y={y} />
+                  ))}
+                </g>
+              ) : null}
+              {/* dominanta (původ moci) na nejvyšším místě ostrova */}
+              {i.landmark ? (
+                <g className="sc-detail" aria-hidden="true">
+                  <LandmarkGlyph kind={i.landmark} x={sh.crest[0]} y={sh.crest[1]} size={sh.crestSize} />
+                </g>
+              ) : null}
+              {sh.fog && i.fog ? (
+                <g className={`sc-fog sc-fog--${i.fog.holder ?? 'none'}`}>
                   <ellipse cx={sh.fog.cx} cy={sh.fog.cy} rx={sh.fog.rx} ry={sh.fog.ry} className="sc-fog__veil" />
+                  {sh.fog.alts.map((d, k) => (
+                    <path key={k} d={d} className="sc-fog__alt sc-detail" />
+                  ))}
                   <path d={sh.fog.shore} className="sc-fog__shore" />
+                  {i.mystery ? (
+                    <g className="sc-detail">
+                      <MysteryGlyph kind={i.mystery.id as MysteryKind} x={sh.fog.mark[0]} y={sh.fog.mark[1]} size={sh.fog.markSize} />
+                    </g>
+                  ) : null}
+                  {i.fog.holder === 'zamceno-tvurci' ? (
+                    <g className="sc-detail">
+                      <Seal x={sh.fog.cx} y={sh.fog.cy} size={Math.max(4.6, sh.fog.markSize * 0.62)} />
+                    </g>
+                  ) : null}
+                  {i.fog.holder === 'ceka-na-pokracovani' ? (
+                    <g className="sc-detail">
+                      <SurveyFlag x={sh.fog.end[0]} y={sh.fog.end[1]} size={Math.max(6, sh.fog.markSize * 0.95)} />
+                    </g>
+                  ) : null}
+                </g>
+              ) : null}
+              {/* podnebí (nálada) nad ostrovem */}
+              {i.climate ? (
+                <g className="sc-detail sc-close sc-sky" aria-hidden="true">
+                  <ClimateGlyph kind={i.climate} x={sh.sky[0]} y={sh.sky[1]} size={Math.max(15, sh.crestSize * 1.55)} />
+                </g>
+              ) : null}
+              {compassFor === i.id ? (
+                <g className="sc-compass-at" aria-hidden="true">
+                  <Compass x={sh.compass[0]} y={sh.compass[1]} size={13} deviation={i.deviation} level={i.real} />
                 </g>
               ) : null}
               <circle cx={i.x} cy={i.y} r={i.r * (i.arch ? 1.35 : 1.05) + 8} className="sc-hit" />
@@ -336,6 +414,61 @@ const Harbours = memo(function Harbours({ plan, styles, focusIds, voyage, detail
     </g>
   );
 });
+
+/* Krátké popisky do legendy. */
+const LANDMARK_SHORT_CS: Record<Landmark, string> = { zvonice: 'víra a duše', vez: 'magie', obelisk: 'božské a kosmické', komin: 'technologie', hrad: 'lidské síly', kostra: 'biologie' };
+const LANDMARK_SHORT_EN: Record<Landmark, string> = { zvonice: 'faith and souls', vez: 'magic', obelisk: 'divine and cosmic', komin: 'technology', hrad: 'human means', kostra: 'biology' };
+const MYSTERY_SHORT: Record<'cs' | 'en', Record<MysteryKind, string>> = {
+  cs: { 'postava-bez-tvare': 'postava bez tváře', 'sila-bez-jmena': 'síla bez jména', 'ztracena-udalost': 'ztracená událost', 'za-koncem': 'za koncem' },
+  en: { 'postava-bez-tvare': 'faceless figure', 'sila-bez-jmena': 'nameless force', 'ztracena-udalost': 'lost event', 'za-koncem': 'beyond the end' },
+};
+const MOOD_CS: Record<string, string> = {
+  Absurdity: 'absurdita', Cynicism: 'cynismus', Decadence: 'dekadence', Fascination: 'fascinace', Grotesque: 'grotesknost', Humor: 'humor',
+  Irony: 'ironie', Melancholy: 'melancholie', Hope: 'naděje', Tension: 'napětí', Nostalgia: 'nostalgie', Alienation: 'odcizení',
+  Sentiment: 'sentimentálnost', Dreamlike: 'snovost', Fear: 'strach', Oppression: 'tísnivost', Wonder: 'úžas', Warmth: 'vřelost',
+  Defiance: 'vzdor', Sublimity: 'vznešenost', Despair: 'zoufalství',
+};
+
+/* ---------- Proudy ---------- */
+
+/** Šipka proudu: poloha a směr (stupně). */
+type Flow = { x: number; y: number; a: number };
+
+/** Šipky podél dráhy po `step` jednotkách, volitelně posunuté do strany (`side`). */
+function flowAlong(el: SVGPathElement | null, step: number, side = 0, margin = 8): Flow[] {
+  if (!el) return [];
+  const L = el.getTotalLength();
+  const out: Flow[] = [];
+  for (let s = margin; s < L - margin; s += step) {
+    const p = el.getPointAtLength(s);
+    const q = el.getPointAtLength(Math.min(L, s + 1.5));
+    const dx = q.x - p.x;
+    const dy = q.y - p.y;
+    const len = Math.hypot(dx, dy) || 1;
+    out.push({
+      x: Math.round((p.x - (dy / len) * side) * 10) / 10,
+      y: Math.round((p.y + (dx / len) * side) * 10) / 10,
+      a: Math.round((Math.atan2(dy, dx) * 180) / Math.PI),
+    });
+  }
+  return out;
+}
+
+/** Šipky proudu: rytý tvar „⟩“, rozsvěcují se jedna po druhé po směru proudu. */
+function FlowMarks({ flows, size, className }: { flows: Flow[]; size: number; className: string }) {
+  return (
+    <g className={className} aria-hidden="true">
+      {flows.map((f, k) => (
+        <path
+          key={k}
+          d="M-2.2-2.4L1.4 0L-2.2 2.4"
+          transform={`translate(${f.x} ${f.y}) rotate(${f.a}) scale(${size.toFixed(3)})`}
+          style={{ animationDelay: `${((k * 0.22) % 2.2).toFixed(2)}s` }}
+        />
+      ))}
+    </g>
+  );
+}
 
 /* ---------- Hlavní komponenta ---------- */
 
@@ -395,6 +528,73 @@ function Vignette({ img, empty }: { img: TrailImage | null; empty?: string }) {
       <img className={`sc-log__img${img.ink ? ' has-ink' : ''}${img.dark ? ' has-dark' : ''}`} src={img.src} alt="" loading="lazy" style={vars} />
       {img.dark ? <img className="sc-log__img sc-log__img--dark" src={img.dark} alt="" loading="lazy" style={vars} /> : null}
     </figure>
+  );
+}
+
+/** Záhlaví zápisu jako ve skutečném lodním deníku: jen štítky z dat atlasu. */
+function LogObservations({ isl, locale }: { isl: Island; locale: 'cs' | 'en' }) {
+  const cs = locale === 'cs';
+  const lower = (s: LocalizedString | null) => (s ? t(s, locale).toLocaleLowerCase(locale) : '');
+  const climate = CLIMATES.find((c) => c.id === isl.climate);
+  const landmark = LANDMARKS.find((l) => l.id === isl.landmark);
+  const rows: Array<[string, string, string?]> = [];
+  if (climate)
+    rows.push([
+      cs ? 'Počasí' : 'Weather',
+      t(climate.phrase, locale),
+      `${cs ? 'nálada' : 'mood'}: ${lower(isl.mood.main)}${isl.mood.second ? `, ${cs ? 'vedlejší' : 'secondary'} ${lower(isl.mood.second)}` : ''}`,
+    ]);
+  if (landmark) rows.push([cs ? 'Na obzoru' : 'On the horizon', t(landmark.label, locale), `${cs ? 'původ moci' : 'source of power'}: ${lower(isl.power)}`]);
+  rows.push([cs ? 'Vody' : 'Waters', t(REEF_WORDS[isl.moral], locale), cs ? 'souřadnice Morálka' : 'Morality coordinate']);
+  rows.push([cs ? 'Kompas' : 'Compass', t(COMPASS_WORDS[isl.real], locale), cs ? 'souřadnice Realita' : 'Reality coordinate']);
+  if (isl.fog) rows.push([cs ? 'Mlha' : 'Fog', t(FOG_WORDS[isl.known], locale), cs ? 'souřadnice Poznatelnost' : 'Knowability coordinate']);
+  return (
+    <dl className="sc-log__obs">
+      {rows.map(([k, v, note]) => (
+        <div key={k}>
+          <dt>{k}</dt>
+          <dd>
+            {v}
+            {note ? <small>{note}</small> : null}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Za mlhou: hlavní tajemství ostrova, odhalí se až na požádání (jako rozlomení pečeti). */
+function BeyondFog({ isl, base, locale }: { isl: Island; base: string; locale: 'cs' | 'en' }) {
+  const [open, setOpen] = useState(false);
+  const cs = locale === 'cs';
+  const m = isl.mystery!;
+  const holder = isl.fog?.holder;
+  const verb = holder === 'zamceno-tvurci' ? (cs ? 'Rozlomit pečeť' : 'Break the seal') : cs ? 'Nahlédnout za mlhu' : 'Look beyond the fog';
+  return (
+    <section className={`sc-log__beyond${open ? ' is-open' : ''}`}>
+      <p className="sc-log__beyond-h">
+        <svg viewBox="-7 -7 14 14" aria-hidden="true">
+          <MysteryGlyph kind={m.id as MysteryKind} x={0} y={0} size={11} />
+        </svg>
+        {cs ? 'Za mlhou' : 'Beyond the fog'}
+        {m.kind ? <span>· {t(m.kind, locale)}</span> : null}
+      </p>
+      {open ? (
+        <>
+          <p className="sc-log__beyond-q">{t(m.question, locale)}</p>
+          <p className="sc-log__beyond-meta">
+            {m.holder ? t(m.holder, locale) : ''}
+            <a href={withBase(base, `/galerie-triad/#t-${isl.id}`)}>
+              {cs ? 'Hlavní tajemství v Galerii triád' : 'The mystery in the Triad gallery'} <span aria-hidden="true">→</span>
+            </a>
+          </p>
+        </>
+      ) : (
+        <button type="button" className="sc-log__beyond-btn" onClick={() => setOpen(true)}>
+          {verb} <span aria-hidden="true">→</span>
+        </button>
+      )}
+    </section>
   );
 }
 
@@ -466,8 +666,16 @@ function LogPage({
         </p>
         {sea ? (
           <>
-            <p className="sc-log__bridge">
-              <span>{cs ? sea.bridge.label : 'What they share'}</span>
+            <p className={`sc-log__bridge${sea.bridge.current ? ' is-current' : ''}`}>
+              <span>
+                {sea.bridge.current
+                  ? cs
+                    ? `Proud nese loď · ${sea.bridge.label.toLocaleLowerCase('cs')}`
+                    : 'A current carries the ship · shared themes'
+                  : cs
+                    ? sea.bridge.label
+                    : 'What they share'}
+              </span>
               {sea.bridge.text}
             </p>
             <div className={`sc-log__event sc-log__event--${sea.event.kind}`}>
@@ -513,7 +721,21 @@ function LogPage({
           <strong>{t(isl.title, locale)}</strong>.
         </p>
       ) : null}
-      <Vignette img={img} empty={cs ? 'zde bude kresba zastávky' : 'a drawing of this stop will go here'} />
+      <DeckView
+        id={isl.id}
+        r={isl.r}
+        arch={isl.arch}
+        landmark={isl.landmark}
+        climate={isl.climate}
+        fog={isl.fog}
+        mystery={isl.mystery?.id ?? null}
+        moral={isl.moral}
+        real={isl.real}
+        deviation={isl.deviation}
+        caption={cs ? `Pohled z paluby · ${t(isl.title, locale)}` : `View from the deck · ${t(isl.title, locale)}`}
+      />
+      <LogObservations isl={isl} locale={locale} />
+      <Vignette img={img} />
       <p className="sc-log__text">{entry ? entry.excerpt : t(isl.core, locale)}</p>
       {entry?.motto ? (
         <blockquote className="sc-log__motto">
@@ -523,6 +745,7 @@ function LogPage({
           </cite>
         </blockquote>
       ) : null}
+      {isl.mystery ? <BeyondFog key={isl.id} isl={isl} base={base} locale={locale} /> : null}
       <p className="sc-log__links">
         <a href={essayHref(entry?.anchor)}>
           {cs ? 'Číst v eseji' : 'Read in the essay'} <span aria-hidden="true">→</span>
@@ -535,7 +758,7 @@ function LogPage({
   );
 }
 
-export default function SeaChart({ base, islands, regions, trails, rose, empty, waves, stamp }: Props) {
+export default function SeaChart({ base, islands, regions, trails, themes, rose, empty, waves, stamp }: Props) {
   const locale = useLocale();
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -592,9 +815,16 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
   const [seaMarks, setSeaMarks] = useState<Array<[number, number] | null>>([]);
   const sailRun = useRef(0);
   const legRefs = useRef<Array<SVGPathElement | null>>([]);
+  /* mořský proud (téma): vybrané téma, úseky proudu a šipky podél nich */
+  const [current, setCurrent] = useState<string | null>(null);
+  const currentRefs = useRef<Array<SVGPathElement | null>>([]);
+  const [currentFlow, setCurrentFlow] = useState<Flow[]>([]);
+  const [legFlows, setLegFlows] = useState<Flow[][]>([]);
 
   const byId = useMemo(() => new Map(islands.map((i) => [i.id, i])), [islands]);
   const regionById = useMemo(() => new Map(regions.map((r) => [r.id, r])), [regions]);
+  const trailById = useMemo(() => new Map(trails.map((tr) => [tr.id, tr])), [trails]);
+  const plan = useMemo(() => harbourPlan(islands, trails), [islands, trails]);
   const shapes = useMemo(
     () =>
       new Map(
@@ -604,24 +834,65 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
             depth: i.depth,
             myth: i.myth,
             fog: i.fog,
+            reefs: i.reefs,
+            harbours: (plan[i.id] ?? []).map((h) => h.angle),
           }),
         ]),
       ),
-    [islands],
+    [islands, plan],
   );
-  const trailById = useMemo(() => new Map(trails.map((tr) => [tr.id, tr])), [trails]);
-  const plan = useMemo(() => harbourPlan(islands, trails), [islands, trails]);
   const trailTitles = useMemo(() => Object.fromEntries(trails.map((tr) => [tr.id, t(tr.title, locale)])), [trails, locale]);
   const activeTrail = voyage ? (trailById.get(voyage) ?? null) : null;
   const legs = useMemo(() => (activeTrail ? voyageLegs(activeTrail, islands, plan) : []), [activeTrail, islands, plan]);
   const steps = useMemo(() => (activeTrail ? logSteps(activeTrail) : []), [activeTrail]);
+  const currentTheme = current ? (themes.find((th) => th.slug === current) ?? null) : null;
+  const currentStops = useMemo(() => {
+    if (!current) return [] as string[];
+    const members = islands.filter((i) => i.themes.includes(current));
+    return windingPath(members.map((i) => [i.x, i.y] as [number, number])).map((k) => members[k].id);
+  }, [current, islands]);
+  const currentLegs = useMemo(() => {
+    if (currentStops.length < 2) return [];
+    const pseudo = { id: `proud:${current}`, stops: currentStops };
+    return voyageLegs(pseudo, islands, harbourPlan(islands, [pseudo]));
+  }, [currentStops, current, islands]);
+  useEffect(() => {
+    if (!currentLegs.length) {
+      setCurrentFlow([]);
+      return;
+    }
+    const id = requestAnimationFrame(() => setCurrentFlow(currentLegs.flatMap((_, k) => flowAlong(currentRefs.current[k], 15, 0, 9))));
+    return () => cancelAnimationFrame(id);
+  }, [currentLegs]);
+  /* nejdelší úsek proudu nese jeho jméno */
+  const currentLabelLeg = useMemo(() => {
+    let best = -1;
+    let len = 0;
+    currentLegs.forEach((leg, k) => {
+      const d = Math.hypot(leg.pts[leg.pts.length - 1][0] - leg.pts[0][0], leg.pts[leg.pts.length - 1][1] - leg.pts[0][1]);
+      if (d > len) {
+        len = d;
+        best = k;
+      }
+    });
+    return best;
+  }, [currentLegs]);
+  /* popisek proudu vždy zleva doprava, aby nestál hlavou dolů */
+  const currentLabelD = useMemo(() => {
+    const leg = currentLegs[currentLabelLeg];
+    if (!leg) return '';
+    const pts = leg.pts[0][0] <= leg.pts[leg.pts.length - 1][0] ? leg.pts : [...leg.pts].reverse();
+    return `M${pts.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join('L')}`;
+  }, [currentLegs, currentLabelLeg]);
   /* místa na volném moři: střed každého úseku trasy (tam loď mezi ostrovy zastaví) */
   useEffect(() => {
     if (!legs.length) {
       setSeaMarks([]);
+      setLegFlows([]);
       return;
     }
     const id = requestAnimationFrame(() => {
+      setLegFlows(legs.map((_, k) => [...flowAlong(legRefs.current[k], 16, 5.5, 14), ...flowAlong(legRefs.current[k], 16, -5.5, 22)]));
       setSeaMarks(
         legs.map((_, k) => {
           const el = legRefs.current[k];
@@ -761,7 +1032,9 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
     const kraj = params.get('kraj');
     const plavba = trails.find((tr) => tr.slug === params.get('plavba'));
     setView(startView(asp, size.w < 720));
+    const proud = params.get('proud');
     if (plavba) setTimeout(() => startVoyage(plavba.id), 60);
+    else if (proud && themes.some((th) => th.slug === proud)) setTimeout(() => startCurrent(proud), 60);
     else if (id && byId.has(id)) setTimeout(() => pick(id), 60);
     else if (kraj && regionById.has(kraj)) setTimeout(() => focusRegion(kraj), 60);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -826,8 +1099,9 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
       setBoat(null);
       setSelected(null);
       setRegion(id);
+      setCurrent(null);
       setTouched(true);
-      writeUrl({ kraj: id, ostrov: null, plavba: null });
+      writeUrl({ kraj: id, ostrov: null, plavba: null, proud: null });
       if (!id) {
         flyTo(fitAll());
         return;
@@ -909,11 +1183,42 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
     [plan],
   );
 
+  /** Mořský proud: ostrovy s tématem a proud mezi nimi (trasa jako plavba, jen bez lodi). */
+  const startCurrent = useCallback(
+    (slug: string | null) => {
+      stopSail();
+      sailRun.current += 1;
+      setVoyage(null);
+      setBoat(null);
+      setWake([]);
+      setSelected(null);
+      setRegion(null);
+      setCurrent(slug);
+      setTouched(true);
+      writeUrl({ proud: slug, plavba: null, ostrov: null, kraj: null });
+      const members = slug ? islands.filter((i) => i.themes.includes(slug)) : [];
+      if (!members.length) {
+        flyTo(fitAll());
+        return;
+      }
+      const x0 = Math.min(...members.map((g) => g.x - g.r * 1.4));
+      const x1 = Math.max(...members.map((g) => g.x + g.r * 1.4));
+      const y0 = Math.min(...members.map((g) => g.y - g.r * 1.4));
+      const y1 = Math.max(...members.map((g) => g.y + g.r * 1.4 + 24));
+      const pad = 50;
+      const upp = Math.max((x1 - x0 + 2 * pad) / size.w, (y1 - y0 + 2 * pad) / size.h, (narrow ? 420 : 620) / size.w);
+      const w = upp * size.w;
+      flyTo({ x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - (w * aspect) / 2, w });
+    },
+    [stopSail, islands, flyTo, fitAll, size, narrow, aspect],
+  );
+
   const startVoyage = useCallback(
     (id: string | null) => {
       stopSail();
       const tr = id ? (trailById.get(id) ?? null) : null;
       setVoyage(tr ? tr.id : null);
+      if (tr) setCurrent(null);
       setStop(0);
       setPage(0);
       setWake([]);
@@ -921,7 +1226,7 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
       setSelected(null);
       setRegion(null);
       setTouched(true);
-      writeUrl({ plavba: tr ? tr.slug : null, ostrov: null, kraj: null });
+      writeUrl({ plavba: tr ? tr.slug : null, ostrov: null, kraj: null, ...(tr ? { proud: null } : {}) });
       if (tr && (narrow || short) && !immersiveRef.current) setImmersive(true);
       flyTo(tr ? routeView(tr) : fitAll());
     },
@@ -1237,6 +1542,7 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
     if (legend) setLegend(false);
     else if (selected) deselect();
     else if (voyage) startVoyage(null);
+    else if (current) startCurrent(null);
     else if (region) focusRegion(null);
     else if (immersive) exitImmersive();
     else return false;
@@ -1272,6 +1578,7 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
       if (legend) setLegend(false);
       else if (selected) deselect();
       else if (voyage) startVoyage(null);
+      else if (current) startCurrent(null);
       else if (region) focusRegion(null);
       else if (immersive) exitImmersive();
       else return;
@@ -1281,13 +1588,16 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
   };
 
   /* ---------- odvozené vrstvy ---------- */
+  const curStep = activeTrail ? steps[page] : undefined;
+  const stopIsland = activeTrail && curStep?.kind === 'stop' ? activeTrail.stops[curStep.k] : null;
   const sel = selected ? (byId.get(selected) ?? null) : null;
   const focusIds = useMemo(() => {
     if (sel) return new Set([sel.id, ...sel.kin.map((k) => k.id)]);
     if (activeTrail) return new Set(activeTrail.stops);
+    if (current) return new Set(currentStops);
     if (region) return new Set(islands.filter((i) => i.chapterId === region).map((i) => i.id));
     return null;
-  }, [sel, activeTrail, region, islands]);
+  }, [sel, activeTrail, region, islands, current, currentStops]);
   const stopId = activeTrail && !sel ? (activeTrail.stops[stop] ?? null) : null;
 
   const upp = view.w / size.w; // jednotek mapy na pixel
@@ -1416,8 +1726,8 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
         <h1 className="atlas-page__title display">{locale === 'cs' ? 'Mapa známých světů' : 'Chart of known worlds'}</h1>
         <p className="atlas-page__lead">
           {locale === 'cs'
-            ? 'Každý svět je ostrov. Blízcí příbuzní leží u sebe a kraje jsou archetypy. Hloubka moře kolem ostrova je paměť světa, nezmapovaný břeh na jeho severu tajemství a kotvy jsou putování, po kterých se dá vyplout.'
-            : 'Every world is an island. Close kin lie together and regions are archetypes. The depth of the sea around an island is the memory of its world, the unsurveyed shore on its north its mystery, and the anchors are journeys you can sail.'}
+            ? 'Každý svět je ostrov. Blízcí příbuzní leží u sebe a kraje jsou archetypy. Hloubka moře je paměť světa, mlha na severu tajemství, dominanta původ moci a obloha nálada. Proudy nesou témata a kotvy putování, po kterých se dá vyplout.'
+            : 'Every world is an island. Close kin lie together and regions are archetypes. The depth of the sea is the memory of its world, the fog on its north its mystery, the landmark its source of power and the sky its mood. Currents carry themes, and the anchors are journeys you can sail.'}
         </p>
       </header>
 
@@ -1450,6 +1760,19 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
               .map((tr) => (
                 <option key={tr.id} value={tr.id}>
                   {t(tr.title, locale)}
+                </option>
+              ))}
+          </select>
+        </label>
+        <label className="sc-voyage-pick sc-current-pick">
+          <span className="sc-voyage-pick__label">{locale === 'cs' ? 'Proud' : 'Current'}</span>
+          <select value={current ?? ''} onChange={(e) => startCurrent(e.target.value || null)}>
+            <option value="">{locale === 'cs' ? 'Vyber téma' : 'Choose a theme'}</option>
+            {[...themes]
+              .sort((a, b) => t(a.label, locale).localeCompare(t(b.label, locale), locale))
+              .map((th) => (
+                <option key={th.slug} value={th.slug}>
+                  {t(th.label, locale)} ({th.count})
                 </option>
               ))}
           </select>
@@ -1602,6 +1925,9 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
           ) : null}
 
           <Islands
+            detail={upp < 0.8 || (Boolean(activeTrail) && upp < 1.4)}
+            close={upp < 0.52 || (Boolean(activeTrail) && upp < 1.4)}
+            compassFor={selected ?? stopIsland}
             islands={islands}
             shapes={shapes}
             styles={styles}
@@ -1612,6 +1938,41 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
             onPick={pick}
             onHover={setHovered}
           />
+
+          {/* mořský proud (téma): široký pruh vody, rytý obrys a šipky po směru */}
+          {currentLegs.length ? (
+            <g className="sc-current" aria-hidden="true">
+              {currentLegs.map((leg, k) => (
+                <g key={`${leg.from}-${leg.to}`}>
+                  <path d={leg.d} className="sc-current__band" style={{ strokeWidth: 9 }} />
+                  <path
+                    d={leg.d}
+                    ref={(el) => {
+                      currentRefs.current[k] = el;
+                    }}
+                    className="sc-current__line"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </g>
+              ))}
+              <FlowMarks flows={currentFlow} size={0.95} className="sc-flow" />
+              {currentTheme && currentLabelLeg >= 0 ? (
+                <path id="sc-current-label" d={currentLabelD} className="sc-current__guide" />
+              ) : null}
+              {currentTheme && currentLabelLeg >= 0 ? (
+                <text className="sc-current__name" style={{ fontSize: 12 * upp }} dy={-7 * upp}>
+                  <textPath href="#sc-current-label" startOffset="50%" textAnchor="middle">
+                    {locale === 'cs' ? 'proud' : 'current'} · {t(currentTheme.label, locale).toLocaleLowerCase(locale)}
+                  </textPath>
+                </text>
+              ) : null}
+            </g>
+          ) : null}
+
+          {/* na volném moři se společným tématem nese loď proud */}
+          {activeTrail && curStep?.kind === 'sea' && activeTrail.log?.seas[curStep.k]?.bridge.current && legFlows[curStep.k] ? (
+            <FlowMarks flows={legFlows[curStep.k]} size={0.85} className="sc-flow is-voyage" />
+          ) : null}
 
           {activeTrail ? (
             <g className="sc-route" aria-hidden="true">
@@ -1745,6 +2106,9 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
             </text>
           </g>
         </svg>
+
+        {/* počasí zastávky plavby: jemný nádech celé mapy (podnebí ostrova, ke kterému loď připlula) */}
+        <div className={`sc-weather sc-weather--${(stopIsland && byId.get(stopIsland)?.climate) || 'none'}`} aria-hidden="true" />
 
         <div className="sc-controls">
         <button
@@ -1930,6 +2294,76 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
               </div>
               <div>
                 <dt>
+                  <svg viewBox="-12 -24 24 28" aria-hidden="true">
+                    <LandmarkGlyph kind="zvonice" x={0} y={0} size={20} />
+                  </svg>
+                </dt>
+                <dd>
+                  {locale === 'cs' ? 'Dominanta na nejvyšším místě ostrova: původ moci.' : 'The landmark on the island’s height: the source of power.'}
+                  <span className="sc-legend__set">
+                    {LANDMARKS.map((l) => (
+                      <span key={l.id}>
+                        <svg viewBox="-12 -26 24 28" aria-hidden="true">
+                          <LandmarkGlyph kind={l.id} x={0} y={0} size={20} />
+                        </svg>
+                        <span>{locale === 'cs' ? LANDMARK_SHORT_CS[l.id] : LANDMARK_SHORT_EN[l.id]}</span>
+                      </span>
+                    ))}
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <svg viewBox="-14 -12 28 24" aria-hidden="true">
+                    <ClimateGlyph kind="boure" x={0} y={-1} size={24} />
+                  </svg>
+                </dt>
+                <dd>
+                  {locale === 'cs' ? 'Podnebí nad ostrovem: nálada a estetika světa.' : 'The climate above the island: the world’s mood and aesthetics.'}
+                  <span className="sc-legend__set">
+                    {CLIMATES.map((c) => (
+                      <span key={c.id}>
+                        <svg viewBox="-14 -14 28 28" aria-hidden="true">
+                          <ClimateGlyph kind={c.id} x={0} y={0} size={24} />
+                        </svg>
+                        <span>
+                          {t(c.label, locale)}
+                          <small>{c.moods.map((m) => (locale === 'cs' ? (MOOD_CS[m] ?? m) : m.toLowerCase())).join(', ')}</small>
+                        </span>
+                      </span>
+                    ))}
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <svg viewBox="0 0 34 20" aria-hidden="true">
+                    <path d="M3 17C8 9 26 9 31 17" className="lg-shore" />
+                    <Reef x={9} y={6} />
+                    <Reef x={15} y={4} />
+                    <Reef x={24} y={6.5} />
+                  </svg>
+                </dt>
+                <dd>
+                  {locale === 'cs'
+                    ? 'Úskalí u břehu: morálka světa. Čisté vody má svět jednoznačný, mělčiny a útesy svět morálně komplexní.'
+                    : 'Rocks off the shore: the world’s morality. Clear waters for a clear-cut world, shoals and reefs for a morally complex one.'}
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <svg viewBox="-10 -11 20 20" aria-hidden="true">
+                    <Compass x={0} y={0.5} size={15} deviation={40} level={0} />
+                  </svg>
+                </dt>
+                <dd>
+                  {locale === 'cs'
+                    ? 'Bludný kompas u vybraného ostrova: realita světa. Ve světě realistickém střelka drží sever, v metafyzickém bloudí, až se točí dokola.'
+                    : 'The wayward compass by the selected island: the world’s reality. In a realistic world the needle holds north; in a metaphysical one it wanders until it spins.'}
+                </dd>
+              </div>
+              <div>
+                <dt>
                   <svg viewBox="0 0 34 20" aria-hidden="true">
                     <path d="M5.5 11.5C5.5 15.5 10.6 17.6 17 17.6S28.5 15.5 28.5 11.5" className="lg-shore" />
                     <path d="M5.5 11.5C5.5 6 10.6 3.4 17 3.4S28.5 6 28.5 11.5" className="lg-myth" />
@@ -1937,8 +2371,40 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
                 </dt>
                 <dd>
                   {locale === 'cs'
-                    ? 'Nezmapovaný břeh na severu ostrova: hlavní tajemství. Pobřeží tam mapa jen tečkuje. Největší kus chybí, kde odpověď zamkli tvůrci, menší, kde čeká na pokračování, nejmenší, kde je otevřená výkladu. '
-                    : 'The unsurveyed shore on the north of an island: the ultimate mystery. There the chart only dots the coast. The largest piece is missing where the makers locked the answer, a smaller one where it awaits a sequel, the smallest where it is open to interpretation. '}
+                    ? 'Mlha na severu ostrova: hlavní tajemství. Čím blíž je svět záhadě, tím větší kus břehu chybí. V mlze prosvítá, o jaké tajemství jde, a podle kartografa poznáš, kdo mezeru drží. '
+                    : 'Fog on the north of an island: the ultimate mystery. The closer the world is to the unknown, the more shore is missing. The fog shows what kind of mystery it is, and the cartographer’s mark tells who holds the gap. '}
+                  <span className="sc-legend__set">
+                    {(['postava-bez-tvare', 'sila-bez-jmena', 'ztracena-udalost', 'za-koncem'] as MysteryKind[]).map((k) => (
+                      <span key={k}>
+                        <svg viewBox="-8 -8 16 16" aria-hidden="true">
+                          <MysteryGlyph kind={k} x={0} y={0} size={12} />
+                        </svg>
+                        <span>{MYSTERY_SHORT[locale][k]}</span>
+                      </span>
+                    ))}
+                  </span>
+                  <span className="sc-legend__set">
+                    <span>
+                      <svg viewBox="-8 -8 16 16" aria-hidden="true">
+                        <Seal x={0} y={-1.5} size={9} />
+                      </svg>
+                      <span>{locale === 'cs' ? 'pečeť: zamčeno tvůrci' : 'seal: locked by the makers'}</span>
+                    </span>
+                    <span>
+                      <svg viewBox="-6 -12 16 14" aria-hidden="true">
+                        <SurveyFlag x={0} y={0} size={11} />
+                      </svg>
+                      <span>{locale === 'cs' ? 'praporek: čeká na pokračování' : 'flag: awaits a sequel'}</span>
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 22 14" aria-hidden="true">
+                        <path d="M2 10C6 3 15 3 20 10" className="lg-alt" />
+                        <path d="M2 10C7 5 13 1 20 10" className="lg-alt" />
+                        <path d="M2 10C5 6 16 6 20 10" className="lg-myth" />
+                      </svg>
+                      <span>{locale === 'cs' ? 'víc obrysů: otevřeno výkladu' : 'several outlines: open to interpretation'}</span>
+                    </span>
+                  </span>
                   <a href={withBase(base, '/galerie-triad/#hlavni-tajemstvi')}>{uiT('card.ultimateMystery', locale)} →</a>
                 </dd>
               </div>
@@ -1962,6 +2428,20 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
                 </dt>
                 <dd>
                   {locale === 'cs' ? 'Zlatá trasa: plavba po putování od přístavu k přístavu.' : 'Golden route: a voyage along a journey, from harbour to harbour.'}
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <svg viewBox="0 0 34 20" aria-hidden="true">
+                    <path d="M2 13C10 4 22 16 32 7" className="lg-current-band" />
+                    <path d="M2 13C10 4 22 16 32 7" className="lg-current" />
+                    <path d="M9.4 6.6l3 1.4-2.2 2.5M21.2 10.6l3 .4-1.6 2.8" className="lg-current" />
+                  </svg>
+                </dt>
+                <dd>
+                  {locale === 'cs'
+                    ? 'Mořský proud: téma, které ostrovy sdílejí. Vyber ho v liště a proud poteče mezi všemi světy, kterých se týká. Na plavbě nese loď mezi ostrovy se společným tématem.'
+                    : 'A sea current: a theme the islands share. Choose it in the bar and the current flows between all the worlds it touches. On a voyage it carries the ship between islands sharing a theme.'}
                 </dd>
               </div>
               <div>
@@ -2013,6 +2493,24 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
                     (locale === 'cs' ? 'bez letopočtu' : 'undated')}
                 </dd>
               </div>
+              {sel.climate ? (
+                <div>
+                  <dt>{locale === 'cs' ? 'Podnebí' : 'Climate'}</dt>
+                  <dd>
+                    {t(CLIMATES.find((c) => c.id === sel.climate)!.label, locale)}
+                    <small>{t(sel.mood.main, locale)}{sel.mood.second ? ` · ${t(sel.mood.second, locale)}` : ''}</small>
+                  </dd>
+                </div>
+              ) : null}
+              {sel.landmark ? (
+                <div>
+                  <dt>{locale === 'cs' ? 'Dominanta' : 'Landmark'}</dt>
+                  <dd>
+                    {capital(t(LANDMARKS.find((l) => l.id === sel.landmark)!.label, locale))}
+                    <small>{t(sel.power, locale)}</small>
+                  </dd>
+                </div>
+              ) : null}
               {sel.mystery?.kind && sel.mystery.holder ? (
                 <div>
                   <dt>{uiT('card.ultimateMystery', locale)}</dt>

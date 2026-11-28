@@ -37,7 +37,8 @@ export type LogStop = {
 };
 
 export type LogSea = {
-  bridge: { label: string; text: string };
+  /** `current` = společné téma (na mapě ho ukáže mořský proud podél úseku) */
+  bridge: { label: string; text: string; current: string | null };
   event:
     | { kind: 'riddle'; clue: string }
     | { kind: 'bottle'; text: string };
@@ -167,12 +168,17 @@ export function voyageLog(essay: TrailEssay | undefined, stops: World[]): Voyage
   for (let k = 0; k < stops.length - 1; k += 1) {
     const a = stops[k];
     const b = stops[k + 1];
-    const shared = a.themes.filter((s) => b.themes.includes(s)).map(themeLabel);
+    const sharedSlugs = a.themes.filter((s) => b.themes.includes(s));
+    const shared = sharedSlugs.map(themeLabel);
     const bridge = shared.length
-      ? { label: shared.length > 1 ? 'Společná témata' : 'Společné téma', text: shared.slice(0, 3).join(' · ') }
+      ? {
+          label: shared.length > 1 ? 'Společná témata' : 'Společné téma',
+          text: shared.slice(0, 3).join(' · '),
+          current: shared[0],
+        }
       : (() => {
           const bond = natureBond(a, b, ctx);
-          return { label: 'Co je pojí', text: evidenceItems(bond.evidence) };
+          return { label: 'Co je pojí', text: evidenceItems(bond.evidence), current: null };
         })();
     const memory = b.kin?.memory ?? null;
     const sin = redact(cs(b.triad.originalSin), b);
