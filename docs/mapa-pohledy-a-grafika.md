@@ -27,12 +27,14 @@ Stav: 2026-11-29. Rešerše a pravidla, kterými se řídíme při stavbě pohle
 3. **Stejná výpověď na každém přiblížení.** Zdálky plocha a pohyb (buňka počasí nad ostrovem), zblízka přibude kresba. Nikdy „přibliž a uvidíš“: kdo pohled zapne, vidí odpověď hned na celé mapě.
 4. **Dvojí kódování.** Každá hodnota má vlastní tvar i vlastní pohyb. Barva jen jako třetí vrstva. Při `prefers-reduced-motion` zůstane statická podoba, která je sama čitelná.
 5. **Nejvýš šest hodnot v pohledu.** Počasí 5, Moc 6, Vody 5 stupňů, Kompas 5 stupňů. Tajemství má 4 druhy × 3 držitele: druh nese tvar, držitele doplněk (pečeť, hodiny, čárkování), ne dvanáct různých značek.
-6. **Legenda vpravo dole** je pevný panel, který se mění s pohledem: značka, název hodnoty, počet ostrovů. Najetí na řádek zvýrazní ostrovy s hodnotou, klik je nechá svítit samotné (filtr), druhý klik filtr zruší. Na telefonu je sbalená do jednoho řádku nad ovládáním a rozbalí se klepnutím.
+6. **Legenda vpravo dole** je pevný panel, který se mění s pohledem: značka, název hodnoty, počet ostrovů. Najetí na řádek zvýrazní ostrovy s hodnotou, klik je nechá pracovat samotné (filtr), druhý klik filtr zruší. Ostatní ostrovy při filtru nezmizí: jejich efekt spadne na zhruba 15 % hustoty tahů a zastaví se, takže zůstanou jako tichý náčrt a je s čím srovnávat. Na telefonu je sbalená do jednoho řádku nad ovládáním a rozbalí se klepnutím.
 7. **Klik na ostrov v pohledu** otevře malé okno s odpovědí pohledu (u Tajemství otázka z triády, u Počasí nálada hlavní a vedlejší, u Moci původ moci) a odkazem „Karta světa“. Plná karta ostrova patří výchozí Mapě.
 8. **Plavba je opačný řez.** Pohled = jedna otázka napříč všemi světy. Zastávka plavby = všechny otázky o jednom světě: u ostrova, kde loď stojí, se rozehraje počasí, dominanta, kompas i vody najednou. Ostatní ostrovy zůstávají čisté.
-9. **Přepnutí pohledu** je prolnutí 300–500 ms: starý pohled zhasne, podklad zešedne, nový se rozběhne od středu obrazovky ven (jako když se rozpíjí tuš). Animace jednotlivých ostrovů nikdy neběží ve stejné fázi (posun podle semínka ostrova).
+9. **Přepnutí pohledu** trvá kolem 450 ms ve dvou krocích: starý pohled „vyschne“ (tahy se zkracují, nejen průhlední) a podklad zešedne, pak se nový rozběhne jako vlna od středu obrazovky ven (zpoždění podle vzdálenosti ostrova od středu). Je to doladění, ne podmínka první zkoušky. Animace jednotlivých ostrovů nikdy neběží ve stejné fázi (posun podle semínka ostrova).
 10. **Adresa** `?pohled=<id>` (+ `&jen=<hodnota>` pro filtr z legendy). Dnešní `?proud=` se stane pohledem Proudy.
-11. **Přepínač pohledů** je řada v liště nad mapou (na telefonu posuvná), s malou rytou značkou a názvem. Kraje (archetypy) patří jen pohledu Mapa.
+11. **Dvě úrovně čtení.** Na celé mapě se hodnota pozná podle siluety buňky a směru pohybu (buňka má kolem ostrova 100–160 px), ne podle detailu. Po přiblížení se buňka neroztáhne jako obrázek: tloušťka čar zůstává a mezi tahy přibývají další.
+12. **Rozpočet kontrastu 80 / 15 / 5.** Zhruba 80 % plochy je potlačený podklad, 15 % kresba pohledu v tlumené tuši, 5 % akcent (zlato nebo plná tuš) jen pro vrchol: blesk, paprsek, střelku, pečeť.
+13. **Přepínač pohledů** je řada v liště nad mapou (na telefonu posuvná), s malou rytou značkou a názvem. Kraje (archetypy) patří jen pohledu Mapa.
 
 ### A3. Katalog pohledů
 
@@ -40,13 +42,21 @@ Stav: 2026-11-29. Rešerše a pravidla, kterými se řídíme při stavbě pohle
 |---|---|---|---|---|---|
 | **Mapa** | Kde co leží a jak je to blízko? | ostrovy, kraje, linky hloubky, kotvy | vlnky, loď | SVG | karta ostrova |
 | **Počasí** | Jakou má svět náladu? | buňka počasí nad každým ostrovem (5 podnebí) | déšť a blesk, sunoucí se mlha, paprsky, tíha oblak, poryvy | **Canvas** | nálada hlavní a vedlejší |
-| **Moc** | Odkud se bere moc? | dominanta ostrova (6), větší než dnes | zvon a kruhy, hvězda nad věží, paprsek obelisku, kouř, praporec, světélkování | SVG + CSS, kouř a kruhy v Canvasu | původ moci |
-| **Tajemství** | Co svět nikdy neřekne? | rytý otazník nad ostrovem, podle držitele zapečetěný / s hodinami / čárkovaný | pomalé pohupování, zapečetěný stojí | SVG + CSS | otázka z triády, odkaz do Galerie triád |
-| **Vody** | Jak jednoznačná je morálka? | linky hloubky kolem ostrova | klidná hladina až rozbouřené, lomené linky a víry | **Canvas** (linky se v pohledu kreslí v Canvasu místo SVG) | souřadnice Morálka |
-| **Kompas** | Jak pevná je realita? | růžice u každého ostrova | drží sever, chvěje se, kývá, bloudí, točí se | SVG + CSS | souřadnice Realita |
-| **Proudy** | Co světy spojuje? (téma) | proud mezi ostrovy s tématem | šipky po směru | SVG (hotovo), později částice v Canvasu | téma, odkaz na stránku tématu |
+| **Moc** | Odkud se bere moc? | dominanta ostrova (6), asi dvakrát větší než dnes a s nejmenší velikostí v pixelech, aby nezapadla na malém ostrově | zvon a rozbíhající se kruhy · jiskry obíhající věž mága po nakloněné elipse · hvězda a občasný zlatý paprsek nad obeliskem · čárkovaný kouř z komína · vlající praporec · pulzující tečkování kolem kostry | SVG + CSS, kruhy, jiskry, kouř a tečkování v Canvasu | původ moci |
+| **Tajemství** | Co svět nikdy neřekne? | **nerozhodnuto** (viz A4): buď rytý otazník nad ostrovem, nebo zvětšená kartografická mezera na severu ostrova; v obou případech druh tajemství jako znak (4) a držitel jako doplněk (pečeť · hodiny · víc obrysů) | zapečetěné stojí, „čeká na pokračování“ pomalu odnáší tečky břehu, „otevřeno výkladu“ přejíždí obrys jako hledající pero | SVG + CSS, u mezery Canvas | otázka z triády, odkaz do Galerie triád |
+| **Vody** | Jak jednoznačná je morálka? | pět stupňů s vlastní kresbou, čitelnou i bez pohybu: hladké soustředné linky · jemně zvlněné · tečkované prstence mělčin · lomené zubaté hřebeny · přetržené linky stočené do dvou tří vírů. Počet linek tu neznamená paměť světa: v tomto pohledu má každý ostrov stejnou obálku tří až čtyř linek, aby se nemíchaly dva údaje. Křížky skal ne (majitele mátly). | od pomalého dýchání hladiny po otáčející se víry | **Canvas** (linky se v pohledu kreslí v Canvasu místo SVG) | souřadnice Morálka |
+| **Kompas** | Jak pevná je realita? | růžice u každého ostrova, větší než dnes, a pod střelkou **vějíř rozptylu** (šrafovaná výseč, ve které se střelka pohybuje): žádný · ±10° · ±45° · přes 180° · plný tečkovaný kruh. Čte se i ze stojícího snímku. | drží sever, chvěje se, kývá, bloudí podle šumu, točí se nerovnoměrně | SVG + CSS, vějíř v Canvasu | souřadnice Realita |
+| **Proudy** | Co světy spojuje? (téma) | svazek tří až pěti vlasových proudnic mezi ostrovy s tématem, u ostrovů se rozestupují a zase sbíhají (dnešní silný pruh se šipkami působí jako dálnice) | krátké rozjasněné čárky unášené po proudnicích | dnes SVG, cílově Canvas | téma, odkaz na stránku tématu |
 
 Vyhlídka a Měřítko pohled nemají (překrývají se s Počasím a velikostí ostrova, mají Mapu souřadnic).
+
+### A4. Otevřené: jak ukázat Tajemství
+
+Majitel 2026-11-29 navrhl mlhu na ostrově zrušit a dát otazník jako u úkolu ve hře (nebo tajemství nechat jen v kartě). Oponentura téhož dne namítla, že otazník je herní značka a chybějící břeh je čistý jazyk atlasu. Obojí má pravdu v jiné věci: na základní mapě mezera rušila, ale v samostatném pohledu, kde nic jiného není, může být velká a čitelná. Návrh ke schválení: v pohledu Tajemství zmizí celá severní část ostrova (velikost podle Poznatelnosti), v mezeře prosvítá znak druhu tajemství a na jejím okraji stojí značka držitele, která je zároveň místem, kam se kliká. Samostatný otazník by pak nebyl potřeba. **Rozhodne majitel.**
+
+### A5. Zastávka plavby: čtyři zóny
+
+Aby se vrstvy u jednoho ostrova nepraly: střed = dominanta, sever nad ostrovem = počasí, obvod = vody, volná voda stranou od jména = kompas. Tajemství se na zastávce na mapě nekreslí (je v deníku jako Za mlhou). Po připlutí naskočí postupně během asi 600 ms: vody, dominanta, počasí, kompas.
 
 Pořadí stavby: kostra (čistý základ, přepínač, legenda) → **Počasí jako zkouška Canvasu** → Moc → Kompas → Vody → Tajemství → Proudy → rozehrání všeho na zastávce plavby.
 
@@ -111,9 +121,11 @@ Seřazeno podle účinku:
 Tohle rozhoduje, jestli to bude vypadat jako atlas, nebo jako mobilní hra.
 
 - **Dvě vrstvy, každá má svou práci** (upřesněno průzkumem stylů, část C): *čára* nese informaci (déšť, blesk, poryvy, značky, obrysy) a je vždy ostrá; *mlha* nese náladu a smí být měkká, ale jen jako předkreslená zrnitá razítka setřené tuše v indigu, nikdy jako hladký přechod, rozmazání (`blur`) nebo záře. Bez mlhy musí pohled pořád říkat totéž.
+- **Těžké ztmavuje, lehké zesvětluje, v obou motivech.** Na tmavém moři husté světlé šrafy nepůsobí těžce, ale zářivě. Proto jsou dvě tuše: *světlo* (na papíře papír, na noci světlé indigo) pro mlhu, slunce a vítr a *stín* (na papíře tmavé indigo, na noci tón tmavší než moře se světlou linkou na hraně) pro bouři a dusno. Ostrov pod bouří má v obou motivech nižší kontrast než ostrov vedle.
+- **Každá hodnota má vlastní siluetu a směr tahu**, aby se poznala i ze stojícího snímku: bouře šikmo, mlha vodorovné tečkované pásy přes ostrov, slunce paprsčitě z jednoho bodu, dusno těžké plné vodorovné linky jako poklice nad ostrovem, větry oblouky a smyčky.
 - **Tři tloušťky čáry:** vlasová 0,75 px, běžná 1,1 px, silná 1,6 px. Nic mezi tím.
 - **Tuš, indigo a zlato.** Čára v `--sc-ink` / `--sc-muted`; mlha v indigu kreseb putování (`#1B2547`, v tmavém motivu světlé indigo, které na noci svítí); zlato (`--sc-gold`) jen pro blesk a sluneční paprsky. Barvy archetypů v pohledech nejsou.
-- **Dvě rychlosti.** Poloha se hýbe plynule (60 snímků), ale *kresba* se obnovuje pomalu: šrafy oblaku nebo tečkování mlhy se překreslí s jiným semínkem jen 8–12× za sekundu. Vznikne lehké „chvění ruky“ ručně kreslené animace místo strojové hladkosti.
+- **Dvě rychlosti.** Poloha se hýbe plynule (60 snímků), ale *kresba* se obnovuje pomalu: šrafy oblaku nebo tečkování mlhy se střídají ve třech čtyřech předpočítaných variantách ze semínka zhruba každých 100 ms. Vznikne lehké „chvění ruky“ ručně kreslené animace místo strojové hladkosti.
 - **Nic neběží synchronně.** Každý ostrov má fázi ze svého semínka. Blesky v nepravidelných rozestupech 4–9 s, každá bouře jinak. Stejné semínko = mapa vypadá při každé návštěvě stejně (ostrov má „svoje“ počasí).
 - **Šum místo náhody.** Pro unášení mlhy a poryvy použít spojitý šum (simplex, vlastní malá implementace nebo balíček `simplex-noise` kolem 2 kB), ne `Math.random()` po snímcích: náhoda bliká, šum plyne.
 - **Pomalu.** Mapa je klidné čtení. Mlha se posune o šířku ostrova za 20–30 s, poryv přeletí za 2–3 s, déšť je jediný rychlý prvek. Když se něco hýbe rychle všude, oko nemá kde spočinout.
@@ -133,7 +145,7 @@ Tohle rozhoduje, jestli to bude vypadat jako atlas, nebo jako mobilní hra.
 
 - Dominanty, kompasy, otazníky, kotvy, loď: SVG značky animované přes CSS **jen `transform` a `opacity`**. Jiné vlastnosti (cesta `d`, `stroke-dashoffset` na dlouhých cestách, filtry) nutí prohlížeč překreslovat.
 - Safari animuje potomky SVG na hlavním vlákně. Současně běžících CSS animací v SVG držet do několika desítek, mimo obrazovku je pozastavit (`animation-play-state`), a co je mimo pohled, vůbec nevykreslovat.
-- Kouř z komína a kruhy od zvonu jsou částice: do Canvasu, ne do SVG.
+- Kouř z komína, jiskry a kruhy od zvonu jsou částice: do Canvasu, ne do SVG. Canvas leží pod vrchní vrstvou se značkami, takže kruhy a záře vycházejí zpoza dominanty samy; kouř musí začínat přesně v ústí komína a jít jen nahoru, aby nevylézal zpoza stavby.
 - SVG filtry (`feTurbulence`, `feDisplacementMap`) jen jako statická textura papíru, **nikdy animované**.
 
 ### B9. Nástroje: co ano, co ne
@@ -196,6 +208,10 @@ Majitel chtěl najít vlastní styl mapy. Prošel jsem grafické jazyky, které 
 Proč: je to jediná kombinace, která je naše (stejná technika jako 60 kreseb u putování a v deníku plavby), odliší pohled od základní mapy na první pohled (čistá rytina × mapa zalitá mlhou) a mlha přesně odpovídá tomu, co pohled Počasí sděluje, totiž náladě. Čára nad ní hlídá, aby to zůstalo čitelné a ostré.
 
 Rizika a jak je hlídat: mlha nesmí zakrýt jména ostrovů (jména jsou ve vrchní vrstvě SVG a mají pod sebou papírový obrys); razítka mlhy se předkreslují jednou na motiv a velikost (B5.3), počet do 12 na ostrov; zrno je součást razítka, ne filtr.
+
+### Oponentura 2026-11-29
+
+Majitel přinesl vnější posudek této analýzy. Převzato: polarita světla v tmavém motivu (B6), vlastní silueta a směr tahu pro každé podnebí (B6), dvě úrovně čtení a rozpočet kontrastu (A2), filtr z legendy jako ztlumení na 15 % (A2), pět kreslených stupňů Vod a jednotná obálka linek, vějíř rozptylu u Kompasu, svazek proudnic místo pruhu se šipkami (A3), kotvení kouře (B8), čtyři zóny zastávky plavby (A5), střídání předpočítaných variant šrafy (B6). Nepřevzato: jiné názvy držitelů a jiné znaky tajemství (držíme se `triad-types.json` a značek, které už máme), druhá „stínová“ střelka pro vyjmenované světy (v datech je jen pět stupňů Reality, nic ručního), křížky skal u Vod (majitele mátly), zákaz jakékoli měkkosti (kolize s doporučenou monotypií; rozhodne výběr stylu ve vzorníku). K rozhodnutí majiteli: podoba Tajemství (A4).
 
 ### Cílové zařízení
 

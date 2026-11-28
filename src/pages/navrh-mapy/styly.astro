@@ -162,7 +162,8 @@ const STYLES = [
     return pts;
   };
 
-  type Pal = { ink: RGB; paper: RGB; muted: RGB; gold: RGB; indigo: RGB; dark: boolean };
+  /* shade = „stín“: tuš, která ztmavuje (bouře, dusno); na noci tón tmavší než moře */
+  type Pal = { ink: RGB; paper: RGB; muted: RGB; gold: RGB; indigo: RGB; shade: RGB; dark: boolean };
   type Painter = (ctx: CanvasRenderingContext2D, t: number, p: Pal, flash: { on: number; pts: Array<[number, number]> }) => void;
 
   /* kapky: pevné semínko, poloha z času */
@@ -230,12 +231,12 @@ const STYLES = [
     // oblak: papír, vodorovná šrafa (chvěje se 10× za sekundu), obrys
     const boil = Math.floor(t * 10);
     cloudPath(ctx);
-    ctx.fillStyle = rgba(p.paper);
+    ctx.fillStyle = rgba(p.dark ? p.shade : p.paper);
     ctx.fill();
     ctx.save();
     cloudPath(ctx);
     ctx.clip();
-    ctx.strokeStyle = rgba(p.ink, flash.on > 0.5 ? 0.35 : 0.85);
+    ctx.strokeStyle = rgba(p.ink, flash.on > 0.5 ? (p.dark ? 0.9 : 0.35) : p.dark ? 0.3 : 0.85);
     ctx.lineWidth = 0.9;
     ctx.beginPath();
     const rb = rnd(boil + 5);
@@ -451,7 +452,9 @@ const STYLES = [
     for (let i = 0; i < 9; i += 1) {
       const nx = noise(t * 0.18 + i * 3.1, i) - 0.5;
       const ny = noise(t * 0.14 + i * 1.7, i + 20) - 0.5;
-      stamp(p.indigo, CLOUD.x - 70 + i * 17 + nx * 26, CLOUD.y - 6 + ny * 18 + (i % 2) * 8, 86 + (i % 3) * 22, flash.on > 0.5 ? 0.35 : 0.62, 0.45);
+      stamp(p.shade, CLOUD.x - 70 + i * 17 + nx * 26, CLOUD.y - 6 + ny * 18 + (i % 2) * 8, 86 + (i % 3) * 22, flash.on > 0.5 ? 0.35 : p.dark ? 0.85 : 0.62, 0.45);
+      // stín bouře padá i na ostrov pod ní
+      if (i % 3 === 0) stamp(p.shade, CLOUD.x - 40 + i * 14 + nx * 20, 150 + ny * 16, 110, p.dark ? 0.5 : 0.22, 0.5);
     }
     // déšť: tenké tušové čáry různé síly, splývají do mlhy
     for (let a = 0; a < 3; a += 1) {
@@ -624,6 +627,7 @@ const STYLES = [
       muted: cssColor('--color-ink-muted'),
       gold: dark ? cssColor('--mark-glow') : [176, 128, 38],
       indigo: dark ? [150, 168, 236] : [44, 58, 112],
+      shade: dark ? [2, 4, 10] : [27, 37, 71],
       dark,
     };
     sprites.clear();
