@@ -110,9 +110,9 @@ Seřazeno podle účinku:
 
 Tohle rozhoduje, jestli to bude vypadat jako atlas, nebo jako mobilní hra.
 
-- **Jen tahy a tečky.** Žádné rozmazání, záře, plynulé přechody ani poloprůhledné plochy. Tón se dělá hustotou šrafů a teček, jako u rytce.
+- **Dvě vrstvy, každá má svou práci** (upřesněno průzkumem stylů, část C): *čára* nese informaci (déšť, blesk, poryvy, značky, obrysy) a je vždy ostrá; *mlha* nese náladu a smí být měkká, ale jen jako předkreslená zrnitá razítka setřené tuše v indigu, nikdy jako hladký přechod, rozmazání (`blur`) nebo záře. Bez mlhy musí pohled pořád říkat totéž.
 - **Tři tloušťky čáry:** vlasová 0,75 px, běžná 1,1 px, silná 1,6 px. Nic mezi tím.
-- **Tuš a jedna barva navíc.** Všechno v `--sc-ink` / `--sc-muted`; zlato (`--sc-gold`) jen pro blesk a sluneční paprsky. Barvy archetypů v pohledech nejsou.
+- **Tuš, indigo a zlato.** Čára v `--sc-ink` / `--sc-muted`; mlha v indigu kreseb putování (`#1B2547`, v tmavém motivu světlé indigo, které na noci svítí); zlato (`--sc-gold`) jen pro blesk a sluneční paprsky. Barvy archetypů v pohledech nejsou.
 - **Dvě rychlosti.** Poloha se hýbe plynule (60 snímků), ale *kresba* se obnovuje pomalu: šrafy oblaku nebo tečkování mlhy se překreslí s jiným semínkem jen 8–12× za sekundu. Vznikne lehké „chvění ruky“ ručně kreslené animace místo strojové hladkosti.
 - **Nic neběží synchronně.** Každý ostrov má fázi ze svého semínka. Blesky v nepravidelných rozestupech 4–9 s, každá bouře jinak. Stejné semínko = mapa vypadá při každé návštěvě stejně (ostrov má „svoje“ počasí).
 - **Šum místo náhody.** Pro unášení mlhy a poryvy použít spojitý šum (simplex, vlastní malá implementace nebo balíček `simplex-noise` kolem 2 kB), ne `Math.random()` po snímcích: náhoda bliká, šum plyne.
@@ -171,6 +171,42 @@ Měří se v Chrome (Performance) a na skutečném telefonu majitele; Playwright
 
 ---
 
+## Část C — Průzkum stylů (2026-11-29)
+
+Majitel chtěl najít vlastní styl mapy. Prošel jsem grafické jazyky, které připadají v úvahu, a čtyři nejnadějnější postavil živě vedle sebe: **`/navrh-mapy/styly/`** (noindex, zkušební kód `src/pages/navrh-mapy/styly.astro`; po výběru smazat).
+
+| Jazyk | Odkud | Síla | Slabina | Verdikt |
+|---|---|---|---|---|
+| **A · Rytina** (mědiryt, portolány, holandské atlasy) | čára a šrafa, tón hustotou tahů | ostrá, „atlasová“, drží s dnešní mapou | počasí působí tence a chladně; nic ji nepojí s kresbami putování | základ pro vše, co nese informaci |
+| **B · Dřevořez** (japonský barevný dřevořez) | silný obrys, plochý tón; lijavec jako síť tenkých rovných linek, mlha jako pásy | čte se z dálky, hotové konvence pro déšť a mlhu | plochy barev se perou s papírem a tuší webu; šin-hangu majitel u kreseb putování zamítl („tapeta, komiks“) | převzít dvě konvence (dlouhé linky deště, pásy mlhy), ne celek |
+| **C · Monotypie s kresbou** (styl kreseb putování, Degas) | měkká setřená indigová mlha a přes ni tušová čára | je už náš, nikdo jiný ho na mapě nemá; počasí *je* mlha; v tmavém motivu indigo svítí jako mlhovina a pojí moře s oblohou titulní strany | měkkost hrozí „rozmazaným filtrem“, potřebuje zrno a ostrou čáru nad sebou | **vrstva nálady** |
+| **D · Povětrnostní mapa** (synoptické a admiralitní mapy) | izobary, značky, tečkování | přesná, úsporná, čte se jako data | chladná, chce znalost značek | pro pohledy Vody a Kompas (izolinie, střelky) a pro značky v legendě |
+| 1bitový rastr (Return of the Obra Dinn) | dvě barvy, tón rastrem bodů | silná identita | pixelová mřížka se pere s přibližováním vektorové mapy a s písmem webu | ne |
+| Rukopis a dřevořez 16. století (Pentiment) | iluminace, dřevořezové tisky | silná identita | čte se jako citace jedné známé hry; atlas není středověký | ne |
+| Akvarel, lavírka | měkké barevné skvrny | líbivé | zaměnitelné, bez tuše ztrácí charakter webu | ne |
+| Realistická voda a světlo (WebGL) | shadery | efektní | vypadá jako hra, ne jako atlas | ne |
+
+### Doporučení: „noční monotypie“
+
+**Mapa zůstává rytina, počasí a nálada jsou monotypie.** Dvě vrstvy:
+
+1. **Mlha** (jazyk C): setřená zrnitá tuš v indigu, pomalá, převaluje se. Bouře je těžká tmavá mlha, mlha je papír vytřený přes ostrov, dusno je nízký strop, slunce je místo, kde je mlha setřená až na papír. V tmavém motivu se obrací: světlé indigo na noci.
+2. **Čára** (jazyk A, s konvencemi z B a D): ostrá tuš nad mlhou. Déšť jako dlouhé tenké linky, blesk a paprsky zlatě, poryvy jako zatočené tahy, u Vod a Kompasu izolinie a střelky.
+
+Proč: je to jediná kombinace, která je naše (stejná technika jako 60 kreseb u putování a v deníku plavby), odliší pohled od základní mapy na první pohled (čistá rytina × mapa zalitá mlhou) a mlha přesně odpovídá tomu, co pohled Počasí sděluje, totiž náladě. Čára nad ní hlídá, aby to zůstalo čitelné a ostré.
+
+Rizika a jak je hlídat: mlha nesmí zakrýt jména ostrovů (jména jsou ve vrchní vrstvě SVG a mají pod sebou papírový obrys); razítka mlhy se předkreslují jednou na motiv a velikost (B5.3), počet do 12 na ostrov; zrno je součást razítka, ne filtr.
+
+### Cílové zařízení
+
+Telefon majitele: **Samsung Galaxy S22** (1080 × 2340, displej až 120 Hz, DPR 3, šířka okna 360 CSS px, Chrome nebo Samsung Internet na Androidu). Plátno kreslit v DPR 2 (720 px na šířku), smyčku počítat z času (120 Hz i úsporných 60). Android umí skutečnou celou obrazovku i zámek orientace v ní, takže bod „nabídnout šířku“ tu jde udělat naplno.
+
+### Předlohy od majitele
+
+Tři referenční tabule (Gemini, šablona a vzor z `docs/obrazky-putovani.md`, řádky Style a Colour beze změny): počasí I (bouře, mlha, slunce), počasí II (dusno, bludné větry), dominanty. Slouží jako předloha tahů a tvarů mlhy, na mapu se nevkládají.
+
+---
+
 ## Prameny
 
 - Civilopedia, Lenses: https://www.civilopedia.net/standard-rules/concepts/world_7
@@ -185,5 +221,8 @@ Měří se v Chrome (Performance) a na skutečném telefonu majitele; Playwright
 - web.dev, OffscreenCanvas: https://web.dev/articles/offscreen-canvas
 - WebKit, omezení rAF na 30 fps v režimu nízké spotřeby: https://bugs.webkit.org/show_bug.cgi?id=215745 a Motion, When browsers throttle requestAnimationFrame: https://motion.dev/blog/when-browsers-throttle-requestanimationframe
 - PQINA, Total canvas memory use exceeds the maximum limit / Canvas area exceeds the maximum limit: https://pqina.nl/blog/total-canvas-memory-use-exceeds-the-maximum-limit/ · https://pqina.nl/blog/canvas-area-exceeds-the-maximum-limit/
+- The Metropolitan Museum of Art, Hirošige, Sudden Shower over Shin-Ōhashi Bridge and Atake (déšť jako síť tenkých linek): https://metmuseum.org/art/collection/search/55433
+- PC Gamer, Lucas Pope on the challenge of creating Obra Dinn's 1-bit aesthetic: https://www.pcgamer.com/lucas-pope-on-the-challenge-of-creating-obra-dinns-1-bit-aesthetic
+- Inverse, rozhovor o výtvarném stylu Pentimentu (iluminované rukopisy a dřevořezy 16. století): https://inverse.com/gaming/pentiment-game-art-interview
 - GSAP, standardní licence (zdarma od 30. 4. 2025): https://gsap.com/community/standard-license/
 - PixiJS v8: https://pixijs.com/blog/pixi-v8-launches
