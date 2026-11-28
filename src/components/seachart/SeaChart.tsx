@@ -552,6 +552,26 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
   const [narrow, setNarrow] = useState(false);
   const [coarse, setCoarse] = useState(false);
   useEffect(() => setCoarse(window.matchMedia('(pointer: coarse)').matches), []);
+  /* telefon otočený na šířku: nízké okno s dotykem (deník užší, lišta skromná) */
+  const [short, setShort] = useState(false);
+  /* telefon na výšku při plavbě: jednou nabídnout otočení */
+  const [rotateHint, setRotateHint] = useState(false);
+  const [portrait, setPortrait] = useState(false);
+  useEffect(() => {
+    const mqShort = window.matchMedia('(max-height: 540px) and (pointer: coarse) and (orientation: landscape)');
+    const mqPortrait = window.matchMedia('(orientation: portrait) and (pointer: coarse)');
+    const sync = () => {
+      setShort(mqShort.matches);
+      setPortrait(mqPortrait.matches);
+    };
+    sync();
+    mqShort.addEventListener('change', sync);
+    mqPortrait.addEventListener('change', sync);
+    return () => {
+      mqShort.removeEventListener('change', sync);
+      mqPortrait.removeEventListener('change', sync);
+    };
+  }, []);
   const anim = useRef<number | null>(null);
   const ready = useRef(false);
   /* plavba po putování: vybrané putování, zastávka, loď a běh plavby */
@@ -836,8 +856,8 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
   /** Místo karty plavby v pohledu: na počítači vlevo, na telefonu pruh nahoře. */
   /** Místo lodního deníku v pohledu: na počítači sloupec vlevo, na telefonu list zespodu. */
   const voyagePad = useCallback(
-    () => ({ left: narrow ? 0 : 432, top: 0, bottom: narrow ? Math.round(size.h * 0.5) : 0 }),
-    [narrow, size.h],
+    () => ({ left: narrow ? 0 : short ? 336 : 432, top: 0, bottom: narrow ? Math.round(size.h * 0.5) : 0 }),
+    [narrow, short, size.h],
   );
 
   /** Pohled na jedno místo plavby (ostrov nebo loď), vedle karty plavby. */
@@ -902,10 +922,10 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
       setRegion(null);
       setTouched(true);
       writeUrl({ plavba: tr ? tr.slug : null, ostrov: null, kraj: null });
-      if (tr && narrow && !immersiveRef.current) setImmersive(true);
+      if (tr && (narrow || short) && !immersiveRef.current) setImmersive(true);
       flyTo(tr ? routeView(tr) : fitAll());
     },
-    [stopSail, trailById, flyTo, routeView, fitAll, narrow],
+    [stopSail, trailById, flyTo, routeView, fitAll, narrow, short],
   );
 
   /** Loď propluje kus úseku k (od t0 do t1, 0 = výchozí přístav, 1 = cílový), pohled ji sleduje a za ní zůstává brázda. */
@@ -1052,6 +1072,31 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
     nativeFull.current = false;
     setImmersive(false);
   }, []);
+  /* nabídka otočit telefon: při první plavbě na výšku, jen jednou (hbw_map_rotate) */
+  useEffect(() => {
+    if (!voyage || !narrow || !portrait) {
+      setRotateHint(false);
+      return;
+    }
+    try {
+      if (localStorage.getItem('hbw_map_rotate')) return;
+    } catch {
+      return;
+    }
+    setRotateHint(true);
+  }, [voyage, narrow, portrait]);
+  const dismissRotate = useCallback(() => {
+    setRotateHint(false);
+    try {
+      localStorage.setItem('hbw_map_rotate', '1');
+    } catch {
+      /* bez úložiště se nabídka ukáže znovu, nevadí */
+    }
+  }, []);
+  /* kdo telefon otočil, nabídku už nepotřebuje */
+  useEffect(() => {
+    if (short && voyage) dismissRotate();
+  }, [short, voyage, dismissRotate]);
   /* stránka pod mapou se neposouvá; když prohlížeč celou obrazovku ukončí sám (Esc), skončí i režim */
   useEffect(() => {
     document.documentElement.classList.toggle('sc-locked', immersive);
@@ -1220,7 +1265,10 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
     else if (e.key === '+' || e.key === '=') zoomAt(1.4, size.w / 2, size.h / 2);
     else if (e.key === '-' || e.key === '_') zoomAt(1 / 1.4, size.w / 2, size.h / 2);
     else if (e.key === '0') focusRegion(null);
-    else if (e.key === 'Escape') {
+    else if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (immersive) exitImmersive();
+      else enterImmersive();
+    } else if (e.key === 'Escape') {
       if (legend) setLegend(false);
       else if (selected) deselect();
       else if (voyage) startVoyage(null);
@@ -1373,7 +1421,7 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
         </p>
       </header>
 
-      <div className={`sc-stage${immersive ? ' is-immersive' : ''}`} ref={stageRef}>
+      <div className={`sc-stage${immersive ? ' is-immersive' : ''}${short ? ' is-short' : ''}`} ref={stageRef}>
       <div className="sc-bar">
         <div className="sc-tabs" role="toolbar" aria-label={uiT('filter.chapter', locale)}>
           <button type="button" className={`sc-tab${!region ? ' is-active' : ''}`} onClick={() => focusRegion(null)} aria-pressed={!region}>
@@ -1478,7 +1526,7 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
         </div>
       </div>
 
-      <div className={`sc-frame${narrow ? ' is-narrow' : ''}${sel ? ' has-card' : ''}${activeTrail ? ' has-voyage' : ''}`} ref={wrapRef} onKeyDown={onKey}>
+      <div className={`sc-frame${narrow ? ' is-narrow' : ''}${short ? ' is-short' : ''}${sel ? ' has-card' : ''}${activeTrail ? ' has-voyage' : ''}`} ref={wrapRef} onKeyDown={onKey}>
         <svg
           ref={svgRef}
           className="sc-svg"
@@ -1698,6 +1746,23 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
           </g>
         </svg>
 
+        <div className="sc-controls">
+        <button
+          type="button"
+          className={`sc-full-ctl${immersive ? ' is-on' : ''}`}
+          onClick={immersive ? exitImmersive : enterImmersive}
+          aria-pressed={immersive}
+          aria-label={immersive ? (locale === 'cs' ? 'Zavřít celou obrazovku' : 'Exit full screen') : locale === 'cs' ? 'Celá obrazovka' : 'Full screen'}
+          title={immersive ? (locale === 'cs' ? 'Zavřít celou obrazovku (Esc)' : 'Exit full screen (Esc)') : locale === 'cs' ? 'Celá obrazovka (F)' : 'Full screen (F)'}
+        >
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+            {immersive ? (
+              <path d="M6 2v4H2M10 2v4h4M14 10h-4v4M2 10h4v4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            ) : (
+              <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            )}
+          </svg>
+        </button>
         <div className="sc-zoom" role="group" aria-label={locale === 'cs' ? 'Přiblížení' : 'Zoom'}>
           <button type="button" onClick={() => zoomAt(1.5, size.w / 2, size.h / 2)} aria-label={locale === 'cs' ? 'Přiblížit' : 'Zoom in'}>
             +
@@ -1717,6 +1782,21 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
             </svg>
           </button>
         </div>
+        </div>
+
+        {rotateHint ? (
+          <div className="sc-rotate" role="status">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <rect x="7" y="3" width="10" height="18" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M3 13a9 9 0 0 0 7 8M21 11a9 9 0 0 0-7-8" fill="none" stroke="currentColor" strokeWidth="1.2" />
+              <path d="M10 19.4l0 1.8 1.8-.6M14 4.6l0-1.8-1.8.6" fill="none" stroke="currentColor" strokeWidth="1.2" />
+            </svg>
+            <span>{locale === 'cs' ? 'Mapa je širší než telefon. Zkus ho otočit na šířku.' : 'The chart is wider than your phone. Try turning it sideways.'}</span>
+            <button type="button" onClick={dismissRotate} aria-label={locale === 'cs' ? 'Zavřít' : 'Close'}>
+              ×
+            </button>
+          </div>
+        ) : null}
 
         {!touched ? (
           <p className="sc-hint" aria-hidden="true">
@@ -1725,8 +1805,8 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
                 ? 'Táhni prstem · roztáhni dvěma prsty · klepni na ostrov'
                 : 'Drag · pinch to zoom · tap an island'
               : locale === 'cs'
-                ? 'Táhni pro posun · kolečkem přibližuj · klikni na ostrov'
-                : 'Drag to pan · wheel to zoom · click an island'}
+                ? 'Táhni pro posun · kolečkem přibližuj · klikni na ostrov · F celá obrazovka'
+                : 'Drag to pan · wheel to zoom · click an island · F full screen'}
           </p>
         ) : null}
 

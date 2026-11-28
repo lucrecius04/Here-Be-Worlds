@@ -102,4 +102,6 @@ Naposledy aktualizováno: 2026-11-27.
 
 - Obloha a moře: obloha (titulní strana, témata) ukazuje třídění podle archetypu, mapa ostrovů blízkost podle příbuznosti; klik na hvězdu dál vede na spis světa, ze spisu se na mapu půjde odkazem. Náhled Hvězdného atlasu `/navrh-hvezdne-mapy/` zůstává jen jako zkouška.
 - Plavba po putování má lodní deník (citace z eseje a kronik, `src/lib/voyage-log.ts`), místa na moři (hádanka = mořská příšera, láhev = vzkaz), vlnky, pohupující se loď a brázdu. Zatím náhled `/navrh-mapy/?plavba=<slug>`.
+- Celá obrazovka zvýrazněná (akcent v liště i na mapě, klávesa F), ovládání přiblížení vždy v pravém dolním rohu, telefon na šířku má vlastní rozložení, na výšku jednou nabídka otočit (otočení se nevynucuje, iOS to neumí).
+- **Otevřeno (návrh 2026-11-28, čeká na majitele):** jak na mapu a do plavby dostat náladu (počasí), původ moci (dominanta ostrova), souřadnice (mělčiny, bludný kompas, mlha) a témata (mořské proudy); nezmapovaný břeh přestavět podle druhu tajemství a toho, kdo ho drží.
 - **Zbývá:** kresby pro každou zastávku (majitel, prompty dodat jako celé bloky), případně vlastní texty deníku, odkaz ze spisu světa na mapu, jméno stránky a zveřejnění.
