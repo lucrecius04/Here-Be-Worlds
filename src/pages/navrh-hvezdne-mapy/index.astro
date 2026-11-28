@@ -1,0 +1,240 @@
+---
+/**
+ * Hvězdný atlas známých světů – NÁHLED (2026-11-28, noindex, z webu na něj nic nevede).
+ * Zkouška, jak by vypadala interaktivní mapa, kdyby svět nebyl ostrov, ale hvězda (jako na titulní straně).
+ * Polohy jsou stejné jako u Mapy známých světů (data/meta/sea-chart.json = příbuznost), kresba:
+ *   jasnost a velikost hvězdy = prostorový dosah · soustředné kruhy = paměť světa (počet číslic v letech)
+ *   tečkovaný vnější kruh = mýtický čas · mlhovina na severu = hlavní tajemství (velikost podle toho, kdo mezeru drží)
+ *   dvojhvězda = svět o více rovinách · tenká linka v barvě archetypu = souhvězdí · zlatá tečkovaná = putování.
+ * Jen statické SVG; `?papir` přepne na papírovou rytinu. Nic jiného na webu nemění.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { chapters } from '../../lib/worlds';
+import { kinWorlds as worlds } from '../../lib/kin-worlds';
+import { islandRadius, isArchipelago, depthLines, CHART_W, CHART_H } from '../../lib/sea-chart';
+import { WORLD_TRIAD_TYPES } from '../../lib/triad-types';
+import { windingPath, ICONIC } from '../../lib/sky';
+import { TRAILS, trailSlug } from '../../lib/trails';
+import { uiT } from '../../lib/i18n';
+import chart from '../../../data/meta/sea-chart.json';
+
+const positions = chart.worlds as Record<string, [number, number]>;
+/* Popisky souhvězdí: polohy krajů z mořské mapy, tři posunuté, aby nepřekrývaly hvězdy (jen v náhledu). */
+const regionsPos = {
+  ...(chart.regions as Record<string, [number, number]>),
+  'science-fiction': [812, 118],
+  metaphysical: [712, 462],
+  historical: [1060, 932],
+} as Record<string, [number, number]>;
+const published = worlds.filter((w) => !w.draft && positions[w.id]);
+const iconic = new Set(Object.values(ICONIC).flat());
+
+const FOG: Record<string, number> = { 'zamceno-tvurci': 62, 'ceka-na-pokracovani': 38, 'otevreno-vykladu': 16 };
+const f = (n: number) => Math.round(n * 10) / 10;
+
+type Star = {
+  id: string; name: string; x: number; y: number; core: number; rings: number[]; myth: number | null;
+  fog: number; binary: boolean; iconic: boolean; outer: number; chapter: string;
+};
+
+const stars: Star[] = published.map((w) => {
+  const [x, y] = positions[w.id];
+  const r = islandRadius(w.metadata.spatialScope.en);
+  const core = 1.4 + r / 10;
+  const lines = depthLines(w.kin?.memory ?? null);
+  const rings = Array.from({ length: lines }, (_, k) => core + 6 + 3.1 * k);
+  const last = rings.length ? rings[rings.length - 1] : core + 3;
+  const myth = w.kin?.myth ? last + 4.5 : null;
+  const holder = WORLD_TRIAD_TYPES[w.id]?.holder;
+  return {
+    id: w.id,
+    name: w.gameTitle.cs ?? w.gameTitle.en,
+    x, y, core, rings, myth,
+    fog: holder ? FOG[holder] ?? 0 : 0,
+    binary: isArchipelago(w.metadata.spatialScope.en),
+    iconic: iconic.has(w.id),
+    outer: myth ?? last,
+    chapter: w.chapterId,
+  };
+});
+const byId = Object.fromEntries(stars.map((s) => [s.id, s]));
+
+/** Oblouk kruhu (úhly ve stupních, 0 = vpravo, −90 = sever). */
+function arc(cx: number, cy: number, r: number, a0: number, a1: number) {
+  const p = (a: number) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
+  const [x0, y0] = p(a0);
+  const [x1, y1] = p(a1);
+  const large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+  return `M${f(x0)} ${f(y0)}A${f(r)} ${f(r)} 0 ${large} 1 ${f(x1)} ${f(y1)}`;
+}
+
+/* Souhvězdí: nejkratší linka přes hvězdy archetypu, zkrácená o vnější kruh hvězd. */
+const constellations = chapters
+  .map((c) => {
+    const members = stars.filter((s) => s.chapter === c.id);
+    if (members.length < 2) return null;
+    const order = windingPath(members.map((s) => [s.x, s.y] as [number, number])).map((k) => members[k]);
+    const segs: string[] = [];
+    for (let i = 0; i < order.length - 1; i += 1) {
+      const a = order[i];
+      const b = order[i + 1];
+      const d = Math.hypot(b.x - a.x, b.y - a.y);
+      const ga = a.outer + 4;
+      const gb = b.outer + 4;
+      if (d <= ga + gb + 6) continue;
+      const ux = (b.x - a.x) / d;
+      const uy = (b.y - a.y) / d;
+      segs.push(`M${f(a.x + ux * ga)} ${f(a.y + uy * ga)}L${f(b.x - ux * gb)} ${f(b.y - uy * gb)}`);
+    }
+    const [lx, ly] = regionsPos[c.id] ?? [0, 0];
+    const short = (c as { short?: { cs?: string } }).short;
+    return { id: c.id, d: segs.join(''), light: c.accent.light, dark: c.accent.dark, label: (short?.cs ?? c.title.cs ?? c.title.en).toUpperCase(), lx, ly, members: members.map((m) => m.id) };
+  })
+  .filter(Boolean) as Array<{ id: string; d: string; light: string; dark: string; label: string; lx: number; ly: number; members: string[] }>;
+const hueOf = Object.fromEntries(constellations.flatMap((c) => c.members.map((m) => [m, c])));
+
+/* Jedno putování jako ukázka trasy (Netvor v zrcadle). */
+const trail = TRAILS.find((t) => trailSlug(t.id) === 'netvor-v-zrcadle') ?? TRAILS[0];
+const tStops = trail.members.filter((id) => byId[id]);
+const tOrder = windingPath(tStops.map((id) => [byId[id].x, byId[id].y] as [number, number])).map((k) => byId[tStops[k]]);
+let trailD = '';
+tOrder.forEach((s, i) => {
+  if (i === 0) { trailD += `M${s.x} ${s.y}`; return; }
+  const p = tOrder[i - 1];
+  const mx = (p.x + s.x) / 2;
+  const my = (p.y + s.y) / 2;
+  const nx = -(s.y - p.y);
+  const ny = s.x - p.x;
+  const len = Math.hypot(nx, ny) || 1;
+  const bend = 0.12 * Math.hypot(s.x - p.x, s.y - p.y);
+  trailD += `Q${f(mx + (nx / len) * bend)} ${f(my + (ny / len) * bend)} ${s.x} ${s.y}`;
+});
+const trailName = uiT(trail.nameKey, 'cs');
+
+/* Nebeská síť: rovnoběžky jako kruhy kolem vzdáleného pólu, poledníky jako paprsky. */
+const pole = [CHART_W / 2, -1400];
+const parallels = Array.from({ length: 9 }, (_, k) => 1520 + k * 130);
+const meridians = Array.from({ length: 13 }, (_, k) => -36 + k * 6);
+
+/* Pozadí: pár stovek drobných hvězd mimo atlas (jen pro hloubku noci), se semínkem. */
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const dust = Array.from({ length: 420 }, () => ({ x: f(rnd() * CHART_W), y: f(rnd() * CHART_H), r: f(0.25 + rnd() * rnd() * 1.1), o: f(0.15 + rnd() * 0.45) }));
+---
+
+<BaseLayout noindex title="Hvězdný atlas (náhled) · Here Be Worlds" description="Náhled: světy atlasu jako hvězdy na rytě nebeské mapě.">
+  <div class="sa-wrap">
+    <p class="sa-note">Náhled · Hvězdný atlas známých světů · polohy = příbuznost (stejné jako u ostrovů) · <a href="?papir">papírová rytina</a> · <a href="?">noc</a></p>
+    <svg class="sa" viewBox={`0 0 ${CHART_W} ${CHART_H}`} role="img" aria-label="Hvězdný atlas známých světů">
+      <defs>
+        <radialGradient id="sa-glow">
+          <stop offset="0" stop-color="currentColor" stop-opacity="0.55" />
+          <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+        </radialGradient>
+        <filter id="sa-nebula" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" /></filter>
+        <clipPath id="sa-frame"><rect x="22" y="22" width={CHART_W - 44} height={CHART_H - 44} /></clipPath>
+      </defs>
+      <rect class="sa-bg" width={CHART_W} height={CHART_H} />
+      <g clip-path="url(#sa-frame)">
+        {dust.map((d) => <circle class="sa-dust" cx={d.x} cy={d.y} r={d.r} opacity={d.o} />)}
+        <g class="sa-grid">
+          {parallels.map((r) => <circle cx={pole[0]} cy={pole[1]} r={r} />)}
+          {meridians.map((a) => {
+            const rad = ((90 + a) * Math.PI) / 180;
+            return <line x1={pole[0] + 1500 * Math.cos(rad)} y1={pole[1] + 1500 * Math.sin(rad)} x2={pole[0] + 2700 * Math.cos(rad)} y2={pole[1] + 2700 * Math.sin(rad)} />;
+          })}
+        </g>
+        {constellations.map((c) => (
+          <g class="sa-hue" style={`--l:${c.light};--d:${c.dark}`}>
+            <path class="sa-const" d={c.d} />
+            <text class="sa-region" x={c.lx} y={c.ly} text-anchor="middle">{c.label}</text>
+          </g>
+        ))}
+        <path class="sa-trail" d={trailD} />
+        {stars.map((s) => {
+          const c = hueOf[s.id];
+          const fogA0 = -90 - s.fog;
+          const fogA1 = -90 + s.fog;
+          return (
+            <g class="sa-hue sa-star" style={c ? `--l:${c.light};--d:${c.dark}` : ''}>
+              <title>{s.name}</title>
+              {s.rings.map((r, k) => {
+                const op = f(0.62 - (0.42 * k) / Math.max(1, s.rings.length - 1));
+                return s.fog ? (
+                  <g opacity={op}>
+                    <path class="sa-ring" d={arc(s.x, s.y, r, fogA1, fogA0 + 360)} />
+                    <path class="sa-ring sa-ring--lost" d={arc(s.x, s.y, r, fogA0, fogA1)} />
+                  </g>
+                ) : (
+                  <circle class="sa-ring" cx={s.x} cy={s.y} r={r} opacity={op} />
+                );
+              })}
+              {s.myth ? <circle class="sa-ring sa-ring--myth" cx={s.x} cy={s.y} r={s.myth} /> : null}
+              {s.fog ? (
+                <ellipse class="sa-nebula" cx={s.x} cy={s.y - s.outer * 0.72} rx={f(s.outer * (0.25 + s.fog / 100))} ry={f(s.outer * 0.42)} filter="url(#sa-nebula)" />
+              ) : null}
+              <circle cx={s.x} cy={s.y} r={s.core * 4.2} fill="url(#sa-glow)" />
+              <path class="sa-spike" d={`M${s.x - s.core * 2.6} ${s.y}H${s.x + s.core * 2.6}M${s.x} ${s.y - s.core * 2.6}V${s.y + s.core * 2.6}`} />
+              <circle class="sa-core" cx={s.binary ? s.x - s.core * 0.75 : s.x} cy={s.y} r={s.core} />
+              {s.binary ? <circle class="sa-core" cx={s.x + s.core * 1.25} cy={s.y - s.core * 0.5} r={f(s.core * 0.6)} /> : null}
+              <text class={`sa-name${s.iconic ? ' is-iconic' : ''}`} x={s.x} y={f(s.y + s.outer + 12)} text-anchor="middle">{s.name}</text>
+            </g>
+          );
+        })}
+      </g>
+      <rect class="sa-frame" x="22" y="22" width={CHART_W - 44} height={CHART_H - 44} />
+      <rect class="sa-frame sa-frame--in" x="30" y="30" width={CHART_W - 60} height={CHART_H - 60} />
+      <g class="sa-cartouche">
+        <text x="64" y="84" class="sa-title">Hvězdný atlas</text>
+        <text x="64" y="112" class="sa-sub">známých světů · náhled</text>
+      </g>
+      <g class="sa-legend" transform={`translate(${CHART_W - 330} ${CHART_H - 196})`}>
+        <text y="0" class="sa-legend__h">JAK ATLAS ČÍST</text>
+        <text y="24">velikost hvězdy · prostorový dosah</text>
+        <text y="44">kruhy · paměť světa (víc kruhů = hlubší)</text>
+        <text y="64">tečkovaný kruh · mýtický čas</text>
+        <text y="84">mlhovina · hlavní tajemství</text>
+        <text y="104">dvojhvězda · svět o více rovinách</text>
+        <text y="124">linka v barvě · souhvězdí archetypu</text>
+        <text y="144" class="sa-legend__gold">zlatá trasa · putování ({trailName})</text>
+      </g>
+    </svg>
+  </div>
+  <script is:inline>
+    if (new URLSearchParams(location.search).has('papir')) document.documentElement.classList.add('sa-paper');
+  </script>
+</BaseLayout>
+
+<style is:global>
+  .sa-wrap { padding: 1rem 0 3rem; }
+  .sa-note { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--color-ink-muted); margin: 0 0 0.75rem; }
+  .sa { display: block; width: 100%; height: auto;
+    --sa-bg: #0d1324; --sa-ink: #e9e4d8; --sa-faint: rgba(233, 228, 216, 0.09); --sa-gold: #e6be7a; --sa-nebula: rgba(214, 206, 238, 0.42); }
+  .sa-paper .sa { --sa-bg: #f4f2ee; --sa-ink: #1c1b19; --sa-faint: rgba(28, 27, 25, 0.1); --sa-gold: #9a6a12; --sa-nebula: rgba(244, 242, 238, 0.95); }
+  .sa-bg { fill: var(--sa-bg); }
+  .sa-dust { fill: var(--sa-ink); }
+  .sa-paper .sa-dust { opacity: 0.25; }
+  .sa-grid circle, .sa-grid line { fill: none; stroke: var(--sa-faint); stroke-width: 1; }
+  .sa-hue { color: var(--d); }
+  .sa-paper .sa-hue { color: var(--l); }
+  .sa-const { fill: none; stroke: currentColor; stroke-width: 0.9; opacity: 0.45; }
+  .sa-region { paint-order: stroke; stroke: var(--sa-bg); stroke-width: 6px; stroke-linejoin: round; fill: currentColor; font-family: var(--font-display); font-size: 21px; letter-spacing: 0.38em; opacity: 0.8; }
+  .sa-trail { fill: none; stroke: var(--sa-gold); stroke-width: 1.6; stroke-dasharray: 1.5 5; stroke-linecap: round; }
+  .sa-ring { fill: none; stroke: currentColor; stroke-width: 0.8; }
+  .sa-ring--lost { stroke-dasharray: 0.8 2.6; stroke-linecap: round; }
+  .sa-ring--myth { stroke-dasharray: 1 3.4; stroke-linecap: round; opacity: 0.55; }
+  .sa-nebula { fill: var(--sa-nebula); }
+  .sa-spike { stroke: var(--sa-ink); stroke-width: 0.6; opacity: 0.7; }
+  .sa-core { fill: var(--sa-ink); }
+  .sa-paper .sa-core { fill: currentColor; }
+  .sa-paper .sa-spike { stroke: currentColor; }
+  .sa-name { paint-order: stroke; stroke: var(--sa-bg); stroke-width: 3.5px; stroke-linejoin: round; fill: var(--sa-ink); font-family: var(--font-display); font-size: 11.5px; opacity: 0.82; }
+  .sa-name.is-iconic { font-size: 13px; opacity: 1; }
+  .sa-frame { fill: none; stroke: var(--sa-ink); stroke-width: 1.4; opacity: 0.6; }
+  .sa-frame--in { stroke-width: 0.6; }
+  .sa-title { fill: var(--sa-ink); font-family: var(--font-display); font-size: 34px; font-weight: 600; }
+  .sa-sub { fill: var(--sa-ink); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; opacity: 0.7; }
+  .sa-legend text { fill: var(--sa-ink); font-family: var(--font-sans); font-size: 12.5px; opacity: 0.78; }
+  .sa-legend .sa-legend__h { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; opacity: 0.9; }
+  .sa-legend .sa-legend__gold { fill: var(--sa-gold); opacity: 1; }
+</style>
