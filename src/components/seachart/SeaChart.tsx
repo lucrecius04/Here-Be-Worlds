@@ -562,6 +562,12 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
   const [legend, setLegend] = useState(false);
   /* lodní deník: stránka, brázda za lodí, místa na moři (střed každého úseku) */
   const [page, setPage] = useState(0);
+  /* celá obrazovka: mapa s lištou přes celé okno, stránka pod ní se neposouvá (2026-11-28) */
+  const [immersive, setImmersive] = useState(false);
+  const immersiveRef = useRef(false);
+  immersiveRef.current = immersive;
+  const nativeFull = useRef(false);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [wake, setWake] = useState<Array<[number, number]>>([]);
   const [seaMarks, setSeaMarks] = useState<Array<[number, number] | null>>([]);
   const sailRun = useRef(0);
@@ -762,6 +768,7 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
       const isl = byId.get(id);
       if (!isl) return;
       setSelected(id);
+      setLegend(false);
       setRegion(null);
       setTouched(true);
       writeUrl({ ostrov: id, kraj: null });
@@ -895,9 +902,10 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
       setRegion(null);
       setTouched(true);
       writeUrl({ plavba: tr ? tr.slug : null, ostrov: null, kraj: null });
+      if (tr && narrow && !immersiveRef.current) setImmersive(true);
       flyTo(tr ? routeView(tr) : fitAll());
     },
-    [stopSail, trailById, flyTo, routeView, fitAll],
+    [stopSail, trailById, flyTo, routeView, fitAll, narrow],
   );
 
   /** Loď propluje kus úseku k (od t0 do t1, 0 = výchozí přístav, 1 = cílový), pohled ji sleduje a za ní zůstává brázda. */
@@ -1029,6 +1037,50 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
     [size, clamp],
   );
 
+  const enterImmersive = useCallback(() => {
+    setImmersive(true);
+    const el = stageRef.current;
+    if (el && el.requestFullscreen && !document.fullscreenElement) {
+      nativeFull.current = true;
+      el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {
+        nativeFull.current = false;
+      });
+    }
+  }, []);
+  const exitImmersive = useCallback(() => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    nativeFull.current = false;
+    setImmersive(false);
+  }, []);
+  /* stránka pod mapou se neposouvá; když prohlížeč celou obrazovku ukončí sám (Esc), skončí i režim */
+  useEffect(() => {
+    document.documentElement.classList.toggle('sc-locked', immersive);
+    return () => document.documentElement.classList.remove('sc-locked');
+  }, [immersive]);
+  /* Esc v celé obrazovce funguje, i když není zaměřená mapa (stejné pořadí jako v mapě) */
+  const escRef = useRef<() => boolean>(() => false);
+  useEffect(() => {
+    if (!immersive) return;
+    const onKeyDoc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      if ((e.target as HTMLElement | null)?.tagName === 'INPUT') return;
+      if (escRef.current()) e.preventDefault();
+    };
+    document.addEventListener('keydown', onKeyDoc);
+    return () => document.removeEventListener('keydown', onKeyDoc);
+  }, [immersive]);
+
+  useEffect(() => {
+    const onChange = () => {
+      if (!document.fullscreenElement && nativeFull.current) {
+        nativeFull.current = false;
+        setImmersive(false);
+      }
+    };
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+
   useEffect(() => {
     const el = svgRef.current;
     if (!el) return;
@@ -1043,7 +1095,7 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
       const mouseLike = e.ctrlKey || (dx === 0 && Math.abs(dy) >= 50 && Number.isInteger(e.deltaY));
       // Na celé mapě se kolečkem dolů (a posunem touchpadu) posouvá stránka, ne mapa: mapa není past.
       const atOverview = viewRef.current.w >= fitAllRef.current().w * 0.98;
-      if (atOverview && !e.ctrlKey && (mouseLike ? dy > 0 : Math.abs(dy) > Math.abs(dx))) return;
+      if (!immersiveRef.current && atOverview && !e.ctrlKey && (mouseLike ? dy > 0 : Math.abs(dy) > Math.abs(dx))) return;
       e.preventDefault();
       stopSail();
       if (mouseLike) zoomAt(Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0018)), px, py);
@@ -1136,6 +1188,27 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
     if (pointers.current.size < 2) gesture.current.pinch = null;
   };
 
+  escRef.current = () => {
+    if (legend) setLegend(false);
+    else if (selected) deselect();
+    else if (voyage) startVoyage(null);
+    else if (region) focusRegion(null);
+    else if (immersive) exitImmersive();
+    else return false;
+    return true;
+  };
+
+  /* po přepnutí celé obrazovky se rám zvětší či zmenší: pohled se znovu zaměří na to, co čtenář sledoval */
+  const refocusRef = useRef<() => void>(() => {});
+  refocusRef.current = () => {
+    if (activeTrail) goPage(page, false);
+    else if (selected) pick(selected);
+  };
+  useEffect(() => {
+    const id = setTimeout(() => refocusRef.current(), 140);
+    return () => clearTimeout(id);
+  }, [immersive]);
+
   const onKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     const step = 80;
     const tag = (e.target as HTMLElement).tagName;
@@ -1148,9 +1221,11 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
     else if (e.key === '-' || e.key === '_') zoomAt(1 / 1.4, size.w / 2, size.h / 2);
     else if (e.key === '0') focusRegion(null);
     else if (e.key === 'Escape') {
-      if (selected) deselect();
+      if (legend) setLegend(false);
+      else if (selected) deselect();
       else if (voyage) startVoyage(null);
       else if (region) focusRegion(null);
+      else if (immersive) exitImmersive();
       else return;
     } else return;
     stopSail();
@@ -1298,6 +1373,7 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
         </p>
       </header>
 
+      <div className={`sc-stage${immersive ? ' is-immersive' : ''}`} ref={stageRef}>
       <div className="sc-bar">
         <div className="sc-tabs" role="toolbar" aria-label={uiT('filter.chapter', locale)}>
           <button type="button" className={`sc-tab${!region ? ' is-active' : ''}`} onClick={() => focusRegion(null)} aria-pressed={!region}>
@@ -1330,8 +1406,33 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
               ))}
           </select>
         </label>
-        <button type="button" className="sc-legend-btn" onClick={() => setLegend((v) => !v)} aria-expanded={legend} aria-controls="sc-legend">
+        <button
+          type="button"
+          className="sc-legend-btn"
+          onClick={() => {
+            setLegend((v) => !v);
+            setSelected(null);
+          }}
+          aria-expanded={legend}
+          aria-controls="sc-legend"
+        >
           {locale === 'cs' ? 'Legenda' : 'Legend'}
+        </button>
+        <button
+          type="button"
+          className="sc-full-btn"
+          onClick={immersive ? exitImmersive : enterImmersive}
+          aria-pressed={immersive}
+          title={immersive ? (locale === 'cs' ? 'Zavřít celou obrazovku (Esc)' : 'Exit full screen (Esc)') : locale === 'cs' ? 'Celá obrazovka' : 'Full screen'}
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            {immersive ? (
+              <path d="M6 2v4H2M10 2v4h4M14 10h-4v4M2 10h4v4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            ) : (
+              <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            )}
+          </svg>
+          <span>{immersive ? (locale === 'cs' ? 'Zavřít' : 'Close') : locale === 'cs' ? 'Celá obrazovka' : 'Full screen'}</span>
         </button>
         <div className="sc-search">
           <input
@@ -1611,7 +1712,8 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
             title={locale === 'cs' ? 'Celá mapa' : 'Whole chart'}
           >
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-              <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M8 1v3M8 12v3M1 8h3M12 8h3" stroke="currentColor" strokeWidth="1.4" />
             </svg>
           </button>
         </div>
@@ -1862,6 +1964,7 @@ export default function SeaChart({ base, islands, regions, trails, rose, empty, 
             </a>
           </aside>
         ) : null}
+      </div>
       </div>
 
       <section className="sc-list" aria-labelledby="sc-list-title">

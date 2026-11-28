@@ -1889,3 +1889,102 @@ html[data-theme='dark'] .sc-log__img--dark {
     animation: none;
   }
 }
+
+/* ---------- celá obrazovka (2026-11-28): lišta a mapa přes celé okno, stránka pod nimi stojí ---------- */
+html.sc-locked,
+html.sc-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.sc-full-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0 0.45rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--sc-muted);
+  cursor: pointer;
+}
+
+.sc-full-btn:hover,
+.sc-full-btn:focus-visible,
+.sc-full-btn[aria-pressed='true'] {
+  color: var(--sc-ink);
+  border-bottom-color: var(--sc-ink);
+}
+
+.sc-stage.is-immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--color-paper);
+}
+
+.sc-stage:fullscreen {
+  background: var(--color-paper);
+}
+
+.sc-stage.is-immersive .sc-bar {
+  flex: none;
+  padding: 0.6rem 1.25rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.sc-stage.is-immersive .sc-frame {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+}
+
+/* při plavbě patří levá strana deníku: legenda jde doprava vedle ovládání přiblížení */
+.has-voyage .sc-legend {
+  left: auto;
+  right: calc(1.25rem + 2.25rem + 0.75rem);
+}
+
+@media (max-width: 720px) {
+  .sc-stage.is-immersive .sc-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    padding: 0.5rem 1rem;
+  }
+
+  /* v celé obrazovce na telefonu jen plavba, legenda a zavřít */
+  .sc-stage.is-immersive .sc-tabs,
+  .sc-stage.is-immersive .sc-search {
+    display: none;
+  }
+
+  .sc-stage.is-immersive .sc-voyage-pick {
+    flex: 1 1 12rem;
+  }
+
+  .sc-stage.is-immersive .sc-frame.has-voyage {
+    height: auto;
+  }
+
+  .sc-full-btn span {
+    display: none;
+  }
+
+  .sc-stage.is-immersive .sc-full-btn span {
+    display: inline;
+  }
+
+  .has-voyage .sc-legend {
+    right: 0;
+  }
+}
