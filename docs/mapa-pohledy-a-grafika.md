@@ -1,0 +1,189 @@
+# Mapa známých světů: pohledy a grafika
+
+Stav: 2026-11-29. Rešerše a pravidla, kterými se řídíme při stavbě pohledů („čoček“) a animací na Mapě známých světů (`/navrh-mapy/`). Navazuje na rozhodnutí majitele z 2026-11-29: **základní mapa je čistá, kategorie se ukazují po jedné jako pohled přes celou mapu, a ten jeden pohled se udělá pořádně.**
+
+Čísla o výkonu v části B jsou výchozí odhady z dokumentace a cizích měření. Ověří je až zkouška pohledu Počasí na skutečných zařízeních; po ní tento soubor opravit.
+
+---
+
+## Část A — Pohledy
+
+### A1. Co dělají jiní a co si z toho bereme
+
+| Vzor | Jak to dělá | Co z toho plyne pro nás |
+|---|---|---|
+| **Civilization VI, čočky** | Přepínač u minimapy, zapnutá je jedna. Část čoček se zapíná sama podle toho, co hráč dělá (náboženská při výběru náboženské jednotky, stavební při umisťování čtvrti). | Jeden pohled v jednu chvíli. Pohled se umí zapnout sám z kontextu: plavba, klik na řádek „Podnebí“ v kartě ostrova, odkaz zvenku. |
+| **Civ VI, mod More Lenses** | Autor upozorňuje, že barva čočky se na barevném podkladu mění (modrá na zeleném poli vypadá fialově) a že čočka surovin už je „information overload“. | Když je pohled zapnutý, podklad musí zešednout. Barvy archetypů a kraje ustoupí, jinak se perou s pohledem. Nedávat do jednoho pohledu dvě kategorie. |
+| **Crusader Kings III, map modes** | Jen výchozí mód se mění s přiblížením. Ostatní módy ukazují totéž na každém přiblížení. Klik v módu otevře to, čeho se mód týká (v módu vír se kliká na víru). | Pohled říká totéž zdálky i zblízka, mění se jen míra kresby. Klik v pohledu dá odpověď pohledu, ne obecnou kartu. |
+| **Cities: Skylines, info views** | Mapa zbělá, barvu dostane jen to, čeho se pohled týká. K pohledu patří panel s legendou a součty. Pohled se otevře sám s příslušným nástrojem. | Legenda je panel s počty, vždy na stejném místě. Slouží i jako filtr. |
+| **Victoria 3** | Vedle výchozích barev má režimy pro barvoslepé. | Nikdy nekódovat jen barvou. U nás vždy tvar a pohyb, barva nanejvýš přidává. |
+| **earth.nullschool, Windy** | Pole (vítr) se čte z pohybu částic se stopou. Mapa je SVG, přes ni Canvas s animací. | Pohyb je nejrychleji čitelný kanál pro „co se kde děje“. Stejná stavba vrstev jako u nás: SVG mapa a nad ní Canvas. |
+| **Staré atlasy** | Tematické listy: stejná podkladová mapa, pokaždé jiné téma (srážky, větry, proudy). | Pohledy jsou tematické listy téhož atlasu. Sedí to k rytému stylu a nepůsobí herně. |
+
+### A2. Pravidla pohledů
+
+1. **Jeden pohled = jedna otázka = jedna kategorie dat.** Zapnutý je vždy jen jeden. Výchozí je „Mapa“ (zeměpis: ostrovy, jména, kraje, linky hloubky, kotvy).
+2. **Podklad ustoupí.** Se zapnutým pohledem ostrovy ztratí barvu archetypu (zůstane tušový obrys a světlá výplň), jména krajů a kotvy zmizí, jména ostrovů zůstanou. Výjimka: plavba (viz 8).
+3. **Stejná výpověď na každém přiblížení.** Zdálky plocha a pohyb (buňka počasí nad ostrovem), zblízka přibude kresba. Nikdy „přibliž a uvidíš“: kdo pohled zapne, vidí odpověď hned na celé mapě.
+4. **Dvojí kódování.** Každá hodnota má vlastní tvar i vlastní pohyb. Barva jen jako třetí vrstva. Při `prefers-reduced-motion` zůstane statická podoba, která je sama čitelná.
+5. **Nejvýš šest hodnot v pohledu.** Počasí 5, Moc 6, Vody 5 stupňů, Kompas 5 stupňů. Tajemství má 4 druhy × 3 držitele: druh nese tvar, držitele doplněk (pečeť, hodiny, čárkování), ne dvanáct různých značek.
+6. **Legenda vpravo dole** je pevný panel, který se mění s pohledem: značka, název hodnoty, počet ostrovů. Najetí na řádek zvýrazní ostrovy s hodnotou, klik je nechá svítit samotné (filtr), druhý klik filtr zruší. Na telefonu je sbalená do jednoho řádku nad ovládáním a rozbalí se klepnutím.
+7. **Klik na ostrov v pohledu** otevře malé okno s odpovědí pohledu (u Tajemství otázka z triády, u Počasí nálada hlavní a vedlejší, u Moci původ moci) a odkazem „Karta světa“. Plná karta ostrova patří výchozí Mapě.
+8. **Plavba je opačný řez.** Pohled = jedna otázka napříč všemi světy. Zastávka plavby = všechny otázky o jednom světě: u ostrova, kde loď stojí, se rozehraje počasí, dominanta, kompas i vody najednou. Ostatní ostrovy zůstávají čisté.
+9. **Přepnutí pohledu** je prolnutí 300–500 ms: starý pohled zhasne, podklad zešedne, nový se rozběhne od středu obrazovky ven (jako když se rozpíjí tuš). Animace jednotlivých ostrovů nikdy neběží ve stejné fázi (posun podle semínka ostrova).
+10. **Adresa** `?pohled=<id>` (+ `&jen=<hodnota>` pro filtr z legendy). Dnešní `?proud=` se stane pohledem Proudy.
+11. **Přepínač pohledů** je řada v liště nad mapou (na telefonu posuvná), s malou rytou značkou a názvem. Kraje (archetypy) patří jen pohledu Mapa.
+
+### A3. Katalog pohledů
+
+| Pohled | Otázka | Tvar | Pohyb | Technika | Klik |
+|---|---|---|---|---|---|
+| **Mapa** | Kde co leží a jak je to blízko? | ostrovy, kraje, linky hloubky, kotvy | vlnky, loď | SVG | karta ostrova |
+| **Počasí** | Jakou má svět náladu? | buňka počasí nad každým ostrovem (5 podnebí) | déšť a blesk, sunoucí se mlha, paprsky, tíha oblak, poryvy | **Canvas** | nálada hlavní a vedlejší |
+| **Moc** | Odkud se bere moc? | dominanta ostrova (6), větší než dnes | zvon a kruhy, hvězda nad věží, paprsek obelisku, kouř, praporec, světélkování | SVG + CSS, kouř a kruhy v Canvasu | původ moci |
+| **Tajemství** | Co svět nikdy neřekne? | rytý otazník nad ostrovem, podle držitele zapečetěný / s hodinami / čárkovaný | pomalé pohupování, zapečetěný stojí | SVG + CSS | otázka z triády, odkaz do Galerie triád |
+| **Vody** | Jak jednoznačná je morálka? | linky hloubky kolem ostrova | klidná hladina až rozbouřené, lomené linky a víry | **Canvas** (linky se v pohledu kreslí v Canvasu místo SVG) | souřadnice Morálka |
+| **Kompas** | Jak pevná je realita? | růžice u každého ostrova | drží sever, chvěje se, kývá, bloudí, točí se | SVG + CSS | souřadnice Realita |
+| **Proudy** | Co světy spojuje? (téma) | proud mezi ostrovy s tématem | šipky po směru | SVG (hotovo), později částice v Canvasu | téma, odkaz na stránku tématu |
+
+Vyhlídka a Měřítko pohled nemají (překrývají se s Počasím a velikostí ostrova, mají Mapu souřadnic).
+
+Pořadí stavby: kostra (čistý základ, přepínač, legenda) → **Počasí jako zkouška Canvasu** → Moc → Kompas → Vody → Tajemství → Proudy → rozehrání všeho na zastávce plavby.
+
+---
+
+## Část B — Grafika a animace
+
+### B1. Úroveň, na kterou míříme
+
+Cíl je **Canvas 2D nad SVG mapou**, psaný ručně, bez herní knihovny. Důvody:
+
+- SVG zůstává pro všechno, co má být ostré, klikatelné a čitelné čtečkou: ostrovy, jména, značky, legenda.
+- Canvas dostane to, čeho je moc a co se pořád hýbe: kapky, mlha, paprsky, poryvy, vlnění linek. Tisíce tahů za snímek zvládne bez potíží, SVG by se na tom zadusilo.
+- WebGL (PixiJS) by přidal zhruba 450 kB kódu a shadery, které rytému stylu spíš škodí. Necháváme ho jako rezervu, kdyby Canvas nestačil (desetitisíce částic, živá voda).
+
+### B2. Stavba vrstev
+
+```
+.sc-frame
+├─ svg.sc-svg          základ: moře, linky hloubky, ostrovy, trasy         (jako dnes)
+├─ canvas.sc-fx        efekty pohledu, pointer-events: none, aria-hidden
+├─ svg.sc-top          jména ostrovů, značky pohledu, loď                  (nad efekty, aby text zůstal čitelný)
+└─ HTML                legenda, deník, karta, ovládání
+```
+
+- Obě SVG sdílejí stejný `viewBox`. Rozdělení dnešního jednoho SVG na základ a vrch je první technický krok.
+- **Jeden** Canvas na celý rám. Nikdy Canvas na ostrov: iOS Safari omezuje plochu jednoho plátna (dlouho 4096 × 4096, tedy 16,7 Mpx, novější verze víc) i součet paměti všech pláten na stránce (stovky MB), a po překročení plátno prostě přestane kreslit.
+- Při odchodu z pohledu nebo ze stránky plátno uvolnit (`width = height = 0`).
+
+### B3. Souřadnice a ostrost
+
+- Mapa má jednotky 1600 × 1000 a pohled `view {x, y, w}`; `upp = view.w / šířka rámu` je počet jednotek mapy na pixel.
+- Na začátku snímku jednou: `ctx.setTransform(dpr/upp, 0, 0, dpr/upp, -view.x*dpr/upp, -view.y*dpr/upp)`. Pak se kreslí rovnou v jednotkách mapy a efekty drží s ostrovy při posunu i přiblížení.
+- Tloušťka čáry má být stálá na obrazovce, ne na mapě: `lineWidth = px * upp`. Stejně délka kapek, rozteč šrafů a velikost teček (mapa není fotka, při přiblížení se kresba nezvětšuje, jen přibývá detail).
+- Rozlišení plátna = velikost rámu × DPR, **DPR zastropovat na 2** (telefony hlásí 3; třetina pixelů navíc není vidět a stojí víc než dvojnásobek práce). Při slabém výkonu spadnout na 1,5.
+- Barvy číst z CSS proměnných (`--sc-ink`, `--sc-muted`, `--sc-gold`, `--sc-chart`) při startu a při změně motivu, ne natvrdo. Tmavý motiv tak funguje sám.
+
+### B4. Smyčka
+
+- Jediný `requestAnimationFrame` pro celou mapu. Žádné `setInterval`.
+- **Pohyb počítat z času, ne ze snímků** (`dt` v sekundách, zastropovat na 50 ms). iOS v režimu nízké spotřeby dává jen 30 snímků za sekundu a stejně omezí i CSS animace; nové displeje dávají 120. Animace musí vypadat stejně rychle na všech.
+- Smyčka běží jen když: je zapnutý pohled s Canvasem, mapa je na obrazovce (`IntersectionObserver`), záložka je vidět (`visibilitychange`). Jinak se zastaví úplně, ne jen přeskakuje.
+- `prefers-reduced-motion`: nakreslit jeden statický snímek (déšť jako stojící šrafy, mlha jako tečkování) a smyčku nespouštět.
+- Při tahu a přibližování mapy kreslit dál, ale s poloviční hustotou; po 150 ms klidu vrátit plnou.
+
+### B5. Jak kreslit rychle
+
+Seřazeno podle účinku:
+
+1. **Dávkovat podle stylu.** Všechny tahy stejné barvy, tloušťky a průhlednosti do jedné cesty: jedno `beginPath()`, tisíce `moveTo/lineTo`, jedno `stroke()`. V měření AG Charts kleslo vykreslení 100 000 bodů z 287 ms na 15 ms jen tímhle. Průhlednost proto ne po částici, ale ve 3–4 stupních = 3–4 cesty.
+2. **Neměnit stav ve smyčce.** `save()/restore()`, `strokeStyle`, `lineWidth`, `globalAlpha` nastavovat jednou na dávku. V tomtéž měření spolklo samotné `restore()` tři čtvrtiny času.
+3. **Předkreslit, co se opakuje.** Oblak, chomáč mlhy, dlaždice šrafů: jednou nakreslit na pomocné plátno v cílovém rozlišení a pak jen razítkovat `drawImage` na celé pixely. Neměnit při tom velikost (škálování v `drawImage` je drahé); pro dvě tři velikosti mít dvě tři razítka.
+4. **Kreslit jen viditelné.** Ostrov, jehož buňka počasí neleží v pohledu, se přeskočí celý (počítání i kreslení).
+5. **Vyhnout se drahým věcem:** `shadowBlur`, `ctx.filter`, text v Canvasu, čtení pixelů (`getImageData`), přechody (gradient) vytvářené každý snímek.
+6. **Stopy za částicemi** (poryvy, proudy): plátno je průhledné, takže se nedá „ztmavit barvou pozadí“ jako u větrných map. Dvě možnosti: (a) `globalCompositeOperation = 'destination-out'` a přes celé plátno poloprůhledný obdélník, což nechává po čase šedé duchy a je nutné občas smazat celé; (b) pamatovat si posledních 6–10 poloh částice a kreslit krátkou lomenou čáru. **Bereme (b)**: je ostrá jako rytina a nemá duchy.
+7. **Rozpočet na snímek** (výchozí odhad): počítač do 4 000 tahů, telefon do 1 200. Větrné mapy v Canvasu 2D běží s řádově 5 000 částicemi, takže jsme v bezpečném pásmu.
+8. **Samočinné ubírání.** Měřit klouzavý průměr času snímku. Nad 20 ms ubrat stupeň hustoty (100 → 70 → 45 %), pod 10 ms po pár sekundách vrátit. Čtenář nikdy nemá vidět trhání, raději řidší déšť.
+9. **Web Worker s OffscreenCanvas** dnes umí všechny prohlížeče, ale při našich počtech není potřeba. Rezerva, kdyby smyčka brzdila posun mapy.
+
+### B6. Styl: rytina v pohybu
+
+Tohle rozhoduje, jestli to bude vypadat jako atlas, nebo jako mobilní hra.
+
+- **Jen tahy a tečky.** Žádné rozmazání, záře, plynulé přechody ani poloprůhledné plochy. Tón se dělá hustotou šrafů a teček, jako u rytce.
+- **Tři tloušťky čáry:** vlasová 0,75 px, běžná 1,1 px, silná 1,6 px. Nic mezi tím.
+- **Tuš a jedna barva navíc.** Všechno v `--sc-ink` / `--sc-muted`; zlato (`--sc-gold`) jen pro blesk a sluneční paprsky. Barvy archetypů v pohledech nejsou.
+- **Dvě rychlosti.** Poloha se hýbe plynule (60 snímků), ale *kresba* se obnovuje pomalu: šrafy oblaku nebo tečkování mlhy se překreslí s jiným semínkem jen 8–12× za sekundu. Vznikne lehké „chvění ruky“ ručně kreslené animace místo strojové hladkosti.
+- **Nic neběží synchronně.** Každý ostrov má fázi ze svého semínka. Blesky v nepravidelných rozestupech 4–9 s, každá bouře jinak. Stejné semínko = mapa vypadá při každé návštěvě stejně (ostrov má „svoje“ počasí).
+- **Šum místo náhody.** Pro unášení mlhy a poryvy použít spojitý šum (simplex, vlastní malá implementace nebo balíček `simplex-noise` kolem 2 kB), ne `Math.random()` po snímcích: náhoda bliká, šum plyne.
+- **Pomalu.** Mapa je klidné čtení. Mlha se posune o šířku ostrova za 20–30 s, poryv přeletí za 2–3 s, déšť je jediný rychlý prvek. Když se něco hýbe rychle všude, oko nemá kde spočinout.
+- **Buňka počasí má tvar.** Není to kruh kolem ostrova, ale nepravidelná skvrna ze semínka, o něco větší než nejvzdálenější linka hloubky, na okrajích řídne (méně tahů), ne průhlední.
+
+### B7. Recepty: pohled Počasí
+
+| Podnebí | Statická kresba | Pohyb | Počet tahů na ostrov |
+|---|---|---|---|
+| **Bouře** | tmavý šrafovaný oblak nad severem buňky (razítko), šikmé šrafy deště | kapky padají šikmo (krátké tahy 6–9 px, tři stupně sytosti); blesk: zlatá lomená čára na 2 snímky, pak 300 ms dozvuk tenkou linkou; při blesku jedno překreslení oblaku světleji | 120–200 |
+| **Mlha** | vodorovné pásy teček a krátkých čárek přes ostrov | pásy se sunou do strany různou rychlostí (šum), ostrov pod nimi střídavě mizí; tečkování se obnovuje 8× za sekundu | 150–250 teček |
+| **Slunce proráží mraky** | slunce za okrajem buňky, řídké paprsky, malé oblaky | paprsky se velmi pomalu otáčejí a střídavě slábnou; na moři krátké zlaté odlesky, které se rozsvěcují a hasnou; oblaky plují | 40–70 |
+| **Dusno** | nízký těžký strop hustých vodorovných šrafů nad celým ostrovem | strop sotva znatelně klesá a stoupá (dýchá), šrafy se chvějí; nic jiného se nehýbe, nehybnost je výpověď | 80–120 |
+| **Bludné větry** | zatočené čáry poryvů, hřebínky vln | částice se stopou (6–10 poloh) letí polem ze šumu, které se v čase stáčí; směr se u každého ostrova mění | 60–90 částic |
+
+### B8. Co zůstává v SVG a CSS
+
+- Dominanty, kompasy, otazníky, kotvy, loď: SVG značky animované přes CSS **jen `transform` a `opacity`**. Jiné vlastnosti (cesta `d`, `stroke-dashoffset` na dlouhých cestách, filtry) nutí prohlížeč překreslovat.
+- Safari animuje potomky SVG na hlavním vlákně. Současně běžících CSS animací v SVG držet do několika desítek, mimo obrazovku je pozastavit (`animation-play-state`), a co je mimo pohled, vůbec nevykreslovat.
+- Kouř z komína a kruhy od zvonu jsou částice: do Canvasu, ne do SVG.
+- SVG filtry (`feTurbulence`, `feDisplacementMap`) jen jako statická textura papíru, **nikdy animované**.
+
+### B9. Nástroje: co ano, co ne
+
+| Nástroj | Verdikt | Proč |
+|---|---|---|
+| Canvas 2D, vlastní modul (`src/components/seachart/fx/`) | **ano** | plná kontrola nad stylem, nula kB navíc, stačí výkonem |
+| `simplex-noise` nebo vlastní šum | ano | spojitý pohyb mlhy a větru |
+| GSAP | zatím ne, možná pro choreografii plavby | od 30. 4. 2025 zdarma i s pluginy a jádro má kolem 27 kB; hodí se na složité časové osy, ne na částice |
+| Motion (dřív Framer Motion) | ne | dobrý pro prvky rozhraní v Reactu, ne pro mapu |
+| PixiJS v8 (WebGL / WebGPU) | rezerva | zhruba 450 kB; sáhnout po něm, jen když Canvas prokazatelně nestačí |
+| Rive | ne, možná později | stavové animace kreslené v editoru; vlastní běhové prostředí navíc; dávalo by smysl, kdyby dominanty animoval ručně grafik |
+| Lottie | ne | export z After Effects, těžký přehrávač, žádná vazba na data |
+| Rough.js | ne | „načrtnutý fixou“, jiný styl než rytina |
+| p5.js, Konva, Fabric, Paper.js | ne | knihovny pro editory a skicování, přidávají vrstvu, kterou nepotřebujeme |
+| Web Worker + OffscreenCanvas | rezerva | viz B5.9 |
+| Generované obrázky jako snímky animace | ne | snímky na sebe nenavazují, při přiblížení se rozpadnou |
+| Generované obrázky jako **předloha** | ano | majitel vygeneruje tabuli v rytém stylu, podle ní se nakreslí vektorová značka a slovník tahů |
+
+### B10. Přístupnost
+
+- Canvas má `aria-hidden`. Všechno, co pohled říká, je i v legendě s počty a v seznamu ostrovů pod mapou (tam přidat k ostrovu hodnotu zapnutého pohledu).
+- Přepínač pohledů je skupina přepínačů ovladatelná klávesnicí (šipky), legenda je seznam tlačítek.
+- Blesk nesmí blikat celou plochou: jen tenká čára, nejvýš jednou za několik sekund na ostrov (žádné záblesky přes obrazovku).
+
+### B11. Jak poznáme, že je to dobře
+
+- Počítač: 60 snímků za sekundu při celé mapě s pohledem Počasí, skript do 8 ms na snímek.
+- Telefon střední třídy: plynulých 30 a víc, mapa se dá posouvat bez trhání, telefon se nezahřívá při minutě prohlížení.
+- Vypnutý pohled = nulová zátěž (smyčka stojí).
+- Zkouška čitelnosti: člověk, který mapu nezná, po zapnutí Počasí do tří sekund ukáže, kde je bouře.
+- Zkouška stylu: snímek obrazovky vypadá jako list z atlasu, ne jako hra.
+
+Měří se v Chrome (Performance) a na skutečném telefonu majitele; Playwright v cloudu umí ověřit jen to, že se kreslí a nic nepadá.
+
+---
+
+## Prameny
+
+- Civilopedia, Lenses: https://www.civilopedia.net/standard-rules/concepts/world_7
+- More Lenses (mod pro Civilization VI), poznámky autora: https://forums.civfanatics.com/threads/more-lenses-now-compatible-with-gathering-storm.606150/
+- Crusader Kings III, Dev Diary 25, Map Features and Map Modes: https://admin-forum.paradoxplaza.com/forum/developer-diary/ckiii-dev-diary-25-map-features-and-map-modes.1388210/page-9
+- Cities: Skylines, Dev Diary 9, Info Views: https://admin-forum.paradoxplaza.com/forum/developer-diary/cities-skylines-dev-diary-9-info-views.833752/post-18849702
+- Victoria 3, Dev Diary 29, User Experience: https://admin-forum.paradoxplaza.com/forum/developer-diary/victoria-3-dev-diary-29-user-experience.1506484/page-8
+- V. Agafonkin, How I built a wind map with WebGL (popis postupu v Canvasu 2D a jeho mezí): https://blog.mapbox.com/how-i-built-a-wind-map-with-webgl-b63022b5537f
+- C. Beccario, earth (SVG mapa a Canvas nad ní): https://github.com/cambecc/earth
+- MDN, Optimizing canvas: https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas
+- AG Grid, Optimising HTML5 Canvas Rendering (měření dávkování): https://www.ag-grid.com/blog/optimising-html5-canvas-rendering-best-practices-and-techniques/
+- web.dev, OffscreenCanvas: https://web.dev/articles/offscreen-canvas
+- WebKit, omezení rAF na 30 fps v režimu nízké spotřeby: https://bugs.webkit.org/show_bug.cgi?id=215745 a Motion, When browsers throttle requestAnimationFrame: https://motion.dev/blog/when-browsers-throttle-requestanimationframe
+- PQINA, Total canvas memory use exceeds the maximum limit / Canvas area exceeds the maximum limit: https://pqina.nl/blog/total-canvas-memory-use-exceeds-the-maximum-limit/ · https://pqina.nl/blog/canvas-area-exceeds-the-maximum-limit/
+- GSAP, standardní licence (zdarma od 30. 4. 2025): https://gsap.com/community/standard-license/
+- PixiJS v8: https://pixijs.com/blog/pixi-v8-launches
