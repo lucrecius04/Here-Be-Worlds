@@ -30,6 +30,8 @@ import { windingPath } from '../../lib/sky';
 import '../../styles/sea-chart.css';
 import { BOAT_TRANSFORM, FEATHER, HULL, OPEN_RING, WAVE, WAVE_TRANSFORM } from '../../lib/brand-mark';
 import type { VoyageLog } from '../../lib/voyage-log';
+import { dbg } from './debug';
+import { DebugPanel } from './DebugPanel';
 import type { TrailImage } from '../../lib/trail-images';
 
 type Island = {
@@ -706,6 +708,7 @@ function LogPage({
 
 export default function SeaChart({ base, islands, regions, trails, themes, rose, empty, waves, stamp }: Props) {
   const locale = useLocale();
+  if (dbg.on) dbg.renders++;
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const [size, setSize] = useState({ w: 1200, h: 750 });
@@ -1676,6 +1679,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   };
 
   const onPointerMove = (e: ReactPointerEvent<SVGSVGElement>) => {
+    if (dbg.on) dbg.moves++;
     const prev = pointers.current.get(e.pointerId);
     if (!prev) return;
     const cur = { x: e.clientX, y: e.clientY };
@@ -1899,7 +1903,10 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const layerH = size.h + 2 * marginY;
   const drawn = (() => {
     const d = drawnRef.current;
-    const fresh = (): Drawn => ({ x: cur.x - marginX * viewUpp, y: cur.y - marginY * viewUpp, u: viewUpp, sw: size.w, sh: size.h, settled, ow: layerW });
+    const fresh = (): Drawn => {
+      if (dbg.on) dbg.refreshes++;
+      return { x: cur.x - marginX * viewUpp, y: cur.y - marginY * viewUpp, u: viewUpp, sw: size.w, sh: size.h, settled, ow: layerW };
+    };
     if (!d || d.sw !== size.w || d.sh !== size.h || d.settled !== settled || d.ow !== layerW) return (drawnRef.current = fresh());
     const k = d.u / viewUpp;
     const inside = cur.x >= d.x && cur.y >= d.y && cur.x + cur.w <= d.x + layerW * d.u && cur.y + cur.w * aspect <= d.y + layerH * d.u;
@@ -2045,6 +2052,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       </header>
 
       <div className={`sc-stage${immersive ? ' is-immersive' : ''}${short ? ' is-short' : ''}${activeTrail ? ' is-voyage' : ''}`} ref={stageRef}>
+      <DebugPanel target={wrapRef} />
       <div className="sc-bar">
         <div className="sc-lenses" role="toolbar" aria-label={locale === 'cs' ? 'Pohledy mapy' : 'Chart lenses'}>
           {LENSES.map((l) => (

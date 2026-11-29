@@ -9,6 +9,7 @@
  *     jedna cesta na barvu a sílu přes všechny ostrovy.
  * Poloha se hýbe plynule, kresba se „chvěje“ jen pár krát za sekundu; každý ostrov má fázi ze svého semínka.
  */
+import { dbg, dbgDraw } from '../debug';
 import type { Climate, Landmark } from '../../../lib/sea-signs';
 
 export type RGB = [number, number, number];
@@ -531,7 +532,9 @@ export function createFx(
       ctx.stroke();
     }
     // samočinné ubírání hustoty: čtenář nemá vidět trhání, raději řidší kresba
-    cost = cost * 0.9 + (performance.now() - began) * 0.1;
+    const spent = performance.now() - began;
+    if (dbg.on) dbgDraw(spent);
+    cost = cost * 0.9 + spent * 0.1;
     if (cost > 9 && quality > 0.45) {
       quality = quality > 0.7 ? 0.7 : 0.45;
       calmSince = began;
@@ -610,7 +613,7 @@ export function createFx(
     /** Mapa se pohnula: překreslit hned, aby kresba držela s ostrovy (smyčka by přišla až v dalším snímku). */
     moved() {
       movedAt = performance.now();
-      if (running) {
+      if (running && onScreen) {
         draw(owed);
         owed = 0;
       }
@@ -619,7 +622,7 @@ export function createFx(
         snímku = jedna kresba); bez smyčky (klidný pohyb, žádná animace) hned. */
     nudge() {
       movedAt = performance.now();
-      if (!running) return;
+      if (!running || !onScreen) return;
       if (raf) nudged = true;
       else {
         draw(owed);

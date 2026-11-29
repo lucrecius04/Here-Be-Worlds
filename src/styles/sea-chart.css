@@ -1216,8 +1216,13 @@
   }
 
   .sc-lenses {
+    flex: 0 0 auto;
     flex-wrap: nowrap;
     gap: 0 1.25rem;
+    /* řádek pohledů je širší než telefon: posouvá se do strany, stránku nesmí rozšířit (jinak se celá stránka
+       na telefonu oddálí a mapa se kreslí ve větším rozlišení) */
+    min-width: 0;
+    max-width: calc(100% + 2 * var(--frame-pad-x, 1.25rem));
     overflow-x: auto;
     scrollbar-width: none;
     margin: 0 calc(-1 * var(--frame-pad-x, 1.25rem));
@@ -3566,4 +3571,63 @@ html.sc-locked body {
   .sc-water {
     transition: none;
   }
+}
+
+/* ---------- ladění plynulosti (?ladeni) ---------- */
+.sc-dbg {
+  position: fixed;
+  left: 6px;
+  bottom: 6px;
+  z-index: 9999;
+  max-width: min(36rem, calc(100vw - 12px));
+  max-height: 46vh;
+  overflow: auto;
+  padding: 0.4rem 0.5rem;
+  background: rgb(13 19 36 / 0.9);
+  color: #e8e6e0;
+  font: 11px/1.35 var(--font-mono);
+  touch-action: auto;
+}
+.sc-dbg__bar {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.sc-dbg__bar strong {
+  margin-right: auto;
+}
+.sc-dbg button {
+  font: inherit;
+  color: inherit;
+  background: rgb(255 255 255 / 0.12);
+  border: 0;
+  padding: 0.3rem 0.5rem;
+}
+.sc-dbg__toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.7rem;
+  margin: 0.35rem 0;
+}
+.sc-dbg__lines {
+  margin: 0;
+  padding-left: 1.2rem;
+  white-space: pre-wrap;
+}
+.sc-dbg__lines li + li {
+  margin-top: 0.3rem;
+  opacity: 0.75;
+}
+.sc-dbg-nofx .sc-fx {
+  display: none;
+}
+.sc-dbg-still .sc-layer *,
+.sc-dbg-still .sc-layer *::before {
+  animation-play-state: paused !important;
+}
+.sc-dbg-notop .sc-layer--top {
+  visibility: hidden;
+}
+.sc-dbg-nobase .sc-layer:not(.sc-layer--top) {
+  visibility: hidden;
 }
