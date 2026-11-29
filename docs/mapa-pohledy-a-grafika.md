@@ -223,6 +223,28 @@ svg.sc-top      jména, značky, loď
 
 Kód: `src/components/seachart/fx/mist-shader.ts` (zkušební). V prostředí bez grafické karty jde ověřit jen správnost, ne rychlost; tu ukáže S22 (řádek pod panelem C+ píše, kolik snímků za sekundu stránka kreslí).
 
+### B13. Plynulost: co se měřilo a co se změnilo (2026-11-29)
+
+Majitel po kostře hlásil, že se mapa na S22 lehce seká. Měřeno v emulaci telefonu (360 × 780, hustota 3, procesor zpomalený 4×, záznam Chromia), čísla jsou za stejný dvousekundový tah nebo sevření:
+
+| Co | Dřív | Teď |
+|---|---|---|
+| Posun mapy: vykreslování (rastr) | 2 127 ms | 344 ms |
+| Posun mapy: rozvržení a kresba v hlavním vlákně | 820 ms | 160 ms |
+| Sevření dvěma prsty: rastr | 4 800 ms | 190 ms |
+| Sevření: dlouhé úlohy (stará mapa → nová) | 70 | 1 |
+| Mapa v klidu: překreslení za 2 s | 79 | 2 |
+
+Tři příčiny a jejich oprava; platí jako pravidla i pro další práci:
+
+1. **Posun a přiblížení neměnily obraz, ale kresbu.** Každý snímek se měnil `viewBox`, takže prohlížeč celou mapu znovu rozvrhl, nakreslil a vykreslil. Teď se vrstvy kreslí o čtvrtinu rámu větší na každou stranu (`OVERSCAN` v `SeaChart.tsx`) a při pohybu se jen posouvají a zvětšují jako hotový obraz (`transform` na obalu `.sc-layer`). Nově se překreslí, až když pohled vyjede z okraje, měřítko se změní víc než dvakrát, nebo se pohyb na 170 ms zastaví. Během sevření je proto kresba chvíli neostrá a jména i tloušťky čar se zvětšují s mapou; po puštění se srovnají.
+2. **`transform` nesmí být na samotném `<svg>`.** Čáry se stálou tloušťkou (`non-scaling-stroke`) závisí na měřítku kořene, takže by se kresba přepočítala v každém snímku. Transform nese obal (`div.sc-layer`).
+3. **Plynulá animace uvnitř SVG běží v hlavním vlákně a překresluje vrstvu v každém snímku, i když se nikdo ničeho nedotýká** (vlnky, střelky kompasů, loď, šipky proudu). Uvnitř SVG se smí hýbat jen v krocích (`steps()`, pár změn za sekundu), plynulý pohyb patří do plátna. Vlnky jsou tři sady, které se hýbou jako celek.
+
+K tomu dvě drobnosti, které zdražovaly skládání vrstev: skupina s `opacity: 0` se dál skládá (po doznění dostane `visibility: hidden`), a `opacity` nebo animace na desítkách jednotlivých prvků z nich dělá vlastní vrstvy (průhlednost čar přes `stroke-opacity`, nábeh značek jednou animací na skupině).
+
+V prostředí bez telefonu jde změřit jen práce procesoru, ne grafická karta S22. Jestli to stačilo, řekne až telefon.
+
 ### B10. Přístupnost
 
 - Canvas má `aria-hidden`. Všechno, co pohled říká, je i v legendě s počty a v seznamu ostrovů pod mapou (tam přidat k ostrovu hodnotu zapnutého pohledu).

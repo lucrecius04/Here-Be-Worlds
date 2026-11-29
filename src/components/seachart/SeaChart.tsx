@@ -3,7 +3,9 @@
  * Kolem ostrova: linky hloubky = paměť světa, tečkovaná linka = mýtický čas, bílé místo s tečkovaným
  * pobřežím na severu = hlavní tajemství,
  * kotvy = putování. Putování se dá proplout jako plavba (zlatá trasa mezi přístavy, `?plavba=<slug>`).
- * Kresba je jedno SVG v jednotkách mapy (1600 × 1000); přibližuje se a posouvá změnou viewBox.
+ * Kresba je SVG v jednotkách mapy (1600 × 1000). Vrstvy se kreslí o kus větší, než je rám, a při posunu a přibližování
+ * se jen přesouvají a zvětšují jako hotový obraz (CSS transform); nově se překreslí, až když pohled vyjede z vykreslené
+ * plochy, hodně se změní měřítko, nebo se pohyb zastaví. Dřív se měnil viewBox v každém snímku a telefon to nestíhal.
  * Jména ostrovů mají stálou velikost na obrazovce a ukazují se jen ta, která se nepřekrývají
  * (přednost má vybraný ostrov, jeho příbuzní, nejznámější světy a velké ostrovy).
  * Ovládání: tah myší nebo prstem, kolečko / dva prsty, tlačítka + − ⤢, šipky, + − 0, Esc.
@@ -132,6 +134,10 @@ type Props = {
 };
 
 type View = { x: number; y: number; w: number };
+/** Vykreslený výřez vrstev SVG: levý horní roh, jednotek mapy na pixel a pro jaký rám a které „usazení“ vznikl. */
+type Drawn = { x: number; y: number; u: number; sw: number; sh: number; settled: number };
+/** O kolik je vykreslená vrstva větší než rám (okraj na každé straně je čtvrtina rámu). */
+const OVERSCAN = 1.5;
 
 /** Šířka pohledu (jednotky mapy) na zastávce plavby. */
 const STOP_W = 560;
@@ -411,12 +417,11 @@ function FlowMarks({ flows, size, className }: { flows: Flow[]; size: number; cl
 const SeaWaves = memo(function SeaWaves({ waves }: { waves: Array<[number, number]> }) {
   return (
     <g className="sc-waves" aria-hidden="true">
-      {waves.map(([x, y], k) => (
-        <path
-          key={k}
-          d={`M${x - 9} ${y}q2.25 -2.6 4.5 0t4.5 0t4.5 0t4.5 0`}
-          style={{ animationDelay: `${-((k * 0.73) % 7).toFixed(2)}s` }}
-        />
+      {/* tři sady vlnek: každá se pohne jako celek a jen v několika krocích, takže se mapa v klidu nepřekresluje v každém snímku */}
+      {[0, 1, 2].map((set) => (
+        <g key={set} className="sc-waves__set" style={{ animationDelay: `${-(set * 2.33).toFixed(2)}s` }}>
+          {waves.map(([x, y], k) => (k % 3 === set ? <path key={k} d={`M${x - 9} ${y}q2.25 -2.6 4.5 0t4.5 0t4.5 0t4.5 0`} /> : null))}
+        </g>
       ))}
     </g>
   );
@@ -701,6 +706,19 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const [view, setView] = useState<View>({ x: 0, y: 0, w: CHART_W });
   const viewRef = useRef(view);
   viewRef.current = view;
+  const drawnRef = useRef<Drawn | null>(null);
+  /* po zastavení pohybu se vrstvy překreslí načisto (ostře a s plným okrajem kolem pohledu) */
+  const [settled, setSettled] = useState(0);
+  useEffect(() => {
+    const d = drawnRef.current;
+    if (!d) return;
+    const u = view.w / size.w;
+    const offX = Math.abs((view.x - d.x) / u - Math.round((size.w * (OVERSCAN - 1)) / 2));
+    const offY = Math.abs((view.y - d.y) / u - Math.round((size.h * (OVERSCAN - 1)) / 2));
+    if (Math.abs(d.u / u - 1) < 0.003 && offX < 24 && offY < 24) return;
+    const id = setTimeout(() => setSettled((n) => n + 1), 170);
+    return () => clearTimeout(id);
+  }, [view, size.w, size.h]);
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [region, setRegion] = useState<string | null>(null);
@@ -981,7 +999,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     // staré odkazy ?proud=<téma> vedou do pohledu Proudy
     const proud = params.get('proud') ?? (pohled === 'proudy' ? jen : null);
     // na telefonu (na výšku i na šířku) začíná legenda sbalená do jednoho řádku
-    if (size.w < 720 || size.h < 460) setKeyOpen(false);
+    if (size.w < 720 || window.innerHeight <= 540) setKeyOpen(false);
     if (plavba) setTimeout(() => startVoyage(plavba.id), 60);
     else if (proud && themes.some((th) => th.slug === proud)) setTimeout(() => startCurrent(proud), 60);
     else if (isLens(pohled) && pohled !== 'mapa') {
@@ -1465,7 +1483,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     const el = svgRef.current;
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
-      const r = el.getBoundingClientRect();
+      const r = wrapRef.current!.getBoundingClientRect();
       const px = e.clientX - r.left;
       const py = e.clientY - r.top;
       const lineScale = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
@@ -1533,7 +1551,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       pointers.current.set(e.pointerId, cur);
       const [a, b] = [...pointers.current.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
-      const r = svgRef.current!.getBoundingClientRect();
+      const r = wrapRef.current!.getBoundingClientRect();
       const mx = (a.x + b.x) / 2 - r.left;
       const my = (a.y + b.y) / 2 - r.top;
       if (gesture.current.pinch) {
@@ -1560,7 +1578,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
         else startVoyage(harbour[0]);
       } else if (id) pickIsland(id);
       else if (now - lastTap.current < 320) {
-        const r = svgRef.current!.getBoundingClientRect();
+        const r = wrapRef.current!.getBoundingClientRect();
         zoomAt(1.8, e.clientX - r.left, e.clientY - r.top);
       } else if (note) setNote(null);
       else if (selected) deselect();
@@ -1642,7 +1660,31 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   }, [sel, activeTrail, region, islands, current, currentStops, lens, keyHover, only]);
   const stopId = activeTrail && !sel ? (activeTrail.stops[stop] ?? null) : null;
 
-  const upp = view.w / size.w; // jednotek mapy na pixel
+  /* skutečných jednotek mapy na pixel (pro okna a plátno nad mapou) */
+  const viewUpp = view.w / size.w;
+
+  /* Vykreslený výřez: vrstvy SVG jsou o okraj větší než rám a mezi překresleními se jen posouvají a zvětšují.
+     Nový výřez se bere, když pohled vyjede z okraje, měřítko uteče moc daleko, změní se rám, nebo se pohyb zastaví. */
+  const marginX = Math.round((size.w * (OVERSCAN - 1)) / 2);
+  const marginY = Math.round((size.h * (OVERSCAN - 1)) / 2);
+  const layerW = size.w + 2 * marginX;
+  const layerH = size.h + 2 * marginY;
+  const drawn = (() => {
+    const d = drawnRef.current;
+    const fresh = (): Drawn => ({ x: view.x - marginX * viewUpp, y: view.y - marginY * viewUpp, u: viewUpp, sw: size.w, sh: size.h, settled });
+    if (!d || d.sw !== size.w || d.sh !== size.h || d.settled !== settled) return (drawnRef.current = fresh());
+    const k = d.u / viewUpp;
+    const inside = view.x >= d.x && view.y >= d.y && view.x + view.w <= d.x + layerW * d.u && view.y + view.w * aspect <= d.y + layerH * d.u;
+    if (!inside || k > 2 || k < 0.5) return (drawnRef.current = fresh());
+    return d;
+  })();
+  /* jednotek mapy na pixel ve vykreslené vrstvě: podle nich se počítá všechno, co má na obrazovce stálou velikost */
+  const upp = drawn.u;
+  const layerStyle: CSSProperties = {
+    width: layerW,
+    height: layerH,
+    transform: `translate(${((drawn.x - view.x) / viewUpp).toFixed(2)}px, ${((drawn.y - view.y) / viewUpp).toFixed(2)}px) scale(${(drawn.u / viewUpp).toFixed(5)})`,
+  };
   const nameSize = NAME_PX * upp;
 
   // Jména bez překryvů: hladový výběr podle priority.
@@ -1666,7 +1708,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       return [r.x - w / 2, r.y - h / 2, r.x + w / 2, r.y + h / 2] as [number, number, number, number];
     });
     const out: Array<{ i: Island; x: number; y: number; strong: boolean }> = [];
-    const visible = (x: number, y: number) => x > view.x - 40 && x < view.x + view.w + 40 && y > view.y - 40 && y < view.y + view.w * aspect + 40;
+    const visible = (x: number, y: number) => x > drawn.x - 40 && x < drawn.x + layerW * drawn.u + 40 && y > drawn.y - 40 && y < drawn.y + layerH * drawn.u + 40;
     for (const i of order) {
       if (!visible(i.x, i.y)) continue;
       const title = t(i.title, locale);
@@ -1690,7 +1732,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       });
     }
     return out;
-  }, [islands, selected, hovered, stopId, sel, focusIds, regions, locale, view, aspect, nameSize, upp, shapes, lensOn]);
+  }, [islands, selected, hovered, stopId, sel, focusIds, regions, locale, drawn, layerW, layerH, nameSize, upp, shapes, lensOn]);
 
   // Loxodromy k nejbližším příbuzným vybraného ostrova.
   const kinLines = useMemo(() => {
@@ -1758,7 +1800,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   /* loď: při plavbě tam, kde právě pluje, jinak kotví na rejdě aktuální zastávky; velikost stálá na obrazovce */
   const boatAt = activeTrail ? (boat ?? roadstead(activeTrail.id, activeTrail.stops[stop])) : null;
   const boatSize = 34 * upp;
-  const viewBox = `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.w.toFixed(2)} ${(view.w * aspect).toFixed(2)}`;
+  const viewBox = `${drawn.x.toFixed(2)} ${drawn.y.toFixed(2)} ${(layerW * drawn.u).toFixed(2)} ${(layerH * drawn.u).toFixed(2)}`;
   const selRegion = sel ? regionById.get(sel.chapterId) : null;
   const total = islands.length;
 
@@ -1870,6 +1912,9 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
         ref={wrapRef}
         onKeyDown={onKey}
       >
+        {/* Vrstvu nese obal: transform na samotném <svg> by prohlížeč nutil kresbu v každém snímku přepočítat
+            (čáry se stálou tloušťkou závisí na měřítku kořene), obal se jen přesune jako hotový obraz. */}
+        <div className="sc-layer" style={layerStyle}>
         <svg
           ref={svgRef}
           className="sc-svg"
@@ -1883,7 +1928,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
           onDoubleClick={(e) => {
-            const r = svgRef.current!.getBoundingClientRect();
+            const r = wrapRef.current!.getBoundingClientRect();
             if (!(e.target as Element).closest('[data-island], [data-voyage]')) zoomAt(1.8, e.clientX - r.left, e.clientY - r.top);
           }}
         >
@@ -2064,9 +2109,11 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
             </text>
           </g>
         </svg>
+        </div>
 
         {/* vrchní vrstva: značky pohledu, brázda, loď a jména. Mezi ni a základ přijde plátno s kresbou pohledu
             (docs/mapa-pohledy-a-grafika.md, B2); vrstva sama nic nechytá, klik propadne na ostrov pod ní. */}
+        <div className="sc-layer sc-layer--top" style={layerStyle}>
         <svg className="sc-top" viewBox={viewBox} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <defs>
             {/* závoj mlhy: papír uprostřed plný, do stran mizí */}
@@ -2133,6 +2180,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
             </g>
           ) : null}
         </svg>
+        </div>
 
         {/* počasí zastávky plavby: jemný nádech celé mapy (podnebí ostrova, ke kterému loď připlula) */}
         <div className={`sc-weather sc-weather--${(stopIsland && byId.get(stopIsland)?.climate) || 'none'}`} aria-hidden="true" />
@@ -2260,9 +2308,9 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
             island={noted}
             locale={locale}
             at={{
-              x: (noted.x - view.x) / upp,
-              top: (noted.y - noted.r * (noted.arch ? 1.35 : 1.05) - view.y) / upp,
-              bottom: ((shapes.get(noted.id)?.foot ?? noted.y) - view.y) / upp + 22,
+              x: (noted.x - view.x) / viewUpp,
+              top: (noted.y - noted.r * (noted.arch ? 1.35 : 1.05) - view.y) / viewUpp,
+              bottom: ((shapes.get(noted.id)?.foot ?? noted.y) - view.y) / viewUpp + 22,
             }}
             frame={size}
             themes={themes}

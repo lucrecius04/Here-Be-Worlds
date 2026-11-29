@@ -201,6 +201,19 @@
   overscroll-behavior: contain;
 }
 
+/* vrstva je větší než rám a posouvá se jako hotový obraz (velikost a transform dává SeaChart) */
+.sc-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.sc-layer--top {
+  pointer-events: none;
+}
+
 .sc-svg {
   display: block;
   width: 100%;
@@ -217,6 +230,10 @@
 }
 
 .sc-svg:focus-visible {
+  outline: none;
+}
+
+.sc-frame:has(.sc-svg:focus-visible) {
   outline: 1px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
   outline-offset: -3px;
 }
@@ -370,7 +387,7 @@
   stroke: var(--hue);
   stroke-width: 1.5;
   stroke-linejoin: round;
-  opacity: 0.5;
+  stroke-opacity: 0.5;
 }
 
 /* tajemství: závoj v barvě papíru (nezmapované místo), pod ním pobřeží jen tečkovaně */
@@ -387,11 +404,11 @@
 }
 
 .sc-fog--thinning .sc-fog__veil {
-  opacity: 0.86;
+  fill-opacity: 0.86;
 }
 
 .sc-fog--wisps .sc-fog__veil {
-  opacity: 0.7;
+  fill-opacity: 0.7;
 }
 
 /* nezmapované pobřeží: tečkovaná linka v barvě archetypu */
@@ -1314,9 +1331,13 @@
   stroke: var(--sc-rule);
   stroke-width: 0.8;
   stroke-linecap: round;
+}
+
+/* Pohyb uvnitř SVG jde jen v krocích (tady tři za půl vlny): plynulá animace by překreslovala celou vrstvu
+   v každém snímku a brala telefonu výkon i v klidu. Krokový pohyb sedí k rytině (chvění ruky). */
+.sc-waves__set {
   opacity: 0.42;
-  transform-box: fill-box;
-  animation: sc-swell 7s ease-in-out infinite;
+  animation: sc-swell 7s steps(3, jump-end) infinite;
 }
 
 @keyframes sc-swell {
@@ -1397,7 +1418,7 @@
 .sc-boat__bob {
   transform-box: fill-box;
   transform-origin: 50% 85%;
-  animation: sc-bob 3.8s ease-in-out infinite;
+  animation: sc-bob 3.8s steps(6, jump-end) infinite;
 }
 
 .sc-boat__bob.is-sailing {
@@ -2282,7 +2303,7 @@ html.sc-locked body {
   fill: none;
   stroke: var(--sc-ink);
   stroke-width: 0.7;
-  opacity: 0.7;
+  stroke-opacity: 0.7;
 }
 
 .sg-dash {
@@ -2305,7 +2326,7 @@ html.sc-locked body {
   fill: none;
   stroke: var(--sc-chart);
   stroke-width: 0.8;
-  opacity: 0.8;
+  stroke-opacity: 0.8;
 }
 
 .sg-seal__ribbon {
@@ -2318,7 +2339,7 @@ html.sc-locked body {
   fill: none;
   stroke: var(--sc-ink);
   stroke-width: 0.9;
-  opacity: 0.85;
+  stroke-opacity: 0.85;
 }
 
 /* podnebí je tišší než dominanta: patří obloze, ne zemi */
@@ -2343,20 +2364,21 @@ html.sc-locked body {
 }
 
 /* bludná střelka: chvěje se, kývá, nebo se točí dokola */
+/* střelky se hýbou v krocích, ne plynule (viz vlnky): jinak by se v pohledu Kompas překreslovala vrstva v každém snímku */
 .sg-compass--1 .sg-compass__needle {
-  animation: sg-tremble 2.6s ease-in-out infinite;
+  animation: sg-tremble 2.6s steps(2, jump-end) infinite;
 }
 
 .sg-compass--2 .sg-compass__needle {
-  animation: sg-tremble 1.4s ease-in-out infinite;
+  animation: sg-tremble 1.4s steps(2, jump-end) infinite;
 }
 
 .sg-compass--3 .sg-compass__needle {
-  animation: sg-swing 3.4s ease-in-out infinite;
+  animation: sg-swing 3.4s steps(6, jump-end) infinite;
 }
 
 .sg-compass--4 .sg-compass__needle {
-  animation: sg-spin 7s linear infinite;
+  animation: sg-spin 7s steps(28, jump-end) infinite;
 }
 
 @keyframes sg-tremble {
@@ -2392,16 +2414,16 @@ html.sc-locked body {
   stroke-width: 1;
   stroke-linecap: round;
   stroke-dasharray: 3 2.6;
-  opacity: 0.55;
+  stroke-opacity: 0.55;
   vector-effect: non-scaling-stroke;
 }
 
 .sc-fog--otevreno-vykladu .sc-fog__veil {
-  opacity: 0.72;
+  fill-opacity: 0.72;
 }
 
 .sc-fog--ceka-na-pokracovani .sc-fog__veil {
-  opacity: 0.86;
+  fill-opacity: 0.86;
 }
 
 /* ---------- mořské proudy ---------- */
@@ -2448,7 +2470,7 @@ html.sc-locked body {
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   opacity: 0.2;
-  animation: sc-flow 2.2s ease-in-out infinite;
+  animation: sc-flow 2.2s steps(3, jump-end) infinite;
 }
 
 .sc-flow.is-voyage path {
@@ -2872,8 +2894,7 @@ html.sc-locked body {
 
 /* vrchní vrstva nad základem: značky pohledu, brázda, loď, jména; nic nechytá */
 .sc-top {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -2886,7 +2907,7 @@ html.sc-locked body {
 .sc-land,
 .sc-shade,
 .sc-water {
-  transition: fill 0.45s ease, stroke 0.45s ease, opacity 0.45s ease, stroke-width 0.2s;
+  transition: fill 0.45s ease, stroke 0.45s ease, stroke-opacity 0.45s ease, stroke-width 0.2s;
 }
 
 .sc-regions,
@@ -2907,28 +2928,37 @@ html.sc-locked body {
 }
 
 .sc-frame.is-lens .sc-shade {
-  opacity: 0;
+  stroke-opacity: 0;
 }
 
 .sc-frame.is-lens .sc-water {
   stroke: color-mix(in oklch, var(--sc-ink) 30%, var(--sc-chart));
 }
 
+/* po doznění se skryjí úplně: skupina s nulovou průhledností by se dál skládala při každém posunu mapy */
 .sc-frame.is-lens .sc-regions,
 .sc-frame.is-lens .sc-harbours {
   opacity: 0 !important;
+  visibility: hidden;
   pointer-events: none;
+  transition: opacity 0.45s ease, visibility 0s 0.45s;
 }
 
 /* v pohledu Vody mají všechny ostrovy stejné tři linky; linky hloubky (paměť světa) ustoupí */
 .sc-frame.is-lens[data-lens='vody'] .sc-seas {
   opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0s 0.45s;
 }
 
 /* značky pohledu */
+/* značky nabíhají jako jedna skupina; animace na každé značce zvlášť by z nich dělala desítky vlastních vrstev */
+.sc-marks {
+  animation: sc-mark-in 0.45s ease-out;
+}
+
 .sc-mark {
   transition: opacity 0.35s ease;
-  animation: sc-mark-in 0.45s ease-out both;
 }
 
 .sc-mark.is-dim {
@@ -2952,7 +2982,7 @@ html.sc-locked body {
 }
 
 .sc-marks .sg-mystery {
-  opacity: 0.85;
+  opacity: 1;
 }
 
 /* Vody: pět stupňů Morálky, každý s vlastní kresbou linky (zatím přerušování; kresba v plátně přijde s pohledem Vody) */
@@ -2962,15 +2992,15 @@ html.sc-locked body {
   stroke-width: 1;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
-  opacity: 0.8;
+  stroke-opacity: 0.8;
 }
 
 .sc-vody path:nth-child(2) {
-  opacity: 0.55;
+  stroke-opacity: 0.55;
 }
 
 .sc-vody path:nth-child(3) {
-  opacity: 0.34;
+  stroke-opacity: 0.34;
 }
 
 .sc-vody--1 path {
@@ -3422,7 +3452,7 @@ html.sc-locked body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sc-mark,
+  .sc-marks,
   .sc-note {
     animation: none;
   }
