@@ -17,7 +17,7 @@ const rgba = (c: RGB, a: number) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${
 type Spark = { kind: 'ripple' | 'glint'; x: number; y: number; born: number; life: number; size: number };
 
 /** Průměrný odstup mezi drobnostmi (ms); na celou mapu jich je naráz jen pár. */
-const RIPPLE_EVERY = 1500;
+const RIPPLE_EVERY = 800;
 const GLINT_EVERY = 1100;
 
 export function SeaLife({ spots, frame, on }: { spots: Array<[number, number]>; frame: MutableRefObject<FxFrame>; on: boolean }) {
@@ -69,7 +69,7 @@ export function SeaLife({ spots, frame, on }: { spots: Array<[number, number]>; 
       if (active && now > nextRipple) {
         const at = pick();
         // občas větší kruh (něco většího pod hladinou), ten se rozbíhá déle
-        const big = Math.random() < 0.22;
+        const big = Math.random() < 0.3;
         if (at)
           live.push({
             kind: 'ripple',

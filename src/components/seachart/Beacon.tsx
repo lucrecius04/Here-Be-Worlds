@@ -137,25 +137,9 @@ export function BeaconLight({ at, islands, frame, startAt, tower }: LightProps) 
       const a = (dark ? 1 : 0.78) * ramp;
       ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
 
-      // ostrovy v paprsku se rozzáří (měkká záře přes zemi, slábne se vzdáleností)
-      for (const i of isl) {
-        const ix = (i.x - f.x) / u;
-        const iy = (i.y - f.y) / u;
-        const d = Math.hypot(ix - lx, iy - ly);
-        if (d > len || d < 4) continue;
-        const ang = Math.atan2(iy - ly, ix - lx);
-        let off = Infinity;
-        for (const b of [turn, turn + Math.PI]) off = Math.min(off, Math.abs(Math.atan2(Math.sin(ang - b), Math.cos(ang - b))));
-        const spread = HALF * 1.7 + Math.atan2(i.r / u, d) * 0.6;
-        if (off > spread) continue;
-        const k = (1 - off / spread) * (1 - d / len);
-        const rr = (i.r / u) * 1.35 + 6;
-        const g = ctx.createRadialGradient(ix, iy, 0, ix, iy, rr);
-        g.addColorStop(0, rgba(gold, 0.34 * k * a));
-        g.addColorStop(1, rgba(gold, 0));
-        ctx.fillStyle = g;
-        ctx.fillRect(ix - rr, iy - rr, rr * 2, rr * 2);
-      }
+      // Rozsvěcování ostrovů v paprsku majitel 2026-11-30 zrušil: záře ležela jen přes půlku ostrova
+      // a vlastní ostrov majáku zůstal tmavý, působilo to jako chyba. Paprsky jdou přes moře.
+      void isl;
 
       // dva protilehlé paprsky
       for (const b of [turn, turn + Math.PI]) {

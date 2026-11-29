@@ -406,65 +406,76 @@
   stroke-opacity: 0.5;
 }
 
-/* plastičnost (2026-11-29, druhý pokus): vržený stín pod ostrovem na moři a tón přes zemi od světla ke stínu */
+/* plastičnost (2026-11-30, třetí pokus; světlo od severozápadu): měkký vržený stín na moře na jihovýchod ze tří
+   posunutých vrstev, ostrov jako kopec (radiální tón se světlým temenem blíž ke světlu) a hrana břehu (světlá linka
+   uvnitř na straně ke světlu, tmavá na odvrácené). Šrafy svahů majitel zamítl (působily vrásčitě). */
 .sc-cast {
   fill: var(--sc-ink);
-  fill-opacity: 0.11;
+  fill-opacity: 0.055;
   stroke: none;
   pointer-events: none;
 }
 [data-theme='dark'] .sc-cast {
   fill: #000;
-  fill-opacity: 0.38;
+  fill-opacity: 0.2;
 }
-.sc-tone {
-  fill: url(#sc-tone);
+.sc-dome {
+  fill: url(#sc-dome);
   stroke: none;
   pointer-events: none;
+  color: var(--hue);
 }
-.sc-tone__hi {
+.sc-dome__hi {
   stop-color: #fff;
-  stop-opacity: 0.38;
+  stop-opacity: 0.42;
 }
-.sc-tone__mid {
+.sc-dome__mid {
   stop-color: #fff;
   stop-opacity: 0;
 }
-.sc-tone__lo {
+.sc-dome__lo {
   stop-color: var(--sc-ink);
-  stop-opacity: 0.2;
+  stop-opacity: 0.16;
 }
-[data-theme='dark'] .sc-tone__hi {
-  stop-opacity: 0.08;
-}
-[data-theme='dark'] .sc-tone__lo {
-  stop-color: #000;
+/* na noci temeno nesvítí šedě, ale barvou kraje (jinak ostrov vypadá zamlženě) */
+[data-theme='dark'] .sc-dome__hi {
+  stop-color: currentColor;
   stop-opacity: 0.42;
 }
-.sc-frame.is-lens .sc-tone,
-.sc-frame.is-lens .sc-cast {
-  opacity: 0.6;
+[data-theme='dark'] .sc-dome__mid {
+  stop-color: currentColor;
 }
-
-/* šrafy svahů (plastičnost, 2026-11-29): tenké tahy v barvě ostrova, na stinné straně výraznější */
-.sc-relief {
+[data-theme='dark'] .sc-dome__lo {
+  stop-color: #000;
+  stop-opacity: 0.2;
+}
+.sc-rim {
   fill: none;
-  stroke: var(--hue);
-  stroke-width: 0.7;
-  stroke-linecap: round;
-  stroke-opacity: 0.55;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
-.sc-relief--light {
-  stroke-opacity: 0.28;
+.sc-rim--lit {
+  stroke: #fff;
+  stroke-opacity: 0.6;
 }
-.sc-frame.is-lens .sc-relief {
-  stroke: var(--sc-muted);
+.sc-rim--shade {
+  stroke: var(--sc-ink);
+  stroke-opacity: 0.22;
+}
+[data-theme='dark'] .sc-rim--lit {
+  stroke: var(--hue);
+  stroke-opacity: 0.55;
+}
+[data-theme='dark'] .sc-rim--shade {
+  stroke: #000;
   stroke-opacity: 0.35;
 }
-.sc-frame.is-lens .sc-island.is-toned .sc-relief {
-  stroke: var(--hue);
+.sc-frame.is-lens .sc-dome,
+.sc-frame.is-lens .sc-rim,
+.sc-frame.is-lens .sc-cast {
+  opacity: 0.55;
 }
 
 /* tajemství: závoj v barvě papíru (nezmapované místo), pod ním pobřeží jen tečkovaně */

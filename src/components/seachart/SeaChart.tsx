@@ -340,14 +340,21 @@ const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds
                 }
               }}
             >
-              {/* plastičnost: vržený stín na moře (jihovýchodně), nad zemí tón od světla k stínu */}
-              <path d={sh.coast} className="sc-cast" transform="translate(3.2 4.2)" />
-              <path d={sh.coast} className="sc-shade" transform="translate(1.2 1.5)" />
+              {/* plastičnost (světlo od severozápadu): měkký vržený stín na moře na jihovýchod (tři vrstvy do ztracena),
+                  ostrov jako kopec (světlé temeno blíž ke světlu, tmavší úbočí na odvrácené straně) a hrana:
+                  světlá linka uvnitř břehu na straně ke světlu, tmavá na straně od světla */}
+              <path d={sh.coast} className="sc-cast" transform="translate(8 10.5)" />
+              <path d={sh.coast} className="sc-cast" transform="translate(5.2 6.8)" />
+              <path d={sh.coast} className="sc-cast" transform="translate(2.6 3.4)" />
               <path d={sh.coast} className="sc-land" />
-              <path d={sh.coast} className="sc-tone" />
-              {/* plastičnost: šrafy svahů, světlo od severozápadu */}
-              <path d={sh.relief.shadow} className="sc-relief" />
-              <path d={sh.relief.light} className="sc-relief sc-relief--light" />
+              <path d={sh.coast} className="sc-dome" />
+              <clipPath id={`sc-clip-${i.id}`}>
+                <path d={sh.coast} />
+              </clipPath>
+              <g clipPath={`url(#sc-clip-${i.id})`}>
+                <path d={sh.coast} className="sc-rim sc-rim--lit" transform="translate(1.8 2.3)" />
+                <path d={sh.coast} className="sc-rim sc-rim--shade" transform="translate(-1.8 -2.3)" />
+              </g>
               <circle cx={i.x} cy={i.y} r={i.r * (i.arch ? 1.35 : 1.05) + 8} className="sc-hit" />
             </g>
           );
@@ -2594,12 +2601,12 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             <clipPath id="sc-sea">
               <rect x={38} y={38} width={CHART_W - 76} height={CHART_H - 76} />
             </clipPath>
-            {/* plastičnost ostrova: světlo od severozápadu, stín na jihovýchodě (každý ostrov podle svého obrysu) */}
-            <linearGradient id="sc-tone" x1="0.1" y1="0.05" x2="0.85" y2="0.95">
-              <stop offset="0" className="sc-tone__hi" />
-              <stop offset="0.42" className="sc-tone__mid" />
-              <stop offset="1" className="sc-tone__lo" />
-            </linearGradient>
+            {/* ostrov jako kopec: temeno posunuté ke světlu (severozápad), úbočí do stínu (každý ostrov podle svého obrysu) */}
+            <radialGradient id="sc-dome" cx="0.4" cy="0.36" r="0.72" fx="0.33" fy="0.28">
+              <stop offset="0" className="sc-dome__hi" />
+              <stop offset="0.55" className="sc-dome__mid" />
+              <stop offset="1" className="sc-dome__lo" />
+            </radialGradient>
           </defs>
           <rect className="sc-sea" x={-4000} y={-4000} width={CHART_W + 8000} height={CHART_H + 8000} />
           <rect className="sc-chart" x={0} y={0} width={CHART_W} height={CHART_H} />
