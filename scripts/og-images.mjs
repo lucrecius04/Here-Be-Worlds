@@ -4,12 +4,13 @@
  *   public/og/site.jpg            obecná karta webu (noční modř, obloha, znak)
  *   public/og/worlds/<id>.jpg     karta každého publikovaného světa (papír, barva archetypu)
  *   public/og/compare.jpg         karta stránky Srovnání (noční, stupnice s kosočtverci v barvách srovnání)
+ *   public/og/more-svetu.jpg      karta Moře světů (noční, výřez skutečné mapy ostrovů se zlatou plavbou)
  *   public/og/putovani.jpg        karta rejstříku putování (papír, čtyři kresby jako tabule atlasu)
  *   public/og/putovani/<slug>.jpg karta každého putování: kresba (když je v READY), název, otázka eseje
  *                                 a trasa světů jako na titulní straně; bez kresby čistě typografická
  *
  * Spuštění: `npm run og` (po přidání nebo úpravě světa). Jen vybrané karty:
- * `npm run og -- compare`, `npm run og -- site`, `npm run og -- <id světa>`,
+ * `npm run og -- compare`, `npm run og -- more`, `npm run og -- site`, `npm run og -- <id světa>`,
  * `npm run og -- putovani` (rejstřík a všechna putování) nebo `npm run og -- <slug putování>`.
  * Po přidání obrázku k putování spusť `npm run og -- <slug putování> putovani`.
  * Potřebuje Playwright s Chromiem: `npx playwright install chromium` (jednou).
@@ -36,6 +37,9 @@ try {
 const { TRAILS, TRAIL_SLUGS } = await import('../src/lib/trails.ts');
 const { READY } = await import('../src/lib/trail-images.ts');
 const { markSvg, SAIL_VIEWBOX } = await import('../src/lib/brand-mark.ts');
+const seaLib = await import('../src/lib/sea-chart.ts');
+const { windingPath } = await import('../src/lib/sky.ts');
+const { kinWorlds } = await import('../src/lib/kin-worlds.ts');
 const worlds = JSON.parse(readFileSync(join(root, 'data/worlds.json'), 'utf8')).worlds.filter((w) => !w.draft);
 const chapters = JSON.parse(readFileSync(join(root, 'data/meta/chapters.json'), 'utf8')).chapters;
 const cs = (v) => (v ? v.cs || v.en || '' : '');
@@ -161,6 +165,95 @@ function compareHtml() {
 <svg width="${W}" height="330" viewBox="0 0 ${W} 330" style="display:block;margin-top:14px">${tracks}</svg>
 </div>
 <p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:14px;color:#8E97AD"><span>Příbuznost · Pět souřadnic · Témata · Charakter</span><span>Atlas herních světů</span></p>
+</div>`;
+}
+
+/* --- Moře světů ------------------------------------------------------------ */
+
+/**
+ * Výřez skutečné mapy ostrovů (stejné polohy, tvary a linky hloubky jako na /more-svetu/) s plavbou po putování
+ * Na mrtvole boha, ve vlastním nočním podání: země tónovaná barvou archetypu, linky hloubky, zlatá tečkovaná trasa.
+ */
+function seaHtml() {
+  const chart = JSON.parse(readFileSync(join(root, 'data/meta/sea-chart.json'), 'utf8'));
+  const pos = chart.worlds;
+  const kin = new Map(kinWorlds.map((w) => [w.id, w]));
+  const isl = worlds
+    .filter((w) => pos[w.id])
+    .map((w) => {
+      const [x, y] = pos[w.id];
+      const scope = w.metadata.spatialScope.en;
+      return { id: w.id, x, y, r: seaLib.islandRadius(scope), arch: seaLib.isArchipelago(scope), chapterId: w.chapterId, title: cs(w.gameTitle), depth: seaLib.depthLines(kin.get(w.id)?.kin?.memory ?? null), myth: Boolean(kin.get(w.id)?.kin?.myth) };
+    });
+  const trail = TRAILS.find((t) => t.id === 'god-corpse') ?? TRAILS[0];
+  const members = trail.members.filter((id) => pos[id]);
+  const stops = windingPath(members.map((id) => pos[id])).map((k) => members[k]);
+  const voyage = { id: trail.id, stops };
+  const plan = seaLib.harbourPlan(isl, [voyage]);
+  const legs = seaLib.voyageLegs(voyage, isl, plan);
+  const shapes = new Map(isl.map((i) => [i.id, seaLib.islandShape(i.id, i.x, i.y, i.r, i.arch, { depth: i.depth, myth: i.myth, harbours: (plan[i.id] ?? []).map((h) => h.angle) })]));
+  // výřez: trasa plavby s okrajem, vepsaná do pravé části karty
+  const pts = stops.map((id) => pos[id]);
+  const pad = 46;
+  const x0 = Math.min(...pts.map((p) => p[0])) - pad;
+  const x1 = Math.max(...pts.map((p) => p[0])) + pad;
+  const y0 = Math.min(...pts.map((p) => p[1])) - pad;
+  const y1 = Math.max(...pts.map((p) => p[1])) + pad;
+  // trasa se vepíše do obdélníku vpravo nad patkou karty (od x 610 do 1170, od y 36 do 508); mapa jde přes celou kartu
+  const BOX = { x: 610, y: 36, w: 560, h: 472 };
+  const PW = 1200;
+  const PH = 630;
+  const k = Math.min(BOX.w / (x1 - x0), BOX.h / (y1 - y0));
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2;
+  const left = cx - (BOX.x + BOX.w / 2) / k;
+  const top = cy - (BOX.y + BOX.h / 2) / k;
+  const vb = `${left.toFixed(1)} ${top.toFixed(1)} ${(PW / k).toFixed(1)} ${(PH / k).toFixed(1)}`;
+  const u = 1 / k; // jednotek mapy na pixel karty
+  const NIGHT = '#0D1324';
+  const hue = (id) => chapters.find((c) => c.id === id)?.accent?.dark ?? '#9DB0FF';
+  const onRoute = new Set(stops);
+  const seas = [...isl]
+    .sort((a, b) => b.depth - a.depth)
+    .map((i) => {
+      const sh = shapes.get(i.id);
+      const lines = sh.depths
+        .map((d, n) => `<path d="${d}" fill="${NIGHT}" stroke="${hue(i.chapterId)}" stroke-opacity="${Math.max(0.1, 0.42 - 0.04 * n).toFixed(2)}" stroke-width="${(1.1 * u).toFixed(2)}"/>`)
+        .reverse()
+        .join('');
+      const myth = sh.myth ? `<path d="${sh.myth}" fill="none" stroke="${hue(i.chapterId)}" stroke-opacity=".35" stroke-width="${(1.4 * u).toFixed(2)}" stroke-dasharray="${(0.01 * u).toFixed(3)} ${(3.4 * u).toFixed(2)}" stroke-linecap="round"/>` : '';
+      return myth + lines;
+    })
+    .join('');
+  const land = isl
+    .map((i) => {
+      const h = hue(i.chapterId);
+      const strong = onRoute.has(i.id);
+      return `<path d="${shapes.get(i.id).coast}" fill="color-mix(in srgb, ${h} ${strong ? 30 : 16}%, ${NIGHT})" stroke="${h}" stroke-opacity="${strong ? 1 : 0.6}" stroke-width="${((strong ? 1.8 : 1.2) * u).toFixed(2)}" stroke-linejoin="round"/>`;
+    })
+    .join('');
+  const names = isl
+    .filter((i) => onRoute.has(i.id))
+    .map((i) => `<text x="${i.x}" y="${(shapes.get(i.id).foot + 17 * u).toFixed(1)}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="${(17 * u).toFixed(1)}" fill="#ECE8E0" stroke="${NIGHT}" stroke-width="${(5 * u).toFixed(1)}" paint-order="stroke">${esc(i.title)}</text>`)
+    .join('');
+  const route = legs
+    .map((leg) => `<path d="${leg.d}" fill="none" stroke="#E5BE7E" stroke-width="${(3.4 * u).toFixed(2)}" stroke-linecap="round" stroke-dasharray="${(0.01 * u).toFixed(3)} ${(7.5 * u).toFixed(2)}"/>`)
+    .join('');
+  // loxodromy z mimo výřez, jako paprsky růžice na staré mapě
+  const [rx, ry] = chart.rose ?? [1480, 160];
+  const rays = Array.from({ length: 16 }, (_, n) => {
+    const a = (n / 16) * Math.PI * 2;
+    return `<line x1="${rx}" y1="${ry}" x2="${rx + Math.cos(a) * 3000}" y2="${ry + Math.sin(a) * 3000}" stroke="#26304A" stroke-width="${(1 * u).toFixed(2)}"/>`;
+  }).join('');
+  const map = `<svg width="${PW}" height="${PH}" viewBox="${vb}" style="position:absolute;right:0;top:0">${rays}${seas}${land}${route}${names}</svg>`;
+  const fade = `<div style="position:absolute;inset:0;background:linear-gradient(to right, ${NIGHT} 0, ${NIGHT} 42%, rgba(13,19,36,.8) 48%, rgba(13,19,36,0) 58%),linear-gradient(to top, ${NIGHT} 0, ${NIGHT} 12%, rgba(13,19,36,0) 24%)"></div>`;
+  return `<div class="card" style="background:${NIGHT};color:#ECE8E0">${map}${fade}
+<div style="position:absolute;left:80px;top:64px;display:flex;align-items:center;gap:16px">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', 46)}<span class="word" style="font-size:34px;color:#F4F1EA">Here <em>Be</em> Worlds</span></div>
+<div style="position:absolute;left:80px;top:182px;width:520px">
+<h1 style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:96px;line-height:.95;letter-spacing:-.025em;color:#F4F1EA">Moře světů</h1>
+<p style="margin:26px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:27px;line-height:1.4;color:#C9CEDA">Každý svět je ostrov. Blízcí příbuzní leží u sebe a po putováních se mezi nimi dá plout.</p>
+</div>
+<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:14px;color:#8E97AD"><span>Ostrovy · plavby · počasí · moc · tajemství</span><span>Atlas herních světů</span></p>
 </div>`;
 }
 
@@ -320,6 +413,10 @@ async function main() {
   }
   if (want('compare')) {
     await render(compareHtml(), join(outDir, 'compare.jpg'));
+    done++;
+  }
+  if (want('more')) {
+    await render(seaHtml(), join(outDir, 'more-svetu.jpg'));
     done++;
   }
   for (const w of worlds) {

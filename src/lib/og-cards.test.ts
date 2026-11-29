@@ -9,6 +9,7 @@ import { TRAILS, TRAIL_SLUGS } from './trails';
 describe('karty pro sdílení (public/og)', () => {
   it('obecná karta webu existuje', () => {
     expect(existsSync(join(process.cwd(), 'public/og/site.jpg'))).toBe(true);
+    expect(existsSync(join(process.cwd(), 'public/og/more-svetu.jpg'))).toBe(true);
   });
 
   it('každý publikovaný svět má kartu – po přidání světa spusť `npm run og`', () => {
