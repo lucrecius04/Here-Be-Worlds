@@ -17,7 +17,7 @@ const rgba = (c: RGB, a: number) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${
 type Spark = { kind: 'ripple' | 'glint'; x: number; y: number; born: number; life: number; size: number };
 
 /** Průměrný odstup mezi drobnostmi (ms); na celou mapu jich je naráz jen pár. */
-const RIPPLE_EVERY = 2600;
+const RIPPLE_EVERY = 1500;
 const GLINT_EVERY = 1100;
 
 export function SeaLife({ spots, frame, on }: { spots: Array<[number, number]>; frame: MutableRefObject<FxFrame>; on: boolean }) {
@@ -68,7 +68,17 @@ export function SeaLife({ spots, frame, on }: { spots: Array<[number, number]>; 
       // nové drobnosti (jen když je pohled Ostrovy bez plavby; rozjeté doběhnou)
       if (active && now > nextRipple) {
         const at = pick();
-        if (at) live.push({ kind: 'ripple', x: at[0] + (Math.random() - 0.5) * 30, y: at[1] + (Math.random() - 0.5) * 16, born: now, life: 2600, size: 0.8 + Math.random() * 0.6 });
+        // občas větší kruh (něco většího pod hladinou), ten se rozbíhá déle
+        const big = Math.random() < 0.22;
+        if (at)
+          live.push({
+            kind: 'ripple',
+            x: at[0] + (Math.random() - 0.5) * 30,
+            y: at[1] + (Math.random() - 0.5) * 16,
+            born: now,
+            life: big ? 3800 : 2600,
+            size: big ? 1.9 + Math.random() * 0.8 : 0.8 + Math.random() * 0.6,
+          });
         nextRipple = now + RIPPLE_EVERY * (0.5 + Math.random());
       }
       if (active && now > nextGlint) {
@@ -98,7 +108,7 @@ export function SeaLife({ spots, frame, on }: { spots: Array<[number, number]>; 
           if (s.kind === 'ripple') {
             // dva soustředné kruhy (zploštělé jako na hladině), rostou a slábnou
             ctx.lineWidth = 0.8;
-            for (const lag of [0, 0.28]) {
+            for (const lag of s.size > 1.6 ? [0, 0.22, 0.44] : [0, 0.28]) {
               const q = k - lag;
               if (q <= 0 || q >= 1) continue;
               const r = (3 + q * 13) * s.size;

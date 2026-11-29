@@ -481,3 +481,5 @@ Tři referenční tabule (Gemini, šablona a vzor z `docs/obrazky-putovani.md`, 
 - **Karta ostrova = rozcestník pohledů:** údaje s ikonkou pohledu, klik přepne pohled a otevře okno ostrova. Odkazů z karty je málo: hlavní tlačítko Prozkoumat svět, ostatní tiché odkazy v textu (Paměť světa → Hlubina času, tajemství → Galerie triád).
 - **Bóje:** bliká jako skutečná světelná bóje (dva záblesky a pauza, 6 s, po krocích).
 - **Pero kartografa:** kreslí za sebou tečky, které mizí v mlze, hrot s kapkou inkoustu.
+
+Doplněk 2026-11-30 (druhé kolo): stůl přes celou šířku okna nestačil (při posunu za arch nebylo vidět, kde okno končí), proto okno mapy dostalo rám: linku a slabší vnější linku. Kolečko nad prázdným stolem posouvá stránku (blokoval to `overscroll-behavior: contain`). Plastičnost samotné šrafy neunesly: přidán vržený stín pod ostrovem a tón přes zemi od světla ke stínu (gradient). Pero kartografa jede plynule (hrot mezi body dopočítaný, tečky na pevných místech). Vlnky mají tři různá tempa a každá pátá je delší; kruhů na hladině je víc a občas větší.

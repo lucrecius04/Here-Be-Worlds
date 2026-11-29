@@ -41,7 +41,7 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 /** Jak dlouho se nově zmapovaný ostrov vynořuje (stejné číslo drží animace v sea-chart.css). */
 export const EMERGE_MS = 3600;
 /** Jedna obchůzka pera kolem pobřeží. */
-const TRACE_MS = 16000;
+const TRACE_MS = 18000;
 
 /** Datum odkrytí slovy: „6. prosince“, s dnem v týdnu, když je do týdne. */
 export function revealDate(date: string, locale: Locale, today = new Date()): string {
@@ -209,40 +209,49 @@ export function ChartingFog({ charting, emerging, emergeFrom, frame }: FogProps)
           const pts = trace.pts;
           const n = pts.length;
           if (n > 4) {
-            const head = Math.floor(((now % TRACE_MS) / TRACE_MS) * n);
-            const tail = Math.floor(n * 0.6);
+            // hrot jede plynule (mezi body se dopočítá), tečky leží na pevných místech břehu: pero je klade
+            // a ony zůstávají, jen se postupně ztrácejí v mlze
+            const pos = ((now % TRACE_MS) / TRACE_MS) * n;
+            const head = Math.floor(pos);
+            const frac = pos - head;
+            const at = (idx: number) => pts[((idx % n) + n) % n];
+            const hp0 = at(head);
+            const hp1 = at(head + 1);
+            const hx = hp0[0] + (hp1[0] - hp0[0]) * frac;
+            const hy = hp0[1] + (hp1[1] - hp0[1]) * frac;
+            const tail = Math.floor(n * 0.62);
             ctx.fillStyle = rgba(ink, 1);
-            for (let k = 0; k < tail; k += 3) {
-              const p = pts[(head - k + n) % n];
-              ctx.globalAlpha = 0.85 * (1 - k / tail) ** 1.4;
+            for (let k = 0; k < tail; k += 1) {
+              const idx = head - k;
+              if ((((idx % n) + n) % n) % 3 !== 0) continue;
+              const p = at(idx);
+              // čerstvé tečky naskočí plynule, staré pomalu blednou
+              const age = (k + frac) / tail;
+              const fresh = Math.min(1, (k + frac) / 2.5);
+              ctx.globalAlpha = 0.85 * fresh * (1 - age) ** 1.5;
               ctx.beginPath();
               ctx.arc(p[0], p[1], 1.25 * u, 0, Math.PI * 2);
               ctx.fill();
             }
             ctx.globalAlpha = 1;
-            // plný tah těsně za hrotem
-            ctx.strokeStyle = rgba(ink, 0.9);
-            ctx.lineWidth = 2.1 * u;
+            // plný tah těsně za hrotem, končí přesně na hrotu
+            ctx.strokeStyle = rgba(ink, 0.88);
+            ctx.lineWidth = 2 * u;
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
             ctx.beginPath();
-            let started = false;
-            for (let k = 14; k >= 0; k -= 1) {
-              const p = pts[(head - k + n) % n];
-              const q = pts[(head - k - 1 + n) % n];
-              if (started && Math.hypot(p[0] - q[0], p[1] - q[1]) > 6) {
-                started = false;
-              }
-              if (!started) {
-                ctx.moveTo(p[0], p[1]);
-                started = true;
-              } else ctx.lineTo(p[0], p[1]);
+            ctx.moveTo(hx, hy);
+            let prev: [number, number] = [hx, hy];
+            for (let k = 0; k <= 12; k += 1) {
+              const p = at(head - k);
+              if (Math.hypot(p[0] - prev[0], p[1] - prev[1]) > 6) break;
+              ctx.lineTo(p[0], p[1]);
+              prev = p;
             }
             ctx.stroke();
-            const hp = pts[head % n];
             ctx.fillStyle = rgba(ink, 1);
             ctx.beginPath();
-            ctx.arc(hp[0], hp[1], 2.6 * u, 0, Math.PI * 2);
+            ctx.arc(hx, hy, 2.5 * u, 0, Math.PI * 2);
             ctx.fill();
           }
         }

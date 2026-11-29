@@ -263,9 +263,9 @@ const Rose = memo(function Rose({ at }: { at: [number, number] }) {
         </g>
       ))}
       {/* čep střelky jako na starých růžicích (znak atlasu tu nebyl: nesouměrný v souměrném kruhu, majitel 2026-11-29) */}
-      <circle cx={cx} cy={cy} r={9} className="sc-rose__pivot" />
-      <circle cx={cx} cy={cy} r={5.6} className="sc-rose__pivot sc-rose__pivot--inner" />
-      <circle cx={cx} cy={cy} r={1.9} className="sc-rose__pin" />
+      <circle cx={cx} cy={cy} r={17} className="sc-rose__pivot" />
+      <circle cx={cx} cy={cy} r={12.5} className="sc-rose__pivot sc-rose__pivot--inner" />
+      <circle cx={cx} cy={cy} r={3.2} className="sc-rose__pin" />
       <text x={cx} y={cy - 104} className="sc-rose__n">
         N
       </text>
@@ -340,8 +340,11 @@ const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds
                 }
               }}
             >
-              <path d={sh.coast} className="sc-shade" transform="translate(1.5 1.9)" />
+              {/* plastičnost: vržený stín na moře (jihovýchodně), nad zemí tón od světla k stínu */}
+              <path d={sh.coast} className="sc-cast" transform="translate(3.2 4.2)" />
+              <path d={sh.coast} className="sc-shade" transform="translate(1.2 1.5)" />
               <path d={sh.coast} className="sc-land" />
+              <path d={sh.coast} className="sc-tone" />
               {/* plastičnost: šrafy svahů, světlo od severozápadu */}
               <path d={sh.relief.shadow} className="sc-relief" />
               <path d={sh.relief.light} className="sc-relief sc-relief--light" />
@@ -449,9 +452,21 @@ function FlowMarks({ flows, size, className }: { flows: Flow[]; size: number; cl
 const SeaWaves = memo(function SeaWaves({ waves, viewBox }: { waves: Array<[number, number]>; viewBox: string }) {
   return (
     <>
+      {/* sady mají různé tempo (moře je nepravidelné); každá pátá vlnka je delší */}
       {[0, 1, 2].map((set) => (
-        <svg key={set} className="sc-waves__set" viewBox={viewBox} preserveAspectRatio="xMidYMid meet" aria-hidden="true" style={{ animationDelay: `${-(set * 2.33).toFixed(2)}s` }}>
-          {waves.map(([x, y], k) => (k % 3 === set ? <path key={k} d={`M${x - 9} ${y}q2.25 -2.6 4.5 0t4.5 0t4.5 0t4.5 0`} /> : null))}
+        <svg
+          key={set}
+          className="sc-waves__set"
+          viewBox={viewBox}
+          preserveAspectRatio="xMidYMid meet"
+          aria-hidden="true"
+          style={{ animationDelay: `${-(set * 1.9).toFixed(2)}s`, animationDuration: `${[4.6, 6.4, 8.8][set]}s` }}
+        >
+          {waves.map(([x, y], k) =>
+            k % 3 === set ? (
+              <path key={k} d={k % 5 === 0 ? `M${x - 15.75} ${y}q2.25 -2.6 4.5 0t4.5 0t4.5 0t4.5 0t4.5 0t4.5 0t4.5 0` : `M${x - 9} ${y}q2.25 -2.6 4.5 0t4.5 0t4.5 0t4.5 0`} />
+            ) : null,
+          )}
         </svg>
       ))}
     </>
@@ -575,12 +590,12 @@ const capital = (s: string) => (s ? s[0].toLocaleUpperCase('cs') + s.slice(1) : 
 function HubBar({ value, words }: { value: number; words: string[] }) {
   return (
     <span className="sc-hubbar">
-      <span>{words[value]}</span>
       <span className="sc-hubbar__cells" aria-hidden="true">
         {[0, 1, 2, 3, 4].map((k) => (
           <i key={k} className={k === value ? 'is-on' : undefined} />
         ))}
       </span>
+      <span>{words[value]}</span>
     </span>
   );
 }
@@ -1834,6 +1849,12 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       // Na celé mapě se kolečkem dolů (a posunem touchpadu) posouvá stránka, ne mapa: mapa není past.
       const atOverview = viewRef.current.w >= fitAllRef.current().w * 0.98;
       if (!immersiveRef.current && atOverview && !e.ctrlKey && (mouseLike ? dy > 0 : Math.abs(dy) > Math.abs(dx))) return;
+      // Kolečko nad prázdným stolem vedle archu mapy posouvá stránku (majitel 2026-11-30), ne mapu.
+      const v = viewRef.current;
+      const k = v.w / r.width;
+      const mx = v.x + px * k;
+      const my = v.y + py * k;
+      if (!immersiveRef.current && !e.ctrlKey && (mx < 0 || my < 0 || mx > CHART_W || my > CHART_H)) return;
       e.preventDefault();
       stopSail();
       if (mouseLike) zoomAt(Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0018)), px, py);
@@ -2573,6 +2594,12 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             <clipPath id="sc-sea">
               <rect x={38} y={38} width={CHART_W - 76} height={CHART_H - 76} />
             </clipPath>
+            {/* plastičnost ostrova: světlo od severozápadu, stín na jihovýchodě (každý ostrov podle svého obrysu) */}
+            <linearGradient id="sc-tone" x1="0.1" y1="0.05" x2="0.85" y2="0.95">
+              <stop offset="0" className="sc-tone__hi" />
+              <stop offset="0.42" className="sc-tone__mid" />
+              <stop offset="1" className="sc-tone__lo" />
+            </linearGradient>
           </defs>
           <rect className="sc-sea" x={-4000} y={-4000} width={CHART_W + 8000} height={CHART_H + 8000} />
           <rect className="sc-chart" x={0} y={0} width={CHART_W} height={CHART_H} />
@@ -3442,7 +3469,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
                     </button>
                     {id === 'tajemstvi' ? (
                       <a className="sc-card__hub-link" href={withBase(base, `/galerie-triad/#t-${sel.id}`)}>
-                        {locale === 'cs' ? 'Triáda v Galerii triád' : 'The triad in the Triad gallery'} →
+                        {locale === 'cs' ? 'Detail v Galerii triád' : 'Detail in the Triad gallery'} →
                       </a>
                     ) : null}
                   </li>
