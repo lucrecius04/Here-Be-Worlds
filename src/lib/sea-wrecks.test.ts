@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { worlds } from './worlds';
+import { scheduledWorlds, worlds } from './worlds';
 import { missingWreckTexts, staleWreckEntries, worldWrecks } from './sea-wrecks';
 import { slugifyChronicleHeading } from './chronicle-toc';
 import { WORLD_TRIAD_TYPES } from './triad-types';
 import legendData from '../../data/meta/sea-legends.json';
 
-const published = worlds.filter((w) => !w.draft);
+// i světy, které čekají na odkrytí: texty vraků a příšer musí být hotové předem
+const published = [...worlds.filter((w) => !w.draft), ...scheduledWorlds];
 
 describe('vraky na Moři světů', () => {
   it('každá fundamentální událost publikovaného světa má text a kotvu (data/meta/sea-wrecks.json)', () => {

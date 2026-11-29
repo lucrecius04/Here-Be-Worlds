@@ -22,7 +22,7 @@ import {
   themeCoverage,
 } from './compare';
 import type { World } from '../schemas/world';
-import { kinPublished } from './kin-worlds';
+import { kinCharted } from './kin-worlds';
 import { chapters } from './worlds';
 
 function axisStub(value: number): World['axes'] {
@@ -276,16 +276,16 @@ describe('affinityBreakdown: šest pilířů', () => {
 
 /* Skutečná data: výpočet musí sedět na světech doplněných o `kin` (kin-worlds.ts). */
 describe('příbuznost nad daty atlasu', () => {
-  const W = (id: string) => kinPublished.find((w) => w.id === id)!;
+  const W = (id: string) => kinCharted.find((w) => w.id === id)!;
 
   it('každý publikovaný svět má údaje pro triádu, vyprávění a paměť', () => {
-    const missing = kinPublished.filter((w) => !w.kin || w.kin.tools.length === 0).map((w) => w.id);
+    const missing = kinCharted.filter((w) => !w.kin || w.kin.tools.length === 0).map((w) => w.id);
     expect(missing).toEqual([]);
   });
 
   it('přesah do druhého archetypu je platný archetyp a liší se od hlavního', () => {
     const ids = new Set(chapters.map((c) => c.id));
-    const bad = kinPublished
+    const bad = kinCharted
       .filter((w) => w.secondaryChapterId && (!ids.has(w.secondaryChapterId) || w.secondaryChapterId === w.chapterId))
       .map((w) => w.id);
     expect(bad).toEqual([]);
@@ -304,14 +304,14 @@ describe('příbuznost nad daty atlasu', () => {
     expect(score.themes).toBe(22);
     expect(score.triad).toBe(8);
     expect(score.narration).toBe(6);
-    expect(kinshipLevel(W('dark-souls'), W('outer-wilds'), kinPublished)).toBe(4);
-    const halves = kinshipHalves(W('dark-souls'), W('outer-wilds'), kinPublished);
+    expect(kinshipLevel(W('dark-souls'), W('outer-wilds'), kinCharted)).toBe(4);
+    const halves = kinshipHalves(W('dark-souls'), W('outer-wilds'), kinCharted);
     expect(halves.nature).toBe(5);
     expect(halves.look).toBeLessThanOrEqual(3);
   });
 
   it('Dark Souls × Elden Ring zůstávají Sourozenci', () => {
-    expect(kinshipLevel(W('dark-souls'), W('elden-ring'), kinPublished)).toBe(5);
+    expect(kinshipLevel(W('dark-souls'), W('elden-ring'), kinCharted)).toBe(5);
   });
 
   it('Undertale × Inscryption: žádný společný způsob, ale společné kruhy Zákulisí a Hráč', () => {
@@ -327,12 +327,12 @@ describe('příbuznost nad daty atlasu', () => {
     const d = W('tides-of-numenera');
     /* stejný výsledek nad celým atlasem, nad dvojicí samotnou i nad atlasem plným kopií jednoho světa */
     const clones = Array.from({ length: 30 }, (_, i) => ({ ...a, id: `klon-${i}` })) as World[];
-    for (const pool of [kinPublished, [a, b], [...kinPublished, ...clones]]) {
+    for (const pool of [kinCharted, [a, b], [...kinCharted, ...clones]]) {
       expect(kinshipLevel(a, b, pool)).toBe(5);
       expect(kinshipLevel(c, d, pool)).toBe(4);
-      expect(kinshipHalves(c, d, pool)).toEqual(kinshipHalves(c, d, kinPublished));
+      expect(kinshipHalves(c, d, pool)).toEqual(kinshipHalves(c, d, kinCharted));
     }
-    expect(kinshipCutoffs(kinPublished)).toEqual([...KINSHIP_CUTOFFS.percent]);
+    expect(kinshipCutoffs(kinCharted)).toEqual([...KINSHIP_CUTOFFS.percent]);
   });
 
   it('pojistka: Sourozenci mají aspoň čtyři pilíře s výraznou nebo silnou shodou', () => {
@@ -346,16 +346,16 @@ describe('příbuznost nad daty atlasu', () => {
     /* totéž uvnitř trojice: podoba nesená jediným silným vláknem není „podobou sourozenci“ */
     expect(strongPillarCount(c, d, 'look')).toBe(1);
     expect(kinshipHalves(c, d).look).toBe(4);
-    for (let i = 0; i < kinPublished.length; i += 1)
-      for (let j = i + 1; j < kinPublished.length; j += 1)
-        if (kinshipLevel(kinPublished[i], kinPublished[j]) === 5)
-          expect(strongPillarCount(kinPublished[i], kinPublished[j])).toBeGreaterThanOrEqual(SIBLING_MIN_STRONG_PILLARS);
+    for (let i = 0; i < kinCharted.length; i += 1)
+      for (let j = i + 1; j < kinCharted.length; j += 1)
+        if (kinshipLevel(kinCharted[i], kinCharted[j]) === 5)
+          expect(strongPillarCount(kinCharted[i], kinCharted[j])).toBeGreaterThanOrEqual(SIBLING_MIN_STRONG_PILLARS);
   });
 
   it('kalibrace hranic: stupně zůstávají rozumně obsazené (po změně koeficientů přeměřit)', () => {
     const counts = [0, 0, 0, 0, 0, 0];
-    for (let i = 0; i < kinPublished.length; i += 1)
-      for (let j = i + 1; j < kinPublished.length; j += 1) counts[kinshipLevel(kinPublished[i], kinPublished[j])] += 1;
+    for (let i = 0; i < kinCharted.length; i += 1)
+      for (let j = i + 1; j < kinCharted.length; j += 1) counts[kinshipLevel(kinCharted[i], kinCharted[j])] += 1;
     const total = counts.reduce((x, y) => x + y, 0);
     const share = (level: number) => counts[level] / total;
     expect(share(5)).toBeGreaterThan(0.01);

@@ -800,6 +800,8 @@ export const ui: Record<Locale, UiTree> = {
       notSpoilers: 'Místem bez spoilerů|Kroniky vyprávějí kompletní příběh, včetně klíčových zvratů a konců. Máš-li hru teprve rozehranou, začni raději u charakteru světa.',
       nextTitle: 'Co se chystá',
       nextWriting: 'Právě píšeme kroniku',
+      nextReveal: 'Další svět se z mlhy vynoří {date}.',
+      nextRevealSea: 'Na Moři světů ho už kartografové mapují',
       more: 'Dál v atlasu',
       body: `Tento projekt vznikl z docela obyčejné zvědavosti a celoživotní fascinace dějinami, mytologií a vyprávěním příběhů. Když procházíme skvělým herním světem, málokdy vnímáme jen samotné úkoly na obrazovce. Přitahuje nás i to, co leží v pozadí – polorozpadlé chrámy bohů, na jejichž jména už místní zapomněli, ozvěny dávných občanských válek, podivné zákony magie nebo politické napětí, které visí ve vzduchu onoho přístavního města. Ty nejlepší fiktivní vesmíry totiž nepůsobí jako kulisy postavené kolem hráče, ale spíš jako místa, která žila dávno před námi a budou žít i poté, co odložíme ovladač.
 
@@ -1616,6 +1618,8 @@ Berte prosím tento atlas jako skromnou poctu všem scenáristům, designérům 
       notSpoilers: 'A spoiler-free zone|The chronicles tell the complete story, key twists and endings included. If you have only just started a game, begin with the world character.',
       nextTitle: 'What is coming',
       nextWriting: 'We are now writing the chronicle of',
+      nextReveal: 'The next world rises from the fog on {date}.',
+      nextRevealSea: 'On the Sea of Worlds the cartographers are already charting it',
       more: 'Further in the atlas',
       body: `This project grew out of fairly ordinary curiosity and a lifelong fascination with history, mythology, and storytelling. When we move through a great game world, we rarely take in only the tasks on the screen. We are drawn to what lies in the background – half-ruined temples of gods whose names the locals have already forgotten, echoes of ancient civil wars, strange laws of magic, or the political tension hanging in the air of that harbour city. The best fictional universes do not feel like sets built around the player, but rather like places that lived long before us and will go on living after we put the controller down.
 

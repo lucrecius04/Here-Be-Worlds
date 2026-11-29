@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AboutPage from '../../components/about/AboutPage';
-import { worlds, chapters } from '../../lib/worlds';
+import { worlds, chapters, scheduledWorlds } from '../../lib/worlds';
 import { chronicleStats } from '../../lib/chronicle-toc';
 import { mostRecentAdded } from '../../lib/atlas-news';
 import upcoming from '../../../data/meta/upcoming.json';
@@ -41,5 +41,6 @@ const latest = mostRecentAdded(published);
     stats={stats}
     latest={latest ? { id: latest.id, title: latest.gameTitle } : null}
     next={upcoming.next}
+    nextReveal={scheduledWorlds[0]?.publishAt ?? null}
   />
 </BaseLayout>

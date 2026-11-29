@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { riddlePool, riddleCounts, redact, leaksTitle, chronicleMottos } from './riddles';
 import { RIDDLE_KINDS, riddleSlot } from './riddle-day';
-import { worlds } from './worlds';
+import { scheduledWorlds, worlds } from './worlds';
 
 const pool = riddlePool();
 const all = Object.values(pool).flat();
@@ -15,8 +15,10 @@ const clueTexts = (r: (typeof all)[number]) =>
 
 describe('zásobník hádanek', () => {
   it('má od každého druhu dost hádanek', () => {
-    for (const kind of RIDDLE_KINDS) expect(pool[kind].length, kind).toBeGreaterThanOrEqual(20);
-    expect(all.length).toBeGreaterThan(600);
+    // s plným atlasem aspoň 20 od druhu; při postupném odkrývání (část světů a putování ještě skrytá) aspoň jedna
+    const full = scheduledWorlds.length === 0;
+    for (const kind of RIDDLE_KINDS) expect(pool[kind].length, kind).toBeGreaterThanOrEqual(full ? 20 : 1);
+    if (full) expect(all.length).toBeGreaterThan(600);
   });
 
   it('každá hádanka má tři různé možnosti a mezi nimi správnou', () => {

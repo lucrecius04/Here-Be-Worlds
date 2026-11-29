@@ -40,7 +40,7 @@ const { READY } = await import('../src/lib/trail-images.ts');
 const { markSvg, SAIL_VIEWBOX } = await import('../src/lib/brand-mark.ts');
 const seaLib = await import('../src/lib/sea-chart.ts');
 const { windingPath } = await import('../src/lib/sky.ts');
-const { kinWorlds } = await import('../src/lib/kin-worlds.ts');
+const { kinWorlds, kinCharted } = await import('../src/lib/kin-worlds.ts');
 const { kinshipRanking } = await import('../src/lib/compare.ts');
 const worlds = JSON.parse(readFileSync(join(root, 'data/worlds.json'), 'utf8')).worlds.filter((w) => !w.draft);
 const chapters = JSON.parse(readFileSync(join(root, 'data/meta/chapters.json'), 'utf8')).chapters;
@@ -268,8 +268,11 @@ function islandHtml(w) {
   const chart = JSON.parse(readFileSync(join(root, 'data/meta/sea-chart.json'), 'utf8'));
   const pos = chart.worlds;
   const kin = new Map(kinWorlds.map((k) => [k.id, k]));
+  // postupné odkrývání: karta ukazuje Moře v den, kdy se ostrov vynoří (jen světy zveřejněné do toho dne)
+  const day = w.publishAt ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Prague' }).format(new Date());
+  const shownThen = new Set(worlds.filter((x) => !x.publishAt || x.publishAt <= day).map((x) => x.id));
   const isl = worlds
-    .filter((x) => pos[x.id])
+    .filter((x) => pos[x.id] && shownThen.has(x.id))
     .map((x) => {
       const [px, py] = pos[x.id];
       const scope = x.metadata.spatialScope.en;
@@ -278,7 +281,7 @@ function islandHtml(w) {
   const me = isl.find((i) => i.id === w.id);
   const shapes = new Map(isl.map((i) => [i.id, seaLib.islandShape(i.id, i.x, i.y, i.r, i.arch, { depth: i.depth, myth: i.myth })]));
   const self = kin.get(w.id);
-  const near = kinshipRanking(self, kinWorlds.filter((k) => !k.draft), 3).map((r) => r.world.id);
+  const near = kinshipRanking(self, kinCharted.filter((k) => shownThen.has(k.id)), 3).map((r) => r.world.id);
   const nearSet = new Set(near);
   // ostrov a jeho nejbližší příbuzní se vepíšou do obdélníku vpravo nad patkou (jako plavba na kartě Moře);
   // měřítko má strop, aby osamělý ostrov nebyl přes celou kartu

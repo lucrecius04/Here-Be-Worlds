@@ -18,7 +18,7 @@ type RGB = [number, number, number];
 const rgba = (c: RGB, a: number) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
 
 /** Barva z proměnné CSS (color-mix vrací color(srgb …) v rozsahu 0–1). */
-function cssColor(root: Element, name: string): RGB {
+export function cssColor(root: Element, name: string): RGB {
   const probe = document.createElement('span');
   probe.style.display = 'none';
   probe.style.color = `var(${name})`;

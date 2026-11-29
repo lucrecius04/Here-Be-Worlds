@@ -668,6 +668,35 @@ export function beaconSpot(isl: ChartIsland, all: ChartIsland[], harbours: Harbo
   return { id: isl.id, x: best.x, y: best.y, angle: best.angle };
 }
 
+/**
+ * Bóje „Nově zmapováno“ (postupné odkrývání): plave kousek před pobřežím na straně s nejvolnějším mořem,
+ * mimo jih (jméno), přístavy a směr `avoid` (maják, když stojí u stejného ostrova).
+ */
+export function buoySpot(isl: ChartIsland, all: ChartIsland[], harbours: Harbour[] = [], avoid: number | null = null): { x: number; y: number; angle: number } {
+  const shore = outline(isl);
+  let best = { score: -Infinity, angle: 0, x: isl.x + isl.r + 20, y: isl.y };
+  for (let k = 0; k < 24; k += 1) {
+    const angle = norm((k / 24) * TAU);
+    if (Math.abs(norm(angle - SOUTH)) < SOUTH_HALF) continue;
+    const reach = shore.at(angle) + 22;
+    const x = isl.x + Math.cos(angle) * reach;
+    const y = isl.y + Math.sin(angle) * reach;
+    let clear = 200;
+    for (const o of all) {
+      if (o.id === isl.id) continue;
+      clear = Math.min(clear, Math.hypot(o.x - x, o.y - y) - (o.arch ? o.r * ARCH_REACH : o.r));
+    }
+    clear = Math.min(clear, x - 50, CHART_W - 50 - x, y - 50, CHART_H - 50 - y);
+    let score = clear;
+    for (const h of harbours) if (Math.abs(norm(h.angle - angle)) < 0.55) score -= 60;
+    if (avoid !== null && Math.abs(norm(avoid - angle)) < 1) score -= 120;
+    // bóje ráda na severovýchodě (čte se jako první, po směru čtení od jména)
+    score += Math.cos(angle + Math.PI / 4) * 8;
+    if (score > best.score) best = { score, angle, x, y };
+  }
+  return { x: best.x, y: best.y, angle: best.angle };
+}
+
 /** Vrak u ostrova (pohled Vraky): bod na lince hloubky a směr od středu ostrova. */
 export type WreckSpot = { x: number; y: number; angle: number };
 

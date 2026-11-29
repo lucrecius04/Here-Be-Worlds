@@ -11,6 +11,8 @@ type Props = {
   stats: Stats;
   latest: { id: string; title: LocalizedString } | null;
   next: string;
+  /** Den, kdy se odkryje další svět (postupné odkrývání), jméno zůstává tajné. */
+  nextReveal?: string | null;
 };
 
 const NOT_ITEMS = ['about.notReviews', 'about.notGuide', 'about.notNews', 'about.notOfficial', 'about.notSpoilers'] as const;
@@ -30,7 +32,7 @@ function paragraphs(text: string): string[] {
 }
 
 /** O projektu: autorský text vlevo (beze změny), vpravo poznámka o AI a cesty dál po atlasu. */
-export default function AboutPage({ base, stats, latest, next }: Props) {
+export default function AboutPage({ base, stats, latest, next, nextReveal = null }: Props) {
   const locale = useLocale();
   const body = paragraphs(uiT('about.body', locale));
   const note = uiT('about.note', locale).trim();
@@ -85,6 +87,15 @@ export default function AboutPage({ base, stats, latest, next }: Props) {
             {next ? (
               <p className="about-page__next">
                 {uiT('about.nextWriting', locale)} <em>{next}</em>
+              </p>
+            ) : null}
+            {nextReveal ? (
+              <p className="about-page__next">
+                {uiT('about.nextReveal', locale).replace(
+                  '{date}',
+                  new Intl.DateTimeFormat(locale === 'cs' ? 'cs' : 'en-GB', { day: 'numeric', month: 'long' }).format(new Date(`${nextReveal}T12:00:00`)),
+                )}{' '}
+                <a href={withBase(base, '/more-svetu/')}>{uiT('about.nextRevealSea', locale)} →</a>
               </p>
             ) : null}
             {latest ? (

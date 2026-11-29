@@ -15,7 +15,7 @@
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { kinWorlds as worlds } from '../src/lib/kin-worlds.ts';
+import { kinCharted as worlds } from '../src/lib/kin-worlds.ts';
 import { affinityPercent, kinshipRanking } from '../src/lib/compare.ts';
 import { chapters } from '../src/lib/worlds.ts';
 import { CHART_W, CHART_H, islandRadius, isArchipelago, footprint, islandShape, regionLines, regionBox } from '../src/lib/sea-chart.ts';
@@ -26,6 +26,7 @@ const all = process.argv.includes('--all');
 type Saved = { worlds: Record<string, [number, number]>; regions: Record<string, [number, number]>; rose: [number, number]; empty: [number, number] };
 const previous: Saved | null = !all && existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
 
+// kinCharted = i světy, které čekají na odkrytí (publishAt): místo na Moři musí mít předem, mapa se v den odkrytí nepřepočítává
 const W = worlds.filter((w) => !w.draft);
 const n = W.length;
 const radius = W.map((w) => islandRadius(w.metadata.spatialScope.en));

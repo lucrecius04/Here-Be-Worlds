@@ -1,4 +1,5 @@
 import type { World } from '../schemas/world';
+import { HIDDEN_WORLDS } from './reveal';
 
 /**
  * Tematické stezky: ručně sestavené výběry světů napříč archetypy.
@@ -26,7 +27,8 @@ const def = (id: string, key: string, members: string[], themes: string[]): Trai
   match: (world) => members.includes(world.id),
 });
 
-export const TRAILS: TrailDef[] = [
+/** Všechna putování včetně těch, která čekají na odkrytí některého světa. */
+export const ALL_TRAILS: TrailDef[] = [
   def('gods-burden', 'gods', ['baldurs-gate', 'diablo', 'dark-souls', 'elden-ring', 'pillars-of-eternity', 'hades', 'elder-scrolls'], ['gods', 'faith', 'power-and-dominion', 'free-will-and-fate']),
   def('cursed-legacy', 'curse', ['bloodborne', 'dragon-age', 'horizon', 'assassins-creed', 'path-of-exile', 'nier-automata'], ['guilt-and-redemption', 'uncovering-the-past', 'civilizational-collapse']),
   def('free-will', 'will', ['bioshock', 'baldurs-gate', 'the-witcher', 'xenoblade', 'half-life', 'deus-ex'], ['free-will-and-fate', 'identity-and-existence', 'conspiracy', 'power-and-dominion']),
@@ -50,6 +52,12 @@ export const TRAILS: TrailDef[] = [
   def('true-names', 'names', ['dishonored', 'undertale', 'dragon-age', 'elder-scrolls', 'control', 'tides-of-numenera'], ['identity-and-existence', 'power-and-dominion', 'gods']),
   def('contagion', 'contagion', ['halo', 'starcraft', 'warcraft', 'diablo', 'elden-ring', 'pathfinder'], ['survival', 'identity-and-existence', 'civilizational-collapse']),
 ];
+
+/**
+ * Putování na webu: jen ta, jejichž světy jsou všechny zveřejněné (postupné odkrývání, src/lib/reveal.ts).
+ * Esej mluví o všech světech putování, proto se putování otevře až s posledním z nich.
+ */
+export const TRAILS: TrailDef[] = ALL_TRAILS.filter((trail) => trail.members.every((id) => !HIDDEN_WORLDS.has(id)));
 
 /** České adresy stránek stezek (/putovani/<slug>/); stejný slug má soubor eseje v content/trails. */
 export const TRAIL_SLUGS: Record<string, string> = {

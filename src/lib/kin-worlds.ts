@@ -6,7 +6,7 @@
  * a hotové světy se do prohlížeče posílají jako data stránky.
  */
 import type { KinFacts, LocalizedString, World } from '../schemas/world';
-import { chapters, themeTaxonomy, worlds } from './worlds';
+import { chapters, scheduledWorlds, themeTaxonomy, worlds } from './worlds';
 import { PILLAR_LABEL, evidenceItems, kinshipBonds, type Evidence, type EvidenceCtx, type KinLabels, type KinshipBonds } from './kin-evidence';
 import type { PillarKey } from './compare';
 import { t, uiT, type Locale } from './i18n';
@@ -47,6 +47,15 @@ export const kinWorlds: World[] = worlds.map((w) => {
 });
 
 export const kinPublished: World[] = kinWorlds.filter((w) => !w.draft);
+
+/**
+ * Zveřejněné světy i ty, které čekají na odkrytí (src/lib/reveal.ts), jako by už byly venku. Pro kontrolu
+ * dat a kalibraci (testy, skript Moře světů): stupně příbuznosti a místa na mapě musí sedět i na celý atlas.
+ */
+const waiting = new Set(scheduledWorlds.map((w) => w.id));
+export const kinCharted: World[] = kinWorlds
+  .filter((w) => !w.draft || waiting.has(w.id))
+  .map((w) => (waiting.has(w.id) ? { ...w, draft: false } : w));
 
 /** Názvy pro důkazy příbuznosti: typy triády, způsoby a kruhy vyprávění. */
 const byId = (list: Array<{ id: string; label: LocalizedString }>) => Object.fromEntries(list.map((x) => [x.id, x.label]));

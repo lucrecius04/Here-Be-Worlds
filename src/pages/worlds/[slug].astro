@@ -10,6 +10,7 @@ import {
   resolveRelatedWorlds,
 } from '../../lib/worlds';
 import { kinWorlds, relatedBonds } from '../../lib/kin-worlds';
+import { scheduledWorlds } from '../../lib/worlds';
 import { t } from '../../lib/i18n';
 import { TRAILS, trailSlug } from '../../lib/trails';
 import { publishedEssayFor } from '../../lib/trail-pages';
@@ -17,7 +18,9 @@ import { trailImages } from '../../lib/trail-images';
 import { chronicleImageSizes } from '../../lib/chronicle-images';
 
 export function getStaticPaths() {
-  return worlds.map((w) => ({ params: { slug: w.id } }));
+  // svět, který čeká na odkrytí (publishAt v budoucnosti), stránku ještě nemá; drafty a vzorky ano (náhled)
+  const waiting = new Set(scheduledWorlds.map((w) => w.id));
+  return worlds.filter((w) => !waiting.has(w.id)).map((w) => ({ params: { slug: w.id } }));
 }
 
 const { slug } = Astro.params;

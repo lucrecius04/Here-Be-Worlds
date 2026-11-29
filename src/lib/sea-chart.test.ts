@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { worlds } from './worlds';
+import { scheduledWorlds, worlds } from './worlds';
 import { CHART_W, CHART_H, beaconSpot, islandRadius, isArchipelago, islandShape, scopeKey } from './sea-chart';
 import chart from '../../data/meta/sea-chart.json';
 
 // Moře světů: polohy ostrovů jsou zmražené v data/meta/sea-chart.json (npm run sea-chart).
 const positions = chart.worlds as Record<string, [number, number]>;
-const published = worlds.filter((w) => !w.draft);
+// i světy, které čekají na odkrytí: místo na mapě mají předem a nesmějí nic překrývat
+const published = [...worlds.filter((w) => !w.draft), ...scheduledWorlds];
 
 describe('mapa známých světů (sea-chart)', () => {
   it('každý publikovaný svět má na mapě místo – po přidání světa spusť `npm run sea-chart`', () => {

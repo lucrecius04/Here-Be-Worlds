@@ -4,6 +4,12 @@ Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje
 
 Naposledy aktualizováno: 2026-11-27.
 
+## Co se dělalo 2026-11-29: postupné odkrývání a „Právě mapujeme“
+
+- Mechanika postupného odkrývání je hotová (`publishAt`, denní cron, putování se otevře s posledním světem, O atlasu → Co se chystá), zatím bez dat. Popis a **návrh pořadí 25 + 18** v `docs/odkryvani.md`; čeká na majitele (varianta A/B, den startu, rytmus).
+- Moře světů: ostrov v mlze „Právě mapujeme“ a bóje „Nově zmapováno“ s vynořením. Náhled `/more-svetu/?navrh`.
+- Zkouška budoucnosti: dočasně dát `publishAt` do `worlds.json` a `HBW_TODAY=2026-12-08 npm run build` (nepushovat).
+
 ## Co se dělalo 2026-11-27
 
 - **Znak O2** je jediná podoba (favicony, karty pro sdílení, hlavička, patička); přepínač podob je pryč. Popis v CLAUDE.md a `docs/znacka.md`.

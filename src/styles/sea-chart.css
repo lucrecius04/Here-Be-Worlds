@@ -4218,3 +4218,146 @@ html.sc-locked body {
   z-index: 5;
   max-width: none;
 }
+
+/* ---------- postupné odkrývání (2026-11-29, Charting.tsx): ostrov, který právě mapujeme, a nově zmapované ---------- */
+/* Mapovaný ostrov: jen tečkovaný břeh bez výplně a barvy; mlhu a pero kartografa kreslí plátno .sc-charting-fog. */
+.sc-charting__coast {
+  fill: none;
+  stroke: var(--sc-muted);
+  stroke-width: 1.1;
+  stroke-dasharray: 1.4 3.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.sc-charting__label,
+.sc-charting__date {
+  font-family: var(--font-mono);
+  fill: var(--sc-muted);
+  stroke: var(--sc-chart);
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.sc-charting__label {
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+.sc-charting__date {
+  letter-spacing: 0.04em;
+  font-style: italic;
+  font-family: var(--font-text);
+}
+.sc-charting-hit path,
+.sc-charting-hit circle {
+  fill: transparent;
+  stroke: none;
+  cursor: pointer;
+}
+.sc-charting-hit:focus {
+  outline: none;
+}
+.sc-charting-hit:focus-visible circle {
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+.sc-key__charting {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-dasharray: 1 2.4;
+  stroke-linecap: round;
+}
+.sc-legend .sc-key__charting {
+  stroke: var(--sc-muted);
+}
+/* Bóje „Nově zmapováno“: rytý kužel se zlatým pruhem a hvězdičkou; houpe se po krocích (plynulý pohyb patří plátnu). */
+.sc-buoy__sea,
+.sc-buoy__line {
+  fill: none;
+  stroke: var(--sc-ink);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.sc-buoy__sea {
+  stroke-opacity: 0.6;
+}
+.sc-buoy__body {
+  fill: var(--sc-chart);
+  stroke: var(--sc-ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sc-buoy__band,
+.sc-buoy__star {
+  fill: var(--sc-gold);
+  stroke: var(--sc-ink);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sc-buoy__bob {
+  transform-origin: 0 0.4px;
+  transform-box: view-box;
+  animation: sc-buoy-bob 3.2s steps(4, jump-none) infinite alternate;
+}
+@keyframes sc-buoy-bob {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+.sc-buoy__label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  fill: var(--sc-gold);
+  stroke: var(--sc-chart);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.sc-key__beacon .sc-buoy__label,
+.sc-legend .sc-buoy__label {
+  display: none;
+}
+
+/* Vynoření nově zmapovaného ostrova: do začátku leží v mlze (bledý), pak se rozsvítí po krocích (EMERGE_MS). */
+.sc-island.is-emerging,
+.sc-sea-of.is-emerging,
+.sc-name.is-emerging,
+.sc-buoy-wrap.is-emerging {
+  opacity: 0.08;
+}
+.sc-island.is-emerging.is-rising,
+.sc-sea-of.is-emerging.is-rising,
+.sc-name.is-emerging.is-rising {
+  animation: sc-emerge 3.6s steps(12, jump-end) forwards;
+}
+@keyframes sc-emerge {
+  from {
+    opacity: 0.08;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-buoy__bob,
+  .sc-island.is-emerging.is-rising,
+  .sc-sea-of.is-emerging.is-rising,
+  .sc-name.is-emerging.is-rising {
+    animation: none;
+    opacity: 1;
+  }
+}
+/* okno mapovaného ostrova: linka nahoře v barvě kraje, šířka jako okno vraku */
+.sc-cnote {
+  width: 19rem;
+  border-top-color: var(--hue, var(--sc-ink));
+}

@@ -16,7 +16,7 @@ import type { LocalizedString } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
-import { CHART_W, CHART_H, beaconSpot, harbourPlan, islandShape, REGION_FONT, REGION_TRACK, voyageLegs, waterRings } from '../../lib/sea-chart';
+import { CHART_W, CHART_H, beaconSpot, buoySpot, harbourPlan, islandShape, REGION_FONT, REGION_TRACK, voyageLegs, waterRings } from '../../lib/sea-chart';
 import type { FogSpec, Harbour, IslandShape } from '../../lib/sea-chart';
 import { CLIMATES, LANDMARKS, LENSES, LENS_HUES, isLens, FOG_WORDS, WATER_WORDS, COMPASS_WORDS } from '../../lib/sea-signs';
 import type { Climate, Landmark, LensId } from '../../lib/sea-signs';
@@ -34,6 +34,7 @@ import { BOAT_TRANSFORM, FEATHER, HULL, OPEN_RING, WAVE, WAVE_TRANSFORM } from '
 import type { VoyageLog } from '../../lib/voyage-log';
 import { dbg } from './debug';
 import { BEACON_PX, BeaconLight, LANTERN, LighthouseGlyph, SeaReveal } from './Beacon';
+import { BuoyGlyph, ChartingFog, ChartingMark, ChartingNote, EMERGE_MS, revealDate, type ChartingIsle } from './Charting';
 import { featuredWorldIndex } from '../../lib/calendar';
 import { DebugPanel } from './DebugPanel';
 import type { TrailImage } from '../../lib/trail-images';
@@ -148,6 +149,12 @@ type Props = {
   wrecks: Record<string, WreckMark[]>;
   /** Příšery (pohled Příšery); neschválené jen s ?navrh v adrese. */
   legends: Legend[];
+  /** Ostrov, který právě mapujeme: příští svět k odkrytí (obrys bez jména), nebo null. */
+  charting: ChartingIsle | null;
+  /** Nově zmapované ostrovy (odkryté v posledních dnech): bóje a vynoření při první návštěvě. */
+  fresh: string[];
+  /** Náhled obojího pro majitele (?navrh), dokud nic nečeká na odkrytí. */
+  preview: { charting: ChartingIsle; fresh: string[] } | null;
 };
 
 type View = { x: number; y: number; w: number };
@@ -289,12 +296,16 @@ type IslandsProps = {
   labels: Record<string, string>;
   onPick: (id: string) => void;
   onHover: (id: string | null) => void;
+  /** Nově zmapované ostrovy, které se teprve vynoří (leží v mlze), a zda už se vynořují. */
+  emerging?: Set<string>;
+  rising?: boolean;
 };
 
 /* Základní mapa je čistá: ostrov, linky hloubky a mýtický čas. Všechno ostatní (počasí, dominanta, tajemství,
    vody, kompas) patří pohledům a kreslí se ve vrchní vrstvě (`LensMarks`). */
-const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds, selected, hovered, labels, onPick, onHover }: IslandsProps) {
+const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds, selected, hovered, labels, onPick, onHover, emerging, rising }: IslandsProps) {
   const dimmed = (id: string) => (focusIds ? !focusIds.has(id) : false);
+  const em = (id: string) => (emerging?.has(id) ? (rising ? ' is-emerging is-rising' : ' is-emerging') : '');
   // Moře mělčích ostrovů se kreslí přes moře hlubších, takže se linky sousedů nekříží.
   const seaOrder = useMemo(() => [...islands].sort((a, b) => b.depth - a.depth || (b.myth ? 1 : 0) - (a.myth ? 1 : 0)), [islands]);
   return (
@@ -304,7 +315,7 @@ const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds
           const sh = shapes.get(i.id)!;
           if (!sh.depths.length && !sh.myth) return null;
           return (
-            <g key={i.id} className={`sc-sea-of${dimmed(i.id) ? ' is-dim' : ''}`} style={styles.get(i.id)}>
+            <g key={i.id} className={`sc-sea-of${dimmed(i.id) ? ' is-dim' : ''}${em(i.id)}`} style={styles.get(i.id)}>
               {/* od nejvzdálenější linky k pobřeží: výplň v barvě papíru spojí linky souostroví do jednoho obrysu */}
               {sh.myth ? <path d={sh.myth} className="sc-water sc-water--myth" /> : null}
               {sh.depths.map((d, k) => <path key={k} d={d} className="sc-water" style={{ strokeOpacity: Math.max(0.14, 0.6 - 0.047 * k) }} />).reverse()}
@@ -315,7 +326,7 @@ const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds
       <g className="sc-islands">
         {islands.map((i) => {
           const sh = shapes.get(i.id)!;
-          const cls = ['sc-island', toned && styles.has(i.id) ? 'is-toned' : '', dimmed(i.id) ? 'is-dim' : '', selected === i.id ? 'is-selected' : '', hovered === i.id ? 'is-hover' : ''].join(' ');
+          const cls = ['sc-island', toned && styles.has(i.id) ? 'is-toned' : '', dimmed(i.id) ? 'is-dim' : '', selected === i.id ? 'is-selected' : '', hovered === i.id ? 'is-hover' : ''].join(' ') + em(i.id);
           return (
             <g
               key={i.id}
@@ -724,7 +735,7 @@ function LogPage({
   );
 }
 
-export default function SeaChart({ base, islands: rawIslands, regions, trails, themes, rose, empty, waves, stamp, daily, wrecks, legends: allLegends }: Props) {
+export default function SeaChart({ base, islands: allIslands, regions, trails, themes, rose, empty, waves, stamp, daily, wrecks, legends: allLegends, charting: realCharting, fresh: realFresh, preview }: Props) {
   const locale = useLocale();
   /* příšery: schválené legendy, s ?navrh v adrese i návrhy (jen prohlížeč toho, kdo ho zapne) */
   const [draftLegends, setDraftLegends] = useState(false);
@@ -732,6 +743,13 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
     setDraftLegends(new URLSearchParams(window.location.search).has('navrh'));
   }, []);
   const legends = useMemo(() => allLegends.filter((l) => l.approved || draftLegends), [allLegends, draftLegends]);
+  /* postupné odkrývání: s ?navrh náhled (předposlední svět atlasu jako mapovaný, poslední jako nově zmapovaný) */
+  const charting = realCharting ?? (draftLegends && preview ? preview.charting : null);
+  const fresh = realFresh.length || !draftLegends || !preview ? realFresh : preview.fresh;
+  const rawIslands = useMemo(() => {
+    const hide = !realCharting && draftLegends && preview ? preview.charting.id : null;
+    return hide ? allIslands.filter((i) => i.id !== hide).map((i) => ({ ...i, kin: i.kin.filter((k) => k.id !== hide) })) : allIslands;
+  }, [allIslands, realCharting, draftLegends, preview]);
   const islands = useMemo(
     () => rawIslands.map((i) => ({ ...i, wrecks: wrecks[i.id] ?? [], legends: legends.filter((l) => l.worlds.includes(i.id)).map((l) => l.id) })),
     [rawIslands, wrecks, legends],
@@ -934,6 +952,46 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
       window.removeEventListener('keydown', skip, true);
     };
   }, [intro]);
+  /* ---------- postupné odkrývání: ostrov, který právě mapujeme, a nově zmapované (Charting.tsx) ---------- */
+  const [chartingOpen, setChartingOpen] = useState(false);
+  /** Nově zmapované ostrovy, které se tomuto čtenáři ještě nevynořily (hbw_sea_seen); s ?navrh vždy. */
+  const [emergingIds, setEmergingIds] = useState<string[]>([]);
+  const [emergeFrom, setEmergeFrom] = useState(0);
+  const freshKey = fresh.join(',');
+  useEffect(() => {
+    if (!fresh.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const previewing = !realFresh.length;
+    let seen: string[] = [];
+    try {
+      seen = JSON.parse(localStorage.getItem('hbw_sea_seen') ?? '[]');
+    } catch {
+      /* bez úložiště se ostrov vynoří při každé návštěvě */
+    }
+    const ids = fresh.filter((id) => previewing || !seen.includes(id));
+    if (!ids.length) return;
+    setEmergingIds(ids);
+    if (!previewing) {
+      try {
+        localStorage.setItem('hbw_sea_seen', JSON.stringify([...new Set([...seen, ...ids])].slice(-60)));
+      } catch {
+        /* nic */
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [freshKey]);
+  // vynořit až po úvodním vynoření mapy (rozsvícení majáku)
+  useEffect(() => {
+    if (!emergingIds.length || !lightFrom || emergeFrom) return;
+    const id = window.setTimeout(() => setEmergeFrom(performance.now()), 500);
+    return () => window.clearTimeout(id);
+  }, [emergingIds, lightFrom, emergeFrom]);
+  useEffect(() => {
+    if (!emergeFrom) return;
+    const id = window.setTimeout(() => setEmergingIds([]), EMERGE_MS + 300);
+    return () => window.clearTimeout(id);
+  }, [emergeFrom]);
+  const emergingSet = useMemo(() => new Set(emergingIds), [emergingIds]);
+
   const shapes = useMemo(
     () =>
       new Map(
@@ -1197,6 +1255,7 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
       const isl = byId.get(id);
       if (!isl) return;
       setSelected(id);
+      setChartingOpen(false);
       setLegend(false);
       setRegion(null);
       setLens('mapa');
@@ -1492,6 +1551,26 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
     setTale(null);
     writeUrl({ jen: null });
   }, []);
+
+  /** Ostrov, který právě mapujeme: malé okno s datem; z legendy (`fly`) k němu mapa i dopluje. */
+  const openCharting = useCallback(
+    (fly = false) => {
+      if (!charting) return;
+      setNote(null);
+      setWreckOpen(null);
+      setTale(null);
+      setSelected(null);
+      writeUrl({ ostrov: null });
+      setChartingOpen(true);
+      setTouched(true);
+      if (fly) {
+        const w = Math.min(viewRef.current.w, narrow ? 460 : 680);
+        flyTo({ x: charting.x - w / 2, y: charting.y - (w * aspect) / 2, w });
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [charting, narrow, aspect, flyTo],
+  );
 
   /** Loď propluje kus úseku k (od t0 do t1, 0 = výchozí přístav, 1 = cílový), pohled ji sleduje a za ní zůstává brázda. */
   const sailLeg = useCallback(
@@ -1829,6 +1908,7 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
     harbour: [string, string] | null;
     wreck: string | null;
     legend: string | null;
+    charting: boolean;
   }>({
     moved: 0,
     pinch: null,
@@ -1836,6 +1916,7 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
     harbour: null,
     wreck: null,
     legend: null,
+    charting: false,
   });
   const lastTap = useRef(0);
 
@@ -1856,6 +1937,7 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
       harbour: single && harbourEl ? [harbourEl.getAttribute('data-voyage')!, harbourEl.getAttribute('data-at')!] : null,
       wreck: single ? ((e.target as Element).closest('[data-wreck]')?.getAttribute('data-wreck') ?? null) : null,
       legend: single ? ((e.target as Element).closest('[data-legend]')?.getAttribute('data-legend') ?? null) : null,
+      charting: single && Boolean((e.target as Element).closest('[data-charting]')),
     };
   };
 
@@ -1921,6 +2003,7 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
         const [wi, wk] = wreckHit.split('|');
         openWreck(wi, wk);
       } else if (legendHit) openTale(legendHit);
+      else if (gesture.current.charting) openCharting();
       else if (harbour) {
         // kotva: vyplout po putování, nebo (na jeho trase) doplout k tomuto ostrovu
         if (voyage === harbour[0] && activeTrail) goStop(activeTrail.stops.indexOf(harbour[1]));
@@ -1930,6 +2013,7 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
         const r = wrapRef.current!.getBoundingClientRect();
         zoomAt(1.8, e.clientX - r.left, e.clientY - r.top);
       } else if (note) setNote(null);
+      else if (chartingOpen) setChartingOpen(false);
       else if (wreckOpen) setWreckOpen(null);
       else if (tale) closeTale();
       else if (selected) deselect();
@@ -1940,6 +2024,7 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
 
   escRef.current = () => {
     if (legend) setLegend(false);
+    else if (chartingOpen) setChartingOpen(false);
     else if (note) setNote(null);
     else if (wreckOpen) setWreckOpen(null);
     else if (tale) closeTale();
@@ -2166,6 +2251,20 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
   // stálá velikost na obrazovce, při velkém přiblížení roste s ostrovem, aby u něj nevypadal jako tečka
   const beaconH = Math.max(beaconPx * upp, beaconIsl ? Math.min(34, beaconIsl.r * 0.55) : 0);
   beaconHRef.current = beaconH;
+  /* bóje u nově zmapovaných ostrovů (stálá velikost na obrazovce, jako maják jen v pohledu Ostrovy mimo plavbu) */
+  const buoys = useMemo(
+    () =>
+      fresh
+        .map((id) => byId.get(id))
+        .filter((i): i is Island => Boolean(i))
+        .map((i) => ({ id: i.id, ...buoySpot(i, islands, plan[i.id] ?? [], beacon && beacon.id === i.id ? beacon.angle : null) })),
+    [fresh, byId, islands, plan, beacon],
+  );
+  const buoyPx = narrow ? 20 : 23;
+  const emergingGeo = useMemo(
+    () => emergingIds.map((id) => byId.get(id)).filter((i): i is Island => Boolean(i)).map((i) => ({ x: i.x, y: i.y, r: i.r, arch: i.arch })),
+    [emergingIds, byId],
+  );
 
   // Jména bez překryvů: hladový výběr podle priority.
   const names = useMemo(() => {
@@ -2181,6 +2280,21 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
       return pr(b) - pr(a);
     });
     const boxes: Array<[number, number, number, number]> = [];
+    // štítek ostrova, který právě mapujeme, má přednost (stejné míry jako ChartingMark)
+    if (charting && lens === 'mapa' && !activeTrail) {
+      const fs = 9.5 * upp;
+      const ly = charting.foot + 13 * upp;
+      const lw = 15 * fs * 0.8;
+      boxes.push([charting.x - lw / 2, ly - fs, charting.x + lw / 2, ly + fs * 1.75]);
+    }
+    // bóje se štítkem „Nově zmapováno“ (míry jako BuoyGlyph: štítek 14,6 dílku nad hladinou, písmo 4,2 z 12)
+    if (lens === 'mapa' && !activeTrail) {
+      for (const b of buoys) {
+        const k = (buoyPx * upp) / 12;
+        const bw = 15 * 4.2 * k * 0.82;
+        boxes.push([b.x - bw / 2, b.y - 19 * k, b.x + bw / 2, b.y + 4 * k]);
+      }
+    }
     const regionBoxes = regions.map((r) => {
       const lines = locale === 'cs' ? r.linesCs : r.linesEn;
       const w = Math.max(...lines.map((l) => l.length)) * REGION_FONT * (0.72 + REGION_TRACK);
@@ -2212,7 +2326,7 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
       });
     }
     return out;
-  }, [islands, selected, hovered, stopId, sel, focusIds, regions, locale, drawn, layerW, layerH, nameSize, upp, shapes, lensOn]);
+  }, [islands, selected, hovered, stopId, sel, focusIds, regions, locale, drawn, layerW, layerH, nameSize, upp, shapes, lensOn, charting, lens, activeTrail, buoys, buoyPx]);
 
   // Loxodromy k nejbližším příbuzným vybraného ostrova.
   const kinLines = useMemo(() => {
@@ -2473,7 +2587,29 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
             labels={ariaLabels}
             onPick={pickIsland}
             onHover={setHovered}
+            emerging={emergingSet}
+            rising={emergeFrom > 0}
           />
+
+          {/* ostrov, který právě mapujeme: místo ke klepnutí (obrys a štítek jsou ve vrchní vrstvě) */}
+          {charting && showBeacon ? (
+            <g className="sc-charting-hit" data-charting="1" role="button" tabIndex={0} aria-label={locale === 'cs' ? 'Právě mapujeme: ostrov v mlze' : 'Being charted: an island in the fog'}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  openCharting();
+                }
+              }}
+            >
+              <path d={charting.coast} />
+              <circle cx={charting.x} cy={charting.y} r={(charting.arch ? charting.r * 1.35 : charting.r) + 10} />
+            </g>
+          ) : null}
+
+          {/* bóje nově zmapovaných: klepnutí otevře ostrov */}
+          {showBeacon
+            ? buoys.map((b) => <circle key={b.id} className="sc-beacon-hit" data-island={b.id} cx={b.x} cy={b.y - buoyPx * upp * 0.4} r={Math.max(buoyPx * upp * 0.55, 8)} aria-hidden="true" />)
+            : null}
 
           {/* maják Světa dne: klepnutí na věž otevře ostrov (kresba je ve vrchní vrstvě, ta nic nechytá) */}
           {beacon && showBeacon ? (
@@ -2587,6 +2723,10 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
           <FxLayer lenses={fxLenses} islands={fxIslands} flows={fxFlows} stagger={Boolean(activeTrail)} lit={activeTrail ? null : focusIds} frame={frameRef} moved={view} movedRef={fxMoved} />
         ) : null}
 
+        {(charting && showBeacon) || emergingGeo.length ? (
+          <ChartingFog charting={charting && showBeacon ? charting : null} emerging={emergingGeo} emergeFrom={emergeFrom} frame={frameRef} />
+        ) : null}
+
         {beacon && showBeacon ? (
           <BeaconLight at={[beacon.x, beacon.y]} islands={beaconGlow} frame={frameRef} startAt={lightFrom || 1e15} tower={beaconH} />
         ) : null}
@@ -2653,13 +2793,25 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
             <LighthouseGlyph x={beacon.x} y={beacon.y} h={beaconH} label={locale === 'cs' ? 'SVĚT DNE' : 'WORLD OF THE DAY'} />
           ) : null}
 
+          {charting && showBeacon ? (
+            <ChartingMark isle={charting} upp={upp} label={locale === 'cs' ? 'PRÁVĚ MAPUJEME' : 'BEING CHARTED'} date={revealDate(charting.date, locale)} />
+          ) : null}
+
+          {showBeacon
+            ? buoys.map((b) => (
+                <g key={b.id} className={emergingSet.has(b.id) ? 'sc-buoy-wrap is-emerging' : 'sc-buoy-wrap'}>
+                  <BuoyGlyph x={b.x} y={b.y} size={buoyPx * upp} label={locale === 'cs' ? 'NOVĚ ZMAPOVÁNO' : 'NEWLY CHARTED'} />
+                </g>
+              ))
+            : null}
+
           <g className="sc-names" aria-hidden="true" style={{ fontSize: nameSize }}>
             {names.map((n) => (
               <text
                 key={n.i.id}
                 x={n.x}
                 y={n.y}
-                className={`sc-name${n.strong ? ' is-strong' : ''}${focusIds && !focusIds.has(n.i.id) ? ' is-dim' : ''}`}
+                className={`sc-name${n.strong ? ' is-strong' : ''}${focusIds && !focusIds.has(n.i.id) ? ' is-dim' : ''}${emergingSet.has(n.i.id) ? (emergeFrom ? ' is-emerging is-rising' : ' is-emerging') : ''}`}
                 style={{ strokeWidth: 3.2 * upp }}
               >
                 {t(n.i.title, locale)}
@@ -2687,7 +2839,7 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
           locale={locale}
           groups={activeTrail ? [] : keyGroups}
           active={activeTrail ? null : lens === 'mapa' ? region : lens === 'prisery' ? tale : only}
-          open={activeTrail ? voyageKeyOpen && !sel : keyOpen && !sel && !(lensOn && taleLegend)}
+          open={activeTrail ? voyageKeyOpen && !sel : keyOpen && !sel && !(lensOn && taleLegend) && !chartingOpen}
           onOpen={() => {
             if (sel) {
               deselect();
@@ -2750,6 +2902,28 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
                   <span>
                     <span className="sc-key__beacon-k">{locale === 'cs' ? 'Maják · Svět dne' : 'Lighthouse · World of the day'}</span>
                     {t(byId.get(beacon.id)!.title, locale)}
+                  </span>
+                </button>
+              ) : null}
+              {buoys.map((b) => (
+                <button key={b.id} type="button" className="sc-key__beacon" onClick={() => pick(b.id)}>
+                  <svg viewBox="-8 -13 16 17" width="16" height="16" aria-hidden="true">
+                    <BuoyGlyph x={0} y={0} size={12} />
+                  </svg>
+                  <span>
+                    <span className="sc-key__beacon-k">{locale === 'cs' ? 'Bóje · Nově zmapováno' : 'Buoy · Newly charted'}</span>
+                    {t(byId.get(b.id)!.title, locale)}
+                  </span>
+                </button>
+              ))}
+              {charting ? (
+                <button type="button" className="sc-key__beacon" onClick={() => openCharting(true)}>
+                  <svg viewBox="-10 -10 20 20" width="16" height="16" aria-hidden="true">
+                    <path className="sc-key__charting" d="M-7 1C-7-5-1-8 3-6S8 2 5 5S-7 7-7 1Z" />
+                  </svg>
+                  <span>
+                    <span className="sc-key__beacon-k">{locale === 'cs' ? 'Právě mapujeme' : 'Being charted'}</span>
+                    {locale === 'cs' ? `vynoří se ${revealDate(charting.date, locale)}` : `rises ${revealDate(charting.date, locale)}`}
                   </span>
                 </button>
               ) : null}
@@ -2831,6 +3005,19 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
             legends={legends}
             onWreck={(key) => openWreck(noted.id, key)}
             onLegend={openTale}
+          />
+        ) : null}
+
+        {chartingOpen && charting && showBeacon ? (
+          <ChartingNote
+            isle={charting}
+            regionTitle={regionById.get(charting.region) ? t(regionById.get(charting.region)!.title, locale) : ''}
+            hue={regionHues.get(charting.region) ?? {}}
+            locale={locale}
+            base={base}
+            at={{ x: (charting.x - view.x) / viewUpp, y: (charting.y - view.y) / viewUpp }}
+            frame={size}
+            onClose={() => setChartingOpen(false)}
           />
         ) : null}
 
@@ -3023,6 +3210,30 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
               </div>
               <div>
                 <dt>
+                  <svg viewBox="-8 -13 16 17" aria-hidden="true">
+                    <BuoyGlyph x={0} y={0} size={12} />
+                  </svg>
+                </dt>
+                <dd>
+                  {locale === 'cs'
+                    ? 'Bóje: nově zmapovaný svět. Atlas odkrývá světy postupně; ostrov, který přibyl, nese pár dní bóji a při první návštěvě se vynoří z mlhy.'
+                    : 'Buoy: a newly charted world. The atlas reveals worlds one by one; a new island carries a buoy for a few days and rises from the fog on your first visit.'}
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <svg viewBox="-10 -10 20 20" aria-hidden="true">
+                    <path className="sc-key__charting" d="M-7 1C-7-5-1-8 3-6S8 2 5 5S-7 7-7 1Z" />
+                  </svg>
+                </dt>
+                <dd>
+                  {locale === 'cs'
+                    ? 'Tečkovaný obrys v mlze: ostrov, který právě mapujeme. Jméno se dozvíš, až se vynoří; datum je u něj.'
+                    : 'A dotted outline in the fog: the island being charted now. Its name comes when it rises; the date is beside it.'}
+                </dd>
+              </div>
+              <div>
+                <dt>
                   <svg viewBox="0 0 20 20" className="lg-lens" aria-hidden="true">
                     <path d="M4.2 9.6h10.9a2.6 2.6 0 0 0 .3-5.2 4 4 0 0 0-7.6-.9 3.1 3.1 0 0 0-3.6 6.1Z" />
                     <path d="M6.6 12.2l-1.3 4M10 12.2l-1.3 4M13.4 12.2l-1.3 4" />
@@ -3090,6 +3301,7 @@ export default function SeaChart({ base, islands: rawIslands, regions, trails, t
             <p className="sc-card__kicker">
               {t(selRegion.title, locale)} · {t(sel.genre, locale)}
               {sel.id === beaconId ? <span className="sc-card__today"> · {locale === 'cs' ? 'Svět dne' : 'World of the day'}</span> : null}
+              {fresh.includes(sel.id) ? <span className="sc-card__today"> · {locale === 'cs' ? 'Nově zmapováno' : 'Newly charted'}</span> : null}
             </p>
             <h2 className="sc-card__title">{t(sel.title, locale)}</h2>
             <p className="sc-card__core">{t(sel.core, locale)}</p>

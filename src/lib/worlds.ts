@@ -5,12 +5,16 @@ import themesData from '../../data/meta/theme-taxonomy.json';
 import narrationData from '../../data/meta/narration-taxonomy.json';
 import { worldsFileSchema, type LocalizedString, type RelatedWorld, type World } from '../schemas/world';
 import { kinshipRanking, type KinshipLevel } from './compare';
+import { applyReveal, scheduledOf } from './reveal';
 
 const parsed = worldsFileSchema.parse(worldsData);
 
 export type ChapterAccent = { light: string; dark: string };
 
-export const worlds: World[] = parsed.worlds;
+/** Katalog s uplatněným odkrýváním: svět s budoucím `publishAt` je zatím draft (src/lib/reveal.ts). */
+export const worlds: World[] = applyReveal(parsed.worlds);
+/** Světy, které čekají na odkrytí, od nejbližšího (karty pro sdílení, polohy na Moři i texty musí být hotové předem). */
+export const scheduledWorlds: World[] = scheduledOf(parsed.worlds);
 export const chapters = chaptersData.chapters;
 export const axesMeta = axesData.axes;
 export const themeTaxonomy = themesData.themes;

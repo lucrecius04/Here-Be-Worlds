@@ -9,6 +9,7 @@ import {
   chronicleTools,
   familyCounts,
   narrTools,
+  narrToolsCharted,
   narrWorlds,
   worldTechniques,
 } from './narrative-tools';
@@ -54,7 +55,8 @@ describe('Poetika světů (model šesti kruhů)', () => {
   it('každý způsob má aspoň dva nástroje (pravidlo zařazení 11)', () => {
     for (const t of NARR_TECHNIQUES) {
       if (outside.has(t.family)) continue;
-      expect(narrTools.filter((tool) => tool.technique === t.id).length, t.id).toBeGreaterThanOrEqual(2);
+      // nad celými daty i se světy, které čekají na odkrytí
+      expect(narrToolsCharted.filter((tool) => tool.technique === t.id).length, t.id).toBeGreaterThanOrEqual(2);
     }
   });
 

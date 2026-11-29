@@ -10,7 +10,7 @@ import { chapters } from '../../lib/worlds';
 import { kinWorlds as worlds } from '../../lib/kin-worlds';
 import { kinshipRanking } from '../../lib/compare';
 import { ICONIC } from '../../lib/sky';
-import { islandRadius, isArchipelago, regionLines, depthLines, onLand, seededRandom, wreckSpots, depthReach, CHART_W, CHART_H } from '../../lib/sea-chart';
+import { islandRadius, islandShape, isArchipelago, regionLines, depthLines, onLand, seededRandom, wreckSpots, depthReach, CHART_W, CHART_H } from '../../lib/sea-chart';
 import { worldWrecks } from '../../lib/sea-wrecks';
 import legendData from '../../../data/meta/sea-legends.json';
 import { voyageLog } from '../../lib/voyage-log';
@@ -24,6 +24,8 @@ import { formatDuration } from '../../lib/deep-time';
 import { windingPath } from '../../lib/sky';
 import { uiT } from '../../lib/i18n';
 import chart from '../../../data/meta/sea-chart.json';
+import { scheduledWorlds } from '../../lib/worlds';
+import { ATLAS_TODAY, daysBetween } from '../../lib/reveal';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const published = worlds.filter((w) => !w.draft);
@@ -194,7 +196,36 @@ const legends = (legendData.legends as LegendRaw[])
   });
 
 /* Drobné vlnky na volném moři (rytecká kresba, jemně se pohupují), jen mimo ostrovy a jejich hloubky. */
-const chartIslands = islands.map((i) => ({ id: i.id, x: i.x, y: i.y, r: i.r + 18 + i.depth * 2.5, arch: i.arch }));
+/* ---------- postupné odkrývání (src/lib/reveal.ts): ostrov, který právě mapujeme, a nově zmapované ---------- */
+/** Kolik dní po odkrytí nese ostrov bóji „Nově zmapováno“ (týdenní rytmus: do příštího odkrytí). */
+const FRESH_DAYS = 10;
+const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+/** Obrys budoucího ostrova bez jména: jen pobřeží (tvar ze semínka id, takže sedí na pozdější ostrov) a kraj. */
+const silhouette = (w: (typeof published)[number], date: string) => {
+  const [x, y] = positions[w.id];
+  const scope = w.metadata.spatialScope.en;
+  const r = islandRadius(scope);
+  const arch = isArchipelago(scope);
+  const sh = islandShape(w.id, x, y, r, arch, {});
+  return { x, y, r, arch, coast: sh.coast, foot: sh.foot, region: w.chapterId, date };
+};
+const nextWorld = scheduledWorlds.find((w) => positions[w.id]);
+const charting = nextWorld ? silhouette(nextWorld, nextWorld.publishAt!) : null;
+const fresh = published
+  .filter((w) => w.publishAt && positions[w.id] && daysBetween(w.publishAt, ATLAS_TODAY) >= 0 && daysBetween(w.publishAt, ATLAS_TODAY) < FRESH_DAYS)
+  .map((w) => w.id);
+/* náhled pro majitele (?navrh), dokud nic nečeká na odkrytí: předposlední svět atlasu jako mapovaný, poslední jako nově zmapovaný */
+const byNumber = published.filter((w) => positions[w.id]).sort((a, b) => b.number - a.number);
+const preview =
+  !charting && byNumber.length > 2
+    ? { charting: { ...silhouette(byNumber[1], addDays(ATLAS_TODAY, 6)), id: byNumber[1].id }, fresh: [byNumber[0].id] }
+    : null;
+
+const chartIslands = [
+  ...islands.map((i) => ({ id: i.id, x: i.x, y: i.y, r: i.r + 18 + i.depth * 2.5, arch: i.arch })),
+  // vlnky ani nad budoucím ostrovem
+  ...(charting ? [{ id: 'mapujeme', x: charting.x, y: charting.y, r: charting.r + 26, arch: charting.arch }] : []),
+];
 const rnd = seededRandom('vlnky');
 const waves: Array<[number, number]> = [];
 for (let gy = 70; gy < CHART_H - 60; gy += 62) {
@@ -253,5 +284,8 @@ const stamp = `${today.getDate()}. ${today.getMonth() + 1}. ${today.getFullYear(
     daily={published.map((w) => w.id)}
     wrecks={wrecks}
     legends={legends}
+    charting={charting}
+    fresh={fresh}
+    preview={preview}
   />
 </BaseLayout>

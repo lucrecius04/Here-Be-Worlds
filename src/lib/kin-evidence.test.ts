@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { PILLARS, affinityBreakdown, discoveryPairs, kinshipHalves, kinshipLevel, kinshipRanking } from './compare';
-import { kinPublished, relatedBonds } from './kin-worlds';
+import { kinCharted, relatedBonds } from './kin-worlds';
 
 const ratio = (aId: string, bId: string, key: (typeof PILLARS)[number]['key']) => {
-  const a = kinPublished.find((w) => w.id === aId)!;
-  const b = kinPublished.find((w) => w.id === bId)!;
+  const a = kinCharted.find((w) => w.id === aId)!;
+  const b = kinCharted.find((w) => w.id === bId)!;
   return affinityBreakdown(a, b)[key] / PILLARS.find((p) => p.key === key)!.max;
 };
 
 describe('pouta v Příbuzenstvu (kin-evidence.ts)', () => {
   it('každý příbuzný na spisu má nejsilnější pouto česky i anglicky', () => {
-    for (const world of kinPublished) {
-      for (const { world: other } of kinshipRanking(world, kinPublished, 3)) {
+    for (const world of kinCharted) {
+      for (const { world: other } of kinshipRanking(world, kinCharted, 3)) {
         const bonds = relatedBonds(world.id, other.id);
         expect(bonds, `${world.id} × ${other.id}`).not.toBeNull();
         for (const tie of [bonds!.bond, bonds!.rift]) {
@@ -26,8 +26,8 @@ describe('pouta v Příbuzenstvu (kin-evidence.ts)', () => {
   });
 
   it('nejsilnější pouto není slabší než kterýkoli jiný pilíř', () => {
-    const a = kinPublished.find((w) => w.id === 'dark-souls')!;
-    const b = kinPublished.find((w) => w.id === 'path-of-exile')!;
+    const a = kinCharted.find((w) => w.id === 'dark-souls')!;
+    const b = kinCharted.find((w) => w.id === 'path-of-exile')!;
     const score = affinityBreakdown(a, b);
     const best = Math.max(...PILLARS.map((p) => score[p.key] / p.max));
     /* Dark Souls × Path of Exile: plný počet má archetyp i poetika, přednost má výmluvnější poetika */
@@ -55,15 +55,15 @@ describe('pouta v Příbuzenstvu (kin-evidence.ts)', () => {
 });
 
 describe('skrytí příbuzní (discoveryPairs)', () => {
-  const { hidden, unexpected, opposites } = discoveryPairs(kinPublished);
+  const { hidden, unexpected, opposites } = discoveryPairs(kinCharted);
 
   it('jsou blízcí povahou, vzdálení podobou a celkově aspoň spříznění', () => {
     expect(hidden.length).toBeGreaterThanOrEqual(6);
     for (const { a, b, level } of hidden) {
-      const halves = kinshipHalves(a, b, kinPublished);
+      const halves = kinshipHalves(a, b, kinCharted);
       expect(halves.nature, `${a.id} × ${b.id}`).toBeGreaterThanOrEqual(4);
       expect(halves.look, `${a.id} × ${b.id}`).toBeLessThanOrEqual(2);
-      expect(level).toBe(kinshipLevel(a, b, kinPublished));
+      expect(level).toBe(kinshipLevel(a, b, kinCharted));
       expect(level).toBeGreaterThanOrEqual(3);
     }
   });

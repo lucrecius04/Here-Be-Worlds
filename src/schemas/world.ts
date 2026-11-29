@@ -51,6 +51,8 @@ export const worldSchema = z.object({
   /** Přesah do druhého archetypu (nepovinný): svět by mohl stát i na jeho polici. Vstupuje do příbuznosti. */
   secondaryChapterId: z.string().optional(),
   addedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  /** Den odkrytí (postupné odkrývání, src/lib/reveal.ts): do té doby se svět chová jako draft. */
+  publishAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   gameTitle: localizedStringSchema,
   chronicleTitle: localizedStringSchema,
   subtitlePoetic: localizedStringSchema,

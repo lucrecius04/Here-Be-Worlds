@@ -13,6 +13,7 @@ import { t } from './i18n';
 import { TRAILS, trailSlug } from './trails';
 import { publishedEssayFor } from './trail-pages';
 import themesData from '../../data/meta/theme-taxonomy.json';
+import { ATLAS_TODAY } from './reveal';
 
 export type FeedKind = 'world' | 'journey' | 'essay';
 
@@ -110,7 +111,7 @@ function essayItems(): FeedItem[] {
 }
 
 /** Položky kanálu od nejnovější; `today` = den sestavení (YYYY-MM-DD), budoucí se vynechají. */
-export function feedItems(today: string = new Date().toISOString().slice(0, 10)): FeedItem[] {
+export function feedItems(today: string = ATLAS_TODAY): FeedItem[] {
   const order: Record<FeedKind, number> = { world: 0, journey: 1, essay: 2 };
   return [...worldItems(), ...journeyItems(), ...essayItems()]
     .filter((item) => item.date <= today)

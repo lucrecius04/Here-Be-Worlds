@@ -4,6 +4,10 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+  # Každé ráno nové sestavení: světy s datem odkrytí (publishAt) se objeví samy (src/lib/reveal.ts).
+  # 4:10 UTC = 5:10 v zimě a 6:10 v létě pražského času.
+  schedule:
+    - cron: '10 4 * * *'
 
 permissions:
   contents: read

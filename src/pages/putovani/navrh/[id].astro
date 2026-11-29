@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import EssayPage from '../../../components/essay/EssayPage';
-import { trailById } from '../../../lib/trails';
+import { TRAILS, trailById } from '../../../lib/trails';
 import { trailEssays, trailThemes, trailWorldsInfo, worldLinks } from '../../../lib/trail-pages';
 
 /** Náhled eseje ke stezce před schválením (/putovani/navrh/<slug>/): z webu na něj nic nevede. */
 export function getStaticPaths() {
-  return trailEssays.map((essay) => ({ params: { id: essay.slug }, props: { essay } }));
+  // náhled jen u putování, jejichž světy jsou všechny zveřejněné (postupné odkrývání)
+  return trailEssays.filter((essay) => TRAILS.some((t) => t.id === essay.trailId)).map((essay) => ({ params: { id: essay.slug }, props: { essay } }));
 }
 
 const { essay } = Astro.props;

@@ -4,7 +4,7 @@
  * Kruhy jdou od slova k hráči (model v docs/metodika-vypraveni.md). Skládá se při sestavení.
  */
 import type { LocalizedString, World } from '../schemas/world';
-import { worlds as allWorlds, chapters } from './worlds';
+import { worlds as allWorlds, chapters, scheduledWorlds } from './worlds';
 import { NARR_ASSIGNMENTS, NARR_RINGS, familyIndex, techniqueOf, type NarrMode } from './narrative-taxonomy';
 
 export {
@@ -95,15 +95,20 @@ export const narrWorlds: NarrWorld[] = published.map((w) => ({
   anchor: toolsAnchor(chronicleOf(w)),
 }));
 
+const toolsOf = (list: World[]): NarrTool[] =>
+  list.flatMap((w) => {
+    const assigned = NARR_ASSIGNMENTS[w.id] ?? [];
+    return chronicleTools(chronicleOf(w)).flatMap((tool, i) =>
+      assigned[i]
+        ? [{ world: w.id, index: i, technique: assigned[i].t, mode: assigned[i].m, also: assigned[i].also, ...tool }]
+        : [],
+    );
+  });
+
 /** Všechny nástroje všech publikovaných světů se způsobem podle zařazení (bez zařazení se vynechají). */
-export const narrTools: NarrTool[] = published.flatMap((w) => {
-  const assigned = NARR_ASSIGNMENTS[w.id] ?? [];
-  return chronicleTools(chronicleOf(w)).flatMap((tool, i) =>
-    assigned[i]
-      ? [{ world: w.id, index: i, technique: assigned[i].t, mode: assigned[i].m, also: assigned[i].also, ...tool }]
-      : [],
-  );
-});
+export const narrTools: NarrTool[] = toolsOf(published);
+/** Nástroje i světů, které čekají na odkrytí (kontrola zařazení nad celými daty, src/lib/reveal.ts). */
+export const narrToolsCharted: NarrTool[] = toolsOf([...published, ...scheduledWorlds]);
 
 /** Počet nástrojů světa v každém kruhu (pořadí jako NARR_RINGS); vlastnosti světa se nepočítají. */
 export function familyCounts(worldId: string, tools: NarrTool[] = narrTools): number[] {
