@@ -244,8 +244,8 @@ type RevealProps = {
 };
 
 /** Délka vynoření (bez záblesku a doznění). */
-const REVEAL_MS = 2500;
-const FLASH_MS = 380;
+const REVEAL_MS = 4400;
+const FLASH_MS = 700;
 /** Šířka šrafovaného lemu za čelem (px). */
 const BAND = 78;
 
@@ -283,7 +283,7 @@ export function SeaReveal({ origin, skipRef, onDone }: RevealProps) {
     let raf = 0;
     let fading = 0;
     // rychlý rozběh, dlouhé doznění: čelo vyrazí od majáku a ke krajům mapy zpomalí (šrafy jsou tam nejlépe vidět)
-    const ease = (x: number) => 1 - Math.pow(1 - x, 2);
+    const ease = (x: number) => 1 - Math.pow(1 - x, 1.8);
 
     const shape = (R: number, now: number) => {
       ctx.beginPath();

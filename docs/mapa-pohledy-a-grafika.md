@@ -313,6 +313,16 @@ Majitel chtěl mapu „atraktivní a poutavou“; z návrhů vybral jako první 
 - **Vynoření vychází z majáku**: papír, na kterém jsou zatím jen loxodromy od lucerny, záblesk lucerny a pak čelo, za kterým se mapa vyryje šrafami (šest kroků od silných tahů po tenké, jako rydlo v mědi). Čelo nese tenkou zlatou linku světla. Rychlý rozběh a dlouhé doznění (2,5 s), aby šrafy byly vidět u krajů mapy. Jednou za relaci, nikdy u odkazu na konkrétní ostrov nebo plavbu, nikdy při omezeném pohybu, a jde přeskočit.
 - Mapa se pod papírem neschovává až v Reactu (to by bliklo), ale skriptem v hlavě stránky (`html.sc-intro`), který zná stejná pravidla.
 
+Úprava po zkoušce majitelem (2026-11-29): vynoření je pomalejší („ať si ho člověk užije“), čelo běží asi 4,4 s po záblesku 0,7 s, s měkčím doběhem.
+
+### B16. Cesta mezi dvěma světy (2026-11-29)
+
+- **Co je cesta:** řetěz nejbližších příbuzných od jednoho světa k druhému. Počítá se jen z indexu příbuznosti (`compare.ts`), nic ručního. Atlas je hustě propojený (přes Spřízněné a bližší vede cesta mezi každými dvěma světy nejvýš ve třech krocích), proto cena kroku dává přednost blízkým poutům a Vzdálené příbuzné použije, jen kdyby jinak cesta nevedla. Dva světy, které jsou si samy blízké, mají cestu „přímí příbuzní“.
+- **Řeč vláken je stejná jako na Srovnání:** vlákno přechází z barvy archetypu jednoho světa do barvy druhého a sílu nese tvarem (Sourozenci silná plná, Blízcí příbuzní tenká plná, Spříznění čárkovaná). Zlato zůstává plavbám, tuš příbuzným v kartě ostrova; cesta je barevná, protože jde přes kraje.
+- **Vlákna jsou ve vlastní vrstvě** a natáhnou se postupně (průhlednost po krocích), mapa pod nimi se nepřekresluje (B13, pravidlo 9).
+- **Jedna cesta, žádné alternativy:** nejkratší cesta je jen jedna a čtenář si ji může hned měnit (po hotové cestě klepnutí na jiný ostrov = nový cíl). Náhodná cesta vybírá dvojice aspoň se třemi kroky, aby bylo co procházet.
+- Panel ukazuje u každého kroku stupeň slovy a pouto (co světy sdílejí); procenta ani body nikde.
+
 ### B14. Barva hodnoty (2026-11-29)
 
 Majitel: „budeme potřebovat barevné rozlišení u každého podtypu, ať je to na první pohled jasné; animaci musíme podpořit barvou.“

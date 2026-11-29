@@ -33,6 +33,8 @@ import type { VoyageLog } from '../../lib/voyage-log';
 import { dbg } from './debug';
 import { BEACON_PX, BeaconLight, LANTERN, LighthouseGlyph, SeaReveal } from './Beacon';
 import { featuredWorldIndex } from '../../lib/calendar';
+import { edgeKey, kinGraph, kinPath, type KinEdge } from '../../lib/kin-path';
+import { PathPanel, PathRoute, type PathBond } from './SeaPath';
 import { DebugPanel } from './DebugPanel';
 import type { TrailImage } from '../../lib/trail-images';
 
@@ -139,6 +141,8 @@ type Props = {
   stamp: string;
   /** Pořadí publikovaných světů jako na titulní straně (z něj se počítá Svět dne = maják). */
   daily: string[];
+  /** Cesta mezi dvěma světy: hrany grafu příbuzných (trojice index, index, stupeň) a pouta slovy. */
+  kin: { edges: number[]; bonds: Record<string, PathBond> };
 };
 
 type View = { x: number; y: number; w: number };
@@ -715,7 +719,7 @@ function LogPage({
   );
 }
 
-export default function SeaChart({ base, islands, regions, trails, themes, rose, empty, waves, stamp, daily }: Props) {
+export default function SeaChart({ base, islands, regions, trails, themes, rose, empty, waves, stamp, daily, kin }: Props) {
   const locale = useLocale();
   if (dbg.on) dbg.renders++;
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -836,6 +840,44 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     return isl ? beaconSpot(isl, islands, plan[isl.id] ?? []) : null;
   }, [beaconId, islands, plan]);
   const beaconGlow = useMemo(() => islands.map((i) => ({ x: i.x, y: i.y, r: i.arch ? i.r * 0.9 : i.r })), [islands]);
+  /* ---------- cesta mezi dvěma světy ---------- */
+  const pathIdx = useMemo(() => new Map(islands.map((i, k) => [i.id, k])), [islands]);
+  const pathGraph = useMemo(() => {
+    const list: KinEdge[] = [];
+    for (let k = 0; k + 2 < kin.edges.length; k += 3) list.push([kin.edges[k], kin.edges[k + 1], kin.edges[k + 2]]);
+    return kinGraph(islands.length, list);
+  }, [kin, islands.length]);
+  const pathLevel = useMemo(() => {
+    const m = new Map<string, number>();
+    for (let k = 0; k + 2 < kin.edges.length; k += 3) m.set(edgeKey(kin.edges[k], kin.edges[k + 1]), kin.edges[k + 2]);
+    return m;
+  }, [kin]);
+  const [pathOn, setPathOn] = useState(false);
+  const [pathFrom, setPathFrom] = useState<string | null>(null);
+  const [pathTo, setPathTo] = useState<string | null>(null);
+  const [picking, setPicking] = useState<'from' | 'to' | null>(null);
+  const route = useMemo(() => {
+    if (!pathOn || !pathFrom || !pathTo || pathFrom === pathTo) return null;
+    const p = kinPath(pathGraph, pathIdx.get(pathFrom)!, pathIdx.get(pathTo)!);
+    return p ? p.map((k) => islands[k].id) : null;
+  }, [pathOn, pathFrom, pathTo, pathGraph, pathIdx, islands]);
+  const routeSteps = useMemo(
+    () =>
+      route
+        ? route.slice(1).map((id, k) => {
+            const key = edgeKey(pathIdx.get(route[k])!, pathIdx.get(id)!);
+            return { level: pathLevel.get(key) ?? 2, bond: kin.bonds[key] ?? null };
+          })
+        : [],
+    [route, pathIdx, pathLevel, kin],
+  );
+  const pathOptions = useMemo(() => [...islands].sort((a, b) => t(a.title, locale).localeCompare(t(b.title, locale), locale)), [islands, locale]);
+  const routeLegs = useMemo(() => {
+    if (!route || route.length < 2) return [];
+    const pseudo = { id: 'cesta', stops: route };
+    return voyageLegs(pseudo, islands, harbourPlan(islands, [pseudo]));
+  }, [route, islands]);
+
   /** Vynoření: počátek (px v rámu) a kdy se má rozsvítit maják. */
   const [intro, setIntro] = useState(false);
   const [lightFrom, setLightFrom] = useState(0);
@@ -1115,7 +1157,14 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     const proud = params.get('proud') ?? (pohled === 'proudy' ? jen : null);
     // na telefonu (na výšku i na šířku) začíná legenda sbalená do jednoho řádku
     if (size.w < 720 || window.innerHeight <= 540) setKeyOpen(false);
-    if (plavba) setTimeout(() => startVoyage(plavba.id), 60);
+    const cesta = (params.get('cesta') ?? '').split(',');
+    if (cesta.length === 2 && byId.has(cesta[0]) && byId.has(cesta[1]) && cesta[0] !== cesta[1]) {
+      setKeyOpen(false);
+      setPathOn(true);
+      setPathFrom(cesta[0]);
+      setPathTo(cesta[1]);
+      setPicking('to');
+    } else if (plavba) setTimeout(() => startVoyage(plavba.id), 60);
     else if (proud && themes.some((th) => th.slug === proud)) setTimeout(() => startCurrent(proud), 60);
     else if (isLens(pohled) && pohled !== 'mapa') {
       if (pohled === 'proudy') chooseLens('proudy');
@@ -1376,9 +1425,90 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     [lens, only, region, focusRegion],
   );
 
+  /* ---------- cesta mezi dvěma světy: ovládání ---------- */
+  const openPath = useCallback(
+    (from: string | null) => {
+      stopSail();
+      setVoyage(null);
+      setBoat(null);
+      setWake([]);
+      setCurrent(null);
+      setLens('mapa');
+      setOnly(null);
+      setNote(null);
+      setLegend(false);
+      setRegion(null);
+      setSelected(null);
+      // legenda by zakrývala trasu: sbalí se do jednoho řádku
+      setKeyOpen(false);
+      setPathOn(true);
+      setPathFrom(from);
+      setPathTo(null);
+      setPicking(from ? 'to' : 'from');
+      setTouched(true);
+      writeUrl({ ostrov: null, plavba: null, kraj: null, pohled: null, jen: null, proud: null, cesta: null });
+    },
+    [stopSail],
+  );
+  const closePath = useCallback(() => {
+    setPathOn(false);
+    setPathFrom(null);
+    setPathTo(null);
+    setPicking(null);
+    writeUrl({ cesta: null });
+  }, []);
+  const setPathEnd = useCallback(
+    (which: 'from' | 'to', id: string | null) => {
+      if (which === 'from') {
+        setPathFrom(id);
+        const to = id && id === pathTo ? null : pathTo;
+        if (to !== pathTo) setPathTo(null);
+        setPicking(!id ? 'from' : to ? 'to' : 'to');
+      } else {
+        setPathTo(id);
+        const from = id && id === pathFrom ? null : pathFrom;
+        if (from !== pathFrom) setPathFrom(null);
+        setPicking(!id ? 'to' : from ? 'to' : 'from');
+      }
+    },
+    [pathFrom, pathTo],
+  );
+  /** Náhodná cesta: dva světy, mezi kterými vedou aspoň dva kroky (přímí příbuzní by nebyli cesta). */
+  const randomPath = useCallback(() => {
+    for (let tries = 0; tries < 80; tries += 1) {
+      const a = Math.floor(Math.random() * islands.length);
+      const b = Math.floor(Math.random() * islands.length);
+      if (a === b) continue;
+      const p = kinPath(pathGraph, a, b);
+      if (p && p.length >= (tries < 60 ? 4 : 3)) {
+        setPathFrom(islands[a].id);
+        setPathTo(islands[b].id);
+        setPicking('to');
+        return;
+      }
+    }
+  }, [islands, pathGraph]);
+  // nová cesta: pohled na celou trasu, adresa ji drží (dá se poslat)
+  const routeKey = route ? route.join('>') : '';
+  useEffect(() => {
+    if (!route) return;
+    flyTo(routeView({ stops: route } as unknown as Trail));
+    writeUrl({ cesta: `${route[0]},${route[route.length - 1]}` });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [routeKey]);
+  // jiný režim mapy (plavba, proud, pohled, karta) cestu ukončí
+  useEffect(() => {
+    if (pathOn && (activeTrail || current || lens !== 'mapa' || selected)) closePath();
+  }, [pathOn, activeTrail, current, lens, selected, closePath]);
+
   /** Klik na ostrov: v pohledu Ostrovy plná karta, v ostatních malé okno s odpovědí pohledu. */
   const pickIsland = useCallback(
     (id: string, fly = false) => {
+      // při cestě klepnutí na ostrov vybírá konec (po hotové cestě nový cíl)
+      if (pathOn) {
+        setPathEnd(picking ?? 'to', id);
+        return;
+      }
       if (lens === 'mapa') {
         pick(id);
         return;
@@ -1392,7 +1522,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
         flyTo({ x: isl.x - w / 2, y: isl.y - (w * aspect) / 2, w });
       }
     },
-    [lens, pick, byId, narrow, aspect, flyTo],
+    [lens, pick, byId, narrow, aspect, flyTo, pathOn, picking, setPathEnd],
   );
 
   /** Loď propluje kus úseku k (od t0 do t1, 0 = výchozí přístav, 1 = cílový), pohled ji sleduje a za ní zůstává brázda. */
@@ -1578,7 +1708,8 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   /* Esc v celé obrazovce funguje, i když není zaměřená mapa (stejné pořadí jako v mapě) */
   const escRef = useRef<() => boolean>(() => false);
   useEffect(() => {
-    if (!immersive) return;
+    // i při otevřené cestě (panel cesty má výběry, ostrov se vybírá na mapě: zaměřená mapa být nemusí)
+    if (!immersive && !pathOn) return;
     const onKeyDoc = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.defaultPrevented) return;
       if ((e.target as HTMLElement | null)?.tagName === 'INPUT') return;
@@ -1586,7 +1717,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     };
     document.addEventListener('keydown', onKeyDoc);
     return () => document.removeEventListener('keydown', onKeyDoc);
-  }, [immersive]);
+  }, [immersive, pathOn]);
 
   useEffect(() => {
     const onChange = () => {
@@ -1829,6 +1960,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   escRef.current = () => {
     if (legend) setLegend(false);
     else if (note) setNote(null);
+    else if (pathOn) closePath();
     else if (selected) deselect();
     else if (voyage) startVoyage(null);
     else if (current) startCurrent(null);
@@ -1956,6 +2088,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     return map.size ? map : null;
   }, [lensOn, lens, islands, current]);
   const focusIds = useMemo(() => {
+    if (pathOn) return route ? new Set(route) : pathFrom || pathTo ? new Set([pathFrom, pathTo].filter((x): x is string => Boolean(x))) : null;
     if (sel) return new Set([sel.id, ...sel.kin.map((k) => k.id)]);
     if (activeTrail) return new Set(activeTrail.stops);
     if (current) return new Set(currentStops);
@@ -1963,7 +2096,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     const value = lens === 'mapa' ? (keyHover ?? region) : lens === 'proudy' ? null : (keyHover ?? only);
     if (value) return new Set(islands.filter((i) => lensValues(i, lens).includes(value)).map((i) => i.id));
     return null;
-  }, [sel, activeTrail, region, islands, current, currentStops, lens, keyHover, only]);
+  }, [sel, activeTrail, region, islands, current, currentStops, lens, keyHover, only, pathOn, route, pathFrom, pathTo]);
   const stopId = activeTrail && !sel ? (activeTrail.stops[stop] ?? null) : null;
 
   /* skutečných jednotek mapy na pixel (pro okna a plátno nad mapou) */
@@ -2020,7 +2153,14 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   };
   const nameSize = NAME_PX * upp;
   /* maják jen na čisté mapě (pohled Ostrovy) a mimo plavbu; věž má stálou velikost na obrazovce */
-  const showBeacon = lens === 'mapa' && !activeTrail;
+  const showBeacon = lens === 'mapa' && !activeTrail && !pathOn;
+  const hueOfChapter = (id: string) => {
+    const r = regionById.get(id);
+    return r ? hueStyle(r.light, r.dark) : {};
+  };
+  const routeHues = route
+    ? route.slice(1).map((id, k) => [hueOfChapter(byId.get(route[k])!.chapterId), hueOfChapter(byId.get(id)!.chapterId)] as [CSSProperties, CSSProperties])
+    : [];
   const beaconPx = narrow ? BEACON_PX - 4 : BEACON_PX;
   const beaconIsl = beacon ? byId.get(beacon.id) : undefined;
   // stálá velikost na obrazovce, při velkém přiblížení roste s ostrovem, aby u něj nevypadal jako tečka
@@ -2188,6 +2328,20 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
         </label>
         <button
           type="button"
+          className={`sc-path-btn${pathOn ? ' is-on' : ''}`}
+          onClick={() => (pathOn ? closePath() : openPath(selected))}
+          aria-pressed={pathOn}
+          title={locale === 'cs' ? 'Cesta mezi dvěma světy přes nejbližší příbuzné' : 'A path between two worlds through the closest kin'}
+        >
+          <svg viewBox="0 0 22 14" width="20" height="13" aria-hidden="true">
+            <circle cx="3.5" cy="10" r="2.4" />
+            <circle cx="18.5" cy="4" r="2.4" />
+            <path d="M5.8 9.2C9 8 9.5 3.5 12.5 4.2S14.5 6 16.1 4.8" />
+          </svg>
+          <span>{locale === 'cs' ? 'Cesta mezi světy' : 'Path between worlds'}</span>
+        </button>
+        <button
+          type="button"
           className="sc-full-btn"
           onClick={immersive ? exitImmersive : enterImmersive}
           aria-pressed={immersive}
@@ -2247,7 +2401,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       </div>
 
       <div
-        className={`sc-frame${narrow ? ' is-narrow' : ''}${short ? ' is-short' : ''}${sel ? ' has-card' : ''}${activeTrail ? ' has-voyage' : ''}${lensOn ? ' is-lens' : ''}`}
+        className={`sc-frame${narrow ? ' is-narrow' : ''}${short ? ' is-short' : ''}${sel ? ' has-card' : ''}${activeTrail ? ' has-voyage' : ''}${pathOn ? ' has-path' : ''}${lensOn ? ' is-lens' : ''}`}
         data-lens={lens}
         ref={wrapRef}
         onKeyDown={onKey}
@@ -2437,6 +2591,15 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
         <div className="sc-layer sc-layer--waves sc-waves" style={layerStyle} ref={(el) => { layerRefs.current[2] = el; }} aria-hidden="true">
           <SeaWaves waves={waves} viewBox={viewBox} />
         </div>
+
+        {/* cesta mezi světy: vlákna ve vlastní vrstvě (náběh je animace, mapa pod ní se nepřekresluje) */}
+        {pathOn && routeLegs.length ? (
+          <div className="sc-layer sc-layer--path" style={layerStyle} ref={(el) => { layerRefs.current[3] = el; }} aria-hidden="true">
+            <svg className="sc-path-svg" viewBox={viewBox} preserveAspectRatio="xMidYMid meet">
+              <PathRoute legs={routeLegs} steps={routeSteps} hues={routeHues} upp={upp} locale={locale} run={routeKey} />
+            </svg>
+          </div>
+        ) : null}
 
         {/* plátno pohledu mezi základem a vrchem; existuje jen, když má co kreslit */}
         {fxIslands.length || fxFlows.length ? (
@@ -2711,6 +2874,34 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
           </p>
         ) : null}
 
+        {pathOn ? (
+          <PathPanel
+            locale={locale}
+            base={(path) => withBase(base, path)}
+            options={pathOptions}
+            byId={byId}
+            hueOf={hueOfChapter}
+            chapterTitle={(id) => t(regionById.get(id)?.short ?? regionById.get(id)!.title, locale)}
+            from={pathFrom}
+            to={pathTo}
+            picking={picking}
+            route={route}
+            steps={routeSteps}
+            onEnd={setPathEnd}
+            onPicking={setPicking}
+            onSwap={() => {
+              setPathFrom(pathTo);
+              setPathTo(pathFrom);
+            }}
+            onRandom={randomPath}
+            onFocus={(id) => {
+              const isl = byId.get(id);
+              if (isl) flyTo(stopView(isl.x, isl.y));
+            }}
+            onClose={closePath}
+          />
+        ) : null}
+
         {activeTrail ? (
           <aside className={`sc-log${sel ? ' is-under' : ''}`} aria-label={locale === 'cs' ? 'Lodní deník' : 'Ship’s log'}>
             <header className="sc-log__head">
@@ -2839,6 +3030,20 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
                   {locale === 'cs'
                     ? 'Maják: Svět dne. Každý den svítí u jiného ostrova (stejně jako Svět dne na titulní straně); klikni na něj.'
                     : 'Lighthouse: the World of the day. Each day it shines by a different island, like the World of the day on the front page; click it.'}
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <svg viewBox="0 0 34 20" aria-hidden="true">
+                    <path d="M5 14C12 4 22 16 29 6" className="lg-kinpath" />
+                    <circle cx="5" cy="14" r="2.6" className="lg-kinpath__dot" />
+                    <circle cx="29" cy="6" r="2.6" className="lg-kinpath__dot" />
+                  </svg>
+                </dt>
+                <dd>
+                  {locale === 'cs'
+                    ? 'Cesta mezi světy: vyber dva ostrovy a mapa najde řetěz nejbližších příbuzných mezi nimi. Vlákno přechází z barvy jednoho světa do barvy druhého; plná silná linka jsou Sourozenci, tenká Blízcí příbuzní, čárkovaná Spříznění.'
+                    : 'Path between worlds: pick two islands and the chart finds the chain of closest kin between them. The thread shifts from one world’s colour to the next; a thick solid line means Siblings, a thin one Close kin, a dashed one Kindred.'}
                 </dd>
               </div>
               <div>
@@ -2984,6 +3189,9 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
                 </ul>
               </div>
             ) : null}
+            <button type="button" className="sc-card__path" onClick={() => openPath(sel.id)}>
+              {locale === 'cs' ? 'Najít cestu odsud k jinému světu' : 'Find a path from here to another world'} <span aria-hidden="true">→</span>
+            </button>
             <a className="sc-card__go" href={withBase(base, `/worlds/${sel.id}/`)}>
               {locale === 'cs' ? 'Prozkoumat svět' : 'Explore the world'} <span aria-hidden="true">→</span>
             </a>

@@ -7,8 +7,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SeaChart from '../../components/seachart/SeaChart';
 import { chapters } from '../../lib/worlds';
-import { kinWorlds as worlds } from '../../lib/kin-worlds';
-import { kinshipRanking } from '../../lib/compare';
+import { kinWorlds as worlds, relatedBonds } from '../../lib/kin-worlds';
+import { kinshipLevel, kinshipRanking } from '../../lib/compare';
+import { edgeKey, kinGraph, kinPath, type KinEdge } from '../../lib/kin-path';
 import { ICONIC } from '../../lib/sky';
 import { islandRadius, isArchipelago, regionLines, depthLines, onLand, seededRandom, CHART_W, CHART_H } from '../../lib/sea-chart';
 import { voyageLog } from '../../lib/voyage-log';
@@ -106,6 +107,34 @@ const islands = published
     };
   });
 
+/* Cesta mezi dvěma světy: graf příbuzných (hrany od Vzdálených příbuzných výš, jako trojice indexů do pole
+   ostrovů) a pouto slovy jen u hran, po kterých vede nějaká cesta (prohlížeč počítá cestu stejnou funkcí). */
+const worldById = new Map(published.map((w) => [w.id, w]));
+const pathEdges: KinEdge[] = [];
+for (let i = 0; i < islands.length; i += 1) {
+  for (let j = i + 1; j < islands.length; j += 1) {
+    const level = kinshipLevel(worldById.get(islands[i].id)!, worldById.get(islands[j].id)!);
+    if (level >= 2) pathEdges.push([i, j, level]);
+  }
+}
+const pathGraph = kinGraph(islands.length, pathEdges);
+const usedEdges = new Set<string>();
+for (let i = 0; i < islands.length; i += 1) {
+  for (let j = 0; j < islands.length; j += 1) {
+    if (i === j) continue;
+    const route = kinPath(pathGraph, i, j) ?? [];
+    for (let k = 1; k < route.length; k += 1) usedEdges.add(edgeKey(route[k - 1], route[k]));
+  }
+}
+const pathBonds = Object.fromEntries(
+  [...usedEdges].flatMap((key) => {
+    const [a, b] = key.split('-').map(Number);
+    const bonds = relatedBonds(islands[a].id, islands[b].id);
+    return bonds ? [[key, bonds.bond]] : [];
+  }),
+);
+const kin = { edges: pathEdges.flat(), bonds: pathBonds };
+
 /* Proudy: témata, která sdílí aspoň tři ostrovy (s menším počtem by proud byl jen spojnicí). */
 const themes = (themeTaxonomy.themes as Array<{ slug: string; label: { cs?: string; en: string } }>)
   .map((th) => ({ slug: th.slug, label: th.label, count: islands.filter((i) => i.themes.includes(th.slug)).length }))
@@ -162,17 +191,17 @@ const stamp = `${today.getDate()}. ${today.getMonth() + 1}. ${today.getFullYear(
   description="Moře světů: všechny světy atlasu jako ostrovy na jedné mapě. Blízcí příbuzní leží u sebe, kraje jsou archetypy, hloubka moře je paměť světa a po putováních se dá plout."
 >
   {/* Vynoření mapy při první návštěvě v relaci: třída se nastaví ještě před vykreslením, aby mapa nebliknula
-      před papírem (SeaChart ji pak převezme a odstraní; pojistka ji smaže po 5 s). */}
+      před papírem (SeaChart ji pak převezme a odstraní; pojistka ji smaže po 9 s). */}
   <script is:inline>
     (function () {
       try {
         var q = location.search;
-        if (/[?&](ostrov|plavba|kraj|pohled|jen|proud)=/.test(q)) return;
+        if (/[?&](ostrov|plavba|kraj|pohled|jen|proud|cesta)=/.test(q)) return;
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (sessionStorage.getItem('hbw_sea_intro')) return;
         var el = document.documentElement;
         el.classList.add('sc-intro');
-        setTimeout(function () { el.classList.remove('sc-intro'); }, 5000);
+        setTimeout(function () { el.classList.remove('sc-intro'); }, 9000);
       } catch (e) {}
     })();
   </script>
@@ -188,5 +217,6 @@ const stamp = `${today.getDate()}. ${today.getMonth() + 1}. ${today.getFullYear(
     waves={waves}
     stamp={stamp}
     daily={published.map((w) => w.id)}
+    kin={kin}
   />
 </BaseLayout>
