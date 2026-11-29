@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { kinPublished as worlds } from './kin-worlds';
-import { CLIMATES, LANDMARKS, climateOf, landmarkOf, FOG_SPAN, FOG_WORDS, REEF_COUNT, REEF_WORDS, COMPASS_DEVIATION, COMPASS_WORDS } from './sea-signs';
+import { CLIMATES, LANDMARKS, LENSES, WATER_WORDS, isLens, climateOf, landmarkOf, FOG_SPAN, FOG_WORDS, REEF_COUNT, REEF_WORDS, COMPASS_DEVIATION, COMPASS_WORDS } from './sea-signs';
+import { islandShape, WATER_OFFSETS } from './sea-chart';
 import { atmosphereOptions, sourceOfPowerOptions } from '../../data/meta/field-options';
 
 describe('znaky Mapy známých světů', () => {
@@ -28,5 +29,23 @@ describe('znaky Mapy známých světů', () => {
       for (let k = 1; k < 5; k += 1) expect(scale[k]).toBeGreaterThan(scale[k - 1]);
     }
     for (const words of [FOG_WORDS, REEF_WORDS, COMPASS_WORDS]) expect(words).toHaveLength(5);
+  });
+
+  it('pohledy: sedm různých, první je čistá mapa, každý má název a otázku v obou jazycích', () => {
+    expect(LENSES.map((l) => l.id)).toEqual(['mapa', 'pocasi', 'moc', 'tajemstvi', 'vody', 'kompas', 'proudy']);
+    for (const l of LENSES) {
+      expect(l.label.cs && l.label.en && l.question.cs && l.question.en, l.id).toBeTruthy();
+      expect(isLens(l.id)).toBe(true);
+    }
+    expect(isLens('uskali')).toBe(false);
+    expect(isLens(null)).toBe(false);
+  });
+
+  it('pohled Vody: pět stupňů a u každého ostrova stejné tři linky bez ohledu na paměť světa', () => {
+    expect(WATER_WORDS).toHaveLength(5);
+    const shallow = islandShape('a', 100, 100, 20, false, { depth: 0 });
+    const deep = islandShape('b', 100, 100, 20, true, { depth: 10, myth: true });
+    expect(shallow.waters).toHaveLength(WATER_OFFSETS.length);
+    expect(deep.waters).toHaveLength(WATER_OFFSETS.length);
   });
 });

@@ -101,4 +101,31 @@ export const COMPASS_WORDS: LocalizedString[] = [
   { cs: 'točí se dokola', en: 'spins' },
 ];
 
+/**
+ * Pohledy mapy (2026-11-29, docs/mapa-pohledy-a-grafika.md): základ je čistý a každý pohled ukáže přes celou mapu
+ * jedinou kategorii. Zapnutý je vždy jen jeden; `question` je otázka, na kterou pohled odpovídá.
+ */
+export type LensId = 'mapa' | 'pocasi' | 'moc' | 'tajemstvi' | 'vody' | 'kompas' | 'proudy';
+
+export const LENSES: Array<{ id: LensId; label: LocalizedString; question: LocalizedString }> = [
+  { id: 'mapa', label: { cs: 'Mapa', en: 'Chart' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' } },
+  { id: 'pocasi', label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Jakou má svět náladu?', en: 'What is the mood of the world?' } },
+  { id: 'moc', label: { cs: 'Moc', en: 'Power' }, question: { cs: 'Odkud se bere moc?', en: 'Where does power come from?' } },
+  { id: 'tajemstvi', label: { cs: 'Tajemství', en: 'Mystery' }, question: { cs: 'Co svět nikdy neřekne?', en: 'What will the world never tell?' } },
+  { id: 'vody', label: { cs: 'Vody', en: 'Waters' }, question: { cs: 'Jak jednoznačná je morálka?', en: 'How clear-cut is morality?' } },
+  { id: 'kompas', label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' } },
+  { id: 'proudy', label: { cs: 'Proudy', en: 'Currents' }, question: { cs: 'Které téma světy spojuje?', en: 'Which theme joins the worlds?' } },
+];
+
+export const isLens = (v: string | null | undefined): v is LensId => LENSES.some((l) => l.id === v);
+
+/** Vody kolem ostrova podle Morálky 1–5 (jednoznačné → komplexní): slovo do legendy pohledu Vody. */
+export const WATER_WORDS: LocalizedString[] = [
+  { cs: 'klidná hladina', en: 'still water' },
+  { cs: 'zčeřená voda', en: 'rippled water' },
+  { cs: 'mělčiny', en: 'shoals' },
+  { cs: 'příboj', en: 'surf' },
+  { cs: 'víry', en: 'whirlpools' },
+];
+
 export const level = (v: number) => Math.min(5, Math.max(1, Math.round(v))) - 1;

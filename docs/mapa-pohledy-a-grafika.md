@@ -43,22 +43,28 @@ Stav: 2026-11-29. Rešerše a pravidla, kterými se řídíme při stavbě pohle
 | **Mapa** | Kde co leží a jak je to blízko? | ostrovy, kraje, linky hloubky, kotvy | vlnky, loď | SVG | karta ostrova |
 | **Počasí** | Jakou má svět náladu? | buňka počasí nad každým ostrovem (5 podnebí) | déšť a blesk, sunoucí se mlha, paprsky, tíha oblak, poryvy | **Canvas** | nálada hlavní a vedlejší |
 | **Moc** | Odkud se bere moc? | dominanta ostrova (6), asi dvakrát větší než dnes a s nejmenší velikostí v pixelech, aby nezapadla na malém ostrově | zvon a rozbíhající se kruhy · jiskry obíhající věž mága po nakloněné elipse · hvězda a občasný zlatý paprsek nad obeliskem · čárkovaný kouř z komína · vlající praporec · pulzující tečkování kolem kostry | SVG + CSS, kruhy, jiskry, kouř a tečkování v Canvasu | původ moci |
-| **Tajemství** | Co svět nikdy neřekne? | **nerozhodnuto** (viz A4): buď rytý otazník nad ostrovem, nebo zvětšená kartografická mezera na severu ostrova; v obou případech druh tajemství jako znak (4) a držitel jako doplněk (pečeť · hodiny · víc obrysů) | zapečetěné stojí, „čeká na pokračování“ pomalu odnáší tečky břehu, „otevřeno výkladu“ přejíždí obrys jako hledající pero | SVG + CSS, u mezery Canvas | otázka z triády, odkaz do Galerie triád |
+| **Tajemství** | Co svět nikdy neřekne? | setřený severní břeh (viz A4, potvrzeno 2026-11-29): zrnitá indigová skvrna podle Poznatelnosti, v ní znak druhu tajemství (4), na zlomu břehu ostrá značka držitele (pečeť · praporek · víc obrysů) | zapečetěné stojí, „čeká na pokračování“ pomalu odnáší tečky břehu, „otevřeno výkladu“ přejíždí obrys jako hledající pero | SVG + CSS, u mezery Canvas | otázka z triády, odkaz do Galerie triád |
 | **Vody** | Jak jednoznačná je morálka? | pět stupňů s vlastní kresbou, čitelnou i bez pohybu: hladké soustředné linky · jemně zvlněné · tečkované prstence mělčin · lomené zubaté hřebeny · přetržené linky stočené do dvou tří vírů. Počet linek tu neznamená paměť světa: v tomto pohledu má každý ostrov stejnou obálku tří až čtyř linek, aby se nemíchaly dva údaje. Křížky skal ne (majitele mátly). | od pomalého dýchání hladiny po otáčející se víry | **Canvas** (linky se v pohledu kreslí v Canvasu místo SVG) | souřadnice Morálka |
 | **Kompas** | Jak pevná je realita? | růžice u každého ostrova, větší než dnes, a pod střelkou **vějíř rozptylu** (šrafovaná výseč, ve které se střelka pohybuje): žádný · ±10° · ±45° · přes 180° · plný tečkovaný kruh. Čte se i ze stojícího snímku. | drží sever, chvěje se, kývá, bloudí podle šumu, točí se nerovnoměrně | SVG + CSS, vějíř v Canvasu | souřadnice Realita |
 | **Proudy** | Co světy spojuje? (téma) | svazek tří až pěti vlasových proudnic mezi ostrovy s tématem, u ostrovů se rozestupují a zase sbíhají (dnešní silný pruh se šipkami působí jako dálnice) | krátké rozjasněné čárky unášené po proudnicích | dnes SVG, cílově Canvas | téma, odkaz na stránku tématu |
 
 Vyhlídka a Měřítko pohled nemají (překrývají se s Počasím a velikostí ostrova, mají Mapu souřadnic).
 
-### A4. Otevřené: jak ukázat Tajemství
+### A4. Jak ukázat Tajemství (rozhodnuto 2026-11-29)
 
-Majitel 2026-11-29 navrhl mlhu na ostrově zrušit a dát otazník jako u úkolu ve hře (nebo tajemství nechat jen v kartě). Oponentura téhož dne namítla, že otazník je herní značka a chybějící břeh je čistý jazyk atlasu. Obojí má pravdu v jiné věci: na základní mapě mezera rušila, ale v samostatném pohledu, kde nic jiného není, může být velká a čitelná. Návrh ke schválení (druhá oponentura 2026-11-29 ho podpořila a doplnila): v pohledu Tajemství severní část ostrova (velikost podle Poznatelnosti) přejede zrnitý tah setřené indigové mlhy, jako by ji kartograf zamazal; obrys břehu se na hraně skvrny přeruší do čárkované linky. Ve skvrně tlumeně prosvítá znak druhu tajemství a na zlomu břehu stojí ostrá, kontrastní značka držitele ve vrchní vrstvě SVG, která je zároveň místem, kam se kliká. Skvrna má nejmenší velikost v pixelech, aby na malém ostrově nezbyla jen čárka. Samostatný otazník by pak nebyl potřeba. **Rozhodne majitel; dokud neřekne jinak, počítá se s touto podobou.**
+Majitel 2026-11-29 navrhl mlhu na ostrově zrušit a dát otazník jako u úkolu ve hře (nebo tajemství nechat jen v kartě). Oponentura téhož dne namítla, že otazník je herní značka a chybějící břeh je čistý jazyk atlasu. Obojí má pravdu v jiné věci: na základní mapě mezera rušila, ale v samostatném pohledu, kde nic jiného není, může být velká a čitelná. Návrh ke schválení (druhá oponentura 2026-11-29 ho podpořila a doplnila): v pohledu Tajemství severní část ostrova (velikost podle Poznatelnosti) přejede zrnitý tah setřené indigové mlhy, jako by ji kartograf zamazal; obrys břehu se na hraně skvrny přeruší do čárkované linky. Ve skvrně tlumeně prosvítá znak druhu tajemství a na zlomu břehu stojí ostrá, kontrastní značka držitele ve vrchní vrstvě SVG, která je zároveň místem, kam se kliká. Skvrna má nejmenší velikost v pixelech, aby na malém ostrově nezbyla jen čárka. Samostatný otazník by pak nebyl potřeba. **Majitel tuto podobu 2026-11-29 potvrdil.**
 
 ### A5. Zastávka plavby: čtyři zóny
 
 Aby se vrstvy u jednoho ostrova nepraly: střed = dominanta, sever nad ostrovem = počasí, obvod = vody, volná voda stranou od jména = kompas. Tajemství se na zastávce na mapě nekreslí (je v deníku jako Za mlhou). Po připlutí naskočí postupně během asi 600 ms: vody, dominanta, počasí, kompas.
 
 Pořadí stavby: kostra (čistý základ, přepínač, legenda) → **Počasí jako zkouška Canvasu** → Moc → Kompas → Vody → Tajemství → Proudy → rozehrání všeho na zastávce plavby.
+
+**Stav 2026-11-29: kostra je hotová** (`src/components/seachart/lenses.tsx`, `SeaChart.tsx`, konec `sea-chart.css`). Co v ní je a co ne:
+- Hotovo: čistý základ, přepínač pohledů, tlumení podkladu, vrchní vrstva `svg.sc-top` (značky, jména, loď), legenda vpravo dole s počty a filtrem, okno s odpovědí pohledu u ostrova, adresa `?pohled=` a `&jen=`, plavba na čisté mapě se všemi značkami u zastávky, loď se otáčí po směru.
+- Zatím provizorní: značky pohledů jsou statické ryté znaky z etapy 2 (jen větší a všude vidět), Vody jsou tři linky s pěti druhy přerušování, Tajemství je původní závoj v barvě papíru. Každý pohled dostane vlastní kresbu podle A3, začíná Počasí v Canvasu.
+- Odchylky od pravidel výše: při filtru ostatní ostrovy jen zprůhlední na 16 % (pravidlo 6 o hustotě tahů platí až pro Canvas); přepnutí pohledu je prosté prolnutí (pravidlo 9 je doladění); legenda na počítači zakrývá jihovýchodní roh mapy, proto má nejvýš kolem 300 px a jde sbalit.
+- Kraje jsou řádky legendy pohledu Mapa, ne záložky v liště (pravidlo 13).
 
 ---
 
@@ -83,7 +89,7 @@ Cíl je **Canvas 2D nad SVG mapou**, psaný ručně, bez herní knihovny. Důvod
 ```
 
 - Obě SVG sdílejí stejný `viewBox`. Rozdělení dnešního jednoho SVG na základ a vrch je první technický krok.
-- **Dvě plátna na celý rám** (mlha a čára, viz B12), původně plánované jedno. Nikdy Canvas na ostrov: iOS Safari omezuje plochu jednoho plátna (dlouho 4096 × 4096, tedy 16,7 Mpx, novější verze víc) i součet paměti všech pláten na stránce (stovky MB), a po překročení plátno prostě přestane kreslit.
+- **Jeden** Canvas na celý rám (dvě plátna se shaderem pro mlhu se zkoušela a zamítla, viz B12). Nikdy Canvas na ostrov: iOS Safari omezuje plochu jednoho plátna (dlouho 4096 × 4096, tedy 16,7 Mpx, novější verze víc) i součet paměti všech pláten na stránce (stovky MB), a po překročení plátno prostě přestane kreslit.
 - Při odchodu z pohledu nebo ze stránky plátno uvolnit (`width = height = 0`).
 
 ### B3. Souřadnice a ostrost
@@ -156,7 +162,7 @@ Tohle rozhoduje, jestli to bude vypadat jako atlas, nebo jako mobilní hra.
 | `simplex-noise` nebo vlastní šum | ano | spojitý pohyb mlhy a větru |
 | GSAP | zatím ne, možná pro choreografii plavby | od 30. 4. 2025 zdarma i s pluginy a jádro má kolem 27 kB; hodí se na složité časové osy, ne na částice |
 | Motion (dřív Framer Motion) | ne | dobrý pro prvky rozhraní v Reactu, ne pro mapu |
-| **Vlastní WebGL2, jeden fragment shader** (bez knihovny) | **ano, jen pro vrstvu mlhy** (B12) | pár kB vlastního kódu; mlhu jako setřenou tuš (ohýbání šumu, zrno v pigmentu) umí přirozeněji než razítka a nezatěžuje překryvy; při nedostupnosti spadne na Canvas 2D |
+| Vlastní WebGL2, jeden fragment shader (bez knihovny) | **ne** (vyzkoušeno a zamítnuto, B12) | pár kB vlastního kódu; mlhu jako setřenou tuš (ohýbání šumu, zrno v pigmentu) umí přirozeněji než razítka a nezatěžuje překryvy; při nedostupnosti spadne na Canvas 2D |
 | PixiJS v8 (WebGL / WebGPU) | rezerva | zhruba 450 kB; sáhnout po něm, jen když Canvas prokazatelně nestačí |
 | WebGPU, Three.js | ne | výpočetní shadery a simulace tekutin jsou pro atlas kanón na vrabce; podpora navíc není úplná |
 | CSS Anchor Positioning | zatím ne | od ledna 2026 ho umí všechny hlavní prohlížeče, ale část verzí jen částečně; ostrov je tvar uvnitř posouvaného SVG, takže by se kotvil pomocný prvek, který stejně polohuje skript. Okno u ostrova je pár řádků vlastního kódu. |
@@ -169,7 +175,17 @@ Tohle rozhoduje, jestli to bude vypadat jako atlas, nebo jako mobilní hra.
 | Generované obrázky jako snímky animace | ne | snímky na sebe nenavazují, při přiblížení se rozpadnou |
 | Generované obrázky jako **předloha** | ano | majitel vygeneruje tabuli v rytém stylu, podle ní se nakreslí vektorová značka a slovník tahů |
 
-### B12. Ideální model: hustotní pole, mlha, čára (2026-11-29)
+### B12. Mlha shaderem: vyzkoušeno a zamítnuto (2026-11-29)
+
+**Rozhodnutí majitele po zkoušce na S22 (2026-11-29): mlha zůstává v Canvasu 2D jako zrnitá razítka (panel C vzorníku). Shader se nepoužije.** Důvody: razítka mu připadala přirozenější, mrak počítaný shaderem „podivně cestoval“, telefon se lehce zahřál a u slabších zařízení by to bylo riziko; přínos tu cenu nevyvážil. Obě cesty běžely na S22 plynule. Platí tedy zase B2 s **jedním** plátnem `canvas.sc-fx` pro mlhu i čáru. Panel C+ a `mist-shader.ts` jsou z repozitáře pryč (poslední verze je v commitu `b28ac0c`, kdyby se k tomu někdo vracel).
+
+Co si ze zkoušky bereme i bez shaderu:
+- **Trojí rytmus:** zrno razítek stojí, mlha se sune plynule, chvěje se jen čára (6–9× za sekundu). Zrno se nikdy nepřepíná celé.
+- **Strop 60 snímků za sekundu** pro plátno efektů. S22 má displej 120 Hz a zahřívá se i samotným překreslováním; déšť při 60 snímcích vypadá stejně.
+- Horní hranu oblaku dál kreslí přerušovaná tušová linka (v panelu C), ne lem.
+
+Níže je původní návrh stavby se shaderem, ponechaný jako záznam.
+
 
 Po průzkumu technologií (třetí vnější podklad) je cílová stavba tato. Mění se tím B2: mezi obě SVG patří dvě plátna, ne jedno.
 
@@ -240,7 +256,7 @@ Majitel chtěl najít vlastní styl mapy. Prošel jsem grafické jazyky, které 
 | Akvarel, lavírka | měkké barevné skvrny | líbivé | zaměnitelné, bez tuše ztrácí charakter webu | ne |
 | Realistická voda a světlo (WebGL) | shadery | efektní | vypadá jako hra, ne jako atlas | ne |
 
-### Doporučení: „noční monotypie“
+### Doporučení: „noční monotypie“ (majitel potvrdil 2026-11-29)
 
 **Mapa zůstává rytina, počasí a nálada jsou monotypie.** Dvě vrstvy:
 

@@ -153,6 +153,8 @@ export type IslandShape = {
   reefs: Array<[number, number]>;
   /** Malá růžice s bludným kompasem (Realita), jihozápadně v moři. */
   compass: [number, number];
+  /** Tři linky vody ve stejném odstupu u každého ostrova (pohled Vody: počet linek tu neznamená paměť). */
+  waters: string[];
 };
 
 type Piece = { x: number; y: number; r: number; seed: string };
@@ -280,6 +282,9 @@ function fogBank(id: string, cx: number, cy: number, r: number, archipelago: boo
   };
 }
 
+/** Odstup tří linek vody od břehu v pohledu Vody. */
+export const WATER_OFFSETS = [3.4, 7, 10.8];
+
 export type IslandOptions = {
   depth?: number;
   myth?: boolean;
@@ -349,7 +354,8 @@ export function islandShape(id: string, cx: number, cy: number, r: number, archi
   const compass: [number, number] = [f(cx + Math.cos(compassAngle) * (edge + reach + 10)), f(cy + Math.sin(compassAngle) * (edge + reach + 10))];
   const avoid = [...(opts.harbours ?? []), ...(fog ? [fog.angle, fog.angle - spec!.half, fog.angle + spec!.half] : [])];
   const reefs = reefPoints(id, land, cx, cy, r, archipelago, opts.reefs ?? 0, avoid);
-  return { coast, depths, myth, fog, foot, crest, crestSize, sky, reefs, compass };
+  const waters = WATER_OFFSETS.map((off) => line(off, 44));
+  return { coast, depths, myth, fog, foot, crest, crestSize, sky, reefs, compass, waters };
 }
 
 /** Obal ostrova pro výpočet rozmístění: poloměr i s linkami vody a jménem pod ostrovem. */
