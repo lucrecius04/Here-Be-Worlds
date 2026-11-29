@@ -301,6 +301,8 @@ Majitel po zveřejnění hlásil, že se posun prstem na S22 trochu zadrhává (
 
 Emulace po změně: základní mapa bez jediného zadrhnutí a bez obnovy vrstev při tahu, vykreslování (rastr) během tahu s Počasím 2 ms místo stovek.
 
+**Druhé měření z S22 (2026-11-29, Proudy):** z osmi tahů pět bez jediného zadrhnutí, kresba plátna 0,6–1,9 ms na snímek (emulace s 4× zpomaleným procesorem přeceňovala plátno zhruba osmkrát). Zbylá zadrhnutí 34–84 ms jdou s obnovou vrstvy (V, R) po přiblížení nebo oddálení: nové měřítko = nové vykreslení. Případné další zrychlení: kreslit novou vrstvu na pozadí a vyměnit ji až hotovou, nebo obnovovat až po delší pauze.
+
 ### B14. Barva hodnoty (2026-11-29)
 
 Majitel: „budeme potřebovat barevné rozlišení u každého podtypu, ať je to na první pohled jasné; animaci musíme podpořit barvou.“
