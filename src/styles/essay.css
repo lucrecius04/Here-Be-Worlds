@@ -658,6 +658,30 @@ html[data-theme='dark'] .trail-world {
   color: var(--color-accent);
 }
 
+/* Odkaz na plavbu po tomto putování na Moři světů (pod tématy v pásu hlavičky) */
+.essay__sea {
+  display: block;
+  width: fit-content;
+  margin: -1.75rem 0 3rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.essay__sea:hover,
+.essay__sea:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 720px) {
+  .essay__sea {
+    margin: -1rem 0 2rem;
+  }
+}
+
 /* Světy stezky pod hlavičkou: sloupce s linkou v barvě archetypu */
 
 .trail-cast {

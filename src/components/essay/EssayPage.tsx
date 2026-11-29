@@ -31,7 +31,7 @@ type Props = {
   tagline?: string;
   worlds: EssayWorldLink[];
   /** Esej ke stezce: pod textem (před Zdroji) se vloží Světy stezky. */
-  trail?: { worlds: TrailWorldInfo[]; themes?: { slug: string; label: string }[] };
+  trail?: { worlds: TrailWorldInfo[]; themes?: { slug: string; label: string }[]; /** Plavba po tomto putování na Moři světů. */ sea?: string };
   /** Stránka stezky bez schválené eseje: bez doby čtení. */
   pending?: boolean;
   /** Obrázek stezky (zatím jen náhled): široký pás pod hlavičkou, nebo na začátku textu. */
@@ -274,6 +274,11 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
 
       {trail ? <TrailCast worlds={trail.worlds} base={base} locale={locale} /> : null}
       {trail?.themes?.length ? <TrailThemes themes={trail.themes} base={base} locale={locale} /> : null}
+      {trail?.sea ? (
+        <a className="essay__sea" href={withBase(base, trail.sea)}>
+          {uiT('trails.sailOnSea', locale)} <span aria-hidden="true">→</span>
+        </a>
+      ) : null}
       </div>
 
       {hero && !heroLive ? (

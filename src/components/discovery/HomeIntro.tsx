@@ -473,11 +473,11 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             </span>
             <span className="hp-way__text">{uiT('home2.wayTriads', locale)}</span>
           </a>
-          <a className="hp-way" href={withBase(base, '/map/')}>
+          <a className="hp-way" href={withBase(base, '/more-svetu/')}>
             <span className="hp-way__title">
-              {uiT('map.title', locale)} <span className="hp-way__arrow" aria-hidden="true">→</span>
+              {uiT('nav.sea', locale)} <span className="hp-way__arrow" aria-hidden="true">→</span>
             </span>
-            <span className="hp-way__text">{uiT('home2.wayMap', locale)}</span>
+            <span className="hp-way__text">{uiT('home2.waySea', locale)}</span>
           </a>
         </nav>
 

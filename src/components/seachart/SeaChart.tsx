@@ -1892,7 +1892,6 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   return (
     <div className="sc-page">
       <header className="atlas-page__head page-band sc-head">
-        <p className="atlas-page__kicker">{locale === 'cs' ? 'Náhled' : 'Preview'}</p>
         <h1 className="atlas-page__title display">{locale === 'cs' ? 'Moře světů' : 'Sea of Worlds'}</h1>
         <p className="atlas-page__lead">
           {locale === 'cs'

@@ -136,6 +136,7 @@ export function buildSearchEntries(): SearchEntry[] {
   page('atlas', both('atlasPage.title'), '/atlas/', 'atlas katalog catalog světy worlds');
   page('trails', both('trailsPage.title'), '/putovani/', 'putování journeys stezky eseje');
   page('compare', both('compare.title'), '/compare/', 'srovnání compare porovnat příbuznost');
+  page('sea', both('nav.sea'), '/more-svetu/', 'moře světů sea of worlds mapa ostrovy islands plavba voyage lodní deník počasí moc tajemství vody kompas proudy');
   page('map', both('nav.map'), '/map/', 'mapa souřadnic coordinate map');
   page('themes', both('themesPage.title'), '/temata/', 'témata themes otázky');
   page('deep-time', both('deepTime.title'), '/hlubina-casu/', 'hlubina času deep time časová osa timeline dějiny stáří světa');

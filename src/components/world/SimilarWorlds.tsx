@@ -39,9 +39,14 @@ export default function SimilarWorlds({ items, sourceId, base = '', chapterAccen
           {uiT('world.similarWorlds', locale)}
         </h2>
         {sourceId ? (
-          <a className="related-worlds__map" href={withBase(base, `/map/?svet=${sourceId}`)}>
-            {uiT('world.showOnMap', locale)}
-          </a>
+          <span className="related-worlds__links">
+            <a className="related-worlds__map" href={withBase(base, `/more-svetu/?ostrov=${sourceId}`)}>
+              {uiT('world.showOnSea', locale)}
+            </a>
+            <a className="related-worlds__map" href={withBase(base, `/map/?svet=${sourceId}`)}>
+              {uiT('world.showOnMap', locale)}
+            </a>
+          </span>
         ) : null}
       </div>
       <div className="related-worlds__grid">

@@ -38,6 +38,9 @@ export default function SiteFooter({ base }: Props) {
           <a className="site-footer__link" href={withBase(base, '/compare/')}>
             {uiT('nav.compare', locale)}
           </a>
+          <a className="site-footer__link" href={withBase(base, '/more-svetu/')}>
+            {uiT('nav.sea', locale)}
+          </a>
           <a className="site-footer__link" href={withBase(base, '/map/')}>
             {uiT('nav.map', locale)}
           </a>
