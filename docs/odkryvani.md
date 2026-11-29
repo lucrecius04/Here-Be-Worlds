@@ -4,6 +4,8 @@ Záměr majitele (2026-11-19): web nespustit se všemi 43 světy najednou. Na st
 
 ## Rozhodnuto
 
+- **Varianta A** (majitel 2026-11-29): nejznámější světy na startu, 25 + 18 v pořadí níže. Den startu a rytmus ještě rozhodne; pak se zapíšou data `publishAt`.
+
 - Odkrývat postupně, v pevném rytmu (týdně, nebo po 14 dnech).
 - Na startu musí mít každý archetyp rozumný počet světů.
 
@@ -45,11 +47,11 @@ Majitel 2026-11-29: na start zhruba 25 světů, pořadí se rozplánuje později
 - **O atlasu → Co se chystá:** „Další svět se z mlhy vynoří 6. prosince.“ s odkazem na Moře (jméno zůstává tajné).
 - Pozor: ve veřejném repozitáři jsou skryté kroniky čitelné ve zdrojích. Na webu nebudou (kromě zmínek v esejích o metodě a ve vedlejších datech publikovaných světů).
 
-## Návrh pořadí (k rozhodnutí, 2026-11-29)
+## Pořadí (varianta A schválena 2026-11-29, data zatím nezapsaná)
 
 Spočítáno nad daty: kolik putování je otevřených, když jsou na startu daná jména. Putování sdílejí hodně světů, takže s 25 světy jich bude otevřených jen pár; každé odkrytí pak některé otevírá, což dává odkrývání tah.
 
-**Varianta A (doporučená): nejznámější na startu (souhvězdí `ICONIC` + doplnění), otevřená 4 putování** (Ráj, který se nepovedl · Logo nad troskami · Mluví už jen mrtví · Kopie bez originálu).
+**Varianta A (schválená): nejznámější na startu (souhvězdí `ICONIC` + doplnění), otevřená 4 putování** (Ráj, který se nepovedl · Logo nad troskami · Mluví už jen mrtví · Kopie bez originálu).
 
 | Archetyp | Start | Záloha |
 |---|---|---|
@@ -60,6 +62,8 @@ Spočítáno nad daty: kolik putování je otevřených, když jsou na startu da
 | Dystopie | BioShock, Cyberpunk 2077, Deus Ex | Dishonored, Half-Life |
 | Historie | Assassin's Creed, Disco Elysium | Pentiment |
 | Metafyzika | Control, Outer Wilds, Pathologic, Undertale | Inscryption, Planescape, Tides of Numenera |
+
+Příšery na Moři (všech 9 schválených 2026-11-29) se ukazují jen se všemi třemi světy venku: na startu je vidět jedna (Zopakuje se to: Fallout, Horizon, Metro), další se objevují s odkrytím (XCOM, Half-Life a Planescape otevírají po jedné, ostatní chtějí dva světy ze zálohy).
 
 Pořadí zálohy (týdně, archetyp se neopakuje dvakrát po sobě, co nejdřív otevírat putování): 1 Warcraft · 2 Half-Life · 3 Pathfinder (otevře Nákazu s vlastní vůlí) · 4 Xenoblade (Křehká hranice svobodné vůle) · 5 Dragon Age · 6 Warhammer 40k · 7 Bloodborne (Na mrtvole boha, Pod lhostejnými hvězdami) · 8 NieR (Válka, kterou nikdo nevyhraje) · 9 Hades (Uvězněni v kruhu) · 10 Inscryption (Hra ví, že ji hraješ; Smích nad propastí) · 11 XCOM (Dům, ze kterého nejde odejít) · 12 Path of Exile (Prokleté dědictví) · 13 Death Stranding · 14 Pentiment (Práce, která nikdy nekončí) · 15 Pillars of Eternity (Bohové jako břemeno, Kdo drží kroniku) · 16 Dishonored (Kdo za to může?) · 17 Planescape (Netvor v zrcadle, Město, které dýchá) · 18 Tides of Numenera (Kdo se to probudil?, Jméno jako klíč i kletba). Při týdenním rytmu 18 týdnů, k tomu nové kroniky.
 

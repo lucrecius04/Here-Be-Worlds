@@ -29,7 +29,7 @@
         "cs": "Lovec, Cizinec i Město žijí z oběti, o které se nemluví. A do všech tří přístavů nakonec dorazil mor.",
         "en": "The hunter, the Outsider and the Town all live off a sacrifice no one speaks of. And in the end a plague reached all three harbours."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "lek-horsi-nez-nemoc",
@@ -59,7 +59,7 @@
         "cs": "Ve všech třech světech platí totéž: kdo chtěl svět očistit, otevřel mu novou ránu.",
         "en": "The same holds in all three worlds: whoever tried to cleanse the world opened a new wound in it."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "zatajena-pravda",
@@ -89,7 +89,7 @@
         "cs": "Kdo v těchto světech najde pravdu, otřese základy, na kterých stojí všichni ostatní.",
         "en": "Whoever finds the truth in these worlds shakes the foundations everyone else stands on."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "zadrzeny-konec",
@@ -119,7 +119,7 @@
         "cs": "Konec, který nepřišel, se ve všech třech světech změnil v něco horšího než konec.",
         "en": "In all three worlds, the ending that never came turned into something worse than an ending."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "sila-bez-jmena",
@@ -149,7 +149,7 @@
         "cs": "Ve všech třech světech je nejsilnější ten, kdo zůstal mimo obraz.",
         "en": "In all three worlds the strongest is the one who stayed out of the picture."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "co-je-clovek",
@@ -179,7 +179,7 @@
         "cs": "Žádný z těch světů neodpovídá jednoznačně. Všechny tři ale hledají člověka tam, kde zbylo jen vědomí.",
         "en": "None of these worlds gives a clear answer. But all three look for a person where only a mind is left."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "zopakuje-se-to",
@@ -209,7 +209,7 @@
         "cs": "Ve všech třech světech je největším nebezpečím zapomnění.",
         "en": "In all three worlds the greatest danger is forgetting."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "moc-a-zisk",
@@ -239,7 +239,7 @@
         "cs": "Ve všech třech světech je konec světa obchodní rozhodnutí, které někdo podepsal.",
         "en": "In all three worlds the end of the world is a business decision someone signed off on."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "vina-a-zmena",
@@ -269,7 +269,7 @@
         "cs": "Ve všech třech světech vede cesta ven jen jedna: přiznat si, co člověk udělal.",
         "en": "In all three worlds there is only one way out: admitting what you have done."
       },
-      "approved": false
+      "approved": true
     }
   ]
 }

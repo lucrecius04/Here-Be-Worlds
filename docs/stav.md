@@ -6,7 +6,7 @@ Naposledy aktualizováno: 2026-11-27.
 
 ## Co se dělalo 2026-11-29: postupné odkrývání a „Právě mapujeme“
 
-- Mechanika postupného odkrývání je hotová (`publishAt`, denní cron, putování se otevře s posledním světem, O atlasu → Co se chystá), zatím bez dat. Popis a **návrh pořadí 25 + 18** v `docs/odkryvani.md`; čeká na majitele (varianta A/B, den startu, rytmus).
+- Mechanika postupného odkrývání je hotová (`publishAt`, denní cron, putování se otevře s posledním světem, O atlasu → Co se chystá), zatím bez dat. Popis a **návrh pořadí 25 + 18** v `docs/odkryvani.md`; majitel vybral variantu A; čeká se na den startu a rytmus, pak zapsat `publishAt`. Příšery schválené a na webu (9).
 - Moře světů: ostrov v mlze „Právě mapujeme“ a bóje „Nově zmapováno“ s vynořením. Náhled `/more-svetu/?navrh`.
 - Zkouška budoucnosti: dočasně dát `publishAt` do `worlds.json` a `HBW_TODAY=2026-12-08 npm run build` (nepushovat).
 
