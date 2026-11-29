@@ -148,6 +148,12 @@ export const LENS_HUES: Record<string, { light: string; dark: string }> = {
   komin: { light: '#27789F', dark: '#76C6EA' },
   hrad: { light: '#A5412B', dark: '#EE8F79' },
   kostra: { light: '#4A8529', dark: '#9BD775' },
+  // Tajemství: barvu nese ten, kdo mezeru drží (druh tajemství nese znak)
+  'zamceno-tvurci': { light: '#A3362F', dark: '#EE8577' },
+  'ceka-na-pokracovani': { light: '#B07714', dark: '#F0BF57' },
+  'otevreno-vykladu': { light: '#2D7A9E', dark: '#7EC4E6' },
+  // Proudy: jeden proud najednou, jedna barva mořské vody
+  proud: { light: '#1F8291', dark: '#67D0DC' },
   // Vody (Morálka): od klidné hladiny po víry
   m0: { light: '#5FA590', dark: '#93D6BF' },
   m1: { light: '#2A8A8C', dark: '#6CCFD0' },

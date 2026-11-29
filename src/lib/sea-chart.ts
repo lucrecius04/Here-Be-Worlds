@@ -221,6 +221,9 @@ export type FogBank = {
   /** Kam v mlze patří znak druhu tajemství. */
   mark: [number, number];
   markSize: number;
+  /** Body nezmapovaného břehu a jiných pobřeží pro kresbu v plátně (pohled Tajemství). */
+  shorePts: Array<[number, number]>;
+  altPts: Array<Array<[number, number]>>;
 };
 
 /** Jak velký kus pobřeží mlha zakryje (polovina úhlu v radiánech) – starší stupnice podle toho, kdo mezeru drží. */
@@ -253,13 +256,14 @@ function fogBank(id: string, cx: number, cy: number, r: number, archipelago: boo
   const ry = rx * 0.78;
   const f = (v: number) => Math.round(v * 10) / 10;
   // otevřeno výkladu: dvě další pobřeží od jiných „kartografů“ (jiný tvar, stejné místo)
-  const alts =
+  const altArcs =
     spec.holder === 'otevreno-vykladu'
       ? [1, 2].map((k) => {
           const pr = profile(`${main.seed}:vyklad${k}`, rough(main) * 1.4);
-          return openPath(arcOf(pr, k === 1 ? 2.2 : -1.6).filter((_, j) => j % 2 === 0));
+          return arcOf(pr, k === 1 ? 2.2 : -1.6).filter((_, j) => j % 2 === 0);
         })
       : [];
+  const alts = altArcs.map((a) => openPath(a));
   // znak druhu tajemství: v mlze kus nad nezmapovaným břehem
   const markSize = Math.max(5, Math.min(9, rx * 0.36, main.r * 0.42));
   // na zahalené zemi kousek pod nezmapovaným břehem (jako by v mlze něco prosvítalo)
@@ -277,6 +281,8 @@ function fogBank(id: string, cx: number, cy: number, r: number, archipelago: boo
     alts,
     mark,
     markSize: f(markSize),
+    shorePts: arc.filter((_, k) => k % 3 === 0).map(([x, y]) => [f(x), f(y)] as [number, number]),
+    altPts: altArcs.map((a) => a.filter((_, k) => k % 2 === 0).map(([x, y]) => [f(x), f(y)] as [number, number])),
   };
 }
 

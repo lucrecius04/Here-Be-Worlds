@@ -3,9 +3,10 @@
  * a každý pohled ukáže přes celou mapu jedinou kategorii. Tady je kostra: značky pohledu ve vrchní vrstvě SVG,
  * legenda vpravo dole (zároveň filtr) a malé okno s odpovědí pohledu u ostrova.
  *
- * Počasí, Kompas a Vody kreslí celé plátno (`fx/`), Moc má rytý znak dominanty tady a plátno mu dává barvu a pohyb.
- * Každá hodnota těchto čtyř pohledů má svou barvu (`LENS_HUES`): nese ji ostrov, kresba v plátně i řádek legendy.
- * Tajemství a Proudy mají zatím statické značky.
+ * Počasí, Kompas, Vody a Proudy kreslí celé plátno (`fx/`). Moc a Tajemství mají tady ostrou kresbu (znak dominanty,
+ * znak druhu tajemství, pečeť a praporek) a plátno pod ní dává barvu, setřený břeh a pohyb.
+ * Každá hodnota má svou barvu (`LENS_HUES`): nese ji ostrov, kresba v plátně i řádek legendy. U Tajemství barvu nese
+ * ten, kdo mezeru drží; druh tajemství nese znak.
  */
 import type { CSSProperties, ReactNode } from 'react';
 import type { LocalizedString } from '../../schemas/world';
@@ -156,17 +157,15 @@ export function LensMarks({ lens, islands, shapes, upp, markPx, focusIds, stopIs
         const dim = !atStop && focusIds ? !focusIds.has(i.id) : false;
         const parts: ReactNode[] = [];
         if (on('tajemstvi') && sh.fog && i.fog) {
-          const mark = Math.max(sh.fog.markSize, 12 * upp);
+          // setřený břeh, skvrnu a pohyb kreslí plátno (fx/paint-sea.ts); tady zůstává ostrá kresba nad ním:
+          // znak druhu tajemství a značka toho, kdo mezeru drží, v jeho barvě
+          const mark = Math.max(sh.fog.markSize * 1.5, 15 * upp);
+          const h = i.fog.holder ? LENS_HUES[i.fog.holder] : null;
           parts.push(
-            <g key="tajemstvi" className={`sc-fog sc-fog--${i.fog.holder ?? 'none'}`}>
-              <ellipse cx={sh.fog.cx} cy={sh.fog.cy} rx={sh.fog.rx} ry={sh.fog.ry} className="sc-fog__veil" />
-              {sh.fog.alts.map((d, k) => (
-                <path key={k} d={d} className="sc-fog__alt" />
-              ))}
-              <path d={sh.fog.shore} className="sc-fog__shore" />
+            <g key="tajemstvi" className={`sc-fog sc-fog--${i.fog.holder ?? 'none'}`} style={h ? hue(h.light, h.dark) : undefined}>
               {i.mystery ? <MysteryGlyph kind={i.mystery.id as MysteryKind} x={sh.fog.mark[0]} y={sh.fog.mark[1]} size={mark} /> : null}
-              {i.fog.holder === 'zamceno-tvurci' ? <Seal x={sh.fog.cx} y={sh.fog.cy} size={Math.max(4.6, sh.fog.markSize * 0.62, 8 * upp)} /> : null}
-              {i.fog.holder === 'ceka-na-pokracovani' ? <SurveyFlag x={sh.fog.end[0]} y={sh.fog.end[1]} size={Math.max(6, sh.fog.markSize * 0.95, 11 * upp)} /> : null}
+              {i.fog.holder === 'zamceno-tvurci' ? <Seal x={sh.fog.cx} y={sh.fog.cy} size={Math.max(4.6, sh.fog.markSize * 0.8, 11 * upp)} /> : null}
+              {i.fog.holder === 'ceka-na-pokracovani' ? <SurveyFlag x={sh.fog.end[0]} y={sh.fog.end[1]} size={Math.max(6, sh.fog.markSize * 1.1, 15 * upp)} /> : null}
             </g>,
           );
         }
@@ -296,6 +295,7 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
             value: h,
             label: label((i) => i.mystery?.holder, h),
             count: count(h),
+            style: tone(h),
             glyph:
               h === 'zamceno-tvurci' ? (
                 <svg viewBox="-8 -7 16 16">

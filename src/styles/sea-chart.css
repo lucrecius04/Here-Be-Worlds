@@ -2953,11 +2953,8 @@ html.sc-locked body {
   transition: opacity 0.45s ease, visibility 0s 0.45s;
 }
 
-/* v pohledech s vlastní kresbou v plátně linky hloubky (paměť světa) ustoupí: pohled ukazuje jedinou věc */
-.sc-frame.is-lens[data-lens='pocasi'] .sc-seas,
-.sc-frame.is-lens[data-lens='moc'] .sc-seas,
-.sc-frame.is-lens[data-lens='kompas'] .sc-seas,
-.sc-frame.is-lens[data-lens='vody'] .sc-seas {
+/* v pohledech linky hloubky (paměť světa) ustoupí: pohled ukazuje jedinou věc */
+.sc-frame.is-lens .sc-seas {
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.45s ease, visibility 0s 0.45s;
@@ -2983,9 +2980,22 @@ html.sc-locked body {
   }
 }
 
-/* pečeť a praporek jsou v pohledu Tajemství akcent: zlato, ne barva archetypu */
+/* pečeť a praporek jsou v pohledu Tajemství v barvě toho, kdo mezeru drží (styl na skupině), jinak zlato */
 .sc-marks {
   --hue: var(--sc-gold);
+}
+
+.sc-marks .sc-fog .sg-mystery {
+  --tone: color-mix(in srgb, var(--hue) 55%, var(--sc-ink));
+}
+
+.sc-marks .sc-fog .sg-mystery .sg-line,
+.sc-marks .sc-fog .sg-mystery .sg-hair {
+  stroke: var(--tone);
+}
+
+.sc-marks .sc-fog .sg-mystery .sg-ink {
+  fill: var(--tone);
 }
 
 .sc-marks .sc-fog__shore,
@@ -3233,6 +3243,20 @@ html.sc-locked body {
 
 .sc-key .sg-seal {
   --hue: var(--sc-gold);
+}
+
+/* řádky Kdo mezeru drží mají barvu držitele: pečeť, praporek i obrysy v ní */
+.sc-key li.is-toned .sg-seal {
+  --hue: var(--tone);
+}
+
+.sc-key li.is-toned .sg-flag .sg-hue {
+  fill: var(--tone);
+}
+
+.sc-key li.is-toned .lg-alt,
+.sc-key li.is-toned .lg-myth {
+  stroke: var(--tone);
 }
 
 /* značky základní mapy a plavby: jen výklad, nejdou filtrovat */

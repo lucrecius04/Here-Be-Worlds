@@ -52,8 +52,8 @@ describe('znaky Mapy známých světů', () => {
     expect(reach(single[2])).toBeGreaterThan(reach(single[0]));
   });
 
-  it('každá hodnota pohledů Počasí, Moc, Vody a Kompas má svou barvu pro papír i noc', () => {
-    const values = [...CLIMATES.map((c) => c.id), ...LANDMARKS.map((l) => l.id), ...[0, 1, 2, 3, 4].flatMap((k) => [`m${k}`, `r${k}`])];
+  it('každá hodnota pohledů má svou barvu pro papír i noc (u Tajemství držitel, u Proudů proud)', () => {
+    const values = [...CLIMATES.map((c) => c.id), ...LANDMARKS.map((l) => l.id), ...[0, 1, 2, 3, 4].flatMap((k) => [`m${k}`, `r${k}`]), 'zamceno-tvurci', 'ceka-na-pokracovani', 'otevreno-vykladu', 'proud'];
     for (const v of values) {
       expect(LENS_HUES[v], v).toBeTruthy();
       expect(LENS_HUES[v].light).toMatch(/^#[0-9A-F]{6}$/);
@@ -62,7 +62,7 @@ describe('znaky Mapy známých světů', () => {
     // uvnitř jednoho pohledu se žádné dvě hodnoty nesmějí barvou splést
     const rgb = (h: string) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
     const far = (a: string, b: string) => Math.hypot(...rgb(a).map((v, k) => v - rgb(b)[k]));
-    const groups = [CLIMATES.map((c) => c.id as string), LANDMARKS.map((l) => l.id as string), [0, 1, 2, 3, 4].map((k) => `m${k}`), [0, 1, 2, 3, 4].map((k) => `r${k}`)];
+    const groups = [CLIMATES.map((c) => c.id as string), LANDMARKS.map((l) => l.id as string), [0, 1, 2, 3, 4].map((k) => `m${k}`), [0, 1, 2, 3, 4].map((k) => `r${k}`), ['zamceno-tvurci', 'ceka-na-pokracovani', 'otevreno-vykladu']];
     for (const g of groups) {
       for (let a = 0; a < g.length; a += 1) {
         for (let b = a + 1; b < g.length; b += 1) {

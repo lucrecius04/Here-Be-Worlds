@@ -7,16 +7,21 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { MutableRefObject } from 'react';
 import { LENS_HUES } from '../../../lib/sea-signs';
 import { createFx } from './engine';
-import type { Fx, FxFrame, FxIsland, FxLens } from './engine';
+import type { Fx, FxFlow, FxFrame, FxIsland, FxLens } from './engine';
 import { paintCompass, paintPower, paintWaters } from './paint-lenses';
+import { paintFlow, paintMystery } from './paint-sea';
 import { paintWeather } from './paint-weather';
 
-const PAINTERS = { pocasi: paintWeather, moc: paintPower, kompas: paintCompass, vody: paintWaters };
+const PAINTERS = { pocasi: paintWeather, moc: paintPower, kompas: paintCompass, vody: paintWaters, tajemstvi: paintMystery };
 
 type Props = {
   /** Které pohledy se kreslí (při zastávce plavby víc najednou) a pro které ostrovy. */
   lenses: FxLens[];
   islands: FxIsland[];
+  /** Úseky mořského proudu (pohled Proudy). */
+  flows?: FxFlow[];
+  /** Zastávka plavby: pohledy naskočí jeden po druhém (vody, dominanta, počasí, kompas). */
+  stagger?: boolean;
   /** Ostrovy, které pracují naplno (filtr nebo najetí v legendě); null = všechny. */
   lit: Set<string> | null;
   /** Aktuální pohled a velikost rámu; čte se při každém snímku. */
@@ -25,20 +30,22 @@ type Props = {
   moved: unknown;
 };
 
-export function FxLayer({ lenses, islands, lit, frame, moved }: Props) {
+const NO_FLOWS: FxFlow[] = [];
+
+export function FxLayer({ lenses, islands, flows = NO_FLOWS, stagger = false, lit, frame, moved }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const fx = useRef<Fx | null>(null);
   useEffect(() => {
     const canvas = ref.current!;
-    fx.current = createFx(canvas, (canvas.closest('.sc-page') as HTMLElement) ?? document.body, () => frame.current, LENS_HUES, PAINTERS);
+    fx.current = createFx(canvas, (canvas.closest('.sc-page') as HTMLElement) ?? document.body, () => frame.current, LENS_HUES, PAINTERS, paintFlow);
     return () => {
       fx.current?.dispose();
       fx.current = null;
     };
   }, [frame]);
   useEffect(() => {
-    fx.current?.setScene(lenses, islands);
-  }, [lenses, islands]);
+    fx.current?.setScene(lenses, islands, { flows, stagger });
+  }, [lenses, islands, flows, stagger]);
   useEffect(() => {
     fx.current?.setLit(lit);
   }, [lit]);
@@ -49,4 +56,4 @@ export function FxLayer({ lenses, islands, lit, frame, moved }: Props) {
   return <canvas ref={ref} className="sc-fx" aria-hidden="true" />;
 }
 
-export type { FxFrame, FxIsland, FxLens };
+export type { FxFlow, FxFrame, FxIsland, FxLens };

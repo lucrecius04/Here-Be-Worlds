@@ -43,10 +43,10 @@ Stav: 2026-11-29. Rešerše a pravidla, kterými se řídíme při stavbě pohle
 | **Mapa** | Kde co leží a jak je to blízko? | ostrovy, kraje, linky hloubky, kotvy | vlnky, loď | SVG | karta ostrova |
 | **Počasí** | Jakou má svět náladu? | buňka počasí nad každým ostrovem (5 podnebí) | déšť a blesk, sunoucí se mlha, paprsky, tíha oblak, poryvy | **Canvas** | nálada hlavní a vedlejší |
 | **Moc** | Odkud se bere moc? | dominanta ostrova (6), asi dvakrát větší než dnes a s nejmenší velikostí v pixelech, aby nezapadla na malém ostrově | zvon a rozbíhající se kruhy · jiskry obíhající věž mága po nakloněné elipse · hvězda a občasný zlatý paprsek nad obeliskem · čárkovaný kouř z komína · vlající praporec · pulzující tečkování kolem kostry | znak v SVG, aura, kruhy, jiskry, kouř, praporec a výtrusy v **Canvasu** | původ moci |
-| **Tajemství** | Co svět nikdy neřekne? | setřený severní břeh (viz A4, potvrzeno 2026-11-29): zrnitá indigová skvrna podle Poznatelnosti, v ní znak druhu tajemství (4), na zlomu břehu ostrá značka držitele (pečeť · praporek · víc obrysů) | zapečetěné stojí, „čeká na pokračování“ pomalu odnáší tečky břehu, „otevřeno výkladu“ přejíždí obrys jako hledající pero | SVG + CSS, u mezery Canvas | otázka z triády, odkaz do Galerie triád |
+| **Tajemství** | Co svět nikdy neřekne? | setřený severní břeh (viz A4, potvrzeno 2026-11-29): zrnitá indigová skvrna podle Poznatelnosti, v ní znak druhu tajemství (4), na zlomu břehu ostrá značka držitele (pečeť · praporek · víc obrysů) | zapečetěné stojí, „čeká na pokračování“ pomalu odnáší tečky břehu, „otevřeno výkladu“ přejíždí obrys jako hledající pero | setřený břeh, skvrna, tečky a pero v **Canvasu**, znak a značka držitele v SVG | otázka z triády, odkaz do Galerie triád |
 | **Vody** | Jak jednoznačná je morálka? | pět stupňů s vlastní kresbou, čitelnou i bez pohybu: hladké soustředné linky · jemně zvlněné · tečkované prstence mělčin · lomené zubaté hřebeny · přetržené linky stočené do dvou tří vírů. Počet linek tu neznamená paměť světa: v tomto pohledu má každý ostrov stejnou obálku tří až čtyř linek, aby se nemíchaly dva údaje. Křížky skal ne (majitele mátly). | od pomalého dýchání hladiny po otáčející se víry | **Canvas** (linky se v pohledu kreslí v Canvasu místo SVG) | souřadnice Morálka |
 | **Kompas** | Jak pevná je realita? | růžice u každého ostrova, větší než dnes, a pod střelkou **vějíř rozptylu** (šrafovaná výseč, ve které se střelka pohybuje): žádný · ±10° · ±45° · přes 180° · plný tečkovaný kruh. Čte se i ze stojícího snímku. | drží sever, chvěje se, kývá, bloudí podle šumu, točí se nerovnoměrně | **Canvas** (celá růžice) | souřadnice Realita |
-| **Proudy** | Co světy spojuje? (téma) | svazek tří až pěti vlasových proudnic mezi ostrovy s tématem, u ostrovů se rozestupují a zase sbíhají (dnešní silný pruh se šipkami působí jako dálnice) | krátké rozjasněné čárky unášené po proudnicích | dnes SVG, cílově Canvas | téma, odkaz na stránku tématu |
+| **Proudy** | Co světy spojuje? (téma) | svazek tří až pěti vlasových proudnic mezi ostrovy s tématem, u ostrovů se rozestupují a zase sbíhají (dnešní silný pruh se šipkami působí jako dálnice) | krátké rozjasněné čárky unášené po proudnicích | **Canvas** (jméno proudu v SVG) | téma, odkaz na stránku tématu |
 
 Vyhlídka a Měřítko pohled nemají (překrývají se s Počasím a velikostí ostrova, mají Mapu souřadnic).
 
@@ -87,6 +87,15 @@ Pořadí stavby: kostra (čistý základ, přepínač, legenda) → **Počasí j
 - **Vody:** tři linky kolem ostrova z bodů (`waterRings`, u souostroví jedna obálka), pět kreseb: hladká linka · vlnky obíhající ostrov · tečkované kruhy, přes které se valí světlo · lomené hřebeny příboje, který běží k břehu · přetržené oblouky obíhající proti sobě a malé točící se víry. Linky drží na obrazovce rozestup aspoň 3,8 px.
 - Linky hloubky (paměť světa) ustupují ve všech čtyřech pohledech, ne jen ve Vodách.
 - Zbývá: Tajemství a Proudy v plátně, nepravidelný tvar buňky počasí, vlna rozběhu při přepnutí pohledu, závěrečné ladění plynulosti na telefonu.
+
+**Stav 2026-11-29 (odpoledne): všech šest pohledů kreslí plátno, zastávka plavby a vlna rozběhu.** Majitel barvy a nové pohledy schválil („vypadá to celkem v pohodě“). Co přibylo:
+- **Tajemství** (`fx/paint-sea.ts`, podle A4): krycí tah v barvě papíru setře sever ostrova (měkká skvrna s drolivým okrajem, `wipe` ve stroji; dřívější závoj v SVG je pryč), přes něj zrnitá skvrna v barvě toho, kdo mezeru drží (nejméně 34 × 26 px), dva tři tahy hadrem a tečkovaný nezmapovaný břeh. Zamčeno tvůrci stojí; u „čeká na pokračování“ se každá třetí tečka břehu odlepí a vítr ji odnese od ostrova, pak se vrátí; u „otevřeno výkladu“ jezdí hrot pera po dvou jiných pobřežích a po skutečném břehu (cyklus 7 s). Znak druhu tajemství (větší, nejméně 15 px) a pečeť nebo praporek zůstaly ve vrchní vrstvě SVG v barvě držitele. Barvy: zamčeno pečetní červeň, čeká jantar, otevřeno modř (`LENS_HUES`); barvu má i ostrov a řádek legendy. Druh tajemství barvu nemá, nese ho znak.
+- **Proudy** (`paintFlow` v `fx/paint-sea.ts`): tři až čtyři vlasové proudnice po vyhlazené trase mezi ostrovy s tématem, u ostrovů se rozestupují, mezi nimi sbíhají a každá se vlní po svém; po nich plují rozjasněné čárky (vpředu nejsilnější), pod nimi souvislý zrnitý tón vody. Jedna barva mořské vody, ostrovy s tématem ji nesou. Dřívější pruh se šipkami v SVG je pryč, jméno proudu zůstalo ve vrchní vrstvě (výš nad proudem). Pohled Proudy hned po zapnutí ukáže jeden proud (náhodné téma se čtyřmi až devíti ostrovy), téma se mění v legendě.
+- **Zastávka plavby podle A5:** u ostrova, kde loď stojí, naskočí vody, dominanta, počasí a kompas jeden po druhém (po 170 ms, každý za 260 ms).
+- **Vlna rozběhu podle A2.9:** po přepnutí pohledu se kresba rozběhne od středu obrazovky ven (zpoždění do 380 ms podle vzdálenosti, náběh 300 ms). Stroj to dělá průhledností dávek po čtvrtinách, takže čára zůstává po dávkách.
+- Linky hloubky ustupují ve všech pohledech. Razítka Tajemství a Proudů se v čase nemění, proto se jejich vrstva mlhy obnovuje jen po pohybu mapy (ne desetkrát za sekundu).
+- Měření (emulace telefonu, procesor 4× zpomalený): Tajemství 1,5 ms a Proudy 2,7 ms na snímek kresby, posun mapy 25 ms na snímek, levnější než ostatní pohledy.
+- Zbývá: nepravidelný tvar buňky počasí, na zastávce plavby se linky hloubky ostrova potkávají s linkami vod (zvážit, jestli je tam schovat), závěrečné ladění plynulosti na telefonu, vzorník `/navrh-mapy/styly/` smazat.
 
 ---
 
@@ -284,6 +293,7 @@ Majitel: „budeme potřebovat barevné rozlišení u každého podtypu, ať je 
 - Ostrovy mimo filtr legendy jsou **bez barvy** (šedý otisk, nejslabší tuš), aby vybraná hodnota svítila.
 - Na noci je „těžká“ hmota (mrak bouře a dusna) tlumený tón barvy, ne čistě tmavá: tmavá na tmavém by zmizela a barva by se ztratila.
 - Barvy archetypů se v pohledech nepoužívají, takže se s barvami hodnot neperou; mimo pohledy (základní mapa, plavba) platí dál barvy archetypů.
+- Tajemství má dvě hodnoty na ostrov (druh a držitel): barvu nese **držitel** (tři barvy), druh nese znak. Proudy mají jednu barvu vody pro všechna témata (vidět je vždy jen jeden proud).
 
 ### B10. Přístupnost
 

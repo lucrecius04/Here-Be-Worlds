@@ -22,7 +22,7 @@ import { CLIMATES, LANDMARKS, LENSES, LENS_HUES, isLens, FOG_WORDS, WATER_WORDS,
 import type { Climate, Landmark, LensId } from '../../lib/sea-signs';
 import { LensIcon, LensKey, LensMarks, LensNote, lensGroups, lensValues } from './lenses';
 import { FxLayer } from './fx/FxLayer';
-import type { FxFrame, FxIsland, FxLens } from './fx/FxLayer';
+import type { FxFlow, FxFrame, FxIsland, FxLens } from './fx/FxLayer';
 import { ClimateGlyph, Compass, LandmarkGlyph, MysteryGlyph } from './glyphs';
 import type { MysteryKind } from './glyphs';
 import { DeckView } from './DeckView';
@@ -790,8 +790,6 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   /* loď je kreslená přídí doleva; když pluje doprava, otočí se */
   const [boatRight, setBoatRight] = useState(false);
   const boatX = useRef<number | null>(null);
-  const currentRefs = useRef<Array<SVGPathElement | null>>([]);
-  const [currentFlow, setCurrentFlow] = useState<Flow[]>([]);
   const [legFlows, setLegFlows] = useState<Flow[][]>([]);
 
   const byId = useMemo(() => new Map(islands.map((i) => [i.id, i])), [islands]);
@@ -819,6 +817,17 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const legs = useMemo(() => (activeTrail ? voyageLegs(activeTrail, islands, plan) : []), [activeTrail, islands, plan]);
   const steps = useMemo(() => (activeTrail ? logSteps(activeTrail) : []), [activeTrail]);
   const currentTheme = current ? (themes.find((th) => th.slug === current) ?? null) : null;
+  /* témata pro první proud: čtyři až devět ostrovů, aby byl proud čitelný (ne přes celou mapu, ne jediný úsek) */
+  const starterThemes = useMemo(
+    () =>
+      themes
+        .map((th) => th.slug)
+        .filter((slug) => {
+          const n = islands.filter((i) => i.themes.includes(slug)).length;
+          return n >= 4 && n <= 9;
+        }),
+    [themes, islands],
+  );
   const currentStops = useMemo(() => {
     if (!current) return [] as string[];
     const members = islands.filter((i) => i.themes.includes(current));
@@ -829,14 +838,6 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     const pseudo = { id: `proud:${current}`, stops: currentStops };
     return voyageLegs(pseudo, islands, harbourPlan(islands, [pseudo]));
   }, [currentStops, current, islands]);
-  useEffect(() => {
-    if (!currentLegs.length) {
-      setCurrentFlow([]);
-      return;
-    }
-    const id = requestAnimationFrame(() => setCurrentFlow(currentLegs.flatMap((_, k) => flowAlong(currentRefs.current[k], 15, 0, 9))));
-    return () => cancelAnimationFrame(id);
-  }, [currentLegs]);
   /* nejdelší úsek proudu nese jeho jméno */
   const currentLabelLeg = useMemo(() => {
     let best = -1;
@@ -1014,8 +1015,11 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     if (plavba) setTimeout(() => startVoyage(plavba.id), 60);
     else if (proud && themes.some((th) => th.slug === proud)) setTimeout(() => startCurrent(proud), 60);
     else if (isLens(pohled) && pohled !== 'mapa') {
-      setLens(pohled);
-      if (jen && pohled !== 'proudy') setOnly(jen);
+      if (pohled === 'proudy') chooseLens('proudy');
+      else {
+        setLens(pohled);
+        if (jen) setOnly(jen);
+      }
     } else if (id && byId.has(id)) setTimeout(() => pick(id), 60);
     else if (kraj && regionById.has(kraj)) setTimeout(() => focusRegion(kraj), 60);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1240,16 +1244,18 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       setWake([]);
       setSelected(null);
       setRegion(null);
-      setCurrent(null);
+      // pohled má odpověď ukázat hned (A2.3): Proudy začnou jedním proudem, téma se dá v legendě změnit
+      const flow = id === 'proudy' && starterThemes.length ? starterThemes[Math.floor(Math.random() * starterThemes.length)] : null;
+      setCurrent(flow);
       setOnly(null);
       setKeyHover(null);
       setNote(null);
       setLegend(false);
       setLens(id);
       setTouched(true);
-      writeUrl({ pohled: id === 'mapa' ? null : id, jen: null, plavba: null, ostrov: null, kraj: null, proud: null });
+      writeUrl({ pohled: id === 'mapa' ? null : id, jen: flow, plavba: null, ostrov: null, kraj: null, proud: null });
     },
-    [stopSail],
+    [stopSail, starterThemes],
   );
 
   /** Řádek legendy: první klik nechá pracovat jen ostrovy s hodnotou, druhý filtr zruší. */
@@ -1660,17 +1666,33 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const lensOn = lens !== 'mapa' && !activeTrail;
   const noted = note ? (byId.get(note) ?? null) : null;
   const keyGroups = useMemo(() => lensGroups(lens, islands, regions, locale), [lens, islands, regions, locale]);
-  /* plátno pohledu: v pohledech Počasí, Moc, Kompas a Vody všechny ostrovy; při plavbě jen ostrov, u kterého loď
-     stojí, a u něj počasí, dominanta i kompas najednou */
+  /* plátno pohledu: v každém pohledu kromě Mapy; při plavbě jen ostrov, u kterého loď stojí, a u něj vody, dominanta,
+     počasí i kompas, jeden po druhém (A5). Tajemství se na zastávce nekreslí, je v deníku jako Za mlhou. */
   const fxLenses = useMemo<FxLens[]>(() => {
-    if (activeTrail) return stopIsland ? ['pocasi', 'moc', 'kompas'] : [];
-    return lens === 'pocasi' || lens === 'moc' || lens === 'kompas' || lens === 'vody' ? [lens] : [];
+    if (activeTrail) return stopIsland ? ['vody', 'moc', 'pocasi', 'kompas'] : [];
+    return lens === 'mapa' ? [] : [lens];
   }, [lens, activeTrail, stopIsland]);
   const fxIslands = useMemo<FxIsland[]>(() => {
-    if (!fxLenses.length) return [];
+    if (!fxLenses.length || fxLenses[0] === 'proudy') return [];
     const withRings = fxLenses.includes('vody');
     const pick = (i: Island): FxIsland => {
       const sh = shapes.get(i.id)!;
+      const fog =
+        fxLenses.includes('tajemstvi') && sh.fog
+          ? {
+              cx: sh.fog.cx,
+              cy: sh.fog.cy,
+              rx: sh.fog.rx,
+              ry: sh.fog.ry,
+              angle: sh.fog.angle,
+              shore: sh.fog.shorePts,
+              alts: sh.fog.altPts,
+              end: sh.fog.end,
+              mark: sh.fog.mark,
+              holder: i.fog?.holder ?? null,
+              known: i.known,
+            }
+          : null;
       return {
         id: i.id,
         x: i.x,
@@ -1685,24 +1707,32 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
         crestSize: sh.crestSize,
         compass: sh.compass,
         rings: withRings ? waterRings(i.id, i.x, i.y, i.r, i.arch) : [],
+        fog,
       };
     };
     if (activeTrail) {
       const at = stopIsland ? byId.get(stopIsland) : null;
       return at ? [pick(at)] : [];
     }
-    return islands.map(pick);
+    return (fxLenses[0] === 'tajemstvi' ? islands.filter((i) => i.fog && shapes.get(i.id)?.fog) : islands).map(pick);
   }, [fxLenses, activeTrail, stopIsland, islands, byId, shapes]);
-  /* barva hodnoty v pohledu: ostrov ji dostane místo barvy archetypu (Počasí, Moc, Vody, Kompas) */
+  /* mořský proud v plátně: úseky mezi ostrovy s tématem */
+  const fxFlows = useMemo<FxFlow[]>(
+    () => (lens === 'proudy' && !activeTrail ? currentLegs.map((leg) => ({ id: `${current}:${leg.from}-${leg.to}`, pts: leg.pts })) : []),
+    [lens, activeTrail, currentLegs, current],
+  );
+  /* barva hodnoty v pohledu: ostrov ji dostane místo barvy archetypu (Počasí, Moc, Vody, Kompas, u Tajemství
+     barva toho, kdo mezeru drží, u Proudů ostrovy s tématem) */
   const tones = useMemo(() => {
     if (!lensOn) return null;
     const map = new Map<string, CSSProperties>();
     for (const i of islands) {
-      const h = LENS_HUES[lensValues(i, lens)[0] ?? ''];
+      const value = lens === 'proudy' ? (current && i.themes.includes(current) ? 'proud' : null) : lensValues(i, lens).find((v) => LENS_HUES[v]);
+      const h = value ? LENS_HUES[value] : null;
       if (h) map.set(i.id, hueStyle(h.light, h.dark));
     }
     return map.size ? map : null;
-  }, [lensOn, lens, islands]);
+  }, [lensOn, lens, islands, current]);
   const focusIds = useMemo(() => {
     if (sel) return new Set([sel.id, ...sel.kin.map((k) => k.id)]);
     if (activeTrail) return new Set(activeTrail.stops);
@@ -2051,36 +2081,6 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
             onHover={setHovered}
           />
 
-          {/* mořský proud (téma): široký pruh vody, rytý obrys a šipky po směru */}
-          {lens === 'proudy' && currentLegs.length ? (
-            <g className="sc-current" aria-hidden="true">
-              {currentLegs.map((leg, k) => (
-                <g key={`${leg.from}-${leg.to}`}>
-                  <path d={leg.d} className="sc-current__band" style={{ strokeWidth: 9 }} />
-                  <path
-                    d={leg.d}
-                    ref={(el) => {
-                      currentRefs.current[k] = el;
-                    }}
-                    className="sc-current__line"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </g>
-              ))}
-              <FlowMarks flows={currentFlow} size={0.95} className="sc-flow" />
-              {currentTheme && currentLabelLeg >= 0 ? (
-                <path id="sc-current-label" d={currentLabelD} className="sc-current__guide" />
-              ) : null}
-              {currentTheme && currentLabelLeg >= 0 ? (
-                <text className="sc-current__name" style={{ fontSize: 12 * upp }} dy={-7 * upp}>
-                  <textPath href="#sc-current-label" startOffset="50%" textAnchor="middle">
-                    {locale === 'cs' ? 'proud' : 'current'} · {t(currentTheme.label, locale).toLocaleLowerCase(locale)}
-                  </textPath>
-                </text>
-              ) : null}
-            </g>
-          ) : null}
-
           {/* na volném moři se společným tématem nese loď proud */}
           {activeTrail && curStep?.kind === 'sea' && activeTrail.log?.seas[curStep.k]?.bridge.current && legFlows[curStep.k] ? (
             <FlowMarks flows={legFlows[curStep.k]} size={0.85} className="sc-flow is-voyage" />
@@ -2168,7 +2168,9 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
         </div>
 
         {/* plátno pohledu mezi základem a vrchem; existuje jen, když má co kreslit */}
-        {fxIslands.length ? <FxLayer lenses={fxLenses} islands={fxIslands} lit={activeTrail ? null : focusIds} frame={frameRef} moved={view} /> : null}
+        {fxIslands.length || fxFlows.length ? (
+          <FxLayer lenses={fxLenses} islands={fxIslands} flows={fxFlows} stagger={Boolean(activeTrail)} lit={activeTrail ? null : focusIds} frame={frameRef} moved={view} />
+        ) : null}
 
         {/* vrchní vrstva: značky pohledu, brázda, loď a jména. Mezi ni a základ přijde plátno s kresbou pohledu
             (docs/mapa-pohledy-a-grafika.md, B2); vrstva sama nic nechytá, klik propadne na ostrov pod ní. */}
@@ -2183,6 +2185,17 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
             </radialGradient>
           </defs>
           <LensMarks lens={lensOn ? lens : 'mapa'} islands={islands} shapes={shapes} upp={upp} markPx={markPx} focusIds={focusIds} stopIsland={stopIsland} />
+          {/* jméno mořského proudu na jeho nejdelším úseku (proud sám kreslí plátno) */}
+          {lens === 'proudy' && currentTheme && currentLabelLeg >= 0 ? (
+            <g className="sc-current" aria-hidden="true">
+              <path id="sc-current-label" d={currentLabelD} className="sc-current__guide" />
+              <text className="sc-current__name" style={{ fontSize: 12 * upp }} dy={-15 * upp}>
+                <textPath href="#sc-current-label" startOffset="50%" textAnchor="middle">
+                  {locale === 'cs' ? 'proud' : 'current'} · {t(currentTheme.label, locale).toLocaleLowerCase(locale)}
+                </textPath>
+              </text>
+            </g>
+          ) : null}
 
           {activeTrail && wake.length > 1 ? (
             <path

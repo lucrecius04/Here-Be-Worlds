@@ -12,7 +12,25 @@
 import type { Climate, Landmark } from '../../../lib/sea-signs';
 
 export type RGB = [number, number, number];
-export type FxLens = 'pocasi' | 'moc' | 'kompas' | 'vody';
+export type FxLens = 'pocasi' | 'moc' | 'kompas' | 'vody' | 'tajemstvi' | 'proudy';
+type Pt = [number, number];
+/** Nezmapovaný břeh (pohled Tajemství): závoj, body břehu, jiná pobřeží, kdo mezeru drží. */
+export type FxFog = {
+  cx: number;
+  cy: number;
+  rx: number;
+  ry: number;
+  angle: number;
+  shore: Pt[];
+  alts: Pt[][];
+  end: Pt;
+  mark: Pt;
+  holder: string | null;
+  /** Poznatelnost 0–4: čím záhadnější svět, tím větší skvrna. */
+  known: number;
+};
+/** Mořský proud (pohled Proudy): jeden úsek mezi dvěma ostrovy s tématem. */
+export type FxFlow = { id: string; pts: Pt[] };
 export type FxIsland = {
   id: string;
   x: number;
@@ -29,6 +47,7 @@ export type FxIsland = {
   crestSize: number;
   compass: [number, number];
   rings: Array<Array<[number, number]>>;
+  fog: FxFog | null;
 };
 /** `du` = jednotek mapy na pixel, se kterými je právě vykreslená vrstva SVG (značky v ní mají velikost podle `du`);
  *  `mark` = nejmenší velikost dominanty v pixelech. */
@@ -62,7 +81,20 @@ export type Cell = {
   dt: number;
   /** Ostrov mimo filtr: tichý náčrt, stojí. */
   quiet: boolean;
+  /** Náběh po přepnutí pohledu nebo po připlutí 0–1 (vlna od středu obrazovky, na zastávce postupně). */
+  fade: number;
 };
+
+export type FlowCell = {
+  flow: FxFlow;
+  seed: number;
+  u: number;
+  den: number;
+  time: number;
+  fade: number;
+};
+
+export type FlowPainter = (p: Pen, c: FlowCell) => void;
 
 export type Pen = {
   dark: boolean;
@@ -73,6 +105,8 @@ export type Pen = {
   /** Dávka čar dané barvy a síly; do ní se úsečky sypou přes `seg` a `dash`. */
   pen(color: RGB, level: Level): number[];
   stamp(color: RGB, x: number, y: number, w: number, h: number, alpha: number): void;
+  /** Setření: měkce ohraničená krycí skvrna (v barvě papíru zakryje zemi i pobřeží pod sebou), zrno jen na okraji. */
+  wipe(color: RGB, x: number, y: number, w: number, h: number, alpha: number): void;
   /** Barva hodnoty (podle motivu) a z ní odvozené tóny. */
   hue(value: string | null): RGB;
   /** Barva čáry z barvy hodnoty: na papíře o něco tmavší, na noci tak, jak je. */
@@ -145,21 +179,30 @@ export const dash = (b: number[], x1: number, y1: number, x2: number, y2: number
 /** Okraj vrstvy mlhy v pixelech a jak často se překresluje (ms). */
 const MIST_PAD = 56;
 const MIST_EVERY = 100;
+/** Pohledy, jejichž razítka se v čase nemění: vrstva mlhy se obnoví jen po pohybu mapy nebo změně scény. */
+const STILL_MIST = new Set<FxLens>(['tajemstvi', 'proudy']);
 
 type Stamp = { sprite: HTMLCanvasElement; x: number; y: number; w: number; h: number; a: number };
-type Bucket = { color: RGB; level: Level; data: number[] };
+type Bucket = { color: RGB; level: Level; fade: number; data: number[] };
 
 export function createFx(
   canvas: HTMLCanvasElement,
   root: HTMLElement,
   getFrame: () => FxFrame,
   hues: Record<string, { light: string; dark: string }>,
-  painters: Record<FxLens, Painter>,
+  painters: Partial<Record<FxLens, Painter>>,
+  flowPainter?: FlowPainter,
 ) {
   const ctx = canvas.getContext('2d')!;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let islands: FxIsland[] = [];
   let lenses: FxLens[] = [];
+  let flows: Array<FxFlow & { box: [number, number, number, number]; seed: number }> = [];
+  /* náběh: kdy se scéna změnila a jestli se pohledy rozbíhají postupně (zastávka plavby) */
+  let sceneKey = '';
+  let sceneAt = -1e9;
+  let stagger = false;
+  let fadeQ = 1;
   /** Ostrovy, které pracují naplno; ostatní jsou tichý náčrt (pětina tahů, stojí). null = všechny. */
   let lit: Set<string> | null = null;
   let dark = false;
@@ -256,6 +299,36 @@ export function createFx(
     x.putImageData(img, 0, 0);
     return cv;
   };
+  /** Krycí skvrna: uprostřed plná, k okraji měkne a drolí se do zrna (setřené místo, ne vystřižená díra). */
+  const cover = (c: RGB, size: number): HTMLCanvasElement => {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = size;
+    const x = cv.getContext('2d')!;
+    const img = x.createImageData(size, size);
+    const r = rnd(size * 13 + 5);
+    const half = size / 2;
+    for (let y = 0; y < size; y += 1) {
+      for (let px = 0; px < size; px += 1) {
+        const dx = (px - half) / half;
+        const dy = (y - half) / half;
+        // okraj se vlní (tah hadrem není kružítko)
+        const a0 = Math.atan2(dy, dx);
+        const edge = 0.86 + 0.08 * Math.sin(a0 * 3 + 1.3) + 0.05 * Math.sin(a0 * 7 + 0.4);
+        const d = Math.hypot(dx, dy) / edge;
+        let a = d < 0.55 ? 1 : d > 1 ? 0 : 1 - (d - 0.55) / 0.45;
+        a = a * a * (3 - 2 * a);
+        // zrno jen tam, kde skvrna slábne
+        if (a < 1) a *= 1 - (1 - a) * 0.8 * r();
+        const k = (y * size + px) * 4;
+        img.data[k] = c[0];
+        img.data[k + 1] = c[1];
+        img.data[k + 2] = c[2];
+        img.data[k + 3] = Math.round(a * 255);
+      }
+    }
+    x.putImageData(img, 0, 0);
+    return cv;
+  };
   const readTheme = () => {
     paper = cssColor('--sc-chart');
     ink = cssColor('--sc-ink');
@@ -276,10 +349,10 @@ export function createFx(
 
   /* ---------- pero pro malíře ---------- */
   const bucket = (color: RGB, level: Level) => {
-    const key = `${color[0] | 0},${color[1] | 0},${color[2] | 0}|${level}`;
+    const key = `${color[0] | 0},${color[1] | 0},${color[2] | 0}|${level}|${fadeQ}`;
     let b = buckets.get(key);
     if (!b) {
-      b = { color: [color[0], color[1], color[2]], level, data: [] };
+      b = { color: [color[0], color[1], color[2]], level, fade: fadeQ, data: [] };
       buckets.set(key, b);
     }
     return b.data;
@@ -311,7 +384,16 @@ export function createFx(
         sprite = blob(c, 192, 0.42);
         sprites.set(key, sprite);
       }
-      stamps.push({ sprite, x, y, w, h, a: quiet ? alpha * 0.3 : alpha });
+      stamps.push({ sprite, x, y, w, h, a: (quiet ? alpha * 0.3 : alpha) * fadeQ });
+    },
+    wipe(color, x, y, w, h, alpha) {
+      const key = `w:${color[0] | 0},${color[1] | 0},${color[2] | 0}`;
+      let sprite = sprites.get(key);
+      if (!sprite) {
+        sprite = cover(color, 128);
+        sprites.set(key, sprite);
+      }
+      stamps.push({ sprite, x, y, w, h, a: alpha * fadeQ });
     },
     hue(value) {
       const h = value ? parsed.get(value) : null;
@@ -347,9 +429,21 @@ export function createFx(
     const k = dpr / u;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (!islands.length || !lenses.length) return;
+    if ((!islands.length && !flows.length) || !lenses.length) return;
     ctx.setTransform(k, 0, 0, k, -f.x * k, -f.y * k);
     for (const b of buckets.values()) b.data.length = 0;
+    // náběh: vlna od středu obrazovky ven (pravidlo A2.9), na zastávce plavby pohledy jeden po druhém (A5)
+    const since = began - sceneAt;
+    const waving = !reduce && since < 1100;
+    const midX = f.x + f.w / 2;
+    const midY = f.y + (f.w * f.height) / f.width / 2;
+    const reach = Math.hypot(f.width, f.height) / 2;
+    const fadeAt = (x: number, y: number, order: number) => {
+      if (!waving) return 1;
+      const delay = stagger ? order * 170 : Math.min(1, Math.hypot(x - midX, y - midY) / u / reach) * 380;
+      return Math.max(0, Math.min(1, (since - delay) / (stagger ? 260 : 300)));
+    };
+    const quant = (v: number) => (v >= 1 ? 1 : Math.ceil(v * 4) / 4);
     stamps.length = 0;
     const moving = began - movedAt < 150;
     const viewH = (f.w * f.height) / f.width;
@@ -362,10 +456,29 @@ export function createFx(
       quiet = lit ? !lit.has(i.id) : false;
       // tichý náčrt: pětina tahů a stojí; při pohybu mapy menší hustota
       const den = (quiet ? 0.2 : 1) * (moving ? 0.6 : 1) * quality;
-      const cell: Cell = { i, seed, u, gu: f.du || u, mark: f.mark, w, top: i.y - i.r - 6 * u, den, time: quiet || reduce ? seed % 9 : t + (seed % 11), dt: quiet || reduce ? 0 : dt, quiet };
-      for (const lens of lenses) painters[lens](pen, cell);
+      const cell: Cell = { i, seed, u, gu: f.du || u, mark: f.mark, w, top: i.y - i.r - 6 * u, den, time: quiet || reduce ? seed % 9 : t + (seed % 11), dt: quiet || reduce ? 0 : dt, quiet, fade: 1 };
+      lenses.forEach((lens, order) => {
+        const paint = painters[lens];
+        if (!paint) return;
+        const fade = fadeAt(i.x, i.y, order);
+        if (fade <= 0) return;
+        cell.fade = fade;
+        fadeQ = quant(fade);
+        paint(pen, cell);
+      });
     }
     quiet = false;
+    if (flowPainter && lenses.includes('proudy')) {
+      for (const fl of flows) {
+        const [x0, y0, x1, y1] = fl.box;
+        if (x1 < f.x || x0 > f.x + f.w || y1 < f.y || y0 > f.y + viewH) continue;
+        const fade = fadeAt((x0 + x1) / 2, (y0 + y1) / 2, 0);
+        if (fade <= 0) continue;
+        fadeQ = quant(fade);
+        flowPainter(pen, { flow: fl, seed: fl.seed, u, den: (moving ? 0.6 : 1) * quality, time: reduce ? fl.seed % 9 : t + (fl.seed % 11), fade });
+      }
+    }
+    fadeQ = 1;
     // mlha: razítka (pod čárou). Kreslí se do vlastní vrstvy jen desetkrát za sekundu a do snímku se z ní jen
     // přenášejí posunutá a zvětšená podle pohledu: velké průsvitné otisky jsou to nejdražší na celém plátně
     // a mění se pomalu, kdežto čára se hýbe v každém snímku.
@@ -374,7 +487,7 @@ export function createFx(
     const lh = canvas.height + 2 * pad;
     const zoom = mist.u ? mist.u / u : 0;
     const slid = mist.u ? Math.max(Math.abs(mist.x - f.x), Math.abs(mist.y - f.y)) / u : Infinity;
-    if (!mist.valid || layer.width !== lw || layer.height !== lh || began - mist.at > MIST_EVERY || slid > MIST_PAD * 0.75 || zoom > 1.07 || zoom < 0.93) {
+    if (waving || !mist.valid || layer.width !== lw || layer.height !== lh || (began - mist.at > MIST_EVERY && !lenses.every((l) => STILL_MIST.has(l))) || slid > MIST_PAD * 0.75 || zoom > 1.07 || zoom < 0.93) {
       if (layer.width !== lw || layer.height !== lh) {
         layer.width = lw;
         layer.height = lh;
@@ -400,7 +513,7 @@ export function createFx(
     for (const b of buckets.values()) {
       if (!b.data.length) continue;
       const st = LEVELS[b.level];
-      ctx.strokeStyle = rgba(b.color, st.alpha);
+      ctx.strokeStyle = rgba(b.color, st.alpha * b.fade);
       ctx.lineWidth = st.width * u;
       ctx.beginPath();
       const d = b.data;
@@ -457,13 +570,28 @@ export function createFx(
 
   return {
     /** Co kreslit (malíři v tomto pořadí) a pro které ostrovy. */
-    setScene(which: FxLens[], list: FxIsland[]) {
+    setScene(which: FxLens[], list: FxIsland[], opts: { flows?: FxFlow[]; stagger?: boolean } = {}) {
       lenses = which;
       islands = list;
+      flows = (opts.flows ?? []).map((fl) => {
+        const xs = fl.pts.map((q) => q[0]);
+        const ys = fl.pts.map((q) => q[1]);
+        const pad = 24;
+        return { ...fl, seed: hashId(fl.id), box: [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad] as [number, number, number, number] };
+      });
       for (const i of list) if (!seeds.has(i.id)) seeds.set(i.id, hashId(i.id));
+      // nová scéna (jiný pohled, jiné ostrovy nebo jiný proud) se rozběhne vlnou; pouhé obnovení dat ne
+      const key = `${which.join(',')}|${list.map((i) => i.id).join(',')}|${flows.map((fl) => fl.id).join(',')}`;
+      if (key !== sceneKey) {
+        sceneKey = key;
+        sceneAt = performance.now();
+        stagger = Boolean(opts.stagger);
+        // přepnutí mezi pohledy se staršími buckety by je hromadilo: náběh začíná s čistou tabulkou
+        buckets.clear();
+      }
       kept.clear();
       mist.valid = false;
-      running = list.length > 0 && which.length > 0;
+      running = (list.length > 0 || flows.length > 0) && which.length > 0;
       if (running) kick();
       draw();
     },
