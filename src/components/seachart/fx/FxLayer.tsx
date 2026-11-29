@@ -28,21 +28,25 @@ type Props = {
   frame: MutableRefObject<FxFrame>;
   /** Mění se s každým pohybem mapy. */
   moved: unknown;
+  /** Sem se vloží funkce „mapa se pohnula“ pro tažení mimo React (posun prstem jde přímo do DOM). */
+  movedRef?: MutableRefObject<(() => void) | null>;
 };
 
 const NO_FLOWS: FxFlow[] = [];
 
-export function FxLayer({ lenses, islands, flows = NO_FLOWS, stagger = false, lit, frame, moved }: Props) {
+export function FxLayer({ lenses, islands, flows = NO_FLOWS, stagger = false, lit, frame, moved, movedRef }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const fx = useRef<Fx | null>(null);
   useEffect(() => {
     const canvas = ref.current!;
     fx.current = createFx(canvas, (canvas.closest('.sc-page') as HTMLElement) ?? document.body, () => frame.current, LENS_HUES, PAINTERS, paintFlow);
+    if (movedRef) movedRef.current = () => fx.current?.nudge();
     return () => {
+      if (movedRef) movedRef.current = null;
       fx.current?.dispose();
       fx.current = null;
     };
-  }, [frame]);
+  }, [frame, movedRef]);
   useEffect(() => {
     fx.current?.setScene(lenses, islands, { flows, stagger });
   }, [lenses, islands, flows, stagger]);

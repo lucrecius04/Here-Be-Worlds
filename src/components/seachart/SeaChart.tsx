@@ -137,9 +137,11 @@ type Props = {
 
 type View = { x: number; y: number; w: number };
 /** Vykreslený výřez vrstev SVG: levý horní roh, jednotek mapy na pixel a pro jaký rám a které „usazení“ vznikl. */
-type Drawn = { x: number; y: number; u: number; sw: number; sh: number; settled: number };
+type Drawn = { x: number; y: number; u: number; sw: number; sh: number; settled: number; ow: number };
 /** O kolik je vykreslená vrstva větší než rám (okraj na každé straně je čtvrtina rámu). */
 const OVERSCAN = 1.5;
+/** Na dotykovém displeji větší okraj: prst táhne mapu rychleji a dál, překreslení vrstev se tak ozve méně často. */
+const OVERSCAN_TOUCH = 1.8;
 
 /** Šířka pohledu (jednotky mapy) na zastávce plavby. */
 const STOP_W = 560;
@@ -710,11 +712,18 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const [view, setView] = useState<View>({ x: 0, y: 0, w: CHART_W });
   const viewRef = useRef(view);
   viewRef.current = view;
+  /* Živý pohled při tažení prstem nebo myší: mapa se posouvá přímo v DOM (transformace vrstev a plátno), bez
+     překreslení Reactu v každém snímku; do stavu se pohled zapíše až po puštění (nebo když vyjede z vrstvy). */
+  const live = useRef<View | null>(null);
+  const layerRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const fxMoved = useRef<(() => void) | null>(null);
+  const liveFrame = useRef<number | null>(null);
+  const fling = useRef<number | null>(null);
   /* pohled a velikost rámu pro plátno efektů (čte je při každém snímku, mimo React) */
   const frameRef = useRef<FxFrame>({ x: 0, y: 0, w: CHART_W, width: 0, height: 0, du: 1, mark: 26 });
   /* nejmenší velikost dominanty na obrazovce: na telefonu menší, aby se sousední znaky nepřekrývaly */
   const markPx = size.w < 720 ? 20 : 26;
-  frameRef.current = { x: view.x, y: view.y, w: view.w, width: size.w, height: size.h, du: frameRef.current.du, mark: markPx };
+  frameRef.current = { x: (live.current ?? view).x, y: (live.current ?? view).y, w: (live.current ?? view).w, width: size.w, height: size.h, du: frameRef.current.du, mark: markPx };
   const drawnRef = useRef<Drawn | null>(null);
   /* po zastavení pohybu se vrstvy překreslí načisto (ostře a s plným okrajem kolem pohledu) */
   const [settled, setSettled] = useState(0);
@@ -722,10 +731,14 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     const d = drawnRef.current;
     if (!d) return;
     const u = view.w / size.w;
-    const offX = Math.abs((view.x - d.x) / u - Math.round((size.w * (OVERSCAN - 1)) / 2));
-    const offY = Math.abs((view.y - d.y) / u - Math.round((size.h * (OVERSCAN - 1)) / 2));
+    const over = d.ow / size.w; // okraj, se kterým se vrstva kreslila (na dotyku větší)
+    const offX = Math.abs((view.x - d.x) / u - Math.round((size.w * (over - 1)) / 2));
+    const offY = Math.abs((view.y - d.y) / u - Math.round((size.h * (over - 1)) / 2));
     if (Math.abs(d.u / u - 1) < 0.003 && offX < 24 && offY < 24) return;
-    const id = setTimeout(() => setSettled((n) => n + 1), 170);
+    // během tažení se nepřekresluje (ozve se po puštění, kdy se pohled zapíše)
+    const id = setTimeout(() => {
+      if (!live.current) setSettled((n) => n + 1);
+    }, 170);
     return () => clearTimeout(id);
   }, [view, size.w, size.h]);
   const [selected, setSelected] = useState<string | null>(null);
@@ -953,6 +966,16 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const stopAnim = () => {
     if (anim.current !== null) cancelAnimationFrame(anim.current);
     anim.current = null;
+    if (fling.current !== null) {
+      cancelAnimationFrame(fling.current);
+      fling.current = null;
+      // setrvačnost přerušená jiným pohybem: zapsat, kde mapa stojí
+      if (live.current) {
+        const v = live.current;
+        live.current = null;
+        setView(v);
+      }
+    }
   };
 
   const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1527,6 +1550,99 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     return () => el.removeEventListener('wheel', onWheel);
   }, [zoomAt, panBy, stopSail]);
 
+  /* ---------- tažení mimo React ----------
+     Prst posouvá mapu přímo: nový pohled se zapíše do transformace obou vrstev SVG a do plátna efektů.
+     React se překreslí, jen když pohled vyjede z vykreslené vrstvy (nebo se moc změní měřítko) a po puštění. */
+  const applyLive = useCallback(
+    (v: View) => {
+      live.current = v;
+      const d = drawnRef.current;
+      const vu = v.w / size.w;
+      const lw = layerRefs.current[0]?.offsetWidth ?? 0;
+      const lh = layerRefs.current[0]?.offsetHeight ?? 0;
+      const k = d ? d.u / vu : 0;
+      const inside =
+        d && lw > 0 && k <= 2 && k >= 0.5 && v.x >= d.x && v.y >= d.y && v.x + v.w <= d.x + lw * d.u && v.y + v.w * (size.h / size.w) <= d.y + lh * d.u;
+      if (!d || !inside) {
+        // vyjeli jsme z vrstvy: nový výřez nakreslí React (render čte živý pohled)
+        setView(v);
+        return;
+      }
+      const tf = `translate(${((d.x - v.x) / vu).toFixed(2)}px, ${((d.y - v.y) / vu).toFixed(2)}px) scale(${k.toFixed(5)})`;
+      for (const el of layerRefs.current) if (el) el.style.transform = tf;
+      const f = frameRef.current;
+      f.x = v.x;
+      f.y = v.y;
+      f.w = v.w;
+      fxMoved.current?.();
+    },
+    [size.w, size.h],
+  );
+  /** Konec tažení: pohled jde do stavu (jména, karta, odkazy), vrstvy zůstanou, kde jsou. */
+  const commitLive = useCallback(() => {
+    const v = live.current;
+    if (!v) return;
+    live.current = null;
+    setView(v);
+  }, []);
+  const livePan = useCallback(
+    (dxPx: number, dyPx: number) => {
+      const v = live.current ?? viewRef.current;
+      const upp = v.w / size.w;
+      applyLive(clamp({ x: v.x - dxPx * upp, y: v.y - dyPx * upp, w: v.w }));
+    },
+    [size.w, clamp, applyLive],
+  );
+  const liveZoom = useCallback(
+    (factor: number, px: number, py: number, dxPx: number, dyPx: number) => {
+      const v = live.current ?? viewRef.current;
+      const ux = v.x + (px / size.w) * v.w;
+      const uy = v.y + (py / size.h) * v.w * aspect;
+      const w = Math.min(fitAll().w * 1.05, Math.max(MIN_W, v.w / factor));
+      const upp = w / size.w;
+      applyLive(clamp({ x: ux - (px / size.w) * w - dxPx * upp, y: uy - (py / size.h) * w * aspect - dyPx * upp, w }));
+    },
+    [size.w, size.h, aspect, clamp, fitAll, applyLive],
+  );
+  /* stopy prstu za posledních ~100 ms: z nich rychlost pro setrvačnost po puštění */
+  const trace = useRef<Array<{ t: number; x: number; y: number }>>([]);
+  const startFling = useCallback(() => {
+    const pts = trace.current;
+    trace.current = [];
+    const now = performance.now();
+    const recent = pts.filter((p) => now - p.t < 100);
+    if (recent.length < 2 || reduced() || now - recent[recent.length - 1].t > 60) return false;
+    const a = recent[0];
+    const b = recent[recent.length - 1];
+    const dt = Math.max(16, b.t - a.t);
+    let vx = (b.x - a.x) / dt; // px za ms
+    let vy = (b.y - a.y) / dt;
+    if (Math.hypot(vx, vy) < 0.25) return false;
+    const max = 4;
+    const sp = Math.hypot(vx, vy);
+    if (sp > max) {
+      vx *= max / sp;
+      vy *= max / sp;
+    }
+    let last = now;
+    const step = (t: number) => {
+      const ms = Math.min(34, t - last);
+      last = t;
+      const decay = Math.exp(-ms / 325); // doznívání jako u map v telefonu
+      vx *= decay;
+      vy *= decay;
+      livePan(vx * ms, vy * ms);
+      if (Math.hypot(vx, vy) < 0.02) {
+        fling.current = null;
+        commitLive();
+        return;
+      }
+      fling.current = requestAnimationFrame(step);
+    };
+    fling.current = requestAnimationFrame(step);
+    return true;
+  }, [livePan, commitLive]);
+
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const gesture = useRef<{
     moved: number;
@@ -1547,6 +1663,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     stopSail();
     (e.currentTarget as Element).setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    trace.current = [];
     const islandEl = (e.target as Element).closest('[data-island]');
     const harbourEl = (e.target as Element).closest('[data-voyage]');
     const single = pointers.current.size === 1;
@@ -1567,8 +1684,15 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       const dy = cur.y - prev.y;
       gesture.current.moved += Math.abs(dx) + Math.abs(dy);
       if (gesture.current.moved > 5) {
-        setTouched(true);
-        panBy(dx, dy);
+        if (!touched) setTouched(true);
+        // s otevřeným okénkem pohledu (stojí v pixelech obrazovky) postaru přes React, ať jede s ostrovem
+        if (note) panBy(dx, dy);
+        else {
+          livePan(dx, dy);
+          const tr = trace.current;
+          tr.push({ t: performance.now(), x: cur.x, y: cur.y });
+          if (tr.length > 12) tr.shift();
+        }
       }
       pointers.current.set(e.pointerId, cur);
     } else if (pointers.current.size === 2) {
@@ -1579,12 +1703,18 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       const mx = (a.x + b.x) / 2 - r.left;
       const my = (a.y + b.y) / 2 - r.top;
       if (gesture.current.pinch) {
-        zoomAt(d / gesture.current.pinch, mx, my);
         // posun středem sevření
         const pm = (prev.x - cur.x) / 2;
         const pn = (prev.y - cur.y) / 2;
-        panBy(-pm, -pn);
+        if (note) {
+          zoomAt(d / gesture.current.pinch, mx, my);
+          panBy(-pm, -pn);
+        } else {
+          if (!touched) setTouched(true);
+          liveZoom(d / gesture.current.pinch, mx, my, -pm, -pn);
+        }
       }
+      trace.current = [];
       gesture.current.pinch = d;
     }
   };
@@ -1592,6 +1722,10 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const onPointerUp = (e: ReactPointerEvent<SVGSVGElement>) => {
     const was = pointers.current.size;
     pointers.current.delete(e.pointerId);
+    if (pointers.current.size === 0 && live.current) {
+      // po švihu mapa ještě dojede (setrvačnost), jinak se pohled hned zapíše
+      if (!(was === 1 && e.type === 'pointerup' && startFling())) commitLive();
+    } else if (pointers.current.size === 1) trace.current = [];
     if (was === 1 && gesture.current.moved <= 5) {
       const id = gesture.current.downOn;
       const harbour = gesture.current.harbour;
@@ -1752,20 +1886,23 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const stopId = activeTrail && !sel ? (activeTrail.stops[stop] ?? null) : null;
 
   /* skutečných jednotek mapy na pixel (pro okna a plátno nad mapou) */
-  const viewUpp = view.w / size.w;
+  /* během tažení se vrstvy počítají ze živého pohledu, aby je překreslení Reactu nevrátilo zpět */
+  const cur = live.current ?? view;
+  const viewUpp = cur.w / size.w;
 
   /* Vykreslený výřez: vrstvy SVG jsou o okraj větší než rám a mezi překresleními se jen posouvají a zvětšují.
      Nový výřez se bere, když pohled vyjede z okraje, měřítko uteče moc daleko, změní se rám, nebo se pohyb zastaví. */
-  const marginX = Math.round((size.w * (OVERSCAN - 1)) / 2);
-  const marginY = Math.round((size.h * (OVERSCAN - 1)) / 2);
+  const overscan = coarse ? OVERSCAN_TOUCH : OVERSCAN;
+  const marginX = Math.round((size.w * (overscan - 1)) / 2);
+  const marginY = Math.round((size.h * (overscan - 1)) / 2);
   const layerW = size.w + 2 * marginX;
   const layerH = size.h + 2 * marginY;
   const drawn = (() => {
     const d = drawnRef.current;
-    const fresh = (): Drawn => ({ x: view.x - marginX * viewUpp, y: view.y - marginY * viewUpp, u: viewUpp, sw: size.w, sh: size.h, settled });
-    if (!d || d.sw !== size.w || d.sh !== size.h || d.settled !== settled) return (drawnRef.current = fresh());
+    const fresh = (): Drawn => ({ x: cur.x - marginX * viewUpp, y: cur.y - marginY * viewUpp, u: viewUpp, sw: size.w, sh: size.h, settled, ow: layerW });
+    if (!d || d.sw !== size.w || d.sh !== size.h || d.settled !== settled || d.ow !== layerW) return (drawnRef.current = fresh());
     const k = d.u / viewUpp;
-    const inside = view.x >= d.x && view.y >= d.y && view.x + view.w <= d.x + layerW * d.u && view.y + view.w * aspect <= d.y + layerH * d.u;
+    const inside = cur.x >= d.x && cur.y >= d.y && cur.x + cur.w <= d.x + layerW * d.u && cur.y + cur.w * aspect <= d.y + layerH * d.u;
     if (!inside || k > 2 || k < 0.5) return (drawnRef.current = fresh());
     return d;
   })();
@@ -1775,7 +1912,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const layerStyle: CSSProperties = {
     width: layerW,
     height: layerH,
-    transform: `translate(${((drawn.x - view.x) / viewUpp).toFixed(2)}px, ${((drawn.y - view.y) / viewUpp).toFixed(2)}px) scale(${(drawn.u / viewUpp).toFixed(5)})`,
+    transform: `translate(${((drawn.x - cur.x) / viewUpp).toFixed(2)}px, ${((drawn.y - cur.y) / viewUpp).toFixed(2)}px) scale(${(drawn.u / viewUpp).toFixed(5)})`,
   };
   const nameSize = NAME_PX * upp;
 
@@ -2005,7 +2142,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       >
         {/* Vrstvu nese obal: transform na samotném <svg> by prohlížeč nutil kresbu v každém snímku přepočítat
             (čáry se stálou tloušťkou závisí na měřítku kořene), obal se jen přesune jako hotový obraz. */}
-        <div className="sc-layer" style={layerStyle}>
+        <div className="sc-layer" style={layerStyle} ref={(el) => { layerRefs.current[0] = el; }}>
         <svg
           ref={svgRef}
           className="sc-svg"
@@ -2175,12 +2312,12 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
 
         {/* plátno pohledu mezi základem a vrchem; existuje jen, když má co kreslit */}
         {fxIslands.length || fxFlows.length ? (
-          <FxLayer lenses={fxLenses} islands={fxIslands} flows={fxFlows} stagger={Boolean(activeTrail)} lit={activeTrail ? null : focusIds} frame={frameRef} moved={view} />
+          <FxLayer lenses={fxLenses} islands={fxIslands} flows={fxFlows} stagger={Boolean(activeTrail)} lit={activeTrail ? null : focusIds} frame={frameRef} moved={view} movedRef={fxMoved} />
         ) : null}
 
         {/* vrchní vrstva: značky pohledu, brázda, loď a jména. Mezi ni a základ přijde plátno s kresbou pohledu
             (docs/mapa-pohledy-a-grafika.md, B2); vrstva sama nic nechytá, klik propadne na ostrov pod ní. */}
-        <div className="sc-layer sc-layer--top" style={layerStyle}>
+        <div className="sc-layer sc-layer--top" style={layerStyle} ref={(el) => { layerRefs.current[1] = el; }}>
         <svg className="sc-top" viewBox={viewBox} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <defs>
             {/* závoj mlhy: papír uprostřed plný, do stran mizí */}

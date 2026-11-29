@@ -285,6 +285,11 @@ Dvě další pravidla z práce na barevných pohledech (2026-11-29):
 
 Po obou změnách stojí posun mapy ve všech čtyřech pohledech s plátnem zhruba stejně jako dřív samotné Počasí (emulace telefonu, procesor 4× zpomalený: průměr 31–35 ms na snímek, bez plátna 17 ms). `imageSmoothingQuality = 'high'` nepoužívat: přenos razítek zdražilo na dvojnásobek.
 
+Majitel po zveřejnění hlásil, že se posun prstem na S22 trochu zadrhává (jinak nic pomalého). Další dvě pravidla (2026-11-29):
+
+6. **Tah prstem nebo myší jde mimo React.** Dřív každý pohyb prstu znovu vykreslil celou komponentu mapy (stovky ostrovů, jmen a značek), i když se na obrazovce měnila jen transformace. Teď `onPointerMove` zapíše nový pohled do `live` a rovnou ho promítne do transformace obou vrstev (`applyLive`) a do plátna (`nudge()` ve stroji: kreslí jednou za snímek ve smyčce, i nad strop 60 snímků, takže víc událostí v jednom snímku = jedna kresba). React se ozve, jen když pohled vyjede z vykreslené vrstvy nebo se měřítko změní víc než dvakrát (`setView`, render čte `live`), a po puštění (`commitLive`). Práce skriptů za dvousekundový tah klesla zhruba na třetinu (základní mapa 230 → 73 ms bez zpomalení procesoru, p95 snímku 33 → 17 ms se zpomalením). Výjimka: s otevřeným okénkem pohledu (`LensNote`, stojí v pixelech obrazovky) jde tah postaru přes React, aby okénko jelo s ostrovem.
+7. **Po švihu mapa dojede (setrvačnost)** jako mapy v telefonu: rychlost z posledních ~100 ms tahu, doznívání `exp(−t/325 ms)`, nejvýš 4 px/ms; dotyk nebo jiný pohyb ji zastaví. Při `prefers-reduced-motion` mapa nedojíždí. Na dotyku jsou vrstvy větší (`OVERSCAN_TOUCH` 1,8 místo 1,5), aby se při delším tahu překreslovaly méně často. Čas animací v plátně běží i ve snímcích, které nekreslí (`owed`), takže se kresba při tahu nezastaví.
+
 ### B14. Barva hodnoty (2026-11-29)
 
 Majitel: „budeme potřebovat barevné rozlišení u každého podtypu, ať je to na první pohled jasné; animaci musíme podpořit barvou.“

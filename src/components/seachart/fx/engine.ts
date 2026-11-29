@@ -218,6 +218,8 @@ export function createFx(
   let onScreen = true;
   let lastDraw = 0;
   let movedAt = 0;
+  let nudged = false; // tažení mapy: nakreslit v nejbližším snímku i nad strop 60 snímků
+  let owed = 0; // čas, který kresba ještě nedostala (snímky bez kresby)
   let lastKey = '';
   /* samočinné ubírání: klouzavý průměr času snímku řídí hustotu tahů */
   let cost = 4;
@@ -545,12 +547,17 @@ export function createFx(
   const frame = (now: number) => {
     raf = 0;
     if (!running || !onScreen || document.hidden) return;
+    // čas běží i ve snímcích, které nekreslí (strop nebo kresba při tažení mapy), ať animace při posunu nestojí
     const dt = Math.min(0.05, (now - last) / 1000);
-    // strop 60 snímků za sekundu: displej 120 Hz by jinak kreslil dvakrát tolik a zahříval telefon
-    if (now - lastDraw >= 15) {
-      last = now;
-      t += dt;
-      draw(dt);
+    last = now;
+    t += dt;
+    owed = Math.min(0.05, owed + dt);
+    // strop 60 snímků za sekundu: displej 120 Hz by jinak kreslil dvakrát tolik a zahříval telefon;
+    // když už mapa v tomto snímku kreslila (posun prstem), druhá kresba se vynechá
+    if (nudged || now - lastDraw >= 15) {
+      nudged = false;
+      draw(owed);
+      owed = 0;
     }
     raf = requestAnimationFrame(frame);
   };
@@ -603,7 +610,21 @@ export function createFx(
     /** Mapa se pohnula: překreslit hned, aby kresba držela s ostrovy (smyčka by přišla až v dalším snímku). */
     moved() {
       movedAt = performance.now();
-      if (running) draw();
+      if (running) {
+        draw(owed);
+        owed = 0;
+      }
+    },
+    /** Tažení prstem: pohled se změnil mimo React. Kreslí se jednou za snímek ve smyčce (víc událostí v jednom
+        snímku = jedna kresba); bez smyčky (klidný pohyb, žádná animace) hned. */
+    nudge() {
+      movedAt = performance.now();
+      if (!running) return;
+      if (raf) nudged = true;
+      else {
+        draw(owed);
+        owed = 0;
+      }
     },
     dispose() {
       running = false;
