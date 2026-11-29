@@ -142,8 +142,8 @@ export function LensMarks({ lens, islands, shapes, upp, focusIds, stopIsland }: 
         const sh = shapes.get(i.id);
         if (!sh) return null;
         const atStop = stopIsland === i.id;
-        if (lens === 'mapa' && !atStop) return null;
-        const on = (l: LensId) => lens === l || (atStop && (l === 'pocasi' || l === 'moc' || l === 'kompas'));
+        if ((lens === 'mapa' || lens === 'pocasi') && !atStop) return null;
+        const on = (l: LensId) => lens === l || (atStop && (l === 'moc' || l === 'kompas'));
         const dim = !atStop && focusIds ? !focusIds.has(i.id) : false;
         // směr od středu ostrova: větší značka se odsune ven, aby nezakryla ostrov
         const away = (p: [number, number], by: number): [number, number] => {
@@ -180,12 +180,7 @@ export function LensMarks({ lens, islands, shapes, upp, focusIds, stopIsland }: 
         if (on('moc') && i.landmark) {
           parts.push(<LandmarkGlyph key="moc" kind={i.landmark} x={sh.crest[0]} y={sh.crest[1]} size={Math.max(sh.crestSize * 1.7, 22 * upp)} />);
         }
-        if (on('pocasi') && i.climate) {
-          const base = Math.max(15, sh.crestSize * 1.55);
-          const size = Math.max(base, 27 * upp);
-          const [x, y] = away(sh.sky, (size - base) * 0.5);
-          parts.push(<ClimateGlyph key="pocasi" kind={i.climate} x={x} y={y} size={size} />);
-        }
+        // počasí kreslí plátno (fx/weather.ts), ve vrchní vrstvě SVG žádnou značku nemá
         if (on('kompas')) {
           const size = Math.max(13, 18 * upp);
           const [x, y] = away(sh.compass, (size - 13) * 0.75);

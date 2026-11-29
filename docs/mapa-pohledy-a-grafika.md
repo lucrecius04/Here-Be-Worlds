@@ -66,6 +66,15 @@ Pořadí stavby: kostra (čistý základ, přepínač, legenda) → **Počasí j
 - Odchylky od pravidel výše: při filtru ostatní ostrovy jen zprůhlední na 16 % (pravidlo 6 o hustotě tahů platí až pro Canvas); přepnutí pohledu je prosté prolnutí (pravidlo 9 je doladění); legenda na počítači zakrývá jihovýchodní roh mapy, proto má nejvýš kolem 300 px a jde sbalit.
 - Kraje jsou řádky legendy pohledu Mapa, ne záložky v liště (pravidlo 13).
 
+**Stav 2026-11-29 (noc): pohled Počasí kreslí plátno** (`src/components/seachart/fx/weather.ts`, obal pro React `fx/WeatherLayer.tsx`). Jedno plátno `canvas.sc-fx` přes rám mezi základní a vrchní vrstvou, existuje jen v pohledu Počasí a při plavbě u ostrova, kde loď stojí (tam nahradilo dřívější nádech celé mapy `.sc-weather`). Co drží a co ne:
+- Pět podnebí podle B7, každé s vlastní siluetou a směrem tahu: bouře (stín oblaku, šikmé přerušované linky deště ve třech sytostech, zlatý blesk jednou za 4–9 s), mlha (závoj přes ostrov, vodorovné pásy teček a čárek, tečkování se obnovuje 8× za sekundu), slunce (zlatý kotouč s krátkými paprsky, tři přerušené pruhy světla přes ostrov, dva oblaky, odlesky na moři), dusno (těžká poklice vodorovných linek, která sotva dýchá), bludné větry (částice se stopou v poli ze šumu).
+- Mlha jsou zrnitá razítka (2–4 na ostrov), čára jde po dávkách: osm cest na snímek pro všechny ostrovy dohromady, kolem devadesáti razítek na celé mapě.
+- Buňka má na obrazovce aspoň 104 px, na telefonu aspoň 58 px (šestina šířky rámu), aby se sousedé nepřekrývali; po přiblížení roste s ostrovem a tahů přibývá.
+- Polarita: na noci je bouře i dusno tmavší než moře a světlá je jen hrana a déšť; poklice dusna je tam jemný šraf, ne svítící linky.
+- Filtr z legendy: ostatní ostrovy jsou tichý náčrt (pětina tahů v nejslabší tuši, bez zlata, stojí).
+- Smyčka: jeden `requestAnimationFrame`, čas z `dt`, strop 60 snímků, stojí mimo obrazovku a na skryté záložce; při pohybu mapy se kreslí hned ve stejném snímku (aby kresba držela s ostrovy) s menší hustotou; hustota se sama ubírá, když snímek trvá dlouho. Při omezení pohybu jeden stojící snímek.
+- Nehotové proti pravidlům: nepravidelný tvar buňky ze semínka (B6), dvě velikosti razítek pro velké přiblížení (teď se jedno zvětšuje a zrno hrubne), vlna rozběhu při přepnutí pohledu (A2.9). Výkon grafické karty S22 neověřen: v emulaci bez grafické karty stojí nejvíc přenos plátna, což telefon dělá jinak.
+
 ---
 
 ## Část B — Grafika a animace

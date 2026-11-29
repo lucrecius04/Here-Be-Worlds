@@ -2903,6 +2903,15 @@ html.sc-locked body {
   -webkit-user-select: none;
 }
 
+/* plátno pohledu: přes celý rám, mezi základní a vrchní vrstvou; kreslí si polohu samo podle pohledu */
+.sc-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* podklad ustoupí: ostrovy ztratí barvu archetypu, kraje a kotvy zmizí, jména zůstanou */
 .sc-land,
 .sc-shade,

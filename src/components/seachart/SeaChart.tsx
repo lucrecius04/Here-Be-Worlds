@@ -21,6 +21,8 @@ import type { FogSpec, Harbour, IslandShape } from '../../lib/sea-chart';
 import { CLIMATES, LANDMARKS, LENSES, isLens, FOG_WORDS, REEF_WORDS, COMPASS_WORDS } from '../../lib/sea-signs';
 import type { Climate, Landmark, LensId } from '../../lib/sea-signs';
 import { LensIcon, LensKey, LensMarks, LensNote, lensGroups, lensValues } from './lenses';
+import { WeatherLayer } from './fx/WeatherLayer';
+import type { WxFrame, WxIsland } from './fx/weather';
 import { ClimateGlyph, Compass, LandmarkGlyph, MysteryGlyph } from './glyphs';
 import type { MysteryKind } from './glyphs';
 import { DeckView } from './DeckView';
@@ -706,6 +708,9 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const [view, setView] = useState<View>({ x: 0, y: 0, w: CHART_W });
   const viewRef = useRef(view);
   viewRef.current = view;
+  /* pohled a velikost rámu pro plátno efektů (čte je při každém snímku, mimo React) */
+  const frameRef = useRef<WxFrame>({ x: 0, y: 0, w: CHART_W, width: 0, height: 0 });
+  frameRef.current = { x: view.x, y: view.y, w: view.w, width: size.w, height: size.h };
   const drawnRef = useRef<Drawn | null>(null);
   /* po zastavení pohybu se vrstvy překreslí načisto (ostře a s plným okrajem kolem pohledu) */
   const [settled, setSettled] = useState(0);
@@ -775,6 +780,8 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const [only, setOnly] = useState<string | null>(null);
   const [keyHover, setKeyHover] = useState<string | null>(null);
   const [keyOpen, setKeyOpen] = useState(true);
+  /* při plavbě je místa málo (deník, zastávka): výklad značek plavby začíná sbalený */
+  const [voyageKeyOpen, setVoyageKeyOpen] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   /* loď je kreslená přídí doleva; když pluje doprava, otočí se */
   const [boatRight, setBoatRight] = useState(false);
@@ -1649,6 +1656,15 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const lensOn = lens !== 'mapa' && !activeTrail;
   const noted = note ? (byId.get(note) ?? null) : null;
   const keyGroups = useMemo(() => lensGroups(lens, islands, regions, locale), [lens, islands, regions, locale]);
+  /* počasí v plátně: v pohledu Počasí všechny ostrovy, při plavbě jen ostrov, u kterého loď stojí */
+  const wxIslands = useMemo<WxIsland[]>(() => {
+    const pick = (i: Island): WxIsland => ({ id: i.id, x: i.x, y: i.y, r: i.r * (i.arch ? 1.3 : 1), climate: i.climate! });
+    if (activeTrail) {
+      const at = stopIsland ? byId.get(stopIsland) : null;
+      return at?.climate ? [pick(at)] : [];
+    }
+    return lens === 'pocasi' ? islands.filter((i) => i.climate).map(pick) : [];
+  }, [lens, activeTrail, stopIsland, islands, byId]);
   const focusIds = useMemo(() => {
     if (sel) return new Set([sel.id, ...sel.kin.map((k) => k.id)]);
     if (activeTrail) return new Set(activeTrail.stops);
@@ -2111,6 +2127,9 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
         </svg>
         </div>
 
+        {/* plátno pohledu mezi základem a vrchem; existuje jen, když má co kreslit */}
+        {wxIslands.length ? <WeatherLayer islands={wxIslands} lit={activeTrail ? null : focusIds} frame={frameRef} moved={view} /> : null}
+
         {/* vrchní vrstva: značky pohledu, brázda, loď a jména. Mezi ni a základ přijde plátno s kresbou pohledu
             (docs/mapa-pohledy-a-grafika.md, B2); vrstva sama nic nechytá, klik propadne na ostrov pod ní. */}
         <div className="sc-layer sc-layer--top" style={layerStyle}>
@@ -2182,21 +2201,20 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
         </svg>
         </div>
 
-        {/* počasí zastávky plavby: jemný nádech celé mapy (podnebí ostrova, ke kterému loď připlula) */}
-        <div className={`sc-weather sc-weather--${(stopIsland && byId.get(stopIsland)?.climate) || 'none'}`} aria-hidden="true" />
-
         <div className="sc-controls">
         <LensKey
           lens={lens}
           locale={locale}
           groups={activeTrail ? [] : keyGroups}
           active={activeTrail ? null : lens === 'mapa' ? region : only}
-          open={keyOpen && !sel}
+          open={activeTrail ? voyageKeyOpen && !sel : keyOpen && !sel}
           onOpen={() => {
             if (sel) {
               deselect();
-              setKeyOpen(true);
-            } else setKeyOpen((v) => !v);
+              if (activeTrail) setVoyageKeyOpen(true);
+              else setKeyOpen(true);
+            } else if (activeTrail) setVoyageKeyOpen((v) => !v);
+            else setKeyOpen((v) => !v);
           }}
           onHover={setKeyHover}
           onToggle={toggleOnly}
