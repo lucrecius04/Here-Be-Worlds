@@ -83,7 +83,7 @@ Cíl je **Canvas 2D nad SVG mapou**, psaný ručně, bez herní knihovny. Důvod
 ```
 
 - Obě SVG sdílejí stejný `viewBox`. Rozdělení dnešního jednoho SVG na základ a vrch je první technický krok.
-- **Jeden** Canvas na celý rám. Nikdy Canvas na ostrov: iOS Safari omezuje plochu jednoho plátna (dlouho 4096 × 4096, tedy 16,7 Mpx, novější verze víc) i součet paměti všech pláten na stránce (stovky MB), a po překročení plátno prostě přestane kreslit.
+- **Dvě plátna na celý rám** (mlha a čára, viz B12), původně plánované jedno. Nikdy Canvas na ostrov: iOS Safari omezuje plochu jednoho plátna (dlouho 4096 × 4096, tedy 16,7 Mpx, novější verze víc) i součet paměti všech pláten na stránce (stovky MB), a po překročení plátno prostě přestane kreslit.
 - Při odchodu z pohledu nebo ze stránky plátno uvolnit (`width = height = 0`).
 
 ### B3. Souřadnice a ostrost
@@ -156,7 +156,11 @@ Tohle rozhoduje, jestli to bude vypadat jako atlas, nebo jako mobilní hra.
 | `simplex-noise` nebo vlastní šum | ano | spojitý pohyb mlhy a větru |
 | GSAP | zatím ne, možná pro choreografii plavby | od 30. 4. 2025 zdarma i s pluginy a jádro má kolem 27 kB; hodí se na složité časové osy, ne na částice |
 | Motion (dřív Framer Motion) | ne | dobrý pro prvky rozhraní v Reactu, ne pro mapu |
+| **Vlastní WebGL2, jeden fragment shader** (bez knihovny) | **ano, jen pro vrstvu mlhy** (B12) | pár kB vlastního kódu; mlhu jako setřenou tuš (ohýbání šumu, zrno v pigmentu) umí přirozeněji než razítka a nezatěžuje překryvy; při nedostupnosti spadne na Canvas 2D |
 | PixiJS v8 (WebGL / WebGPU) | rezerva | zhruba 450 kB; sáhnout po něm, jen když Canvas prokazatelně nestačí |
+| WebGPU, Three.js | ne | výpočetní shadery a simulace tekutin jsou pro atlas kanón na vrabce; podpora navíc není úplná |
+| CSS Anchor Positioning | zatím ne | od ledna 2026 ho umí všechny hlavní prohlížeče, ale část verzí jen částečně; ostrov je tvar uvnitř posouvaného SVG, takže by se kotvil pomocný prvek, který stejně polohuje skript. Okno u ostrova je pár řádků vlastního kódu. |
+| `color-mix(in oklch, …)` | ano | tlumení podkladu při zapnutém pohledu: sytost klesá rovnoměrně na papíře i na noci |
 | Rive | ne, možná později | stavové animace kreslené v editoru; vlastní běhové prostředí navíc; dávalo by smysl, kdyby dominanty animoval ručně grafik |
 | Lottie | ne | export z After Effects, těžký přehrávač, žádná vazba na data |
 | Rough.js | ne | „načrtnutý fixou“, jiný styl než rytina |
@@ -164,6 +168,35 @@ Tohle rozhoduje, jestli to bude vypadat jako atlas, nebo jako mobilní hra.
 | Web Worker + OffscreenCanvas | rezerva | viz B5.9 |
 | Generované obrázky jako snímky animace | ne | snímky na sebe nenavazují, při přiblížení se rozpadnou |
 | Generované obrázky jako **předloha** | ano | majitel vygeneruje tabuli v rytém stylu, podle ní se nakreslí vektorová značka a slovník tahů |
+
+### B12. Ideální model: hustotní pole, mlha, čára (2026-11-29)
+
+Po průzkumu technologií (třetí vnější podklad) je cílová stavba tato. Mění se tím B2: mezi obě SVG patří dvě plátna, ne jedno.
+
+```
+svg.sc-svg      základ (moře, ostrovy, linky hloubky)
+canvas.sc-fog   MLHA: nálada. WebGL2 shader, záloha Canvas 2D. Překresluje se zhruba 9–12× za sekundu.
+canvas.sc-fx    ČÁRA: informace. Canvas 2D, každý snímek (déšť, blesk, poryvy, vějíře, proudnice).
+svg.sc-top      jména, značky, loď
+```
+
+**1. Hustotní pole.** Pro zapnutý pohled se jednou (a pak jen při změně filtru) nakreslí malý obrázek v souřadnicích mapy, zhruba 800 × 500: kde je „stín“ (bouře, dusno), kde „světlo“ (mlha, okno slunce), jak hustě. Kreslí se obyčejným Canvasem 2D z dat ostrovů, hladké skvrny tu nevadí, protože to není obraz, ale podklad. Tohle pole je jediný vstup pro mlhu, ať ji kreslí kdokoli.
+
+**2. Mlha.** Dvě zaměnitelné kreslicí cesty nad stejným polem:
+- *Shader (cíl):* jeden fragment shader přečte pole a udělá z něj setřenou tuš: souřadnice, ze kterých čte, ohýbá šumem (šum křiví šum, takže vznikají záhyby a převalování, ne kulaté skvrny), zrno přičítá jen tam, kde leží pigment, a okraj prahuje, aby mlha končila. Nevznikají překryvy poloprůhledných vrstev, takže telefon má méně práce než s razítky.
+- *Canvas 2D (záloha a první krok):* pole zvětšené na plátno a přes něj dvě až čtyři zrnitá razítka na ostrov (jak je ve vzorníku).
+
+**3. Dvojí čas.** Plynulý čas řídí vše, co reaguje na prst, a pohyb čar. Čas zaokrouhlený na devítiny sekundy řídí zrno a převalování mlhy. Mlha se proto nemusí kreslit každý snímek: překreslí se, jen když skočí zaokrouhlený čas nebo se pohne mapa. Je to stejné „chvění ruky“ jako u šrafy (B6) a zároveň hlavní úspora baterie.
+
+**4. Mapa vzdáleností od břehu (SDF).** Jeden malý obrázek, kde každý bod ví, jak daleko má k nejbližšímu pobřeží. Spočítá se jednou při startu z obrysů ostrovů. Shaderu dá tvar buňky, která obtéká souostroví a řídne na volné moře, zrnitý okraj setřeného břehu u Tajemství a „rozpíjení“ při přepnutí pohledu. **Až s shaderem, ne v první zkoušce.** U Vod se rozhodne později, jestli linky kreslit z ní, nebo z dnešní geometrie obrysů (ta už existuje a dá ostřejší čáru).
+
+**Pořadí:**
+1. Kostra (čistý základ, přepínač, legenda, dvě SVG vrstvy).
+2. Počasí: hustotní pole, čára v Canvasu 2D, mlha záložní cestou. Zkouška na S22: čitelnost, ovládání, rytmus.
+3. Shader pro mlhu nad stejným polem. Na S22 porovnat obě cesty (vzhled, plynulost, zahřívání) a lepší nechat jako výchozí.
+4. Mapa vzdáleností, až ji bude potřebovat Tajemství nebo přepínání pohledů.
+
+**Co z podkladu neplatí doslova:** údaje „pod 1 ms“, „4 kB“ a „60 řádků“ jsou odhady, ne měření; ověří je krok 3. Shader přes celé plátno v plném rozlišení telefonu může být drahý, proto se mlha kreslí v polovičním rozlišení a jen při skoku času (bod 3). Přišel by i o kontext grafiky (telefon ho může plátnu vzít), takže záložní cesta musí zůstat funkční natrvalo.
 
 ### B10. Přístupnost
 
@@ -247,5 +280,7 @@ Tři referenční tabule (Gemini, šablona a vzor z `docs/obrazky-putovani.md`, 
 - The Metropolitan Museum of Art, Hirošige, Sudden Shower over Shin-Ōhashi Bridge and Atake (déšť jako síť tenkých linek): https://metmuseum.org/art/collection/search/55433
 - PC Gamer, Lucas Pope on the challenge of creating Obra Dinn's 1-bit aesthetic: https://www.pcgamer.com/lucas-pope-on-the-challenge-of-creating-obra-dinns-1-bit-aesthetic
 - Inverse, rozhovor o výtvarném stylu Pentimentu (iluminované rukopisy a dřevořezy 16. století): https://inverse.com/gaming/pentiment-game-art-interview
+- I. Quilez, Domain Warping (ohýbání šumu šumem): https://iquilezles.org/articles/warp
+- web.dev, New to the web platform in January 2026 (CSS Anchor Positioning ve Firefoxu 147) a Can I use: https://web.dev/blog/web-platform-01-2026 · https://caniuse.com/css-anchor-positioning
 - GSAP, standardní licence (zdarma od 30. 4. 2025): https://gsap.com/community/standard-license/
 - PixiJS v8: https://pixijs.com/blog/pixi-v8-launches
