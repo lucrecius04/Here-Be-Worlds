@@ -470,3 +470,14 @@ Tři referenční tabule (Gemini, šablona a vzor z `docs/obrazky-putovani.md`, 
 - web.dev, New to the web platform in January 2026 (CSS Anchor Positioning ve Firefoxu 147) a Can I use: https://web.dev/blog/web-platform-01-2026 · https://caniuse.com/css-anchor-positioning
 - GSAP, standardní licence (zdarma od 30. 4. 2025): https://gsap.com/community/standard-license/
 - PixiJS v8: https://pixijs.com/blog/pixi-v8-launches
+
+
+## B18. Úpravy po testu na PC (2026-11-29, rozhodnutí majitele)
+
+- **Oddělení mapy od stránky:** stůl (`--sc-sea`) přes celou šířku okna a chladnější moře archu (`--sc-chart`). Stín ne (web stíny nepoužívá).
+- **Plastičnost:** skutečný náklon kamery zamítnut (rozbil by klikání, sladění plátna a čitelnost jmen, na S22 pomalý). Místo něj šrafy svahů jako na starých mapách (`relief` v `islandShape`, statická kresba, počítá se v prohlížeči ze semínka) a výraznější stín na jihovýchodě.
+- **Pohyb a život:** moře má dýchat. Vlnky ve čtyřech krocích s delším posunem (dál animace jen po krocích), drobnosti na hladině kreslí plátno `SeaLife.tsx` (kruhy po rybě, záblesky; na noci měsíční světlo). Zvuk až po dokončení jádra.
+- **Terminologie:** poetická jména pohledů zůstávají, ale vždy s tím, co měří (`measures`); v okně u ostrova a v kartě je nejdřív hodnota slovy atlasu, metafora kresby jen jako „Na mapě: …“.
+- **Karta ostrova = rozcestník pohledů:** údaje s ikonkou pohledu, klik přepne pohled a otevře okno ostrova. Odkazů z karty je málo: hlavní tlačítko Prozkoumat svět, ostatní tiché odkazy v textu (Paměť světa → Hlubina času, tajemství → Galerie triád).
+- **Bóje:** bliká jako skutečná světelná bóje (dva záblesky a pauza, 6 s, po krocích).
+- **Pero kartografa:** kreslí za sebou tečky, které mizí v mlze, hrot s kapkou inkoustu.

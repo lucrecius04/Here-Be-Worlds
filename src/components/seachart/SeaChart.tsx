@@ -10,7 +10,7 @@
  * (přednost má vybraný ostrov, jeho příbuzní, nejznámější světy a velké ostrovy).
  * Ovládání: tah myší nebo prstem, kolečko / dva prsty, tlačítka + − ⤢, šipky, + − 0, Esc.
  */
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState , type ReactNode } from 'react';
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
 import type { LocalizedString } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
@@ -34,6 +34,7 @@ import { BOAT_TRANSFORM, FEATHER, HULL, OPEN_RING, WAVE, WAVE_TRANSFORM } from '
 import type { VoyageLog } from '../../lib/voyage-log';
 import { dbg } from './debug';
 import { BEACON_PX, BeaconLight, LANTERN, LighthouseGlyph, SeaReveal } from './Beacon';
+import { SeaLife } from './SeaLife';
 import { BuoyGlyph, ChartingFog, ChartingMark, ChartingNote, EMERGE_MS, revealDate, type ChartingIsle } from './Charting';
 import { featuredWorldIndex } from '../../lib/calendar';
 import { DebugPanel } from './DebugPanel';
@@ -229,7 +230,7 @@ const Rhumbs = memo(function Rhumbs({ rose }: { rose: [number, number] }) {
   );
 });
 
-/** Růžice: šestnáct cípů kolem medailonu se znakem atlasu. */
+/** Růžice: šestnáct cípů kolem čepu střelky. */
 const Rose = memo(function Rose({ at }: { at: [number, number] }) {
   const [cx, cy] = at;
   const point = (a: number, len: number, wide: number) => {
@@ -251,7 +252,6 @@ const Rose = memo(function Rose({ at }: { at: [number, number] }) {
   }
   // menší cípy pod většími
   pts.sort((a, b) => (b.k % 4 === 0 ? 0 : b.k % 2 === 0 ? 1 : 2) - (a.k % 4 === 0 ? 0 : a.k % 2 === 0 ? 1 : 2));
-  const s = 44 / 18.6;
   return (
     <g className="sc-rose" aria-hidden="true">
       <circle cx={cx} cy={cy} r={82} className="sc-rose__ring" />
@@ -262,19 +262,10 @@ const Rose = memo(function Rose({ at }: { at: [number, number] }) {
           <path d={p.light} className="sc-rose__light" />
         </g>
       ))}
-      <circle cx={cx} cy={cy} r={27} className="sc-rose__medal" />
-      <g transform={`translate(${cx - 22 + 0.8 * s} ${cy - 22 + 0.9 * s}) scale(${s})`}>
-        <path d={OPEN_RING} fill="none" stroke="var(--mark-shade)" strokeWidth="0.75" strokeLinecap="round" />
-        <g transform={BOAT_TRANSFORM}>
-          <path d={FEATHER} fill="none" stroke="var(--color-night)" strokeWidth="1.4" strokeLinejoin="round" />
-          <path d={HULL} fill="none" stroke="var(--color-night)" strokeWidth="1.4" strokeLinejoin="round" />
-          <path d={FEATHER} fill="var(--mark-light)" fillRule="evenodd" />
-          <path d={HULL} fill="var(--mark-light)" fillRule="evenodd" />
-          <g transform={WAVE_TRANSFORM}>
-            <path d={WAVE} fill="var(--mark-glow)" fillRule="evenodd" stroke="var(--color-night)" strokeWidth={1.4 / 1.3} paintOrder="stroke" strokeLinejoin="round" />
-          </g>
-        </g>
-      </g>
+      {/* čep střelky jako na starých růžicích (znak atlasu tu nebyl: nesouměrný v souměrném kruhu, majitel 2026-11-29) */}
+      <circle cx={cx} cy={cy} r={9} className="sc-rose__pivot" />
+      <circle cx={cx} cy={cy} r={5.6} className="sc-rose__pivot sc-rose__pivot--inner" />
+      <circle cx={cx} cy={cy} r={1.9} className="sc-rose__pin" />
       <text x={cx} y={cy - 104} className="sc-rose__n">
         N
       </text>
@@ -349,8 +340,11 @@ const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds
                 }
               }}
             >
-              <path d={sh.coast} className="sc-shade" transform="translate(0.9 1.1)" />
+              <path d={sh.coast} className="sc-shade" transform="translate(1.5 1.9)" />
               <path d={sh.coast} className="sc-land" />
+              {/* plastičnost: šrafy svahů, světlo od severozápadu */}
+              <path d={sh.relief.shadow} className="sc-relief" />
+              <path d={sh.relief.light} className="sc-relief sc-relief--light" />
               <circle cx={i.x} cy={i.y} r={i.r * (i.arch ? 1.35 : 1.05) + 8} className="sc-hit" />
             </g>
           );
@@ -576,6 +570,29 @@ function BeyondFog({ isl, base, locale }: { isl: Island; base: string; locale: '
 }
 
 const capital = (s: string) => (s ? s[0].toLocaleUpperCase('cs') + s.slice(1) : s);
+
+/** Hodnota souřadnice jednoho světa v kartě ostrova: slovo a pětidílný pruh se zvýrazněným dílkem (jako na spisu). */
+function HubBar({ value, words }: { value: number; words: string[] }) {
+  return (
+    <span className="sc-hubbar">
+      <span>{words[value]}</span>
+      <span className="sc-hubbar__cells" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((k) => (
+          <i key={k} className={k === value ? 'is-on' : undefined} />
+        ))}
+      </span>
+    </span>
+  );
+}
+
+const MORAL_WORDS: Record<'cs' | 'en', string[]> = {
+  cs: ['jednoznačná', 'spíš jednoznačná', 'vyvážená', 'spíš komplexní', 'komplexní'],
+  en: ['clear-cut', 'fairly clear-cut', 'balanced', 'fairly complex', 'complex'],
+};
+const REAL_WORDS: Record<'cs' | 'en', string[]> = {
+  cs: ['realismus', 'spíš realismus', 'na pomezí', 'spíš metafyzično', 'metafyzično'],
+  en: ['realism', 'mostly realism', 'in between', 'mostly metaphysical', 'metaphysical'],
+};
 const islandsWord = (n: number, cs: boolean) => (cs ? (n >= 5 ? `${n} ostrovů` : `${n} ostrovy`) : `${n} islands`);
 
 /** Jedna stránka lodního deníku (citace z eseje a kronik, viz src/lib/voyage-log.ts). */
@@ -1552,6 +1569,25 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
     writeUrl({ jen: null });
   }, []);
 
+  /** Rozcestník v kartě ostrova: přepne mapu do pohledu a u ostrova otevře jeho okno (u příšery list legendy). */
+  const viewIn = useCallback(
+    (id: LensId, islandId: string) => {
+      const isl = byId.get(islandId);
+      if (!isl) return;
+      if (id === 'prisery' && isl.legends.length) {
+        chooseLens(id);
+        openTale(isl.legends[0]);
+        return;
+      }
+      if (id === 'proudy') {
+        const own = themes.filter((th) => isl.themes.includes(th.slug));
+        startCurrent(own[0]?.slug ?? null);
+      } else chooseLens(id);
+      setNote(islandId);
+    },
+    [byId, chooseLens, openTale, startCurrent, themes],
+  );
+
   /** Ostrov, který právě mapujeme: malé okno s datem; z legendy (`fly`) k němu mapa i dopluje. */
   const openCharting = useCallback(
     (fly = false) => {
@@ -2359,19 +2395,26 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       const w = t(n.i.title, locale).length * nameSize * 0.5;
       return [n.x - w / 2, n.y - nameSize, n.x + w / 2, n.y + nameSize * 0.3] as [number, number, number, number];
     });
-    return kinLines.filter((l) => {
+    // popisek stupně: nejdřív uprostřed linky, když tam překáží jméno nebo jiný popisek, zkusí se posunout po lince;
+    // stupeň nese i tvar linky (jako most na Srovnání), takže bez popisku se nic neztratí
+    const out: Array<(typeof kinLines)[number] & { lx: number; ly: number }> = [];
+    for (const l of kinLines) {
       const len = Math.hypot(l.x2 - l.x1, l.y2 - l.y1) / upp;
       const label = uiT(`compare.kinLevel${l.level}`, locale);
       const w = (label.length * 6.6 + 12) * upp;
-      if (len < label.length * 6.6 + 40) return false;
-      const mx = (l.x1 + l.x2) / 2;
-      const my = (l.y1 + l.y2) / 2;
-      const box: [number, number, number, number] = [mx - w / 2, my - 7 * upp, mx + w / 2, my + 7 * upp];
-      const hit = (b: [number, number, number, number]) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1];
-      if (placed.some(hit) || nameBoxes.some(hit)) return false;
-      placed.push(box);
-      return true;
-    });
+      if (len < label.length * 6.6 + 24) continue;
+      for (const f of [0.5, 0.4, 0.6, 0.3, 0.7]) {
+        const mx = l.x1 + (l.x2 - l.x1) * f;
+        const my = l.y1 + (l.y2 - l.y1) * f;
+        const box: [number, number, number, number] = [mx - w / 2, my - 7 * upp, mx + w / 2, my + 7 * upp];
+        const hit = (b: [number, number, number, number]) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1];
+        if (placed.some(hit) || nameBoxes.some(hit)) continue;
+        placed.push(box);
+        out.push({ ...l, lx: mx, ly: my });
+        break;
+      }
+    }
+    return out;
   }, [kinLines, names, nameSize, upp, locale]);
 
   const matches = useMemo(() => {
@@ -2571,7 +2614,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
           {sel ? (
             <g className="sc-kin" style={styles.get(sel.id)} aria-hidden="true">
               {kinLines.map((l) => (
-                <line key={l.id} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} vectorEffect="non-scaling-stroke" />
+                <line key={l.id} className={`is-level-${l.level}`} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} vectorEffect="non-scaling-stroke" />
               ))}
             </g>
           ) : null}
@@ -2723,6 +2766,9 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
           <FxLayer lenses={fxLenses} islands={fxIslands} flows={fxFlows} stagger={Boolean(activeTrail)} lit={activeTrail ? null : focusIds} frame={frameRef} moved={view} movedRef={fxMoved} />
         ) : null}
 
+        {/* život na hladině: kruhy a záblesky, které přijdou a odejdou */}
+        <SeaLife spots={waves} frame={frameRef} on={showBeacon && !intro} />
+
         {(charting && showBeacon) || emergingGeo.length ? (
           <ChartingFog charting={charting && showBeacon ? charting : null} emerging={emergingGeo} emergeFrom={emergeFrom} frame={frameRef} />
         ) : null}
@@ -2822,7 +2868,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
           {sel ? (
             <g className="sc-kin-labels" aria-hidden="true" style={{ fontSize: 10 * upp }}>
               {kinLabels.map((l) => (
-                <text key={l.id} x={(l.x1 + l.x2) / 2} y={(l.y1 + l.y2) / 2 + 3.5 * upp} style={{ strokeWidth: 7 * upp }}>
+                <text key={l.id} x={l.lx} y={l.ly + 3.5 * upp} style={{ strokeWidth: 7 * upp }}>
                   {uiT(`compare.kinLevel${l.level}`, locale)}
                 </text>
               ))}
@@ -3284,10 +3330,16 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
               <div>
                 <dt>
                   <svg viewBox="0 0 34 20" aria-hidden="true">
-                    <path d="M2 10H32" className="lg-kin" />
+                    <path d="M2 5H32" className="lg-kin lg-kin--5" />
+                    <path d="M2 10H32" className="lg-kin lg-kin--4" />
+                    <path d="M2 15H32" className="lg-kin" />
                   </svg>
                 </dt>
-                <dd>{locale === 'cs' ? 'Čárkovaná linka: tři nejbližší příbuzní vybraného ostrova.' : 'Dashed line: the three closest kin of the selected island.'}</dd>
+                <dd>
+                  {locale === 'cs'
+                    ? 'Linky k příbuzným: tři nejbližší příbuzní vybraného ostrova. Silná linka Sourozenci, tenká plná Blízcí příbuzní, čárkovaná Spříznění.'
+                    : 'Lines to kin: the three closest kin of the selected island. Thick line siblings, thin solid close kin, dashed kindred.'}
+                </dd>
               </div>
             </dl>
           </div>
@@ -3328,37 +3380,74 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
               <div>
                 <dt>{locale === 'cs' ? 'Paměť světa' : 'Memory of the world'}</dt>
                 <dd>
-                  {[sel.memory ? t(sel.memory, locale) : null, sel.myth ? (locale === 'cs' ? 'mýtický čas' : 'mythic time') : null].filter(Boolean).join(' · ') ||
-                    (locale === 'cs' ? 'bez letopočtu' : 'undated')}
+                  <a href={withBase(base, `/hlubina-casu/?svet=${sel.id}`)}>
+                    {[sel.memory ? t(sel.memory, locale) : null, sel.myth ? (locale === 'cs' ? 'mýtický čas' : 'mythic time') : null].filter(Boolean).join(' · ') ||
+                      (locale === 'cs' ? 'bez letopočtu' : 'undated')}
+                  </a>
                 </dd>
               </div>
-              {sel.climate ? (
-                <div>
-                  <dt>{locale === 'cs' ? 'Podnebí' : 'Climate'}</dt>
-                  <dd>
-                    {t(CLIMATES.find((c) => c.id === sel.climate)!.label, locale)}
-                    <small>{t(sel.mood.main, locale)}{sel.mood.second ? ` · ${t(sel.mood.second, locale)}` : ''}</small>
-                  </dd>
-                </div>
-              ) : null}
-              {sel.landmark ? (
-                <div>
-                  <dt>{locale === 'cs' ? 'Dominanta' : 'Landmark'}</dt>
-                  <dd>
-                    {capital(t(LANDMARKS.find((l) => l.id === sel.landmark)!.label, locale))}
-                    <small>{t(sel.power, locale)}</small>
-                  </dd>
-                </div>
-              ) : null}
-              {sel.mystery?.kind && sel.mystery.holder ? (
-                <div>
-                  <dt>{uiT('card.ultimateMystery', locale)}</dt>
-                  <dd>
-                    {t(sel.mystery.kind, locale)} · {t(sel.mystery.holder, locale).toLocaleLowerCase(locale)}
-                  </dd>
-                </div>
-              ) : null}
             </dl>
+            {/* rozcestník pohledů (majitel 2026-11-29): údaj slovy atlasu, ikonka pohledu, klik přepne mapu do pohledu
+                a u ostrova otevře jeho okno; čtenář se tak pohledy naučí z ostrova, který ho zajímá */}
+            <ul className="sc-card__hub" aria-label={locale === 'cs' ? 'Ukázat ostrov v pohledu' : 'Show the island in a view'}>
+              {(
+                [
+                  ['pocasi', uiT('card.atmosphere', locale), capital(t(sel.mood.main, locale)) + (sel.mood.second ? ` · ${t(sel.mood.second, locale)}` : '')],
+                  ['moc', uiT('card.sourceOfPower', locale), capital(t(sel.power, locale))],
+                  [
+                    'tajemstvi',
+                    uiT('card.ultimateMystery', locale),
+                    sel.mystery?.kind && sel.mystery.holder
+                      ? `${t(sel.mystery.kind, locale)} · ${t(sel.mystery.holder, locale).toLocaleLowerCase(locale)}`
+                      : null,
+                  ],
+                  ['vody', locale === 'cs' ? 'Morálka' : 'Morality', <HubBar key="b" value={sel.moral} words={MORAL_WORDS[locale === 'cs' ? 'cs' : 'en']} />],
+                  ['kompas', locale === 'cs' ? 'Realita' : 'Reality', <HubBar key="b" value={sel.real} words={REAL_WORDS[locale === 'cs' ? 'cs' : 'en']} />],
+                  [
+                    'proudy',
+                    uiT('card.themesHeading', locale),
+                    themes
+                      .filter((th) => sel.themes.includes(th.slug))
+                      .slice(0, 3)
+                      .map((th) => t(th.label, locale))
+                      .join(' · ') || null,
+                  ],
+                  [
+                    'vraky',
+                    locale === 'cs' ? 'Fundamentální události' : 'Fundamental events',
+                    sel.wrecks.length ? `${sel.wrecks.length} ${locale === 'cs' ? (sel.wrecks.length === 1 ? 'vrak' : sel.wrecks.length < 5 ? 'vraky' : 'vraků') : sel.wrecks.length === 1 ? 'wreck' : 'wrecks'}` : null,
+                  ],
+                  [
+                    'prisery',
+                    locale === 'cs' ? 'Společný motiv' : 'Shared motif',
+                    legends
+                      .filter((l) => sel.legends.includes(l.id))
+                      .map((l) => t(l.motif.label, locale))
+                      .join(' · ') || null,
+                  ],
+                ] as Array<[LensId, string, ReactNode]>
+              )
+                .filter(([, , value]) => value)
+                .map(([id, label, value]) => (
+                  <li key={id}>
+                    <button type="button" onClick={() => viewIn(id, sel.id)} title={locale === 'cs' ? `Ukázat v pohledu ${t(LENSES.find((l) => l.id === id)!.label, locale)}` : `Show in the ${t(LENSES.find((l) => l.id === id)!.label, locale)} view`}>
+                      <span className="sc-card__hub-icon" aria-hidden="true">
+                        <LensIcon id={id} />
+                      </span>
+                      <span className="sc-card__hub-label">{label}</span>
+                      <span className="sc-card__hub-value">{value}</span>
+                      <span className="sc-card__hub-go" aria-hidden="true">
+                        {t(LENSES.find((l) => l.id === id)!.label, locale)} →
+                      </span>
+                    </button>
+                    {id === 'tajemstvi' ? (
+                      <a className="sc-card__hub-link" href={withBase(base, `/galerie-triad/#t-${sel.id}`)}>
+                        {locale === 'cs' ? 'Triáda v Galerii triád' : 'The triad in the Triad gallery'} →
+                      </a>
+                    ) : null}
+                  </li>
+                ))}
+            </ul>
             {sel.trails.length ? (
               <div className="sc-card__sec sc-card__sec--trails">
                 <h3 className="sc-card__h">{locale === 'cs' ? 'Putování, která tudy vedou' : 'Journeys passing through'}</h3>

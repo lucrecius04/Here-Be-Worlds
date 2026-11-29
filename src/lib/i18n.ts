@@ -420,6 +420,9 @@ export const ui: Record<Locale, UiTree> = {
     },
     world: {
       canonScope: 'Rozsah kánonu',
+      memory: 'Paměť světa',
+      memoryMyth: 'mýtický čas',
+      memoryLink: 'V Hlubině času',
       universe: 'Vesmír',
       backToAtlas: 'Zpět na atlas',
       fullChronicle: 'Plná kronika',
@@ -1238,6 +1241,9 @@ Berte prosím tento atlas jako skromnou poctu všem scenáristům, designérům 
     },
     world: {
       canonScope: 'Canon scope',
+      memory: 'Memory of the world',
+      memoryMyth: 'mythic time',
+      memoryLink: 'In the Deep Time',
       universe: 'Universe',
       backToAtlas: 'Back to atlas',
       fullChronicle: 'Full chronicle',

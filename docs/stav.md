@@ -4,6 +4,11 @@ Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje
 
 Naposledy aktualizováno: 2026-11-27.
 
+## Co se dělalo 2026-11-29: test Moře na PC (dávka 1 a 2)
+
+- Hotovo podle poznámek majitele: stůl pod mapou a chladnější moře, výraznější pero „Právě mapujeme“, bóje bliká jako světelná bóje, šrafy svahů, linky příbuznosti tvarem podle stupně, čep v růžici, lišta (hledání a plavba vlevo), vlnky víc v pohybu a život na hladině, pohledy říkají, co měří, karta ostrova jako rozcestník pohledů, Paměť světa v hlavičce spisu.
+- Další na řadě podle majitele: obsah, hlavně putování. Zvuk až bude jádro hotové.
+
 ## Co se dělalo 2026-11-29: postupné odkrývání a „Právě mapujeme“
 
 - Mechanika postupného odkrývání je hotová (`publishAt`, denní cron, putování se otevře s posledním světem, O atlasu → Co se chystá), zatím bez dat. Popis a **návrh pořadí 25 + 18** v `docs/odkryvani.md`; majitel vybral variantu A; čeká se na den startu a rytmus, pak zapsat `publishAt`. Příšery schválené a na webu (9).

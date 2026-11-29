@@ -153,6 +153,11 @@ export type IslandShape = {
   reefs: Array<[number, number]>;
   /** Malá růžice s bludným kompasem (Realita), jihozápadně v moři. */
   compass: [number, number];
+  /**
+   * Plastičnost (2026-11-29): šrafy svahů jako na starých mapách, krátké tahy od břehu do vnitrozemí.
+   * Světlo od severozápadu: na jihovýchodní (stinné) straně delší a husté (`shadow`), jinde krátké a řídké (`light`).
+   */
+  relief: { shadow: string; light: string };
 };
 
 type Piece = { x: number; y: number; r: number; seed: string };
@@ -373,7 +378,42 @@ export function islandShape(id: string, cx: number, cy: number, r: number, archi
   const compass: [number, number] = [f(cx + Math.cos(compassAngle) * (edge + reach + 10)), f(cy + Math.sin(compassAngle) * (edge + reach + 10))];
   const avoid = [...(opts.harbours ?? []), ...(fog ? [fog.angle, fog.angle - spec!.half, fog.angle + spec!.half] : [])];
   const reefs = reefPoints(id, land, cx, cy, r, archipelago, opts.reefs ?? 0, avoid);
-  return { coast, depths, myth, fog, foot, crest, crestSize, sky, reefs, compass };
+  const relief = hachures(land, profs);
+  return { coast, depths, myth, fog, foot, crest, crestSize, sky, reefs, compass, relief };
+}
+
+/** Šrafy svahů: z každého bodu pobřeží krátký tah ke středu kusu země, délka podle toho, jak moc je svah ve stínu. */
+function hachures(land: Piece[], profs: Array<ReturnType<typeof profile>>): { shadow: string; light: string } {
+  const f = (v: number) => Math.round(v * 10) / 10;
+  let shadow = '';
+  let light = '';
+  land.forEach((p, i) => {
+    // hustota podle obvodu: tah zhruba každé 2,6 jednotky
+    const n = Math.max(18, Math.round((Math.PI * 2 * p.r) / 2.6));
+    const pts = ring(p.x, p.y, p.r, profs[i], 0, n);
+    const rand = seededRandom(`${p.seed}:srafy`);
+    pts.forEach(([x, y], k) => {
+      const dx = x - p.x;
+      const dy = y - p.y;
+      const d = Math.hypot(dx, dy) || 1;
+      // stín: směr od středu k jihovýchodu (světlo ze severozápadu)
+      const shade = (dx + dy) / (d * Math.SQRT2);
+      const jitter = 0.85 + rand() * 0.3;
+      if (shade > 0.3) {
+        const len = p.r * (0.14 + 0.2 * shade) * jitter;
+        // tah začíná kousek pod linkou pobřeží, aby se jí nedotýkal
+        const x0 = x - (dx / d) * 1.2;
+        const y0 = y - (dy / d) * 1.2;
+        shadow += `M${f(x0)} ${f(y0)}L${f(x0 - (dx / d) * len)} ${f(y0 - (dy / d) * len)}`;
+      } else if (shade > -0.35 && k % 2 === 0) {
+        const len = p.r * (0.07 + 0.08 * (shade + 0.35)) * jitter;
+        const x0 = x - (dx / d) * 1.2;
+        const y0 = y - (dy / d) * 1.2;
+        light += `M${f(x0)} ${f(y0)}L${f(x0 - (dx / d) * len)} ${f(y0 - (dy / d) * len)}`;
+      }
+    });
+  });
+  return { shadow, light };
 }
 
 /** Obal ostrova pro výpočet rozmístění: poloměr i s linkami vody a jménem pod ostrovem. */

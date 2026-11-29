@@ -471,6 +471,7 @@ export function LensKey({ lens, locale, groups, active, open, onOpen, onHover, o
       <button type="button" className="sc-key__head" onClick={onOpen} aria-expanded={open}>
         <span className="sc-key__title">
           {heading ?? t(def.label, locale)}
+          {!heading && def.measures ? <span className="sc-key__measures"> · {t(def.measures, locale)}</span> : null}
           {!open && activeLabel ? <span className="sc-key__picked"> · {activeLabel}</span> : null}
         </span>
         <svg className="sc-key__chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true">
@@ -554,6 +555,8 @@ type NoteProps = {
   onLegend?: (id: string) => void;
 };
 
+const capital = (v: string) => (v ? v[0].toLocaleUpperCase('cs') + v.slice(1) : v);
+
 export function LensNote({ lens, island: i, locale, at, frame, themes, current, mysteryHref, onTheme, onCard, onClose, legends = [], onWreck, onLegend }: NoteProps) {
   const cs = locale === 'cs';
   const def = LENSES.find((l) => l.id === lens)!;
@@ -570,20 +573,22 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
   if (lens === 'pocasi' && i.climate) {
     body = (
       <>
-        <p className="sc-note__value">{t(CLIMATES.find((c) => c.id === i.climate)!.label, locale)}</p>
-        <p className="sc-note__sub">
-          {cs ? 'Nálada' : 'Mood'}: {t(i.mood.main, locale)}
+        <p className="sc-note__value">
+          {capital(t(i.mood.main, locale))}
           {i.mood.second ? ` · ${t(i.mood.second, locale)}` : ''}
+        </p>
+        <p className="sc-note__sub">
+          {cs ? 'Na mapě' : 'On the chart'}: {t(CLIMATES.find((c) => c.id === i.climate)!.label, locale).toLocaleLowerCase(locale)}
         </p>
       </>
     );
   } else if (lens === 'moc') {
     body = (
       <>
-        <p className="sc-note__value">{t(i.power, locale)}</p>
+        <p className="sc-note__value">{capital(t(i.power, locale))}</p>
         {i.landmark ? (
           <p className="sc-note__sub">
-            {cs ? 'Dominanta' : 'Landmark'}: {t(LANDMARKS.find((l) => l.id === i.landmark)!.label, locale)}
+            {cs ? 'Na mapě' : 'On the chart'}: {t(LANDMARKS.find((l) => l.id === i.landmark)!.label, locale)}
           </p>
         ) : null}
       </>
@@ -605,17 +610,19 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
   } else if (lens === 'vody') {
     body = (
       <>
-        <p className="sc-note__value">{t(WATER_WORDS[i.moral], locale)}</p>
-        <p className="sc-note__sub">{cs ? 'Morálka' : 'Morality'}</p>
         <Scale value={i.moral} poles={POLES.vody[locale]} />
+        <p className="sc-note__sub">
+          {cs ? 'Na mapě' : 'On the chart'}: {t(WATER_WORDS[i.moral], locale)}
+        </p>
       </>
     );
   } else if (lens === 'kompas') {
     body = (
       <>
-        <p className="sc-note__value">{cs ? 'Střelka' : 'The needle'} {t(COMPASS_WORDS[i.real], locale)}</p>
-        <p className="sc-note__sub">{cs ? 'Realita' : 'Reality'}</p>
         <Scale value={i.real} poles={POLES.kompas[locale]} />
+        <p className="sc-note__sub">
+          {cs ? 'Na mapě: střelka' : 'On the chart: the needle'} {t(COMPASS_WORDS[i.real], locale)}
+        </p>
       </>
     );
   } else if (lens === 'vraky') {
@@ -675,7 +682,10 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
       <button type="button" className="sc-note__close" onClick={onClose} aria-label={cs ? 'Zavřít' : 'Close'}>
         ×
       </button>
-      <p className="sc-note__kicker">{t(def.label, locale)}</p>
+      <p className="sc-note__kicker">
+        {t(def.label, locale)}
+        {def.measures ? ` · ${t(def.measures, locale)}` : ''}
+      </p>
       <h2 className="sc-note__title">{t(i.title, locale)}</h2>
       {body}
       <button type="button" className="sc-note__card" onClick={onCard}>

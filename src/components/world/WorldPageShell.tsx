@@ -22,6 +22,7 @@ type Props = {
   world: World;
   chapterTitle?: LocalizedString;
   overlapTitle?: LocalizedString;
+  memory?: { span: LocalizedString | null; myth: boolean } | null;
   chapterAccent?: ChapterAccent;
   themeLabels: Record<string, LocalizedString>;
   related?: RelatedItem[];
@@ -37,6 +38,7 @@ export default function WorldPageShell({
   world,
   chapterTitle,
   overlapTitle,
+  memory = null,
   chapterAccent,
   themeLabels,
   related = [],
@@ -243,7 +245,7 @@ export default function WorldPageShell({
         className={`world-page__masthead${floating ? ' is-floating' : ''}${floating && hidden ? ' is-hidden' : ''}${floating && animated ? ' is-animated' : ''}`}
       >
         <div className="world-page__wrap">
-          <WorldPageMasthead base={base} world={world} chapterTitle={chapterTitle} overlapTitle={overlapTitle} />
+          <WorldPageMasthead base={base} world={world} chapterTitle={chapterTitle} overlapTitle={overlapTitle} memory={memory} />
           <nav className="wp-tabs" aria-label={uiT('world.tabsAria', locale)}>
             <div className="wp-tabs__list" role="tablist">
               {tabs.map((tab) => {

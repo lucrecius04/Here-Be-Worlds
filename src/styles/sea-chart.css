@@ -5,8 +5,10 @@
 .sc-page {
   --sc-ink: var(--color-ink);
   --sc-muted: var(--color-ink-muted);
-  --sc-sea: var(--color-band);
-  --sc-chart: var(--color-paper);
+  /* stůl pod mapou (přes celou šířku okna) a arch mapy: moře je o odstín chladnější než papír stránky,
+     aby se mapa od okolí jasně oddělila (majitel 2026-11-29) */
+  --sc-sea: color-mix(in srgb, var(--color-band) 90%, var(--color-ink));
+  --sc-chart: color-mix(in srgb, var(--color-paper) 91%, #7f9aab);
   --sc-rule: color-mix(in srgb, var(--color-ink) 62%, var(--color-paper));
   --sc-rhumb: color-mix(in srgb, var(--color-ink) 14%, var(--color-paper));
   --sc-land: 13%;
@@ -17,6 +19,7 @@
 
 [data-theme='dark'] .sc-page {
   --sc-sea: var(--color-night);
+  --sc-chart: color-mix(in srgb, var(--color-paper) 90%, #3d5682);
   --sc-rule: color-mix(in srgb, var(--color-ink) 48%, var(--color-paper));
   --sc-rhumb: color-mix(in srgb, var(--color-ink) 12%, var(--color-paper));
   --sc-land: 16%;
@@ -194,9 +197,11 @@
   position: relative;
   height: clamp(32rem, calc(100svh - var(--site-header-height) - 4.5rem), 60rem);
   margin: 0 calc(-1 * var(--frame-pad-x, var(--gutter)));
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
+  border: 0;
   background: var(--sc-sea);
+  /* stůl sahá přes celou šířku okna jako pás (rám sám je jen tak široký jako obsah stránky) */
+  box-shadow: 0 0 0 100vmax var(--sc-sea);
+  clip-path: inset(0 -100vmax);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -300,11 +305,19 @@
   vector-effect: non-scaling-stroke;
 }
 
-.sc-rose__medal {
-  fill: var(--color-night);
+.sc-rose__pivot {
+  fill: var(--sc-chart);
   stroke: var(--sc-rule);
   stroke-width: 0.9;
   vector-effect: non-scaling-stroke;
+}
+
+.sc-rose__pivot--inner {
+  stroke-width: 0.6;
+}
+
+.sc-rose__pin {
+  fill: var(--sc-rule);
 }
 
 .sc-rose__n {
@@ -385,9 +398,30 @@
 .sc-shade {
   fill: none;
   stroke: var(--hue);
-  stroke-width: 1.5;
+  stroke-width: 2.2;
   stroke-linejoin: round;
-  stroke-opacity: 0.5;
+  stroke-opacity: 0.55;
+}
+
+/* šrafy svahů (plastičnost, 2026-11-29): tenké tahy v barvě ostrova, na stinné straně výraznější */
+.sc-relief {
+  fill: none;
+  stroke: var(--hue);
+  stroke-width: 0.7;
+  stroke-linecap: round;
+  stroke-opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.sc-relief--light {
+  stroke-opacity: 0.28;
+}
+.sc-frame.is-lens .sc-relief {
+  stroke: var(--sc-muted);
+  stroke-opacity: 0.35;
+}
+.sc-frame.is-lens .sc-island.is-toned .sc-relief {
+  stroke: var(--hue);
 }
 
 /* tajemství: závoj v barvě papíru (nezmapované místo), pod ním pobřeží jen tečkovaně */
@@ -560,7 +594,27 @@
   stroke: var(--hue);
   stroke-width: 1.3;
   stroke-dasharray: 7 4;
+  stroke-linecap: round;
   opacity: 0.9;
+}
+
+/* stupeň příbuznosti tvarem linky (jako most na Srovnání): Sourozenci silná, Blízcí tenká plná,
+   Spříznění čárkovaná, Vzdálení tečkovaná, Cizí řídce tečkovaná */
+.sc-kin line.is-level-5 {
+  stroke-width: 2.6;
+  stroke-dasharray: none;
+}
+.sc-kin line.is-level-4 {
+  stroke-width: 1.5;
+  stroke-dasharray: none;
+}
+.sc-kin line.is-level-2 {
+  stroke-width: 1.6;
+  stroke-dasharray: 0.1 4.5;
+}
+.sc-kin line.is-level-1 {
+  stroke-width: 1.4;
+  stroke-dasharray: 0.1 9;
 }
 
 .sc-kin-labels text {
@@ -1168,6 +1222,16 @@
   stroke-dasharray: 4 3;
 }
 
+.lg-kin--5 {
+  stroke-width: 2.2;
+  stroke-dasharray: none;
+}
+
+.lg-kin--4 {
+  stroke-width: 1.1;
+  stroke-dasharray: none;
+}
+
 /* ---------- seznam pod mapou ---------- */
 .sc-list {
   padding-top: 2.5rem;
@@ -1376,23 +1440,36 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  opacity: 0.42;
+  opacity: 0.5;
   will-change: transform, opacity;
-  animation: sc-swell 7s steps(3, jump-end) infinite;
+  /* víc pohybu (majitel 2026-11-29: moře má dýchat): delší posun, čtyři kroky, sady v jiné fázi */
+  animation: sc-swell 7s steps(4, jump-end) infinite;
 }
 
 @keyframes sc-swell {
   0%,
   100% {
-    transform: translateX(0);
-    opacity: 0.42;
+    transform: translate(0, 0);
+    opacity: 0.5;
+  }
+  25% {
+    transform: translate(3.5px, -0.6px);
+    opacity: 0.36;
   }
   50% {
-    transform: translateX(3.5px);
-    opacity: 0.2;
+    transform: translate(7px, 0);
+    opacity: 0.18;
+  }
+  75% {
+    transform: translate(3.5px, 0.6px);
+    opacity: 0.36;
   }
 }
 
+/* na noci vlnky trochu svítí (světlo měsíce na hřebenech) */
+[data-theme='dark'] .sc-waves path {
+  stroke: color-mix(in srgb, var(--mark-light) 70%, var(--sc-rule));
+}
 .sc-seamark {
   cursor: pointer;
   transition: opacity 0.3s;
@@ -4223,6 +4300,7 @@ html.sc-locked body {
 /* Mapovaný ostrov: jen tečkovaný břeh bez výplně a barvy; mlhu a pero kartografa kreslí plátno .sc-charting-fog. */
 .sc-charting__coast {
   fill: none;
+  opacity: 0.55;
   stroke: var(--sc-muted);
   stroke-width: 1.1;
   stroke-dasharray: 1.4 3.4;
@@ -4325,6 +4403,38 @@ html.sc-locked body {
 .sc-legend .sc-buoy__label {
   display: none;
 }
+.sc-buoy__halo,
+.sc-buoy__core {
+  fill: var(--sc-gold);
+}
+.sc-buoy__halo {
+  opacity: 0.28;
+}
+.sc-buoy__core {
+  opacity: 0.75;
+}
+.sc-buoy__flash {
+  opacity: 0;
+  animation: sc-buoy-flash 6s step-end infinite;
+}
+@keyframes sc-buoy-flash {
+  0% {
+    opacity: 1;
+  }
+  6% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0;
+  }
+}
+.sc-key__beacon .sc-buoy__flash,
+.sc-legend .sc-buoy__flash {
+  display: none;
+}
 
 /* Vynoření nově zmapovaného ostrova: do začátku leží v mlze (bledý), pak se rozsvítí po krocích (EMERGE_MS). */
 .sc-island.is-emerging,
@@ -4348,6 +4458,9 @@ html.sc-locked body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sc-buoy__flash {
+    animation: none;
+  }
   .sc-buoy__bob,
   .sc-island.is-emerging.is-rising,
   .sc-sea-of.is-emerging.is-rising,
@@ -4360,4 +4473,145 @@ html.sc-locked body {
 .sc-cnote {
   width: 19rem;
   border-top-color: var(--hue, var(--sc-ink));
+}
+
+/* lišta na počítači: vlevo Najít svět a Plavba, vpravo jen celá obrazovka (majitel 2026-11-29) */
+@media (min-width: 721px) {
+  .sc-stage:not(.is-short) .sc-bar .sc-lenses {
+    order: 0;
+  }
+  .sc-stage:not(.is-short) .sc-bar .sc-search {
+    order: 1;
+  }
+  .sc-stage:not(.is-short) .sc-bar .sc-voyage-pick {
+    order: 2;
+  }
+  .sc-stage:not(.is-short) .sc-bar .sc-full-btn {
+    order: 3;
+  }
+}
+
+/* ---------- karta ostrova jako rozcestník pohledů (2026-11-29) ---------- */
+.sc-key__measures {
+  color: var(--sc-muted);
+}
+.sc-card__facts a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--sc-muted);
+  text-underline-offset: 0.2em;
+}
+.sc-card__facts a:hover,
+.sc-card__facts a:focus-visible {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+.sc-card__hub {
+  margin: -0.35rem 0 0.9rem;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-line);
+}
+.sc-card__hub li {
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 60%, transparent);
+}
+.sc-card__hub li:first-child {
+  border-top: 0;
+}
+.sc-card__hub button {
+  display: grid;
+  grid-template-columns: 1.15rem 7rem minmax(0, 1fr);
+  grid-template-areas: 'icon label value' 'icon go go';
+  column-gap: 0.6rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.42rem 0 0.4rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--sc-ink);
+  cursor: pointer;
+}
+.sc-card__hub-icon {
+  grid-area: icon;
+  align-self: center;
+  display: inline-flex;
+  color: var(--sc-muted);
+}
+.sc-card__hub-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+.sc-card__hub-label {
+  grid-area: label;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+.sc-card__hub-value {
+  grid-area: value;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.sc-card__hub-go {
+  grid-area: go;
+  height: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.sc-card__hub button:hover .sc-card__hub-go,
+.sc-card__hub button:focus-visible .sc-card__hub-go {
+  height: auto;
+  padding-top: 0.15rem;
+}
+.sc-card__hub button:hover .sc-card__hub-icon,
+.sc-card__hub button:focus-visible .sc-card__hub-icon {
+  color: var(--color-accent);
+}
+.sc-card__hub button:focus {
+  outline: none;
+}
+.sc-card__hub button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.sc-card__hub-link {
+  display: block;
+  margin: -0.15rem 0 0.45rem calc(1.15rem + 0.6rem + 7rem + 0.6rem);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+}
+.sc-hubbar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.55rem;
+}
+.sc-hubbar__cells {
+  display: inline-flex;
+  gap: 2px;
+}
+.sc-hubbar__cells i {
+  width: 0.7rem;
+  height: 0.45rem;
+  background: color-mix(in srgb, var(--sc-ink) 14%, transparent);
+}
+.sc-hubbar__cells i.is-on {
+  background: var(--sc-ink);
+}
+@media (max-width: 720px) {
+  .sc-card__hub button {
+    grid-template-columns: 1.15rem 6rem minmax(0, 1fr);
+  }
+  .sc-card__hub-link {
+    margin-left: calc(1.15rem + 0.6rem + 6rem + 0.6rem);
+  }
 }

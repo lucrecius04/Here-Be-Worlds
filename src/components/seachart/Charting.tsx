@@ -61,6 +61,20 @@ export function revealDate(date: string, locale: Locale, today = new Date()): st
   return text;
 }
 
+/** Body po pobřeží v rovnoměrném kroku (pro pero kartografa): přes SVG cestu mimo stránku. */
+function sampleCoast(d: string): Array<[number, number]> {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  el.setAttribute('d', d);
+  const len = el.getTotalLength();
+  const step = 1.6;
+  const out: Array<[number, number]> = [];
+  for (let at = 0; at < len; at += step) {
+    const p = el.getPointAtLength(at);
+    out.push([p.x, p.y]);
+  }
+  return out;
+}
+
 /* ---------- vrchní vrstva SVG: obrys, praporek a štítek ---------- */
 
 export function ChartingMark({ isle, upp, label, date }: { isle: ChartingIsle; upp: number; label: string; date: string }) {
@@ -89,6 +103,11 @@ export function BuoyGlyph({ x, y, size, label }: { x: number; y: number; size: n
         <path className="sc-buoy__body" d="M-3.4 .4L-1.6-6.4H1.6L3.4 .4Z" />
         <path className="sc-buoy__band" d="M-2.75-1.9L-2.25-3.9H2.25L2.75-1.9Z" />
         <path className="sc-buoy__line" d="M0-6.4V-8.6" />
+        {/* světlo bóje bliká jako skutečná světelná bóje: dva záblesky a pauza (Fl(2) 6 s) */}
+        <g className="sc-buoy__flash">
+          <circle cx="0" cy="-9.8" r="6.5" className="sc-buoy__halo" />
+          <circle cx="0" cy="-9.8" r="3.4" className="sc-buoy__core" />
+        </g>
         <path className="sc-buoy__star" d="M0-12.2L.55-10.4L2.3-9.8L.55-9.2L0-7.4L-.55-9.2L-2.3-9.8L-.55-10.4Z" />
       </g>
       {label ? (
@@ -125,7 +144,7 @@ export function ChartingFog({ charting, emerging, emergeFrom, frame }: FogProps)
     let raf = 0;
     let onScreen = true;
     let last = '';
-    let coastPath: { d: string; p: Path2D } | null = null;
+    let trace: { d: string; pts: Array<[number, number]> } | null = null;
     const still = reducedMotion();
     const themeWatch = new MutationObserver(() => {
       paper = cssColor(root, '--sc-chart');
@@ -183,26 +202,49 @@ export function ChartingFog({ charting, emerging, emergeFrom, frame }: FogProps)
           const breathe = 1 + 0.12 * Math.sin(t * 0.0006 + i * 1.9);
           puff(c.x + Math.cos(ang) * dist, c.y + Math.sin(ang) * dist * 0.8, R * (0.62 + 0.08 * (i % 3)) * breathe, 0.5);
         }
-        // pero kartografa: krátký plný tah obchází tečkovaný břeh
+        // pero kartografa: obchází břeh a za sebou kreslí tečky, které se pak ztrácejí v mlze;
+        // na hrotu krátký plný tah a kapka inkoustu (majitel 2026-11-29: aby bylo vidět, že se mapuje)
         if (!still) {
-          if (!coastPath || coastPath.d !== c.coast) coastPath = { d: c.coast, p: new Path2D(c.coast) };
-          const per = Math.PI * 2 * (c.arch ? c.r * 0.55 : c.r) * 1.12;
-          const head = ((now % TRACE_MS) / TRACE_MS) * per;
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          // stopa za perem slábne ve třech tazích
-          for (const [len, a, wpx] of [
-            [per * 0.16, 0.18, 1.1],
-            [per * 0.07, 0.42, 1.25],
-            [per * 0.022, 0.85, 1.6],
-          ] as Array<[number, number, number]>) {
-            ctx.setLineDash([len, per - len]);
-            ctx.lineDashOffset = -(head - len);
-            ctx.strokeStyle = rgba(ink, a);
-            ctx.lineWidth = wpx * u;
-            ctx.stroke(coastPath.p);
+          if (!trace || trace.d !== c.coast) trace = { d: c.coast, pts: sampleCoast(c.coast) };
+          const pts = trace.pts;
+          const n = pts.length;
+          if (n > 4) {
+            const head = Math.floor(((now % TRACE_MS) / TRACE_MS) * n);
+            const tail = Math.floor(n * 0.6);
+            ctx.fillStyle = rgba(ink, 1);
+            for (let k = 0; k < tail; k += 3) {
+              const p = pts[(head - k + n) % n];
+              ctx.globalAlpha = 0.85 * (1 - k / tail) ** 1.4;
+              ctx.beginPath();
+              ctx.arc(p[0], p[1], 1.25 * u, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            // plný tah těsně za hrotem
+            ctx.strokeStyle = rgba(ink, 0.9);
+            ctx.lineWidth = 2.1 * u;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            let started = false;
+            for (let k = 14; k >= 0; k -= 1) {
+              const p = pts[(head - k + n) % n];
+              const q = pts[(head - k - 1 + n) % n];
+              if (started && Math.hypot(p[0] - q[0], p[1] - q[1]) > 6) {
+                started = false;
+              }
+              if (!started) {
+                ctx.moveTo(p[0], p[1]);
+                started = true;
+              } else ctx.lineTo(p[0], p[1]);
+            }
+            ctx.stroke();
+            const hp = pts[head % n];
+            ctx.fillStyle = rgba(ink, 1);
+            ctx.beginPath();
+            ctx.arc(hp[0], hp[1], 2.6 * u, 0, Math.PI * 2);
+            ctx.fill();
           }
-          ctx.setLineDash([]);
         }
       }
 

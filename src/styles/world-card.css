@@ -218,6 +218,19 @@ html[data-theme='dark'] .world-card--page {
   margin: 0;
 }
 
+/* Paměť světa vede do Hlubiny času (2026-11-29): tichý odkaz s tečkovanou linkou */
+.wp-head__fact-link {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--color-ink-muted);
+  text-underline-offset: 0.22em;
+}
+.wp-head__fact-link:hover,
+.wp-head__fact-link:focus-visible {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
 /* Záložky: co v nich je, aktivní tučně s linkou, ostatní tlumeně. */
 .wp-tabs {
   margin-top: 1.875rem;

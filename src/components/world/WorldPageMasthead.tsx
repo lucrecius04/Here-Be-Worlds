@@ -9,10 +9,12 @@ type Props = {
   chapterTitle?: LocalizedString;
   /** Název archetypu, do kterého svět přesahuje (`secondaryChapterId`). */
   overlapTitle?: LocalizedString;
+  /** Paměť světa slovy (Hlubina času) a zda sahá do mýtického času; odkaz vede na průřez světa v Hlubině. */
+  memory?: { span: LocalizedString | null; myth: boolean } | null;
 };
 
 /** Hlavička spisu světa: drobečky, záložka archetypu, velký název a kartotéční údaje. */
-export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle }: Props) {
+export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle, memory = null }: Props) {
   const locale = useLocale();
   const universe = (world.universe ?? []).map((name) => t(name, locale)).filter(Boolean);
   const genre = t(world.metadata.genreProfile, locale);
@@ -23,7 +25,14 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
     world.yearRange ? { label: uiT('world.years', locale), value: world.yearRange } : null,
     universe.length ? { label: uiT('world.universe', locale), value: universe.join(' · ') } : null,
     { label: uiT('world.canonScope', locale), value: t(world.canonScope, locale) },
-  ].filter((item): item is { label: string; value: string } => Boolean(item && item.value));
+    memory && (memory.span || memory.myth)
+      ? {
+          label: uiT('world.memory', locale),
+          value: [memory.span ? t(memory.span, locale) : '', memory.myth ? uiT('world.memoryMyth', locale) : ''].filter(Boolean).join(' · '),
+          href: withBase(base, `/hlubina-casu/?svet=${world.id}`),
+        }
+      : null,
+  ].filter((item): item is { label: string; value: string; href?: string } => Boolean(item && item.value));
   const archetype = chapterTitle ? t(chapterTitle, locale) : '';
 
   return (
@@ -62,7 +71,15 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
           {facts.map((fact) => (
             <div key={fact.label} className="wp-head__fact">
               <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
+              <dd>
+                {fact.href ? (
+                  <a href={fact.href} className="wp-head__fact-link" title={uiT('world.memoryLink', locale)}>
+                    {fact.value}
+                  </a>
+                ) : (
+                  fact.value
+                )}
+              </dd>
             </div>
           ))}
         </dl>

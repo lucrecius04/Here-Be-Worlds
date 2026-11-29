@@ -107,16 +107,20 @@ export const COMPASS_WORDS: LocalizedString[] = [
  */
 export type LensId = 'mapa' | 'pocasi' | 'moc' | 'tajemstvi' | 'vody' | 'kompas' | 'proudy' | 'vraky' | 'prisery';
 
-export const LENSES: Array<{ id: LensId; label: LocalizedString; question: LocalizedString }> = [
-  { id: 'mapa', label: { cs: 'Ostrovy', en: 'Islands' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' } },
-  { id: 'pocasi', label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Jakou má svět náladu?', en: 'What is the mood of the world?' } },
-  { id: 'moc', label: { cs: 'Moc', en: 'Power' }, question: { cs: 'Odkud se bere moc?', en: 'Where does power come from?' } },
-  { id: 'tajemstvi', label: { cs: 'Tajemství', en: 'Mystery' }, question: { cs: 'Co svět nikdy neřekne?', en: 'What will the world never tell?' } },
-  { id: 'vody', label: { cs: 'Vody', en: 'Waters' }, question: { cs: 'Jak jednoznačná je morálka?', en: 'How clear-cut is morality?' } },
-  { id: 'kompas', label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' } },
-  { id: 'proudy', label: { cs: 'Proudy', en: 'Currents' }, question: { cs: 'Které téma světy spojuje?', en: 'Which theme joins the worlds?' } },
-  { id: 'vraky', label: { cs: 'Vraky', en: 'Wrecks' }, question: { cs: 'Na čem svět stojí?', en: 'What does the world stand on?' } },
-  { id: 'prisery', label: { cs: 'Příšery', en: 'Monsters' }, question: { cs: 'Co si sousední světy vyprávějí stejně?', en: 'What story do neighbouring worlds share?' } },
+/**
+ * Pohledy Moře světů. `measures` = co pohled sleduje slovy atlasu (majitel 2026-11-29: z poetického jména musí být
+ * hned vidět, o jakou kategorii jde): ukazuje se v hlavičce legendy, v okně u ostrova a v kartě ostrova.
+ */
+export const LENSES: Array<{ id: LensId; label: LocalizedString; question: LocalizedString; measures: LocalizedString | null }> = [
+  { id: 'mapa', label: { cs: 'Ostrovy', en: 'Islands' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' }, measures: null },
+  { id: 'pocasi', label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Jakou má svět náladu?', en: 'What is the mood of the world?' }, measures: { cs: 'nálada', en: 'mood' } },
+  { id: 'moc', label: { cs: 'Moc', en: 'Power' }, question: { cs: 'Odkud se bere moc?', en: 'Where does power come from?' }, measures: { cs: 'původ moci', en: 'source of power' } },
+  { id: 'tajemstvi', label: { cs: 'Tajemství', en: 'Mystery' }, question: { cs: 'Co svět nikdy neřekne?', en: 'What will the world never tell?' }, measures: { cs: 'hlavní tajemství', en: 'ultimate mystery' } },
+  { id: 'vody', label: { cs: 'Vody', en: 'Waters' }, question: { cs: 'Jak jednoznačná je morálka?', en: 'How clear-cut is morality?' }, measures: { cs: 'morálka', en: 'morality' } },
+  { id: 'kompas', label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' }, measures: { cs: 'realita', en: 'reality' } },
+  { id: 'proudy', label: { cs: 'Proudy', en: 'Currents' }, question: { cs: 'Které téma světy spojuje?', en: 'Which theme joins the worlds?' }, measures: { cs: 'témata', en: 'themes' } },
+  { id: 'vraky', label: { cs: 'Vraky', en: 'Wrecks' }, question: { cs: 'Na čem svět stojí?', en: 'What does the world stand on?' }, measures: { cs: 'fundamentální události', en: 'fundamental events' } },
+  { id: 'prisery', label: { cs: 'Příšery', en: 'Monsters' }, question: { cs: 'Co si sousední světy vyprávějí stejně?', en: 'What story do neighbouring worlds share?' }, measures: { cs: 'společný motiv', en: 'shared motif' } },
 ];
 
 export const isLens = (v: string | null | undefined): v is LensId => LENSES.some((l) => l.id === v);

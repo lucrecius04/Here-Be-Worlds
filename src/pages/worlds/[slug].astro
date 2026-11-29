@@ -16,6 +16,7 @@ import { TRAILS, trailSlug } from '../../lib/trails';
 import { publishedEssayFor } from '../../lib/trail-pages';
 import { trailImages } from '../../lib/trail-images';
 import { chronicleImageSizes } from '../../lib/chronicle-images';
+import { formatDuration } from '../../lib/deep-time';
 
 export function getStaticPaths() {
   // svět, který čeká na odkrytí (publishAt v budoucnosti), stránku ještě nemá; drafty a vzorky ano (náhled)
@@ -65,6 +66,15 @@ const journeys = TRAILS.filter((tr) => tr.members.includes(world.id)).map((tr) =
 const imageSizes = chronicleImageSizes(world.chronicleSlug);
 
 const pageTitle = `${t(world.gameTitle, 'cs')} — Here Be Worlds`;
+
+// Paměť světa (Hlubina času) do hlavičky spisu: jak hluboko sahají dějiny světa
+const kinFacts = kinWorlds.find((w) => w.id === world.id)?.kin;
+const memory = kinFacts
+  ? {
+      span: kinFacts.memory ? { cs: formatDuration(kinFacts.memory, 'cs'), en: formatDuration(kinFacts.memory, 'en') } : null,
+      myth: Boolean(kinFacts.myth),
+    }
+  : null;
 ---
 
 <BaseLayout
@@ -86,5 +96,6 @@ const pageTitle = `${t(world.gameTitle, 'cs')} — Here Be Worlds`;
     chapterAccents={chapterAccents}
     journeys={journeys}
     imageSizes={imageSizes}
+    memory={memory}
   />
 </BaseLayout>
