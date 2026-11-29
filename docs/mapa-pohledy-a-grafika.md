@@ -325,6 +325,49 @@ Majitel chtěl mapu „atraktivní a poutavou“; z návrhů vybral jako první 
 - **Jedna cesta, žádné alternativy:** nejkratší cesta je jen jedna a čtenář si ji může hned měnit (po hotové cestě klepnutí na jiný ostrov = nový cíl). Náhodná cesta vybírá dvojice aspoň se třemi kroky, aby bylo co procházet.
 - Panel ukazuje u každého kroku stupeň slovy a pouto (co světy sdílejí); procenta ani body nikde.
 
+### B17. Vraky a příšery — návrh (2026-11-29, čeká na rozhodnutí majitele)
+
+Majitel chce na moři ikonky, které vedou k povídání o fundamentálních událostech z dávných časů světů, a příšery s příběhem složeným z příběhů okolních ostrovů. Obojí odhaluje tajemství světů, proto je potřeba je ostře oddělit.
+
+**Dělení: tři druhy toho, co leží pod hladinou**
+
+| | Co nese | Patří | Pravdivost | Kde už je |
+|---|---|---|---|---|
+| **Vrak** | co se stalo: fundamentální událost (rána, na které svět stojí) | jednomu ostrovu, leží u jeho břehu | fakt z kroniky | nové |
+| **Tajemství** | co se neví: hlavní tajemství světa | jednomu ostrovu (setřený sever) | otázka z triády | pohled Tajemství |
+| **Příšera** | o čem se šeptá: strach, který sdílí několik sousedních světů | volnému moři mezi ostrovy | legenda atlasu (vlastní text, jasně označený) | nové |
+
+Vrak = paměť jednoho světa, příšera = legenda moře. Vrak se nikdy nedívá přes hranici ostrova, příšera vždy spojuje aspoň tři.
+
+**Vraky**
+- Zdroj: `deep-time.json`, události `catastrophe` (97) a mýtické `origin`/`turn`/`catastrophe` s `ago: "myth"` (26); na ostrov 1–5, průměr kolem tří.
+- Poloha nese stáří: vrak leží na lince hloubky, která odpovídá jeho stáří (linky = počet číslic let, jako `depthLines`), mýtické na tečkované lince mýtického času, nedatované mezi sousedy podle pořadí v kronice. Čím dál od břehu, tím hlouběji v čase. Strana: rozložené kolem ostrova mimo jižní výseč (jméno), přístavy a sever (mlha).
+- Dvě značky: **vrak lodi** = událost v dějinách, **zatopená svatyně** (kámen s vytesaným znakem pod vlnkami) = mýtický čas. Trosky sloupů nepoužít, patří tajemství „ztracená událost“.
+- Klik: okénko u vraku: název události, datace slovy („v mýtickém čase“, „před 1 000–10 000 lety“, „datum neznámé, po válce s draky“), věta z `deep-time.json`, povídání (viz otázka 1), odkazy „Číst v kronice →“ (kotva oddílu) a „Ve Hlubině času →“.
+- Co si čtenář odnese: na čem který svět stojí; při pohledu na moře, které světy mají kořeny v mýtu a které v nedávné katastrofě; sousedé často stojí na podobné ráně.
+- Kde: vlastní pohled **Vraky** (legenda jako filtr: Mýtický čas · Pradávno · Dávno · Nedávno), nebo jen po přiblížení v pohledu Ostrovy (otázka 2). Na zastávce plavby řádek „Na dně“ v lodním zápisu.
+- Data navíc: každé události kotva oddílu kroniky (`anchor`), ruční doplnění a kontrola.
+
+**Příšery**
+- Počet 7–9, každá v moři mezi trojicí až čtveřicí blízkých ostrovů se **společným motivem z dat** (typ prvotního hříchu, druh tajemství, typ dilematu, výjimečně téma). Výběr navrhne skript (blízkost na mapě + shoda typu), majitel schválí.
+- Kandidáti z dat (pravidlo: tři ostrovy do 330 jednotek mapy, stejný typ): Krev v základech (Bloodborne, Dishonored, Pathologic) · Lék horší než nemoc (Diablo, Dragon Age, Path of Exile) · Zatajená pravda (Elder Scrolls, Hades, Pillars of Eternity) · Zadržený konec (Death Stranding, Outer Wilds, Tides of Numenera) · Síla bez jména (Halo, Horizon, BioShock / Mass Effect, XCOM) · Co je člověk (NieR, Inscryption, Tides of Numenera / SOMA) · Zopakuje se to (Fallout, Horizon, Metro) · Moc a zisk (Cyberpunk 2077, Deus Ex, Half-Life) · Vina a změna (Silent Hill, Disco Elysium, Planescape: Torment).
+- Struktura legendy: jméno tvora (vymyšlené, žádná postava z her) · legenda 100–180 slov hlasem starých plavců, každá narážka odpovídá faktu z triády nebo kroniky · „Odkud ta legenda je“: ostrovy, u každého jedna věta, z čeho legenda bere, odkaz na ostrov · dál: typ v Galerii triád, případně putování.
+- Texty píše Claude, ověřuje proti kronikám, schvaluje majitel (`approved`, jako eseje). Na webu označené jako legenda atlasu, ne lore her.
+- Značka: rytý tvor (každý jiný), v pohledu Ostrovy stále vidět jako ozdoba starých map, pohyb jen po krocích. Klik = list s legendou.
+- Co si čtenář odnese: příbuznost řečenou příběhem místo čísla; že sousední světy sdílejí stejnou noční můru.
+- Střet: v plavbě dnes mořská příšera značí hádanku na vlnách; buď dostane hádanka jinou značku, nebo se legendy v plavbě skryjí (otázka 4).
+- Data: `data/meta/sea-legends.json` (id, jméno, poloha, ostrovy, motiv, text, approved).
+
+**Ukázka legendy (Krev v základech)**
+
+*Ta, která leží pod základy.* Mezi Yharnamem, Dunwallem a Městem ve stepi se nekotví. Plavci tvrdí, že tam pod hladinou leží obrovské tělo a kdo spustí kotvu, zasekne ji do živého. V Yharnamu prý učenci kdysi sestoupili k mrtvé bohyni a znesvětili ji. V Dunwallu kult podřízl chlapce a z jeho duše se stal Cizinec. Ve stepi Kainové probodli nosníkem Mnohostěnu spící tělo matky Bodcho. Tři města, jeden způsob stavby: nejdřív oběť, pak základy. A moře si to pamatuje: do všech tří přístavů nakonec připlul mor.
+
+**Otázky pro majitele**
+1. Povídání u vraku: výňatek z kroniky (první věty oddílu, bezpečné, stejné pravidlo jako lodní deník), nebo vlastní krátký zápis hlasem kartografa (se schválením)?
+2. Vraky jako vlastní pohled, nebo jen po přiblížení v Ostrovech?
+3. Příšery podle motivu (návrh) nebo jedna na kraj (archetyp)? Kolik?
+4. Hádanka v plavbě: nová značka, nebo legendy v plavbě skrýt?
+
 ### B14. Barva hodnoty (2026-11-29)
 
 Majitel: „budeme potřebovat barevné rozlišení u každého podtypu, ať je to na první pohled jasné; animaci musíme podpořit barvou.“
