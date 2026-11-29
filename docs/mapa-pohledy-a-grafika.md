@@ -198,6 +198,15 @@ svg.sc-top      jména, značky, loď
 
 **Co z podkladu neplatí doslova:** údaje „pod 1 ms“, „4 kB“ a „60 řádků“ jsou odhady, ne měření; ověří je krok 3. Shader přes celé plátno v plném rozlišení telefonu může být drahý, proto se mlha kreslí v polovičním rozlišení a jen při skoku času (bod 3). Přišel by i o kontext grafiky (telefon ho může plátnu vzít), takže záložní cesta musí zůstat funkční natrvalo.
 
+**První zkouška (2026-11-29, vzorník `/navrh-mapy/styly/`, panel C+).** Čtvrtý vnější podklad dodal hotový shader. Převzato: jeden trojúhelník přes plátno bez bufferu, ohýbání šumu šumem, zrnění tónu o papír, **lem horní hrany z rozdílu hustoty o kousek výš** (řeší riziko „oblak bez obloučků“ z části C: na noci světlá hrana, na papíře místo, kde se sbírá pigment) a **trojí rytmus**: zrno papíru stojí, mlha pluje plynule, jen shluky pigmentu se chvějí 9× za sekundu (čistý šum přepínaný 9× za sekundu by vypadal jako zrnění televize). Změněno proti podkladu:
+- Místo dvou natvrdo zadaných buněk čte shader **hustotní pole** (bod 1). Návrh podkladu poslat shaderu seznam ostrovů a procházet ho v každém bodě se nepoužije: práce by rostla s počtem ostrovů krát počtem bodů.
+- Hash z podkladu se na celých pixelech zčásti opakoval po 50 px (ověřeno výpočtem); nahrazen celočíselným, který je stejný na všech kartách.
+- První verze dávala plochý tvar s tvrdým okrajem (komiksový mrak). Monotypii z něj dělá až široký náběh hustoty, tón uvnitř a zrnění v celé ploše, ne jen na okraji.
+- Mlha se kreslí **v jednom bodu na CSS pixel** a zvětšuje se bez vyhlazení (zrno zůstane ostré a má velikost zrna papíru): na S22 devětkrát méně bodů než v plném rozlišení. Kreslí se **20× za sekundu**; sune se zhruba 4 px za sekundu, víc snímků není vidět.
+- Doplněna ztráta kontextu grafiky a kontrola sestavení shaderu (při chybě záložní cesta).
+
+Kód: `src/components/seachart/fx/mist-shader.ts` (zkušební). V prostředí bez grafické karty jde ověřit jen správnost, ne rychlost; tu ukáže S22 (řádek pod panelem C+ píše, kolik snímků za sekundu stránka kreslí).
+
 ### B10. Přístupnost
 
 - Canvas má `aria-hidden`. Všechno, co pohled říká, je i v legendě s počty a v seznamu ostrovů pod mapou (tam přidat k ostrovu hodnotu zapnutého pohledu).

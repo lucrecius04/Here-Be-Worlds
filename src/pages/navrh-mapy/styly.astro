@@ -3,6 +3,8 @@
  * Vzorník stylů pro pohledy Mapy známých světů – NÁHLED (2026-11-29, noindex, z webu na něj nic nevede).
  * Stejná scéna (ostrov, bouře na západě, mlha na východě) ve čtyřech grafických jazycích, živě v Canvasu 2D,
  * aby majitel vybral styl očima. Pravidla a rešerše: docs/mapa-pohledy-a-grafika.md (oddíl C).
+ * Pátý panel C+ (2026-11-29): styl C, ale bouři a mlhu počítá grafická karta (src/components/seachart/fx/mist-shader.ts)
+ * z hustotního pole; zkouška stavby z oddílu B12 a srovnání s razítky panelu C na telefonu.
  * Zkušební kód: po výběru stylu se stránka smaže a vítěz se postaví pořádně v src/components/seachart/fx/.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -11,6 +13,11 @@ const STYLES = [
   { id: 'rytina', name: 'A · Rytina', note: 'Jen čára a šrafa. Tón dělá hustota tahů, jako u mědirytu ve starých atlasech.' },
   { id: 'drevorez', name: 'B · Dřevořez', note: 'Silný obrys a plochý tón. Déšť jako dlouhé rovné linky, mlha jako pásy. Japonský barevný dřevořez.' },
   { id: 'monotypie', name: 'C · Monotypie s kresbou', note: 'Měkká indigová mlha setřená z papíru a přes ni jistá tušová čára. Stejná technika jako kresby u putování.' },
+  {
+    id: 'shader',
+    name: 'C+ · Monotypie, mlhu počítá grafická karta',
+    note: 'Stejná kresba jako C. Bouře a mlha ale nejsou razítka: grafická karta ohýbá šum šumem a tón zrní o papír. Zkouška pro mapu.',
+  },
   { id: 'synoptika', name: 'D · Povětrnostní mapa', note: 'Izobary, značky a tečkování. Věcný jazyk meteorologických a admiralitních map.' },
 ];
 ---
@@ -20,16 +27,25 @@ const STYLES = [
     <header class="st-head page-band">
       <p class="doc-kicker">Mapa známých světů · náhled</p>
       <h1 class="atlas-page__title display">Vzorník stylů</h1>
-      <p class="atlas-page__lead">Stejný ostrov, stejná bouře a stejná mlha ve čtyřech grafických jazycích. Všechno je kreslené živě, nic není obrázek.</p>
+      <p class="atlas-page__lead">Stejný ostrov, stejná bouře a stejná mlha ve čtyřech grafických jazycích. Všechno je kreslené živě, nic není obrázek. Panel C+ je styl C s mlhou počítanou grafickou kartou.</p>
     </header>
     <div class="st-grid">
       {
         STYLES.map((s) => (
           <figure class="st-card">
-            <canvas data-style={s.id} aria-hidden="true" />
+            {s.id === 'shader' ? (
+              <div class="st-stack" aria-hidden="true">
+                <canvas data-style="shaderBase" />
+                <canvas data-fog />
+                <canvas data-style="shaderTop" />
+              </div>
+            ) : (
+              <canvas data-style={s.id} aria-hidden="true" />
+            )}
             <figcaption>
               <strong>{s.name}</strong>
               <span>{s.note}</span>
+              {s.id === 'shader' && <span class="st-meter" data-meter />}
             </figcaption>
           </figure>
         ))
@@ -58,6 +74,30 @@ const STYLES = [
     border: 1px solid var(--color-line);
     background: var(--color-paper);
   }
+  .st-stack {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+  }
+  .st-stack canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border: 0;
+    background: none;
+  }
+  /* mlha se počítá v hrubším rastru (jeden bod na CSS pixel) a zvětšuje bez vyhlazení: zrno zůstane ostré */
+  .st-stack canvas[data-fog] {
+    image-rendering: pixelated;
+  }
+  .st-meter {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
   .st-card figcaption {
     display: grid;
     gap: 0.25rem;
@@ -82,6 +122,8 @@ const STYLES = [
 </style>
 
 <script>
+  import { mountMist } from '../../components/seachart/fx/mist-shader';
+
   /* ---------- pomůcky ---------- */
   type RGB = [number, number, number];
   const rnd = (seed: number) => () => {
@@ -441,7 +483,8 @@ const STYLES = [
     });
     if (close) ctx.closePath();
   };
-  const monotypie: Painter = (ctx, t, p, flash) => {
+  /* part: nic = celý panel C; 'base' = moře a ostrov pod mlhou; 'top' = jen čára nad mlhou (panel C+) */
+  const mono = (ctx: CanvasRenderingContext2D, t: number, p: Pal, flash: { on: number; pts: Array<[number, number]> }, part?: 'base' | 'top') => {
     const k = ctx.getTransform().a; // měřítko plátna
     const stamp = (c: RGB, x: number, y: number, s: number, a = 1, grain = 0.5) => {
       const sp = blob(c, 160, grain);
@@ -450,29 +493,32 @@ const STYLES = [
       ctx.globalAlpha = 1;
     };
     void k;
-    // moře: řídké setřené skvrny indiga
-    const r = rnd(21);
-    for (let i = 0; i < 12; i += 1) stamp(p.indigo, r() * W, r() * H, 200 + r() * 140, 0.14, 0.6);
-    // hloubka kolem ostrova: tmavší věnec
-    for (let i = 0; i < 26; i += 1) {
-      const a = (i / 26) * Math.PI * 2;
-      stamp(p.indigo, 205 + Math.cos(a) * 96, 172 + Math.sin(a) * 66, 150, 0.26, 0.6);
-    }
-    // ostrov: vytřený do papíru, perová linka s lehkým chvěním (6× za sekundu)
-    islePath(ctx);
-    ctx.fillStyle = rgba(p.paper, 0.92);
-    ctx.fill();
     const boil = Math.floor(t * 6);
-    ctx.strokeStyle = rgba(p.ink, 0.9);
-    ctx.lineWidth = 1.3;
-    wobble(ctx, ISLE, boil, 1.1);
-    ctx.stroke();
-    ctx.strokeStyle = rgba(p.ink, 0.35);
-    ctx.lineWidth = 0.8;
-    wobble(ctx, ISLE, boil + 50, 2.4);
-    ctx.stroke();
+    if (part !== 'top') {
+      // moře: řídké setřené skvrny indiga
+      const r = rnd(21);
+      for (let i = 0; i < 12; i += 1) stamp(p.indigo, r() * W, r() * H, 200 + r() * 140, 0.14, 0.6);
+      // hloubka kolem ostrova: tmavší věnec
+      for (let i = 0; i < 26; i += 1) {
+        const a = (i / 26) * Math.PI * 2;
+        stamp(p.indigo, 205 + Math.cos(a) * 96, 172 + Math.sin(a) * 66, 150, 0.26, 0.6);
+      }
+      // ostrov: vytřený do papíru, perová linka s lehkým chvěním (6× za sekundu)
+      islePath(ctx);
+      ctx.fillStyle = rgba(p.paper, 0.92);
+      ctx.fill();
+      ctx.strokeStyle = rgba(p.ink, 0.9);
+      ctx.lineWidth = 1.3;
+      wobble(ctx, ISLE, boil, 1.1);
+      ctx.stroke();
+      ctx.strokeStyle = rgba(p.ink, 0.35);
+      ctx.lineWidth = 0.8;
+      wobble(ctx, ISLE, boil + 50, 2.4);
+      ctx.stroke();
+    }
+    if (part === 'base') return;
     // bouře: těžká mlha indiga, která se převaluje
-    for (let i = 0; i < 9; i += 1) {
+    for (let i = 0; !part && i < 9; i += 1) {
       const nx = noise(t * 0.18 + i * 3.1, i) - 0.5;
       const ny = noise(t * 0.14 + i * 1.7, i + 20) - 0.5;
       stamp(p.shade, CLOUD.x - 70 + i * 17 + nx * 26, CLOUD.y - 6 + ny * 18 + (i % 2) * 8, 150 + (i % 3) * 36, flash.on > 0.5 ? 0.35 : p.dark ? 0.9 : 0.7, 0.45);
@@ -507,7 +553,8 @@ const STYLES = [
     ctx.setLineDash([26, 7, 9, 12]);
     ctx.lineDashOffset = boil % 2;
     ctx.beginPath();
-    for (let i = 0; i <= 40; i += 1) {
+    // v panelu C+ horní hranu oblaku kreslí shader (lem z rozdílu hustoty), tady se vynechá
+    for (let i = 0; !part && i <= 40; i += 1) {
       const x = CLOUD.x - 84 + i * 4.2 + sway;
       const y = CLOUD.y - 20 - 8 * Math.abs(Math.sin(i * 0.31 + 0.6)) - 4 * noise(i * 0.4, 2);
       if (i) ctx.lineTo(x, y);
@@ -534,7 +581,7 @@ const STYLES = [
       ctx.stroke();
     }
     // mlha: papír vytřený přes ostrov, pomalu se sune
-    for (let i = 0; i < 12; i += 1) {
+    for (let i = 0; !part && i < 12; i += 1) {
       const drift = ((t * (3 + (i % 4)) + i * 31) % 150) - 20;
       const y = 148 + (i % 5) * 15 + (noise(t * 0.1 + i, i) - 0.5) * 10;
       stamp(p.paper, 236 + drift, y, 130 + (i % 3) * 34, 0.85, 0.25);
@@ -653,7 +700,50 @@ const STYLES = [
     }
   };
 
-  const PAINTERS: Record<string, Painter> = { rytina, drevorez, monotypie, synoptika };
+  const monotypie: Painter = (ctx, t, p, flash) => mono(ctx, t, p, flash);
+
+  /* ---------- C+ · hustotní pole pro shader ---------- */
+  /* Malý obrázek v souřadnicích scény: červená = stín (bouře a její stín na ostrově), zelená = světlo (mlha).
+     Hladké skvrny tu nevadí, není to obraz, ale podklad; tvar a zrno z něj udělá až shader. */
+  const buildField = (): HTMLCanvasElement => {
+    const cv = document.createElement('canvas');
+    cv.width = W / 2;
+    cv.height = H / 2;
+    const x = cv.getContext('2d')!;
+    x.scale(0.5, 0.5);
+    x.fillStyle = '#000';
+    x.fillRect(0, 0, W, H);
+    x.globalCompositeOperation = 'lighter';
+    const spot = (cx: number, cy: number, rx: number, ry: number, rgb: string, a: number) => {
+      x.save();
+      x.translate(cx, cy);
+      x.scale(1, ry / rx);
+      const g = x.createRadialGradient(0, 0, 0, 0, 0, rx);
+      g.addColorStop(0, `rgba(${rgb},${a})`);
+      g.addColorStop(0.55, `rgba(${rgb},${a * 0.7})`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
+      x.fillStyle = g;
+      x.fillRect(-rx, -rx, rx * 2, rx * 2);
+      x.restore();
+    };
+    // bouře: protáhlé těleso nad západem a slabší stín, který padá na ostrov pod ním
+    for (let i = 0; i < 5; i += 1) spot(CLOUD.x - 62 + i * 31, CLOUD.y - 4 + (i % 2) * 7, 62, 40, '255,0,0', 0.62);
+    spot(CLOUD.x + 6, 150, 96, 52, '255,0,0', 0.46);
+    // mlha: vodorovné pásy přes východní břeh
+    spot(286, 160, 86, 22, '0,255,0', 0.7);
+    spot(300, 186, 96, 20, '0,255,0', 0.75);
+    spot(276, 208, 78, 18, '0,255,0', 0.6);
+    return cv;
+  };
+
+  const PAINTERS: Record<string, Painter> = {
+    rytina,
+    drevorez,
+    monotypie,
+    synoptika,
+    shaderBase: (ctx, t, p, flash) => mono(ctx, t, p, flash, 'base'),
+    shaderTop: (ctx, t, p, flash) => mono(ctx, t, p, flash, 'top'),
+  };
 
   /* ---------- smyčka ---------- */
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -672,7 +762,9 @@ const STYLES = [
       dark,
     };
     sprites.clear();
+    fogDirty = true;
   };
+  let fogDirty = true;
   readPal();
   new MutationObserver(readPal).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
@@ -680,12 +772,25 @@ const STYLES = [
   const visible = new Set<HTMLCanvasElement>();
   const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? visible.add(e.target as HTMLCanvasElement) : visible.delete(e.target as HTMLCanvasElement))));
   canvases.forEach((c) => io.observe(c));
+  /* mlha shaderem: vlastní plátno mezi ostrovem a čárou; kreslí se v jednom bodu na CSS pixel
+     (na telefonu s hustým displejem devětkrát méně bodů) a jen dvacetkrát za sekundu, protože se sune pár pixelů za sekundu */
+  const fogCanvas = document.querySelector<HTMLCanvasElement>('canvas[data-fog]');
+  const fogTop = document.querySelector<HTMLCanvasElement>('canvas[data-style="shaderTop"]');
+  const meter = document.querySelector<HTMLElement>('[data-meter]');
+  const mist = fogCanvas ? mountMist(fogCanvas, [W, H]) : null;
+  mist?.setField(buildField());
+  let fogTick = -1;
   const fit = () => {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     for (const c of canvases) {
       const w = c.clientWidth;
       c.width = Math.round(w * dpr);
       c.height = Math.round(w * 0.75 * dpr);
+    }
+    if (fogCanvas && mist) {
+      const w = Math.max(1, Math.round(fogCanvas.clientWidth));
+      mist.resize(w, Math.round(w * 0.75));
+      fogDirty = true;
     }
   };
   fit();
@@ -695,6 +800,8 @@ const STYLES = [
   let last = performance.now();
   let nextFlash = 2.2;
   const flash = { on: 0, pts: bolt(1) };
+  let frames = 0;
+  let meterAt = performance.now();
   const frame = (now: number) => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
@@ -715,6 +822,32 @@ const STYLES = [
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         PAINTERS[c.dataset.style!](ctx, t, pal, flash);
+      }
+      if (fogTop && visible.has(fogTop)) {
+        frames += 1;
+        const tick = Math.floor(t * 20);
+        if (mist && !mist.lost && (fogDirty || tick !== fogTick)) {
+          mist.draw({
+            time: t,
+            flash: flash.on,
+            colors: { dark: pal.dark, shade: pal.shade, mist: pal.dark ? [150, 168, 236] : mix(pal.paper, pal.indigo, 0.1), rim: pal.dark ? [176, 190, 226] : pal.ink },
+          });
+          fogTick = tick;
+          fogDirty = false;
+        }
+        if (meter && now - meterAt > 1000) {
+          const fps = Math.round((frames * 1000) / (now - meterAt));
+          meter.textContent = !mist
+            ? 'Tenhle prohlížeč shader nespustil. Mapa by tu použila razítka z panelu C.'
+            : mist.lost
+              ? 'Telefon vzal plátnu grafiku. Mapa by přepnula na razítka z panelu C.'
+              : `Shader běží · stránka kreslí ${fps} snímků za sekundu · mlha 20× za sekundu`;
+          frames = 0;
+          meterAt = now;
+        }
+      } else {
+        frames = 0;
+        meterAt = now;
       }
     }
     if (!reduce) requestAnimationFrame(frame);
