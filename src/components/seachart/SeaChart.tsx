@@ -16,13 +16,13 @@ import type { LocalizedString } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
-import { CHART_W, CHART_H, harbourPlan, islandShape, REGION_FONT, REGION_TRACK, voyageLegs } from '../../lib/sea-chart';
+import { CHART_W, CHART_H, harbourPlan, islandShape, REGION_FONT, REGION_TRACK, voyageLegs, waterRings } from '../../lib/sea-chart';
 import type { FogSpec, Harbour, IslandShape } from '../../lib/sea-chart';
-import { CLIMATES, LANDMARKS, LENSES, isLens, FOG_WORDS, REEF_WORDS, COMPASS_WORDS } from '../../lib/sea-signs';
+import { CLIMATES, LANDMARKS, LENSES, LENS_HUES, isLens, FOG_WORDS, WATER_WORDS, COMPASS_WORDS } from '../../lib/sea-signs';
 import type { Climate, Landmark, LensId } from '../../lib/sea-signs';
 import { LensIcon, LensKey, LensMarks, LensNote, lensGroups, lensValues } from './lenses';
-import { WeatherLayer } from './fx/WeatherLayer';
-import type { WxFrame, WxIsland } from './fx/weather';
+import { FxLayer } from './fx/FxLayer';
+import type { FxFrame, FxIsland, FxLens } from './fx/FxLayer';
 import { ClimateGlyph, Compass, LandmarkGlyph, MysteryGlyph } from './glyphs';
 import type { MysteryKind } from './glyphs';
 import { DeckView } from './DeckView';
@@ -261,6 +261,8 @@ type IslandsProps = {
   islands: Island[];
   shapes: Map<string, IslandShape>;
   styles: Map<string, CSSProperties>;
+  /** Pohled obarvil ostrovy barvou hodnoty (místo barvy archetypu). */
+  toned?: boolean;
   focusIds: Set<string> | null;
   selected: string | null;
   hovered: string | null;
@@ -271,7 +273,7 @@ type IslandsProps = {
 
 /* Základní mapa je čistá: ostrov, linky hloubky a mýtický čas. Všechno ostatní (počasí, dominanta, tajemství,
    vody, kompas) patří pohledům a kreslí se ve vrchní vrstvě (`LensMarks`). */
-const Islands = memo(function Islands({ islands, shapes, styles, focusIds, selected, hovered, labels, onPick, onHover }: IslandsProps) {
+const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds, selected, hovered, labels, onPick, onHover }: IslandsProps) {
   const dimmed = (id: string) => (focusIds ? !focusIds.has(id) : false);
   // Moře mělčích ostrovů se kreslí přes moře hlubších, takže se linky sousedů nekříží.
   const seaOrder = useMemo(() => [...islands].sort((a, b) => b.depth - a.depth || (b.myth ? 1 : 0) - (a.myth ? 1 : 0)), [islands]);
@@ -293,7 +295,7 @@ const Islands = memo(function Islands({ islands, shapes, styles, focusIds, selec
       <g className="sc-islands">
         {islands.map((i) => {
           const sh = shapes.get(i.id)!;
-          const cls = ['sc-island', dimmed(i.id) ? 'is-dim' : '', selected === i.id ? 'is-selected' : '', hovered === i.id ? 'is-hover' : ''].join(' ');
+          const cls = ['sc-island', toned && styles.has(i.id) ? 'is-toned' : '', dimmed(i.id) ? 'is-dim' : '', selected === i.id ? 'is-selected' : '', hovered === i.id ? 'is-hover' : ''].join(' ');
           return (
             <g
               key={i.id}
@@ -487,7 +489,7 @@ function LogObservations({ isl, locale }: { isl: Island; locale: 'cs' | 'en' }) 
       `${cs ? 'nálada' : 'mood'}: ${lower(isl.mood.main)}${isl.mood.second ? `, ${cs ? 'vedlejší' : 'secondary'} ${lower(isl.mood.second)}` : ''}`,
     ]);
   if (landmark) rows.push([cs ? 'Na obzoru' : 'On the horizon', t(landmark.label, locale), `${cs ? 'původ moci' : 'source of power'}: ${lower(isl.power)}`]);
-  rows.push([cs ? 'Vody' : 'Waters', t(REEF_WORDS[isl.moral], locale), cs ? 'souřadnice Morálka' : 'Morality coordinate']);
+  rows.push([cs ? 'Vody' : 'Waters', t(WATER_WORDS[isl.moral], locale), cs ? 'souřadnice Morálka' : 'Morality coordinate']);
   rows.push([cs ? 'Kompas' : 'Compass', t(COMPASS_WORDS[isl.real], locale), cs ? 'souřadnice Realita' : 'Reality coordinate']);
   if (isl.fog) rows.push([cs ? 'Mlha' : 'Fog', t(FOG_WORDS[isl.known], locale), cs ? 'souřadnice Poznatelnost' : 'Knowability coordinate']);
   return (
@@ -709,8 +711,10 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const viewRef = useRef(view);
   viewRef.current = view;
   /* pohled a velikost rámu pro plátno efektů (čte je při každém snímku, mimo React) */
-  const frameRef = useRef<WxFrame>({ x: 0, y: 0, w: CHART_W, width: 0, height: 0 });
-  frameRef.current = { x: view.x, y: view.y, w: view.w, width: size.w, height: size.h };
+  const frameRef = useRef<FxFrame>({ x: 0, y: 0, w: CHART_W, width: 0, height: 0, du: 1, mark: 26 });
+  /* nejmenší velikost dominanty na obrazovce: na telefonu menší, aby se sousední znaky nepřekrývaly */
+  const markPx = size.w < 720 ? 20 : 26;
+  frameRef.current = { x: view.x, y: view.y, w: view.w, width: size.w, height: size.h, du: frameRef.current.du, mark: markPx };
   const drawnRef = useRef<Drawn | null>(null);
   /* po zastavení pohybu se vrstvy překreslí načisto (ostře a s plným okrajem kolem pohledu) */
   const [settled, setSettled] = useState(0);
@@ -1656,15 +1660,49 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const lensOn = lens !== 'mapa' && !activeTrail;
   const noted = note ? (byId.get(note) ?? null) : null;
   const keyGroups = useMemo(() => lensGroups(lens, islands, regions, locale), [lens, islands, regions, locale]);
-  /* počasí v plátně: v pohledu Počasí všechny ostrovy, při plavbě jen ostrov, u kterého loď stojí */
-  const wxIslands = useMemo<WxIsland[]>(() => {
-    const pick = (i: Island): WxIsland => ({ id: i.id, x: i.x, y: i.y, r: i.r * (i.arch ? 1.3 : 1), climate: i.climate! });
+  /* plátno pohledu: v pohledech Počasí, Moc, Kompas a Vody všechny ostrovy; při plavbě jen ostrov, u kterého loď
+     stojí, a u něj počasí, dominanta i kompas najednou */
+  const fxLenses = useMemo<FxLens[]>(() => {
+    if (activeTrail) return stopIsland ? ['pocasi', 'moc', 'kompas'] : [];
+    return lens === 'pocasi' || lens === 'moc' || lens === 'kompas' || lens === 'vody' ? [lens] : [];
+  }, [lens, activeTrail, stopIsland]);
+  const fxIslands = useMemo<FxIsland[]>(() => {
+    if (!fxLenses.length) return [];
+    const withRings = fxLenses.includes('vody');
+    const pick = (i: Island): FxIsland => {
+      const sh = shapes.get(i.id)!;
+      return {
+        id: i.id,
+        x: i.x,
+        y: i.y,
+        r: i.r * (i.arch ? 1.3 : 1),
+        climate: i.climate,
+        landmark: i.landmark,
+        moral: i.moral,
+        real: i.real,
+        deviation: i.deviation,
+        crest: sh.crest,
+        crestSize: sh.crestSize,
+        compass: sh.compass,
+        rings: withRings ? waterRings(i.id, i.x, i.y, i.r, i.arch) : [],
+      };
+    };
     if (activeTrail) {
       const at = stopIsland ? byId.get(stopIsland) : null;
-      return at?.climate ? [pick(at)] : [];
+      return at ? [pick(at)] : [];
     }
-    return lens === 'pocasi' ? islands.filter((i) => i.climate).map(pick) : [];
-  }, [lens, activeTrail, stopIsland, islands, byId]);
+    return islands.map(pick);
+  }, [fxLenses, activeTrail, stopIsland, islands, byId, shapes]);
+  /* barva hodnoty v pohledu: ostrov ji dostane místo barvy archetypu (Počasí, Moc, Vody, Kompas) */
+  const tones = useMemo(() => {
+    if (!lensOn) return null;
+    const map = new Map<string, CSSProperties>();
+    for (const i of islands) {
+      const h = LENS_HUES[lensValues(i, lens)[0] ?? ''];
+      if (h) map.set(i.id, hueStyle(h.light, h.dark));
+    }
+    return map.size ? map : null;
+  }, [lensOn, lens, islands]);
   const focusIds = useMemo(() => {
     if (sel) return new Set([sel.id, ...sel.kin.map((k) => k.id)]);
     if (activeTrail) return new Set(activeTrail.stops);
@@ -1696,6 +1734,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   })();
   /* jednotek mapy na pixel ve vykreslené vrstvě: podle nich se počítá všechno, co má na obrazovce stálou velikost */
   const upp = drawn.u;
+  frameRef.current.du = drawn.u;
   const layerStyle: CSSProperties = {
     width: layerW,
     height: layerH,
@@ -2002,7 +2041,8 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
           <Islands
             islands={islands}
             shapes={shapes}
-            styles={styles}
+            styles={tones ?? styles}
+            toned={Boolean(tones)}
             focusIds={focusIds}
             selected={selected}
             hovered={hovered}
@@ -2128,7 +2168,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
         </div>
 
         {/* plátno pohledu mezi základem a vrchem; existuje jen, když má co kreslit */}
-        {wxIslands.length ? <WeatherLayer islands={wxIslands} lit={activeTrail ? null : focusIds} frame={frameRef} moved={view} /> : null}
+        {fxIslands.length ? <FxLayer lenses={fxLenses} islands={fxIslands} lit={activeTrail ? null : focusIds} frame={frameRef} moved={view} /> : null}
 
         {/* vrchní vrstva: značky pohledu, brázda, loď a jména. Mezi ni a základ přijde plátno s kresbou pohledu
             (docs/mapa-pohledy-a-grafika.md, B2); vrstva sama nic nechytá, klik propadne na ostrov pod ní. */}
@@ -2142,7 +2182,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
               <stop offset="1" className="sc-fog__stop" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <LensMarks lens={lens} islands={islands} shapes={shapes} upp={upp} focusIds={focusIds} stopIsland={stopIsland} />
+          <LensMarks lens={lensOn ? lens : 'mapa'} islands={islands} shapes={shapes} upp={upp} markPx={markPx} focusIds={focusIds} stopIsland={stopIsland} />
 
           {activeTrail && wake.length > 1 ? (
             <path

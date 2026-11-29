@@ -1,0 +1,495 @@
+/**
+ * Plátno pohledů Mapy známých světů (2026-11-29, styl „noční monotypie“). Pravidla: docs/mapa-pohledy-a-grafika.md,
+ * oddíly B3–B7 a B12–B13. Tady je společný stroj: smyčka, barvy, razítka a dávkování čar. Co se kreslí, říkají
+ * malíři v `paint-weather.ts` a `paint-lenses.ts`.
+ *
+ * Dvě vrstvy, každá má svou práci:
+ *   - mlha (nálada a barva hodnoty): zrnitá razítka setřené tuše, předkreslená jednou pro každou barvu;
+ *   - čára (informace): vždy ostrá, stálé tloušťky na obrazovce (0,75 / 1,1 / 1,6 px), kreslená po dávkách:
+ *     jedna cesta na barvu a sílu přes všechny ostrovy.
+ * Poloha se hýbe plynule, kresba se „chvěje“ jen pár krát za sekundu; každý ostrov má fázi ze svého semínka.
+ */
+import type { Climate, Landmark } from '../../../lib/sea-signs';
+
+export type RGB = [number, number, number];
+export type FxLens = 'pocasi' | 'moc' | 'kompas' | 'vody';
+export type FxIsland = {
+  id: string;
+  x: number;
+  y: number;
+  r: number;
+  climate: Climate | null;
+  landmark: Landmark | null;
+  /** Morálka a Realita 0–4, odchylka střelky ve stupních. */
+  moral: number;
+  real: number;
+  deviation: number;
+  /** Pata dominanty a její velikost na mapě, střed kompasu, body tří linek vody. */
+  crest: [number, number];
+  crestSize: number;
+  compass: [number, number];
+  rings: Array<Array<[number, number]>>;
+};
+/** `du` = jednotek mapy na pixel, se kterými je právě vykreslená vrstva SVG (značky v ní mají velikost podle `du`);
+ *  `mark` = nejmenší velikost dominanty v pixelech. */
+export type FxFrame = { x: number; y: number; w: number; width: number; height: number; du: number; mark: number };
+
+/** Síla čáry: 0 silná · 1 běžná · 2 jemná · 3 nejslabší · 4 tečka (kulaté konce). */
+export type Level = 0 | 1 | 2 | 3 | 4;
+const LEVELS: Array<{ width: number; alpha: number }> = [
+  { width: 1.6, alpha: 0.92 },
+  { width: 1.1, alpha: 0.84 },
+  { width: 0.75, alpha: 0.56 },
+  { width: 0.75, alpha: 0.3 },
+  { width: 1.9, alpha: 0.72 },
+];
+
+export type Cell = {
+  i: FxIsland;
+  seed: number;
+  /** Jednotek mapy na pixel: délky v pixelech se násobí `u`. */
+  u: number;
+  /** Totéž pro značky ve vrstvě SVG (mezi dvěma překresleními vrstvy se liší od `u`). */
+  gu: number;
+  /** Nejmenší velikost dominanty v pixelech. */
+  mark: number;
+  /** Šířka buňky v jednotkách mapy a horní okraj ostrova. */
+  w: number;
+  top: number;
+  /** Hustota tahů 0–1 (pohyb mapy, filtr, výkon). */
+  den: number;
+  time: number;
+  dt: number;
+  /** Ostrov mimo filtr: tichý náčrt, stojí. */
+  quiet: boolean;
+};
+
+export type Pen = {
+  dark: boolean;
+  ink: RGB;
+  muted: RGB;
+  gold: RGB;
+  paper: RGB;
+  /** Dávka čar dané barvy a síly; do ní se úsečky sypou přes `seg` a `dash`. */
+  pen(color: RGB, level: Level): number[];
+  stamp(color: RGB, x: number, y: number, w: number, h: number, alpha: number): void;
+  /** Barva hodnoty (podle motivu) a z ní odvozené tóny. */
+  hue(value: string | null): RGB;
+  /** Barva čáry z barvy hodnoty: na papíře o něco tmavší, na noci tak, jak je. */
+  lineOf(hue: RGB): RGB;
+  /** Stín: těžká hmota. Na papíře ztmavuje, na noci je to tlumený tón barvy (čistě tmavá by v noci zmizela). */
+  shadeOf(hue: RGB): RGB;
+  /** Závoj: lehký tón, kterým se barva hodnoty rozlije po papíře. */
+  washOf(hue: RGB, strength?: number): RGB;
+  /** Stav, který si malíř drží mezi snímky (částice větru). */
+  keep<T>(key: string, init: () => T): T;
+  random(): number;
+};
+
+export type Painter = (p: Pen, c: Cell) => void;
+
+export const rnd = (seed: number) => () => {
+  seed = (seed * 1664525 + 1013904223) >>> 0;
+  return seed / 4294967296;
+};
+/** Spojitý šum 1D: hladká náhoda v čase (náhoda po snímcích bliká, šum plyne). */
+export const noise = (x: number, seed = 0) => {
+  const i = Math.floor(x);
+  const f = x - i;
+  const h = (n: number) => {
+    const s = Math.sin((n + seed * 57.3) * 127.1) * 43758.5453;
+    return s - Math.floor(s);
+  };
+  const u = f * f * (3 - 2 * f);
+  return h(i) * (1 - u) + h(i + 1) * u;
+};
+export const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const hashId = (id: string) => {
+  let h = 2166136261;
+  for (let k = 0; k < id.length; k += 1) h = Math.imul(h ^ id.charCodeAt(k), 16777619);
+  return (h >>> 0) % 100000;
+};
+const rgba = (c: RGB, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+const hex = (v: string): RGB => [parseInt(v.slice(1, 3), 16), parseInt(v.slice(3, 5), 16), parseInt(v.slice(5, 7), 16)];
+
+export const seg = (b: number[], x1: number, y1: number, x2: number, y2: number) => {
+  b.push(x1, y1, x2, y2);
+};
+/** Lomená čára z bodů [x, y, x, y, …]. */
+export const poly = (b: number[], pts: number[], closed = false) => {
+  for (let k = 2; k < pts.length; k += 2) b.push(pts[k - 2], pts[k - 1], pts[k], pts[k + 1]);
+  if (closed && pts.length > 4) b.push(pts[pts.length - 2], pts[pts.length - 1], pts[0], pts[1]);
+};
+/** Přerušovaná linka od A do B: střídá úseky a mezery (v pixelech), posunuté o `shift`. */
+export const dash = (b: number[], x1: number, y1: number, x2: number, y2: number, pattern: number[], shift: number, u: number) => {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  if (len <= 0) return;
+  const dx = (x2 - x1) / len;
+  const dy = (y2 - y1) / len;
+  let period = 0;
+  for (const p of pattern) period += p * u;
+  let pos = -(((shift * u) % period) + period) % period;
+  let k = 0;
+  while (pos < len) {
+    const step = pattern[k % pattern.length] * u;
+    if (k % 2 === 0) {
+      const a = Math.max(0, pos);
+      const z = Math.min(len, pos + step);
+      if (z > a) b.push(x1 + dx * a, y1 + dy * a, x1 + dx * z, y1 + dy * z);
+    }
+    pos += step;
+    k += 1;
+  }
+};
+
+/** Okraj vrstvy mlhy v pixelech a jak často se překresluje (ms). */
+const MIST_PAD = 56;
+const MIST_EVERY = 100;
+
+type Stamp = { sprite: HTMLCanvasElement; x: number; y: number; w: number; h: number; a: number };
+type Bucket = { color: RGB; level: Level; data: number[] };
+
+export function createFx(
+  canvas: HTMLCanvasElement,
+  root: HTMLElement,
+  getFrame: () => FxFrame,
+  hues: Record<string, { light: string; dark: string }>,
+  painters: Record<FxLens, Painter>,
+) {
+  const ctx = canvas.getContext('2d')!;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let islands: FxIsland[] = [];
+  let lenses: FxLens[] = [];
+  /** Ostrovy, které pracují naplno; ostatní jsou tichý náčrt (pětina tahů, stojí). null = všechny. */
+  let lit: Set<string> | null = null;
+  let dark = false;
+  let ink: RGB = [0, 0, 0];
+  let muted: RGB = [0, 0, 0];
+  let gold: RGB = [0, 0, 0];
+  let paper: RGB = [255, 255, 255];
+  let dpr = 1;
+  let t = 0;
+  let last = 0;
+  let raf = 0;
+  let running = false;
+  let onScreen = true;
+  let lastDraw = 0;
+  let movedAt = 0;
+  let lastKey = '';
+  /* samočinné ubírání: klouzavý průměr času snímku řídí hustotu tahů */
+  let cost = 4;
+  let quality = 1;
+  let calmSince = 0;
+  let quiet = false;
+  const seeds = new Map<string, number>();
+  const kept = new Map<string, unknown>();
+  const buckets = new Map<string, Bucket>();
+  const sprites = new Map<string, HTMLCanvasElement>();
+  const stamps: Stamp[] = [];
+  /* vrstva mlhy: razítka předkreslená s okrajem, obnovovaná po MIST_EVERY ms nebo když pohled ujede z okraje */
+  const layer = document.createElement('canvas');
+  const lctx = layer.getContext('2d')!;
+  let mist = { valid: false, at: 0, x: 0, y: 0, u: 0 };
+  const dice = rnd(4711);
+  const parsed = new Map<string, { l: RGB; d: RGB }>();
+  for (const [k, v] of Object.entries(hues)) parsed.set(k, { l: hex(v.light), d: hex(v.dark) });
+
+  /* ---------- barvy z CSS a razítka ---------- */
+  const probe = document.createElement('span');
+  probe.style.display = 'none';
+  root.append(probe);
+  const cssColor = (name: string): RGB => {
+    probe.style.color = `var(${name})`;
+    const raw = getComputedStyle(probe).color;
+    const m = raw.match(/[\d.]+/g) ?? ['0', '0', '0'];
+    // color-mix se vrací jako color(srgb r g b) v rozsahu 0–1
+    const k = raw.startsWith('color(') ? 255 : 1;
+    return [Number(m[0]) * k, Number(m[1]) * k, Number(m[2]) * k];
+  };
+  /** Razítko setřené tuše: nepravidelná skvrna z několika otisků, hrubé zrno papíru, vodorovné stopy po hadru. */
+  const blob = (c: RGB, size: number, grain: number): HTMLCanvasElement => {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = size;
+    const x = cv.getContext('2d')!;
+    const r = rnd(size * 7 + Math.round(grain * 100));
+    for (let i = 0; i < 7; i += 1) {
+      const cx = size * (0.34 + r() * 0.32);
+      const cy = size * (0.36 + r() * 0.28);
+      const rad = size * (0.12 + r() * 0.09);
+      const g = x.createRadialGradient(cx, cy, rad * 0.35, cx, cy, rad);
+      g.addColorStop(0, rgba(c, 0.42));
+      g.addColorStop(1, rgba(c, 0));
+      x.fillStyle = g;
+      x.save();
+      x.translate(cx, cy);
+      x.scale(1.35, 0.85);
+      x.translate(-cx, -cy);
+      x.fillRect(0, 0, size, size);
+      x.restore();
+    }
+    // zrno papíru: měkké skvrny ve dvou měřítkách (hladký šum), ne pixelový šum – ten by po zvětšení vypadal digitálně
+    const img = x.getImageData(0, 0, size, size);
+    const lat = 40;
+    const cells = new Float32Array(lat * lat);
+    for (let i = 0; i < cells.length; i += 1) cells[i] = r();
+    const soft = (fx: number, fy: number) => {
+      const ix = Math.floor(fx);
+      const iy = Math.floor(fy);
+      const tx = fx - ix;
+      const ty = fy - iy;
+      const sx = tx * tx * (3 - 2 * tx);
+      const sy = ty * ty * (3 - 2 * ty);
+      const at = (cx: number, cy: number) => cells[(cy % lat) * lat + (cx % lat)];
+      return (at(ix, iy) * (1 - sx) + at(ix + 1, iy) * sx) * (1 - sy) + (at(ix, iy + 1) * (1 - sx) + at(ix + 1, iy + 1) * sx) * sy;
+    };
+    for (let y = 0; y < size; y += 1) {
+      const row = 0.78 + 0.22 * noise(y * 0.16, 3); // vodorovné stopy po hadru
+      for (let px = 0; px < size; px += 1) {
+        const k = (y * size + px) * 4 + 3;
+        const mottle = 0.6 * soft(px / 9, y / 6) + 0.4 * soft(px / 21 + 11, y / 14 + 7);
+        const edge = Math.min(1, Math.min(px, size - 1 - px, y, size - 1 - y) / (size * 0.14));
+        let a = img.data[k] * edge * row * (1 - grain * mottle * 1.5) * (0.95 + 0.05 * r());
+        if (a < 10) a = 0; // skvrna končí, nerozplývá se donekonečna
+        img.data[k] = a;
+      }
+    }
+    x.putImageData(img, 0, 0);
+    return cv;
+  };
+  const readTheme = () => {
+    paper = cssColor('--sc-chart');
+    ink = cssColor('--sc-ink');
+    muted = cssColor('--sc-muted');
+    gold = cssColor('--sc-gold');
+    dark = paper[0] + paper[1] + paper[2] < 380;
+    sprites.clear();
+    buckets.clear();
+    lastKey = '';
+    mist.valid = false;
+  };
+  readTheme();
+  const themeWatch = new MutationObserver(() => {
+    readTheme();
+    draw();
+  });
+  themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  /* ---------- pero pro malíře ---------- */
+  const bucket = (color: RGB, level: Level) => {
+    const key = `${color[0] | 0},${color[1] | 0},${color[2] | 0}|${level}`;
+    let b = buckets.get(key);
+    if (!b) {
+      b = { color: [color[0], color[1], color[2]], level, data: [] };
+      buckets.set(key, b);
+    }
+    return b.data;
+  };
+  const pen: Pen = {
+    get dark() {
+      return dark;
+    },
+    get ink() {
+      return ink;
+    },
+    get muted() {
+      return muted;
+    },
+    get gold() {
+      return gold;
+    },
+    get paper() {
+      return paper;
+    },
+    // tichý náčrt (ostrovy mimo filtr): všechny tahy jdou do nejslabší šedé, bez barvy
+    pen: (color, level) => (quiet ? bucket(muted, level === 4 ? 4 : 3) : bucket(color, level)),
+    stamp(color, x, y, w, h, alpha) {
+      // tichý náčrt je bez barvy: šedý otisk, aby vybraná hodnota mezi ostatními svítila
+      const c = quiet ? mix(muted, paper, 0.55) : color;
+      const key = `${c[0] | 0},${c[1] | 0},${c[2] | 0}`;
+      let sprite = sprites.get(key);
+      if (!sprite) {
+        sprite = blob(c, 192, 0.42);
+        sprites.set(key, sprite);
+      }
+      stamps.push({ sprite, x, y, w, h, a: quiet ? alpha * 0.3 : alpha });
+    },
+    hue(value) {
+      const h = value ? parsed.get(value) : null;
+      return h ? (dark ? h.d : h.l) : muted;
+    },
+    lineOf: (hue) => (dark ? hue : mix(hue, ink, 0.22)),
+    shadeOf: (hue) => (dark ? mix([2, 4, 10], hue, 0.38) : mix(hue, [27, 37, 71], 0.3)),
+    washOf: (hue, strength = 0.4) => mix(paper, hue, dark ? strength * 1.15 : strength),
+    keep<T>(key: string, init: () => T) {
+      if (!kept.has(key)) kept.set(key, init());
+      return kept.get(key) as T;
+    },
+    random: dice,
+  };
+
+  /* ---------- snímek ---------- */
+  const fit = (f: FxFrame) => {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    const key = `${Math.round(f.width * dpr)}x${Math.round(f.height * dpr)}`;
+    if (key !== lastKey) {
+      canvas.width = Math.round(f.width * dpr);
+      canvas.height = Math.round(f.height * dpr);
+      lastKey = key;
+    }
+  };
+
+  function draw(dt = 0) {
+    const began = performance.now();
+    const f = getFrame();
+    if (f.width < 10) return;
+    fit(f);
+    const u = f.w / f.width; // jednotek mapy na pixel
+    const k = dpr / u;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!islands.length || !lenses.length) return;
+    ctx.setTransform(k, 0, 0, k, -f.x * k, -f.y * k);
+    for (const b of buckets.values()) b.data.length = 0;
+    stamps.length = 0;
+    const moving = began - movedAt < 150;
+    const viewH = (f.w * f.height) / f.width;
+    // buňka má na obrazovce aspoň 104 px (na telefonu méně, aby se sousedé nepřekrývali)
+    const minPx = Math.max(58, Math.min(104, f.width * 0.16));
+    for (const i of islands) {
+      const w = Math.max(i.r * 2.5 + 30, minPx * u);
+      if (i.x + w < f.x || i.x - w > f.x + f.w || i.y + w < f.y || i.y - w * 1.2 > f.y + viewH) continue;
+      const seed = seeds.get(i.id) ?? 0;
+      quiet = lit ? !lit.has(i.id) : false;
+      // tichý náčrt: pětina tahů a stojí; při pohybu mapy menší hustota
+      const den = (quiet ? 0.2 : 1) * (moving ? 0.6 : 1) * quality;
+      const cell: Cell = { i, seed, u, gu: f.du || u, mark: f.mark, w, top: i.y - i.r - 6 * u, den, time: quiet || reduce ? seed % 9 : t + (seed % 11), dt: quiet || reduce ? 0 : dt, quiet };
+      for (const lens of lenses) painters[lens](pen, cell);
+    }
+    quiet = false;
+    // mlha: razítka (pod čárou). Kreslí se do vlastní vrstvy jen desetkrát za sekundu a do snímku se z ní jen
+    // přenášejí posunutá a zvětšená podle pohledu: velké průsvitné otisky jsou to nejdražší na celém plátně
+    // a mění se pomalu, kdežto čára se hýbe v každém snímku.
+    const pad = MIST_PAD * dpr;
+    const lw = canvas.width + 2 * pad;
+    const lh = canvas.height + 2 * pad;
+    const zoom = mist.u ? mist.u / u : 0;
+    const slid = mist.u ? Math.max(Math.abs(mist.x - f.x), Math.abs(mist.y - f.y)) / u : Infinity;
+    if (!mist.valid || layer.width !== lw || layer.height !== lh || began - mist.at > MIST_EVERY || slid > MIST_PAD * 0.75 || zoom > 1.07 || zoom < 0.93) {
+      if (layer.width !== lw || layer.height !== lh) {
+        layer.width = lw;
+        layer.height = lh;
+      }
+      lctx.setTransform(1, 0, 0, 1, 0, 0);
+      lctx.clearRect(0, 0, lw, lh);
+      lctx.setTransform(k, 0, 0, k, -f.x * k + pad, -f.y * k + pad);
+      for (const s of stamps) {
+        lctx.globalAlpha = s.a;
+        lctx.drawImage(s.sprite, s.x - s.w / 2, s.y - s.h / 2, s.w, s.h);
+      }
+      mist = { valid: true, at: began, x: f.x, y: f.y, u };
+    }
+    if (stamps.length) {
+      const ratio = mist.u / u;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(layer, (mist.x - f.x) * k - pad * ratio, (mist.y - f.y) * k - pad * ratio, lw * ratio, lh * ratio);
+      ctx.setTransform(k, 0, 0, k, -f.x * k, -f.y * k);
+    }
+    // čára: jedna cesta na barvu a sílu
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    for (const b of buckets.values()) {
+      if (!b.data.length) continue;
+      const st = LEVELS[b.level];
+      ctx.strokeStyle = rgba(b.color, st.alpha);
+      ctx.lineWidth = st.width * u;
+      ctx.beginPath();
+      const d = b.data;
+      // úsečky, které na sebe navazují, se spojí do jedné lomené čáry: méně konců a spojů k vykreslení
+      let ex = NaN;
+      let ey = NaN;
+      for (let n = 0; n < d.length; n += 4) {
+        if (d[n] !== ex || d[n + 1] !== ey) ctx.moveTo(d[n], d[n + 1]);
+        ex = d[n + 2];
+        ey = d[n + 3];
+        ctx.lineTo(ex, ey);
+      }
+      ctx.stroke();
+    }
+    // samočinné ubírání hustoty: čtenář nemá vidět trhání, raději řidší kresba
+    cost = cost * 0.9 + (performance.now() - began) * 0.1;
+    if (cost > 9 && quality > 0.45) {
+      quality = quality > 0.7 ? 0.7 : 0.45;
+      calmSince = began;
+    } else if (cost < 3.5 && quality < 1) {
+      if (began - calmSince > 3000) {
+        quality = quality < 0.7 ? 0.7 : 1;
+        calmSince = began;
+      }
+    } else calmSince = began;
+    lastDraw = began;
+  }
+
+  const frame = (now: number) => {
+    raf = 0;
+    if (!running || !onScreen || document.hidden) return;
+    const dt = Math.min(0.05, (now - last) / 1000);
+    // strop 60 snímků za sekundu: displej 120 Hz by jinak kreslil dvakrát tolik a zahříval telefon
+    if (now - lastDraw >= 15) {
+      last = now;
+      t += dt;
+      draw(dt);
+    }
+    raf = requestAnimationFrame(frame);
+  };
+  const kick = () => {
+    if (!raf && running && onScreen && !document.hidden && !reduce) {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+  };
+  const io = new IntersectionObserver(([e]) => {
+    onScreen = e.isIntersecting;
+    kick();
+  });
+  io.observe(canvas);
+  const onVisible = () => kick();
+  document.addEventListener('visibilitychange', onVisible);
+
+  return {
+    /** Co kreslit (malíři v tomto pořadí) a pro které ostrovy. */
+    setScene(which: FxLens[], list: FxIsland[]) {
+      lenses = which;
+      islands = list;
+      for (const i of list) if (!seeds.has(i.id)) seeds.set(i.id, hashId(i.id));
+      kept.clear();
+      mist.valid = false;
+      running = list.length > 0 && which.length > 0;
+      if (running) kick();
+      draw();
+    },
+    setLit(ids: Set<string> | null) {
+      lit = ids;
+      mist.valid = false;
+      draw();
+    },
+    /** Mapa se pohnula: překreslit hned, aby kresba držela s ostrovy (smyčka by přišla až v dalším snímku). */
+    moved() {
+      movedAt = performance.now();
+      if (running) draw();
+    },
+    dispose() {
+      running = false;
+      if (raf) cancelAnimationFrame(raf);
+      io.disconnect();
+      themeWatch.disconnect();
+      document.removeEventListener('visibilitychange', onVisible);
+      probe.remove();
+      canvas.width = 0;
+      canvas.height = 0;
+      layer.width = 0;
+      layer.height = 0;
+    },
+  };
+}
+
+export type Fx = ReturnType<typeof createFx>;

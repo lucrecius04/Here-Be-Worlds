@@ -153,8 +153,6 @@ export type IslandShape = {
   reefs: Array<[number, number]>;
   /** Malá růžice s bludným kompasem (Realita), jihozápadně v moři. */
   compass: [number, number];
-  /** Tři linky vody ve stejném odstupu u každého ostrova (pohled Vody: počet linek tu neznamená paměť). */
-  waters: string[];
 };
 
 type Piece = { x: number; y: number; r: number; seed: string };
@@ -282,8 +280,23 @@ function fogBank(id: string, cx: number, cy: number, r: number, archipelago: boo
   };
 }
 
-/** Odstup tří linek vody od břehu v pohledu Vody. */
-export const WATER_OFFSETS = [3.4, 7, 10.8];
+
+/**
+ * Body tří linek vody kolem ostrova pro kresbu v plátně (pohled Vody). U souostroví jedna obálka kolem celé skupiny,
+ * aby se linky ostrůvků nekřížily.
+ */
+export function waterRings(id: string, cx: number, cy: number, r: number, archipelago: boolean, n = 48): Array<Array<[number, number]>> {
+  if (archipelago) {
+    const rand = seededRandom(`${id}:obal`);
+    const prof = { harm: [{ k: 2, a: 0.06, p: rand() * TAU }, { k: 3, a: 0.04, p: rand() * TAU }], stretch: 1.06, turn: rand() * Math.PI };
+    return WATER_RING_OFFSETS.map((off) => ring(cx, cy, r * 1.44, prof, off, n));
+  }
+  const [main] = pieces(id, cx, cy, r, false);
+  const prof = profile(main.seed, rough(main));
+  return WATER_RING_OFFSETS.map((off) => ring(main.x, main.y, main.r, prof, off, n));
+}
+/** Odstup linek vody od břehu v jednotkách mapy; dál od břehu než linky hloubky, aby zvlněná linka nelezla na pevninu. */
+export const WATER_RING_OFFSETS = [5.8, 9.6, 13.4];
 
 export type IslandOptions = {
   depth?: number;
@@ -354,8 +367,7 @@ export function islandShape(id: string, cx: number, cy: number, r: number, archi
   const compass: [number, number] = [f(cx + Math.cos(compassAngle) * (edge + reach + 10)), f(cy + Math.sin(compassAngle) * (edge + reach + 10))];
   const avoid = [...(opts.harbours ?? []), ...(fog ? [fog.angle, fog.angle - spec!.half, fog.angle + spec!.half] : [])];
   const reefs = reefPoints(id, land, cx, cy, r, archipelago, opts.reefs ?? 0, avoid);
-  const waters = WATER_OFFSETS.map((off) => line(off, 44));
-  return { coast, depths, myth, fog, foot, crest, crestSize, sky, reefs, compass, waters };
+  return { coast, depths, myth, fog, foot, crest, crestSize, sky, reefs, compass };
 }
 
 /** Obal ostrova pro výpočet rozmístění: poloměr i s linkami vody a jménem pod ostrovem. */

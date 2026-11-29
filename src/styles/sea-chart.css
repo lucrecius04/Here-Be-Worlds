@@ -2953,7 +2953,10 @@ html.sc-locked body {
   transition: opacity 0.45s ease, visibility 0s 0.45s;
 }
 
-/* v pohledu Vody mají všechny ostrovy stejné tři linky; linky hloubky (paměť světa) ustoupí */
+/* v pohledech s vlastní kresbou v plátně linky hloubky (paměť světa) ustoupí: pohled ukazuje jedinou věc */
+.sc-frame.is-lens[data-lens='pocasi'] .sc-seas,
+.sc-frame.is-lens[data-lens='moc'] .sc-seas,
+.sc-frame.is-lens[data-lens='kompas'] .sc-seas,
 .sc-frame.is-lens[data-lens='vody'] .sc-seas {
   opacity: 0;
   visibility: hidden;
@@ -2994,41 +2997,69 @@ html.sc-locked body {
   opacity: 1;
 }
 
-/* Vody: pět stupňů Morálky, každý s vlastní kresbou linky (zatím přerušování; kresba v plátně přijde s pohledem Vody) */
+/* barva hodnoty (Počasí, Moc, Vody, Kompas): ostrov ji nese místo barvy archetypu, plátno kreslí toutéž barvou */
+.sc-frame.is-lens .sc-island.is-toned .sc-land {
+  fill: color-mix(in srgb, var(--hue) 26%, var(--sc-chart));
+  stroke: color-mix(in srgb, var(--hue) 82%, var(--sc-ink));
+}
+
+.sc-frame.is-lens .sc-island.is-toned.is-hover .sc-land,
+.sc-frame.is-lens .sc-island.is-toned:focus-visible .sc-land {
+  fill: color-mix(in srgb, var(--hue) 42%, var(--sc-chart));
+  stroke: var(--hue);
+}
+
+/* ostrovy mimo filtr legendy barvu ztratí */
+.sc-frame.is-lens .sc-island.is-toned.is-dim .sc-land {
+  fill: color-mix(in oklch, var(--sc-ink) 4%, var(--sc-chart));
+  stroke: color-mix(in oklch, var(--sc-ink) 46%, var(--sc-chart));
+}
+
+/* Moc: rytý znak dominanty v barvě své moci; praporec hradu a pohyb kreslí plátno */
+.sc-mark__moc,
+.sc-key li.is-toned {
+  --tone: color-mix(in srgb, var(--hue) 72%, var(--sc-ink));
+}
+
+.sc-mark__moc .sg-line,
+.sc-mark__moc .sg-hair,
+.sc-key li.is-toned .sg-line,
+.sc-key li.is-toned .sg-hair,
+.sc-key li.is-toned .sg-compass__needle {
+  stroke: var(--tone);
+}
+
+.sc-mark__moc .sg-ink,
+.sc-key li.is-toned .sg-ink {
+  fill: var(--tone);
+}
+
+.sc-mark__moc .sg-fill {
+  fill: color-mix(in srgb, var(--hue) 14%, var(--sc-chart));
+}
+
+.sc-marks--moc .sc-mark__moc .sg-hue,
+.sc-mark.is-stop .sc-mark__moc .sg-hue {
+  display: none;
+}
+
+/* legenda: barva hodnoty jako proužek vlevo a v kresbě značky */
+.sc-key li.is-toned .sc-key__row {
+  box-shadow: inset 3px 0 0 var(--hue);
+  padding-left: 0.5rem;
+}
+
+.sc-key li.is-toned .sc-key__row.is-off {
+  box-shadow: inset 3px 0 0 color-mix(in oklch, var(--hue) 35%, transparent);
+}
+
+/* Vody v legendě: pět kreseb linky, stejné jako kreslí plátno */
 .sc-vody path {
   fill: none;
-  stroke: var(--sc-ink);
-  stroke-width: 1;
+  stroke: var(--tone, var(--sc-ink));
+  stroke-width: 1.2;
   stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  stroke-opacity: 0.8;
-}
-
-.sc-vody path:nth-child(2) {
-  stroke-opacity: 0.55;
-}
-
-.sc-vody path:nth-child(3) {
-  stroke-opacity: 0.34;
-}
-
-.sc-vody--1 path {
-  stroke-dasharray: 14 3;
-}
-
-.sc-vody--2 path {
-  stroke-dasharray: 0.01 3.4;
-  stroke-width: 1.5;
-}
-
-.sc-vody--3 path {
-  stroke-dasharray: 5 2.5 1.5 2.5;
-  stroke-width: 1.25;
-}
-
-.sc-vody--4 path {
-  stroke-dasharray: 7 6 0.01 6;
-  stroke-width: 1.6;
+  stroke-linejoin: round;
 }
 
 /* loď se otočí přídí po směru plavby */

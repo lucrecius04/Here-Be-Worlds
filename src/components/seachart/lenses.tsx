@@ -3,14 +3,15 @@
  * a každý pohled ukáže přes celou mapu jedinou kategorii. Tady je kostra: značky pohledu ve vrchní vrstvě SVG,
  * legenda vpravo dole (zároveň filtr) a malé okno s odpovědí pohledu u ostrova.
  *
- * Značky jsou zatím statické ryté znaky z `glyphs.tsx`. Pohled Počasí je přijde nahradit kresbou v Canvasu
- * (styl „noční monotypie“), další pohledy po něm.
+ * Počasí, Kompas a Vody kreslí celé plátno (`fx/`), Moc má rytý znak dominanty tady a plátno mu dává barvu a pohyb.
+ * Každá hodnota těchto čtyř pohledů má svou barvu (`LENS_HUES`): nese ji ostrov, kresba v plátně i řádek legendy.
+ * Tajemství a Proudy mají zatím statické značky.
  */
 import type { CSSProperties, ReactNode } from 'react';
 import type { LocalizedString } from '../../schemas/world';
 import { t } from '../../lib/i18n';
 import type { FogSpec, IslandShape } from '../../lib/sea-chart';
-import { CLIMATES, COMPASS_DEVIATION, COMPASS_WORDS, LANDMARKS, LENSES, WATER_WORDS } from '../../lib/sea-signs';
+import { CLIMATES, COMPASS_DEVIATION, COMPASS_WORDS, LANDMARKS, LENSES, LENS_HUES, WATER_WORDS } from '../../lib/sea-signs';
 import type { Climate, Landmark, LensId } from '../../lib/sea-signs';
 import { ClimateGlyph, Compass, LandmarkGlyph, MysteryGlyph, Seal, SurveyFlag } from './glyphs';
 import type { MysteryKind } from './glyphs';
@@ -72,6 +73,12 @@ export function lensValues(i: LensIsland, lens: LensId): string[] {
   }
 }
 
+const hue = (light: string, dark: string) => ({ '--hue-l': light, '--hue-d': dark }) as CSSProperties;
+const tone = (value: string) => {
+  const h = LENS_HUES[value];
+  return h ? hue(h.light, h.dark) : undefined;
+};
+
 /* ---------- značka pohledu v přepínači: drobná rytá kresba ---------- */
 
 export function LensIcon({ id }: { id: LensId }) {
@@ -130,38 +137,24 @@ type MarksProps = {
   shapes: Map<string, IslandShape>;
   /** Jednotek mapy na pixel: značky mají nejmenší velikost na obrazovce, aby se pohled dal číst i z celé mapy. */
   upp: number;
+  /** Nejmenší velikost dominanty v pixelech (stejnou bere plátno, aby aura a pohyb seděly na znak). */
+  markPx: number;
   focusIds: Set<string> | null;
   /** Zastávka plavby: u tohoto ostrova se ukáže dominanta, počasí i kompas najednou. */
   stopIsland: string | null;
 };
 
-export function LensMarks({ lens, islands, shapes, upp, focusIds, stopIsland }: MarksProps) {
+export function LensMarks({ lens, islands, shapes, upp, markPx, focusIds, stopIsland }: MarksProps) {
   return (
     <g className={`sc-marks sc-marks--${lens}`}>
       {islands.map((i) => {
         const sh = shapes.get(i.id);
         if (!sh) return null;
         const atStop = stopIsland === i.id;
-        if ((lens === 'mapa' || lens === 'pocasi') && !atStop) return null;
-        const on = (l: LensId) => lens === l || (atStop && (l === 'moc' || l === 'kompas'));
+        if (lens !== 'tajemstvi' && lens !== 'moc' && !atStop) return null;
+        const on = (l: LensId) => lens === l || (atStop && l === 'moc');
         const dim = !atStop && focusIds ? !focusIds.has(i.id) : false;
-        // směr od středu ostrova: větší značka se odsune ven, aby nezakryla ostrov
-        const away = (p: [number, number], by: number): [number, number] => {
-          const dx = p[0] - i.x;
-          const dy = p[1] - i.y;
-          const d = Math.hypot(dx, dy) || 1;
-          return [p[0] + (dx / d) * by, p[1] + (dy / d) * by];
-        };
         const parts: ReactNode[] = [];
-        if (on('vody')) {
-          parts.push(
-            <g key="vody" className={`sc-vody sc-vody--${i.moral}`}>
-              {sh.waters.map((d, k) => (
-                <path key={k} d={d} />
-              ))}
-            </g>,
-          );
-        }
         if (on('tajemstvi') && sh.fog && i.fog) {
           const mark = Math.max(sh.fog.markSize, 12 * upp);
           parts.push(
@@ -178,14 +171,14 @@ export function LensMarks({ lens, islands, shapes, upp, focusIds, stopIsland }: 
           );
         }
         if (on('moc') && i.landmark) {
-          parts.push(<LandmarkGlyph key="moc" kind={i.landmark} x={sh.crest[0]} y={sh.crest[1]} size={Math.max(sh.crestSize * 1.7, 22 * upp)} />);
+          const h = LENS_HUES[i.landmark];
+          parts.push(
+            <g key="moc" className="sc-mark__moc" style={hue(h.light, h.dark)}>
+              <LandmarkGlyph kind={i.landmark} x={sh.crest[0]} y={sh.crest[1]} size={Math.max(sh.crestSize * 2.3, markPx * upp)} />
+            </g>,
+          );
         }
-        // počasí kreslí plátno (fx/weather.ts), ve vrchní vrstvě SVG žádnou značku nemá
-        if (on('kompas')) {
-          const size = Math.max(13, 18 * upp);
-          const [x, y] = away(sh.compass, (size - 13) * 0.75);
-          parts.push(<Compass key="kompas" x={x} y={y} size={size} deviation={i.deviation} level={i.real} />);
-        }
+        // počasí, kompas a vody kreslí plátno (fx/), ve vrchní vrstvě SVG značku nemají
         if (!parts.length) return null;
         return (
           <g key={i.id} className={`sc-mark${dim ? ' is-dim' : ''}${atStop ? ' is-stop' : ''}`}>
@@ -202,7 +195,31 @@ export function LensMarks({ lens, islands, shapes, upp, focusIds, stopIsland }: 
 export type KeyRow = { value: string; label: string; note?: string; count: number; glyph: ReactNode; style?: CSSProperties };
 export type KeyGroup = { title?: string; rows: KeyRow[]; poles?: [string, string] };
 
-const hue = (light: string, dark: string) => ({ '--hue-l': light, '--hue-d': dark }) as CSSProperties;
+
+/** Pět kreseb vody v legendě, stejné jako kreslí plátno kolem ostrovů. */
+const WATER_ART: ReactNode[] = [
+  <>
+    <path d="M2 5.4C8 2.8 20 2.8 26 5.4" />
+    <path d="M2 11C8 8.4 20 8.4 26 11" />
+  </>,
+  <>
+    <path d="M2 5.6c1.5-2.4 3-2.4 4.5-1s3 1.2 4.5-.4 3-1.6 4.5-.3 3 1.4 4.5 0 3-1.1 4.5.9" />
+    <path d="M2 11.2c1.5-2.4 3-2.4 4.5-1s3 1.2 4.5-.4 3-1.6 4.5-.3 3 1.4 4.5 0 3-1.1 4.5.9" />
+  </>,
+  <>
+    <path d="M2 5.4C8 2.8 20 2.8 26 5.4" strokeDasharray="0.01 3.1" strokeWidth="1.9" />
+    <path d="M2 11C8 8.4 20 8.4 26 11" strokeDasharray="0.01 3.1" strokeWidth="1.9" />
+  </>,
+  <>
+    <path d="M2 6l2-3 2 2.4 2-3.2 2 2.8 2-3.2 2 3 2-3 2 2.8 2-3 2 3 2-2.6 2 2.8" />
+    <path d="M2 12l2-3 2 2.4 2-3.2 2 2.8 2-3.2 2 3 2-3 2 2.8 2-3 2 3 2-2.6 2 2.8" />
+  </>,
+  <>
+    <path d="M2 5.2C4.5 3.9 7 3.4 9.4 3.3M14.6 3.3C17 3.4 19.4 3.8 21.6 4.5" />
+    <path d="M2 11.2C4 10 6.4 9.4 8.6 9.2M22.4 9.6C23.8 10 25 10.5 26 11.2" />
+    <path d="M15.4 10.6c0-1.3 1-2.2 2.2-2.2 1.6 0 2.8 1.2 2.8 2.9 0 2-1.6 3.5-3.7 3.5-2.4 0-4.2-1.9-4.2-4.3" />
+  </>,
+];
 
 /** Řádky legendy pro pohled: značka, název hodnoty, počet ostrovů. */
 export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensRegion[], locale: Locale): KeyGroup[] {
@@ -233,6 +250,7 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
             value: c.id,
             label: t(c.label, locale),
             count: count(c.id),
+            style: tone(c.id),
             glyph: (
               <svg viewBox="-14 -14 28 28">
                 <ClimateGlyph kind={c.id} x={0} y={0} size={24} />
@@ -248,6 +266,7 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
             value: l.id,
             label: LANDMARK_SHORT[locale][l.id],
             count: count(l.id),
+            style: tone(l.id),
             glyph: (
               <svg viewBox="-12 -25 24 28">
                 <LandmarkGlyph kind={l.id} x={0} y={0} size={20} />
@@ -304,10 +323,10 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
             value: `m${k}`,
             label: t(w, locale),
             count: count(`m${k}`),
+            style: tone(`m${k}`),
             glyph: (
-              <svg viewBox="0 0 28 16" className={`sc-vody sc-vody--${k}`}>
-                <path d="M2 5.2C8 2.4 20 2.4 26 5.2" />
-                <path d="M2 10.8C8 8 20 8 26 10.8" />
+              <svg viewBox="0 0 28 16" className="sc-vody">
+                {WATER_ART[k]}
               </svg>
             ),
           })),
@@ -321,6 +340,7 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
             value: `r${k}`,
             label: t(w, locale),
             count: count(`r${k}`),
+            style: tone(`r${k}`),
             glyph: (
               <svg viewBox="-9 -10 18 19">
                 <Compass x={0} y={0.5} size={14} deviation={COMPASS_DEVIATION[k]} level={k} />
@@ -372,7 +392,7 @@ export function LensKey({ lens, locale, groups, active, open, onOpen, onHover, o
               {g.poles ? <p className="sc-key__pole">{g.poles[0]}</p> : null}
               <ul>
                 {g.rows.map((r) => (
-                  <li key={r.value} style={r.style}>
+                  <li key={r.value} style={r.style} className={lens !== 'mapa' && r.style ? 'is-toned' : undefined}>
                     <button
                       type="button"
                       className={`sc-key__row${active === r.value ? ' is-on' : ''}${active && active !== r.value ? ' is-off' : ''}`}

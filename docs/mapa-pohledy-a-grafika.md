@@ -42,10 +42,10 @@ Stav: 2026-11-29. Rešerše a pravidla, kterými se řídíme při stavbě pohle
 |---|---|---|---|---|---|
 | **Mapa** | Kde co leží a jak je to blízko? | ostrovy, kraje, linky hloubky, kotvy | vlnky, loď | SVG | karta ostrova |
 | **Počasí** | Jakou má svět náladu? | buňka počasí nad každým ostrovem (5 podnebí) | déšť a blesk, sunoucí se mlha, paprsky, tíha oblak, poryvy | **Canvas** | nálada hlavní a vedlejší |
-| **Moc** | Odkud se bere moc? | dominanta ostrova (6), asi dvakrát větší než dnes a s nejmenší velikostí v pixelech, aby nezapadla na malém ostrově | zvon a rozbíhající se kruhy · jiskry obíhající věž mága po nakloněné elipse · hvězda a občasný zlatý paprsek nad obeliskem · čárkovaný kouř z komína · vlající praporec · pulzující tečkování kolem kostry | SVG + CSS, kruhy, jiskry, kouř a tečkování v Canvasu | původ moci |
+| **Moc** | Odkud se bere moc? | dominanta ostrova (6), asi dvakrát větší než dnes a s nejmenší velikostí v pixelech, aby nezapadla na malém ostrově | zvon a rozbíhající se kruhy · jiskry obíhající věž mága po nakloněné elipse · hvězda a občasný zlatý paprsek nad obeliskem · čárkovaný kouř z komína · vlající praporec · pulzující tečkování kolem kostry | znak v SVG, aura, kruhy, jiskry, kouř, praporec a výtrusy v **Canvasu** | původ moci |
 | **Tajemství** | Co svět nikdy neřekne? | setřený severní břeh (viz A4, potvrzeno 2026-11-29): zrnitá indigová skvrna podle Poznatelnosti, v ní znak druhu tajemství (4), na zlomu břehu ostrá značka držitele (pečeť · praporek · víc obrysů) | zapečetěné stojí, „čeká na pokračování“ pomalu odnáší tečky břehu, „otevřeno výkladu“ přejíždí obrys jako hledající pero | SVG + CSS, u mezery Canvas | otázka z triády, odkaz do Galerie triád |
 | **Vody** | Jak jednoznačná je morálka? | pět stupňů s vlastní kresbou, čitelnou i bez pohybu: hladké soustředné linky · jemně zvlněné · tečkované prstence mělčin · lomené zubaté hřebeny · přetržené linky stočené do dvou tří vírů. Počet linek tu neznamená paměť světa: v tomto pohledu má každý ostrov stejnou obálku tří až čtyř linek, aby se nemíchaly dva údaje. Křížky skal ne (majitele mátly). | od pomalého dýchání hladiny po otáčející se víry | **Canvas** (linky se v pohledu kreslí v Canvasu místo SVG) | souřadnice Morálka |
-| **Kompas** | Jak pevná je realita? | růžice u každého ostrova, větší než dnes, a pod střelkou **vějíř rozptylu** (šrafovaná výseč, ve které se střelka pohybuje): žádný · ±10° · ±45° · přes 180° · plný tečkovaný kruh. Čte se i ze stojícího snímku. | drží sever, chvěje se, kývá, bloudí podle šumu, točí se nerovnoměrně | SVG + CSS, vějíř v Canvasu | souřadnice Realita |
+| **Kompas** | Jak pevná je realita? | růžice u každého ostrova, větší než dnes, a pod střelkou **vějíř rozptylu** (šrafovaná výseč, ve které se střelka pohybuje): žádný · ±10° · ±45° · přes 180° · plný tečkovaný kruh. Čte se i ze stojícího snímku. | drží sever, chvěje se, kývá, bloudí podle šumu, točí se nerovnoměrně | **Canvas** (celá růžice) | souřadnice Realita |
 | **Proudy** | Co světy spojuje? (téma) | svazek tří až pěti vlasových proudnic mezi ostrovy s tématem, u ostrovů se rozestupují a zase sbíhají (dnešní silný pruh se šipkami působí jako dálnice) | krátké rozjasněné čárky unášené po proudnicích | dnes SVG, cílově Canvas | téma, odkaz na stránku tématu |
 
 Vyhlídka a Měřítko pohled nemají (překrývají se s Počasím a velikostí ostrova, mají Mapu souřadnic).
@@ -74,6 +74,19 @@ Pořadí stavby: kostra (čistý základ, přepínač, legenda) → **Počasí j
 - Filtr z legendy: ostatní ostrovy jsou tichý náčrt (pětina tahů v nejslabší tuši, bez zlata, stojí).
 - Smyčka: jeden `requestAnimationFrame`, čas z `dt`, strop 60 snímků, stojí mimo obrazovku a na skryté záložce; při pohybu mapy se kreslí hned ve stejném snímku (aby kresba držela s ostrovy) s menší hustotou; hustota se sama ubírá, když snímek trvá dlouho. Při omezení pohybu jeden stojící snímek.
 - Nehotové proti pravidlům: nepravidelný tvar buňky ze semínka (B6), dvě velikosti razítek pro velké přiblížení (teď se jedno zvětšuje a zrno hrubne), vlna rozběhu při přepnutí pohledu (A2.9). Výkon grafické karty S22 neověřen: v emulaci bez grafické karty stojí nejvíc přenos plátna, což telefon dělá jinak.
+
+---
+
+**Stav 2026-11-29 (později): barva hodnoty a pohledy Moc, Kompas a Vody v plátně.** Majitel po zkoušce Počasí na S22: plynulost skoro dobrá (doladit na konci), telefon se nehřeje, podnebí rozezná, ale **mlha a dusno vypadaly jako „techno zrnění“** a **každá hodnota potřebuje svou barvu, aby byla jasná na první pohled; barva má podpořit animaci**. Co se změnilo:
+- **Barva hodnoty je třetí kód vedle tvaru a pohybu** (pravidlo B14). Tabulka `LENS_HUES` v `src/lib/sea-signs.ts`: Počasí (zlatá · stříbřitě modrá · indigo · rezavá · mořská zeleň), Moc (fialová · purpurová · zlatá · modrá · červená · zelená), Vody a Kompas jako stupnice od klidné po vypjatou. Barvu nese ostrov (CSS, třída `is-toned`), zrnitý tón a čáry v plátně i proužek a značka v legendě. Ostrovy mimo filtr barvu ztratí.
+- **Stroj plátna je obecný** (`fx/engine.ts`: smyčka, barvy, razítka, dávky čar podle barvy a síly) a pohledy mají malíře: `fx/paint-weather.ts` (Počasí) a `fx/paint-lenses.ts` (Moc, Kompas, Vody); obal pro React `fx/FxLayer.tsx`. Při zastávce plavby kreslí u jednoho ostrova tři malíři najednou (počasí, dominanta, kompas).
+- **Mlha** už nemá tečkování, které se obnovovalo 8× za sekundu: jsou to dlouhé, lehce zvlněné vodorovné tahy, které po sobě pomalu kloužou (liché doprava, sudé doleva), s jednou dvěma mezerami a slábnoucími konci. Nic nebliká. **Dusno** už není poklice přerušovaných linek: je to nízký mrak se dvěma řadami těžkých vaků, které se pomalu prověšují, rezavý opar na ostrově a tetelení horka (zvlněné svislé vlásky stoupají a slábnou).
+- **Razítka mají měkké zrno** (hladký šum ve dvou měřítkách místo pixelového; ten po zvětšení působil digitálně).
+- **Moc:** rytý znak dominanty zůstal ve vrstvě SVG (větší: 2,3× základní velikosti, nejméně 26 px, na telefonu 20 px), plátno mu dává auru v barvě moci a pohyb: zvon se rozezní a hlas se šíří v obloucích · tři jiskry krouží kolem věže mága · hvězda nad obeliskem pulzuje a světlo stéká po paprsku do kráteru · kouř stoupá a stožár vysílá · nad hradem vlaje dlouhý praporec · z kostry stoupají výtrusy.
+- **Kompas:** celá růžice je v plátně (kruh, rysky, sever, vějíř odchylky, střelka s dozvukem); střelka drží, toulá se podle šumu nebo se točí, u nejvyššího stupně obíhá tečkovaný kruh. Šrafa vějíře se kreslí až od poloměru 20 px, menší růžice má jen kraje vějíře a oblouk.
+- **Vody:** tři linky kolem ostrova z bodů (`waterRings`, u souostroví jedna obálka), pět kreseb: hladká linka · vlnky obíhající ostrov · tečkované kruhy, přes které se valí světlo · lomené hřebeny příboje, který běží k břehu · přetržené oblouky obíhající proti sobě a malé točící se víry. Linky drží na obrazovce rozestup aspoň 3,8 px.
+- Linky hloubky (paměť světa) ustupují ve všech čtyřech pohledech, ne jen ve Vodách.
+- Zbývá: Tajemství a Proudy v plátně, nepravidelný tvar buňky počasí, vlna rozběhu při přepnutí pohledu, závěrečné ladění plynulosti na telefonu.
 
 ---
 
@@ -139,7 +152,7 @@ Tohle rozhoduje, jestli to bude vypadat jako atlas, nebo jako mobilní hra.
 - **Těžké ztmavuje, lehké zesvětluje, v obou motivech.** Na tmavém moři husté světlé šrafy nepůsobí těžce, ale zářivě. Proto jsou dvě tuše: *světlo* (na papíře papír, na noci světlé indigo) pro mlhu, slunce a vítr a *stín* (na papíře tmavé indigo, na noci tón tmavší než moře se světlou linkou na hraně) pro bouři a dusno. Ostrov pod bouří má v obou motivech nižší kontrast než ostrov vedle.
 - **Každá hodnota má vlastní siluetu a směr tahu**, aby se poznala i ze stojícího snímku: bouře šikmo, mlha vodorovné tečkované pásy přes ostrov, slunce paprsčitě z jednoho bodu, dusno těžké plné vodorovné linky jako poklice nad ostrovem, větry oblouky a smyčky.
 - **Tři tloušťky čáry:** vlasová 0,75 px, běžná 1,1 px, silná 1,6 px. Nic mezi tím.
-- **Tuš, indigo a zlato.** Čára v `--sc-ink` / `--sc-muted`; mlha v indigu kreseb putování (`#1B2547`, v tmavém motivu světlé indigo, které na noci svítí); zlato (`--sc-gold`) jen pro blesk a sluneční paprsky. Barvy archetypů v pohledech nejsou.
+- **Tuš a barva hodnoty** (od 2026-11-29, dřív „tuš, indigo a zlato“; majitel chtěl hodnoty rozlišit barvou). Podklad je v tuši a šedé; kresba pohledu má barvu své hodnoty (B14). Zlato (`--sc-gold`) zůstává bleskům. Barvy archetypů v pohledech nejsou.
 - **Dvě rychlosti.** Poloha se hýbe plynule (60 snímků), ale *kresba* se obnovuje pomalu: šrafy oblaku nebo tečkování mlhy se střídají ve třech čtyřech předpočítaných variantách ze semínka zhruba každých 100 ms. Vznikne lehké „chvění ruky“ ručně kreslené animace místo strojové hladkosti.
 - **Nic neběží synchronně.** Každý ostrov má fázi ze svého semínka. Blesky v nepravidelných rozestupech 4–9 s, každá bouře jinak. Stejné semínko = mapa vypadá při každé návštěvě stejně (ostrov má „svoje“ počasí).
 - **Šum místo náhody.** Pro unášení mlhy a poryvy použít spojitý šum (simplex, vlastní malá implementace nebo balíček `simplex-noise` kolem 2 kB), ne `Math.random()` po snímcích: náhoda bliká, šum plyne.
@@ -151,9 +164,9 @@ Tohle rozhoduje, jestli to bude vypadat jako atlas, nebo jako mobilní hra.
 | Podnebí | Statická kresba | Pohyb | Počet tahů na ostrov |
 |---|---|---|---|
 | **Bouře** | tmavý šrafovaný oblak nad severem buňky (razítko), šikmé šrafy deště | kapky padají šikmo (krátké tahy 6–9 px, tři stupně sytosti); blesk: zlatá lomená čára na 2 snímky, pak 300 ms dozvuk tenkou linkou; při blesku jedno překreslení oblaku světleji | 120–200 |
-| **Mlha** | vodorovné pásy teček a krátkých čárek přes ostrov | pásy se sunou do strany různou rychlostí (šum), ostrov pod nimi střídavě mizí; tečkování se obnovuje 8× za sekundu | 150–250 teček |
+| **Mlha** | stříbřitě modrý závoj přes ostrov a dlouhé, lehce zvlněné vodorovné tahy | závoj se sune do strany, tahy po sobě pomalu kloužou proti sobě; nic se neobnovuje skokem (tečkování obnovované 8× za sekundu působilo jako digitální šum) | 6–8 tahů |
 | **Slunce proráží mraky** | slunce za okrajem buňky, řídké paprsky, malé oblaky | paprsky se velmi pomalu otáčejí a střídavě slábnou; na moři krátké zlaté odlesky, které se rozsvěcují a hasnou; oblaky plují | 40–70 |
-| **Dusno** | nízký těžký strop hustých vodorovných šrafů nad celým ostrovem | strop sotva znatelně klesá a stoupá (dýchá), šrafy se chvějí; nic jiného se nehýbe, nehybnost je výpověď | 80–120 |
+| **Dusno** | nízký mrak s těžkým břichem (dvě řady vaků), rezavý opar na ostrově | mrak sotva znatelně dýchá, vaky se pomalu prověšují, od ostrova stoupá tetelení horka (poklice z přerušovaných linek vypadala jako čárový kód) | 60–90 |
 | **Bludné větry** | zatočené čáry poryvů, hřebínky vln | částice se stopou (6–10 poloh) letí polem ze šumu, které se v čase stáčí; směr se u každého ostrova mění | 60–90 částic |
 
 ### B8. Co zůstává v SVG a CSS
@@ -253,6 +266,24 @@ Tři příčiny a jejich oprava; platí jako pravidla i pro další práci:
 K tomu dvě drobnosti, které zdražovaly skládání vrstev: skupina s `opacity: 0` se dál skládá (po doznění dostane `visibility: hidden`), a `opacity` nebo animace na desítkách jednotlivých prvků z nich dělá vlastní vrstvy (průhlednost čar přes `stroke-opacity`, nábeh značek jednou animací na skupině).
 
 V prostředí bez telefonu jde změřit jen práce procesoru, ne grafická karta S22. Jestli to stačilo, řekne až telefon.
+
+Dvě další pravidla z práce na barevných pohledech (2026-11-29):
+
+4. **Razítka se nekreslí v každém snímku.** Velké průsvitné otisky jsou na plátně to nejdražší a mění se pomalu. Kreslí se do vlastní vrstvy (o 56 px větší než rám) desetkrát za sekundu a do snímku se z ní jen přenášejí, posunutá a zvětšená podle pohledu; vrstva se obnoví dřív, když pohled ujede z okraje nebo se měřítko změní o víc než 7 %. Čára se dál kreslí v každém snímku.
+5. **Úsečky, které na sebe navazují, se kreslí jako jedna lomená čára** (stroj to pozná sám podle shodného konce a začátku). Tisíce samostatných úseček s kulatými konci stály při posunu mapy znatelně víc.
+
+Po obou změnách stojí posun mapy ve všech čtyřech pohledech s plátnem zhruba stejně jako dřív samotné Počasí (emulace telefonu, procesor 4× zpomalený: průměr 31–35 ms na snímek, bez plátna 17 ms). `imageSmoothingQuality = 'high'` nepoužívat: přenos razítek zdražilo na dvojnásobek.
+
+### B14. Barva hodnoty (2026-11-29)
+
+Majitel: „budeme potřebovat barevné rozlišení u každého podtypu, ať je to na první pohled jasné; animaci musíme podpořit barvou.“
+
+- Každá hodnota pohledu má **jednu barvu** se světlou podobou na papír a tmavou na noc (`LENS_HUES`). Výčtové pohledy (Počasí, Moc) mají barvy co nejdál od sebe, stupnice (Vody, Kompas) jednu řadu, která se čte i bez legendy: Vody od mořské zeleně přes modrou a fialovou k purpurové, Kompas od ocelové modři přes zeleň a olivu k jantaru a cihlové.
+- Barvu nese **všechno, co k hodnotě patří**: ostrov (výplň a obrys), zrnitý tón v plátně, čáry kresby, proužek a značka v legendě. Jedna hodnota = jedna barva na všech místech.
+- Barva hodnotu **nenese sama**: tvar a pohyb musí stačit i bez ní (barvoslepost, tisk). Test `sea-signs.test.ts` hlídá, že každá hodnota barvu má a že se dvě hodnoty téhož pohledu barvou nespletou.
+- Ostrovy mimo filtr legendy jsou **bez barvy** (šedý otisk, nejslabší tuš), aby vybraná hodnota svítila.
+- Na noci je „těžká“ hmota (mrak bouře a dusna) tlumený tón barvy, ne čistě tmavá: tmavá na tmavém by zmizela a barva by se ztratila.
+- Barvy archetypů se v pohledech nepoužívají, takže se s barvami hodnot neperou; mimo pohledy (základní mapa, plavba) platí dál barvy archetypů.
 
 ### B10. Přístupnost
 

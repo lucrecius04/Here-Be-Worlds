@@ -128,4 +128,38 @@ export const WATER_WORDS: LocalizedString[] = [
   { cs: 'víry', en: 'whirlpools' },
 ];
 
+/**
+ * Barvy hodnot v pohledech (2026-11-29, majitel: animaci má podpořit barva, aby byla hodnota jasná na první pohled).
+ * Barva je třetí kód vedle tvaru a pohybu. Výčtové pohledy (Počasí, Moc) mají vlastní barvu na hodnotu, stupnice
+ * (Vody, Kompas) jednu řadu od klidné po vypjatou. Barvy archetypů se v pohledech nepoužívají (ostrovy jsou šedé),
+ * takže se s nimi tyhle neperou. Každá má světlou podobu na papír a tmavou na noc.
+ */
+export const LENS_HUES: Record<string, { light: string; dark: string }> = {
+  // Počasí
+  jasno: { light: '#B07E1F', dark: '#F0C36A' },
+  mlha: { light: '#6F82A6', dark: '#A9B8D6' },
+  boure: { light: '#3C3F96', dark: '#8E94F2' },
+  dusno: { light: '#9A4A27', dark: '#DD8D62' },
+  vitr: { light: '#1C8573', dark: '#62D2BA' },
+  // Moc
+  zvonice: { light: '#74499E', dark: '#C4A2EF' },
+  vez: { light: '#AD3577', dark: '#F08DC1' },
+  obelisk: { light: '#B07E1F', dark: '#F0C36A' },
+  komin: { light: '#27789F', dark: '#76C6EA' },
+  hrad: { light: '#A5412B', dark: '#EE8F79' },
+  kostra: { light: '#4A8529', dark: '#9BD775' },
+  // Vody (Morálka): od klidné hladiny po víry
+  m0: { light: '#5FA590', dark: '#93D6BF' },
+  m1: { light: '#2A8A8C', dark: '#6CCFD0' },
+  m2: { light: '#3B72B8', dark: '#84AEF2' },
+  m3: { light: '#6A4FB0', dark: '#B29CF5' },
+  m4: { light: '#B03A86', dark: '#F08CC8' },
+  // Kompas (Realita): od pevného severu po střelku, která se točí
+  r0: { light: '#4E6E9E', dark: '#93B2E6' },
+  r1: { light: '#2F8F86', dark: '#6FD0C4' },
+  r2: { light: '#8A8C2E', dark: '#CFD06E' },
+  r3: { light: '#C08A1E', dark: '#F2C063' },
+  r4: { light: '#C24F2A', dark: '#F58C66' },
+};
+
 export const level = (v: number) => Math.min(5, Math.max(1, Math.round(v))) - 1;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { kinPublished as worlds } from './kin-worlds';
-import { CLIMATES, LANDMARKS, LENSES, WATER_WORDS, isLens, climateOf, landmarkOf, FOG_SPAN, FOG_WORDS, REEF_COUNT, REEF_WORDS, COMPASS_DEVIATION, COMPASS_WORDS } from './sea-signs';
-import { islandShape, WATER_OFFSETS } from './sea-chart';
+import { CLIMATES, LANDMARKS, LENSES, LENS_HUES, WATER_WORDS, isLens, climateOf, landmarkOf, FOG_SPAN, FOG_WORDS, REEF_COUNT, REEF_WORDS, COMPASS_DEVIATION, COMPASS_WORDS } from './sea-signs';
+import { waterRings, WATER_RING_OFFSETS } from './sea-chart';
 import { atmosphereOptions, sourceOfPowerOptions } from '../../data/meta/field-options';
 
 describe('znaky Mapy známých světů', () => {
@@ -43,9 +43,33 @@ describe('znaky Mapy známých světů', () => {
 
   it('pohled Vody: pět stupňů a u každého ostrova stejné tři linky bez ohledu na paměť světa', () => {
     expect(WATER_WORDS).toHaveLength(5);
-    const shallow = islandShape('a', 100, 100, 20, false, { depth: 0 });
-    const deep = islandShape('b', 100, 100, 20, true, { depth: 10, myth: true });
-    expect(shallow.waters).toHaveLength(WATER_OFFSETS.length);
-    expect(deep.waters).toHaveLength(WATER_OFFSETS.length);
+    const single = waterRings('a', 100, 100, 20, false);
+    const group = waterRings('b', 100, 100, 20, true);
+    expect(single).toHaveLength(WATER_RING_OFFSETS.length);
+    expect(group).toHaveLength(WATER_RING_OFFSETS.length);
+    // každá další linka leží dál od středu než předchozí
+    const reach = (ring: Array<[number, number]>) => Math.max(...ring.map(([x, y]) => Math.hypot(x - 100, y - 100)));
+    expect(reach(single[2])).toBeGreaterThan(reach(single[0]));
+  });
+
+  it('každá hodnota pohledů Počasí, Moc, Vody a Kompas má svou barvu pro papír i noc', () => {
+    const values = [...CLIMATES.map((c) => c.id), ...LANDMARKS.map((l) => l.id), ...[0, 1, 2, 3, 4].flatMap((k) => [`m${k}`, `r${k}`])];
+    for (const v of values) {
+      expect(LENS_HUES[v], v).toBeTruthy();
+      expect(LENS_HUES[v].light).toMatch(/^#[0-9A-F]{6}$/);
+      expect(LENS_HUES[v].dark).toMatch(/^#[0-9A-F]{6}$/);
+    }
+    // uvnitř jednoho pohledu se žádné dvě hodnoty nesmějí barvou splést
+    const rgb = (h: string) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+    const far = (a: string, b: string) => Math.hypot(...rgb(a).map((v, k) => v - rgb(b)[k]));
+    const groups = [CLIMATES.map((c) => c.id as string), LANDMARKS.map((l) => l.id as string), [0, 1, 2, 3, 4].map((k) => `m${k}`), [0, 1, 2, 3, 4].map((k) => `r${k}`)];
+    for (const g of groups) {
+      for (let a = 0; a < g.length; a += 1) {
+        for (let b = a + 1; b < g.length; b += 1) {
+          expect(far(LENS_HUES[g[a]].light, LENS_HUES[g[b]].light), `${g[a]} × ${g[b]}`).toBeGreaterThan(45);
+          expect(far(LENS_HUES[g[a]].dark, LENS_HUES[g[b]].dark), `${g[a]} × ${g[b]} (noc)`).toBeGreaterThan(40);
+        }
+      }
+    }
   });
 });
