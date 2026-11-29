@@ -315,7 +315,9 @@ Majitel chtěl mapu „atraktivní a poutavou“; z návrhů vybral jako první 
 
 Úprava po zkoušce majitelem (2026-11-29): vynoření je pomalejší („ať si ho člověk užije“), čelo běží asi 4,4 s po záblesku 0,7 s, s měkčím doběhem.
 
-### B16. Cesta mezi dvěma světy (2026-11-29)
+### B16. Cesta mezi dvěma světy (2026-11-29) — odebráno
+
+**Majitel 2026-11-29 cestu z Moře odebral:** čtenář si z ní neodnesl nic, co by mu neřeklo Srovnání, a na mapě byla jen jeho redukovaná podoba. Výpočet (`kin-path.ts`) zůstal a slouží jednomu řádku na Srovnání („Spojuje je“ u Cizích a Vzdálených příbuzných). Níže původní pravidla pro případ, že by se nápad vrátil.
 
 - **Co je cesta:** řetěz nejbližších příbuzných od jednoho světa k druhému. Počítá se jen z indexu příbuznosti (`compare.ts`), nic ručního. Atlas je hustě propojený (přes Spřízněné a bližší vede cesta mezi každými dvěma světy nejvýš ve třech krocích), proto cena kroku dává přednost blízkým poutům a Vzdálené příbuzné použije, jen kdyby jinak cesta nevedla. Dva světy, které jsou si samy blízké, mají cestu „přímí příbuzní“.
 - **Řeč vláken je stejná jako na Srovnání:** vlákno přechází z barvy archetypu jednoho světa do barvy druhého a sílu nese tvarem (Sourozenci silná plná, Blízcí příbuzní tenká plná, Spříznění čárkovaná). Zlato zůstává plavbám, tuš příbuzným v kartě ostrova; cesta je barevná, protože jde přes kraje.

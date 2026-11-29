@@ -37,6 +37,7 @@ import {
   type KinLabels,
 } from '../../lib/kin-evidence';
 import AxisOverlay from './AxisOverlay';
+import { kinGraph, kinPath, type KinEdge } from '../../lib/kin-path';
 import '../../styles/compare.css';
 
 type ChapterInfo = {
@@ -105,6 +106,73 @@ function hueStyle(index: number): CSSProperties {
 
 function Mark({ hue }: { hue: string }) {
   return <span className="cmp-mark" style={{ '--slot-hue': hue } as CSSProperties} aria-hidden="true" />;
+}
+
+/**
+ * Most mezi vzdálenými světy (2026-11-29, místo Cesty mezi světy na Moři): u Cizích a Vzdálených příbuzných
+ * řetěz nejbližších příbuzných, který je spojuje (`src/lib/kin-path.ts`, jen z indexu příbuznosti). Světy
+ * uprostřed jsou odkazy na spis; s jediným světem uprostřed jde všechny tři rovnou srovnat.
+ */
+function Bridge({
+  chain,
+  levels,
+  hueA,
+  hueB,
+  canCompareThree,
+  locale,
+  base,
+  chapterById,
+}: {
+  chain: World[];
+  levels: KinshipLevel[];
+  hueA: string;
+  hueB: string;
+  canCompareThree: boolean;
+  locale: Locale;
+  base: string;
+  chapterById: Map<string, ChapterInfo>;
+}) {
+  const last = chain.length - 1;
+  return (
+    <div className="cmp-bridge">
+      <p className="cmp-kicker cmp-bridge__k">{uiT('compare.bridgeTitle', locale)}</p>
+      <ol className="cmp-bridge__chain">
+        {chain.map((w, k) => {
+          const accent = chapterById.get(w.chapterId)?.accent;
+          return (
+            <li key={w.id} className="cmp-bridge__item">
+              {k > 0 ? (
+                <span className={`cmp-bridge__step is-l${levels[k - 1]}`}>
+                  <span className="cmp-bridge__line" aria-hidden="true" />
+                  <span className="cmp-bridge__lvl">{uiT(`compare.kinLevel${levels[k - 1]}`, locale)}</span>
+                </span>
+              ) : null}
+              {k === 0 || k === last ? (
+                <span className="cmp-bridge__node">
+                  <Mark hue={k === 0 ? hueA : hueB} />
+                  {t(w.gameTitle, locale)}
+                </span>
+              ) : (
+                <a
+                  className="cmp-bridge__node is-middle"
+                  href={withBase(base, `/worlds/${w.id}/`)}
+                  style={accent ? ({ '--hue-l': accent.light, '--hue-d': accent.dark } as CSSProperties) : undefined}
+                >
+                  <span className="cmp-bridge__dot" aria-hidden="true" />
+                  {t(w.gameTitle, locale)}
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      {canCompareThree ? (
+        <a className="cmp-textlink cmp-bridge__go" href={withBase(base, `/compare/?w=${chain.map((w) => w.id).join(',')}`)}>
+          {uiT('compare.bridgeThree', locale)} <span aria-hidden="true">→</span>
+        </a>
+      ) : null}
+    </div>
+  );
 }
 
 function Ticks({ level }: { level: KinshipLevel }) {
@@ -403,6 +471,33 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
   );
   const draw = (pool: DiscoveryPair[], salt: number) => pickSome(pool, 3, seed ? seed + salt : 0);
   const pairLevel = (a: World, b: World) => kinshipLevel(a, b, worlds);
+  /* graf příbuzných pro most mezi vzdálenými světy (stejná cesta jako dřív na Moři světů) */
+  const kinNet = useMemo(() => {
+    const index = new Map(worlds.map((w, i) => [w.id, i]));
+    const levels = new Map<string, KinshipLevel>();
+    const edges: KinEdge[] = [];
+    for (let i = 0; i < worlds.length; i += 1) {
+      for (let j = i + 1; j < worlds.length; j += 1) {
+        const level = kinshipLevel(worlds[i], worlds[j], worlds);
+        levels.set(`${i}-${j}`, level);
+        edges.push([i, j, level]);
+      }
+    }
+    return { index, levels, graph: kinGraph(worlds.length, edges) };
+  }, [worlds]);
+  const bridgeOf = (a: World, b: World) => {
+    if (pairLevel(a, b) > 2) return null;
+    const ia = kinNet.index.get(a.id);
+    const ib = kinNet.index.get(b.id);
+    if (ia === undefined || ib === undefined) return null;
+    const path = kinPath(kinNet.graph, ia, ib);
+    if (!path || path.length < 3) return null;
+    const levels = path.slice(1).map((v, k) => {
+      const u = path[k];
+      return kinNet.levels.get(u < v ? `${u}-${v}` : `${v}-${u}`)!;
+    });
+    return { chain: path.map((k) => worlds[k]), levels };
+  };
 
   const coverage = ready ? themeCoverage(selected) : [];
   const pairScores = ready ? kinshipPairs(selected) : [];
@@ -701,6 +796,24 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
               </ul>
               </>
             )}
+            {activePair
+              ? (() => {
+                  const bridge = bridgeOf(selected[activePair.left], selected[activePair.right]);
+                  return bridge ? (
+                    <Bridge
+                      key={`b|${selected[activePair.left].id}|${selected[activePair.right].id}`}
+                      chain={bridge.chain}
+                      levels={bridge.levels}
+                      hueA={hues[activePair.left]}
+                      hueB={hues[activePair.right]}
+                      canCompareThree={selected.length === 2 && bridge.chain.length === 3}
+                      locale={locale}
+                      base={base}
+                      chapterById={chapterById}
+                    />
+                  ) : null;
+                })()
+              : null}
             {activePair ? (
               <Threads
                 key={`${selected[activePair.left].id}|${selected[activePair.right].id}`}
