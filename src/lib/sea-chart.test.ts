@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { worlds } from './worlds';
-import { CHART_W, CHART_H, islandRadius, isArchipelago, islandShape, scopeKey } from './sea-chart';
+import { CHART_W, CHART_H, beaconSpot, islandRadius, isArchipelago, islandShape, scopeKey } from './sea-chart';
 import chart from '../../data/meta/sea-chart.json';
 
 // Moře světů: polohy ostrovů jsou zmražené v data/meta/sea-chart.json (npm run sea-chart).
@@ -115,6 +115,21 @@ describe('mapa známých světů: hloubky, přístavy a plavby', () => {
           }
         }
       }
+    }
+  });
+
+  it('maják Světa dne stojí u každého ostrova na moři, uvnitř mapy a ne na cizím ostrově', () => {
+    const isl = published.map((w) => {
+      const [x, y] = positions[w.id];
+      return { id: w.id, x, y, r: islandRadius(w.metadata.spatialScope.en), arch: isArchipelago(w.metadata.spatialScope.en) };
+    });
+    for (const i of isl) {
+      const b = beaconSpot(i, isl);
+      expect(b.x, i.id).toBeGreaterThan(40);
+      expect(b.x, i.id).toBeLessThan(CHART_W - 40);
+      expect(b.y, i.id).toBeGreaterThan(40);
+      expect(b.y, i.id).toBeLessThan(CHART_H - 40);
+      expect(onLand([b.x, b.y], isl), i.id).toBeNull();
     }
   });
 });

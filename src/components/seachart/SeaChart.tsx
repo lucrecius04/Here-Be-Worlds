@@ -16,7 +16,7 @@ import type { LocalizedString } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
-import { CHART_W, CHART_H, harbourPlan, islandShape, REGION_FONT, REGION_TRACK, voyageLegs, waterRings } from '../../lib/sea-chart';
+import { CHART_W, CHART_H, beaconSpot, harbourPlan, islandShape, REGION_FONT, REGION_TRACK, voyageLegs, waterRings } from '../../lib/sea-chart';
 import type { FogSpec, Harbour, IslandShape } from '../../lib/sea-chart';
 import { CLIMATES, LANDMARKS, LENSES, LENS_HUES, isLens, FOG_WORDS, WATER_WORDS, COMPASS_WORDS } from '../../lib/sea-signs';
 import type { Climate, Landmark, LensId } from '../../lib/sea-signs';
@@ -31,6 +31,8 @@ import '../../styles/sea-chart.css';
 import { BOAT_TRANSFORM, FEATHER, HULL, OPEN_RING, WAVE, WAVE_TRANSFORM } from '../../lib/brand-mark';
 import type { VoyageLog } from '../../lib/voyage-log';
 import { dbg } from './debug';
+import { BEACON_PX, BeaconLight, LANTERN, LighthouseGlyph, SeaReveal } from './Beacon';
+import { featuredWorldIndex } from '../../lib/calendar';
 import { DebugPanel } from './DebugPanel';
 import type { TrailImage } from '../../lib/trail-images';
 
@@ -135,6 +137,8 @@ type Props = {
   /** Drobné vlnky na volném moři. */
   waves: Array<[number, number]>;
   stamp: string;
+  /** Pořadí publikovaných světů jako na titulní straně (z něj se počítá Svět dne = maják). */
+  daily: string[];
 };
 
 type View = { x: number; y: number; w: number };
@@ -711,7 +715,7 @@ function LogPage({
   );
 }
 
-export default function SeaChart({ base, islands, regions, trails, themes, rose, empty, waves, stamp }: Props) {
+export default function SeaChart({ base, islands, regions, trails, themes, rose, empty, waves, stamp, daily }: Props) {
   const locale = useLocale();
   if (dbg.on) dbg.renders++;
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -819,6 +823,72 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const regionById = useMemo(() => new Map(regions.map((r) => [r.id, r])), [regions]);
   const trailById = useMemo(() => new Map(trails.map((tr) => [tr.id, tr])), [trails]);
   const plan = useMemo(() => harbourPlan(islands, trails), [islands, trails]);
+
+  /* ---------- maják Světa dne a vynoření mapy ---------- */
+  const [beaconId, setBeaconId] = useState<string | null>(null);
+  useEffect(() => {
+    // datum zná jen prohlížeč: stejný výpočet jako Svět dne na titulní straně
+    const id = daily.length ? daily[featuredWorldIndex(daily.length, new Date())] : null;
+    setBeaconId(id && islands.some((i) => i.id === id) ? id : null);
+  }, [daily, islands]);
+  const beacon = useMemo(() => {
+    const isl = beaconId ? islands.find((i) => i.id === beaconId) : undefined;
+    return isl ? beaconSpot(isl, islands, plan[isl.id] ?? []) : null;
+  }, [beaconId, islands, plan]);
+  const beaconGlow = useMemo(() => islands.map((i) => ({ x: i.x, y: i.y, r: i.arch ? i.r * 0.9 : i.r })), [islands]);
+  /** Vynoření: počátek (px v rámu) a kdy se má rozsvítit maják. */
+  const [intro, setIntro] = useState(false);
+  const [lightFrom, setLightFrom] = useState(0);
+  const introSkip = useRef<(() => void) | null>(null);
+  const beaconHRef = useRef(0);
+  const beaconRef = useRef(beacon);
+  beaconRef.current = beacon;
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!root.classList.contains('sc-intro')) {
+      setLightFrom(performance.now());
+      return;
+    }
+    try {
+      sessionStorage.setItem('hbw_sea_intro', '1');
+    } catch {
+      /* bez úložiště se vynoření ukáže při každé návštěvě */
+    }
+    // snímek počkat, ať se rám změří; mapu do té doby skrývá třída sc-intro
+    const raf = requestAnimationFrame(() => setIntro(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  /** Odkud se mapa vynořuje: lucerna majáku v aktuálním pohledu (mimo rám u jeho okraje). */
+  const introOrigin = useCallback((): [number, number] => {
+    const f = frameRef.current;
+    const w = f.width || 800;
+    const h = f.height || 500;
+    const u = f.w / w;
+    const b = beaconRef.current;
+    if (!b) return [w * 0.62, h * 0.4];
+    const ox = (b.x - f.x) / u;
+    const oy = (b.y - LANTERN * beaconHRef.current - f.y) / u;
+    return [Math.min(w - 36, Math.max(36, ox)), Math.min(h - 36, Math.max(36, oy))];
+  }, []);
+  const endIntro = useCallback(() => {
+    setIntro(false);
+    setLightFrom(performance.now());
+  }, []);
+  // klepnutí, tah, kolečko nebo klávesa vynoření dokončí hned
+  useEffect(() => {
+    if (!intro) return;
+    const el = wrapRef.current;
+    if (!el) return;
+    const skip = () => introSkip.current?.();
+    el.addEventListener('pointerdown', skip, true);
+    el.addEventListener('wheel', skip, { capture: true, passive: true });
+    window.addEventListener('keydown', skip, true);
+    return () => {
+      el.removeEventListener('pointerdown', skip, true);
+      el.removeEventListener('wheel', skip, true);
+      window.removeEventListener('keydown', skip, true);
+    };
+  }, [intro]);
   const shapes = useMemo(
     () =>
       new Map(
@@ -1949,6 +2019,13 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     transform: `translate(${((drawn.x - cur.x) / viewUpp).toFixed(2)}px, ${((drawn.y - cur.y) / viewUpp).toFixed(2)}px) scale(${(drawn.u / viewUpp).toFixed(5)})`,
   };
   const nameSize = NAME_PX * upp;
+  /* maják jen na čisté mapě (pohled Ostrovy) a mimo plavbu; věž má stálou velikost na obrazovce */
+  const showBeacon = lens === 'mapa' && !activeTrail;
+  const beaconPx = narrow ? BEACON_PX - 4 : BEACON_PX;
+  const beaconIsl = beacon ? byId.get(beacon.id) : undefined;
+  // stálá velikost na obrazovce, při velkém přiblížení roste s ostrovem, aby u něj nevypadal jako tečka
+  const beaconH = Math.max(beaconPx * upp, beaconIsl ? Math.min(34, beaconIsl.r * 0.55) : 0);
+  beaconHRef.current = beaconH;
 
   // Jména bez překryvů: hladový výběr podle priority.
   const names = useMemo(() => {
@@ -2258,6 +2335,18 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
             onHover={setHovered}
           />
 
+          {/* maják Světa dne: klepnutí na věž otevře ostrov (kresba je ve vrchní vrstvě, ta nic nechytá) */}
+          {beacon && showBeacon ? (
+            <circle
+              className="sc-beacon-hit"
+              data-island={beacon.id}
+              cx={beacon.x}
+              cy={beacon.y - beaconH * 0.45}
+              r={Math.max(beaconH * 0.55, 10)}
+              aria-hidden="true"
+            />
+          ) : null}
+
           {/* na volném moři se společným tématem nese loď proud */}
           {activeTrail && curStep?.kind === 'sea' && activeTrail.log?.seas[curStep.k]?.bridge.current && legFlows[curStep.k] ? (
             <FlowMarks flows={legFlows[curStep.k]} size={0.85} className="sc-flow is-voyage" />
@@ -2354,6 +2443,10 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
           <FxLayer lenses={fxLenses} islands={fxIslands} flows={fxFlows} stagger={Boolean(activeTrail)} lit={activeTrail ? null : focusIds} frame={frameRef} moved={view} movedRef={fxMoved} />
         ) : null}
 
+        {beacon && showBeacon ? (
+          <BeaconLight at={[beacon.x, beacon.y]} islands={beaconGlow} frame={frameRef} startAt={lightFrom || 1e15} tower={beaconH} />
+        ) : null}
+
         {/* vrchní vrstva: značky pohledu, brázda, loď a jména. Mezi ni a základ přijde plátno s kresbou pohledu
             (docs/mapa-pohledy-a-grafika.md, B2); vrstva sama nic nechytá, klik propadne na ostrov pod ní. */}
         <div className="sc-layer sc-layer--top" style={layerStyle} ref={(el) => { layerRefs.current[1] = el; }}>
@@ -2410,6 +2503,10 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
             </g>
           ) : null}
 
+          {beacon && showBeacon ? (
+            <LighthouseGlyph x={beacon.x} y={beacon.y} h={beaconH} label={locale === 'cs' ? 'SVĚT DNE' : 'WORLD OF THE DAY'} />
+          ) : null}
+
           <g className="sc-names" aria-hidden="true" style={{ fontSize: nameSize }}>
             {names.map((n) => (
               <text
@@ -2435,6 +2532,8 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
           ) : null}
         </svg>
         </div>
+
+        {intro ? <SeaReveal origin={introOrigin} skipRef={introSkip} onDone={endIntro} /> : null}
 
         <div className="sc-controls">
         <LensKey
@@ -2497,6 +2596,17 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
             </ul>
           ) : lens === 'mapa' ? (
             <>
+              {beacon ? (
+                <button type="button" className="sc-key__beacon" onClick={() => pick(beacon.id)}>
+                  <svg viewBox="-0.6 -1.05 1.2 1.15" width="16" height="16" aria-hidden="true">
+                    <LighthouseGlyph x={0} y={0} h={1} />
+                  </svg>
+                  <span>
+                    <span className="sc-key__beacon-k">{locale === 'cs' ? 'Maják · Svět dne' : 'Lighthouse · World of the day'}</span>
+                    {t(byId.get(beacon.id)!.title, locale)}
+                  </span>
+                </button>
+              ) : null}
               <button type="button" className="sc-key__more" onClick={() => setLegend((v) => !v)} aria-expanded={legend} aria-controls="sc-legend">
                 {locale === 'cs' ? 'Jak mapu číst' : 'How to read the chart'} <span aria-hidden="true">→</span>
               </button>
@@ -2721,6 +2831,18 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
               </div>
               <div>
                 <dt>
+                  <svg viewBox="-0.75 -1.02 1.5 1.1" aria-hidden="true">
+                    <LighthouseGlyph x={0} y={0} h={1} />
+                  </svg>
+                </dt>
+                <dd>
+                  {locale === 'cs'
+                    ? 'Maják: Svět dne. Každý den svítí u jiného ostrova (stejně jako Svět dne na titulní straně); klikni na něj.'
+                    : 'Lighthouse: the World of the day. Each day it shines by a different island, like the World of the day on the front page; click it.'}
+                </dd>
+              </div>
+              <div>
+                <dt>
                   <svg viewBox="0 0 20 20" className="lg-lens" aria-hidden="true">
                     <path d="M4.2 9.6h10.9a2.6 2.6 0 0 0 .3-5.2 4 4 0 0 0-7.6-.9 3.1 3.1 0 0 0-3.6 6.1Z" />
                     <path d="M6.6 12.2l-1.3 4M10 12.2l-1.3 4M13.4 12.2l-1.3 4" />
@@ -2787,6 +2909,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
             </button>
             <p className="sc-card__kicker">
               {t(selRegion.title, locale)} · {t(sel.genre, locale)}
+              {sel.id === beaconId ? <span className="sc-card__today"> · {locale === 'cs' ? 'Svět dne' : 'World of the day'}</span> : null}
             </p>
             <h2 className="sc-card__title">{t(sel.title, locale)}</h2>
             <p className="sc-card__core">{t(sel.core, locale)}</p>

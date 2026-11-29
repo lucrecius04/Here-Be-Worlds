@@ -303,6 +303,16 @@ Emulace po změně: základní mapa bez jediného zadrhnutí a bez obnovy vrstev
 
 **Druhé měření z S22 (2026-11-29, Proudy):** z osmi tahů pět bez jediného zadrhnutí, kresba plátna 0,6–1,9 ms na snímek (emulace s 4× zpomaleným procesorem přeceňovala plátno zhruba osmkrát). Zbylá zadrhnutí 34–84 ms jdou s obnovou vrstvy (V, R) po přiblížení nebo oddálení: nové měřítko = nové vykreslení. Případné další zrychlení: kreslit novou vrstvu na pozadí a vyměnit ji až hotovou, nebo obnovovat až po delší pauze.
 
+### B15. Maják Světa dne a vynoření (2026-11-29)
+
+Majitel chtěl mapu „atraktivní a poutavou“; z návrhů vybral jako první dojem vynoření mapy a maják Světa dne (důvod se vracet). Rozhodnutí designu:
+
+- **Maják stojí na skalce za pobřežím**, ne na ostrově: rytá věž (tuš a papír, dva pásy, ochoz, zlatá lucerna) má stálou velikost na obrazovce (26 px, telefon 22 px), při velkém přiblížení roste s ostrovem. Místo je strana s nejvolnějším mořem; jih patří jménu, sever mlze a podnebí v pohledech, přístavy kotvám.
+- **Světlo je v plátně**, protože se plynule hýbe (B13, pravidlo 3): dva protilehlé paprsky jako otočná čočka, v každém pět rytých čárkovaných linek, jejichž čárky běží od lucerny ven, měkký zlatý klín a dech lucerny. Ostrov, přes který paprsek přejde, se na chvíli rozzáří: maják „osvětluje“ moře. Na noci se zlato přičítá (`lighter`), na papíře je to tlumená okrová tuš.
+- **Maják jen v pohledu Ostrovy a mimo plavbu.** Pohled má ukazovat jednu kategorii (A1), plavba má svou loď.
+- **Vynoření vychází z majáku**: papír, na kterém jsou zatím jen loxodromy od lucerny, záblesk lucerny a pak čelo, za kterým se mapa vyryje šrafami (šest kroků od silných tahů po tenké, jako rydlo v mědi). Čelo nese tenkou zlatou linku světla. Rychlý rozběh a dlouhé doznění (2,5 s), aby šrafy byly vidět u krajů mapy. Jednou za relaci, nikdy u odkazu na konkrétní ostrov nebo plavbu, nikdy při omezeném pohybu, a jde přeskočit.
+- Mapa se pod papírem neschovává až v Reactu (to by bliklo), ale skriptem v hlavě stránky (`html.sc-intro`), který zná stejná pravidla.
+
 ### B14. Barva hodnoty (2026-11-29)
 
 Majitel: „budeme potřebovat barevné rozlišení u každého podtypu, ať je to na první pohled jasné; animaci musíme podpořit barvou.“

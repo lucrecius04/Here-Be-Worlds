@@ -161,6 +161,21 @@ const stamp = `${today.getDate()}. ${today.getMonth() + 1}. ${today.getFullYear(
   ogImageAlt="Moře světů – herní světy jako ostrovy na jedné mapě, se zlatou plavbou po putování"
   description="Moře světů: všechny světy atlasu jako ostrovy na jedné mapě. Blízcí příbuzní leží u sebe, kraje jsou archetypy, hloubka moře je paměť světa a po putováních se dá plout."
 >
+  {/* Vynoření mapy při první návštěvě v relaci: třída se nastaví ještě před vykreslením, aby mapa nebliknula
+      před papírem (SeaChart ji pak převezme a odstraní; pojistka ji smaže po 5 s). */}
+  <script is:inline>
+    (function () {
+      try {
+        var q = location.search;
+        if (/[?&](ostrov|plavba|kraj|pohled|jen|proud)=/.test(q)) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (sessionStorage.getItem('hbw_sea_intro')) return;
+        var el = document.documentElement;
+        el.classList.add('sc-intro');
+        setTimeout(function () { el.classList.remove('sc-intro'); }, 5000);
+      } catch (e) {}
+    })();
+  </script>
   <SeaChart
     client:load
     base={base}
@@ -172,5 +187,6 @@ const stamp = `${today.getDate()}. ${today.getMonth() + 1}. ${today.getFullYear(
     empty={chart.empty as [number, number]}
     waves={waves}
     stamp={stamp}
+    daily={published.map((w) => w.id)}
   />
 </BaseLayout>

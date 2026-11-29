@@ -633,3 +633,37 @@ export function onLand(p: Pt, islands: ChartIsland[], room = 0): string | null {
   }
   return null;
 }
+
+/** Maják Světa dne: skalka kousek od břehu na straně s nejvolnějším mořem. */
+export type Beacon = { id: string; x: number; y: number; angle: number };
+
+/**
+ * Kam postavit maják u ostrova: zkusí 24 směrů, vynechá jižní výseč (jméno ostrova), severní (mlha a podnebí
+ * v pohledech) a směry přístavů; vybere ten, kde je k cizím ostrovům nejdál. Maják stojí na skalce za pobřežím.
+ */
+export function beaconSpot(isl: ChartIsland, all: ChartIsland[], harbours: Harbour[] = []): Beacon {
+  const shore = outline(isl);
+  let best = { score: -Infinity, angle: 0, x: isl.x + isl.r + 10, y: isl.y };
+  for (let k = 0; k < 24; k += 1) {
+    const angle = norm((k / 24) * TAU);
+    if (Math.abs(norm(angle - SOUTH)) < SOUTH_HALF) continue;
+    if (Math.abs(norm(angle + Math.PI / 2)) < 0.62) continue;
+    // skalka kousek za skutečným pobřežím v tom směru
+    const reach = shore.at(angle) + 8;
+    const x = isl.x + Math.cos(angle) * reach;
+    const y = isl.y + Math.sin(angle) * reach;
+    let clear = 240;
+    for (const o of all) {
+      if (o.id === isl.id) continue;
+      clear = Math.min(clear, Math.hypot(o.x - x, o.y - y) - (o.arch ? o.r * ARCH_REACH : o.r));
+    }
+    // okraj mapy je taky břeh
+    clear = Math.min(clear, x - 50, CHART_W - 50 - x, y - 50, CHART_H - 50 - y);
+    let score = clear;
+    for (const h of harbours) if (Math.abs(norm(h.angle - angle)) < 0.55) score -= 60;
+    // mírně dává přednost západu a východu (maják svítí na volné moře, ne do kraje nad ostrovem)
+    score += Math.abs(Math.cos(angle)) * 6;
+    if (score > best.score) best = { score, angle, x, y };
+  }
+  return { id: isl.id, x: best.x, y: best.y, angle: best.angle };
+}

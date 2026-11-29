@@ -3643,3 +3643,99 @@ html.sc-locked body {
 .sc-dbg-nobase .sc-layer:not(.sc-layer--top) {
   visibility: hidden;
 }
+
+/* ---------- maják Světa dne a vynoření mapy (2026-11-29) ---------- */
+/* Věž je rytá kresba (tuš a papír, lucerna zlatá); světlo kreslí plátno .sc-beam pod vrchní vrstvou. */
+.sc-beacon__rock,
+.sc-beacon__tower {
+  fill: var(--sc-chart);
+  stroke: var(--sc-ink);
+  stroke-width: 1.05;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sc-beacon__hatch,
+.sc-beacon__line {
+  fill: none;
+  stroke: var(--sc-ink);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.sc-beacon__band,
+.sc-beacon__roof {
+  fill: var(--sc-ink);
+  stroke: var(--sc-ink);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sc-beacon__lamp {
+  fill: var(--sc-gold);
+  stroke: var(--sc-ink);
+  stroke-width: 0.9;
+  vector-effect: non-scaling-stroke;
+}
+.sc-beacon__label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  fill: var(--sc-gold);
+  stroke: var(--sc-chart);
+  stroke-width: 0.12;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.sc-beacon-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+/* vynoření: papír přes mapu, dokud se nerozběhne plátno (třídu nastaví skript stránky ještě před vykreslením) */
+.sc-intro .sc-frame .sc-layer {
+  visibility: hidden;
+}
+.sc-reveal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* legenda Ostrovů: maják Světa dne jako první řádek */
+.sc-key__beacon {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  margin: 0.6rem 0 0.55rem;
+  padding: 0.6rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  background: none;
+  color: var(--sc-ink);
+  font: inherit;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+.sc-key__beacon > span {
+  display: flex;
+  flex-direction: column;
+}
+.sc-key__beacon-k {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sc-gold);
+}
+.sc-key__beacon:hover,
+.sc-key__beacon:focus-visible {
+  color: var(--color-accent);
+}
+.sc-card__today {
+  color: var(--sc-gold);
+}
