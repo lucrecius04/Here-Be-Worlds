@@ -386,6 +386,8 @@ const STYLES = [
 
   /* ---------- C · Monotypie s kresbou ---------- */
   const sprites = new Map<string, HTMLCanvasElement>();
+  /* razítko setřené tuše: nepravidelná skvrna z několika otisků, hrubé „papírové“ zrno a vodorovné stopy
+     po hadru; žádný čistý radiální přechod (vypadal jako airbrush) */
   const blob = (c: RGB, size: number, grain: number): HTMLCanvasElement => {
     const key = `${c.map((v) => v | 0).join()}-${size}-${grain}`;
     const hit = sprites.get(key);
@@ -393,16 +395,37 @@ const STYLES = [
     const cv = document.createElement('canvas');
     cv.width = cv.height = size;
     const x = cv.getContext('2d')!;
-    const g = x.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-    g.addColorStop(0, rgba(c, 0.9));
-    g.addColorStop(0.55, rgba(c, 0.45));
-    g.addColorStop(1, rgba(c, 0));
-    x.fillStyle = g;
-    x.fillRect(0, 0, size, size);
-    // zrno setřené barvy: drobné díry
+    const r = rnd(size * 7 + Math.round(grain * 100) + (c[0] | 0));
+    for (let i = 0; i < 7; i += 1) {
+      const cx = size * (0.34 + r() * 0.32);
+      const cy = size * (0.36 + r() * 0.28);
+      const rad = size * (0.12 + r() * 0.09);
+      const g = x.createRadialGradient(cx, cy, rad * 0.35, cx, cy, rad);
+      g.addColorStop(0, rgba(c, 0.42));
+      g.addColorStop(1, rgba(c, 0));
+      x.fillStyle = g;
+      x.save();
+      x.translate(cx, cy);
+      x.scale(1.35, 0.85);
+      x.translate(-cx, -cy);
+      x.fillRect(0, 0, size, size);
+      x.restore();
+    }
     const img = x.getImageData(0, 0, size, size);
-    const r = rnd(size + grain);
-    for (let k = 3; k < img.data.length; k += 4) img.data[k] *= 1 - r() * grain;
+    const cell = new Float32Array(((size >> 1) + 1) * ((size >> 1) + 1));
+    for (let i = 0; i < cell.length; i += 1) cell[i] = r();
+    const rows = new Float32Array(size);
+    for (let y = 0; y < size; y += 1) rows[y] = 0.72 + 0.28 * noise(y * 0.22, 3);
+    for (let y = 0; y < size; y += 1) {
+      for (let px = 0; px < size; px += 1) {
+        const k = (y * size + px) * 4 + 3;
+        const coarse = cell[(y >> 1) * ((size >> 1) + 1) + (px >> 1)];
+        const edge = Math.min(1, Math.min(px, size - 1 - px, y, size - 1 - y) / (size * 0.14));
+        let a = img.data[k] * edge * rows[y] * (1 - grain * coarse * 1.25) * (0.86 + 0.14 * r());
+        if (a < 14) a = 0; // tvrdší okraj: skvrna končí, nerozplývá se donekonečna
+        img.data[k] = a;
+      }
+    }
     x.putImageData(img, 0, 0);
     sprites.set(key, cv);
     return cv;
@@ -429,11 +452,11 @@ const STYLES = [
     void k;
     // moře: řídké setřené skvrny indiga
     const r = rnd(21);
-    for (let i = 0; i < 16; i += 1) stamp(p.indigo, r() * W, r() * H, 110 + r() * 90, 0.1, 0.6);
+    for (let i = 0; i < 12; i += 1) stamp(p.indigo, r() * W, r() * H, 200 + r() * 140, 0.14, 0.6);
     // hloubka kolem ostrova: tmavší věnec
     for (let i = 0; i < 26; i += 1) {
       const a = (i / 26) * Math.PI * 2;
-      stamp(p.indigo, 205 + Math.cos(a) * 96, 172 + Math.sin(a) * 66, 90, 0.2, 0.6);
+      stamp(p.indigo, 205 + Math.cos(a) * 96, 172 + Math.sin(a) * 66, 150, 0.26, 0.6);
     }
     // ostrov: vytřený do papíru, perová linka s lehkým chvěním (6× za sekundu)
     islePath(ctx);
@@ -452,38 +475,56 @@ const STYLES = [
     for (let i = 0; i < 9; i += 1) {
       const nx = noise(t * 0.18 + i * 3.1, i) - 0.5;
       const ny = noise(t * 0.14 + i * 1.7, i + 20) - 0.5;
-      stamp(p.shade, CLOUD.x - 70 + i * 17 + nx * 26, CLOUD.y - 6 + ny * 18 + (i % 2) * 8, 86 + (i % 3) * 22, flash.on > 0.5 ? 0.35 : p.dark ? 0.85 : 0.62, 0.45);
+      stamp(p.shade, CLOUD.x - 70 + i * 17 + nx * 26, CLOUD.y - 6 + ny * 18 + (i % 2) * 8, 150 + (i % 3) * 36, flash.on > 0.5 ? 0.35 : p.dark ? 0.9 : 0.7, 0.45);
       // stín bouře padá i na ostrov pod ní
-      if (i % 3 === 0) stamp(p.shade, CLOUD.x - 40 + i * 14 + nx * 20, 150 + ny * 16, 110, p.dark ? 0.5 : 0.22, 0.5);
+      if (i % 3 === 0) stamp(p.shade, CLOUD.x - 40 + i * 14 + nx * 20, 150 + ny * 16, 190, p.dark ? 0.55 : 0.25, 0.5);
     }
-    // déšť: tenké tušové čáry různé síly, splývají do mlhy
-    for (let a = 0; a < 3; a += 1) {
-      ctx.strokeStyle = rgba(p.ink, [0.75, 0.45, 0.25][a]);
-      ctx.lineWidth = [1.2, 0.8, 0.6][a];
-      ctx.beginPath();
-      for (const d of DROPS) {
-        if (d.a !== a) continue;
-        const f = (d.ph + t * d.sp * 0.8) % 1;
-        const x = rainArea.x0 + d.x * (rainArea.x1 - rainArea.x0) - f * 30;
-        const y = rainArea.y0 - 6 + f * (rainArea.y1 - rainArea.y0);
-        const len = 9 + d.sp * 9;
-        ctx.moveTo(x, y);
-        ctx.lineTo(x - len * 0.28, y + len);
+    // déšť: dlouhé rovné linky v pevném rytmu, přerušené do dvou tří úseků (rytmus z dřevořezu, síla čáry z monotypie)
+    const rainSets: Array<[number, number, number, number[], number]> = [
+      [0.78, 1.1, 9.5, [40, 8, 22, 10], 95],
+      [0.5, 0.8, 7.2, [28, 12, 34, 9], 78],
+      [0.3, 0.6, 5.6, [18, 10, 46, 14], 64],
+    ];
+    rainSets.forEach(([alpha, width, gap, dash, speed], gi) => {
+      ctx.strokeStyle = rgba(p.ink, alpha);
+      ctx.lineWidth = width;
+      ctx.setLineDash(dash);
+      // každá linka má vlastní fázi, jinak se mezery srovnají do vodorovného pruhu
+      for (let x = rainArea.x0 + gi * 3, n = 0; x < rainArea.x1; x += gap, n += 1) {
+        ctx.lineDashOffset = -t * speed - ((n * 37 + gi * 13) % 71);
+        ctx.beginPath();
+        const reach = 0.72 + ((n * 53 + gi * 29) % 28) / 100; // linky končí různě vysoko, déšť se ztrácí v mlze
+        ctx.moveTo(x, rainArea.y0 + 2);
+        ctx.lineTo(x - 44 * reach, rainArea.y0 + 2 + (224 - rainArea.y0) * reach);
+        ctx.stroke();
       }
-      ctx.stroke();
-    }
-    // pár jistých čar oblaku přes mlhu
-    ctx.strokeStyle = rgba(p.ink, 0.8);
-    ctx.lineWidth = 1.2;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(0, 0, W, CLOUD.y + 3);
-    ctx.clip();
-    ctx.setLineDash([60, 9, 34, 16]);
+    });
+    ctx.setLineDash([]);
+    // oblak: přerušená horní hrana a hustý krátký šraf základny, ze které padá déšť
+    const sway = Math.sin(t * 0.3) * 3;
+    ctx.strokeStyle = rgba(p.ink, p.dark ? 0.55 : 0.75);
+    ctx.lineWidth = 1.1;
+    ctx.setLineDash([26, 7, 9, 12]);
     ctx.lineDashOffset = boil % 2;
-    cloudPath(ctx, Math.sin(t * 0.3) * 3, 0);
+    ctx.beginPath();
+    for (let i = 0; i <= 40; i += 1) {
+      const x = CLOUD.x - 84 + i * 4.2 + sway;
+      const y = CLOUD.y - 20 - 8 * Math.abs(Math.sin(i * 0.31 + 0.6)) - 4 * noise(i * 0.4, 2);
+      if (i) ctx.lineTo(x, y);
+      else ctx.moveTo(x, y);
+    }
     ctx.stroke();
-    ctx.restore();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = rgba(p.ink, 0.7);
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    const rb2 = rnd(boil + 31);
+    for (let x = rainArea.x0 - 2; x < rainArea.x1 + 2; x += 2.6) {
+      const y = rainArea.y0 + (rb2() - 0.5) * 2.4;
+      ctx.moveTo(x + sway, y - 4);
+      ctx.lineTo(x + sway - 2.4, y + 4);
+    }
+    ctx.stroke();
     if (flash.on > 0) {
       if (flash.on > 0.5) stamp(p.gold, flash.pts[1][0], flash.pts[1][1] + 20, 150, 0.35, 0.3);
       ctx.strokeStyle = rgba(p.gold, Math.min(1, flash.on * 1.6));
@@ -496,7 +537,7 @@ const STYLES = [
     for (let i = 0; i < 12; i += 1) {
       const drift = ((t * (3 + (i % 4)) + i * 31) % 150) - 20;
       const y = 148 + (i % 5) * 15 + (noise(t * 0.1 + i, i) - 0.5) * 10;
-      stamp(p.paper, 236 + drift, y, 78 + (i % 3) * 20, 0.8, 0.25);
+      stamp(p.paper, 236 + drift, y, 130 + (i % 3) * 34, 0.85, 0.25);
     }
     ctx.strokeStyle = rgba(p.ink, 0.45);
     ctx.lineWidth = 0.8;

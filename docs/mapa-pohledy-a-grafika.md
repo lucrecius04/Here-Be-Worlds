@@ -52,7 +52,7 @@ Vyhlídka a Měřítko pohled nemají (překrývají se s Počasím a velikostí
 
 ### A4. Otevřené: jak ukázat Tajemství
 
-Majitel 2026-11-29 navrhl mlhu na ostrově zrušit a dát otazník jako u úkolu ve hře (nebo tajemství nechat jen v kartě). Oponentura téhož dne namítla, že otazník je herní značka a chybějící břeh je čistý jazyk atlasu. Obojí má pravdu v jiné věci: na základní mapě mezera rušila, ale v samostatném pohledu, kde nic jiného není, může být velká a čitelná. Návrh ke schválení: v pohledu Tajemství zmizí celá severní část ostrova (velikost podle Poznatelnosti), v mezeře prosvítá znak druhu tajemství a na jejím okraji stojí značka držitele, která je zároveň místem, kam se kliká. Samostatný otazník by pak nebyl potřeba. **Rozhodne majitel.**
+Majitel 2026-11-29 navrhl mlhu na ostrově zrušit a dát otazník jako u úkolu ve hře (nebo tajemství nechat jen v kartě). Oponentura téhož dne namítla, že otazník je herní značka a chybějící břeh je čistý jazyk atlasu. Obojí má pravdu v jiné věci: na základní mapě mezera rušila, ale v samostatném pohledu, kde nic jiného není, může být velká a čitelná. Návrh ke schválení (druhá oponentura 2026-11-29 ho podpořila a doplnila): v pohledu Tajemství severní část ostrova (velikost podle Poznatelnosti) přejede zrnitý tah setřené indigové mlhy, jako by ji kartograf zamazal; obrys břehu se na hraně skvrny přeruší do čárkované linky. Ve skvrně tlumeně prosvítá znak druhu tajemství a na zlomu břehu stojí ostrá, kontrastní značka držitele ve vrchní vrstvě SVG, která je zároveň místem, kam se kliká. Skvrna má nejmenší velikost v pixelech, aby na malém ostrově nezbyla jen čárka. Samostatný otazník by pak nebyl potřeba. **Rozhodne majitel; dokud neřekne jinak, počítá se s touto podobou.**
 
 ### A5. Zastávka plavby: čtyři zóny
 
@@ -207,11 +207,18 @@ Majitel chtěl najít vlastní styl mapy. Prošel jsem grafické jazyky, které 
 
 Proč: je to jediná kombinace, která je naše (stejná technika jako 60 kreseb u putování a v deníku plavby), odliší pohled od základní mapy na první pohled (čistá rytina × mapa zalitá mlhou) a mlha přesně odpovídá tomu, co pohled Počasí sděluje, totiž náladě. Čára nad ní hlídá, aby to zůstalo čitelné a ostré.
 
-Rizika a jak je hlídat: mlha nesmí zakrýt jména ostrovů (jména jsou ve vrchní vrstvě SVG a mají pod sebou papírový obrys); razítka mlhy se předkreslují jednou na motiv a velikost (B5.3), počet do 12 na ostrov; zrno je součást razítka, ne filtr.
+Rizika a jak je hlídat:
+
+- Mlha nesmí zakrýt jména ostrovů: jména jsou ve vrchní vrstvě SVG a mají pod sebou papírový obrys.
+- **Razítko není radiální přechod.** Hladká kulatá skvrna vypadá na tmavé ploše jako airbrush. Razítko je nepravidelný otisk složený z několika posunutých skvrn, s hrubým zrnem (shluky po dvou až třech pixelech), vodorovnými stopami po setření a okrajem, který končí, ne že se rozplývá donekonečna. Zrno je součást razítka, ne filtr.
+- **Málo velkých razítek, ne mnoho malých.** Dvanáct poloprůhledných vrstev přes sebe na jednom ostrově zbytečně zatěžuje grafiku telefonu. Na ostrov dvě až čtyři větší razítka, která už mají strukturu v sobě; předkreslují se jednou na motiv a velikost (B5.3).
+- **Oblak nemá obrys z obloučků** (vedle měkké skvrny působí odtrženě): jen přerušená linka horní hrany a hustý krátký šraf základny, ze které padá déšť.
+- **Déšť má rytmus dřevořezu a sílu čáry monotypie:** dlouhé rovné linky v pravidelných rozestupech, každá přerušená do dvou tří úseků s vlastní fází a jinou délkou, tři síly čáry.
+- **Slunce ve světlém motivu:** „setřeno na papír“ na papíře není vidět, pokud kolem není mlha. Ve světlém motivu proto slunce nesou zlaté paprsky a odlesky na hladině a kolem ostrova je slabý věnec mlhy, ze kterého je slunce vytřené; v tmavém motivu stačí světlé okno.
 
 ### Oponentura 2026-11-29
 
-Majitel přinesl vnější posudek této analýzy. Převzato: polarita světla v tmavém motivu (B6), vlastní silueta a směr tahu pro každé podnebí (B6), dvě úrovně čtení a rozpočet kontrastu (A2), filtr z legendy jako ztlumení na 15 % (A2), pět kreslených stupňů Vod a jednotná obálka linek, vějíř rozptylu u Kompasu, svazek proudnic místo pruhu se šipkami (A3), kotvení kouře (B8), čtyři zóny zastávky plavby (A5), střídání předpočítaných variant šrafy (B6). Nepřevzato: jiné názvy držitelů a jiné znaky tajemství (držíme se `triad-types.json` a značek, které už máme), druhá „stínová“ střelka pro vyjmenované světy (v datech je jen pět stupňů Reality, nic ručního), křížky skal u Vod (majitele mátly), zákaz jakékoli měkkosti (kolize s doporučenou monotypií; rozhodne výběr stylu ve vzorníku). K rozhodnutí majiteli: podoba Tajemství (A4).
+Majitel přinesl vnější posudek této analýzy. Převzato: polarita světla v tmavém motivu (B6), vlastní silueta a směr tahu pro každé podnebí (B6), dvě úrovně čtení a rozpočet kontrastu (A2), filtr z legendy jako ztlumení na 15 % (A2), pět kreslených stupňů Vod a jednotná obálka linek, vějíř rozptylu u Kompasu, svazek proudnic místo pruhu se šipkami (A3), kotvení kouře (B8), čtyři zóny zastávky plavby (A5), střídání předpočítaných variant šrafy (B6). Nepřevzato: jiné názvy držitelů a jiné znaky tajemství (držíme se `triad-types.json` a značek, které už máme), druhá „stínová“ střelka pro vyjmenované světy (v datech je jen pět stupňů Reality, nic ručního), křížky skal u Vod (majitele mátly), zákaz jakékoli měkkosti (kolize s doporučenou monotypií; rozhodne výběr stylu ve vzorníku). K rozhodnutí majiteli: podoba Tajemství (A4). Druhá oponentura téhož dne (k vzorníku): potvrdila C pro náladu a D pro Vody, Kompas a značky; převzato hrubší razítko bez radiálního přechodu, oblak bez obloučků, rytmus deště z dřevořezu, slunce ve světlém motivu přes zlato, málo velkých razítek kvůli telefonu a nejmenší velikost skvrny tajemství (vše výše v rizicích a v A4). Vzorník je podle toho upravený.
 
 ### Cílové zařízení
 
