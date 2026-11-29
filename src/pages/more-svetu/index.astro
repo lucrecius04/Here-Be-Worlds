@@ -10,14 +10,16 @@ import { chapters } from '../../lib/worlds';
 import { kinWorlds as worlds } from '../../lib/kin-worlds';
 import { kinshipRanking } from '../../lib/compare';
 import { ICONIC } from '../../lib/sky';
-import { islandRadius, isArchipelago, regionLines, depthLines, onLand, seededRandom, CHART_W, CHART_H } from '../../lib/sea-chart';
+import { islandRadius, isArchipelago, regionLines, depthLines, onLand, seededRandom, wreckSpots, depthReach, CHART_W, CHART_H } from '../../lib/sea-chart';
+import { worldWrecks } from '../../lib/sea-wrecks';
+import legendData from '../../../data/meta/sea-legends.json';
 import { voyageLog } from '../../lib/voyage-log';
 import { trailImages } from '../../lib/trail-images';
 import { climateOf, landmarkOf, fogSpan, level, REEF_COUNT, COMPASS_DEVIATION } from '../../lib/sea-signs';
 import themeTaxonomy from '../../../data/meta/theme-taxonomy.json';
 import { TRAILS, trailSlug } from '../../lib/trails';
 import { publishedEssayFor } from '../../lib/trail-pages';
-import { MYSTERY_HOLDERS, MYSTERY_KINDS, WORLD_TRIAD_TYPES } from '../../lib/triad-types';
+import { MYSTERY_HOLDERS, MYSTERY_KINDS, WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_TYPES } from '../../lib/triad-types';
 import { formatDuration } from '../../lib/deep-time';
 import { windingPath } from '../../lib/sky';
 import { uiT } from '../../lib/i18n';
@@ -106,6 +108,15 @@ const islands = published
     };
   });
 
+/* Vraky (pohled Vraky): fundamentální události z Hlubiny času, každá na lince hloubky podle svého stáří. */
+const plainIslands = islands.map((i) => ({ id: i.id, x: i.x, y: i.y, r: i.r, arch: i.arch }));
+const wrecks: Record<string, Array<Omit<ReturnType<typeof worldWrecks>[number], 'text' | 'ring'> & { x: number; y: number }>> = {};
+for (const i of islands) {
+  const list = worldWrecks(i.id);
+  const spots = wreckSpots(plainIslands.find((p) => p.id === i.id)!, list.map((w) => w.ring), i.depth, i.myth, plainIslands);
+  wrecks[i.id] = list.map(({ text: _text, ring: _ring, ...w }, k) => ({ ...w, x: spots[k].x, y: spots[k].y }));
+}
+
 /* Proudy: témata, která sdílí aspoň tři ostrovy (s menším počtem by proud byl jen spojnicí). */
 const themes = (themeTaxonomy.themes as Array<{ slug: string; label: { cs?: string; en: string } }>)
   .map((th) => ({ slug: th.slug, label: th.label, count: islands.filter((i) => i.themes.includes(th.slug)).length }))
@@ -127,6 +138,58 @@ const regions = chapters
       light: c.accent.light,
       dark: c.accent.dark,
       count: islands.filter((i) => i.chapterId === c.id).length,
+    };
+  });
+
+/* Příšery (pohled Příšery): legenda o motivu, který sdílejí tři blízké ostrovy. Bez schválení majitelem jen s ?navrh.
+   Poloha: od středu trojice k nejbližšímu volnému moři (mimo ostrovy s jejich hloubkami a jménem a dál od jiných příšer). */
+type LegendRaw = (typeof legendData.legends)[number];
+const legendPlaced: Array<{ x: number; y: number }> = [];
+const legends = (legendData.legends as LegendRaw[])
+  .filter((l) => l.worlds.every((id) => islands.some((i) => i.id === id)))
+  .map((l) => {
+    const trio = l.worlds.map((id) => islands.find((i) => i.id === id)!);
+    const cx = trio.reduce((a, i) => a + i.x, 0) / trio.length;
+    const cy = trio.reduce((a, i) => a + i.y, 0) / trio.length;
+    const free = (x: number, y: number) =>
+      x > 90 && x < CHART_W - 90 && y > 80 && y < CHART_H - 80 &&
+      islands.every((i) => Math.hypot(x - i.x, y - i.y) > (i.arch ? i.r * 1.36 : i.r) + depthReach(i.depth, i.myth) + 46) &&
+      islands.every((i) => !(Math.abs(x - i.x) < 80 && y > i.y && y - i.y < i.r + 60)) &&
+      legendPlaced.every((p) => Math.hypot(x - p.x, y - p.y) > 150) &&
+      regions.every((r) => !(Math.abs(x - r.x) < 150 && Math.abs(y - r.y) < 40));
+    let at = { x: Math.round(cx), y: Math.round(cy) };
+    search: for (let d = 0; d < 320; d += 6) {
+      for (let k = 0; k < 24; k += 1) {
+        const a = (k / 24) * Math.PI * 2;
+        const x = Math.round(cx + Math.cos(a) * d);
+        const y = Math.round(cy + Math.sin(a) * d * 0.8);
+        if (free(x, y)) {
+          at = { x, y };
+          break search;
+        }
+      }
+    }
+    legendPlaced.push(at);
+    const label = (list: Array<{ id: string; label: { cs?: string; en: string } }>) => list.find((x) => x.id === l.motif.type)?.label;
+    const motifLabel = l.motif.kind === 'sin' ? label(SIN_TYPES) : l.motif.kind === 'dilemma' ? label(DILEMMA_TYPES) : label(MYSTERY_KINDS);
+    const motifKind =
+      l.motif.kind === 'sin'
+        ? { cs: 'Prvotní hřích', en: 'Original sin' }
+        : l.motif.kind === 'dilemma'
+          ? { cs: 'Ústřední dilema', en: 'Central dilemma' }
+          : { cs: 'Hlavní tajemství', en: 'Ultimate mystery' };
+    return {
+      id: l.id,
+      x: at.x,
+      y: at.y,
+      worlds: l.worlds,
+      creature: l.creature,
+      epithet: l.epithet,
+      motif: { label: motifLabel ?? { en: l.motif.type }, kind: motifKind, href: l.motif.kind === 'mystery' ? '/galerie-triad/#hlavni-tajemstvi' : `/galerie-triad/#${l.motif.type}` },
+      lead: l.lead,
+      parts: l.parts as Record<string, { cs: string; en: string }>,
+      close: l.close,
+      approved: l.approved,
     };
   });
 
@@ -167,7 +230,7 @@ const stamp = `${today.getDate()}. ${today.getMonth() + 1}. ${today.getFullYear(
     (function () {
       try {
         var q = location.search;
-        if (/[?&](ostrov|plavba|kraj|pohled|jen|proud)=/.test(q)) return;
+        if (/[?&](ostrov|plavba|kraj|pohled|jen|proud|prisera)=/.test(q)) return;
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (sessionStorage.getItem('hbw_sea_intro')) return;
         var el = document.documentElement;
@@ -188,5 +251,7 @@ const stamp = `${today.getDate()}. ${today.getMonth() + 1}. ${today.getFullYear(
     waves={waves}
     stamp={stamp}
     daily={published.map((w) => w.id)}
+    wrecks={wrecks}
+    legends={legends}
   />
 </BaseLayout>

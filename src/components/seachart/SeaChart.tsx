@@ -21,6 +21,8 @@ import type { FogSpec, Harbour, IslandShape } from '../../lib/sea-chart';
 import { CLIMATES, LANDMARKS, LENSES, LENS_HUES, isLens, FOG_WORDS, WATER_WORDS, COMPASS_WORDS } from '../../lib/sea-signs';
 import type { Climate, Landmark, LensId } from '../../lib/sea-signs';
 import { LensIcon, LensKey, LensMarks, LensNote, lensGroups, lensValues } from './lenses';
+import type { Legend, WreckMark } from './lenses';
+import { LegendHits, LegendMarks, TalePanel, WreckHits, WreckMarks, WreckNote } from './depths';
 import { FxLayer } from './fx/FxLayer';
 import type { FxFlow, FxFrame, FxIsland, FxLens } from './fx/FxLayer';
 import { ClimateGlyph, Compass, LandmarkGlyph, MysteryGlyph } from './glyphs';
@@ -79,6 +81,9 @@ type Island = {
   themes: string[];
   /** Putování, která světem procházejí. */
   trails: string[];
+  /** Vraky a příšery (doplní se z props `wrecks` a `legends`). */
+  wrecks: WreckMark[];
+  legends: string[];
 };
 
 type Trail = {
@@ -127,7 +132,7 @@ type Theme = { slug: string; label: LocalizedString; count: number };
 
 type Props = {
   base: string;
-  islands: Island[];
+  islands: Array<Omit<Island, 'wrecks' | 'legends'>>;
   regions: Region[];
   trails: Trail[];
   /** Témata pro mořské proudy (sdílí je aspoň tři ostrovy). */
@@ -139,6 +144,10 @@ type Props = {
   stamp: string;
   /** Pořadí publikovaných světů jako na titulní straně (z něj se počítá Svět dne = maják). */
   daily: string[];
+  /** Vraky u ostrovů (pohled Vraky). */
+  wrecks: Record<string, WreckMark[]>;
+  /** Příšery (pohled Příšery); neschválené jen s ?navrh v adrese. */
+  legends: Legend[];
 };
 
 type View = { x: number; y: number; w: number };
@@ -715,8 +724,18 @@ function LogPage({
   );
 }
 
-export default function SeaChart({ base, islands, regions, trails, themes, rose, empty, waves, stamp, daily }: Props) {
+export default function SeaChart({ base, islands: rawIslands, regions, trails, themes, rose, empty, waves, stamp, daily, wrecks, legends: allLegends }: Props) {
   const locale = useLocale();
+  /* příšery: schválené legendy, s ?navrh v adrese i návrhy (jen prohlížeč toho, kdo ho zapne) */
+  const [draftLegends, setDraftLegends] = useState(false);
+  useEffect(() => {
+    setDraftLegends(new URLSearchParams(window.location.search).has('navrh'));
+  }, []);
+  const legends = useMemo(() => allLegends.filter((l) => l.approved || draftLegends), [allLegends, draftLegends]);
+  const islands = useMemo(
+    () => rawIslands.map((i) => ({ ...i, wrecks: wrecks[i.id] ?? [], legends: legends.filter((l) => l.worlds.includes(i.id)).map((l) => l.id) })),
+    [rawIslands, wrecks, legends],
+  );
   if (dbg.on) dbg.renders++;
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -835,6 +854,10 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   /* při plavbě je místa málo (deník, zastávka): výklad značek plavby začíná sbalený */
   const [voyageKeyOpen, setVoyageKeyOpen] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  /* pod hladinou: otevřený vrak (pohled Vraky) a otevřená legenda příšery (pohled Příšery) */
+  const [wreckOpen, setWreckOpen] = useState<{ island: string; key: string } | null>(null);
+  const [tale, setTale] = useState<string | null>(null);
+  const [taleHover, setTaleHover] = useState<string | null>(null);
   /* loď je kreslená přídí doleva; když pluje doprava, otočí se */
   const [boatRight, setBoatRight] = useState(false);
   const boatX = useRef<number | null>(null);
@@ -842,6 +865,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
 
   const byId = useMemo(() => new Map(islands.map((i) => [i.id, i])), [islands]);
   const regionById = useMemo(() => new Map(regions.map((r) => [r.id, r])), [regions]);
+  const regionHues = useMemo(() => new Map(regions.map((r) => [r.id, hueStyle(r.light, r.dark)])), [regions]);
   const trailById = useMemo(() => new Map(trails.map((tr) => [tr.id, tr])), [trails]);
   const plan = useMemo(() => harbourPlan(islands, trails), [islands, trails]);
 
@@ -1140,7 +1164,10 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     else if (proud && themes.some((th) => th.slug === proud)) setTimeout(() => startCurrent(proud), 60);
     else if (isLens(pohled) && pohled !== 'mapa') {
       if (pohled === 'proudy') chooseLens('proudy');
-      else {
+      else if (pohled === 'prisery') {
+        setLens(pohled);
+        if (jen) setTimeout(() => openTale(jen), 60);
+      } else {
         setLens(pohled);
         if (jen) setOnly(jen);
       }
@@ -1374,6 +1401,9 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       setOnly(null);
       setKeyHover(null);
       setNote(null);
+      setWreckOpen(null);
+      setTale(null);
+      setTaleHover(null);
       setLegend(false);
       setLens(id);
       setTouched(true);
@@ -1389,12 +1419,19 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
         focusRegion(region === value ? null : value);
         return;
       }
+      if (lens === 'prisery') {
+        if (tale === value) closeTale();
+        else openTale(value);
+        return;
+      }
+      if (lens === 'vraky') setWreckOpen(null);
       const next = only === value ? null : value;
       setOnly(next);
       setNote(null);
       writeUrl({ jen: next });
     },
-    [lens, only, region, focusRegion],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lens, only, region, focusRegion, tale],
   );
 
   /** Klik na ostrov: v pohledu Ostrovy plná karta, v ostatních malé okno s odpovědí pohledu. */
@@ -1407,6 +1444,8 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       const isl = byId.get(id);
       if (!isl) return;
       setNote(id);
+      setWreckOpen(null);
+      setTale(null);
       setTouched(true);
       if (fly) {
         const w = Math.min(viewRef.current.w, narrow ? 520 : 760);
@@ -1415,6 +1454,44 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     },
     [lens, pick, byId, narrow, aspect, flyTo],
   );
+
+  /** Vrak: okno u něj (výňatek z kroniky); šipky v okně projdou vraky ostrova po řadě. */
+  const openWreck = useCallback((island: string, key: string) => {
+    setNote(null);
+    setTale(null);
+    setWreckOpen({ island, key });
+    setTouched(true);
+  }, []);
+
+  /** Příšera: list s legendou vlevo a pohled, ve kterém je vidět příšera i její tři ostrovy. */
+  const openTale = useCallback(
+    (id: string) => {
+      const l = allLegends.find((x) => x.id === id);
+      if (!l) return;
+      setNote(null);
+      setWreckOpen(null);
+      setTale(id);
+      setTouched(true);
+      writeUrl({ jen: id });
+      const pts = [[l.x, l.y], ...l.worlds.map((w) => byId.get(w)).filter(Boolean).map((i) => [i!.x, i!.y])];
+      const xs = pts.map((p) => p[0]);
+      const ys = pts.map((p) => p[1]);
+      const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+      const span = Math.max(Math.max(...xs) - Math.min(...xs) + 220, (Math.max(...ys) - Math.min(...ys) + 200) / aspect);
+      // list legendy leží vpravo jako karta ostrova (na telefonu dole): obsah posunout doleva, na telefonu nahoru
+      const w = Math.min(CHART_W, Math.max(narrow ? 420 : 620, span * (narrow ? 1.05 : 1.7)));
+      const shiftX = narrow ? 0 : w * 0.16;
+      const shiftY = narrow ? w * aspect * 0.18 : 0;
+      flyTo({ x: cx - w / 2 + shiftX, y: cy - (w * aspect) / 2 + shiftY, w });
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [allLegends, byId, aspect, narrow, flyTo],
+  );
+  const closeTale = useCallback(() => {
+    setTale(null);
+    writeUrl({ jen: null });
+  }, []);
 
   /** Loď propluje kus úseku k (od t0 do t1, 0 = výchozí přístav, 1 = cílový), pohled ji sleduje a za ní zůstává brázda. */
   const sailLeg = useCallback(
@@ -1750,11 +1827,15 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     pinch: number | null;
     downOn: string | null;
     harbour: [string, string] | null;
+    wreck: string | null;
+    legend: string | null;
   }>({
     moved: 0,
     pinch: null,
     downOn: null,
     harbour: null,
+    wreck: null,
+    legend: null,
   });
   const lastTap = useRef(0);
 
@@ -1773,6 +1854,8 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       pinch: null,
       downOn: single ? (islandEl?.getAttribute('data-island') ?? null) : null,
       harbour: single && harbourEl ? [harbourEl.getAttribute('data-voyage')!, harbourEl.getAttribute('data-at')!] : null,
+      wreck: single ? ((e.target as Element).closest('[data-wreck]')?.getAttribute('data-wreck') ?? null) : null,
+      legend: single ? ((e.target as Element).closest('[data-legend]')?.getAttribute('data-legend') ?? null) : null,
     };
   };
 
@@ -1831,8 +1914,14 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     if (was === 1 && gesture.current.moved <= 5) {
       const id = gesture.current.downOn;
       const harbour = gesture.current.harbour;
+      const wreckHit = gesture.current.wreck;
+      const legendHit = gesture.current.legend;
       const now = performance.now();
-      if (harbour) {
+      if (wreckHit) {
+        const [wi, wk] = wreckHit.split('|');
+        openWreck(wi, wk);
+      } else if (legendHit) openTale(legendHit);
+      else if (harbour) {
         // kotva: vyplout po putování, nebo (na jeho trase) doplout k tomuto ostrovu
         if (voyage === harbour[0] && activeTrail) goStop(activeTrail.stops.indexOf(harbour[1]));
         else startVoyage(harbour[0]);
@@ -1841,6 +1930,8 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
         const r = wrapRef.current!.getBoundingClientRect();
         zoomAt(1.8, e.clientX - r.left, e.clientY - r.top);
       } else if (note) setNote(null);
+      else if (wreckOpen) setWreckOpen(null);
+      else if (tale) closeTale();
       else if (selected) deselect();
       lastTap.current = now;
     }
@@ -1850,6 +1941,8 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   escRef.current = () => {
     if (legend) setLegend(false);
     else if (note) setNote(null);
+    else if (wreckOpen) setWreckOpen(null);
+    else if (tale) closeTale();
     else if (selected) deselect();
     else if (voyage) startVoyage(null);
     else if (current) startCurrent(null);
@@ -1908,12 +2001,18 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   /* pohled je zapnutý jen mimo plavbu: plavba ukazuje čistou mapu a u zastávky všechny značky najednou */
   const lensOn = lens !== 'mapa' && !activeTrail;
   const noted = note ? (byId.get(note) ?? null) : null;
-  const keyGroups = useMemo(() => lensGroups(lens, islands, regions, locale), [lens, islands, regions, locale]);
+  const taleLegend = tale ? (legends.find((l) => l.id === tale) ?? null) : null;
+  const wreckIsland = wreckOpen ? (byId.get(wreckOpen.island) ?? null) : null;
+  const openedWreck = wreckIsland ? (wreckIsland.wrecks.find((w) => w.key === wreckOpen!.key) ?? null) : null;
+  const keyGroups = useMemo(() => lensGroups(lens, islands, regions, locale, legends), [lens, islands, regions, locale, legends]);
+  /* příšera, která svítí: vybraná, nebo pod kurzorem (na mapě či v legendě) */
+  const litLegend = lens === 'prisery' ? (tale ?? taleHover ?? keyHover) : null;
+  const litWorlds = litLegend ? (legends.find((l) => l.id === litLegend)?.worlds ?? null) : null;
   /* plátno pohledu: v každém pohledu kromě Ostrovů; při plavbě jen ostrov, u kterého loď stojí, a u něj vody, dominanta,
      počasí i kompas, jeden po druhém (A5). Tajemství se na zastávce nekreslí, je v deníku jako Za mlhou. */
   const fxLenses = useMemo<FxLens[]>(() => {
     if (activeTrail) return stopIsland ? ['vody', 'moc', 'pocasi', 'kompas'] : [];
-    return lens === 'mapa' ? [] : [lens];
+    return lens === 'mapa' || lens === 'prisery' ? [] : [lens];
   }, [lens, activeTrail, stopIsland]);
   const fxIslands = useMemo<FxIsland[]>(() => {
     if (!fxLenses.length || fxLenses[0] === 'proudy') return [];
@@ -1951,13 +2050,20 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
         compass: sh.compass,
         rings: withRings ? waterRings(i.id, i.x, i.y, i.r, i.arch) : [],
         fog,
+        wrecks: fxLenses.includes('vraky') ? i.wrecks.map((w) => ({ x: w.x, y: w.y, band: w.band })) : undefined,
       };
     };
     if (activeTrail) {
       const at = stopIsland ? byId.get(stopIsland) : null;
       return at ? [pick(at)] : [];
     }
-    return (fxLenses[0] === 'tajemstvi' ? islands.filter((i) => i.fog && shapes.get(i.id)?.fog) : islands).map(pick);
+    return (
+      fxLenses[0] === 'tajemstvi'
+        ? islands.filter((i) => i.fog && shapes.get(i.id)?.fog)
+        : fxLenses[0] === 'vraky'
+          ? islands.filter((i) => i.wrecks.length)
+          : islands
+    ).map(pick);
   }, [fxLenses, activeTrail, stopIsland, islands, byId, shapes]);
   /* mořský proud v plátně: úseky mezi ostrovy s tématem */
   const fxFlows = useMemo<FxFlow[]>(
@@ -1970,21 +2076,34 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     if (!lensOn) return null;
     const map = new Map<string, CSSProperties>();
     for (const i of islands) {
-      const value = lens === 'proudy' ? (current && i.themes.includes(current) ? 'proud' : null) : lensValues(i, lens).find((v) => LENS_HUES[v]);
+      const value =
+        lens === 'proudy'
+          ? current && i.themes.includes(current)
+            ? 'proud'
+            : null
+          : lens === 'prisery'
+            ? litWorlds?.includes(i.id)
+              ? 'prisera'
+              : null
+            : lens === 'vraky'
+              ? null
+              : lensValues(i, lens).find((v) => LENS_HUES[v]);
       const h = value ? LENS_HUES[value] : null;
       if (h) map.set(i.id, hueStyle(h.light, h.dark));
     }
     return map.size ? map : null;
-  }, [lensOn, lens, islands, current]);
+  }, [lensOn, lens, islands, current, litWorlds]);
   const focusIds = useMemo(() => {
     if (sel) return new Set([sel.id, ...sel.kin.map((k) => k.id)]);
     if (activeTrail) return new Set(activeTrail.stops);
     if (current) return new Set(currentStops);
+    if (lens === 'prisery') return litWorlds ? new Set(litWorlds) : null;
+    if (lens === 'vraky' && wreckOpen) return new Set([wreckOpen.island]);
     // legenda: najetí na řádek zvýrazní ostrovy s hodnotou, klik je nechá pracovat samotné
     const value = lens === 'mapa' ? (keyHover ?? region) : lens === 'proudy' ? null : (keyHover ?? only);
     if (value) return new Set(islands.filter((i) => lensValues(i, lens).includes(value)).map((i) => i.id));
     return null;
-  }, [sel, activeTrail, region, islands, current, currentStops, lens, keyHover, only]);
+  }, [sel, activeTrail, region, islands, current, currentStops, lens, keyHover, only, litWorlds, wreckOpen]);
   const stopId = activeTrail && !sel ? (activeTrail.stops[stop] ?? null) : null;
 
   /* skutečných jednotek mapy na pixel (pro okna a plátno nad mapou) */
@@ -2180,7 +2299,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       <DebugPanel target={wrapRef} />
       <div className="sc-bar">
         <div className="sc-lenses" role="toolbar" aria-label={locale === 'cs' ? 'Pohledy mapy' : 'Chart lenses'}>
-          {LENSES.map((l) => (
+          {LENSES.filter((l) => l.id !== 'prisery' || legends.length).map((l) => (
             <button
               key={l.id}
               type="button"
@@ -2268,7 +2387,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       </div>
 
       <div
-        className={`sc-frame${narrow ? ' is-narrow' : ''}${short ? ' is-short' : ''}${sel ? ' has-card' : ''}${activeTrail ? ' has-voyage' : ''}${lensOn ? ' is-lens' : ''}`}
+        className={`sc-frame${narrow ? ' is-narrow' : ''}${short ? ' is-short' : ''}${sel || (taleLegend && lensOn) ? ' has-card' : ''}${activeTrail ? ' has-voyage' : ''}${lensOn ? ' is-lens' : ''}`}
         data-lens={lens}
         ref={wrapRef}
         onKeyDown={onKey}
@@ -2367,6 +2486,10 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
               aria-hidden="true"
             />
           ) : null}
+
+          {/* vraky a příšery: místa ke klepnutí (kresba je ve vrchní vrstvě, ta nic nechytá) */}
+          {lensOn && lens === 'vraky' ? <WreckHits islands={islands} upp={upp} locale={locale} onPick={openWreck} /> : null}
+          {lensOn && lens === 'prisery' ? <LegendHits legends={legends} upp={upp} locale={locale} onPick={openTale} onHover={setTaleHover} /> : null}
 
           {/* na volném moři se společným tématem nese loď proud */}
           {activeTrail && curStep?.kind === 'sea' && activeTrail.log?.seas[curStep.k]?.bridge.current && legFlows[curStep.k] ? (
@@ -2481,6 +2604,8 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
             </radialGradient>
           </defs>
           <LensMarks lens={lensOn ? lens : 'mapa'} islands={islands} shapes={shapes} upp={upp} markPx={markPx} focusIds={focusIds} stopIsland={stopIsland} />
+          {lensOn && lens === 'vraky' ? <WreckMarks islands={islands} upp={upp} band={keyHover ?? only} open={wreckOpen} island={note} /> : null}
+          {lensOn && lens === 'prisery' ? <LegendMarks legends={legends} byId={byId} upp={upp} active={tale} hover={taleHover ?? keyHover} locale={locale} /> : null}
           {/* jméno mořského proudu na jeho nejdelším úseku (proud sám kreslí plátno) */}
           {lens === 'proudy' && currentTheme && currentLabelLeg >= 0 ? (
             <g className="sc-current" aria-hidden="true">
@@ -2561,8 +2686,8 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
           lens={lens}
           locale={locale}
           groups={activeTrail ? [] : keyGroups}
-          active={activeTrail ? null : lens === 'mapa' ? region : only}
-          open={activeTrail ? voyageKeyOpen && !sel : keyOpen && !sel}
+          active={activeTrail ? null : lens === 'mapa' ? region : lens === 'prisery' ? tale : only}
+          open={activeTrail ? voyageKeyOpen && !sel : keyOpen && !sel && !(lensOn && taleLegend)}
           onOpen={() => {
             if (sel) {
               deselect();
@@ -2703,6 +2828,40 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
             onTheme={startCurrent}
             onCard={() => pick(noted.id)}
             onClose={() => setNote(null)}
+            legends={legends}
+            onWreck={(key) => openWreck(noted.id, key)}
+            onLegend={openTale}
+          />
+        ) : null}
+
+        {lensOn && lens === 'vraky' && wreckIsland && openedWreck ? (
+          <WreckNote
+            island={wreckIsland}
+            wreck={openedWreck}
+            locale={locale}
+            base={base}
+            at={{ x: (openedWreck.x - view.x) / viewUpp, y: (openedWreck.y - view.y) / viewUpp }}
+            frame={size}
+            onStep={(dir) => {
+              const k = wreckIsland.wrecks.findIndex((w) => w.key === openedWreck.key) + dir;
+              const next = wreckIsland.wrecks[k];
+              if (next) setWreckOpen({ island: wreckIsland.id, key: next.key });
+            }}
+            onIsland={() => pickIsland(wreckIsland.id)}
+            onClose={() => setWreckOpen(null)}
+          />
+        ) : null}
+
+        {lensOn && lens === 'prisery' && taleLegend ? (
+          <TalePanel
+            legend={taleLegend}
+            islands={byId}
+            hues={regionHues}
+            locale={locale}
+            base={base}
+            draft={draftLegends}
+            onIsland={(id) => pick(id)}
+            onClose={closeTale}
           />
         ) : null}
 
@@ -2871,8 +3030,8 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
                 </dt>
                 <dd>
                   {locale === 'cs'
-                    ? 'Pohledy nad mapou: každý ukáže přes všechny ostrovy jedinou vrstvu. Počasí je nálada světa, Moc původ moci, Tajemství hlavní tajemství, Vody morálka, Kompas realita a Proudy téma. Legenda vpravo dole patří vždy k zapnutému pohledu; klik na její řádek nechá vidět jen ostrovy s tou hodnotou.'
-                    : 'The lenses above the chart each show a single layer across all islands. Weather is the mood of a world, Power its source of power, Mystery its ultimate mystery, Waters its morality, Compass its reality and Currents a theme. The legend in the lower right always belongs to the active lens; click a row to see only the islands with that value.'}
+                    ? 'Pohledy nad mapou: každý ukáže přes všechny ostrovy jedinou vrstvu. Počasí je nálada světa, Moc původ moci, Tajemství hlavní tajemství, Vody morálka, Kompas realita, Proudy téma a Vraky fundamentální události, na kterých svět stojí: vrak leží na lince hloubky podle toho, jak dávno se to stalo, zatopená svatyně patří mýtickému času. Legenda vpravo dole patří vždy k zapnutému pohledu; klik na její řádek nechá vidět jen ostrovy s tou hodnotou.'
+                    : 'The lenses above the chart each show a single layer across all islands. Weather is the mood of a world, Power its source of power, Mystery its ultimate mystery, Waters its morality, Compass its reality, Currents a theme and Wrecks the fundamental events a world stands on: a wreck lies on the depth line matching how long ago it happened, a sunken shrine belongs to mythic time. The legend in the lower right always belongs to the active lens; click a row to see only the islands with that value.'}
                 </dd>
               </div>
               <div>

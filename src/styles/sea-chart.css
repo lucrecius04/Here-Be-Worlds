@@ -3764,3 +3764,457 @@ html.sc-locked body {
 .sc-card__today {
   color: var(--sc-gold);
 }
+
+/* =====================================================================
+   Pod hladinou (2026-11-29, návrh B17 v docs/mapa-pohledy-a-grafika.md):
+   Vraky = fundamentální události jednoho světa, Příšery = legenda o motivu tří sousedních ostrovů.
+   ===================================================================== */
+
+/* vrak a svatyně: rytá kresba v barvě stáří, pod hladinou tlumeně */
+.sc-wreck {
+  --tone: color-mix(in srgb, var(--hue) 78%, var(--sc-ink));
+  transition: opacity 0.35s ease;
+}
+
+.sc-wreck .sg-line,
+.sc-wreck .sg-hair,
+.sc-legend .sg-line,
+.sc-legend .sg-hair {
+  stroke: var(--tone);
+}
+
+.sc-wreck .sg-ink,
+.sc-legend .sg-ink {
+  fill: var(--tone);
+}
+
+.sc-wreck .sg-fill,
+.sc-legend .sg-fill {
+  fill: color-mix(in srgb, var(--hue) 12%, var(--sc-chart));
+}
+
+.sc-wreck .sg-hue,
+.sc-legend .sg-hue {
+  fill: var(--hue);
+}
+
+.sc-wreck .sg-under,
+.sc-legend .sg-under {
+  stroke-opacity: 0.45;
+}
+
+.sc-wreck .sg-surface,
+.sc-legend .sg-surface {
+  stroke: var(--sc-muted);
+}
+
+.sc-wreck.is-dim {
+  opacity: 0.16;
+}
+
+.sc-wreck__ring {
+  fill: none;
+  stroke: var(--hue);
+  stroke-width: 1.3;
+  stroke-dasharray: 2 2.4;
+  vector-effect: non-scaling-stroke;
+}
+
+/* příšery: rumělka starých map, pomalu se pohupují (po krocích, plynulý pohyb patří plátnu) */
+.sc-legend {
+  --tone: color-mix(in srgb, var(--hue) 80%, var(--sc-ink));
+  transition: opacity 0.35s ease;
+}
+
+.sc-legend.is-dim {
+  opacity: 0.32;
+}
+
+.sc-legend__bob {
+  animation: sc-legend-bob 3.6s steps(4, jump-none) infinite alternate;
+}
+
+.sc-legend:nth-child(2n) .sc-legend__bob {
+  animation-duration: 4.4s;
+  animation-delay: -1.3s;
+}
+
+.sc-legend:nth-child(3n) .sc-legend__bob {
+  animation-duration: 5.1s;
+  animation-delay: -2.2s;
+}
+
+@keyframes sc-legend-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1.6px);
+  }
+}
+
+.sc-legend__name {
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: var(--tone);
+  stroke: var(--sc-chart);
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+
+.sc-legend__thread {
+  stroke: var(--hue);
+  stroke-width: 1.2;
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  animation: sc-mark-in 0.4s ease-out;
+}
+
+/* legenda: drobná poznámka pod řádkem (pásmo stáří vraku) */
+.sc-key__note {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  color: var(--sc-muted);
+  line-height: 1.25;
+}
+
+/* okno u ostrova v pohledu Vraky: vraky od nejstaršího */
+.sc-note__wrecks {
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-note__wrecks li {
+  border-left: 3px solid var(--hue);
+}
+
+.sc-note__wrecks li + li {
+  margin-top: 0.2rem;
+}
+
+.sc-note__wrecks button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sc-note__wrecks button:hover,
+.sc-note__wrecks button:focus-visible {
+  background: color-mix(in srgb, var(--hue) 12%, transparent);
+}
+
+.sc-note__wreck-title {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  color: var(--sc-ink);
+}
+
+.sc-note__wreck-age {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+
+.sc-note__legend {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sc-note__legend svg {
+  flex: none;
+  width: 3rem;
+  height: 1.8rem;
+  overflow: visible;
+}
+
+.sc-note__legend span {
+  display: flex;
+  flex-direction: column;
+}
+
+.sc-note__legend strong {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sc-ink);
+}
+
+.sc-note__legend em {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  color: var(--sc-muted);
+}
+
+.sc-note__legend:hover strong,
+.sc-note__legend:focus-visible strong {
+  color: var(--color-accent);
+}
+
+/* okno u vraku: výňatek z kroniky */
+.sc-wnote {
+  width: 20rem;
+  border-top-color: var(--hue);
+}
+
+.sc-wnote__island {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--sc-ink);
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+.sc-wnote__when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.6rem;
+  margin: -0.25rem 0 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--hue) 70%, var(--sc-ink));
+}
+
+.sc-wnote__text {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--sc-ink);
+  max-height: 13.5em;
+  overflow: auto;
+}
+
+.sc-wnote__src {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+
+.sc-wnote__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.sc-wnote__links a {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+}
+
+.sc-wnote__steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  color: var(--sc-muted);
+}
+
+.sc-wnote__steps button {
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  color: var(--sc-ink);
+  cursor: pointer;
+}
+
+.sc-wnote__steps button:disabled {
+  color: var(--color-line);
+  cursor: default;
+}
+
+.sc-wnote__steps button:not(:disabled):hover,
+.sc-wnote__steps button:not(:disabled):focus-visible {
+  color: var(--color-accent);
+}
+
+/* list legendy příšery (stojí tam, kde karta ostrova) */
+.sc-tale__draft {
+  color: var(--hue);
+}
+
+.sc-tale__head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0.15rem 0 0.8rem;
+}
+
+.sc-tale__art {
+  flex: none;
+  width: 4.6rem;
+  height: 2.7rem;
+  overflow: visible;
+}
+
+.sc-tale__head .sc-card__title {
+  margin: 0;
+}
+
+.sc-tale__epithet {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: color-mix(in srgb, var(--hue) 75%, var(--sc-ink));
+}
+
+.sc-tale__lead {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--sc-ink);
+}
+
+.sc-tale__parts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.sc-tale__parts li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.sc-tale__world {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sc-ink);
+  cursor: pointer;
+}
+
+.sc-tale__world:hover,
+.sc-tale__world:focus-visible {
+  color: var(--color-accent);
+}
+
+.sc-tale__parts p {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--sc-ink);
+}
+
+.sc-tale__close {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--sc-ink);
+}
+
+.sc-tale__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.sc-tale__links a {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+}
+
+@media (max-width: 720px) {
+  .sc-wnote {
+    width: calc(100% - 1rem);
+    max-width: 21rem;
+  }
+
+  .sc-wnote__text {
+    max-height: 9.5em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-legend__bob,
+  .sc-legend__thread {
+    animation: none;
+  }
+}
+
+/* v pohledu Vraky linky hloubky zůstanou: vrak leží na lince, která odpovídá jeho stáří */
+.sc-frame.is-lens[data-lens='vraky'] .sc-seas {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sc-note {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* místa ke klepnutí na vrak a příšeru: bez rámečku po kliknutí myší, s kroužkem při ovládání klávesnicí */
+.sc-wreck-hits .sc-beacon-hit:focus,
+.sc-legend-hits .sc-beacon-hit:focus {
+  outline: none;
+}
+
+.sc-wreck-hits .sc-beacon-hit:focus-visible,
+.sc-legend-hits .sc-beacon-hit:focus-visible {
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+
+/* okno u vraku na telefonu: přes celou šířku a nad ovládáním */
+.sc-wnote.is-sheet {
+  z-index: 5;
+  max-width: none;
+}

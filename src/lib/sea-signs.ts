@@ -105,7 +105,7 @@ export const COMPASS_WORDS: LocalizedString[] = [
  * Pohledy mapy (2026-11-29, docs/mapa-pohledy-a-grafika.md): základ je čistý a každý pohled ukáže přes celou mapu
  * jedinou kategorii. Zapnutý je vždy jen jeden; `question` je otázka, na kterou pohled odpovídá.
  */
-export type LensId = 'mapa' | 'pocasi' | 'moc' | 'tajemstvi' | 'vody' | 'kompas' | 'proudy';
+export type LensId = 'mapa' | 'pocasi' | 'moc' | 'tajemstvi' | 'vody' | 'kompas' | 'proudy' | 'vraky' | 'prisery';
 
 export const LENSES: Array<{ id: LensId; label: LocalizedString; question: LocalizedString }> = [
   { id: 'mapa', label: { cs: 'Ostrovy', en: 'Islands' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' } },
@@ -115,6 +115,8 @@ export const LENSES: Array<{ id: LensId; label: LocalizedString; question: Local
   { id: 'vody', label: { cs: 'Vody', en: 'Waters' }, question: { cs: 'Jak jednoznačná je morálka?', en: 'How clear-cut is morality?' } },
   { id: 'kompas', label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' } },
   { id: 'proudy', label: { cs: 'Proudy', en: 'Currents' }, question: { cs: 'Které téma světy spojuje?', en: 'Which theme joins the worlds?' } },
+  { id: 'vraky', label: { cs: 'Vraky', en: 'Wrecks' }, question: { cs: 'Na čem svět stojí?', en: 'What does the world stand on?' } },
+  { id: 'prisery', label: { cs: 'Příšery', en: 'Monsters' }, question: { cs: 'Co si sousední světy vyprávějí stejně?', en: 'What story do neighbouring worlds share?' } },
 ];
 
 export const isLens = (v: string | null | undefined): v is LensId => LENSES.some((l) => l.id === v);
@@ -166,6 +168,13 @@ export const LENS_HUES: Record<string, { light: string; dark: string }> = {
   r2: { light: '#8A8C2E', dark: '#CFD06E' },
   r3: { light: '#C08A1E', dark: '#F2C063' },
   r4: { light: '#C24F2A', dark: '#F58C66' },
+  // Vraky: stáří fundamentální události, od mýtického času po poslední století (čím hlouběji v čase, tím chladněji)
+  myth: { light: '#6E4FA8', dark: '#B9A2F0' },
+  pradavno: { light: '#2D63A6', dark: '#86B2EE' },
+  davno: { light: '#1E8378', dark: '#6CD0C2' },
+  nedavno: { light: '#B5622A', dark: '#F09D68' },
+  // Příšery: jedna barva staré mapy (rumělka, jak se na mapách kreslili tvorové)
+  prisera: { light: '#A8452F', dark: '#EE9278' },
 };
 
 export const level = (v: number) => Math.min(5, Math.max(1, Math.round(v))) - 1;

@@ -13,7 +13,7 @@ import { dbg, dbgDraw } from '../debug';
 import type { Climate, Landmark } from '../../../lib/sea-signs';
 
 export type RGB = [number, number, number];
-export type FxLens = 'pocasi' | 'moc' | 'kompas' | 'vody' | 'tajemstvi' | 'proudy';
+export type FxLens = 'pocasi' | 'moc' | 'kompas' | 'vody' | 'tajemstvi' | 'proudy' | 'vraky';
 type Pt = [number, number];
 /** Nezmapovaný břeh (pohled Tajemství): závoj, body břehu, jiná pobřeží, kdo mezeru drží. */
 export type FxFog = {
@@ -49,6 +49,8 @@ export type FxIsland = {
   compass: [number, number];
   rings: Array<Array<[number, number]>>;
   fog: FxFog | null;
+  /** Vraky u ostrova (pohled Vraky): místo a pásmo stáří. */
+  wrecks?: Array<{ x: number; y: number; band: string }>;
 };
 /** `du` = jednotek mapy na pixel, se kterými je právě vykreslená vrstva SVG (značky v ní mají velikost podle `du`);
  *  `mark` = nejmenší velikost dominanty v pixelech. */

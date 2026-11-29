@@ -247,3 +247,139 @@ export function Compass({ x, y, size, deviation, level }: { x: number; y: number
     </g>
   );
 }
+
+/* ---------- vraky (pohled Vraky): střed na hladině (0, 0), šířka kolem 24 jednotek ---------- */
+
+/** Hladina: dvě rytecké vlnky přes kresbu (to, co je pod nimi, je pod vodou). */
+function Surface({ w = 12 }: { w?: number }) {
+  const n = Math.round(w / 2);
+  const wave = (y: number, half: number) => {
+    let d = `M${-half} ${y}`;
+    for (let k = 0; k < half; k += 1) d += 'q1-0.9 2 0';
+    return d;
+  };
+  return (
+    <>
+      <path className="sg-line sg-surface" d={wave(1.4, n * 2)} />
+      <path className="sg-hair sg-surface" d={wave(4.2, n * 2 - 4)} />
+    </>
+  );
+}
+
+/** Vrak lodi: z vody trčí jen nakloněná příď a zlomený stěžeň, zbytek trupu je pod hladinou. */
+export function WreckGlyph({ x, y, size }: { x: number; y: number; size: number }) {
+  const k = size / 24;
+  return (
+    <g className="sg sg-wreck" transform={`translate(${x} ${y}) scale(${k.toFixed(3)})`}>
+      <path className="sg-hair sg-dash sg-under" d="M-1.6 1.6Q4 4.4 10 2.2M-1 4.2l1.2-2.6M2.6 4.6l0.6-3M6.2 4l0.2-2.6" />
+      <path className="sg-fill sg-line" d="M-9.6 1.2L-6.2-6.4Q-3.2-4.4 0.8 0.6L1.4 1.2Z" />
+      <path className="sg-hair" d="M-7.4-3.6L-0.4 0.4M-8.4-1.2L-2.6 1" />
+      <path className="sg-line" d="M2.6 1.2L7.4-9.4" />
+      <path className="sg-line" d="M4.4-2.8L9.6-1.2" />
+      <path className="sg-line" d="M7.4-9.4L9.4-7" />
+      <path className="sg-hair" d="M5.4-5.4L8.6-4.4L8-2.4" />
+      <path className="sg-ink sg-hue" d="M7.4-9.4l1.8-1.4 0.2 1.9Z" />
+      <Surface />
+    </g>
+  );
+}
+
+/** Zatopená svatyně (mýtický čas): kámen s vytesanou spirálou nad hladinou, zbytek pod ní tečkovaně. */
+export function ShrineGlyph({ x, y, size }: { x: number; y: number; size: number }) {
+  const k = size / 24;
+  return (
+    <g className="sg sg-shrine" transform={`translate(${x} ${y}) scale(${k.toFixed(3)})`}>
+      <path className="sg-hair sg-dash sg-under" d="M-3.6 1.8V7.4H3.6V1.8M-9 1.6L-9.6 5.4M-6 1.8L-5.6 5" />
+      <path className="sg-fill sg-line" d="M-3.6 1.2V-7.2Q0-11 3.6-7.2V1.2" />
+      <path className="sg-hair" d="M0.1-4.9a1.3 1.3 0 1 0-1.3-1.3a2.3 2.3 0 0 0 2.3 2.3a3.1 3.1 0 0 0 3-3.1" />
+      <path className="sg-ink sg-hue" d="M-1.6-8.4h3.2l-1.6-1.6Z" />
+      <path className="sg-fill sg-line" d="M-9.4 1.2L-8.6-3.6L-6.1-3.1L-6.4 1.3" />
+      <path className="sg-hair" d="M-8.2-1.6l1.6 0.3" />
+      <Surface />
+    </g>
+  );
+}
+
+/* ---------- příšery (pohled Příšery): střed na hladině (0, 0), šířka kolem 34 jednotek ---------- */
+
+export type Creature = 'had' | 'kraken' | 'leviatan' | 'meduza' | 'ryba' | 'oko';
+
+const CREATURE_ART: Record<Creature, ReactElement> = {
+  /* mořský had: tři smyčky nad vodou, hlava s hřebenem a vousy, ocas s ploutví */
+  had: (
+    <>
+      <path className="sg-fill sg-line" d="M-15.6 2c1.4-6.6 5.6-7.6 7.4-0.6M-6.6 2c1.6-8.4 6.8-9.2 8.4-0.4" />
+      <path className="sg-fill sg-line" d="M4.2 2c0.6-5.8 2.6-9.6 5.6-11.2 1.8-1 4-0.6 5.2 0.8l1.9 2.3-2.9 0.6c-1.1 0.2-2 1-2.4 2.1L9.6 2" />
+      <path className="sg-line" d="M8.6-7.6l-2-3.6M10.6-9.4l-0.6-3.8M12.6-10l0.8-3.2" />
+      <path className="sg-hair" d="M16.6-6.9q1.6 1.6 0.9 3.6M15.9-6.4q0.6 2.2-0.8 3.4" />
+      <circle className="sg-ink sg-hue" cx={13.4} cy={-7.6} r={0.95} />
+      <path className="sg-hair" d="M-13.2-1.9l1.4 0.4M-11.6-3.6l1.4 0.6M-4.4-3l1.5 0.4M-2.6-5.2l1.4 0.6" />
+      <path className="sg-fill sg-line" d="M-17.4 2l-3.2-4.4 1 4.4" />
+    </>
+  ),
+  /* kraken: chapadla s přísavkami se vinou z vody, mezi nimi temeno hlavy */
+  kraken: (
+    <>
+      <path className="sg-fill sg-line" d="M-5.2 2c-0.4-5.2 2.2-8.6 5.4-8.6s5.8 3.4 5.4 8.6" />
+      <path className="sg-ink sg-hue" d="M-2.4-2.6a1.1 1.1 0 1 0 0.1 0Z" />
+      <path className="sg-line" d="M-7.4 2c-3-1-5.4-4.4-4.6-7.8 0.6-2.6 3.4-3 4.2-1" />
+      <path className="sg-line" d="M-9.6 2c-4.2 0-8-3-7.4-6.2" />
+      <path className="sg-line" d="M7.6 2c2.6-1.6 3.6-6.4 1.8-9.2-1.2-1.8-3.4-1.2-3.2 0.6" />
+      <path className="sg-line" d="M10.4 2c3.8-0.6 6.8-4 6-7.8-0.4-2-2.6-2.4-3.2-0.6" />
+      <path className="sg-hair" d="M-10.8-3.4l1-0.4M-11.6-1.6l1.1 0M10.6-4.2l-1-0.6M11 -1.8l-1.1-0.2M14.8-3.6l-1-0.4M15.4-1.2l-1.1-0.1" />
+    </>
+  ),
+  /* leviatan: dlouhý hřbet, oko, ploutev a vodotrysk, ocasní ploutev nad vodou */
+  leviatan: (
+    <>
+      <path className="sg-fill sg-line" d="M-16 2c1.8-5.6 8.4-8.4 15.6-8.2 6.4 0.2 10.8 3.4 12.6 8.2" />
+      <path className="sg-hair" d="M-12.4-1.2q8-4.6 20.4-1.6M-9.6 0.6q6.6-3 15.6-1" />
+      <path className="sg-fill sg-line" d="M-1.6-6.1l2.4-3.2 1.4 3.2" />
+      <circle className="sg-ink sg-hue" cx={-11.2} cy={-1.4} r={0.8} />
+      <path className="sg-line" d="M-7.8-6.2c-0.6-2.4-2.4-3.6-3.6-3.6M-7.8-6.2c0.4-2.6 1.8-4 3.4-4.2M-7.8-6.2v-3.8" />
+      <path className="sg-fill sg-line" d="M15.2 2c0.8-2.4 1.6-3.8 2.6-4.6-1.6-0.8-2.8-2.4-3-4.2 1.8 0.6 3.4 1.6 4.2 3 0.6-1.6 1.8-2.8 3.4-3.4-0.2 2-1.4 3.6-3.2 4.6 0.2 1.6-0.4 3.2-1.4 4.6" />
+    </>
+  ),
+  /* medúza: zvon nad hladinou, pod ní dlouhá tečkovaná vlákna */
+  meduza: (
+    <>
+      <path className="sg-hair sg-dash sg-under" d="M-6 2.4q-1.6 3 0 6t0 6M-2.2 2.4q1.6 3.2 0 6.6t0 6.4M2 2.4q-1.6 3 0 6.4t0 6M5.8 2.4q1.6 3 0 6t0 5.4" />
+      <path className="sg-fill sg-line" d="M-8.6 2c0-6.2 3.8-10.4 8.6-10.4s8.6 4.2 8.6 10.4q-2.1-1.6-4.3 0t-4.3 0-4.3 0-4.3 0Z" />
+      <path className="sg-hair" d="M-5.6-0.6q0-4.6 3-6.6M-1.6-1q0-4.8 1.6-6.4M2.6-1q0.4-4.4-1-6.4M5.8-0.8q0.6-3.6-2-6" />
+      <path className="sg-ink sg-hue" d="M-1.2-4.2a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0Z" />
+    </>
+  ),
+  /* ďas: kulaté tělo nad hladinou, tlama se zuby, světélko na stonku (falešné světlo) */
+  ryba: (
+    <>
+      <path className="sg-fill sg-line" d="M-9.8 2c-1.6-5 1.6-9.8 7.6-10.4 4.6-0.4 8.4 1.8 10 5.4L3.4-1.4l5.4 1.6c-0.8 1.2-1.6 1.8-2.4 1.8" />
+      <path className="sg-line" d="M3.4-1.4l1-1.2 0.6 1.4 0.9-1.1 0.6 1.6 0.9-1" />
+      <circle className="sg-ink" cx={1} cy={-4.6} r={0.9} />
+      <path className="sg-line" d="M-1.2-8.2c1.8-4 5.8-5.6 9.6-4.2" />
+      <path className="sg-ink sg-hue sg-lure" d="M8.4-12.4a1.6 1.6 0 1 0 0.1 0Z" />
+      <path className="sg-hair sg-lure" d="M8.5-15.2v-1.2M11.1-14.1l0.9-0.8M11.4-11.4h1.2M5.9-14.1l-0.9-0.8" />
+      <path className="sg-fill sg-line" d="M-9.8 2l-4.6-4.6 0.4 5.2" />
+      <path className="sg-hair" d="M-6.8-1.6q1.2-3.4 4.4-4.6M-4.4 0.4q1-2.8 3.6-3.8" />
+    </>
+  ),
+  /* oko: obří oko vynořené z vody, kolem rozbíhavé kruhy na hladině */
+  oko: (
+    <>
+      <path className="sg-hair" d="M-15.6 2.2q15.6-6.4 31.2 0M-12.6 4.6q12.6-4.2 25.2 0" />
+      <path className="sg-fill sg-line" d="M-11 0.8Q0-11.2 11 0.8Q0 4.4-11 0.8Z" />
+      <circle className="sg-ink sg-hue" cx={0} cy={-2.4} r={3.4} />
+      <circle className="sg-fill" cx={0} cy={-2.4} r={1.3} />
+      <path className="sg-hair" d="M-9.4-3.4l-1.8-2.6M-6-6.4l-1.2-3M-1.8-7.8l-0.4-3.2M2.4-7.8l0.6-3.2M6.4-6.2l1.4-2.8M9.4-3.2l2-2.4" />
+    </>
+  ),
+};
+
+export function CreatureGlyph({ kind, x, y, size }: { kind: Creature; x: number; y: number; size: number }) {
+  const k = size / 34;
+  return (
+    <g className={`sg sg-creature sg-creature--${kind}`} transform={`translate(${x} ${y}) scale(${k.toFixed(3)})`}>
+      {CREATURE_ART[kind]}
+      <Surface w={18} />
+    </g>
+  );
+}

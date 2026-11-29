@@ -325,7 +325,11 @@ Majitel chtěl mapu „atraktivní a poutavou“; z návrhů vybral jako první 
 - **Jedna cesta, žádné alternativy:** nejkratší cesta je jen jedna a čtenář si ji může hned měnit (po hotové cestě klepnutí na jiný ostrov = nový cíl). Náhodná cesta vybírá dvojice aspoň se třemi kroky, aby bylo co procházet.
 - Panel ukazuje u každého kroku stupeň slovy a pouto (co světy sdílejí); procenta ani body nikde.
 
-### B17. Vraky a příšery — návrh (2026-11-29, čeká na rozhodnutí majitele)
+### B17. Vraky a příšery (2026-11-29, hotovo; příšery čekají na schválení textů)
+
+**Rozhodnutí majitele 2026-11-29:** (1) text u vraku z kronik, kde je pěkně napsaný, jinak dopíšeme; nakonec 68 výňatků z vyprávění a 70 řádků časové osy z Faktografie (jsou úplnější než zkrácené věty v Hlubině času), vlastní text žádný. (2) Vraky jako samostatný pohled, aby aspoň jedna mapa (Ostrovy) zůstala čistá. (3) Příšery podle společného motivu, jazyk civilní a čtivý, „ať z toho neděláme šarádu“: titul je motiv, jméno tvora jen podtitul, text čtenáře zasvěcuje do společného příběhového motivu. Příšery mají vlastní pohled (Ostrovy zůstávají čisté). (4) Plavba se bude ještě měnit; jedna dvě příšery v ní možná později.
+
+**Hotovo:** viz CLAUDE.md, řádek `/more-svetu/`. Devět příšer (všech devět kandidátů níže) s texty k ověření; dokud nemají `approved: true`, jsou vidět jen s `?navrh` v adrese. Na později: řádek „Na dně“ v lodním zápisu plavby, příšera v plavbě.
 
 Majitel chce na moři ikonky, které vedou k povídání o fundamentálních událostech z dávných časů světů, a příšery s příběhem složeným z příběhů okolních ostrovů. Obojí odhaluje tajemství světů, proto je potřeba je ostře oddělit.
 

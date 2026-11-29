@@ -122,6 +122,11 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
   const [hover, setHover] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const panelRef = useRef<HTMLElement>(null);
+  // Odkaz s ?svet=<id> (např. z vraku na Moři světů) rovnou otevře průřez světa.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('svet');
+    if (id && worlds.some((w) => w.id === id)) setPicked(id);
+  }, [worlds]);
   // Na užším displeji je průřez pod grafem: po výběru světa na něj sjeď.
   useEffect(() => {
     if (!picked || !window.matchMedia('(max-width: 1100px)').matches) return;

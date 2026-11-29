@@ -667,3 +667,34 @@ export function beaconSpot(isl: ChartIsland, all: ChartIsland[], harbours: Harbo
   }
   return { id: isl.id, x: best.x, y: best.y, angle: best.angle };
 }
+
+/** Vrak u ostrova (pohled Vraky): bod na lince hloubky a směr od středu ostrova. */
+export type WreckSpot = { x: number; y: number; angle: number };
+
+/**
+ * Kam položit vraky ostrova. `rings` = linka hloubky každého vraku (0 = nejblíž břehu, -1 = tečkovaná linka
+ * mýtického času), v pořadí kroniky od nejstaršího. Vraky leží v oblouku od západu přes sever k východu
+ * (jižní výseč patří jménu ostrova), nejstarší na západě; když by vrak padl na cizí pevninu, posune se.
+ */
+export function wreckSpots(isl: ChartIsland, rings: number[], lines: number, myth: boolean, all: ChartIsland[]): WreckSpot[] {
+  const n = rings.length;
+  if (!n) return [];
+  const half = Math.PI - SOUTH_HALF - 0.12;
+  // rozestup podle obvodu: na malém ostrově víc úhlu, aby se značky nepřekrývaly
+  const around = (isl.arch ? isl.r * ARCH_REACH : isl.r) + depthReach(lines, myth) * 0.6 + 4;
+  const step = Math.min(Math.max(0.62, 24 / around), (2 * half) / Math.max(1, n - 1 || 1), 1.25);
+  const rand = seededRandom(`${isl.id}:vraky`);
+  const center = -Math.PI / 2 + (rand() - 0.5) * Math.max(0, 2 * half - step * (n - 1)) * 0.6;
+  const others = all.filter((o) => o.id !== isl.id);
+  return rings.map((ring, k) => {
+    const grow = ring < 0 ? depthReach(lines, myth) : depthOffset(Math.min(ring, Math.max(0, lines - 1)));
+    let angle = center + (k - (n - 1) / 2) * step;
+    for (let tries = 0; tries < 8; tries += 1) {
+      const [x, y] = coastPoint(isl.id, isl.x, isl.y, isl.r, isl.arch, angle, grow);
+      if (!onLand([x, y], others, 6)) return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, angle };
+      angle += (tries % 2 ? -1 : 1) * 0.22 * (tries + 1);
+    }
+    const [x, y] = coastPoint(isl.id, isl.x, isl.y, isl.r, isl.arch, angle, grow);
+    return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, angle };
+  });
+}

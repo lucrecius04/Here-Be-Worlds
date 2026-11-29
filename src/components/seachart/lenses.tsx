@@ -14,8 +14,8 @@ import { t } from '../../lib/i18n';
 import type { FogSpec, IslandShape } from '../../lib/sea-chart';
 import { CLIMATES, COMPASS_DEVIATION, COMPASS_WORDS, LANDMARKS, LENSES, LENS_HUES, WATER_WORDS } from '../../lib/sea-signs';
 import type { Climate, Landmark, LensId } from '../../lib/sea-signs';
-import { ClimateGlyph, Compass, LandmarkGlyph, MysteryGlyph, Seal, SurveyFlag } from './glyphs';
-import type { MysteryKind } from './glyphs';
+import { ClimateGlyph, Compass, CreatureGlyph, LandmarkGlyph, MysteryGlyph, Seal, ShrineGlyph, SurveyFlag, WreckGlyph } from './glyphs';
+import type { Creature, MysteryKind } from './glyphs';
 
 type Locale = 'cs' | 'en';
 
@@ -37,7 +37,48 @@ export type LensIsland = {
   real: number;
   deviation: number;
   themes: string[];
+  /** Vraky u ostrova (pohled Vraky), od nejstaršího. */
+  wrecks: WreckMark[];
+  /** Příšery, ke kterým ostrov patří (pohled Příšery). */
+  legends: string[];
 };
+
+/** Vrak na mapě: fundamentální událost světa (src/lib/sea-wrecks.ts) a jeho místo na lince hloubky. */
+export type WreckMark = {
+  key: string;
+  title: string;
+  when: string;
+  age: LocalizedString;
+  excerpt: string;
+  source: 'kronika' | 'faktografie' | 'atlas';
+  anchor: string;
+  band: 'myth' | 'pradavno' | 'davno' | 'nedavno';
+  myth: boolean;
+  x: number;
+  y: number;
+};
+
+/** Příšera: legenda o motivu, který sdílejí tři blízké ostrovy (data/meta/sea-legends.json). */
+export type Legend = {
+  id: string;
+  x: number;
+  y: number;
+  worlds: string[];
+  creature: Creature;
+  epithet: LocalizedString;
+  motif: { label: LocalizedString; kind: LocalizedString; href: string };
+  lead: LocalizedString;
+  parts: Record<string, LocalizedString>;
+  close: LocalizedString;
+  approved: boolean;
+};
+
+export const WRECK_BANDS: Array<{ id: WreckMark['band']; label: LocalizedString; note: LocalizedString }> = [
+  { id: 'myth', label: { cs: 'mýtický čas', en: 'mythic time' }, note: { cs: 'zatopená svatyně', en: 'sunken shrine' } },
+  { id: 'pradavno', label: { cs: 'pradávno', en: 'in deep time' }, note: { cs: 'víc než 10 000 let', en: 'over 10,000 years' } },
+  { id: 'davno', label: { cs: 'dávno', en: 'long ago' }, note: { cs: '100 až 10 000 let', en: '100 to 10,000 years' } },
+  { id: 'nedavno', label: { cs: 'nedávno', en: 'recently' }, note: { cs: 'posledních sto let', en: 'last hundred years' } },
+];
 
 export type LensRegion = { id: string; title: LocalizedString; short?: LocalizedString; light: string; dark: string; count: number };
 
@@ -71,6 +112,10 @@ export function lensValues(i: LensIsland, lens: LensId): string[] {
       return [`r${i.real}`];
     case 'proudy':
       return i.themes;
+    case 'vraky':
+      return [...new Set(i.wrecks.map((w) => w.band))];
+    case 'prisery':
+      return i.legends;
   }
 }
 
@@ -120,6 +165,20 @@ export function LensIcon({ id }: { id: LensId }) {
         <path d="M2.6 13.4c4.2-7.6 8-1.4 14.6-7.4" />
         <path d="M13.6 5.6l3.6.4-1.2 3.4" />
         <path d="M3.6 16.6c3.6-3.6 6.4-1.2 9.6-3.2" opacity="0.5" />
+      </>
+    ),
+    vraky: (
+      <>
+        <path d="M2.6 12.4l1.4-2.2q6-0.4 12.2-3.2l-1 3.4q-6 2.4-12.6 2Z" />
+        <path d="M9.2 10.2l1.4-7.4 3 1.2" />
+        <path d="M1.8 15.6q2-1.4 4 0t4 0t4 0t4 0" opacity="0.6" />
+      </>
+    ),
+    prisery: (
+      <>
+        <path d="M2.4 13.6c1-4.2 3.6-4.8 4.8-0.4M8.4 13.6c1-5.4 4.4-6 5.4-0.2" />
+        <path d="M14.6 13.4c0.2-3.6 1.4-6.2 3.2-6.4" />
+        <path d="M1.8 16.4q2-1.4 4 0t4 0t4 0t4 0" opacity="0.6" />
       </>
     ),
   };
@@ -221,7 +280,7 @@ const WATER_ART: ReactNode[] = [
 ];
 
 /** Řádky legendy pro pohled: značka, název hodnoty, počet ostrovů. */
-export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensRegion[], locale: Locale): KeyGroup[] {
+export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensRegion[], locale: Locale, legends: Legend[] = []): KeyGroup[] {
   const count = (value: string) => islands.filter((i) => lensValues(i, lens).includes(value)).length;
   const label = (pick: (i: LensIsland) => LocalizedString | null | undefined, value: string) => {
     const hit = islands.find((i) => lensValues(i, lens).includes(value));
@@ -351,6 +410,41 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
       ];
     case 'proudy':
       return [];
+    case 'vraky':
+      return [
+        {
+          title: locale === 'cs' ? 'Kdy se to stalo' : 'When it happened',
+          rows: WRECK_BANDS.map((b) => ({
+            value: b.id,
+            label: t(b.label, locale),
+            note: t(b.note, locale),
+            count: islands.reduce((n, i) => n + i.wrecks.filter((w) => w.band === b.id).length, 0),
+            style: tone(b.id),
+            glyph: (
+              <svg viewBox="-13 -12 26 18">
+                {b.id === 'myth' ? <ShrineGlyph x={0} y={0} size={22} /> : <WreckGlyph x={0} y={0} size={22} />}
+              </svg>
+            ),
+          })),
+        },
+      ];
+    case 'prisery':
+      return [
+        {
+          title: locale === 'cs' ? 'Společný motiv' : 'Shared motif',
+          rows: legends.map((l) => ({
+            value: l.id,
+            label: t(l.motif.label, locale),
+            count: l.worlds.length,
+            style: tone('prisera'),
+            glyph: (
+              <svg viewBox="-19 -15 38 22">
+                <CreatureGlyph kind={l.creature} x={0} y={0} size={32} />
+              </svg>
+            ),
+          })),
+        },
+      ];
   }
 }
 
@@ -407,7 +501,10 @@ export function LensKey({ lens, locale, groups, active, open, onOpen, onHover, o
                       <span className="sc-key__glyph" aria-hidden="true">
                         {r.glyph}
                       </span>
-                      <span className="sc-key__label">{r.label}</span>
+                      <span className="sc-key__label">
+                        {r.label}
+                        {r.note ? <small className="sc-key__note">{r.note}</small> : null}
+                      </span>
                       <span className="sc-key__count">{r.count}</span>
                     </button>
                   </li>
@@ -452,17 +549,23 @@ type NoteProps = {
   onTheme: (slug: string) => void;
   onCard: () => void;
   onClose: () => void;
+  legends?: Legend[];
+  onWreck?: (key: string) => void;
+  onLegend?: (id: string) => void;
 };
 
-export function LensNote({ lens, island: i, locale, at, frame, themes, current, mysteryHref, onTheme, onCard, onClose }: NoteProps) {
+export function LensNote({ lens, island: i, locale, at, frame, themes, current, mysteryHref, onTheme, onCard, onClose, legends = [], onWreck, onLegend }: NoteProps) {
   const cs = locale === 'cs';
   const def = LENSES.find((l) => l.id === lens)!;
   const half = 140;
   const left = Math.min(Math.max(at.x, half + 8), Math.max(half + 8, frame.w - half - 8));
   const below = at.top < 190;
+  const top = Math.min(at.bottom + 10, frame.h - 60);
+  const bottom = Math.max(frame.h - at.top + 10, 8);
+  // okno se vejde do rámu: delší obsah (vraky ostrova) se posouvá uvnitř
   const style: CSSProperties = below
-    ? { left, top: Math.min(at.bottom + 10, frame.h - 60) }
-    : { left, bottom: Math.max(frame.h - at.top + 10, 8) };
+    ? { left, top, maxHeight: Math.max(120, frame.h - top - 8) }
+    : { left, bottom, maxHeight: Math.max(120, frame.h - bottom - 8) };
   let body: ReactNode = null;
   if (lens === 'pocasi' && i.climate) {
     body = (
@@ -514,6 +617,44 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
         <p className="sc-note__sub">{cs ? 'Realita' : 'Reality'}</p>
         <Scale value={i.real} poles={POLES.kompas[locale]} />
       </>
+    );
+  } else if (lens === 'vraky') {
+    body = i.wrecks.length ? (
+      <>
+        <p className="sc-note__sub">{cs ? 'Na dně, od nejstaršího' : 'On the sea floor, oldest first'}</p>
+        <ol className="sc-note__wrecks">
+          {i.wrecks.map((w) => (
+            <li key={w.key} style={tone(w.band)}>
+              <button type="button" onClick={() => onWreck?.(w.key)}>
+                <span className="sc-note__wreck-title">{w.title}</span>
+                <span className="sc-note__wreck-age">{t(w.age, locale)}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </>
+    ) : (
+      <p className="sc-note__sub">{cs ? 'Kronika tu žádnou fundamentální událost nezaznamenala.' : 'The chronicle records no fundamental event here.'}</p>
+    );
+  } else if (lens === 'prisery') {
+    const mine = legends.filter((l) => i.legends.includes(l.id));
+    body = mine.length ? (
+      <>
+        <p className="sc-note__sub">{cs ? 'Ostrov patří k legendě' : 'The island belongs to the legend'}</p>
+        {mine.map((l) => (
+          <button key={l.id} type="button" className="sc-note__legend" onClick={() => onLegend?.(l.id)}>
+            <svg viewBox="-19 -15 38 22" aria-hidden="true">
+              <CreatureGlyph kind={l.creature} x={0} y={0} size={32} />
+            </svg>
+            <span>
+              <strong>{t(l.motif.label, locale)}</strong>
+              <em>{t(l.epithet, locale)}</em>
+            </span>
+          </button>
+        ))}
+      </>
+    ) : (
+      <p className="sc-note__sub">{cs ? 'U tohoto ostrova zatím žádná příšera nežije.' : 'No monster lives near this island yet.'}</p>
     );
   } else if (lens === 'proudy') {
     const own = themes.filter((th) => i.themes.includes(th.slug));

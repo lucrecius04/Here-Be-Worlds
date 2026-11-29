@@ -31,8 +31,8 @@ describe('znaky Mapy známých světů', () => {
     for (const words of [FOG_WORDS, REEF_WORDS, COMPASS_WORDS]) expect(words).toHaveLength(5);
   });
 
-  it('pohledy: sedm různých, první je čistá mapa, každý má název a otázku v obou jazycích', () => {
-    expect(LENSES.map((l) => l.id)).toEqual(['mapa', 'pocasi', 'moc', 'tajemstvi', 'vody', 'kompas', 'proudy']);
+  it('pohledy: devět různých, první je čistá mapa, každý má název a otázku v obou jazycích', () => {
+    expect(LENSES.map((l) => l.id)).toEqual(['mapa', 'pocasi', 'moc', 'tajemstvi', 'vody', 'kompas', 'proudy', 'vraky', 'prisery']);
     for (const l of LENSES) {
       expect(l.label.cs && l.label.en && l.question.cs && l.question.en, l.id).toBeTruthy();
       expect(isLens(l.id)).toBe(true);

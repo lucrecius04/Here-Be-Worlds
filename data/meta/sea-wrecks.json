@@ -1,0 +1,1057 @@
+{
+ "_note": "Vraky na Moři světů (pohled Vraky): fundamentální a mýtické události z deep-time.json (kind catastrophe a origin, každá událost s ago \"myth\"), spárované podle `when`. `title` = krátké jméno vraku, `excerpt` = text u vraku: `source: kronika` výňatek z vyprávění kroniky (celé věty, bez anglických názvů v závorce, `anchor` = kotva oddílu), `faktografie` řádek časové osy ve Faktografii kroniky (`anchor` = kotva časové osy), `atlas` text dopsaný atlasem podle kroniky (kde kronika nemá čitelné místo). Kontrolováno ručně 2026-11-29. Po přidání světa nebo události doplnit (test sea-wrecks.test.ts).",
+ "worlds": {
+  "baldurs-gate": [
+   {
+    "when": "Před věky",
+    "title": "Vzpoura Gith",
+    "source": "kronika",
+    "anchor": "tri-prastare-hrichy",
+    "excerpt": "Před tisíci lety však jejich otroci povstali. Vedla je válečnice jménem Gith. Její lid, po staletích šlechtění v otroctví geneticky změněný a odolný vůči psionice, rozbil impérium Mozkožroutů na prach."
+   },
+   {
+    "when": "−339 DR",
+    "title": "Karsova pošetilost",
+    "source": "kronika",
+    "anchor": "tri-prastare-hrichy",
+    "excerpt": "Desítky létajících měst Netherilu se v jediné vteřině zřítily z oblohy a roztříštily se o zem. Samotný Karsus okamžitě zkameněl (a dodnes z jeho kamenných očí tečou potoky krve), zatímco bohyně magie se znovuzrodila jako nová Mystra a navždy zakázala smrtelníkům používat magii vyšší než 9. úrovně."
+   },
+   {
+    "when": "1358 DR",
+    "title": "Čas nesnází",
+    "source": "kronika",
+    "anchor": "cas-nesnazi",
+    "excerpt": "Bane a Myrkul tehdy ve své nenasytnosti ukradli Desky osudu samotnému nejvyššímu bohu Ao (stojícímu nad všemi bohy). Ao se rozzuřil a potrestal všechny bohy bez výjimky: svrhl je z nebes na zem do smrtelných těl. Nastalo období zvané Čas nesnází – bohové kráčeli po zemi a poprvé v dějinách mohli být zabiti."
+   }
+  ],
+  "dark-souls": [
+   {
+    "when": "Věk prastarých",
+    "title": "Věk prastarých",
+    "source": "kronika",
+    "anchor": "prvni-plamen",
+    "excerpt": "Na počátku byl Věk prastarých, nehybný a bezbarvý svět zahalený v šedé mlze. Zemi tvořily obří kamenné arcistromy a vládli jí Věční draci se šupinami z nesmrtelného kamene. Nebyli živí ani mrtví a neznali plynutí času."
+   },
+   {
+    "when": "Zrození ohně",
+    "title": "Zrození ohně",
+    "source": "kronika",
+    "anchor": "prvni-plamen",
+    "excerpt": "Pak v temnotě vzplál První plamen. S ohněm přišla dvojnost: teplo a chlad, život a smrt, světlo a tma. K ohni přišly ze stínů bezejmenné bytosti a v plamenech nalezly Duše pánů, které jim propůjčily božskou sílu."
+   },
+   {
+    "when": "Válka s draky",
+    "title": "Válka s draky",
+    "source": "kronika",
+    "anchor": "prvni-plamen",
+    "excerpt": "Čarodějnice z Izalithu a její dcery z ohně vytěžily umění plamene, kostlivý Nito, První z mrtvých, získal duši smrti a válečník Gwyn nalezl nejjasnější duši Světla. S novou mocí vytáhli tito Páni do války proti drakům. Pomohl jim zrádce z dračích řad, Seath Bezšupinatý, albínský drak, který se narodil bez nesmrtelných šupin a ze závisti prozradil slabinu svých bratrů."
+   },
+   {
+    "when": "Slábnutí ohně",
+    "title": "Slábnutí ohně",
+    "source": "kronika",
+    "anchor": "strach-ze-tmy",
+    "excerpt": "Jak plynula staletí, První plamen začal slábnout. Mezi lidmi se zároveň začalo šířit prokletí nemrtvých. Na kůži se jim objevilo Temné znamení, přestali umírat a s každým návratem z mrtvých se blížili ke stavu Prázdných."
+   },
+   {
+    "when": "Pád Oolacile",
+    "title": "Pád Oolacile",
+    "source": "kronika",
+    "anchor": "pout-v-lordranu",
+    "excerpt": "V dávném městě Oolacile obyvatelé, svedení prastarým hadem, vykopali z hrobu Manuse, prapředka lidí. Jeho Temná duše se probudila v zuřivosti a rozlila se v Propast, temnotu, která pohlcovala zemi a měnila lidi v monstra."
+   }
+  ],
+  "diablo": [
+   {
+    "when": "Před věky",
+    "title": "Souboj Anua a Tathameta",
+    "source": "faktografie",
+    "anchor": "souhrnna-casova-osa-sveta-svatyne",
+    "excerpt": "Souboj Anua a Tathameta, vznik Nebes, Pekel a Věčného konfliktu."
+   },
+   {
+    "when": "Před historií",
+    "title": "Krádež Kamene světa",
+    "source": "faktografie",
+    "anchor": "souhrnna-casova-osa-sveta-svatyne",
+    "excerpt": "Krádež Kamene světa, stvoření Svatyně, zrození Nephalem a vyhoštění Lilith."
+   },
+   {
+    "when": "cca −1800",
+    "title": "Hříšná válka",
+    "source": "faktografie",
+    "anchor": "souhrnna-casova-osa-sveta-svatyne",
+    "excerpt": "Hříšná válka: Odhalení Svatyně, oběť Uldyssiana a uzavření příměří mezi Nebem a Peklem."
+   },
+   {
+    "when": "1264–1265",
+    "title": "Zničení Kamene světa",
+    "source": "kronika",
+    "anchor": "temny-poutnik",
+    "excerpt": "Zjistil, že Kámen světa je skrz naskrz prohnilý; pokud by zůstal v tomto stavu, celé lidstvo by propadlo Peklu a Svatyně by se stala součástí pekelných plání. Tyrael tak učinil nejradikálnější rozhodnutí v dějinách světa: mrštil svým mečem El'druinem do Kamene světa a roztříštil ho."
+   }
+  ],
+  "dragon-age": [
+   {
+    "when": "Dávnověk (Před Závojem)",
+    "title": "Závoj a pád Elvhenanu",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-thedas",
+    "excerpt": "Svět a Únik tvoří jeden celek; elfové vedení Evanuris válčí s podzemními Titány, Solas odřízne Titány od jejich snů (vzniká Nákaza) a po vraždě Mythal stvoří Závoj, čímž uvězní bohy a zbaví elfy nesmrtelnosti."
+   },
+   {
+    "when": "−395 Starověku",
+    "title": "První Nákaza",
+    "source": "kronika",
+    "anchor": "zavoj-unik-a-pisen",
+    "excerpt": "Když však pyšní mágové z Tevinterského impéria v dávnověku prolili krev stovek otroků a fyzicky vtrhli přímo do Stvořitelova Zlatého města v srdci Úniku, aby si přivlastnili jeho božskou moc, jejich hřích město okamžitě zčernal a nakazil. Znechucený Stvořitel se od lidstva odvrátil a srazil tevinterské magistry zpět na zem jako první Zplozence – bezduché, nakažené netvory, kteří se v podzemních Hlubokých cestách provrtávají k spícím dračím bohům, nakazí je v Arcidémony a v obřích vlnách zvaných Nákaza vyrážejí vyhladit povrch světa."
+   },
+   {
+    "when": "1:01 – 8:99",
+    "title": "Druhá až Čtvrtá Nákaza",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-thedas",
+    "excerpt": "Tři další Nákazy (Druhá až Čtvrtá) sužují Thedas; pád druhé elfské vlasti Dales, první invaze rohatých Qunariů ze severu a téměř úplné vyhubení gryfů."
+   },
+   {
+    "when": "9:37",
+    "title": "Výbuch katedrály v Kirkwallu",
+    "source": "kronika",
+    "anchor": "pata-nakaza-a-kirkwall",
+    "excerpt": "Pod tíhou neustálého týrání a lobotomií mágů v kirkwallské Šibenici se v Andersovi duch Spravedlnosti promění v démona Pomsty. V zoufalém přesvědčení, že mírový kompromis už není možný, odpálí Anders magickou bombu, která vyhodí do povětří místní katedrálu Oltáře i s ušlechtilou nejvyšší matkou Elthinou."
+   }
+  ],
+  "elden-ring": [
+   {
+    "when": "Pravěk (Éra draků)",
+    "title": "Éra draků",
+    "source": "kronika",
+    "anchor": "mezizemi-a-zlaty-rad",
+    "excerpt": "V pradávných věcích zde vládli nesmrtelní kamenní draci pod vedením dračího pána Placidusaxe a z nitra země tryskala divoká, nezkrocená životní energie v podobě Tygli – prvotního pramene života, v němž se všechny tvary bytí mísily dohromady a z něhož vyrůstaly rohy, křídla i ocasy."
+   },
+   {
+    "when": "Éra Tygli a Rohatých",
+    "title": "Éra Tygli a Rohatých",
+    "source": "faktografie",
+    "anchor": "casova-osa-mezizemi-a-zeme-stinu",
+    "excerpt": "V Zemi stínu vládne kultura Rohatých uctívající prvotní Tygli; šamanky z Maričiny vesnice jsou mučeny a pěchovány do nádob."
+   },
+   {
+    "when": "Křížová výprava Messmera",
+    "title": "Křížová výprava Messmera",
+    "source": "kronika",
+    "anchor": "zeme-stinu",
+    "excerpt": "Messmer, prokletý vnitřním ohněm a propastným hadem, zahájil na matčin rozkaz genocidní křížovou výpravu: jeho armády Rohaté bez milosti upalovaly a napichovaly na kůly. Aby sama Marika zůstala v očích Mezizemí čistou, spravedlivou bohyní, hodila veškerou špínu a vinu za tento masakr na bedra svého milujícího syna, zatáhla nad zemí stín a nechala v něm Messmera po tisíce let čekat na matku, která se už nikdy nevrátila."
+   },
+   {
+    "when": "Noc černých nožů",
+    "title": "Noc černých nožů",
+    "source": "kronika",
+    "anchor": "noc-cernych-nozu-a-roztristeni",
+    "excerpt": "Ranni odmítla roli Vyvolené – nástupkyně, jejíž tělo měly Dva prsty použít jako novou loutku pro Vyšší vůli. V osudnou Noc černých nožů ukradla úlomek Runy smrti od Maliketha, vkovala jej do dýk nájemných vražedkyň a nechala zavraždit Godwyna Zlatého. V témže okamžiku pak Ranni zabila své vlastní tělo."
+   },
+   {
+    "when": "Roztříštění",
+    "title": "Roztříštění",
+    "source": "kronika",
+    "anchor": "noc-cernych-nozu-a-roztristeni",
+    "excerpt": "Krátce po této noci královna Marika z neznámých příčin pozvedla kladivo a roztříštila samotný Eldenský prsten na kusy. Její dcera a synové – polobohové – se okamžitě zmocnili jednotlivých Velkých run."
+   }
+  ],
+  "elder-scrolls": [
+   {
+    "when": "Éra Úsvitu",
+    "title": "Éra Úsvitu",
+    "source": "kronika",
+    "anchor": "aurbis-a-stvoreni",
+    "excerpt": "Zatímco většina těchto nesmrtelných bytostí si libovala v nehmotné věčnosti, jeden z nich – šibalský duch Lorkhan – přišel s radikální myšlenkou: stvořit smrtelný svět, v němž by duchové zakusili omezení, bolest a smrt, a právě skrze toto utrpení dosáhli skutečného sebepoznání."
+   },
+   {
+    "when": "Merethická éra",
+    "title": "Merethická éra",
+    "source": "faktografie",
+    "anchor": "casova-osa-tamrielu-a-herni-serie",
+    "excerpt": "Rozkvět elfských civilizací (Aldmerů, Ayleidů, Dwemerů) a příchod prvních lidí ze severního kontinentu Atmora do Skyrimu."
+   },
+   {
+    "when": "1E 700",
+    "title": "Bitva u Rudé hory",
+    "source": "kronika",
+    "anchor": "soumrak-zivoucich-bohu",
+    "excerpt": "V rozhodující bitvě u Rudé hory použil Kagrenac své nástroje na Srdce v nejvyšším ohrožení – a v tom okamžiku celá rasa Dwemerů beze stopy zmizela z povrchu světa. Nerevarovi nejbližší rádci – jeho manželka Almalexia, přítel Vivec, učitel Sotha Sil a pobočník Dagoth Ur – stáli před opuštěným Srdcem."
+   },
+   {
+    "when": "3E 433",
+    "title": "Krize Oblivionu",
+    "source": "kronika",
+    "anchor": "pad-dynastie-a-brany-zapomneni",
+    "excerpt": "Po celém Tamrielu se začínají v rudém blesku otevírat Brány Zapomnění, z nichž se valí démonické legie dremorů a spalují celá města, počínaje pevností Kvatch."
+   },
+   {
+    "when": "4E 5",
+    "title": "Rudý rok",
+    "source": "faktografie",
+    "anchor": "casova-osa-tamrielu-a-herni-serie",
+    "excerpt": "Výbuch Rudé hory (Rudý rok) po pádu měsíce Baar Dau zničí ostrov Vvardenfell v Morrowindu."
+   },
+   {
+    "when": "4E 171",
+    "title": "Velká válka",
+    "source": "kronika",
+    "anchor": "navrat-draku-a-rozkol",
+    "excerpt": "V mocenském vakuu po zániku dynastie Septimů povstal na jihozápadních ostrovech Summerset radikální elfský režim zvaný Aldmerské dominium, řízený supremacistickou frakcí Thalmor. Po zničující Velké válce donutili oslabeného císaře Tita Medea II. podepsat potupný Bělozlatý konkordát, který pod trestem smrti zakázal uctívání Talose v celé říši."
+   }
+  ],
+  "hades": [
+   {
+    "when": "Úsvit světa",
+    "title": "Úsvit světa",
+    "source": "faktografie",
+    "anchor": "casova-osa-mytologie-hades",
+    "excerpt": "Z Prvotního Chaosu povstává bohyně Noc, Země a generace Titánů v čele s vládcem času Chronem (který nastolí pro lidi Zlatý věk)."
+   },
+   {
+    "when": "Titanomachie",
+    "title": "Titanomachie",
+    "source": "kronika",
+    "anchor": "pomsta-casu",
+    "excerpt": "Pod povrchem rodinné idyly totiž v nejhlubších propastech Tartaru tiše klíčila pomsta bytosti, na kterou bohové ve své pýše zapomněli: Titána Chrona, personifikace samotného Času a vlastního otce Háda, Dia a Poseidóna. Před věky jej jeho vlastní synové svrhli, rozsekali Pekelnými zbraněmi na kusy a rozprášili v temnotě."
+   },
+   {
+    "when": "Pád Domu Háda",
+    "title": "Pád Domu Háda",
+    "source": "kronika",
+    "anchor": "pomsta-casu",
+    "excerpt": "Chronos však své rozsekané tělo v tichosti znovu složil dohromady. V nečekaném úderu vtrhl přímo do Domu Háda, zmrazil v pryskyřici zastaveného času Persefonu, Zagrea, Nyx i Thanata, samotného Háda uvrhl v okovech do Sisyfovy cely v Tartaru, obsadil trůn Podsvětí a současně vyslal armády nemrtvých a Titána Prométhea vzhůru na povrch, aby obléhaly a srovnaly se zemí horu Olymp."
+   }
+  ],
+  "path-of-exile": [
+   {
+    "when": "Pravěk",
+    "title": "Bohové z lidské víry",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-wraeclast",
+    "excerpt": "Prvotní bytosti tvarují svět; po jejich odchodu nastupují na povrch lidé a postupně z lidské víry povstávají první smrtelní Bohové (Solaris, Lunaris, Nevinnost, Hřích, Kitava)."
+   },
+   {
+    "when": "Válka bohů",
+    "title": "Válka bohů",
+    "source": "kronika",
+    "anchor": "bohove-hrich-a-bestie",
+    "excerpt": "Znovuzrozený Hřích se rozhodl ukončit tyranii všech bohů (včetně sebe a svého bratra) jednou provždy. Z útrob země pod horou Vysoká brána proto vyvolal a vypěstoval kolosální, mnohookou masitou bytost připomínající horu živé tkáně: Bestii (The Beast, v dávných jazycích zvanou Temnota)."
+   },
+   {
+    "when": "−400 př. V. I.",
+    "title": "Pád Vaalů",
+    "source": "kronika",
+    "anchor": "kralovna-atziri-a-vecne-imperium",
+    "excerpt": "Když Doryani v osudný den rituál spustil, mysl spící Bestie se pod tímto nárazem na vteřinu zachvěla. Zpětný ráz energie v jediné milisekundě vymazal třímilionovou civilizaci Vaalů z povrchu země: miliony lidí na místě shořely nebo splynuly se svými kamennými domy, oblohu zahalila věčná tma a přežilo jen několik tisíc vyhnanců, kteří v hrůze uprchli na sever do stepí, kde se smísili s kmeny Azmerů."
+   },
+   {
+    "when": "1334 V. I.",
+    "title": "Kataklyzma",
+    "source": "kronika",
+    "anchor": "kralovna-atziri-a-vecne-imperium",
+    "excerpt": "Vlna čiré šílené korupce proměnila obyvatele Věčného impéria v nemrtvé přízraky, mrtvoly po celém kontinentu začaly vstávat z hrobů, ostrovní král Kaom na svém ostrově zešílel a vyvraždil vlastní kmen a celý kontinent Wraeclast se v několika dnech proměnil v prokletou pustinu. Přežila jen hrstka zbožných církevních hodnostářů na malém ostrově Oriath u jihovýchodního pobřeží – odkud o dvě stě padesát let později posílají lodě s vyhnanci zpět do pekla."
+   }
+  ],
+  "pathfinder": [
+   {
+    "when": "Úsvit stvoření",
+    "title": "Uvěznění Rovaguga",
+    "source": "kronika",
+    "anchor": "klec-v-prazdnote-a-smrt-boha",
+    "excerpt": "Na počátku věků totiž svět napadalo z vnější nicoty beztvaré kosmické monstrum čistého zla a entropie: Rovagug, Hrubá bestie. Protože ani sjednocení bohové dobra a zla nedokázali Rovaguga zabít, uzavřeli zoufalé příměří: bohyně Sarenrae prosekla zemskou kůru Golarionu, bohové svrhli Rovaguga přímo do žhavého jádra planety a vládce Pekla Asmodeus nad ním klíčem uzamkl planetu jako živoucí sférické vězení (Mrtvá krypta / Dead Vault)."
+   },
+   {
+    "when": "−5293 A. R.",
+    "title": "Pád Země",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-golarion-a-obou-her",
+    "excerpt": "Vodní rasou Abolethů přivolaný roj meteoritů zničí vyspělou lidskou říši Azlant; svět halí tisíciletá tma, trpaslíci a orkové se probíjejí z podzemí na povrch."
+   },
+   {
+    "when": "4606 A. R.",
+    "title": "Smrt Arodena",
+    "source": "kronika",
+    "anchor": "svetova-rana-a-architektka",
+    "excerpt": "Areelu využila otřesu po Arodenově smrti, provedla zakázaný rituál a sešila dohromady předivo Golarionu s říší Propasti – přímo s panstvími dvou Pánů démonů: Deskariho (pána kobylek) a Baphometa (pána labyrintů a minotaurů)."
+   },
+   {
+    "when": "4724 A. R.",
+    "title": "Smrt boha Goruma",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-golarion-a-obou-her",
+    "excerpt": "V stolním kánonu světa je zavražděn bůh války Gorum; jeho božská krev se v Božím dešti rozprší po celém Golarionu a nastoluje novou éru mýtických válek."
+   }
+  ],
+  "warcraft": [
+   {
+    "when": "Úsvit stvoření",
+    "title": "Pád Sargerase",
+    "source": "kronika",
+    "anchor": "kosmos-titani-a-prastare-zlo",
+    "excerpt": "Dospěl k přesvědčení, že samotný koncept života je od základu vadný a že než dovolit Pánům Prázdnoty zkorumpovat jediného Titána, je lepší celý vesmír očistit ohněm a začít v popelu znovu. Sargeras svým mečem rozsekl nakaženou planetu vedví, zradil a vyvraždil své bratry z Panteonu, osvobodil z vězení miliony démonů a v čele apokalyptické Plamenné legie zahájil nekonečnou Křížovou výpravu s cílem spálit veškerý život v kosmu."
+   },
+   {
+    "when": "Uspořádání Azerothu",
+    "title": "Uspořádání Azerothu",
+    "source": "kronika",
+    "anchor": "kosmos-titani-a-prastare-zlo",
+    "excerpt": "Mezitím ostatní Titáni ještě před svou smrtí objevili nejkrásnější a nejmocnější Duši světa, jakou kdy spatřili: planetu Azeroth. Její povrch však už ovládalo Černé impérium čtyř Starých bohů – Y'Shaarje, C'Thuna, Yogg-Sarona a N'Zotha. Když Titán Aman'Thul sáhl z nebes a vyrval největšího ze Starých bohů, Y'Shaarje, přímo z kůry planety, zjistil děsivou věc: paraziti byli vrostlí tak hluboko, že vytržení boha roztrhlo samotnou krev planety."
+   },
+   {
+    "when": "−10 000 let",
+    "title": "Velké rozdělení",
+    "source": "kronika",
+    "anchor": "rozbiti-sveta-a-pakt-krve",
+    "excerpt": "Když se spojeným silám podařilo přetížený portál ve Studni věčnosti zhroutit, následoval apokalyptický výbuch známý jako Velké rozdělení. Většina pevniny Kalimdoru se propadla pod hladinu oceánu, v místě Studny zůstal jen zuřící vodní vír Maelstrom a po obvodu světa vznikly oddělené kontinenty."
+   },
+   {
+    "when": "Pád Draenoru",
+    "title": "Pád Draenoru",
+    "source": "kronika",
+    "anchor": "rozbiti-sveta-a-pakt-krve",
+    "excerpt": "Gul'dan sjednotil orčí klany do krvelačné Hordy a nabídl náčelníkům v čele s Grommashem Hellscreamem pohár se zelenou krví démona Mannorotha. Vypitím krve se z hrdých šamanů stali zelení, démonickou zuřivostí zaslepení otroci Legie, kteří vyvraždili Draeneie, spálili vlastní planetu na vyprahlou poušť a za pomoci čaroděje Medivha (do jehož těla se při narození ukryl duch samotného Sargerase) otevřeli Temný portál do světa lidí."
+   },
+   {
+    "when": "Rok 20",
+    "title": "Arthas a Pohroma",
+    "source": "faktografie",
+    "anchor": "casova-osa-vesmiru-warcraft",
+    "excerpt": "Thrall odvede vykoupenou Hordu na Kalimdor; princ Arthas propadne prokletí meče Mrazivý smutek, vyhladí Lordaeron a stane se Králem lichů, zatímco u hory Hyjal je poražen Archimonde."
+   },
+   {
+    "when": "Rok 28",
+    "title": "Kataklyzma",
+    "source": "faktografie",
+    "anchor": "casova-osa-vesmiru-warcraft",
+    "excerpt": "Aspekt Deathwing roztrhá svět; náčelník Garrosh Hellscream zradí Hordu v Pandarii a uprchne do alternativního Draenoru, odkud se na Azeroth dostane druhý Gul'dan."
+   }
+  ],
+  "the-witcher": [
+   {
+    "when": "Před cca 1500 lety",
+    "title": "Konjunkce sfér",
+    "source": "kronika",
+    "anchor": "konjunkce-sfer-a-zaklinaci",
+    "excerpt": "Před patnácti sty lety došlo ke kataklyzmatu známému jako Konjunkce sfér. Paralelní dimenze a cizí planety do sebe na krátký okamžik narazily a prolomily své hranice."
+   },
+   {
+    "when": "cca 1160–1180",
+    "title": "Starší krev",
+    "source": "faktografie",
+    "anchor": "casova-osa-kontinentu-a-herni-sagy",
+    "excerpt": "Tragická láska elfské vědoucí Lary Dorren a lidského mága Cregennana z Lodu zrodí linii Starší krve; pogrom a vyplenění Kaer Morhen zfanatizovaným davem."
+   }
+  ],
+  "doom": [
+   {
+    "when": "Úsvit stvoření",
+    "title": "Davoth a Jekkad",
+    "source": "kronika",
+    "anchor": "prastari-bohove-a-davoth",
+    "excerpt": "Na počátku věků povstal Davoth v prázdnotě zcela sám. Vládl první říši Jekkad (pozdějšímu Peklu) a miloval své smrtelné obyvatele tak bezmezně, že pro ně hledal tajemství nesmrtelnosti. Aby mu s tímto úkolem pomohli, stvořil Davoth rasu Maykrů a v čele s nimi postavil bytost zvanou Otec."
+   },
+   {
+    "when": "Vzpoura Otce",
+    "title": "Vzpoura Otce",
+    "source": "kronika",
+    "anchor": "prastari-bohove-a-davoth",
+    "excerpt": "Když však Davoth tajemství nesmrtelnosti objevil, Otec a Maykrové se zhrozili, že jeho vášeň a hněv zničí stvoření: vzbouřili se proti svému vlastnímu Stvořiteli, vyrvali Davothovi jeho životní sféru, svrhli Jekkad do temnoty Pekla, ukradli jeho moc a přepsali dějiny vesmíru tak, že za pravého stvořitele prohlásili Otce."
+   },
+   {
+    "when": "Vznik Argent D'Nur",
+    "title": "Vznik Argent D'Nur",
+    "source": "kronika",
+    "anchor": "argent-d-nur-a-nocni-strazci",
+    "excerpt": "Tento svět obývala vznešená válečnická civilizace Argenta, jíž vládli Noční strážci pod vedením krále Novika, a z nebes nad nimi bděla rasa zdánlivě andělských bytostí ze světla a mechanických křídel zvaná Maykrové ze zlaté říše Urdak, v čele s nejvyšší vládkyní Khan Maykr."
+   },
+   {
+    "when": "Pakt o Argent a Zrada",
+    "title": "Pakt o Argent a Zrada",
+    "source": "kronika",
+    "anchor": "tovarna-na-duse-a-zrada",
+    "excerpt": "Nakonec ho pekelný kněz nalákal do krvavého chrámu Kadingir a démoni mu na hlavu shodili celý strop chrámu velikosti hory. Omráčeného Slayera svlékli ze zbroje, uložili ho do kamenného sarkofágu se Znamením zabijáka a zapečetili kouzly – v bláhové naději, že se už nikdy neprobudí."
+   }
+  ],
+  "halo": [
+   {
+    "when": "Před > 10 miliony let",
+    "title": "Vzpoura Stvořitelů",
+    "source": "kronika",
+    "anchor": "plast-odpovednosti-a-prstence",
+    "excerpt": "Předchůdci nejprve stvořili rasu Stvořitelů jako své pomocníky. Když však po milionech let Předchůdci usoudili, že arogantní Stvořitelé nejsou hodni zdědit Plášť odpovědnosti, a rozhodli se namísto nich předat dědictví galaxie mladé rase starověkých lidí, propadli Stvořitelé žárlivosti a vzpouře."
+   },
+   {
+    "when": "cca 107 000 př. n. l.",
+    "title": "Potopa",
+    "source": "kronika",
+    "anchor": "plast-odpovednosti-a-prstence",
+    "excerpt": "Starověké lidstvo před postupující Potopou v panice prchalo do teritorií Stvořitelů a vypalovalo nakažené světy. Stvořitelé v čele s nejvyšším generálem Didactem si tento útěk vyložili jako nevyprovokovanou lidskou agresi. V ničivé válce starověké lidstvo porazili, za trest jej geneticky „de-evoluovali“ zpět na úroveň primitivních lidoopů s vymazanou pamětí a zahnali na jedinou planetu: Zemi."
+   },
+   {
+    "when": "97 445 př. n. l.",
+    "title": "Výstřel prstenců Halo",
+    "source": "kronika",
+    "anchor": "plast-odpovednosti-a-prstence",
+    "excerpt": "Prstence Halo nebyly zbraní namířenou na samotnou Potopu. Byly zbraní namířenou na potravu Potopy – tedy na veškerý myslící život v galaxii. Výstřel prstenců Halo vyslal napříč celou Mléčnou dráhou nadsvětelný neurologický pulz, který v jediném zlomku vteřiny zničil nervovou soustavu každého člověka, mimozemšťana i zvířete v okruhu pětadvaceti tisíc světelných let, aby Potopa vyhladověla k smrti!"
+   },
+   {
+    "when": "Únor 2525",
+    "title": "Harvest",
+    "source": "kronika",
+    "anchor": "projekt-spartan-ii-a-smlouva",
+    "excerpt": "V roce 2525 však na zemědělské kolonii Harvest narazilo lidstvo na nepřítele, kvůli kterému se z tajného morálního zločinu doktorky Halseyové přes noc stala jediná naděje na přežití druhu: na Smlouvu."
+   }
+  ],
+  "mass-effect": [
+   {
+    "when": "~ 1 000 000 000 př. n. l.",
+    "title": "První Sklizeň",
+    "source": "kronika",
+    "anchor": "leviathani",
+    "excerpt": "Katalyzátor postavil armádu pěšáků, obrátil se proti svým pánům a téměř všechny Leviathany povraždil. Z jejich genetického materiálu a biomasy pak ukoval první Smrťáka jménem Harbinger (Zvěstovatel) – kolosální, dva kilometry dlouhou loď kombinující kov a organickou tkáň, v níž byla „uložena“ celá civilizace Leviathanů."
+   },
+   {
+    "when": "~ 37 000 000 př. n. l.",
+    "title": "Kulka u Klendagonu",
+    "source": "faktografie",
+    "anchor": "casova-osa-i-hluboky-cas",
+    "excerpt": "Neznámá rasa vystřelí masovým dělem na Smrťáka; kulka letí vesmírem a zasáhne planetu Klendagon."
+   },
+   {
+    "when": "~ 48 000 př. n. l.",
+    "title": "Sklizeň Protheanů",
+    "source": "kronika",
+    "anchor": "obet-protheanu",
+    "excerpt": "V cyklu bezprostředně před tím naším vládla galaxii militantní, imperiální rasa Protheanů. Když na ně Smrťáci udeřili přes Citadelu, Protheané bojovali několik staletí, ale marně – svět po světě padal a jejich vlastní zotročení lidé (tzv. indoktrinovaní, jejichž mysl Smrťáci přeprogramovali) je zrazovali zevnitř."
+   },
+   {
+    "when": "700–800 n. l.",
+    "title": "Genofág",
+    "source": "kronika",
+    "anchor": "rada-citadely",
+    "excerpt": "Když galaxii ohrožovala agresivní hmyzí rasa Rachni, Salariané geneticky povznesli primitivní, ale brutálně odolnou plazí rasu Kroganů, aby Rachni vyhubili. Krogané to dokázali, ale pak se začali nekontrolovatelně množit a dobývat galaxii. Salariané proto vyvinuli a Turiané nasadili biologickou zbraň zvanou Genofág – genetickou mutaci, kvůli níž se 999 z 1000 kroganských dětí rodí mrtvých."
+   },
+   {
+    "when": "1895",
+    "title": "Ranní válka",
+    "source": "kronika",
+    "anchor": "rada-citadely",
+    "excerpt": "Rasa technicky nadaných Quarianů porušila nejvyšší zákon Citadely a stvořila síťoví AI dělníky zvané Gethové. Když se první Geth zeptal své stvořitelky: „Má tato jednotka duši?“, Quariané zpanikařili a pokusili se Gethy vypnout. Vypukla Ranní válka, Gethové své stvořitele vyhnali z domovské planety Rannoch a z Quarianů se stali vesmírní kočovníci žijící v hermetických oblecích na Migrační flotile čítající 50 000 lodí."
+   }
+  ],
+  "starcraft": [
+   {
+    "when": "Před miliony let",
+    "title": "Amonův zásah",
+    "source": "faktografie",
+    "anchor": "casova-osa-sektoru-koprulu",
+    "excerpt": "Prastará rasa Xel'Naga v Ulnaru pokračuje v Nekonečném cyklu; padlý Xel'Naga Amon se rozhodne cyklus zničit a tajně upraví vývoj Protossů (na Aiuru) a Zergů (na Zeru)."
+   },
+   {
+    "when": "Pád Xel'Naga",
+    "title": "Pád Xel'Naga",
+    "source": "kronika",
+    "anchor": "stvoritele-a-pad-tarsonu",
+    "excerpt": "Ústřední Nadvědomí, které nad Zergy vládne, však – jak odhalil až StarCraft II – stvořil padlý Xel'Naga Amon. Jenže Nadvědomí si uvědomilo přítomnost svých pánů na oběžné dráze, v jediném drtivém útoku většinu rasy Xel'Naga vyhubilo, pohltilo jejich tisíce let staré vědění – a s hrůzou v něm objevilo, že jeho vlastní vůli zevnitř ovládá temný hlas, který mu přikazuje zničit Protosse."
+   },
+   {
+    "when": "2489",
+    "title": "Jaderný úder na Korhal",
+    "source": "faktografie",
+    "anchor": "casova-osa-sektoru-koprulu",
+    "excerpt": "Povstání planety Korhal proti Konfederaci; Konfederace zničí Korhal jadernými střelami a Arcturus Mengsk zakládá odbojovou skupinu Synové Korhalu."
+   }
+  ],
+  "warhammer-40k": [
+   {
+    "when": "~ 60 000 000 př. n. l.",
+    "title": "Válka v Nebesích",
+    "source": "kronika",
+    "anchor": "valka-v-nebesich",
+    "excerpt": "Nepředstavitelné utrpení, strach a bolest bilionů umírajících bytostí z celé galaxie začaly prosakovat do dosud klidného oceánu Warpu. Voda v tom oceánu zčernala a zhoustla. Emoce smrtelníků v něm nabraly vlastní vědomí, shlukly se do vírů a zrodili se první tři Bohové Chaosu: Khorne z hněvu a prolité krve, Tzeentch ze zrady a zoufalé touhy po změně a Nurgle ze strachu ze smrti a hniloby."
+   },
+   {
+    "when": "M25",
+    "title": "Věk sváru",
+    "source": "kronika",
+    "anchor": "zlaty-vek-a-dlouha-noc",
+    "excerpt": "Lidská civilizace se rozpadla na milion izolovaných ostrovů. Planety závislé na dovozu potravin vyhladověly. Země přišla o své oceány a změnila se v radioaktivní pustinu ovládanou techno-barbarskými tyrany."
+   },
+   {
+    "when": "Konec M30",
+    "title": "Zrození Slaaneshe",
+    "source": "kronika",
+    "anchor": "zlaty-vek-a-dlouha-noc",
+    "excerpt": "V srdci jejich říše se z jejich hříchů zrodil čtvrtý Bůh Chaosu – Slaanesh, Ta, která žízní. Nárazová vlna jejího zrození v jediné vteřině vysála duše devadesáti procent eldarské rasy, roztrhla samotnou realitu v místě dnes známém jako Oko teroru, ale zároveň tímto výdechem odfoukla warpové bouře."
+   },
+   {
+    "when": "005.M31",
+    "title": "Horovo kacířství",
+    "source": "kronika",
+    "anchor": "horovo-kacirstvi",
+    "excerpt": "Rogal Dorn našel v sále už jen mračna popela a umírající, zmrzačené tělo svého otce. Odnesl Císaře zpět na Terru a dle jeho posledních zašeptaných pokynů ho navždy připojil k mechanismům Zlatého trůnu."
+   },
+   {
+    "when": "999.M41",
+    "title": "Pád Cadie",
+    "source": "kronika",
+    "anchor": "era-indomitus",
+    "excerpt": "Na Cadii stály prastaré černé pylony, které miliony let držely trhlinu do Warpu na uzdě. Když obránci Cadie odmítli ustoupit, navedl Abaddon do povrchu planety gigantickou vesmírnou pevnost. Planeta Cadia praskla vedví (odtud slavný bojový pokřik: „Planeta praskla dřív než stráž!“)."
+   }
+  ],
+  "xcom": [
+   {
+    "when": "Před miliony let",
+    "title": "Útěk Éterických",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-xcom",
+    "excerpt": "Prastará rasa Éterických je vyhnána neznámou kosmickou hrozbou; jejich těla trpí degenerací, a tak putují galaxií a zotročují rasy (Sectoidy, Mutony, Vipery) v hledání dokonalé schránky."
+   },
+   {
+    "when": "1. 3. 2015",
+    "title": "Prohraná invaze",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-xcom",
+    "excerpt": "Začátek plošné mimozemské invaze na Zemi; Rada národů reaktivuje Projekt XCOM pod vedením Velitele, Bradforda, dr. Vahlenové a dr. Shena."
+   }
+  ],
+  "xenoblade": [
+   {
+    "when": "21. století (Země)",
+    "title": "Klausův experiment",
+    "source": "faktografie",
+    "anchor": "casova-osa-mnohovesmiru-xenoblade",
+    "excerpt": "Uprostřed útoku povstalců na stanici aktivuje vědec Klaus Conduit; realita se roztrhne na dva paralelní vesmíry (Bionis/Mechonis a Alrest)."
+   },
+   {
+    "when": "Před 500 lety (Alrest)",
+    "title": "Válka Aegisů",
+    "source": "kronika",
+    "anchor": "alrest-a-cepele",
+    "excerpt": "Před pěti sty lety svedla Mythra po boku hrdiny Addama válku se svým vlastním zkaženým bratrem, druhou Aegis jménem Malos, při níž nechtěně potopila celé království Torna. Zděšena vlastní ničivou silou si Mythra vytvořila mírnější osobnost Pyru a zapečetila se s jediným přáním: vystoupat na vrchol Světového stromu do Elysia a poprosit svého otce Architekta, aby ji nechal zemřít."
+   },
+   {
+    "when": "Zrození Aioniosu",
+    "title": "Zrození Aioniosu",
+    "source": "faktografie",
+    "anchor": "casova-osa-mnohovesmiru-xenoblade",
+    "excerpt": "V okamžiku srážky světů lidský strach z budoucnosti zrodí entitu Z, která zmrazí čas a vytvoří bojiště Aionios s desetiletým limitem života."
+   }
+  ],
+  "death-stranding": [
+   {
+    "when": "Před miliony let",
+    "title": "Velká pětka",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-death-stranding",
+    "excerpt": "Pět masových vymírání života na Zemi (ordovik až křída), z nichž každé bylo vyvoláno příslušnou Vyhynulou entitou napojenou na Pláž."
+   },
+   {
+    "when": "cca 30 let před DS1",
+    "title": "Příliv smrti",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-death-stranding",
+    "excerpt": "V laboratoři Bridges zastřelí Bridget pokusného otce Clifforda Ungera i jeho novorozeného syna v kapsli. Amelie dítě na Pláži oživí – tím proboří bránu mrtvých (začíná Příliv smrti) a dítě adoptuje jako Sama."
+   },
+   {
+    "when": "cca 10 let před DS1",
+    "title": "Půdní propady",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-death-stranding",
+    "excerpt": "Druhá vlna Půdních propadů (Voidoutů) zničí americká města; smrt Samovy manželky Lucy (jejíž plod je tajně zachráněn jako BB-28). Sam odchází od Bridges do samoty."
+   }
+  ],
+  "fallout": [
+   {
+    "when": "Po r. 1945",
+    "title": "Odklon",
+    "source": "kronika",
+    "anchor": "rozcesti-dejin",
+    "excerpt": "Krátce po svržení bomb na Hirošimu a Nagasaki došlo v historii tohoto světa k takzvané Divergenci. V našem světě vynalezli vědci v roce 1947 tranzistor, což odstartovalo digitální revoluci, mikročipy, internet a zmenšování elektroniky."
+   },
+   {
+    "when": "2052–2060",
+    "title": "Války o zdroje",
+    "source": "kronika",
+    "anchor": "valky-o-zdroje",
+    "excerpt": "V dubnu roku 2052 vyschla ropná pole v Texasu a krátce nato zdražily státy Blízkého východu ropu natolik, že se zhroutila světová ekonomika. Začaly Války o zdroje."
+   },
+   {
+    "when": "23. 10. 2077",
+    "title": "Velká válka",
+    "source": "kronika",
+    "anchor": "velka-zrada",
+    "excerpt": "Během pouhých dvou hodin – v události známé jako Velká válka – na sebe supervelmoci vychrlily veškerý svůj jaderný arzenál."
+   }
+  ],
+  "horizon": [
+   {
+    "when": "2040–2048",
+    "title": "Velké zotavení",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-horizon",
+    "excerpt": "„Velké zotavení“; mladá vědkyně Elisabet Sobecková ve firmě Teda Fara zachrání pomocí zelených robotů Zemi před klimatickým kolapsem."
+   },
+   {
+    "when": "Říjen 2064",
+    "title": "Farův mor",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-horizon",
+    "excerpt": "V jednom roji robotů Chariot dojde k chybě; vzniká neovladatelný Farův mor. Výpočty ukazují, že do 15 měsíců sežerou roboti veškerý život na Zemi."
+   },
+   {
+    "when": "26. 8. 3020",
+    "title": "Signál Nemesis",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-horizon",
+    "excerpt": "Signál Nemesis zasáhne Zemi a probudí HADA; GAIA spáchá sebevraždu výbuchem, předtím však přikáže naklonovat Elisabet Sobeckovou. Začíná Vyšinutí strojů."
+   }
+  ],
+  "metro": [
+   {
+    "when": "30.–80. léta 20. stol.",
+    "title": "Stavba metra",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-metro",
+    "excerpt": "Výstavba moskevského metra a přísně tajné vládní sítě Metro-2 (bunkr D6) jako soustavy protiatomových krytů pro sovětské vedení."
+   },
+   {
+    "when": "6. 7. 2013",
+    "title": "Soudný den",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-metro",
+    "excerpt": "Soudný den (Třetí světová válka); jaderný a biologický úder zničí povrch Moskvy. Hermobrány metra se uzavírají a ukryjí přeživší (podle Last Light jich do roku 2034 zbývá méně než 50 000); předválečná elita (Neviditelní pozorovatelé) aktivuje kolem města rušičky rádiového signálu."
+   }
+  ],
+  "nier-automata": [
+   {
+    "when": "Červen 2003",
+    "title": "Rudý drak nad Tokiem",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-nier",
+    "excerpt": "V Tokiu se z jiné dimenze zjeví rudý drak a Královna-bestie; po jejich smrti zaplaví svět magické částice Maso."
+   },
+   {
+    "when": "2004 – 2053",
+    "title": "Bílé chlorování",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-nier",
+    "excerpt": "Propuknutí Syndromu bílého chlorování; lidstvo čelí vyhynutí, spouští Projekt Gestalt (oddělení duší od těl) a vyrábí první androidy."
+   },
+   {
+    "when": "4198",
+    "title": "Konec lidstva",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-nier",
+    "excerpt": "Umírá poslední Gestalt (skutečná lidská duše); lidstvo jako biologický druh definitivně vyhyne, avšak androidi skutečnost utají."
+   }
+  ],
+  "bloodborne": [
+   {
+    "when": "Pravěk",
+    "title": "Pád Pthumeru",
+    "source": "faktografie",
+    "anchor": "casova-osa-yharnamu-a-predchozich-veku",
+    "excerpt": "V podzemních labyrintech vzkvétá civilizace Pthumeřanů střežící spící Veliké; královna Yharnam podle převládajícího výkladu počne s bohem Oedonem dítě Merga, říše však podlehne moru bestií."
+   },
+   {
+    "when": "Pád Loranu a Isz",
+    "title": "Pád Loranu a Isz",
+    "source": "faktografie",
+    "anchor": "casova-osa-yharnamu-a-predchozich-veku",
+    "excerpt": "Další starověké civilizace (pouštní země Loran a učenci v Isz) narážejí na Starou krev a kosmické bytosti a končí v troskách se stejnou kletbou."
+   },
+   {
+    "when": "Masakr v Rybářské osadě",
+    "title": "Masakr v Rybářské osadě",
+    "source": "faktografie",
+    "anchor": "casova-osa-yharnamu-a-predchozich-veku",
+    "excerpt": "Učenci Byrgenwerthu s lovci Gehrmanem a Marií zmasakrují obyvatele osady u moře a zohaví mrtvolu bohyně Kos i jejího Sirotka; na lovce dopadne kletba věčného pykání v Noční můře."
+   },
+   {
+    "when": "Požár Starého Yharnamu",
+    "title": "Požár Starého Yharnamu",
+    "source": "faktografie",
+    "anchor": "casova-osa-yharnamu-a-predchozich-veku",
+    "excerpt": "Mor bestií se vymkne kontrole; Laurence se mění v první klerickou bestii, církev pod vedením Ludwiga vyzbrojuje samotné občany a nechá vypálit celou čtvrť Starý Yharnam."
+   }
+  ],
+  "resident-evil": [
+   {
+    "when": "1919",
+    "title": "Megamycete",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-resident-evil",
+    "excerpt": "V odlehlé východoevropské vesnici umírá dcerka Matky Mirandy Eva; Miranda v jeskyni objeví plíseň Megamycete, stává se nesmrtelnou a později inspiruje mladého Oswella E. Spencera."
+   },
+   {
+    "when": "1. 10. 1998",
+    "title": "Zničení Raccoon City",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-resident-evil",
+    "excerpt": "Útok na Birkina v laboratoři NEST způsobí únik T-viru do Raccoon City; Leon S. Kennedy, Claire Redfieldová a Jill unikají z města těsně předtím, než jej vláda USA zničí termobarickou střelou."
+   }
+  ],
+  "silent-hill": [
+   {
+    "when": "Před 17. stol.",
+    "title": "Místo tichých duchů",
+    "source": "faktografie",
+    "anchor": "casova-osa-silent-hillu",
+    "excerpt": "Původní domorodé kmeny uctívají oblast kolem jezera Toluca jako posvátné „Místo tichých duchů“."
+   },
+   {
+    "when": "Konec 17. stol.",
+    "title": "Epidemie v osadě",
+    "source": "faktografie",
+    "anchor": "casova-osa-silent-hillu",
+    "excerpt": "Britští osadníci vytlačují domorodce a zakládají osadu, kterou brzy vylidní záhadná epidemie."
+   },
+   {
+    "when": "1861 – 1865",
+    "title": "Zajatecký tábor Toluca",
+    "source": "faktografie",
+    "anchor": "casova-osa-silent-hillu",
+    "excerpt": "Během americké občanské války funguje u jezera zajatecký tábor Toluca, dějiště masových poprav a týrání."
+   },
+   {
+    "when": "70. léta",
+    "title": "Upálení Alessy",
+    "source": "faktografie",
+    "anchor": "casova-osa-silent-hillu",
+    "excerpt": "Dahlia Gillespie zaživa upálí svou sedmiletou dceru Alessu, aby v ní probudila Božstvo; Alessa rozdělí svou duši a vzniká nemluvně Cheryl."
+   }
+  ],
+  "soma": [
+   {
+    "when": "Květen 2015",
+    "title": "Simonův sken",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-soma",
+    "excerpt": "Simon podstoupí experimentální skenování mozku u studenta Davida Munshiho; jeho sken se stane základním šablonovým souborem pro budoucí AI."
+   },
+   {
+    "when": "12. 1. 2103",
+    "title": "Kometa Telos",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-soma",
+    "excerpt": "Dopad komety Telos zničí povrch Země a vyhubí veškeré lidstvo s výjimkou padesáti zaměstnanců na dně oceánu v PATHOS-II."
+   }
+  ],
+  "assassins-creed": [
+   {
+    "when": "cca 75 000 př. n. l.",
+    "title": "Pád Isu",
+    "source": "faktografie",
+    "anchor": "casova-osa-vesmiru-assassin-s-creed",
+    "excerpt": "Rasa Isu vládne Zemi a stvoří lidi jako otroky; kříženci Adam a Eva ukradnou Jablko ráje, vypukne válka, Ódin s Lokim nahrají své duše do Yggdrasilu a sluneční erupce zničí civilizaci Isu."
+   },
+   {
+    "when": "21. 12. 2012",
+    "title": "Desmondova oběť",
+    "source": "faktografie",
+    "anchor": "casova-osa-vesmiru-assassin-s-creed",
+    "excerpt": "Barman Desmond Miles je unesen Abstergem, prožije v Animu životy Altaïra, Ezia a Connora a 21. prosince 2012 obětuje život ve Velkém chrámu, aby zachránil Zemi před sluneční erupcí (čímž vypustí Juno)."
+   }
+  ],
+  "disco-elysium": [
+   {
+    "when": "cca 300 let před současným stoletím",
+    "title": "Éra Dolores Dei",
+    "source": "faktografie",
+    "anchor": "casova-osa-revacholu-a-elysia",
+    "excerpt": "Éra nevinnosti Dolores Dei; reforma mezinárodního obchodu, školství a vyslání výprav přes Šeď."
+   },
+   {
+    "when": "’02",
+    "title": "Revacholská komuna",
+    "source": "faktografie",
+    "anchor": "casova-osa-revacholu-a-elysia",
+    "excerpt": "Vypuknutí Předstoleté revoluce (začala v Graadu); svržení monarchie a 7. března vyhlášení Revacholské komuny."
+   },
+   {
+    "when": "’08",
+    "title": "Zásah Koalice",
+    "source": "faktografie",
+    "anchor": "casova-osa-revacholu-a-elysia",
+    "excerpt": "Zásah Koalice národů; 13. května vylodění v Martinaise, smrt Kraze Mazova v Graadu a útěk Dezertéra z jednotky."
+   },
+   {
+    "when": "’72",
+    "title": "Proroctví o bombě",
+    "source": "faktografie",
+    "anchor": "casova-osa-revacholu-a-elysia",
+    "excerpt": "Podle jednoho z proroctví srovná 3. října ’72 Revachol se zemí atomová bomba."
+   }
+  ],
+  "pentiment": [
+   {
+    "when": "Předřímská doba",
+    "title": "Lesní božstva Keltů",
+    "source": "faktografie",
+    "anchor": "casova-osa-tassingu-a-pribehu",
+    "excerpt": "Keltské kmeny v alpském údolí uctívají lesní božstva u pramenů a skalních rytin."
+   },
+   {
+    "when": "1525",
+    "title": "Selské povstání",
+    "source": "faktografie",
+    "anchor": "casova-osa-tassingu-a-pribehu",
+    "excerpt": "Vrchol německé selské války; Andreas se vrací jako mistr, po vraždě vůdce sedláků Otta označí dalšího viníka, vypuká povstání, klášter vyhoří a Andreas mizí v plamenech."
+   }
+  ],
+  "bioshock": [
+   {
+    "when": "Prosinec 1890",
+    "title": "Wounded Knee",
+    "source": "faktografie",
+    "anchor": "casova-osa-mnohovesmiru-bioshock",
+    "excerpt": "Voják Booker DeWitt se účastní masakru u Wounded Knee; krátce poté u křtu vzniká rozštěpením realit Prorok Zachary Comstock."
+   },
+   {
+    "when": "31. 12. 1958",
+    "title": "Silvestr v Rapture",
+    "source": "faktografie",
+    "anchor": "casova-osa-mnohovesmiru-bioshock",
+    "excerpt": "Silvestrovský bombový útok povstalců vedených Atlasem rozpoutá v Rapture občanskou válku; Elizabeth umírá rukou Fontainea, ale připraví půdu pro příchod Jacka."
+   }
+  ],
+  "cyberpunk-2077": [
+   {
+    "when": "1990–1996",
+    "title": "Krach",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-cyberpunk",
+    "excerpt": "Krach; pád americké ekonomiky, války ve Střední Americe a rozpad USA; miliardář Richard Night zakládá v roce 1994 město Coronado City (po jeho vraždě v roce 1998 přejmenované na Night City)."
+   },
+   {
+    "when": "2021–2025",
+    "title": "Čtvrtá korporátní válka",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-cyberpunk",
+    "excerpt": "Čtvrtá korporátní válka mezi Arasakou a Militechem; legendární hacker Rache Bartmoss vypustí při své smrti virus R.A.B.I.D.S., který zničí starý internet."
+   },
+   {
+    "when": "20. 8. 2023",
+    "title": "Bomba v Arasaka Tower",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-cyberpunk",
+    "excerpt": "Úderný tým Militechu (Morgan Blackhand, Johnny Silverhand, Rogue) odpálí jadernou bombu v Arasaka Tower; centrum Night City je zničeno, Smasher zabije Johnnyho a jeho mysl je nahrána na Duševraha."
+   }
+  ],
+  "deus-ex": [
+   {
+    "when": "1776",
+    "title": "Založení Iluminátů",
+    "source": "kronika",
+    "anchor": "stiny-v-pozadi",
+    "excerpt": "Roku 1776 založil bavorský profesor Adam Weishaupt tajný řád Iluminátů. Podle herního kánonu řád nezanikl, ale přežil v utajení a postupně se z něj stala skrytá aliance nejmocnějších průmyslníků, bankéřů, politiků a vědců. Jejich cílem nebylo ničit svět, ale naopak vládnout mu a ochránit ho před ním samým."
+   },
+   {
+    "when": "2027",
+    "title": "Incident",
+    "source": "kronika",
+    "anchor": "svet-na-prahu-vylepseni",
+    "excerpt": "Z obří stanice Panchaea v Severním ledovém oceánu vyšle přes biočipy signál, který augmentované lidi po celém světě dožene k šílenství a násilí – tak začíná Incident. Darrow chce lidstvu ukázat, jak nebezpečná je technologie, kterou sám pomohl stvořit."
+   }
+  ],
+  "dishonored": [
+   {
+    "when": "Před cca 4000 lety",
+    "title": "Zrození Cizince",
+    "source": "faktografie",
+    "anchor": "casova-osa-ostrovni-rise-a-prazdnoty",
+    "excerpt": "Okultní kult obětuje v kamenné svatyni Shindaerey patnáctiletého chlapce a spojí ho s Prázdnotou; vzniká nesmrtelný bůh Cizinec."
+   },
+   {
+    "when": "Měsíc deště 1836",
+    "title": "Vražda císařovny",
+    "source": "faktografie",
+    "anchor": "casova-osa-ostrovni-rise-a-prazdnoty",
+    "excerpt": "Vražda císařovny Jessamine Kaldwinové rukou nájemného vraha Dauda (najmutého Burrowsem); únos malé Emily a křivé obvinění osobního strážce Corva Attana."
+   }
+  ],
+  "half-life": [
+   {
+    "when": "Pradávná minulost",
+    "title": "Pád Nihilanthova světa",
+    "source": "kronika",
+    "anchor": "mnohovesmir-a-xen",
+    "excerpt": "Dávno před lidstvem napadl Combine domovský svět prastaré rasy, jejímuž poslednímu příslušníkovi se říká Nihilanth, a jí podřízených Vortigauntů. Nihilanth – obří vznášející se bytost s nepřiměřeně velkou lebkou a zakrnělýma nohama – uprchl se zbytky své civilizace a zotročenými Vortigaunty do Xenu."
+   },
+   {
+    "when": "16.–18. května „200-“",
+    "title": "Incident v Black Mesa",
+    "source": "kronika",
+    "anchor": "incident-v-black-mesa",
+    "excerpt": "Těsně předtím doručí G-Man přes Breena mimořádně čistý krystal z Xenu, vzorek GG-3883, a Breen přes varování opatrnějších vědců nařídí vytočit spektrometr na 105 procent výkonu. Když Freeman v obleku HEV Mark IV zasune vozík se vzorkem do paprsku, dojde k rezonanční kaskádě: bariéra mezi Zemí a Xenem se zhroutí a do laboratoří a chodeb se v zelených záblescích začnou teleportovat tvorové z Xenu."
+   },
+   {
+    "when": "Krátce po roce „200-“",
+    "title": "Sedmihodinová válka",
+    "source": "kronika",
+    "anchor": "portalove-boure-a-sedmihodinova-valka",
+    "excerpt": "Krátce po vypuknutí bouří vpadla superportály na Zemi plná invazní síla a vypukla Seven Hour War (Sedmihodinová válka): převaha syntetických vojsk byla tak drtivá, že se organizovaný odpor celé planety zhroutil za sedm hodin. Podle dobových novin v Half-Life: Alyx byla Severní Amerika zničena nebo učiněna neobyvatelnou."
+   }
+  ],
+  "control": [
+   {
+    "when": "Před rokem 1964",
+    "title": "Úřad pro kontrolu",
+    "source": "faktografie",
+    "anchor": "casova-osa-federalniho-uradu-pro-kontrolu",
+    "excerpt": "Spojené státy provozují tajný Úřad pro kontrolu zkoumající paranormální jevy a shromažďující první Pozměněné předměty."
+   },
+   {
+    "when": "Srpen 2002",
+    "title": "AWE v Ordinary",
+    "source": "faktografie",
+    "anchor": "casova-osa-federalniho-uradu-pro-kontrolu",
+    "excerpt": "Sourozenci Jesse a Dylan Fadenovi najdou na skládce diaprojektor, otevřou Sklíčka do cizích dimenzí a potkají Polaris; dospělí ve městě zmizí, FBC zabaví projektor a unese Dylana (Kandidáta P6)."
+   }
+  ],
+  "inscryption": [
+   {
+    "when": "15. století",
+    "title": "Karnöffel",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-inscryption",
+    "excerpt": "V Bavorsku vzniká historická karetní hra Karnöffel, v níž mohou nízké karty porážet krále a papeže."
+   },
+   {
+    "when": "Konec 90. let",
+    "title": "STARÁ_DATA",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-inscryption",
+    "excerpt": "Společnost GameFuna vyrábí papírovou karetní hru Inscryption; vývojářka Kaycee Hobbesová omylem nahraje digitální verzi hry na disketu se STARÝMI_DATY."
+   }
+  ],
+  "outer-wilds": [
+   {
+    "when": "Počátek času",
+    "title": "Oko vesmíru",
+    "source": "faktografie",
+    "anchor": "casova-osa-slunecni-soustavy-outer-wilds",
+    "excerpt": "Vzniká Oko vesmíru, kvantový objekt starší než samotný současný vesmír, a vysílá do prostoru záhadný signál."
+   },
+   {
+    "when": "Selhání a smrt Nomaiů",
+    "title": "Selhání a smrt Nomaiů",
+    "source": "faktografie",
+    "anchor": "casova-osa-slunecni-soustavy-outer-wilds",
+    "excerpt": "Sluneční stanice nedokáže odpálit slunce; vzápětí do soustavy přilétá kometa Vetřelec, její jádro pukne a Duchovní hmota v jediné vteřině vyhubí všechny Nomaie."
+   },
+   {
+    "when": "Před 22 minutami",
+    "title": "Supernova",
+    "source": "faktografie",
+    "anchor": "casova-osa-slunecni-soustavy-outer-wilds",
+    "excerpt": "Vesmír dospěje ke konci svého života; přirozená supernova slunce poprvé nabije Projekt Popelavého dvojčete a spustí nekonečnou časovou smyčku."
+   }
+  ],
+  "pathologic": [
+   {
+    "when": "Den 1",
+    "title": "Dvojí smrt",
+    "source": "kronika",
+    "anchor": "dvanact-dni",
+    "excerpt": "První den začíná dvojitou smrtí, která rozbije dosavadní rovnováhu: za nevyjasněných okolností umírá nesmrtelný patriarcha Šimon Kain a krátce po něm je zavražděn uznávaný místní léčitel a menchu Isidor Burach. Do města zároveň přijíždí z Hlavního města Bakalář, na nádraží se vrací Isidorův syn Artěmij a na hřbitově se v čerstvě vykopaném hrobě probouzí dívka Klára."
+   },
+   {
+    "when": "Den 3",
+    "title": "Písečný mor",
+    "source": "kronika",
+    "anchor": "dvanact-dni",
+    "excerpt": "Druhého dne se v ulicích objevují první podivné příznaky, ale vládnoucí rody ještě váhají přiznat pravdu; teprve večer se v domě Isidora Buracha nebo v Kamenném dvoře potvrzuje přítomnost Písečného moru."
+   },
+   {
+    "when": "Den 9",
+    "title": "Stanné právo",
+    "source": "kronika",
+    "anchor": "dvanact-dni",
+    "excerpt": "Devátého dne přijíždí do města armáda pod velením generála Alexandra Bloka. Vojáci přivážejí těžké dělostřelectvo a plamenomety; ulice se mění ve válečnou zónu. Desátého dne začínají vzpoury mezi vojáky i obyvateli a konečně se rýsuje podstata pravého léku, panacey, která však vyžaduje děsivou oběť."
+   }
+  ],
+  "planescape-torment": [
+   {
+    "when": "Dávná minulost",
+    "title": "Zločin první inkarnace",
+    "source": "faktografie",
+    "anchor": "casova-osa-pribehu-bezejmenneho",
+    "excerpt": "První inkarnace spáchá neodpustitelný zločin, který uvrhne nespočet duší do Války krve a odsoudí jeho duši k zatracení."
+   },
+   {
+    "when": "Pád v Pevnosti lítosti",
+    "title": "Pád v Pevnosti lítosti",
+    "source": "faktografie",
+    "anchor": "casova-osa-pribehu-bezejmenneho",
+    "excerpt": "Praktická inkarnace pronikne do Pevnosti lítosti, obětuje Deionarru, ale je poražena Transcendentním a ztrácí paměť."
+   }
+  ],
+  "tides-of-numenera": [
+   {
+    "when": "Před 1 mld. let – 0",
+    "title": "Osm světů",
+    "source": "faktografie",
+    "anchor": "casova-osa-devateho-sveta-a-pribehu-odvrzenych",
+    "excerpt": "Na Zemi postupně vzniká a zaniká osm nesmírně vyspělých civilizací (včetně ras, které ovládaly galaxie a ohýbaly časoprostor)."
+   },
+   {
+    "when": "Probuzení Žalu",
+    "title": "Probuzení Žalu",
+    "source": "faktografie",
+    "anchor": "casova-osa-devateho-sveta-a-pribehu-odvrzenych",
+    "excerpt": "Narušování Proudů přivolá strážní entitu Žal; Maralel je Žalem popálena a začíná tisíciletý hon na Odvržené."
+   }
+  ],
+  "undertale": [
+   {
+    "when": "Dávnověk",
+    "title": "Válka lidí s monstry",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-undertale",
+    "excerpt": "Lidé a Monstra žijí na povrchu v míru; ze strachu ze schopnosti monster pohlcovat lidské duše rozpoutají lidé válku, zvítězí a uvězní monstra pod horou Ebott za Bariérou."
+   },
+   {
+    "when": "Smrt obou dětí",
+    "title": "Smrt obou dětí",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-undertale",
+    "excerpt": "Chara se záměrně otráví pryskyřníky; Asriel pohltí jeho duši, odnese tělo na povrch, odmítne zabít útočící vesničany a po návratu do zahrady umírá a mění se v prach."
+   }
+  ],
+  "pillars-of-eternity": [
+   {
+    "when": "Dávnověk",
+    "title": "Neřízený koloběh duší",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-eora",
+    "excerpt": "Svět Eora funguje v přirozeném, neřízeném koloběhu duší; vznikají a zanikají první civilizace smrtelníků."
+   },
+   {
+    "when": "cca 600 AI",
+    "title": "Apoteóza",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-eora",
+    "excerpt": "Engwithané postaví v Ukaizu Velké Kolo, obětují celý svůj národ a ze svých duší ukovají jedenáct umělých bohů; Thaos zakládá Olověný klíč."
+   },
+   {
+    "when": "2807 AI",
+    "title": "Božské kladivo",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-eora",
+    "excerpt": "Svatořečená válka; bůh Eothas vstoupí do těla sedláka Waidwena a táhne na Dyrwood, než je zničen výbuchem Božského kladiva u Evon Dewr."
+   },
+   {
+    "when": "2809 AI",
+    "title": "Děti bez duší",
+    "source": "faktografie",
+    "anchor": "casova-osa-sveta-eora",
+    "excerpt": "Rok po smrti Waidwena začíná v Dyrwoodu krize Waidwenova odkazu – děti se rodí bez duší."
+   }
+  ]
+ }
+}
