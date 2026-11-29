@@ -108,7 +108,7 @@ export const COMPASS_WORDS: LocalizedString[] = [
 export type LensId = 'mapa' | 'pocasi' | 'moc' | 'tajemstvi' | 'vody' | 'kompas' | 'proudy';
 
 export const LENSES: Array<{ id: LensId; label: LocalizedString; question: LocalizedString }> = [
-  { id: 'mapa', label: { cs: 'Mapa', en: 'Chart' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' } },
+  { id: 'mapa', label: { cs: 'Ostrovy', en: 'Islands' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' } },
   { id: 'pocasi', label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Jakou má svět náladu?', en: 'What is the mood of the world?' } },
   { id: 'moc', label: { cs: 'Moc', en: 'Power' }, question: { cs: 'Odkud se bere moc?', en: 'Where does power come from?' } },
   { id: 'tajemstvi', label: { cs: 'Tajemství', en: 'Mystery' }, question: { cs: 'Co svět nikdy neřekne?', en: 'What will the world never tell?' } },

@@ -3,7 +3,7 @@ import { worlds } from './worlds';
 import { CHART_W, CHART_H, islandRadius, isArchipelago, islandShape, scopeKey } from './sea-chart';
 import chart from '../../data/meta/sea-chart.json';
 
-// Mapa známých světů: polohy ostrovů jsou zmražené v data/meta/sea-chart.json (npm run sea-chart).
+// Moře světů: polohy ostrovů jsou zmražené v data/meta/sea-chart.json (npm run sea-chart).
 const positions = chart.worlds as Record<string, [number, number]>;
 const published = worlds.filter((w) => !w.draft);
 

@@ -1,5 +1,5 @@
 /**
- * Lodní deník plavby po putování (Mapa známých světů, náhled 2026-11-28). Jen při sestavení.
+ * Lodní deník plavby po putování (Moře světů, náhled 2026-11-28). Jen při sestavení.
  *
  * Zatím jen citace a výtahy (rozhodnutí majitele 2026-11-28; ručně psaný deník kartografa může přijít později):
  *   vyplutí  = úvodní citát eseje a jeho zdroj, otázka putování

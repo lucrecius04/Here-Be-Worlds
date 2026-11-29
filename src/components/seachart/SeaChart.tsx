@@ -1,5 +1,5 @@
 /**
- * Mapa známých světů (náhled, etapa 2): každý svět je ostrov, kraje jsou archetypy.
+ * Moře světů (do 2026-11-29 pracovně Mapa známých světů): každý svět je ostrov, kraje jsou archetypy.
  * Kolem ostrova: linky hloubky = paměť světa, tečkovaná linka = mýtický čas, bílé místo s tečkovaným
  * pobřežím na severu = hlavní tajemství,
  * kotvy = putování. Putování se dá proplout jako plavba (zlatá trasa mezi přístavy, `?plavba=<slug>`).
@@ -1273,7 +1273,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     [lens, only, region, focusRegion],
   );
 
-  /** Klik na ostrov: v pohledu Mapa plná karta, v ostatních malé okno s odpovědí pohledu. */
+  /** Klik na ostrov: v pohledu Ostrovy plná karta, v ostatních malé okno s odpovědí pohledu. */
   const pickIsland = useCallback(
     (id: string, fly = false) => {
       if (lens === 'mapa') {
@@ -1628,7 +1628,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     return () => clearTimeout(id);
   }, [immersive]);
 
-  /** Celá mapa: v pohledu Mapa zruší i kraj a plavbu, v ostatních pohledech jen oddálí (pohled a filtr zůstanou). */
+  /** Celá mapa: v pohledu Ostrovy zruší i kraj a plavbu, v ostatních pohledech jen oddálí (pohled a filtr zůstanou). */
   const wholeChart = () => {
     if (lens === 'mapa') focusRegion(null);
     else {
@@ -1666,7 +1666,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const lensOn = lens !== 'mapa' && !activeTrail;
   const noted = note ? (byId.get(note) ?? null) : null;
   const keyGroups = useMemo(() => lensGroups(lens, islands, regions, locale), [lens, islands, regions, locale]);
-  /* plátno pohledu: v každém pohledu kromě Mapy; při plavbě jen ostrov, u kterého loď stojí, a u něj vody, dominanta,
+  /* plátno pohledu: v každém pohledu kromě Ostrovů; při plavbě jen ostrov, u kterého loď stojí, a u něj vody, dominanta,
      počasí i kompas, jeden po druhém (A5). Tajemství se na zastávce nekreslí, je v deníku jako Za mlhou. */
   const fxLenses = useMemo<FxLens[]>(() => {
     if (activeTrail) return stopIsland ? ['vody', 'moc', 'pocasi', 'kompas'] : [];
@@ -1804,7 +1804,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       const must = i.id === selected || i.id === hovered || i.id === stopId;
       const kinOfSel = Boolean(sel?.kin.some((k) => k.id === i.id));
       const hit = (b: [number, number, number, number]) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1];
-      // jména krajů jsou vidět jen v pohledu Mapa, jinde místo nezabírají
+      // jména krajů jsou vidět jen v pohledu Ostrovy, jinde místo nezabírají
       if (!must && (boxes.some(hit) || (!lensOn && !kinOfSel && upp > 0.75 && regionBoxes.some(hit)))) continue;
       // na velmi vzdáleném pohledu (telefon) jen jména, která se dají přečíst kolem velkých ostrovů
       if (!must && i.r / upp < 7) continue;
@@ -1893,7 +1893,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     <div className="sc-page">
       <header className="atlas-page__head page-band sc-head">
         <p className="atlas-page__kicker">{locale === 'cs' ? 'Náhled' : 'Preview'}</p>
-        <h1 className="atlas-page__title display">{locale === 'cs' ? 'Mapa známých světů' : 'Chart of known worlds'}</h1>
+        <h1 className="atlas-page__title display">{locale === 'cs' ? 'Moře světů' : 'Sea of Worlds'}</h1>
         <p className="atlas-page__lead">
           {locale === 'cs'
             ? 'Každý svět je ostrov. Blízcí příbuzní leží u sebe a kraje jsou archetypy. Hloubka moře je paměť světa a kotvy jsou putování, po kterých se dá vyplout. Pohledy nad mapou ukážou vždy jednu další vrstvu: náladu, původ moci, tajemství, morálku, realitu nebo téma.'
@@ -2006,7 +2006,7 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
           viewBox={viewBox}
           preserveAspectRatio="xMidYMid meet"
           role="application"
-          aria-label={locale === 'cs' ? `Mapa známých světů: ${total} ostrovů. Šipky posouvají, plus a minus přibližují.` : `Chart of known worlds: ${total} islands.`}
+          aria-label={locale === 'cs' ? `Moře světů: ${total} ostrovů. Šipky posouvají, plus a minus přibližují.` : `Sea of Worlds: ${total} islands.`}
           tabIndex={0}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}

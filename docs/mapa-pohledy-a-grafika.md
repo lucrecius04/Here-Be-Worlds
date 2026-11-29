@@ -6,6 +6,8 @@ Stav: 2026-11-29. Rešerše a pravidla, kterými se řídíme při stavbě pohle
 
 ---
 
+**Jméno (2026-11-29, majitel):** stránka se jmenuje **Moře světů** (`/more-svetu/`, stará adresa `/navrh-mapy/` přesměrovává), výchozí pohled **Ostrovy** (v textu níže ještě „Mapa“). Mapa souřadnic i Mapa neznáma (mřížka v Galerii triád) si svá jména nechávají.
+
 ## Část A — Pohledy
 
 ### A1. Co dělají jiní a co si z toho bereme

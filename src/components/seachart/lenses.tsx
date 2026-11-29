@@ -1,5 +1,5 @@
 /**
- * Pohledy Mapy známých světů (2026-11-29, pravidla v docs/mapa-pohledy-a-grafika.md): základní mapa je čistá
+ * Pohledy Moře světů (2026-11-29, pravidla v docs/mapa-pohledy-a-grafika.md): základní mapa je čistá
  * a každý pohled ukáže přes celou mapu jedinou kategorii. Tady je kostra: značky pohledu ve vrchní vrstvě SVG,
  * legenda vpravo dole (zároveň filtr) a malé okno s odpovědí pohledu u ostrova.
  *

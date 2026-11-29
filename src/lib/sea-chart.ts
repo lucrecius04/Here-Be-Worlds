@@ -1,5 +1,5 @@
 /**
- * Mapa známých světů (náhled): tvar a velikost ostrovů, hloubky moře, mlha, přístavy a plavby.
+ * Moře světů (náhled): tvar a velikost ostrovů, hloubky moře, mlha, přístavy a plavby.
  *
  * Každý svět je ostrov. Poloha je zmražená v `data/meta/sea-chart.json` (skript `scripts/sea-chart.ts`),
  * tvar pobřeží se generuje z id světa (šum s pevným semínkem), takže je pořád stejný a nic nekóduje.
