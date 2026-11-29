@@ -1,0 +1,28 @@
+---
+/**
+ * Sdílecí adresa ostrova na Moři světů: karta public/og/ostrovy/<id>.jpg (npm run og -- ostrovy),
+ * čtenáře přesměruje na /more-svetu/?ostrov=<id>. Tlačítko „Sdílet ostrov“ v kartě ostrova sdílí tuto adresu.
+ */
+import SharePage from '../../../layouts/SharePage.astro';
+import { worlds, chapters } from '../../../lib/worlds';
+import { t } from '../../../lib/i18n';
+import chart from '../../../../data/meta/sea-chart.json';
+
+export function getStaticPaths() {
+  const pos = chart.worlds as Record<string, unknown>;
+  return worlds.filter((w) => !w.draft && pos[w.id]).map((w) => ({ params: { id: w.id }, props: { id: w.id } }));
+}
+
+const { id } = Astro.props as { id: string };
+const world = worlds.find((w) => w.id === id)!;
+const name = t(world.gameTitle, 'cs');
+const region = t(chapters.find((c) => c.id === world.chapterId)?.title ?? { en: '' }, 'cs');
+---
+
+<SharePage
+  to={`/more-svetu/?ostrov=${id}`}
+  title={`${name} · ostrov na Moři světů · Here Be Worlds`}
+  description={t(world.core, 'cs')}
+  ogImage={`/og/ostrovy/${id}.jpg`}
+  ogImageAlt={`${name} jako ostrov v kraji ${region} na Moři světů, s nejbližšími příbuznými`}
+/>

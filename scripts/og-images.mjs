@@ -5,12 +5,13 @@
  *   public/og/worlds/<id>.jpg     karta každého publikovaného světa (papír, barva archetypu)
  *   public/og/compare.jpg         karta stránky Srovnání (noční, stupnice s kosočtverci v barvách srovnání)
  *   public/og/more-svetu.jpg      karta Moře světů (noční, výřez skutečné mapy ostrovů se zlatou plavbou)
+ *   public/og/ostrovy/<id>.jpg    karta ostrova každého světa (noční, výřez Moře kolem ostrova, nejbližší příbuzní)
  *   public/og/putovani.jpg        karta rejstříku putování (papír, čtyři kresby jako tabule atlasu)
  *   public/og/putovani/<slug>.jpg karta každého putování: kresba (když je v READY), název, otázka eseje
  *                                 a trasa světů jako na titulní straně; bez kresby čistě typografická
  *
  * Spuštění: `npm run og` (po přidání nebo úpravě světa). Jen vybrané karty:
- * `npm run og -- compare`, `npm run og -- more`, `npm run og -- site`, `npm run og -- <id světa>`,
+ * `npm run og -- compare`, `npm run og -- more`, `npm run og -- ostrovy` (karty všech ostrovů), `npm run og -- site`, `npm run og -- <id světa>`,
  * `npm run og -- putovani` (rejstřík a všechna putování) nebo `npm run og -- <slug putování>`.
  * Po přidání obrázku k putování spusť `npm run og -- <slug putování> putovani`.
  * Potřebuje Playwright s Chromiem: `npx playwright install chromium` (jednou).
@@ -40,6 +41,7 @@ const { markSvg, SAIL_VIEWBOX } = await import('../src/lib/brand-mark.ts');
 const seaLib = await import('../src/lib/sea-chart.ts');
 const { windingPath } = await import('../src/lib/sky.ts');
 const { kinWorlds } = await import('../src/lib/kin-worlds.ts');
+const { kinshipRanking } = await import('../src/lib/compare.ts');
 const worlds = JSON.parse(readFileSync(join(root, 'data/worlds.json'), 'utf8')).worlds.filter((w) => !w.draft);
 const chapters = JSON.parse(readFileSync(join(root, 'data/meta/chapters.json'), 'utf8')).chapters;
 const cs = (v) => (v ? v.cs || v.en || '' : '');
@@ -257,6 +259,102 @@ function seaHtml() {
 </div>`;
 }
 
+/**
+ * Karta ostrova (sdílení odkazu /more-svetu/ostrov/<id>/): výřez Moře se středem na ostrově, ostrov v barvě
+ * svého kraje s linkami hloubky, čárkované linky k nejbližším příbuzným (jako karta ostrova na mapě),
+ * ostatní ostrovy tlumeně. Vlevo jméno světa, kraj a nejbližší příbuzní.
+ */
+function islandHtml(w) {
+  const chart = JSON.parse(readFileSync(join(root, 'data/meta/sea-chart.json'), 'utf8'));
+  const pos = chart.worlds;
+  const kin = new Map(kinWorlds.map((k) => [k.id, k]));
+  const isl = worlds
+    .filter((x) => pos[x.id])
+    .map((x) => {
+      const [px, py] = pos[x.id];
+      const scope = x.metadata.spatialScope.en;
+      return { id: x.id, x: px, y: py, r: seaLib.islandRadius(scope), arch: seaLib.isArchipelago(scope), chapterId: x.chapterId, title: cs(x.gameTitle), depth: seaLib.depthLines(kin.get(x.id)?.kin?.memory ?? null), myth: Boolean(kin.get(x.id)?.kin?.myth) };
+    });
+  const me = isl.find((i) => i.id === w.id);
+  const shapes = new Map(isl.map((i) => [i.id, seaLib.islandShape(i.id, i.x, i.y, i.r, i.arch, { depth: i.depth, myth: i.myth })]));
+  const self = kin.get(w.id);
+  const near = kinshipRanking(self, kinWorlds.filter((k) => !k.draft), 3).map((r) => r.world.id);
+  const nearSet = new Set(near);
+  // ostrov a jeho nejbližší příbuzní se vepíšou do obdélníku vpravo nad patkou (jako plavba na kartě Moře);
+  // měřítko má strop, aby osamělý ostrov nebyl přes celou kartu
+  const PW = 1200;
+  const PH = 630;
+  const group = [me, ...near.map((id) => isl.find((i) => i.id === id)).filter(Boolean)];
+  const reach = (i) => i.r * 1.7 + 24;
+  const gx0 = Math.min(...group.map((i) => i.x - reach(i)));
+  const gx1 = Math.max(...group.map((i) => i.x + reach(i)));
+  const gy0 = Math.min(...group.map((i) => i.y - reach(i)));
+  const gy1 = Math.max(...group.map((i) => i.y + reach(i) + 14));
+  const BOX = { x: 640, y: 40, w: 520, h: 470 };
+  const k = Math.max(1.2, Math.min(2.4, BOX.w / (gx1 - gx0), BOX.h / (gy1 - gy0)));
+  // když se příbuzní nevejdou (měřítko narazí na spodní mez), patří doprostřed obdélníku sám ostrov
+  const fits = k > 1.2;
+  const cx = fits ? (gx0 + gx1) / 2 : me.x;
+  const cy = fits ? (gy0 + gy1) / 2 : me.y;
+  const left = cx - (BOX.x + BOX.w / 2) / k;
+  const top = cy - (BOX.y + BOX.h / 2) / k;
+  const vb = `${left.toFixed(1)} ${top.toFixed(1)} ${(PW / k).toFixed(1)} ${(PH / k).toFixed(1)}`;
+  const u = 1 / k;
+  const NIGHT = '#0D1324';
+  const hue = (id) => chapters.find((c) => c.id === id)?.accent?.dark ?? '#9DB0FF';
+  const strength = (i) => (i.id === w.id ? 2 : nearSet.has(i.id) ? 1 : 0);
+  const seas = [...isl]
+    .sort((a, b) => b.depth - a.depth)
+    .map((i) => {
+      const sh = shapes.get(i.id);
+      const st = strength(i);
+      const base = st === 2 ? 0.62 : st === 1 ? 0.36 : 0.22;
+      const lines = sh.depths
+        .map((d, n) => `<path d="${d}" fill="${NIGHT}" stroke="${hue(i.chapterId)}" stroke-opacity="${Math.max(0.08, base - (st === 2 ? 0.05 : 0.025) * n).toFixed(2)}" stroke-width="${((st === 2 ? 1.4 : 1.1) * u).toFixed(2)}"/>`)
+        .reverse()
+        .join('');
+      const myth = sh.myth ? `<path d="${sh.myth}" fill="none" stroke="${hue(i.chapterId)}" stroke-opacity="${st === 2 ? 0.6 : 0.3}" stroke-width="${(1.5 * u).toFixed(2)}" stroke-dasharray="${(0.01 * u).toFixed(3)} ${(3.6 * u).toFixed(2)}" stroke-linecap="round"/>` : '';
+      return myth + lines;
+    })
+    .join('');
+  const ties = near
+    .map((id) => isl.find((i) => i.id === id))
+    .filter(Boolean)
+    .map((o) => `<line x1="${me.x}" y1="${me.y}" x2="${o.x}" y2="${o.y}" stroke="#ECE8E0" stroke-opacity=".55" stroke-width="${(1.3 * u).toFixed(2)}" stroke-dasharray="${(6 * u).toFixed(2)} ${(6 * u).toFixed(2)}"/>`)
+    .join('');
+  const land = isl
+    .map((i) => {
+      const h = hue(i.chapterId);
+      const st = strength(i);
+      const fill = st === 2 ? 36 : st === 1 ? 20 : 11;
+      return `<path d="${shapes.get(i.id).coast}" fill="color-mix(in srgb, ${h} ${fill}%, ${NIGHT})" stroke="${h}" stroke-opacity="${st === 2 ? 1 : st === 1 ? 0.75 : 0.42}" stroke-width="${((st === 2 ? 2.2 : 1.2) * u).toFixed(2)}" stroke-linejoin="round"/>`;
+    })
+    .join('');
+  const label = (i, size, fill, weight) =>
+    `<text x="${i.x}" y="${(shapes.get(i.id).foot + size * u).toFixed(1)}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="${weight}" font-size="${(size * u).toFixed(1)}" fill="${fill}" stroke="${NIGHT}" stroke-width="${(5 * u).toFixed(1)}" paint-order="stroke">${esc(i.title)}</text>`;
+  const names = isl.filter((i) => nearSet.has(i.id)).map((i) => label(i, 16, '#C9CEDA', 400)).join('') + label(me, 20, '#F4F1EA', 600);
+  const [rx, ry] = chart.rose ?? [1480, 160];
+  const rays = Array.from({ length: 16 }, (_, n) => {
+    const a = (n / 16) * Math.PI * 2;
+    return `<line x1="${rx}" y1="${ry}" x2="${rx + Math.cos(a) * 3000}" y2="${ry + Math.sin(a) * 3000}" stroke="#1F2943" stroke-width="${(1 * u).toFixed(2)}"/>`;
+  }).join('');
+  const map = `<svg width="${PW}" height="${PH}" viewBox="${vb}" style="position:absolute;right:0;top:0">${rays}${seas}${ties}${land}${names}</svg>`;
+  const fade = `<div style="position:absolute;inset:0;background:linear-gradient(to right, ${NIGHT} 0, ${NIGHT} 44%, rgba(13,19,36,.82) 50%, rgba(13,19,36,0) 62%),linear-gradient(to top, ${NIGHT} 0, ${NIGHT} 11%, rgba(13,19,36,0) 22%)"></div>`;
+  const ch = chapters.find((c) => c.id === w.chapterId);
+  const h = hue(w.chapterId);
+  const nearNames = near.map((id) => cs(worlds.find((x) => x.id === id)?.gameTitle)).filter(Boolean);
+  const list = nearNames.length > 1 ? `${nearNames.slice(0, -1).join(', ')} a\u00a0${nearNames.at(-1)}` : nearNames[0] ?? '';
+  return `<div class="card" style="background:${NIGHT};color:#ECE8E0">${map}${fade}
+<div style="position:absolute;left:80px;top:64px;display:flex;align-items:center;gap:16px">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', 46)}<span class="word" style="font-size:34px;color:#F4F1EA">Here <em>Be</em> Worlds</span></div>
+<div style="position:absolute;left:80px;top:178px;width:540px">
+<p class="mono" style="margin:0;font-size:15px;color:${h}">Ostrov · kraj ${esc(cs(ch?.title))}</p>
+<h1 id="it" style="margin:16px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:84px;line-height:.98;letter-spacing:-.025em;color:#F4F1EA">${esc(cs(w.gameTitle))}</h1>
+${list ? `<p id="in" style="margin:26px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:25px;line-height:1.4;color:#C9CEDA">Nejblíž mu leží ${esc(list)}.</p>` : ''}
+</div>
+<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:14px;color:#8E97AD"><span>Moře světů · ostrovy · plavby</span><span>Atlas herních světů</span></p>
+</div>`;
+}
+
 /* --- putování ------------------------------------------------------------- */
 
 const IMG_DIR = join(root, 'public/putovani-obrazky');
@@ -381,6 +479,15 @@ function fitText() {
     let size = 19;
     while (rn.scrollHeight > 2 * 1.15 * size + 2 && size > 14) rn.style.fontSize = `${(size -= 1)}px`;
   }
+  // karta ostrova: jméno nanejvýš na dva řádky, věta o příbuzných nad patkou
+  const it = document.getElementById('it');
+  if (it) {
+    let size = 84;
+    while ((it.scrollHeight > 2 * 0.98 * size + 6 || it.scrollWidth > 540) && size > 50) it.style.fontSize = `${(size -= 2)}px`;
+    const inn = document.getElementById('in');
+    let s2 = 25;
+    while (inn && inn.getBoundingClientRect().bottom > 540 && s2 > 18) inn.style.fontSize = `${(s2 -= 1)}px`;
+  }
   const c = document.getElementById('c');
   if (c) {
     let size = 30;
@@ -417,6 +524,13 @@ async function main() {
   }
   if (want('more')) {
     await render(seaHtml(), join(outDir, 'more-svetu.jpg'));
+    done++;
+  }
+  mkdirSync(join(outDir, 'ostrovy'), { recursive: true });
+  const charted = JSON.parse(readFileSync(join(root, 'data/meta/sea-chart.json'), 'utf8')).worlds;
+  for (const w of worlds) {
+    if (!charted[w.id] || (!want('ostrovy') && !want(w.id))) continue;
+    await render(islandHtml(w), join(outDir, 'ostrovy', `${w.id}.jpg`));
     done++;
   }
   for (const w of worlds) {

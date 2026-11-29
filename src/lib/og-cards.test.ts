@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { worlds } from './worlds';
 import { TRAILS, TRAIL_SLUGS } from './trails';
+import chart from '../../data/meta/sea-chart.json';
 
 // Karty pro sdílení se negenerují při buildu, ale skriptem `npm run og` a commitují se.
 // Tento test hlídá, aby nový publikovaný svět nezůstal bez karty.
@@ -26,5 +27,14 @@ describe('karty pro sdílení (public/og)', () => {
     );
     expect(missing).toEqual([]);
     expect(existsSync(join(process.cwd(), 'public/og/putovani.jpg'))).toBe(true);
+  });
+
+  it('každý ostrov na Moři světů má kartu – po přidání světa nebo přepočtu mapy spusť `npm run og -- ostrovy`', () => {
+    const pos = chart.worlds as Record<string, unknown>;
+    const missing = worlds
+      .filter((w) => !w.draft && pos[w.id])
+      .map((w) => w.id)
+      .filter((id) => !existsSync(join(process.cwd(), 'public/og/ostrovy', `${id}.jpg`)));
+    expect(missing).toEqual([]);
   });
 });

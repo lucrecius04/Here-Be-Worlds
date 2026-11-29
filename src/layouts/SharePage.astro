@@ -1,0 +1,56 @@
+---
+/**
+ * Sdílecí adresa: vlastní karta pro sdílení (og:image) a hned přesměrování na skutečnou stránku.
+ * Statický web neumí měnit náhled podle ?parametru, proto má každá sdílená věc svou adresu.
+ * Přesměrovává jen skript: prohlížeč čtenáře přejde dál, robot sociální sítě zůstane a přečte kartu
+ * (meta refresh by Facebook následoval a vzal by kartu cílové stránky).
+ */
+import { withBase } from '../lib/base-url';
+
+interface Props {
+  to: string;
+  title: string;
+  description: string;
+  ogImage: string;
+  ogImageAlt: string;
+}
+const { to, title, description, ogImage, ogImageAlt } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const site = Astro.site ?? Astro.url;
+const target = withBase(base, to);
+const pageUrl = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(withBase(base, ogImage), site).href;
+const canonical = new URL(target, site).href;
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="Here Be Worlds" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imageUrl} />
+    <link rel="icon" href={withBase(base, '/favicon.ico')} sizes="32x32" />
+    <script is:inline define:vars={{ target }}>
+      location.replace(target + location.hash);
+    </script>
+  </head>
+  <body style="background:#0D1324;color:#ECE8E0;font-family:Georgia,serif">
+    <p style="margin:3rem 1.5rem"><a href={target} style="color:#9DB0FF">{title}</a></p>
+  </body>
+</html>

@@ -760,6 +760,27 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const [region, setRegion] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
   const [query, setQuery] = useState('');
+  /* Sdílení ostrova: vlastní adresa /more-svetu/ostrov/<id>/ s kartou pro sdílení (SharePage). */
+  const [shared, setShared] = useState<string | null>(null);
+  const shareIsland = async (id: string, name: string) => {
+    const url = new URL(withBase(base, `/more-svetu/ostrov/${id}/`), window.location.origin).href;
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    if (touch && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ url, title: `${name} · Moře světů` });
+      } catch {
+        /* čtenář sdílení zavřel */
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setShared(id);
+      window.setTimeout(() => setShared((cur) => (cur === id ? null : cur)), 1800);
+    } catch {
+      window.prompt(locale === 'cs' ? 'Odkaz na ostrov' : 'Island link', url);
+    }
+  };
   const [searchOpen, setSearchOpen] = useState(false);
   const [narrow, setNarrow] = useState(false);
   const [coarse, setCoarse] = useState(false);
@@ -2984,9 +3005,14 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
                 </ul>
               </div>
             ) : null}
-            <a className="sc-card__go" href={withBase(base, `/worlds/${sel.id}/`)}>
-              {locale === 'cs' ? 'Prozkoumat svět' : 'Explore the world'} <span aria-hidden="true">→</span>
-            </a>
+            <div className="sc-card__acts">
+              <a className="sc-card__go" href={withBase(base, `/worlds/${sel.id}/`)}>
+                {locale === 'cs' ? 'Prozkoumat svět' : 'Explore the world'} <span aria-hidden="true">→</span>
+              </a>
+              <button type="button" className="sc-card__share" onClick={() => shareIsland(sel.id, t(sel.title, locale))} aria-live="polite">
+                {shared === sel.id ? (locale === 'cs' ? 'Odkaz zkopírován' : 'Link copied') : locale === 'cs' ? 'Sdílet ostrov' : 'Share island'}
+              </button>
+            </div>
           </aside>
         ) : null}
       </div>

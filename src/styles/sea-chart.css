@@ -883,6 +883,31 @@
   transform: translateX(3px);
 }
 
+/* odkaz na spis a sdílení ostrova vedle sebe */
+.sc-card__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.25rem;
+}
+
+.sc-card__share {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--sc-muted);
+  text-decoration: underline dotted;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.sc-card__share:hover,
+.sc-card__share:focus-visible {
+  color: var(--color-accent);
+}
+
 /* údaje ostrova: paměť světa a hlavní tajemství */
 .sc-card__facts {
   margin: 0 0 0.9rem;
@@ -1257,7 +1282,7 @@
     margin-bottom: 0.4rem;
   }
 
-  .sc-card__go {
+  .sc-card__acts {
     order: 1;
     margin: 0 0 0.75rem;
   }
