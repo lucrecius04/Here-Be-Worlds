@@ -139,11 +139,14 @@ type Props = {
 
 type View = { x: number; y: number; w: number };
 /** Vykreslený výřez vrstev SVG: levý horní roh, jednotek mapy na pixel a pro jaký rám a které „usazení“ vznikl. */
-type Drawn = { x: number; y: number; u: number; sw: number; sh: number; settled: number; ow: number };
+/** Vykreslená vrstva: počátek a měřítko (jednotek mapy na pixel), rozměr v pixelech; `full` = celá dosažitelná mapa. */
+type Drawn = { x: number; y: number; u: number; w: number; h: number; sw: number; sh: number; settled: number; full: boolean; over: number };
 /** O kolik je vykreslená vrstva větší než rám (okraj na každé straně je čtvrtina rámu). */
 const OVERSCAN = 1.5;
 /** Na dotykovém displeji větší okraj: prst táhne mapu rychleji a dál, překreslení vrstev se tak ozve méně často. */
 const OVERSCAN_TOUCH = 1.8;
+/** Největší strana vrstvy (CSS px), do které se ještě kreslí celá mapa najednou. */
+const FULL_LAYER_MAX = 4096;
 
 /** Šířka pohledu (jednotky mapy) na zastávce plavby. */
 const STOP_W = 560;
@@ -421,17 +424,19 @@ function FlowMarks({ flows, size, className }: { flows: Flow[]; size: number; cl
 
 /* ---------- Hlavní komponenta ---------- */
 
-/** Drobné vlnky na volném moři: rytecké obloučky, které se pomalu pohupují (při omezeném pohybu stojí). */
-const SeaWaves = memo(function SeaWaves({ waves }: { waves: Array<[number, number]> }) {
+/** Drobné vlnky na volném moři: rytecké obloučky, které se pomalu pohupují (při omezeném pohybu stojí).
+    Každá ze tří sad je vlastní SVG ve vlastní vrstvě prohlížeče a pohyb dělá jen skladatel (transform a průhlednost
+    celé vrstvy), takže vlnky nikdy nepřekreslují mapu pod sebou. Dřív byly uvnitř základní SVG a každý krok
+    pohupování překreslil celou vrstvu mapy (na telefonu zadrhnutí asi jednou za sekundu). */
+const SeaWaves = memo(function SeaWaves({ waves, viewBox }: { waves: Array<[number, number]>; viewBox: string }) {
   return (
-    <g className="sc-waves" aria-hidden="true">
-      {/* tři sady vlnek: každá se pohne jako celek a jen v několika krocích, takže se mapa v klidu nepřekresluje v každém snímku */}
+    <>
       {[0, 1, 2].map((set) => (
-        <g key={set} className="sc-waves__set" style={{ animationDelay: `${-(set * 2.33).toFixed(2)}s` }}>
+        <svg key={set} className="sc-waves__set" viewBox={viewBox} preserveAspectRatio="xMidYMid meet" aria-hidden="true" style={{ animationDelay: `${-(set * 2.33).toFixed(2)}s` }}>
           {waves.map(([x, y], k) => (k % 3 === set ? <path key={k} d={`M${x - 9} ${y}q2.25 -2.6 4.5 0t4.5 0t4.5 0t4.5 0`} /> : null))}
-        </g>
+        </svg>
       ))}
-    </g>
+    </>
   );
 });
 
@@ -734,10 +739,12 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
     const d = drawnRef.current;
     if (!d) return;
     const u = view.w / size.w;
-    const over = d.ow / size.w; // okraj, se kterým se vrstva kreslila (na dotyku větší)
-    const offX = Math.abs((view.x - d.x) / u - Math.round((size.w * (over - 1)) / 2));
-    const offY = Math.abs((view.y - d.y) / u - Math.round((size.h * (over - 1)) / 2));
-    if (Math.abs(d.u / u - 1) < 0.003 && offX < 24 && offY < 24) return;
+    const sameScale = Math.abs(d.u / u - 1) < 0.003;
+    // celá mapa ve vrstvě: po posunu se nic nepřekresluje, jen po změně měřítka
+    if (d.full && sameScale) return;
+    const offX = Math.abs((view.x - d.x) / u - Math.round((size.w * (d.over - 1)) / 2));
+    const offY = Math.abs((view.y - d.y) / u - Math.round((size.h * (d.over - 1)) / 2));
+    if (sameScale && offX < 24 && offY < 24) return;
     // během tažení se nepřekresluje (ozve se po puštění, kdy se pohled zapíše)
     const id = setTimeout(() => {
       if (!live.current) setSettled((n) => n + 1);
@@ -1899,20 +1906,40 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
   const overscan = coarse ? OVERSCAN_TOUCH : OVERSCAN;
   const marginX = Math.round((size.w * (overscan - 1)) / 2);
   const marginY = Math.round((size.h * (overscan - 1)) / 2);
-  const layerW = size.w + 2 * marginX;
-  const layerH = size.h + 2 * marginY;
   const drawn = (() => {
     const d = drawnRef.current;
     const fresh = (): Drawn => {
       if (dbg.on) dbg.refreshes++;
-      return { x: cur.x - marginX * viewUpp, y: cur.y - marginY * viewUpp, u: viewUpp, sw: size.w, sh: size.h, settled, ow: layerW };
+      /* Když se celá mapa, kam až pohled smí dojet, vejde do rozumné vrstvy, nakreslí se celá: posun prstem pak
+         vrstvu nikdy nepřekresluje (prohlížeč si dlaždice jednou vykreslí a drží je), nový výřez až po změně měřítka. */
+      const h = cur.w * aspect;
+      const ex = cur.w >= CHART_W ? [(CHART_W - cur.w) / 2, (CHART_W + cur.w) / 2] : [-cur.w / 2, CHART_W + cur.w / 2];
+      const ey = h >= CHART_H ? [(CHART_H - h) / 2, (CHART_H + h) / 2] : [-h / 2, CHART_H + h / 2];
+      const fw = Math.ceil((ex[1] - ex[0]) / viewUpp);
+      const fh = Math.ceil((ey[1] - ey[0]) / viewUpp);
+      if (fw <= FULL_LAYER_MAX && fh <= FULL_LAYER_MAX)
+        return { x: ex[0], y: ey[0], u: viewUpp, w: fw, h: fh, sw: size.w, sh: size.h, settled, full: true, over: overscan };
+      return {
+        x: cur.x - marginX * viewUpp,
+        y: cur.y - marginY * viewUpp,
+        u: viewUpp,
+        w: size.w + 2 * marginX,
+        h: size.h + 2 * marginY,
+        sw: size.w,
+        sh: size.h,
+        settled,
+        full: false,
+        over: overscan,
+      };
     };
-    if (!d || d.sw !== size.w || d.sh !== size.h || d.settled !== settled || d.ow !== layerW) return (drawnRef.current = fresh());
+    if (!d || d.sw !== size.w || d.sh !== size.h || d.settled !== settled || d.over !== overscan) return (drawnRef.current = fresh());
     const k = d.u / viewUpp;
-    const inside = cur.x >= d.x && cur.y >= d.y && cur.x + cur.w <= d.x + layerW * d.u && cur.y + cur.w * aspect <= d.y + layerH * d.u;
+    const inside = cur.x >= d.x && cur.y >= d.y && cur.x + cur.w <= d.x + d.w * d.u && cur.y + cur.w * aspect <= d.y + d.h * d.u;
     if (!inside || k > 2 || k < 0.5) return (drawnRef.current = fresh());
     return d;
   })();
+  const layerW = drawn.w;
+  const layerH = drawn.h;
   /* jednotek mapy na pixel ve vykreslené vrstvě: podle nich se počítá všechno, co má na obrazovce stálou velikost */
   const upp = drawn.u;
   frameRef.current.du = drawn.u;
@@ -2176,7 +2203,6 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
           <rect className="sc-sea" x={-4000} y={-4000} width={CHART_W + 8000} height={CHART_H + 8000} />
           <rect className="sc-chart" x={0} y={0} width={CHART_W} height={CHART_H} />
           <Rhumbs rose={rose} />
-          <SeaWaves waves={waves} />
           <Neatline />
 
           <g className={`sc-regions${focusIds ? ' is-muted' : ''}`} style={{ opacity: regionLabelOpacity }} aria-hidden="true">
@@ -2316,6 +2342,11 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
             </text>
           </g>
         </svg>
+        </div>
+
+        {/* vlnky ve vlastní vrstvě nad základem (pohupuje je skladatel, mapa se nepřekresluje) */}
+        <div className="sc-layer sc-layer--waves sc-waves" style={layerStyle} ref={(el) => { layerRefs.current[2] = el; }} aria-hidden="true">
+          <SeaWaves waves={waves} viewBox={viewBox} />
         </div>
 
         {/* plátno pohledu mezi základem a vrchem; existuje jen, když má co kreslit */}

@@ -1338,10 +1338,21 @@
   stroke-linecap: round;
 }
 
-/* Pohyb uvnitř SVG jde jen v krocích (tady tři za půl vlny): plynulá animace by překreslovala celou vrstvu
-   v každém snímku a brala telefonu výkon i v klidu. Krokový pohyb sedí k rytině (chvění ruky). */
+/* Vlnky: tři sady, každá vlastní SVG ve vlastní vrstvě; pohyb (posun a průhlednost celé vrstvy) dělá skladatel,
+   mapa pod nimi se nepřekresluje. Krokový pohyb sedí k rytině (chvění ruky). */
+.sc-layer--waves {
+  pointer-events: none;
+}
+
 .sc-waves__set {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   opacity: 0.42;
+  will-change: transform, opacity;
   animation: sc-swell 7s steps(3, jump-end) infinite;
 }
 
@@ -1995,7 +2006,7 @@ html[data-theme='dark'] .sc-log__img--dark {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sc-waves path,
+  .sc-waves__set,
   .sc-boat__bob,
   .sc-log,
   .sc-log__page {
@@ -3621,6 +3632,7 @@ html.sc-locked body {
 .sc-dbg-nofx .sc-fx {
   display: none;
 }
+.sc-dbg-still .sc-waves__set,
 .sc-dbg-still .sc-layer *,
 .sc-dbg-still .sc-layer *::before {
   animation-play-state: paused !important;

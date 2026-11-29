@@ -294,6 +294,13 @@ Majitel po zveřejnění hlásil, že se posun prstem na S22 trochu zadrhává (
 
 **Nalezená chyba:** řádek pohledů na telefonu byl širší než displej (688 px na 360 px) a rozšířil celou stránku; Chrome na telefonu pak stránku oddálil a mapa se kreslila ve skoro dvojnásobné ploše. Řádek se teď posouvá do strany uvnitř sebe (`min-width: 0`, `max-width` v `@media (max-width: 720px)`). V emulaci po opravě: Počasí p95 snímku 83 → 50 ms, základní mapa 17 ms (procesor 4× zpomalený).
 
+**První měření z S22 (2026-11-29, pohled Ostrovy, plátno nekreslí):** telefon běžel na 60 Hz, průměr snímku 17 ms, ale 1–3 zadrhnutí za sekundu po 33–150 ms, většinou **bez** dlouhé úlohy a bez práce Reactu. Hlavní vlákno tedy stálo a brzdilo vykreslování vrstvy na grafice: (a) každá obnova výřezu (34–43 za tah) znovu vykreslila celé vrstvy SVG, (b) vlnky uvnitř základní SVG se při každém kroku pohupování (zhruba jednou za sekundu) překreslily přes celou mapu. Dvě pravidla:
+
+8. **Celá mapa v jedné vrstvě, když se vejde.** Vrstva se kreslí přes celé území, kam pohled smí dojet (při daném měřítku), pokud žádná strana nepřesáhne 4 096 px (`FULL_LAYER_MAX`); na telefonu je to vždy. Posun pak výřez nikdy neobnovuje (prohlížeč si dlaždice vykreslí jednou a drží je) a po zastavení se nic nepřekresluje; nový výřez jen po změně měřítka. Když se nevejde (počítač při velkém přiblížení), platí dál okraj `OVERSCAN`.
+9. **Nic, co se hýbe přes celou mapu, nesmí být uvnitř SVG s mapou.** Vlnky jsou tři samostatná SVG ve vlastní vrstvě nad základem (`.sc-layer--waves`) a pohupuje je skladatel (posun a průhlednost celého prvku), takže se nic nevykresluje znovu.
+
+Emulace po změně: základní mapa bez jediného zadrhnutí a bez obnovy vrstev při tahu, vykreslování (rastr) během tahu s Počasím 2 ms místo stovek.
+
 ### B14. Barva hodnoty (2026-11-29)
 
 Majitel: „budeme potřebovat barevné rozlišení u každého podtypu, ať je to na první pohled jasné; animaci musíme podpořit barvou.“
