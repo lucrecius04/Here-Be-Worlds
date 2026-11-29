@@ -1507,7 +1507,14 @@ export default function SeaChart({ base, islands, regions, trails, themes, rose,
       const dy = e.deltaY * lineScale;
       const dx = e.deltaX * lineScale;
       // Kolečko myši a sevření prstů na touchpadu přibližují, dva prsty na touchpadu posouvají.
-      const mouseLike = e.ctrlKey || (dx === 0 && Math.abs(dy) >= 50 && Number.isInteger(e.deltaY));
+      // Kolečko poznáme podle zastaralého wheelDeltaY (násobky 120, i při zvětšeném měřítku obrazovky), jinak
+      // podle velkého kroku, který je celé číslo v CSS nebo ve fyzických pixelech (při 125 % je deltaY např. 80).
+      const legacy = (e as WheelEvent & { wheelDeltaY?: number }).wheelDeltaY;
+      const dpr = window.devicePixelRatio || 1;
+      const whole = (v: number) => Math.abs(v - Math.round(v)) < 0.02;
+      // zářez kolečka = 120 (některé prohlížeče ho při zvětšeném měřítku dělí poměrem pixelů, např. 80 při 150 %)
+      const notch = typeof legacy === 'number' && Math.abs(legacy * dpr) >= 119 && (legacy % 120 === 0 || whole((legacy * dpr) / 120));
+      const mouseLike = e.ctrlKey || (dx === 0 && (notch || (Math.abs(dy) >= 50 && (whole(e.deltaY) || whole(e.deltaY * dpr) || whole(e.deltaY / dpr)))));
       // Na celé mapě se kolečkem dolů (a posunem touchpadu) posouvá stránka, ne mapa: mapa není past.
       const atOverview = viewRef.current.w >= fitAllRef.current().w * 0.98;
       if (!immersiveRef.current && atOverview && !e.ctrlKey && (mouseLike ? dy > 0 : Math.abs(dy) > Math.abs(dx))) return;

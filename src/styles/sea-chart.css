@@ -2685,15 +2685,53 @@ html.sc-locked body {
   opacity: 0.78;
 }
 
-.sc-deck__rock path:first-child {
-  fill: var(--sc-ink);
+/* Pohled z paluby v barvách hodnot (2026-11-29, jako pohledy Moře): obloha, dominanta, voda, kompas a mlha */
+.sc-tone {
+  --tone: color-mix(in srgb, var(--hue) 78%, var(--sc-ink));
 }
 
-.sc-deck__splash {
+.sc-deck .sc-tone .sg-line,
+.sc-deck .sc-tone .sg-hair,
+.sc-deck .sc-tone .sg-compass__needle,
+.sc-deck .sc-tone .sc-deck__ray,
+.sc-deck .sc-tone .sc-deck__rain,
+.sc-deck .sc-tone .sc-deck__haze,
+.sc-deck .sc-tone .sc-deck__heavy-line {
+  stroke: var(--tone);
+}
+
+.sc-deck .sc-tone .sg-ink {
+  fill: var(--tone);
+}
+
+.sc-deck .sc-tone .sc-deck__heavy {
+  fill: color-mix(in srgb, var(--hue) 22%, var(--color-paper));
+}
+
+.sc-deck__wave {
   fill: none;
-  stroke: var(--sc-ink);
-  stroke-width: 0.5;
+  stroke: var(--tone);
+  stroke-width: 0.9;
   stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* mělčiny: tečky */
+.sc-deck__wave--2 {
+  stroke-width: 1.6;
+  stroke-dasharray: 0.01 3.2;
+}
+
+/* víry: oblouky se pomalu točí po hladině (v krocích, jako ostatní pohyb v SVG) */
+.sc-deck__wave--4 {
+  stroke-dasharray: 18 5;
+  animation: sc-deck-whirl 4s steps(8) infinite;
+}
+
+@keyframes sc-deck-whirl {
+  to {
+    stroke-dashoffset: -46;
+  }
 }
 
 /* ---------- lodní zápis: pozorování ---------- */
@@ -2882,7 +2920,8 @@ html.sc-locked body {
   .sc-flow path,
   .sc-weather,
   .sc-deck__fog > rect,
-  .sc-deck__rain {
+  .sc-deck__rain,
+  .sc-deck__wave--4 {
     animation: none !important;
   }
 }
