@@ -548,3 +548,11 @@ Páté kolo (2026-11-30, majitel: mrak skoro kulatý, déšť začínal nad půl
 - Otázka pohledu: „Co si sousední světy vyprávějí podobně?“ (dřív „stejně“).
 - **Kruhy jen po moři:** kruhy na vodě jsou menší (dosah nejvýš asi 115 jednotek mapy) a přeruší se, kde by vedly přes ostrov (pobřeží jako kruh kolem středu, `avoid` u příšery) nebo za okraj mapy.
 - **Tajemství, okraj koule bílý** (majitel): obrysy podle držitele a jiskra dobíhajícího oblouku jsou bílé (`RIM`), koróna v tmavém motivu skoro bílá; barvu druhu tajemství nese jen znak, ostrov a záře. Ve světlém motivu má bílý okraj tenkou tmavou podložku, aby byl vidět i tam, kde lem koule řídne do papíru.
+
+## B24. Vraky po testu majitele (2026-11-30)
+
+- **Linky hloubky jsou hlavní věcí pohledu:** v pohledu Vraky sytější (78 % tuše) a silnější (1,35 px), vnější starší linky blednou pomaleji (`--k` = pořadí linky, průhlednost se počítá v CSS), tečkovaná linka mýtického času silnější.
+- **Nová kresba vraku** (`WreckGlyph`): potápějící se loď, záď pod hladinou, příď trčí z vody, nakloněný stěžeň s roztrhanou plachtou a praporkem v barvě stáří, pod hladinou tečkovaně zbytek trupu.
+- **Víc mlhy kolem vraku:** širší zakalená voda v barvě stáří a tři chuchvalce kalu, které vrak pomalu obtékají (`paintWrecks`).
+- **Okno vraku:** místo dvou čísel vedle sebe dva řádky se štítkem: Datace v kronice (letopočet z kroniky, když se liší od názvu) a Před přítomností hry (délka z Hlubiny času; u mýtu „Mýtický čas, mimo letopočet“, bez data „Kronika neuvádí“).
+- Legenda s velkými písmeny a s „před přítomností hry“ u pásem stáří; v okně ostrova „Od nejstaršího záznamu · před přítomností hry“ (dřív „Na dně, od nejstaršího“); otázka pohledu „Co stojí v základech světa?“.

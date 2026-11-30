@@ -315,7 +315,7 @@ const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds
             <g key={i.id} className={`sc-sea-of${dimmed(i.id) ? ' is-dim' : ''}${em(i.id)}`} style={styles.get(i.id)}>
               {/* od nejvzdálenější linky k pobřeží: výplň v barvě papíru spojí linky souostroví do jednoho obrysu */}
               {sh.myth ? <path d={sh.myth} className="sc-water sc-water--myth" /> : null}
-              {sh.depths.map((d, k) => <path key={k} d={d} className="sc-water" style={{ strokeOpacity: Math.max(0.14, 0.6 - 0.047 * k) }} />).reverse()}
+              {sh.depths.map((d, k) => <path key={k} d={d} className="sc-water" style={{ '--k': k } as CSSProperties} />).reverse()}
             </g>
           );
         })}

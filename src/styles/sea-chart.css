@@ -379,6 +379,8 @@
   fill: var(--sc-chart);
   stroke: var(--hue);
   stroke-width: 0.6;
+  /* vnější linky (vyšší --k) blednou */
+  stroke-opacity: max(0.14, calc(0.6 - 0.047 * var(--k, 0)));
   vector-effect: non-scaling-stroke;
 }
 
@@ -4104,13 +4106,30 @@ html.sc-locked body {
 }
 
 .sc-wnote__when {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.6rem;
-  margin: -0.25rem 0 0.55rem;
+  display: grid;
+  gap: 0.2rem;
+  margin: -0.2rem 0 0.6rem;
+}
+
+.sc-wnote__when > div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.sc-wnote__when dt {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+
+.sc-wnote__when dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
   color: color-mix(in srgb, var(--hue) 70%, var(--sc-ink));
 }
 
@@ -4303,6 +4322,17 @@ html.sc-locked body {
 .sc-frame.is-lens[data-lens='vraky'] .sc-seas {
   opacity: 1;
   visibility: visible;
+}
+
+/* a jsou tu hlavní věcí (2026-11-30, majitel): sytější a silnější, vnější (starší) linky blednou pomaleji */
+.sc-frame.is-lens[data-lens='vraky'] .sc-water {
+  stroke: color-mix(in oklch, var(--sc-ink) 78%, var(--sc-chart));
+  stroke-width: 1.35;
+  stroke-opacity: max(0.32, calc(0.95 - 0.06 * var(--k, 0)));
+}
+.sc-frame.is-lens[data-lens='vraky'] .sc-water--myth {
+  stroke-width: 2;
+  stroke-opacity: 0.9;
 }
 
 .sc-note {

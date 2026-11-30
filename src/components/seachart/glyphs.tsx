@@ -344,14 +344,18 @@ export function WreckGlyph({ x, y, size }: { x: number; y: number; size: number 
   const k = size / 24;
   return (
     <g className="sg sg-wreck" transform={`translate(${x} ${y}) scale(${k.toFixed(3)})`}>
-      <path className="sg-hair sg-dash sg-under" d="M-1.6 1.6Q4 4.4 10 2.2M-1 4.2l1.2-2.6M2.6 4.6l0.6-3M6.2 4l0.2-2.6" />
-      <path className="sg-fill sg-line" d="M-9.6 1.2L-6.2-6.4Q-3.2-4.4 0.8 0.6L1.4 1.2Z" />
-      <path className="sg-hair" d="M-7.4-3.6L-0.4 0.4M-8.4-1.2L-2.6 1" />
-      <path className="sg-line" d="M2.6 1.2L7.4-9.4" />
-      <path className="sg-line" d="M4.4-2.8L9.6-1.2" />
-      <path className="sg-line" d="M7.4-9.4L9.4-7" />
-      <path className="sg-hair" d="M5.4-5.4L8.6-4.4L8-2.4" />
-      <path className="sg-ink sg-hue" d="M7.4-9.4l1.8-1.4 0.2 1.9Z" />
+      {/* potápějící se loď (2026-11-30, majitel: dřívější kresba nebyla poznat): záď už pod hladinou, příď
+          trčí z vody, nakloněný stěžeň s roztrhanou plachtou a praporkem; pod hladinou tečkovaně zbytek trupu */}
+      <path className="sg-hair sg-dash sg-under" d="M-9.6 1.8L-13 4.4M-1.6 1.8Q-6 5.2-12.2 5" />
+      <path className="sg-fill sg-line" d="M-9.6 1.3L-2.2-2.6Q3.2-5.6 9-10.2Q9.8-6.4 7.4-3.6Q3.8 0.2-1.6 1.3Z" />
+      <path className="sg-line" d="M-8.4 0.6L-2-2.8Q3-5.6 8.4-9.6" />
+      <path className="sg-hair" d="M-5.6 0.8L1.2-2.2Q4.6-3.8 7.6-6.4M-2.4 1.1L2.6-0.9Q5.4-2.4 7.2-4.4" />
+      <circle className="sg-hair" cx={3.4} cy={-3.2} r={0.7} />
+      <circle className="sg-hair" cx={5.8} cy={-5} r={0.6} />
+      <path className="sg-line" d="M0.6-4.4L-4.6-12.8" />
+      <path className="sg-line" d="M-2.6-9.4L2.2-11.4" />
+      <path className="sg-fill sg-line" d="M-3.4-10.8L1.4-12.6L2-10.6L0.8-9.8L1.8-8.4L-0.4-7.6L-1-8.8Z" />
+      <path className="sg-ink sg-hue" d="M-4.6-12.8l-2.6-0.6 1.6 1.6Z" />
       <Surface />
     </g>
   );

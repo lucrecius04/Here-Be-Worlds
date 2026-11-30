@@ -140,7 +140,7 @@ export const LENSES: Array<{ id: LensId; label: LocalizedString; question: Local
   { id: 'vody', label: { cs: 'Vody', en: 'Waters' }, question: { cs: 'Jak jednoznačná je morálka?', en: 'How clear-cut is morality?' }, measures: { cs: 'morálka', en: 'morality' } },
   { id: 'kompas', label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' }, measures: { cs: 'realita', en: 'reality' } },
   { id: 'proudy', label: { cs: 'Proudy', en: 'Currents' }, question: { cs: 'Které téma světy spojuje?', en: 'Which theme joins the worlds?' }, measures: { cs: 'témata', en: 'themes' } },
-  { id: 'vraky', label: { cs: 'Vraky', en: 'Wrecks' }, question: { cs: 'Na čem svět stojí?', en: 'What does the world stand on?' }, measures: { cs: 'fundamentální události', en: 'fundamental events' } },
+  { id: 'vraky', label: { cs: 'Vraky', en: 'Wrecks' }, question: { cs: 'Co stojí v základech světa?', en: 'What lies in the foundations of the world?' }, measures: { cs: 'fundamentální události', en: 'fundamental events' } },
   { id: 'prisery', label: { cs: 'Příšery', en: 'Monsters' }, question: { cs: 'Co si sousední světy vyprávějí podobně?', en: 'What story do neighbouring worlds share?' }, measures: { cs: 'společný motiv', en: 'shared motif' } },
 ];
 

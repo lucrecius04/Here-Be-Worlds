@@ -20,9 +20,17 @@ export const paintWrecks: Painter = (p, c) => {
   const size = Math.max(13, WRECK_PX * gu);
   list.forEach((w, k) => {
     const hue = p.hue(w.band);
-    // hluboká voda nad vrakem
-    p.stamp(p.washOf(hue, 0.55), w.x, w.y + size * 0.2, size * 1.9, size * 1.05, p.dark ? 0.6 : 0.7);
+    // hluboká voda nad vrakem a kolem něj zakalená mlha v barvě jeho stáří (2026-11-30, majitel: víc mlhy)
+    p.stamp(p.washOf(hue, 0.7), w.x, w.y + size * 0.15, size * 2.8, size * 1.7, p.dark ? 0.62 : 0.6);
+    p.stamp(p.washOf(hue, 0.55), w.x, w.y + size * 0.2, size * 1.9, size * 1.05, p.dark ? 0.7 : 0.75);
     if (quiet) return;
+    // chuchvalce kalu pomalu obtékají vrak
+    for (let j = 0; j < 3; j += 1) {
+      const a = time * 0.18 * (j % 2 ? 1 : -1) + j * 2.1 + k;
+      const ox = Math.cos(a) * size * 0.85;
+      const oy = Math.sin(a) * size * 0.32 + size * 0.15;
+      p.stamp(p.washOf(hue, 0.65), w.x + ox, w.y + oy, size * 1.1, size * 0.6, p.dark ? 0.45 : 0.5);
+    }
     const line = p.lineOf(hue);
     const myth = w.band === 'myth';
     const speed = myth ? 0.16 : 0.27;

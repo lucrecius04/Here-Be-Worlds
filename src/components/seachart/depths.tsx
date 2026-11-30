@@ -101,6 +101,16 @@ type WreckNoteProps = {
 };
 
 /** Okno u vraku: jméno události, kdy se stala, výňatek z kroniky, odkazy. Šipky projdou vraky ostrova po řadě. */
+/** Jak dlouho před přítomností hry se to stalo, slovy pro okno vraku. */
+function sinceText(w: WreckMark, locale: Locale): string {
+  const cs = locale === 'cs';
+  if (w.myth) return cs ? 'Mýtický čas, mimo letopočet' : 'Mythic time, outside any calendar';
+  const age = t(w.age, locale);
+  if (/^(datum neuvedeno|bez data|date not given|undated)$/i.test(age)) return cs ? 'Kronika neuvádí' : 'Not given in the chronicle';
+  if (/^0(\s|$)/.test(age)) return cs ? 'V přítomnosti hry' : 'In the game’s present';
+  return age;
+}
+
 export function WreckNote({ island: i, wreck: w, locale, base, at, frame, onStep, onIsland, onClose }: WreckNoteProps) {
   const cs = locale === 'cs';
   const k = i.wrecks.findIndex((x) => x.key === w.key);
@@ -132,10 +142,20 @@ export function WreckNote({ island: i, wreck: w, locale, base, at, frame, onStep
         </button>
       </p>
       <h2 className="sc-note__title">{w.title}</h2>
-      <p className="sc-wnote__when">
-        {w.when !== w.title ? <span>{w.when}</span> : null}
-        {/^před\s/i.test(w.when) ? null : <span>{t(w.age, locale)}</span>}
-      </p>
+      {/* kdy se to stalo a jak dlouho to bylo před přítomností hry, každé na svém řádku se štítkem
+          (2026-11-30, majitel: dřív dvě čísla vedle sebe bez vysvětlení) */}
+      <dl className="sc-wnote__when">
+        {w.when !== w.title && !/^před\s/i.test(w.when) ? (
+          <div>
+            <dt>{cs ? 'Datace v kronice' : 'Chronicle date'}</dt>
+            <dd>{w.when}</dd>
+          </div>
+        ) : null}
+        <div>
+          <dt>{w.myth ? (cs ? 'Doba' : 'Time') : cs ? 'Před přítomností hry' : 'Before the game’s present'}</dt>
+          <dd>{sinceText(w, locale)}</dd>
+        </div>
+      </dl>
       <p className="sc-wnote__text">{w.excerpt}</p>
       <p className="sc-wnote__src">
         {w.source === 'atlas' ? (cs ? 'Text atlasu podle kroniky' : 'Atlas text based on the chronicle') : appendix ? (cs ? 'Z Faktografie kroniky' : 'From the chronicle factography') : cs ? 'Z kroniky' : 'From the chronicle'}
