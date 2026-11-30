@@ -1,17 +1,14 @@
 /**
  * Pohledy Tajemství a Proudy v plátně.
  *
- * Tajemství (hlavní tajemství světa, A4 v docs/mapa-pohledy-a-grafika.md): kartograf sever ostrova zamazal.
- * Zrnitý tah v barvě papíru setře kus země, přes něj leží skvrna v barvě toho, kdo mezeru drží, a břeh pod ní
- * pokračuje jen tečkovaně. Znak druhu tajemství a ostrá značka držitele (pečeť, praporek) jsou ve vrchní vrstvě SVG.
- *   zamčeno tvůrci       nic se nehýbe: setřené místo je zapečetěné
- *   čeká na pokračování  tečky břehu se jedna po druhé odlepují a vítr je odnáší, pak se vrátí
- *   otevřeno výkladu     pero jiných kartografů pořád dokola obtahuje jiná pobřeží a hledá to pravé
+ * Tajemství (hlavní tajemství světa): od 2026-11-30 černá mlhavá koule na severu ostrova (dřív setřený břeh s
+ * tečkovaným obrysem, majitel ho vyměnil za záhadnější kouli). Znak druhu tajemství a značka držitele (pečeť,
+ * praporek) jsou ve vrchní vrstvě SVG, barva držitele září kolem koule.
  *
  * Proudy (téma): svazek tří až čtyř vlasových proudnic mezi ostrovy s tématem. U ostrovů se rozestupují,
  * mezi nimi sbíhají; po nich plují krátké rozjasněné čárky, které ukazují směr.
  */
-import { noise, rnd, seg } from './engine';
+import { mix, noise, seg } from './engine';
 import type { FlowPainter, Painter, Pen } from './engine';
 
 type Pt = [number, number];
@@ -74,104 +71,65 @@ function smooth(pts: Pt[], rounds = 3): Pt[] {
 }
 
 /** Tečka: úsečka nulové délky v dávce s kulatými konci. */
-const dot = (b: number[], x: number, y: number, u: number) => seg(b, x, y, x + 0.01 * u, y);
 
 /* ---------- Tajemství ---------- */
 
+/**
+ * Černá mlhavá koule (pohled Tajemství): poloměr podle velikosti mlhy (Poznatelnost), nejvýš 0,8 poloměru ostrova,
+ * aby koule zakryla jen část ostrova, a nejméně 18 px, aby se do ní vešel znak.
+ */
+export const orbRadius = (rx: number, ry: number, r: number, u: number) => Math.max(18 * u, Math.min(Math.max(rx, ry) * 1.1, r * 0.8));
+
+const VOID: [number, number, number] = [6, 8, 16];
+
+/**
+ * Tajemství (2026-11-30, majitel): na severní části ostrova leží černá mlhavá koule, uvnitř znak druhu tajemství
+ * (ve vrchní vrstvě SVG). Kolem koule slabá záře v barvě toho, kdo mezeru drží, okraj se pomalu převaluje.
+ * Kdo mezeru drží, je vidět i na pohybu: zamčeno tvůrci = koule stojí, jen dýchá; čeká na pokračování = z okraje
+ * se odpojují cáry a odplouvají; otevřeno výkladu = koule se přelévá a mění tvar.
+ */
 export const paintMystery: Painter = (p: Pen, c) => {
   const { i, seed, u, time, quiet } = c;
   const fog = i.fog;
   if (!fog) return;
   const hue = p.hue(fog.holder);
-  const line = p.lineOf(hue);
-  const { cx, cy, rx, ry, angle } = fog;
-  // setřené místo: krycí tah v barvě papíru zamaže zemi i pobřeží pod závojem (velikost podle Poznatelnosti)
-  p.wipe(p.paper, cx, cy, rx * 2.2, ry * 2.2, 1);
-  // skvrna v barvě držitele: nejméně 34 × 26 px, aby na malém ostrově nezbyla jen čárka; záhadnější svět = sytější
-  const sw = Math.max(rx * 2.9, 34 * u);
-  const sh = Math.max(ry * 2.7, 26 * u);
-  p.stamp(p.washOf(hue, 0.62), cx, cy, sw, sh, (p.dark ? 0.62 : 0.72) + fog.known * 0.05);
-  // stopy po hadru: dlouhé mírně prohnuté tahy napříč skvrnou, rovnoběžně s břehem
-  const tx = -Math.sin(angle);
-  const ty = Math.cos(angle);
-  const r = rnd(seed + 13);
-  const rag = p.pen(line, 3);
-  const strokes = quiet ? 2 : 3;
-  for (let k = 0; k < strokes; k += 1) {
-    const off = ((k + 0.5) / strokes - 0.5) * sh * 0.5;
-    const half = sw * (0.2 + 0.08 * r());
-    const ox = cx + Math.cos(angle) * off;
-    const oy = cy + Math.sin(angle) * off;
-    let px = 0;
-    let py = 0;
-    for (let s = 0; s <= 8; s += 1) {
-      const f = s / 8 - 0.5;
-      const bow = (1 - 4 * f * f) * 2.2 * u * (k % 2 ? 1 : -1);
-      const x = ox + tx * f * 2 * half + Math.cos(angle) * bow;
-      const y = oy + ty * f * 2 * half + Math.sin(angle) * bow;
-      if (s) seg(rag, px, py, x, y);
-      px = x;
-      py = y;
-    }
+  const { cx, cy } = fog;
+  const R = orbRadius(fog.rx, fog.ry, i.r, u);
+  const t = quiet ? 0 : time;
+  const breath = 0.5 + 0.5 * Math.sin(t * 0.6 + seed);
+  // otevřeno výkladu: koule se přelévá, nikdy nemá stejný tvar
+  const open = fog.holder === 'otevreno-vykladu';
+  const sx = open ? 1 + 0.07 * Math.sin(t * 0.7 + seed) : 1;
+  const sy = open ? 1 - 0.07 * Math.sin(t * 0.7 + seed + 0.8) : 1;
+  // záře v barvě toho, kdo mezeru drží: vyčnívá zpod koule jako lem
+  p.stamp(p.dark ? hue : p.washOf(hue, 0.9), cx, cy, R * 3.1, R * 3, (p.dark ? 0.62 : 0.55) + 0.18 * breath);
+  // tělo koule: krycí tma s měkkým okrajem
+  p.stamp(VOID, cx, cy, R * 2.8 * sx, R * 2.7 * sy, 0.55);
+  p.wipe(VOID, cx, cy, R * 2.3 * sx, R * 2.2 * sy, 0.95);
+  // mlhavý lem: drobné chuchvalce těsně u okraje pomalu obíhají (zamčeno tvůrci skoro stojí)
+  const flow = open ? 0.32 : fog.holder === 'zamceno-tvurci' ? 0.06 : 0.16;
+  const n = quiet ? 8 : 14;
+  for (let k = 0; k < n; k += 1) {
+    const a = t * flow + (k / n) * Math.PI * 2 + seed;
+    const rr = R * (0.78 + 0.12 * noise(t * 0.25 + k * 1.3, seed + k));
+    p.stamp(VOID, cx + Math.cos(a) * rr * sx, cy + Math.sin(a) * rr * sy, R * 0.85, R * 0.75, 0.42);
   }
-  // nezmapovaný břeh: tečky po 3,4 px
-  const shore = p.keep(`taj:${i.id}`, () => track(fog.shore, 1));
-  const dots = p.pen(line, 4);
-  const faint = p.pen(line, 2);
-  const gap = Math.max(1.2, 3.4 * u);
-  const count = Math.max(4, Math.floor(shore.len / gap));
-  const at = (s: number): [number, number, number, number] => {
-    const k = Math.min(shore.x.length - 1, Math.round(s));
-    return [shore.x[k], shore.y[k], shore.nx[k], shore.ny[k]];
-  };
-  // kolmice břehu míří ven od ostrova
-  const outward = (x: number, y: number, nx: number, ny: number): [number, number] => ((x - i.x) * nx + (y - i.y) * ny < 0 ? [-nx, -ny] : [nx, ny]);
-  for (let k = 0; k <= count; k += 1) {
-    const [x, y, nx0, ny0] = at((k / count) * shore.len);
-    if (fog.holder === 'ceka-na-pokracovani' && !quiet && k % 3 === 1) {
-      // tečka se odlepí, vítr ji odnese od ostrova a do strany, po chvíli se na břeh vrátí
-      const life = (time * 0.22 + ((k * 37 + seed) % 100) / 100) % 1;
-      if (life < 0.55) {
-        const [nx, ny] = outward(x, y, nx0, ny0);
-        const go = (life / 0.55) * 13 * u;
-        const side = Math.sin(life * 6 + k) * 3 * u;
-        const qx = x + nx * go + -ny * side;
-        const qy = y + ny * go + nx * side;
-        if (life < 0.3) dot(dots, qx, qy, u);
-        else dot(faint, qx, qy, u);
-        continue;
-      }
-    }
-    dot(dots, x, y, u);
-  }
-  if (fog.holder !== 'otevreno-vykladu' || !fog.alts.length) return;
-  // jiná pobřeží: slabě čárkovaná, a po nich pořád dokola jezdí hledající pero
-  const alts = p.keep(`taj-alt:${i.id}`, () => [...fog.alts.map((a) => track(a, 1)), shore]);
-  const dashLen = 3 * u;
-  const dashGap = 2.6 * u;
-  const weak = p.pen(line, 3);
-  const firm = p.pen(line, 1);
-  const period = 7;
-  const phase = ((time + (seed % 13)) % period) / period; // 0–1 přes všechna pobřeží
-  const which = Math.min(alts.length - 1, Math.floor(phase * alts.length));
-  const prog = phase * alts.length - which;
-  alts.forEach((a, n) => {
-    if (n === alts.length - 1) return; // skutečný břeh je tečkovaný výše
-    for (let s = 0; s < a.len; s += dashLen + dashGap) {
-      const k0 = Math.round(s);
-      const k1 = Math.min(a.x.length - 1, Math.round(s + dashLen));
-      seg(n === which && s < prog * a.len ? firm : weak, a.x[k0], a.y[k0], a.x[k1], a.y[k1]);
-    }
-  });
   if (quiet) return;
-  // hrot pera: krátký šikmý tah a tečka na místě, kde pero právě kreslí
-  const a = alts[which];
-  const k = Math.min(a.x.length - 1, Math.round(prog * a.len));
-  const px = a.x[k];
-  const py = a.y[k];
-  const nib = p.pen(line, 0);
-  seg(nib, px, py, px + 4.5 * u, py - 6.5 * u);
-  dot(dots, px, py, u);
+  // uvnitř se tma převaluje: dva tlumené víry v barvě držitele krouží kolem znaku
+  const deep = mix(VOID, hue, p.dark ? 0.22 : 0.16);
+  for (let k = 0; k < 2; k += 1) {
+    const a = -t * (0.22 + flow) + k * Math.PI + seed;
+    p.stamp(deep, cx + Math.cos(a) * R * 0.48, cy + Math.sin(a) * R * 0.42, R * 0.95, R * 0.8, 0.4);
+  }
+  // čeká na pokračování: cáry tmy se odpojují od okraje a odplouvají (příběh ještě není dopovězený)
+  if (fog.holder === 'ceka-na-pokracovani') {
+    for (let k = 0; k < 3; k += 1) {
+      const life = (t * 0.12 + k / 3 + (seed % 7) / 7) % 1;
+      const a = -Math.PI / 2 + (k - 1) * 0.95 + Math.sin(seed + k) * 0.3;
+      const d = R * (0.95 + life * 1.5);
+      p.stamp(VOID, cx + Math.cos(a) * d, cy + Math.sin(a) * d, R * (0.6 - life * 0.35), R * (0.5 - life * 0.3), 0.65 * (1 - life));
+    }
+  }
 };
 
 /* ---------- Proudy ---------- */

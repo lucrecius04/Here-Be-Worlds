@@ -531,3 +531,10 @@ Páté kolo (2026-11-30, majitel: mrak skoro kulatý, déšť začínal nad půl
   - Svět ve stínu utajené moci: postava v kápi s tmavou tváří (`.sg-void`), stín dýchá a občas se rozsvítí oči.
 - Okno u ostrova: řád slovy a kurzívou jeho upřesnění ze spisu (`societalOrder.sub`). Karta ostrova má v rozcestníku řádek Struktura společnosti.
 - Jméno: pracovně „Koruny“, majitel 2026-11-30 vybral **Řád** (společenský řád; Moc = odkud síla pochází, Řád = jak je společnost postavená). Zamítnuto: Koruny (jen monarchie), Vláda (jen kdo vládne).
+
+## B22. Tajemství jako černá koule, písmo krajů, měřítko, pomalejší vynoření (2026-11-30, rozhodnutí majitele)
+
+- **Tajemství:** setřený břeh s tečkovaným obrysem, stopy po hadru, odnášené tečky i jiná pobřeží s hledajícím perem jsou pryč. Na severní části ostrova (střed mlhy z `islandShape`) leží **černá mlhavá koule** (`paintMystery` v `fx/paint-sea.ts`): poloměr `orbRadius` = mlha × 1,1, nejvýš 0,8 poloměru ostrova, nejméně 18 px. Pod koulí záře v barvě toho, kdo mezeru drží; tělo krycí tma s měkkým okrajem, mlhavý lem z chuchvalců, které obíhají (zamčeno tvůrci skoro stojí, otevřeno výkladu rychleji a koule se přelévá a mění tvar), uvnitř dva tlumené víry v barvě držitele; u „čeká na pokračování“ se od okraje odpojují a odplouvají cáry tmy. Znak druhu tajemství je uprostřed koule (vrchní SVG, světlý tón barvy držitele, výplň tmavá), pečeť a praporek na jejím okraji. V legendě má „otevřeno výkladu“ místo pobřeží kouli s přerušovaným lemem. Pohled z paluby v deníku (mlha s tečkovaným obrysem) zůstal.
+- **Písmo krajů:** Cinzel Decorative 400 (Google Fonts, latin-ext): velké písmeno jako ozdobná iniciála, malá jako kapitálky, proto `regionLines` už názvy nepřevádí na velká písmena. `REGION_FONT` 25, `REGION_TRACK` 0,2 (odhad štítku pro rozmístění se tím mírně změnil, zmražené polohy v `sea-chart.json` se nehýbou).
+- **Měřítko:** „blízko“ a „daleko“ stojí uprostřed pod prvním a posledním dílkem.
+- **Vynoření:** `REVEAL_MS` 4 400 → 7 200 ms (celé zhruba 8 s), pojistka třídy `sc-intro` 9 → 12 s.

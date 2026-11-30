@@ -228,7 +228,7 @@ type RevealProps = {
 };
 
 /** Délka vynoření (bez záblesku a doznění). */
-const REVEAL_MS = 4400;
+const REVEAL_MS = 7200;
 const FLASH_MS = 700;
 /** Šířka šrafovaného lemu za čelem (px). */
 const BAND = 78;

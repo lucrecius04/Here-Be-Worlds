@@ -4,7 +4,7 @@
  * legenda vpravo dole (zároveň filtr) a malé okno s odpovědí pohledu u ostrova.
  *
  * Počasí, Kompas, Vody a Proudy kreslí celé plátno (`fx/`). Moc a Tajemství mají tady ostrou kresbu (znak dominanty,
- * znak druhu tajemství, pečeť a praporek) a plátno pod ní dává barvu, setřený břeh a pohyb.
+ * znak druhu tajemství, pečeť a praporek) a plátno pod ní dává barvu, černou mlhavou kouli tajemství a pohyb.
  * Každá hodnota má svou barvu (`LENS_HUES`): nese ji ostrov, kresba v plátně i řádek legendy. U Tajemství barvu nese
  * ten, kdo mezeru drží; druh tajemství nese znak.
  */
@@ -17,6 +17,7 @@ import { CLIMATES, COMPASS_DEVIATION, COMPASS_WORDS, LANDMARKS, LENSES, LENS_HUE
 import type { Climate, Landmark, LensId, Order } from '../../lib/sea-signs';
 import { ClimateGlyph, Compass, CreatureGlyph, LandmarkGlyph, MysteryGlyph, OrderGlyph, Seal, ShrineGlyph, SurveyFlag, WreckGlyph } from './glyphs';
 import type { Creature, MysteryKind } from './glyphs';
+import { orbRadius } from './fx/paint-sea';
 
 type Locale = 'cs' | 'en';
 
@@ -231,15 +232,16 @@ export function LensMarks({ lens, islands, shapes, upp, markPx, focusIds, stopIs
         const dim = !atStop && focusIds ? !focusIds.has(i.id) : false;
         const parts: ReactNode[] = [];
         if (on('tajemstvi') && sh.fog && i.fog) {
-          // setřený břeh, skvrnu a pohyb kreslí plátno (fx/paint-sea.ts); tady zůstává ostrá kresba nad ním:
-          // znak druhu tajemství a značka toho, kdo mezeru drží, v jeho barvě
-          const mark = Math.max(sh.fog.markSize * 1.5, 15 * upp);
+          // černá koule (plátno, fx/paint-sea.ts) leží ve středu mlhy; znak druhu tajemství je uprostřed ní,
+          // pečeť a praporek na jejím okraji
+          const R = orbRadius(sh.fog.rx, sh.fog.ry, i.r, upp);
+          const mark = Math.max(R * 0.9, 13 * upp);
           const h = i.fog.holder ? LENS_HUES[i.fog.holder] : null;
           parts.push(
             <g key="tajemstvi" className={`sc-fog sc-fog--${i.fog.holder ?? 'none'}`} style={h ? hue(h.light, h.dark) : undefined}>
-              {i.mystery ? <MysteryGlyph kind={i.mystery.id as MysteryKind} x={sh.fog.mark[0]} y={sh.fog.mark[1]} size={mark} /> : null}
-              {i.fog.holder === 'zamceno-tvurci' ? <Seal x={sh.fog.cx} y={sh.fog.cy} size={Math.max(4.6, sh.fog.markSize * 0.8, 11 * upp)} /> : null}
-              {i.fog.holder === 'ceka-na-pokracovani' ? <SurveyFlag x={sh.fog.end[0]} y={sh.fog.end[1]} size={Math.max(6, sh.fog.markSize * 1.1, 15 * upp)} /> : null}
+              {i.mystery ? <MysteryGlyph kind={i.mystery.id as MysteryKind} x={sh.fog.cx} y={sh.fog.cy} size={mark} /> : null}
+              {i.fog.holder === 'zamceno-tvurci' ? <Seal x={sh.fog.cx + R * 0.85} y={sh.fog.cy + R * 0.7} size={Math.max(4.6, R * 0.5, 11 * upp)} /> : null}
+              {i.fog.holder === 'ceka-na-pokracovani' ? <SurveyFlag x={sh.fog.cx + R * 1.05} y={sh.fog.cy + R * 0.35} size={Math.max(6, R * 0.7, 15 * upp)} /> : null}
             </g>,
           );
         }
@@ -414,10 +416,9 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
                   <SurveyFlag x={0} y={0} size={11} />
                 </svg>
               ) : (
-                <svg viewBox="0 0 22 14">
-                  <path d="M2 11C6 4 15 4 20 11" className="lg-alt" />
-                  <path d="M2 11C7 6 13 2 20 11" className="lg-alt" />
-                  <path d="M2 11C5 7 16 7 20 11" className="lg-myth" />
+                <svg viewBox="-8 -8 16 16">
+                  <circle r={5} className="sg-void" />
+                  <circle r={6.6} className="lg-orb" />
                 </svg>
               ),
           })),

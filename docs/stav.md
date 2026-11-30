@@ -2,9 +2,11 @@
 
 Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje `CLAUDE.md`. Tady je jen to, co z něj nevyčteš: rozpracované a odložené věci, nápady čekající na rozhodnutí a tipy k prostředí. Po větším kusu práce soubor aktualizovat, hotové položky mazat.
 
-Naposledy aktualizováno: 2026-11-27.
+Naposledy aktualizováno: 2026-11-30.
 
 ## Co se dělalo 2026-11-30: pohled Počasí po testu na PC
+
+- Pohled Řád (B21), Tajemství jako černá mlhavá koule se znakem uvnitř, kraje písmem Cinzel Decorative, popisky měřítka pod krajními dílky, pomalejší vynoření (B22). Čeká na zkoušku majitele.
 
 - Všech pět podnebí překreslených (B19 v `docs/mapa-pohledy-a-grafika.md`): slunce dýchá září, mlha bez čar a ostrov pod ní jen tušený, bouře s převalujícím se mrakem, nepravidelným deštěm a dvojím zábleskem, dusno jako jedna silueta mraku, větry jako vlnité poryvy se závitkem. Legenda vypisuje nálady pod každým podnebím, tlačítko v okně u ostrova je „Vše o ostrově“. Čeká na zkoušku majitele (hlavně na S22: mlha má víc krycích razítek).
 

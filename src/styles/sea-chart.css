@@ -333,7 +333,8 @@
 
 /* kraje */
 .sc-region {
-  font-family: var(--font-display);
+  /* historické písmo krajů (2026-11-30, majitel): ozdobné iniciály a kapitálky jako na starých mapách */
+  font-family: 'Cinzel Decorative', var(--font-display);
   font-weight: 400;
   text-anchor: middle;
   fill: var(--hue);
@@ -3141,7 +3142,8 @@ html.sc-locked body {
 }
 
 .sc-marks .sc-fog .sg-mystery {
-  --tone: color-mix(in srgb, var(--hue) 55%, var(--sc-ink));
+  /* znak leží v černé kouli (v obou motivech), proto vždy světlý tón barvy držitele */
+  --tone: color-mix(in srgb, var(--hue-d, var(--hue)) 72%, #fff);
 }
 
 .sc-marks .sc-fog .sg-mystery .sg-line,
@@ -3151,6 +3153,11 @@ html.sc-locked body {
 
 .sc-marks .sc-fog .sg-mystery .sg-ink {
   fill: var(--tone);
+}
+
+/* výplň znaku ladí s koulí, ne s papírem */
+.sc-marks .sc-fog .sg-mystery .sg-fill {
+  fill: #0b0e1a;
 }
 
 .sc-marks .sc-fog__shore,
@@ -3197,6 +3204,13 @@ html.sc-locked body {
 .sc-mark__moc .sg-ink,
 .sc-key li.is-toned .sg-ink {
   fill: var(--tone);
+}
+
+.sc-key .lg-orb {
+  fill: none;
+  stroke: var(--hue);
+  stroke-width: 1.2;
+  stroke-dasharray: 3.2 1.6;
 }
 
 .sg-void {
