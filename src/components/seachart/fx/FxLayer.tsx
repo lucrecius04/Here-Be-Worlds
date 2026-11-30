@@ -8,12 +8,12 @@ import type { MutableRefObject } from 'react';
 import { LENS_HUES } from '../../../lib/sea-signs';
 import { createFx } from './engine';
 import type { Fx, FxFlow, FxFrame, FxIsland, FxLens } from './engine';
-import { paintCompass, paintPower, paintWaters } from './paint-lenses';
+import { paintCompass, paintOrder, paintPower, paintWaters } from './paint-lenses';
 import { paintFlow, paintMystery } from './paint-sea';
 import { paintWeather } from './paint-weather';
 import { paintWrecks } from './paint-depths';
 
-const PAINTERS = { pocasi: paintWeather, moc: paintPower, kompas: paintCompass, vody: paintWaters, tajemstvi: paintMystery, vraky: paintWrecks };
+const PAINTERS = { pocasi: paintWeather, moc: paintPower, koruny: paintOrder, kompas: paintCompass, vody: paintWaters, tajemstvi: paintMystery, vraky: paintWrecks };
 
 type Props = {
   /** Které pohledy se kreslí (při zastávce plavby víc najednou) a pro které ostrovy. */

@@ -518,3 +518,16 @@ Páté kolo (2026-11-30, majitel: mrak skoro kulatý, déšť začínal nad půl
 - Pohled Moc ukazuje pod původem moci jeho upřesnění ze spisu světa (`sourceOfPower.sub`, např. „psionika, Khala a Prázdnota“), kurzívou.
 - Řádky legendy začínají velkým písmenem (dřív malým, bez významu); nálady pod podnebím zůstávají malými písmeny jako výčet.
 - Kruhy na hladině a záblesky na vlnách (`SeaLife`) běží ve všech pohledech; mimo Ostrovy dvakrát méně často a slaběji, aby nepřehlušily kresbu pohledu.
+
+## B21. Pohled Koruny a kdo drží moc (2026-11-30, rozhodnutí majitele)
+
+- **Moc** ukazuje v okně u ostrova i „Kdo ji drží“: klíčové aktéry ze spisu světa (`keyActors`).
+- **Nový pohled Koruny** (interně `koruny`, měří strukturu společnosti; otázka „Kdo vládne a jak?“), v liště hned za Mocí. Šest řádů = šest hodnot `societalOrder` (`ORDERS`, `orderOf` v `sea-signs.ts`), každý s rytou značkou na nejvyšším místě ostrova (`OrderGlyph` v `glyphs.tsx`, stejné místo a velikost jako dominanta Moci), vlastní barvou (`LENS_HUES`) a pohybem v plátně (`paintOrder` v `fx/paint-lenses.ts`):
+  - Zápasící říše a národy: zkřížené korouhve, z hrotů vlají stuhy.
+  - Umírající svět v troskách: zlomené sloupy a povalený buben, z vršků se sype prach.
+  - Roztříštěné enklávy po kolapsu: palisáda a strážní věžička, nad palisádou dýmají dva ohníčky.
+  - Uzavřený mikrokosmos: skleněný poklop nad domkem, kolem obíhá uzavřená čárkovaná dráha.
+  - Totalitní a korporátní klec: ptačí klec, z kroužku nad ní přejíždí světlomet (`pen.cone`).
+  - Svět ve stínu utajené moci: postava v kápi s tmavou tváří (`.sg-void`), stín dýchá a občas se rozsvítí oči.
+- Okno u ostrova: řád slovy a kurzívou jeho upřesnění ze spisu (`societalOrder.sub`). Karta ostrova má v rozcestníku řádek Struktura společnosti.
+- Jméno pohledu „Koruny“ je pracovní; majitel ho může přejmenovat (stačí `LENSES` v `sea-signs.ts`).

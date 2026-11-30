@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { kinPublished as worlds } from './kin-worlds';
-import { CLIMATES, LANDMARKS, LENSES, LENS_HUES, WATER_WORDS, isLens, climateOf, landmarkOf, FOG_SPAN, FOG_WORDS, REEF_COUNT, REEF_WORDS, COMPASS_DEVIATION, COMPASS_WORDS } from './sea-signs';
+import { CLIMATES, LANDMARKS, LENSES, LENS_HUES, ORDERS, WATER_WORDS, isLens, climateOf, landmarkOf, orderOf, FOG_SPAN, FOG_WORDS, REEF_COUNT, REEF_WORDS, COMPASS_DEVIATION, COMPASS_WORDS } from './sea-signs';
 import { waterRings, WATER_RING_OFFSETS } from './sea-chart';
-import { atmosphereOptions, sourceOfPowerOptions } from '../../data/meta/field-options';
+import { atmosphereOptions, societalOrderOptions, sourceOfPowerOptions } from '../../data/meta/field-options';
 
 describe('znaky Mapy známých světů', () => {
   it('každá nálada z filtrů má právě jedno podnebí', () => {
@@ -14,6 +14,13 @@ describe('znaky Mapy známých světů', () => {
   it('každý původ moci z filtrů má dominantu', () => {
     for (const power of sourceOfPowerOptions) expect(landmarkOf(power.en), power.en).not.toBeNull();
     expect(new Set(LANDMARKS.map((l) => l.power)).size).toBe(LANDMARKS.length);
+  });
+
+  it('každá struktura společnosti z filtrů má řád s barvou (pohled Koruny)', () => {
+    for (const o of societalOrderOptions) expect(orderOf(o.en), o.en).not.toBeNull();
+    expect(new Set(ORDERS.map((o) => o.order)).size).toBe(ORDERS.length);
+    for (const o of ORDERS) expect(LENS_HUES[o.id], o.id).toBeTruthy();
+    for (const w of worlds) expect(orderOf(w.metadata.societalOrder.en), `${w.id}: ${w.metadata.societalOrder.en}`).not.toBeNull();
   });
 
   it('každý publikovaný svět dostane podnebí i dominantu', () => {
@@ -31,8 +38,8 @@ describe('znaky Mapy známých světů', () => {
     for (const words of [FOG_WORDS, REEF_WORDS, COMPASS_WORDS]) expect(words).toHaveLength(5);
   });
 
-  it('pohledy: devět různých, první je čistá mapa, každý má název a otázku v obou jazycích', () => {
-    expect(LENSES.map((l) => l.id)).toEqual(['mapa', 'pocasi', 'moc', 'tajemstvi', 'vody', 'kompas', 'proudy', 'vraky', 'prisery']);
+  it('pohledy: deset různých, první je čistá mapa, každý má název a otázku v obou jazycích', () => {
+    expect(LENSES.map((l) => l.id)).toEqual(['mapa', 'pocasi', 'moc', 'koruny', 'tajemstvi', 'vody', 'kompas', 'proudy', 'vraky', 'prisery']);
     for (const l of LENSES) {
       expect(l.label.cs && l.label.en && l.question.cs && l.question.en, l.id).toBeTruthy();
       expect(isLens(l.id)).toBe(true);

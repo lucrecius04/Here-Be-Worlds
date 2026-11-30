@@ -4,6 +4,9 @@
  * Moc (původ moci): dominanta sama je rytý znak ve vrstvě SVG; plátno jí dává barevnou auru a život:
  *   zvonice zvoní · kolem věže mága krouží jiskry · na obelisk padá paprsek hvězdy · z komína stoupá kouř
  *   a stožár vysílá · nad hradem vlaje praporec · z kostry stoupají výtrusy.
+ * Koruny (struktura společnosti): rytý znak řádu ve vrstvě SVG, plátno mu dává auru a pohyb: korouhve vlají · z trosek
+ *   se sype prach · nad enklávami stoupá dým ohňů · kolem poklopu obíhá uzavřený kruh · z klece šlehá světlomet
+ *   · v kápi se rozsvěcují oči.
  * Kompas (Realita): růžice se střelkou; čím dál od realismu, tím širší vějíř odchylky a neklidnější střelka.
  * Vody (Morálka): tři linky kolem ostrova, pět kreseb od klidné hladiny po víry.
  */
@@ -12,6 +15,112 @@ import { noise, poly, rnd, seg } from './engine';
 import type { Cell, Painter, Pen } from './engine';
 
 const TAU = Math.PI * 2;
+
+/* ---------- Koruny ---------- */
+
+export const paintOrder: Painter = (p, c) => {
+  const { i, seed, u, gu, mark, time } = c;
+  if (!i.order) return;
+  const hue = p.hue(i.order);
+  const line = p.lineOf(hue);
+  const size = Math.max(i.crestSize * 2.3, mark * gu);
+  const k = size / 20;
+  const [fx, fy] = i.crest;
+  const gx = (x: number) => fx + x * k;
+  const gy = (y: number) => fy + y * k;
+  p.stamp(p.washOf(hue, 0.6), gx(0), gy(-10), size * 2.9, size * 2.5, p.dark ? 0.7 : 0.8);
+  if (c.quiet) return;
+  const b1 = p.pen(line, 1);
+  const b2 = p.pen(line, 2);
+  const b3 = p.pen(line, 3);
+  switch (i.order) {
+    case 'rise': {
+      // z hrotů obou korouhví vlají dlouhé stuhy, každá na svou stranu a v jiném rytmu
+      for (const side of [-1, 1]) {
+        let px = gx(side * 10.6);
+        let py = gy(-17.6);
+        for (let s = 1; s <= 6; s += 1) {
+          const x = gx(side * (10.6 + s * 1.6));
+          const y = gy(-17.6 + Math.sin(time * 4.2 + s * 0.9 + (side > 0 ? 0 : 1.7) + seed) * 0.9 * (s / 3) + s * 0.25);
+          seg(s < 3 ? b1 : s < 5 ? b2 : b3, px, py, x, y);
+          px = x;
+          py = y;
+        }
+      }
+      break;
+    }
+    case 'trosky': {
+      // z vršků zlomených sloupů se sype prach a drobné úlomky, padají a slábnou
+      for (let n = 0; n < 6; n += 1) {
+        const r = rnd(seed * 11 + n * 97);
+        const life = 2.6 + r() * 1.6;
+        const ph = ((time + r() * life) % life) / life;
+        const x0 = n % 2 ? -5.2 : 3.1;
+        const y0 = n % 2 ? -13.2 : -9;
+        const x = gx(x0 + (r() - 0.5) * 2.6 + Math.sin(time * 0.8 + n) * 0.6);
+        const y = gy(y0 + ph * (Math.abs(y0) - 1));
+        const b = ph < 0.4 ? b1 : ph < 0.75 ? b2 : b3;
+        seg(b, x, y, x + 0.4 * k, y + 0.9 * k);
+      }
+      break;
+    }
+    case 'enklavy': {
+      // nad palisádou dva ohníčky: dým stoupá, kroutí se a vítr ho odnáší
+      for (const [x0, ph0] of [
+        [-6.8, 0],
+        [6.8, 1.9],
+      ] as const) {
+        let px = gx(x0);
+        let py = gy(-8.4);
+        for (let s = 1; s <= 7; s += 1) {
+          const x = gx(x0 + Math.sin(time * 1.4 + s * 0.8 + ph0 + seed) * 0.9 * (s / 4) + s * 0.35);
+          const y = gy(-8.4 - s * 1.5);
+          seg(s < 3 ? b2 : b3, px, py, x, y);
+          px = x;
+          py = y;
+        }
+        // jiskra ohně bliká u paty dýmu
+        const fl = 0.6 + 0.4 * Math.sin(time * 9 + ph0 * 3);
+        seg(b1, gx(x0) - 0.6 * k * fl, gy(-8.6), gx(x0) + 0.6 * k * fl, gy(-8.6));
+      }
+      break;
+    }
+    case 'mikrokosmos': {
+      // kolem poklopu obíhá uzavřená dráha (čárkovaná elipsa), čárky se pomalu posouvají dokola
+      const n = 18;
+      for (let s = 0; s < n; s += 2) {
+        const a0 = (s / n) * TAU + time * 0.35;
+        const a1 = ((s + 1) / n) * TAU + time * 0.35;
+        const p0 = [gx(Math.cos(a0) * 10.5), gy(-9 + Math.sin(a0) * 3.4)];
+        const p1 = [gx(Math.cos(a1) * 10.5), gy(-9 + Math.sin(a1) * 3.4)];
+        seg(Math.sin(a0) > 0 ? b1 : b3, p0[0], p0[1], p1[0], p1[1]);
+      }
+      break;
+    }
+    case 'klec': {
+      // z kroužku nad klecí šlehá světlomet, pomalu přejíždí sem a tam (dohled)
+      const a = Math.PI / 2 + Math.sin(time * 0.55 + seed) * 0.95;
+      p.cone(p.dark ? hue : p.washOf(hue, 0.7), gx(0), gy(-19.3), a, size * 1.7, size * 0.45, p.dark ? 0.32 : 0.26);
+      // kroužek bliká jako signální světlo
+      const on = (time * 0.9 + (seed % 5) / 5) % 1 < 0.18;
+      if (on) seg(b1, gx(-1.2), gy(-19.3), gx(1.2), gy(-19.3));
+      break;
+    }
+    case 'stin': {
+      // stín za postavou dýchá a v kápi se občas rozsvítí dvě oči
+      const breath = 0.5 + 0.5 * Math.sin(time * 0.7 + seed);
+      p.stamp(p.shadeOf(hue), gx(0), gy(-9), size * (1.6 + 0.4 * breath), size * (1.4 + 0.3 * breath), p.dark ? 0.35 : 0.2);
+      const blink = (time * 0.32 + (seed % 7) / 7) % 1;
+      if (blink > 0.55 && blink < 0.9 && !(blink > 0.7 && blink < 0.73)) {
+        const eye = p.dark ? p.gold : hue;
+        const e = p.pen(eye, 0);
+        seg(e, gx(-1.25), gy(-11.9), gx(-0.55), gy(-11.9));
+        seg(e, gx(0.55), gy(-11.9), gx(1.25), gy(-11.9));
+      }
+      break;
+    }
+  }
+};
 
 /* ---------- Moc ---------- */
 

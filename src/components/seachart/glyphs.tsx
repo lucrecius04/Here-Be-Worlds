@@ -5,7 +5,7 @@
  * se přes `transform`, takže stejnou značku používá mapa, pohled z paluby v deníku i legenda.
  */
 import type { ReactElement } from 'react';
-import type { Climate, Landmark } from '../../lib/sea-signs';
+import type { Climate, Landmark, Order } from '../../lib/sea-signs';
 
 /* ---------- dominanta: pata na (0, 0), výška kolem 20 jednotek ---------- */
 
@@ -94,6 +94,77 @@ export function LandmarkGlyph({ kind, x, y, size }: { kind: Landmark; x: number;
     <g className="sg sg-landmark" transform={`translate(${x} ${y}) scale(${k.toFixed(3)})`}>
       <Mound />
       {LANDMARK_ART[kind]}
+    </g>
+  );
+}
+
+/* ---------- řád společnosti (pohled Koruny): pata na (0, 0), výška kolem 20 jednotek, stejně jako dominanta ---------- */
+
+const ORDER_ART: Record<Order, ReactElement> = {
+  /* zápasící říše a národy: dvě zkřížené korouhve, každá vlaje na svou stranu */
+  rise: (
+    <>
+      <path className="sg-line" d="M-6.4-1.6L4.8-19.4M6.4-1.6L-4.8-19.4" />
+      <path className="sg-fill sg-line" d="M4.8-19.4L10.6-17.6L4.8-15.6Z" />
+      <path className="sg-fill sg-line" d="M-4.8-19.4L-10.6-17.6L-4.8-15.6Z" />
+      <circle className="sg-ink" cx={0} cy={-10.5} r={0.8} />
+    </>
+  ),
+  /* umírající svět v troskách: dva zlomené sloupy a povalený buben */
+  trosky: (
+    <>
+      <path className="sg-fill sg-line" d="M-6.8-1.6V-12.6L-5.6-14.2L-4.6-12.4L-3.6-13.6V-1.6Z" />
+      <path className="sg-fill sg-line" d="M1.6-1.6V-8.4L2.8-9.8L3.6-8.2L4.6-9V-1.6Z" />
+      <path className="sg-fill sg-line" d="M5.6-1.6V-4.2H9.8V-1.6Z" />
+      <path className="sg-hair" d="M-5.2-2.6V-11.6M3.1-2.6V-7.6M-4.2-8L-6-6.6" />
+    </>
+  ),
+  /* roztříštěné enklávy po kolapsu: palisáda z kůlů a strážní věžička */
+  enklavy: (
+    <>
+      <path className="sg-fill sg-line" d="M-9-1.6V-6.6L-8.1-7.8L-7.2-6.6V-1.6ZM-6.4-1.6V-7.2L-5.5-8.4L-4.6-7.2V-1.6ZM4.6-1.6V-7.2L5.5-8.4L6.4-7.2V-1.6ZM7.2-1.6V-6.6L8.1-7.8L9-6.6V-1.6Z" />
+      <path className="sg-fill sg-line" d="M-1.8-1.6V-12.2H1.8V-1.6Z" />
+      <path className="sg-fill sg-line" d="M-2.8-12L0-15.4L2.8-12Z" />
+      <path className="sg-line" d="M-9.4-4.4H-1.8M1.8-4.4H9.4" />
+      <path className="sg-ink" d="M-.7-8.6h1.4v1.6h-1.4Z" />
+    </>
+  ),
+  /* uzavřený mikrokosmos: skleněný poklop nad domkem */
+  mikrokosmos: (
+    <>
+      <path className="sg-line" d="M-6.8-1.6V-10.4A6.8 6.8 0 0 1 6.8-10.4V-1.6" />
+      <circle className="sg-fill sg-line" cx={0} cy={-18.2} r={1.1} />
+      <path className="sg-fill sg-line" d="M-2.4-1.6V-5.8L0-8L2.4-5.8V-1.6Z" />
+      <path className="sg-hair" d="M-4.8-11.2Q-4.2-14.4-1.6-15.6M-5.2-4V-9" />
+      <path className="sg-line" d="M-8.4-1.6H8.4" />
+    </>
+  ),
+  /* totalitní a korporátní klec: ptačí klec s kopulí, kruhem nahoře a mřížemi */
+  klec: (
+    <>
+      <path className="sg-fill sg-line" d="M-5.6-1.6V-11.4Q-5.6-16.6 0-16.6Q5.6-16.6 5.6-11.4V-1.6Z" />
+      <path className="sg-line" d="M-2.8-1.6V-15.8M0-1.6V-16.6M2.8-1.6V-15.8M-5.6-6.4H5.6M-5.6-11.4H5.6" />
+      <path className="sg-line" d="M0-16.6V-18.2" />
+      <circle className="sg-line" cx={0} cy={-19.3} r={1.1} fill="none" />
+      <path className="sg-line" d="M-7-1.6H7" />
+    </>
+  ),
+  /* svět ve stínu utajené moci: postava v kápi, tvář ve tmě */
+  stin: (
+    <>
+      <path className="sg-fill sg-line" d="M-5-1.6Q-5.8-9.4-3.4-13.6Q0-18 3.4-13.6Q5.8-9.4 5-1.6Z" />
+      <path className="sg-void" d="M0-14.6C-2.2-14.6-2.6-11.4-2-9.6Q0-8.6 2-9.6C2.6-11.4 2.2-14.6 0-14.6Z" />
+      <path className="sg-hair" d="M-1.6-2.6Q-2.2-6.4-1.2-8.4M1.6-2.6Q2.2-6.4 1.2-8.4" />
+    </>
+  ),
+};
+
+export function OrderGlyph({ kind, x, y, size }: { kind: Order; x: number; y: number; size: number }) {
+  const k = size / 20;
+  return (
+    <g className={`sg sg-order sg-order--${kind}`} transform={`translate(${x} ${y}) scale(${k.toFixed(3)})`}>
+      <Mound />
+      {ORDER_ART[kind]}
     </g>
   );
 }

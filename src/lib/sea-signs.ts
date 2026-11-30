@@ -68,6 +68,26 @@ export function landmarkOf(powerEn: string): Landmark | null {
   return LANDMARKS.find((l) => l.power === powerEn)?.id ?? null;
 }
 
+/**
+ * Pohled Koruny (2026-11-30): struktura společnosti. Šest řádů = šest hodnot `societalOrder` z `field-options.ts`,
+ * každý s rytou značkou na nejvyšším místě ostrova (glyphs.tsx `OrderGlyph`) a vlastním pohybem v plátně.
+ */
+export type Order = 'rise' | 'trosky' | 'enklavy' | 'mikrokosmos' | 'klec' | 'stin';
+
+export const ORDERS: Array<{ id: Order; label: LocalizedString; order: string }> = [
+  { id: 'rise', label: { cs: 'Zápasící říše a národy', en: 'Contending realms and nations' }, order: 'Contending realms and nations' },
+  { id: 'trosky', label: { cs: 'Umírající svět v troskách', en: 'Dying world in ruins' }, order: 'Dying world in ruins' },
+  { id: 'enklavy', label: { cs: 'Roztříštěné enklávy po kolapsu', en: 'Fragmented enclaves after collapse' }, order: 'Fragmented enclaves after collapse' },
+  { id: 'mikrokosmos', label: { cs: 'Uzavřený mikrokosmos', en: 'A closed microcosm' }, order: 'A closed microcosm' },
+  { id: 'klec', label: { cs: 'Totalitní a korporátní klec', en: 'Totalitarian and corporate cage' }, order: 'Totalitarian and corporate cage' },
+  { id: 'stin', label: { cs: 'Svět ve stínu utajené moci', en: 'A world in the shadow of hidden power' }, order: 'A world in the shadow of hidden power' },
+];
+
+/** Řád ostrova podle struktury společnosti (anglický klíč z `field-options.ts`). */
+export function orderOf(orderEn: string): Order | null {
+  return ORDERS.find((o) => o.order === orderEn)?.id ?? null;
+}
+
 /** Polovina úhlu břehu v mlze (radiány) podle Poznatelnosti 1–5: čím blíž záhadě, tím víc břehu chybí. */
 export const FOG_SPAN = [0.2, 0.32, 0.5, 0.72, 0.95];
 export const fogSpan = (known: number) => FOG_SPAN[Math.min(5, Math.max(1, Math.round(known))) - 1];
@@ -105,7 +125,7 @@ export const COMPASS_WORDS: LocalizedString[] = [
  * Pohledy mapy (2026-11-29, docs/mapa-pohledy-a-grafika.md): základ je čistý a každý pohled ukáže přes celou mapu
  * jedinou kategorii. Zapnutý je vždy jen jeden; `question` je otázka, na kterou pohled odpovídá.
  */
-export type LensId = 'mapa' | 'pocasi' | 'moc' | 'tajemstvi' | 'vody' | 'kompas' | 'proudy' | 'vraky' | 'prisery';
+export type LensId = 'mapa' | 'pocasi' | 'moc' | 'koruny' | 'tajemstvi' | 'vody' | 'kompas' | 'proudy' | 'vraky' | 'prisery';
 
 /**
  * Pohledy Moře světů. `measures` = co pohled sleduje slovy atlasu (majitel 2026-11-29: z poetického jména musí být
@@ -115,6 +135,7 @@ export const LENSES: Array<{ id: LensId; label: LocalizedString; question: Local
   { id: 'mapa', label: { cs: 'Ostrovy', en: 'Islands' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' }, measures: null },
   { id: 'pocasi', label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Jaká nálada převládá na ostrově?', en: 'What mood prevails on the island?' }, measures: { cs: 'nálada', en: 'mood' } },
   { id: 'moc', label: { cs: 'Moc', en: 'Power' }, question: { cs: 'Odkud se bere moc?', en: 'Where does power come from?' }, measures: { cs: 'původ moci', en: 'source of power' } },
+  { id: 'koruny', label: { cs: 'Koruny', en: 'Crowns' }, question: { cs: 'Kdo vládne a jak?', en: 'Who rules, and how?' }, measures: { cs: 'struktura společnosti', en: 'societal order' } },
   { id: 'tajemstvi', label: { cs: 'Tajemství', en: 'Mystery' }, question: { cs: 'Co svět nikdy neřekne?', en: 'What will the world never tell?' }, measures: { cs: 'hlavní tajemství', en: 'ultimate mystery' } },
   { id: 'vody', label: { cs: 'Vody', en: 'Waters' }, question: { cs: 'Jak jednoznačná je morálka?', en: 'How clear-cut is morality?' }, measures: { cs: 'morálka', en: 'morality' } },
   { id: 'kompas', label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' }, measures: { cs: 'realita', en: 'reality' } },
@@ -154,6 +175,13 @@ export const LENS_HUES: Record<string, { light: string; dark: string }> = {
   komin: { light: '#27789F', dark: '#76C6EA' },
   hrad: { light: '#A5412B', dark: '#EE8F79' },
   kostra: { light: '#4A8529', dark: '#9BD775' },
+  // Koruny (struktura společnosti)
+  rise: { light: '#A5412B', dark: '#EE8F79' },
+  trosky: { light: '#7D6B55', dark: '#CDB9A0' },
+  enklavy: { light: '#4A8529', dark: '#9BD775' },
+  mikrokosmos: { light: '#74499E', dark: '#C4A2EF' },
+  klec: { light: '#27789F', dark: '#76C6EA' },
+  stin: { light: '#AD3577', dark: '#F08DC1' },
   // Tajemství: barvu nese ten, kdo mezeru drží (druh tajemství nese znak)
   'zamceno-tvurci': { light: '#A3362F', dark: '#EE8577' },
   'ceka-na-pokracovani': { light: '#B07714', dark: '#F0BF57' },

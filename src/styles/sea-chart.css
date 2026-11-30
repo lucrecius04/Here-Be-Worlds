@@ -3199,6 +3199,12 @@ html.sc-locked body {
   fill: var(--tone);
 }
 
+.sg-void {
+  /* tvář v kápi (pohled Koruny, svět ve stínu utajené moci): vždy tma, v obou motivech */
+  fill: #070a14;
+  stroke: none;
+}
+
 .sc-mark__moc .sg-fill {
   fill: color-mix(in srgb, var(--hue) 14%, var(--sc-chart));
 }

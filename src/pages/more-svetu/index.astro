@@ -15,7 +15,7 @@ import { worldWrecks } from '../../lib/sea-wrecks';
 import legendData from '../../../data/meta/sea-legends.json';
 import { voyageLog } from '../../lib/voyage-log';
 import { trailImages } from '../../lib/trail-images';
-import { climateOf, landmarkOf, fogSpan, level, REEF_COUNT, COMPASS_DEVIATION } from '../../lib/sea-signs';
+import { climateOf, landmarkOf, orderOf, fogSpan, level, REEF_COUNT, COMPASS_DEVIATION } from '../../lib/sea-signs';
 import themeTaxonomy from '../../../data/meta/theme-taxonomy.json';
 import { TRAILS, trailSlug } from '../../lib/trails';
 import { publishedEssayFor } from '../../lib/trail-pages';
@@ -99,6 +99,9 @@ const islands = published
       },
       landmark: landmarkOf(w.metadata.sourceOfPower.en),
       power: { cs: w.metadata.sourceOfPower.cs, en: w.metadata.sourceOfPower.en },
+      actors: { cs: w.metadata.keyActors.cs ?? w.metadata.keyActors.en, en: w.metadata.keyActors.en },
+      order: orderOf(w.metadata.societalOrder.en),
+      orderSub: w.metadata.societalOrder.sub ? { cs: w.metadata.societalOrder.sub.cs ?? w.metadata.societalOrder.sub.en, en: w.metadata.societalOrder.sub.en } : null,
       powerSub: w.metadata.sourceOfPower.sub ? { cs: w.metadata.sourceOfPower.sub.cs ?? w.metadata.sourceOfPower.sub.en, en: w.metadata.sourceOfPower.sub.en } : null,
       reefs: REEF_COUNT[level(w.axes.moralClarityAmbiguity.value)],
       moral: level(w.axes.moralClarityAmbiguity.value),

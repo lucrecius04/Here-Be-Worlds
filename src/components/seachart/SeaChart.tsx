@@ -18,8 +18,8 @@ import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { CHART_W, CHART_H, beaconSpot, buoySpot, harbourPlan, islandShape, REGION_FONT, REGION_TRACK, voyageLegs, waterRings } from '../../lib/sea-chart';
 import type { FogSpec, Harbour, IslandShape } from '../../lib/sea-chart';
-import { CLIMATES, LANDMARKS, LENSES, LENS_HUES, isLens, FOG_WORDS, WATER_WORDS, COMPASS_WORDS } from '../../lib/sea-signs';
-import type { Climate, Landmark, LensId } from '../../lib/sea-signs';
+import { CLIMATES, LANDMARKS, LENSES, LENS_HUES, ORDERS, isLens, FOG_WORDS, WATER_WORDS, COMPASS_WORDS } from '../../lib/sea-signs';
+import type { Climate, Landmark, LensId, Order } from '../../lib/sea-signs';
 import { LensIcon, LensKey, LensMarks, LensNote, lensGroups, lensValues } from './lenses';
 import type { Legend, WreckMark } from './lenses';
 import { LegendHits, LegendMarks, TalePanel, WreckHits, WreckMarks, WreckNote } from './depths';
@@ -74,6 +74,11 @@ type Island = {
   landmark: Landmark | null;
   power: LocalizedString;
   powerSub?: LocalizedString | null;
+  /** Klíčoví aktéři ze spisu světa (oddělení „ · “): kdo moc drží. */
+  actors?: LocalizedString;
+  /** Řád společnosti (pohled Koruny) a jeho upřesnění ze spisu. */
+  order: Order | null;
+  orderSub?: LocalizedString | null;
   /** Úskalí (Morálka): počet a stupeň 0–4. */
   reefs: number;
   moral: number;
@@ -2183,6 +2188,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         r: i.r * (i.arch ? 1.3 : 1),
         climate: i.climate,
         landmark: i.landmark,
+        order: i.order,
         moral: i.moral,
         real: i.real,
         deviation: i.deviation,
@@ -3307,8 +3313,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
                 </dt>
                 <dd>
                   {locale === 'cs'
-                    ? 'Pohledy nad mapou: každý ukáže přes všechny ostrovy jedinou vrstvu. Počasí je nálada světa, Moc původ moci, Tajemství hlavní tajemství, Vody morálka, Kompas realita, Proudy téma a Vraky fundamentální události, na kterých svět stojí: vrak leží na lince hloubky podle toho, jak dávno se to stalo, zatopená svatyně patří mýtickému času. Legenda vpravo dole patří vždy k zapnutému pohledu; klik na její řádek nechá vidět jen ostrovy s tou hodnotou.'
-                    : 'The lenses above the chart each show a single layer across all islands. Weather is the mood of a world, Power its source of power, Mystery its ultimate mystery, Waters its morality, Compass its reality, Currents a theme and Wrecks the fundamental events a world stands on: a wreck lies on the depth line matching how long ago it happened, a sunken shrine belongs to mythic time. The legend in the lower right always belongs to the active lens; click a row to see only the islands with that value.'}
+                    ? 'Pohledy nad mapou: každý ukáže přes všechny ostrovy jedinou vrstvu. Počasí je nálada světa, Moc původ moci, Koruny struktura společnosti, Tajemství hlavní tajemství, Vody morálka, Kompas realita, Proudy téma a Vraky fundamentální události, na kterých svět stojí: vrak leží na lince hloubky podle toho, jak dávno se to stalo, zatopená svatyně patří mýtickému času. Legenda vpravo dole patří vždy k zapnutému pohledu; klik na její řádek nechá vidět jen ostrovy s tou hodnotou.'
+                    : 'The lenses above the chart each show a single layer across all islands. Weather is the mood of a world, Power its source of power, Crowns its societal order, Mystery its ultimate mystery, Waters its morality, Compass its reality, Currents a theme and Wrecks the fundamental events a world stands on: a wreck lies on the depth line matching how long ago it happened, a sunken shrine belongs to mythic time. The legend in the lower right always belongs to the active lens; click a row to see only the islands with that value.'}
                 </dd>
               </div>
               <div>
@@ -3414,6 +3420,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
                 [
                   ['pocasi', uiT('card.atmosphere', locale), capital(t(sel.mood.main, locale)) + (sel.mood.second ? ` · ${t(sel.mood.second, locale)}` : '')],
                   ['moc', uiT('card.sourceOfPower', locale), capital(t(sel.power, locale))],
+                  ['koruny', uiT('card.societalOrder', locale), sel.order ? t(ORDERS.find((o) => o.id === sel.order)!.label, locale) : null],
                   [
                     'tajemstvi',
                     uiT('card.ultimateMystery', locale),

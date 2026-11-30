@@ -13,9 +13,9 @@ import type { LocalizedString } from '../../schemas/world';
 import { t } from '../../lib/i18n';
 import { atmosphereOptions } from '../../../data/meta/field-options';
 import type { FogSpec, IslandShape } from '../../lib/sea-chart';
-import { CLIMATES, COMPASS_DEVIATION, COMPASS_WORDS, LANDMARKS, LENSES, LENS_HUES, WATER_WORDS } from '../../lib/sea-signs';
-import type { Climate, Landmark, LensId } from '../../lib/sea-signs';
-import { ClimateGlyph, Compass, CreatureGlyph, LandmarkGlyph, MysteryGlyph, Seal, ShrineGlyph, SurveyFlag, WreckGlyph } from './glyphs';
+import { CLIMATES, COMPASS_DEVIATION, COMPASS_WORDS, LANDMARKS, LENSES, LENS_HUES, ORDERS, WATER_WORDS } from '../../lib/sea-signs';
+import type { Climate, Landmark, LensId, Order } from '../../lib/sea-signs';
+import { ClimateGlyph, Compass, CreatureGlyph, LandmarkGlyph, MysteryGlyph, OrderGlyph, Seal, ShrineGlyph, SurveyFlag, WreckGlyph } from './glyphs';
 import type { Creature, MysteryKind } from './glyphs';
 
 type Locale = 'cs' | 'en';
@@ -36,6 +36,11 @@ export type LensIsland = {
   power: LocalizedString;
   /** Upřesnění původu moci ze spisu světa (např. „psionika, Khala a Prázdnota“). */
   powerSub?: LocalizedString | null;
+  /** Klíčoví aktéři ze spisu světa (oddělení „ · “): kdo moc drží. */
+  actors?: LocalizedString;
+  /** Řád společnosti (pohled Koruny) a jeho upřesnění ze spisu. */
+  order: Order | null;
+  orderSub?: LocalizedString | null;
   moral: number;
   real: number;
   deviation: number;
@@ -107,6 +112,8 @@ export function lensValues(i: LensIsland, lens: LensId): string[] {
       return i.climate ? [i.climate] : [];
     case 'moc':
       return i.landmark ? [i.landmark] : [];
+    case 'koruny':
+      return i.order ? [i.order] : [];
     case 'tajemstvi':
       return [i.mystery?.id, i.fog?.holder].filter((v): v is string => Boolean(v));
     case 'vody':
@@ -148,6 +155,12 @@ export function LensIcon({ id }: { id: LensId }) {
       <>
         <path d="M7.6 16.5V8.2h4.8v8.3M6.4 8.2L10 3.4l3.6 4.8Z" />
         <path d="M3 16.5h14" />
+      </>
+    ),
+    koruny: (
+      <>
+        <path d="M3.6 14.6L2.8 6.4l3.8 3.4L10 4.2l3.4 5.6 3.8-3.4-.8 8.2Z" />
+        <path d="M3.6 17h12.8" />
       </>
     ),
     tajemstvi: (
@@ -214,7 +227,7 @@ export function LensMarks({ lens, islands, shapes, upp, markPx, focusIds, stopIs
         const sh = shapes.get(i.id);
         if (!sh) return null;
         const atStop = stopIsland === i.id;
-        if (lens !== 'tajemstvi' && lens !== 'moc' && !atStop) return null;
+        if (lens !== 'tajemstvi' && lens !== 'moc' && lens !== 'koruny' && !atStop) return null;
         const on = (l: LensId) => lens === l || (atStop && l === 'moc');
         const dim = !atStop && focusIds ? !focusIds.has(i.id) : false;
         const parts: ReactNode[] = [];
@@ -236,6 +249,14 @@ export function LensMarks({ lens, islands, shapes, upp, markPx, focusIds, stopIs
           parts.push(
             <g key="moc" className="sc-mark__moc" style={hue(h.light, h.dark)}>
               <LandmarkGlyph kind={i.landmark} x={sh.crest[0]} y={sh.crest[1]} size={Math.max(sh.crestSize * 2.3, markPx * upp)} />
+            </g>,
+          );
+        }
+        if (lens === 'koruny' && i.order) {
+          const h = LENS_HUES[i.order];
+          parts.push(
+            <g key="koruny" className="sc-mark__moc sc-mark__rad" style={hue(h.light, h.dark)}>
+              <OrderGlyph kind={i.order} x={sh.crest[0]} y={sh.crest[1]} size={Math.max(sh.crestSize * 2.3, markPx * upp)} />
             </g>,
           );
         }
@@ -341,6 +362,22 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
             glyph: (
               <svg viewBox="-12 -25 24 28">
                 <LandmarkGlyph kind={l.id} x={0} y={0} size={20} />
+              </svg>
+            ),
+          })),
+        },
+      ];
+    case 'koruny':
+      return [
+        {
+          rows: ORDERS.map((o) => ({
+            value: o.id,
+            label: t(o.label, locale),
+            count: count(o.id),
+            style: tone(o.id),
+            glyph: (
+              <svg viewBox="-12 -25 24 28">
+                <OrderGlyph kind={o.id} x={0} y={0} size={20} />
               </svg>
             ),
           })),
@@ -597,6 +634,19 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
       <>
         <p className="sc-note__value">{capital(t(i.power, locale))}</p>
         {i.powerSub ? <p className="sc-note__detail">{t(i.powerSub, locale)}</p> : null}
+        {i.actors ? (
+          <p className="sc-note__sub">
+            {cs ? 'Kdo ji drží: ' : 'Who holds it: '}
+            {t(i.actors, locale)}
+          </p>
+        ) : null}
+      </>
+    );
+  } else if (lens === 'koruny' && i.order) {
+    body = (
+      <>
+        <p className="sc-note__value">{t(ORDERS.find((o) => o.id === i.order)!.label, locale)}</p>
+        {i.orderSub ? <p className="sc-note__detail">{t(i.orderSub, locale)}</p> : null}
       </>
     );
   } else if (lens === 'tajemstvi' && i.mystery) {
