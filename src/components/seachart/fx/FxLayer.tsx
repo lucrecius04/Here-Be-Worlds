@@ -13,7 +13,7 @@ import { paintFlow, paintMystery } from './paint-sea';
 import { paintWeather } from './paint-weather';
 import { paintWrecks } from './paint-depths';
 
-const PAINTERS = { pocasi: paintWeather, moc: paintPower, koruny: paintOrder, kompas: paintCompass, vody: paintWaters, tajemstvi: paintMystery, vraky: paintWrecks };
+const PAINTERS = { pocasi: paintWeather, moc: paintPower, rad: paintOrder, kompas: paintCompass, vody: paintWaters, tajemstvi: paintMystery, vraky: paintWrecks };
 
 type Props = {
   /** Které pohledy se kreslí (při zastávce plavby víc najednou) a pro které ostrovy. */

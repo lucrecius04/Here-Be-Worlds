@@ -4,7 +4,7 @@
  * Moc (původ moci): dominanta sama je rytý znak ve vrstvě SVG; plátno jí dává barevnou auru a život:
  *   zvonice zvoní · kolem věže mága krouží jiskry · na obelisk padá paprsek hvězdy · z komína stoupá kouř
  *   a stožár vysílá · nad hradem vlaje praporec · z kostry stoupají výtrusy.
- * Koruny (struktura společnosti): rytý znak řádu ve vrstvě SVG, plátno mu dává auru a pohyb: korouhve vlají · z trosek
+ * Řád (struktura společnosti): rytý znak řádu ve vrstvě SVG, plátno mu dává auru a pohyb: korouhve vlají · z trosek
  *   se sype prach · nad enklávami stoupá dým ohňů · kolem poklopu obíhá uzavřený kruh · z klece šlehá světlomet
  *   · v kápi se rozsvěcují oči.
  * Kompas (Realita): růžice se střelkou; čím dál od realismu, tím širší vějíř odchylky a neklidnější střelka.
@@ -16,7 +16,7 @@ import type { Cell, Painter, Pen } from './engine';
 
 const TAU = Math.PI * 2;
 
-/* ---------- Koruny ---------- */
+/* ---------- Řád ---------- */
 
 export const paintOrder: Painter = (p, c) => {
   const { i, seed, u, gu, mark, time } = c;

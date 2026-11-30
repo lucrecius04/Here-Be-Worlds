@@ -16,7 +16,7 @@ describe('znaky Mapy známých světů', () => {
     expect(new Set(LANDMARKS.map((l) => l.power)).size).toBe(LANDMARKS.length);
   });
 
-  it('každá struktura společnosti z filtrů má řád s barvou (pohled Koruny)', () => {
+  it('každá struktura společnosti z filtrů má řád s barvou (pohled Řád)', () => {
     for (const o of societalOrderOptions) expect(orderOf(o.en), o.en).not.toBeNull();
     expect(new Set(ORDERS.map((o) => o.order)).size).toBe(ORDERS.length);
     for (const o of ORDERS) expect(LENS_HUES[o.id], o.id).toBeTruthy();
@@ -39,7 +39,7 @@ describe('znaky Mapy známých světů', () => {
   });
 
   it('pohledy: deset různých, první je čistá mapa, každý má název a otázku v obou jazycích', () => {
-    expect(LENSES.map((l) => l.id)).toEqual(['mapa', 'pocasi', 'moc', 'koruny', 'tajemstvi', 'vody', 'kompas', 'proudy', 'vraky', 'prisery']);
+    expect(LENSES.map((l) => l.id)).toEqual(['mapa', 'pocasi', 'moc', 'rad', 'tajemstvi', 'vody', 'kompas', 'proudy', 'vraky', 'prisery']);
     for (const l of LENSES) {
       expect(l.label.cs && l.label.en && l.question.cs && l.question.en, l.id).toBeTruthy();
       expect(isLens(l.id)).toBe(true);

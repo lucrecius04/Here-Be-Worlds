@@ -519,10 +519,10 @@ Páté kolo (2026-11-30, majitel: mrak skoro kulatý, déšť začínal nad půl
 - Řádky legendy začínají velkým písmenem (dřív malým, bez významu); nálady pod podnebím zůstávají malými písmeny jako výčet.
 - Kruhy na hladině a záblesky na vlnách (`SeaLife`) běží ve všech pohledech; mimo Ostrovy dvakrát méně často a slaběji, aby nepřehlušily kresbu pohledu.
 
-## B21. Pohled Koruny a kdo drží moc (2026-11-30, rozhodnutí majitele)
+## B21. Pohled Řád a kdo drží moc (2026-11-30, rozhodnutí majitele)
 
 - **Moc** ukazuje v okně u ostrova i „Kdo ji drží“: klíčové aktéry ze spisu světa (`keyActors`).
-- **Nový pohled Koruny** (interně `koruny`, měří strukturu společnosti; otázka „Kdo vládne a jak?“), v liště hned za Mocí. Šest řádů = šest hodnot `societalOrder` (`ORDERS`, `orderOf` v `sea-signs.ts`), každý s rytou značkou na nejvyšším místě ostrova (`OrderGlyph` v `glyphs.tsx`, stejné místo a velikost jako dominanta Moci), vlastní barvou (`LENS_HUES`) a pohybem v plátně (`paintOrder` v `fx/paint-lenses.ts`):
+- **Nový pohled Řád** (interně `rad`, EN *Order*, měří strukturu společnosti, tedy stavbu a rozvrstvení společnosti; otázka „Jak je společnost uspořádaná?“; ikonka v liště stupňovitá pyramida = vrstvy), v liště hned za Mocí. Šest řádů = šest hodnot `societalOrder` (`ORDERS`, `orderOf` v `sea-signs.ts`), každý s rytou značkou na nejvyšším místě ostrova (`OrderGlyph` v `glyphs.tsx`, stejné místo a velikost jako dominanta Moci), vlastní barvou (`LENS_HUES`) a pohybem v plátně (`paintOrder` v `fx/paint-lenses.ts`):
   - Zápasící říše a národy: zkřížené korouhve, z hrotů vlají stuhy.
   - Umírající svět v troskách: zlomené sloupy a povalený buben, z vršků se sype prach.
   - Roztříštěné enklávy po kolapsu: palisáda a strážní věžička, nad palisádou dýmají dva ohníčky.
@@ -530,4 +530,4 @@ Páté kolo (2026-11-30, majitel: mrak skoro kulatý, déšť začínal nad půl
   - Totalitní a korporátní klec: ptačí klec, z kroužku nad ní přejíždí světlomet (`pen.cone`).
   - Svět ve stínu utajené moci: postava v kápi s tmavou tváří (`.sg-void`), stín dýchá a občas se rozsvítí oči.
 - Okno u ostrova: řád slovy a kurzívou jeho upřesnění ze spisu (`societalOrder.sub`). Karta ostrova má v rozcestníku řádek Struktura společnosti.
-- Jméno pohledu „Koruny“ je pracovní; majitel ho může přejmenovat (stačí `LENSES` v `sea-signs.ts`).
+- Jméno: pracovně „Koruny“, majitel 2026-11-30 vybral **Řád** (společenský řád; Moc = odkud síla pochází, Řád = jak je společnost postavená). Zamítnuto: Koruny (jen monarchie), Vláda (jen kdo vládne).

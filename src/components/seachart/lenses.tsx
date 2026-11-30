@@ -38,7 +38,7 @@ export type LensIsland = {
   powerSub?: LocalizedString | null;
   /** Klíčoví aktéři ze spisu světa (oddělení „ · “): kdo moc drží. */
   actors?: LocalizedString;
-  /** Řád společnosti (pohled Koruny) a jeho upřesnění ze spisu. */
+  /** Řád společnosti (pohled Řád) a jeho upřesnění ze spisu. */
   order: Order | null;
   orderSub?: LocalizedString | null;
   moral: number;
@@ -112,7 +112,7 @@ export function lensValues(i: LensIsland, lens: LensId): string[] {
       return i.climate ? [i.climate] : [];
     case 'moc':
       return i.landmark ? [i.landmark] : [];
-    case 'koruny':
+    case 'rad':
       return i.order ? [i.order] : [];
     case 'tajemstvi':
       return [i.mystery?.id, i.fog?.holder].filter((v): v is string => Boolean(v));
@@ -157,10 +157,9 @@ export function LensIcon({ id }: { id: LensId }) {
         <path d="M3 16.5h14" />
       </>
     ),
-    koruny: (
+    rad: (
       <>
-        <path d="M3.6 14.6L2.8 6.4l3.8 3.4L10 4.2l3.4 5.6 3.8-3.4-.8 8.2Z" />
-        <path d="M3.6 17h12.8" />
+        <path d="M7.6 3.4h4.8v3.6H7.6ZM5.2 7h9.6v4.6H5.2ZM2.6 11.6h14.8v5H2.6Z" />
       </>
     ),
     tajemstvi: (
@@ -227,7 +226,7 @@ export function LensMarks({ lens, islands, shapes, upp, markPx, focusIds, stopIs
         const sh = shapes.get(i.id);
         if (!sh) return null;
         const atStop = stopIsland === i.id;
-        if (lens !== 'tajemstvi' && lens !== 'moc' && lens !== 'koruny' && !atStop) return null;
+        if (lens !== 'tajemstvi' && lens !== 'moc' && lens !== 'rad' && !atStop) return null;
         const on = (l: LensId) => lens === l || (atStop && l === 'moc');
         const dim = !atStop && focusIds ? !focusIds.has(i.id) : false;
         const parts: ReactNode[] = [];
@@ -252,10 +251,10 @@ export function LensMarks({ lens, islands, shapes, upp, markPx, focusIds, stopIs
             </g>,
           );
         }
-        if (lens === 'koruny' && i.order) {
+        if (lens === 'rad' && i.order) {
           const h = LENS_HUES[i.order];
           parts.push(
-            <g key="koruny" className="sc-mark__moc sc-mark__rad" style={hue(h.light, h.dark)}>
+            <g key="rad" className="sc-mark__moc sc-mark__rad" style={hue(h.light, h.dark)}>
               <OrderGlyph kind={i.order} x={sh.crest[0]} y={sh.crest[1]} size={Math.max(sh.crestSize * 2.3, markPx * upp)} />
             </g>,
           );
@@ -367,7 +366,7 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
           })),
         },
       ];
-    case 'koruny':
+    case 'rad':
       return [
         {
           rows: ORDERS.map((o) => ({
@@ -642,7 +641,7 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
         ) : null}
       </>
     );
-  } else if (lens === 'koruny' && i.order) {
+  } else if (lens === 'rad' && i.order) {
     body = (
       <>
         <p className="sc-note__value">{t(ORDERS.find((o) => o.id === i.order)!.label, locale)}</p>

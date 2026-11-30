@@ -98,7 +98,7 @@ export function LandmarkGlyph({ kind, x, y, size }: { kind: Landmark; x: number;
   );
 }
 
-/* ---------- řád společnosti (pohled Koruny): pata na (0, 0), výška kolem 20 jednotek, stejně jako dominanta ---------- */
+/* ---------- řád společnosti (pohled Řád): pata na (0, 0), výška kolem 20 jednotek, stejně jako dominanta ---------- */
 
 const ORDER_ART: Record<Order, ReactElement> = {
   /* zápasící říše a národy: dvě zkřížené korouhve, každá vlaje na svou stranu */

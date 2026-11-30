@@ -69,7 +69,7 @@ export function landmarkOf(powerEn: string): Landmark | null {
 }
 
 /**
- * Pohled Koruny (2026-11-30): struktura společnosti. Šest řádů = šest hodnot `societalOrder` z `field-options.ts`,
+ * Pohled Řád (2026-11-30): struktura společnosti. Šest řádů = šest hodnot `societalOrder` z `field-options.ts`,
  * každý s rytou značkou na nejvyšším místě ostrova (glyphs.tsx `OrderGlyph`) a vlastním pohybem v plátně.
  */
 export type Order = 'rise' | 'trosky' | 'enklavy' | 'mikrokosmos' | 'klec' | 'stin';
@@ -125,7 +125,7 @@ export const COMPASS_WORDS: LocalizedString[] = [
  * Pohledy mapy (2026-11-29, docs/mapa-pohledy-a-grafika.md): základ je čistý a každý pohled ukáže přes celou mapu
  * jedinou kategorii. Zapnutý je vždy jen jeden; `question` je otázka, na kterou pohled odpovídá.
  */
-export type LensId = 'mapa' | 'pocasi' | 'moc' | 'koruny' | 'tajemstvi' | 'vody' | 'kompas' | 'proudy' | 'vraky' | 'prisery';
+export type LensId = 'mapa' | 'pocasi' | 'moc' | 'rad' | 'tajemstvi' | 'vody' | 'kompas' | 'proudy' | 'vraky' | 'prisery';
 
 /**
  * Pohledy Moře světů. `measures` = co pohled sleduje slovy atlasu (majitel 2026-11-29: z poetického jména musí být
@@ -135,7 +135,7 @@ export const LENSES: Array<{ id: LensId; label: LocalizedString; question: Local
   { id: 'mapa', label: { cs: 'Ostrovy', en: 'Islands' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' }, measures: null },
   { id: 'pocasi', label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Jaká nálada převládá na ostrově?', en: 'What mood prevails on the island?' }, measures: { cs: 'nálada', en: 'mood' } },
   { id: 'moc', label: { cs: 'Moc', en: 'Power' }, question: { cs: 'Odkud se bere moc?', en: 'Where does power come from?' }, measures: { cs: 'původ moci', en: 'source of power' } },
-  { id: 'koruny', label: { cs: 'Koruny', en: 'Crowns' }, question: { cs: 'Kdo vládne a jak?', en: 'Who rules, and how?' }, measures: { cs: 'struktura společnosti', en: 'societal order' } },
+  { id: 'rad', label: { cs: 'Řád', en: 'Order' }, question: { cs: 'Jak je společnost uspořádaná?', en: 'How is society ordered?' }, measures: { cs: 'struktura společnosti', en: 'societal order' } },
   { id: 'tajemstvi', label: { cs: 'Tajemství', en: 'Mystery' }, question: { cs: 'Co svět nikdy neřekne?', en: 'What will the world never tell?' }, measures: { cs: 'hlavní tajemství', en: 'ultimate mystery' } },
   { id: 'vody', label: { cs: 'Vody', en: 'Waters' }, question: { cs: 'Jak jednoznačná je morálka?', en: 'How clear-cut is morality?' }, measures: { cs: 'morálka', en: 'morality' } },
   { id: 'kompas', label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' }, measures: { cs: 'realita', en: 'reality' } },
@@ -175,7 +175,7 @@ export const LENS_HUES: Record<string, { light: string; dark: string }> = {
   komin: { light: '#27789F', dark: '#76C6EA' },
   hrad: { light: '#A5412B', dark: '#EE8F79' },
   kostra: { light: '#4A8529', dark: '#9BD775' },
-  // Koruny (struktura společnosti)
+  // Řád (struktura společnosti)
   rise: { light: '#A5412B', dark: '#EE8F79' },
   trosky: { light: '#7D6B55', dark: '#CDB9A0' },
   enklavy: { light: '#4A8529', dark: '#9BD775' },

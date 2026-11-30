@@ -13,7 +13,7 @@ import { dbg, dbgDraw } from '../debug';
 import type { Climate, Landmark, Order } from '../../../lib/sea-signs';
 
 export type RGB = [number, number, number];
-export type FxLens = 'pocasi' | 'moc' | 'koruny' | 'kompas' | 'vody' | 'tajemstvi' | 'proudy' | 'vraky';
+export type FxLens = 'pocasi' | 'moc' | 'rad' | 'kompas' | 'vody' | 'tajemstvi' | 'proudy' | 'vraky';
 type Pt = [number, number];
 /** Nezmapovaný břeh (pohled Tajemství): závoj, body břehu, jiná pobřeží, kdo mezeru drží. */
 export type FxFog = {
@@ -39,7 +39,7 @@ export type FxIsland = {
   r: number;
   climate: Climate | null;
   landmark: Landmark | null;
-  /** Řád společnosti (pohled Koruny). */
+  /** Řád společnosti (pohled Řád). */
   order?: Order | null;
   /** Morálka a Realita 0–4, odchylka střelky ve stupních. */
   moral: number;
