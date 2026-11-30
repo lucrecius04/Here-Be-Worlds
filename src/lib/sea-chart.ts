@@ -383,7 +383,7 @@ export function footprint(r: number, archipelago: boolean): number {
 
 /**
  * Název kraje na mapě (krátký název archetypu), u dlouhých na dva řádky. Velikost písmen zůstává: písmo krajů
- * (Cinzel Decorative) kreslí velké písmeno jako ozdobnou iniciálu a malá jako kapitálky.
+ * (Berkshire Swash) má ozdobné velké písmeno a malá písmena.
  */
 export function regionLines(name: string): string[] {
   const up = name;
@@ -395,8 +395,8 @@ export function regionLines(name: string): string[] {
 }
 
 /** Písmo názvu kraje (jednotky mapy) a odhad rozměrů štítku pro rozmístění. */
-export const REGION_FONT = 25;
-export const REGION_TRACK = 0.2;
+export const REGION_FONT = 26;
+export const REGION_TRACK = 0.04;
 export function regionBox(lines: string[]): { w: number; h: number } {
   const longest = Math.max(...lines.map((l) => l.length));
   return { w: longest * REGION_FONT * (0.72 + REGION_TRACK), h: lines.length * REGION_FONT * 1.25 };

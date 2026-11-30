@@ -83,6 +83,25 @@ export const orbRadius = (rx: number, ry: number, r: number, u: number) => Math.
 const VOID: [number, number, number] = [6, 8, 16];
 const ABYSS: [number, number, number] = [1, 2, 6];
 const PALE: [number, number, number] = [224, 229, 240];
+
+/** Oblouk kruhu jako lomená čára; `dotted` = tečky (každý druhý úsek), `dashed` = čárky (tři úseky ze čtyř). */
+const arc = (b: number[], cx: number, cy: number, r: number, a0: number, a1: number, steps: number, gaps: boolean | 'dashed') => {
+  const dotted = gaps === true;
+  const n = Math.max(2, Math.ceil((steps * Math.abs(a1 - a0)) / (Math.PI * 2)));
+  for (let k = 0; k < n; k += 1) {
+    if (dotted && k % 2) continue;
+    if (gaps === 'dashed' && k % 4 === 3) continue;
+    const s0 = a0 + ((a1 - a0) * k) / n;
+    const s1 = a0 + ((a1 - a0) * (k + (dotted ? 0.55 : 1))) / n;
+    seg(b, cx + Math.cos(s0) * r, cy + Math.sin(s0) * r, cx + Math.cos(s1) * r, cy + Math.sin(s1) * r);
+  }
+};
+
+/** Je úhel `a` v oblouku od severu po `sweep` (po směru hodin)? */
+const arcLit = (a: number, sweep: number) => {
+  const rel = (((a + Math.PI / 2) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  return rel <= sweep;
+};
 const MIST: [number, number, number] = [196, 204, 220];
 
 /**
@@ -96,8 +115,9 @@ if (typeof document !== 'undefined' && DARK_ORB === 'mlha') document.documentEle
 /**
  * Tajemství (2026-11-30, majitel): na severní části ostrova leží černá mlhavá koule, uvnitř znak druhu tajemství
  * (ve vrchní vrstvě SVG). Kolem koule slabá záře v barvě toho, kdo mezeru drží, okraj se pomalu převaluje.
- * Kdo mezeru drží, je vidět i na pohybu: zamčeno tvůrci = koule stojí, jen dýchá; čeká na pokračování = z okraje
- * se odpojují cáry a odplouvají; otevřeno výkladu = koule se přelévá a mění tvar.
+ * Kdo mezeru drží, nese okraj koule i pohyb: zamčeno tvůrci = pevný dvojitý obrys, koule stojí, jen dýchá;
+ * čeká na pokračování = plný oblouk dobíhá kolem dokola jako ručička hodin a z okraje odplouvají cáry tmy;
+ * otevřeno výkladu = tři čárkované obrysy různých výkladů bloudí kolem koule, která se přelévá a mění tvar.
  */
 export const paintMystery: Painter = (p: Pen, c) => {
   const { i, seed, u, time, quiet } = c;
@@ -112,6 +132,9 @@ export const paintMystery: Painter = (p: Pen, c) => {
   const open = fog.holder === 'otevreno-vykladu';
   const sx = open ? 1 + 0.07 * Math.sin(t * 0.7 + seed) : 1;
   const sy = open ? 1 - 0.07 * Math.sin(t * 0.7 + seed + 0.8) : 1;
+  const holder = fog.holder;
+  // čeká na pokračování: oblouk po obvodu dobíhá jako ručička hodin, pak začne znovu (cyklus 14 s)
+  const wait = ((t / 14 + (seed % 5) / 5) % 1) * Math.PI * 2;
   const eclipse = p.dark && DARK_ORB === 'zatmeni';
   const white = p.dark && DARK_ORB === 'mlha';
   const BODY = white ? MIST : eclipse ? ABYSS : VOID;
@@ -124,9 +147,13 @@ export const paintMystery: Painter = (p: Pen, c) => {
     const hot = t * 0.35 + seed;
     for (let k = 0; k < m; k += 1) {
       const a = (k / m) * Math.PI * 2;
-      const glow = 0.5 + 0.5 * Math.cos(a - hot);
-      const rr = R * (0.98 + 0.04 * noise(k * 0.7 + t * 0.15, seed));
-      p.stamp(corona, cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, R * 0.55, R * 0.55, 0.34 + 0.26 * glow * (0.6 + 0.4 * breath));
+      // zamčeno: souvislý klidný prstenec · čeká: svítí jen dobíhající oblouk · otevřeno: rozstřapená koróna
+      let glow = 0.5 + 0.5 * Math.cos(a - hot);
+      let rr = R * (0.98 + 0.04 * noise(k * 0.7 + t * 0.15, seed));
+      if (holder === 'zamceno-tvurci') glow = 0.75 + 0.1 * breath;
+      if (holder === 'ceka-na-pokracovani') glow = arcLit(a, wait) ? 1 : 0.12;
+      if (holder === 'otevreno-vykladu') rr = R * (0.95 + 0.3 * noise(k * 1.9 + t * 0.4, seed + 11));
+      p.stamp(corona, cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, R * 0.55, R * 0.55, 0.3 + 0.34 * glow * (0.6 + 0.4 * breath));
     }
   } else {
     // záře v barvě toho, kdo mezeru drží: vyčnívá zpod koule jako lem
@@ -136,13 +163,37 @@ export const paintMystery: Painter = (p: Pen, c) => {
   if (!eclipse) p.stamp(BODY, cx, cy, R * 2.8 * sx, R * 2.7 * sy, white ? 0.5 : 0.55);
   p.wipe(BODY, cx, cy, R * (eclipse ? 2.15 : 2.3) * sx, R * (eclipse ? 2.1 : 2.2) * sy, white ? 0.88 : eclipse ? 1 : 0.95);
   // mlhavý lem: drobné chuchvalce těsně u okraje pomalu obíhají (zamčeno tvůrci skoro stojí)
-  const flow = open ? 0.32 : fog.holder === 'zamceno-tvurci' ? 0.06 : 0.16;
+  const flow = open ? 0.32 : holder === 'zamceno-tvurci' ? 0 : 0.16;
   const n = quiet ? 8 : 14;
   for (let k = 0; k < n; k += 1) {
     const a = t * flow + (k / n) * Math.PI * 2 + seed;
     const rr = R * ((eclipse ? 0.7 : 0.78) + 0.12 * noise(t * 0.25 + k * 1.3, seed + k));
     const sz = eclipse ? 0.6 : 0.85;
     p.stamp(BODY, cx + Math.cos(a) * rr * sx, cy + Math.sin(a) * rr * sy, R * sz, R * sz * 0.88, 0.42);
+  }
+  // okraj koule podle toho, kdo mezeru drží (2026-11-30, majitel: víc je odlišit)
+  const rim = p.pen(eclipse || white ? mix(hue, PALE, white ? 0 : 0.35) : p.lineOf(hue), holder === 'ceka-na-pokracovani' ? 3 : 2);
+  const thin = p.pen(eclipse || white ? mix(hue, PALE, white ? 0 : 0.35) : p.lineOf(hue), 1);
+  if (holder === 'zamceno-tvurci') {
+    // zapečetěno: pevný uzavřený obrys a dvojitá linka, nic se nehýbe
+    arc(rim, cx, cy, R * 0.86, 0, Math.PI * 2, 48, false);
+    arc(thin, cx, cy, R * 0.97, 0, Math.PI * 2, 48, false);
+  } else if (holder === 'ceka-na-pokracovani') {
+    // čeká: plný oblouk od severu narůstá kolem dokola, zbytek obvodu je jen tečkovaný
+    const bright = p.pen(p.dark ? mix(hue, PALE, 0.5) : p.lineOf(hue), 4);
+    arc(bright, cx, cy, R * 0.92, -Math.PI / 2, -Math.PI / 2 + wait, 48, false);
+    arc(thin, cx, cy, R * 0.92, -Math.PI / 2 + wait, Math.PI * 1.5, 40, true);
+    // hlava oblouku svítí jako jiskra
+    const ha = -Math.PI / 2 + wait;
+    p.stamp(p.dark ? PALE : hue, cx + Math.cos(ha) * R * 0.92, cy + Math.sin(ha) * R * 0.92, R * 0.45, R * 0.45, p.dark ? 0.75 : 0.6);
+  } else if (holder === 'otevreno-vykladu') {
+    // otevřeno: tři čárkované obrysy různých výkladů, každý jinak posunutý a jinak velký, pomalu bloudí
+    for (let k = 0; k < 3; k += 1) {
+      const ph = t * (0.18 + k * 0.07) + k * 2.1 + seed;
+      const ox = Math.cos(ph) * R * 0.14;
+      const oy = Math.sin(ph * 1.3) * R * 0.11;
+      arc(thin, cx + ox, cy + oy, R * (0.86 + k * 0.08), ph * 0.5, ph * 0.5 + Math.PI * 2, 56, 'dashed');
+    }
   }
   if (quiet) return;
   // uvnitř se tma převaluje: dva tlumené víry v barvě držitele krouží kolem znaku
