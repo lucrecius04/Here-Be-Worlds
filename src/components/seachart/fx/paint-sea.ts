@@ -83,6 +83,7 @@ export const orbRadius = (rx: number, ry: number, r: number, u: number) => Math.
 const VOID: [number, number, number] = [6, 8, 16];
 const ABYSS: [number, number, number] = [1, 2, 6];
 const PALE: [number, number, number] = [224, 229, 240];
+const RIM: [number, number, number] = [244, 246, 252];
 
 /** Oblouk kruhu jako lomená čára; `dotted` = tečky (každý druhý úsek), `dashed` = čárky (tři úseky ze čtyř). */
 const arc = (b: number[], cx: number, cy: number, r: number, a0: number, a1: number, steps: number, gaps: boolean | 'dashed') => {
@@ -143,7 +144,7 @@ export const paintMystery: Painter = (p: Pen, c) => {
     // zatmění: tma je vidět díky světlu kolem. Široká záře v barvě držitele a těsně u okraje prstenec bledého
     // světla, který pomalu pulzuje a po obvodu jím běží jasnější místo
     p.stamp(hue, cx, cy, R * 4.2, R * 4, 0.55 + 0.2 * breath);
-    const corona = mix(hue, PALE, 0.55);
+    const corona = mix(hue, PALE, 0.88);
     const m = 28;
     const hot = t * 0.35 + seed;
     for (let k = 0; k < m; k += 1) {
@@ -173,27 +174,36 @@ export const paintMystery: Painter = (p: Pen, c) => {
     p.stamp(BODY, cx + Math.cos(a) * rr * sx, cy + Math.sin(a) * rr * sy, R * sz, R * sz * 0.88, 0.42);
   }
   // okraj koule podle toho, kdo mezeru drží (2026-11-30, majitel: víc je odlišit)
-  const rim = p.pen(eclipse || white ? mix(hue, PALE, white ? 0 : 0.35) : p.lineOf(hue), holder === 'ceka-na-pokracovani' ? 3 : 2);
-  const thin = p.pen(eclipse || white ? mix(hue, PALE, white ? 0 : 0.35) : p.lineOf(hue), 1);
+  // okraj koule bílý (2026-11-30, majitel: kontrast proti tmě); barvu druhu nese jen znak, ostrov a záře.
+  // Okraj leží na tmavém lemu koule, takže je bílá vidět v obou motivech. U bílé mlhy (?koule=mlha) tmavý.
+  const edge: [number, number, number] = white ? [20, 24, 40] : RIM;
+  // ve světlém motivu dostane bílý okraj tenkou tmavou podložku, aby byl vidět i tam, kde lem koule řídne do papíru
+  const under = !p.dark && !white ? p.pen([22, 24, 38], 0) : null;
+  const rim = p.pen(edge, holder === 'ceka-na-pokracovani' ? 3 : 2);
+  const thin = p.pen(edge, 1);
+  const ring = (b: number[], x: number, y: number, r: number, a0: number, a1: number, steps: number, gaps: boolean | 'dashed') => {
+    if (under) arc(under, x, y, r, a0, a1, steps, gaps);
+    arc(b, x, y, r, a0, a1, steps, gaps);
+  };
   if (holder === 'zamceno-tvurci') {
     // zapečetěno: pevný uzavřený obrys a dvojitá linka, nic se nehýbe
-    arc(rim, cx, cy, R * 0.86, 0, Math.PI * 2, 48, false);
-    arc(thin, cx, cy, R * 0.97, 0, Math.PI * 2, 48, false);
+    ring(rim, cx, cy, R * 0.86, 0, Math.PI * 2, 48, false);
+    ring(thin, cx, cy, R * 0.97, 0, Math.PI * 2, 48, false);
   } else if (holder === 'ceka-na-pokracovani') {
     // čeká: plný oblouk od severu narůstá kolem dokola, zbytek obvodu je jen tečkovaný
-    const bright = p.pen(p.dark ? mix(hue, PALE, 0.5) : p.lineOf(hue), 4);
-    arc(bright, cx, cy, R * 0.92, -Math.PI / 2, -Math.PI / 2 + wait, 48, false);
-    arc(thin, cx, cy, R * 0.92, -Math.PI / 2 + wait, Math.PI * 1.5, 40, true);
+    const bright = p.pen(edge, 4);
+    ring(bright, cx, cy, R * 0.92, -Math.PI / 2, -Math.PI / 2 + wait, 48, false);
+    ring(thin, cx, cy, R * 0.92, -Math.PI / 2 + wait, Math.PI * 1.5, 40, true);
     // hlava oblouku svítí jako jiskra
     const ha = -Math.PI / 2 + wait;
-    p.stamp(p.dark ? PALE : hue, cx + Math.cos(ha) * R * 0.92, cy + Math.sin(ha) * R * 0.92, R * 0.45, R * 0.45, p.dark ? 0.75 : 0.6);
+    p.stamp(edge, cx + Math.cos(ha) * R * 0.92, cy + Math.sin(ha) * R * 0.92, R * 0.45, R * 0.45, 0.75);
   } else if (holder === 'otevreno-vykladu') {
     // otevřeno: tři čárkované obrysy různých výkladů, každý jinak posunutý a jinak velký, pomalu bloudí
     for (let k = 0; k < 3; k += 1) {
       const ph = t * (0.18 + k * 0.07) + k * 2.1 + seed;
       const ox = Math.cos(ph) * R * 0.14;
       const oy = Math.sin(ph * 1.3) * R * 0.11;
-      arc(thin, cx + ox, cy + oy, R * (0.86 + k * 0.08), ph * 0.5, ph * 0.5 + Math.PI * 2, 56, 'dashed');
+      ring(thin, cx + ox, cy + oy, R * (0.86 + k * 0.08), ph * 0.5, ph * 0.5 + Math.PI * 2, 56, 'dashed');
     }
   }
   if (quiet) return;

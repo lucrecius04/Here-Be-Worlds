@@ -5,6 +5,7 @@
  * pomaleji a po hladině nad ní se jednou za čas rozběhne kruh.
  */
 import { noise, seg } from './engine';
+import { CHART_H, CHART_W } from '../../../lib/sea-chart';
 import type { Painter } from './engine';
 
 /** Stejná nejmenší velikost jako značka vraku ve vrstvě SVG (WRECK_PX v depths.tsx). */
@@ -70,19 +71,30 @@ export const paintMonsters: Painter = (p, c) => {
   // záře pod tvorem, dýchá
   p.stamp(p.dark ? hue : p.washOf(hue, 0.55), i.x, i.y - size * 0.08, size * (2.3 + 0.5 * pulse), size * (1.45 + 0.3 * pulse), (p.dark ? 0.4 : 0.42) * k * (0.65 + 0.35 * pulse));
   if (quiet || dim) return;
-  // kruhy na vodě: rozbíhají se od tvora a blednou
+  // kruhy na vodě: rozbíhají se od tvora a blednou; kde narazí na ostrov nebo okraj mapy, přeruší se
   const line = p.lineOf(hue);
   const wy = i.y + size * 0.07;
   const n = 3;
+  const reach = Math.min(1.25, 115 / size);
+  const wet = (x: number, y: number) => {
+    if (x < 30 || x > CHART_W - 30 || y < 30 || y > CHART_H - 30) return false;
+    for (const [ax, ay, ar] of m.avoid) if (Math.hypot(x - ax, y - ay) < ar) return false;
+    return true;
+  };
   for (let j = 0; j < n; j += 1) {
     const ph = (time * (lit ? 0.3 : 0.2) + j / n + (seed % 7) * 0.11) % 1;
-    const r = size * (0.6 + ph * 1.6);
+    const r = size * (0.55 + ph * reach);
     const ring = p.pen(line, ph < 0.3 ? 1 : ph < 0.65 ? 2 : 3);
-    const steps = 44;
+    const steps = 48;
     for (let s = 0; s < steps; s += 1) {
       const a0 = (s / steps) * Math.PI * 2;
       const a1 = ((s + 1) / steps) * Math.PI * 2;
-      seg(ring, i.x + Math.cos(a0) * r, wy + Math.sin(a0) * r * 0.34, i.x + Math.cos(a1) * r, wy + Math.sin(a1) * r * 0.34);
+      const x0 = i.x + Math.cos(a0) * r;
+      const y0 = wy + Math.sin(a0) * r * 0.34;
+      const x1 = i.x + Math.cos(a1) * r;
+      const y1 = wy + Math.sin(a1) * r * 0.34;
+      if (!wet(x0, y0) || !wet(x1, y1)) continue;
+      seg(ring, x0, y0, x1, y1);
     }
   }
   void u;

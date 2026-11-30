@@ -546,3 +546,5 @@ Páté kolo (2026-11-30, majitel: mrak skoro kulatý, déšť začínal nad půl
 - **Legenda při otevřené příšeře:** klik na sbalenou legendu list příšery zavře a legendu otevře, aby šlo vybrat jinou příšeru.
 - **Každá příšera jiná kresba:** přibyly tři tvorové (`glyphs.tsx`): uroboros (Zopakuje se to?, had, který si kouše ocas), sépie (Co je člověk?, průsvitná, co nosí cizí tváře) a želva (Vina a změna, ta, která vyplave z paměti); v `sea-legends.json` změněno jen pole `creature`, schválené texty beze změny.
 - Otázka pohledu: „Co si sousední světy vyprávějí podobně?“ (dřív „stejně“).
+- **Kruhy jen po moři:** kruhy na vodě jsou menší (dosah nejvýš asi 115 jednotek mapy) a přeruší se, kde by vedly přes ostrov (pobřeží jako kruh kolem středu, `avoid` u příšery) nebo za okraj mapy.
+- **Tajemství, okraj koule bílý** (majitel): obrysy podle držitele a jiskra dobíhajícího oblouku jsou bílé (`RIM`), koróna v tmavém motivu skoro bílá; barvu druhu tajemství nese jen znak, ostrov a záře. Ve světlém motivu má bílý okraj tenkou tmavou podložku, aby byl vidět i tam, kde lem koule řídne do papíru.

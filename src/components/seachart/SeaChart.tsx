@@ -2222,7 +2222,13 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         compass: [l.x, l.y] as [number, number],
         rings: [],
         fog: null,
-        monster: { state: litLegend ? (litLegend === l.id ? 1 : 2) : 0 },
+        // kruhy na vodě se kreslí jen po moři: ostrovy v dosahu (střed a poloměr pobřeží) je přeruší
+        monster: {
+          state: litLegend ? (litLegend === l.id ? 1 : 2) : 0,
+          avoid: islands
+            .filter((i) => Math.hypot(i.x - l.x, i.y - l.y) < i.r * 1.4 + 140)
+            .map((i) => [i.x, i.y, i.r * (i.arch ? 1.35 : 1.08)] as [number, number, number]),
+        },
       }));
     }
     return (
