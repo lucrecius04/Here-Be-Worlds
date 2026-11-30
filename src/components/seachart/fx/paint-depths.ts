@@ -48,3 +48,42 @@ export const paintWrecks: Painter = (p, c) => {
     }
   });
 };
+
+/** Stejná velikost jako kresba příšery ve vrstvě SVG (CREATURE_PX v depths.tsx). */
+const CREATURE_PX = 46;
+
+/**
+ * Pohled Příšery v plátně (2026-11-30, majitel: příšery víc vytáhnout): pod tvorem dýchá záře v barvě příšer
+ * a od něj se po hladině rozbíhají kruhy, jako když se pod vodou něco pohne. Vybraná příšera září víc,
+ * ostatní při výběru ustoupí.
+ */
+export const paintMonsters: Painter = (p, c) => {
+  const { i, seed, u, gu, time, quiet } = c;
+  const m = i.monster;
+  if (!m) return;
+  const hue = p.hue('prisera');
+  const size = Math.max(30, CREATURE_PX * gu);
+  const lit = m.state === 1;
+  const dim = m.state === 2;
+  const k = dim ? 0.35 : lit ? 1.35 : 1;
+  const pulse = 0.5 + 0.5 * Math.sin(time * 1.5 + seed);
+  // záře pod tvorem, dýchá
+  p.stamp(p.dark ? hue : p.washOf(hue, 0.55), i.x, i.y - size * 0.08, size * (2.3 + 0.5 * pulse), size * (1.45 + 0.3 * pulse), (p.dark ? 0.4 : 0.42) * k * (0.65 + 0.35 * pulse));
+  if (quiet || dim) return;
+  // kruhy na vodě: rozbíhají se od tvora a blednou
+  const line = p.lineOf(hue);
+  const wy = i.y + size * 0.07;
+  const n = 3;
+  for (let j = 0; j < n; j += 1) {
+    const ph = (time * (lit ? 0.3 : 0.2) + j / n + (seed % 7) * 0.11) % 1;
+    const r = size * (0.6 + ph * 1.6);
+    const ring = p.pen(line, ph < 0.3 ? 1 : ph < 0.65 ? 2 : 3);
+    const steps = 44;
+    for (let s = 0; s < steps; s += 1) {
+      const a0 = (s / steps) * Math.PI * 2;
+      const a1 = ((s + 1) / steps) * Math.PI * 2;
+      seg(ring, i.x + Math.cos(a0) * r, wy + Math.sin(a0) * r * 0.34, i.x + Math.cos(a1) * r, wy + Math.sin(a1) * r * 0.34);
+    }
+  }
+  void u;
+};

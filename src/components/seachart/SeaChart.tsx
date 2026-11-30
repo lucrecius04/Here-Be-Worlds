@@ -2158,7 +2158,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
      počasí i kompas, jeden po druhém (A5). Tajemství se na zastávce nekreslí, je v deníku jako Za mlhou. */
   const fxLenses = useMemo<FxLens[]>(() => {
     if (activeTrail) return stopIsland ? ['vody', 'moc', 'pocasi', 'kompas'] : [];
-    return lens === 'mapa' || lens === 'prisery' ? [] : [lens];
+    return lens === 'mapa' ? [] : [lens];
   }, [lens, activeTrail, stopIsland]);
   const fxIslands = useMemo<FxIsland[]>(() => {
     if (!fxLenses.length || fxLenses[0] === 'proudy') return [];
@@ -2205,6 +2205,26 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       const at = stopIsland ? byId.get(stopIsland) : null;
       return at ? [pick(at)] : [];
     }
+    if (fxLenses[0] === 'prisery') {
+      // příšery v plátně: záře a kruhy na vodě kolem tvora (místo ostrova jen bod v moři)
+      return legends.map((l) => ({
+        id: `legend:${l.id}`,
+        x: l.x,
+        y: l.y,
+        r: 18,
+        climate: null,
+        landmark: null,
+        moral: 0,
+        real: 0,
+        deviation: 0,
+        crest: [l.x, l.y] as [number, number],
+        crestSize: 0,
+        compass: [l.x, l.y] as [number, number],
+        rings: [],
+        fog: null,
+        monster: { state: litLegend ? (litLegend === l.id ? 1 : 2) : 0 },
+      }));
+    }
     return (
       fxLenses[0] === 'tajemstvi'
         ? islands.filter((i) => i.fog && shapes.get(i.id)?.fog)
@@ -2212,7 +2232,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
           ? islands.filter((i) => i.wrecks.length)
           : islands
     ).map(pick);
-  }, [fxLenses, activeTrail, stopIsland, islands, byId, shapes]);
+  }, [fxLenses, activeTrail, stopIsland, islands, byId, shapes, legends, litLegend]);
   /* mořský proud v plátně: úseky mezi ostrovy s tématem */
   const fxFlows = useMemo<FxFlow[]>(
     () => (lens === 'proudy' && !activeTrail ? currentLegs.map((leg) => ({ id: `${current}:${leg.from}-${leg.to}`, pts: leg.pts })) : []),
@@ -2791,7 +2811,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
 
         {/* plátno pohledu mezi základem a vrchem; existuje jen, když má co kreslit */}
         {fxIslands.length || fxFlows.length ? (
-          <FxLayer lenses={fxLenses} islands={fxIslands} flows={fxFlows} stagger={Boolean(activeTrail)} lit={activeTrail ? null : focusIds} frame={frameRef} moved={view} movedRef={fxMoved} />
+          <FxLayer lenses={fxLenses} islands={fxIslands} flows={fxFlows} stagger={Boolean(activeTrail)} lit={activeTrail || lens === 'prisery' ? null : focusIds} frame={frameRef} moved={view} movedRef={fxMoved} />
         ) : null}
 
         {/* život na hladině: kruhy a záblesky, které přijdou a odejdou */}
@@ -2915,6 +2935,13 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
           active={activeTrail ? null : lens === 'mapa' ? region : lens === 'prisery' ? tale : only}
           open={activeTrail ? voyageKeyOpen && !sel : keyOpen && !sel && !(lensOn && taleLegend) && !chartingOpen}
           onOpen={() => {
+            // otevřená příšera drží legendu sbalenou (list leží na stejném místě): klik na legendu list zavře
+            // a legendu otevře, aby šlo vybrat jinou příšeru
+            if (lensOn && taleLegend) {
+              closeTale();
+              setKeyOpen(true);
+              return;
+            }
             if (sel) {
               deselect();
               if (activeTrail) setVoyageKeyOpen(true);

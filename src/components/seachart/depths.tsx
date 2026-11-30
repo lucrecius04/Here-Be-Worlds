@@ -173,8 +173,14 @@ type LegendMarksProps = {
 };
 
 /** Kresba příšer ve vrchní vrstvě; u vybrané nebo podržené příšery nitky k jejím třem ostrovům. */
+const BOB_VALUES = '0 0;0 -0.5;0 -1.1;0 -1.6;0 -1.1;0 -0.5';
+const BOB_TIMES = '0;0.167;0.333;0.5;0.667;0.833';
+const BOB_DUR = [7.2, 8.8, 10.2];
+const BOB_DELAY = [0, 1.3, 2.2];
+
 export function LegendMarks({ legends, byId, upp, active, hover, locale }: LegendMarksProps) {
   const size = Math.max(30, CREATURE_PX * upp);
+  const bob = typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lit = active ?? hover;
   return (
     <g className="sc-legends" style={tone('prisera')} aria-hidden="true">
@@ -193,9 +199,14 @@ export function LegendMarks({ legends, byId, upp, active, hover, locale }: Legen
             })
           : null,
       )}
-      {legends.map((l) => (
+      {legends.map((l, k) => (
         <g key={l.id} className={`sc-legend${l.id === lit ? ' is-lit' : ''}${lit && l.id !== lit ? ' is-dim' : ''}`}>
+          {/* pohupování přes SMIL po krocích, ne přes CSS transform: animovaný CSS transform si prohlížeč
+              vyrastruje do vlastní vrstvy a po přiblížení mapy ji jen zvětší, takže kresba byla rozmazaná */}
           <g className="sc-legend__bob">
+            {bob ? (
+              <animateTransform attributeName="transform" type="translate" values={BOB_VALUES} keyTimes={BOB_TIMES} calcMode="discrete" dur={`${BOB_DUR[k % 3]}s`} begin={`-${BOB_DELAY[k % 3]}s`} repeatCount="indefinite" />
+            ) : null}
             <CreatureGlyph kind={l.creature} x={l.x} y={l.y} size={size} />
           </g>
           {l.id === lit ? (

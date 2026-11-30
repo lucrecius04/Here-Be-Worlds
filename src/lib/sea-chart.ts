@@ -381,9 +381,12 @@ export function footprint(r: number, archipelago: boolean): number {
   return (archipelago ? r * 1.35 : r * 1.12) + 12;
 }
 
-/** Název kraje na mapě (krátký název archetypu) velkými písmeny, u dlouhých na dva řádky. */
+/**
+ * Název kraje na mapě (krátký název archetypu), u dlouhých na dva řádky. Velikost písmen zůstává: písmo krajů
+ * (Cinzel Decorative) kreslí velké písmeno jako ozdobnou iniciálu a malá jako kapitálky.
+ */
 export function regionLines(name: string): string[] {
-  const up = name.toLocaleUpperCase('cs');
+  const up = name;
   if (up.length <= 13 || !up.includes(' ')) return [up];
   const mid = up.length / 2;
   let cut = -1;
@@ -392,8 +395,8 @@ export function regionLines(name: string): string[] {
 }
 
 /** Písmo názvu kraje (jednotky mapy) a odhad rozměrů štítku pro rozmístění. */
-export const REGION_FONT = 24;
-export const REGION_TRACK = 0.12;
+export const REGION_FONT = 25;
+export const REGION_TRACK = 0.2;
 export function regionBox(lines: string[]): { w: number; h: number } {
   const longest = Math.max(...lines.map((l) => l.length));
   return { w: longest * REGION_FONT * (0.72 + REGION_TRACK), h: lines.length * REGION_FONT * 1.25 };

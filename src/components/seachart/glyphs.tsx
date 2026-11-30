@@ -375,7 +375,7 @@ export function ShrineGlyph({ x, y, size }: { x: number; y: number; size: number
 
 /* ---------- příšery (pohled Příšery): střed na hladině (0, 0), šířka kolem 34 jednotek ---------- */
 
-export type Creature = 'had' | 'kraken' | 'leviatan' | 'meduza' | 'ryba' | 'oko';
+export type Creature = 'had' | 'kraken' | 'leviatan' | 'meduza' | 'ryba' | 'oko' | 'uroboros' | 'sepie' | 'zelva';
 
 const CREATURE_ART: Record<Creature, ReactElement> = {
   /* mořský had: tři smyčky nad vodou, hlava s hřebenem a vousy, ocas s ploutví */
@@ -433,6 +433,39 @@ const CREATURE_ART: Record<Creature, ReactElement> = {
       <path className="sg-hair sg-lure" d="M8.5-15.2v-1.2M11.1-14.1l0.9-0.8M11.4-11.4h1.2M5.9-14.1l-0.9-0.8" />
       <path className="sg-fill sg-line" d="M-9.8 2l-4.6-4.6 0.4 5.2" />
       <path className="sg-hair" d="M-6.8-1.6q1.2-3.4 4.4-4.6M-4.4 0.4q1-2.8 3.6-3.8" />
+    </>
+  ),
+  /* uroboros: had stočený do kruhu, který se vynořuje z vody a kouše se do ocasu (2026-11-30) */
+  uroboros: (
+    <>
+      <path className="sg-fill sg-line" fillRule="evenodd" d="M-9.6-6.4a9.6 9.6 0 1 0 19.2 0a9.6 9.6 0 1 0-19.2 0ZM-6.8-6.4a6.8 6.8 0 1 1 13.6 0a6.8 6.8 0 1 1-13.6 0Z" />
+      <path className="sg-hair" d="M-8.9-2.4l2.5-0.9M-9.4-6.4h2.6M-8.8-10.4l2.4 1M-6.2-13.6l1.6 2M-2-15.6l0.4 2.6M2.4-15.5l-0.5 2.5" />
+      <path className="sg-fill sg-line" d="M5.2-12.4c1.6-2.6 5.4-3.2 7.4-1.2 1 1 0.8 2.4-0.2 3l-2.6 0.6 2.2 1.2c-0.8 1.6-3.6 2.2-5.6 0.8" />
+      <circle className="sg-ink sg-hue" cx={9.4} cy={-12.2} r={0.85} />
+      <path className="sg-line" d="M9.2-9.4l2.6 1.8-2.2 0.2" />
+    </>
+  ),
+  /* sépie: plášť s vlnitým lemem ploutve, pruhy, které mění vzor, velké oko s vlnitou zornicí, krátká ramena (2026-11-30) */
+  sepie: (
+    <>
+      <path className="sg-fill sg-line" d="M-12.4 2c0.4-5 5.2-8.8 11.4-8.8 5 0 8.6 2.4 10.6 6.2L9.4 2" />
+      <path className="sg-hair sg-dash" d="M-13.8 1.6Q-14.2-0.8-12.8-2.8Q-11.8-5-9.8-6.4Q-7.8-8-5.4-8.8Q-3-9.8-0.6-9.8Q2-9.8 4.4-8.8Q6.8-8 8.6-6Q10.2-4.4 11-2.2" />
+      <path className="sg-hair" d="M-8.6-0.6q1.2-2.6 3-3.8M-5.2-0.4q1-2.8 2.8-4.4M-1.8-0.8q0.8-2.6 2.6-4.2" />
+      <path className="sg-fill sg-line" d="M3.4-2.8a2.4 1.9 0 1 0 4.8 0a2.4 1.9 0 1 0-4.8 0Z" />
+      <path className="sg-ink sg-hue" d="M4.2-2.9q0.6-0.8 1.2 0t1.2 0 1 0q-0.5 1-1.6 0.9t-1.8-0.9Z" />
+      <path className="sg-line" d="M10.2-0.8c2.4-1 4.6-0.6 6.4 0.8M10.6 0.6c2.6-0.2 4.6 0.4 6 1.4M9.8-2c1.8-2 4.2-2.6 6.4-2" />
+    </>
+  ),
+  /* želva: prastará želva s klenutým krunýřem porostlým lasturami, vynořuje se z hlubiny (2026-11-30) */
+  zelva: (
+    <>
+      <path className="sg-fill sg-line" d="M-11.4 2c0-6.4 5-10.2 11-10.2s11 3.8 11 10.2" />
+      <path className="sg-hair" d="M-6.4 2l1.4-4.6 5-1.6 5 1.6 1.4 4.6M-5-2.6l-4-1.8M5-2.6l4.2-1.8M0-4.2v-3.8M-4.6-7.2l1.6 2.4M4.6-7.2l-1.6 2.4" />
+      <path className="sg-fill sg-line" d="M10.4 0.6c0.8-2.8 3-4.6 5.8-4.4 1.8 0.2 2.8 1.6 2.2 3-0.6 1.4-2.8 1.8-4.8 1.6" />
+      <circle className="sg-ink sg-hue" cx={15.8} cy={-2.2} r={0.8} />
+      <path className="sg-line" d="M15.6 0.2l1.8 0.4" />
+      <path className="sg-fill sg-line" d="M-11 2l-3.4 2.4 4.6-0.6" />
+      <path className="sg-hair" d="M-3.2-8.8a0.8 0.8 0 1 0 0.1 0M2.6-8.4a0.6 0.6 0 1 0 0.1 0M-8.4-4.4a0.6 0.6 0 1 0 0.1 0" />
     </>
   ),
   /* oko: obří oko vynořené z vody, kolem rozbíhavé kruhy na hladině */

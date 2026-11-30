@@ -141,7 +141,7 @@ export const LENSES: Array<{ id: LensId; label: LocalizedString; question: Local
   { id: 'kompas', label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' }, measures: { cs: 'realita', en: 'reality' } },
   { id: 'proudy', label: { cs: 'Proudy', en: 'Currents' }, question: { cs: 'Které téma světy spojuje?', en: 'Which theme joins the worlds?' }, measures: { cs: 'témata', en: 'themes' } },
   { id: 'vraky', label: { cs: 'Vraky', en: 'Wrecks' }, question: { cs: 'Na čem svět stojí?', en: 'What does the world stand on?' }, measures: { cs: 'fundamentální události', en: 'fundamental events' } },
-  { id: 'prisery', label: { cs: 'Příšery', en: 'Monsters' }, question: { cs: 'Co si sousední světy vyprávějí stejně?', en: 'What story do neighbouring worlds share?' }, measures: { cs: 'společný motiv', en: 'shared motif' } },
+  { id: 'prisery', label: { cs: 'Příšery', en: 'Monsters' }, question: { cs: 'Co si sousední světy vyprávějí podobně?', en: 'What story do neighbouring worlds share?' }, measures: { cs: 'společný motiv', en: 'shared motif' } },
 ];
 
 export const isLens = (v: string | null | undefined): v is LensId => LENSES.some((l) => l.id === v);

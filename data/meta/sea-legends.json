@@ -1,5 +1,5 @@
 {
-  "_note": "Příšery na Moři světů (pohled Příšery, návrh B17 v docs/mapa-pohledy-a-grafika.md). Každá příšera žije v moři mezi třemi blízkými ostrovy, které sdílejí motiv z dat (typ prvotního hříchu, ústředního dilematu nebo druh hlavního tajemství z triad-types.json). Text píše atlas civilně a čtivě, každá věta o světě odpovídá triádě nebo kronice. `creature` = kresba (had, kraken, leviatan, meduza, ryba, oko), `epithet` = jméno tvora jako na staré mapě. Na webu jen s `approved: true` (schvaluje majitel); bez schválení je vidět jen s ?navrh v adrese. Poloha se počítá při sestavení (střed trojice, nejbližší volné moře).",
+  "_note": "Příšery na Moři světů (pohled Příšery, návrh B17 v docs/mapa-pohledy-a-grafika.md). Každá příšera žije v moři mezi třemi blízkými ostrovy, které sdílejí motiv z dat (typ prvotního hříchu, ústředního dilematu nebo druh hlavního tajemství z triad-types.json). Text píše atlas civilně a čtivě, každá věta o světě odpovídá triádě nebo kronice. `creature` = kresba (had, kraken, leviatan, meduza, ryba, oko, uroboros, sepie, zelva; každá příšera má od 2026-11-30 jinou), `epithet` = jméno tvora jako na staré mapě. Na webu jen s `approved: true` (schvaluje majitel); bez schválení je vidět jen s ?navrh v adrese. Poloha se počítá při sestavení (střed trojice, nejbližší volné moře).",
   "legends": [
     {
       "id": "krev-v-zakladech",
@@ -155,7 +155,7 @@
       "id": "co-je-clovek",
       "motif": { "kind": "dilemma", "type": "co-je-clovek" },
       "worlds": ["nier-automata", "inscryption", "soma"],
-      "creature": "meduza",
+      "creature": "sepie",
       "epithet": { "cs": "Průsvitná, co nosí cizí tváře", "en": "The translucent one wearing borrowed faces" },
       "lead": {
         "cs": "Tři světy kladou stejnou otázku: kde začíná člověk, když se dá vědomí vyrobit, zkopírovat nebo odhodit?",
@@ -185,7 +185,7 @@
       "id": "zopakuje-se-to",
       "motif": { "kind": "dilemma", "type": "zopakuje-se-to" },
       "worlds": ["fallout", "horizon", "metro"],
-      "creature": "had",
+      "creature": "uroboros",
       "epithet": { "cs": "Had, který si kouše ocas", "en": "The serpent biting its own tail" },
       "lead": {
         "cs": "Světy po konci světa, které stojí před stejnou zkouškou: poučí se z katastrofy, nebo ji v novém šatě zopakují?",
@@ -245,7 +245,7 @@
       "id": "vina-a-zmena",
       "motif": { "kind": "dilemma", "type": "vina-a-zmena" },
       "worlds": ["silent-hill", "disco-elysium", "planescape-torment"],
-      "creature": "kraken",
+      "creature": "zelva",
       "epithet": { "cs": "Ta, která vyplave z paměti", "en": "She who surfaces from memory" },
       "lead": {
         "cs": "Světy osobní viny. Netvoři v nich nevylézají z moře, ale z hrdinovy paměti, a otázka je jen jedna: dá se s vlastní vinou žít a změnit se?",
