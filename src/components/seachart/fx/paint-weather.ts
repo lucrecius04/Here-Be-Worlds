@@ -23,6 +23,27 @@ const flashOf = (seed: number, time: number) => {
 
 const WHITE: [number, number, number] = [255, 252, 240];
 
+/** Jednolitý mrak bez obrysu: jedno velké krycí jádro (jeho plná část sahá až ke spodku mraku, pod ním přechází
+ *  do průsvitna) a kolem něj nahoře a po stranách několik nestejných chuchvalců, které se pomalu převalují a dávají
+ *  mraku oblý obrys. Žádná pravidelná síť: stejné razítko v mřížce dělalo opakovaný vzor. `alpha` řídí, nakolik
+ *  pod mrakem prosvítá země. */
+const cloudBody = (p: Pen, col: [number, number, number], cx: number, yTop: number, yBottom: number, half: number, alpha: number, time: number, seed: number, w: number) => {
+  const h = yBottom - yTop;
+  p.stamp(col, cx, yTop + h * 0.55, half * 2.6, h * 2.1, alpha * 0.7);
+  p.wipe(col, cx, yTop + h * 0.58, half * 2.15, h * 2, alpha);
+  const r = rnd(seed * 29 + 7);
+  r();
+  for (let k = 0; k < 8; k += 1) {
+    const a = Math.PI * (1.05 + (k / 7) * 0.9) + (r() - 0.5) * 0.25; // od západu přes sever k východu
+    const rx = half * (0.62 + 0.18 * r());
+    const ry = h * (0.42 + 0.12 * r());
+    const nx = (noise(time * 0.12 + k * 2.3, seed + k) - 0.5) * 0.07 * w;
+    const ny = (noise(time * 0.09 + k * 1.3, seed + k + 30) - 0.5) * 0.04 * w;
+    const size = 0.75 + 0.5 * r();
+    p.wipe(col, cx + Math.cos(a) * rx + nx, yTop + h * 0.55 + Math.sin(a) * ry + ny, half * 0.85 * size, h * (0.7 + 0.25 * r()) * size, alpha * 0.95);
+  }
+};
+
 const storm = (p: Pen, c: Cell) => {
   const { i, seed, u, w, top, den, time } = c;
   const cx = i.x;
@@ -32,33 +53,23 @@ const storm = (p: Pen, c: Cell) => {
   const cloudY = top - 18 * u;
   const { v: flash, cyc } = c.quiet ? { v: 0, cyc: 0 } : flashOf(seed, time);
   const light = p.dark ? p.washOf(WHITE, 0.62) : p.washOf(p.gold, 0.32);
-  // barva bouře jako lem kolem mraku
-  p.stamp(p.washOf(hue, 0.55), cx, cloudY + 0.1 * w, w * 1.5, w * 1.05, p.dark ? 0.72 : 0.62);
-  // těžká hmota oblaku: krycí chuchvalce, které se pomalu převalují; dole tmavé, nahoře světlejší kupy
-  for (let k = 0; k < 6; k += 1) {
-    const fx = (k / 5 - 0.5) * 0.9;
-    const nx = (noise(time * 0.16 + k * 3.1, seed + k) - 0.5) * 0.14 * w;
-    const ny = (noise(time * 0.12 + k * 1.7, seed + k + 20) - 0.5) * 0.08 * w;
-    const big = 1 - Math.abs(fx) * 0.7;
-    p.wipe(shade, cx + fx * w + nx, cloudY + 0.02 * w + ny, w * (0.42 + 0.22 * big), w * (0.3 + 0.16 * big), p.dark ? 0.62 : 0.5);
-  }
-  // mlha z mraku sahá přes celý sever ostrova: skrz ni z pevniny skoro nic není vidět
-  for (let k = 0; k < 5; k += 1) {
-    const f = k / 4 - 0.5;
-    const nx = (noise(time * 0.14 + k * 2.7, seed + k + 50) - 0.5) * 0.12 * w;
-    p.wipe(shade, i.x + f * Math.max(w * 0.7, i.r * 1.6) + nx, i.y - i.r * (0.35 + 0.15 * (1 - Math.abs(f))), Math.max(w * 0.42, i.r * 1.1), i.r * 1.2, p.dark ? 0.66 : 0.62);
-  }
-  p.stamp(p.washOf(hue, 0.6), cx, cloudY + 0.15 * w, w * 1.6, w * 1.2, p.dark ? 0.5 : 0.4);
+  // jeden souvislý mrak od oblohy až přes sever ostrova: zakryje zhruba čtvrtinu až polovinu ostrova
+  // a pevnina pod ním jen lehce prosvítá
+  const cloudTop = cloudY - 0.16 * w;
+  const cloudBottom = i.y - i.r * 0.05;
+  const half = Math.max(w * 0.5, i.r * 1.3);
+  p.stamp(p.washOf(hue, 0.55), cx, (cloudTop + cloudBottom) / 2, half * 2.9, (cloudBottom - cloudTop) * 1.9, p.dark ? 0.7 : 0.6);
+  cloudBody(p, shade, cx, cloudTop, cloudBottom, half, p.dark ? 0.88 : 0.8, time, seed, w);
   p.stamp(shade, cx - 0.06 * w, i.y, w * 0.95, w * 0.7, p.dark ? 0.5 : 0.24);
   // záblesk rozsvítí mrak zevnitř a na okamžik i ostrov pod ním
   if (flash > 0.05) {
-    p.stamp(light, cx, cloudY, w * 1.25, w * 0.85, flash * (p.dark ? 0.85 : 0.7));
+    p.stamp(light, cx, (cloudTop + cloudBottom) / 2, half * 2.2, (cloudBottom - cloudTop) * 1.3, flash * (p.dark ? 0.85 : 0.7));
     p.stamp(light, cx, i.y, w * 1.3, w * 1.15, flash * (p.dark ? 0.75 : 0.6));
     p.stamp(light, cx, i.y + i.r * 0.2, i.r * 2.2, i.r * 1.8, flash * (p.dark ? 0.55 : 0.4));
   }
   // déšť: krátké kapky, každá jinak rychlá a dlouhá, vypadávají z mraku v různé výšce a nárazově, ne v pevném rytmu
-  const baseY = cloudY + 0.08 * w;
-  const reach = i.r * 1.1 + 0.24 * w;
+  const baseY = cloudBottom;
+  const reach = i.y + i.r * 1.15 - cloudBottom + 0.1 * w;
   const gust = 0.5 + 0.45 * noise(time * 0.22, seed + 5);
   const lean = -0.28 + 0.07 * Math.sin(time * 0.17 + seed);
   const drops = Math.round(84 * Math.min(1, den + 0.1));
@@ -73,8 +84,8 @@ const storm = (p: Pen, c: Cell) => {
     const rr = rnd(seed * 7 + k * 131 + lap * 7919);
     rr();
     if (rr() > gust) continue;
-    const dx = cx + (rr() - 0.5) * 0.92 * w;
-    const dy = baseY - rr() * 0.16 * w;
+    const dx = cx + (rr() - 0.5) * half * 1.8;
+    const dy = baseY - rr() * (cloudBottom - cloudTop) * 0.45;
     const fall = reach * (0.55 + rr() * 0.45);
     if (ph > fall) continue;
     const len = travel * (0.05 + rr() * 0.07);
@@ -237,34 +248,20 @@ const sultry = (p: Pen, c: Cell) => {
   p.stamp(p.washOf(hue, 0.55), cx, i.y - 0.02 * w, w * 1.2, w * 0.95, (p.dark ? 0.6 : 0.72) + breathe * 0.06);
   // nízký těžký mrak leží hned na ostrově, jako mlha a bouře bez obrysu: hustá rezavá hmota z chuchvalců,
   // které se pomalu převalují, a pod ní visí těžké vaky (mammaty), které se prověšují. Horní část ostrova pod ním mizí.
-  const lidY = top + i.r * 0.3 + breathe * 1.2 * u;
-  const H = Math.max(0.26 * w, 22 * u);
-  const half = 0.46 * w;
+  const bottom = top + i.r * 0.75 + breathe * 1.2 * u;
+  const H = Math.max(0.3 * w, 26 * u, i.r * 0.9);
+  const half = Math.max(0.46 * w, i.r * 1.2);
   const mass = p.dark ? p.washOf(hue, 0.4) : mix(p.washOf(hue, 0.55), p.shadeOf(hue), 0.35);
-  const top2 = p.dark ? p.washOf(hue, 0.58) : p.washOf(hue, 0.5);
-  p.stamp(mass, cx, lidY - H * 0.4, half * 2.5, H * 2.1, p.dark ? 0.7 : 0.55);
-  for (let k = 0; k < 7; k += 1) {
-    const f = k / 6 - 0.5;
-    const nx = (noise(time * 0.12 + k * 2.3, seed + k) - 0.5) * 0.1 * w;
-    const ny = (noise(time * 0.1 + k * 1.3, seed + k + 30) - 0.5) * 0.05 * w;
-    const big = 1 - Math.abs(f) * 1.1;
-    p.wipe(mass, cx + f * half * 1.6 + nx, lidY - H * (0.32 + 0.28 * big) + ny, half * (0.55 + 0.3 * big), H * (0.9 + 0.5 * big), p.dark ? 0.72 : 0.6);
-  }
-  // světlejší kupy nahoře, rozházené a v pohybu (ne řada), aby mrak měl objem
-  for (let k = 0; k < 5; k += 1) {
-    const r = rnd(seed * 5 + k * 71);
-    r();
-    const x = cx + (r() - 0.5) * half * 1.3 + (noise(time * 0.15 + k, seed + 60 + k) - 0.5) * 0.08 * w;
-    const y = lidY - H * (0.75 + 0.25 * r());
-    p.stamp(top2, x, y, half * (0.4 + 0.3 * r()), H * (0.5 + 0.3 * r()), p.dark ? 0.5 : 0.4);
-  }
-  // visící vaky: menší chuchvalce pod spodkem, každý se prověšuje ve svém rytmu
-  const pouches = Math.max(4, Math.min(7, Math.round(half / (10 * u))));
+  cloudBody(p, mass, cx, bottom - H, bottom, half, p.dark ? 0.88 : 0.8, time, seed, w);
+  // světlejší temeno: jedno měkké razítko, ne řada kup
+  p.stamp(p.dark ? p.washOf(hue, 0.6) : p.washOf(hue, 0.45), cx, bottom - H * 0.78, half * 1.5, H * 0.6, p.dark ? 0.4 : 0.3);
+  // těžké vaky splývají se spodkem mraku: široké, hustě se překrývají a jen se pomalu prověšují
+  const pouches = 5;
   for (let k = 0; k < pouches; k += 1) {
     const edge = 1 - Math.abs((k + 0.5) / pouches - 0.5) * 2;
-    const x = cx - half * 0.85 + ((k + 0.5) / pouches) * half * 1.7;
-    const sag = (2 + 4 * edge + 2 * Math.sin(time * 0.55 + k * 1.7 + seed)) * u;
-    p.wipe(mass, x, lidY - H * 0.08 + sag, half * (0.36 + 0.14 * edge), H * 0.62, p.dark ? 0.75 : 0.55);
+    const x = cx - half * 0.8 + ((k + 0.5) / pouches) * half * 1.6;
+    const sag = (2 + 3 * edge + 1.6 * Math.sin(time * 0.55 + k * 1.7 + seed)) * u;
+    p.wipe(mass, x, bottom - H * 0.12 + sag, half * (0.6 + 0.15 * edge), H * 0.5, p.dark ? 0.78 : 0.68);
   }
   // tetelení horka: zvlněné svislé vlásky stoupají od ostrova k mraku a cestou slábnou
   if (c.quiet) return;
