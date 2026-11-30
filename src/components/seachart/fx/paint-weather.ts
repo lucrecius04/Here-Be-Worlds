@@ -69,10 +69,10 @@ const storm = (p: Pen, c: Cell) => {
   }
   // déšť: krátké kapky, každá jinak rychlá a dlouhá, vypadávají z mraku v různé výšce a nárazově, ne v pevném rytmu
   const baseY = cloudBottom;
-  const reach = i.y + i.r * 1.15 - cloudBottom + 0.1 * w;
+  const reach = Math.max(i.r * 0.4, i.y + i.r * 0.55 - cloudBottom); // kapky dopadají na ostrov, ne pod něj
   const gust = 0.5 + 0.45 * noise(time * 0.22, seed + 5);
   const lean = -0.28 + 0.07 * Math.sin(time * 0.17 + seed);
-  const drops = Math.round(84 * Math.min(1, den + 0.1));
+  const drops = Math.round(100 * Math.min(1, den + 0.1));
   const pens = [p.pen(line, 1), p.pen(line, 2), p.pen(line, 3)];
   const travel = reach + 0.16 * w;
   for (let k = 0; k < drops; k += 1) {
@@ -84,9 +84,9 @@ const storm = (p: Pen, c: Cell) => {
     const rr = rnd(seed * 7 + k * 131 + lap * 7919);
     rr();
     if (rr() > gust) continue;
-    const dx = cx + (rr() - 0.5) * half * 1.8;
+    const dx = cx + (rr() - 0.5) * Math.min(half * 1.8, i.r * 2.1);
     const dy = baseY - rr() * (cloudBottom - cloudTop) * 0.45;
-    const fall = reach * (0.55 + rr() * 0.45);
+    const fall = reach * (0.6 + rr() * 0.4);
     if (ph > fall) continue;
     const len = travel * (0.05 + rr() * 0.07);
     const f = ph / fall;

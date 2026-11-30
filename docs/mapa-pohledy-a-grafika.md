@@ -507,3 +507,5 @@ Druhé kolo (2026-11-30): všechna podnebí jsou bez obrysů, jako mlha. Slunce 
 Třetí kolo (2026-11-30): pruhy světla od slunce jsou kužely jako paprsky majáku. Nový prvek stroje `pen.cone` (kužel s hladkým přechodem do ztracena, na noci se světlo sčítá `lighter`, kreslí se každý snímek mezi razítky a čárou) a po kuželi od slunce k ostrovu běží jasnější vlna oslnění. Čárky v pruzích tečou od slunce k ostrovu (dřív tekly ke slunci).
 
 Čtvrté kolo (2026-11-30): mrak bouře i dusna je jeden jednolitý útvar (`cloudBody` v `paint-weather.ts`): velké krycí jádro, jehož plná část sahá ke spodku mraku a pod ním přechází do průsvitna, a kolem něj nahoře a po stranách osm nestejných převalujících se chuchvalců. Mřížka stejných razítek dělala opakovaný vzor, dvě skupiny razítek nad sebou dělaly dva útvary. Mrak zakryje zhruba čtvrtinu až polovinu ostrova a země pod ním jen lehce prosvítá; déšť vypadává ze spodní části mraku.
+
+Doplněk: kapky dopadají jen na ostrov (nejníž kousek pod jeho střed), ne pod něj do moře, a padají v šířce ostrova.
