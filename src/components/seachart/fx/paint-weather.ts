@@ -189,12 +189,16 @@ const sun = (p: Pen, c: Cell) => {
     const b = k % 2 === 0 ? (glow > 0.35 ? (pulse > 0.7 || flare > 0.3 ? strong : bright) : soft) : pulse > 0.6 ? bright : soft;
     seg(b, sx + Math.cos(a) * inner, sy + Math.sin(a) * inner, sx + Math.cos(a) * outer, sy + Math.sin(a) * outer);
   }
-  // tři přerušené pruhy světla padají od slunce přes ostrov a sílí se zářením slunce
+  // tři pruhy světla padají od slunce na ostrov jako paprsky majáku: měkký zlatý kužel, který se k ostrovu
+  // rozšiřuje, po něm od slunce běží jasnější vlna (oslnění) a čárky linky tečou směrem od slunce k ostrovu
+  const beam = p.dark ? hue : p.washOf(hue, 0.8);
   for (let k = 0; k < 3; k += 1) {
     const a = 0.62 + k * 0.3 + Math.sin(time * 0.12 + seed + k) * 0.05;
     const from = rs + 18 * u;
     const len = (0.32 + 0.1 * k) * w + i.r * 0.5;
-    dash(pulse > 0.65 || flare > 0.3 ? bright : soft, sx + Math.cos(a) * from, sy + Math.sin(a) * from, sx + Math.cos(a) * (from + len), sy + Math.sin(a) * (from + len), [11, 6, 5, 6], time * 4 + k * 9, u);
+    const wave = (time * 0.28 + k * 0.37 + (seed % 7) * 0.1) % 1.4; // nad 1 je vlna za koncem a kužel chvíli jen svítí
+    p.cone(beam, sx + Math.cos(a) * rs, sy + Math.sin(a) * rs, a, len + from, len * 0.17 + rs, ((p.dark ? 0.22 : 0.2) + 0.08 * pulse + 0.12 * flare), wave <= 1 ? wave : -1);
+    dash(pulse > 0.65 || flare > 0.3 ? bright : soft, sx + Math.cos(a) * from, sy + Math.sin(a) * from, sx + Math.cos(a) * (from + len), sy + Math.sin(a) * (from + len), [11, 6, 5, 6], -time * 9 + k * 9, u);
   }
   const disc = p.pen(hue, 0);
   const arc = 14;

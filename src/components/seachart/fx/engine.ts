@@ -110,6 +110,9 @@ export type Pen = {
   stamp(color: RGB, x: number, y: number, w: number, h: number, alpha: number): void;
   /** Setření: měkce ohraničená krycí skvrna (v barvě papíru zakryje zemi i pobřeží pod sebou), zrno jen na okraji. */
   wipe(color: RGB, x: number, y: number, w: number, h: number, alpha: number): void;
+  /** Kužel světla (jako paprsek majáku): od bodu x, y pod úhlem `angle`, dlouhý `len`, na konci široký `spread`
+   *  (polovina). Hladký přechod do ztracena, na noci se světlo sčítá. `glare` 0–1 = kde po kuželi běží jasnější vlna. */
+  cone(color: RGB, x: number, y: number, angle: number, len: number, spread: number, alpha: number, glare?: number): void;
   /** Barva hodnoty (podle motivu) a z ní odvozené tóny. */
   hue(value: string | null): RGB;
   /** Barva čáry z barvy hodnoty: na papíře o něco tmavší, na noci tak, jak je. */
@@ -232,6 +235,8 @@ export function createFx(
   const seeds = new Map<string, number>();
   const kept = new Map<string, unknown>();
   const buckets = new Map<string, Bucket>();
+  type Cone = { c: RGB; x: number; y: number; a: number; len: number; spread: number; alpha: number; glare: number };
+  const cones: Cone[] = [];
   const sprites = new Map<string, HTMLCanvasElement>();
   const stamps: Stamp[] = [];
   /* vrstva mlhy: razítka předkreslená s okrajem, obnovovaná po MIST_EVERY ms nebo když pohled ujede z okraje */
@@ -400,6 +405,10 @@ export function createFx(
       }
       stamps.push({ sprite, x, y, w, h, a: alpha * fadeQ });
     },
+    cone(color, x, y, angle, len, spread, alpha, glare = -1) {
+      if (quiet) return;
+      cones.push({ c: color, x, y, a: angle, len, spread, alpha: alpha * fadeQ, glare });
+    },
     hue(value) {
       const h = value ? parsed.get(value) : null;
       return h ? (dark ? h.d : h.l) : muted;
@@ -437,6 +446,7 @@ export function createFx(
     if ((!islands.length && !flows.length) || !lenses.length) return;
     ctx.setTransform(k, 0, 0, k, -f.x * k, -f.y * k);
     for (const b of buckets.values()) b.data.length = 0;
+    cones.length = 0;
     // náběh: vlna od středu obrazovky ven (pravidlo A2.9), na zastávce plavby pohledy jeden po druhém (A5)
     const since = began - sceneAt;
     const waving = !reduce && since < 1100;
@@ -511,6 +521,32 @@ export function createFx(
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(layer, (mist.x - f.x) * k - pad * ratio, (mist.y - f.y) * k - pad * ratio, lw * ratio, lh * ratio);
       ctx.setTransform(k, 0, 0, k, -f.x * k, -f.y * k);
+    }
+    // kužely světla: hladký přechod, na noci se světlo sčítá (jako paprsek majáku)
+    if (cones.length) {
+      ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+      for (const q of cones) {
+        const cos = Math.cos(q.a);
+        const sin = Math.sin(q.a);
+        const g = ctx.createLinearGradient(q.x, q.y, q.x + cos * q.len, q.y + sin * q.len);
+        const base = (t: number) => q.alpha * (1 - t) * (1 - t * 0.4);
+        const stops = [0, 0.25, 0.5, 0.75, 1];
+        if (q.glare >= 0) stops.push(Math.max(0, q.glare - 0.12), Math.min(1, q.glare), Math.min(1, q.glare + 0.12));
+        stops.sort((m, n) => m - n);
+        for (const st of stops) {
+          const boost = q.glare >= 0 ? Math.exp(-((st - q.glare) * (st - q.glare)) / 0.006) * q.alpha * 0.9 * Math.sqrt(1 - st) : 0;
+          g.addColorStop(st, rgba(q.c, Math.min(1, base(st) + boost)));
+        }
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(q.x - sin * q.spread * 0.08, q.y + cos * q.spread * 0.08);
+        ctx.lineTo(q.x + cos * q.len - sin * q.spread, q.y + sin * q.len + cos * q.spread);
+        ctx.lineTo(q.x + cos * q.len + sin * q.spread, q.y + sin * q.len - cos * q.spread);
+        ctx.lineTo(q.x + sin * q.spread * 0.08, q.y - cos * q.spread * 0.08);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
     }
     // čára: jedna cesta na barvu a sílu
     ctx.lineJoin = 'round';
