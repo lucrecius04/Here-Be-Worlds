@@ -99,6 +99,7 @@ const islands = published
       },
       landmark: landmarkOf(w.metadata.sourceOfPower.en),
       power: { cs: w.metadata.sourceOfPower.cs, en: w.metadata.sourceOfPower.en },
+      powerSub: w.metadata.sourceOfPower.sub ? { cs: w.metadata.sourceOfPower.sub.cs ?? w.metadata.sourceOfPower.sub.en, en: w.metadata.sourceOfPower.sub.en } : null,
       reefs: REEF_COUNT[level(w.axes.moralClarityAmbiguity.value)],
       moral: level(w.axes.moralClarityAmbiguity.value),
       real: level(w.axes.realismMetaphysical.value),

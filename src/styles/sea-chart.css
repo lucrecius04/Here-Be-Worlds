@@ -3563,6 +3563,15 @@ html.sc-locked body {
   color: var(--sc-ink);
 }
 
+.sc-note__detail {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--sc-muted);
+}
+
 .sc-note__sub {
   margin: 0.15rem 0 0;
   font-family: var(--font-sans);

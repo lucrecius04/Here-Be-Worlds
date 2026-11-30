@@ -511,3 +511,10 @@ Třetí kolo (2026-11-30): pruhy světla od slunce jsou kužely jako paprsky maj
 Doplněk: déšť jsou tenké šikmé čárky ve stejném sklonu, které vycházejí ze spodku mraku a padají přes ostrov zhruba k jeho středu (každá kapka dopadne jinde), v šířce celého mraku, tedy i kus vedle ostrova; pod mrakem visí čtyři měkké pruhy deště (závoje), které pomalu putují. Kapky, které začínaly hluboko v mraku a končily dřív, než z něj vyšly, působily divně, proto teď všechny začínají u spodku mraku.
 
 Páté kolo (2026-11-30, majitel: mrak skoro kulatý, déšť začínal nad půlkou ostrova a v úzkém pásu, kapky vypadaly jako kód): mrak bouře je široký a placatý, šišatý (chuchvalce aspoň tak vysoké jako mrak, sedm po horním okraji a dva dole po stranách), leží přes sever ostrova a zakryje zhruba horní třetinu; geometrie se odvíjí od velikosti ostrova, takže vypadá stejně u malých i velkých. Déšť vypadává ze spodku mraku a padá přes celý ostrov až k jižnímu břehu, každá kapka jinam, s trochu jiným sklonem, délkou a rychlostí a v každém kole jinde. Řady a shluky dělala náhoda: blízká semínka lineárního generátoru dávala podobná čísla; nové `mixSeed` je promíchá. Závoje deště jsou užší a slabší.
+
+## B20. Okno u ostrova a život na hladině (2026-11-30, test majitele)
+
+- Řádek „Na mapě: …“ v okně u ostrova zmizel ze všech pohledů (majitel: to člověk vidí). Okno říká jen hodnotu slovy atlasu.
+- Pohled Moc ukazuje pod původem moci jeho upřesnění ze spisu světa (`sourceOfPower.sub`, např. „psionika, Khala a Prázdnota“), kurzívou.
+- Řádky legendy začínají velkým písmenem (dřív malým, bez významu); nálady pod podnebím zůstávají malými písmeny jako výčet.
+- Kruhy na hladině a záblesky na vlnách (`SeaLife`) běží ve všech pohledech; mimo Ostrovy dvakrát méně často a slaběji, aby nepřehlušily kresbu pohledu.

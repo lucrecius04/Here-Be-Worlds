@@ -20,10 +20,11 @@ type Spark = { kind: 'ripple' | 'glint'; x: number; y: number; born: number; lif
 const RIPPLE_EVERY = 800;
 const GLINT_EVERY = 1100;
 
-export function SeaLife({ spots, frame, on }: { spots: Array<[number, number]>; frame: MutableRefObject<FxFrame>; on: boolean }) {
+/** `quiet`: v ostatních pohledech moře žije dál, ale tišeji (méně často a slaběji), aby nepřehlušilo kresbu pohledu. */
+export function SeaLife({ spots, frame, on, quiet = false }: { spots: Array<[number, number]>; frame: MutableRefObject<FxFrame>; on: boolean; quiet?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const props = useRef({ spots, on });
-  props.current = { spots, on };
+  const props = useRef({ spots, on, quiet });
+  props.current = { spots, on, quiet };
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -60,12 +61,14 @@ export function SeaLife({ spots, frame, on }: { spots: Array<[number, number]>; 
       raf = 0;
       if (!onScreen || document.hidden) return;
       const f = frame.current;
-      const { on: active } = props.current;
+      const { on: active, quiet: hush } = props.current;
+      const calm = hush ? 2 : 1;
+      const dim = hush ? 0.6 : 1;
       if (f.width < 10) {
         raf = requestAnimationFrame(loop);
         return;
       }
-      // nové drobnosti (jen když je pohled Ostrovy bez plavby; rozjeté doběhnou)
+      // nové drobnosti (ve všech pohledech, mimo Ostrovy tišeji; rozjeté doběhnou)
       if (active && now > nextRipple) {
         const at = pick();
         // občas větší kruh (něco většího pod hladinou), ten se rozbíhá déle
@@ -79,12 +82,12 @@ export function SeaLife({ spots, frame, on }: { spots: Array<[number, number]>; 
             life: big ? 3800 : 2600,
             size: big ? 1.9 + Math.random() * 0.8 : 0.8 + Math.random() * 0.6,
           });
-        nextRipple = now + RIPPLE_EVERY * (0.5 + Math.random());
+        nextRipple = now + RIPPLE_EVERY * calm * (0.5 + Math.random());
       }
       if (active && now > nextGlint) {
         const at = pick();
         if (at) live.push({ kind: 'glint', x: at[0] + (Math.random() - 0.5) * 10, y: at[1] - 1, born: now, life: 900, size: 0.7 + Math.random() * 0.6 });
-        nextGlint = now + GLINT_EVERY * (0.5 + Math.random());
+        nextGlint = now + GLINT_EVERY * calm * (0.5 + Math.random());
       }
       for (let k = live.length - 1; k >= 0; k -= 1) if (now - live[k].born > live[k].life) live.splice(k, 1);
 
@@ -112,7 +115,7 @@ export function SeaLife({ spots, frame, on }: { spots: Array<[number, number]>; 
               const q = k - lag;
               if (q <= 0 || q >= 1) continue;
               const r = (3 + q * 13) * s.size;
-              ctx.strokeStyle = dark ? rgba(glow, 0.55 * (1 - q)) : rgba(ink, 0.42 * (1 - q));
+              ctx.strokeStyle = dark ? rgba(glow, 0.55 * dim * (1 - q)) : rgba(ink, 0.42 * dim * (1 - q));
               ctx.beginPath();
               ctx.ellipse(px, py, r, r * 0.42, 0, 0, Math.PI * 2);
               ctx.stroke();
@@ -121,7 +124,7 @@ export function SeaLife({ spots, frame, on }: { spots: Array<[number, number]>; 
             // záblesk: čtyřcípá jiskra, která rozkvete a zhasne
             const a = Math.sin(Math.PI * k);
             const len = (2.5 + 4.5 * a) * s.size;
-            ctx.strokeStyle = dark ? rgba(glow, 0.9 * a) : rgba(ink, 0.5 * a);
+            ctx.strokeStyle = dark ? rgba(glow, 0.9 * dim * a) : rgba(ink, 0.5 * dim * a);
             ctx.lineWidth = dark ? 1 : 0.8;
             ctx.lineCap = 'round';
             ctx.beginPath();

@@ -73,6 +73,7 @@ type Island = {
   /** Dominanta z původu moci. */
   landmark: Landmark | null;
   power: LocalizedString;
+  powerSub?: LocalizedString | null;
   /** Úskalí (Morálka): počet a stupeň 0–4. */
   reefs: number;
   moral: number;
@@ -2786,7 +2787,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         ) : null}
 
         {/* život na hladině: kruhy a záblesky, které přijdou a odejdou */}
-        <SeaLife spots={waves} frame={frameRef} on={showBeacon && !intro} />
+        <SeaLife spots={waves} frame={frameRef} on={!intro} quiet={lens !== 'mapa'} />
 
         {(charting && showBeacon) || emergingGeo.length ? (
           <ChartingFog charting={charting && showBeacon ? charting : null} emerging={emergingGeo} emergeFrom={emergeFrom} frame={frameRef} />

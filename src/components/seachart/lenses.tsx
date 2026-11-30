@@ -34,6 +34,8 @@ export type LensIsland = {
   mood: { main: LocalizedString; second: LocalizedString | null };
   landmark: Landmark | null;
   power: LocalizedString;
+  /** Upřesnění původu moci ze spisu světa (např. „psionika, Khala a Prázdnota“). */
+  powerSub?: LocalizedString | null;
   moral: number;
   real: number;
   deviation: number;
@@ -514,7 +516,7 @@ export function LensKey({ lens, locale, groups, active, open, onOpen, onHover, o
                         {r.glyph}
                       </span>
                       <span className="sc-key__label">
-                        {r.label}
+                        {capital(r.label)}
                         {r.note ? <small className="sc-key__note">{r.note}</small> : null}
                       </span>
                       <span className="sc-key__count">{r.count}</span>
@@ -588,20 +590,13 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
           {capital(t(i.mood.main, locale))}
           {i.mood.second ? ` · ${t(i.mood.second, locale)}` : ''}
         </p>
-        <p className="sc-note__sub">
-          {cs ? 'Na mapě' : 'On the chart'}: {t(CLIMATES.find((c) => c.id === i.climate)!.label, locale).toLocaleLowerCase(locale)}
-        </p>
       </>
     );
   } else if (lens === 'moc') {
     body = (
       <>
         <p className="sc-note__value">{capital(t(i.power, locale))}</p>
-        {i.landmark ? (
-          <p className="sc-note__sub">
-            {cs ? 'Na mapě' : 'On the chart'}: {t(LANDMARKS.find((l) => l.id === i.landmark)!.label, locale)}
-          </p>
-        ) : null}
+        {i.powerSub ? <p className="sc-note__detail">{t(i.powerSub, locale)}</p> : null}
       </>
     );
   } else if (lens === 'tajemstvi' && i.mystery) {
@@ -622,18 +617,12 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
     body = (
       <>
         <Scale value={i.moral} poles={POLES.vody[locale]} />
-        <p className="sc-note__sub">
-          {cs ? 'Na mapě' : 'On the chart'}: {t(WATER_WORDS[i.moral], locale)}
-        </p>
       </>
     );
   } else if (lens === 'kompas') {
     body = (
       <>
         <Scale value={i.real} poles={POLES.kompas[locale]} />
-        <p className="sc-note__sub">
-          {cs ? 'Na mapě: střelka' : 'On the chart: the needle'} {t(COMPASS_WORDS[i.real], locale)}
-        </p>
       </>
     );
   } else if (lens === 'vraky') {
