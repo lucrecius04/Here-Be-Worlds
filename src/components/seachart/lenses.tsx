@@ -11,6 +11,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { LocalizedString } from '../../schemas/world';
 import { t } from '../../lib/i18n';
+import { atmosphereOptions } from '../../../data/meta/field-options';
 import type { FogSpec, IslandShape } from '../../lib/sea-chart';
 import { CLIMATES, COMPASS_DEVIATION, COMPASS_WORDS, LANDMARKS, LENSES, LENS_HUES, WATER_WORDS } from '../../lib/sea-signs';
 import type { Climate, Landmark, LensId } from '../../lib/sea-signs';
@@ -280,6 +281,15 @@ const WATER_ART: ReactNode[] = [
 ];
 
 /** Řádky legendy pro pohled: značka, název hodnoty, počet ostrovů. */
+/** Nálady pod podnebím, jak je atlas píše jinde (malými písmeny, oddělené tečkou). */
+const moodList = (moods: string[], locale: Locale) =>
+  moods
+    .map((m) => {
+      const o = atmosphereOptions.find((a) => a.en === m);
+      return (locale === 'cs' ? o?.cs ?? m : m).toLowerCase();
+    })
+    .join(' · ');
+
 export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensRegion[], locale: Locale, legends: Legend[] = []): KeyGroup[] {
   const count = (value: string) => islands.filter((i) => lensValues(i, lens).includes(value)).length;
   const label = (pick: (i: LensIsland) => LocalizedString | null | undefined, value: string) => {
@@ -307,6 +317,7 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
           rows: CLIMATES.map((c) => ({
             value: c.id,
             label: t(c.label, locale),
+            note: moodList(c.moods, locale),
             count: count(c.id),
             style: tone(c.id),
             glyph: (
@@ -689,7 +700,7 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
       <h2 className="sc-note__title">{t(i.title, locale)}</h2>
       {body}
       <button type="button" className="sc-note__card" onClick={onCard}>
-        {cs ? 'Karta světa' : 'World card'} <span aria-hidden="true">→</span>
+        {cs ? 'Vše o ostrově' : 'All about this island'} <span aria-hidden="true">→</span>
       </button>
     </aside>
   );

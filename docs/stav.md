@@ -4,6 +4,10 @@ Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje
 
 Naposledy aktualizováno: 2026-11-27.
 
+## Co se dělalo 2026-11-30: pohled Počasí po testu na PC
+
+- Všech pět podnebí překreslených (B19 v `docs/mapa-pohledy-a-grafika.md`): slunce dýchá září, mlha bez čar a ostrov pod ní jen tušený, bouře s převalujícím se mrakem, nepravidelným deštěm a dvojím zábleskem, dusno jako jedna silueta mraku, větry jako vlnité poryvy se závitkem. Legenda vypisuje nálady pod každým podnebím, tlačítko v okně u ostrova je „Vše o ostrově“. Čeká na zkoušku majitele (hlavně na S22: mlha má víc krycích razítek).
+
 ## Co se dělalo 2026-11-29: test Moře na PC (dávka 1 a 2)
 
 - Hotovo podle poznámek majitele: stůl pod mapou a chladnější moře, výraznější pero „Právě mapujeme“, bóje bliká jako světelná bóje, šrafy svahů, linky příbuznosti tvarem podle stupně, čep v růžici, lišta (hledání a plavba vlevo), vlnky víc v pohybu a život na hladině, pohledy říkají, co měří, karta ostrova jako rozcestník pohledů, Paměť světa v hlavičce spisu.
