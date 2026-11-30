@@ -27,6 +27,8 @@ export type FxFog = {
   end: Pt;
   mark: Pt;
   holder: string | null;
+  /** druh tajemství (barva koule) */
+  kind?: string | null;
   /** Poznatelnost 0–4: čím záhadnější svět, tím větší skvrna. */
   known: number;
 };

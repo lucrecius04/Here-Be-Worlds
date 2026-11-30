@@ -182,7 +182,12 @@ export const LENS_HUES: Record<string, { light: string; dark: string }> = {
   mikrokosmos: { light: '#74499E', dark: '#C4A2EF' },
   klec: { light: '#27789F', dark: '#76C6EA' },
   stin: { light: '#AD3577', dark: '#F08DC1' },
-  // Tajemství: barvu nese ten, kdo mezeru drží (druh tajemství nese znak)
+  // Tajemství: od 2026-11-30 barvu ostrova nese druh tajemství (majitel); kdo mezeru drží, nese okraj koule a pohyb.
+  // Barvy držitelů zůstávají pro pohled z paluby v deníku.
+  'postava-bez-tvare': { light: '#74499E', dark: '#C4A2EF' },
+  'sila-bez-jmena': { light: '#AD3577', dark: '#F08DC1' },
+  'ztracena-udalost': { light: '#B07714', dark: '#F0BF57' },
+  'za-koncem': { light: '#2D7A9E', dark: '#7EC4E6' },
   'zamceno-tvurci': { light: '#A3362F', dark: '#EE8577' },
   'ceka-na-pokracovani': { light: '#B07714', dark: '#F0BF57' },
   'otevreno-vykladu': { light: '#2D7A9E', dark: '#7EC4E6' },

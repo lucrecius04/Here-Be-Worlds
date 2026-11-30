@@ -2178,6 +2178,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
               end: sh.fog.end,
               mark: sh.fog.mark,
               holder: i.fog?.holder ?? null,
+              kind: i.mystery?.id ?? null,
               known: i.known,
             }
           : null;
@@ -2769,11 +2770,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             {[0, 1, 2, 3, 4].map((k) => (
               <rect key={k} x={1290 + k * 44} y={904} width={44} height={6} className={k % 2 ? 'sc-scale__light' : 'sc-scale__dark'} />
             ))}
-            {/* „blízko“ a „daleko“ středem pod začátkem a koncem měřítka */}
-            <text x={1290} y={928} className="sc-scale__lab" textAnchor="middle">
+            {/* „blízko“ od začátku prvního dílku, „daleko“ od začátku předposledního (majitel) */}
+            <text x={1290} y={928} className="sc-scale__lab">
               {locale === 'cs' ? 'BLÍZKO' : 'NEAR'}
             </text>
-            <text x={1510} y={928} className="sc-scale__lab" textAnchor="middle">
+            <text x={1290 + 3 * 44} y={928} className="sc-scale__lab">
               {locale === 'cs' ? 'DALEKO' : 'FAR'}
             </text>
             <text x={1290} y={892} className="sc-scale__note">

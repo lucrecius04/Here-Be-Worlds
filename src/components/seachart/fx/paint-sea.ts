@@ -114,7 +114,7 @@ if (typeof document !== 'undefined' && DARK_ORB === 'mlha') document.documentEle
 
 /**
  * Tajemství (2026-11-30, majitel): na severní části ostrova leží černá mlhavá koule, uvnitř znak druhu tajemství
- * (ve vrchní vrstvě SVG). Kolem koule slabá záře v barvě toho, kdo mezeru drží, okraj se pomalu převaluje.
+ * (ve vrchní vrstvě SVG). Kolem koule záře v barvě druhu tajemství (od 2026-11-30), okraj se pomalu převaluje.
  * Kdo mezeru drží, nese okraj koule i pohyb: zamčeno tvůrci = pevný dvojitý obrys, koule stojí, jen dýchá;
  * čeká na pokračování = plný oblouk dobíhá kolem dokola jako ručička hodin a z okraje odplouvají cáry tmy;
  * otevřeno výkladu = tři čárkované obrysy různých výkladů bloudí kolem koule, která se přelévá a mění tvar.
@@ -123,7 +123,8 @@ export const paintMystery: Painter = (p: Pen, c) => {
   const { i, seed, u, time, quiet } = c;
   const fog = i.fog;
   if (!fog) return;
-  const hue = p.hue(fog.holder);
+  // barva podle druhu tajemství, tvar okraje a pohyb podle toho, kdo mezeru drží
+  const hue = p.hue(fog.kind ?? fog.holder);
   const { cx, cy } = fog;
   const R = orbRadius(fog.rx, fog.ry, i.r, u);
   const t = quiet ? 0 : time;

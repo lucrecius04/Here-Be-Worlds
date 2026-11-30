@@ -236,7 +236,7 @@ export function LensMarks({ lens, islands, shapes, upp, markPx, focusIds, stopIs
           // pečeť a praporek na jejím okraji
           const R = orbRadius(sh.fog.rx, sh.fog.ry, i.r, upp);
           const mark = Math.max(R * 0.9, 13 * upp);
-          const h = i.fog.holder ? LENS_HUES[i.fog.holder] : null;
+          const h = i.mystery ? LENS_HUES[i.mystery.id] : null;
           parts.push(
             <g key="tajemstvi" className={`sc-fog sc-fog--${i.fog.holder ?? 'none'}`} style={h ? hue(h.light, h.dark) : undefined}>
               {i.mystery ? <MysteryGlyph kind={i.mystery.id as MysteryKind} x={sh.fog.cx} y={sh.fog.cy} size={mark} /> : null}
@@ -392,6 +392,7 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
             value: k,
             label: label((i) => i.mystery?.kind, k),
             count: count(k),
+            style: tone(k),
             glyph: (
               <svg viewBox="-8 -8 16 16">
                 <MysteryGlyph kind={k} x={0} y={0} size={13} />
@@ -405,20 +406,26 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
             value: h,
             label: label((i) => i.mystery?.holder, h),
             count: count(h),
-            style: tone(h),
+            // kdo mezeru drží, nese okraj koule (jako na mapě): pevný dvojitý obrys · dobíhající oblouk · bloudící obrysy
             glyph:
               h === 'zamceno-tvurci' ? (
-                <svg viewBox="-8 -7 16 16">
-                  <Seal x={0} y={-1} size={9} />
+                <svg viewBox="-8 -8 16 16" className="lg-rim">
+                  <circle r={4.4} className="sg-void" />
+                  <circle r={5.2} />
+                  <circle r={7} className="lg-rim__thin" />
                 </svg>
               ) : h === 'ceka-na-pokracovani' ? (
-                <svg viewBox="-6 -12 16 14">
-                  <SurveyFlag x={0} y={0} size={11} />
+                <svg viewBox="-8 -8 16 16" className="lg-rim">
+                  <circle r={4.4} className="sg-void" />
+                  <path d="M0 -6 A6 6 0 1 1 -5.2 3" className="lg-rim__bold" />
+                  <path d="M-5.2 3 A6 6 0 0 1 0 -6" className="lg-rim__dots" />
                 </svg>
               ) : (
-                <svg viewBox="-8 -8 16 16">
-                  <circle r={5} className="sg-void" />
-                  <circle r={6.6} className="lg-orb" />
+                <svg viewBox="-8 -8 16 16" className="lg-rim">
+                  <circle r={4.4} className="sg-void" />
+                  <circle r={5.4} cx={-0.8} cy={0.4} className="lg-rim__dash" />
+                  <circle r={6.4} cx={0.9} cy={-0.5} className="lg-rim__dash" />
+                  <circle r={7.2} cx={-0.3} cy={0.8} className="lg-rim__dash" />
                 </svg>
               ),
           })),

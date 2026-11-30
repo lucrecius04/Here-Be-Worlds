@@ -3214,6 +3214,27 @@ html.sc-locked body {
   fill: var(--tone);
 }
 
+.sc-key .lg-rim circle:not(.sg-void),
+.sc-key .lg-rim path {
+  fill: none;
+  stroke: var(--sc-ink);
+  stroke-width: 1.2;
+}
+.sc-key .lg-rim .lg-rim__thin {
+  stroke-width: 0.7;
+}
+.sc-key .lg-rim .lg-rim__bold {
+  stroke-width: 1.8;
+}
+.sc-key .lg-rim .lg-rim__dots {
+  stroke-width: 0.9;
+  stroke-dasharray: 0.9 1.4;
+}
+.sc-key .lg-rim .lg-rim__dash {
+  stroke-width: 0.7;
+  stroke-dasharray: 2.2 1;
+}
+
 .sc-key .lg-orb {
   fill: none;
   stroke: var(--hue);
