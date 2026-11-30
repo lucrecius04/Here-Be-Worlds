@@ -67,38 +67,47 @@ const storm = (p: Pen, c: Cell) => {
     p.stamp(light, cx, i.y, w * 1.3, w * 1.15, flash * (p.dark ? 0.75 : 0.6));
     p.stamp(light, cx, i.y + i.r * 0.2, i.r * 2.2, i.r * 1.8, flash * (p.dark ? 0.55 : 0.4));
   }
-  // déšť: krátké kapky, každá jinak rychlá a dlouhá, vypadávají z mraku v různé výšce a nárazově, ne v pevném rytmu
-  const baseY = cloudBottom;
-  const reach = Math.max(i.r * 0.4, i.y + i.r * 0.55 - cloudBottom); // kapky dopadají na ostrov, ne pod něj
-  const gust = 0.5 + 0.45 * noise(time * 0.22, seed + 5);
-  const lean = -0.28 + 0.07 * Math.sin(time * 0.17 + seed);
-  const drops = Math.round(100 * Math.min(1, den + 0.1));
+  // déšť: tenké šikmé čárky, které vycházejí ze spodku mraku (začátek slabý, jako by vystoupily z mlhy) a padají
+  // přes ostrov kousek pod jeho střed; v šířce celého mraku, takže i kus vedle ostrova. Každá kapka jinak rychlá
+  // a dlouhá, hustota se mění v nárazech; pod mrakem k tomu visí měkké pruhy deště (závoje), které pomalu putují.
+  const h = cloudBottom - cloudTop;
+  const y0 = cloudBottom - h * 0.22;
+  const lean = -0.24 + 0.06 * Math.sin(time * 0.17 + seed);
+  const gust = 0.55 + 0.4 * noise(time * 0.22, seed + 5);
+  const width = half * 1.75;
+  const curtain = p.washOf(hue, p.dark ? 0.5 : 0.6);
+  for (let k = 0; k < 4; k += 1) {
+    const sx = cx + (k / 3 - 0.5) * width * 0.8 + (noise(time * 0.08 + k * 3, seed + 70 + k) - 0.5) * 0.12 * w;
+    const len = i.y + i.r * 0.6 - y0;
+    p.stamp(curtain, sx + lean * len * 0.5, y0 + len * 0.5, width * 0.22, len * 1.05, (p.dark ? 0.2 : 0.16) * (0.6 + 0.4 * gust));
+  }
+  const drops = Math.round(150 * Math.min(1, den + 0.1));
   const pens = [p.pen(line, 1), p.pen(line, 2), p.pen(line, 3)];
-  const travel = reach + 0.16 * w;
   for (let k = 0; k < drops; k += 1) {
     const r = rnd(seed * 31 + k * 977);
-    const speed = travel * (0.75 + r() * 0.6); // za sekundu urazí asi celou dráhu, ať je mapa jakkoli přiblížená
+    r();
+    const ground = i.y + i.r * (0.35 + 0.4 * r()) - y0; // kam kapka dopadne (u každé jinak, kolem středu ostrova)
+    const travel = ground * 1.25;
+    const speed = travel * (0.9 + r() * 0.6); // rychlost podle velikosti ostrova na mapě, ne v pixelech
     const t0 = time * speed + r() * travel;
     const lap = Math.floor(t0 / travel);
     const ph = t0 - lap * travel;
+    if (ph > ground) continue;
     const rr = rnd(seed * 7 + k * 131 + lap * 7919);
     rr();
     if (rr() > gust) continue;
-    const dx = cx + (rr() - 0.5) * Math.min(half * 1.8, i.r * 2.1);
-    const dy = baseY - rr() * (cloudBottom - cloudTop) * 0.45;
-    const fall = reach * (0.6 + rr() * 0.4);
-    if (ph > fall) continue;
-    const len = travel * (0.05 + rr() * 0.07);
-    const f = ph / fall;
-    const b = f < 0.14 || f > 0.8 ? pens[2] : k % 4 === 0 ? pens[0] : pens[1];
-    seg(b, dx + lean * ph, dy + ph, dx + lean * (ph + len), dy + ph + len);
+    const dx = cx + (rr() - 0.5) * width;
+    const len = Math.max(6 * c.u, ground * (0.1 + rr() * 0.1));
+    const f = ph / ground;
+    const b = f < 0.18 || f > 0.85 ? pens[2] : k % 5 === 0 ? pens[0] : pens[1];
+    seg(b, dx + lean * ph, y0 + ph, dx + lean * (ph + len), y0 + ph + len);
   }
   // blesk: zlatá lomená čára s odbočkami, záře kolem a bílé jádro; během jednoho záblesku má stejný tvar
   if (flash > 0.05) {
     const r = rnd(seed * 3 + cyc * 4099);
     const pts: number[] = [];
     let bx = cx + (r() - 0.5) * 0.36 * w;
-    let by = baseY - 0.04 * w;
+    let by = cloudBottom - 0.04 * w;
     pts.push(bx, by);
     const end = i.y + i.r * (0.1 + r() * 0.4);
     while (by < end) {

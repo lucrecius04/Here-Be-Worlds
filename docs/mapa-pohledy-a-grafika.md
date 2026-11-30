@@ -508,4 +508,4 @@ Třetí kolo (2026-11-30): pruhy světla od slunce jsou kužely jako paprsky maj
 
 Čtvrté kolo (2026-11-30): mrak bouře i dusna je jeden jednolitý útvar (`cloudBody` v `paint-weather.ts`): velké krycí jádro, jehož plná část sahá ke spodku mraku a pod ním přechází do průsvitna, a kolem něj nahoře a po stranách osm nestejných převalujících se chuchvalců. Mřížka stejných razítek dělala opakovaný vzor, dvě skupiny razítek nad sebou dělaly dva útvary. Mrak zakryje zhruba čtvrtinu až polovinu ostrova a země pod ním jen lehce prosvítá; déšť vypadává ze spodní části mraku.
 
-Doplněk: kapky dopadají jen na ostrov (nejníž kousek pod jeho střed), ne pod něj do moře, a padají v šířce ostrova.
+Doplněk: déšť jsou tenké šikmé čárky ve stejném sklonu, které vycházejí ze spodku mraku a padají přes ostrov zhruba k jeho středu (každá kapka dopadne jinde), v šířce celého mraku, tedy i kus vedle ostrova; pod mrakem visí čtyři měkké pruhy deště (závoje), které pomalu putují. Kapky, které začínaly hluboko v mraku a končily dřív, než z něj vyšly, působily divně, proto teď všechny začínají u spodku mraku.
