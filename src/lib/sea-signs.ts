@@ -113,7 +113,7 @@ export type LensId = 'mapa' | 'pocasi' | 'moc' | 'tajemstvi' | 'vody' | 'kompas'
  */
 export const LENSES: Array<{ id: LensId; label: LocalizedString; question: LocalizedString; measures: LocalizedString | null }> = [
   { id: 'mapa', label: { cs: 'Ostrovy', en: 'Islands' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' }, measures: null },
-  { id: 'pocasi', label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Jakou má svět náladu?', en: 'What is the mood of the world?' }, measures: { cs: 'nálada', en: 'mood' } },
+  { id: 'pocasi', label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Jaká nálada převládá na ostrově?', en: 'What mood prevails on the island?' }, measures: { cs: 'nálada', en: 'mood' } },
   { id: 'moc', label: { cs: 'Moc', en: 'Power' }, question: { cs: 'Odkud se bere moc?', en: 'Where does power come from?' }, measures: { cs: 'původ moci', en: 'source of power' } },
   { id: 'tajemstvi', label: { cs: 'Tajemství', en: 'Mystery' }, question: { cs: 'Co svět nikdy neřekne?', en: 'What will the world never tell?' }, measures: { cs: 'hlavní tajemství', en: 'ultimate mystery' } },
   { id: 'vody', label: { cs: 'Vody', en: 'Waters' }, question: { cs: 'Jak jednoznačná je morálka?', en: 'How clear-cut is morality?' }, measures: { cs: 'morálka', en: 'morality' } },

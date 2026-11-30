@@ -501,3 +501,5 @@ Majitel testoval v tmavém motivu. Co se změnilo v `fx/paint-weather.ts` a pro�
 - **Okno u ostrova:** tlačítko „Karta světa“ se jmenuje „Vše o ostrově“: otevírá kartu ostrova, kdežto „Prozkoumat svět“ všude jinde vede na spis světa.
 
 Poznámka k náhodě: první číslo z `rnd` je pro blízká semínka skoro stejné (lineární generátor), proto se u poryvů a kapek první číslo zahodí. Jinak všechny poryvy vycházely ze stejného místa.
+
+Druhé kolo (2026-11-30): všechna podnebí jsou bez obrysů, jako mlha. Slunce má místo dvou obrysových oblaků, které odplouvaly daleko doprava, dva mráčky bez obrysu, které se kolébají těsně pod ním. Bouře ztratila řadu světlejších kup nahoře („bochánky“) i jemnou horní hranu; mlha z mraku zahalí celý sever ostrova a záblesk ostrov rozsvítí víc. Kapky padají rychlostí podle velikosti mraku na mapě, ne v pixelech (dřív se při oddálení zdánlivě zrychlily: stejná rychlost v pixelech na menším mraku). Dusno je hustý rezavý mrak z chuchvalců s visícími vaky, obrys zmizel; tetelení horka pod ním zůstává čarou. Otázka legendy Počasí: „Jaká nálada převládá na ostrově?“.

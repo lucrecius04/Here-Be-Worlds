@@ -1,13 +1,13 @@
 /**
  * Pohled Počasí (nálada světa): pět podnebí, každé má svou barvu, svou kresbu a svůj pohyb.
  * Barva nese hodnotu na první pohled (zrnitý tón kolem ostrova a čáry v téže barvě), kresba a pohyb ji potvrzují.
- *   jasno  zlatá          slunce za oblakem, které dýchá září, pruhy světla, odlesky na moři
+ *   jasno  zlatá          slunce, které dýchá září, dva mráčky bez obrysu těsně pod ním, pruhy světla, odlesky na moři
  *   mlha   stříbřitě modrá krycí chuchvalce bez čar, které se pomalu sunou přes ostrov; ostrov jen chvílemi prosvitne
- *   bouře  indigo          převalující se mrak, nárazový déšť z různé výšky, dvojí záblesk s bleskem
- *   dusno  rezavá          nízký mrak jednou siluetou (kupy a visící vaky) a tetelení horka nad ostrovem
+ *   bouře  indigo          převalující se mrak bez obrysu, který zahalí sever ostrova, nárazový déšť z různé výšky, dvojí záblesk
+ *   dusno  rezavá          nízký hustý mrak bez obrysu s visícími vaky a tetelení horka pod ním
  *   vítr   mořská zeleň    poryvy se závitkem na konci; hlavní směr bloudí
  */
-import { dash, noise, poly, rnd, seg } from './engine';
+import { dash, mix, noise, poly, rnd, seg } from './engine';
 import type { Cell, Painter, Pen } from './engine';
 
 /** Blesk: nepravidelně jednou za 4–9 s, každá bouře jinak. Dvojí záblesk (rozsvítí, na okamžik zhasne, rozsvítí a dohasíná);
@@ -42,31 +42,19 @@ const storm = (p: Pen, c: Cell) => {
     const big = 1 - Math.abs(fx) * 0.7;
     p.wipe(shade, cx + fx * w + nx, cloudY + 0.02 * w + ny, w * (0.42 + 0.22 * big), w * (0.3 + 0.16 * big), p.dark ? 0.62 : 0.5);
   }
-  for (let k = 0; k < 4; k += 1) {
-    const fx = (k / 3 - 0.5) * 0.62;
-    const ny = (noise(time * 0.2 + k * 2.3, seed + k + 40) - 0.5) * 0.06 * w;
-    p.stamp(p.washOf(hue, 0.75), cx + fx * w, cloudY - 0.12 * w + ny, w * 0.42, w * 0.26, p.dark ? 0.55 : 0.4);
+  // mlha z mraku sahá přes celý sever ostrova: skrz ni z pevniny skoro nic není vidět
+  for (let k = 0; k < 5; k += 1) {
+    const f = k / 4 - 0.5;
+    const nx = (noise(time * 0.14 + k * 2.7, seed + k + 50) - 0.5) * 0.12 * w;
+    p.wipe(shade, i.x + f * Math.max(w * 0.7, i.r * 1.6) + nx, i.y - i.r * (0.35 + 0.15 * (1 - Math.abs(f))), Math.max(w * 0.42, i.r * 1.1), i.r * 1.2, p.dark ? 0.66 : 0.62);
   }
+  p.stamp(p.washOf(hue, 0.6), cx, cloudY + 0.15 * w, w * 1.6, w * 1.2, p.dark ? 0.5 : 0.4);
   p.stamp(shade, cx - 0.06 * w, i.y, w * 0.95, w * 0.7, p.dark ? 0.5 : 0.24);
   // záblesk rozsvítí mrak zevnitř a na okamžik i ostrov pod ním
   if (flash > 0.05) {
     p.stamp(light, cx, cloudY, w * 1.25, w * 0.85, flash * (p.dark ? 0.85 : 0.7));
-    p.stamp(light, cx, i.y, w * 1.25, w * 1.05, flash * (p.dark ? 0.4 : 0.35));
-  }
-  // jemná horní hrana oblaku
-  const sway = Math.sin(time * 0.3 + seed) * 2.5 * u;
-  const x0 = cx - 0.46 * w;
-  const span = 0.92 * w;
-  const steps = Math.max(8, Math.round((span / u / 6) * den));
-  const edge = p.pen(line, 3);
-  let px = 0;
-  let py = 0;
-  for (let k = 0; k <= steps; k += 1) {
-    const x = x0 + (span * k) / steps + sway;
-    const y = cloudY - 0.2 * w - (7 * Math.abs(Math.sin(k * 0.42 + seed)) + 3.5 * noise(k * 0.4 + time * 0.2, seed + 2)) * u;
-    if (k && k % 6 !== 0) seg(edge, px, py, x, y);
-    px = x;
-    py = y;
+    p.stamp(light, cx, i.y, w * 1.3, w * 1.15, flash * (p.dark ? 0.75 : 0.6));
+    p.stamp(light, cx, i.y + i.r * 0.2, i.r * 2.2, i.r * 1.8, flash * (p.dark ? 0.55 : 0.4));
   }
   // déšť: krátké kapky, každá jinak rychlá a dlouhá, vypadávají z mraku v různé výšce a nárazově, ne v pevném rytmu
   const baseY = cloudY + 0.08 * w;
@@ -78,7 +66,7 @@ const storm = (p: Pen, c: Cell) => {
   const travel = reach + 0.16 * w;
   for (let k = 0; k < drops; k += 1) {
     const r = rnd(seed * 31 + k * 977);
-    const speed = (130 + r() * 110) * u;
+    const speed = travel * (0.75 + r() * 0.6); // za sekundu urazí asi celou dráhu, ať je mapa jakkoli přiblížená
     const t0 = time * speed + r() * travel;
     const lap = Math.floor(t0 / travel);
     const ph = t0 - lap * travel;
@@ -89,7 +77,7 @@ const storm = (p: Pen, c: Cell) => {
     const dy = baseY - rr() * 0.16 * w;
     const fall = reach * (0.55 + rr() * 0.45);
     if (ph > fall) continue;
-    const len = (6 + rr() * 11) * u;
+    const len = travel * (0.05 + rr() * 0.07);
     const f = ph / fall;
     const b = f < 0.14 || f > 0.8 ? pens[2] : k % 4 === 0 ? pens[0] : pens[1];
     seg(b, dx + lean * ph, dy + ph, dx + lean * (ph + len), dy + ph + len);
@@ -215,25 +203,14 @@ const sun = (p: Pen, c: Cell) => {
     const a1 = ((k + 1) / arc) * Math.PI * 2;
     seg(disc, sx + Math.cos(a0) * rs, sy + Math.sin(a0) * rs, sx + Math.cos(a1) * rs, sy + Math.sin(a1) * rs);
   }
-  // dva malé oblaky plují přes slunce
-  const cloud = p.pen(p.muted, 1);
-  const base = p.pen(p.ink, 2);
+  // dva mráčky bez obrysu se kolébají těsně pod sluncem (slunce proráží mraky); neodplouvají
+  const puff = p.dark ? p.washOf(WHITE, 0.32) : p.washOf(p.muted, 0.25);
   for (let k = 0; k < 2; k += 1) {
-    const span = 0.9 * w;
-    const drift = (((time * (1.6 + k) * u + k * 0.5 * span + (seed % 7) * 3 * u) % span) + span) % span;
-    const ox = cx - span / 2 + drift;
-    const oy = top - (0.06 + k * 0.13) * w;
-    const cw = (18 + k * 6) * u;
-    let px = ox - cw;
-    let py = oy;
-    for (let s = 1; s <= 8; s += 1) {
-      const x = ox - cw + (2 * cw * s) / 8;
-      const y = oy - Math.sin((s / 8) * Math.PI) * (5 + 2 * Math.sin(s * 2.1 + k)) * u;
-      seg(cloud, px, py, x, y);
-      px = x;
-      py = y;
-    }
-    seg(base, ox - cw, oy, ox + cw, oy);
+    const ox = sx + (k ? 2.6 : -2.2) * rs + Math.sin(time * (0.16 + k * 0.05) + seed + k * 2) * rs * 1.2;
+    const oy = sy + (k ? 2.3 : 1.7) * rs + Math.sin(time * 0.11 + k + seed) * rs * 0.4;
+    const cw = rs * (k ? 4.2 : 3.4);
+    p.wipe(puff, ox, oy, cw, cw * 0.5, p.dark ? 0.62 : 0.7);
+    p.wipe(puff, ox + cw * 0.28, oy - cw * 0.12, cw * 0.6, cw * 0.42, p.dark ? 0.5 : 0.6);
   }
   // krátké zlaté odlesky na moři pod ostrovem se rozsvěcují a hasnou
   const r = rnd(seed + 5);
@@ -254,63 +231,37 @@ const sultry = (p: Pen, c: Cell) => {
   // rezavý opar leží na celém ostrově a sotva znatelně dýchá
   const breathe = Math.sin(time * 0.7 + seed);
   p.stamp(p.washOf(hue, 0.55), cx, i.y - 0.02 * w, w * 1.2, w * 0.95, (p.dark ? 0.6 : 0.72) + breathe * 0.06);
-  // nízký těžký mrak leží hned na ostrově: jedna souvislá silueta. Nahoře nízké kupy, dole těžké vaky (mammaty),
-  // které se pomalu prověšují; uvnitř krycí hmota, takže horní část ostrova pod mrakem mizí
+  // nízký těžký mrak leží hned na ostrově, jako mlha a bouře bez obrysu: hustá rezavá hmota z chuchvalců,
+  // které se pomalu převalují, a pod ní visí těžké vaky (mammaty), které se prověšují. Horní část ostrova pod ním mizí.
   const lidY = top + i.r * 0.3 + breathe * 1.2 * u;
   const H = Math.max(0.26 * w, 22 * u);
   const half = 0.46 * w;
-  const xL = cx - half;
-  const xR = cx + half;
-  const mass = p.dark ? p.washOf(hue, 0.32) : p.shadeOf(hue);
-  for (let k = -1; k <= 1; k += 1) p.wipe(mass, cx + k * half * 0.58, lidY - H * 0.4, half * 1.3, H * 1.5, p.dark ? 0.82 : 0.46);
-  p.stamp(p.washOf(hue, 0.7), cx, lidY - H * 0.78, half * 1.6, H * 0.8, p.dark ? 0.45 : 0.3);
-  const prof = (x: number) => Math.max(0, Math.sin((Math.PI * (x - xL)) / (xR - xL)));
-  const yb = (x: number) => lidY - H * (0.2 + 0.62 * prof(x));
-  const pts: number[] = [];
-  const cap = H * 0.12;
-  // levý konec: oblouk zdola nahoru
-  for (let s = 0; s <= 4; s += 1) {
-    const a = Math.PI / 2 + (s / 4) * Math.PI;
-    pts.push(xL + Math.cos(a) * cap, lidY - cap + Math.sin(a) * cap);
+  const mass = p.dark ? p.washOf(hue, 0.4) : mix(p.washOf(hue, 0.55), p.shadeOf(hue), 0.35);
+  const top2 = p.dark ? p.washOf(hue, 0.58) : p.washOf(hue, 0.5);
+  p.stamp(mass, cx, lidY - H * 0.4, half * 2.5, H * 2.1, p.dark ? 0.7 : 0.55);
+  for (let k = 0; k < 7; k += 1) {
+    const f = k / 6 - 0.5;
+    const nx = (noise(time * 0.12 + k * 2.3, seed + k) - 0.5) * 0.1 * w;
+    const ny = (noise(time * 0.1 + k * 1.3, seed + k + 30) - 0.5) * 0.05 * w;
+    const big = 1 - Math.abs(f) * 1.1;
+    p.wipe(mass, cx + f * half * 1.6 + nx, lidY - H * (0.32 + 0.28 * big) + ny, half * (0.55 + 0.3 * big), H * (0.9 + 0.5 * big), p.dark ? 0.72 : 0.6);
   }
-  // horní obrys: řada nestejných kulatých kup (polovina elipsy), nejvyšší uprostřed
-  const bumps = Math.max(5, Math.min(7, Math.round(half / (11 * u))));
-  const wr = rnd(seed + 41);
-  const widths = Array.from({ length: bumps }, (_, k) => {
-    const edge = 1 - Math.abs((k + 0.5) / bumps - 0.5) * 2;
-    return (0.55 + 0.6 * edge) * (0.8 + 0.4 * wr());
-  });
-  const sum = widths.reduce((a, b) => a + b, 0);
-  let x0 = xL;
-  for (let k = 0; k < bumps; k += 1) {
-    const bw = ((xR - xL) * widths[k]) / sum;
-    const mid = prof(x0 + bw / 2);
-    const rise = Math.min(bw * 0.5, H * (0.14 + 0.24 * mid)) * (0.85 + 0.15 * noise(k * 1.9, seed)) * (1 + 0.04 * Math.sin(time * 0.4 + k + seed));
-    for (let s = 1; s <= 10; s += 1) {
-      const f = s / 10;
-      const x = x0 + bw * f;
-      pts.push(x, yb(x) - Math.sqrt(Math.max(0, 1 - (2 * f - 1) * (2 * f - 1))) * rise);
-    }
-    x0 += bw;
+  // světlejší kupy nahoře, rozházené a v pohybu (ne řada), aby mrak měl objem
+  for (let k = 0; k < 5; k += 1) {
+    const r = rnd(seed * 5 + k * 71);
+    r();
+    const x = cx + (r() - 0.5) * half * 1.3 + (noise(time * 0.15 + k, seed + 60 + k) - 0.5) * 0.08 * w;
+    const y = lidY - H * (0.75 + 0.25 * r());
+    p.stamp(top2, x, y, half * (0.4 + 0.3 * r()), H * (0.5 + 0.3 * r()), p.dark ? 0.5 : 0.4);
   }
-  // pravý konec: oblouk shora dolů
-  for (let s = 1; s <= 4; s += 1) {
-    const a = -Math.PI / 2 + (s / 4) * Math.PI;
-    pts.push(xR + Math.cos(a) * cap, lidY - cap + Math.sin(a) * cap);
-  }
-  // spodek: těžké vaky zprava doleva, každý se prověšuje ve svém rytmu
+  // visící vaky: menší chuchvalce pod spodkem, každý se prověšuje ve svém rytmu
   const pouches = Math.max(4, Math.min(7, Math.round(half / (10 * u))));
-  const pw = (xR - xL) / pouches;
-  for (let k = pouches - 1; k >= 0; k -= 1) {
-    const x1 = xL + (k + 1) * pw;
+  for (let k = 0; k < pouches; k += 1) {
     const edge = 1 - Math.abs((k + 0.5) / pouches - 0.5) * 2;
-    const sag = (4 + 4.5 * edge + 1.4 * Math.sin(time * 0.55 + k * 1.7 + seed)) * u;
-    for (let s = 1; s <= 6; s += 1) {
-      const f = s / 6;
-      pts.push(x1 - pw * f, lidY + Math.sin(f * Math.PI) * sag);
-    }
+    const x = cx - half * 0.85 + ((k + 0.5) / pouches) * half * 1.7;
+    const sag = (2 + 4 * edge + 2 * Math.sin(time * 0.55 + k * 1.7 + seed)) * u;
+    p.wipe(mass, x, lidY - H * 0.08 + sag, half * (0.36 + 0.14 * edge), H * 0.62, p.dark ? 0.75 : 0.55);
   }
-  poly(p.pen(line, 1), pts, true);
   // tetelení horka: zvlněné svislé vlásky stoupají od ostrova k mraku a cestou slábnou
   if (c.quiet) return;
   const waves = Math.max(3, Math.round(6 * Math.min(1, den + 0.2)));
