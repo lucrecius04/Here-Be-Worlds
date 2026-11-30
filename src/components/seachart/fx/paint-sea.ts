@@ -81,6 +81,17 @@ function smooth(pts: Pt[], rounds = 3): Pt[] {
 export const orbRadius = (rx: number, ry: number, r: number, u: number) => Math.max(18 * u, Math.min(Math.max(rx, ry) * 1.1, r * 0.8));
 
 const VOID: [number, number, number] = [6, 8, 16];
+const ABYSS: [number, number, number] = [1, 2, 6];
+const PALE: [number, number, number] = [224, 229, 240];
+const MIST: [number, number, number] = [196, 204, 220];
+
+/**
+ * Podoba koule v tmavém motivu (2026-11-30, zkouška pro majitele): „zatmeni“ = černá koule obkreslená světlem jako
+ * slunce při zatmění (výchozí), „mlha“ = bílý mrak se znakem (adresa `?koule=mlha`). Ve světlém motivu vždy černá.
+ */
+const DARK_ORB: 'zatmeni' | 'mlha' =
+  typeof location !== 'undefined' && new URLSearchParams(location.search).get('koule') === 'mlha' ? 'mlha' : 'zatmeni';
+if (typeof document !== 'undefined' && DARK_ORB === 'mlha') document.documentElement.dataset.koule = 'mlha';
 
 /**
  * Tajemství (2026-11-30, majitel): na severní části ostrova leží černá mlhavá koule, uvnitř znak druhu tajemství
@@ -101,22 +112,41 @@ export const paintMystery: Painter = (p: Pen, c) => {
   const open = fog.holder === 'otevreno-vykladu';
   const sx = open ? 1 + 0.07 * Math.sin(t * 0.7 + seed) : 1;
   const sy = open ? 1 - 0.07 * Math.sin(t * 0.7 + seed + 0.8) : 1;
-  // záře v barvě toho, kdo mezeru drží: vyčnívá zpod koule jako lem
-  p.stamp(p.dark ? hue : p.washOf(hue, 0.9), cx, cy, R * 3.1, R * 3, (p.dark ? 0.62 : 0.55) + 0.18 * breath);
-  // tělo koule: krycí tma s měkkým okrajem
-  p.stamp(VOID, cx, cy, R * 2.8 * sx, R * 2.7 * sy, 0.55);
-  p.wipe(VOID, cx, cy, R * 2.3 * sx, R * 2.2 * sy, 0.95);
+  const eclipse = p.dark && DARK_ORB === 'zatmeni';
+  const white = p.dark && DARK_ORB === 'mlha';
+  const BODY = white ? MIST : eclipse ? ABYSS : VOID;
+  if (eclipse) {
+    // zatmění: tma je vidět díky světlu kolem. Široká záře v barvě držitele a těsně u okraje prstenec bledého
+    // světla, který pomalu pulzuje a po obvodu jím běží jasnější místo
+    p.stamp(hue, cx, cy, R * 4.2, R * 4, 0.55 + 0.2 * breath);
+    const corona = mix(hue, PALE, 0.55);
+    const m = 28;
+    const hot = t * 0.35 + seed;
+    for (let k = 0; k < m; k += 1) {
+      const a = (k / m) * Math.PI * 2;
+      const glow = 0.5 + 0.5 * Math.cos(a - hot);
+      const rr = R * (0.98 + 0.04 * noise(k * 0.7 + t * 0.15, seed));
+      p.stamp(corona, cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, R * 0.55, R * 0.55, 0.34 + 0.26 * glow * (0.6 + 0.4 * breath));
+    }
+  } else {
+    // záře v barvě toho, kdo mezeru drží: vyčnívá zpod koule jako lem
+    p.stamp(p.dark ? hue : p.washOf(hue, 0.9), cx, cy, R * 3.1, R * 3, (p.dark ? 0.62 : 0.55) + 0.18 * breath);
+  }
+  // tělo koule: krycí tma (nebo mlha) s měkkým okrajem
+  if (!eclipse) p.stamp(BODY, cx, cy, R * 2.8 * sx, R * 2.7 * sy, white ? 0.5 : 0.55);
+  p.wipe(BODY, cx, cy, R * (eclipse ? 2.15 : 2.3) * sx, R * (eclipse ? 2.1 : 2.2) * sy, white ? 0.88 : eclipse ? 1 : 0.95);
   // mlhavý lem: drobné chuchvalce těsně u okraje pomalu obíhají (zamčeno tvůrci skoro stojí)
   const flow = open ? 0.32 : fog.holder === 'zamceno-tvurci' ? 0.06 : 0.16;
   const n = quiet ? 8 : 14;
   for (let k = 0; k < n; k += 1) {
     const a = t * flow + (k / n) * Math.PI * 2 + seed;
-    const rr = R * (0.78 + 0.12 * noise(t * 0.25 + k * 1.3, seed + k));
-    p.stamp(VOID, cx + Math.cos(a) * rr * sx, cy + Math.sin(a) * rr * sy, R * 0.85, R * 0.75, 0.42);
+    const rr = R * ((eclipse ? 0.7 : 0.78) + 0.12 * noise(t * 0.25 + k * 1.3, seed + k));
+    const sz = eclipse ? 0.6 : 0.85;
+    p.stamp(BODY, cx + Math.cos(a) * rr * sx, cy + Math.sin(a) * rr * sy, R * sz, R * sz * 0.88, 0.42);
   }
   if (quiet) return;
   // uvnitř se tma převaluje: dva tlumené víry v barvě držitele krouží kolem znaku
-  const deep = mix(VOID, hue, p.dark ? 0.22 : 0.16);
+  const deep = mix(BODY, hue, white ? 0.3 : p.dark ? 0.22 : 0.16);
   for (let k = 0; k < 2; k += 1) {
     const a = -t * (0.22 + flow) + k * Math.PI + seed;
     p.stamp(deep, cx + Math.cos(a) * R * 0.48, cy + Math.sin(a) * R * 0.42, R * 0.95, R * 0.8, 0.4);
@@ -127,7 +157,7 @@ export const paintMystery: Painter = (p: Pen, c) => {
       const life = (t * 0.12 + k / 3 + (seed % 7) / 7) % 1;
       const a = -Math.PI / 2 + (k - 1) * 0.95 + Math.sin(seed + k) * 0.3;
       const d = R * (0.95 + life * 1.5);
-      p.stamp(VOID, cx + Math.cos(a) * d, cy + Math.sin(a) * d, R * (0.6 - life * 0.35), R * (0.5 - life * 0.3), 0.65 * (1 - life));
+      p.stamp(BODY, cx + Math.cos(a) * d, cy + Math.sin(a) * d, R * (0.6 - life * 0.35), R * (0.5 - life * 0.3), 0.65 * (1 - life));
     }
   }
 };

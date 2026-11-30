@@ -2769,8 +2769,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             {[0, 1, 2, 3, 4].map((k) => (
               <rect key={k} x={1290 + k * 44} y={904} width={44} height={6} className={k % 2 ? 'sc-scale__light' : 'sc-scale__dark'} />
             ))}
-            {/* popisky pod prvním a posledním dílkem měřítka */}
-            <text x={1312} y={928} className="sc-scale__lab" textAnchor="middle">
+            {/* „blízko“ uprostřed pod začátkem měřítka, „daleko“ pod posledním dílkem */}
+            <text x={1290} y={928} className="sc-scale__lab" textAnchor="middle">
               {locale === 'cs' ? 'BLÍZKO' : 'NEAR'}
             </text>
             <text x={1488} y={928} className="sc-scale__lab" textAnchor="middle">

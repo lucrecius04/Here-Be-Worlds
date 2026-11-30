@@ -3160,6 +3160,14 @@ html.sc-locked body {
   fill: #0b0e1a;
 }
 
+/* zkouška bílé mlhy v tmavém motivu (?koule=mlha): znak tmavý na světlém mraku */
+[data-theme='dark'][data-koule='mlha'] .sc-marks .sc-fog .sg-mystery {
+  --tone: color-mix(in srgb, var(--hue-l, var(--hue)) 55%, #0b0e1a);
+}
+[data-theme='dark'][data-koule='mlha'] .sc-marks .sc-fog .sg-mystery .sg-fill {
+  fill: #dfe4ee;
+}
+
 .sc-marks .sc-fog__shore,
 .sc-marks .sc-fog__alt {
   stroke: var(--sc-ink);
