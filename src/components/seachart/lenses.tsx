@@ -229,8 +229,8 @@ export function LensMarks({ lens, islands, shapes, upp, markPx, focusIds, stopIs
         const sh = shapes.get(i.id);
         if (!sh) return null;
         const atStop = stopIsland === i.id;
-        if (lens !== 'tajemstvi' && lens !== 'moc' && lens !== 'rad' && !atStop) return null;
-        const on = (l: LensId) => lens === l || (atStop && l === 'moc');
+        if (lens !== 'tajemstvi' && lens !== 'moc' && lens !== 'rad' && lens !== 'kompas' && !atStop) return null;
+        const on = (l: LensId) => lens === l || (atStop && (l === 'moc' || l === 'kompas'));
         const dim = !atStop && focusIds ? !focusIds.has(i.id) : false;
         const parts: ReactNode[] = [];
         if (on('tajemstvi') && sh.fog && i.fog) {
@@ -263,7 +263,30 @@ export function LensMarks({ lens, islands, shapes, upp, markPx, focusIds, stopIs
             </g>,
           );
         }
-        // počasí, kompas a vody kreslí plátno (fx/), ve vrchní vrstvě SVG značku nemají
+        if (on('kompas')) {
+          // písmeno R (realismus) nad růžicí, kterou kreslí plátno (fx/paint-lenses.ts, stejný výpočet polohy):
+          // střelka, která ho drží, ukazuje na realismus (2026-12-01, majitel)
+          const R = Math.max(Math.min(15, Math.max(9, i.r * 0.4)), 13 * upp);
+          const dx = sh.compass[0] - i.x;
+          const dy = sh.compass[1] - i.y;
+          const d = Math.hypot(dx, dy) || 1;
+          const cx = sh.compass[0] + (dx / d) * R * 1.15;
+          const cy = sh.compass[1] + (dy / d) * R * 1.15;
+          const h = LENS_HUES[`r${Math.max(0, Math.min(4, i.real))}`];
+          parts.push(
+            <text
+              key="kompas"
+              className="sc-mark__rose-r"
+              x={cx}
+              y={cy - R * 1.26}
+              style={{ ...hue(h.light, h.dark), fontSize: Math.max(R * 0.62, 11 * upp) }}
+              textAnchor="middle"
+            >
+              R
+            </text>,
+          );
+        }
+        // počasí a vody kreslí plátno (fx/), ve vrchní vrstvě SVG značku nemají
         if (!parts.length) return null;
         return (
           <g key={i.id} className={`sc-mark${dim ? ' is-dim' : ''}${atStop ? ' is-stop' : ''}`}>
@@ -460,7 +483,7 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
             count: count(`r${k}`),
             style: tone(`r${k}`),
             glyph: (
-              <svg viewBox="-9 -10 18 19">
+              <svg viewBox="-9 -12 18 21">
                 <Compass x={0} y={0.5} size={14} deviation={COMPASS_DEVIATION[k]} level={k} />
               </svg>
             ),
@@ -582,17 +605,22 @@ export function LensKey({ lens, locale, groups, active, open, onOpen, onHover, o
 
 /* ---------- okno u ostrova: odpověď pohledu ---------- */
 
-function Scale({ value, poles }: { value: number; poles: [string, string] }) {
+/** Pětidílný pruh souřadnice jako Profil světa na spisu: póly po stranách (ten, ke kterému se svět kloní,
+ *  tučně), pět zřetelně oddělených dílků, zvýrazněný v barvě hodnoty (2026-12-01, majitel). */
+function Scale({ value, poles, word, style }: { value: number; poles: [string, string]; word?: string; style?: CSSProperties }) {
   return (
-    <span className="sc-note__scale">
-      <span>{poles[0]}</span>
-      <span className="sc-note__bar" aria-hidden="true">
-        {[0, 1, 2, 3, 4].map((k) => (
-          <i key={k} className={k === value ? 'is-on' : undefined} />
-        ))}
-      </span>
-      <span>{poles[1]}</span>
-    </span>
+    <div className="sc-note__axis" style={style}>
+      {word ? <p className="sc-note__axis-word">{word}</p> : null}
+      <div className="sc-note__scale">
+        <span className={value < 2 ? 'is-lean' : undefined}>{poles[0]}</span>
+        <span className="sc-note__bar" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((k) => (
+            <i key={k} className={k === value ? 'is-on' : undefined} />
+          ))}
+        </span>
+        <span className={value > 2 ? 'is-lean' : undefined}>{poles[1]}</span>
+      </div>
+    </div>
   );
 }
 
@@ -608,6 +636,8 @@ type NoteProps = {
   mysteryHref: string;
   /** Výklad témat ve Vysvětlivkách (pohled Proudy, vedle „Vše o ostrově“). */
   themesHelpHref?: string;
+  /** Výklad pěti souřadnic ve Vysvětlivkách (pohledy Vody a Kompas). */
+  axesHelpHref?: string;
   onTheme: (slug: string) => void;
   onCard: () => void;
   onClose: () => void;
@@ -627,7 +657,7 @@ function monstersLine(n: number, cs: boolean): string {
   return `U ostrova žije ${n} příšer.`;
 }
 
-export function LensNote({ lens, island: i, locale, at, frame, themes, current, mysteryHref, themesHelpHref, onTheme, onCard, onClose, legends = [], onWreck, onLegend }: NoteProps) {
+export function LensNote({ lens, island: i, locale, at, frame, themes, current, mysteryHref, themesHelpHref, axesHelpHref, onTheme, onCard, onClose, legends = [], onWreck, onLegend }: NoteProps) {
   const cs = locale === 'cs';
   const def = LENSES.find((l) => l.id === lens)!;
   const half = 140;
@@ -686,13 +716,13 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
   } else if (lens === 'vody') {
     body = (
       <>
-        <Scale value={i.moral} poles={POLES.vody[locale]} />
+        <Scale value={i.moral} poles={POLES.vody[locale]} word={t(WATER_WORDS[Math.max(0, Math.min(4, i.moral))], locale)} style={tone(`m${i.moral}`)} />
       </>
     );
   } else if (lens === 'kompas') {
     body = (
       <>
-        <Scale value={i.real} poles={POLES.kompas[locale]} />
+        <Scale value={i.real} poles={POLES.kompas[locale]} word={t(COMPASS_WORDS[Math.max(0, Math.min(4, i.real))], locale)} style={tone(`r${i.real}`)} />
       </>
     );
   } else if (lens === 'vraky') {
@@ -758,7 +788,17 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
       </p>
       <h2 className="sc-note__title">{t(i.title, locale)}</h2>
       {body}
-      {lens === 'proudy' && themesHelpHref ? (
+      {(lens === 'vody' || lens === 'kompas') && axesHelpHref ? (
+        <div className="sc-note__foot">
+          <button type="button" className="sc-note__card" onClick={onCard}>
+            {cs ? 'Vše o ostrově' : 'All about this island'} <span aria-hidden="true">→</span>
+          </button>
+          {/* výklad pěti souřadnic ve Vysvětlivkách (2026-12-01, majitel) */}
+          <a className="sc-note__help" href={axesHelpHref}>
+            {cs ? 'Co jsou souřadnice?' : 'What are coordinates?'}
+          </a>
+        </div>
+      ) : lens === 'proudy' && themesHelpHref ? (
         <div className="sc-note__foot">
           <button type="button" className="sc-note__card" onClick={onCard}>
             {cs ? 'Vše o ostrově' : 'All about this island'} <span aria-hidden="true">→</span>

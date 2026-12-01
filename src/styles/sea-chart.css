@@ -2477,9 +2477,19 @@ html.sc-locked body {
 }
 
 .sg-compass__n {
-  font-family: var(--font-mono);
-  font-size: 3.6px;
+  font-family: 'Cinzel Decorative', var(--font-display);
+  font-size: 4.2px;
   fill: var(--sc-ink);
+}
+
+/* písmeno R nad růžicí na mapě (pohled Kompas): stejné historické písmo jako jména krajů */
+.sc-mark__rose-r {
+  font-family: 'Cinzel Decorative', var(--font-display);
+  fill: var(--hue, var(--sc-ink));
+  paint-order: stroke;
+  stroke: var(--sc-chart);
+  stroke-width: 0.18em;
+  stroke-linejoin: round;
 }
 
 /* bludná střelka: chvěje se, kývá, nebo se točí dokola */
@@ -3687,32 +3697,49 @@ html.sc-locked body {
   color: var(--color-accent);
 }
 
+.sc-note__axis {
+  margin-top: 0.35rem;
+}
+
+.sc-note__axis-word {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--sc-ink);
+}
+
+/* pruh souřadnice jako Profil světa na spisu (wc-axis): póly, pět oddělených dílků, zvýrazněný v barvě hodnoty */
 .sc-note__scale {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(5.5rem, 1fr) auto;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.2;
   color: var(--sc-muted);
 }
 
+.sc-note__scale .is-lean {
+  color: var(--sc-ink);
+  font-weight: 600;
+}
+
 .sc-note__bar {
-  flex: 1;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 2px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
 }
 
 .sc-note__bar i {
-  height: 0.4rem;
-  background: var(--color-band);
+  display: block;
+  height: 10px;
+  background: var(--color-bar);
 }
 
 .sc-note__bar i.is-on {
-  background: var(--sc-ink);
+  background: var(--hue, var(--sc-ink));
 }
 
 .sc-note__themes {

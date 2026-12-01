@@ -114,7 +114,7 @@ export const REEF_WORDS: LocalizedString[] = [
 /** Odchylka střelky ve stupních podle Reality 1–5 (realismus → metafyzično). */
 export const COMPASS_DEVIATION = [0, 7, 18, 40, 95];
 export const COMPASS_WORDS: LocalizedString[] = [
-  { cs: 'drží sever', en: 'holds north' },
+  { cs: 'drží směr', en: 'holds steady' },
   { cs: 'mírně se odchyluje', en: 'drifts slightly' },
   { cs: 'chvěje se', en: 'trembles' },
   { cs: 'bloudí', en: 'wanders' },

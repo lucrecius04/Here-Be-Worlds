@@ -3163,6 +3163,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             current={current}
             mysteryHref={withBase(base, `/galerie-triad/#t-${noted.id}`)}
             themesHelpHref={withBase(base, '/notes/#temata')}
+            axesHelpHref={withBase(base, '/notes/#stupnice')}
             onTheme={startCurrent}
             onCard={() => pick(noted.id)}
             onClose={() => setNote(null)}

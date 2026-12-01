@@ -349,7 +349,8 @@ export const paintCompass: Painter = (p, c) => {
   const dx = i.compass[0] - i.x;
   const dy = i.compass[1] - i.y;
   const d = Math.hypot(dx, dy) || 1;
-  const push = Math.max(0, R - 7.5) * 1.4;
+  // bod kompasu leží těsně za pobřežím, růžice se od něj odsune o svůj poloměr (a místo pro písmeno R)
+  const push = R * 1.15;
   const cx = i.compass[0] + (dx / d) * push;
   const cy = i.compass[1] + (dy / d) * push;
   p.stamp(p.washOf(hue, 0.55), cx, cy, R * 4.2, R * 3.8, (p.dark ? 0.42 : 0.5) + level * 0.09);
@@ -372,16 +373,12 @@ export const paintCompass: Painter = (p, c) => {
     const [x1, y1] = at(s * 45, R);
     seg(s === 0 ? b1 : b2, x0, y0, x1, y1);
   }
-  const [nx, ny] = at(0, R * 1.36);
-  const [na, nb] = at(-9, R * 1.08);
-  const [nc, nd] = at(9, R * 1.08);
-  const north = p.pen(p.ink, 1);
-  seg(north, na, nb, nx, ny);
-  seg(north, nc, nd, nx, ny);
-  seg(north, na, nb, nc, nd);
+  // místo severu stojí nahoře písmeno R (realismus) ve vrchní vrstvě SVG: střelka, která drží R, ukazuje
+  // na realismus, čím víc od něj bloudí, tím blíž je svět metafyzičnu (2026-12-01, majitel)
   // vějíř odchylky: kam až střelka zabloudí; šrafa mezi krajními polohami
   const dev = i.deviation;
-  if (dev > 1) {
+  // vějíř = výseč, kudy střelka bloudí; u nejvyššího stupně se točí dokola, výseč by lhala (místo ní obíhá kruh)
+  if (dev > 1 && level < 4) {
     // šrafa jen tam, kde je na ni místo; u malé růžice stačí kraje vějíře a oblouk mezi nimi
     const roomy = R / u > 20;
     const stepDeg = (dev > 60 ? 12 : dev > 25 ? 8 : 6) * (roomy ? 1 : 99);

@@ -299,7 +299,7 @@ export function Reef({ x, y }: { x: number; y: number }) {
   return <path className="sg-reef" d={`M${x - 1.5} ${y}h3M${x} ${y - 1.5}v3M${x - 1.05} ${y - 1.05}l2.1 2.1M${x - 1.05} ${y + 1.05}l2.1-2.1`} />;
 }
 
-/** Malá růžice s bludnou střelkou: N je skutečný sever, střelka se odchyluje o `deviation` stupňů. */
+/** Malá růžice s bludnou střelkou: nahoře R (realismus), střelka se od něj odchyluje o `deviation` stupňů. */
 export function Compass({ x, y, size, deviation, level }: { x: number; y: number; size: number; deviation: number; level: number }) {
   const k = size / 12;
   return (
@@ -307,8 +307,9 @@ export function Compass({ x, y, size, deviation, level }: { x: number; y: number
       <circle className="sg-fill sg-line" r={6} />
       <circle className="sg-hair" r={4.6} />
       <path className="sg-hair" d="M0-6v1.6M0 6v-1.6M-6 0h1.6M6 0h-1.6" />
-      <text className="sg-compass__n" y={-7.6} textAnchor="middle">
-        N
+      {/* nahoře R jako realismus místo severu (2026-12-01, majitel) */}
+      <text className="sg-compass__n" y={-7.2} textAnchor="middle">
+        R
       </text>
       <g style={{ transform: `rotate(${deviation}deg)` }}>
         <g className="sg-compass__needle">

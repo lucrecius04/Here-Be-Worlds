@@ -567,3 +567,10 @@ Páté kolo (2026-11-30, majitel: mrak skoro kulatý, déšť začínal nad půl
 - **Témata v okně ostrova** (pohled Proudy) mají zřetelný rámeček i v tmavém motivu (inkoust 34 %, jemný podklad); vedle „Vše o ostrově“ odkaz „Co jsou témata?“ na `/notes/#temata` (řádek pojmu ve Vysvětlivkách dostal kotvu, `id` v `noteFields`).
 - **Výběry na Moři** (Plavba, téma proudu) mají místo šipky prohlížeče vlastní tenkou šipku jako katalog a putování; šipka prohlížeče se v tmavém motivu pod kurzorem rozsvěcovala světlým polem.
 
+## B26. Kompas s písmenem R (2026-12-01, majitel)
+
+- **R místo severu:** nahoře nad růžicí stojí písmeno R (realismus) historickým písmem Cinzel Decorative v barvě stupně (`.sc-mark__rose-r` ve vrchní vrstvě SVG, poloha stejná jako růžice v plátně; v legendě a v pohledu z paluby glyf `Compass` také s R). Střelka, která R drží, ukazuje na realismus; čím víc od něj bloudí, tím blíž je svět metafyzičnu. Dřívější trojúhelník nahoře znamenal sever a nebyl srozumitelný. Legenda: „drží sever“ → „drží směr“.
+- **Vějíř** (dvě rysky a oblouk kolem R) = výseč, kudy střelka bloudí (±7°, ±18°, ±40° podle stupně). U stupně 1 (drží směr) není, střelka stojí na R; u nejvyššího stupně také ne, protože se střelka točí dokola (výseč by lhala) a místo ní obíhá tečkovaný kruh.
+- **Blíž k ostrovu:** bod kompasu leží těsně za pobřežím (`edge + 5` v `islandShape`), ne až za všemi linkami hloubky; růžice se od něj odsune o svůj poloměr (`R × 1,15`).
+- **Okno ostrova (Vody a Kompas):** slovo stupně kurzívou (např. „točí se dokola“) a pětidílný pruh jako Profil světa na spisu (póly po stranách, ten, ke kterému se svět kloní, tučně; dílky 10 px s mezerou 3 px na `--color-bar`, zvýrazněný v barvě hodnoty); dole vedle „Vše o ostrově“ odkaz „Co jsou souřadnice?“ na `/notes/#stupnice`.
+

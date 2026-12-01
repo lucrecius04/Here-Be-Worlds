@@ -6,7 +6,7 @@ Naposledy aktualizováno: 2026-12-01.
 
 ## Co se dělalo 2026-12-01
 
-- Vraky: svítí jen linka hloubky, na které vrak leží, v barvě pásma stáří (B24). Měřítko: „daleko“ začíná s posledním dílkem. Barvy pásem vraků jako hloubka vody (nedávno zelená → mýtus fialová). Otevřený ostrov ve Vracích ukáže všechny své vraky i přes filtr pásma. Večer: okno vraku pod bublinou, „U ostrova žije jedna příšera“, Předchozí/Další proud v liště, „Co jsou témata?“ v okně ostrova, větší jméno proudu, plynulý proud zblízka, rámeček témat, vlastní šipka výběrů na Moři (B25). Čeká na zkoušku majitele. Pořád nerozhodnuto: tmavá koule tajemství, zatmění, nebo bílá mlha (`?koule=mlha`).
+- Vraky: svítí jen linka hloubky, na které vrak leží, v barvě pásma stáří (B24). Měřítko: „daleko“ začíná s posledním dílkem. Barvy pásem vraků jako hloubka vody (nedávno zelená → mýtus fialová). Otevřený ostrov ve Vracích ukáže všechny své vraky i přes filtr pásma. Večer: okno vraku pod bublinou, „U ostrova žije jedna příšera“, Předchozí/Další proud v liště, „Co jsou témata?“ v okně ostrova, větší jméno proudu, plynulý proud zblízka, rámeček témat, vlastní šipka výběrů na Moři (B25). Kompas: R místo severu, blíž k ostrovu, v okně ostrova pruh jako Profil světa a „Co jsou souřadnice?“ (B26). Čeká na zkoušku majitele. Pořád nerozhodnuto: tmavá koule tajemství, zatmění, nebo bílá mlha (`?koule=mlha`).
 - Pathologic v Hlubině času: všechny díly hrají v týchž dvanácti dnech, takže období her je teď celých 11 dní (Den 1 až Den 12, rysky Den 1, The Marble Nest Den 10, Den 12). Rozsah kánonu doplněn o The Marble Nest a Pathologic 3, roky 2005–2026 (kronika je pokrývá).
 
 ## Co se dělalo 2026-11-30: pohled Počasí po testu na PC

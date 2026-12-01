@@ -369,8 +369,10 @@ export function islandShape(id: string, cx: number, cy: number, r: number, archi
   const reach = depthReach(lines, Boolean(opts.myth));
   const edge = archipelago ? r * 1.3 : r * 1.02;
   const sky: [number, number] = [f(cx + Math.cos(skyAngle) * (edge + reach * 0.5 + 9)), f(cy + Math.sin(skyAngle) * (edge + reach * 0.5 + 9))];
-  const compassAngle = 2.95; // západně, mimo jméno pod ostrovem
-  const compass: [number, number] = [f(cx + Math.cos(compassAngle) * (edge + reach + 10)), f(cy + Math.sin(compassAngle) * (edge + reach + 10))];
+  // kompas západně, mimo jméno pod ostrovem; bod leží těsně za pobřežím (ne až za linkami hloubky, které v pohledu
+  // Kompas ustoupí), růžici od něj odsune malíř podle její velikosti (2026-12-01, majitel: kompasy byly daleko)
+  const compassAngle = 2.95;
+  const compass: [number, number] = [f(cx + Math.cos(compassAngle) * (edge + 5)), f(cy + Math.sin(compassAngle) * (edge + 5))];
   const avoid = [...(opts.harbours ?? []), ...(fog ? [fog.angle, fog.angle - spec!.half, fog.angle + spec!.half] : [])];
   const reefs = reefPoints(id, land, cx, cy, r, archipelago, opts.reefs ?? 0, avoid);
   return { coast, depths, myth, fog, foot, crest, crestSize, sky, reefs, compass };
