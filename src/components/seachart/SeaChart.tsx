@@ -2825,11 +2825,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             {[0, 1, 2, 3, 4].map((k) => (
               <rect key={k} x={1290 + k * 44} y={904} width={44} height={6} className={k % 2 ? 'sc-scale__light' : 'sc-scale__dark'} />
             ))}
-            {/* „blízko“ začíná se začátkem měřítka, „daleko“ končí s jeho koncem (majitel 2026-12-01) */}
+            {/* „blízko“ začíná s prvním dílkem, „daleko“ s posledním (majitel 2026-12-01; text-anchor drží CSS na start) */}
             <text x={1290} y={928} className="sc-scale__lab">
               {locale === 'cs' ? 'BLÍZKO' : 'NEAR'}
             </text>
-            <text x={1290 + 5 * 44} y={928} textAnchor="end" className="sc-scale__lab">
+            <text x={1290 + 4 * 44} y={928} className="sc-scale__lab">
               {locale === 'cs' ? 'DALEKO' : 'FAR'}
             </text>
             <text x={1290} y={892} className="sc-scale__note">

@@ -205,11 +205,12 @@ export const LENS_HUES: Record<string, { light: string; dark: string }> = {
   r2: { light: '#8A8C2E', dark: '#CFD06E' },
   r3: { light: '#C08A1E', dark: '#F2C063' },
   r4: { light: '#C24F2A', dark: '#F58C66' },
-  // Vraky: stáří fundamentální události, od mýtického času po poslední století (čím hlouběji v čase, tím chladněji)
+  // Vraky: stáří fundamentální události jako hloubka vody (2026-12-01, majitel): nedávno zelená mělčina,
+  // dávno tyrkysová, pradávno hlubinná modř, mýtický čas fialová tma pod dnem
   myth: { light: '#6E4FA8', dark: '#B9A2F0' },
   pradavno: { light: '#2D63A6', dark: '#86B2EE' },
   davno: { light: '#1E8378', dark: '#6CD0C2' },
-  nedavno: { light: '#B5622A', dark: '#F09D68' },
+  nedavno: { light: '#437A0F', dark: '#A6D86A' },
   // Příšery: jedna barva staré mapy (rumělka, jak se na mapách kreslili tvorové)
   prisera: { light: '#A8452F', dark: '#EE9278' },
 };
