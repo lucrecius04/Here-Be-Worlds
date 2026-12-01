@@ -4714,7 +4714,7 @@ html.sc-locked body {
 .sc-card__hub button {
   display: grid;
   grid-template-columns: 1.15rem 7rem minmax(0, 1fr);
-  grid-template-areas: 'icon label value' 'icon go go';
+  grid-template-areas: 'icon label value' '. go go';
   column-gap: 0.6rem;
   align-items: baseline;
   width: 100%;
@@ -4727,7 +4727,9 @@ html.sc-locked body {
 }
 .sc-card__hub-icon {
   grid-area: icon;
-  align-self: center;
+  /* vždy u prvního řádku textu, i když se hodnota zalomí (2026-12-02, majitel: ikona ujížděla dolů) */
+  align-self: start;
+  margin-top: 0.08rem;
   display: inline-flex;
   color: var(--sc-muted);
 }

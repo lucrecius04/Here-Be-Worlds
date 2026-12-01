@@ -2,7 +2,11 @@
 
 Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje `CLAUDE.md`. Tady je jen to, co z něj nevyčteš: rozpracované a odložené věci, nápady čekající na rozhodnutí a tipy k prostředí. Po větším kusu práce soubor aktualizovat, hotové položky mazat.
 
-Naposledy aktualizováno: 2026-12-01.
+Naposledy aktualizováno: 2026-12-02.
+
+## Co se dělalo 2026-12-02
+
+- Moře: výraznější linka mezi skupinami pohledů, ikony rozcestníku v kartě ostrova drží u prvního řádku. Titulní strana: nadpis Putování dne přes celou šířku, pod ním vlevo otázka s citátem a vpravo kresba.
 
 ## Co se dělalo 2026-12-01
 

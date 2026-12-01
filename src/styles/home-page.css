@@ -1331,8 +1331,8 @@ html[data-theme='dark'] .hp-essay__img img {
    ve světlém motivu maska podle tuše, v tmavém fresková. Na užší obrazovce nad názvem. */
 .hp-journey.has-image .hp-journey__top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 2rem;
   align-items: center;
 }
 

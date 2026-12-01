@@ -296,11 +296,12 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             </div>
             <div className="hp-journeys__grid">
               <article className={`hp-journey${featuredTrail.info?.image ? ' has-image' : ''}`}>
-                <div className="hp-journey__top">
-                <div className="hp-journey__intro">
+                {/* nadpis přes celou šířku hlavního putování, pod ním vlevo text a vpravo kresba (2026-12-02, majitel) */}
                 <h2 id="hp-journeys-title" className="hp-journey__title">
                   <a href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}>{uiT(featuredTrail.trail.nameKey, locale)}</a>
                 </h2>
+                <div className="hp-journey__top">
+                <div className="hp-journey__intro">
                 <p className="hp-journey__question">{tagline(featuredTrail.info, featuredTrail.trail.descKey)}</p>
                 {featuredTrail.info?.quote && locale === 'cs' ? (
                   <blockquote className="hp-journey__quote">
