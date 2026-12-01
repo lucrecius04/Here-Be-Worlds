@@ -40,6 +40,8 @@ export type FxIsland = {
   y: number;
   r: number;
   climate: Climate | null;
+  /** Počasí: vedlejší nálada je temná (melancholie, zoufalství, útlak…), slunce proráží těžší mraky. */
+  overcast?: boolean;
   landmark: Landmark | null;
   /** Řád společnosti (pohled Řád). */
   order?: Order | null;
@@ -403,6 +405,12 @@ export function createFx(
       stamps.push({ sprite, x, y, w, h, a: (quiet ? alpha * 0.3 : alpha) * fadeQ });
     },
     wipe(color, x, y, w, h, alpha) {
+      // tichý náčrt (ostrov mimo filtr): krycí skvrna by nesla barvu hodnoty (rezavý mrak dusna, indigo bouře)
+      // a svítila by i přes filtr; místo ní slabý šedý otisk jako u razítka (2026-12-02, majitel)
+      if (quiet) {
+        pen.stamp(color, x, y, w, h, alpha);
+        return;
+      }
       const key = `w:${color[0] | 0},${color[1] | 0},${color[2] | 0}`;
       let sprite = sprites.get(key);
       if (!sprite) {

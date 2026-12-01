@@ -39,7 +39,7 @@ describe('znaky Mapy známých světů', () => {
   });
 
   it('pohledy: deset různých, první je čistá mapa, každý má název a otázku v obou jazycích', () => {
-    expect(LENSES.map((l) => l.id)).toEqual(['mapa', 'pocasi', 'moc', 'rad', 'tajemstvi', 'vody', 'kompas', 'proudy', 'vraky', 'prisery']);
+    expect(LENSES.map((l) => l.id)).toEqual(['mapa', 'pocasi', 'moc', 'rad', 'vody', 'kompas', 'proudy', 'vraky', 'tajemstvi', 'prisery']);
     for (const l of LENSES) {
       expect(l.label.cs && l.label.en && l.question.cs && l.question.en, l.id).toBeTruthy();
       expect(isLens(l.id)).toBe(true);

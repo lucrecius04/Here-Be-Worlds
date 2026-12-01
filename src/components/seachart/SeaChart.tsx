@@ -621,6 +621,9 @@ const REAL_WORDS: Record<'cs' | 'en', string[]> = {
   cs: ['realismus', 'spíš realismus', 'na pomezí', 'spíš metafyzično', 'metafyzično'],
   en: ['realism', 'mostly realism', 'in between', 'mostly metaphysical', 'metaphysical'],
 };
+/** Vedlejší nálady, se kterými slunce na ostrově jen proráží těžké mraky (2026-12-02, majitel: u Elden Ringu
+ *  působilo jasné slunce nepatřičně). Anglické klíče z `field-options.ts`. */
+const GLOOMY_MOODS = new Set(['Melancholy', 'Despair', 'Oppression', 'Fear', 'Tension', 'Grotesque', 'Cynicism', 'Alienation', 'Decadence']);
 const islandsWord = (n: number, cs: boolean) => (cs ? (n >= 5 ? `${n} ostrovů` : `${n} ostrovy`) : `${n} islands`);
 
 /** Jedna stránka lodního deníku (citace z eseje a kronik, viz src/lib/voyage-log.ts). */
@@ -2210,6 +2213,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         y: i.y,
         r: i.r * (i.arch ? 1.3 : 1),
         climate: i.climate,
+        overcast: Boolean(i.mood.second && GLOOMY_MOODS.has(i.mood.second.en)),
         landmark: i.landmark,
         order: i.order,
         moral: i.moral,
@@ -2550,11 +2554,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       <DebugPanel target={wrapRef} />
       <div className="sc-bar">
         <div className="sc-lenses" role="toolbar" aria-label={locale === 'cs' ? 'Pohledy mapy' : 'Chart lenses'}>
-          {LENSES.filter((l) => l.id !== 'prisery' || legends.length).map((l) => (
+          {LENSES.filter((l) => l.id !== 'prisery' || legends.length).map((l, k, all) => (
             <button
               key={l.id}
               type="button"
-              className={`sc-lens${lens === l.id && !activeTrail ? ' is-active' : ''}`}
+              className={`sc-lens${lens === l.id && !activeTrail ? ' is-active' : ''}${k > 0 && all[k - 1].group !== l.group ? ' is-group' : ''}`}
               onClick={() => chooseLens(l.id)}
               aria-pressed={lens === l.id && !activeTrail}
               title={t(l.question, locale)}
@@ -3515,13 +3519,6 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
                   ['pocasi', uiT('card.atmosphere', locale), capital(t(sel.mood.main, locale)) + (sel.mood.second ? ` · ${t(sel.mood.second, locale)}` : '')],
                   ['moc', uiT('card.sourceOfPower', locale), capital(t(sel.power, locale))],
                   ['rad', uiT('card.societalOrder', locale), sel.order ? t(ORDERS.find((o) => o.id === sel.order)!.label, locale) : null],
-                  [
-                    'tajemstvi',
-                    uiT('card.ultimateMystery', locale),
-                    sel.mystery?.kind && sel.mystery.holder
-                      ? `${t(sel.mystery.kind, locale)} · ${t(sel.mystery.holder, locale).toLocaleLowerCase(locale)}`
-                      : null,
-                  ],
                   ['vody', locale === 'cs' ? 'Morálka' : 'Morality', <HubBar key="b" value={sel.moral} words={MORAL_WORDS[locale === 'cs' ? 'cs' : 'en']} />],
                   ['kompas', locale === 'cs' ? 'Realita' : 'Reality', <HubBar key="b" value={sel.real} words={REAL_WORDS[locale === 'cs' ? 'cs' : 'en']} />],
                   [
@@ -3537,6 +3534,13 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
                     'vraky',
                     locale === 'cs' ? 'Fundamentální události' : 'Fundamental events',
                     sel.wrecks.length ? `${sel.wrecks.length} ${locale === 'cs' ? (sel.wrecks.length === 1 ? 'vrak' : sel.wrecks.length < 5 ? 'vraky' : 'vraků') : sel.wrecks.length === 1 ? 'wreck' : 'wrecks'}` : null,
+                  ],
+                  [
+                    'tajemstvi',
+                    uiT('card.ultimateMystery', locale),
+                    sel.mystery?.kind && sel.mystery.holder
+                      ? `${t(sel.mystery.kind, locale)} · ${t(sel.mystery.holder, locale).toLocaleLowerCase(locale)}`
+                      : null,
                   ],
                   [
                     'prisery',

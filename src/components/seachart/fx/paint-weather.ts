@@ -195,8 +195,11 @@ const sun = (p: Pen, c: Cell) => {
   const hue = p.hue('jasno');
   const bright = p.pen(hue, 1);
   const soft = p.pen(hue, 2);
-  // teplé světlo rozlité přes ostrov
-  p.stamp(p.washOf(hue, 0.55), cx - 0.04 * w, i.y - 0.12 * w, w * 1.15, w * 0.95, p.dark ? 0.5 : 0.7);
+  // u světa s temnou vedlejší náladou (Elden Ring: úžas a melancholie) slunce jen proráží těžký šedý mrak:
+  // méně záře, paprsky jen zpod mraku, horní půlka slunce schovaná (2026-12-02, majitel)
+  const gloom = i.overcast ? 1 : 0;
+  // teplé světlo rozlité přes ostrov (o něco střídmější než dřív, aby jasno nepůsobilo bezstarostně)
+  p.stamp(p.washOf(hue, 0.55), cx - 0.04 * w, i.y - 0.12 * w, w * 1.15, w * 0.95, (p.dark ? 0.42 : 0.6) * (1 - 0.35 * gloom));
   // slunce za okrajem oblaku vlevo nahoře: dýchá (záře a paprsky se pomalu nadouvají), občas se rozzáří;
   // paprsky se velmi pomalu otáčejí a střídavě slábnou
   const sx = cx - 0.26 * w;
@@ -205,14 +208,16 @@ const sun = (p: Pen, c: Cell) => {
   const pulse = 0.5 + 0.5 * Math.sin(time * 1.45 + seed);
   const flare = c.quiet ? 0 : Math.pow(Math.max(0, Math.sin(time * 0.31 + seed * 1.3)), 8);
   const halo = rs * (6.5 + 2.2 * pulse + 3 * flare);
-  p.stamp(p.dark ? hue : p.washOf(hue, 0.85), sx, sy, halo, halo, (p.dark ? 0.5 : 0.36) + 0.3 * pulse + 0.2 * flare);
-  p.stamp(p.dark ? hue : p.washOf(hue, 0.85), sx, sy, halo * 0.55, halo * 0.55, (p.dark ? 0.45 : 0.3) + 0.35 * pulse + 0.2 * flare);
+  const dim = 1 - 0.4 * gloom;
+  p.stamp(p.dark ? hue : p.washOf(hue, 0.85), sx, sy, halo, halo, ((p.dark ? 0.5 : 0.36) + 0.3 * pulse + 0.2 * flare) * dim);
+  p.stamp(p.dark ? hue : p.washOf(hue, 0.85), sx, sy, halo * 0.55, halo * 0.55, ((p.dark ? 0.45 : 0.3) + 0.35 * pulse + 0.2 * flare) * dim);
   p.stamp(p.dark ? p.washOf(WHITE, 0.55) : hue, sx, sy, rs * 3, rs * 3, Math.min(1, (p.dark ? 0.7 : 0.45) + 0.3 * pulse));
   const turn = time * 0.05 + (seed % 10) * 0.1;
   const rays = Math.max(8, Math.round(14 * Math.min(1, den + 0.15)));
   const strong = p.pen(hue, 0);
   for (let k = 0; k < rays; k += 1) {
     const a = turn + (k / rays) * Math.PI * 2;
+    if (gloom && Math.sin(a) < 0.25) continue; // nahoře je mrak, paprsky padají jen zpod něj
     const glow = 0.5 + 0.5 * Math.sin(time * 0.6 + k * 2.1 + seed);
     const inner = rs + 3 * u;
     const outer = inner + (k % 2 ? 5 : 10) * u * (0.7 + 0.25 * glow + 0.35 * pulse + 0.6 * flare);
@@ -227,7 +232,7 @@ const sun = (p: Pen, c: Cell) => {
     const from = rs + 18 * u;
     const len = (0.32 + 0.1 * k) * w + i.r * 0.5;
     const wave = (time * 0.28 + k * 0.37 + (seed % 7) * 0.1) % 1.4; // nad 1 je vlna za koncem a kužel chvíli jen svítí
-    p.cone(beam, sx + Math.cos(a) * rs, sy + Math.sin(a) * rs, a, len + from, len * 0.17 + rs, ((p.dark ? 0.22 : 0.2) + 0.08 * pulse + 0.12 * flare), wave <= 1 ? wave : -1);
+    p.cone(beam, sx + Math.cos(a) * rs, sy + Math.sin(a) * rs, a, len + from, len * 0.17 + rs, ((p.dark ? 0.22 : 0.2) + 0.08 * pulse + 0.12 * flare) * (1 - 0.3 * gloom), wave <= 1 ? wave : -1);
     dash(pulse > 0.65 || flare > 0.3 ? bright : soft, sx + Math.cos(a) * from, sy + Math.sin(a) * from, sx + Math.cos(a) * (from + len), sy + Math.sin(a) * (from + len), [11, 6, 5, 6], -time * 9 + k * 9, u);
   }
   const disc = p.pen(hue, 0);
@@ -235,7 +240,15 @@ const sun = (p: Pen, c: Cell) => {
   for (let k = 0; k < arc; k += 1) {
     const a0 = (k / arc) * Math.PI * 2;
     const a1 = ((k + 1) / arc) * Math.PI * 2;
+    if (gloom && Math.sin((a0 + a1) / 2) < 0.1) continue; // horní půlku kotouče schová mrak
     seg(disc, sx + Math.cos(a0) * rs, sy + Math.sin(a0) * rs, sx + Math.cos(a1) * rs, sy + Math.sin(a1) * rs);
+  }
+  if (gloom) {
+    // těžký šedý mrak přes horní půlku slunce; okraj se pomalu převaluje
+    const grey = p.dark ? mix(p.paper, p.muted, 0.42) : mix(p.paper, p.muted, 0.38);
+    const half = Math.max(rs * 6.4, w * 0.32);
+    const tall = Math.max(rs * 3.8, w * 0.17);
+    cloudBody(p, grey, sx + half * 0.3, sy - tall, sy + rs * 0.2, half, p.dark ? 0.92 : 0.88, time, seed, w);
   }
   // dva mráčky bez obrysu se kolébají těsně pod sluncem (slunce proráží mraky); neodplouvají
   const puff = p.dark ? p.washOf(WHITE, 0.32) : p.washOf(p.muted, 0.25);
@@ -248,7 +261,7 @@ const sun = (p: Pen, c: Cell) => {
   }
   // krátké zlaté odlesky na moři pod ostrovem se rozsvěcují a hasnou
   const r = rnd(seed + 5);
-  const glints = Math.round(9 * den);
+  const glints = Math.round(9 * den * (1 - 0.5 * gloom));
   for (let k = 0; k < glints; k += 1) {
     const gx = i.x + (r() - 0.5) * w * 0.9;
     const gy = i.y + i.r * (0.75 + r() * 0.7) + 4 * u;

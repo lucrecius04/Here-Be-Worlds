@@ -130,18 +130,20 @@ export type LensId = 'mapa' | 'pocasi' | 'moc' | 'rad' | 'tajemstvi' | 'vody' | 
 /**
  * Pohledy Moře světů. `measures` = co pohled sleduje slovy atlasu (majitel 2026-11-29: z poetického jména musí být
  * hned vidět, o jakou kategorii jde): ukazuje se v hlavičce legendy, v okně u ostrova a v kartě ostrova.
+ * Pořadí a `group` (2026-12-02, majitel): 0 základ · 1 nad ostrovem (nálada, moc, společnost) · 2 souřadnice
+ * (morálka, realita) · 3 mezi ostrovy (témata) · 4 pod hladinou (co se stalo, co se neví, o čem se šeptá).
  */
-export const LENSES: Array<{ id: LensId; label: LocalizedString; question: LocalizedString; measures: LocalizedString | null }> = [
-  { id: 'mapa', label: { cs: 'Ostrovy', en: 'Islands' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' }, measures: null },
-  { id: 'pocasi', label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Jaká nálada převládá na ostrově?', en: 'What mood prevails on the island?' }, measures: { cs: 'nálada', en: 'mood' } },
-  { id: 'moc', label: { cs: 'Moc', en: 'Power' }, question: { cs: 'Odkud se bere moc?', en: 'Where does power come from?' }, measures: { cs: 'původ moci', en: 'source of power' } },
-  { id: 'rad', label: { cs: 'Řád', en: 'Order' }, question: { cs: 'Jak je společnost uspořádaná?', en: 'How is society ordered?' }, measures: { cs: 'struktura společnosti', en: 'societal order' } },
-  { id: 'tajemstvi', label: { cs: 'Tajemství', en: 'Mystery' }, question: { cs: 'Co svět nikdy neřekne?', en: 'What will the world never tell?' }, measures: { cs: 'hlavní tajemství', en: 'ultimate mystery' } },
-  { id: 'vody', label: { cs: 'Vody', en: 'Waters' }, question: { cs: 'Jak jednoznačná je morálka?', en: 'How clear-cut is morality?' }, measures: { cs: 'morálka', en: 'morality' } },
-  { id: 'kompas', label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' }, measures: { cs: 'realita', en: 'reality' } },
-  { id: 'proudy', label: { cs: 'Proudy', en: 'Currents' }, question: { cs: 'Které téma světy spojuje?', en: 'Which theme joins the worlds?' }, measures: { cs: 'témata', en: 'themes' } },
-  { id: 'vraky', label: { cs: 'Vraky', en: 'Wrecks' }, question: { cs: 'Co stojí v základech světa?', en: 'What lies in the foundations of the world?' }, measures: { cs: 'fundamentální události', en: 'fundamental events' } },
-  { id: 'prisery', label: { cs: 'Příšery', en: 'Monsters' }, question: { cs: 'Co si sousední světy vyprávějí podobně?', en: 'What story do neighbouring worlds share?' }, measures: { cs: 'společný motiv', en: 'shared motif' } },
+export const LENSES: Array<{ id: LensId; group: number; label: LocalizedString; question: LocalizedString; measures: LocalizedString | null }> = [
+  { id: 'mapa', group: 0, label: { cs: 'Ostrovy', en: 'Islands' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' }, measures: null },
+  { id: 'pocasi', group: 1, label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Jaká nálada převládá na ostrově?', en: 'What mood prevails on the island?' }, measures: { cs: 'nálada', en: 'mood' } },
+  { id: 'moc', group: 1, label: { cs: 'Moc', en: 'Power' }, question: { cs: 'Odkud se bere moc?', en: 'Where does power come from?' }, measures: { cs: 'původ moci', en: 'source of power' } },
+  { id: 'rad', group: 1, label: { cs: 'Řád', en: 'Order' }, question: { cs: 'Jak je společnost uspořádaná?', en: 'How is society ordered?' }, measures: { cs: 'struktura společnosti', en: 'societal order' } },
+  { id: 'vody', group: 2, label: { cs: 'Vody', en: 'Waters' }, question: { cs: 'Jak jednoznačná je morálka?', en: 'How clear-cut is morality?' }, measures: { cs: 'morálka', en: 'morality' } },
+  { id: 'kompas', group: 2, label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' }, measures: { cs: 'realita', en: 'reality' } },
+  { id: 'proudy', group: 3, label: { cs: 'Proudy', en: 'Currents' }, question: { cs: 'Které téma světy spojuje?', en: 'Which theme joins the worlds?' }, measures: { cs: 'témata', en: 'themes' } },
+  { id: 'vraky', group: 4, label: { cs: 'Vraky', en: 'Wrecks' }, question: { cs: 'Co stojí v základech světa?', en: 'What lies in the foundations of the world?' }, measures: { cs: 'fundamentální události', en: 'fundamental events' } },
+  { id: 'tajemstvi', group: 4, label: { cs: 'Tajemství', en: 'Mystery' }, question: { cs: 'Co svět nikdy neřekne?', en: 'What will the world never tell?' }, measures: { cs: 'hlavní tajemství', en: 'ultimate mystery' } },
+  { id: 'prisery', group: 4, label: { cs: 'Příšery', en: 'Monsters' }, question: { cs: 'Co si sousední světy vyprávějí podobně?', en: 'What story do neighbouring worlds share?' }, measures: { cs: 'společný motiv', en: 'shared motif' } },
 ];
 
 export const isLens = (v: string | null | undefined): v is LensId => LENSES.some((l) => l.id === v);
