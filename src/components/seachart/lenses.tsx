@@ -716,13 +716,13 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
   } else if (lens === 'vody') {
     body = (
       <>
-        <Scale value={i.moral} poles={POLES.vody[locale]} word={t(WATER_WORDS[Math.max(0, Math.min(4, i.moral))], locale)} style={tone(`m${i.moral}`)} />
+        <Scale value={i.moral} poles={POLES.vody[locale]} word={`${capital(t(WATER_WORDS[Math.max(0, Math.min(4, i.moral))], locale))}.`} style={tone(`m${i.moral}`)} />
       </>
     );
   } else if (lens === 'kompas') {
     body = (
       <>
-        <Scale value={i.real} poles={POLES.kompas[locale]} word={t(COMPASS_WORDS[Math.max(0, Math.min(4, i.real))], locale)} style={tone(`r${i.real}`)} />
+        <Scale value={i.real} poles={POLES.kompas[locale]} word={`${capital(t(COMPASS_WORDS[Math.max(0, Math.min(4, i.real))], locale))}.`} style={tone(`r${i.real}`)} />
       </>
     );
   } else if (lens === 'vraky') {

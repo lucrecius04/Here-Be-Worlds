@@ -371,8 +371,25 @@ export function islandShape(id: string, cx: number, cy: number, r: number, archi
   const sky: [number, number] = [f(cx + Math.cos(skyAngle) * (edge + reach * 0.5 + 9)), f(cy + Math.sin(skyAngle) * (edge + reach * 0.5 + 9))];
   // kompas západně, mimo jméno pod ostrovem; bod leží těsně za pobřežím (ne až za linkami hloubky, které v pohledu
   // Kompas ustoupí), růžici od něj odsune malíř podle její velikosti (2026-12-01, majitel: kompasy byly daleko)
+  // bod hledá skutečný okraj pobřeží v pásu široko jako růžice (souostroví a výběžky pobřeží sahají dál než
+  // poloměr), aby růžice do ostrova nezasahovala (2026-12-01, majitel)
   const compassAngle = 2.95;
-  const compass: [number, number] = [f(cx + Math.cos(compassAngle) * (edge + 5)), f(cy + Math.sin(compassAngle) * (edge + 5))];
+  const dirX = Math.cos(compassAngle);
+  const dirY = Math.sin(compassAngle);
+  let support = edge;
+  let found = false;
+  land.forEach((p, i) => {
+    for (const [x, y] of ring(p.x, p.y, p.r, profs[i], 0, 96)) {
+      const rx = x - cx;
+      const ry = y - cy;
+      const along = rx * dirX + ry * dirY;
+      if (Math.abs(rx * dirY - ry * dirX) < 24 && (!found || along > support)) {
+        support = along;
+        found = true;
+      }
+    }
+  });
+  const compass: [number, number] = [f(cx + dirX * (support + 6)), f(cy + dirY * (support + 6))];
   const avoid = [...(opts.harbours ?? []), ...(fog ? [fog.angle, fog.angle - spec!.half, fog.angle + spec!.half] : [])];
   const reefs = reefPoints(id, land, cx, cy, r, archipelago, opts.reefs ?? 0, avoid);
   return { coast, depths, myth, fog, foot, crest, crestSize, sky, reefs, compass };
