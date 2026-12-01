@@ -2284,8 +2284,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
     const map = new Map<string, Map<number, CSSProperties>>();
     for (const i of islands) {
       for (const w of i.wrecks) {
-        if (band && w.band !== band) continue;
-        if (wreckOpen && wreckOpen.island !== i.id) continue;
+        const focus = wreckOpen?.island ?? note;
+        if (focus ? focus !== i.id : band && w.band !== band) continue;
         const h = LENS_HUES[w.band];
         if (!h) continue;
         const lines = map.get(i.id) ?? new Map<number, CSSProperties>();
@@ -2294,7 +2294,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       }
     }
     return map;
-  }, [lens, lensOn, islands, keyHover, only, wreckOpen]);
+  }, [lens, lensOn, islands, keyHover, only, wreckOpen, note]);
   const focusIds = useMemo(() => {
     if (sel) return new Set([sel.id, ...sel.kin.map((k) => k.id)]);
     if (activeTrail) return new Set(activeTrail.stops);

@@ -44,7 +44,10 @@ export function WreckMarks({ islands, upp, band, open, island }: WreckMarksProps
       {islands.map((i) =>
         i.wrecks.map((w) => {
           const isOpen = open?.island === i.id && open.key === w.key;
-          const dim = (band && w.band !== band) || (island && island !== i.id) || (open && open.island !== i.id);
+          /* otevřený ostrov ukáže všechny své vraky i přes filtr pásma (2026-12-01, majitel: při listování
+             se jinak kroužek u vraků mimo filtr ztrácel a nebylo jasné proč) */
+          const focus = open?.island ?? island;
+          const dim = focus ? focus !== i.id : Boolean(band && w.band !== band);
           return (
             <g key={`${i.id}:${w.key}`} className={`sc-wreck sc-wreck--${w.band}${dim ? ' is-dim' : ''}${isOpen ? ' is-open' : ''}`} style={tone(w.band)}>
               {isOpen ? <circle className="sc-wreck__ring" cx={w.x} cy={w.y - size * 0.12} r={size * 0.72} /> : null}
