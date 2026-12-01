@@ -296,11 +296,13 @@ type IslandsProps = {
   /** Nově zmapované ostrovy, které se teprve vynoří (leží v mlze), a zda už se vynořují. */
   emerging?: Set<string>;
   rising?: boolean;
+  /** Pohled Vraky: linky hloubky, na kterých leží vrak (ostrov → linka → barva pásma stáří). */
+  wreckLines?: Map<string, Map<number, CSSProperties>> | null;
 };
 
 /* Základní mapa je čistá: ostrov, linky hloubky a mýtický čas. Všechno ostatní (počasí, dominanta, tajemství,
    vody, kompas) patří pohledům a kreslí se ve vrchní vrstvě (`LensMarks`). */
-const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds, selected, hovered, labels, onPick, onHover, emerging, rising }: IslandsProps) {
+const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds, selected, hovered, labels, onPick, onHover, emerging, rising, wreckLines }: IslandsProps) {
   const dimmed = (id: string) => (focusIds ? !focusIds.has(id) : false);
   const em = (id: string) => (emerging?.has(id) ? (rising ? ' is-emerging is-rising' : ' is-emerging') : '');
   // Moře mělčích ostrovů se kreslí přes moře hlubších, takže se linky sousedů nekříží.
@@ -314,8 +316,15 @@ const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds
           return (
             <g key={i.id} className={`sc-sea-of${dimmed(i.id) ? ' is-dim' : ''}${em(i.id)}`} style={styles.get(i.id)}>
               {/* od nejvzdálenější linky k pobřeží: výplň v barvě papíru spojí linky souostroví do jednoho obrysu */}
-              {sh.myth ? <path d={sh.myth} className="sc-water sc-water--myth" /> : null}
-              {sh.depths.map((d, k) => <path key={k} d={d} className="sc-water" style={{ '--k': k } as CSSProperties} />).reverse()}
+              {sh.myth ? (
+                <path d={sh.myth} className={`sc-water sc-water--myth${wreckLines?.get(i.id)?.has(-1) ? ' is-wreck' : ''}`} style={wreckLines?.get(i.id)?.get(-1)} />
+              ) : null}
+              {sh.depths
+                .map((d, k) => {
+                  const w = wreckLines?.get(i.id)?.get(k);
+                  return <path key={k} d={d} className={`sc-water${w ? ' is-wreck' : ''}`} style={{ '--k': k, ...w } as CSSProperties} />;
+                })
+                .reverse()}
             </g>
           );
         })}
@@ -2267,6 +2276,25 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
     }
     return map.size ? map : null;
   }, [lensOn, lens, islands, current, litWorlds]);
+  /* pohled Vraky: rozsvítí se jen linky hloubky, na kterých vrak leží, v barvě jeho pásma stáří (filtr z legendy
+     nechá svítit jen linky vybraného pásma) */
+  const wreckLines = useMemo(() => {
+    if (lens !== 'vraky' || !lensOn) return null;
+    const band = keyHover ?? only;
+    const map = new Map<string, Map<number, CSSProperties>>();
+    for (const i of islands) {
+      for (const w of i.wrecks) {
+        if (band && w.band !== band) continue;
+        if (wreckOpen && wreckOpen.island !== i.id) continue;
+        const h = LENS_HUES[w.band];
+        if (!h) continue;
+        const lines = map.get(i.id) ?? new Map<number, CSSProperties>();
+        if (!lines.has(w.ring)) lines.set(w.ring, hueStyle(h.light, h.dark));
+        map.set(i.id, lines);
+      }
+    }
+    return map;
+  }, [lens, lensOn, islands, keyHover, only, wreckOpen]);
   const focusIds = useMemo(() => {
     if (sel) return new Set([sel.id, ...sel.kin.map((k) => k.id)]);
     if (activeTrail) return new Set(activeTrail.stops);
@@ -2685,6 +2713,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             onHover={setHovered}
             emerging={emergingSet}
             rising={emergeFrom > 0}
+            wreckLines={wreckLines}
           />
 
           {/* ostrov, který právě mapujeme: místo ke klepnutí (obrys a štítek jsou ve vrchní vrstvě) */}
@@ -2796,11 +2825,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             {[0, 1, 2, 3, 4].map((k) => (
               <rect key={k} x={1290 + k * 44} y={904} width={44} height={6} className={k % 2 ? 'sc-scale__light' : 'sc-scale__dark'} />
             ))}
-            {/* „blízko“ od začátku prvního dílku, „daleko“ od začátku předposledního (majitel) */}
+            {/* „blízko“ začíná se začátkem měřítka, „daleko“ končí s jeho koncem (majitel 2026-12-01) */}
             <text x={1290} y={928} className="sc-scale__lab">
               {locale === 'cs' ? 'BLÍZKO' : 'NEAR'}
             </text>
-            <text x={1290 + 3 * 44} y={928} className="sc-scale__lab">
+            <text x={1290 + 5 * 44} y={928} textAnchor="end" className="sc-scale__lab">
               {locale === 'cs' ? 'DALEKO' : 'FAR'}
             </text>
             <text x={1290} y={892} className="sc-scale__note">

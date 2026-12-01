@@ -4324,15 +4324,18 @@ html.sc-locked body {
   visibility: visible;
 }
 
-/* a jsou tu hlavní věcí (2026-11-30, majitel): sytější a silnější, vnější (starší) linky blednou pomaleji */
+/* a svítí jen ty, na kterých vrak leží (2026-12-01, majitel): linka v barvě pásma stáří, ostatní linky tiše jako
+   v ostatních pohledech, takže je vidět, do jaké hloubky dějin vrak patří */
 .sc-frame.is-lens[data-lens='vraky'] .sc-water {
-  stroke: color-mix(in oklch, var(--sc-ink) 78%, var(--sc-chart));
-  stroke-width: 1.35;
-  stroke-opacity: max(0.32, calc(0.95 - 0.06 * var(--k, 0)));
+  stroke-opacity: max(0.12, calc(0.42 - 0.04 * var(--k, 0)));
 }
-.sc-frame.is-lens[data-lens='vraky'] .sc-water--myth {
-  stroke-width: 2;
-  stroke-opacity: 0.9;
+.sc-frame.is-lens[data-lens='vraky'] .sc-water.is-wreck {
+  stroke: var(--hue);
+  stroke-width: 1.7;
+  stroke-opacity: 0.92;
+}
+.sc-frame.is-lens[data-lens='vraky'] .sc-water--myth.is-wreck {
+  stroke-width: 2.3;
 }
 
 .sc-note {

@@ -116,11 +116,11 @@ const islands = published
 
 /* Vraky (pohled Vraky): fundamentální události z Hlubiny času, každá na lince hloubky podle svého stáří. */
 const plainIslands = islands.map((i) => ({ id: i.id, x: i.x, y: i.y, r: i.r, arch: i.arch }));
-const wrecks: Record<string, Array<Omit<ReturnType<typeof worldWrecks>[number], 'text' | 'ring'> & { x: number; y: number }>> = {};
+const wrecks: Record<string, Array<Omit<ReturnType<typeof worldWrecks>[number], 'text'> & { x: number; y: number }>> = {};
 for (const i of islands) {
   const list = worldWrecks(i.id);
   const spots = wreckSpots(plainIslands.find((p) => p.id === i.id)!, list.map((w) => w.ring), i.depth, i.myth, plainIslands);
-  wrecks[i.id] = list.map(({ text: _text, ring: _ring, ...w }, k) => ({ ...w, x: spots[k].x, y: spots[k].y }));
+  wrecks[i.id] = list.map(({ text: _text, ...w }, k) => ({ ...w, x: spots[k].x, y: spots[k].y }));
 }
 
 /* Proudy: témata, která sdílí aspoň tři ostrovy (s menším počtem by proud byl jen spojnicí). */

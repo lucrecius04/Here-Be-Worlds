@@ -2,7 +2,11 @@
 
 Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje `CLAUDE.md`. Tady je jen to, co z něj nevyčteš: rozpracované a odložené věci, nápady čekající na rozhodnutí a tipy k prostředí. Po větším kusu práce soubor aktualizovat, hotové položky mazat.
 
-Naposledy aktualizováno: 2026-11-30.
+Naposledy aktualizováno: 2026-12-01.
+
+## Co se dělalo 2026-12-01
+
+- Vraky: svítí jen linka hloubky, na které vrak leží, v barvě pásma stáří (B24). Měřítko: „daleko“ končí s koncem měřítka. Čeká na zkoušku majitele. Pořád nerozhodnuto: tmavá koule tajemství, zatmění, nebo bílá mlha (`?koule=mlha`).
 
 ## Co se dělalo 2026-11-30: pohled Počasí po testu na PC
 

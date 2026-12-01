@@ -63,6 +63,8 @@ export type WreckMark = {
   anchor: string;
   band: 'myth' | 'pradavno' | 'davno' | 'nedavno';
   myth: boolean;
+  /** Linka hloubky, na které vrak leží (index od pobřeží; −1 = tečkovaná linka mýtického času). */
+  ring: number;
   x: number;
   y: number;
 };
