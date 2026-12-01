@@ -2301,7 +2301,7 @@
             "en": "Surreal tragedy",
             "cs": "Surrealistická tragédie"
           },
-          "yearRange": "2005–2019",
+          "yearRange": "2005–2026",
           "note": {
             "en": "choices that hurt",
             "cs": "volby, které bolí"
@@ -5642,7 +5642,7 @@
             "en": "Surreal tragedy",
             "cs": "Surrealistická tragédie"
           },
-          "yearRange": "2005–2019",
+          "yearRange": "2005–2026",
           "note": {
             "en": "a town that judges",
             "cs": "město, které soudí"
@@ -6285,7 +6285,7 @@
             "en": "Surreal tragedy",
             "cs": "Surrealistická tragédie"
           },
-          "yearRange": "2005–2019",
+          "yearRange": "2005–2026",
           "note": {
             "en": "a city and its ideologies",
             "cs": "město a jeho ideologie"
@@ -6521,7 +6521,7 @@
             "en": "Surreal tragedy",
             "cs": "Surrealistická tragédie"
           },
-          "yearRange": "2005–2019",
+          "yearRange": "2005–2026",
           "note": {
             "en": "community and guilt",
             "cs": "komunita a vina"
@@ -8071,7 +8071,7 @@
             "en": "Surreal tragedy",
             "cs": "Surrealistická tragédie"
           },
-          "yearRange": "2005–2019",
+          "yearRange": "2005–2026",
           "note": {
             "en": "the game as theater",
             "cs": "hra jako divadlo"
@@ -8453,10 +8453,10 @@
       "studios": [
         "Ice-Pick Lodge"
       ],
-      "yearRange": "2005–2019",
+      "yearRange": "2005–2026",
       "canonScope": {
-        "en": "Pathologic, Classic HD, and Pathologic 2",
-        "cs": "Pathologic, Classic HD a Pathologic 2"
+        "en": "Pathologic, Classic HD, The Marble Nest, Pathologic 2, and Pathologic 3",
+        "cs": "Pathologic, Classic HD, The Marble Nest, Pathologic 2 a Pathologic 3"
       },
       "universe": [
         {

@@ -405,11 +405,12 @@
     "pathologic": {
       "present": "Den 12",
       "events": [
-        { "ago": 0.0301, "when": "Den 1", "kind": "origin", "text": "Smrt Šimona Kaina a vražda Isidora Buracha" },
+        { "ago": 0.0301, "when": "Den 1", "kind": "origin", "game": "Pathologic, Pathologic 2 a Pathologic 3", "text": "Smrt Šimona Kaina a vražda Isidora Buracha" },
         { "ago": 0.0246, "when": "Den 3", "kind": "catastrophe", "text": "Písečný mor, uzavření nádraží" },
         { "ago": 0.0137, "when": "Den 7", "kind": "turn", "text": "Inkvizitorka přebírá moc nad městem" },
         { "ago": 0.0082, "when": "Den 9", "kind": "catastrophe", "text": "Armáda generála Bloka a stanné právo" },
-        { "ago": 0, "when": "Den 12", "kind": "game", "game": "Pathologic", "text": "Velká rada rozhodne o Městě a Mnohostěnu" }
+        { "ago": 0.0055, "when": "Den 10", "kind": "game", "game": "Pathologic: The Marble Nest", "text": "The Marble Nest: Bakalář v časové smyčce desátého dne" },
+        { "ago": 0, "when": "Den 12", "kind": "game", "game": "Pathologic, Pathologic 2 a Pathologic 3", "text": "Velká rada rozhodne o Městě a Mnohostěnu" }
       ]
     },
     "pentiment": {
