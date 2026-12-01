@@ -22,7 +22,7 @@ import { CLIMATES, LANDMARKS, LENSES, LENS_HUES, ORDERS, isLens, FOG_WORDS, WATE
 import type { Climate, Landmark, LensId, Order } from '../../lib/sea-signs';
 import { LensIcon, LensKey, LensMarks, LensNote, lensGroups, lensValues } from './lenses';
 import type { Legend, WreckMark } from './lenses';
-import { LegendHits, LegendMarks, TalePanel, WreckHits, WreckMarks, WreckNote } from './depths';
+import { LegendHits, LegendMarks, TalePanel, WreckHits, WreckMarks, WreckNote, WRECK_PX } from './depths';
 import { FxLayer } from './fx/FxLayer';
 import type { FxFlow, FxFrame, FxIsland, FxLens } from './fx/FxLayer';
 import { ClimateGlyph, Compass, LandmarkGlyph, MysteryGlyph } from './glyphs';
@@ -1462,6 +1462,19 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
     [stopSail, islands, flyTo, fitAll, size, narrow, aspect],
   );
 
+  /* témata ve výběru proudu podle abecedy; šipky Předchozí / Další proud jdou po tomto pořadí dokola */
+  const sortedThemes = useMemo(() => [...themes].sort((a, b) => t(a.label, locale).localeCompare(t(b.label, locale), locale)), [themes, locale]);
+  const stepCurrent = useCallback(
+    (dir: number) => {
+      const n = sortedThemes.length;
+      if (!n) return;
+      const k = current ? sortedThemes.findIndex((th) => th.slug === current) : -1;
+      const next = k < 0 ? (dir > 0 ? 0 : n - 1) : (k + dir + n) % n;
+      startCurrent(sortedThemes[next].slug);
+    },
+    [sortedThemes, current, startCurrent],
+  );
+
   const startVoyage = useCallback(
     (id: string | null) => {
       stopSail();
@@ -2879,7 +2892,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
           {lens === 'proudy' && currentTheme && currentLabelLeg >= 0 ? (
             <g className="sc-current" aria-hidden="true">
               <path id="sc-current-label" d={currentLabelD} className="sc-current__guide" />
-              <text className="sc-current__name" style={{ fontSize: 12 * upp }} dy={-15 * upp}>
+              <text className="sc-current__name" style={{ fontSize: 16 * upp }} dy={-Math.max(18 * upp, Math.max(14, 26 * upp) * 0.6 + 6 * upp)}>
                 <textPath href="#sc-current-label" startOffset="50%" textAnchor="middle">
                   {locale === 'cs' ? 'proud' : 'current'} · {t(currentTheme.label, locale).toLocaleLowerCase(locale)}
                 </textPath>
@@ -3068,18 +3081,31 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
               </button>
             </>
           ) : lens === 'proudy' ? (
-            <label className="sc-key__pick">
-              <select value={current ?? ''} onChange={(e) => startCurrent(e.target.value || null)} aria-label={locale === 'cs' ? 'Téma' : 'Theme'}>
-                <option value="">{locale === 'cs' ? 'Vyber téma' : 'Choose a theme'}</option>
-                {[...themes]
-                  .sort((a, b) => t(a.label, locale).localeCompare(t(b.label, locale), locale))
-                  .map((th) => (
+            <>
+              <label className="sc-key__pick">
+                <select value={current ?? ''} onChange={(e) => startCurrent(e.target.value || null)} aria-label={locale === 'cs' ? 'Téma' : 'Theme'}>
+                  <option value="">{locale === 'cs' ? 'Vyber téma' : 'Choose a theme'}</option>
+                  {sortedThemes.map((th) => (
                     <option key={th.slug} value={th.slug}>
                       {t(th.label, locale)} ({th.count})
                     </option>
                   ))}
-              </select>
-            </label>
+                </select>
+              </label>
+              {/* předchozí a další proud v pořadí výběru (2026-12-01, majitel) */}
+              {sortedThemes.length > 1 ? (
+                <div className="sc-key__steps">
+                  <button type="button" onClick={() => stepCurrent(-1)}>
+                    <span aria-hidden="true">‹ </span>
+                    {locale === 'cs' ? 'Předchozí' : 'Previous'}
+                  </button>
+                  <button type="button" onClick={() => stepCurrent(1)}>
+                    {locale === 'cs' ? 'Další' : 'Next'}
+                    <span aria-hidden="true"> ›</span>
+                  </button>
+                </div>
+              ) : null}
+            </>
           ) : null}
         </LensKey>
         <div className="sc-controls__col">
@@ -3165,6 +3191,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             base={base}
             at={{ x: (openedWreck.x - view.x) / viewUpp, y: (openedWreck.y - view.y) / viewUpp }}
             frame={size}
+            reach={(Math.max(13, WRECK_PX * upp) / viewUpp) * 1.25 + 14}
             onStep={(dir) => {
               const k = wreckIsland.wrecks.findIndex((w) => w.key === openedWreck.key) + dir;
               const next = wreckIsland.wrecks[k];

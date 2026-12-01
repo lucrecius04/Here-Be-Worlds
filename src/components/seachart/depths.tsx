@@ -98,6 +98,8 @@ type WreckNoteProps = {
   /** Poloha vraku v pixelech rámu. */
   at: { x: number; y: number };
   frame: { w: number; h: number };
+  /** Kam až od vraku sahá jeho kresba s bublinou kalu (px); okno začíná až za ní. */
+  reach?: number;
   onStep: (dir: -1 | 1) => void;
   onIsland: () => void;
   onClose: () => void;
@@ -114,7 +116,7 @@ function sinceText(w: WreckMark, locale: Locale): string {
   return age;
 }
 
-export function WreckNote({ island: i, wreck: w, locale, base, at, frame, onStep, onIsland, onClose }: WreckNoteProps) {
+export function WreckNote({ island: i, wreck: w, locale, base, at, frame, reach = 18, onStep, onIsland, onClose }: WreckNoteProps) {
   const cs = locale === 'cs';
   const k = i.wrecks.findIndex((x) => x.key === w.key);
   // na úzkém rámu (telefon) okno přes celou šířku: nahoře, když je vrak v dolní polovině, jinak dole přes ovládání
@@ -122,8 +124,10 @@ export function WreckNote({ island: i, wreck: w, locale, base, at, frame, onStep
   const half = Math.min(160, (frame.w - 16) / 2);
   const left = narrow ? frame.w / 2 : Math.min(Math.max(at.x, half + 8), Math.max(half + 8, frame.w - half - 8));
   const below = narrow ? at.y < frame.h * 0.5 : at.y < frame.h * 0.48;
-  const top = narrow ? 8 : Math.min(at.y + 18, frame.h - 80);
-  const bottom = narrow ? 8 : Math.max(frame.h - at.y + 18, 8);
+  // okno nesmí zakrýt bublinu kolem vraku (2026-12-01, majitel)
+  const gap = Math.max(18, reach);
+  const top = narrow ? 8 : Math.min(at.y + gap, frame.h - 80);
+  const bottom = narrow ? 8 : Math.max(frame.h - at.y + gap, 8);
   const style: CSSProperties = narrow
     ? below
       ? { left, bottom, width: frame.w - 16, maxHeight: frame.h * 0.5 }

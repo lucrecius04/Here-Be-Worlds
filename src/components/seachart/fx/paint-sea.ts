@@ -230,24 +230,28 @@ export const paintFlow: FlowPainter = (p, c) => {
   const { flow, seed, u, time, den } = c;
   const hue = p.hue('proud');
   const line = p.lineOf(hue);
-  const tr = p.keep(`proud:${flow.id}`, () => track(smooth(flow.pts), 2.5));
+  // po přiblížení jemnější krok trasy, ať se proudnice nelámou do viditelných úseček
+  const step = u < 0.5 ? 1 : 2.5;
+  const tr = p.keep(`proud:${flow.id}:${step}`, () => track(smooth(flow.pts), step));
   const n = tr.x.length;
   if (n < 3) return;
   // voda proudu: zrnitý tón po celé délce, otisky těsně za sebou, aby nevznikaly korálky
   const wash = p.washOf(hue, 0.5);
   const width = Math.max(14, 26 * u);
-  for (let s = 0; s < tr.len; s += Math.max(6, width * 0.42)) {
+  // krok podle šířky pruhu, ne pevný: po přiblížení by jinak otisky ležely daleko od sebe a okraj proudu by byl zubatý
+  for (let s = 0; s < tr.len; s += width * 0.22) {
     const k = Math.min(n - 1, Math.round((s / tr.len) * (n - 1)));
     p.stamp(wash, tr.x[k], tr.y[k], width * 1.4, width * 1.4, p.dark ? 0.3 : 0.36);
   }
   // proudnice: u ostrovů od sebe, mezi nimi u sebe; každá se trochu vlní po svém
   const strands = den < 0.6 ? 3 : 4;
-  const spacing = 5 * u;
+  // rozestup proudnic roste s pruhem vody, takže zblízka vypadá proud stejně jako z dálky, jen větší
+  const spacing = width * 0.19;
   const end = 5 * u;
   const pos = (k: number, j: number): [number, number] => {
     const f = tr.s[k] / tr.len;
     const spread = 0.7 + 0.8 * (1 - Math.sin(Math.PI * f));
-    const wob = (noise(tr.s[k] / 38 + j * 3.7, seed) - 0.5) * 2.4 * u;
+    const wob = (noise(tr.s[k] / 38 + j * 3.7, seed) - 0.5) * width * 0.09;
     const off = (j - (strands - 1) / 2) * spacing * spread + wob;
     return [tr.x[k] + tr.nx[k] * off, tr.y[k] + tr.ny[k] * off];
   };
@@ -257,23 +261,50 @@ export const paintFlow: FlowPainter = (p, c) => {
   const head = p.pen(line, 0);
   const dash = 9 * u;
   const period = 40 * u;
+  /* poloha na proudnici v libovolném místě trasy (mezi vzorky lineárně): čárky se kreslí přesně, ne po
+     úsecích trasy; dřív po přiblížení čárka kratší než krok trasy přeskakovala po úsecích a proud blikal
+     (2026-12-01, majitel) */
+  const at = (sv: number, j: number): [number, number] => {
+    const f = Math.min(n - 1.001, Math.max(0, sv / step));
+    const k = Math.floor(f);
+    const r = f - k;
+    const [ax, ay] = pos(k, j);
+    const [bx, by] = pos(k + 1, j);
+    return [ax + (bx - ax) * r, ay + (by - ay) * r];
+  };
+  const piece = (b: number[], j: number, s0: number, s1: number) => {
+    const parts = Math.max(1, Math.ceil((s1 - s0) / Math.max(0.4, u * 1.5)));
+    let [px, py] = at(s0, j);
+    for (let q = 1; q <= parts; q += 1) {
+      const [x, y] = at(s0 + ((s1 - s0) * q) / parts, j);
+      seg(b, px, py, x, y);
+      px = x;
+      py = y;
+    }
+  };
   for (let j = 0; j < strands; j += 1) {
     const middle = j > 0 && j < strands - 1;
     const speed = (21 + ((seed + j * 17) % 9)) * u;
     const shift = ((seed * 7 + j * 131) % 100) / 100 * period;
+    // proudnice sama
     let [px, py] = pos(0, j);
+    const base = middle ? inner : hair;
     for (let k = 1; k < n; k += 1) {
       const [x, y] = pos(k, j);
-      const s = tr.s[k];
-      if (s > end && s < tr.len - end) {
-        // rozjasněná čárka pluje po směru proudu: vpředu nejsilnější, dozadu slábne
-        const ph = (((s - time * speed - shift) % period) + period) % period;
-        if (ph < dash && ph > dash * 0.62) seg(head, px, py, x, y);
-        else if (ph < dash) seg(lit, px, py, x, y);
-        else seg(middle ? inner : hair, px, py, x, y);
-      }
+      const sv = tr.s[k];
+      if (sv > end && sv < tr.len - end) seg(base, px, py, x, y);
       px = x;
       py = y;
+    }
+    // rozjasněné čárky plují po směru proudu: vpředu nejsilnější, dozadu slábnou
+    const lead = (((time * speed + shift) % period) + period) % period;
+    for (let s1 = lead; s1 < tr.len + dash; s1 += period) {
+      const a = Math.max(end, s1 - dash);
+      const z = Math.min(tr.len - end, s1);
+      if (z <= a) continue;
+      const mid = Math.max(a, z - dash * 0.38);
+      if (mid > a) piece(lit, j, a, mid);
+      piece(head, j, mid, z);
     }
   }
 };

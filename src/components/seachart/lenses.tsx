@@ -616,6 +616,15 @@ type NoteProps = {
 
 const capital = (v: string) => (v ? v[0].toLocaleUpperCase('cs') + v.slice(1) : v);
 
+/** „U ostrova žije jedna příšera“, „dvě příšery“, „pět příšer“ (2026-12-01, majitel). */
+function monstersLine(n: number, cs: boolean): string {
+  if (!cs) return n === 1 ? 'One monster lives by this island' : `${n} monsters live by this island`;
+  const words = ['', 'jedna', 'dvě', 'tři', 'čtyři'];
+  if (n === 1) return 'U ostrova žije jedna příšera';
+  if (n <= 4) return `U ostrova žijí ${words[n]} příšery`;
+  return `U ostrova žije ${n} příšer`;
+}
+
 export function LensNote({ lens, island: i, locale, at, frame, themes, current, mysteryHref, onTheme, onCard, onClose, legends = [], onWreck, onLegend }: NoteProps) {
   const cs = locale === 'cs';
   const def = LENSES.find((l) => l.id === lens)!;
@@ -706,7 +715,7 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
     const mine = legends.filter((l) => i.legends.includes(l.id));
     body = mine.length ? (
       <>
-        <p className="sc-note__sub">{cs ? 'Ostrov patří k legendě' : 'The island belongs to the legend'}</p>
+        <p className="sc-note__sub">{monstersLine(mine.length, cs)}</p>
         {mine.map((l) => (
           <button key={l.id} type="button" className="sc-note__legend" onClick={() => onLegend?.(l.id)}>
             <svg viewBox="-19 -15 38 22" aria-hidden="true">

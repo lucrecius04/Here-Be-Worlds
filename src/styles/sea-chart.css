@@ -3540,6 +3540,56 @@ html.sc-locked body {
   color: var(--color-ink);
 }
 
+/* výběry na Moři bez šipky prohlížeče (ta se v tmavém motivu pod kurzorem rozsvítí světlým polem) a se
+   stejnou tenkou šipkou jako katalog a putování (2026-12-01, majitel) */
+.sc-voyage-pick select,
+.sc-current-pick select,
+.sc-key__pick select {
+  appearance: none;
+  background-color: transparent;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 9px) 55%,
+    calc(100% - 4px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.sc-voyage-pick select:hover,
+.sc-key__pick select:hover {
+  border-bottom-color: var(--sc-ink);
+}
+
+/* proud: předchozí a další téma pod výběrem */
+.sc-key__steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.15rem 0.3rem 0.25rem;
+}
+
+.sc-key__steps button {
+  appearance: none;
+  margin: 0;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.sc-key__steps button:hover,
+.sc-key__steps button:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .lg-lens {
   fill: none;
   stroke: var(--sc-ink);
@@ -3678,8 +3728,9 @@ html.sc-locked body {
 
 .sc-note__themes button {
   padding: 0.18rem 0.45rem;
-  border: 1px solid var(--color-line);
-  background: none;
+  /* zřetelný rámeček i v tmavém motivu, kde linka barvy --color-line skoro splývala s oknem (2026-12-01, majitel) */
+  border: 1px solid color-mix(in srgb, var(--sc-ink) 34%, transparent);
+  background: color-mix(in srgb, var(--sc-ink) 5%, transparent);
   font-family: var(--font-sans);
   font-size: 0.75rem;
   color: var(--sc-ink);
