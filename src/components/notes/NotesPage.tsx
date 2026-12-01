@@ -89,7 +89,7 @@ export default function NotesPage({ base, rings }: Props) {
         <h2 className="doc-h2">{uiT('notes.fieldsTitle', locale)}</h2>
         <dl className="notes-list">
           {noteFields.map((field) => (
-            <div className="notes-list__row" key={field.term.cs}>
+            <div className="notes-list__row" key={field.term.cs} id={field.id}>
               <dt className="notes-list__term">{t(field.term, locale)}</dt>
               <dd className="notes-list__body">
                 <p className="notes-list__help">{t(field.help, locale)}</p>

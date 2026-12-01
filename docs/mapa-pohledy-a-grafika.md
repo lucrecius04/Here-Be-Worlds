@@ -561,9 +561,9 @@ Páté kolo (2026-11-30, majitel: mrak skoro kulatý, déšť začínal nad půl
 ## B25. Úpravy podle testu majitele 2026-12-01
 
 - **Okno vraku** začíná až za bublinou kalu kolem vraku (`reach` ve `WreckNote`: velikost kresby vraku v px × 1,25 + 14), takže bublina zůstane vidět celá.
-- **Příšery:** okno ostrova místo „Ostrov patří k legendě“ říká „U ostrova žije jedna příšera“ (dvě až čtyři příšery, pět a víc příšer; `monstersLine` v `lenses.tsx`).
-- **Proudy:** pod výběrem tématu v legendě tlačítka „‹ Předchozí“ a „Další ›“ (jdou po abecedním pořadí výběru dokola, `stepCurrent`); druhý klik na ikonu pohledu dál losuje nový proud. Jméno proudu je větší (16 px) a jeho odstup od osy roste s šířkou proudu.
+- **Příšery:** okno ostrova místo „Ostrov patří k legendě“ říká „U ostrova žije jedna příšera.“ (dvě až čtyři příšery, pět a víc příšer, s tečkou; `monstersLine` v `lenses.tsx`).
+- **Proudy:** v liště vedle Plavby (jen v pohledu Proudy mimo plavbu) „Proud ‹ Předchozí · Další ›“ (jdou po abecedním pořadí výběru tématu dokola, `stepCurrent`, `.sc-flow-steps`); jsou vidět i se sbalenou legendou (majitel nechtěl tlačítka jen v legendě). Druhý klik na ikonu pohledu dál losuje nový proud. Jméno proudu je větší (16 px) a jeho odstup od osy roste s šířkou proudu.
 - **Plynulý proud zblízka:** čárky se kreslí přesně v libovolném místě trasy (interpolace mezi vzorky), ne po úsecích trasy; dřív byla po přiblížení čárka kratší než krok trasy a přeskakovala, proud blikal a nebyl vidět směr. Po přiblížení je trasa jemnější (krok 1 místo 2,5), otisky vody leží podle šířky pruhu (žádný zubatý okraj) a rozestup i vlnění proudnic rostou s pruhem, takže proud zblízka vypadá jako z dálky.
-- **Témata v okně ostrova** (pohled Proudy) mají zřetelný rámeček i v tmavém motivu (inkoust 34 %, jemný podklad).
+- **Témata v okně ostrova** (pohled Proudy) mají zřetelný rámeček i v tmavém motivu (inkoust 34 %, jemný podklad); vedle „Vše o ostrově“ odkaz „Co jsou témata?“ na `/notes/#temata` (řádek pojmu ve Vysvětlivkách dostal kotvu, `id` v `noteFields`).
 - **Výběry na Moři** (Plavba, téma proudu) mají místo šipky prohlížeče vlastní tenkou šipku jako katalog a putování; šipka prohlížeče se v tmavém motivu pod kurzorem rozsvěcovala světlým polem.
 

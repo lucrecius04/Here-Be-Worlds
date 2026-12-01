@@ -4,6 +4,8 @@ export type NoteField = {
   term: LocalizedString;
   help: LocalizedString;
   values?: LocalizedString;
+  /** Kotva řádku, aby na pojem šlo odkázat odjinud (např. `/notes/#temata` z Moře světů). */
+  id?: string;
 };
 
 export const noteFields: NoteField[] = [
@@ -117,6 +119,7 @@ export const noteFields: NoteField[] = [
     },
   },
   {
+    id: 'temata',
     term: { cs: 'Témata', en: 'Themes' },
     help: {
       cs: 'Významná témata a konflikty přítomné v herním světě. Nejvýš šest témat na jeden svět.',

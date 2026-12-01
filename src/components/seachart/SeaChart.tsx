@@ -2577,6 +2577,20 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
               ))}
           </select>
         </label>
+        {/* předchozí a další proud v liště, aby byly vidět i se sbalenou legendou (2026-12-01, majitel) */}
+        {lens === 'proudy' && !activeTrail && sortedThemes.length > 1 ? (
+          <div className="sc-flow-steps" role="group" aria-label={locale === 'cs' ? 'Proud' : 'Current'}>
+            <span className="sc-voyage-pick__label">{locale === 'cs' ? 'Proud' : 'Current'}</span>
+            <button type="button" onClick={() => stepCurrent(-1)}>
+              <span aria-hidden="true">‹ </span>
+              {locale === 'cs' ? 'Předchozí' : 'Previous'}
+            </button>
+            <button type="button" onClick={() => stepCurrent(1)}>
+              {locale === 'cs' ? 'Další' : 'Next'}
+              <span aria-hidden="true"> ›</span>
+            </button>
+          </div>
+        ) : null}
         <button
           type="button"
           className="sc-full-btn"
@@ -3092,19 +3106,6 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
                   ))}
                 </select>
               </label>
-              {/* předchozí a další proud v pořadí výběru (2026-12-01, majitel) */}
-              {sortedThemes.length > 1 ? (
-                <div className="sc-key__steps">
-                  <button type="button" onClick={() => stepCurrent(-1)}>
-                    <span aria-hidden="true">‹ </span>
-                    {locale === 'cs' ? 'Předchozí' : 'Previous'}
-                  </button>
-                  <button type="button" onClick={() => stepCurrent(1)}>
-                    {locale === 'cs' ? 'Další' : 'Next'}
-                    <span aria-hidden="true"> ›</span>
-                  </button>
-                </div>
-              ) : null}
             </>
           ) : null}
         </LensKey>
@@ -3161,6 +3162,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             themes={themes}
             current={current}
             mysteryHref={withBase(base, `/galerie-triad/#t-${noted.id}`)}
+            themesHelpHref={withBase(base, '/notes/#temata')}
             onTheme={startCurrent}
             onCard={() => pick(noted.id)}
             onClose={() => setNote(null)}

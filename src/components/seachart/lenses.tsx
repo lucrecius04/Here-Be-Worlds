@@ -606,6 +606,8 @@ type NoteProps = {
   themes: Array<{ slug: string; label: LocalizedString }>;
   current: string | null;
   mysteryHref: string;
+  /** Výklad témat ve Vysvětlivkách (pohled Proudy, vedle „Vše o ostrově“). */
+  themesHelpHref?: string;
   onTheme: (slug: string) => void;
   onCard: () => void;
   onClose: () => void;
@@ -618,14 +620,14 @@ const capital = (v: string) => (v ? v[0].toLocaleUpperCase('cs') + v.slice(1) : 
 
 /** „U ostrova žije jedna příšera“, „dvě příšery“, „pět příšer“ (2026-12-01, majitel). */
 function monstersLine(n: number, cs: boolean): string {
-  if (!cs) return n === 1 ? 'One monster lives by this island' : `${n} monsters live by this island`;
+  if (!cs) return n === 1 ? 'One monster lives by this island.' : `${n} monsters live by this island.`;
   const words = ['', 'jedna', 'dvě', 'tři', 'čtyři'];
-  if (n === 1) return 'U ostrova žije jedna příšera';
-  if (n <= 4) return `U ostrova žijí ${words[n]} příšery`;
-  return `U ostrova žije ${n} příšer`;
+  if (n === 1) return 'U ostrova žije jedna příšera.';
+  if (n <= 4) return `U ostrova žijí ${words[n]} příšery.`;
+  return `U ostrova žije ${n} příšer.`;
 }
 
-export function LensNote({ lens, island: i, locale, at, frame, themes, current, mysteryHref, onTheme, onCard, onClose, legends = [], onWreck, onLegend }: NoteProps) {
+export function LensNote({ lens, island: i, locale, at, frame, themes, current, mysteryHref, themesHelpHref, onTheme, onCard, onClose, legends = [], onWreck, onLegend }: NoteProps) {
   const cs = locale === 'cs';
   const def = LENSES.find((l) => l.id === lens)!;
   const half = 140;
@@ -756,9 +758,21 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
       </p>
       <h2 className="sc-note__title">{t(i.title, locale)}</h2>
       {body}
-      <button type="button" className="sc-note__card" onClick={onCard}>
-        {cs ? 'Vše o ostrově' : 'All about this island'} <span aria-hidden="true">→</span>
-      </button>
+      {lens === 'proudy' && themesHelpHref ? (
+        <div className="sc-note__foot">
+          <button type="button" className="sc-note__card" onClick={onCard}>
+            {cs ? 'Vše o ostrově' : 'All about this island'} <span aria-hidden="true">→</span>
+          </button>
+          {/* výklad témat ve Vysvětlivkách (2026-12-01, majitel) */}
+          <a className="sc-note__help" href={themesHelpHref}>
+            {cs ? 'Co jsou témata?' : 'What are themes?'}
+          </a>
+        </div>
+      ) : (
+        <button type="button" className="sc-note__card" onClick={onCard}>
+          {cs ? 'Vše o ostrově' : 'All about this island'} <span aria-hidden="true">→</span>
+        </button>
+      )}
     </aside>
   );
 }
