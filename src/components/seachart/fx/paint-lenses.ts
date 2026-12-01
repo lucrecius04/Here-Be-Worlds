@@ -376,7 +376,9 @@ export const paintCompass: Painter = (p, c) => {
   // místo severu stojí nahoře písmeno R (realismus) ve vrchní vrstvě SVG: střelka, která drží R, ukazuje
   // na realismus, čím víc od něj bloudí, tím blíž je svět metafyzičnu (2026-12-01, majitel)
   // vějíř odchylky: kam až střelka zabloudí; šrafa mezi krajními polohami
-  const dev = i.deviation;
+  // odchylka má z dat náhodné znaménko (pro kresbu střelky v legendě), výseč je souměrná kolem R: bere se velikost.
+  // Dřív u záporné odchylky výseč chyběla (2026-12-02, majitel si všiml, že ji mají jen některé ostrovy).
+  const dev = Math.abs(i.deviation);
   // vějíř = výseč, kudy střelka bloudí; u nejvyššího stupně se točí dokola, výseč by lhala (místo ní obíhá kruh)
   if (dev > 1 && level < 4) {
     // šrafa jen tam, kde je na ni místo; u malé růžice stačí kraje vějíře a oblouk mezi nimi
