@@ -1923,6 +1923,9 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       setSailFlowLeg(k);
       const first = el.getPointAtLength(len * t0);
       setBoat([first.x, first.y]);
+      // brázda začíná znovu u lodi: po „Doplout hned“ v ní jinak zůstal kus starého úseku a na první
+      // snímek se ukázala čára k minulému přístavu (cestu brázdy mění plavba přímo v DOM, mimo React)
+      wakeRef.current?.setAttribute('d', `M${first.x.toFixed(1)} ${first.y.toFixed(1)}`);
       const span = len * Math.abs(t1 - t0);
       const dur = slow ? Math.min(12000, Math.max(7000, span * 24)) : Math.min(3200, Math.max(1500, span * 6));
       dbgAnim('plavba', true);
