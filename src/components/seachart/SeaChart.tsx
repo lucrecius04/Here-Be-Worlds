@@ -1388,20 +1388,29 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
      aby se celá trasa vešla vedle deníku (plavby ve scénách vedou i na okraj mapy) */
   const padLeftRef = useRef(0);
   padLeftRef.current = voyage && !narrow ? (short ? 336 : 432) : 0;
+  /* Karta ostrova zakrývá pravou část rámu (2026-12-02, majitel: jako deník při plavbě, jen vpravo): při
+     oddálení se celá mapa vejde vlevo vedle karty. Šířka = karta a její okraj od rámu (`.sc-card`). */
+  const padRightRef = useRef(0);
+  padRightRef.current = selected && !voyage && !narrow ? (short ? 312 : 400) : 0;
   /* na telefonu leží deník jako list přes spodní polovinu rámu */
   const padBottomRef = useRef(0);
   padBottomRef.current = voyage && narrow ? Math.round(size.h * 0.5) : 0;
+  /** Podíl rámu, který nezakrývá deník ani karta. */
+  const freeFrac = () => Math.max(0.45, 1 - (padLeftRef.current + padRightRef.current) / Math.max(1, size.w));
+  /** Nejširší pohled: celá mapa se vejde do volné části rámu. */
+  const maxViewW = (asp = aspect) => (fitAll(asp).w * 1.05) / freeFrac();
   const clamp = useCallback(
     (v: View, asp = aspect): View => {
-      const free = Math.max(0.45, 1 - padLeftRef.current / Math.max(1, size.w));
-      const maxW = (fitAll(asp).w * 1.05) / free;
+      const free = freeFrac();
+      const maxW = maxViewW(asp);
       const w = Math.min(maxW, Math.max(MIN_W, v.w));
       const h = w * asp;
       // Střed pohledu zůstane nad mapou (ostrovy u okraje jdou dostat do středu i vedle karty).
       const cx = Math.min(CHART_W, Math.max(0, v.x + v.w / 2));
       const cy = Math.min(CHART_H, Math.max(0, v.y + (v.w * asp) / 2));
-      // celá šířka mapy ve volné části rámu: mapa na střed vedle deníku
-      const x = w * free >= CHART_W ? -w * (1 - free) - (w * free - CHART_W) / 2 : cx - w / 2;
+      // celá šířka mapy ve volné části rámu: mapa na střed vedle deníku (vlevo) nebo karty (vpravo)
+      const left = padLeftRef.current / Math.max(1, size.w);
+      const x = w * free >= CHART_W ? -w * left - (w * free - CHART_W) / 2 : cx - w / 2;
       const freeY = Math.max(0.4, 1 - padBottomRef.current / Math.max(1, size.h));
       const y = h * freeY >= CHART_H ? (CHART_H - h * freeY) / 2 : cy - h / 2;
       return { x, y, w };
@@ -1411,6 +1420,21 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
 
   const fitAllRef = useRef(fitAll);
   fitAllRef.current = fitAll;
+
+  /* Karta ostrova se otevřela nebo zavřela, když je vidět celá mapa: mapa plynule odjede vedle karty
+     a po zavření zpět na střed. Když už kamera letí (výběr ostrova najíždí na ostrov), nic se neděje. */
+  const padRight = padRightRef.current;
+  const lastPadRight = useRef(padRight);
+  useEffect(() => {
+    const prev = lastPadRight.current;
+    lastPadRight.current = padRight;
+    if (prev === padRight || !ready.current || anim.current !== null || live.current) return;
+    const v = viewRef.current;
+    const prevFree = Math.max(0.45, 1 - (padLeftRef.current + prev) / Math.max(1, size.w));
+    if (v.w * prevFree < CHART_W * 0.98) return; // přiblíženo: karta mapě nevadí
+    flyTo(v);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [padRight]);
 
   const stopAnim = () => {
     if (anim.current !== null) {
@@ -2267,7 +2291,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       setView((v) => {
         const ux = v.x + (px / size.w) * v.w;
         const uy = v.y + (py / size.h) * v.w * aspect;
-        const w = Math.min(fitAll().w * 1.05, Math.max(MIN_W, v.w / factor));
+        const w = Math.min(maxViewW(), Math.max(MIN_W, v.w / factor));
         return clamp({
           x: ux - (px / size.w) * w,
           y: uy - (py / size.h) * w * aspect,
@@ -2487,7 +2511,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       const v = live.current ?? viewRef.current;
       const ux = v.x + (px / size.w) * v.w;
       const uy = v.y + (py / size.h) * v.w * aspect;
-      const w = Math.min(fitAll().w * 1.05, Math.max(MIN_W, v.w / factor));
+      const w = Math.min(maxViewW(), Math.max(MIN_W, v.w / factor));
       const upp = w / size.w;
       // rychlost a směr přibližování (z požadovaných kroků, ne z výsledku: na dorazu se měřítko nemění)
       const z = zoomRate.current;
