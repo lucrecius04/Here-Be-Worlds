@@ -24,7 +24,8 @@ type RawScene = {
   sailFlow?: string;
   wreck?: string;
   image?: number;
-  motto?: { text: string; source: string };
+  /** Motto scény; `world` = svět, jehož kroniku cituje (zdroj se stane odkazem na kroniku). */
+  motto?: { text: string; source: string; world?: string };
   link?: { label: string; href: string };
   text?: string;
   quote?: string;
@@ -58,7 +59,7 @@ export type ScenePage = {
   /** Pohled Tři tváře: které tváře svítí (indexy), null = pohled vypnutý. */
   faces: number[] | null;
   image: number | null;
-  motto: { text: string; source: string } | null;
+  motto: { text: string; source: string; world?: string } | null;
   link: { label: string; href: string } | null;
   text: string;
   quote: string | null;

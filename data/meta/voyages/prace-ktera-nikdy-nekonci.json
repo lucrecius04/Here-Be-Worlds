@@ -12,7 +12,7 @@
       "kind": "prolog",
       "section": "Úvodem",
       "image": 1,
-      "motto": { "text": "Nejste poslíček, který nosí lidem krabice s jídlem; jste jehla s nití, která sešívá roztrhanou mrtvolu země zpátky k sobě.", "source": "Kronika Pláže" },
+      "motto": { "text": "Nejste poslíček, který nosí lidem krabice s jídlem; jste jehla s nití, která sešívá roztrhanou mrtvolu země zpátky k sobě.", "source": "Kronika Pláže", "world": "death-stranding" },
       "text": "Pět herních světů od renesančního Bavorska po temnou fantasy spojuje jediná zkušenost: směna, která nemá viditelný konec. Někdy taková dřina drží člověka pohromadě, jindy z něj dělá pouhou součástku cizího stroje. Hranice mezi oběma podobami neleží v samotném úkonu, ale v tom, pro koho se břemeno nese.",
       "quote": "Mýtus i filozofie znají obraz marné dřiny tisíce let. Videohry k němu přidávají to, co kniha neumí: vloží balvan přímo do rukou hráče."
     },

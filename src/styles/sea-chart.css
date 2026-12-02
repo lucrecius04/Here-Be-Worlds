@@ -1801,6 +1801,17 @@
   color: var(--sc-muted);
 }
 
+.sc-log__quote cite a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.sc-log__quote cite a:hover,
+.sc-log__quote cite a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .sc-log__answer {
   margin: 0.8rem 0 0;
   padding: 0.45rem 0.7rem;
@@ -2102,14 +2113,22 @@ html[data-theme='dark'] .sc-log__img--dark {
 
 .sc-log__next {
   padding: 0 1.15rem;
-  border: 0;
-  background: var(--sc-ink);
-  color: var(--color-paper);
+  /* zlato plaveb jako tónovaný štítek, ne plná tuš: na noci plný krém svítil (2026-12-02, majitel) */
+  border: 1px solid var(--sc-gold);
+  background: color-mix(in srgb, var(--sc-gold) 15%, transparent);
+  color: var(--sc-ink);
+  transition: background-color 0.15s ease;
 }
 
 .sc-log__next span {
   display: inline-block;
+  color: var(--sc-gold);
   transition: transform 0.2s;
+}
+
+.sc-log__next:hover:not(:disabled),
+.sc-log__next:focus-visible {
+  background: color-mix(in srgb, var(--sc-gold) 28%, transparent);
 }
 
 .sc-log__next:hover:not(:disabled) span,
@@ -3201,6 +3220,13 @@ html.sc-locked body {
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.45s ease, visibility 0s 0.45s;
+}
+
+/* plavba ve scénách zapíná pohledy: kotvy plavby (přístavy aktivního putování) zůstanou vidět */
+.sc-frame.is-lens.has-voyage .sc-harbours {
+  opacity: 1 !important;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 /* v pohledech linky hloubky (paměť světa) ustoupí: pohled ukazuje jedinou věc */

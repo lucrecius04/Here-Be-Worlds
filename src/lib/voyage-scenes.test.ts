@@ -65,6 +65,7 @@ describe('plavby ve scénách', () => {
           for (const slug of [s.flow, s.sailFlow]) if (slug) expect(THEMES.has(slug), slug).toBe(true);
           for (const id of s.lensWorlds ?? []) expect(script.stops).toContain(id);
           if (s.wreck) expect(worldWrecks(s.world!).map((w) => w.title)).toContain(s.wreck);
+          if (s.motto?.world) expect(script.stops).toContain(s.motto.world);
         }
         for (const f of v.faces ?? []) for (const id of f.worlds) expect(script.stops).toContain(id);
       });

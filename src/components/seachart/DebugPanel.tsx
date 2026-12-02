@@ -1,5 +1,6 @@
 /**
- * Panel ladění plynulosti (`?ladeni`). Měří každý tah po mapě: délky snímků, zadrhnutí (snímek delší než
+ * Panel ladění plynulosti (`?ladeni`). Měří každý tah po mapě a každý samovolný pohyb (přelet kamery,
+ * plavba lodi; `dbgAnim` v `debug.ts`): délky snímků, zadrhnutí (snímek delší než
  * dvojnásobek obnovy displeje) a co se v tom snímku stalo – R = překreslení Reactu, V = obnova vrstev SVG,
  * P = kresba plátna delší než polovina snímku, D = dlouhá úloha. Přepínače vypnou části mapy, aby šlo poznat,
  * která z nich brzdí. „Kopírovat“ dá do schránky text pro konverzaci.
@@ -35,7 +36,7 @@ function Panel({ target }: Props) {
   const [off, setOff] = useState<Record<string, boolean>>({});
   const [copied, setCopied] = useState(false);
   const [small, setSmall] = useState(false);
-  const rec = useRef<{ frames: Frame[]; long: number[]; t0: number; base: typeof dbg; raf: number; stopAt: number } | null>(null);
+  const rec = useRef<{ frames: Frame[]; long: number[]; t0: number; base: typeof dbg; raf: number; stopAt: number; label: string } | null>(null);
   const hzRef = useRef(60);
 
   // obnova displeje: medián snímků v klidu
@@ -88,7 +89,7 @@ function Panel({ target }: Props) {
         .slice(0, 14);
       const draws = dbg.draws - r.base.draws;
       const line =
-        `tah ${((fr[fr.length - 1].t - r.t0) / 1000).toFixed(1)} s · snímků ${fr.length} · průměr ${(sum / fr.length).toFixed(1)} ms · p95 ${pct(ds, 0.95).toFixed(0)} · max ${ds[ds.length - 1].toFixed(0)}` +
+        `${r.label} ${((fr[fr.length - 1].t - r.t0) / 1000).toFixed(1)} s · snímků ${fr.length} · průměr ${(sum / fr.length).toFixed(1)} ms · p95 ${pct(ds, 0.95).toFixed(0)} · max ${ds[ds.length - 1].toFixed(0)}` +
         ` · zadrhnutí ${jank.length} · dlouhé úlohy ${longs.length / 2}` +
         ` · React ${dbg.renders - r.base.renders} · vrstvy ${dbg.refreshes - r.base.refreshes} · pohybů ${dbg.moves - r.base.moves}` +
         ` · plátno ${draws ? `${draws}× ${((dbg.drawMs - r.base.drawMs) / draws).toFixed(1)} ms (max ${dbg.drawMax.toFixed(0)})` : 'nekreslí'}` +
@@ -96,9 +97,10 @@ function Panel({ target }: Props) {
       longs.length = 0;
       setLines((ls) => [line, ...ls].slice(0, 8));
     };
-    const start = () => {
+    const start = (label = 'tah') => {
       if (rec.current) {
         rec.current.stopAt = 0;
+        if (!rec.current.label.includes(label)) rec.current.label += ` + ${label}`;
         return;
       }
       longs.length = 0;
@@ -106,7 +108,7 @@ function Panel({ target }: Props) {
       const base = { ...dbg };
       let last = performance.now();
       let seen = { r: dbg.renders, v: dbg.refreshes, ms: dbg.drawMs, n: dbg.draws };
-      const r = { frames: [] as Frame[], long: longs, t0: last, base, raf: 0, stopAt: 0 };
+      const r = { frames: [] as Frame[], long: longs, t0: last, base, raf: 0, stopAt: 0, label };
       const tick = (t: number) => {
         const frameMs = 1000 / hzRef.current;
         const drawDelta = dbg.draws > seen.n ? (dbg.drawMs - seen.ms) / (dbg.draws - seen.n) : 0;
@@ -123,11 +125,27 @@ function Panel({ target }: Props) {
     const end = () => {
       if (rec.current) rec.current.stopAt = performance.now() + 900;
     };
-    el.addEventListener('pointerdown', start, true);
+    const down = () => start('tah');
+    // přelet kamery a plavba lodi: začátek a konec hlásí mapa (debug.ts, dbgAnim)
+    let running = 0;
+    const onAnim = (e: Event) => {
+      const { label, start: begin } = (e as CustomEvent<{ label: string; start: boolean }>).detail;
+      if (begin) {
+        running += 1;
+        start(label);
+      } else {
+        running = Math.max(0, running - 1);
+        // měří se, dokud neskončí poslední ze souběžných pohybů (přelet kamery běží s plavbou)
+        if (!running) end();
+      }
+    };
+    el.addEventListener('pointerdown', down, true);
     window.addEventListener('pointerup', end, true);
     window.addEventListener('pointercancel', end, true);
+    window.addEventListener('sc-dbg-anim', onAnim);
     return () => {
-      el.removeEventListener('pointerdown', start, true);
+      window.removeEventListener('sc-dbg-anim', onAnim);
+      el.removeEventListener('pointerdown', down, true);
       window.removeEventListener('pointerup', end, true);
       window.removeEventListener('pointercancel', end, true);
       po?.disconnect();
@@ -189,7 +207,7 @@ function Panel({ target }: Props) {
             ))}
           </div>
           <ol className="sc-dbg__lines">
-            {lines.length ? lines.map((l, i) => <li key={lines.length - i}>{l}</li>) : <li>Táhni po mapě, po puštění se tu ukáže měření.</li>}
+            {lines.length ? lines.map((l, i) => <li key={lines.length - i}>{l}</li>) : <li>Táhni po mapě nebo pusť plavbu, po skončení pohybu se tu ukáže měření.</li>}
           </ol>
         </>
       )}

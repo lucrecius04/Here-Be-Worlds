@@ -22,3 +22,12 @@ export function dbgDraw(ms: number) {
   dbg.drawMs += ms;
   if (ms > dbg.drawMax) dbg.drawMax = ms;
 }
+
+/**
+ * Začátek a konec samovolného pohybu mapy (přelet kamery, plavba lodi): panel ladění ho změří stejně
+ * jako tah prstem a zapíše řádek se jménem pohybu.
+ */
+export function dbgAnim(label: string, start: boolean) {
+  if (!dbg.on) return;
+  window.dispatchEvent(new CustomEvent('sc-dbg-anim', { detail: { label, start } }));
+}

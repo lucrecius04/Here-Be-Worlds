@@ -33,7 +33,7 @@ import '../../styles/sea-chart.css';
 import { BOAT_TRANSFORM, FEATHER, HULL, OPEN_RING, WAVE, WAVE_TRANSFORM } from '../../lib/brand-mark';
 import type { VoyageLog } from '../../lib/voyage-log';
 import type { ScenePage, VoyageScript } from '../../lib/voyage-scenes';
-import { dbg } from './debug';
+import { dbg, dbgAnim } from './debug';
 import { BEACON_PX, BeaconLight, LANTERN, LighthouseGlyph, SeaReveal } from './Beacon';
 import { SeaLife } from './SeaLife';
 import { BuoyGlyph, ChartingFog, ChartingMark, ChartingNote, EMERGE_MS, revealDate, type ChartingIsle } from './Charting';
@@ -693,7 +693,16 @@ function SceneView({
       {page.motto ? (
         <blockquote className="sc-log__quote">
           <p>„{page.motto.text}“</p>
-          <cite>{page.motto.source}</cite>
+          <cite>
+            {page.motto.world && byId.get(page.motto.world) ? (
+              // zdroj motta vede na kroniku: „Kronika Pláže“ sama o sobě čtenáři nic neřekne
+              <a href={withBase(base, `/worlds/${page.motto.world}/?view=chronicle`)}>
+                {page.motto.source} · {t(byId.get(page.motto.world)!.title, locale)} <span aria-hidden="true">→</span>
+              </a>
+            ) : (
+              page.motto.source
+            )}
+          </cite>
         </blockquote>
       ) : null}
       {page.faces ? (
@@ -1042,6 +1051,12 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
   /* loď je kreslená přídí doleva; když pluje doprava, otočí se */
   const [boatRight, setBoatRight] = useState(false);
   const boatX = useRef<number | null>(null);
+  /* plavba: loď a brázda se během plutí posouvají přímo v DOM (bez překreslení celé mapy každý snímek) */
+  const boatRef = useRef<SVGGElement | null>(null);
+  const wakeRef = useRef<SVGPathElement | null>(null);
+  const boatSizeRef = useRef(34);
+  /* plynulý přelet kamery: transformace vrstev jako při tažení (applyLive), stav až na konci */
+  const applyLiveRef = useRef<(v: View) => void>(() => {});
   const [legFlows, setLegFlows] = useState<Flow[][]>([]);
   /* plavba ve scénách: úsek, na kterém loď nese mořský proud (šipky proudu podél trasy) */
   const [sailFlowLeg, setSailFlowLeg] = useState<number | null>(null);
@@ -1327,8 +1342,16 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
   fitAllRef.current = fitAll;
 
   const stopAnim = () => {
-    if (anim.current !== null) cancelAnimationFrame(anim.current);
-    anim.current = null;
+    if (anim.current !== null) {
+      cancelAnimationFrame(anim.current);
+      anim.current = null;
+      // přerušený přelet: zapsat, kde mapa stojí
+      if (live.current) {
+        const v = live.current;
+        live.current = null;
+        setView(v);
+      }
+    }
     if (fling.current !== null) {
       cancelAnimationFrame(fling.current);
       fling.current = null;
@@ -1347,21 +1370,28 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
     (target: View) => {
       stopAnim();
       const to = clamp(target);
-      const from = viewRef.current;
+      const from = live.current ?? viewRef.current;
       if (reduced()) {
+        live.current = null;
         setView(to);
         return;
       }
+      if (Math.abs(to.x - from.x) < 0.5 && Math.abs(to.y - from.y) < 0.5 && Math.abs(to.w - from.w) < 0.5) return;
+      dbgAnim('přelet', true);
       const t0 = performance.now();
       const dur = 650;
+      // mezisnímky jen posouvají a škálují nakreslené vrstvy (bez Reactu); nový výřez nakreslí až konec
       const tick = (now: number) => {
         const k = EASE(Math.min(1, (now - t0) / dur));
-        setView({
-          x: from.x + (to.x - from.x) * k,
-          y: from.y + (to.y - from.y) * k,
-          w: from.w + (to.w - from.w) * k,
-        });
-        anim.current = k < 1 ? requestAnimationFrame(tick) : null;
+        if (k < 1) {
+          applyLiveRef.current({ x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k, w: from.w + (to.w - from.w) * k });
+          anim.current = requestAnimationFrame(tick);
+        } else {
+          anim.current = null;
+          live.current = null;
+          setView(to);
+          dbgAnim('přelet', false);
+        }
       };
       anim.current = requestAnimationFrame(tick);
     },
@@ -1788,8 +1818,33 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
   );
 
   /** Loď propluje kus úseku k (od t0 do t1, 0 = výchozí přístav, 1 = cílový), pohled ji sleduje a za ní zůstává brázda. */
+  /** Pohled na obdélník mapy vedle deníku (aspoň tak široký jako pohled na zastávku). */
+  const boxView = useCallback(
+    (x0: number, y0: number, x1: number, y1: number): View => {
+      const pad = voyagePad();
+      const edge = narrow ? 46 : 70;
+      const u = Math.max(
+        (x1 - x0 + 2 * edge) / Math.max(200, size.w - pad.left),
+        (y1 - y0 + 2 * edge) / Math.max(160, size.h - pad.top - pad.bottom),
+        Math.min(fitAll().w, narrow ? 430 : STOP_W) / size.w,
+      );
+      const w = u * size.w;
+      return {
+        x: (x0 + x1) / 2 - (pad.left * u) / 2 - w / 2,
+        y: (y0 + y1) / 2 - (pad.top * u) / 2 + (pad.bottom * u) / 2 - (w * aspect) / 2,
+        w,
+      };
+    },
+    [voyagePad, narrow, size, fitAll, aspect],
+  );
+
+  /**
+   * Proplout úsek trasy od t0 do t1 (0–1). Kamera jednou plynule obsáhne celý úsek a pak stojí; loď a brázda
+   * se posouvají přímo v DOM, takže se mapa během plavby nepřekresluje (dřív kamera jela za lodí a celá mapa
+   * se každý snímek kreslila znovu: blikalo to a trhalo se). `slow`: plavba ve scénách (čtenář mezitím čte).
+   */
   const sailLeg = useCallback(
-    async (k: number, t0: number, t1: number, alive: () => boolean) => {
+    async (k: number, t0: number, t1: number, alive: () => boolean, slow = false) => {
       const el = legRefs.current[k];
       const len = el ? el.getTotalLength() : 0;
       if (!el || len <= 0) return;
@@ -1799,7 +1854,21 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         setView(clamp(stopView(pt.x, pt.y)));
         return;
       }
-      const dur = Math.min(3200, Math.max(1500, len * Math.abs(t1 - t0) * 6));
+      // kamera: celý úsek najednou
+      const xs: number[] = [];
+      const ys: number[] = [];
+      for (let i = 0; i <= 16; i += 1) {
+        const pt = el.getPointAtLength(len * (t0 + ((t1 - t0) * i) / 16));
+        xs.push(pt.x);
+        ys.push(pt.y);
+      }
+      flyTo(boxView(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)));
+      const first = el.getPointAtLength(len * t0);
+      setBoat([first.x, first.y]);
+      const span = len * Math.abs(t1 - t0);
+      const dur = slow ? Math.min(12000, Math.max(7000, span * 24)) : Math.min(3200, Math.max(1500, span * 6));
+      dbgAnim('plavba', true);
+      const trail: Array<[number, number]> = [[first.x, first.y]];
       await new Promise<void>((resolve) => {
         const start = performance.now();
         const tick = (now: number) => {
@@ -1813,16 +1882,26 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             setBoatRight(pt.x > boatX.current);
             boatX.current = pt.x;
           }
-          setBoat([pt.x, pt.y]);
-          setWake((w) => [...w.slice(-34), [pt.x, pt.y]]);
-          setView(clamp(stopView(pt.x, pt.y)));
+          const bs = boatSizeRef.current;
+          boatRef.current?.setAttribute('transform', `translate(${(pt.x - bs / 2).toFixed(2)} ${(pt.y - bs * 0.62).toFixed(2)}) scale(${(bs / 18.6).toFixed(4)})`);
+          const last = trail[trail.length - 1];
+          if (Math.hypot(pt.x - last[0], pt.y - last[1]) > 1.2) {
+            trail.push([pt.x, pt.y]);
+            if (trail.length > 60) trail.shift();
+            wakeRef.current?.setAttribute('d', `M${trail.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')}`);
+          }
           if (q < 1) requestAnimationFrame(tick);
-          else resolve();
+          else {
+            setBoat([pt.x, pt.y]);
+            setWake(trail.slice(-35));
+            dbgAnim('plavba', false);
+            resolve();
+          }
         };
         requestAnimationFrame(tick);
       });
     },
-    [clamp, stopView],
+    [clamp, stopView, flyTo, boxView],
   );
 
   /**
@@ -1861,6 +1940,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             setWake([]);
             setStop(step.k);
             setSailing(false);
+            const at = roadstead(activeTrail.id, activeTrail.stops[step.k]);
+            if (at) flyTo(stopView(at[0], at[1]));
           })();
           return;
         }
@@ -1940,7 +2021,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         setSailing(true);
         if (pg.sailFlow) setSailFlowLeg(k);
         void (async () => {
-          await sailLeg(k, t0, t1, alive);
+          await sailLeg(k, t0, t1, alive, true);
           if (!alive()) return;
           setSailing(false);
           then();
@@ -1971,7 +2052,9 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
           setBoat(null);
           setWake([]);
           setStop(k);
+          const at = roadstead(tr.id, tr.stops[k]);
           if (group) flyTo(group);
+          else if (at) flyTo(stopView(at[0], at[1]));
           applyScene(pg, tr);
         };
         if (forward && prev && k > 0) {
@@ -2180,6 +2263,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
     },
     [size.w, size.h],
   );
+  applyLiveRef.current = applyLive;
   /** Konec tažení: pohled jde do stavu (jména, karta, odkazy), vrstvy zůstanou, kde jsou. */
   const commitLive = useCallback(() => {
     const v = live.current;
@@ -2825,6 +2909,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
   /* loď: při plavbě tam, kde právě pluje, jinak kotví na rejdě aktuální zastávky; velikost stálá na obrazovce */
   const boatAt = activeTrail ? (boat ?? roadstead(activeTrail.id, activeTrail.stops[stop])) : null;
   const boatSize = 34 * upp;
+  boatSizeRef.current = boatSize;
   const viewBox = `${drawn.x.toFixed(2)} ${drawn.y.toFixed(2)} ${(layerW * drawn.u).toFixed(2)} ${(layerH * drawn.u).toFixed(2)}`;
   const selRegion = sel ? regionById.get(sel.chapterId) : null;
   const total = islands.length;
@@ -3211,17 +3296,20 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             </g>
           ) : null}
 
-          {activeTrail && wake.length > 1 ? (
+          {activeTrail ? (
             <path
+              ref={wakeRef}
               className="sc-wake"
-              d={`M${wake.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')}`}
+              d={wake.length > 1 ? `M${wake.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')}` : 'M0 0'}
               vectorEffect="non-scaling-stroke"
               aria-hidden="true"
+              style={wake.length > 1 || sailing ? undefined : { display: 'none' }}
             />
           ) : null}
 
           {activeTrail && boatAt ? (
             <g
+              ref={boatRef}
               className="sc-boat"
               aria-hidden="true"
               transform={`translate(${(boatAt[0] - boatSize / 2).toFixed(2)} ${(boatAt[1] - boatSize * 0.62).toFixed(2)}) scale(${(boatSize / 18.6).toFixed(4)})`}
@@ -3613,11 +3701,18 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
                 {(() => {
                   const cs = locale === 'cs';
                   if (script) {
+                    const cur = script.pages[page];
                     const nextPg = script.pages[page + 1];
-                    if (page === 0) return cs ? 'Vyplout' : 'Set sail';
                     if (!nextPg) return cs ? 'Plout znovu' : 'Sail again';
                     if (nextPg.kind === 'epilog') return cs ? 'Přistát' : 'Make landfall';
-                    return cs ? 'Plout dál' : 'Sail on';
+                    // popisek podle toho, co přijde: loď popluje (stejné podmínky jako goScene), nebo jen další scéna
+                    const sails =
+                      cur &&
+                      ((nextPg.sea !== null && !cur.wide && cur.stop === nextPg.sea) ||
+                        (nextPg.kind === 'island' && nextPg.stop !== null && nextPg.stop > 0 && (cur.sea === nextPg.stop - 1 || (!cur.wide && cur.stop === nextPg.stop - 1))));
+                    if (sails) return cs ? 'Plout dál' : 'Sail on';
+                    if (nextPg.kind === 'island' && (cur?.kind === 'prolog' || cur?.kind === 'frame')) return cs ? 'Vyplout' : 'Set sail';
+                    return cs ? 'Pokračovat' : 'Continue';
                   }
                   const cur = steps[page];
                   if (!cur || cur.kind === 'prolog') return cs ? 'Vyplout' : 'Set sail';
