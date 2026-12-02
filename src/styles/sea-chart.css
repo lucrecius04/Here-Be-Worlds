@@ -2171,12 +2171,27 @@ html[data-theme='dark'] .sc-log__img--dark {
     display: none;
   }
 
+  /* štítek „Lodní deník · plavba po putování“ na telefonu pryč (putování je v liště), křížek sedí v řádku
+     s tečkami trasy (2026-12-02, majitel: každý řádek listu je cenný) */
   .sc-log__head {
-    padding: 0.7rem 1.1rem 0;
+    position: absolute;
+    top: 0.55rem;
+    right: 0.75rem;
+    padding: 0;
+    z-index: 1;
+  }
+
+  .sc-log__kicker {
+    display: none;
+  }
+
+  .sc-log__close {
+    margin: 0;
+    padding: 0.15rem 0.35rem;
   }
 
   .sc-log__route {
-    margin: 0.6rem 1.1rem 0;
+    margin: 0.85rem 3rem 0 1.1rem;
     padding-bottom: 0.65rem;
   }
 
@@ -2419,11 +2434,24 @@ html.sc-locked body {
 }
 
 .sc-frame.is-short .sc-log__head {
-  padding: 0.55rem 1rem 0;
+  position: absolute;
+  top: 0.4rem;
+  right: 0.65rem;
+  padding: 0;
+  z-index: 1;
+}
+
+.sc-frame.is-short .sc-log__kicker {
+  display: none;
+}
+
+.sc-frame.is-short .sc-log__close {
+  margin: 0;
+  padding: 0.15rem 0.35rem;
 }
 
 .sc-frame.is-short .sc-log__route {
-  margin: 0.45rem 1rem 0;
+  margin: 0.7rem 2.75rem 0 1rem;
   padding-bottom: 0.5rem;
 }
 
