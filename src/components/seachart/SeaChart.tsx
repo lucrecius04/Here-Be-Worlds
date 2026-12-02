@@ -1120,7 +1120,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
   const [taleHover, setTaleHover] = useState<string | null>(null);
   /* loď je kreslená přídí doleva; když pluje doprava, otočí se */
   const [boatRight, setBoatRight] = useState(false);
-  const boatX = useRef<number | null>(null);
+  /** kam míří příď (zrcadlí `boatRight`, aby plavba nevolala React v každém snímku) */
+  const facingRef = useRef(false);
   /* plavba: loď a brázda se během plutí posouvají přímo v DOM (bez překreslení celé mapy každý snímek) */
   const boatRef = useRef<SVGGElement | null>(null);
   const wakeRef = useRef<SVGPathElement | null>(null);
@@ -1758,7 +1759,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       }
       setSailFlowLeg(null);
       setNote(null);
-      boatX.current = null;
+      facingRef.current = false;
       setBoatRight(false);
       setStop(0);
       setPage(0);
@@ -1999,6 +2000,30 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       // brázda začíná znovu u lodi: po „Doplout hned“ v ní jinak zůstal kus starého úseku a na první
       // snímek se ukázala čára k minulému přístavu (cestu brázdy mění plavba přímo v DOM, mimo React)
       wakeRef.current?.setAttribute('d', `M${first.x.toFixed(1)} ${first.y.toFixed(1)}`);
+      /* Příď míří tam, kam loď za chvilku popluje: směr se čte z trasy kousek před lodí, ne z toho, kolik už
+         urazila. Dřív se loď otočila, až když ujela 6 jednotek do strany, a na začátku úseku (plavba se rozjíždí
+         pomalu) to trvalo i přes sekundu. Teď je otočená hned při vyplutí a před každou zatáčkou. */
+      const lo = len * Math.min(t0, t1);
+      const hi = len * Math.max(t0, t1);
+      const fwd = t1 >= t0 ? 1 : -1;
+      const faceAt = (at: number) => {
+        const here = el.getPointAtLength(at);
+        // na konci úseku (loď zatáčí ke břehu) zbývá málo trasy: tam stačí menší krok do strany
+        const left = Math.abs((fwd > 0 ? hi : lo) - at);
+        for (const ahead of [10, 22, 40]) {
+          const p = el.getPointAtLength(Math.min(hi, Math.max(lo, at + fwd * ahead)));
+          // drobné kličky kolem ostrova loď neotáčejí
+          if (Math.abs(p.x - here.x) > (left < 12 ? 0.6 : 2.5)) {
+            const right = p.x > here.x;
+            if (right !== facingRef.current) {
+              facingRef.current = right;
+              setBoatRight(right);
+            }
+            return;
+          }
+        }
+      };
+      faceAt(len * t0);
       const span = len * Math.abs(t1 - t0);
       const dur = slow ? Math.min(12000, Math.max(7000, span * 24)) : Math.min(3200, Math.max(1500, span * 6));
       dbgAnim('plavba', true);
@@ -2012,12 +2037,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
           const q = hurried ? 1 : Math.min(1, (now - start) / dur);
           const e = q < 0.5 ? 2 * q * q : 1 - (-2 * q + 2) ** 2 / 2;
           const pt = el.getPointAtLength(len * (t0 + (t1 - t0) * e));
-          // otočit loď, až když se zřetelně pohne do strany (drobné kličky kolem ostrovů ji neotáčejí)
-          if (boatX.current === null) boatX.current = pt.x;
-          else if (Math.abs(pt.x - boatX.current) > 6) {
-            setBoatRight(pt.x > boatX.current);
-            boatX.current = pt.x;
-          }
+          if (!hurried) faceAt(len * (t0 + (t1 - t0) * e));
           const bs = boatSizeRef.current;
           boatRef.current?.setAttribute('transform', `translate(${(pt.x - bs / 2).toFixed(2)} ${(pt.y - bs * 0.62).toFixed(2)}) scale(${(bs / 18.6).toFixed(4)})`);
           const last = trail[trail.length - 1];

@@ -3492,7 +3492,7 @@ html.sc-locked body {
 .sc-boat__turn {
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform 0.45s ease;
+  transition: transform 0.2s ease-out; /* rychlé otočení: dřív 0,45 s a loď chvíli plula bokem */
 }
 
 .sc-boat__turn.is-right {
