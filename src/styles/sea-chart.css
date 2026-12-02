@@ -1925,7 +1925,7 @@
 /* vinětka: kresba vpitá do papíru (stejné masky jako obrázky putování), bez kresby tečkovaný ovál */
 .sc-log__vignette {
   position: relative;
-  margin: 0.9rem 0 0;
+  margin: 0.9rem 0;
   aspect-ratio: 3 / 2;
 }
 

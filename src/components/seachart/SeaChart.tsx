@@ -683,7 +683,6 @@ function SceneView({
   })();
   return (
     <div style={tone}>
-      {img ? <Vignette img={img} /> : null}
       <p className={`sc-log__date${page.kind === 'island' ? ' is-hue' : ''}`}>{kicker}</p>
       {page.kind === 'prolog' ? (
         <>
@@ -701,6 +700,8 @@ function SceneView({
           {page.kind === 'epilog' ? <p className="sc-log__question is-small">{t(trail.question, locale)}</p> : null}
         </>
       )}
+      {/* kresba až pod nadpisem: nad ním na telefonu zabrala celý list a deník vypadal prázdný (2026-12-02, majitel) */}
+      {img ? <Vignette img={img} /> : null}
       {page.motto ? (
         <blockquote className="sc-log__quote">
           <p>„{page.motto.text}“</p>
@@ -785,13 +786,13 @@ function LogPage({
   if (step.kind === 'prolog') {
     return (
       <>
-        <Vignette img={trail.images[0] ?? null} />
         <p className="sc-log__date">
           {cs ? 'Vyplutí' : 'Setting sail'} · {islandsWord(n, cs)}
           {trail.minutes ? ` · ${cs ? 'esej' : 'essay'} ${trail.minutes} min` : ''}
         </p>
         <h2 className="sc-log__title">{t(trail.title, locale)}</h2>
         <p className="sc-log__question">{t(trail.question, locale)}</p>
+        <Vignette img={trail.images[0] ?? null} />
         {log?.intro ? (
           <blockquote className="sc-log__quote">
             <p>„{log.intro.quote}“</p>
