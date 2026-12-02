@@ -1398,9 +1398,10 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         const y0 = Math.min(from.y, to.y);
         const x1 = Math.max(from.x + from.w, to.x + to.w);
         const y1 = Math.max(from.y + from.w * asp, to.y + to.w * asp);
-        // měřítko cílového pohledu: konec přeletu pak navazuje bez skoku (jména a linky rostou a zmenšují se
-        // s mapou jako při skutečném přiblížení); vrstva nejvýš FULL_LAYER_MAX pixelů
-        const u = Math.max(to.w / sw, (x1 - x0) / FULL_LAYER_MAX, (y1 - y0) / FULL_LAYER_MAX);
+        // měřítko jemnějšího z obou pohledů: vrstva se pak během přeletu jen zmenšuje, nikdy nezvětšuje.
+        // Zvětšená vrstva (oddalování s měřítkem cíle) nutila prohlížeč rastrovat ji v mnohonásobném rozlišení,
+        // dlaždice nestíhaly a celá obrazovka problikávala. Vrstva nejvýš FULL_LAYER_MAX pixelů.
+        const u = Math.max(Math.min(from.w, to.w) / sw, (x1 - x0) / FULL_LAYER_MAX, (y1 - y0) / FULL_LAYER_MAX);
         flightRef.current = { id: (flightSeq.current += 1), x0, y0, x1, y1, u };
         live.current = from;
         // vrstvu přes celou dráhu nakreslit hned, ještě před prvním snímkem
@@ -2247,22 +2248,43 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       const notch = typeof legacy === 'number' && Math.abs(legacy * dpr) >= 119 && (legacy % 120 === 0 || whole((legacy * dpr) / 120));
       const mouseLike = e.ctrlKey || (dx === 0 && (notch || (Math.abs(dy) >= 50 && (whole(e.deltaY) || whole(e.deltaY * dpr) || whole(e.deltaY / dpr)))));
       // Na celé mapě se kolečkem dolů (a posunem touchpadu) posouvá stránka, ne mapa: mapa není past.
-      const atOverview = viewRef.current.w >= fitAllRef.current().w * 0.98;
+      const atOverview = (live.current ?? viewRef.current).w >= fitAllRef.current().w * 0.98;
       if (!immersiveRef.current && atOverview && !e.ctrlKey && (mouseLike ? dy > 0 : Math.abs(dy) > Math.abs(dx))) return;
       // Kolečko nad prázdným stolem vedle archu mapy posouvá stránku (majitel 2026-11-30), ne mapu.
-      const v = viewRef.current;
+      const v = live.current ?? viewRef.current;
       const k = v.w / r.width;
       const mx = v.x + px * k;
       const my = v.y + py * k;
       if (!immersiveRef.current && !e.ctrlKey && (mx < 0 || my < 0 || mx > CHART_W || my > CHART_H)) return;
       e.preventDefault();
       stopSail();
-      if (mouseLike) zoomAt(Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0018)), px, py);
-      else panBy(-dx, -dy);
+      // Kolečko jde mimo React jako tah prstem (vrstvy se jen posouvají a zvětšují), stav se zapíše až po
+      // chvíli klidu. Dřív každý zářez překreslil celou mapu a při oddalování i vrstvu: obrazovka problikávala.
+      const ops = wheelOps.current;
+      if (!ops) {
+        if (mouseLike) zoomAt(Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0018)), px, py);
+        else panBy(-dx, -dy);
+        return;
+      }
+      stopAnim();
+      setTouched(true);
+      if (mouseLike) ops.zoom(Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0018)), px, py);
+      else ops.pan(-dx, -dy);
+      if (wheelIdle.current) clearTimeout(wheelIdle.current);
+      else dbgAnim('kolečko', true);
+      wheelIdle.current = setTimeout(() => {
+        wheelIdle.current = null;
+        wheelOps.current?.commit();
+        dbgAnim('kolečko', false);
+      }, 160);
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
   }, [zoomAt, panBy, stopSail]);
+
+  /* kolečko mimo React (operace se doplní, až budou `liveZoom`, `livePan` a `commitLive` definované níž) */
+  const wheelOps = useRef<{ zoom: (f: number, px: number, py: number) => void; pan: (dx: number, dy: number) => void; commit: () => void } | null>(null);
+  const wheelIdle = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   /* ---------- tažení mimo React ----------
      Prst posouvá mapu přímo: nový pohled se zapíše do transformace obou vrstev SVG a do plátna efektů.
@@ -2320,6 +2342,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
     },
     [size.w, size.h, aspect, clamp, fitAll, applyLive],
   );
+  wheelOps.current = { zoom: (f, px, py) => liveZoom(f, px, py, 0, 0), pan: livePan, commit: commitLive };
   /* stopy prstu za posledních ~100 ms: z nich rychlost pro setrvačnost po puštění */
   const trace = useRef<Array<{ t: number; x: number; y: number }>>([]);
   const startFling = useCallback(() => {
@@ -2752,12 +2775,19 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       const fh = Math.ceil((ey[1] - ey[0]) / viewUpp);
       if (fw <= FULL_LAYER_MAX && fh <= FULL_LAYER_MAX)
         return { x: ex[0], y: ey[0], u: viewUpp, w: fw, h: fh, sw: size.w, sh: size.h, settled, full: true, over: overscan };
+      /* Při oddalování vrstva hned pokryje i to, kam pohled nejspíš dojede (dvojnásobek pohledu kolem středu):
+         jinak by každý krok kolečka vyjel z okraje a vrstva se kreslila znovu a znovu. Po zastavení se vrstva
+         obnoví v běžné velikosti (`settled`). */
+      const zoomingOut = d !== null && viewUpp > d.u * 1.02;
+      const grow = zoomingOut ? Math.min(2.4, FULL_LAYER_MAX / size.w, FULL_LAYER_MAX / size.h) : overscan;
+      const mx = Math.round((size.w * (grow - 1)) / 2);
+      const my = Math.round((size.h * (grow - 1)) / 2);
       return {
-        x: cur.x - marginX * viewUpp,
-        y: cur.y - marginY * viewUpp,
+        x: cur.x - mx * viewUpp,
+        y: cur.y - my * viewUpp,
         u: viewUpp,
-        w: size.w + 2 * marginX,
-        h: size.h + 2 * marginY,
+        w: size.w + 2 * mx,
+        h: size.h + 2 * my,
         sw: size.w,
         sh: size.h,
         settled,
