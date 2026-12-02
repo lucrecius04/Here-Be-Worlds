@@ -2112,23 +2112,30 @@ html[data-theme='dark'] .sc-log__img--dark {
 }
 
 .sc-log__next {
-  padding: 0 1.15rem;
-  /* zlato plaveb jako tónovaný štítek, ne plná tuš: na noci plný krém svítil (2026-12-02, majitel) */
-  border: 1px solid var(--sc-gold);
-  background: color-mix(in srgb, var(--sc-gold) 15%, transparent);
-  color: var(--sc-ink);
+  /* Zlatý štítek ze znaku jako hlavní výzva webu („Vydat se na putování“ na titulní straně): plná zlatá vlny
+     znaku, vykrojení vpravo, noční písmo (2026-12-02, majitel: dřívější rámeček s tónem se nelíbil). */
+  padding: 0 1.6rem 0 1.05rem;
+  border: 0;
+  background: var(--mark-glow, #e5be7e);
+  color: var(--color-night);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.6rem) 50%, 100% 100%, 0 100%);
   transition: background-color 0.15s ease;
 }
 
 .sc-log__next span {
   display: inline-block;
-  color: var(--sc-gold);
   transition: transform 0.2s;
 }
 
 .sc-log__next:hover:not(:disabled),
 .sc-log__next:focus-visible {
-  background: color-mix(in srgb, var(--sc-gold) 28%, transparent);
+  background: color-mix(in srgb, var(--mark-glow, #e5be7e) 70%, #fff);
+}
+
+.sc-log__next:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .sc-log__next:hover:not(:disabled) span,
@@ -2198,8 +2205,10 @@ html[data-theme='dark'] .sc-log__img--dark {
     height: clamp(30rem, 84svh, 46rem);
   }
 
-  .sc-log__vignette {
-    width: 78%;
+  /* kresba na střed a větší (2026-12-02, majitel); :first-child jinak přebíjel okraje a táhl ji doleva */
+  .sc-log__vignette,
+  .sc-log__vignette:first-child {
+    width: 92%;
     margin-left: auto;
     margin-right: auto;
   }
@@ -2430,8 +2439,9 @@ html.sc-locked body {
   font-size: 1.3rem;
 }
 
-.sc-frame.is-short .sc-log__vignette {
-  width: 58%;
+.sc-frame.is-short .sc-log__vignette,
+.sc-frame.is-short .sc-log__vignette:first-child {
+  width: 66%;
   margin-left: auto;
   margin-right: auto;
 }
