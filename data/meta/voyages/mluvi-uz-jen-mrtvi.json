@@ -1,7 +1,7 @@
 {
   "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Návrh a dramaturgie: Claude Docs „Plavba po putování — Mluví už jen mrtví (scénář)“.",
   "trail": "dead-speak",
-  "approved": false,
+  "approved": true,
   "faces": [
     { "label": "Důkaz a návod k přežití", "worlds": ["resident-evil"] },
     { "label": "Svědectví proti živé lži", "worlds": ["bioshock"] },
