@@ -1397,8 +1397,15 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
   padBottomRef.current = voyage && narrow ? Math.round(size.h * 0.5) : 0;
   /** Podíl rámu, který nezakrývá deník ani karta. */
   const freeFrac = () => Math.max(0.45, 1 - (padLeftRef.current + padRightRef.current) / Math.max(1, size.w));
-  /** Nejširší pohled: celá mapa se vejde do volné části rámu. */
-  const maxViewW = (asp = aspect) => (fitAll(asp).w * 1.05) / freeFrac();
+  /** Nejširší pohled: celá mapa se právě vejde do volné části rámu (na šířku nebo na výšku, podle toho,
+   *  co dojde dřív), s malým okrajem. Dřív se šířka celé mapy jen dělila volným podílem a vedle panelu šlo
+   *  oddálit zbytečně daleko (majitel 2026-12-02: mapa má volné místo vyplnit). */
+  const maxViewW = (asp = aspect) => {
+    const free = freeFrac();
+    const freeY = Math.max(0.4, 1 - padBottomRef.current / Math.max(1, size.h));
+    const panel = free < 0.999 || freeY < 0.999;
+    return Math.max(CHART_W / free, CHART_H / (asp * freeY)) * (panel ? 1.02 : 1.05);
+  };
   const clamp = useCallback(
     (v: View, asp = aspect): View => {
       const free = freeFrac();
