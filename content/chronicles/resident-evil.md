@@ -248,7 +248,7 @@ Největší mezerou v kánonu je skutečná identita, původ a cíle Ady Wongov�
 
 ## 5. Hlavní nástroje vyprávění
 
-**Deníky mrtvých jako kronika postupného rozkladu („Svědí to. Chutná to.“):** Nejslavnějším vypravěčským nástrojem série jsou opuštěné zápisníky na stolech, v nichž běžní lidé v přímém přenosu zaznamenávají svůj vlastní přerod v zombíka. Vzorovým příkladem je deník ošetřovatele z prvního dílu (Keeper’s Diary), kde se věcné záznamy o krmení psů během deseti dnů mění na stížnosti na svědění kůže, odpadávání kusů masa z tváře, až deník končí posledním mezerovitým řádkem ztraceného rozumu: „4. Svědí. Chutná.“ (4. Itchy. Tasty.)
+**Deníky mrtvých jako kronika postupného rozkladu („Svědí. Chutná.“):** Nejslavnějším vypravěčským nástrojem série jsou opuštěné zápisníky na stolech, v nichž běžní lidé v přímém přenosu zaznamenávají svůj vlastní přerod v zombíka. Vzorovým příkladem je deník ošetřovatele z prvního dílu (Keeper’s Diary), kde se věcné záznamy o krmení psů během deseti dnů mění na stížnosti na svědění kůže, odpadávání kusů masa z tváře, až deník končí posledním mezerovitým řádkem ztraceného rozumu: „4. Svědí. Chutná.“ (4. Itchy. Tasty.)
 
 **Architektura jako odraz šílenství tvůrců:** Prostředí v Resident Evil nejsou racionální vojenské bunkry; jsou to operně přemrštěné gotické vily, muzea a hrady, kde se dveře na záchod nebo do laboratoře odemykají vložením tří drahokamů do očí sochy tygra nebo přehráním sonáty na klavír – přičemž lore toto šílenství vtipně zdůvodňuje excentrickou povahou lorda Spencera a architekta Trevora.
 
