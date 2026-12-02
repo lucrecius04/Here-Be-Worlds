@@ -42,25 +42,29 @@ export const LANTERN = 0.72;
 
 export function LighthouseGlyph({ x, y, h, label }: { x: number; y: number; h: number; label?: string }) {
   return (
-    <g className="sc-beacon" transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${h.toFixed(3)})`} aria-hidden="true">
-      {/* skalka */}
-      <path className="sc-beacon__rock" d="M-.46.04C-.4-.05-.29-.07-.2-.05-.14-.11-.05-.12.02-.08.1-.13.22-.11.3-.04.37-.05.44-.01.47.04Z" />
-      <path className="sc-beacon__hatch" d="M-.3.0L-.24-.05M-.18.01L-.1-.06M-.04.02L.04-.06M.1.01L.18-.06M.24.02L.31-.03" />
-      {/* věž se dvěma pásy */}
-      <path className="sc-beacon__tower" d="M-.14-.06L-.085-.6H.085L.14-.06Z" />
-      <path className="sc-beacon__band" d="M-.125-.2L-.115-.29H.115L.125-.2ZM-.103-.4L-.095-.48H.095L.103-.4Z" />
-      {/* ochoz se zábradlím */}
-      <path className="sc-beacon__line" d="M-.15-.6H.15M-.13-.6V-.65M0-.6V-.65M.13-.6V-.65M-.14-.65H.14" />
-      {/* lucerna a kopule */}
-      <rect className="sc-beacon__lamp" x="-.07" y="-.79" width=".14" height=".14" />
-      <path className="sc-beacon__line" d="M-.07-.79H.07M0-.79V-.65" />
-      <path className="sc-beacon__roof" d="M-.1-.79Q0-.93.1-.79ZM0-.89V-.97" />
+    <>
+      <g className="sc-beacon" transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${h.toFixed(3)})`} aria-hidden="true">
+        {/* skalka */}
+        <path className="sc-beacon__rock" d="M-.46.04C-.4-.05-.29-.07-.2-.05-.14-.11-.05-.12.02-.08.1-.13.22-.11.3-.04.37-.05.44-.01.47.04Z" />
+        <path className="sc-beacon__hatch" d="M-.3.0L-.24-.05M-.18.01L-.1-.06M-.04.02L.04-.06M.1.01L.18-.06M.24.02L.31-.03" />
+        {/* věž se dvěma pásy */}
+        <path className="sc-beacon__tower" d="M-.14-.06L-.085-.6H.085L.14-.06Z" />
+        <path className="sc-beacon__band" d="M-.125-.2L-.115-.29H.115L.125-.2ZM-.103-.4L-.095-.48H.095L.103-.4Z" />
+        {/* ochoz se zábradlím */}
+        <path className="sc-beacon__line" d="M-.15-.6H.15M-.13-.6V-.65M0-.6V-.65M.13-.6V-.65M-.14-.65H.14" />
+        {/* lucerna a kopule */}
+        <rect className="sc-beacon__lamp" x="-.07" y="-.79" width=".14" height=".14" />
+        <path className="sc-beacon__line" d="M-.07-.79H.07M0-.79V-.65" />
+        <path className="sc-beacon__roof" d="M-.1-.79Q0-.93.1-.79ZM0-.89V-.97" />
+      </g>
+      {/* Štítek stojí mimo zvětšenou skupinu, v jednotkách mapy: text uvnitř skupiny se `scale()` po přiblížení
+          rozdělil vrchní vrstvu mapy na dvě skládané vrstvy (B29 v dokumentu mapy). */}
       {label ? (
-        <text className="sc-beacon__label" x="0" y="-1.12" textAnchor="middle" style={{ fontSize: 0.36 }}>
+        <text className="sc-beacon__label" x={x} y={y - 1.12 * h} textAnchor="middle" style={{ fontSize: 0.36 * h, strokeWidth: 0.12 * h }}>
           {label}
         </text>
       ) : null}
-    </g>
+    </>
   );
 }
 

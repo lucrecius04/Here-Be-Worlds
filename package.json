@@ -18,7 +18,8 @@
     "icons": "tsx scripts/brand-icons.mjs",
     "bundle:trail": "node scripts/trail-bundle.mjs",
     "test": "vitest run",
-    "sea-chart": "tsx scripts/sea-chart.ts"
+    "sea-chart": "tsx scripts/sea-chart.ts",
+    "sea-layers": "node scripts/sea-layers.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",

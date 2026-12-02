@@ -240,6 +240,12 @@
   display: block;
   width: 100%;
   height: 100%;
+  /* Uvnitř vrstev mapy nesmí prohlížeč nic skládat zvlášť. Bez téhle nápovědy dostane každý prvek SVG
+     s animací nebo přechodem `transform` či `opacity` (loď, bóje, šipky proudu, tlumení ostrovů) vlastní
+     skládanou vrstvu a všechno, co se kreslí po něm, se rozpadne na desítky dalších (při plavbě 55 vrstev,
+     po přiblížení stovky megapixelů): obrazovka při přibližování problikávala. `contents` říká, že se obsah
+     mění často, a prohlížeč pak animace uvnitř počítá s kresbou vrstvy (B29 v dokumentu mapy). */
+  will-change: contents;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -353,16 +359,20 @@
   font-weight: 400;
   text-anchor: middle;
   fill: var(--hue);
-  opacity: 0.78;
-  transition: opacity 0.3s;
+  /* Průhlednost jména je `fill-opacity`, ne `opacity`, a `--sc-regions-fade` (po přiblížení 0,35) ji násobí
+     u každého jména zvlášť. `opacity` na textu nebo na celé skupině dělá v prohlížeči zvláštní uzel: na
+     počítači se pak takový text za okrajem obrazovky nesloučí do vrstvy mapy a všechno, co se kreslí po něm,
+     se rozpadne na další obří skládané vrstvy (B29 v dokumentu mapy). */
+  fill-opacity: calc(0.78 * var(--sc-regions-fade, 1));
+  transition: fill-opacity 0.3s;
 }
 
 .sc-regions.is-muted .sc-region {
-  opacity: 0.32;
+  fill-opacity: calc(0.32 * var(--sc-regions-fade, 1));
 }
 
 .sc-regions .sc-region.is-active {
-  opacity: 0.95;
+  fill-opacity: calc(0.95 * var(--sc-regions-fade, 1));
 }
 
 .sc-empty {
@@ -371,7 +381,7 @@
   font-style: italic;
   text-anchor: middle;
   fill: var(--sc-muted);
-  opacity: 0.85;
+  fill-opacity: 0.85; /* ne `opacity`, viz `.sc-region` */
 }
 
 /* ostrovy */
@@ -647,6 +657,10 @@
 /* kartuše a měřítko */
 .sc-cartouche__box {
   fill: var(--sc-chart);
+  /* Ne úplně krycí (okem k nerozeznání). Text na vlastním krycím obdélníku prohlížeč na běžném monitoru
+     (měřítko 100 %) kvůli vyhlazování písma nesloučí do vrstvy mapy a kartuše u okraje obrazovky dostala
+     vlastní skládanou vrstvu (B29 v dokumentu mapy). */
+  fill-opacity: 0.99;
   stroke: var(--sc-rule);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
@@ -1455,30 +1469,56 @@
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
-  opacity: 0.5;
+  /* oříznout na vrstvu: s `overflow: visible` měla skládaná vrstva každé sady velikost celé mapy v daném
+     přiblížení (po přiblížení i 12 000 × 7 000 px, třikrát) */
+  overflow: hidden;
+  /* Animace mění vlastní proměnné, ne přímo `transform` a `opacity`: posun a průhlednost vrstvy tak dál dělá
+     skladatel bez kreslení, ale vrstva pro něj není „animovaná“. Animované vrstvě prohlížeč při každé změně
+     přiblížení mapy měnil měřítko rastru a všechny tři sady kreslil znovu (B29 v dokumentu mapy). */
+  opacity: var(--sc-swell-o, 0.5);
+  transform: translate(var(--sc-swell-x, 0px), var(--sc-swell-y, 0px));
   will-change: transform, opacity;
   /* víc pohybu (majitel 2026-11-29: moře má dýchat): delší posun, čtyři kroky, sady v jiné fázi */
   animation: sc-swell 7s steps(4, jump-end) infinite;
 }
 
+@property --sc-swell-x {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --sc-swell-y {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --sc-swell-o {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0.5;
+}
+
 @keyframes sc-swell {
   0%,
   100% {
-    transform: translate(0, 0);
-    opacity: 0.5;
+    --sc-swell-x: 0px;
+    --sc-swell-y: 0px;
+    --sc-swell-o: 0.5;
   }
   25% {
-    transform: translate(3.5px, -0.6px);
-    opacity: 0.36;
+    --sc-swell-x: 3.5px;
+    --sc-swell-y: -0.6px;
+    --sc-swell-o: 0.36;
   }
   50% {
-    transform: translate(7px, 0);
-    opacity: 0.18;
+    --sc-swell-x: 7px;
+    --sc-swell-y: 0px;
+    --sc-swell-o: 0.18;
   }
   75% {
-    transform: translate(3.5px, 0.6px);
-    opacity: 0.36;
+    --sc-swell-x: 3.5px;
+    --sc-swell-y: 0.6px;
+    --sc-swell-o: 0.36;
   }
 }
 
@@ -3204,11 +3244,18 @@ html.sc-locked body {
   display: block;
   width: 100%;
   height: 100%;
+  will-change: contents; /* jako `.sc-svg`: nic uvnitř se neskládá zvlášť */
   pointer-events: none;
   font-family: var(--font-display);
   user-select: none;
   -webkit-user-select: none;
 }
+
+.sc-floor {
+  fill: transparent;
+  pointer-events: none;
+}
+
 
 /* plátno pohledu: přes celý rám, mezi základní a vrchní vrstvou; kreslí si polohu samo podle pohledu */
 .sc-fx {
@@ -3252,12 +3299,19 @@ html.sc-locked body {
 }
 
 /* po doznění se skryjí úplně: skupina s nulovou průhledností by se dál skládala při každém posunu mapy */
-.sc-frame.is-lens .sc-regions,
 .sc-frame.is-lens .sc-harbours {
   opacity: 0 !important;
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.45s ease, visibility 0s 0.45s;
+}
+
+/* jména krajů blednou každé zvlášť (viz `.sc-region`), skupina průhlednost nedostane */
+.sc-frame.is-lens .sc-regions {
+  --sc-regions-fade: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s 0.45s;
 }
 
 /* plavba ve scénách zapíná pohledy: kotvy plavby (přístavy aktivního putování) zůstanou vidět */

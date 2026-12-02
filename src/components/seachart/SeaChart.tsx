@@ -10,7 +10,7 @@
  * (přednost má vybraný ostrov, jeho příbuzní, nejznámější světy a velké ostrovy).
  * Ovládání: tah myší nebo prstem, kolečko / dva prsty, tlačítka + − ⤢, šipky, + − 0, Esc.
  */
-import { memo, useCallback, useEffect, useMemo, useRef, useState , type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState , type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
 import type { LocalizedString } from '../../schemas/world';
@@ -180,6 +180,16 @@ const OVERSCAN = 1.5;
 const OVERSCAN_TOUCH = 1.8;
 /** Největší strana vrstvy (CSS px), do které se ještě kreslí celá mapa najednou. */
 const FULL_LAYER_MAX = 4096;
+/** Rychlé přibližování: aspoň tolik změny měřítka (ln) za `ZOOM_RATE_MS`, zhruba dva zářezy kolečka. */
+const ZOOM_FAST_LN = 0.3;
+const ZOOM_RATE_MS = 150;
+/** Jak dlouho po posledním rychlém kroku se vrstva ještě neobnovuje (mezitím přijde naostření po zastavení). */
+const ZOOM_LOOSE_MS = 420;
+/** Kolikrát smí být vrstva při rychlém přibližování zvětšená (jinak 2×): hotový obraz se jen zvětšuje a je
+ *  neostrý, dokud se po zastavení nenaostří. Zmenšená smí být vždy nejvýš na polovinu (jinak se tenké linky
+ *  při zmenšování třpytí). Kreslit vrstvu předem hruběji (pro oddalování) nejde: prohlížeč ji vždy vyrastruje
+ *  aspoň v měřítku obrazovky, hrubší vrstva by tedy jen stála víc paměti. */
+const ZOOM_LOOSE_UP = 6;
 
 /** Šířka pohledu (jednotky mapy) na zastávce plavby. */
 const STOP_W = 560;
@@ -962,6 +972,21 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
   const markPx = size.w < 720 ? 20 : 26;
   frameRef.current = { x: (live.current ?? view).x, y: (live.current ?? view).y, w: (live.current ?? view).w, width: size.w, height: size.h, du: frameRef.current.du, mark: markPx };
   const drawnRef = useRef<Drawn | null>(null);
+  /* Rychlost přibližování kolečkem nebo dvěma prsty. Každá obnova vrstvy (nový výřez SVG) znamená, že
+     prohlížeč mapu znovu rozvrhne, nakreslí a vyrastruje: obraz na okamžik zamrzne a pak přeskočí, a věci se
+     stálou velikostí (jména, linky) skokem změní velikost. Při rychlém točení kolečkem se proto vrstva
+     neobnovuje (jen se zvětšuje a zmenšuje jako hotový obraz, klidně neostrý) a naostří se až po zastavení. */
+  const zoomRate = useRef<{ log: Array<{ t: number; l: number }>; fastAt: number; dir: number; t: number; fx: number; fy: number }>({
+    log: [],
+    fastAt: -1e9,
+    dir: 0,
+    t: 0,
+    fx: 0.5,
+    fy: 0.5,
+  });
+  /** Rychlé přibližování právě probíhá, nebo skončilo před chvilkou: vrstva čeká na naostření po zastavení
+   *  a první krok dalšího švihu kolečkem ji ještě nepřekreslí. */
+  const zoomLoose = () => performance.now() - zoomRate.current.fastAt < ZOOM_LOOSE_MS;
   /* Přelet kamery: před prvním snímkem se jednou nakreslí vrstva přes celou dráhu přeletu a snímky ji jen
      posouvají a zvětšují. Dřív se při větší změně měřítka vrstva překreslovala skoro každý snímek a okraj
      mapy chvíli zel prázdnotou: celá obrazovka blikala. */
@@ -976,17 +1001,39 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
     const sameScale = Math.abs(d.u / u - 1) < 0.003;
     // celá mapa ve vrstvě: po posunu se nic nepřekresluje, jen po změně měřítka
     if (d.full && sameScale) return;
-    const offX = Math.abs((view.x - d.x) / u - Math.round((size.w * (d.over - 1)) / 2));
-    const offY = Math.abs((view.y - d.y) / u - Math.round((size.h * (d.over - 1)) / 2));
-    if (sameScale && offX < 24 && offY < 24) return;
+    // stejné měřítko a kolem pohledu zbývá slušný okraj vrstvy (třeba po tahu ve větší vrstvě): není co ostřit
+    const left = (view.x - d.x) / u;
+    const top = (view.y - d.y) / u;
+    if (sameScale && Math.min(left, d.w - left - size.w) >= size.w * 0.15 && Math.min(top, d.h - top - size.h) >= size.h * 0.15) return;
     // během tažení se nepřekresluje (ozve se po puštění, kdy se pohled zapíše)
+    // až v dalším snímku: kroky kolečka nebo tah, které čekají ve frontě za zdrženým vláknem, mají přednost
+    let raf = 0;
+    // hodně zvětšená (neostrá) vrstva po rychlém přiblížení se naostří dřív
+    const blurry = d.u / u > 2;
     const id = setTimeout(() => {
-      if (!live.current) setSettled((n) => n + 1);
-    }, 170);
-    return () => clearTimeout(id);
+      raf = requestAnimationFrame(() => {
+        if (!live.current) setSettled((n) => n + 1);
+      });
+    }, blurry ? 50 : 170);
+    return () => {
+      clearTimeout(id);
+      cancelAnimationFrame(raf);
+    };
   }, [view, size.w, size.h]);
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
+  /* Při tahu a kolečku ostrovy projíždějí pod stojícím kurzorem: každé najetí by překreslilo celou mapu.
+     Najetí se během pohybu jen pamatuje a zapíše se, až se pohled zastaví (pohled jde do stavu). */
+  const hoverHeld = useRef<string | null | undefined>(undefined);
+  const hoverIsland = useCallback((id: string | null) => {
+    if (live.current) hoverHeld.current = id;
+    else setHovered(id);
+  }, []);
+  useEffect(() => {
+    if (live.current || hoverHeld.current === undefined) return;
+    setHovered(hoverHeld.current);
+    hoverHeld.current = undefined;
+  }, [view]);
   const [region, setRegion] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
   const [query, setQuery] = useState('');
@@ -1489,10 +1536,21 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size]);
 
-  /* při změně velikosti zachovat střed */
+  /* Při změně velikosti rámu (celá obrazovka, okno) zachovat střed pohledu; celá mapa zůstane celou mapou.
+     Střed se počítá ze starého poměru stran: s novým se pohled po přepnutí do celé obrazovky posunul a mapa
+     byla dole uříznutá. */
+  const lastSize = useRef(size);
   useEffect(() => {
+    const prev = lastSize.current;
+    lastSize.current = size;
     if (!ready.current) return;
-    setView((v) => clamp(v));
+    const prevAsp = prev.h / prev.w;
+    setView((v) => {
+      // plavbu a vybraný ostrov si o chvilku později zaměří `refocusRef`
+      if (!activeTrail && !selected && v.w >= fitAll(prevAsp).w * 0.98) return clamp(startView(aspect, size.w < 720));
+      const cy = v.y + (v.w * prevAsp) / 2;
+      return clamp({ x: v.x, y: cy - (v.w * aspect) / 2, w: v.w });
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size.w, size.h]);
 
@@ -2283,8 +2341,12 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
   useEffect(() => {
     const el = svgRef.current;
     if (!el) return;
+    /* Poloha rámu se během jednoho točení kolečkem nemění: čte se jen na jeho začátku. Čtení v každém kroku
+       nutilo prohlížeč hned přepočítat rozvržení (po změně měřítka se texty SVG rozvrhují znovu). */
+    let wheelRect: DOMRect | null = null;
     const onWheel = (e: WheelEvent) => {
-      const r = wrapRef.current!.getBoundingClientRect();
+      if (!wheelRect || !wheelIdle.current) wheelRect = wrapRef.current!.getBoundingClientRect();
+      const r = wheelRect;
       const px = e.clientX - r.left;
       const py = e.clientY - r.top;
       const lineScale = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
@@ -2324,11 +2386,24 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       else ops.pan(-dx, -dy);
       if (wheelIdle.current) clearTimeout(wheelIdle.current);
       else dbgAnim('kolečko', true);
-      wheelIdle.current = setTimeout(() => {
-        wheelIdle.current = null;
-        wheelOps.current?.commit();
-        dbgAnim('kolečko', false);
-      }, 160);
+      /* Klid kolečka se pozná až v dalším snímku: když obnova vrstvy zdrží hlavní vlákno, časovač by vypršel
+         dřív, než se zpracují kroky kolečka čekající ve frontě (prohlížeč je doručí před snímkem). Mapa by si
+         myslela, že čtenář přestal, zapsala pohled, naostřila vrstvu a zdržela se znovu: obnovy se řetězily. */
+      const gen = (wheelGen.current += 1);
+      const arm = (ms: number) => {
+        wheelIdle.current = setTimeout(() => {
+          requestAnimationFrame(() => {
+            if (gen !== wheelGen.current) return; // mezitím přišel další krok a nastavil si vlastní čekání
+            const quiet = performance.now() - wheelAt.current;
+            if (quiet < 150) return arm(160 - quiet);
+            wheelIdle.current = null;
+            wheelOps.current?.commit();
+            dbgAnim('kolečko', false);
+          });
+        }, ms);
+      };
+      wheelAt.current = performance.now();
+      arm(160);
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
@@ -2337,6 +2412,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
   /* kolečko mimo React (operace se doplní, až budou `liveZoom`, `livePan` a `commitLive` definované níž) */
   const wheelOps = useRef<{ zoom: (f: number, px: number, py: number) => void; pan: (dx: number, dy: number) => void; commit: () => void } | null>(null);
   const wheelIdle = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wheelGen = useRef(0);
+  const wheelAt = useRef(0);
 
   /* ---------- tažení mimo React ----------
      Prst posouvá mapu přímo: nový pohled se zapíše do transformace obou vrstev SVG a do plátna efektů.
@@ -2346,10 +2423,12 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       live.current = v;
       const d = drawnRef.current;
       const vu = v.w / size.w;
-      const lw = layerRefs.current[0]?.offsetWidth ?? 0;
-      const lh = layerRefs.current[0]?.offsetHeight ?? 0;
+      // rozměry z poslední vykreslené vrstvy, ne z DOM: čtení `offsetWidth` nutilo prohlížeč při každém kroku
+      // kolečka hned přepočítat rozvržení (texty SVG se po změně měřítka rozvrhují znovu)
+      const lw = d && layerRefs.current[0] ? d.w : 0;
+      const lh = d ? d.h : 0;
       const k = d ? d.u / vu : 0;
-      const scaleOk = d?.flight !== undefined ? k <= 8 && k >= 0.12 : k <= 2 && k >= 0.5;
+      const scaleOk = d?.flight !== undefined ? k <= 8 && k >= 0.12 : k <= (zoomLoose() ? ZOOM_LOOSE_UP : 2) && k >= 0.5;
       const inside =
         d && lw > 0 && scaleOk && v.x >= d.x && v.y >= d.y && v.x + v.w <= d.x + lw * d.u && v.y + v.w * (size.h / size.w) <= d.y + lh * d.u;
       if (!d || !inside) {
@@ -2390,6 +2469,17 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       const uy = v.y + (py / size.h) * v.w * aspect;
       const w = Math.min(fitAll().w * 1.05, Math.max(MIN_W, v.w / factor));
       const upp = w / size.w;
+      // rychlost a směr přibližování (z požadovaných kroků, ne z výsledku: na dorazu se měřítko nemění)
+      const z = zoomRate.current;
+      const now = performance.now();
+      z.log.push({ t: now, l: -Math.log(factor) });
+      while (z.log.length > 1 && now - z.log[0].t > ZOOM_RATE_MS) z.log.shift();
+      const span = z.log.reduce((sum, e) => sum + e.l, 0);
+      if (z.log.length >= 2 && Math.abs(span) >= ZOOM_FAST_LN) z.fastAt = now;
+      z.dir = Math.sign(span);
+      z.t = now;
+      z.fx = px / size.w;
+      z.fy = py / size.h;
       applyLive(clamp({ x: ux - (px / size.w) * w - dxPx * upp, y: uy - (py / size.h) * w * aspect - dyPx * upp, w }));
     },
     [size.w, size.h, aspect, clamp, fitAll, applyLive],
@@ -2812,17 +2902,23 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
   /* Vykreslený výřez: vrstvy SVG jsou o okraj větší než rám a mezi překresleními se jen posouvají a zvětšují.
      Nový výřez se bere, když pohled vyjede z okraje, měřítko uteče moc daleko, změní se rám, nebo se pohyb zastaví. */
   const overscan = coarse ? OVERSCAN_TOUCH : OVERSCAN;
-  const marginX = Math.round((size.w * (overscan - 1)) / 2);
-  const marginY = Math.round((size.h * (overscan - 1)) / 2);
   const drawn = (() => {
     const d = drawnRef.current;
-    const fresh = (): Drawn => {
+    /* `rest` = naostření po zastavení pohybu: vrstva přesně pro současný pohled, bez předvídání */
+    const fresh = (rest = false): Drawn => {
       if (dbg.on) dbg.refreshes++;
       /* Když se celá mapa, kam až pohled smí dojet, vejde do rozumné vrstvy, nakreslí se celá: posun prstem pak
          vrstvu nikdy nepřekresluje (prohlížeč si dlaždice jednou vykreslí a drží je), nový výřez až po změně měřítka. */
       const h = cur.w * aspect;
       const ex = cur.w >= CHART_W ? [(CHART_W - cur.w) / 2, (CHART_W + cur.w) / 2] : [-cur.w / 2, CHART_W + cur.w / 2];
       const ey = h >= CHART_H ? [(CHART_H - h) / 2, (CHART_H + h) / 2] : [-h / 2, CHART_H + h / 2];
+      /* K tomu nejširší pohled, kam jde oddálit (o kousek víc než celá mapa), a současný pohled: u celé mapy
+         byla vrstva přesně velká jako pohled a každý krok kolečka na dorazu oddálení ji kreslil znovu. */
+      const far = clamp({ x: CHART_W / 2 - 5e5, y: CHART_H / 2 - 5e5 * aspect, w: 1e6 });
+      ex[0] = Math.min(ex[0], far.x, cur.x);
+      ex[1] = Math.max(ex[1], far.x + far.w, cur.x + cur.w);
+      ey[0] = Math.min(ey[0], far.y, cur.y);
+      ey[1] = Math.max(ey[1], far.y + far.w * aspect, cur.y + h);
       const fw = Math.ceil((ex[1] - ex[0]) / viewUpp);
       const fh = Math.ceil((ey[1] - ey[0]) / viewUpp);
       if (fw <= FULL_LAYER_MAX && fh <= FULL_LAYER_MAX)
@@ -2830,22 +2926,34 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       /* Při oddalování vrstva hned pokryje i to, kam pohled nejspíš dojede (dvojnásobek pohledu kolem středu):
          jinak by každý krok kolečka vyjel z okraje a vrstva se kreslila znovu a znovu. Po zastavení se vrstva
          obnoví v běžné velikosti (`settled`). */
-      const zoomingOut = d !== null && viewUpp > d.u * 1.02;
-      const grow = zoomingOut ? Math.min(2.4, FULL_LAYER_MAX / size.w, FULL_LAYER_MAX / size.h) : overscan;
-      const mx = Math.round((size.w * (grow - 1)) / 2);
-      const my = Math.round((size.h * (grow - 1)) / 2);
-      return {
-        x: cur.x - mx * viewUpp,
-        y: cur.y - my * viewUpp,
-        u: viewUpp,
-        w: size.w + 2 * mx,
-        h: size.h + 2 * my,
-        sw: size.w,
-        sh: size.h,
-        settled,
-        full: false,
-        over: overscan,
-      };
+      const z = zoomRate.current;
+      const moving = !rest && live.current !== null;
+      const zoomed = moving && performance.now() - z.t < ZOOM_LOOSE_MS;
+      const dirOut = zoomed && z.dir > 0;
+      const zoomingOut = !rest && d !== null && (dirOut || viewUpp > d.u * 1.02);
+      /* Pohled je v pohybu (tah, oddalování): větší vrstva, ať další krok hned nevyjede z okraje. Při
+         přibližování se pohled jen zmenšuje uvnitř vrstvy, tam větší okraj není k ničemu. */
+      const dirIn = zoomed && z.dir < 0;
+      const grow = zoomingOut || (moving && !dirIn) ? Math.max(overscan, Math.min(2.4, FULL_LAYER_MAX / size.w, FULL_LAYER_MAX / size.h)) : overscan;
+      const lw = Math.round(size.w * grow);
+      const lh = Math.round(size.h * grow);
+      const u = viewUpp;
+      const uw = lw * u;
+      const uh = lh * u;
+      const curH = cur.w * aspect;
+      /* Při oddalování se pohled rozpíná kolem místa pod kurzorem: vrstva leží kolem něj ve stejném poměru,
+         takže vydrží celé oddálení na `grow` násobek, ať je kurzor kdekoli (vrstva na střed pohledu by při
+         kurzoru u kraje došla dřív). */
+      let x = dirOut ? cur.x + z.fx * cur.w - z.fx * uw : cur.x - (uw - cur.w) / 2;
+      let y = dirOut ? cur.y + z.fy * curH - z.fy * uh : cur.y - (uh - curH) / 2;
+      if (dirOut) {
+        // střed pohledu nesmí z mapy (viz `clamp`), střed vrstvy tedy také ne; současný pohled v ní zůstane celý
+        x = Math.min(CHART_W, Math.max(0, x + uw / 2)) - uw / 2;
+        y = Math.min(CHART_H, Math.max(0, y + uh / 2)) - uh / 2;
+        x = Math.max(cur.x + cur.w - uw, Math.min(cur.x, x));
+        y = Math.max(cur.y + curH - uh, Math.min(cur.y, y));
+      }
+      return { x, y, u, w: lw, h: lh, sw: size.w, sh: size.h, settled, full: false, over: overscan };
     };
     const fl = flightRef.current;
     if (fl) {
@@ -2867,10 +2975,10 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         flight: fl.id,
       });
     }
-    if (!d || d.flight !== undefined || d.sw !== size.w || d.sh !== size.h || d.settled !== settled || d.over !== overscan) return (drawnRef.current = fresh());
+    if (!d || d.flight !== undefined || d.sw !== size.w || d.sh !== size.h || d.settled !== settled || d.over !== overscan) return (drawnRef.current = fresh(true));
     const k = d.u / viewUpp;
     const inside = cur.x >= d.x && cur.y >= d.y && cur.x + cur.w <= d.x + d.w * d.u && cur.y + cur.w * aspect <= d.y + d.h * d.u;
-    if (!inside || k > 2 || k < 0.5) return (drawnRef.current = fresh());
+    if (!inside || k > (zoomLoose() ? ZOOM_LOOSE_UP : 2) || k < 0.5) return (drawnRef.current = fresh());
     return d;
   })();
   const layerW = drawn.w;
@@ -2883,6 +2991,21 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
     height: layerH,
     transform: `translate(${((drawn.x - cur.x) / viewUpp).toFixed(2)}px, ${((drawn.y - cur.y) / viewUpp).toFixed(2)}px) scale(${(drawn.u / viewUpp).toFixed(5)})`,
   };
+  /* Po každém vykreslení se transformace vrstev zapíše do DOM natvrdo. React porovnává styl s minulým
+     vykreslením, ne s tím, co je v DOM: tah a kolečko ale transformaci přepisují přímo (`applyLive`). Když pak
+     nová vrstva dostala stejný text transformace jako ta minulá (dvě vrstvy stejné velikosti po sobě, třeba
+     při oddalování), React styl nezměnil a nová vrstva zůstala se starým posunem a zvětšením: celá mapa se na
+     okamžik (až do dalšího kroku kolečka, někdy 150 ms) nakreslila ve špatné velikosti. To bylo to blikání. */
+  useLayoutEffect(() => {
+    for (const el of layerRefs.current) if (el) el.style.transform = layerStyle.transform as string;
+  });
+  /* Výzdoba mapy s textem (růžice, kartuše, měřítko, jména krajů, „zde budou světy“), která leží celá mimo
+     vykreslenou vrstvu, se vůbec nekreslí. Vidět být nemůže (vrstvu ořízne SVG), ale prohlížeč ji za okrajem
+     obrazovky kreslí dál a text mimo obrazovku na počítači nesloučí do vrstvy mapy: vznikla by další obří
+     skládaná vrstva (B29 v dokumentu mapy). */
+  const layerX1 = drawn.x + drawn.w * drawn.u;
+  const layerY1 = drawn.y + drawn.h * drawn.u;
+  const inLayer = (x0: number, y0: number, x1: number, y1: number) => x1 >= drawn.x && x0 <= layerX1 && y1 >= drawn.y && y0 <= layerY1;
   const nameSize = NAME_PX * upp;
   /* maják jen na čisté mapě (pohled Ostrovy) a mimo plavbu; věž má stálou velikost na obrazovce */
   const showBeacon = lens === 'mapa' && !activeTrail;
@@ -3198,10 +3321,14 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
           <Rhumbs rose={rose} />
           <Neatline />
 
-          <g className={`sc-regions${focusIds ? ' is-muted' : ''}`} style={{ opacity: regionLabelOpacity }} aria-hidden="true">
+          <g className={`sc-regions${focusIds ? ' is-muted' : ''}`} style={{ '--sc-regions-fade': regionLabelOpacity } as CSSProperties} aria-hidden="true">
             {regions.map((r) => {
               const lines = locale === 'cs' ? r.linesCs : r.linesEn;
               const active = region === r.id || selRegion?.id === r.id;
+              // odhad obrysu jména (s rezervou): znak zabere nejvýš písmo × (1 + proklad)
+              const half = (Math.max(...lines.map((l) => l.length)) * REGION_FONT * (1 + REGION_TRACK)) / 2 + REGION_FONT;
+              const tall = lines.length * REGION_FONT * 1.25;
+              if (!inLayer(r.x - half, r.y - tall, r.x + half, r.y + tall)) return null;
               return (
                 <text
                   key={r.id}
@@ -3224,11 +3351,13 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             })}
           </g>
 
-          <Rose at={rose} />
+          {inLayer(rose[0] - 125, rose[1] - 130, rose[0] + 125, rose[1] + 125) ? <Rose at={rose} /> : null}
 
-          <text className="sc-empty" x={empty[0]} y={empty[1]} aria-hidden="true">
-            {locale === 'cs' ? 'zde budou světy' : 'here be worlds'}
-          </text>
+          {inLayer(empty[0] - 130, empty[1] - 30, empty[0] + 130, empty[1] + 15) ? (
+            <text className="sc-empty" x={empty[0]} y={empty[1]} aria-hidden="true">
+              {locale === 'cs' ? 'zde budou světy' : 'here be worlds'}
+            </text>
+          ) : null}
 
           {sel ? (
             <g className="sc-kin" style={styles.get(sel.id)} aria-hidden="true">
@@ -3248,7 +3377,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             hovered={hovered}
             labels={ariaLabels}
             onPick={pickIsland}
-            onHover={setHovered}
+            onHover={hoverIsland}
             emerging={emergingSet}
             rising={emergeFrom > 0}
             wreckLines={wreckLines}
@@ -3344,7 +3473,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             </g>
           ) : null}
 
-          <g className="sc-cartouche" aria-hidden="true">
+          <g className="sc-cartouche" aria-hidden="true" style={inLayer(60, 808, 428, 946) ? undefined : { display: 'none' }}>
             <rect x={64} y={812} width={360} height={130} className="sc-cartouche__box" />
             <rect x={70} y={818} width={348} height={118} className="sc-cartouche__box sc-cartouche__box--in" />
             <text x={244} y={862} className="sc-cartouche__title">
@@ -3362,7 +3491,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             </text>
           </g>
 
-          <g className="sc-scale" aria-hidden="true">
+          <g className="sc-scale" aria-hidden="true" style={inLayer(1280, 870, 1700, 940) ? undefined : { display: 'none' }}>
             {[0, 1, 2, 3, 4].map((k) => (
               <rect key={k} x={1290 + k * 44} y={904} width={44} height={6} className={k % 2 ? 'sc-scale__light' : 'sc-scale__dark'} />
             ))}
@@ -3413,6 +3542,10 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
               <stop offset="1" className="sc-fog__stop" stopOpacity="0" />
             </radialGradient>
           </defs>
+          {/* Neviditelná podlaha přes celou vrstvu. Prohlížeč slučuje kresbu do jedné skládané vrstvy jen tehdy,
+              když by sloučená plocha nebyla o moc větší než její části: bez podlahy dostalo průhledné jméno
+              daleko od ostatních vlastní obří vrstvu (B29 v dokumentu mapy). */}
+          <rect className="sc-floor" x={-4000} y={-4000} width={CHART_W + 8000} height={CHART_H + 8000} />
           <LensMarks lens={lensOn ? lens : 'mapa'} islands={sceneIslands} shapes={shapes} upp={upp} markPx={markPx} focusIds={focusIds} stopIsland={stopIsland} />
           {lensOn && lens === 'vraky' ? <WreckMarks islands={sceneIslands} upp={upp} band={keyHover ?? only} open={wreckOpen} island={note} /> : null}
           {lensOn && lens === 'prisery' ? <LegendMarks legends={legends} byId={byId} upp={upp} active={tale} hover={taleHover ?? keyHover} locale={locale} /> : null}

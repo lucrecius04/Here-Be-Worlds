@@ -97,25 +97,28 @@ export function ChartingMark({ isle, upp, label, date }: { isle: ChartingIsle; u
 export function BuoyGlyph({ x, y, size, label }: { x: number; y: number; size: number; label?: string }) {
   const k = size / 12;
   return (
-    <g className="sc-buoy" transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(3)})`} aria-hidden="true">
-      <path className="sc-buoy__sea" d="M-7 1.2q1.75-1.2 3.5 0t3.5 0t3.5 0t3.5 0M-4.4 3.2q1.1-.8 2.2 0t2.2 0t2.2 0t2.2 0" />
-      <g className="sc-buoy__bob">
-        <path className="sc-buoy__body" d="M-3.4 .4L-1.6-6.4H1.6L3.4 .4Z" />
-        <path className="sc-buoy__band" d="M-2.75-1.9L-2.25-3.9H2.25L2.75-1.9Z" />
-        <path className="sc-buoy__line" d="M0-6.4V-8.6" />
-        {/* světlo bóje bliká jako skutečná světelná bóje: dva záblesky a pauza (Fl(2) 6 s) */}
-        <g className="sc-buoy__flash">
-          <circle cx="0" cy="-9.8" r="6.5" className="sc-buoy__halo" />
-          <circle cx="0" cy="-9.8" r="3.4" className="sc-buoy__core" />
+    <>
+      <g className="sc-buoy" transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(3)})`} aria-hidden="true">
+        <path className="sc-buoy__sea" d="M-7 1.2q1.75-1.2 3.5 0t3.5 0t3.5 0t3.5 0M-4.4 3.2q1.1-.8 2.2 0t2.2 0t2.2 0t2.2 0" />
+        <g className="sc-buoy__bob">
+          <path className="sc-buoy__body" d="M-3.4 .4L-1.6-6.4H1.6L3.4 .4Z" />
+          <path className="sc-buoy__band" d="M-2.75-1.9L-2.25-3.9H2.25L2.75-1.9Z" />
+          <path className="sc-buoy__line" d="M0-6.4V-8.6" />
+          {/* světlo bóje bliká jako skutečná světelná bóje: dva záblesky a pauza (Fl(2) 6 s) */}
+          <g className="sc-buoy__flash">
+            <circle cx="0" cy="-9.8" r="6.5" className="sc-buoy__halo" />
+            <circle cx="0" cy="-9.8" r="3.4" className="sc-buoy__core" />
+          </g>
+          <path className="sc-buoy__star" d="M0-12.2L.55-10.4L2.3-9.8L.55-9.2L0-7.4L-.55-9.2L-2.3-9.8L-.55-10.4Z" />
         </g>
-        <path className="sc-buoy__star" d="M0-12.2L.55-10.4L2.3-9.8L.55-9.2L0-7.4L-.55-9.2L-2.3-9.8L-.55-10.4Z" />
       </g>
+      {/* štítek mimo zvětšenou skupinu (viz LighthouseGlyph) */}
       {label ? (
-        <text className="sc-buoy__label" x="0" y="-14.6" textAnchor="middle" style={{ fontSize: 4.2 }}>
+        <text className="sc-buoy__label" x={x} y={y - 14.6 * k} textAnchor="middle" style={{ fontSize: 4.2 * k, strokeWidth: 0.9 * k }}>
           {label}
         </text>
       ) : null}
-    </g>
+    </>
   );
 }
 
