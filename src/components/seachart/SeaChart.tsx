@@ -1763,9 +1763,23 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
     [lens, only, region, focusRegion, tale],
   );
 
-  /** Klik na ostrov: v pohledu Ostrovy plná karta, v ostatních malé okno s odpovědí pohledu. */
+  /**
+   * Klik na ostrov: v pohledu Ostrovy plná karta, v ostatních malé okno s odpovědí pohledu. V plavbě ve scénách
+   * vždy karta ostrova: pohled patří scéně (kreslí se jen u jejích ostrovů a její okno se otevře samo), ne mapě,
+   * takže klik nedává u každé scény jinou nabídku (rozhodnutí majitele 2026-12-02).
+   */
   const pickIsland = useCallback(
     (id: string, fly = false) => {
+      if (activeTrail?.script) {
+        // plavba ve scénách: jen karta ostrova; pohled scény, kamera ani plavba se nemění
+        if (!byId.has(id)) return;
+        setSelected(id);
+        setNote(null);
+        setWreckOpen(null);
+        setTale(null);
+        setTouched(true);
+        return;
+      }
       if (lens === 'mapa') {
         pick(id);
         return;
@@ -1781,7 +1795,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         flyTo({ x: isl.x - w / 2, y: isl.y - (w * aspect) / 2, w });
       }
     },
-    [lens, pick, byId, narrow, aspect, flyTo],
+    [lens, activeTrail, pick, byId, narrow, aspect, flyTo],
   );
 
   /** Vrak: okno u něj (výňatek z kroniky); šipky v okně projdou vraky ostrova po řadě. */
