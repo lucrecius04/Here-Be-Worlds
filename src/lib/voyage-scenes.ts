@@ -9,6 +9,8 @@
 import type { LensId } from './sea-signs';
 import { slugifyChronicleHeading } from './chronicle-toc';
 import type { TrailEssay } from './trail-pages';
+import { worlds } from './worlds';
+import type { AxisKey } from './axes';
 
 export type SceneKind = 'prolog' | 'frame' | 'island' | 'sea' | 'faces' | 'medium' | 'proof' | 'epilog';
 
@@ -24,6 +26,8 @@ type RawScene = {
   sailFlow?: string;
   wreck?: string;
   image?: number;
+  /** Pořadí, v jakém ostrovy scény naskočí (důkaz): od nejnižší hodnoty souřadnice po nejvyšší. */
+  orderBy?: AxisKey;
   /** Motto scény; `world` = svět, jehož kroniku cituje (zdroj se stane odkazem na kroniku). */
   motto?: { text: string; source: string; world?: string };
   link?: { label: string; href: string };
@@ -59,6 +63,8 @@ export type ScenePage = {
   /** Pohled Tři tváře: které tváře svítí (indexy), null = pohled vypnutý. */
   faces: number[] | null;
   image: number | null;
+  /** Ostrovy scény v pořadí, v jakém naskočí (jen s `orderBy`). */
+  order: string[] | null;
   motto: { text: string; source: string; world?: string } | null;
   link: { label: string; href: string } | null;
   text: string;
@@ -87,6 +93,12 @@ function stopsOf(v: RawVoyage): string[] {
   return out;
 }
 
+/** Ostrovy seřazené podle souřadnice (stejná hodnota: pořadí plavby). */
+function orderOf(ids: string[], key: AxisKey): string[] {
+  const value = (id: string) => worlds.find((w) => w.id === id)?.axes[key].value ?? 0;
+  return ids.map((id, k) => ({ id, k })).sort((a, b) => value(a.id) - value(b.id) || a.k - b.k).map((x) => x.id);
+}
+
 export function buildScript(v: RawVoyage): VoyageScript {
   const stops = stopsOf(v);
   const faces = v.faces ?? [];
@@ -108,6 +120,7 @@ export function buildScript(v: RawVoyage): VoyageScript {
       sailFlow: s.sailFlow ?? null,
       wreck: s.wreck ?? null,
       image: s.image ?? null,
+      order: s.orderBy ? orderOf(s.lensWorlds ?? stops, s.orderBy) : null,
       motto: s.motto ?? null,
       link: s.link ?? null,
       anchor: slugifyChronicleHeading(s.section),

@@ -14,7 +14,7 @@ import { islandRadius, islandShape, isArchipelago, regionLines, depthLines, onLa
 import { worldWrecks } from '../../lib/sea-wrecks';
 import legendData from '../../../data/meta/sea-legends.json';
 import { voyageLog } from '../../lib/voyage-log';
-import { voyageScript } from '../../lib/voyage-scenes';
+import { VOYAGES, buildScript, voyageScript } from '../../lib/voyage-scenes';
 import { trailImages } from '../../lib/trail-images';
 import { climateOf, landmarkOf, orderOf, fogSpan, level, REEF_COUNT, COMPASS_DEVIATION } from '../../lib/sea-signs';
 import themeTaxonomy from '../../../data/meta/theme-taxonomy.json';
@@ -56,6 +56,13 @@ const trails = TRAILS.map((trail) => {
     log: essay ? voyageLog(essay, order.map((k) => published.find((w) => w.id === members[k])!)) : null,
     images: essay ? trailImages(base, trail.id) : [],
     script,
+    /* neschválený scénář: v prohlížeči jen s ?navrh (náhled pro majitele) */
+    draft: (() => {
+      const raw = VOYAGES[trail.id];
+      if (!raw || raw.approved || !essay) return null;
+      const draftScript = buildScript(raw);
+      return { script: draftScript, stops: draftScript.stops.filter((id) => members.includes(id)) };
+    })(),
   };
 }).filter((trail) => trail.stops.length >= 2);
 

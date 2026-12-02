@@ -1,0 +1,151 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Návrh a dramaturgie: Claude Docs „Plavba po putování — Mluví už jen mrtví (scénář)“.",
+  "trail": "dead-speak",
+  "approved": false,
+  "faces": [
+    { "label": "Důkaz a návod k přežití", "worlds": ["resident-evil"] },
+    { "label": "Svědectví proti živé lži", "worlds": ["bioshock"] },
+    { "label": "Záznam povýšený na osobu", "worlds": ["soma", "resident-evil"] },
+    { "label": "Pochodeň předaná přes propast", "worlds": ["horizon", "outer-wilds"] }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": { "text": "Když bohové vymažou svět, nezanechají po sobě modlitby, ale zamčené dveře, které otevře jen vaše vlastní tvář.", "source": "Kronika Úsvitu", "world": "horizon" },
+      "text": "Pět herních světů – od zatopeného města na dně Atlantiku přes podmořskou stanici a údolí amerického západu až po cizí hvězdnou soustavu a zamořené sklepy – spojuje jediná otázka: k čemu je živým pravda, kterou museli složit ze záznamů a hlasů mrtvých? Bitva v nich dávno skončila, sirény utichly a na podlaze leží jen prach nebo cizí těla. Stále však pracují magnetofonové pásky, čipy v šíji, blikající hologramy, spirálové nápisy na zdi i otevřené sešity; zeptat se na podrobnosti už není koho.",
+      "quote": "Zůstaly jen stopy lidí, kteří netušili, kdo je jednou najde."
+    },
+    {
+      "kind": "frame",
+      "title": "Úložná paměť",
+      "section": "Co zůstane, když zmizí živí",
+      "text": "Literární vědkyně Aleida Assmannová rozlišuje dva způsoby, jak si kultura pamatuje. Funkční paměť je výběrová: slouží živé skupině, tvoří její identitu a dodává moci původ. Vedle ní však leží úložná paměť – archiv zapomenutých textů, slepých uliček a nevyužitých možností, které přítomnost zrovna nepotřebuje. Na mapě tento rozsah zviditelňují linky hloubky kolem ostrovů: čím víc linek, tím hlubší archiv, od necelého století u BioShocku a SOMA přes tisíciletí v Horizonu až po statisíce let a mýtický čas v Outer Wilds.",
+      "quote": "Úložná paměť sama identitu nevytváří, ale plní nenahraditelnou službu: je zásobárnou pro budoucnost a měřítkem, jímž lze opravit oficiální verzi dějin."
+    },
+    {
+      "kind": "island",
+      "world": "bioshock",
+      "title": "Silvestrovské masky",
+      "section": "BioShock: nahrávky v utopii a hlas, který lže",
+      "lens": "vraky",
+      "wreck": "Silvestr v Rapture",
+      "text": "Na dně severního Atlantiku leží podmořské velkoměsto Rapture, které průmyslový magnát Andrew Ryan začal roku 1946 budovat jako utopii radikálního individualismu bez daní, cenzury a morálních brzd. Když sem roku 1960 po pádu letadla sestoupí Jack, nachází zatopenou ruinu: pod plakáty ve stylu art deco leží zakrvácené masky ze silvestrovského plesu roku 1958, kdy útok povstalců rozpoutal občanskou válku. Anatomii pádu – od genetické látky ADAM až po proměnu občanů v šílené Splicery – skládají stovky rozházených zvukových deníků podkreslených šelestem gramofonových desek, zatímco Jacka vysílačkou provází a manipuluje revolucionář Atlas.",
+      "quote": "BioShock staví živého posluchače před znepokojivé zjištění: hlasy mrtvých na páskách jsou jediné, které od vás nic nechtějí, a právě proto jim lze věřit víc než živému hlasu v rádiu."
+    },
+    {
+      "kind": "island",
+      "world": "soma",
+      "title": "Archiv, který dýchá",
+      "section": "SOMA: když se archiv probudí a myslí si, že dýchá",
+      "lens": "vody",
+      "text": "Když roku 2103 zničí povrch Země kometa Telos, zůstane podmořský komplex PATHOS-II útočištěm zhruba padesáti zaměstnanců. V květnu 2104 jím prochází Simon Jarrett. Čipy Černé skříňky v šíji mrtvých přehrávají posledních deset vteřin života včetně tlukotu srdce, jenže umělá inteligence WAU ve snaze udržet posádku naživu nahrává Strukturním gelem mozkové skeny do robotů a mrtvol. Takoví Posměváčci jako Carl Semken na stanici Upsilon dál věří, že jsou lidmi. Kolem ostrova se vzdouvá nejrozbouřenější voda ze všech pěti: na stanici Theta musí Simon kvůli kódům v simulaci opakovaně obelhávat a mučit sken Brandona Wana.",
+      "quote": "V SOMA tedy archivy neosvobozují živé. Přinášejí poznání, které živé připraví i o poslední iluzi, že stojí na opačné straně než hlasy v záznamech."
+    },
+    {
+      "kind": "island",
+      "world": "horizon",
+      "title": "Kmeny bez dějin",
+      "section": "Horizon: vymazaná knihovna a kmeny bez dějin",
+      "lens": "rad",
+      "text": "V jednatřicátém století žijí lidé na bývalém americkém západě na úrovni doby bronzové uprostřed ruin a mechanických zvířat. Starou civilizaci smetl roku 2064 Farův mor – roj bojových robotů požírajících veškerý život – a kdosi poté úmyslně vymazal dějiny. Za tisíciletou propastí zapomnění vyrostly z trosek kmenové mýty: Nora uctívají horu jako bohyni Všematku a vstup do ruin zakazují jako hřích, Tenakthové napodobují poškozené vojenské hologramy v muzejním bunkru a Quen vzývají korporátní šéfy jako „Živoucí předky“. Teprve lovkyně Aloy skládá pomocí neuronového sluchátka Fokus podzemní hologramy a stará data.",
+      "quote": "V Horizonu je hlas mrtvých především korektivem lži a nevědomosti."
+    },
+    {
+      "kind": "island",
+      "world": "outer-wilds",
+      "title": "Debata na stěně",
+      "section": "Outer Wilds: debata na stěně a tiché diapozitivy",
+      "lens": "moc",
+      "text": "Na zalesněné planetě Dřevěný krb se mladý astronaut z rasy Krbanů, přezdívaný Nováček, probouzí v den svého prvního letu – o dvaadvacet minut později vybuchne slunce a smyčka začne znovu. Soustavu pokrývají stopy dvou zaniklých civilizací přivedených signálem záhadného Oka vesmíru. Vědci Nomaiové, kteří před zhruba 280 000 lety uvízli v Temném trnu, psali po generace na stěny ruin živé vědecké debaty, dokud je nevyhubila Duchovní hmota z puklé komety Vetřelec. Ještě starší Obyvatelé naproti tomu signál Oka zablokovali a promlouvají pouze němými promítanými diapozitivy.",
+      "quote": "Hlasy mrtvých v Outer Wilds neukazují, jak odvrátit zkázu. Učí živé opustit iluzi spásy a dokončit cestu, kterou za ně začali jiní."
+    },
+    {
+      "kind": "sea",
+      "world": "resident-evil",
+      "title": "Z hlubiny do sklepa",
+      "section": "Resident Evil: deník rozkladu, hratelná kazeta a plíseň, která pamatuje",
+      "text": "Ze statisícileté minulosti se vracíme do těsného sklepa. Korporátní horor Resident Evil nestojí jen na biologických zbraních společnosti Umbrella, ale především na záznamech jejich obětí.",
+      "quote": "Na rozdíl od ostatních světů putování tu totiž archiv nemluví až z bezpečného odstupu po staletích. Mluví ze stolu v místnosti, jejíž bývalý majitel se možná ještě plouží za vedlejšími dveřmi."
+    },
+    {
+      "kind": "island",
+      "world": "resident-evil",
+      "title": "Plíseň, která pamatuje",
+      "section": "Resident Evil: deník rozkladu, hratelná kazeta a plíseň, která pamatuje",
+      "lens": "vraky",
+      "wreck": "Megamycete",
+      "text": "Od podzemních laboratoří pod Spencerovým sídlem a zkázy Raccoon City roku 1998 mluví svět Resident Evil nejprve z papíru. Deník ošetřovatele zachycuje rozpad rozumu v přímém přenosu až k poslednímu řádku „4. Svědí. Chutná.“, zatímco spisy usvědčují Umbrellu z jedenatřiceti let pokusů na Lise Trevorové. Na farmě rodiny Bakerových se posmrtným médiem stávají videokazety VHS, na nichž lze projít poslední minuty oběti a odhalit pasti v téže místnosti. Pod východoevropskou vesnicí se pak archiv proměňuje v organismus: plíseň Megamycete, objevená roku 1919 Matkou Mirandou, ukládá DNA i vědomí mrtvých z údolí.",
+      "quote": "Jenže i tady nakonec prosákne podezření, že kdo se do archivu smrti ponoří příliš hluboko, sám se stane jeho součástí."
+    },
+    {
+      "kind": "faces",
+      "title": "Čtyři podoby svědectví",
+      "section": "Čtyři podoby posmrtného svědectví",
+      "steps": [
+        {
+          "text": "Položíme-li všech pět světů vedle sebe, ukáže se, že hlasy mrtvých neplní jedinou funkci. V každém z nich slouží záznam k něčemu jinému – od okamžitého varování až po odkaz budoucím generacím.",
+          "quote": "Zásadně se liší tím, jaký vztah vytvářejí mezi záznamem a živým člověkem, který ho čte."
+        },
+        {
+          "face": 0,
+          "text": "V první podobě plní stopa mrtvého pragmatický úkol: varuje příchozího před pastí a usvědčuje viníka. Resident Evil na ní staví od ošetřovatelova deníku přes hratelné videokazety až po laboratorní spisy.",
+          "quote": "Mrtvý tu nemluví k věčnosti, ale ke člověku, který za pět minut vstoupí do vedlejší místnosti."
+        },
+        {
+          "face": 1,
+          "text": "Český literární teoretik Lubomír Doležel rozlišuje mezi tím, co text potvrdí jako fakt světa, a tím, co patří jen do řeči a klamu postav. V druhé podobě slouží nahrávky mrtvých právě k rozbití přítomné lži.",
+          "quote": "Pro atlas je BioShock mistrovskou hrou s tímto rozdílem: Atlasův hlas v rádiu si hráč přirozeně splete s autoritativním vypravěčem hry, zatímco rozházené pásky mrtvých postupně skládají důkazy, které jeho verzi rozbijí."
+        },
+        {
+          "face": 2,
+          "text": "SOMA – a v biologické podobě také plíseň Megamycete v Resident Evil – ruší bezpečnou hranici mezi archivem a člověkem. Záznam tu přestává být věcí v šuplíku: sám trpí, prosí nebo věří, že má ruce a nohy.",
+          "quote": "Člověk, který archivy čte, už nestojí nad nimi jako badatel, protože v zrcadle zjišťuje, že sám je jedním z nich."
+        },
+        {
+          "face": 3,
+          "text": "Horizon a Outer Wilds naplňují pojem, který literární kritik John Clute nazval instaurační fantasy: příběh, v němž pravdivý obraz světa nahrazuje falešný. Nejde však o snadnou útěchu – obnovu je třeba se z hlasů minulosti naučit, ne ji dostat darem."
+        },
+        {
+          "face": "all",
+          "text": "Čtyři podoby svědectví ukazují, jak hluboko dokáže záznam proměnit živé. Jediný svět přitom spojuje hned dvě z nich: Resident Evil, kde tentýž archiv slouží jako praktický návod k přežití i jako organismus pohlcující samotné lidské vědomí."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Kam záznam nedosáhne",
+      "section": "Čtyři podoby posmrtného svědectví",
+      "lens": "tajemstvi",
+      "text": "Nad všemi pěti ostrovy se na mapě drží stejná tma s bloudícími obrysy výkladů. Teoretik imaginárních světů Mark J. P. Wolf v takových místech vidí katalyzátory spekulace: dost stop pro víc výkladů, ale ne pro důkaz. Otevřené zůstává, jak funguje mnohovesmír, co čeká WAU, co je Nemesis, zda má Oko vesmíru vědomí a kým je Ada Wongová. Archivy přitom dokážou odhalit konkrétní lidské rozhodnutí – od proměny lidského kódu ve zboží v Rapture přes svěření posádky stroji WAU až po zločiny zakladatelů Umbrelly.",
+      "quote": "A zároveň žádný z těchto archivů neřekne všechno."
+    },
+    {
+      "kind": "medium",
+      "title": "Proč to umí hra",
+      "section": "Proč mrtví mluví nejhlasitěji právě ve hrách",
+      "image": 2,
+      "link": { "label": "Poetika světů: Zápisky a záznamy", "href": "/poetika-svetu/#zapisky-a-zaznamy" },
+      "text": "Dopis v lahvi nebo rukopis v truhle zná literatura dávno, čtenář je však vždy dostane v pořadí určeném autorem. V herním světě je třeba zlomky nejprve vyhledat a spojit vlastním úsilím. Teoretik Espen Aarseth v tom vidí střídání dlouhého bloudění ve slepé uličce a chvíle, kdy jediný detail otevře celek – nejčistěji v Outer Wilds. Gordon Calleja k tomu přidává pojem taženého příběhu, rozloženého prostorem namísto hotové filmové scény.",
+      "quote": "Kdo se pro pásku skloní v rohu zaplaveného sálu nebo odbočí k bočnímu terminálu, má k nalezené větě jiný vztah než divák, kterému ji vysvětlil vypravěč na začátku filmu."
+    },
+    {
+      "kind": "proof",
+      "title": "Naděje a dosah",
+      "section": "K čemu je živým pravda po mrtvých",
+      "lens": "pocasi",
+      "orderBy": "hopeDespair",
+      "text": "Souřadnice Vyhlídka a Měřítko jdou u všech pěti světů ruku v ruce. Na mapě nad ostrovy naděje – Horizon a Outer Wilds – svítí jasno, zatímco nad BioShockem a SOMA, sevřenými pod oceánem u pólu zoufalství, leží dusno. Uprostřed v bouři stojí rozlehlý Resident Evil, jehož síť korporací a laboratoří se táhne napříč kontinenty: odhalené spisy tu opakovaně zachraňují životy, ale pokaždé se objeví nový sklep. Sama o sobě však pravda utopené město nevzkřísí.",
+      "quote": "Její cena se ukáže až podle toho, zda po mrtvých zůstal svět dost velký na to, aby jejich zprávu někdo přijal a nesl dál."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "K čemu je živým pravda po mrtvých",
+      "image": 3,
+      "text": "Pět archivů dává na úvodní otázku dvojí odpověď. V těchto světech nemluví mrtví jako nehmotné přízraky, ale skrze hmotné věci ze dřeva, papíru, magnetických pásek, křemíku a buněk. Čím víc stop se podaří složit, tím méně zůstává neviditelné záhady a tím těžší je unést samotnou skutečnost. Tam, kde záznamy zůstanou uzavřené v jediné podmořské stanici nebo v potopeném městě, mění se pravda v pouhý nekrolog bez cesty ven.",
+      "quote": "Kde ale dokáže překročit propast času a promluvit k celému společenství, přestávají být mrtví varovným stínem – a stávají se učiteli, kteří živým nechali mapu pro cestu, na niž sami už nemohli vykročit."
+    }
+  ]
+}

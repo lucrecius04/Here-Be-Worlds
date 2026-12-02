@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { VOYAGES, buildScript, essaySections, plainEssay, spoilerText, words } from './voyage-scenes';
 import { essayFor } from './trail-pages';
 import { TRAILS } from './trails';
-import { LENSES } from './sea-signs';
+import { LENSES, LENS_HUES } from './sea-signs';
 import themeTaxonomy from '../../data/meta/theme-taxonomy.json';
 import { worldWrecks } from './sea-wrecks';
 
@@ -68,6 +68,10 @@ describe('plavby ve scénách', () => {
           if (s.motto?.world) expect(script.stops).toContain(s.motto.world);
         }
         for (const f of v.faces ?? []) for (const id of f.worlds) expect(script.stops).toContain(id);
+        // každá tvář má svou barvu (tvar0, tvar1, …)
+        (v.faces ?? []).forEach((_, k) => expect(LENS_HUES[`tvar${k}`], `tvar${k}`).toBeTruthy());
+        // pořadí důkazu podle souřadnice: všechny ostrovy scény, každý jednou
+        for (const page of script.pages) if (page.order) expect([...page.order].sort()).toEqual([...page.lensWorlds].sort());
       });
     });
   }

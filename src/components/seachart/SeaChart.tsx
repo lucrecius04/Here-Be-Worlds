@@ -110,6 +110,8 @@ type Trail = {
   images: TrailImage[];
   /** Plavba ve scénách (schválený scénář, src/lib/voyage-scenes.ts); bez něj lodní deník. */
   script: VoyageScript | null;
+  /** Neschválený scénář: jen s ?navrh v adrese (náhled pro majitele), loď pak pluje v jeho pořadí. */
+  draft?: { script: VoyageScript; stops: string[] } | null;
 };
 
 /** Stránka lodního deníku: vyplutí, ostrov, volné moře mezi ostrovy k a k+1, přistání. */
@@ -929,7 +931,7 @@ function LogPage({
   );
 }
 
-export default function SeaChart({ base, islands: allIslands, regions, trails, themes, rose, empty, waves, stamp, daily, wrecks, legends: allLegends, charting: realCharting, fresh: realFresh, preview }: Props) {
+export default function SeaChart({ base, islands: allIslands, regions, trails: allTrails, themes, rose, empty, waves, stamp, daily, wrecks, legends: allLegends, charting: realCharting, fresh: realFresh, preview }: Props) {
   const locale = useLocale();
   /* příšery: schválené legendy, s ?navrh v adrese i návrhy (jen prohlížeč toho, kdo ho zapne) */
   const [draftLegends, setDraftLegends] = useState(false);
@@ -937,6 +939,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
     setDraftLegends(new URLSearchParams(window.location.search).has('navrh'));
   }, []);
   const legends = useMemo(() => allLegends.filter((l) => l.approved || draftLegends), [allLegends, draftLegends]);
+  /* plavby ve scénách: s ?navrh i neschválené scénáře (náhled pro majitele před schválením) */
+  const trails = useMemo(
+    () => (draftLegends ? allTrails.map((tr) => (tr.draft ? { ...tr, script: tr.draft.script, stops: tr.draft.stops } : tr)) : allTrails),
+    [allTrails, draftLegends],
+  );
   /* postupné odkrývání: s ?navrh náhled (předposlední svět atlasu jako mapovaný, poslední jako nově zmapovaný) */
   const charting = realCharting ?? (draftLegends && preview ? preview.charting : null);
   const fresh = realFresh.length || !draftLegends || !preview ? realFresh : preview.fresh;
@@ -2828,8 +2835,14 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       }
       return islands
         .filter((i) => sceneSet?.has(i.id))
-        // důkaz (Pět kompasů): ostrovy naskočí po řadě od nejnižší hodnoty po nejvyšší
-        .sort((a, b) => (scene?.kind === 'proof' ? a.real - b.real || a.deviation - b.deviation : 0))
+        // důkaz: ostrovy naskočí po řadě podle souřadnice ze scénáře (`orderBy`), jinak od nejnižší Reality
+        .sort((a, b) =>
+          scene?.order
+            ? scene.order.indexOf(a.id) - scene.order.indexOf(b.id)
+            : scene?.kind === 'proof'
+              ? a.real - b.real || a.deviation - b.deviation
+              : 0,
+        )
         .filter((i) => (fxLenses[0] === 'tajemstvi' ? i.fog && shapes.get(i.id)?.fog : fxLenses[0] === 'vraky' ? i.wrecks.length : true))
         .map(pick);
     }
@@ -3895,6 +3908,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
             base={base}
             at={{ x: (openedWreck.x - view.x) / viewUpp, y: (openedWreck.y - view.y) / viewUpp }}
             frame={size}
+            islandY={(wreckIsland.y - view.y) / viewUpp}
             reach={(Math.max(13, WRECK_PX * upp) / viewUpp) * 1.25 + 14}
             onStep={(dir) => {
               const k = wreckIsland.wrecks.findIndex((w) => w.key === openedWreck.key) + dir;
