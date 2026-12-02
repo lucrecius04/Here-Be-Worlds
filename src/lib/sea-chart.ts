@@ -612,38 +612,87 @@ export function voyageLegs(trail: ChartTrail, islands: ChartIsland[], plan: Reco
   };
   // celá trasa jako jedna hladká křivka (v přístavech se neláme), úseky jsou její části
   const stops = trail.stops.filter((id) => byId.has(id) && plan[id]?.some((h) => h.trail === trail.id));
+  const harbour = (id: string) => plan[id]!.find((item) => item.trail === trail.id)!;
   const road = (id: string): Pt => {
-    const h = plan[id]!.find((item) => item.trail === trail.id)!;
+    const h = harbour(id);
     return [h.ox, h.oy];
   };
-  const all: Pt[] = stops.length ? [road(stops[0])] : [];
-  const marks: number[] = [0];
-  for (let k = 0; k < stops.length - 1; k += 1) {
-    const a = road(stops[k]);
-    const b = road(stops[k + 1]);
-    all.push(...plot(a, b, 0));
-    const next = stops[k + 2] ? road(stops[k + 2]) : null;
-    if (next) {
-      // mezipřistání: trasa přístav obepluje obloukem (dva body podél břehu), ne ostrou špičkou
-      const isl = byId.get(stops[k + 1])!;
-      const rx = b[0] - isl.x;
-      const ry = b[1] - isl.y;
-      const rl = Math.hypot(rx, ry) || 1;
-      let tx = -ry / rl;
-      let ty = rx / rl;
-      if ((a[0] - b[0]) * tx + (a[1] - b[1]) * ty < (next[0] - b[0]) * tx + (next[1] - b[1]) * ty) {
-        tx = -tx;
-        ty = -ty;
+  /*
+   * Přistání: loď k rejdě připluje podél břehu a stejně podél břehu odpluje, rejdou projede rovně
+   * (tečna rovnoběžná s pobřežím). Dřív trasa mířila za přístav a vracela se ostrou kličkou a úsek končil
+   * kus za rejdou, takže loď couvala a do kotviště skočila.
+   */
+  const DOCK = 16;
+  const DOCK_OUT = 5;
+  const dock = (k: number): { at: Pt; inP: Pt | null; outP: Pt | null } => {
+    const h = harbour(stops[k]);
+    const at: Pt = [h.ox, h.oy];
+    const nx = Math.cos(h.angle);
+    const ny = Math.sin(h.angle);
+    const tx = -ny;
+    const ty = nx;
+    const prev = k > 0 ? road(stops[k - 1]) : null;
+    const next = k < stops.length - 1 ? road(stops[k + 1]) : null;
+    const along = (p: Pt) => ((p[0] - at[0]) * tx + (p[1] - at[1]) * ty) / (Math.hypot(p[0] - at[0], p[1] - at[1]) || 1);
+    // bod kolem rejdy: `a` podél břehu (+ ve směru t), `o` od břehu; na pevnině zkusí bližší
+    const point = (a: number, o: number): Pt => {
+      for (const scale of [1, 0.6]) {
+        const p: Pt = [at[0] + (tx * a + nx * o) * DOCK * scale, at[1] + (ty * a + ny * o) * DOCK * scale];
+        if (!blocked(p, SEA_ROOM - 2)) return p;
       }
-      const bend = 6;
-      all.push([b[0] + tx * bend, b[1] + ty * bend], [b[0] - tx * bend, b[1] - ty * bend]);
-    } else all.push(b);
+      return [at[0] + nx * DOCK_OUT * 2, at[1] + ny * DOCK_OUT * 2];
+    };
+    const o = DOCK_OUT / DOCK;
+    const sp = prev ? Math.sign(along(prev) || 1) : 0;
+    const sn = next ? Math.sign(along(next) || 1) : 0;
+    if (prev && next && sp === sn) {
+      // předchozí i další ostrov leží na stejné straně: připluje podél břehu, u rejdy se stočí od břehu
+      // a obloukem se vrátí (bez kličky za přístav)
+      return { at, inP: point(sp, o), outP: point(sp * 0.55, 1) };
+    }
+    return { at, inP: prev ? point(sp, o) : null, outP: next ? point(sn, o) : null };
+  };
+  const docks = stops.map((_, k) => dock(k));
+  const all: Pt[] = [];
+  const marks: number[] = [];
+  docks.forEach((d, k) => {
+    if (k > 0) {
+      const from = docks[k - 1].outP!;
+      all.push(...plot(from, d.inP!, 0), d.inP!);
+    }
+    all.push(d.at);
     marks.push(all.length - 1);
-  }
+    if (d.outP) all.push(d.outP);
+  });
   const legs: VoyageLeg[] = [];
   for (let k = 0; k < stops.length - 1; k += 1)
-    legs.push({ from: stops[k], to: stops[k + 1], d: openPath(all, marks[k], marks[k + 1]), pts: all.slice(marks[k], marks[k + 1] + 1) });
+    legs.push({ from: stops[k], to: stops[k + 1], d: routePath(all, marks[k], marks[k + 1]), pts: all.slice(marks[k], marks[k + 1] + 1) });
   return legs;
+}
+
+/**
+ * Hladká křivka bez smyček: směr v každém bodě jako u Catmull-Rom, ale délka řídicích ramen podle délky
+ * úseku (u krátkých úseků vedle dlouhých by se křivka jinak zauzlila).
+ */
+function routePath(pts: Pt[], from = 0, to = pts.length - 1): string {
+  if (pts.length < 2 || to <= from) return '';
+  const f = (v: number) => Math.round(v * 10) / 10;
+  const dir = (a: Pt, b: Pt): Pt => {
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+  };
+  let d = `M${f(pts[from][0])} ${f(pts[from][1])}`;
+  for (let i = from; i < to; i += 1) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const len = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 3;
+    const d1 = dir(p0, p2);
+    const d2 = dir(p1, p3);
+    d += `C${f(p1[0] + d1[0] * len)} ${f(p1[1] + d1[1] * len)} ${f(p2[0] - d2[0] * len)} ${f(p2[1] - d2[1] * len)} ${f(p2[0])} ${f(p2[1])}`;
+  }
+  return d;
 }
 
 /** Leží bod na pevnině některého ostrova? (kontrola tras v testu) */

@@ -11,6 +11,7 @@
  * Ovládání: tah myší nebo prstem, kolečko / dva prsty, tlačítka + − ⤢, šipky, + − 0, Esc.
  */
 import { memo, useCallback, useEffect, useMemo, useRef, useState , type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
 import type { LocalizedString } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
@@ -170,7 +171,9 @@ type Props = {
 type View = { x: number; y: number; w: number };
 /** Vykreslený výřez vrstev SVG: levý horní roh, jednotek mapy na pixel a pro jaký rám a které „usazení“ vznikl. */
 /** Vykreslená vrstva: počátek a měřítko (jednotek mapy na pixel), rozměr v pixelech; `full` = celá dosažitelná mapa. */
-type Drawn = { x: number; y: number; u: number; w: number; h: number; sw: number; sh: number; settled: number; full: boolean; over: number };
+type Drawn = { x: number; y: number; u: number; w: number; h: number; sw: number; sh: number; settled: number; full: boolean; over: number; flight?: number };
+/** Přelet kamery: obdélník mapy, přes který kamera poletí, a měřítko vrstvy, která ho celý pokryje. */
+type Flight = { id: number; x0: number; y0: number; x1: number; y1: number; u: number };
 /** O kolik je vykreslená vrstva větší než rám (okraj na každé straně je čtvrtina rámu). */
 const OVERSCAN = 1.5;
 /** Na dotykovém displeji větší okraj: prst táhne mapu rychleji a dál, překreslení vrstev se tak ozve méně často. */
@@ -930,6 +933,10 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const [size, setSize] = useState({ w: 1200, h: 750 });
+  const sizeRef = useRef(size);
+  sizeRef.current = size;
+  /* jen překreslí mapu na začátku přeletu (vrstva přes celou dráhu, viz `flightRef`) */
+  const [, setFlightTick] = useState(0);
   const [view, setView] = useState<View>({ x: 0, y: 0, w: CHART_W });
   const viewRef = useRef(view);
   viewRef.current = view;
@@ -946,6 +953,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
   const markPx = size.w < 720 ? 20 : 26;
   frameRef.current = { x: (live.current ?? view).x, y: (live.current ?? view).y, w: (live.current ?? view).w, width: size.w, height: size.h, du: frameRef.current.du, mark: markPx };
   const drawnRef = useRef<Drawn | null>(null);
+  /* Přelet kamery: před prvním snímkem se jednou nakreslí vrstva přes celou dráhu přeletu a snímky ji jen
+     posouvají a zvětšují. Dřív se při větší změně měřítka vrstva překreslovala skoro každý snímek a okraj
+     mapy chvíli zel prázdnotou: celá obrazovka blikala. */
+  const flightRef = useRef<Flight | null>(null);
+  const flightSeq = useRef(0);
   /* po zastavení pohybu se vrstvy překreslí načisto (ostře a s plným okrajem kolem pohledu) */
   const [settled, setSettled] = useState(0);
   useEffect(() => {
@@ -1345,6 +1357,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
     if (anim.current !== null) {
       cancelAnimationFrame(anim.current);
       anim.current = null;
+      flightRef.current = null;
       // přerušený přelet: zapsat, kde mapa stojí
       if (live.current) {
         const v = live.current;
@@ -1378,6 +1391,21 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       }
       if (Math.abs(to.x - from.x) < 0.5 && Math.abs(to.y - from.y) < 0.5 && Math.abs(to.w - from.w) < 0.5) return;
       dbgAnim('přelet', true);
+      {
+        const sw = sizeRef.current.w;
+        const asp = sizeRef.current.h / sw;
+        const x0 = Math.min(from.x, to.x);
+        const y0 = Math.min(from.y, to.y);
+        const x1 = Math.max(from.x + from.w, to.x + to.w);
+        const y1 = Math.max(from.y + from.w * asp, to.y + to.w * asp);
+        // měřítko cílového pohledu: konec přeletu pak navazuje bez skoku (jména a linky rostou a zmenšují se
+        // s mapou jako při skutečném přiblížení); vrstva nejvýš FULL_LAYER_MAX pixelů
+        const u = Math.max(to.w / sw, (x1 - x0) / FULL_LAYER_MAX, (y1 - y0) / FULL_LAYER_MAX);
+        flightRef.current = { id: (flightSeq.current += 1), x0, y0, x1, y1, u };
+        live.current = from;
+        // vrstvu přes celou dráhu nakreslit hned, ještě před prvním snímkem
+        flushSync(() => setFlightTick((n) => n + 1));
+      }
       const t0 = performance.now();
       const dur = 650;
       // mezisnímky jen posouvají a škálují nakreslené vrstvy (bez Reactu); nový výřez nakreslí až konec
@@ -1389,6 +1417,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         } else {
           anim.current = null;
           live.current = null;
+          flightRef.current = null;
           setView(to);
           dbgAnim('přelet', false);
         }
@@ -2246,8 +2275,9 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       const lw = layerRefs.current[0]?.offsetWidth ?? 0;
       const lh = layerRefs.current[0]?.offsetHeight ?? 0;
       const k = d ? d.u / vu : 0;
+      const scaleOk = d?.flight !== undefined ? k <= 8 && k >= 0.12 : k <= 2 && k >= 0.5;
       const inside =
-        d && lw > 0 && k <= 2 && k >= 0.5 && v.x >= d.x && v.y >= d.y && v.x + v.w <= d.x + lw * d.u && v.y + v.w * (size.h / size.w) <= d.y + lh * d.u;
+        d && lw > 0 && scaleOk && v.x >= d.x && v.y >= d.y && v.x + v.w <= d.x + lw * d.u && v.y + v.w * (size.h / size.w) <= d.y + lh * d.u;
       if (!d || !inside) {
         // vyjeli jsme z vrstvy: nový výřez nakreslí React (render čte živý pohled)
         setView(v);
@@ -2735,7 +2765,27 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         over: overscan,
       };
     };
-    if (!d || d.sw !== size.w || d.sh !== size.h || d.settled !== settled || d.over !== overscan) return (drawnRef.current = fresh());
+    const fl = flightRef.current;
+    if (fl) {
+      if (d && d.flight === fl.id && d.sw === size.w && d.sh === size.h) return d;
+      if (dbg.on) dbg.refreshes++;
+      // vrstva přes celou dráhu přeletu (s okrajem), snímky ji jen posouvají a zvětšují
+      const pad = 24 * fl.u;
+      return (drawnRef.current = {
+        x: fl.x0 - pad,
+        y: fl.y0 - pad,
+        u: fl.u,
+        w: Math.ceil((fl.x1 - fl.x0 + 2 * pad) / fl.u),
+        h: Math.ceil((fl.y1 - fl.y0 + 2 * pad) / fl.u),
+        sw: size.w,
+        sh: size.h,
+        settled,
+        full: false,
+        over: overscan,
+        flight: fl.id,
+      });
+    }
+    if (!d || d.flight !== undefined || d.sw !== size.w || d.sh !== size.h || d.settled !== settled || d.over !== overscan) return (drawnRef.current = fresh());
     const k = d.u / viewUpp;
     const inside = cur.x >= d.x && cur.y >= d.y && cur.x + cur.w <= d.x + d.w * d.u && cur.y + cur.w * aspect <= d.y + d.h * d.u;
     if (!inside || k > 2 || k < 0.5) return (drawnRef.current = fresh());
