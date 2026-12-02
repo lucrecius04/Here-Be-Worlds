@@ -1,0 +1,148 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad píše autor eseje, fakta zkontrolovaná proti kronikám; citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Návrh a dramaturgie: Claude Docs „Plavba po putování — scénář zkušební plavby“ (verze 2, 2026-12-02).",
+  "trail": "endless-work",
+  "approved": true,
+  "faces": [
+    { "label": "Práce jako pouto", "worlds": ["death-stranding", "disco-elysium"] },
+    { "label": "Práce jako disciplína a cizí smlouva", "worlds": ["dark-souls", "half-life", "death-stranding", "pentiment"] },
+    { "label": "Práce jako absurdní tvorba", "worlds": ["dark-souls", "pentiment", "death-stranding"] }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": { "text": "Nejste poslíček, který nosí lidem krabice s jídlem; jste jehla s nití, která sešívá roztrhanou mrtvolu země zpátky k sobě.", "source": "Kronika Pláže" },
+      "text": "Pět herních světů od renesančního Bavorska po temnou fantasy spojuje jediná zkušenost: směna, která nemá viditelný konec. Někdy taková dřina drží člověka pohromadě, jindy z něj dělá pouhou součástku cizího stroje. Hranice mezi oběma podobami neleží v samotném úkonu, ale v tom, pro koho se břemeno nese.",
+      "quote": "Mýtus i filozofie znají obraz marné dřiny tisíce let. Videohry k němu přidávají to, co kniha neumí: vloží balvan přímo do rukou hráče."
+    },
+    {
+      "kind": "frame",
+      "title": "Starý portolán",
+      "section": "Dělník bohů a rozvrh dílny",
+      "text": "Než loď vypluje, vymezme dva póly, mezi nimiž povede celá trasa. První pochází od francouzského spisovatele a filozofa Alberta Camuse. V eseji Mýtus o Sisyfovi (1942) si u věčného trestu všímá chvíle, kdy Sisyfos sestupuje pro spadlý balvan – hodiny vědomí, v níž člověk bere marný úkol za svůj. Druhý pól popsal filozof a historik Michel Foucault v knize Dohlížet a trestat (1975): rozvrh jako techniku moci. V pařížském domě pro mladistvé vězně se vstávalo při prvním úderu bubnu a následovalo devět hodin práce v přesném rytmu; vězení ten postup převzalo z dílen, kasáren, škol a klášterů.",
+      "quote": "Disciplína vyrábí „poslušná těla“ – čím poslušnější, tím užitečnější."
+    },
+    {
+      "kind": "island",
+      "world": "death-stranding",
+      "title": "Lano a hůl",
+      "section": "Death Stranding: náklad, který sešívá svět",
+      "lens": "proudy",
+      "flow": "friendship-and-fellowship",
+      "text": "Plavbu otevírá postapokalyptická Amerika v Death Stranding, kde kataklyzma zvané Příliv smrti protrhlo hranici mezi světem živých a posmrtnou Pláží. Zbytky lidstva se stáhly do podzemních bunkrů a jediným pojítkem mezi nimi zůstali pěší kurýři. Hrdina Sam Porter Bridges nese náklad rozbitou krajinou doslova na zádech; hra při tom vychází z metafory japonského spisovatele Kóbóa Abeho: hůl odhání zlo, lano přitahuje dobré věci k sobě. Proud na mapě sleduje totéž – síť, která z izolovaných uzlů znovu splétá společenství.",
+      "quote": "Z neutrální zakázky se ale krok za krokem stává pouto: každé připojení uzlu k chirální síti i každý žebřík a lano zanechané v divočině pro cizí kurýry mění osamělý pochod ve společenství."
+    },
+    {
+      "kind": "island",
+      "world": "death-stranding",
+      "title": "Krabice pro nikoho",
+      "section": "Death Stranding: náklad, který sešívá svět",
+      "lens": "moc",
+      "text": "Zůstáváme u téhož ostrova, protože právě zde se obě tváře práce lámou nejostřeji. Vedle Samovy solidarity ukazuje svět i dřinu zbavenou smyslu: bývalí kurýři zvaní Mulové propadli slepé závislosti na doručování a přepadávají pocestné jen proto, aby sami odnesli jejich krabice. Organizace Bridges používá jako živé detektory přízraků nenarozené děti v kapslích a při stavbě prvních měst je zazdívala do základů jako obětní součástky. V pokračování pak doručování převezme automatizovaný systém APAS, jehož kolektiv čtyř tisíc duší chce lidstvo udržet v bezpečí podzemních bunkrů.",
+      "quote": "Práce zbavená námahy i dotyku tu vede k Foucaultovu dokonale spravovanému městu – digitální kleci bez lidského setkání."
+    },
+    {
+      "kind": "island",
+      "world": "pentiment",
+      "title": "Seškrábaný pergamen",
+      "section": "Pentiment: seškrábaný pergamen a robota",
+      "lens": "kompas",
+      "lensWorlds": ["death-stranding", "pentiment"],
+      "sailFlow": "friendship-and-fellowship",
+      "text": "Proud Přátelství a společenství nás z postapokalyptické Ameriky přenáší na opačný pól reality. Střelka kompasu se ustaluje v hornobavorském údolí Tassing roku 1518. Pentiment je historický svět bez jediného nadpřirozeného prvku, soustředěný kolem benediktinského opatství Kiersau a poddanské vesnice pod jeho zdmi. Norimberský iluminátor Andreas Maler tu v umírajícím skriptoriu dokončuje rukopisy, zatímco písařům bere obživu nový knihtisk. Opat mezitím kvůli prázdné pokladně zvyšuje sedlákům daně a robotu, až napětí vyústí v selskou vzpouru a zkázu kláštera.",
+      "quote": "Skriptorium zaniklo, ale práce s obrazem přežila v rukou tiskařovy dcery, tedy u řemesla, které kdysi písaře připravilo o chléb."
+    },
+    {
+      "kind": "island",
+      "world": "disco-elysium",
+      "title": "Stávka v zamrzlém přístavu",
+      "section": "Disco Elysium: stávka v zamrzlém přístavu",
+      "lens": "vody",
+      "text": "Kousek na jihovýchod, ve stejném kraji historických světů, leží přístavní čtvrť Martinaise v okupovaném městě Revachol. Čtyřicet let po krvavém potlačení místní komuny tu dějiny ustrnuly v bezčasí. Přístav paralyzuje stávka odborů, které nežádají vyšší mzdy, ale křeslo v představenstvu pro každého dělníka a převzetí terminálu; proti nim stojí logistická korporace a její žoldnéři. Víry na mapě ukazují spor bez čistých rukou. Do tohoto sevření přijíždějí vyšetřovat vraždu dva policisté z dobrovolnické milice – zlomený Harry, kterému se práce stala útěkem před bolestí, a metodický poručík Kim Kitsuragi, který ví, že jediný vyřešený případ město nezachrání.",
+      "quote": "Čteme to jako čistě camusovskou situaci: bez iluze o spáse, v troskách čtyř ideologií, zůstává důstojnost v tom, sundat tělo ze stromu a udělat svou práci poctivě."
+    },
+    {
+      "kind": "island",
+      "world": "half-life",
+      "title": "Subjekt přijal pracovní poměr",
+      "section": "Half-Life: subjekt přijal pracovní poměr",
+      "lens": "rad",
+      "text": "Daleko na severu, v kraji dystopií, nabývá práce podoby chladného byrokratického kontraktu. Half-Life otevírá všední laboratorní směna sedmadvacetiletého fyzika Gordona Freemana v americkém výzkumném zařízení Black Mesa. Poslušnost hierarchii a boj o armádní zakázky zde vyvolají katastrofu, která otevře Zemi invazi cizího impéria Combine. Přeživší lidstvo končí ve Městě 17 v modrých kombinézách jako nucená pracovní síla pod dohledem totalitní správy, zatímco samotného Freemana osloví záhadný úředník s kufříkem a nabídkou zaměstnání, kterou nelze bez následků odmítnout.",
+      "quote": "Kanonický konec je strohý jako zápis personálního oddělení – obrazovka zčerná s oznámením, že subjekt přijal pracovní poměr a čeká na další nasazení."
+    },
+    {
+      "kind": "sea",
+      "world": "dark-souls",
+      "title": "Přes celé moře",
+      "section": "Dark Souls: stávka Pánů popela a krev pro Malířku",
+      "text": "Před námi je nejdelší úsek plavby: napříč celou mapou až k jejímu západnímu okraji.",
+      "quote": "V jiných putováních atlasu jsme Dark Souls četli jako kruh věčného návratu a břemeno bohů. Tady se tentýž cyklus ukazuje jako směna u vyhasínající pece, kterou už nikdo nechce vzít."
+    },
+    {
+      "kind": "island",
+      "world": "dark-souls",
+      "title": "Stávka Pánů popela",
+      "section": "Dark Souls: stávka Pánů popela a krev pro Malířku",
+      "lens": "vraky",
+      "wreck": "Slábnutí ohně",
+      "text": "Na samém okraji mapy leží temná fantasy Dark Souls, jejíž dějiny pohání umírající První plamen. Když se bůh Gwyn ze strachu ze tmy spálil v peci jako palivo, založil nekonečný řád, který z lidí udělal udržovatele cizího ohně. Ve třetím díle však dřívější Páni popela až na jediného odmítnou podstoupit druhou směnu a vrátí se do svých rozpadlých sídel. Přesto tu platí zvláštní zákon: prokletý nemrtvý nevyhasne v bezduchého Prázdného počtem smrtí, ale teprve ve chvíli, kdy ztratí cíl a naději.",
+      "quote": "Práce tu tedy funguje zároveň jako past bohů i jako poslední hráz proti prázdnotě."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři tváře práce",
+      "section": "Tři tváře nekonečné práce",
+      "steps": [
+        {
+          "text": "Podívejme se na všech pět ostrovů najednou. Položíme-li všech pět světů vedle sebe, ukáže se, že o smyslu práce nerozhoduje její fyzická tíha ani délka směny.",
+          "quote": "Rozhoduje, komu výsledek slouží a zda si pracující smí uchovat vědomí vlastní volby."
+        },
+        {
+          "face": 0,
+          "text": "Antropolog Victor Turner pojmenoval přímé pouto rovných mimo hierarchii pojmem communitas. V Death Stranding a Disco Elysium drží lidi nad vodou – dokud neztuhne v mocenskou strukturu a kontrolu.",
+          "quote": "Pouto mezi cizinci stavějícími v pustině mosty i mezi dvěma vyčerpanými policisty nevzniká na rozkaz, ale ze sdílené námahy rovných."
+        },
+        {
+          "face": 1,
+          "text": "Od feudálních daní v Pentimentu přes laboratoře Black Mesa a zazděné děti v Death Stranding až po Gwynovu pec v Dark Souls se opakuje stejný vzorec: pracující nerozhoduje o smyslu úkonu, protože cíl mu byl zatajen nebo vnucen.",
+          "quote": "Jakmile se tělo stane pouhým nástrojem cizího řádu, mění se každá směna v trest."
+        },
+        {
+          "face": 2,
+          "text": "Tam, kde staré instituce a velké sliby selhávají, nastupují okrajové postavy – ti, kdo po zániku dílny převezmou štětec nebo na troskách starého světa připraví prostor pro nový začátek, aniž by měli zaručenou výplatu.",
+          "quote": "Camus označuje tvůrce za nejabsurdnější postavu, protože tvoří „pro nic“, bez záruky věčnosti, a přesto „dává prázdnotě barvy“."
+        },
+        {
+          "face": "all",
+          "text": "Nad mořem se spojují prstence všech tří barev. Jediný ostrov v sobě nese pouto, cizí klec i tvorbu bez záruky: Death Stranding, těžiště celé plavby."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Proč to umí hra",
+      "section": "Proč hry potřebují naši dřinu",
+      "image": 2,
+      "link": { "label": "Poetika světů: kruh Čin a pravidla", "href": "/poetika-svetu/#cin" },
+      "text": "Kdyby román sto stran líčil, jak kurýr vyvažuje popruhy batohu v blátě, čtenář by knihu zavřel. Videohra ale nevypráví jen slovy – přesvědčuje pravidly a omezeními, která vkládá přímo do rukou hráče. Klášterní hodinky v Pentimentu nedovolí prověřit všechny svědky, mlčení Gordona Freemana nutí zakusit poslušnost zevnitř a Vyhasínání v Dark Souls dopadne i na člověka u obrazovky: postava ztratí duši, jakmile hráč hru vzdá.",
+      "quote": "Čtenář si může Sisyfa představit šťastného z křesla. Hráč musí balvan zvednout znovu – a sám na sobě pozná hranici mezi chvílí, kdy ho opakování drtí, a chvílí, kdy mu dává řád."
+    },
+    {
+      "kind": "proof",
+      "title": "Pět kompasů",
+      "section": "Kdy je práce smyslem a kdy trestem",
+      "lens": "kompas",
+      "text": "Vraťme se ke kompasům, které jsme porovnávali mezi Death Stranding a Pentimentem. Teď se rozsvěcují u všech pěti ostrovů najednou a pokrývají celou škálu souřadnice Realita od jedné do pěti: od historického realismu Pentimentu přes civilní Disco Elysium a technokratický Half-Life až po mystickou apokalypsu Death Stranding a kosmický mýtus Dark Souls.",
+      "quote": "Data atlasu tak potvrzují, že napětí mezi dřinou a důstojností nepotřebuje bohy ani mimozemské impérium: stejně tvrdě doléhá na alpskou vesnici jako na poušť popela."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Kdy je práce smyslem a kdy trestem",
+      "image": 3,
+      "text": "Pět ostrovů vede k jedné odpovědi. Práce se mění v trest ve chvíli, kdy člověku vezme vědomí cíle a promění ho v palivo, nástroj či položku ve smlouvě – anebo když se z ní stane prázdný návyk a útěk před bolestí. Smysl získává tam, kde ji přijmeme s plným vědomím její nedokonalosti jako každodenní gesto směrem k druhému.",
+      "quote": "A co z takové práce zbude, když nikdy neskončí? Ne hotový pomník ani konečné vítězství. Zbudou stopy vyšlapané v černém písku, po kterých se tomu příštímu půjde o něco snáz – a vědomí, že balvan, který neseme, patří nám."
+    }
+  ]
+}

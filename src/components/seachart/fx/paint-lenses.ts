@@ -572,3 +572,46 @@ export const paintWaters: Painter = (p: Pen, c: Cell) => {
     }
   }
 };
+
+/* ---------- Tři tváře (jen v plavbě ve scénách, 2026-12-02) ---------- */
+
+/**
+ * Typologie eseje jako soustředné prstence vody kolem ostrova: každá tvář má svou barvu a svou linku (první tvář
+ * nejblíž břehu). Linka je souvislá a po ní obíhá světlejší vlna; ostrov, který nese víc tváří, má víc prstenců.
+ */
+export const paintFaces: Painter = (p: Pen, c: Cell) => {
+  const { i, u, time, seed } = c;
+  const faces = i.faces ?? [];
+  if (!faces.length || !i.rings.length) return;
+  const rings = p.keep(`vody:${i.id}`, () => i.rings.map((r) => sampleRing(r, i.x, i.y)));
+  faces.forEach((f, n) => {
+    const k = Math.min(rings.length - 1, f);
+    const ring = rings[k];
+    const hue = p.hue(`tvar${f}`);
+    const line = p.lineOf(hue);
+    if (n === 0) p.stamp(p.washOf(hue, 0.45), i.x, i.y, i.r * 3 + 34 * u, i.r * 2.6 + 30 * u, p.dark ? 0.36 : 0.44);
+    const base = WATER_RING_OFFSETS[k] ?? 13.4;
+    const extra = Math.max(0, (3.4 + 3.8 * k) * u - base) + 0.6 * u;
+    const perimPx = (ring.len + TAU * extra) / u;
+    const count = Math.max(24, Math.min(SAMPLES, Math.round(perimPx / 3)));
+    const solid = p.pen(line, 1);
+    const glow = p.pen(line, 0);
+    // obíhající vlna: kde po prstenci běží, linka zesílí (každá tvář jiným směrem a tempem)
+    const head = ((time * (0.16 + 0.05 * k) * (k % 2 ? -1 : 1) + seed * 0.13) % 1 + 1) % 1;
+    let px = 0;
+    let py = 0;
+    for (let s = 0; s <= count; s += 1) {
+      const idx = Math.round(((s % count) / count) * SAMPLES) % SAMPLES;
+      const off = extra + Math.sin((s / count) * TAU * 3 + time * 0.6 + k) * 0.35 * u;
+      const x = ring.x[idx] + ring.nx[idx] * off;
+      const y = ring.y[idx] + ring.ny[idx] * off;
+      if (s) {
+        const at = s / count;
+        const d = Math.min(Math.abs(at - head), 1 - Math.abs(at - head));
+        seg(d < 0.09 && !c.quiet ? glow : solid, px, py, x, y);
+      }
+      px = x;
+      py = y;
+    }
+  });
+};

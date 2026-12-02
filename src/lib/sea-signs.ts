@@ -215,6 +215,10 @@ export const LENS_HUES: Record<string, { light: string; dark: string }> = {
   nedavno: { light: '#437A0F', dark: '#A6D86A' },
   // Příšery: jedna barva staré mapy (rumělka, jak se na mapách kreslili tvorové)
   prisera: { light: '#A8452F', dark: '#EE9278' },
+  // Tři tváře (plavba ve scénách): typologie eseje, nejvýš tři tváře na plavbu
+  tvar0: { light: '#B07E1F', dark: '#F0C36A' },
+  tvar1: { light: '#A3362F', dark: '#EE8577' },
+  tvar2: { light: '#2D63A6', dark: '#86B2EE' },
 };
 
 export const level = (v: number) => Math.min(5, Math.max(1, Math.round(v))) - 1;

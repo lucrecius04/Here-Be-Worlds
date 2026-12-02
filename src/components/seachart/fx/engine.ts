@@ -13,7 +13,7 @@ import { dbg, dbgDraw } from '../debug';
 import type { Climate, Landmark, Order } from '../../../lib/sea-signs';
 
 export type RGB = [number, number, number];
-export type FxLens = 'pocasi' | 'moc' | 'rad' | 'kompas' | 'vody' | 'tajemstvi' | 'proudy' | 'vraky' | 'prisery';
+export type FxLens = 'pocasi' | 'moc' | 'rad' | 'kompas' | 'vody' | 'tajemstvi' | 'proudy' | 'vraky' | 'prisery' | 'tvare';
 type Pt = [number, number];
 /** Nezmapovaný břeh (pohled Tajemství): závoj, body břehu, jiná pobřeží, kdo mezeru drží. */
 export type FxFog = {
@@ -57,6 +57,8 @@ export type FxIsland = {
   fog: FxFog | null;
   /** Vraky u ostrova (pohled Vraky): místo a pásmo stáří. */
   wrecks?: Array<{ x: number; y: number; band: string }>;
+  /** Tři tváře (plavba ve scénách): které tváře typologie eseje ostrov nese (indexy, barva `tvar<n>`). */
+  faces?: number[];
   /** Příšera (pohled Příšery): 0 klid, 1 vybraná nebo pod kurzorem, 2 ustoupí jiné. */
   monster?: { state: 0 | 1 | 2; avoid: Array<[number, number, number]> };
 };
@@ -215,7 +217,8 @@ export function createFx(
   /* náběh: kdy se scéna změnila a jestli se pohledy rozbíhají postupně (zastávka plavby) */
   let sceneKey = '';
   let sceneAt = -1e9;
-  let stagger = false;
+  /** Náběh po kouscích: `lens` = pohledy jeden po druhém (zastávka plavby), `island` = ostrovy po řadě (plavba ve scénách). */
+  let stagger: false | 'lens' | 'island' = false;
   let fadeQ = 1;
   /** Ostrovy, které pracují naplno; ostatní jsou tichý náčrt (pětina tahů, stojí). null = všechny. */
   let lit: Set<string> | null = null;
@@ -463,14 +466,14 @@ export function createFx(
     cones.length = 0;
     // náběh: vlna od středu obrazovky ven (pravidlo A2.9), na zastávce plavby pohledy jeden po druhém (A5)
     const since = began - sceneAt;
-    const waving = !reduce && since < 1100;
+    const waving = !reduce && since < (stagger === 'island' ? 600 + islands.length * 420 : 1100);
     const midX = f.x + f.w / 2;
     const midY = f.y + (f.w * f.height) / f.width / 2;
     const reach = Math.hypot(f.width, f.height) / 2;
     const fadeAt = (x: number, y: number, order: number) => {
       if (!waving) return 1;
-      const delay = stagger ? order * 170 : Math.min(1, Math.hypot(x - midX, y - midY) / u / reach) * 380;
-      return Math.max(0, Math.min(1, (since - delay) / (stagger ? 260 : 300)));
+      const delay = stagger === 'island' ? order * 420 : stagger ? order * 170 : Math.min(1, Math.hypot(x - midX, y - midY) / u / reach) * 380;
+      return Math.max(0, Math.min(1, (since - delay) / (stagger === 'island' ? 360 : stagger ? 260 : 300)));
     };
     const quant = (v: number) => (v >= 1 ? 1 : Math.ceil(v * 4) / 4);
     stamps.length = 0;
@@ -478,9 +481,9 @@ export function createFx(
     const viewH = (f.w * f.height) / f.width;
     // buňka má na obrazovce aspoň 104 px (na telefonu méně, aby se sousedé nepřekrývali)
     const minPx = Math.max(58, Math.min(104, f.width * 0.16));
-    for (const i of islands) {
+    islands.forEach((i, idx) => {
       const w = Math.max(i.r * 2.5 + 30, minPx * u);
-      if (i.x + w < f.x || i.x - w > f.x + f.w || i.y + w < f.y || i.y - w * 1.2 > f.y + viewH) continue;
+      if (i.x + w < f.x || i.x - w > f.x + f.w || i.y + w < f.y || i.y - w * 1.2 > f.y + viewH) return;
       const seed = seeds.get(i.id) ?? 0;
       quiet = lit ? !lit.has(i.id) : false;
       // tichý náčrt: pětina tahů a stojí; při pohybu mapy menší hustota
@@ -489,13 +492,13 @@ export function createFx(
       lenses.forEach((lens, order) => {
         const paint = painters[lens];
         if (!paint) return;
-        const fade = fadeAt(i.x, i.y, order);
+        const fade = fadeAt(i.x, i.y, stagger === 'island' ? idx : order);
         if (fade <= 0) return;
         cell.fade = fade;
         fadeQ = quant(fade);
         paint(pen, cell);
       });
-    }
+    });
     quiet = false;
     if (flowPainter && lenses.includes('proudy')) {
       for (const fl of flows) {
@@ -632,7 +635,7 @@ export function createFx(
 
   return {
     /** Co kreslit (malíři v tomto pořadí) a pro které ostrovy. */
-    setScene(which: FxLens[], list: FxIsland[], opts: { flows?: FxFlow[]; stagger?: boolean } = {}) {
+    setScene(which: FxLens[], list: FxIsland[], opts: { flows?: FxFlow[]; stagger?: boolean | 'island' } = {}) {
       lenses = which;
       islands = list;
       flows = (opts.flows ?? []).map((fl) => {
@@ -647,7 +650,7 @@ export function createFx(
       if (key !== sceneKey) {
         sceneKey = key;
         sceneAt = performance.now();
-        stagger = Boolean(opts.stagger);
+        stagger = opts.stagger === 'island' ? 'island' : opts.stagger ? 'lens' : false;
         // přepnutí mezi pohledy se staršími buckety by je hromadilo: náběh začíná s čistou tabulkou
         buckets.clear();
       }

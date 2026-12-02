@@ -1844,6 +1844,73 @@
   transform: translateX(3px);
 }
 
+/* plavba ve scénách (2026-12-02): výklad jako běžný text, citace z eseje jako pointa v bloku s linkou
+   v barvě archetypu ostrova (mimo ostrov zlatá) */
+.sc-scene__quote {
+  margin: 1rem 0 0;
+  padding: 0.15rem 0 0.15rem 0.95rem;
+  border-left: 2px solid var(--sc-gold);
+}
+
+.sc-scene__quote.is-hue {
+  border-left-color: var(--hue);
+}
+
+.sc-scene__quote p {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--sc-ink);
+}
+
+.sc-scene__quote cite {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+
+/* Tři tváře: legenda typologie v deníku, svítící tvář plnou barvou */
+.sc-scene__faces {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--sc-muted);
+}
+
+.sc-scene__faces li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.sc-scene__faces li.is-on {
+  color: var(--sc-ink);
+  font-weight: 600;
+}
+
+.sc-scene__swatch {
+  flex: none;
+  width: 1.4rem;
+  height: 0.55rem;
+  border: 1.5px solid var(--hue);
+  border-radius: 50%;
+  opacity: 0.45;
+}
+
+.sc-scene__faces li.is-on .sc-scene__swatch {
+  opacity: 1;
+  background: color-mix(in srgb, var(--hue) 28%, transparent);
+}
+
 /* vinětka: kresba vpitá do papíru (stejné masky jako obrázky putování), bez kresby tečkovaný ovál */
 .sc-log__vignette {
   position: relative;

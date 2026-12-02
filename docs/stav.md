@@ -6,6 +6,7 @@ Naposledy aktualizováno: 2026-12-02.
 
 ## Co se dělalo 2026-12-02
 
+- **Plavba ve scénách, zkušebně Práce, která nikdy nekončí** (B28): scénář verze 2 (výklad autora esejí s opravami, jedna citace na scénu) v `data/meta/voyages/`, deník scén, pořadí eseje, jeden pohled na scénu, pohled Tři tváře, důkaz kompasy. Čeká na zkoušku majitele (hlavně S22). Pak scénáře zbylých 21 putování: výklad píše autor esejí, Claude kontroluje proti kronikám, majitel schvaluje. Otázky ze scénáře zatím bez odpovědi: vyplutí od růžice, Tři tváře i mimo plavbu, plavby bez scénáře (zatím dál lodní deník).
 - Moře: výraznější linka mezi skupinami pohledů, ikony rozcestníku v kartě ostrova drží u prvního řádku. Titulní strana: nadpis Putování dne přes celou šířku, pod ním vlevo otázka s citátem a vpravo kresba.
 
 ## Co se dělalo 2026-12-01

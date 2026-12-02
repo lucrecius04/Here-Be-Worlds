@@ -581,3 +581,11 @@ Páté kolo (2026-11-30, majitel: mrak skoro kulatý, déšť začínal nad půl
 - **Pořadí pohledů po skupinách** s tenkou svislou linkou mezi nimi: Ostrovy | Počasí · Moc · Řád (nad ostrovem: charakter) | Vody · Kompas (souřadnice) | Proudy (mezi ostrovy) | Vraky · Tajemství · Příšery (pod hladinou: co se stalo, co se neví, o čem se šeptá). Stejné pořadí má rozcestník v kartě ostrova. Linka mezi skupinami je výraznější než běžná linka (1,5 px, 45 % tuše), tenká nebyla vidět.
 - **Rozcestník v kartě ostrova:** ikona pohledu stojí vždy u prvního řádku textu; když se hodnota zalomila na dva řádky (Témata, Realita na užší kartě), ikona se dřív posunula na střed a ujela od názvu.
 
+## B28. Plavba ve scénách (2026-12-02, rozhodnutí majitele)
+
+- **Proč:** plavba po nejkratší cestě s pár větami ze začátku oddílu eseje lámala text (výňatky odkazovaly na předchozí svět) a každá zastávka vypadala stejně (čtyři pohledy najednou, pohled z paluby a lodní zápis zdvojovaly pohledy). Nově je plavba **předehra k eseji ve scénách**: loď pluje v pořadí eseje a v každé scéně mapa ukáže nejvýš jeden pohled, ten, o kterém mluví text.
+- **Text:** výklad (autor esejí, kontrola faktů proti kronikám, nejvýš 100 slov na scénu) a na konci jedna doslovná citace z eseje jako pointa. Scénář a dramaturgie: Claude Docs „Plavba po putování — scénář zkušební plavby“ (verze 2).
+- **Data:** `data/meta/voyages/<slug>.json`, `src/lib/voyage-scenes.ts`, test `voyage-scenes.test.ts` (citace doslova a celými větami, bez spoilerů, délka výkladu, pořadí ostrovů = pořadí oddílů eseje, existence pohledů, proudů, vraků a tváří). Bez schváleného scénáře má plavba dál lodní deník.
+- **Mapa:** pohled scény je skutečný pohled (stejné malíře, okna, barvy hodnot), jen omezený na ostrovy scény; po připlutí se otevře okno pohledu nebo vrak (na telefonu ne, list deníku zabírá spodek). Nový pohled **Tři tváře** existuje jen v plavbě: typologie eseje jako soustředné prstence vody v barvě tváře, po prstenci obíhá světlejší vlna; scéna má kroky po tvářích. Důkaz v závěru (Pět kompasů) rozsvítí ostrovy po řadě od nejnižší hodnoty. Když trasa vede přes celou mapu, smí se mapa při plavbě oddálit a ustoupit vedle deníku.
+- **Zatím ne:** vyplutí od růžice (loď začíná u prvního ostrova), legenda Tří tváří vpravo dole (tváře jsou v deníku nad výkladem).
+

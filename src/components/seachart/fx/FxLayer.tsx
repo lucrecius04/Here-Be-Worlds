@@ -8,12 +8,12 @@ import type { MutableRefObject } from 'react';
 import { LENS_HUES } from '../../../lib/sea-signs';
 import { createFx } from './engine';
 import type { Fx, FxFlow, FxFrame, FxIsland, FxLens } from './engine';
-import { paintCompass, paintOrder, paintPower, paintWaters } from './paint-lenses';
+import { paintCompass, paintFaces, paintOrder, paintPower, paintWaters } from './paint-lenses';
 import { paintFlow, paintMystery } from './paint-sea';
 import { paintWeather } from './paint-weather';
 import { paintMonsters, paintWrecks } from './paint-depths';
 
-const PAINTERS = { pocasi: paintWeather, moc: paintPower, rad: paintOrder, kompas: paintCompass, vody: paintWaters, tajemstvi: paintMystery, vraky: paintWrecks, prisery: paintMonsters };
+const PAINTERS = { pocasi: paintWeather, moc: paintPower, rad: paintOrder, kompas: paintCompass, vody: paintWaters, tajemstvi: paintMystery, vraky: paintWrecks, prisery: paintMonsters, tvare: paintFaces };
 
 type Props = {
   /** Které pohledy se kreslí (při zastávce plavby víc najednou) a pro které ostrovy. */
@@ -21,8 +21,8 @@ type Props = {
   islands: FxIsland[];
   /** Úseky mořského proudu (pohled Proudy). */
   flows?: FxFlow[];
-  /** Zastávka plavby: pohledy naskočí jeden po druhém (vody, dominanta, počasí, kompas). */
-  stagger?: boolean;
+  /** Zastávka plavby: pohledy naskočí jeden po druhém (vody, dominanta, počasí, kompas); `island` = ostrovy po řadě. */
+  stagger?: boolean | 'island';
   /** Ostrovy, které pracují naplno (filtr nebo najetí v legendě); null = všechny. */
   lit: Set<string> | null;
   /** Aktuální pohled a velikost rámu; čte se při každém snímku. */

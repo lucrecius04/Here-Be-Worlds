@@ -14,6 +14,7 @@ import { islandRadius, islandShape, isArchipelago, regionLines, depthLines, onLa
 import { worldWrecks } from '../../lib/sea-wrecks';
 import legendData from '../../../data/meta/sea-legends.json';
 import { voyageLog } from '../../lib/voyage-log';
+import { voyageScript } from '../../lib/voyage-scenes';
 import { trailImages } from '../../lib/trail-images';
 import { climateOf, landmarkOf, orderOf, fogSpan, level, REEF_COUNT, COMPASS_DEVIATION } from '../../lib/sea-signs';
 import themeTaxonomy from '../../../data/meta/theme-taxonomy.json';
@@ -38,8 +39,12 @@ const labelOf = (list: Array<{ id: string; label: { cs?: string; en: string } }>
 /* Putování jako plavby: světy v pořadí nejkratší cesty po mapě (jako trasy na obloze titulní strany). */
 const trails = TRAILS.map((trail) => {
   const members = trail.members.filter((id) => positions[id] && published.some((w) => w.id === id));
-  const order = windingPath(members.map((id) => positions[id]));
   const essay = publishedEssayFor(trail.id);
+  /* plavba ve scénách (schválený scénář): loď pluje v pořadí eseje; jinak nejkratší cestou */
+  const script = voyageScript(trail.id, essay);
+  const order = script
+    ? script.stops.map((id) => members.indexOf(id)).filter((k) => k >= 0)
+    : windingPath(members.map((id) => positions[id]));
   return {
     id: trail.id,
     slug: trailSlug(trail.id),
@@ -50,6 +55,7 @@ const trails = TRAILS.map((trail) => {
     /* lodní deník (citace z eseje a kronik) a kresby putování pro vinětky; jen u schválené eseje */
     log: essay ? voyageLog(essay, order.map((k) => published.find((w) => w.id === members[k])!)) : null,
     images: essay ? trailImages(base, trail.id) : [],
+    script,
   };
 }).filter((trail) => trail.stops.length >= 2);
 
