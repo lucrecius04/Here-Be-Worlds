@@ -1080,7 +1080,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
   /* plynulý přelet kamery: transformace vrstev jako při tažení (applyLive), stav až na konci */
   const applyLiveRef = useRef<(v: View) => void>(() => {});
   const [legFlows, setLegFlows] = useState<Flow[][]>([]);
-  /* plavba ve scénách: úsek, na kterém loď nese mořský proud (šipky proudu podél trasy) */
+  /* úsek, po kterém loď právě pluje: šipky po směru plavby (u každé plavby, dřív jen tam, kde nese proud) */
   const [sailFlowLeg, setSailFlowLeg] = useState<number | null>(null);
 
   const byId = useMemo(() => new Map(islands.map((i) => [i.id, i])), [islands]);
@@ -1368,10 +1368,12 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       cancelAnimationFrame(anim.current);
       anim.current = null;
       flightRef.current = null;
-      // přerušený přelet: zapsat, kde mapa stojí
+      // přerušený přelet: zapsat, kde mapa stojí; viewRef hned, ne až po vykreslení, aby další přelet
+      // navázal tam, kde kamera zrovna je (dřív skočil zpátky na začátek přerušeného přeletu)
       if (live.current) {
         const v = live.current;
         live.current = null;
+        viewRef.current = v;
         setView(v);
       }
     }
@@ -1382,6 +1384,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       if (live.current) {
         const v = live.current;
         live.current = null;
+        viewRef.current = v;
         setView(v);
       }
     }
@@ -1881,12 +1884,12 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
 
   /**
    * Přelet kamery při přechodu mezi stránkami plavby: pomalu, s plynulým rozjezdem i dojezdem. Když čtenář
-   * zrovna drží mapu (tahá prstem nebo myší), kamera mu ji nebere. `fast`: loď doplula na přání čtenáře.
+   * zrovna drží mapu (tahá prstem nebo myší), kamera mu ji nebere. Stejně pomalu i po „Doplout hned“.
    */
   const pageFly = useCallback(
-    (target: View, fast = false) => {
+    (target: View) => {
       if (pointers.current.size > 0) return;
-      flyTo(target, fast ? { dur: 700 } : { slow: true });
+      flyTo(target, { slow: true });
     },
     [flyTo],
   );
@@ -1917,6 +1920,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         ys.push(pt.y);
       }
       flyTo(boxView(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)), { slow: true });
+      setSailFlowLeg(k);
       const first = el.getPointAtLength(len * t0);
       setBoat([first.x, first.y]);
       const span = len * Math.abs(t1 - t0);
@@ -1949,6 +1953,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
           if (q < 1) requestAnimationFrame(tick);
           else {
             if (hurried) stopAnim();
+            setSailFlowLeg(null);
             setBoat([pt.x, pt.y]);
             setWake(hurried ? [] : trail.slice(-35));
             dbgAnim('plavba', false);
@@ -1981,6 +1986,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       setTouched(true);
       setPage(to);
       setSailing(false);
+      setSailFlowLeg(null);
       if (step.kind === 'prolog' || step.kind === 'epilog') {
         setStop(step.kind === 'prolog' ? 0 : activeTrail.stops.length - 1);
         setBoat(null);
@@ -1992,14 +1998,14 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         if (forward && all[from]?.kind === 'sea') {
           setSailing(true);
           void (async () => {
-            const hurried = await sailLeg(step.k - 1, 0.5, 1, alive);
+            await sailLeg(step.k - 1, 0.5, 1, alive);
             if (!alive()) return;
             setBoat(null);
             setWake([]);
             setStop(step.k);
             setSailing(false);
             const at = roadstead(activeTrail.id, activeTrail.stops[step.k]);
-            if (at) pageFly(stopView(at[0], at[1]), hurried);
+            if (at) pageFly(stopView(at[0], at[1]));
           })();
           return;
         }
@@ -2068,21 +2074,21 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
       setTouched(true);
       setPage(to);
       setSailing(false);
+      setSailFlowLeg(null);
       const quiet = () => {
         setLens('mapa');
         setCurrent(null);
         setNote(null);
         setWreckOpen(null);
       };
-      const sail = (k: number, t0: number, t1: number, then: (hurried: boolean) => void) => {
+      const sail = (k: number, t0: number, t1: number, then: () => void) => {
         quiet();
         setSailing(true);
-        if (pg.sailFlow) setSailFlowLeg(k);
         void (async () => {
-          const hurried = await sailLeg(k, t0, t1, alive, true);
+          await sailLeg(k, t0, t1, alive, true);
           if (!alive()) return;
           setSailing(false);
-          then(hurried);
+          then();
         })();
       };
       /* volné moře: loď stojí uprostřed úseku */
@@ -2106,13 +2112,13 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
         const k = pg.stop;
         // pohled u víc ostrovů (Kompas u Death Stranding a Pentimentu): kamera na všechny
         const group = pg.lensWorlds.length > 1 ? routeView({ ...tr, stops: pg.lensWorlds }) : null;
-        const arrive = (hurried = false) => {
+        const arrive = () => {
           setBoat(null);
           setWake([]);
           setStop(k);
           const at = roadstead(tr.id, tr.stops[k]);
-          if (group) pageFly(group, hurried);
-          else if (at) pageFly(stopView(at[0], at[1]), hurried);
+          if (group) pageFly(group);
+          else if (at) pageFly(stopView(at[0], at[1]));
           applyScene(pg, tr);
         };
         if (forward && prev && k > 0) {
@@ -3270,7 +3276,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails, t
           {activeTrail && curStep?.kind === 'sea' && activeTrail.log?.seas[curStep.k]?.bridge.current && legFlows[curStep.k] ? (
             <FlowMarks flows={legFlows[curStep.k]} size={0.85} className="sc-flow is-voyage" />
           ) : null}
-          {script && sailFlowLeg !== null && legFlows[sailFlowLeg] ? (
+          {sailFlowLeg !== null && legFlows[sailFlowLeg] ? (
             <FlowMarks flows={legFlows[sailFlowLeg]} size={0.85} className="sc-flow is-voyage" />
           ) : null}
 
