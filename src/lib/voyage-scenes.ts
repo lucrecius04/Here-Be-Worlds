@@ -3,8 +3,8 @@
  *
  * Každá scéna má výklad (autorský text, fakta zkontrolovaná proti kronikám) a nejvýš jednu doslovnou citaci
  * z eseje jako pointu. Loď pluje v pořadí eseje a v každé scéně mapa ukáže nejvýš jeden pohled. Scénáře jsou
- * v `data/meta/voyages/<slug putování>.json`; na webu jen s `approved: true`, jinak má plavba dál lodní deník
- * (`voyage-log.ts`). Kontroly (citace doslova, bez spoilerů, délka výkladu, pořadí) hlídá `voyage-scenes.test.ts`.
+ * v `data/meta/voyages/<slug putování>.json`; na webu jen s `approved: true` (neschválený scénář jen s `?navrh`,
+ * putování bez scénáře se na Moři plout nedá). Kontroly (citace doslova, bez spoilerů, délka výkladu, pořadí) hlídá `voyage-scenes.test.ts`.
  */
 import type { LensId } from './sea-signs';
 import { slugifyChronicleHeading } from './chronicle-toc';
@@ -69,6 +69,8 @@ export type ScenePage = {
   image: number | null;
   /** Ostrovy scény v pořadí, v jakém naskočí (jen s `orderBy`). */
   order: string[] | null;
+  /** Důkaz: souřadnice, kterou scéna dokládá, a její hodnota 1–5 u každého ostrova scény (pruh u ostrova). */
+  measure: { axis: AxisKey; values: Record<string, number> } | null;
   motto: { text: string; source: string; world?: string } | null;
   link: { label: string; href: string } | null;
   text: string;
@@ -97,6 +99,20 @@ function stopsOf(v: RawVoyage): string[] {
   return out;
 }
 
+/** Souřadnice, kterou důkaz dokládá: `orderBy`, jinak ta, kterou ukazuje pohled scény (Kompas = Realita,
+ *  Vody = Morálka). Pohled Počasí a Ostrovy souřadnici nemají, bez `orderBy` tedy bez pruhu. */
+function measureOf(s: RawScene, ids: string[]): ScenePage['measure'] {
+  if (s.kind !== 'proof') return null;
+  const axis: AxisKey | null = s.orderBy ?? (s.lens === 'kompas' ? 'realismMetaphysical' : s.lens === 'vody' ? 'moralClarityAmbiguity' : null);
+  if (!axis) return null;
+  const values: Record<string, number> = {};
+  for (const id of ids) {
+    const w = worlds.find((x) => x.id === id);
+    if (w) values[id] = w.axes[axis].value;
+  }
+  return { axis, values };
+}
+
 /** Ostrovy seřazené podle souřadnice (stejná hodnota: pořadí plavby). */
 function orderOf(ids: string[], key: AxisKey): string[] {
   const value = (id: string) => worlds.find((w) => w.id === id)?.axes[key].value ?? 0;
@@ -111,6 +127,7 @@ export function buildScript(v: RawVoyage): VoyageScript {
   v.scenes.forEach((s, k) => {
     const idx = s.world ? stops.indexOf(s.world) : -1;
     if (s.kind === 'island' && idx >= 0) at = idx;
+    const measure = measureOf(s, s.lensWorlds ?? stops);
     const base = {
       scene: k,
       kind: s.kind,
@@ -125,7 +142,9 @@ export function buildScript(v: RawVoyage): VoyageScript {
       wreck: s.wreck ?? null,
       legend: s.legend ?? null,
       image: s.image ?? null,
-      order: s.orderBy ? orderOf(s.lensWorlds ?? stops, s.orderBy) : null,
+      // důkaz se souřadnicí: ostrovy naskočí od nejnižší hodnoty (i bez `orderBy`, podle souřadnice pohledu)
+      order: s.orderBy ? orderOf(s.lensWorlds ?? stops, s.orderBy) : measure ? orderOf(s.lensWorlds ?? stops, measure.axis) : null,
+      measure,
       motto: s.motto ?? null,
       link: s.link ?? null,
       anchor: slugifyChronicleHeading(s.section),

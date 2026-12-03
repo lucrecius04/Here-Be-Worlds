@@ -13,7 +13,6 @@ import { ICONIC } from '../../lib/sky';
 import { islandRadius, islandShape, isArchipelago, regionLines, depthLines, onLand, seededRandom, wreckSpots, depthReach, CHART_W, CHART_H } from '../../lib/sea-chart';
 import { worldWrecks } from '../../lib/sea-wrecks';
 import legendData from '../../../data/meta/sea-legends.json';
-import { voyageLog } from '../../lib/voyage-log';
 import { VOYAGES, buildScript, voyageScript } from '../../lib/voyage-scenes';
 import { trailImages } from '../../lib/trail-images';
 import { climateOf, landmarkOf, orderOf, fogSpan, level, REEF_COUNT, COMPASS_DEVIATION } from '../../lib/sea-signs';
@@ -52,8 +51,7 @@ const trails = TRAILS.map((trail) => {
     question: { cs: essay?.tagline ?? uiT(trail.descKey, 'cs'), en: uiT(trail.descKey, 'en') },
     minutes: essay?.minutes ?? null,
     stops: order.map((k) => members[k]),
-    /* lodní deník (citace z eseje a kronik) a kresby putování pro vinětky; jen u schválené eseje */
-    log: essay ? voyageLog(essay, order.map((k) => published.find((w) => w.id === members[k])!)) : null,
+    /* kresby putování pro vinětky deníku; jen u schválené eseje */
     images: essay ? trailImages(base, trail.id) : [],
     script,
     /* neschválený scénář: v prohlížeči jen s ?navrh (náhled pro majitele) */
@@ -64,7 +62,8 @@ const trails = TRAILS.map((trail) => {
       return { script: draftScript, stops: draftScript.stops.filter((id) => members.includes(id)) };
     })(),
   };
-}).filter((trail) => trail.stops.length >= 2);
+/* plout jde jen putování se scénářem (neschválený scénář jen s ?navrh, viz SeaChart) */
+}).filter((trail) => trail.stops.length >= 2 && (trail.script || trail.draft));
 
 const islands = published
   .filter((w) => positions[w.id])

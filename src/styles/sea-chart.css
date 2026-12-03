@@ -802,7 +802,6 @@
   background: var(--color-band);
 }
 
-
 .sc-hint {
   position: absolute;
   left: 50%;
@@ -1526,58 +1525,6 @@
 [data-theme='dark'] .sc-waves path {
   stroke: color-mix(in srgb, var(--mark-light) 70%, var(--sc-rule));
 }
-.sc-seamark {
-  cursor: pointer;
-  transition: opacity 0.3s;
-}
-
-.sc-seamark__hit {
-  fill: transparent;
-}
-
-.sc-seamark__fill {
-  fill: var(--sc-chart);
-  stroke: var(--sc-ink);
-  stroke-width: 1.1;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.sc-seamark__line,
-.sc-seamark__sea {
-  fill: none;
-  stroke: var(--sc-ink);
-  stroke-width: 0.9;
-  stroke-linecap: round;
-}
-
-.sc-seamark__sea.is-soft {
-  opacity: 0.45;
-}
-
-.sc-seamark__eye {
-  fill: var(--sc-ink);
-}
-
-.sc-seamark__cork {
-  fill: var(--sc-gold);
-  stroke: var(--sc-ink);
-  stroke-width: 0.8;
-}
-
-.sc-seamark.is-here .sc-seamark__fill {
-  fill: color-mix(in srgb, var(--sc-gold) 30%, var(--sc-chart));
-  stroke: var(--sc-gold);
-}
-
-.sc-seamark.is-past {
-  opacity: 0.5;
-}
-
-.sc-seamark:hover .sc-seamark__fill,
-.sc-seamark:focus-visible .sc-seamark__fill {
-  stroke: var(--sc-gold);
-}
 
 .sc-wake {
   fill: none;
@@ -1817,10 +1764,6 @@
   border-left: 2px solid var(--sc-gold);
 }
 
-.sc-log__motto {
-  border-left-color: var(--hue);
-}
-
 .sc-log__quote p,
 .sc-log__motto p {
   margin: 0 0 0.4rem;
@@ -1850,16 +1793,6 @@
 .sc-log__quote cite a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.2em;
-}
-
-.sc-log__answer {
-  margin: 0.8rem 0 0;
-  padding: 0.45rem 0.7rem;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: var(--sc-ink);
-  background: color-mix(in srgb, var(--sc-gold) 16%, var(--color-paper));
 }
 
 .sc-log__text {
@@ -2027,67 +1960,6 @@ html[data-theme='dark'] .sc-log__img--dark {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sc-muted);
-}
-
-/* volné moře: co si sousední ostrovy předávají a událost na vlnách */
-.sc-log__bridge {
-  margin: 0.4rem 0 1.1rem;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  line-height: 1.3;
-  color: var(--sc-ink);
-}
-
-.sc-log__bridge span {
-  display: block;
-  margin-bottom: 0.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--sc-muted);
-}
-
-.sc-log__event {
-  display: grid;
-  grid-template-columns: 4.75rem 1fr;
-  gap: 1rem;
-  align-items: start;
-  padding: 1rem 0;
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
-}
-
-.sc-log__event-art {
-  width: 100%;
-  height: auto;
-  margin-top: 0.15rem;
-}
-
-.sc-log__event-h {
-  margin: 0 0 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--sc-gold);
-}
-
-.sc-log__event-q {
-  margin: 0 0 0.4rem;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--sc-muted);
-}
-
-.sc-log__clue {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-style: italic;
-  line-height: 1.42;
-  color: var(--sc-ink);
 }
 
 /* přistání: zlatý štítek ze znaku jako „Vydat se na putování“ na titulní straně */
@@ -2379,7 +2251,6 @@ html.sc-locked body {
   .sc-stage.is-immersive .sc-frame.has-voyage {
     height: auto;
   }
-
 
   .has-voyage .sc-legend {
     right: 0;
@@ -2799,360 +2670,6 @@ html.sc-locked body {
   max-width: 14rem;
 }
 
-/* ---------- počasí zastávky: nádech celé mapy ---------- */
-.sc-weather {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 1.4s ease;
-  background-repeat: repeat;
-}
-
-.sc-weather--jasno {
-  opacity: 1;
-  background: radial-gradient(circle at 88% -8%, color-mix(in srgb, var(--mark-glow) 26%, transparent), transparent 58%);
-}
-
-.sc-weather--mlha {
-  opacity: 1;
-  background:
-    radial-gradient(ellipse at 58% 52%, transparent 28%, color-mix(in srgb, var(--sc-chart) 62%, transparent) 100%),
-    repeating-linear-gradient(0deg, transparent 0 46px, color-mix(in srgb, var(--sc-chart) 30%, transparent) 46px 70px);
-  animation: sc-mist 26s linear infinite;
-}
-
-.sc-weather--boure {
-  opacity: 1;
-  background:
-    linear-gradient(color-mix(in srgb, var(--sc-wx-shade) 12%, transparent), transparent 70%),
-    repeating-linear-gradient(104deg, transparent 0 13px, color-mix(in srgb, var(--sc-wx-shade) 9%, transparent) 13px 14px);
-  animation: sc-rain 0.9s linear infinite;
-}
-
-.sc-weather--dusno {
-  opacity: 1;
-  background: linear-gradient(color-mix(in srgb, var(--sc-wx-shade) 17%, transparent), color-mix(in srgb, var(--sc-wx-shade) 4%, transparent) 55%, transparent);
-}
-
-.sc-weather--vitr {
-  opacity: 1;
-  background: repeating-linear-gradient(172deg, transparent 0 38px, color-mix(in srgb, var(--sc-wx-shade) 6%, transparent) 38px 39px, transparent 39px 90px);
-  animation: sc-gust 3.2s linear infinite;
-}
-
-@keyframes sc-mist {
-  to {
-    background-position: 0 0, 0 140px;
-  }
-}
-
-@keyframes sc-rain {
-  to {
-    background-position: 0 0, -8px 40px;
-  }
-}
-
-@keyframes sc-gust {
-  to {
-    background-position: 180px 20px;
-  }
-}
-
-/* ---------- pohled z paluby ---------- */
-.sc-deck {
-  margin: 0.75rem 0 0.25rem;
-}
-
-.sc-deck__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.sc-deck figcaption {
-  margin-top: 0.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--sc-muted);
-}
-
-.sc-deck .sg-fill,
-.sc-deck .sg-fill.sg-line {
-  fill: var(--color-paper);
-}
-
-.sc-deck .sg-seal__ring {
-  stroke: var(--color-paper);
-}
-
-.sc-deck__land {
-  fill: color-mix(in srgb, var(--hue) var(--sc-land), var(--color-paper));
-}
-
-.sc-deck__hatch {
-  stroke: var(--hue);
-  stroke-width: 0.5;
-  opacity: 0.7;
-}
-
-.sc-deck__ridge {
-  fill: none;
-  stroke: var(--hue);
-  stroke-width: 1.3;
-  stroke-linejoin: round;
-}
-
-.sc-deck__ridge.is-unknown {
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-dasharray: 0.01 3.6;
-}
-
-.sc-deck__alt {
-  fill: none;
-  stroke: var(--hue);
-  stroke-width: 1;
-  stroke-dasharray: 3 2.6;
-  opacity: 0.6;
-}
-
-.sc-deck__veil-stop {
-  stop-color: var(--color-paper);
-}
-
-.sc-deck__fog > rect {
-  animation: sc-deck-drift 9s ease-in-out infinite alternate;
-}
-
-@keyframes sc-deck-drift {
-  to {
-    transform: translateX(6px);
-  }
-}
-
-.sc-deck__horizon {
-  stroke: var(--sc-ink);
-  stroke-width: 0.8;
-}
-
-.sc-deck__sea {
-  stroke: var(--sc-muted);
-  stroke-width: 0.6;
-  stroke-linecap: round;
-  stroke-dasharray: 5 3;
-  opacity: 0.7;
-}
-
-.sc-deck__crest,
-.sc-deck__ray,
-.sc-deck__haze,
-.sc-deck__heavy-line {
-  fill: none;
-  stroke: var(--sc-muted);
-  stroke-width: 0.6;
-  stroke-linecap: round;
-}
-
-.sc-deck__ray {
-  stroke-dasharray: 3 3;
-  opacity: 0.7;
-}
-
-.sc-deck__haze {
-  stroke-dasharray: 1 4;
-}
-
-.sc-deck__heavy {
-  fill: color-mix(in srgb, var(--sc-ink) 13%, var(--color-paper));
-}
-
-.sc-deck__rain {
-  fill: none;
-  stroke: var(--sc-ink);
-  stroke-width: 0.45;
-  stroke-dasharray: 4 6;
-  opacity: 0.45;
-  animation: sc-deck-rain 0.8s linear infinite;
-}
-
-@keyframes sc-deck-rain {
-  to {
-    stroke-dashoffset: -20;
-  }
-}
-
-.sc-deck__bank {
-  fill: none;
-  stroke: var(--color-paper);
-  stroke-width: 5;
-  opacity: 0.78;
-}
-
-/* Pohled z paluby v barvách hodnot (2026-11-29, jako pohledy Moře): obloha, dominanta, voda, kompas a mlha */
-.sc-tone {
-  --tone: color-mix(in srgb, var(--hue) 78%, var(--sc-ink));
-}
-
-.sc-deck .sc-tone .sg-line,
-.sc-deck .sc-tone .sg-hair,
-.sc-deck .sc-tone .sg-compass__needle,
-.sc-deck .sc-tone .sc-deck__ray,
-.sc-deck .sc-tone .sc-deck__rain,
-.sc-deck .sc-tone .sc-deck__haze,
-.sc-deck .sc-tone .sc-deck__heavy-line {
-  stroke: var(--tone);
-}
-
-.sc-deck .sc-tone .sg-ink {
-  fill: var(--tone);
-}
-
-.sc-deck .sc-tone .sc-deck__heavy {
-  fill: color-mix(in srgb, var(--hue) 22%, var(--color-paper));
-}
-
-.sc-deck__wave {
-  fill: none;
-  stroke: var(--tone);
-  stroke-width: 0.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* mělčiny: tečky */
-.sc-deck__wave--2 {
-  stroke-width: 1.6;
-  stroke-dasharray: 0.01 3.2;
-}
-
-/* víry: oblouky se pomalu točí po hladině (v krocích, jako ostatní pohyb v SVG) */
-.sc-deck__wave--4 {
-  stroke-dasharray: 18 5;
-  animation: sc-deck-whirl 4s steps(8) infinite;
-}
-
-@keyframes sc-deck-whirl {
-  to {
-    stroke-dashoffset: -46;
-  }
-}
-
-/* ---------- lodní zápis: pozorování ---------- */
-.sc-log__obs {
-  margin: 0.85rem 0 0.25rem;
-  padding: 0.55rem 0;
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
-}
-
-.sc-log__obs > div {
-  display: grid;
-  grid-template-columns: 5.6rem 1fr;
-  gap: 0.75rem;
-  padding: 0.18rem 0;
-}
-
-.sc-log__obs dt {
-  padding-top: 0.12rem;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--sc-muted);
-}
-
-.sc-log__obs dd {
-  margin: 0;
-  font-family: var(--font-text);
-  font-size: 0.9375rem;
-  line-height: 1.35;
-  color: var(--sc-ink);
-}
-
-.sc-log__obs small {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  color: var(--sc-muted);
-}
-
-/* ---------- za mlhou ---------- */
-.sc-log__beyond {
-  margin: 1.1rem 0 0.25rem;
-  padding: 0.75rem 0 0.15rem;
-  border-top: 1px dashed var(--sc-rule);
-}
-
-.sc-log__beyond-h {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0 0 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--sc-ink);
-}
-
-.sc-log__beyond-h svg {
-  width: 1.15rem;
-  height: 1.15rem;
-}
-
-.sc-log__beyond-h span {
-  color: var(--sc-muted);
-  text-transform: none;
-  letter-spacing: 0.02em;
-}
-
-.sc-log__beyond-btn {
-  padding: 0.3rem 0;
-  border: 0;
-  border-bottom: 1px solid currentColor;
-  background: none;
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  color: var(--color-accent);
-  cursor: pointer;
-}
-
-.sc-log__beyond-q {
-  margin: 0.2rem 0 0.45rem;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.0625rem;
-  line-height: 1.45;
-  color: var(--sc-ink);
-  animation: sc-log-in 0.6s ease-out;
-}
-
-.sc-log__beyond-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.3rem 1rem;
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  color: var(--sc-muted);
-}
-
-.sc-log__beyond-meta a {
-  color: var(--color-accent);
-  text-decoration: none;
-}
-
-.sc-log__bridge.is-current span::before {
-  content: '⟩⟩ ';
-  letter-spacing: -0.1em;
-}
-
 /* ---------- karta: podnebí a dominanta ---------- */
 .sc-card__facts small {
   display: block;
@@ -3225,11 +2742,7 @@ html.sc-locked body {
 
 @media (prefers-reduced-motion: reduce) {
   .sg-compass__needle,
-  .sc-flow path,
-  .sc-weather,
-  .sc-deck__fog > rect,
-  .sc-deck__rain,
-  .sc-deck__wave--4 {
+  .sc-flow path {
     animation: none !important;
   }
 }
@@ -3255,7 +2768,6 @@ html.sc-locked body {
   fill: transparent;
   pointer-events: none;
 }
-
 
 /* plátno pohledu: přes celý rám, mezi základní a vrchní vrstvou; kreslí si polohu samo podle pohledu */
 .sc-fx {
@@ -3704,11 +3216,6 @@ html.sc-locked body {
   width: 1.7rem;
   height: 1.15rem;
   overflow: visible;
-}
-
-.sc-key__signs .sc-serpent,
-.sc-key__signs .sc-bottle {
-  transform: none;
 }
 
 .sc-key__more {
@@ -4273,7 +3780,6 @@ html.sc-locked body {
 .sc-legend.is-dim {
   opacity: 0.32;
 }
-
 
 .sc-legend__name {
   font-family: var(--font-mono);
@@ -5228,4 +4734,81 @@ html.sc-locked body {
   font-size: 0.875rem;
   line-height: 1.35;
   color: var(--sc-muted);
+}
+
+/* ---------- důkaz: hodnota souřadnice u ostrova a v deníku (2026-12-03) ---------- */
+.sc-measure {
+  animation: sc-measure-in 0.36s steps(4) both;
+}
+
+.sc-measure rect {
+  fill: var(--sc-chart, var(--color-paper));
+  stroke: color-mix(in srgb, var(--sc-ink) 55%, transparent);
+}
+
+.sc-measure rect.is-lit {
+  fill: var(--sc-gold);
+  stroke: var(--sc-gold);
+}
+
+.sc-measure text {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  fill: var(--sc-gold);
+  stroke: var(--sc-chart, var(--color-paper));
+  paint-order: stroke;
+}
+
+@keyframes sc-measure-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-measure {
+    animation: none;
+  }
+}
+
+.sc-scene__measure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.8rem;
+  margin: 0.2rem 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--sc-muted);
+}
+
+.sc-scene__measure-name {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sc-gold);
+}
+
+.sc-scene__measure-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sc-scene__measure-scale svg {
+  width: 2.6rem;
+  height: 0.35rem;
+}
+
+.sc-scene__measure-scale rect {
+  fill: none;
+  stroke: color-mix(in srgb, var(--sc-ink) 55%, transparent);
+  stroke-width: 0.8;
+}
+
+.sc-scene__measure-scale rect.is-lit {
+  fill: none;
 }
