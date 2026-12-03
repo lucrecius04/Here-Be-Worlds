@@ -157,17 +157,48 @@ export type IslandShape = {
 
 type Piece = { x: number; y: number; r: number; seed: string };
 
+/**
+ * Kusy země ostrova. Souostroví (svět o více rovinách) má hlavní ostrov a kolem něj ostrůvky; počet a rozložení
+ * nenesou žádný údaj, jen dávají každému souostroví jinou tvář (2026-12-03, majitel: dřív byla všechna souostroví
+ * stejná, hlavní ostrov a čtyři ostrůvky do kruhu). Ze semínka id: tři až sedm ostrůvků, jeden z nich větší,
+ * rozložené do kruhu, do oblouku, nebo do dvou hloučků; ostrůvky se nepřekrývají.
+ */
 function pieces(id: string, cx: number, cy: number, r: number, archipelago: boolean): Piece[] {
   if (!archipelago) return [{ x: cx, y: cy, r, seed: id }];
-  const out: Piece[] = [];
-  const rand = seededRandom(`${id}:souostrovi`);
-  out.push({ x: cx, y: cy, r: r * 0.52, seed: `${id}:0` });
-  const count = 4;
+  const rand = seededRandom(`${id}:souostrovi-2`);
+  const out: Piece[] = [{ x: cx, y: cy, r: r * (0.38 + rand() * 0.1), seed: `${id}:0` }];
+  const count = 3 + Math.floor(rand() * 5);
+  const layout = Math.floor(rand() * 3); // 0 kruh, 1 oblouk, 2 dva hloučky
   const start = rand() * Math.PI * 2;
+  const span = Math.PI * (0.8 + rand() * 0.45);
+  const major = Math.floor(rand() * count);
+  const angleOf = (k: number) => {
+    if (layout === 0) return start + (k / count) * Math.PI * 2 + (rand() - 0.5) * 0.6;
+    if (layout === 1) return start + (count > 1 ? k / (count - 1) - 0.5 : 0) * span + (rand() - 0.5) * 0.25;
+    return start + (k % 2 ? Math.PI : 0) + (rand() - 0.5) * 1.1;
+  };
   for (let k = 0; k < count; k += 1) {
-    const ang = start + (k / count) * Math.PI * 2 + (rand() - 0.5) * 0.7;
-    const dist = r * (0.95 + rand() * 0.3);
-    out.push({ x: cx + Math.cos(ang) * dist, y: cy + Math.sin(ang) * dist * 0.8, r: r * (0.2 + rand() * 0.16), seed: `${id}:${k + 1}` });
+    const size = k === major ? r * (0.24 + rand() * 0.06) : r * (rand() < 0.35 ? 0.06 + rand() * 0.05 : 0.11 + rand() * 0.1);
+    let placed: Piece | null = null;
+    for (let tries = 0; tries < 60 && !placed; tries += 1) {
+      // nejdřív místo podle rozložení, po marných pokusech kdekoli kolem hlavního ostrova
+      const ang = tries < 20 ? angleOf(k) + (tries ? (rand() - 0.5) * 0.35 * tries : 0) : rand() * Math.PI * 2;
+      // celé souostroví zůstane uvnitř kruhu, podle kterého se plánují rejdy a trasy (ARCH_REACH)
+      const dist = Math.min(r * (0.62 + rand() * 0.6), r * 1.34 - size * 1.2);
+      const cand = { x: cx + Math.cos(ang) * dist, y: cy + Math.sin(ang) * dist * 0.8, r: size, seed: `${id}:${k + 1}` };
+      // tvar pobřeží se od kruhu odchyluje (natažení až o čtvrtinu a zálivy), proto rezerva
+      const clear = out.every((q) => Math.hypot(q.x - cand.x, q.y - cand.y) > (q.r + cand.r) * 1.32 + r * 0.06);
+      if (clear) placed = cand;
+    }
+    if (placed) out.push(placed);
+  }
+  // aspoň tři ostrůvky: kde se rozložení nevešlo, doplní se drobné kdekoli kolem
+  for (let tries = 0; out.length < 4 && tries < 200; tries += 1) {
+    const size = r * (0.06 + rand() * 0.06);
+    const ang = rand() * Math.PI * 2;
+    const dist = Math.min(r * (0.62 + rand() * 0.6), r * 1.34 - size * 1.2);
+    const cand = { x: cx + Math.cos(ang) * dist, y: cy + Math.sin(ang) * dist * 0.8, r: size, seed: `${id}:${out.length}` };
+    if (out.every((q) => Math.hypot(q.x - cand.x, q.y - cand.y) > (q.r + cand.r) * 1.32 + r * 0.06)) out.push(cand);
   }
   return out;
 }
@@ -199,7 +230,8 @@ export function coastPoint(id: string, cx: number, cy: number, r: number, archip
   let piece = land[0];
   if (archipelago) {
     const reach = (p: Piece) => (p.x - cx) * Math.cos(angle) + (p.y - cy) * Math.sin(angle) + p.r;
-    for (const p of land) if (reach(p) > reach(piece)) piece = p;
+    // přístav jen na hlavním ostrově a větších ostrůvcích (na drobném by se kotvy tlačily k sobě)
+    for (const p of land) if (p.r >= r * 0.16 && reach(p) > reach(piece)) piece = p;
   }
   return shorePoint(piece, angle, grow);
 }
@@ -480,7 +512,7 @@ export function harbourPlan(islands: ChartIsland[], trails: ChartTrail[]): Recor
   const plan: Record<string, Harbour[]> = {};
   for (const [id, list] of wanted) {
     const isl = byId.get(id)!;
-    const mainR = isl.arch ? isl.r * 0.52 : isl.r;
+    const mainR = isl.arch ? isl.r * 0.43 : isl.r;
     const sep = Math.min(1.15, Math.max(0.42, 12 / mainR));
     // Přístavy se rozmístí po dovoleném oblouku (celý obvod bez jižní výseče) s odstupem `sep`.
     const span = TAU - 2 * SOUTH_HALF;
