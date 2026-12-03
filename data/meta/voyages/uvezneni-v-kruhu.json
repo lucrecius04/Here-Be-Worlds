@@ -1,0 +1,212 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Uvězněni v kruhu (scénář)“.",
+  "trail": "loops",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Kruh jako stroj moci a strachu",
+      "worlds": [
+        "dark-souls",
+        "nier-automata",
+        "xenoblade",
+        "mass-effect"
+      ]
+    },
+    {
+      "label": "Kruh jako útočiště před ztrátou",
+      "worlds": [
+        "outer-wilds",
+        "xenoblade",
+        "undertale"
+      ]
+    },
+    {
+      "label": "Kruh jako laboratoř zrání a štafeta",
+      "worlds": [
+        "outer-wilds",
+        "hades",
+        "mass-effect"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Nezáleží na tom, jak se království jmenovalo před tisíci lety. Popel v ohništi chutná pokaždé stejně.",
+        "source": "Kronika Popela",
+        "world": "dark-souls"
+      },
+      "text": "Lidé si dlouho představovali kruh jako ochranu před zánikem: jaro se vrací po zimě, obřad vrací svět k počátku a to, co se opakuje, nemůže docela zmizet. V sedmi herních světech – od intimní pohádky pod horou a antického podsvětí přes temnou fantasy až po galaktickou válku – se však věky, dny i životy vracejí na začátek s opačným znaménkem. Všechny kladou jedinou otázku: co drží čas v kruhu a jakou cenu musí svět zaplatit, aby se znovu rozběhl?",
+      "quote": "Kruh v nich nebývá útěchou, nýbrž klecí, strojem moci nebo zkouškou vytrvalosti – a čas, který se točí na místě, se nakonec promění v únavu, zapomínání nebo lež."
+    },
+    {
+      "kind": "frame",
+      "title": "Kruh, který kdysi zachraňoval",
+      "section": "Kruh, který kdysi zachraňoval",
+      "lens": "proudy",
+      "flow": "cyclical-history",
+      "lensWorlds": [
+        "outer-wilds",
+        "dark-souls",
+        "nier-automata",
+        "xenoblade",
+        "mass-effect"
+      ],
+      "text": "Na mapě teče jeden proud cyklických dějin přes čtyři kraje od fantasy na západě po sci-fi na severu, zatímco Hades a Undertale stojí mimo, protože jejich kruh je soukromý. Religionista Mircea Eliade popsal obřady obnovy i cyklus indických jug jako obranu před hrůzou z dějin. J. R. R. Tolkien však mluvil o tíze nekonečného sériového života, antropolog Victor Turner o prahu, jenž se musí zavřít, a John Clute o řídnutí vyčerpaných světů. V sedmi herních vesmírech se starý vzorec láme.",
+      "quote": "Z Eliadovy obnovy času v nich zbývá stroj, který odmítá pustit budoucnost dovnitř."
+    },
+    {
+      "kind": "island",
+      "world": "outer-wilds",
+      "title": "Devět milionů pokusů",
+      "section": "Outer Wilds: devět milionů pokusů a vytažený klíč",
+      "lens": "rad",
+      "text": "V hvězdné soustavě Krbanů nabízí Outer Wilds nejčistší podobu časové smyčky bez jediného padoucha. Mladý astronaut Nováček se po propojení s nomaiskou paměťovou sochou každých dvaadvacet minut probouzí u táboráku na Dřevěném krbu, neboť slunce pokaždé vybuchne v supernově. Za cyklem stojí Projekt Popelavého dvojčete, jímž dávní Nomaiové hledali kvantové Oko vesmíru. Než se Nováček a kolega Gabbro vůbec probudili k vědomí smyčky, proběhlo v naprostém tichu devět milionů cyklů – až 9 318 054. pokus Oko nalezl.",
+      "quote": "Vše hmotné shoří se sluncem; smyčku přežije jen paměť."
+    },
+    {
+      "kind": "island",
+      "world": "hades",
+      "title": "Smrt jako cesta domů",
+      "section": "Hades: smrt jako cesta domů",
+      "lens": "pocasi",
+      "text": "Mytologický svět Hades obrací smysl opakování naruby. V řeckém podsvětí se vzpurný princ Zagreus pokouší probít z Domu Háda přes Tartaros, Asfodel a Elysium na povrch, jenže každá porážka ho šarlatovým proudem řeky Styx odnese zpět před otcův účetní stůl. Právě tyto vynucené návraty jsou ale motorem změny: teprve doma může Zagreus mluvit s obyvateli podsvětí, prohlubovat vztahy a krok za krokem rozplétat pravdu o matce Persefoně, kterou mu bůh mrtvých Hádes léta tajil.",
+      "quote": "Kruh tu není třeba zničit za každou cenu – stačí proměnit to, co se v něm děje."
+    },
+    {
+      "kind": "island",
+      "world": "undertale",
+      "title": "Moc vrátit čas",
+      "section": "Undertale: moc vrátit čas a prázdnota nudy",
+      "lens": "moc",
+      "text": "V komorní pohádce Undertale spadne dítě do Podzemí pod horou Ebott, kam lidé za kouzelnou bariéru kdysi uvěznili monstra. Časová smyčka tu není kosmickou kletbou ani božským údělem, nýbrž vlastností samotné lidské duše zvané Odhodlání. Tato síla dává svému nositeli moc ukládat a vracet čas a uvnitř světa platí jako skutečný fyzikální zákon. Když lze každé setkání přehrát znovu a každé rozhodnutí beze stopy smazat, mizí strach z následků a soucit se snadno mění v chladnou zvědavost.",
+      "quote": "Právě tady se ukazuje, co kruh udělá s bytostí, které nikdo nemůže ublížit."
+    },
+    {
+      "kind": "island",
+      "world": "dark-souls",
+      "title": "Klec bez třetích dveří",
+      "section": "Dark Souls: klec bez třetích dveří",
+      "lens": "vraky",
+      "wreck": "Zrození ohně",
+      "text": "Temná fantasy Dark Souls staví svůj svět na Prvním plameni, s jehož zrozením přišla dvojnost světla a tmy. Když bůh Gwyn ze strachu před Věkem tmy sestoupil do Pece jako palivo, proměnil Eliadův rituál obnovy v nekonečný rozklad. V království Drangleic tu past prohlédl král Vendrick a v Lothricu odmítli Páni popela další oběť. Osobní cenou tohoto bezčasí je Temné znamení – Turnerův práh, jenž se nikdy nezavře: nemrtví nemohou zemřít a s dalšími návraty ztrácejí vzpomínky, až z nich zůstanou bezduší Prázdní.",
+      "quote": "Tolkienova tíha nekonečného sériového života tu má tělesnou podobu rozpadu mysli."
+    },
+    {
+      "kind": "island",
+      "world": "nier-automata",
+      "title": "Příběh, který se musí prožít znovu",
+      "section": "NieR: Automata: příběh, který se musí prožít znovu",
+      "lens": "vody",
+      "sailFlow": "cyclical-history",
+      "text": "V postapokalyptickém sci-fi NieR: Automata zuří roku 11945 na Zemi bez lidí téměř sedmitisíciletá Zástupná válka mezi androidy a stroji. Projekt YoRHa udržuje mezi androidy lež o přežívajícím lidstvu na Měsíci, kterou střeží i osobní smyčka: bojovnice 2B musela průzkumníka 9S zabít a vymazat osmačtyřicetkrát. Stejně si Síť strojů uměle drží androidy jako nepřítele. Samotné vyprávění přitom nutí projít děj po prvních závěrečných titulcích znovu očima 9S, čímž zpětně přepisuje celý smysl předchozích bitev.",
+      "quote": "Kruh v NieR: Automata je napsaný scénář, který drží postavy v poslušnosti lži."
+    },
+    {
+      "kind": "island",
+      "world": "xenoblade",
+      "title": "Životy na vymazání",
+      "section": "Xenoblade: životy na vymazání",
+      "lens": "rad",
+      "sailFlow": "cyclical-history",
+      "text": "Sci-fi sága Xenoblade zkoumá ve svých světech cyklus řízeného zapomínání. V Alrestu žijí smrtelní Řidiči v symbióze s nesmrtelnými syntetickými zbraněmi zvanými Čepele; po smrti Řidiče se však Čepel vrátí do Jádrového krystalu a při novém probuzení si nepamatuje jediné slovo. V zamrzlém světě Aionios se tentýž princip obrací proti lidem: mocnost Moebius klonuje z dat Originu dětské vojáky znepřátelených národů Keves a Agnus, vyměřuje jim přesně deset let života u Plamenných hodin a padlé tiskne znovu bez vzpomínek.",
+      "quote": "Zapomnění jim bere měřítko, podle něhož by poznali, že žijí v kleci."
+    },
+    {
+      "kind": "island",
+      "world": "mass-effect",
+      "title": "Padesát tisíc let na cizích kolejích",
+      "section": "Mass Effect: padesát tisíc let na cizích kolejích",
+      "lens": "vraky",
+      "wreck": "Sklizeň Protheanů",
+      "sailFlow": "cyclical-history",
+      "text": "Galaktická space opera Mass Effect převádí kruh do chladné mechaniky dějin. Zhruba před miliardou let sestrojili prastaří Leviathani umělou inteligenci zvanou Katalyzátor s jediným příkazem uchovat život za každou cenu; stroj se však obrátil proti nim a zavedl padesátitisíciletý cyklus Sklizně. Po celé galaxii nechal vybudovat síť Hmotnostních vysílačů a v jejím středu stanici Citadelu, o kterou se starají tiší Správci. Mladé civilizace je považují za odkaz vyhynulých Protheanů a soustředí do nich svou vládu – dokud nepřijde signál, jenž přivolá flotilu Smrťáků k další sklizni.",
+      "quote": "Správci (Keepers) pak zahladí stopy a kruh začne znovu."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři podoby uvěznění",
+      "section": "Tři podoby uvěznění",
+      "steps": [
+        {
+          "text": "Sedm světů spojuje návrat na začátek, ale jejich kruhy nemají stejnou povahu ani stejnou příčinu. Od galaktických sklizní po rodinný dům podsvětí se liší už tím, kdo drží klíč.",
+          "quote": "Rozhoduje to, co čas v kruhu drží – a co ze starého cyklu smí přejít do dalšího."
+        },
+        {
+          "face": 0,
+          "text": "Dark Souls, NieR: Automata, Xenoblade a Mass Effect staví cyklus jako správní systém založený na strachu z konce nebo na pýše tvůrců. Clutovo řídnutí tu vyčerpává celé věky, stejně jako Eliadovy jugy.",
+          "quote": "Aby stroj běžel dál, musí obětem brát paměť – kletbou Prázdných, mazáním 9S, vymazáním Čepelí i klonů nebo úklidem Správců na Citadele."
+        },
+        {
+          "face": 1,
+          "text": "V Outer Wilds u Obyvatel Cizince, v Xenoblade i v Undertale si bytost volí opakování sama jako polder proti konečnosti. Wolfgang Iser připomíná myšlenku Franka Kermoda o fikcích souladu, které obraz konce stále znovu přizpůsobují novým okolnostem.",
+          "quote": "Herní cykly tyhle fikce souladu odhalují v čisté podobě – kdykoli se blíží skutečný konec, svět si raději přetočí začátek."
+        },
+        {
+          "face": 2,
+          "text": "Outer Wilds, Hades a druhá vrstva Mass Effectu ukazují, kdy smyčka přestává být vězením: ve chvíli, kdy se v ní ukládá paměť astronauta, smíření v Domě Háda nebo zkušenost předávaná napříč cykly.",
+          "quote": "Čas se tu neopakuje zbytečně – každé kolo přidává váhu, která nakonec stačí k přetržení smyčky."
+        },
+        {
+          "face": "all",
+          "text": "Tři světy v sobě spojují hned dvě podoby uvěznění – Outer Wilds, Xenoblade a Mass Effect –, zatímco ostatní stojí v jediné roli. Žádný ze sedmi světů však nenese všechny tři podoby najednou."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Za okrajem kruhu",
+      "section": "Tři podoby uvěznění",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "dark-souls",
+        "outer-wilds",
+        "hades",
+        "mass-effect"
+      ],
+      "text": "Nad každým z těchto světů zůstává řízená mezera přesně tam, kde končí smyčka: jaký bude Věk tmy v Dark Souls, co je podstatou Oka vesmíru v Outer Wilds, co zamýšlejí Sudičky v Hades nebo jaký je hlubší důvod sklizně Smrťáků v Mass Effectu. Na mapě nad těmito čtyřmi ostrovy visí koule tajemství – dvě se znakem okraje světa a dvě se znakem síly bez jména –, žádnou však tvůrci nezamkli a všechny čtyři mezery zůstávají otevřené výkladu.",
+      "quote": "Svět, který po rozbití kruhu dopředu ukáže hotový ráj, by zradil vlastní téma."
+    },
+    {
+      "kind": "medium",
+      "title": "Proč hry žijí z návratů",
+      "section": "Proč hry žijí z návratů",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Smrt a návrat",
+        "href": "/poetika-svetu/#smrt-a-navrat"
+      },
+      "text": "Digitální médium umožňuje každou situaci zkusit znovu; Janet H. Murrayová si všímá, že toto odmítnuté uzavření přirozeně popírá smrtelnost a v Undertale ústí až v mrazivé nasycení. Nejsilnější světy ale obstojí v tom, co Jesper Juul nazývá testem převyprávění: řeka Styx, Temné znamení, Projekt Popelavého dvojčete i Odhodlání dělají z návratu k uložené pozici metafyziku. Podle Espena Aarsetha a Gordona Calleji navíc při každé smrti zůstává paměť u člověka před obrazovkou a vede ho od slepé uličky k prozření.",
+      "quote": "Hráč tak kruh nejen pozoruje zvenčí – doslova si ho v rukou odžije, než dostane odvahu ho vypnout."
+    },
+    {
+      "kind": "proof",
+      "title": "Blíž k naději",
+      "section": "Co zbude, když kruh praskne",
+      "lens": "pocasi",
+      "orderBy": "hopeDespair",
+      "text": "Souřadnice Vyhlídka ukazuje nečekaný výsledek: pět ze sedmi světů stojí blíž k naději, nejvýrazněji Hades a spolu s ním Outer Wilds, Undertale, Xenoblade a Mass Effect. Na mapě nad čtyřmi z nich proráží mraky slunce, nad Hades stojí bouře vzdoru a mlha halí jen Dark Souls a NieR: Automata, kde kruh udržuje strach či lež a kde leží i nejvyšší morální nejednoznačnost. Právě zbylá pětice dává opakování jinou vyhlídku.",
+      "quote": "Všech pět chápe kruh jako místo, odkud se dá vystoupit – nebo jehož smysl lze proměnit."
+    },
+    {
+      "kind": "proof",
+      "title": "Stejná klec",
+      "section": "Co zbude, když kruh praskne",
+      "lens": "kompas",
+      "orderBy": "realismMetaphysical",
+      "text": "Zatímco na souřadnici Poznatelnost lze smyčku v šesti světech prohlédnout a jediný Dark Souls zůstává zahalen záhadou, souřadnice Realita a Měřítko pokrývají prakticky celou šíři atlasu – od komorního Podzemí a rodinného domu až po vesmírné říše. Na mapě se střelky kompasů rozejdou přes celou stupnici: u technologických světů Mass Effectu a NieR: Automata skoro stojí, u Hades a Dark Souls se naplno točí. Mechanismus časové smyčky zjevně nezávisí na magii ani na rozměru světa.",
+      "quote": "Stejná klec dokáže sevřít padesátitisíciletou galaxii i jedinou podzemní zahradu se zlatými květy."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Co zbude, když kruh praskne",
+      "image": 3,
+      "text": "Sedm světů vede k jedné odpovědi na úvodní otázku. Čas v kruhu drží odmítnutí konce – jednou jako strach z neznámého zítřka, podruhé jako chladný příkaz stroje, potřetí jako pohodlná moc bez následků. Cena za jeho rozběhnutí je pokaždé stejná: vzdát se záchranné sítě. Dokud zůstává otevřená cesta zpět, žádná ztráta nedolehne naplno, ale ani jediný nový děj nemůže skutečně začít; váhu vracejí minutám až nevratná rozhodnutí.",
+      "quote": "Kruh chrání před smrtí jen tím, že zakáže život."
+    }
+  ]
+}
