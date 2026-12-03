@@ -1,0 +1,179 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Kdo se to probudil? (scénář)“.",
+  "trail": "who-woke-up",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Zapomenuté vlastní já",
+      "worlds": [
+        "planescape-torment",
+        "disco-elysium",
+        "baldurs-gate"
+      ]
+    },
+    {
+      "label": "Zkopírované a rozštěpené vědomí",
+      "worlds": [
+        "soma",
+        "tides-of-numenera"
+      ]
+    },
+    {
+      "label": "Cizí vůle uvnitř sebe",
+      "worlds": [
+        "baldurs-gate",
+        "tides-of-numenera",
+        "disco-elysium"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Každé probuzení ze tmy je malou amnestií, která trvá přesně do chvíle, než se podíváte do zrcadla.",
+        "source": "Kronika Revacholu",
+        "world": "disco-elysium"
+      },
+      "text": "Probudit se bez minulosti vypadá na první pohled jako úleva, jenže tělo si pamatuje jizvy i cizí puls, které mysl vytěsnila, a svět kolem žádnou ztrátu paměti neutrpěl. Pět herních světů napříč čtyřmi archetypy – od metafyzického mnohovesmíru a alternativní detektivky přes podmořský sci-fi horor po vysokou fantasy – se ptá na jediné: kým je ten, kdo se probudí bez paměti, v cizím těle nebo uprostřed cizího příběhu? V žádném z nich není amnézie jen pohodlnou výmluvou pro začátek děje.",
+      "quote": "Pokaždé jde o zrcadlo, v němž se pravda o světě kryje s pravdou o člověku, který v něm právě otevřel oči."
+    },
+    {
+      "kind": "frame",
+      "title": "Novic na prahu",
+      "section": "Novic na prahu a zrcadlo paměti",
+      "text": "Antropolog Victor Turner popsal přechodový rituál ve třech fázích: odloučení, práh a znovuzačlenění. Hrdinové bez jména se probouzejí právě na prahu jako nepopsané desky, ale přechod se u nich zadrhl. Literární teoretik Tzvetan Todorov přidal váhání mezi skutečným a imaginárním i témata dvojníků a zrcadel. Kritici John Clute a John Grant pak čtou amnézii jako řídnutí směřující k okamžiku rozpoznání.",
+      "quote": "Clute přitom rozlišuje toto rozpoznání od pojmového průlomu ve sci-fi: zatímco pojmový průlom vede ven, k pochopení, jaký svět ve skutečnosti je, rozpoznání vede dovnitř – k uznání, že jsme uprostřed toho příběhu byli celou dobu."
+    },
+    {
+      "kind": "island",
+      "world": "planescape-torment",
+      "title": "Tělo jako zápisník",
+      "section": "Planescape: Torment: tělo jako zápisník vlastních vin",
+      "lens": "moc",
+      "text": "Metafyzická fantasy Planescape: Torment se odehrává v prstencovém městě Sigilu uprostřed mnohovesmíru, kde víra mění skutečnost – opakovaná lež o muži jménem Adahn zde dokáže zhmotnit živého člověka. Na studeném pitevním stole v Márnici tu otevírá oči zjizvený nesmrtelný Bezejmenný se vzkazem vyrytým do zad, který mu přečte lebka Morte. S každou smrtí ztrácel paměť a za každý návrat zemřel jinde nevinný člověk, z něhož povstaly Stíny. Jeho družina – Morte, Dak'kon, zlomený Ignus i zrazená Deionarra – si minulé inkarnace pamatuje.",
+      "quote": "Hledání minulosti tu neobjevuje hrdinský původ, ale účet za tisícileté sobectví."
+    },
+    {
+      "kind": "island",
+      "world": "disco-elysium",
+      "title": "Město, které neumí zapomenout",
+      "section": "Disco Elysium: amnézie v městě, které neumí zapomenout",
+      "lens": "rad",
+      "text": "Alternativní detektivka Disco Elysium se odehrává roku ’51 v přístavní čtvrti Martinaise v okupovaném Revacholu. V hostinci Whirling-in-Rags se po třídenním tahu probouzí poručík Harrier „Harry“ Du Bois bez paměti, s prodanou služební zbraní, utopeným vozem a čtyřiadvaceti hlasy v hlavě. Pod zhroucením leží odchod snoubenky Dory, kterou v mysli zaměnil s postavou Dolores Dei, zatímco ostrovy světa od sebe odděluje Šeď hromadící cizí paměť. Hra nerozhodne, zda jsou jeho přesné vhledy projevem zničeného mozku, či napojení na trhlinu v kostele.",
+      "quote": "Vedle stoického parťáka Kima Kitsuragiho tak Harry z trosek neskládá jen vraždu, ale rozhodnutí, zda má smysl znovu vstát."
+    },
+    {
+      "kind": "island",
+      "world": "tides-of-numenera",
+      "title": "Ulita po bohu",
+      "section": "Tides of Numenera: tělo po bohu a stín v labyrintu",
+      "lens": "vraky",
+      "wreck": "Probuzení Žalu",
+      "text": "Science fantasy Tides of Numenera leží na Zemi miliardu let v budoucnosti, na technologickém šrotu osmi zaniklých civilizací zvaném numenera. Do města Sagus Cliffs tu z oběžné dráhy dopadne hořící tělo a probudí se v něm Poslední odvržený bez jména a vzpomínek. Dávný Měnící se bůh přesouval vědomí přes pět barevných Proudů do náhradních těl; v opuštěných schránkách se rodili Odvržení, jež jako anomálii loví strážní entita Žal, zatímco Aligern i Maralel účtují s cizí minulostí. Po smrti se hrdina propadá do snového Labyrintu uvnitř vlastní hlavy.",
+      "quote": "V něm čeká Přízrak mluvící hlasem Měnícího se boha – rádce, u něhož od počátku hlodá podezření, zda cizí stvořitel hrdinovo tělo vůbec opustil."
+    },
+    {
+      "kind": "island",
+      "world": "soma",
+      "title": "Kopie ve tmě",
+      "section": "SOMA: kopie, která zůstane ve tmě",
+      "lens": "vraky",
+      "wreck": "Simonův sken",
+      "text": "Podmořský sci-fi horor SOMA začíná roku 2015 v Torontu, kde knihkupec Simon Jarrett po nehodě s krvácením do mozku usedá ke skenování u Davida Munshiho. Po jediném mrknutí se však probudí roku 2104 v zatopeném komplexu PATHOS-II, rok po dopadu komety Telos. Umělá inteligence WAU tu Strukturním gelem nahrává mozkové skeny do robotů a mrtvol zvaných Posměváčci – sama vědkyně Catherine Chun je skenem v robotovi. Původní Simon zemřel měsíc po skenu a probuzený hrdina je jen soubor v mrtvole utopené inženýrky Imogen Reedové.",
+      "quote": "Lidské ruce, které na sobě dosud viděl, byly pouhou obrannou projekcí jeho mysli."
+    },
+    {
+      "kind": "island",
+      "world": "baldurs-gate",
+      "title": "Krev boha a hlas v hlavě",
+      "section": "Baldur's Gate: krev boha a hlas v hlavě",
+      "lens": "moc",
+      "text": "Vysoká fantasy Baldur's Gate ze Zapomenutých říší sleduje dědice boha vraždy Bhaala už od Abdela Adriana z Candlekeepu, který se vzpíral Zabijákovi v sobě. O sto let později se roku 1492 DR na ztroskotané lodi Mozkožroutů probouzejí zajatci s parazitickým pulcem v hlavě a falešným božským hlasem Absolutna, před nímž je chrání Astrální hranol s princem Orpheem. Nejostřeji tento spor nese Temné nutkání z Bhaalovy krve, probuzené bez vzpomínek.",
+      "quote": "Každý ze společníků přitom zrcadlí tentýž konflikt: ať jde o Shadowheart u bohyně Shar, Astariona u upířího pána Cazadora nebo Lae'zel u nemrtvé královny Vlaakith, každý si musí vybojovat vlastní identitu proti toxickému stvořiteli či pánovi."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři zlomy identity",
+      "section": "Tři zlomy identity",
+      "steps": [
+        {
+          "text": "Pět herních světů sdílí tentýž okamžik otevřených očí v neznámé situaci, jenže lidská identita se v nich láme třemi různými způsoby – a většina z nich spojuje víc zlomů najednou.",
+          "quote": "Položíme-li pět probuzení vedle sebe, ukáže se, že „probudit se bez sebe“ neznamená všude totéž."
+        },
+        {
+          "face": 0,
+          "text": "V Planescape: Torment, Disco Elysium i u Temného nutkání z Bhaalovy krve v Baldur's Gate neodhaluje hrdina neznámého únosce, nýbrž vlastní zapomenutou vinu.",
+          "quote": "Právě tady se amnézie potkává s pojmem prvotní hřích: provinění nestojí v daleké mytologii, ale v hrdinově vlastní minulosti, před níž utekl do zapomnění."
+        },
+        {
+          "face": 1,
+          "text": "V SOMA a Tides of Numenera selhává představa jediného souvislého „já“. Zatímco jinde přichází Cluteovo rozpoznání skrytého příběhu, SOMA přináší chladný sci-fi pojmový průlom, v němž se soubory jen kopírují, nikoli přesouvají.",
+          "quote": "Tides of Numenera stojí přesně na hraně obou možností."
+        },
+        {
+          "face": 2,
+          "text": "V Baldur's Gate, Tides of Numenera i Disco Elysium sdílí hrdina tělo s cizím hlasem. Marie-Laure Ryanová odděluje textový aktuální svět od světů v hlavách postav.",
+          "quote": "Naše pětice tuto hranici cíleně rozmazává: Simon si v hlavě kreslí vlastní ruce přes mrtvolu Imogen Reedové, Harry míchá vzpomínku na Doru s postavou Dolores Dei a v Sigilu dokáže opakovaná lež o Adahnovi přepsat samotný aktuální svět."
+        },
+        {
+          "face": "all",
+          "text": "Zatímco Planescape: Torment a SOMA soustředí své probuzení do jediného zlomu identity, hned tři světy – Disco Elysium, Tides of Numenera a Baldur's Gate – spojují dva různé zlomy najednou."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Katalyzátory spekulace",
+      "section": "Tři zlomy identity",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "planescape-torment",
+        "disco-elysium",
+        "soma"
+      ],
+      "text": "Teoretik Mark J. P. Wolf popisuje narativní rozlišení jako přechod od mlhavého předpříběhu k jasné přítomnosti. Hry o amnézii z tohoto přechodu dělají motor vyprávění, avšak na samém jádru identity ponechávají řízenou mezeru. Nad třemi ostrovy se na mapě zavírají temné koule: nad Planescape: Torment ji zapečetili sami tvůrci, protože pravé jméno nikdy nezazní, zatímco nad Disco Elysium a SOMA zůstávají otevřené výkladu.",
+      "quote": "Neprozrazené pravé jméno Bezejmenného, nejednoznačnost Harryho vhledů, otevřená povaha Posledního odvrženého, spor o duši Císaře i otázka po budoucnosti WAU jsou tím, čemu Wolf říká katalyzátory spekulace."
+    },
+    {
+      "kind": "medium",
+      "title": "Proč se hry probouzejí bez paměti",
+      "section": "Proč se hry tak rády probouzejí bez paměti",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Smrt a návrat",
+        "href": "/poetika-svetu/#smrt-a-navrat"
+      },
+      "text": "Hráč vstupuje do cizího světa s prázdnou hlavou, zatímco postava v něm žila roky. Farah Mendlesohnová by v herní amnézii viděla portálovou fantasy převlečenou za ponořenou, jenže průvodci tu tají nebo se mýlí – Morte, Přízrak i hlasy v Harryho lebce. Hry navíc pracují s Todorovovým napětím první osoby i metačtením a ze smrti dělají cestu ke vzpomínkám. Že jde o vědomou volbu, přiznal už vizní dokument Planescape: Torment Chrise Avellona z roku 1997.",
+      "quote": "Ke každému vyprávěcímu prvku si v něm tým zapsal, k čemu slouží hráči: amnézie synchronizuje vědění hráče a postavy a proměňuje běžnou herní otázku „co mám dělat?“ na otázku „kdo jsem a kdo jsem byl?“."
+    },
+    {
+      "kind": "proof",
+      "title": "Pět kompasů, pět stupňů",
+      "section": "Kdo se to tedy probudil",
+      "lens": "kompas",
+      "orderBy": "realismMetaphysical",
+      "text": "Největší rozptyl celého putování leží na souřadnici Realita, která pokrývá celou stupnici od technologického realismu SOMA přes přízemní svět Disco Elysium, science fantasy Tides of Numenera a vysokou fantasy Baldur's Gate až po čisté metafyzično Planescape: Torment. Na mapě nese každý ostrov jiný stupeň: u SOMA střelka kompasu stojí, s každým dalším světem se rozkývá víc, až se u Planescape: Torment naplno točí – probuzení bez sebe se odehraje na každém schodu. Podobně se rozprostírá i Měřítko, od jediné duše po celé pobřeží.",
+      "quote": "Probuzení bez paměti nepotřebuje kouzla ani bohy; stejně ostře funguje pod vodou v ocelové stanici jako na pitevním stole uprostřed mnohovesmíru."
+    },
+    {
+      "kind": "proof",
+      "title": "Počasí prahu",
+      "section": "Kdo se to tedy probudil",
+      "lens": "pocasi",
+      "orderBy": "hopeDespair",
+      "text": "Zatímco souřadnice Morálka a Poznatelnost drží všechny světy v úzké shodě, bez jasného dobra a zla i bez úplné nepoznatelnosti, rozhodující dělicí čáru kreslí Vyhlídka. Nejblíž naději stojí Baldur's Gate, ve středu Planescape: Torment a Tides of Numenera, blíže zoufalství Disco Elysium a na samém pólu zoufalství SOMA. Na mapě nad Baldur's Gate a Tides of Numenera slunce proráží těžký šedý mrak, nad Planescape: Torment a Disco Elysium leží mlha a nad SOMA jediné dusno a nízká oblaka: čím dál od naděje, tím hustší obloha.",
+      "quote": "Tohle rozložení přímo odpovídá na otázku, zda lze Turnerův rituál prahu dokončit."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Kdo se to tedy probudil",
+      "image": 3,
+      "text": "Pět probuzení dává na úvodní otázku střízlivou odpověď. Člověkem se v těchto světech nikdo nestává jen tím, jaké vzpomínky si nese z minulosti ani v čí schránce otevřel oči. Minulost tu vždycky dožene přítomnost – jako jizva na zádech, nesplacený dluh, hlas v hlavě nebo cizí tělo – a zbaví hrdinu alibi nepopsané desky. O tom, kým skutečně je, se nerozhoduje v okamžiku probuzení, ale ve chvíli pohledu do zrcadla.",
+      "quote": "Paměť a tělo určují účet, který leží na stole; identita začíná teprve podpisem pod tím, co uděláte dál."
+    }
+  ]
+}
