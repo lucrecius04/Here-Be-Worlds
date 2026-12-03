@@ -1,0 +1,203 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Válka, kterou nikdo nevyhraje (scénář)“.",
+  "trail": "endless-war",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Ontologická past",
+      "worlds": [
+        "warhammer-40k",
+        "warcraft"
+      ]
+    },
+    {
+      "label": "Umělý zdroj smyslu",
+      "worlds": [
+        "nier-automata",
+        "metro"
+      ]
+    },
+    {
+      "label": "Setrvačnost dějin",
+      "worlds": [
+        "the-witcher",
+        "starcraft"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Nejstrašnější tajemství válek nespočívá v tom, kolik životů vezmou, ale že pokračují i tehdy, když v hrobech nezůstane nikdo.",
+        "source": "Kronika YoRHa",
+        "world": "nier-automata"
+      },
+      "text": "Většina válek začíná cílem, který lze vyslovit jednou větou, avšak v některých světech konflikt přežil své důvody i původní pány a stal se trvalým stavem. Šest herních vesmírů – od galaktického impéria a zpustošené Země androidů přes fantastické kontinenty a moskevské podzemí až po okrajový vesmírný sektor – spojuje jediná otázka: co pohání válku, která přežila své důvody, a za jakou cenu se z ní dá vystoupit?",
+      "quote": "Ukážeme, že rozhodující není to, kdo vystřelil první, ale jaký motor drží boj v chodu – a zda jej lze vypnout zevnitř."
+    },
+    {
+      "kind": "frame",
+      "title": "Stroj bez brzdy",
+      "section": "Válka jako stroj bez brzdy",
+      "lens": "proudy",
+      "flow": "war",
+      "lensWorlds": [
+        "warhammer-40k",
+        "nier-automata",
+        "warcraft",
+        "the-witcher",
+        "starcraft"
+      ],
+      "text": "Na mapě teče proud Válka přes pět ostrovů a ponese loď jejich úseky, zatímco Metro mine – u moskevského krytu atlas válku mezi tématy nevede, řadí k němu přežití, moc a rozpad civilizace. Filozof René Girard popisuje krizi jako ztrátu rozdílů, již krotí Kaifášova logika oběti části pro celek. Religionista Mircea Eliade k ní přidává hrůzu z dějin a Farah Mendlesohnová s Edwardem Jamesem otevřená jeviště sérií. John Clute pak popsal řídnutí vyčerpaných světů, chráněné poldery i cíl fantasy – uzdravení.",
+      "quote": "Právě uzdravení však nekonečné války odkládají na neurčito."
+    },
+    {
+      "kind": "island",
+      "world": "warhammer-40k",
+      "title": "Motor ve Warpu",
+      "section": "Warhammer 40 000: deset tisíc let vteřinu před půlnocí",
+      "lens": "moc",
+      "text": "Válečná space opera Warhammer 40 000 sleduje galaktické Impérium lidstva po deseti tisících letech války: jeho Císař přežívá na Zlatém trůnu, který denně spaluje tisíc mladých psykerů, a ze všech stran ho obkličují Legie Chaosu, Orkové, Nekroni i Tyranidé. Kořen pasti leží šedesát milionů let v minulosti: když se Necrontyři zaprodali C'tanům a rozpoutali Válku v Nebesích, utrpení bilionů umírajících zkazilo duševní oceán Warp a zrodilo v něm Bohy Chaosu.",
+      "quote": "Samotné podloží vesmíru se tak změnilo v motor války: čím víc bytostí krvácí a zoufá si, tím silnější jsou síly ve Warpu."
+    },
+    {
+      "kind": "island",
+      "world": "nier-automata",
+      "title": "Válka bez zadavatelů",
+      "section": "NieR: Automata: zástupná válka, která potřebuje nepřítele",
+      "lens": "vraky",
+      "wreck": "Konec lidstva",
+      "sailFlow": "war",
+      "text": "Postapokalyptické sci-fi NieR: Automata se odehrává roku 11945 na zpustošené Zemi, kde androidi a Strojové formy života vedou téměř sedm tisíc let Zástupnou válku, ačkoliv lidé i mimozemští tvůrci strojů dávno vyhynuli. Androidi bez pánů ztráceli vůli k boji, a tak Projekt YoRHa rozšířil lež o Radě lidstva vysílající z opuštěného serveru na Měsíci. Na opačné straně si Síť Strojů a Červené dívky nepřítele vědomě udržují, zatímco jednotlivé stroje v ruinách napodobují lidské rodiny a království.",
+      "quote": "Jestliže ve Warhammeru 40 000 válku živí nepřátelé za hranicemi, v NieR: Automata ji pohání strach z prázdna."
+    },
+    {
+      "kind": "island",
+      "world": "warcraft",
+      "title": "Štafeta odplat",
+      "section": "Warcraft: řetězec odplat a střídání hrozeb",
+      "lens": "rad",
+      "sailFlow": "war",
+      "text": "Epická fantasy Warcraft sleduje svět Azeroth, jehož dějiny rozhýbal strach Titána Sargerase z Prázdnoty: založil Plamennou legii a přes Gul'dana a krev démona Mannorotha udělal z orků otroky Legie, kteří prošli Temným portálem do Azerothu. Znepřátelená Aliance a Horda se dokážou spojit proti společné hrozbě – jako u hory Hyjal nebo proti nemrtvé Pohromě. Když však šampioni na Ledovcové koruně porazili prince Arthase proměněného v Krále lichů, musel si jeho přilbu nasadit popálený šlechtic Bolvar Fordragon, aby nemrtví bez pána nezaplavili svět.",
+      "quote": "Obrana tu nezrušila břemeno, jen vyměnila strážce."
+    },
+    {
+      "kind": "island",
+      "world": "the-witcher",
+      "title": "Země nikoho",
+      "section": "Zaklínač: země nikoho a konec neutrality",
+      "lens": "vody",
+      "sailFlow": "war",
+      "text": "Temná fantasy Zaklínač zasazuje války na Kontinent bez kosmických strůjců: od Prvního přistání lidí proti sobě stojí vytlačení elfové Scoia'tael, Lóže čarodějek i Severní království proti jižnímu císařství Nilfgaard. Císař Emhyr najal vraha Letha na severní panovníky Foltesta a Demavenda, severní král Radovid V. pálí čaroděje a fronta proměnila bažinatý Velen v Zemi nikoho. Zaklínač Geralt z Rivie se marně snaží zůstat neutrální uprostřed dějinného koloběhu říší, který nelze zastavit.",
+      "quote": "Vystoupit z něj může jen jednotlivec – a jen tehdy, když vymění politiku za péči o konkrétní lidi."
+    },
+    {
+      "kind": "island",
+      "world": "metro",
+      "title": "Střílet penězi",
+      "section": "Metro: betonový polder a válka na dálkové ovládání",
+      "lens": "moc",
+      "text": "Postapokalyptické Metro uzavírá po Soudném dni 6. července 2013 necelých padesát tisíc přeživších do tunelů moskevského podzemí – doslovného Clutova polderu. Místo sjednocení se však stanice proměnily ve znesvářené miniaturní státy: stalinistickou Rudou linii, neonacistickou Čtvrtou říši a kupecký kartel Hanza. Roku 2034 přerostl spor v občanskou válku o předválečný bunkr D6, při níž generál Korbut zneužil mírovou konferenci v Polis a vypustil na nezávislou stanici Okťabrskaja Zelený mor.",
+      "quote": "Válka tu prosákla až do každodenní ekonomiky: univerzálním platidlem jsou předválečné vojenské náboje ráže 5,45×39 mm, takže v nouzi lidé doslova střílejí penězi."
+    },
+    {
+      "kind": "island",
+      "world": "starcraft",
+      "title": "Příkaz v krvi",
+      "section": "StarCraft: cizí válka a cena za roztržení pouta",
+      "lens": "vraky",
+      "wreck": "Amonův zásah",
+      "text": "Vojenská sci-fi StarCraft sleduje na okraji galaxie v sektoru Koprulu střet Terranů, Protossů a Zergského Roje. Povstalec Arcturus Mengsk roku 2500 svrhl zkorumpovanou lidskou Konfederaci tím, že psionickými vysílači přilákal Roj na planetu Tarsonis, ponechal Zergům telepatku Sarah Kerriganovou a založil diktaturu Terranského dominia. Hlouběji však působil padlý Xel'Naga Amon, který svázal zergské Nadvědomí genetickým příkazem vyhladit Protosse; a ani smrt Nadvědomí po oběti Tassadara na Aiuru mír nepřinesla – přišla Válka krve.",
+      "quote": "StarCraft tak ukazuje, že válka naprogramovaná zvenčí skončí teprve tehdy, když oběti přetnou i pouto, které dosud považovaly za posvátný základ své identity."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři motory",
+      "section": "Tři motory nekonečné války",
+      "steps": [
+        {
+          "text": "Od zkažené galaxie po zatměné tunely metra neběží těchto šest válek náhodou. V každém ze světů drží frontu v pohybu jiný spouštěč – a podle něj se liší i šance jej vypnout.",
+          "quote": "Položíme-li všech šest světů vedle sebe, ukáže se, že nekonečná válka nestojí na slepé nenávisti, ale na konkrétním mechanismu."
+        },
+        {
+          "face": 0,
+          "text": "V prvním typu poškodil prvotní hřích samotnou stavbu světa: zkažení Warpu ve Válce v Nebesích i Sargerasův preventivní strach z Prázdnoty. Boj tu není politickým omylem, ale pastí v zákonech reality.",
+          "quote": "Každý výstřel a každá obranná oběť – spálené duše ve Zlatém trůnu, koruna Krále lichů na hlavě Bolvara – jen prohlubují Clutovo řídnutí."
+        },
+        {
+          "face": 1,
+          "text": "V NieR: Automata a v Metru stojí konflikt na vědomé konstrukci, jako je falešná Rada lidstva na Měsíci. Bez vnější hrozby by řád ztratil důvod trvat.",
+          "quote": "V našem výkladu se tu Girardova Kaifášova logika obrací: moc neobětuje jednoho, aby násilí skončilo, ale vyrábí nepřítele, aby se společnost nerozpadla zevnitř."
+        },
+        {
+          "face": 2,
+          "text": "Třetí motor, patrný v Zaklínači i v lidských převratech StarCraftu, nepotřebuje ani zkažené bohy, ani lživé vysílače. K nepřetržitému boji stačí mocenský kalkul říší, tajné služby a křivdy předávané dalším generacím.",
+          "quote": "Pád jednoho tyrana – Konfederace nebo jednoho krále Severu – jen uvolní místo dalšímu."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Mezera na hranici míru",
+      "section": "Tři motory nekonečné války",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "warhammer-40k",
+        "nier-automata",
+        "warcraft",
+        "metro"
+      ],
+      "text": "Všech šest světů nechává svou řízenou mezeru na samém prahu toho, co by mohlo přijít po boji. Na mapě se nad čtveřicí ostrovů zavírají temné koule všech tří podob: pečeť nad Impériem, kde odpověď zamkli sami tvůrci, čekání na pokračování nad Azerothem a otevřený výklad nad NieR: Automata i Metrem.",
+      "quote": "Kde válka nemá jistý konec, tam se tajemství stěhuje do otázky, zda je mír vůbec možný."
+    },
+    {
+      "kind": "medium",
+      "title": "Kolotoč, který se nesmí zastavit",
+      "section": "Proč hry neumějí uzavřít mír",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Záměna rolí",
+        "href": "/poetika-svetu/#zamena-roli"
+      },
+      "text": "Videohry se k nekonečné válce vracejí ze dvou důvodů. Jaroslav Švelch popisuje kybernetickou ontologii nepřítele podle Petera Galisona a proud spotřebních cílů Reného Glase: pro akční hru či strategii mír zastavuje základní smyčku. Druhým důvodem je transmediální ekonomika předimenzovaných světů, jak ji popisují Henry Jenkins, Farah Mendlesohnová s Edwardem Jamesem i William Proctor s Matthewem Freemanem – dlouhodobé série jako World of Warcraft či Warhammer 40 000 potřebují trvalé jeviště.",
+      "quote": "Nejsilnější světy tohoto putování na tenhle rozpor reagují tím, že z něj udělají téma a zapojí hráče jako spoluviníka."
+    },
+    {
+      "kind": "proof",
+      "title": "Tři velké, tři menší",
+      "section": "Kde válka končí",
+      "lens": "mapa",
+      "lensWorlds": [
+        "warhammer-40k",
+        "nier-automata",
+        "warcraft",
+        "the-witcher",
+        "metro",
+        "starcraft"
+      ],
+      "orderBy": "intimateEpic",
+      "text": "Na souřadnicích Poznatelnost a Morálka se všech šest světů drží pohromadě: původ války lze odhalit, ale nikdo nemá čisté ruce. Na mapě přitom vyniká nápadná shoda – velikost ostrova ukazuje prostorový dosah, nikoli souřadnici Měřítko, a přesto přesně kopíruje dělení na dvě trojice: velké galaxie Warhammeru 40 000 a StarCraftu se souostrovím Warcraftu proti menším světům Zaklínače, NieR: Automata a Metra.",
+      "quote": "Rozhodující zlom ale leží v propojení Měřítka a Vyhlídky."
+    },
+    {
+      "kind": "proof",
+      "title": "Slunce, bouře a bludné větry",
+      "section": "Kde válka končí",
+      "lens": "pocasi",
+      "orderBy": "hopeDespair",
+      "text": "Počasí na mapě ukazuje náladu světů, nikoli souřadnici Vyhlídka, a přesto kopíruje rozštěpení obou trojic od naděje k zoufalství. Nad epickým Warcraftem a StarCraftem, kde spojenectví dokážou konkrétní konflikt uzavřít, stojí slunce a bouře, zatímco Warhammer 40 000 leží na dně pod bludnými větry grotesky. Uprostřed v mlze a dusnu zůstává komorní trojice Zaklínač, Metro a NieR: Automata, v níž fronta žádné konečné vítězství nenabízí.",
+      "quote": "Přesto žádný z nich nepadá na dno naprostého zoufalství, protože všechny tři nechávají otevřený jiný východ: z války se v nich vystupuje osobně."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Kde válka končí",
+      "image": 3,
+      "text": "Šest bojišť bez míru vrací jasnou odpověď na úvodní otázku. Válku, která přežila své původní důvody, pohání to, co z ní za její trvání vyrostlo: zkažená kosmologie, instituce živící se lží, řetězec odplat i strach z prázdna za hranicí boje. Vystoupit z ní lze jen za cenu, kterou samotný systém nedovoluje zaplatit – vzdát se vítězství na frontě nebo položit na stůl vlastní jméno pro někoho druhého. Taková válka nekončí kapitulací nepřítele.",
+      "quote": "Končí v okamžiku, kdy někdo odmítne věřit, že bez ní už není pro co žít."
+    }
+  ]
+}
