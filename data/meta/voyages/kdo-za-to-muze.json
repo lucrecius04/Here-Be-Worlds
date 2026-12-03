@@ -1,0 +1,191 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Kdo za to může? (scénář)“.",
+  "trail": "scapegoat",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Hráč uprostřed kruhu",
+      "worlds": [
+        "pathologic",
+        "dishonored",
+        "the-witcher"
+      ]
+    },
+    {
+      "label": "Hráč jako vynucený soudce",
+      "worlds": [
+        "pentiment",
+        "pathologic"
+      ]
+    },
+    {
+      "label": "Svědek rozpadu mýtu a vnitřního soudu",
+      "worlds": [
+        "silent-hill",
+        "dragon-age",
+        "pentiment",
+        "dishonored"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Vracím se domů s rukama od krve dřív, než jsem vůbec vystoupil z vlaku, a město mě vítá jako otcovraha.",
+        "source": "Kronika Pathologic",
+        "world": "pathologic"
+      },
+      "text": "Když na město padne mor nebo v klášteře zůstane mrtvý šlechtic, lidé unesou ztrátu, hlad i strach, ale těžko snášejí pohromu bez lidského úmyslu. Rychlejší úlevou než hledání léku bývá ukázat prstem a dát zmatku tvář cizince či podivína. Šest herních světů – od historické detektivky v alpském údolí přes psychologický horor až po temnou fantasy – tak klade jedinou otázku: co se stane s pravdou a s člověkem, když společnost v krizi potřebuje viníka víc než řešení?",
+      "quote": "A zatímco staré mýty vyprávěly příběh obětního beránka z bezpečného břehu pronásledovatelů, hry ten kruh převracejí naruby – někdy vás postaví přímo doprostřed, jindy vám vtisknou do ruky prst, kterým musíte ukázat."
+    },
+    {
+      "kind": "frame",
+      "title": "Anatomie podezření",
+      "section": "Anatomie podezření",
+      "text": "Antropoložka Mary Douglasová vysvětluje, proč podezření padá na lidi v meziprostorech řádu jako na nečistou anomálii; Mircea Eliade mluví o potřebě dát utrpení původce, Jan Assmann o spojenectví moci se zapomněním a Svetlana Boym o nostalgii vyprávějící spiknutí. Filozof René Girard k tomu přidává Kaifášovu větu o oběti jednoho za lid, dvojí přenos viny i záchrany a čtení mýtů jako textů pronásledování.",
+      "quote": "Vracejí se v nich čtyři stereotypy: krize, v níž mizí rozdíly držící řád (mor, hladomor, rozvrat); obvinění ze zločinu, který ty rozdíly ruší (otcovražda, královražda, incest); znamení oběti, jež bývá zároveň cizincem i člověkem uvnitř obce; a kolektivní násilí, které kolem ní uzavře kruh."
+    },
+    {
+      "kind": "island",
+      "world": "pathologic",
+      "title": "Cizinec u vlaku",
+      "section": "Pathologic: cizinec, syn a trest země",
+      "lens": "vraky",
+      "wreck": "Dvojí smrt",
+      "text": "V Městě na Gorchonu uprostřed stepi, kde se odehrává Pathologic, umírá prvního dne patriarcha Šimon Kain a je zavražděn léčitel Isidor Burach; vzápětí vypukne Písečný mor. Vlakem přijíždí Isidorův syn Artěmij Burach, zvaný Haruspex – chirurg z Hlavního města s krví Příbuzenstva –, a město ho ihned prohlásí za otcovraha. Podle stepní kosmologie mor trestá ránu zasazenou zemi, tělu matky Bodcho, nosníkem věže Mnohostěnu. Vedle Haruspexe, který chrání děti ze Seznamu, se v čerstvém hrobě probouzí dívka Klára, jež dotekem léčí i zabíjí.",
+      "quote": "Sama to ví: lidé v ní vidí buď světici seslanou z nebes, nebo samotný mor v dívčích šatech."
+    },
+    {
+      "kind": "island",
+      "world": "dishonored",
+      "title": "Obětovaný bůh",
+      "section": "Dishonored: královrah z altánu a obětovaný bůh",
+      "lens": "vraky",
+      "wreck": "Zrození Cizince",
+      "text": "Velrybářským velkoměstem Dunwall v Ostrovní říši světa Dishonored se šíří krysí mor, za karanténními zdmi bloudí nakažení Plačky a Opatství Všedního dne s Dozorci potírá čarodějnictví. Když nájemní vrazi v altánu zabijí císařovnu Jessamine, strůjci převratu svalí královraždu na jejího osobního strážce Corva Attana. Pod politickým spiknutím však leží ještě starší obětní kruh: před čtyřmi tisíci lety kult v kamenné svatyni obětoval patnáctiletého chlapce.",
+      "quote": "Z oběti povstal bůh Cizinec, který obdarovává vyvrhele nadpřirozenou mocí – doslovný Girardův dvojí přenos, v němž se oběť kolektivního násilí stane mocností, na niž lidé později svádějí veškeré zlo."
+    },
+    {
+      "kind": "island",
+      "world": "pentiment",
+      "title": "Prst, který musí ukázat",
+      "section": "Pentiment: vyšetřovatel, který musí ukázat prstem",
+      "lens": "rad",
+      "text": "Historická detektivka Pentiment staví obětní kruh bez jediného nadpřirozeného prvku. V alpském údolí Tassing a benediktinském opatství Kiersau roku 1518 zůstane v kapitulní síni ubodaný baron Lorenz. Opat Gernot potřebuje rychlého viníka dřív, než dorazí arcijáhen Estler, a v Kaifášově logice sáhne po starém bratru Pierovi. Iluminátor Andreas Maler ho může zachránit jen tím, že v rytmu klášterních hodinek vyšetří adresáty fialových lístků; čas však nestačí k prověření všech stop a roku 1525 po vraždě dřevorubce Otta Zimmermana se kruh uzavře podruhé.",
+      "quote": "Andreas – a s ním hráč – musí poslat na smrt člověka, o jehož vině nemá jistotu."
+    },
+    {
+      "kind": "island",
+      "world": "silent-hill",
+      "title": "Soudní síň v mlze",
+      "section": "Silent Hill: upálené dítě a soudní síň bez výmluv",
+      "lens": "moc",
+      "text": "Psychologický horor Silent Hill v mlhavém městě nad jezerem Toluca spojuje dvě protichůdné podoby obětního kruhu. První vrstvou je rituální zločin kultu Řádu: Dahlia Gillespie upálila svou sedmiletou dceru Alessu s psychickými schopnostmi, aby z jejího utrpení zrodila boha, a zohavená dívka pak zůstala sedm let ukrytá ve sklepení nemocnice Alchemilla. Ve druhém díle obrací město soudní síň dovnitř: James Sunderland sem přijíždí kvůli dopisu od manželky Mary, která je tři roky mrtvá, bloudí parkem Rosewater i hotelem Lakeview a prchá před katem Pyramid Headem.",
+      "quote": "Klíčovým svědkem je osmiletá Laura: protože v sobě nenese vinu, chodí týmiž ulicemi a nevidí jediné monstrum."
+    },
+    {
+      "kind": "island",
+      "world": "the-witcher",
+      "title": "Mutant u vidlí",
+      "section": "Zaklínač: mutant, kterého potřebují i nenávidí",
+      "lens": "moc",
+      "text": "Temná fantasy Zaklínač sleduje na Kontinentu společnost, v níž Řád planoucí růže, církev Věčného ohně i král Radovid V. systematicky upalují čaroděje, alchymisty a nelidi a vrah Letho z Gulety dokáže na Geralta svalit i vraždu krále Foltesta. Trvalou meziprostorovou skupinou jsou tu zaklínači jako Geralt: z dětí podrobených Zkoušce trav přežijí sotva tři z deseti a mutace je vyčlení z lidství. Lidé je potřebují, kdykoli řádí příšery, a zároveň jimi pohrdají.",
+      "quote": "Jakmile udeří neklid, obrátí se strach proti nim: zfanatizovaný dav kdysi vyplenil pevnost Kaer Morhen a roku 1268 Geralta při pogromu v Rivii probodl vyděšený sedlák vidlemi."
+    },
+    {
+      "kind": "island",
+      "world": "dragon-age",
+      "title": "Víra postavená na cizí vině",
+      "section": "Dragon Age: víra postavená na cizí vině",
+      "lens": "vraky",
+      "wreck": "První Nákaza",
+      "text": "V epické fantasy Dragon Age posouvá kontinent Thedas obětního beránka na úroveň celé civilizace. Nejmocnější církev zvaná Oltář vyrostla z upálení prorokyně Andraste při vzpouře proti otrokářskému Tevinteru a skrze Píseň světla střeží pravověrnost. Podle nauky Oltáře přivolali Nákazy Zplozenců tevinterští magistři, když ve své pýše vtrhli do Zlatého města. Vedle elfů žijících v městských ghettech či kočovných Dalishů s tetováním vallaslin nesou tíhu této viny především lidé nadaní magií – tlak, který v Kirkwallu přivedl mága Anderse k odpálení katedrály.",
+      "quote": "Mágové – Douglasové nebezpečná anomálie uvnitř řádu – jsou zavíráni do věží zvaných Kruhy pod dohled Templářů a pod hrozbu Uklidnění."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři role kolem obětního kruhu",
+      "section": "Tři role kolem obětního kruhu",
+      "steps": [
+        {
+          "text": "Šest různých pohrom spojuje stejný mechanismus podezření, ale pokaždé mění úhel pohledu. Podle toho, kde v kruhu stojí ten, kdo příběhem prochází, se mění i odpovědnost za rozsudek.",
+          "quote": "Když všech šest světů položíme vedle sebe, ukáže se, že rozhoduje místo, kam svět v obětním kruhu postaví hráče – a co má hledání viníka zakrýt."
+        },
+        {
+          "face": 0,
+          "text": "Pathologic, Dishonored a Zaklínač berou bezpečný odstup posluchače a staví hrdinu na místo oběti. Haruspex, Corvo i Geralt nesou znaky cizinců i zasvěcenců obviněných ze zločinů, které trhají řád, a čelí zkoušce, zda pronásledovatelům oplatí stejnou mincí.",
+          "quote": "V mýtu oběť mlčí a vypravěč straní davu; tady sledujete sevření kruhu jejíma očima."
+        },
+        {
+          "face": 1,
+          "text": "Pentiment – a v posledních dnech i Pathologic – zbavuje hrdinu útěchy nevinné oběti. Andreas musí vynést rozsudek dřív, než vyšetřování skončí, a v Městě na Gorchonu nejde zachránit všechno bez kruté ceny, takže hráč zakouší tlak, z něhož se rodí obětní beránek.",
+          "quote": "Už se nemůže s nadřazeným údivem ptát, jak mohl dav něco takového připustit – sám to podepsal."
+        },
+        {
+          "face": 2,
+          "text": "Silent Hill a Dragon Age – a v závěru i katakomby Tassingu či kamenná svatyně Cizince – sledují, co po oběti zbývá po staletích. Aleida Assmannová rozlišuje funkční paměť, jíž si moc vytváří čistý původ, a úložnou paměť odložených stop.",
+          "quote": "Hráč přichází jako čtenář úložné paměti – archivů, ruin a potlačených vzpomínek – a dívá se, jak se oficiální verze rozpadá."
+        },
+        {
+          "face": "all",
+          "text": "Zatímco Silent Hill, Zaklínač a Dragon Age drží jedinou polohu, hned tři světy – Pathologic, Dishonored a Pentiment – stojí na hranici dvou rolí kolem obětního kruhu. Žádný z šesti světů však nenese všechny tři najednou."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Zapečetěná vina",
+      "section": "Tři role kolem obětního kruhu",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "pentiment",
+        "pathologic",
+        "dragon-age",
+        "silent-hill"
+      ],
+      "text": "Hlavní řízené mezery těchto světů míří přímo na otázku viny: v Pentimentu zůstává nejisté jméno skutečného vraha, v Pathologicu pravá podstata Písečného moru, v Dragon Age existence Stvořitele a v Silent Hillu 2 skutečný konec Jamesovy pouti. Na mapě se nad těmito čtyřmi ostrovy zavírají temné koule a všechny čtyři zapečetili sami tvůrci, protože odpověď záměrně neprozradí – zatímco Dishonored a Zaklínač tu zůstávají bez koule. Právě odmítnutí snadné jistoty drží téma při životě.",
+      "quote": "Kdyby Pentiment v epilogu vypsal jméno pachatele, ulevilo by se vám – a celý význam obětního beránka by se vytratil."
+    },
+    {
+      "kind": "medium",
+      "title": "Proč hry rozbíjejí pohled davu",
+      "section": "Proč hry rozbíjejí pohled davu",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Volba a následky",
+        "href": "/poetika-svetu/#volba-a-nasledky"
+      },
+      "text": "Román nebo film postaví diváka na stranu nevinného, nikdy ho však nenutí někoho poslat na šibenici. Videohry ruší bezpečný odstup třemi nástroji. V procedurální rétorice Iana Bogosta přesvědčují omezením: čas v Pathologicu nedovolí zachránit všechny a klášterní hodinky v Pentimentu rozbíjejí jediné řešení, ke kterému podle Tzvetana Todorova vede klasická detektivka. Janet H. Murrayová ukazuje kaleidoskopické střídání pohledů Bakaláře, Haruspexe a Kláry. A v duchu Jespera Juula dělá z pravidel zrcadlo oběti Systém Chaosu v Dishonored, kde mrtvoly krmí krysy, i drobné volby v Silent Hillu 2.",
+      "quote": "Mýtus potřeboval jednohlasý sbor davu, aby zůstal nedotknutelný. Hra ten sbor rozkládá na rozhodnutí, za nimiž stojí vaše vlastní ruce."
+    },
+    {
+      "kind": "proof",
+      "title": "Bez čisté vody",
+      "section": "Co zbude z pravdy, když dav najde viníka",
+      "lens": "vody",
+      "orderBy": "moralClarityAmbiguity",
+      "text": "Nejsilnější shoda celého putování leží na souřadnici Morálka: všech šest světů se drží u pólu morální složitosti, bez čirého zla a bezchybné nevinnosti. Na mapě není u žádného ostrova klidná hladina, zčeřená voda ani mělčiny – Dishonored, Pentiment a Silent Hill leží v příboji, zatímco Pathologic, Zaklínač a Dragon Age se točí ve vírech. Hrozba tu má totiž téměř vždy reálný základ: Písečný mor skutečně vyhlazuje čtvrti a mágové v Thedasu opravdu mohou podlehnout démonům.",
+      "quote": "Právě směs oprávněného strachu a nespravedlivého rozsudku dělá z pronásledování tak přesvědčivou past."
+    },
+    {
+      "kind": "proof",
+      "title": "Slunce za šedým mrakem",
+      "section": "Co zbude z pravdy, když dav najde viníka",
+      "lens": "pocasi",
+      "orderBy": "hopeDespair",
+      "text": "Na souřadnici Vyhlídka nestojí žádný ze šesti světů blízko naděje; dělí je teprve Poznatelnost, tedy to, nakolik lze příčinu pohromy poznat. Na mapě nad Pentimentem a Dragon Age slunce proráží těžký šedý mrak, nad Zaklínačem leží mlha a nad Dishonored, Silent Hillem a Pathologicem zůstává dusno s nízkými oblaky: čisté slunce nemá žádný ostrov. Kde pohroma uniká důkazu nebo míří do svědomí, tíseň nezmizí.",
+      "quote": "V Zaklínači (Poznatelnost 2, Vyhlídka 3), Pentimentu (3, 3) a Dragon Age (3, 3) může hrdina přinejmenším odhalit strůjce, podvržený mýtus nebo zatajenou historii – a jakmile lež dostane jméno, přestane být osudem."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Co zbude z pravdy, když dav najde viníka",
+      "image": 3,
+      "text": "Šest světů dává na úvodní otázku neúprosnou odpověď. Když společnost v krizi potřebuje viníka víc než řešení, stává se pravda překážkou, kterou je třeba odstranit z očí či přepsat do písně o cizím hříchu, protože ukazuje na vlastní ránu obce. Člověk přestává být osobou a mění se v nádobu pro cizí strach – jako cizinec u vlaku, mutant u vidlí nebo stařec vybraný před příjezdem soudce. Oběť přitom krizi nikdy nevyřeší, nanejvýš ji na chvíli zakryje dýmem z hranice.",
+      "quote": "Naděje tu nezačíná vítězstvím nad nepřítelem, ale tišším gestem: když člověk uprostřed kruhu odmítne hrát roli, kterou mu dav přidělil, a když soudce raději unese nejistotu než další jistou lež."
+    }
+  ]
+}
