@@ -268,17 +268,20 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
         <h1 className="essay__title">{title}</h1>
         {tagline ? <p className="essay__tagline">{tagline}</p> : null}
         {pending ? null : (
-          <p className="essay__meta">{uiT('essay.readTime', locale).replace('{n}', String(minutes))}</p>
+          <p className="essay__meta">
+            {uiT('essay.readTime', locale).replace('{n}', String(minutes))}
+            {/* plavba po Moři vedle doby čtení (2026-12-03, majitel) */}
+            {trail?.sea ? (
+              <a className="essay__sea" href={withBase(base, trail.sea)}>
+                {uiT('trails.sailOnSea', locale)} <span aria-hidden="true">→</span>
+              </a>
+            ) : null}
+          </p>
         )}
       </header>
 
       {trail ? <TrailCast worlds={trail.worlds} base={base} locale={locale} /> : null}
       {trail?.themes?.length ? <TrailThemes themes={trail.themes} base={base} locale={locale} /> : null}
-      {trail?.sea ? (
-        <a className="essay__sea" href={withBase(base, trail.sea)}>
-          {uiT('trails.sailOnSea', locale)} <span aria-hidden="true">→</span>
-        </a>
-      ) : null}
       </div>
 
       {hero && !heroLive ? (
