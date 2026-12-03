@@ -1,0 +1,226 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Jméno jako klíč i kletba (scénář)“.",
+  "trail": "true-names",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Klíč k uzdravení",
+      "worlds": [
+        "dishonored",
+        "undertale"
+      ]
+    },
+    {
+      "label": "Zbraň a nákaza",
+      "worlds": [
+        "elder-scrolls",
+        "control"
+      ]
+    },
+    {
+      "label": "Maska, cejch a kód",
+      "worlds": [
+        "dragon-age",
+        "control"
+      ]
+    },
+    {
+      "label": "Bezejmennost jako břemeno i svoboda",
+      "worlds": [
+        "tides-of-numenera",
+        "elder-scrolls"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Lidé nepotřebují vědět, kdo jste doopravdy; potřebují jen vidět zářící dlaň, ke které se mohou pomodlit v době strachu.",
+        "source": "Kronika Thedasu",
+        "world": "dragon-age"
+      },
+      "text": "V pohádkách stačí vyslovit jméno skřítka a kletba spadne, ve starých mýtech si bohové pravé oslovení střeží a v moderním světě se táž moc přestěhovala do cenzurovaných složek a vězeňských čísel. Šest herních světů – od ostrovní říše a pohádkového podzemí přes fantasy kontinenty po tajný úřad a Zemi vzdálenou miliardu let – klade jedinou otázku: proč má jméno moc nad tím, kdo ho nese, a co se stane, když zazní, skryje se za maskou či číslem, nebo se úplně ztratí?",
+      "quote": "Odpověď neleží ve zvuku slova, ale v tom, kdo je vyslovuje a komu dovolí zůstat sám sebou."
+    },
+    {
+      "kind": "frame",
+      "title": "Slovo, které je věcí",
+      "section": "Slovo, které je věcí",
+      "lens": "proudy",
+      "flow": "identity-and-existence",
+      "lensWorlds": [
+        "undertale",
+        "elder-scrolls",
+        "control",
+        "tides-of-numenera"
+      ],
+      "text": "Proud Identita a existence na mapě spojuje čtveřici ostrovů a ponese loď na jejich úsecích, zatímco Dishonored a Dragon Age míjí, neboť jejich témata vedou k bohům, víře a politice. Antropolog Victor Turner ukazuje novice na prahu bez vlastního označení a sociolog Erving Goffman totální instituce, v nichž občanské jméno nahrazuje číslo a vlastní já přežívá jen v puklinách. Nejhlouběji však sahá filozof Ernst Cassirer: podle jeho magie slova egyptská Isis ovládne boha Ra teprve tehdy, když z něj vyláká tajné oslovení.",
+      "quote": "Pro mýtické myšlení jméno věc nezastupuje, ale je její podstatou, takže kdo zná jméno, má moc nad jeho nositelem."
+    },
+    {
+      "kind": "island",
+      "world": "dishonored",
+      "title": "Šepot místo čepele",
+      "section": "Dishonored: pravé jméno místo čepele",
+      "lens": "vraky",
+      "wreck": "Zrození Cizince",
+      "text": "Ostrovní říše měst Dunwall a Karnaca ve světě Dishonored stojí na šlechtických titulech, úřadech Opatství Všedního dne i zatykačích. Čarodějnice Delilah Copperspoonová si tu nárokuje císařské příjmení Kaldwinová a bývalá vražedkyně Billie Lurk se skrývá pod maskou kapitánky Meagan Fosterové. Pod realitou však dřímá Prázdnota a její černooký bůh Cizinec, označený jen odstupem. Když po vraždě císařovny Jessamine hledá kajícný vrah Daud vykoupení, Cizinec mu jako klíč pošeptá jediné slovo: „Delilah“.",
+      "quote": "Celé Daudovo pátrání, při němž potají zachrání duši malé Emily, je rozmotáváním tohoto jména."
+    },
+    {
+      "kind": "island",
+      "world": "undertale",
+      "title": "Monstrum se jménem",
+      "section": "Undertale: kdo pojmenuje, vstoupí do viny",
+      "lens": "pocasi",
+      "text": "Pohádkové Podzemí pod horou Ebott ve hře Undertale zkouší lidskou odpovědnost od úvodní obrazovky, na níž padlé dítě dostane vlastní oslovení. Na konci pouti tu kostlivec Sans v Poslední chodbě odhaluje zkratky EXP a LOVE jako body poprav a úroveň násilí. Celý svět přitom obrací zaběhlou zvyklost: zatímco běžná RPG staví před hráče anonymní příšery označené jen druhem, v Podzemí má každé monstrum vlastní jméno, komplexy i humor – a se všemi se lze domluvit bez boje.",
+      "quote": "Jakmile má nepřítel jméno, přestává být položkou pro sběr čísel."
+    },
+    {
+      "kind": "island",
+      "world": "dragon-age",
+      "title": "Role místo jména",
+      "section": "Dragon Age: bůh pod maskou a svět beze jmen",
+      "lens": "rad",
+      "text": "Na fantasy kontinentu Thedas v sérii Dragon Age, rozděleném mezi soupeřící říše a moc Oltáře, překrývají skutečné lidi úřady a tituly: dějinami procházejí Hrdina Fereldenu, Šampion Kirkwallu, Inkvizitor zvaný Hlasatel Andraste – provázený nenápadným elfským znalcem Úniku Solasem – i agent Rook. Nejdál zachází přísná filozofie Qun rohatých obrů Qunari z ostrova Par Vollen, kde mágové Saarebas chodí na vodítkách se zašitými ústy a každý slouží výhradně své společenské funkci.",
+      "quote": "V našem výkladu jde o Goffmanovo zbavení občanského jména a výbavy identity přenesené z ústavu na celou společnost: Qun maže osobní jméno, aby nikdo nemohl chtít víc, než mu ukládá jeho místo."
+    },
+    {
+      "kind": "island",
+      "world": "elder-scrolls",
+      "title": "Dvě jména jednoho ducha",
+      "section": "Elder Scrolls: slovo, které mění svět, a vězeň bez minulosti",
+      "lens": "vraky",
+      "wreck": "Éra Úsvitu",
+      "text": "Na fantasy kontinentu Tamriel v sérii Elder Scrolls působí Cassirerova magie slova jako přírodní síla: draci i lidé v dračím jazyce Thu'um křičí slova moci měnící hmotu a hrdina přichází jako bezejmenný Vězeň vyňatý z osudu Prastarých svitků. Rozkoly říší přitom začínají v jediném slově. Dobyvatel Hjalti Ranobradý se stal zakázaným bohem Talosem a ducha stvoření znají elfové jako zrádce Lorkhana, zatímco Nordové jej uctívají jako stvořitele Shora.",
+      "quote": "Různé jméno tu znamená dva neslučitelné světy."
+    },
+    {
+      "kind": "island",
+      "world": "control",
+      "title": "Polaris, nebo Hedron",
+      "section": "Control: Polaris proti Hedronu a mantra jako virus",
+      "lens": "rad",
+      "sailFlow": "identity-and-existence",
+      "text": "Nadpřirozený thriller Control zasazuje do Nejstaršího domu na Manhattanu Federální úřad pro kontrolu, který nepochopitelné jevy svazuje kategoriemi a začerněnými spisy. Když roku 2002 děti Jesse a Dylan našly v Ordinary diaprojektor s rezonanční entitou, Jesse jí dala soukromé jméno Polaris; Úřad ji však vede jako Hedron a sourozence zapsal jako Kandidáty P6 a P7. Proti tomuto chladnému pořádku však uvnitř budovy udeří agresivní entita Zvuk, jejíž posedlí agenti pod stropy dokola odříkávají nesmyslnou mantru.",
+      "quote": "Kde Úřad krotí svět číslem a cenzurou, tam ho Zvuk rozkládá slovem šířícím se jako virus."
+    },
+    {
+      "kind": "island",
+      "world": "tides-of-numenera",
+      "title": "Cizí tvář",
+      "section": "Tides of Numenera: cizí tvář bez vlastního jména",
+      "lens": "vraky",
+      "wreck": "Osm světů",
+      "sailFlow": "identity-and-existence",
+      "text": "Science fantasy Tides of Numenera leží na Zemi za miliardu let na prachu osmi zaniklých civilizací. Po pádu z oběžné dráhy se v útesu Sagus Cliffs probudí Poslední odvržený bez minulosti; jeho tvář si však svět i kněz Aligern pamatují jako Měnícího se boha, jenž stěhoval vědomí do nových těl. Zatímco jiní Odvržení – Maralel či Matkina – přijali vlastní oslovení, hrdina zůstává označen jen pořadím. Přímé zrcadlo mu staví předchůdce mimo toto putování: Bezejmenný z Planescape: Torment.",
+      "quote": "Kde Bezejmenný hledá ztracené jméno, aby unesl vlastní vinu, tam Poslední odvržený musí odmítnout cizí jméno, aby mohl existovat sám za sebe."
+    },
+    {
+      "kind": "faces",
+      "title": "Čtyři moci jména",
+      "section": "Čtyři moci jména",
+      "steps": [
+        {
+          "text": "Od tichého šepotu v podsvětí po začerněné úřední spisy nepůsobí slovo ve všech šesti světech stejným způsobem. Jeho váha se mění podle ruky, která je vyslovuje.",
+          "quote": "Položíme-li šest světů vedle sebe, jméno se v nich láme do čtyř podob podle toho, kdo je drží a k čemu slouží."
+        },
+        {
+          "face": 0,
+          "text": "V první podobě dokáže jediné pravé oslovení prolomit dlouhé zakletí či zaslepenost, byť záchrana nebývá zadarmo a vždy s sebou nese křehkou cenu.",
+          "quote": "Dishonored a Undertale rozvíjejí vzorec, který literární kritik John Clute v Encyklopedii fantasy (The Encyclopedia of Fantasy, 1997) spojuje s příběhy návratu: svět trpí spoutáním a řídnutím (thinning) a obrat přichází s rozpoznáním (recognition), při němž se najde pravé jméno a může nastat uzdravení (healing)."
+        },
+        {
+          "face": 1,
+          "text": "Elder Scrolls a Control berou Cassirerovu magii slova ze dvou opačných konců: jednou proměňuje svět svobodný hlas, podruhé hlas cizí bytosti mění lidi v bezduché ampliony.",
+          "quote": "Thu'um je vědomý hlas promítající podstatu mluvčího do hmoty; mantra Zvuku je zvrácenou magií slova – řečí bez smyslu, která napadá vědomí jako virus."
+        },
+        {
+          "face": 2,
+          "text": "Dragon Age a Control ukazují, jak moc používá označení jako masku, cejch a kód – od Solasova skromného jména a bezjmenného Qunu přes kódy Kandidátů P6 a P7 až po cenzurované spisy v duchu Assmannovy aliance moci se zapomněním.",
+          "quote": "Právě tam ale zabírá Goffmanovo já v puklinách: Jesse si proti Hedronu udrží soukromé jméno Polaris."
+        },
+        {
+          "face": 3,
+          "text": "V duchu Dereka Parfita nestojí osoba na skrytém rodokmenu, ale na volbě a propojených prožitcích. Poslední odvržený v Tides of Numenera tak musí nést cizí pověst své tváře, dokud si nevybojuje vlastní hodnotu.",
+          "quote": "V Elder Scrolls se tatáž nepřítomnost zapsaného jména mění v dar: kde osud zapisuje každého do svitku, je chybějící jméno Vězně jedinou cestou ven."
+        },
+        {
+          "face": "all",
+          "text": "Zatímco čtveřice světů stojí v jediné moci jména, Elder Scrolls a Control nesou po dvou prstencích najednou."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Nedořečená jména",
+      "section": "Čtyři moci jména",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "undertale",
+        "dishonored",
+        "control"
+      ],
+      "text": "Řízená mezera tu leží na samém jméně – u W. D. Gastera vymazaného z existence, u nároku Delilah i u spojení Jesse a Dylana. Nad těmito třemi ostrovy se na mapě zavírají temné koule: u Undertale čeká odpověď na pokračování, zatímco nad Dishonored a Control zůstává záhada nedořečeného jména otevřená výkladu.",
+      "quote": "Nedořečené jméno drží svět otevřený déle než jakýkoli kodex."
+    },
+    {
+      "kind": "medium",
+      "title": "Jméno v ovladači",
+      "section": "Proč hry umějí pojmenovat",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Slovo jako čin",
+        "href": "/poetika-svetu/#slovo-jako-cin"
+      },
+      "text": "V literatuře zůstává moc pravých jmen něčím, o čem čtenář jen čte; videohry z ní v duchu procedurální rétoriky Iana Bogosta dělají mechaniku, v níž hráč sám dokončuje úvahu. Na úvodní obrazovce Undertale zadává jméno přímo z klávesnice, v Dishonored stojí volba mezi čepelí a oslovením, v Elder Scrolls se dračí Křik spouští jako schopnost a v Control oko naráží na černé pruhy začerněných spisů.",
+      "quote": "A prázdné místo bez jména – u Vězně i Posledního odvrženého – slouží jako práh, skrze nějž se z cizího příběhu stává vlastní odpovědnost."
+    },
+    {
+      "kind": "proof",
+      "title": "Šepot v jeskyni i spor o říši",
+      "section": "Kdo jméno drží, drží svět",
+      "lens": "mapa",
+      "lensWorlds": [
+        "dishonored",
+        "undertale",
+        "dragon-age",
+        "elder-scrolls",
+        "control",
+        "tides-of-numenera"
+      ],
+      "orderBy": "intimateEpic",
+      "text": "Na souřadnici Měřítko vykazuje šestice jedno z největších rozpětí celého putování – od komorní intimity Undertale a sevřených měst Dishonored až po kontinentální dějiny Dragon Age a Elder Scrolls. Na mapě se rozkládají ostrovy od nejmenší lokality Control přes město Dishonored a regiony Undertale s Tides of Numenera až po rozlehlé kontinenty: velikost ostrova ukazuje prostorový dosah, nikoli Měřítko, a přesto podtrhuje tentýž kontrast.",
+      "quote": "Moc jména nezávisí na velikosti mapy: stejnou váhu má zašeptání v jediné jeskyni i spor o jméno boha rozdělující říši."
+    },
+    {
+      "kind": "proof",
+      "title": "Daleko od realismu",
+      "section": "Kdo jméno drží, drží svět",
+      "lens": "kompas",
+      "orderBy": "realismMetaphysical",
+      "text": "Nejsilnější shoda celého putování leží na souřadnici Realita – a podobně se všechny světy drží od středu k záhadě i na Poznatelnosti, protože kde rozhoduje pravé oslovení, zůstává část smyslu ukryta pod maskou či v začerněném spisu. Na mapě se u žádného ze šesti ostrovů střelka kompasu nezastaví: od chvějící se střelky Tides of Numenera přes kývající se čtveřici až po divoce se točící kompas Elder Scrolls.",
+      "quote": "Kde slovo mění hmotu, láme kletbu nebo se šíří jako nákaza, opouštíme realismus a vstupujeme do metafyziky."
+    },
+    {
+      "kind": "proof",
+      "title": "Od zčeřené hladiny k vírům",
+      "section": "Kdo jméno drží, drží svět",
+      "lens": "vody",
+      "orderBy": "moralClarityAmbiguity",
+      "text": "Největší rozdíl celého putování kreslí souřadnice Morálka. Na mapě vody postupně hrubnou od zčeřené hladiny u Undertale přes mělčiny Elder Scrolls a Tides of Numenera a příboj Dishonored s Control až k vírům u Dragon Age. V Podzemí znamená vlastní oslovení zřetelnou hranici mezi soucitem a krutostí, v dalších světech však tatáž síla léčí i zabíjí nebo mění děti v čísla.",
+      "quote": "A v Dragon Age (5) dosahuje nejednoznačnost vrcholu: každé jméno, titul i tetování na tváři nese dědictví lži a cizí viny, takže ani pravé jméno nikomu nepřinese čisté svědomí."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Kdo jméno drží, drží svět",
+      "image": 3,
+      "text": "Šest světů vrací na úvodní otázku jasnou odpověď. Jméno má moc proto, že neurčuje jen věc, ale vztah: vymezuje, komu bytost patří a jak se k ní smí chovat ostatní. Skryté za maskou, rolí či číslem mění člověka v nástroj cizí vůle – v Kandidáta P6 nebo bezejmenného člena Qunu. Ztracené úplně zanechává tíhu cizí tváře, anebo vzácnou svobodu mimo osud. A když pravé oslovení zazní, nikdy nenechá svět beze změny – vždy rozbije kletbu, důvěru nebo hráz.",
+      "quote": "Proto se hry ke jménům vracejí: připomínají, že dávno předtím, než tasíte zbraň, rozhoduje už to, jak druhému říkáte."
+    }
+  ]
+}
