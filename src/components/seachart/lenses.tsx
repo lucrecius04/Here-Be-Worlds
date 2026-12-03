@@ -11,7 +11,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { LocalizedString } from '../../schemas/world';
 import { t } from '../../lib/i18n';
-import { atmosphereOptions } from '../../../data/meta/field-options';
 import type { FogSpec, IslandShape } from '../../lib/sea-chart';
 import { CLIMATES, COMPASS_DEVIATION, COMPASS_WORDS, LANDMARKS, LENSES, LENS_HUES, ORDERS, WATER_WORDS } from '../../lib/sea-signs';
 import type { Climate, Landmark, LensId, Order } from '../../lib/sea-signs';
@@ -32,6 +31,8 @@ export type LensIsland = {
   fog: FogSpec | null;
   mystery: { id: string; kind: LocalizedString | null; holder: LocalizedString | null; question: LocalizedString } | null;
   climate: Climate | null;
+  /** Vyhlídka 0–4 (počasí). */
+  hope: number;
   mood: { main: LocalizedString; second: LocalizedString | null };
   landmark: Landmark | null;
   power: LocalizedString;
@@ -101,7 +102,8 @@ const LANDMARK_SHORT: Record<Locale, Record<Landmark, string>> = {
   en: { zvonice: 'mind, faith and souls', vez: 'magic', obelisk: 'divine and cosmic', komin: 'technology', hrad: 'human means', kostra: 'biology' },
 };
 
-const POLES: Record<'vody' | 'kompas', Record<Locale, [string, string]>> = {
+const POLES: Record<'pocasi' | 'vody' | 'kompas', Record<Locale, [string, string]>> = {
+  pocasi: { cs: ['naděje', 'zoufalství'], en: ['hope', 'despair'] },
   vody: { cs: ['jednoznačná', 'komplexní'], en: ['clear-cut', 'complex'] },
   kompas: { cs: ['realismus', 'metafyzično'], en: ['realism', 'metaphysical'] },
 };
@@ -331,14 +333,6 @@ const WATER_ART: ReactNode[] = [
 
 /** Řádky legendy pro pohled: značka, název hodnoty, počet ostrovů. */
 /** Nálady pod podnebím, jak je atlas píše jinde (malými písmeny, oddělené tečkou). */
-const moodList = (moods: string[], locale: Locale) =>
-  moods
-    .map((m) => {
-      const o = atmosphereOptions.find((a) => a.en === m);
-      return (locale === 'cs' ? o?.cs ?? m : m).toLowerCase();
-    })
-    .join(' · ');
-
 export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensRegion[], locale: Locale, legends: Legend[] = []): KeyGroup[] {
   const count = (value: string) => islands.filter((i) => lensValues(i, lens).includes(value)).length;
   const label = (pick: (i: LensIsland) => LocalizedString | null | undefined, value: string) => {
@@ -363,10 +357,10 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
     case 'pocasi':
       return [
         {
+          poles: POLES.pocasi[locale],
           rows: CLIMATES.map((c) => ({
             value: c.id,
             label: t(c.label, locale),
-            note: moodList(c.moods, locale),
             count: count(c.id),
             style: tone(c.id),
             glyph: (
@@ -673,10 +667,7 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
   if (lens === 'pocasi' && i.climate) {
     body = (
       <>
-        <p className="sc-note__value">
-          {capital(t(i.mood.main, locale))}
-          {i.mood.second ? ` · ${t(i.mood.second, locale)}` : ''}
-        </p>
+        <Scale value={i.hope} poles={POLES.pocasi[locale]} word={`${capital(t(CLIMATES.find((c) => c.id === i.climate)!.label, locale))}.`} style={tone(i.climate)} />
       </>
     );
   } else if (lens === 'moc') {
@@ -788,7 +779,7 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
       </p>
       <h2 className="sc-note__title">{t(i.title, locale)}</h2>
       {body}
-      {(lens === 'vody' || lens === 'kompas') && axesHelpHref ? (
+      {(lens === 'pocasi' || lens === 'vody' || lens === 'kompas') && axesHelpHref ? (
         <div className="sc-note__foot">
           <button type="button" className="sc-note__card" onClick={onCard}>
             {cs ? 'Vše o ostrově' : 'All about this island'} <span aria-hidden="true">→</span>

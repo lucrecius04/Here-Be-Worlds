@@ -98,8 +98,9 @@ const islands = published
             question: w.triad.ultimateMystery,
           }
         : null,
-      /* podnebí (nálada), dominanta (původ moci), úskalí (Morálka), bludný kompas (Realita), témata (proudy) */
-      climate: climateOf(w.metadata.atmosphere.en),
+      /* počasí (Vyhlídka), dominanta (původ moci), úskalí (Morálka), bludný kompas (Realita), témata (proudy) */
+      climate: climateOf(w.axes.hopeDespair.value),
+      hope: level(w.axes.hopeDespair.value),
       mood: {
         main: { cs: w.metadata.atmosphere.cs, en: w.metadata.atmosphere.en },
         second: w.metadata.atmosphere.sub

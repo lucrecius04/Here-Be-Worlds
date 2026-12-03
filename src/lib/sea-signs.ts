@@ -2,7 +2,8 @@
  * Znaky na Mapě známých světů (2026-11-28, návrh schválil majitel): každá kategorie atlasu dostane jeden prvek,
  * který ke staré námořní mapě přirozeně patří. Jen převodní tabulky a slovník, bez dat atlasu (smí do prohlížeče).
  *
- * - Nálada a estetika → podnebí nad ostrovem (pět podnebí z 21 nálad; rozdělení je výklad atlasu).
+ * - Vyhlídka (souřadnice) → počasí nad ostrovem, pět stupňů od slunce po bouři (2026-12-03, majitel; do té doby
+ *   pět podnebí z 21 nálad).
  * - Původ moci → dominanta ostrova (šest rytých značek jako na starých mapách).
  * - Poznatelnost (souřadnice) → jak velký kus břehu leží v mlze.
  * - Druh hlavního tajemství → co v mlze prosvítá; kdo mezeru drží → jak ji kartograf zakreslil.
@@ -12,44 +13,23 @@
  */
 import type { LocalizedString } from '../schemas/world';
 
-export type Climate = 'jasno' | 'mlha' | 'boure' | 'dusno' | 'vitr';
+export type Climate = 'jasno' | 'zatazeno' | 'mlha' | 'dusno' | 'boure' | 'vitr';
 
-export const CLIMATES: Array<{ id: Climate; label: LocalizedString; phrase: LocalizedString; moods: string[] }> = [
-  {
-    id: 'jasno',
-    label: { cs: 'Slunce proráží mraky', en: 'Sun breaking through' },
-    phrase: { cs: 'slunce proráží mraky', en: 'sun breaking through the clouds' },
-    moods: ['Wonder', 'Fascination', 'Sublimity', 'Hope', 'Warmth'],
-  },
-  {
-    id: 'mlha',
-    label: { cs: 'Mlha', en: 'Fog' },
-    phrase: { cs: 'mlha', en: 'fog' },
-    moods: ['Melancholy', 'Nostalgia', 'Dreamlike', 'Sentiment', 'Alienation'],
-  },
-  {
-    id: 'boure',
-    label: { cs: 'Bouře', en: 'Storm' },
-    phrase: { cs: 'bouře', en: 'storm' },
-    moods: ['Tension', 'Fear', 'Defiance'],
-  },
-  {
-    id: 'dusno',
-    label: { cs: 'Dusno a nízká oblaka', en: 'Close air, low clouds' },
-    phrase: { cs: 'dusno, nízká oblaka', en: 'close air, low clouds' },
-    moods: ['Oppression', 'Despair', 'Decadence'],
-  },
-  {
-    id: 'vitr',
-    label: { cs: 'Bludné větry', en: 'Wayward winds' },
-    phrase: { cs: 'bludné větry', en: 'wayward winds' },
-    moods: ['Absurdity', 'Irony', 'Humor', 'Grotesque', 'Cynicism'],
-  },
+/**
+ * Počasí podle Vyhlídky (2026-12-03, majitel: přesnější než nálady): stupeň 1 Naděje = slunce, 5 Zoufalství = bouře.
+ * Bludné větry (`vitr`) z dřívějších nálad zůstaly jen jako kresba, žádný stupeň je nemá.
+ */
+export const CLIMATES: Array<{ id: Climate; outlook: number; label: LocalizedString; phrase: LocalizedString }> = [
+  { id: 'jasno', outlook: 1, label: { cs: 'Slunce', en: 'Sunshine' }, phrase: { cs: 'slunce', en: 'sunshine' } },
+  { id: 'zatazeno', outlook: 2, label: { cs: 'Slunce za mraky', en: 'Sun behind clouds' }, phrase: { cs: 'slunce za mraky', en: 'sun behind clouds' } },
+  { id: 'mlha', outlook: 3, label: { cs: 'Mlha', en: 'Fog' }, phrase: { cs: 'mlha', en: 'fog' } },
+  { id: 'dusno', outlook: 4, label: { cs: 'Dusno a nízká oblaka', en: 'Close air, low clouds' }, phrase: { cs: 'dusno, nízká oblaka', en: 'close air, low clouds' } },
+  { id: 'boure', outlook: 5, label: { cs: 'Bouře', en: 'Storm' }, phrase: { cs: 'bouře', en: 'storm' } },
 ];
 
-/** Podnebí podle hlavní nálady (anglický klíč z `field-options.ts`). */
-export function climateOf(moodEn: string): Climate | null {
-  return CLIMATES.find((c) => c.moods.includes(moodEn))?.id ?? null;
+/** Počasí podle Vyhlídky (hodnota 1–5). */
+export function climateOf(outlook: number): Climate | null {
+  return CLIMATES.find((c) => c.outlook === outlook)?.id ?? null;
 }
 
 export type Landmark = 'zvonice' | 'vez' | 'obelisk' | 'komin' | 'hrad' | 'kostra';
@@ -130,14 +110,14 @@ export type LensId = 'mapa' | 'pocasi' | 'moc' | 'rad' | 'tajemstvi' | 'vody' | 
 /**
  * Pohledy Moře světů. `measures` = co pohled sleduje slovy atlasu (majitel 2026-11-29: z poetického jména musí být
  * hned vidět, o jakou kategorii jde): ukazuje se v hlavičce legendy, v okně u ostrova a v kartě ostrova.
- * Pořadí a `group` (2026-12-02, majitel): 0 základ · 1 nad ostrovem (nálada, moc, společnost) · 2 souřadnice
- * (morálka, realita) · 3 mezi ostrovy (témata) · 4 pod hladinou (co se stalo, co se neví, o čem se šeptá).
+ * Pořadí a `group` (2026-12-02, majitel): 0 základ · 1 nad ostrovem (moc, společnost) · 2 souřadnice
+ * (vyhlídka, morálka, realita; Počasí sem patří od 2026-12-03) · 3 mezi ostrovy (témata) · 4 pod hladinou (co se stalo, co se neví, o čem se šeptá).
  */
 export const LENSES: Array<{ id: LensId; group: number; label: LocalizedString; question: LocalizedString; measures: LocalizedString | null }> = [
   { id: 'mapa', group: 0, label: { cs: 'Ostrovy', en: 'Islands' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' }, measures: null },
-  { id: 'pocasi', group: 1, label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Jaká nálada převládá na ostrově?', en: 'What mood prevails on the island?' }, measures: { cs: 'nálada', en: 'mood' } },
   { id: 'moc', group: 1, label: { cs: 'Moc', en: 'Power' }, question: { cs: 'Odkud se bere moc?', en: 'Where does power come from?' }, measures: { cs: 'původ moci', en: 'source of power' } },
   { id: 'rad', group: 1, label: { cs: 'Řád', en: 'Order' }, question: { cs: 'Jak je společnost uspořádaná?', en: 'How is society ordered?' }, measures: { cs: 'struktura společnosti', en: 'societal order' } },
+  { id: 'pocasi', group: 2, label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Svítá na ostrově naděje, nebo zoufalství?', en: 'Does hope dawn on the island, or despair?' }, measures: { cs: 'vyhlídka', en: 'outlook' } },
   { id: 'vody', group: 2, label: { cs: 'Vody', en: 'Waters' }, question: { cs: 'Jak jednoznačná je morálka?', en: 'How clear-cut is morality?' }, measures: { cs: 'morálka', en: 'morality' } },
   { id: 'kompas', group: 2, label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' }, measures: { cs: 'realita', en: 'reality' } },
   { id: 'proudy', group: 3, label: { cs: 'Proudy', en: 'Currents' }, question: { cs: 'Které téma světy spojuje?', en: 'Which theme joins the worlds?' }, measures: { cs: 'témata', en: 'themes' } },
@@ -166,6 +146,7 @@ export const WATER_WORDS: LocalizedString[] = [
 export const LENS_HUES: Record<string, { light: string; dark: string }> = {
   // Počasí
   jasno: { light: '#B07E1F', dark: '#F0C36A' },
+  zatazeno: { light: '#6E6A4E', dark: '#B5AF90' },
   mlha: { light: '#6F82A6', dark: '#A9B8D6' },
   boure: { light: '#3C3F96', dark: '#8E94F2' },
   dusno: { light: '#9A4A27', dark: '#DD8D62' },

@@ -68,8 +68,9 @@ type Island = {
     /** Hlavní tajemství z triády (autorský text, beze změny). */
     question: LocalizedString;
   } | null;
-  /** Podnebí z hlavní nálady a obě nálady slovy. */
+  /** Počasí z Vyhlídky (2026-12-03) a Vyhlídka 0–4; nálady slovy zůstávají v kartě. */
   climate: Climate | null;
+  hope: number;
   mood: { main: LocalizedString; second: LocalizedString | null };
   /** Dominanta z původu moci. */
   landmark: Landmark | null;
@@ -558,6 +559,10 @@ function HubBar({ value, words }: { value: number; words: string[] }) {
   );
 }
 
+const HOPE_WORDS: Record<'cs' | 'en', string[]> = {
+  cs: ['naděje', 'spíš naděje', 'na pomezí', 'spíš zoufalství', 'zoufalství'],
+  en: ['hope', 'mostly hope', 'in between', 'mostly despair', 'despair'],
+};
 const MORAL_WORDS: Record<'cs' | 'en', string[]> = {
   cs: ['jednoznačná', 'spíš jednoznačná', 'vyvážená', 'spíš komplexní', 'komplexní'],
   en: ['clear-cut', 'fairly clear-cut', 'balanced', 'fairly complex', 'complex'],
@@ -566,9 +571,6 @@ const REAL_WORDS: Record<'cs' | 'en', string[]> = {
   cs: ['realismus', 'spíš realismus', 'na pomezí', 'spíš metafyzično', 'metafyzično'],
   en: ['realism', 'mostly realism', 'in between', 'mostly metaphysical', 'metaphysical'],
 };
-/** Vedlejší nálady, se kterými slunce na ostrově jen proráží těžké mraky (2026-12-02, majitel: u Elden Ringu
- *  působilo jasné slunce nepatřičně). Anglické klíče z `field-options.ts`. */
-const GLOOMY_MOODS = new Set(['Melancholy', 'Despair', 'Oppression', 'Fear', 'Tension', 'Grotesque', 'Cynicism', 'Alienation', 'Decadence']);
 const islandsWord = (n: number, cs: boolean) => (cs ? (n >= 5 ? `${n} ostrovů` : `${n} ostrovy`) : `${n} islands`);
 
 /**
@@ -2504,7 +2506,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         y: i.y,
         r: i.r * (i.arch ? 1.3 : 1),
         climate: i.climate,
-        overcast: Boolean(i.mood.second && GLOOMY_MOODS.has(i.mood.second.en)),
+        overcast: i.climate === 'zatazeno',
         landmark: i.landmark,
         order: i.order,
         moral: i.moral,
@@ -2929,8 +2931,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         <h1 className="atlas-page__title display">{locale === 'cs' ? 'Moře světů' : 'Sea of Worlds'}</h1>
         <p className="atlas-page__lead">
           {locale === 'cs'
-            ? 'Každý svět je ostrov. Blízcí příbuzní leží u sebe a kraje jsou archetypy. Hloubka moře je paměť světa a kotvy jsou putování, po kterých se dá vyplout. Pohledy nad mapou ukážou vždy jednu další vrstvu: náladu, původ moci, tajemství, morálku, realitu nebo téma.'
-            : 'Every world is an island. Close kin lie together and regions are archetypes. The depth of the sea is the memory of its world, and the anchors are journeys you can sail. The lenses above the chart each show one more layer: mood, source of power, mystery, morality, reality or a theme.'}
+            ? 'Každý svět je ostrov. Blízcí příbuzní leží u sebe a kraje jsou archetypy. Hloubka moře je paměť světa a kotvy jsou putování, po kterých se dá vyplout. Pohledy nad mapou ukážou vždy jednu další vrstvu: naději, nebo zoufalství, původ moci, tajemství, morálku, realitu nebo téma.'
+            : 'Every world is an island. Close kin lie together and regions are archetypes. The depth of the sea is the memory of its world, and the anchors are journeys you can sail. The lenses above the chart each show one more layer: hope or despair, source of power, mystery, morality, reality or a theme.'}
         </p>
       </header>
 
@@ -3805,8 +3807,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                 </dt>
                 <dd>
                   {locale === 'cs'
-                    ? 'Pohledy nad mapou: každý ukáže přes všechny ostrovy jedinou vrstvu. Počasí je nálada světa, Moc původ moci, Řád struktura společnosti, Tajemství hlavní tajemství, Vody morálka, Kompas realita, Proudy téma a Vraky fundamentální události, na kterých svět stojí: vrak leží na lince hloubky podle toho, jak dávno se to stalo, zatopená svatyně patří mýtickému času. Legenda vpravo dole patří vždy k zapnutému pohledu; klik na její řádek nechá vidět jen ostrovy s tou hodnotou.'
-                    : 'The lenses above the chart each show a single layer across all islands. Weather is the mood of a world, Power its source of power, Order its societal order, Mystery its ultimate mystery, Waters its morality, Compass its reality, Currents a theme and Wrecks the fundamental events a world stands on: a wreck lies on the depth line matching how long ago it happened, a sunken shrine belongs to mythic time. The legend in the lower right always belongs to the active lens; click a row to see only the islands with that value.'}
+                    ? 'Pohledy nad mapou: každý ukáže přes všechny ostrovy jedinou vrstvu. Počasí je vyhlídka světa od slunce naděje po bouři zoufalství, Moc původ moci, Řád struktura společnosti, Tajemství hlavní tajemství, Vody morálka, Kompas realita, Proudy téma a Vraky fundamentální události, na kterých svět stojí: vrak leží na lince hloubky podle toho, jak dávno se to stalo, zatopená svatyně patří mýtickému času. Legenda vpravo dole patří vždy k zapnutému pohledu; klik na její řádek nechá vidět jen ostrovy s tou hodnotou.'
+                    : 'The lenses above the chart each show a single layer across all islands. Weather is a world’s outlook, from the sunshine of hope to the storm of despair, Power its source of power, Order its societal order, Mystery its ultimate mystery, Waters its morality, Compass its reality, Currents a theme and Wrecks the fundamental events a world stands on: a wreck lies on the depth line matching how long ago it happened, a sunken shrine belongs to mythic time. The legend in the lower right always belongs to the active lens; click a row to see only the islands with that value.'}
                 </dd>
               </div>
               <div>
@@ -3895,6 +3897,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
               </ul>
             </div>
             <dl className="sc-card__facts">
+              {/* nálada už nemá pohled (Počasí ukazuje Vyhlídku, 2026-12-03), zůstává jako údaj */}
+              <div>
+                <dt>{uiT('card.atmosphere', locale)}</dt>
+                <dd>{capital(t(sel.mood.main, locale)) + (sel.mood.second ? ` · ${t(sel.mood.second, locale)}` : '')}</dd>
+              </div>
               <div>
                 <dt>{locale === 'cs' ? 'Paměť světa' : 'Memory of the world'}</dt>
                 <dd>
@@ -3910,7 +3917,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             <ul className="sc-card__hub" aria-label={locale === 'cs' ? 'Ukázat ostrov v pohledu' : 'Show the island in a view'}>
               {(
                 [
-                  ['pocasi', uiT('card.atmosphere', locale), capital(t(sel.mood.main, locale)) + (sel.mood.second ? ` · ${t(sel.mood.second, locale)}` : '')],
+                  ['pocasi', locale === 'cs' ? 'Vyhlídka' : 'Outlook', <HubBar key="b" value={sel.hope} words={HOPE_WORDS[locale === 'cs' ? 'cs' : 'en']} />],
                   ['moc', uiT('card.sourceOfPower', locale), capital(t(sel.power, locale))],
                   ['rad', uiT('card.societalOrder', locale), sel.order ? t(ORDERS.find((o) => o.id === sel.order)!.label, locale) : null],
                   ['vody', locale === 'cs' ? 'Morálka' : 'Morality', <HubBar key="b" value={sel.moral} words={MORAL_WORDS[locale === 'cs' ? 'cs' : 'en']} />],

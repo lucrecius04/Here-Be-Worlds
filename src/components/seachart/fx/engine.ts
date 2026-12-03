@@ -40,7 +40,7 @@ export type FxIsland = {
   y: number;
   r: number;
   climate: Climate | null;
-  /** Počasí: vedlejší nálada je temná (melancholie, zoufalství, útlak…), slunce proráží těžší mraky. */
+  /** Počasí: slunce za mraky (Vyhlídka 2), slunce proráží těžší mraky. */
   overcast?: boolean;
   landmark: Landmark | null;
   /** Řád společnosti (pohled Řád). */

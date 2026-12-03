@@ -1,5 +1,5 @@
 /**
- * Ryté značky Mapy známých světů (2026-11-28): dominanty ostrovů (původ moci), podnebí (nálada),
+ * Ryté značky Mapy známých světů (2026-11-28): dominanty ostrovů (původ moci), počasí (Vyhlídka),
  * znaky v mlze (druh hlavního tajemství), pečeť a praporek (kdo mezeru drží), úskalí (Morálka)
  * a bludný kompas (Realita). Všechno je kreslené kolem počátku ve vlastních jednotkách a zvětšuje
  * se přes `transform`, takže stejnou značku používá mapa, pohled z paluby v deníku i legenda.
@@ -180,6 +180,15 @@ const CLIMATE_ART: Record<Climate, ReactElement> = {
       <circle className="sg-fill sg-line" cx={4} cy={-4} r={4.6} />
       <path className="sg-fill sg-line" d={CLOUD} />
       <path className="sg-hair sg-dash" d="M-5 4.2L-8.4 12.4M-.4 4.2V13M4.2 4.2L7.6 12.4" />
+    </>
+  ),
+  /* slunce za mraky: menší slunce schované za těžkým mrakem, bez paprsků dolů */
+  zatazeno: (
+    <>
+      <path className="sg-line" d="M6.4-12.6V-14.6M11-9.6l1.6-1.6" />
+      <circle className="sg-fill sg-line" cx={6} cy={-6} r={4.2} />
+      <path className="sg-fill sg-line" d={CLOUD} />
+      <path className="sg-hair" d="M-8 6.4H8M-5 9.4H5" />
     </>
   ),
   mlha: (

@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { kinPublished as worlds } from './kin-worlds';
 import { CLIMATES, LANDMARKS, LENSES, LENS_HUES, ORDERS, WATER_WORDS, isLens, climateOf, landmarkOf, orderOf, FOG_SPAN, FOG_WORDS, REEF_COUNT, REEF_WORDS, COMPASS_DEVIATION, COMPASS_WORDS } from './sea-signs';
 import { waterRings, WATER_RING_OFFSETS } from './sea-chart';
-import { atmosphereOptions, societalOrderOptions, sourceOfPowerOptions } from '../../data/meta/field-options';
+import { societalOrderOptions, sourceOfPowerOptions } from '../../data/meta/field-options';
 
 describe('znaky Mapy známých světů', () => {
-  it('každá nálada z filtrů má právě jedno podnebí', () => {
-    for (const mood of atmosphereOptions) {
-      expect(CLIMATES.filter((c) => c.moods.includes(mood.en)), mood.en).toHaveLength(1);
-    }
+  it('každý stupeň Vyhlídky má právě jedno počasí (od slunce po bouři)', () => {
+    for (let v = 1; v <= 5; v += 1) expect(CLIMATES.filter((c) => c.outlook === v), String(v)).toHaveLength(1);
+    expect(CLIMATES.map((c) => c.id)).toEqual(['jasno', 'zatazeno', 'mlha', 'dusno', 'boure']);
+    for (const c of CLIMATES) expect(LENS_HUES[c.id], c.id).toBeTruthy();
   });
 
   it('každý původ moci z filtrů má dominantu', () => {
@@ -25,7 +25,7 @@ describe('znaky Mapy známých světů', () => {
 
   it('každý publikovaný svět dostane podnebí i dominantu', () => {
     for (const w of worlds) {
-      expect(climateOf(w.metadata.atmosphere.en), `${w.id}: ${w.metadata.atmosphere.en}`).not.toBeNull();
+      expect(climateOf(w.axes.hopeDespair.value), `${w.id}: ${w.axes.hopeDespair.value}`).not.toBeNull();
       expect(landmarkOf(w.metadata.sourceOfPower.en), `${w.id}: ${w.metadata.sourceOfPower.en}`).not.toBeNull();
     }
   });
@@ -39,7 +39,7 @@ describe('znaky Mapy známých světů', () => {
   });
 
   it('pohledy: deset různých, první je čistá mapa, každý má název a otázku v obou jazycích', () => {
-    expect(LENSES.map((l) => l.id)).toEqual(['mapa', 'pocasi', 'moc', 'rad', 'vody', 'kompas', 'proudy', 'vraky', 'tajemstvi', 'prisery']);
+    expect(LENSES.map((l) => l.id)).toEqual(['mapa', 'moc', 'rad', 'pocasi', 'vody', 'kompas', 'proudy', 'vraky', 'tajemstvi', 'prisery']);
     for (const l of LENSES) {
       expect(l.label.cs && l.label.en && l.question.cs && l.question.en, l.id).toBeTruthy();
       expect(isLens(l.id)).toBe(true);

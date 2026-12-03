@@ -1,5 +1,6 @@
 /**
- * Pohled Počasí (nálada světa): pět podnebí, každé má svou barvu, svou kresbu a svůj pohyb.
+ * Pohled Počasí (Vyhlídka světa, od 2026-12-03; dřív nálada): pět stupňů od slunce po bouři, každý má svou barvu,
+ * svou kresbu a svůj pohyb. Slunce za mraky je slunce s `overcast`; bludné větry zůstaly jen jako kresba.
  * Barva nese hodnotu na první pohled (zrnitý tón kolem ostrova a čáry v téže barvě), kresba a pohyb ji potvrzují.
  *   jasno  zlatá          slunce, které dýchá září, dva mráčky bez obrysu těsně pod ním, pruhy světla, odlesky na moři
  *   mlha   stříbřitě modrá krycí chuchvalce bez čar, které se pomalu sunou přes ostrov; ostrov jen chvílemi prosvitne
@@ -192,10 +193,10 @@ const fog = (p: Pen, c: Cell) => {
 const sun = (p: Pen, c: Cell) => {
   const { i, seed, u, w, top, den, time } = c;
   const cx = i.x;
-  const hue = p.hue('jasno');
+  const hue = p.hue(i.overcast ? 'zatazeno' : 'jasno');
   const bright = p.pen(hue, 1);
   const soft = p.pen(hue, 2);
-  // u světa s temnou vedlejší náladou (Elden Ring: úžas a melancholie) slunce jen proráží těžký šedý mrak:
+  // slunce za mraky (Vyhlídka 2): slunce jen proráží těžký šedý mrak:
   // méně záře, paprsky jen zpod mraku, horní půlka slunce schovaná (2026-12-02, majitel)
   const gloom = i.overcast ? 1 : 0;
   // teplé světlo rozlité přes ostrov (o něco střídmější než dřív, aby jasno nepůsobilo bezstarostně)
@@ -415,7 +416,8 @@ const wind = (p: Pen, c: Cell) => {
   }
 };
 
-const BY_CLIMATE = { jasno: sun, mlha: fog, boure: storm, dusno: sultry, vitr: wind } as const;
+// slunce za mraky = slunce, které proráží těžký šedý mrak (ostrov má `overcast`)
+const BY_CLIMATE = { jasno: sun, zatazeno: sun, mlha: fog, boure: storm, dusno: sultry, vitr: wind } as const;
 
 export const paintWeather: Painter = (p, c) => {
   if (c.i.climate) BY_CLIMATE[c.i.climate](p, c);

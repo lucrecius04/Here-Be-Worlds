@@ -3,17 +3,43 @@
   "trail": "dead-speak",
   "approved": true,
   "faces": [
-    { "label": "Důkaz a návod k přežití", "worlds": ["resident-evil"] },
-    { "label": "Svědectví proti živé lži", "worlds": ["bioshock"] },
-    { "label": "Záznam povýšený na osobu", "worlds": ["soma", "resident-evil"] },
-    { "label": "Pochodeň předaná přes propast", "worlds": ["horizon", "outer-wilds"] }
+    {
+      "label": "Důkaz a návod k přežití",
+      "worlds": [
+        "resident-evil"
+      ]
+    },
+    {
+      "label": "Svědectví proti živé lži",
+      "worlds": [
+        "bioshock"
+      ]
+    },
+    {
+      "label": "Záznam povýšený na osobu",
+      "worlds": [
+        "soma",
+        "resident-evil"
+      ]
+    },
+    {
+      "label": "Pochodeň předaná přes propast",
+      "worlds": [
+        "horizon",
+        "outer-wilds"
+      ]
+    }
   ],
   "scenes": [
     {
       "kind": "prolog",
       "section": "Úvodem",
       "image": 1,
-      "motto": { "text": "Když bohové vymažou svět, nezanechají po sobě modlitby, ale zamčené dveře, které otevře jen vaše vlastní tvář.", "source": "Kronika Úsvitu", "world": "horizon" },
+      "motto": {
+        "text": "Když bohové vymažou svět, nezanechají po sobě modlitby, ale zamčené dveře, které otevře jen vaše vlastní tvář.",
+        "source": "Kronika Úsvitu",
+        "world": "horizon"
+      },
       "text": "Pět herních světů – od zatopeného města na dně Atlantiku přes podmořskou stanici a údolí amerického západu až po cizí hvězdnou soustavu a zamořené sklepy – spojuje jediná otázka: k čemu je živým pravda, kterou museli složit ze záznamů a hlasů mrtvých? Bitva v nich dávno skončila, sirény utichly a na podlaze leží jen prach nebo cizí těla. Stále však pracují magnetofonové pásky, čipy v šíji, blikající hologramy, spirálové nápisy na zdi i otevřené sešity; zeptat se na podrobnosti už není koho.",
       "quote": "Zůstaly jen stopy lidí, kteří netušili, kdo je jednou najde."
     },
@@ -126,7 +152,10 @@
       "title": "Proč to umí hra",
       "section": "Proč mrtví mluví nejhlasitěji právě ve hrách",
       "image": 2,
-      "link": { "label": "Poetika světů: Zápisky a záznamy", "href": "/poetika-svetu/#zapisky-a-zaznamy" },
+      "link": {
+        "label": "Poetika světů: Zápisky a záznamy",
+        "href": "/poetika-svetu/#zapisky-a-zaznamy"
+      },
       "text": "Dopis v lahvi nebo rukopis v truhle zná literatura dávno, čtenář je však vždy dostane v pořadí určeném autorem. V herním světě je třeba zlomky nejprve vyhledat a spojit vlastním úsilím. Teoretik Espen Aarseth v tom vidí střídání dlouhého bloudění ve slepé uličce a chvíle, kdy jediný detail otevře celek – nejčistěji v Outer Wilds. Gordon Calleja k tomu přidává pojem taženého příběhu, rozloženého prostorem namísto hotové filmové scény.",
       "quote": "Kdo se pro pásku skloní v rohu zaplaveného sálu nebo odbočí k bočnímu terminálu, má k nalezené větě jiný vztah než divák, kterému ji vysvětlil vypravěč na začátku filmu."
     },
@@ -136,7 +165,7 @@
       "section": "K čemu je živým pravda po mrtvých",
       "lens": "pocasi",
       "orderBy": "hopeDespair",
-      "text": "Souřadnice Vyhlídka a Měřítko jdou u všech pěti světů ruku v ruce. Na mapě nad ostrovy naděje – Horizon a Outer Wilds – svítí jasno, zatímco nad BioShockem a SOMA, sevřenými pod oceánem u pólu zoufalství, leží dusno. Uprostřed v bouři stojí rozlehlý Resident Evil, jehož síť korporací a laboratoří se táhne napříč kontinenty: odhalené spisy tu opakovaně zachraňují životy, ale pokaždé se objeví nový sklep. Sama o sobě však pravda utopené město nevzkřísí.",
+      "text": "Souřadnice Vyhlídka a Měřítko jdou u všech pěti světů ruku v ruce. Na mapě nad ostrovy naděje – Horizon a Outer Wilds – slunce proráží mraky, nad BioShockem leží dusno a nad SOMA bouře; oba jsou sevřené pod oceánem u pólu zoufalství. Uprostřed v mlze stojí rozlehlý Resident Evil, jehož síť korporací a laboratoří se táhne napříč kontinenty: odhalené spisy tu opakovaně zachraňují životy, ale pokaždé se objeví nový sklep. Sama o sobě však pravda utopené město nevzkřísí.",
       "quote": "Její cena se ukáže až podle toho, zda po mrtvých zůstal svět dost velký na to, aby jejich zprávu někdo přijal a nesl dál."
     },
     {
