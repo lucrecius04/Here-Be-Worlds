@@ -1,0 +1,188 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Dům, ze kterého nejde odejít (scénář)“.",
+  "trail": "house",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Klec zavřená zevnitř",
+      "worlds": [
+        "metro",
+        "inscryption"
+      ]
+    },
+    {
+      "label": "Klec pod maskou péče",
+      "worlds": [
+        "resident-evil",
+        "half-life",
+        "xcom"
+      ]
+    },
+    {
+      "label": "Klec, která sama myslí",
+      "worlds": [
+        "control",
+        "inscryption",
+        "half-life"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Většina lidí žije v malém pokoji s vymalovanými stěnami a modlí se, aby se tapeta nikdy neodloupla.",
+        "source": "Kronika Úřadu",
+        "world": "control"
+      },
+      "text": "Útočiště i vězení stavějí z týchž prvků: silné zdi, hlídaný práh a zámek. Šest herních světů – od moskevského podzemního krytu, gotického sídla a dřevěné chaty přes mrakodrap a očíslované město až po okupovanou planetu – spojuje přežití, moc i konspirace. Všechny se ptají, kdy se ochranný prostor mění ve vězení a kdo v tu chvíli drží klíče. Dokud člověk zamyká zevnitř, má dům.",
+      "quote": "Jakmile někdo zamkne zvenčí – anebo vás přesvědčí, že za prahem nezbylo nic než smrt – promění se tatáž místnost v celu."
+    },
+    {
+      "kind": "frame",
+      "title": "Od kolébky k Panoptiku",
+      "section": "Od kolébky k Panoptiku",
+      "text": "Filozof Gaston Bachelard viděl dům jako první vesmír a kolébku se svislou osou od půdy k temnému sklepu, v níž zavřená truhlička vždy skrývá víc než otevřená. Historik Michel Foucault naopak sleduje architekturu jako stroj disciplinární moci – od řádu morového města a Benthamova Panoptikonu, kde vězeň netuší, zda je sledován, až po karcerální město. Mark Fisher k tomu přidává dvojici pojmů: podivné jako montáž nesourodého a tísnivé jako otázku po neviditelném původci. A Sigmund Freud pojmenoval zlom zevnitř jako tísnivě povědomé.",
+      "quote": "Tísnivě povědomé udeří teprve tehdy, když svět předstírá všední skutečnost – obyčejnou kliniku, úřední kancelář, rodinný dům – a pak ji zevnitř prolomí."
+    },
+    {
+      "kind": "island",
+      "world": "metro",
+      "title": "Kryt, který se zavřel zevnitř",
+      "section": "Metro: kryt, který se zavřel zevnitř",
+      "lens": "vraky",
+      "wreck": "Soudný den",
+      "text": "Postapokalyptické Metro začíná v moskevském podzemí, které od stalinských dob sloužilo jako protiatomový kryt s filtry vzduchu, vodními vrty a metr tlustými ocelovými hermobránami. Když se 6. července 2013 vrata po pěti minutách zavřela před jaderným úderem, rozpadl se zachráněný prostor na znesvářené stanice: Rudou linii, Čtvrtou říši s měřením lebek i kupeckou Hanzu. A když malý Arťom jednou nechal vrata stanice pootevřená po útěku do Botanické zahrady, sestoupili tudy o dvacet let později do tunelů Temní.",
+      "quote": "Metro tak ukazuje první způsob, jak útočiště ztvrdne ve vězení: strach z vnějšku promění obranu v zvyk, až si vězni nakonec hlídají zamčené dveře sami."
+    },
+    {
+      "kind": "island",
+      "world": "resident-evil",
+      "title": "Sídlo postavené jako past",
+      "section": "Resident Evil: sídlo postavené jako past",
+      "lens": "moc",
+      "text": "Survival horor Resident Evil otevírá noc 24. července 1998 v Arklayských horách, kdy policisté jednotky S.T.A.R.S. prchají před zohavenými psy za těžké dubové dveře gotického sídla. Lord Oswell E. Spencer si však sídlo nechal od architekta George Trevora postavit jako labyrint pastí a hádanek a samotného stavitele v něm dal uvěznit; jediným klidným koutem zůstávají bezpečné místnosti s psacím strojem. O devatenáct let později si na louisianské farmě Bakerových podmaní původně pohostinné farmáře bio-zbraň Eveline: Plísní si z nich dělá rodinu, po které touží.",
+      "quote": "Tady se z domova nestává vězení z výpočtu, ale z vynucené lásky, která nikoho nepustí přes práh."
+    },
+    {
+      "kind": "island",
+      "world": "inscryption",
+      "title": "Chata bez tlačítka ven",
+      "section": "Inscryption: chata bez tlačítka ven",
+      "lens": "rad",
+      "text": "Psychologický horor Inscryption zamyká hráče ještě v úvodní nabídce: tlačítko „Nová hra“ je zašedlé a jediná cesta vede přes cizí uložený soubor do temné dřevěné chaty se svítícíma očima nad hrubým stolem. Světu na disketě dříve vládl řád čtyř Písařů – Leshyho, Grimory, Magnificuse a P03 –, ale Leshy provedl převrat a sourozence uvěznil do mluvících karet Hranostaje, Smraďocha a Zakrslého vlka. Cesta k tlačítku „Nová hra“ vede jen přes nalezení role filmu ve skříňkách a porážku pána chaty.",
+      "quote": "Chata je tak vrstveným vězením: vy jste zavřeni za stolem v místnosti plné skříněk, zámků a hádanek, ale i vaši jediní spojenci jsou zamčeni v papíru."
+    },
+    {
+      "kind": "island",
+      "world": "control",
+      "title": "Budova větší uvnitř",
+      "section": "Control: budova větší uvnitř než zvenčí",
+      "lens": "vraky",
+      "wreck": "AWE v Ordinary",
+      "text": "Nadpřirozený thriller Control sídlí v Nejstarším domě – manhattanské věži bez oken, která je uvnitř větší než zvenčí a v Posunech si sama přestavuje chodby. Federální úřad pro kontrolu zde s psacími stroji a potrubní poštou střeží Pozměněné předměty a roku 2019 čelí karanténě kvůli Zvuku. Už roku 2002 však v Ordinary unesl desetiletého Dylana jako Kandidáta P6 do přísné izolace a prvního ředitele Northmoora nechal uzavřít do elektrárny.",
+      "quote": "V Control se tedy z domu stává vězení nejen pro zadržené předměty a unesené dítě, ale i pro jeho vlastní ředitele – protože klíče nedrží ti, kdo podepisují formuláře."
+    },
+    {
+      "kind": "island",
+      "world": "half-life",
+      "title": "Město pod dozorem věže",
+      "section": "Half-Life: město pod dozorem věže",
+      "lens": "rad",
+      "text": "Ve sci-fi dystopii Half-Life zahnaly portálové bouře po incidentu v Black Mesa přeživší za hradby velkoměst. Po Sedmihodinové válce a kapitulaci vyjednané Wallacem Breenem převzalo tyto sektory impérium Combine. Město 17 se stává karcerálním prostorem modrých kombinéz, hlídek Civilní ochrany a všudypřítomné věže Citadely, zatímco za vzpouru hrozí mrtvý Ravenholm či věznice Nova Prospekt, kde se z lidí stávají vojáci Overwatch a Slídilové. Nad celým městem navíc téměř dvacet let leží Potlačovací pole bránící narození dětí.",
+      "quote": "Dětská hřiště zejí prázdnotou; vězení tu neuzavírá jen pohyb prostorem, ale samotný čas příštích generací."
+    },
+    {
+      "kind": "island",
+      "world": "xcom",
+      "title": "Planeta s maskou ráje",
+      "section": "XCOM: planeta s maskou ráje",
+      "lens": "moc",
+      "text": "Sci-fi svět XCOM ukazuje roku 2035 Zemi ovládanou loutkovou Koalicí ADVENT pod mimozemskými Éterickými, jimž propaganda říká Starší. Bílá města bez chudoby a zločinu, usměvavý Mluvčí a tisíce bezplatných Genových klinik léčících rakovinu i slepotu vytvářejí masku ráje. Miliony pacientů však z běžné prohlídky nikdy nevyjdou: v utajených Černých základnách slouží jako surovina pro Projekt Avatar. Proti planetární kleci tak bojuje jen odboj z létající základny Avenger, který v operaci Gatecrasher vytrhne z kliniky tělo Velitele.",
+      "quote": "Pro atlas je to nejmírnější, a právě proto nejděsivější podoba Foucaultovy disciplinární moci – moc, která nedrtí bičem, ale léčí, měří a třídí."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři podoby uzamčení",
+      "section": "Kdo drží klíče",
+      "steps": [
+        {
+          "text": "Šest domů spojuje pevná zeď i slib bezpečí, ale v každém z nich funguje zámek jinak. Rozhoduje chvíle, kdy se ochrana láme v kontrolu, a to, čí ruka drží klíče.",
+          "quote": "Když všech šest světů položíme vedle sebe, ukáže se, že prostor samotný nikdy nestačí."
+        },
+        {
+          "face": 0,
+          "text": "Metro i Leshyho chata v Inscryption zamykají dveře ze strachu z vnějšku. Literární kritik John Clute nazval takovou chráněnou enklávu, jejíž hranice někdo vědomě udržuje proti okolnímu rozkladu, pojmem polder.",
+          "quote": "Jenže polder přežívá, jen dokud si lidé pamatují, že za jeho hrází existuje svět."
+        },
+        {
+          "face": 1,
+          "text": "Resident Evil, Half-Life i XCOM stavějí vězení na slibu ochrany, léčby či rodiny. Breen v Městě 17 hájí kolaboraci jako záchranu druhu a Eveline na louisianské farmě touží jen po milujícím domově.",
+          "quote": "Kliniky ADVENTu skutečně léčí rakovinu, než si vyberou svou daň."
+        },
+        {
+          "face": 2,
+          "text": "V Control se stěny Nejstaršího domu samy přesouvají, nad Městem 17 v Half-Life stojí neviditelný klíčník a v Inscryption hranice chaty nekončí u dřevěného stolu. Tady se uzamčení potkává s řízenou mezerou.",
+          "quote": "Dokud neznáme ruku na posledním zámku, zůstává prostor ve Fisherově smyslu tísnivý."
+        },
+        {
+          "face": "all",
+          "text": "Zatímco ostatní světy stojí v jediné podobě uzamčení, Inscryption a Half-Life v sobě spojují dvě vrstvy najednou. Žádný ze šesti světů však nenese všechny tři podoby současně."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Ruka na posledním zámku",
+      "section": "Kdo drží klíče",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "inscryption",
+        "half-life",
+        "xcom"
+      ],
+      "text": "V nejsilnějších klecích neleží hlavní otázka za prvními dveřmi, ale u identity posledního klíčníka. Nad třemi ostrovy – Inscryption, Half-Life a XCOM – se na mapě zavírají temné koule tajemství a žádnou z nich nikdo nezapečetil: všechny zůstávají otevřené výkladu, zatímco ostatní tři ostrovy stojí bez koule, neboť jejich hlavní záhada leží jinde. I nad okupovanou planetou zůstává otázka, kdo stojí ještě dál.",
+      "quote": "Kdo je G-Man? Co leželo v souboru OLD_DATA?"
+    },
+    {
+      "kind": "medium",
+      "title": "Proč vězení patří hrám",
+      "section": "Proč vězení patří právě hrám",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Rozhraní uvnitř příběhu",
+        "href": "/poetika-svetu/#rozhrani-uvnitr-pribehu"
+      },
+      "text": "V herních prostorech popsaných Henrym Jenkinsem jako narativní architektura naráží člověk do zátarasů v Half-Life i dubových dveří v Resident Evil vlastním pohybem. Espen Aarseth vidí cestu ven ve střídání slepé uličky a odhalení při hledání filmu v chatě či průchodu labyrintem Popelníku, Ian Bogost v přesvědčování omezeními jako u zašedlého tlačítka a Jesper Juul ve splynutí pravidla s fikcí, když v Metru obrazovku nahrazují hodinky a praskající maska. Literatura i film znají strašidelné domy a dystopická města po staletí.",
+      "quote": "Videohra k nim však přidává něco, co stránka ani plátno nenabídnou: tělesnou zkušenost zamčených dveří."
+    },
+    {
+      "kind": "proof",
+      "title": "Šeď ochránců",
+      "section": "Kdy se z domova stane cela",
+      "lens": "vody",
+      "orderBy": "moralClarityAmbiguity",
+      "text": "Voda kolem ostrovů na mapě hrubne po schodech, od zčeřené hladiny přes mělčiny až k příboji. Nejhrubší je tam, kde se stírá hranice mezi ochráncem a věznitelem.",
+      "quote": "Podobně se rozchází i Morálka (rozpětí 2 až 4): jednoznačnější korporátní zlo v Resident Evil (2) stojí proti složitějším kompromisům v Half-Life, Inscryption a XCOM (3) až po hlubokou šeď Metra a Control (4), kde samotní ochránci lidstva – od plukovníka Mlynáře po Úřad v Nejstarším domě – pomáhají stavět klece, před nimiž měli chránit."
+    },
+    {
+      "kind": "proof",
+      "title": "Kompas, který nerozhoduje",
+      "section": "Kdy se z domova stane cela",
+      "lens": "kompas",
+      "orderBy": "realismMetaphysical",
+      "text": "Na mapě se střelka kompasu u Resident Evil, Half-Life a XCOM jen mírně odchyluje, u Metra se chvěje a u Inscryption s Control se kývá – jenže Half-Life má klidnou střelku, a přesto nejhlubší záhadu. Rozhodující předěl totiž nevede souřadnicí Realita, nýbrž Poznatelností. Zatímco v Resident Evil, XCOM a Metru dostane protivník po rozbití fasády jasné jméno, v Inscryption, Control a Half-Life odhalí každý útěk z jedné místnosti jen větší, nepochopitelný rámec.",
+      "quote": "Přesně podle Fisherova pravidla tu tísnivost nemizí, protože posledního původce nelze poznat."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Kdy se z domova stane cela",
+      "image": 3,
+      "text": "Šest uzavřených domů přináší na úvodní otázku jasnou odpověď. Útočiště se mění ve vězení ve chvíli, kdy přestane sloužit tomu, kdo žije uvnitř, a začne sloužit tomu, kdo ovládá práh – ať jej hlídají hádanky v sídle, betonové zdi úřadu, obrazovky velkoměsta nebo bílý plášť kliniky. Skutečné útočiště dovoluje vyjít ven. V lehčích případech drží klíče tyran či korporace, v těch nejtěžších však strach a zvyk samotného vězně.",
+      "quote": "Odejít z takového domu pak neznamená jen odemknout zámek. Znamená to snést chvíli, kdy se tapeta odloupe a za stěnou zafouká studený vítr neznámého světa."
+    }
+  ]
+}
