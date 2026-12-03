@@ -1,0 +1,224 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Křehká hranice svobodné vůle (scénář)“.",
+  "trail": "free-will",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Pouto zvenčí",
+      "worlds": [
+        "bioshock",
+        "half-life",
+        "deus-ex"
+      ]
+    },
+    {
+      "label": "Pouto zevnitř",
+      "worlds": [
+        "baldurs-gate",
+        "bioshock",
+        "the-witcher"
+      ]
+    },
+    {
+      "label": "Pouto ze strachu",
+      "worlds": [
+        "xenoblade",
+        "deus-ex"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Člověk si volí svůj osud, zatímco otrok jen čeká na tři zdvořilá slova v rádiu.",
+        "source": "Kronika Majáků",
+        "world": "bioshock"
+      },
+      "text": "Šest herních světů – od podmořské utopie a magického pobřeží přes Kontinent proroctví a těla titánů až po okupovanou Zemi a kulisy spiknutí – spojuje jediná otázka: co zbude ze svobodné vůle ve chvíli, kdy člověk zjistí, že jeho rozhodnutí řídil cizí příkaz, parazit nebo předem napsaný osud? Každý krok totiž působí zevnitř svobodně, ať je chodba předem naaranžovaná jakkoli pečlivě.",
+      "quote": "Hranice mezi vlastním rozhodnutím a cizí režií bývá vidět až ve chvíli, kdy ji někdo překročí."
+    },
+    {
+      "kind": "frame",
+      "title": "Kdo přehazuje výhybku",
+      "section": "Kde končí rozhodnutí a začíná rámec",
+      "lens": "proudy",
+      "flow": "free-will-and-fate",
+      "lensWorlds": [
+        "bioshock",
+        "baldurs-gate",
+        "the-witcher",
+        "xenoblade",
+        "half-life"
+      ],
+      "text": "Proud Svobodná vůle a osud spojuje na mapě pět ostrovů a ponese loď jejich úseky, zatímco Deus Ex míjí – u něj atlas vede spiknutí, pokrok, politiku a identitu. Wolfgang Iser ukazuje, že už román vymezuje pole, v němž smí implicitní čtenář volit. Espen Aarseth přirovnává čtenáře k cestujícímu ve vlaku, který koleje nepřeloží, a u ergodických textů varuje před ideologií vlivu. Religionista Mircea Eliade pak – byť se zobecňující výhradou – popsal únik před hrůzou z otevřených dějin do jistoty opakování.",
+      "quote": "Pojmenovává však paradox svobodné vůle: lidé po svobodě touží, a přesto před jejím břemenem couvají do jistoty cizího řádu."
+    },
+    {
+      "kind": "island",
+      "world": "bioshock",
+      "title": "Klec, kterou nevidíš",
+      "section": "BioShock: tři zdvořilá slova a cena volby",
+      "lens": "vraky",
+      "wreck": "Silvestr v Rapture",
+      "text": "Podmořskou utopii Rapture založil Andrew Ryan roku 1946 jako útočiště absolutní svobody bez státu a církve. V občanské válce však pustil do ventilace feromony ovládající obyvatele, zatímco Malé sestřičky s mořským plžem v žaludku vidí zničené město díky upravenému vnímání jako ráj po boku Velkých taťků. O osm let později v BioShocku 2 přebírá moc psychiatrička Sofia Lambová a v kultu Rodina Rapture usiluje o vymazání lidského „já“ v těle vlastní dcery Eleanor.",
+      "quote": "Zatímco Ryan měnil lidi v nástroje ve jménu sobectví, Lambová chce svobodnou vůli zrušit ve jménu altruismu."
+    },
+    {
+      "kind": "island",
+      "world": "baldurs-gate",
+      "title": "Hierarchie majitelů",
+      "section": "Baldur's Gate: loutkáři na vlastních provázcích",
+      "lens": "moc",
+      "sailFlow": "free-will-and-fate",
+      "text": "Vysoká fantasy Baldur's Gate na Mečovém pobřeží staví svobodnou vůli proti celé hierarchii majitelů. Smrtelníci Bane, Myrkul a Bhaal převzali od boha Jergala úřady tyranie, smrti a vraždy; Bhaal pak v Čase nesnází zplodil děti jako pojistku svého návratu, a jeden z nich, Abdel Adrian, se otcova božství nakonec vzdal. Roku 1492 DR nese družina kromě illithidího pulce v hlavě i břemeno toxických pánů – od upíra Cazadora přes bohyni Shar a královnu Vlaakith po ďáblici Mizoru.",
+      "quote": "Družina u táborového ohně tak v našem čtení ukazuje, že osvobození nekončí útěkem od pána – skutečná zkouška začíná ve chvíli, kdy se bývalá oběť může sama stát novým tyranem."
+    },
+    {
+      "kind": "island",
+      "world": "the-witcher",
+      "title": "Za koho skloníš hlavu",
+      "section": "Zaklínač: cena smlouvy a vlastní krok do věže",
+      "lens": "vraky",
+      "wreck": "Starší krev",
+      "sailFlow": "free-will-and-fate",
+      "text": "Temná fantasy Zaklínač staví Kontinent pod tlak dědičného proroctví a zpožděných účtů – i dobře míněné rady chlapci Alvinovi se tu proměnily ve fanatismus velmistra Jakuba z Aldersbergu. Po Ciri, nositelce genu Starší krve spjatého s Ithlinniným proroctvím o Bílé zimě, sahají králové Severu, Lóže čarodějek i císař Emhyr. Sám zaklínač Geralt z Rivie však nepadl do otroctví Divokého honu kletbou: u Oběšencova stromu dobrovolně nabídl králi Eredinovi vlastní duši výměnou za svobodu unesené Yennefer.",
+      "quote": "Svobodná vůle tu nespočívá v tom, že člověk nikdy neskloní hlavu, ale v tom, za koho a proč ji skloní."
+    },
+    {
+      "kind": "island",
+      "world": "xenoblade",
+      "title": "Klec ze strachu",
+      "section": "Xenoblade: vězení z vlastního strachu",
+      "lens": "rad",
+      "sailFlow": "free-will-and-fate",
+      "text": "Sci-fi sága Xenoblade zkoumá svobodnou vůli napříč světy rozprostřenými na tělech obřích titánů. Na Bionisu vidí mladý Shulk skrze meč Monado přesné vize blízké smrti svých přátel a dostává dvanáct vteřin na to, aby předurčený osud činem přepsal. V Alrestu druhého dílu však naráží vůle na jinou překážku: nesmrtelné bytosti zvané Čepele žijí po boku lidských Řidičů, jenže po smrti svého Řidiče se Čepel vrátí do Jádrového krystalu a při dalším probuzení ztratí veškeré vzpomínky.",
+      "quote": "S minulostí se smaže i poučení, z něhož by mohla vyrůst vlastní volba."
+    },
+    {
+      "kind": "island",
+      "world": "half-life",
+      "title": "Svobodný muž na smlouvu",
+      "section": "Half-Life: svobodný muž na smlouvu",
+      "lens": "vraky",
+      "wreck": "Incident v Black Mesa",
+      "sailFlow": "free-will-and-fate",
+      "text": "V dystopickém sci-fi světě Half-Life uvrhla Sedmihodinová válka lidstvo pod správu impéria Combine. Loutkový správce Wallace Breen obhajuje z obrazovek kolaboraci, Potlačovací pole dvacet let brání narození dětí a věznice Nova Prospekt přetváří neposlušné ve vojáky Overwatch a Slídily. Mlčenlivého fyzika Gordona Freemana přitom odboj nazývá „Svobodným mužem“, ačkoli jeho kroky drží na smlouvě záhadný úředník s kufříkem G-Man, jehož dosah dokáže na chvíli narušit jen kolektivní vědomí Vortigauntů.",
+      "quote": "Half-Life bere otázku svobodné vůle nejchladněji, protože nad lidstvem stojí dvě neúprosné síly naráz."
+    },
+    {
+      "kind": "island",
+      "world": "deus-ex",
+      "title": "Ti, kdo vědí lépe",
+      "section": "Deus Ex: lidstvo, které si hledá správce",
+      "lens": "prisery",
+      "legend": "moc-a-zisk",
+      "lensWorlds": [
+        "deus-ex",
+        "half-life"
+      ],
+      "text": "Mezi Deus Ex a Half-Life se na mapě vynořuje chobotnice se zlatými přísavkami, legenda o světech zasažených rozhodnutím za zavřenými dveřmi; třetí z jejích ostrovů, Night City, do putování nepatří. Kyberpunkový thriller Deus Ex sleduje tajný řád Iluminátů od roku 1776 po jednadvacáté století: roku 2027 spoutá augmentované lék Neuropozyne a řízený biočip, o dva roky později vzniká ghetto Golem City a roku 2052 vypouští korporace VersaLife nanovirus Šedá smrt kvůli monopolu na vakcínu.",
+      "quote": "Deus Ex nepotřebuje bohy, aby svobodnou vůli sevřel do kleští – vystačí si s lidmi, kteří vědí lépe než ostatní, co je pro lidstvo dobré."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři pouta",
+      "section": "Tři pouta a tři odpovědi",
+      "steps": [
+        {
+          "text": "Od podmořského města přes magické kontinenty po korporátní konspirace nestojí proti lidskému rozhodování tentýž protivník. Rozhoduje, odkud tlak na člověka přichází.",
+          "quote": "Když všech šest světů položíme vedle sebe, ukáže se, že svobodnou vůli neohrožuje jedna síla, ale tři odlišné typy pout – a každý si vynucuje jinou odpověď."
+        },
+        {
+          "face": 0,
+          "text": "V prvním případě svírá vůli vnější rámec: technologie, neviditelná smlouva, skrytá instituce nebo podmíněný reflex. Hrdina se domnívá, že bojuje za správnou věc, až později zjistí, že plnil cizí zakázku.",
+          "quote": "Odhalení lži však ještě nezruší aparát, který ji vyrobil."
+        },
+        {
+          "face": 1,
+          "text": "Druhý typ přesouvá nepřítele přímo do lidského těla. Na jeho počátku leží vědomé rozhodnutí proměnit člověka v nástroj či pojistku – a takové pouto si člověk nese všude s sebou.",
+          "quote": "Před cizím rozkazem lze utéct za jinou hranici, ale před Bhaalovou krví, illithidím pulcem, upraveným vnímáním Malých sestřiček nebo genem Starší krve neutečete nikam."
+        },
+        {
+          "face": 2,
+          "text": "Nejnepříjemnější rovinu odhaluje třetí pouto: svoboda v něm mizí se souhlasem samotných lidí. Tváří v tvář ztrátě, válkám a nepředvídatelnému zítřku se nabízí lákavá jistota cizí správy nebo zastaveného času.",
+          "quote": "Eliadeho únik před hrůzou z dějin tu dostává novou, moderní podobu: největším nepřítelem svobody nemusí být tyran, ale naše vlastní únava z nejistoty."
+        },
+        {
+          "face": "all",
+          "text": "Zatímco čtveřice světů stojí v jediném druhu pouta, BioShock a Deus Ex v sobě spojují dvě podoby nesvobody najednou."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Mezera na hraně vůle",
+      "section": "Tři pouta a tři odpovědi",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "half-life",
+        "deus-ex",
+        "bioshock"
+      ],
+      "text": "Nad Half-Life, Deus Ex a BioShockem se na mapě zavírají temné koule bez pečeti: všechna tři tajemství zůstávají otevřená výkladu. Právě Half-Life sahá na souřadnici Poznatelnost k nejhlubší záhadě, protože nelze uniknout řádu, jehož pravidla ani účel zůstávají skryté.",
+      "quote": "Všech šest světů pak staví svou řízenou mezeru přímo na hranu svobodné vůle."
+    },
+    {
+      "kind": "medium",
+      "title": "Obojek a vodítko",
+      "section": "Proč právě hry rozkládají iluzi svobody",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Spoluvina",
+        "href": "/poetika-svetu/#spoluvina"
+      },
+      "text": "Zatímco Janet H. Murrayová odděluje pouhou aktivitu od dramatického jednání v morální fyzice světa, Ian Bogost ukazuje, že pravidla přesvědčují i omezeními, a Espen Aarseth hovoří o ergodické intrice. Gordon Calleja přidává alterbiografii z vlastních voleb, Jesper Juul test převyprávění – třeba dvanáctivteřinovou vizi Monada či hod kostkou v Baldur's Gate 3 – a Clint Hocking riziko ludonarativního nesouladu. Literatura a film přitom o ztrátě svobodné vůle vyprávějí jen zvenčí.",
+      "quote": "Videohra stojí na slibu, že vaše rozhodnutí mají váhu – a právě proto dokáže iluzi svobody rozebrat na vlastní kůži hráče."
+    },
+    {
+      "kind": "proof",
+      "title": "Bůh má slabé místo",
+      "section": "Co zbude ze svobodné vůle",
+      "lens": "kompas",
+      "orderBy": "hopeDespair",
+      "text": "Kompas na mapě ukazuje souřadnici Realita, zatímco se ostrovy řadí podle Vyhlídky od naděje k zoufalství – a obě hlediska spolu nápadně souvisí. Nad nejnadějnější dvojicí Baldur's Gate a Xenoblade se střelky kývají, kdežto u temnějších světů Deus Ex, Half-Life a BioShock stojí, nebo se jen mírně odchylují. Lidský systém a aparát totiž přežívají pád jednoho vládce, kdežto božský řád má zřetelné hranice.",
+      "quote": "Bůh, jakkoli obrovský, má jméno, tvář i slabé místo: dá se mu postavit, dá se rozetnout nebo mu lze odmítnout poslušnost."
+    },
+    {
+      "kind": "proof",
+      "title": "Víry jediného ostrova",
+      "section": "Co zbude ze svobodné vůle",
+      "lens": "vody",
+      "orderBy": "moralClarityAmbiguity",
+      "text": "Zcela odlišný obraz nabízí souřadnice Morálka. Na mapě obklopují čtveřici ostrovů BioShock, Baldur's Gate, Xenoblade a Half-Life mělčiny, kolem Deus Ex naráží příboj a jedině kolem Zaklínače se točí víry. Kontinent stojí na Realitě i Vyhlídce přesně uprostřed mezi magickým proroctvím a lidskou politikou, v morální složitosti však sahá ze všech šesti světů nejdál.",
+      "quote": "Ani volba zbavená iluzí tu není bezbolestná: každé rozhodnutí jen mění jednu ztrátu za jinou."
+    },
+    {
+      "kind": "proof",
+      "title": "Past velká jako jedno město",
+      "section": "Co zbude ze svobodné vůle",
+      "lens": "mapa",
+      "lensWorlds": [
+        "bioshock",
+        "baldurs-gate",
+        "the-witcher",
+        "xenoblade",
+        "half-life",
+        "deus-ex"
+      ],
+      "orderBy": "intimateEpic",
+      "text": "Velikost ostrova na mapě nese prostorový dosah, nikoli souřadnici Měřítko, a přesto zdůrazňuje stejný kontrast: nejmenším ostrovem celého putování zůstává město BioShock, zatímco na opačném konci se rozkládá rozlehlé souostroví Xenoblade. Také na Měřítku míří pětice světů k osudům regionů, kontinentů a vesmírů, kdežto podmořské Rapture drží drama v sevřeném prostoru jediné metropole.",
+      "quote": "Nejtěsnější past na svobodnou vůli totiž nepotřebuje galaktickou říši; stačí jí jediná lidská hlava a věta, kterou jste si zvykli poslouchat."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Co zbude ze svobodné vůle",
+      "image": 3,
+      "text": "Šest zkoušek dává na úvodní otázku střízlivou odpověď. Ze svobodné vůle po odhalení cizího příkazu, parazita nebo napsaného osudu nezbývá všemohoucnost ani jistota, že jediný čin spasí svět. Zbývá však něco menšího a odolnějšího: schopnost prohlédnout cizí rámec a uvnitř něj převzít odpovědnost za jediný další krok. Taková svoboda totiž není vrozeným stavem ani zárukou, že nad člověkem nikdo nestojí.",
+      "quote": "Začíná až ve vteřině, kdy praskne iluze – a my se přesto rozhodneme, za co jsme ochotni zaplatit vlastním jménem."
+    }
+  ]
+}
