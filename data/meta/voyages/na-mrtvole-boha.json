@@ -1,0 +1,174 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Na mrtvole boha (scénář)“.",
+  "trail": "god-corpse",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Tělo jako země",
+      "worlds": [
+        "xenoblade"
+      ]
+    },
+    {
+      "label": "Ostatek jako zdroj",
+      "worlds": [
+        "elder-scrolls",
+        "bloodborne",
+        "warhammer-40k",
+        "pathfinder"
+      ]
+    },
+    {
+      "label": "Prázdné místo",
+      "worlds": [
+        "pathfinder",
+        "warhammer-40k",
+        "elder-scrolls"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Když je celým vaším světem mrtvé tělo boha, dříve či později se musíte zeptat, kdo mu tehdy zasadil ránu.",
+        "source": "Kronika Xenoblade",
+        "world": "xenoblade"
+      },
+      "text": "Jeden z nejstarších lidských mýtů vypráví, že svět vznikl z těla zabitého boha – hory z jeho kostí, moře z krve, nebe z lebky. Pět herních světů od japonského sci-fi a gnostické fantasy přes kosmický horor a válečnou space operu až po klasické dobrodružství s kostkami se k tomuto obrazu vrací, aby si položilo jedinou otázku: co si svět počne se svým mrtvým bohem? Zatímco staré mýty tak vysvětlovaly uspořádání vesmíru, tady tento motiv funguje opačně.",
+      "quote": "Mrtvé tělo boha u nich nevysvětluje řád, nýbrž rozklad: proč svět hnije, proč se v něm stále válčí a proč je všechno, co mají jeho obyvatelé, vlastně kradené."
+    },
+    {
+      "kind": "frame",
+      "title": "Nejstarší obraz světa",
+      "section": "Nejstarší obraz světa",
+      "text": "Od severského praobra Ymiho přes babylonskou Tiamat a indického Purušu až po čínského Pchan-kua stavěly staré mýty vesmír ze zabitého božstva. René Girard v nich čte zakládající vraždu a připomíná aztécký Teotihuacan, kde bůh zrozený z oběti vyžaduje další oběti. Mircea Eliade popsal tišší odchod stvořitele jako deus otiosus a Friedrich Nietzsche varoval, že i mrtví bohové hnijí a lidé ještě staletí ukazují jejich stín v jeskyni. Tyto tři obrazy nesou všech pět světů.",
+      "quote": "Hry k nim ale přidávají něco, co mýtus ani filozofie udělat nemohly: hráč může po mrtvole boha chodit."
+    },
+    {
+      "kind": "island",
+      "world": "xenoblade",
+      "title": "Krajina z mrtvoly",
+      "section": "Xenoblade: krajina z mrtvoly",
+      "lens": "rad",
+      "text": "Japonské sci-fi Xenoblade proměňuje mýtus o rozsekaném praobrovi v doslovnou geografii. V nekonečném oceánu si kdysi navzájem proťali hruď dva titáni velikosti kontinentů – organický Bionis a kovový Mechonis – a jejich zaklesnutá těla se stala jediným pevným světem. Na kůži Bionisu rostou lesy a tečou vodopády, v kolonii na jeho lýtku žije mladý technik Shulk s rudým mečem Monado a proti lidem útočí armády strojů Mechonů z protějšího titána. Cesta vede od nohou až k hlavě padlého obra, přesto mrtvola boha zůstává prostou zemí pod nohama.",
+      "quote": "Nikdo ji nevykořisťuje, nikdo ji neuctívá; je tak samozřejmá, že si jí obyvatelé přestali všímat."
+    },
+    {
+      "kind": "island",
+      "world": "elder-scrolls",
+      "title": "Srdce pod sopkou",
+      "section": "Elder Scrolls: srdce pod sopkou",
+      "lens": "vraky",
+      "wreck": "Bitva u Rudé hory",
+      "text": "Gnostická fantasy Elder Scrolls vypráví o šibalském duchu Lorkhanovi, který přesvědčil prvotní duchy, aby ze své podstaty stvořili smrtelný svět Mundus. Za ztrátu nesmrtelnosti mu vyrvali srdce a vystřelili ho přes kontinent; tam, kde dopadlo do moře, vyrostla sopka Rudá hora. V bitvě u Rudé hory použil trpasličí inženýr Kagrenac na Srdce své nástroje a celá rasa Dwemerů zmizela. Tři Nerevarovi rádci – Almalexia, Vivec a Sotha Sil – se pak u téhož Srdce prohlásili za živoucí bohy Tribunálu, zatímco elfové a lidé si o Lorkhanovi dodnes vyprávějí protichůdné pravdy.",
+      "quote": "Srdce mrtvého boha tu funguje jako ložisko: kdo ho těží, stane se bohem, ale jen vypůjčeným."
+    },
+    {
+      "kind": "island",
+      "world": "bloodborne",
+      "title": "Bohyně vyplavená na břeh",
+      "section": "Bloodborne: bohyně vyplavená na břeh",
+      "lens": "moc",
+      "text": "Kosmický horor Bloodborne posouvá motiv mrtvého boha do nejtemnější polohy. Učenci akademie Byrgenwerth objevili v podzemí kosmickou bytost Ebrietas a Starou krev Velicích; Laurence z ní založil Léčivou církev a město Yharnam vyléčilo každou nemoc, než se věřící začali měnit v bestie. Kořen kletby leží v masakru Rybářské osady, kde učenci zohavili vyplavenou mrtvolu bohyně Kos. Na nejvyšším místě ostrova leží na mapě obří kostra – moc tu pochází z těla a z krve, jíž se Yharnam živí a zároveň rozkládá.",
+      "quote": "Lovec se uzdravuje stejnou krví, která město mění v bestie, takže každé napití je malou účastí na původním hříchu."
+    },
+    {
+      "kind": "sea",
+      "world": "warhammer-40k",
+      "title": "Z jedné noci do deseti tisíc let",
+      "section": "Warhammer 40 000: mrtvola na trůnu",
+      "text": "Od jediné noci v jediném městě se přesouváme do galaxie, v níž umírající vládce sedí na svém trůnu už deset tisíc let.",
+      "quote": "Ve Warhammeru 40 000 je mrtvý bůh zároveň největší ironií celého vesmíru."
+    },
+    {
+      "kind": "island",
+      "world": "warhammer-40k",
+      "title": "Mrtvola na trůnu",
+      "section": "Warhammer 40 000: mrtvola na trůnu",
+      "lens": "vraky",
+      "wreck": "Horovo kacířství",
+      "text": "Válečná space opera Warhammer 40 000 staví na paradoxu: Císař lidstva byl za života zapřisáhlý ateista, který chtěl víru vymýtit. Během Horova kacířství ho však vlastní syn smrtelně zranil a Rogal Dorn připojil umírající tělo ke Zlatému trůnu. Státní církev Ekleziarchie dnes uctívá Boha-Císaře podle knihy zrádce Lorgara. Jeho mysl svítí ve Warpu jako maják Astronomican, bez něhož lidské lodě nenajdou cestu, a Černé lodě Inkvizice proto každý den svážejí tisíc mladých psykerů jako palivo pro trůn.",
+      "quote": "Bůh, který nechtěl být bohem, je mrtvý natolik, že nemůže promluvit, a živý natolik, že na něm visí celá civilizace."
+    },
+    {
+      "kind": "island",
+      "world": "pathfinder",
+      "title": "Bůh, který se nevrátil",
+      "section": "Pathfinder: bůh, který se nevrátil",
+      "lens": "tajemstvi",
+      "text": "Svět Golarion v klasické fantasy Pathfinder žádnou božskou mrtvolu nemá – zůstala po něm jen prázdná díra. Bůh lidstva Aroden, kdysi smrtelník povýšený Hvězdným kamenem, se měl roku 4606 podle všech proroctví vrátit a zahájit Věk slávy. V určenou hodinu však beze slova zemřel, proroctví přestala platit a badatelka Areelu Vorlesh využila otřesu k otevření Světové rány do Propasti. Nad ostrovem visí na mapě zapečetěná tmavá koule: příčinu Arodenovy smrti nezná ani jeden bůh a tvůrci ji nikdy neprozradí.",
+      "quote": "Je to Eliadeho deus otiosus v nejostřejší podobě: bůh neodešel na odpočinek, odešel úplně, a svět se musí naučit žít bez plánu, který mu byl slíben."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři role mrtvého boha",
+      "section": "Tři způsoby, jak mrtvý bůh drží svět",
+      "steps": [
+        {
+          "text": "Každý z pěti ostrovů pracuje s pozůstatky božstva jiným způsobem – od pevniny pod nohama přes vytěženou surovinu až po nezacelenou mezeru.",
+          "quote": "Když položíme pět světů vedle sebe, ukáže se, že mrtvé božstvo v nich může hrát tři různé role. Většina světů jich kombinuje víc."
+        },
+        {
+          "face": 0,
+          "text": "V první roli je mrtvý bůh doslova krajinou, vynálezem na nejhlubší, ontologické úrovni, jak by řekl Mark J. P. Wolf. Silný svět si přitom vystačí s jediným takovým zázrakem a vše ostatní nechá srozumitelné.",
+          "quote": "Xenoblade to dělá přesně tak: titáni jsou jediný velký předpoklad, a všechno ostatní – kolonie, obchod, válka se stroji – funguje jako v běžném světě."
+        },
+        {
+          "face": 1,
+          "text": "Ve druhé roli se božské tělo mění v surovinu: Lorkhanovo srdce, Starou krev Velicích, mysl na Zlatém trůnu či Nahyndrijské krystaly. Právě zneužití ostatku zakládá prvotní hřích těchto světů.",
+          "quote": "Bůh za své neštěstí nemůže; zemřel. Vinu nesou živí, kteří se rozhodli z jeho těla těžit."
+        },
+        {
+          "face": 2,
+          "text": "Třetí rolí je mezera, kterou nelze zaplnit – nevyjasněná smrt Arodena, mlčící mysl Císaře či chybějící Lorkhan. Wolfgang Iser v takových místech vidí prostor pro čtenářův výklad.",
+          "quote": "Smrt boha je ideální mezera, protože leží přímo na hlavní otázce světa."
+        },
+        {
+          "face": "all",
+          "text": "Zatímco Xenoblade stojí na těle jako zemi a Bloodborne na ostatku jako zdroji, hned tři světy – Elder Scrolls, Warhammer 40 000 a Pathfinder – v sobě spojují dvě role mrtvého boha najednou."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Proč to hry milují",
+      "section": "Proč to hry milují",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Krajina jako výraz",
+        "href": "/poetika-svetu/#krajina-jako-vyraz"
+      },
+      "text": "Motiv mrtvého boha se v herních světech opakuje ze tří důvodů. Prvním je hluboký čas: hráč přichází po katastrofě jako archeolog do největší možné ruiny. Druhým je dědictví, s nímž se musí vyrovnat – ať už jde o zničení pout Lorkhanova srdce, volbu Velitele v Pathfinderu nebo setkání Guillimana se Zlatým trůnem. Třetím důvodem je prostor. Henry Jenkins popsal herní design jako narativní architekturu, v níž vnitřní stav světa zhmotňuje samotná krajina.",
+      "quote": "Mýtus mohl říct, že hory jsou kosti boha. Hra vás po těch kostech nechá vylézt."
+    },
+    {
+      "kind": "proof",
+      "title": "Pod společným nebem",
+      "section": "Co si svět počne se svým mrtvým bohem",
+      "lens": "kompas",
+      "orderBy": "realismMetaphysical",
+      "text": "Přestože každý z pěti ostrovů patří do jiného žánru, souřadnice atlasu ukazují výraznou shodu. U všech pěti se střelka kompasu na mapě prudce odchyluje a u tří se rovnou točí – celý výběr leží u pólu Metafyzično. Stejně vysoko se drží i souřadnice Měřítko u Epičnosti. Platí to dokonce i pro Bloodborne, jehož děj se odehraje během jediné noci v jediném městě, protože za oponou té noci stojí celý kosmos.",
+      "quote": "To nikoho nepřekvapí: kde umírají bohové, jde o všechno."
+    },
+    {
+      "kind": "proof",
+      "title": "Pustit, nebo z něj žít",
+      "section": "Co si svět počne se svým mrtvým bohem",
+      "lens": "pocasi",
+      "orderBy": "hopeDespair",
+      "text": "Rozhodující rozdíl leží na souřadnici Vyhlídka. S klesající nadějí se na mapě zatahuje nebe: nad Xenoblade a Elder Scrolls svítí jasno, nad Pathfinderem a Bloodborne zuří bouře a nad Warhammerem 40 000 vanou bludné větry. Zatímco Elder Scrolls a Xenoblade dovolují to, co John Clute nazývá uzdravením, a Pathfinder stojí uprostřed s prázdným místem, Bloodborne a Warhammer 40 000 dál řídnou. Yharnam se léčí krví bohů a Impérium deset tisíc let krmí mrtvolu na trůnu.",
+      "quote": "Obě společnosti na mrtvém bohu závisí tak, že bez něj nedokážou existovat, a obě za to platí lidskostí."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Co si svět počne se svým mrtvým bohem",
+      "image": 3,
+      "text": "Pět ostrovů tak dává jasnou odpověď na otázku z úvodu. Mrtvý bůh je zkouška dědictví. To, jak božstvo zemřelo – zda bylo poraženo, potrestáno, nebo zmizelo bez jediného slova –, o povaze světa ještě nic neprozradí. Rozhoduje teprve to, jak s jeho tělem naloží ti, kdo zůstali naživu: zda se dokážou obejít bez vypůjčené moci, nebo si z minulosti postaví klec.",
+      "quote": "Světy, které se naučí mrtvého boha nechat odejít, dávají svým obyvatelům budoucnost. Světy, které z něj nepřestanou čerpat, se samy pomalu mění v mrtvolu."
+    }
+  ]
+}
