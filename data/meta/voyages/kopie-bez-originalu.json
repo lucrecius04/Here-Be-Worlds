@@ -1,0 +1,234 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Kopie bez originálu (scénář)“.",
+  "trail": "copies",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Genetická šablona",
+      "worlds": [
+        "horizon",
+        "deus-ex",
+        "fallout",
+        "halo"
+      ]
+    },
+    {
+      "label": "Sken, který nahrazuje nebo pálí",
+      "worlds": [
+        "cyberpunk-2077",
+        "halo",
+        "horizon"
+      ]
+    },
+    {
+      "label": "Vynoření z čistého stroje",
+      "worlds": [
+        "mass-effect"
+      ]
+    },
+    {
+      "label": "Splynutí a rozštěpení",
+      "worlds": [
+        "deus-ex",
+        "cyberpunk-2077",
+        "horizon"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Nejste reinkarnací své matky ani jejím stínem; jste jen šípem, který vystřelila z hrobu, aby dostřelila dál než ona.",
+        "source": "Kronika Úsvitu",
+        "world": "horizon"
+      },
+      "text": "Když se člověk probudí bez paměti, stále ještě drží představu jediného těla a jediné přerušené linky jednoho života. Šest vědeckofantastických světů – od galaktických flotil a zničeného Bostonu přes zarostlé trosky jednatřicátého století až po neonové ulice Night City – však zkoumá hranici, kde se vyrobená bytost stává osobou a kde originál přestává být jediným nositelem sebe sama.",
+      "quote": "Tady stojíme před znepokojivější možností: co když vaše tvář, hlas i vzpomínky běží podruhé, z cizího skenu, z laboratorní dělohy nebo v cizí lebce?"
+    },
+    {
+      "kind": "frame",
+      "title": "Teleportér a dvojník",
+      "section": "Filozofie bez duše a děs z dvojníka",
+      "lens": "proudy",
+      "flow": "identity-and-existence",
+      "lensWorlds": [
+        "mass-effect",
+        "halo",
+        "horizon",
+        "deus-ex",
+        "cyberpunk-2077"
+      ],
+      "text": "Proud Identita a existence na mapě protéká pěti ostrovy a ponese loď jejich úseky, zatímco Fallout mine – u něj atlas vede rozpad civilizace, moc a přežití. Filozof Derek Parfit rozlišuje stejnou podobu od jediné osoby: na experimentu s teleportérem a případem vedlejší koleje tvrdí, že člověka drží vztah R, tedy návaznost vzpomínek a povahy. Proti tomu stojí lidský děs: Ernst Jentsch jej spojil s nejistotou, zda je automat živý, Sigmund Freud s dvojníkem, Mary Douglasová s anomálií a Noël Carroll s fúzí.",
+      "quote": "Právě v napětí mezi chladnou logikou vztahu R a lidským odporem vůči vlastní replice žijí herní světy tohoto putování."
+    },
+    {
+      "kind": "island",
+      "world": "mass-effect",
+      "title": "Otázka po duši",
+      "section": "Mass Effect: jednotka, která se zeptala na duši",
+      "lens": "vraky",
+      "wreck": "Ranní válka",
+      "text": "Galaktická space opera Mass Effect sleduje lidstvo a cizí rasy pod dohledem Rady Citadely. Quariané tu navzdory zákonu vytvořili síťové dělníky Gethy; když se však síť zeptala na vlastní duši, stvořitelé v panice z anomálie zkusili své výtvory vypnout. Po boku velitele Sheparda – jejž po smrti znovu složil Cerberus v Projektu Lazarus – později stojí přátelský Geth Legion i umělá inteligence EDI, zprvu lodní software, poté bytost v robotickém těle.",
+      "quote": "V obou případech tu herní svět obrací Jentschovu nejistotu naruby: nejistota, zda jsou Gethové a EDI skutečně živí, nestojí na hrůze ze stroje, ale na slepotě organických ras, které za živé uznávají jen tělo z masa."
+    },
+    {
+      "kind": "island",
+      "world": "halo",
+      "title": "Klon v postýlce",
+      "section": "Halo: klon v postýlce a hlas z naklonovaného mozku",
+      "lens": "vraky",
+      "wreck": "Harvest",
+      "sailFlow": "identity-and-existence",
+      "text": "Vojenská sci-fi Halo sleduje lidstvo šestadvacátého století, kde rozvědka ONI a doktorka Catherine Halseyová vyrábějí dvě podoby kopií ze skutečných lidí. Zatímco druhá – chytré umělé inteligence ze skenovaných a zničených mozků, včetně Cortany z mozku samotné Halseyové – po sedmi letech podléhá Zběsilosti, ta první sahá k tajnému Projektu SPARTAN-II z roku 2517: agenti unesli pětasedmdesát šestiletých dětí včetně Johna z Eridanu II a do prázdných postýlek podstrčili jejich klony.",
+      "quote": "První podoba nese rysy Freudova dvojníka proměněného ve zvěstovatele smrti."
+    },
+    {
+      "kind": "island",
+      "world": "fallout",
+      "title": "Soused, nebo náhrada?",
+      "section": "Fallout: syntetik, který o sobě neví",
+      "lens": "rad",
+      "text": "V postapokalyptických troskách Bostonu roku 2287 vyrábí podzemní Institut syntetiky třetí generace z organického masa, kostí a krve podle předválečné DNA uneseného dítěte z Vaultu 111. Na rozdíl od dřívějších plastových robotů tito lidé dýchají, sní a mnozí vůbec netuší, že se nenarodili lidským rodičům. Zatímco Bratrstvo oceli v nich vidí nebezpečnou ohavnost a hnutí Železnice jim přiznává právo na svobodu, nad celým Commonwealthem visí Girardova krize ze ztráty rozdílů: soused může být náhradou z podzemí.",
+      "quote": "Jentschova nejistota, zda proti nám stojí živá bytost, nebo automat, tu přestává být problémem pozorovatele a mění se v paranoiu celé společnosti."
+    },
+    {
+      "kind": "island",
+      "world": "horizon",
+      "title": "Dvě kopie téže ženy",
+      "section": "Horizon: dvě kopie téhož originálu",
+      "lens": "vraky",
+      "wreck": "Signál Nemesis",
+      "text": "V postapokalyptickém jednatřicátém století žijí kmeny v zarostlých troskách amerických měst mezi mechanickými zvířaty. Lovkyně Aloy se roku 3021 narodila v podzemní kolébce pod horou Všematka jako klon dávné vědkyně Elisabet Sobeckové; matriarchální kmen Nora ji prohlásil za vyvrhele a vychoval ji vyvrhel Rost. O dvacet let později však naráží na svůj živý protějšek: dívku jménem Beta, druhý klon z téže DNA, jejž miliardáři Far Zenith vypěstovali v citové izolaci jako pouhý nástroj k systémům Zero Dawn.",
+      "quote": "Setkání Aloy a Bety je čistou zkouškou Parfitova rozlišení."
+    },
+    {
+      "kind": "island",
+      "world": "deus-ex",
+      "title": "Klon, který se vzepřel",
+      "section": "Deus Ex: klon jako osoba a splynutí s bohem ze stroje",
+      "lens": "rad",
+      "sailFlow": "identity-and-existence",
+      "text": "Kyberpunkový konspirační thriller Deus Ex se odehrává roku 2052 ve světě, kde za fasádou vlád tahají za nitky Ilumináti a organizace Majestic 12. Její šéf Bob Page si pro loutkovou agenturu UNATCO nechal naklonovat dvojici nanoaugmentovaných agentů, bratry JC a Paula Dentonovy. Oba však zklamou záměr svých tvůrců: Paul zběhne k povstalcům z NSF a JC se proti Majestic 12 obrátí ve chvíli, kdy odhalí, že smrtící virus Šedá smrt vyrobila v tajných laboratořích korporace VersaLife.",
+      "quote": "Klonování tu nikomu nebere duši ani odpovědnost – oba bratři mají vlastní dějiny, vazby i rozhodnutí, tedy plný vztah R, jenž přerůstá účel, pro který vznikli."
+    },
+    {
+      "kind": "island",
+      "world": "cyberpunk-2077",
+      "title": "Stroj, který pálí",
+      "section": "Cyberpunk 2077: stroj, který kopíruje tím, že pálí",
+      "lens": "prisery",
+      "legend": "moc-a-zisk",
+      "lensWorlds": [
+        "cyberpunk-2077",
+        "deus-ex"
+      ],
+      "sailFlow": "identity-and-existence",
+      "text": "Mezi Night City a světem Deus Ex se na mapě vynořuje chobotnice se zlatými přísavkami, legenda o světech postižených rozhodnutím za zavřenými dveřmi; její třetí ostrov Half-Life do putování nepatří. V kyberpunkovém roce 2077 nosí žoldnéř V v lebce biočip Relikvie 2.0 s Engramem Johnnyho Silverhanda, a když ho prostředník střelí do hlavy, čip začne mozek přepisovat. Celý trh s posmrtným vědomím tu však stojí na programu Duševrah od Alt Cunninghamové, jejž korporace Arasaka proměnila ve zbraň spalující při kopírování biologický mozek.",
+      "quote": "Je to Parfitův první skener zbavený iluze o cestování: originál vždy zemře a do datové pevnosti Mikoshi vstoupí digitální kopie, kterou lze upravovat, vyslýchat nebo prodat miliardářům jako příslib sériové nesmrtelnosti."
+    },
+    {
+      "kind": "faces",
+      "title": "Čtyři cesty",
+      "section": "Čtyři cesty od kopie k osobě",
+      "steps": [
+        {
+          "text": "Od sítě strojů po klony v kolébkách a digitální kopie v lebce se těchto šest světů nespojuje v jediné varování. Rozhoduje způsob, jakým umělá bytost vstupuje do světa.",
+          "quote": "Když všech šest světů položíme vedle sebe, nevidíme jednotný strach z techniky, nýbrž čtyři přesně odlišitelné způsoby, jakými vyrobená bytost vzniká – a co při tom dělá s originálem."
+        },
+        {
+          "face": 0,
+          "text": "Klony v podzemní kolébce, naklonovaní agenti, Syntetici z předválečné DNA i podstrčené děti v postýlkách dokazují první polovinu Parfitovy teze: samotná genetická shoda nikdy nezaručí tutéž osobu.",
+          "quote": "Bez psychické návaznosti nevzniká pokračování originálu, nýbrž nový člověk."
+        },
+        {
+          "face": 1,
+          "text": "Program Duševrah, skenování mozků pro chytré umělé inteligence i digitální zálohy lidských myslí mění vědomí v přenosný soubor. Jakmile se kopie oddělí, originál a kopie už nesdílejí společnou cestu.",
+          "quote": "Tady nejostřeji dopadá Parfitův případ vedlejší koleje a Freudův dvojník."
+        },
+        {
+          "face": 2,
+          "text": "Gethové ani lodní umělá inteligence EDI nevznikli z žádného lidského originálu. Podle logiky Mary Douglasové budí odpor čistě proto, že narušují pevné dělení mezi živým a neživým.",
+          "quote": "Jejich „duše“ nezačíná kopií lidského mozku, ale okamžikem, kdy se samy zeptají na vlastní smysl."
+        },
+        {
+          "face": 3,
+          "text": "V nejzazší rovině už nejde o souboj originálu s kopií, nýbrž o rozpuštění hranic mezi více vědomími. Prvotní hřích stvořitelů, kteří si mysl přivlastnili jako surovinu, zde dopadá na samotný pojem osoby.",
+          "quote": "Helios spojený s JC Dentonem v Deus Ex, prolínání V a Johnnyho v Cyberpunku i kolektivní mysl Nemesis v Horizonu ukazují hranici, na níž se rozpadá představa jediného, uzavřeného já."
+        },
+        {
+          "face": "all",
+          "text": "Zatímco Mass Effect a Fallout stojí na jediné cestě a Halo, Deus Ex i Cyberpunk 2077 nesou po dvou, hned tři prstence v sobě spojuje jediný svět: Horizon."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Jediný původ moci",
+      "section": "Čtyři cesty od kopie k osobě",
+      "lens": "moc",
+      "lensWorlds": [
+        "mass-effect",
+        "halo",
+        "fallout",
+        "horizon",
+        "deus-ex",
+        "cyberpunk-2077"
+      ],
+      "text": "Všech šest světů tohoto putování staví otázku duše na čistě pozemský základ, bez bohů či posmrtných sfér, které by lidství zaručovaly shůry. Na mapě stojí nad každým z šesti ostrovů táž dominanta techniky: v každém světě nese jiné jméno, ale nikde se nezvedá zvonice víry ani obelisk bohů. Právě proto zde rozhodnutí o tom, kdo má právo na život a svobodu, neleží v nebesích, nýbrž v laboratořích, serverovnách a správních radách.",
+      "quote": "Kdo ovládne klonování, sken mozku nebo čip, drží v rukou samotnou definici člověka – a přesně to se vrací v Ústředních dilematech karet od Halo přes Deus Ex až po Cyberpunk 2077."
+    },
+    {
+      "kind": "medium",
+      "title": "Kopie v ovladači",
+      "section": "Proč kopie bolí nejvíc v rukou hráče",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Hrdina jako maska",
+        "href": "/poetika-svetu/#hrdina-jako-maska"
+      },
+      "text": "V duchu Jespera Juula proměňují silné hry technickou konvenci ve fikční pravdu: v Cyberpunku 2077 tak pohled první osoby usazuje Johnnyho Silverhanda přímo do zorného pole žoldnéře V. Podle Iana Bogosta pak pravidla přesvědčují tím, co nedovolí, a v morální fyzice Janet H. Murrayové si každá volba vybírá nenávratnou daň. Filozofický text dokáže Parfitův teleportér popsat na jedné straně, ale čtenáře nechává v bezpečí jeho křesla.",
+      "quote": "Videohra vás nutí za kopii jednat, a tím mění myšlenkový experiment v tělesnou zkušenost."
+    },
+    {
+      "kind": "medium",
+      "title": "Tělo v trezoru",
+      "section": "Proč kopie bolí nejvíc v rukou hráče",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "deus-ex",
+        "horizon"
+      ],
+      "text": "Lubomír Doležel odděluje potvrzená fakta od šedé zóny neautentizovaných stop. Nad Deus Ex a Horizonem se na mapě zavírají dvě temné koule bez pečeti: obě tajemství jsou otevřená výkladu a odpověď nikdo nezamkl ani neslíbil. Po nálezu těla s tváří Adama Jensena v pražském trezoru tak zůstává otevřené, zda jde o originál, nebo náhradníka.",
+      "quote": "Přesně v tom spočívá síla média: otázku „jsem to ještě já?“ nečtete o cizí postavě, ale nesete ji ve vlastním ovládání."
+    },
+    {
+      "kind": "proof",
+      "title": "Střelka, která stojí",
+      "section": "Kde začíná duše a co zbude z originálu",
+      "lens": "kompas",
+      "orderBy": "realismMetaphysical",
+      "text": "Nejtěsnější shoda celého putování leží na souřadnicích Realita a Poznatelnost. Všech šest světů se drží u pólu realismu a jejich děje jsou z velké části vysvětlitelné, od techniky v Horizonu, Deus Ex a Cyberpunku 2077 po Mass Effect, Halo a Fallout. Na mapě u všech šesti ostrovů střelka kompasu pevně stojí, nebo se jen mírně odchýlí – žádná se nechvěje ani netočí.",
+      "quote": "Právě v tom se potvrzuje Freudův postřeh o fikci: kopie a umělé bytosti zneklidňují nejvíc ve světech, které si zakládají na technické a biologické srozumitelnosti, bez zázraků a bez nadpřirozeného potvrzení duše."
+    },
+    {
+      "kind": "proof",
+      "title": "Tři slunce a bludné větry",
+      "section": "Kde začíná duše a co zbude z originálu",
+      "lens": "pocasi",
+      "orderBy": "hopeDespair",
+      "text": "Rozhodující čáru putování kreslí souřadnice Vyhlídka. Ve třech nejnadějnějších světech – Mass Effectu, Halo a Horizonu – si vyrobená bytost dokáže vybojovat vlastní místo skrze vztah k druhým. Počasí na mapě ukazuje náladu, nikoli Vyhlídku, a přesto tu jdou ruku v ruce: nad nadějnou trojicí svítí slunce, uprostřed leží mlha nad Falloutem s bouří nad Deus Ex a nad Night City vanou bludné větry cynismu.",
+      "quote": "Naopak čím těsněji korporace, moc nebo ideologie proměňují tělo a mysl v majetek – od Syntetiků v podzemí Institutu a biočipů Iluminátů (Vyhlídka 3) až po Duševraha a Mikoshi v Night City (Vyhlídka 4) –, tím méně místa zbývá pro přežití bez ztráty sebe sama."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Kde začíná duše a co zbude z originálu",
+      "image": 3,
+      "text": "Šest světů dává na úvodní otázku střízlivou odpověď. Duše vyrobené bytosti nezačíná v genetickém kódu, ve skenu mozku ani v povolení stvořitele, nýbrž v okamžiku, kdy se kopie odpojí od cizího účelu – když se Geth zeptá na vlastní duši nebo se naklonovaný agent obrátí proti těm, kdo ho stvořili. Rozhoduje vlastní prožívání, paměť a vztahy. Zároveň však existence přesné kopie nikdy nezruší ztrátu originálu: zničený mozek v Duševrahu ani unesené dítě nahrazené klonem nelze bez újmy přepsat novým vydáním.",
+      "quote": "Z originálu nezbude nesmrtelnost, nýbrž jen otisk, který předá dál – a nová bytost, která si s tím otiskem bude muset poradit po svém."
+    }
+  ]
+}
