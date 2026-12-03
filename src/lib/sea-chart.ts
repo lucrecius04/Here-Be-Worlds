@@ -830,3 +830,90 @@ export function wreckSpots(isl: ChartIsland, rings: number[], lines: number, myt
     return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, angle };
   });
 }
+
+/* ---------- názvy krajů po oblouku (2026-12-03, majitel) ---------- */
+
+/** Písmo názvu kraje po oblouku (jednotky mapy): menší než dřívější dvouřádkový štítek. */
+export const REGION_ARC_FONT = 22;
+
+/** Překážka pro jména krajů: kruh (ostrov s hloubkou, jméno ostrova, růžice, kartuše…). */
+export type ArcObstacle = { x: number; y: number; r: number };
+
+export type RegionArc = {
+  /** Cesta pro `<textPath>` (zleva doprava, text na ní stojí). */
+  d: string;
+  /** Malé obdélníky kolem písmen (aby se jim vyhnula jména ostrovů) a obrys celého jména. */
+  boxes: Array<[number, number, number, number]>;
+  bbox: [number, number, number, number];
+  /** Středy písmen (pro další jména krajů jako překážka). */
+  glyphs: Array<[number, number]>;
+};
+
+/**
+ * Jméno kraje jako na starých mapách: jeden řádek po mírném oblouku ve volné vodě u jeho ostrovů, místo
+ * dvouřádkového štítku přes ostrovy. Zkouší oblouky kolem `prefer` (dřívější poloha štítku), nakloněné nejvýš
+ * o 30° a prohnuté nahoru i dolů; vítězí ten s největší vůlí k ostrovům, jejich jménům a výzdobě mapy,
+ * blíž k `prefer` a méně nakloněný.
+ */
+export function regionArc(text: string, prefer: [number, number], obstacles: ArcObstacle[], font = REGION_ARC_FONT): RegionArc {
+  const L = text.length * font * 0.86;
+  const glyphR = font * 0.42;
+  const margin = 46;
+  let best: { score: number; p0: [number, number]; c: [number, number]; p2: [number, number]; q: Array<[number, number]> } | null = null;
+  for (let dy = -200; dy <= 200; dy += 14) {
+    for (let dx = -240; dx <= 240; dx += 14) {
+      const cx = prefer[0] + dx;
+      const cy = prefer[1] + dy;
+      for (let deg = -30; deg <= 30; deg += 6) {
+        const a = (deg * Math.PI) / 180;
+        const ux = Math.cos(a);
+        const uy = Math.sin(a);
+        // „nahoru“ vůči textu (písmena stojí na cestě)
+        const upx = uy;
+        const upy = -ux;
+        for (const bend of [-0.1, -0.05, 0, 0.05, 0.1]) {
+          const p0: [number, number] = [cx - (ux * L) / 2, cy - (uy * L) / 2];
+          const p2: [number, number] = [cx + (ux * L) / 2, cy + (uy * L) / 2];
+          // kontrolní bod kvadratické křivky: prohnutí `bend` (podíl délky) směrem nahoru (záporné = dolů)
+          const c: [number, number] = [cx + upx * bend * L * 2, cy + upy * bend * L * 2];
+          const q: Array<[number, number]> = [];
+          let out = false;
+          for (let k = 0; k <= 16; k += 1) {
+            const t = k / 16;
+            const x = (1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p2[0];
+            const y = (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p2[1];
+            const gx = x + upx * font * 0.34;
+            const gy = y + upy * font * 0.34;
+            if (gx < margin || gx > CHART_W - margin || gy < margin + font * 0.5 || gy > CHART_H - margin) out = true;
+            q.push([gx, gy]);
+          }
+          if (out) continue;
+          let clear = Infinity;
+          for (const [gx, gy] of q) {
+            for (const o of obstacles) {
+              const d = Math.hypot(gx - o.x, gy - o.y) - o.r - glyphR;
+              if (d < clear) clear = d;
+            }
+          }
+          const score = Math.min(clear, 26) * 2 - Math.hypot(dx, dy) * 0.11 - Math.abs(deg) * 0.35 + (bend ? 2 : 0) - (clear < 0 ? 400 : 0);
+          if (!best || score > best.score) best = { score, p0, c, p2, q };
+        }
+      }
+    }
+  }
+  const b = best!;
+  const f = (v: number) => Math.round(v * 10) / 10;
+  const boxes = b.q.map(([x, y]) => [x - font * 0.5, y - font * 0.55, x + font * 0.5, y + font * 0.55] as [number, number, number, number]);
+  const bbox: [number, number, number, number] = [
+    Math.min(...boxes.map((x) => x[0])),
+    Math.min(...boxes.map((x) => x[1])),
+    Math.max(...boxes.map((x) => x[2])),
+    Math.max(...boxes.map((x) => x[3])),
+  ];
+  return {
+    d: `M${f(b.p0[0])} ${f(b.p0[1])}Q${f(b.c[0])} ${f(b.c[1])} ${f(b.p2[0])} ${f(b.p2[1])}`,
+    boxes: boxes.map((x) => x.map(f) as [number, number, number, number]),
+    bbox: bbox.map(f) as [number, number, number, number],
+    glyphs: b.q.map(([x, y]) => [f(x), f(y)] as [number, number]),
+  };
+}

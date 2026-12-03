@@ -126,6 +126,15 @@ export const LENSES: Array<{ id: LensId; group: number; label: LocalizedString; 
   { id: 'prisery', group: 4, label: { cs: 'Příšery', en: 'Monsters' }, question: { cs: 'Co si sousední světy vyprávějí podobně?', en: 'What story do neighbouring worlds share?' }, measures: { cs: 'společný motiv', en: 'shared motif' } },
 ];
 
+/** Nadpisy skupin pohledů v liště (2026-12-03, majitel): čtenář hned vidí, že pohledy mají logiku. */
+export const LENS_GROUPS: Record<number, LocalizedString> = {
+  0: { cs: 'Základ', en: 'Base' },
+  1: { cs: 'Nad ostrovem', en: 'Above the island' },
+  2: { cs: 'Souřadnice', en: 'Coordinates' },
+  3: { cs: 'Mezi ostrovy', en: 'Between islands' },
+  4: { cs: 'Pod hladinou', en: 'Below the surface' },
+};
+
 export const isLens = (v: string | null | undefined): v is LensId => LENSES.some((l) => l.id === v);
 
 /** Vody kolem ostrova podle Morálky 1–5 (jednoznačné → komplexní): slovo do legendy pohledu Vody. */

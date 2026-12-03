@@ -17,9 +17,9 @@ import type { LocalizedString } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
-import { CHART_W, CHART_H, beaconSpot, buoySpot, harbourPlan, islandShape, REGION_FONT, REGION_TRACK, voyageLegs, waterRings } from '../../lib/sea-chart';
-import type { FogSpec, Harbour, IslandShape } from '../../lib/sea-chart';
-import { CLIMATES, LENSES, LENS_HUES, ORDERS, isLens } from '../../lib/sea-signs';
+import { CHART_W, CHART_H, beaconSpot, buoySpot, harbourPlan, islandShape, REGION_ARC_FONT, REGION_TRACK, voyageLegs, waterRings } from '../../lib/sea-chart';
+import type { FogSpec, Harbour, IslandShape, RegionArc } from '../../lib/sea-chart';
+import { CLIMATES, LENSES, LENS_GROUPS, LENS_HUES, ORDERS, isLens } from '../../lib/sea-signs';
 
 import type { Climate, Landmark, LensId, Order } from '../../lib/sea-signs';
 import { LensIcon, LensKey, LensMarks, LensNote, lensGroups, lensValues } from './lenses';
@@ -38,6 +38,7 @@ import { BuoyGlyph, ChartingFog, ChartingMark, ChartingNote, EMERGE_MS, revealDa
 import { featuredWorldIndex } from '../../lib/calendar';
 import { DebugPanel } from './DebugPanel';
 import VoyagePicker from './VoyagePicker';
+import LensPicker from './LensPicker';
 import { axisPoleLabel } from '../discovery/MiniAxes';
 import axesMeta from '../../../data/meta/axes.json';
 import type { TrailImage } from '../../lib/trail-images';
@@ -189,6 +190,8 @@ type Region = {
   short?: LocalizedString;
   linesCs: string[];
   linesEn: string[];
+  /** Jméno kraje po oblouku ve volné vodě (2026-12-03), pro každý jazyk zvlášť. */
+  arc: { cs: RegionArc; en: RegionArc };
   x: number;
   y: number;
   light: string;
@@ -2830,6 +2833,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         (i.id === selected ? 1000 : 0) +
         (i.id === hovered ? 900 : 0) +
         (i.id === stopId ? 800 : 0) +
+        (sceneSet?.has(i.id) ? 700 : 0) +
         (sel?.kin.some((k) => k.id === i.id) ? 500 : 0) +
         (focusIds?.has(i.id) ? 200 : 0) +
         (i.iconic ? 100 : 0) +
@@ -2852,12 +2856,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         boxes.push([b.x - bw / 2, b.y - 19 * k, b.x + bw / 2, b.y + 4 * k]);
       }
     }
-    const regionBoxes = regions.map((r) => {
-      const lines = locale === 'cs' ? r.linesCs : r.linesEn;
-      const w = Math.max(...lines.map((l) => l.length)) * REGION_FONT * (0.72 + REGION_TRACK);
-      const h = lines.length * REGION_FONT * 1.25;
-      return [r.x - w / 2, r.y - h / 2, r.x + w / 2, r.y + h / 2] as [number, number, number, number];
-    });
+    const regionBoxes = regions.flatMap((r) => r.arc[locale === 'cs' ? 'cs' : 'en'].boxes);
     const out: Array<{ i: Island; x: number; y: number; strong: boolean }> = [];
     const visible = (x: number, y: number) => x > drawn.x - 40 && x < drawn.x + layerW * drawn.u + 40 && y > drawn.y - 40 && y < drawn.y + layerH * drawn.u + 40;
     for (const i of order) {
@@ -2867,7 +2866,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       const sh = shapes.get(i.id)!;
       const y = sh.foot + nameSize * 1.25;
       const box: [number, number, number, number] = [i.x - w / 2 - 2 * upp, y - nameSize, i.x + w / 2 + 2 * upp, y + nameSize * 0.3];
-      const must = i.id === selected || i.id === hovered || i.id === stopId;
+      // ostrovy scény plavby mají jméno vždy (na telefonu se jinak nevešlo a štítek důkazu visel bez jména)
+      const must = i.id === selected || i.id === hovered || i.id === stopId || Boolean(sceneSet?.has(i.id));
       const kinOfSel = Boolean(sel?.kin.some((k) => k.id === i.id));
       const hit = (b: [number, number, number, number]) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1];
       // jména krajů jsou vidět jen v pohledu Ostrovy, jinde místo nezabírají
@@ -2883,7 +2883,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       });
     }
     return out;
-  }, [islands, selected, hovered, stopId, sel, focusIds, regions, locale, drawn, layerW, layerH, nameSize, upp, shapes, lensOn, charting, lens, activeTrail, buoys, buoyPx]);
+  }, [islands, selected, hovered, stopId, sel, focusIds, regions, locale, drawn, layerW, layerH, nameSize, upp, shapes, lensOn, charting, lens, activeTrail, buoys, buoyPx, sceneSet]);
 
   // Loxodromy k nejbližším příbuzným vybraného ostrova.
   const kinLines = useMemo(() => {
@@ -2977,21 +2977,35 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       <div className={`sc-stage${immersive ? ' is-immersive' : ''}${short ? ' is-short' : ''}${activeTrail ? ' is-voyage' : ''}`} ref={stageRef}>
       <DebugPanel target={wrapRef} />
       <div className="sc-bar">
+        {/* pohledy po skupinách s nadpisem (2026-12-03, majitel); na telefonu rozbalovací výběr LensPicker */}
         <div className="sc-lenses" role="toolbar" aria-label={locale === 'cs' ? 'Pohledy mapy' : 'Chart lenses'}>
-          {LENSES.filter((l) => l.id !== 'prisery' || legends.length).map((l, k, all) => (
-            <button
-              key={l.id}
-              type="button"
-              className={`sc-lens${lens === l.id && !activeTrail ? ' is-active' : ''}${k > 0 && all[k - 1].group !== l.group ? ' is-group' : ''}`}
-              onClick={() => chooseLens(l.id)}
-              aria-pressed={lens === l.id && !activeTrail}
-              title={t(l.question, locale)}
-            >
-              <LensIcon id={l.id} />
-              {t(l.label, locale)}
-            </button>
-          ))}
+          {(() => {
+            const list = LENSES.filter((l) => l.id !== 'prisery' || legends.length);
+            return [...new Set(list.map((l) => l.group))].map((g) => (
+              <div key={g} className="sc-lens-group">
+                <span className="sc-lens-group__label">{t(LENS_GROUPS[g], locale)}</span>
+                <div className="sc-lens-group__items">
+                  {list
+                    .filter((l) => l.group === g)
+                    .map((l) => (
+                      <button
+                        key={l.id}
+                        type="button"
+                        className={`sc-lens${lens === l.id && !activeTrail ? ' is-active' : ''}`}
+                        onClick={() => chooseLens(l.id)}
+                        aria-pressed={lens === l.id && !activeTrail}
+                        title={t(l.question, locale)}
+                      >
+                        <LensIcon id={l.id} />
+                        {t(l.label, locale)}
+                      </button>
+                    ))}
+                </div>
+              </div>
+            ));
+          })()}
         </div>
+        <LensPicker lens={lens} active={!activeTrail} hasMonsters={legends.length > 0} onPick={chooseLens} locale={locale} />
         <VoyagePicker
           trails={trails}
           points={islandPoints}
@@ -3113,30 +3127,26 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
 
           <g className={`sc-regions${focusIds ? ' is-muted' : ''}`} style={{ '--sc-regions-fade': regionLabelOpacity } as CSSProperties} aria-hidden="true">
             {regions.map((r) => {
-              const lines = locale === 'cs' ? r.linesCs : r.linesEn;
+              const arc = r.arc[locale === 'cs' ? 'cs' : 'en'];
               const active = region === r.id || selRegion?.id === r.id;
-              // odhad obrysu jména (s rezervou): znak zabere nejvýš písmo × (1 + proklad)
-              const half = (Math.max(...lines.map((l) => l.length)) * REGION_FONT * (1 + REGION_TRACK)) / 2 + REGION_FONT;
-              const tall = lines.length * REGION_FONT * 1.25;
-              if (!inLayer(r.x - half, r.y - tall, r.x + half, r.y + tall)) return null;
+              if (!inLayer(...arc.bbox)) return null;
+              const label = locale === 'cs' ? (r.short?.cs ?? r.title.cs ?? r.title.en) : (r.short?.en ?? r.title.en);
               return (
-                <text
-                  key={r.id}
-                  className={`sc-region${active ? ' is-active' : ''}`}
-                  style={{
-                    ...hueStyle(r.light, r.dark),
-                    fontSize: REGION_FONT,
-                    letterSpacing: `${REGION_TRACK}em`,
-                  }}
-                  x={r.x}
-                  y={r.y - ((lines.length - 1) * REGION_FONT * 1.25) / 2 + REGION_FONT * 0.36}
-                >
-                  {lines.map((l, k) => (
-                    <tspan key={k} x={r.x} dy={k === 0 ? 0 : REGION_FONT * 1.25}>
-                      {l}
-                    </tspan>
-                  ))}
-                </text>
+                <g key={r.id}>
+                  <path id={`sc-rg-${r.id}`} d={arc.d} fill="none" stroke="none" />
+                  <text
+                    className={`sc-region${active ? ' is-active' : ''}`}
+                    style={{
+                      ...hueStyle(r.light, r.dark),
+                      fontSize: REGION_ARC_FONT,
+                      letterSpacing: `${REGION_TRACK}em`,
+                    }}
+                  >
+                    <textPath href={`#sc-rg-${r.id}`} startOffset="50%">
+                      {label}
+                    </textPath>
+                  </text>
+                </g>
               );
             })}
           </g>

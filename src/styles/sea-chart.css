@@ -57,7 +57,63 @@
   flex: 1 1 100%;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.15rem 1.6rem;
+  align-items: flex-end;
+  gap: 0.6rem 0;
+  /* každá skupina má linku vlevo; ta první v každém řádku (i po zalomení) se schová za levý okraj */
+  margin-left: calc(-1 * var(--sc-lg-pad) - 1px);
+  clip-path: inset(-0.5rem 0 -0.5rem calc(var(--sc-lg-pad) + 1px));
+  --sc-lg-pad: 1.5rem;
+}
+
+@media (max-width: 1240px) {
+  .sc-lenses {
+    --sc-lg-pad: 1.1rem;
+  }
+}
+
+/* skupiny pohledů s nadpisem (2026-12-03, majitel): mono nadpis s linkou jako závorka nad svými pohledy,
+   mezi skupinami svislá linka */
+.sc-lens-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0 var(--sc-lg-pad);
+  border-left: 1px solid color-mix(in srgb, var(--sc-ink) 28%, transparent);
+}
+
+.sc-lens-group__label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+  white-space: nowrap;
+}
+
+.sc-lens-group__label::after {
+  content: '';
+  flex: 1;
+  min-width: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--sc-ink) 22%, transparent);
+}
+
+.sc-lens-group__items {
+  display: flex;
+  gap: 0 1.3rem;
+}
+
+@media (max-width: 1240px) {
+  .sc-lens-group__items {
+    gap: 0 1rem;
+  }
+}
+
+/* výběr pohledu na telefonu (LensPicker), na počítači schovaný */
+.sc-lens-pick {
+  display: none;
 }
 
 .sc-lens {
@@ -74,21 +130,6 @@
   white-space: nowrap;
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s;
-}
-
-/* skupiny pohledů oddělené tenkou svislou linkou: základ · nad ostrovem · souřadnice · mezi ostrovy · pod hladinou */
-.sc-lens.is-group {
-  position: relative;
-}
-
-.sc-lens.is-group::before {
-  content: '';
-  position: absolute;
-  left: -0.85rem;
-  top: 0.3rem;
-  bottom: 0.4rem;
-  /* výraznější než běžná linka (2026-12-02, majitel: skoro nebyla vidět) */
-  border-left: 1.5px solid color-mix(in srgb, var(--sc-ink) 45%, transparent);
 }
 
 .sc-lens:hover,
@@ -1333,18 +1374,13 @@
     flex-basis: auto;
   }
 
+  /* na telefonu místo řádku pohledů rozbalovací výběr se skupinami (2026-12-03) */
   .sc-lenses {
-    flex: 0 0 auto;
-    flex-wrap: nowrap;
-    gap: 0 1.25rem;
-    /* řádek pohledů je širší než telefon: posouvá se do strany, stránku nesmí rozšířit (jinak se celá stránka
-       na telefonu oddálí a mapa se kreslí ve větším rozlišení) */
-    min-width: 0;
-    max-width: calc(100% + 2 * var(--frame-pad-x, 1.25rem));
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin: 0 calc(-1 * var(--frame-pad-x, 1.25rem));
-    padding: 0 var(--frame-pad-x, 1.25rem);
+    display: none;
+  }
+
+  .sc-lens-pick {
+    display: flex;
   }
 
   .sc-bar .sc-full-btn {
@@ -2234,14 +2270,12 @@ html.sc-locked body {
 
   /* v celé obrazovce na telefonu pohledy (posuvný řádek), plavba a zavřít; při plavbě pohledy mizí */
   .sc-stage.is-immersive .sc-search,
-  .sc-stage.is-immersive.is-voyage .sc-lenses {
+  .sc-stage.is-immersive.is-voyage .sc-lens-pick {
     display: none;
   }
 
-  .sc-stage.is-immersive .sc-lenses {
-    flex: 1 1 100%;
-    margin: 0 -1rem;
-    padding: 0 1rem;
+  .sc-stage.is-immersive .sc-lens-pick {
+    flex: 1 1 10rem;
   }
 
   .sc-stage.is-immersive .sc-voyage-pick {
@@ -2309,19 +2343,14 @@ html.sc-locked body {
 }
 
 .sc-stage.is-short.is-immersive .sc-search,
-.sc-stage.is-short.is-immersive.is-voyage .sc-lenses {
+.sc-stage.is-short.is-immersive .sc-lenses,
+.sc-stage.is-short.is-immersive.is-voyage .sc-lens-pick {
   display: none;
 }
 
-.sc-stage.is-short.is-immersive .sc-lenses {
-  flex: 1 1 auto;
-  flex-wrap: nowrap;
-  gap: 0 1rem;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin: 0;
-  padding: 0;
+.sc-stage.is-short.is-immersive:not(.is-voyage) .sc-lens-pick {
+  display: flex;
+  flex: 0 1 14rem;
 }
 
 .sc-stage.is-short.is-immersive:not(.is-voyage) .sc-voyage-pick {
@@ -4830,4 +4859,93 @@ html.sc-locked body {
   fill: var(--hue, var(--sc-gold));
   stroke: var(--color-tile);
   stroke-width: 1.5;
+}
+
+/* ---------- výběr pohledu na telefonu (LensPicker, 2026-12-03) ---------- */
+.sc-lens-pick {
+  position: relative;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.sc-lens-pick__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1;
+  padding: 0.4rem 1.4rem 0.45rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  background-color: transparent;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 9px) 55%,
+    calc(100% - 4px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--sc-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sc-lens-pick__panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 30;
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: 64svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem 1rem 0.75rem;
+  background: var(--color-tile);
+  border: 1px solid var(--color-line);
+  border-top: 2px solid var(--sc-ink);
+  animation: sc-card-in 0.2s ease-out;
+}
+
+.sc-lens-pick__group + .sc-lens-pick__group {
+  border-top: 1px solid var(--color-line);
+}
+
+.sc-lens-pick__head {
+  margin: 0.55rem 0 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+
+.sc-lens-pick__item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.45rem 0 0.45rem 0.5rem;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--sc-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sc-lens-pick__item.is-active {
+  border-left-color: var(--sc-ink);
+  font-weight: 600;
+}
+
+.sc-lens-pick__measures {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--sc-muted);
 }
