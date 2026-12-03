@@ -1,0 +1,191 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Pod lhostejnými hvězdami (scénář)“.",
+  "trail": "indifferent-stars",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Cesta přesahu a rozpadu",
+      "worlds": [
+        "bloodborne",
+        "soma"
+      ]
+    },
+    {
+      "label": "Cesta hráze a kontroly",
+      "worlds": [
+        "warhammer-40k",
+        "control",
+        "mass-effect",
+        "outer-wilds"
+      ]
+    },
+    {
+      "label": "Cesta pojmového průlomu a přijetí",
+      "worlds": [
+        "outer-wilds",
+        "soma",
+        "control"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Vesmír vás nechce zabít ze zloby; vesmír jen dýchá a vy jste se zrovna nadechli v jeho poslední minutě.",
+        "source": "Kronika Táboráku",
+        "world": "outer-wilds"
+      },
+      "text": "Lidé si dlouho představovali vesmír jako soudní síň nebo bojiště, kde má každá katastrofa pachatele. Mnohem těžší je však prostor, který se na člověka ani nepodívá: planety v něm stárnou, civilizace mizí vedlejším pohybem cizích sil a nahoře nikdo nepočítá modlitby. Šest herních světů od gotického hororu a podmořského sci-fi přes válečnou space operu až po kosmickou archeologii klade tváří v tvář tomuto tichu jedinou otázku: co si člověk počne s poznáním, že pro vesmír nic neznamená?",
+      "quote": "Odpovědi se táhnou od šílenství a totalitní křeče až po tichou píseň u táboráku – a každá z nich prozrazuje, kolik pravdy svět dovolí unést, aniž by se člověk rozpadl."
+    },
+    {
+      "kind": "frame",
+      "title": "Ticho nad lidským měřítkem",
+      "section": "Ticho nad lidským měřítkem",
+      "text": "Teolog Rudolf Otto popsal střet s něčím „zcela jiným“ jako zážitek numinózního, jejž umění vyjadřuje tmou, tichem a prázdnotou. H. P. Lovecraft pak tento pocit přenesl do bezbožného kosmu a filozof Noël Carroll vysvětluje přitažlivost neznáma zvědavostí: v zápletce přesahovače se touha poznat nemožné vymkne kontrole. Kulturní teoretik Mark Fisher rozlišil podivné, jež narušuje náš řád podobně jako černá díra, a tísnivé, které stojí na selhání přítomnosti či nejasném původci jako u dávných megalitů.",
+      "quote": "A dodává klíčové pravidlo: tísnivé mizí s poznáním."
+    },
+    {
+      "kind": "island",
+      "world": "bloodborne",
+      "title": "Oči, které spálí lidskost",
+      "section": "Bloodborne: oči, které spálí lidskost",
+      "lens": "moc",
+      "text": "Gotický horor Bloodborne spojuje v ponurém městě Yharnam poznání kosmu se sebezničením. Mistr Willem z akademie Byrgenwerth hledal pochopení mnohorozměrných Velikých skrze Vhled a rozšíření vědomí, jeho žák Laurence sáhl po Staré krvi a učencům Školy Mensis rituál v železných klecích rovnou spálil mozky. Nad městem přitom drží iluzi obyčejné noci Rom, Tupý pavouk pod hladinou Měsíčního jezera. Jakmile bariéra padne, vyjde Rudý měsíc a na věžích katedrál se objeví mnohoruké Amygdaly, které tam visely od počátku.",
+      "quote": "V Carrollově smyslu tu poznání nemožného okamžitě vybírá svou daň: město nezměnilo podobu, jen přestalo být milosrdně cenzurované."
+    },
+    {
+      "kind": "island",
+      "world": "soma",
+      "title": "Slepá nebeská mechanika",
+      "section": "SOMA: přežití v prázdné tmě",
+      "lens": "vraky",
+      "wreck": "Kometa Telos",
+      "text": "Podmořské sci-fi SOMA nepotřebuje ke zkáze bohy ani spiknutí. Dne 12. ledna 2103 spálila povrch Země kometa Telos a naživu zůstala padesátka zaměstnanců komplexu PATHOS-II v severním Atlantiku. Staniční umělá inteligence WAU drží posádku při životě Strukturním gelem a nahráváním mozkových skenů do robotů bez ohledu na utrpení. Simon Jarrett – sám sken v těle utopené inženýrky – se s Catherine Chun pokouší ze stanice Phi vystřelit družici ARCHa, ačkoli přenos vědomí ani útěšný hod mincí neexistuje a originál vždy zůstává dole.",
+      "quote": "V našem čtení je SOMA nejstřízlivějším obrazem Ottovy tmy a prázdnoty: poslední vzdor lidstva se smrskne na družici velikosti kufříku plující k lhostejným hvězdám a na jediný osamělý hlas, který nikdo neslyší."
+    },
+    {
+      "kind": "island",
+      "world": "warhammer-40k",
+      "title": "Pozdní nájemníci",
+      "section": "Warhammer 40 000: prach mezi šedesáti miliony let",
+      "lens": "vraky",
+      "wreck": "Válka v Nebesích",
+      "text": "Válečná space opera Warhammer 40 000 líčí Impérium milionu světů: z někdejšího Císařova snu o rozumu se po Horově kacířství stala teokracie, která denně spaluje tisíc psykerů jako palivo pro maják Astronomican a čelí Tyranidům z prázdnoty. Lidstvo přitom přišlo do galaxie příliš pozdě. Její skutečná tragédie proběhla už před šedesáti miliony let, kdy Prastaří odmítli Necrontyrům věčný život, ti se zaprodali Hvězdným bohům C'tan a Válka v Nebesích zkazila Warp a zrodila v něm první Bohy Chaosu.",
+      "quote": "Kronika tuhle éru uzavírá větou, která shrnuje místo člověka v celém vesmíru: na jedné bezvýznamné modré planetě mezitím slezli ze stromů první lidoopi."
+    },
+    {
+      "kind": "island",
+      "world": "control",
+      "title": "Razítko na neuchopitelné",
+      "section": "Control: razítko na neuchopitelné",
+      "lens": "rad",
+      "text": "Nadpřirozený thriller Control čelí kosmické cizosti byrokracií a pořadači. Federální úřad pro kontrolu (FBC) sídlí od roku 1964 v Nejstarším domě na Manhattanu – ve věži bez oken, po níž oči chodců sklouznou, jejíž chodby se přestavují a základy prorůstají do cizích dimenzí jako Yggdrasil. Do cel Panoptika agenti zavírají Pozměněné předměty od smrtící ledničky po gumovou kachničku. Přesto první Ředitel Northmoor skončil zaživa v elektrárně a nástupce Trench vpustil do budovy rezonanci Zvuku, jejímž hostitelem se stal Dylan Faden.",
+      "quote": "Kontrolu nedrží ani ti, kdo úřední řád řídí shora."
+    },
+    {
+      "kind": "island",
+      "world": "mass-effect",
+      "title": "Koleje, které položil někdo jiný",
+      "section": "Mass Effect: koleje, které položil někdo jiný",
+      "lens": "moc",
+      "text": "Space opera Mass Effect začíná sebevědomě: lidstvo roku 2148 najde na Marsu protheanský archiv a vydá se ke hvězdám. Roku 2183 však velitel Shepard na planetě Virmire zjistí, že obří loď Vládce je živý Smrťák: síť Hmotnostních vysílačů i hlavní město Citadela jsou předem položenou pastí pro padesátitisíciletý cyklus vyhlazování. Dokud Vládce ztělesňoval nepochopitelný cizí řád, nesl sílu Fisherova tísnivého – jenže sága později opustila stopu temné energie ničící hvězdu Dholen.",
+      "quote": "Jakmile třetí díl Smrťáky vysvětlil jako výsledek chybného programu, tajemství se zmenšilo a tísnivost se rozplynula."
+    },
+    {
+      "kind": "island",
+      "world": "outer-wilds",
+      "title": "Poslední píseň u umírajících hvězd",
+      "section": "Outer Wilds: poslední píseň u umírajících hvězd",
+      "lens": "vraky",
+      "wreck": "Supernova",
+      "text": "Kosmická archeologie Outer Wilds zbavuje vesmír nepřítele úplně. Astronaut Nováček z rasy Krbanů se probouzí u táboráku na planetě Dřevěný krb a každých dvaadvacet minut sleduje explozi slunce. Kolem leží ruiny vyhynulých Nomaiů, které kdysi zabila kometa Vetřelec, zatímco dávní Obyvatelé Cizince umlčeli signál Oka vesmíru a utekli do simulace. Nováček se dlouho domnívá, že musí vypnout prastarou Sluneční stanici – jenže ta před čtvrtmilionem let selhala a hvězdář Chert sleduje zánik všech hvězd.",
+      "quote": "Slunce nevybuchuje kvůli zbrani, ale proto, že zestárlo a došel mu vodík."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři postoje k nezměrnému",
+      "section": "Tři postoje k nezměrnému",
+      "steps": [
+        {
+          "text": "Šest světů spojuje jediné zjištění, že člověk ve vesmíru nemá výsadní postavení. Odpovědi na toto poznání se však zásadně rozcházejí podle toho, jak se obyvatelé stavějí k vlastním mezím.",
+          "quote": "Položíme-li všech šest světů vedle sebe, ukáže se, že bezvýznamnost člověka ve vesmíru nevyvolává jedinou reakci, ale tři zřetelné strategie přežití – a každá z nich nese jiný vztah k hranicím řádu i k paměti."
+        },
+        {
+          "face": 0,
+          "text": "První postoj odmítá lidské meze. Učenci v Bloodborne sahají po vědění, na které lidský mozek nestačí, zatímco posádka v SOMĚ propadá iluzi digitální nesmrtelnosti a Kontinuity.",
+          "quote": "Kde člověk chce přerůst kosmos násilím nebo únikem z tělesnosti, přichází o vlastní tvář."
+        },
+        {
+          "face": 1,
+          "text": "Druhá strategie staví proti vnějšímu chaosu polder – hlídanou enklávu, jak ji pojmenoval John Clute: Impérium kolem majáku Astronomican, betonové Panoptikum FBC i simulaci Obyvatel Cizince. Jen Mass Effect obranu obrátil v protiútok.",
+          "quote": "Impérium se stalo opakem Císařova snu o rozumu, FBC si z vlastního úřadu postavilo vězení."
+        },
+        {
+          "face": 2,
+          "text": "John Clute odlišuje utěšující rozpoznání od sci-fi pojmového průlomu, který odhalí skutečnou podobu světa bez záruky spásy. Nevyžaduje nadlidskou moc ani zdi, ale ochotu spatřit pravdu takovou, jaká je.",
+          "quote": "Přesně tento průlom spojuje Outer Wilds, SOMU i Control v okamžiku, kdy hrdinové prohlédnou falešný rámec."
+        },
+        {
+          "face": "all",
+          "text": "Polovina ostrovů – SOMA, Control a Outer Wilds – v sobě nese hned dva různé postoje k nezměrnému, zatímco Bloodborne, Warhammer 40 000 a Mass Effect zůstávají u jediné cesty. Žádný ze šesti světů však nespojuje všechny tři."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Na hraně poznání",
+      "section": "Tři postoje k nezměrnému",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "bloodborne",
+        "soma",
+        "warhammer-40k",
+        "control",
+        "outer-wilds"
+      ],
+      "text": "Ve všech šesti světech najdeme konkrétní lidskou vinu, ale kometa Telos ani přirozené stáří hvězd nikomu nepatří – chlad vesmíru nezavinil nikdo. Na mapě nad pěti ostrovy leží koule tajemství: čtyři mezery zůstávají otevřené výkladu, jedinou u Warhammeru 40 000 zapečetili sami tvůrci. Mass Effect mezi nimi chybí, protože jeho Smrťáky třetí díl vysvětlil.",
+      "quote": "A silné světy tohoto putování zároveň nechávají svou nejhlubší mezeru otevřenou na samé hraně lidského poznání: ať jde o záměr Měsíčního přízraku, budoucnost WAU, dva vymazané Primarchy, podstatu Jesse a Dylana, nebo povahu Oka vesmíru."
+    },
+    {
+      "kind": "medium",
+      "title": "Proč hry umějí dát pocítit lidskou nicotnost",
+      "section": "Proč hry umějí dát pocítit lidskou nicotnost",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Pravidla, která vyprávějí",
+        "href": "/poetika-svetu/#pravidla-ktera-vypravi"
+      },
+      "text": "Videohry zdánlivě slibují vítězství – Jaroslav Švelch upozorňuje, že herní monstra jsou navržena tak, aby prohrála, čímž ztrácejí vznešenou cizost. Tento slib však lze záměrně zlomit třemi způsoby. Control ubírá bojovou mechaniku u nezasažitelného Astrálního bodce. SOMA i Outer Wilds přesvědčují tím, co hra nedovolí, jak to popsal Ian Bogost: pravidla nedovolí vzít kopírování zpět ani zachránit soustavu. A Bloodborne, ponořený svět bez průvodce v pojmech Farah Mendlesohnové, trestá každý krok k poznání rostoucím Vhledem.",
+      "quote": "Kniha může člověku sdělit, že vesmír je k němu lhostejný. Hra mu nejdřív vloží do rukou ovladač – a pak mu v rozhodující chvíli ukáže, že žádné tlačítko hvězdy nezastaví."
+    },
+    {
+      "kind": "proof",
+      "title": "Bez poznání nikde",
+      "section": "Co si člověk počne s poznáním, že pro vesmír nic neznamená",
+      "lens": "pocasi",
+      "orderBy": "hopeDespair",
+      "text": "Porovnání souřadnic Poznatelnost a Vyhlídka odhaluje jednosměrnou souvislost. Dva nejvíce vysvětlené světy – Mass Effect a Outer Wilds – stojí nejblíž naději, zatímco napůl vysvětlená SOMA a Warhammer 40 000 klesají k zoufalství stejně jako záhadné Bloodborne. Na mapě nad dvěma nejvysvětlenějšími ostrovy slunce proráží mraky, nad Controlem se drží mlha a tři nejzoufalejší světy nesou každý jiné počasí: dusno nad SOMOU, bludné větry nad Warhammerem a bouři nad Bloodborne, protože zoufalství nemá jedinou tvář.",
+      "quote": "Pravidlo tohoto putování tedy zní přesně takto: poznání naději nezaručí, ale bez poznání nepřišla nikde."
+    },
+    {
+      "kind": "proof",
+      "title": "Bez bohů",
+      "section": "Co si člověk počne s poznáním, že pro vesmír nic neznamená",
+      "lens": "kompas",
+      "orderBy": "realismMetaphysical",
+      "text": "Souřadnice Realita pokrývá v tomto výběru celé rozpětí od technického realismu SOMY přes sci-fi Mass Effectu, kvantové zákony Outer Wilds a nadpřirozenou byrokracii Controlu až po čisté metafyzično Bloodborne a Warhammeru 40 000. Na mapě stoupají střelky kompasů po schodech: u SOMY stojí rovně a s každým dalším ostrovem se odchylují víc, až se u Bloodborne a Warhammeru naplno točí – lhostejnost kosmu je však stejná na každém schodu. Na Měřítku vybočuje jen intimní SOMA, kde celá tíha vesmíru dopadne na jediného člověka.",
+      "quote": "Data atlasu tak potvrzují, že lhostejnost vesmíru nepotřebuje bohy ani temné dimenze: v SOMĚ stačí jediná kometa, v Outer Wilds obyčejné stáří hvězd."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Co si člověk počne s poznáním, že pro vesmír nic neznamená",
+      "text": "Šest světů dává na úvodní otázku střízlivou odpověď. Pokus dosáhnout na úroveň bohů vede k bestiálnosti nebo ke ztrátě lidství, zatímco snaha zazdít kosmos za hradbami víry, úředních formulářů či virtuální simulace promění každou ochranu v klec. J. R. R. Tolkien popsal nejvyšší bod pohádky jako eukatastrofu, radostný obrat popírající konečnou porážku; pod lhostejnými hvězdami však takový obrat buď nikdy nepřijde, nebo má podobu tichého rozloučení.",
+      "quote": "Teprve tam, kde člověk přestane od hvězd žádat soucit, přestane lhát sám sobě o hodu mincí a nesnaží se řídit neuchopitelné, zůstane něco, co mu lhostejný vesmír vzít nedokáže."
+    }
+  ]
+}
