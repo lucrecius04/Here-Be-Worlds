@@ -1,0 +1,215 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Smích nad propastí (scénář)“.",
+  "trail": "laughter",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Hráz a společenství",
+      "worlds": [
+        "hades",
+        "undertale",
+        "disco-elysium"
+      ]
+    },
+    {
+      "label": "Maska moci",
+      "worlds": [
+        "control",
+        "fallout",
+        "doom"
+      ]
+    },
+    {
+      "label": "Past a obrácený úder",
+      "worlds": [
+        "inscryption",
+        "undertale",
+        "doom"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Když nedokážete chaosu porozumět, dejte mu alespoň kulaté razítko a uložte ho do trezoru.",
+        "source": "Kronika Úřadu",
+        "world": "control"
+      },
+      "text": "Nepřetržitá vážnost v temných světech brzy otupí smysly. Sedm rozdílných herních vesmírů – od řeckého podsvětí, zjizvené detektivky a tajného úřadu přes temný karetní srub, podzemí monster a spálenou Ameriku až po pekelnou sci-fi řežbu – proto uprostřed zkázy pouští swing z rádia nebo staví úřední přepážku. Všechny se ptají, k čemu slouží smích v temném světě a proč po jeho utichnutí bolí víc než čistá vážnost.",
+      "quote": "Odpověď se láme na tom, kdo se směje, komu smích patří a co v místnosti zůstane, když dohraje hudba."
+    },
+    {
+      "kind": "frame",
+      "title": "Šašek na prahu",
+      "section": "Šašek, úřad a obrácený svět",
+      "lens": "proudy",
+      "flow": "humor-irony-exaggeration",
+      "lensWorlds": [
+        "hades",
+        "disco-elysium",
+        "control",
+        "inscryption",
+        "undertale",
+        "fallout",
+        "doom"
+      ],
+      "text": "Na mapě spojuje všech sedm ostrovů jediný proud tématu Humor, ironie, nadsázka, který ponese loď celou plavbu. Literární teoretik Tzvetan Todorov popsal kafkovskou adaptaci, v níž si rodina i úředník zvyknou na netvora jako na zpožděný vlak, i Gogolovu absurditu. Farah Mendlesohnová k tomu přidává prahovou fantasy bez hnutí brvou a s Edwardem Jamesem parodii žánrových klišé po vzoru Diany Wynne Jonesové. Antropolog Victor Turner popsal rituály převrácení postavení, pouto rovných zvané communitas a dvorního šaška na okraji hierarchie.",
+      "quote": "Protože stojí mimo hierarchii v trvalém „postavení bez postavení“, smí jako privilegovaný soudce mravů vyslovit pravdy, za které by ostatní zaplatili hlavou."
+    },
+    {
+      "kind": "island",
+      "world": "hades",
+      "title": "Kancelář nad mýtem",
+      "section": "Hades: peklo jako rodinná kancelář",
+      "lens": "vraky",
+      "wreck": "Titanomachie",
+      "text": "Mytologický svět Hades zasazuje řecké podsvětí do chodeb přetíženého správního úřadu. Princ Zagreus se opakovaně pokouší utéct z Domu Háda, zatímco v Tartaru přátelsky hovoří potrestaný Sisyfos s balvanem Bouldym, kostlivec Skelly nabízí kosti k nácviku a v Hades II sirény zpívají proti čarodějce Melinoë posměšnou rockovou píseň. Stíny smrtelníků mezitím čekají v nekonečných frontách na posouzení a bůh mrtvých při návratech syna ani nezvedne zrak od hor pergamenů a účetních knih.",
+      "quote": "Právě tohle převrácení monumentální mytologie v rodinnou kancelář s uštěpačnými poznámkami a ospalým bohem spánku Hypnem v předsíni odzbrojuje hrůzu ze smrti dřív, než může ztěžknout."
+    },
+    {
+      "kind": "island",
+      "world": "disco-elysium",
+      "title": "Bankrot bez nebe",
+      "section": "Disco Elysium: klaun na troskách dějin",
+      "lens": "moc",
+      "sailFlow": "humor-irony-exaggeration",
+      "text": "Detektivní svět Disco Elysium se odehrává v přístavní čtvrti Martinaise v okupovaném Revacholu. V hostinci Whirling-in-Rags se bez paměti probouzí policista Harrier „Harry“ Du Bois: na ventilátoru mu visí křiklavá kravata, zbraň prodal a vůz s odznakem utopil. V hlavě se mu hádá čtyřiadvacet aspektů osobnosti a Myšlenkový kabinet sbírá vyčerpané ideologie. Pod fraškou v zrcadle však bolí šest let starý odchod snoubenky Dory – a vedle stojí stoický poručík Kim Kitsuragi.",
+      "quote": "V městě, které prohrálo revoluci i lásku, je schopnost zasmát se vlastní ubohosti – a přesto zůstat u parťáka – jediný odpor proti nicotě."
+    },
+    {
+      "kind": "island",
+      "world": "control",
+      "title": "Razítko na konec reality",
+      "section": "Control: razítko na konec reality",
+      "lens": "rad",
+      "sailFlow": "humor-irony-exaggeration",
+      "text": "Nadpřirozený thriller Control zasazuje boj s cizími dimenzemi do manhattanské věže bez oken zvané Nejstarší dům. Federální úřad pro kontrolu tu úřaduje s psacími stroji a potrubní poštou, jako v kafkovské adaptaci: v celách Panoptika hlídá smrtící ledničku i gumovou kachničku, vydává oběžníky o množících se lepicích lístečcích a údržbář Ahti si při úklidu zpívá tango. Za úřednickým klidem však leží únos desetiletého Dylana z městečka Ordinary roku 2002 i první ředitel Northmoor, zaživa uzavřený v elektrárně NSC.",
+      "quote": "Rutina, která nás bavila formuláři o ledničce a lístečcích, se ukáže jako stroj, jenž mění lidi v palivo i pokusná zvířata."
+    },
+    {
+      "kind": "island",
+      "world": "inscryption",
+      "title": "Karty, které mluví",
+      "section": "Inscryption: úsměv za karetním stolem",
+      "lens": "moc",
+      "sailFlow": "humor-irony-exaggeration",
+      "text": "Temný karetní svět Inscryption, ukrytý na disketě sběratele Lukea Cardera, začíná v srubu lesního ducha Leshyho. Napříč říší čtyř Písařů tu šílení Mykologové sešívají karty, rozpuštěný mág Goobert přebývá v lahvičce a arogantní robot P03 se v Botopii posmívá vyprávění. U Leshyho dřevěného stolu vládne tělesná groteska: za vyložení vlka se platí krví obětované veverky a při prohře podává hostitel rezavé kleště na vytržení vlastního zubu na misku vah.",
+      "quote": "Ze stolu k vám začnou promlouvat uštěpačné, ironické karty – cynický Hranostaj, zohavený Smraďoch a jednooký Zakrslý vlk – a temný rituál se láme do jízlivé parodie na stolní hry."
+    },
+    {
+      "kind": "island",
+      "world": "undertale",
+      "title": "Národ pod Bariérou",
+      "section": "Undertale: vtip, který drží svět pohromadě",
+      "lens": "rad",
+      "sailFlow": "humor-irony-exaggeration",
+      "text": "Za kouzelnou Bariérou pod horou Ebott žijí monstra, která lidé ze strachu vyhnali ze zemského povrchu. Hlučný kostlivec Papyrus tu nastražuje dětinské hádanky a vaří nepoživatelné špagety, souboj s rytířkou Undyne ukončí kelímek vody a plachá vědkyně Alphys inscenuje televizní divadlo s robotem Mettatonem. Turnerovým šaškem je Papyrův líný bratr Sans v modré mikině u párků v rohlíku, jehož hříčky kryjí povědomí o časových resetech – a na Genocidní cestě utichá smích i hudba jako první.",
+      "quote": "V Undertale není humor kulisou ani zbraní moci – je to samotný vzduch, který umožňuje poraženému národu přežít pod zemí bez slunce."
+    },
+    {
+      "kind": "island",
+      "world": "fallout",
+      "title": "Reklama přežila",
+      "section": "Fallout: reklama na spálený svět",
+      "lens": "vraky",
+      "wreck": "Velká válka",
+      "sailFlow": "humor-irony-exaggeration",
+      "text": "Postapokalyptická Amerika ve Falloutu uvízla po poválečné Divergenci bez vynálezu tranzistoru v bezbřehém optimismu padesátých let s jadernými auty. Po atomovém zničení starého světa dál zní z rádií swing, na stolech stojí Nuka-Cola a ze zrezivělých plakátů se bez vrásky usmívá maskot Vault Boy. V ruinách vede Enklávu počítač John Henry Eden, robot Liberty Prime hlásá protikomunistická hesla, Edward Sallow buduje otrokářskou Caesarovu legii a z Vaultu 108 vybíhají agresivní klony muže jménem Gary.",
+      "quote": "Fallout je ze všech sedmi světů nejostřejší satirou, protože jeho smích nepatří obětem, ale viníkům."
+    },
+    {
+      "kind": "island",
+      "world": "doom",
+      "title": "Jediné souostroví",
+      "section": "DOOM: heavy-metalová groteska hněvu",
+      "lens": "mapa",
+      "sailFlow": "humor-irony-exaggeration",
+      "text": "Zatímco ostatní ostrovy putování zůstávají malé, DOOM se na mapě jako jediný rozpadá v rozlehlé souostroví – jeho prostorový dosah sahá od Marsu a Země až po Peklo a Urdak. Celá přepjatá sci-fi mytologie přitom vyrůstá z punkové nadsázky: mariňák mstí zabitého králíčka Daisy, bojuje na kybernetickém draku a mlčky odstrkuje monitor korporace UAC, jejíž hologramy nazývají démony „smrtelně znevýhodněnými občany“. Uprostřed řežby se však odhalí továrna Nekravol, kde andělští Maykrové lisují lidské duše na Argentovou energii.",
+      "quote": "Nebe a peklo nevedou svatou válku, ale společný průmyslový kartel na mletí lidstva.",
+      "lensWorlds": [
+        "doom"
+      ]
+    },
+    {
+      "kind": "faces",
+      "title": "Tři tváře temného smíchu",
+      "section": "Tři tváře temného smíchu",
+      "steps": [
+        {
+          "text": "Od podsvětní kanceláře přes zrezivělé plakáty po mluvící karty plní ironie pokaždé jinou úlohu. Rozhoduje, na jaké straně barikády stojí vtip vůči moci, společenství a konečnosti.",
+          "quote": "Když všech sedm světů položíme vedle sebe, ukáže se, že v temném světě neexistuje jen jeden druh humoru."
+        },
+        {
+          "face": 0,
+          "text": "V bezvýchodném prostoru drží vtip křehké bytosti pohromadě – ať jde o špičkování v podsvětí, vaření špaget pod horou nebo sdílenou důstojnost dvou policistů v rozstřílené čtvrti.",
+          "quote": "Humor tu nepopírá smrt a nesmrtelnost, naopak umožňuje s nimi žít."
+        },
+        {
+          "face": 1,
+          "text": "Tady se nesměje šašek z okraje, ale sama instituce – skrze formuláře o lepicích lístečcích, úsměv maskota na troskách či hologramy o „smrtelně znevýhodněných občanech“ zakrývající únosy, pokusy a lisování duší.",
+          "quote": "Čím veselejší nebo uhlazenější je jazyk moci, tím zřetelněji vystupuje její bezcitnost."
+        },
+        {
+          "face": 2,
+          "text": "Zábavná hra s pravidly nejprve ukolébá pozornost a zbaví odstupu. V rozhodující chvíli však maska spadne a zanechá po sobě jen mrazivý účet za vlastní zvědavost a bezcitnost.",
+          "quote": "Inscryption, Undertale (na Genocidní cestě) a zčásti i DOOM mění humor ve zbraň namířenou přímo na hráče a jeho návyky."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Kde se vtip utne",
+      "section": "Tři tváře temného smíchu",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "inscryption",
+        "hades",
+        "fallout",
+        "doom"
+      ],
+      "text": "Na nejtěžším místě těchto světů leží řízená mezera: co Luke Carder zahlédl v souboru OLD_DATA, co zamýšlejí Sudičky, kdo odpálil první bombu a čí hlas vykřikl „Ne!“ při smrti Khan Maykr. Na mapě se nad touto čtveřicí ostrovů zavírají temné koule všech tří podob – dvakrát otevřené výkladu, jednou s pečetí tvůrců a jednou čekající na pokračování.",
+      "quote": "Kde se vtip utne, zůstává otázka, na kterou se nedá odpovědět úsměvem."
+    },
+    {
+      "kind": "medium",
+      "title": "Smrt na zpáteční lístek",
+      "section": "Proč hry umějí rozesmát i zranit najednou",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Smrt a návrat",
+        "href": "/poetika-svetu/#smrt-a-navrat"
+      },
+      "text": "Videohry dokážou přetavit smích v ticho samotnými pravidly. V duchu testu převyprávění Jespera Juula a procedurální rétoriky Iana Bogosta se ironie odehrává přímo v akci – kelímkem vody či odstrčeným monitorem. Jaroslav Švelch popisuje monstra jako zkrocenou magii, která udržuje rytmus hry; nezničitelný Astrální bodec v Control už zkrotit nejde. Janet H. Murrayová pak dodává, že možnost zkusit vše znovu táhne médium ke komedii, dokud neudeří nevratná ztráta – a právě s tímto střetem hrají všechny tyto světy.",
+      "quote": "Smrt v nich zpočátku působí lehce – další výstup ze Styxu, další karta smrti, nové načtení pozice."
+    },
+    {
+      "kind": "proof",
+      "title": "Stejná bouře, jiná vyhlídka",
+      "section": "Kdy smích bolí víc než vážnost",
+      "lens": "pocasi",
+      "orderBy": "hopeDespair",
+      "text": "Na souřadnici Vyhlídka se sedmice světů rozprostírá od výrazné naděje Hades a Undertale přes střed Falloutu a Control až k temným světům Disco Elysium, Inscryption a DOOM. Počasí na mapě ukazuje náladu, nikoli Vyhlídku, a ostrovy se jen rozsvěcují v jejím pořadí – právě tím však vyniká ostrý kontrast: stejná bouře vzdoru se žene nad nejnadějnějším Hades i nad temným DOOMem, zatímco mezi nimi prosvítá slunce těžkým mrakem nad Undertale a leží mlhy s dusnem.",
+      "quote": "Smích stojí v nejnadějnějších světech atlasu stejně pevně jako ve velmi temných – rozdíl leží v tom, zda se v něm ještě rodí živé společenství, nebo už jen ironie nad troskami."
+    },
+    {
+      "kind": "proof",
+      "title": "Od zčeřené hladiny k vírům",
+      "section": "Kdy smích bolí víc než vážnost",
+      "lens": "vody",
+      "orderBy": "moralClarityAmbiguity",
+      "text": "Zatímco na souřadnici Měřítko potřebuje ironie většinou komorní prostor a jedinou epickou výjimkou zůstává DOOM, voda kolem ostrovů na mapě stoupá od zčeřené hladiny u Undertale a DOOMu přes mělčiny a příboj až k vírům u Disco Elysium. V prvních dvou světech je přes všechnu nadsázku zřejmé, co je krutost a co odpor, takže jejich smích zůstává morálně čitelný.",
+      "quote": "Nad nimi leží Hades a Inscryption (3), složitější Fallout a Control (4) a na vrcholu morální komplexnosti Disco Elysium (5), kde se každá ctnost i vina okamžitě obrací ve vlastní karikaturu."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Kdy smích bolí víc než vážnost",
+      "image": 3,
+      "text": "Sedm světů ukazuje, že smích nad propastí plní tři úlohy najednou: chrání křehké společenství před otupěním, usvědčuje aroganci moci skrze její usměvavou masku a ukolébá hráče, aby vzápětí pocítil váhu vlastních činů. A právě proto po svém utichnutí bolí víc než nepřetržitá temnota. Čistá vážnost si totiž drží bezpečný odstup, kdežto humor z postav udělá živé lidi, s nimiž lze sdílet stůl, špagety, cigaretu nebo špatný vtip.",
+      "quote": "Když pak hudba náhle ztichne a propast se otevře pod nohama, nespadne do ní abstraktní hrdina, ale někdo, komu jste se před chvílí smáli do očí."
+    }
+  ]
+}
