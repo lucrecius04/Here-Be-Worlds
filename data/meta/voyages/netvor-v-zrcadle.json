@@ -1,0 +1,223 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Netvor v zrcadle (scénář)“.",
+  "trail": "monster-mirror",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Netvor v rozštěpené minulosti",
+      "worlds": [
+        "silent-hill",
+        "planescape-torment"
+      ]
+    },
+    {
+      "label": "Netvor v roli a v totožnosti s nepřítelem",
+      "worlds": [
+        "dishonored",
+        "nier-automata"
+      ]
+    },
+    {
+      "label": "Netvor za obrazovkou",
+      "worlds": [
+        "undertale"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "title": "Lov, který se obrací dovnitř",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Na konci všech cest nečeká bůh ani ďábel, jen ta část tebe, kterou jsi nechal krvácet za dveřmi.",
+        "source": "Kronika Bezejmenného",
+        "world": "planescape-torment"
+      },
+      "text": "Klasický příběh o lovu na příšeru stojí na bezpečné vzdálenosti: na jedné straně hrdina se zbraní, na druhé cizí tvor mimo lidský řád. Pět herních světů napříč pěti žánry – psychologickým hororem, metafikcí, planární fantasy, industriální dystopií i postapokalypsou – tuto čáru pomalu maže. Všechny směřují k jediné otázce: co se stane s hrdinstvím a vinou ve chvíli, kdy se netvor na konci cesty ukáže být naším vlastním odrazem?",
+      "quote": "Cesta, na kterou se vydáte s přesvědčením, že napravujete cizí zločin nebo bráníte ohrožený svět, se v polovině zlomí – a viník, po němž pátráte, stojí celou dobu na vaší straně obrazovky."
+    },
+    {
+      "kind": "frame",
+      "title": "Spotřební nepřítel",
+      "section": "Když se zlomí odstup",
+      "lens": "proudy",
+      "flow": "guilt-and-redemption",
+      "lensWorlds": [
+        "silent-hill",
+        "undertale",
+        "planescape-torment",
+        "dishonored"
+      ],
+      "text": "Proud Vina a vykoupení spojuje na mapě první čtyři ostrovy v pořadí cesty a ponese plavbu až do Dunwallu; u NieR: Automata, kde se válčí za někoho jiného, končí. Netvora na hraně řádu popsali Mary Douglasová, Noël Carroll skrze fisi a motiv dvojníka, Rudolf Otto jako tajemství, které děsí i přitahuje, a René Girard – podle eseje vědomý redukcionista – jako obraz rozpadu rozdílů. Jaroslav Švelch u her popisuje spotřebního nepřítele i selhání odstupu. V knize čtenář nad zjištěním, že dvojníkem hrdiny je vrah, zavře stránky s mrazením.",
+      "quote": "Když se totéž stane ve hře, zbraň, která po sobě nechala spoušť, držely vaše vlastní ruce."
+    },
+    {
+      "kind": "island",
+      "world": "silent-hill",
+      "title": "Město jako zrcadlo",
+      "section": "Silent Hill: kat z vlastního svědomí",
+      "lens": "vraky",
+      "wreck": "Upálení Alessy",
+      "text": "Psychologický horor Silent Hill se odehrává v ospalém letovisku u jezera Toluca, pod nímž se otevírá vylidněný Mlžný svět a rezavý Jiný svět z pletiva a mříží. Každý poutník tu vstupuje do projekce vlastního nitra a atlas tu s Aleidou Assmannovou čte místo traumatu. James Sunderland sem přijíždí kvůli dopisu od manželky Mary, která měla před třemi lety zemřít na nemoc; z potlačené touhy vzniká dvojnice Maria a z potřeby trestu kat Pyramid Head v řeznické zástěře.",
+      "quote": "Že všechny nestvůry vyrůstají zevnitř, stvrzuje jediný nevinný svědek: osmiletá Laura nevidí ve městě jediné monstrum."
+    },
+    {
+      "kind": "island",
+      "world": "undertale",
+      "title": "Kdo je za zdí",
+      "section": "Undertale: netvor drží klávesnici",
+      "lens": "rad",
+      "sailFlow": "guilt-and-redemption",
+      "text": "Metafikční svět Undertale začíná pádem lidského dítěte pod horu Ebott, kde se na mapě uzavírá Podzemí za Bariérou: za zdí žijí ti, koho lidé ze strachu označili za netvory. Přestože květina Flowey hlásá zásadu „zabij, nebo budeš zabit“, každý nepřítel má vlastní tvář i humor – od kostlivce Papyra po krále Asgora, který rozbije tlačítko Slitování. V Poslední chodbě pak kostlivec Sans rozloží běžný jazyk her: zkratka EXP tu znamená Execution Points, tedy body poprav.",
+      "quote": "A zkratka LV či LOVE není láska, ale Level of Violence, Úroveň násilí, měřítko toho, nakolik jste v sobě otupili soucit, abyste dokázali ubližovat snáze."
+    },
+    {
+      "kind": "island",
+      "world": "planescape-torment",
+      "title": "Účet po minulých životech",
+      "section": "Planescape: Torment: spoušť po vlastních životech",
+      "lens": "prisery",
+      "legend": "vina-a-zmena",
+      "lensWorlds": [
+        "planescape-torment",
+        "silent-hill"
+      ],
+      "sailFlow": "guilt-and-redemption",
+      "text": "Mezi Planescape: Torment a Silent Hillem pluje na mapě želva: v obou světech netvoři nevylézají z moře, ale z hrdinovy minulosti. V planární fantasy města Sigil, kde víra tvaruje skutečnost, otevírá na pitevním stole v Márnici oči Bezejmenný bez paměti. Za každou jeho smrt zaplatila životem jiná bytost a pronásledují ho Stíny; jeho Praktická inkarnace zotročila Dak'kona i obětovala Deionarru v Pevnosti lítosti. Netvorem tu není cizí příšera, ale jeho vlastní minulé životy.",
+      "quote": "Hrdinství zde nezačíná vítězstvím nad nepřítelem, ale ochotou přijmout jeho účet za svůj."
+    },
+    {
+      "kind": "island",
+      "world": "dishonored",
+      "title": "Cejch na hřbetě ruky",
+      "section": "Dishonored: maska, která může přirůst k tváři",
+      "lens": "moc",
+      "sailFlow": "guilt-and-redemption",
+      "text": "V industriální dystopii Dishonored je roku 1836 v Dunwallu královský ochránce Corvo Attano křivě obviněn z vraždy císařovny Jessamine Kaldwinové, již pro Královského špeha Hirama Burrowse vykonal najatý vrah Daud. Ve vězení mu černooký bůh Cizinec vypálí na hřbet ruky Cejch a dá mu moc bez přikázání, zatímco mechanické Srdce šeptá viny i naděje kolemjdoucích. Zůstává jediná otázka: stane se z člověka sraženého na dno kat stejný jako jeho utlačovatelé?",
+      "quote": "Odpověď zaznamenává Systém Chaosu, který dělá z celého města živé morální zrcadlo."
+    },
+    {
+      "kind": "island",
+      "world": "nier-automata",
+      "title": "Válka za mrtvé",
+      "section": "NieR: Automata: srdce nepřítele ve vlastní hrudi",
+      "lens": "vraky",
+      "wreck": "Konec lidstva",
+      "text": "Postapokalyptická Země roku 11945 v NieR: Automata je bojištěm androidů jednotky YoRHa a Strojových forem života. Vojáci bojují pod heslem „Sláva lidstvu!“, avšak oba původní stvořitelé jsou dávno mrtví a konflikt udržuje lež o Radě lidstva na Měsíci. Stroje v ruinách zakládají mírumilovnou Pascalovu vesnici a druhý průchod očima průzkumníka 9S ukáže, že měly vzpomínky i touhu po životě. A samotné Černé skříňky v hrudích androidů YoRHa pocházejí přímo z jader nepřátelských Strojů.",
+      "quote": "Obě armády, které se po tisíce let vraždí, jsou z téže hmoty – děti mrtvých bohů, které potřebují nepřítele, aby vůbec věděly, proč existují."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři hloubky",
+      "section": "Kde leží zrcadlo",
+      "steps": [
+        {
+          "text": "Pět světů od mlhavého letoviska po zničenou Zemi neruší bezpečný odstup na stejném místě. Liší se tím, jak blízko k člověku se zbraní přivedou skutečného viníka.",
+          "quote": "Rozhoduje, jak hluboko dovnitř posune hra hranici mezi hrdinou a netvorem."
+        },
+        {
+          "face": 0,
+          "text": "Silent Hill a Planescape: Torment stavějí na zvratu identity. Hrdina vstupuje do děje pod clonou popírání nebo bez paměti a pátrá venku, ačkoliv prvotní hřích leží v jeho vlastním minulém selhání.",
+          "quote": "Zpětná koherence tu bolí nejvíc: po odhalení se ukáže, že všechny stopy ukazovaly na něj od první minuty."
+        },
+        {
+          "face": 1,
+          "text": "Dishonored a NieR: Automata ruší hranici mezi dvěma stranami konfliktu: hrdina i protivník stojí ze stejného materiálu – jednou sdílenou silou Prázdnoty a pokušením moci, podruhé jádry v Černých skříňkách.",
+          "quote": "Každý z obou světů navíc posouvá perspektivu uprostřed příběhu (na Dauda a na 9S), aby hráč uviděl vlastní předchozí jistoty očima druhé strany."
+        },
+        {
+          "face": 2,
+          "text": "Hranice se obrací nejradikálněji ve zvratu, který soudí samotné hraní. Zatímco Planescape: Torment tento motiv jen naznačuje chladným počínáním Praktické inkarnace, pod horou Ebott míří obžaloba přímo k člověku u klávesnice.",
+          "quote": "Teprve Undertale ale dělá z herních návyků samotnou podstatu netvora."
+        },
+        {
+          "face": "all",
+          "text": "Každý z pěti světů leží v jediné hloubce a žádný z nich se nepřekrývá. Společně však kreslí jedinou linii: čím hlouběji hra hranici posouvá, tím blíž stojí netvor člověku před obrazovkou."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Tvář, kterou nikdo neukáže",
+      "section": "Kde leží zrcadlo",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "silent-hill",
+        "undertale",
+        "planescape-torment",
+        "dishonored",
+        "nier-automata"
+      ],
+      "text": "Ve všech pěti světech leží hlavní řízená mezera přímo na otázkách viny a sebepoznání, nikoli na okrajovém detailu. Na mapě se nad ostrovy uzavírají temné koule tajemství: dvě z nich – nad Silent Hillem a Planescape: Torment – zapečetili sami tvůrci, nad Undertale běží ručička čekající na pokračování a u Dishonored s NieR: Automata zůstává výklad otevřený. Čtyři z pěti koulí přitom nesou znak postavy bez tváře, takže cesta za netvorem končí u tváře, kterou nikdo neukáže.",
+      "quote": "Kdyby hra dala na tyto otázky uzavřenou odpověď, zrcadlo by se zakalilo v pouhou detektivku."
+    },
+    {
+      "kind": "medium",
+      "title": "Spolupachatel",
+      "section": "Proč hry nastavují zrcadlo krutěji než knihy",
+      "link": {
+        "label": "Poetika světů: Volba a následky",
+        "href": "/poetika-svetu/#volba-a-nasledky"
+      },
+      "text": "Od Oidipa po Stevensona zná odraz netvora i literatura, videohra však z diváka dělá spolupachatele. Podle Iana Bogosta a Jespera Juula mění pravidla hru v morální účet od krys v Systému Chaosu po Odhodlání, v duchu Tzvetana Todorova si hra pamatuje i pohledy na fotografii a narušuje Švelchovu smlouvu o spotřebních nepřátelích.",
+      "quote": "Vina tu nevzniká z toho, že se ztotožňujeme s padouchem na stránce, ale z toho, že jsme sami mačkali tlačítko útoku."
+    },
+    {
+      "kind": "proof",
+      "title": "Blízkost",
+      "section": "Co zůstane, když poznáme vlastní tvář",
+      "lens": "mapa",
+      "lensWorlds": [
+        "silent-hill",
+        "undertale",
+        "planescape-torment",
+        "dishonored",
+        "nier-automata"
+      ],
+      "orderBy": "intimateEpic",
+      "text": "První výraznou shodou všech pěti světů je souřadnice Měřítko, na níž se celá pětice drží u pólu Intimity – od komorního Silent Hillu, Undertale a Planescape: Torment přes Dishonored až po NieR: Automata. Mapa ukazuje prostorový dosah, nikoli Měřítko, a právě proto vyniká kontrast: největším ostrovem je rozlehlé souostroví mnohovesmíru Planescape: Torment, a přesto i v něm jde o několik nejbližších lidí. Nikde nerozhoduje mapa říší, nýbrž pohled mezi manželi, otcem a dcerou či dvojicí androidů.",
+      "quote": "Netvor v zrcadle potřebuje blízkost: v davu a na velké mapě se ztrácí tvář."
+    },
+    {
+      "kind": "proof",
+      "title": "Mlha i továrna",
+      "section": "Co zůstane, když poznáme vlastní tvář",
+      "lens": "kompas",
+      "lensWorlds": [
+        "silent-hill",
+        "undertale",
+        "planescape-torment",
+        "dishonored",
+        "nier-automata"
+      ],
+      "orderBy": "realismMetaphysical",
+      "text": "Na rozdíl od těsné blízkosti v Měřítku pokrývá pětice na souřadnici Realita téměř celé rozpětí od vědeckofantastické továrny po čisté metafyzično – a stejně různorodě se rozprostírá na Poznatelnosti, od hluboké záhady Silent Hillu po přehlednější archivy. Na mapě se podle toho různí všech pět kompasů: u NieR: Automata se střelka jen mírně odchyluje, u Undertale a Dishonored se kývá a u Silent Hillu s Planescape: Torment se naplno točí dokola.",
+      "quote": "Zrcadlo tedy nepotřebuje jediný druh světa: dokáže fungovat v mlze podvědomí i v továrně na androidy, tam, kde pravda uniká jednoznačnému konci, i tam, kde leží v otevřeném archivu."
+    },
+    {
+      "kind": "proof",
+      "title": "Pozdě, nebo včas",
+      "section": "Co zůstane, když poznáme vlastní tvář",
+      "lens": "vody",
+      "lensWorlds": [
+        "silent-hill",
+        "undertale",
+        "planescape-torment",
+        "dishonored",
+        "nier-automata"
+      ],
+      "orderBy": "hopeDespair",
+      "text": "Rozhodující zlom leží ve spojení souřadnic Vyhlídka a Morálka. Na mapě ukazují vody Morálku v pořadí Vyhlídky od naděje k zoufalství a obě spolu jdou ruku v ruce: jako jediné má zčeřenou vodu Undertale, za ním leží v příboji čtveřice Planescape: Torment, Silent Hill, Dishonored a NieR: Automata. Ve čtení atlasu podle Johna Cluta rozhoduje okamžik rozpoznání mezi řídnutím a uzdravením – v Undertale ještě stačí, protože zbraň lze od první chvíle odložit.",
+      "quote": "Ve zbylých čtyřech světech už rozpoznání staré rány nezhojí; dává pouze poslední zbytek důstojnosti."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Co zůstane, když poznáme vlastní tvář",
+      "text": "Pět zrcadel dává na úvodní otázku jasnou odpověď. Když se netvor na konci cesty ukáže jako vlastní odraz, hrdinství přestává být příběhem o síle a vítězství nad cizím zlem. Mění se v ochotu odložit zbraň, přestat utíkat před vlastní pamětí a nehledat viníka mimo sebe. Ani vinu už nelze jednoduše smýt vyhraným soubojem nebo novým začátkem hry. Právě na konci lovu, který se obrátil dovnitř, nastává jediná skutečná proměna.",
+      "quote": "Teprve když člověk uzná, že tvář v zrcadle patří jemu, přestává být netvorem – i kdyby jediné, co mu potom zbývá, byl dobrovolný krok vstříc trestu, smazání vlastního jména nebo tichý slib, že už nikomu neublíží."
+    }
+  ]
+}
