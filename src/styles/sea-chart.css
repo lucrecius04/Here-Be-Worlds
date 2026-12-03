@@ -1063,6 +1063,7 @@
 
 /* ---------- výběr plavby v liště ---------- */
 .sc-voyage-pick {
+  position: relative;
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
@@ -1081,8 +1082,12 @@
   color: var(--sc-muted);
 }
 
-.sc-voyage-pick select {
-  max-width: 15rem;
+.sc-voyage-pick__btn {
+  max-width: 17rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
   padding: 0.4rem 1.4rem 0.45rem 0;
   border: 0;
   border-bottom: 1px solid var(--color-line);
@@ -1094,14 +1099,9 @@
   cursor: pointer;
 }
 
-.sc-voyage-pick select:focus {
+.sc-voyage-pick__btn:focus {
   outline: none;
   border-bottom-color: var(--color-accent);
-}
-
-.sc-voyage-pick option {
-  background: var(--color-tile);
-  color: var(--color-ink);
 }
 
 .sc-legend-btn {
@@ -1419,7 +1419,7 @@
     margin-left: 0;
   }
 
-  .sc-voyage-pick select {
+  .sc-voyage-pick__btn {
     flex: 1;
     max-width: none;
   }
@@ -2462,7 +2462,7 @@ html.sc-locked body {
   margin-left: 0;
 }
 
-.sc-stage.is-short.is-immersive .sc-voyage-pick select {
+.sc-stage.is-short.is-immersive .sc-voyage-pick__btn {
   max-width: 22rem;
 }
 
@@ -3752,7 +3752,7 @@ html.sc-locked body {
 
 /* výběry na Moři bez šipky prohlížeče (ta se v tmavém motivu pod kurzorem rozsvítí světlým polem) a se
    stejnou tenkou šipkou jako katalog a putování (2026-12-01, majitel) */
-.sc-voyage-pick select,
+.sc-voyage-pick__btn,
 .sc-current-pick select,
 .sc-key__pick select {
   appearance: none;
@@ -3767,7 +3767,7 @@ html.sc-locked body {
   background-repeat: no-repeat;
 }
 
-.sc-voyage-pick select:hover,
+.sc-voyage-pick__btn:hover,
 .sc-key__pick select:hover {
   border-bottom-color: var(--sc-ink);
 }
@@ -5008,4 +5008,224 @@ html.sc-locked body {
 }
 .sc-stage.is-immersive .sc-frame {
   outline: 0;
+}
+
+/* ---------- rejstřík plaveb (2026-12-03): panel pod tlačítkem Plavba ---------- */
+.sc-voyages {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 30;
+  width: min(46rem, calc(100vw - 2.5rem));
+  max-height: min(34rem, 70vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.9rem 1.1rem 1rem;
+  background: var(--color-tile);
+  border: 1px solid var(--color-line);
+  border-top: 2px solid var(--sc-gold);
+  color: var(--sc-ink);
+  animation: sc-card-in 0.2s ease-out;
+}
+
+.sc-voyages__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+
+.sc-voyages__end {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.sc-voyages__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-voyages__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.65rem 0 0.7rem 0.6rem;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  border-left: 2px solid transparent;
+  background: none;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sc-voyages__item:hover,
+.sc-voyages__item:focus-visible {
+  border-left-color: color-mix(in srgb, var(--sc-gold) 55%, transparent);
+  outline: none;
+}
+
+.sc-voyages__item.is-current {
+  border-left-color: var(--sc-gold);
+}
+
+.sc-voyages__route {
+  flex: none;
+  width: 5rem;
+  height: 3.125rem;
+  margin-top: 0.15rem;
+}
+
+.sc-voyages__dot {
+  fill: var(--sc-muted);
+  opacity: 0.35;
+}
+
+.sc-voyages__line {
+  fill: none;
+  stroke: var(--sc-gold);
+  stroke-width: 18;
+  stroke-linejoin: round;
+  stroke-dasharray: 40 28;
+}
+
+.sc-voyages__stop {
+  fill: var(--sc-gold);
+}
+
+.sc-voyages__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.sc-voyages__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sc-voyages__item:hover .sc-voyages__title,
+.sc-voyages__item:focus-visible .sc-voyages__title {
+  color: var(--color-accent);
+}
+
+.sc-voyages__q {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--sc-muted);
+}
+
+.sc-voyages__meta {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--sc-muted);
+}
+
+@media (max-width: 720px) {
+  .sc-voyages {
+    width: calc(100vw - 2rem);
+    max-height: 62svh;
+  }
+
+  .sc-voyages__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- navazující plavby na přistání (2026-12-03) ---------- */
+.sc-onward {
+  margin-top: 1.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.sc-onward__head {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+
+.sc-onward__head span {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.sc-onward ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-onward button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: 100%;
+  padding: 0.55rem 0 0.6rem 0.7rem;
+  border: 0;
+  border-left: 2px solid color-mix(in srgb, var(--sc-gold) 45%, transparent);
+  background: none;
+  text-align: left;
+  color: var(--sc-ink);
+  cursor: pointer;
+}
+
+.sc-onward li + li button {
+  margin-top: 0.25rem;
+}
+
+.sc-onward button:hover,
+.sc-onward button:focus-visible {
+  border-left-color: var(--sc-gold);
+  outline: none;
+}
+
+.sc-onward__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sc-onward button:hover .sc-onward__title,
+.sc-onward button:focus-visible .sc-onward__title {
+  color: var(--color-accent);
+}
+
+.sc-onward__q {
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--sc-muted);
 }

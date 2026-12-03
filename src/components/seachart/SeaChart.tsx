@@ -40,6 +40,7 @@ import { SeaLife } from './SeaLife';
 import { BuoyGlyph, ChartingFog, ChartingMark, ChartingNote, EMERGE_MS, revealDate, type ChartingIsle } from './Charting';
 import { featuredWorldIndex } from '../../lib/calendar';
 import { DebugPanel } from './DebugPanel';
+import VoyagePicker from './VoyagePicker';
 import type { TrailImage } from '../../lib/trail-images';
 
 type Island = {
@@ -125,6 +126,16 @@ function logSteps(tr: Trail): LogStep[] {
   });
   out.push({ kind: 'epilog' });
   return out;
+}
+
+/** Navazující plavby (2026-12-03): putování, která vedou přes přístav, kde plavba skončila; nejdřív ta, která
+ *  z něj vyplouvají, pak ta, kde je blíž začátku. Nejvýš tři. */
+function onwardTrails(trail: Trail, all: Trail[]): Trail[] {
+  const port = trail.stops[trail.stops.length - 1];
+  return all
+    .filter((tr) => tr.id !== trail.id && tr.script && tr.stops.includes(port))
+    .sort((a, b) => a.stops.indexOf(port) - b.stops.indexOf(port) || a.stops.length - b.stops.length)
+    .slice(0, 3);
 }
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
@@ -663,6 +674,8 @@ function SceneView({
   regionById,
   base,
   locale,
+  onward = [],
+  onSail,
 }: {
   trail: Trail;
   page: ScenePage;
@@ -670,6 +683,9 @@ function SceneView({
   regionById: Map<string, Region>;
   base: string;
   locale: 'cs' | 'en';
+  /** Navazující plavby z přístavu, kde loď přistála (jen u přistání). */
+  onward?: Trail[];
+  onSail?: (id: string) => void;
 }) {
   const cs = locale === 'cs';
   const script = trail.script!;
@@ -750,9 +766,31 @@ function SceneView({
         </blockquote>
       ) : null}
       {page.kind === 'epilog' ? (
-        <a className="sc-log__go" href={essayHref()}>
-          {uiT('home2.journeyGo', locale)} <span aria-hidden="true">→</span>
-        </a>
+        <>
+          <a className="sc-log__go" href={essayHref()}>
+            {uiT('home2.journeyGo', locale)} <span aria-hidden="true">→</span>
+          </a>
+          {onward.length && onSail ? (
+            <div className="sc-onward">
+              <p className="sc-onward__head">
+                {cs ? 'Odtud dál' : 'Sail on from here'}
+                {byId.get(trail.stops[trail.stops.length - 1]) ? (
+                  <span> · {cs ? 'z přístavu' : 'from'} {t(byId.get(trail.stops[trail.stops.length - 1])!.title, locale)}</span>
+                ) : null}
+              </p>
+              <ul>
+                {onward.map((tr) => (
+                  <li key={tr.id}>
+                    <button type="button" onClick={() => onSail(tr.id)}>
+                      <span className="sc-onward__title">{t(tr.title, locale)}</span>
+                      <span className="sc-onward__q">{t(tr.question, locale)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </>
       ) : (
         <p className="sc-log__links">
           <a href={essayHref(page.anchor)}>
@@ -1097,6 +1135,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   const [boat, setBoat] = useState<[number, number] | null>(null);
   const [sailing, setSailing] = useState(false);
   const [legend, setLegend] = useState(false);
+  /** rejstřík plaveb v liště (2026-12-03) */
+  const [voyagesOpen, setVoyagesOpen] = useState(false);
   /* lodní deník: stránka, brázda za lodí, místa na moři (střed každého úseku) */
   const [page, setPage] = useState(0);
   /* celá obrazovka: mapa s lištou přes celé okno, stránka pod ní se neposouvá (2026-11-28) */
@@ -1140,6 +1180,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   const [sailFlowLeg, setSailFlowLeg] = useState<number | null>(null);
 
   const byId = useMemo(() => new Map(islands.map((i) => [i.id, i])), [islands]);
+  const islandPoints = useMemo(() => islands.map((i) => ({ id: i.id, x: i.x, y: i.y })), [islands]);
   const regionById = useMemo(() => new Map(regions.map((r) => [r.id, r])), [regions]);
   const regionHues = useMemo(() => new Map(regions.map((r) => [r.id, hueStyle(r.light, r.dark)])), [regions]);
   const trailById = useMemo(() => new Map(trails.map((tr) => [tr.id, tr])), [trails]);
@@ -2709,7 +2750,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   };
 
   escRef.current = () => {
-    if (legend) setLegend(false);
+    if (voyagesOpen) setVoyagesOpen(false);
+    else if (legend) setLegend(false);
     else if (chartingOpen) setChartingOpen(false);
     else if (note) setNote(null);
     else if (wreckOpen) setWreckOpen(null);
@@ -3265,19 +3307,15 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             </button>
           ))}
         </div>
-        <label className="sc-voyage-pick">
-          <span className="sc-voyage-pick__label">{locale === 'cs' ? 'Plavba' : 'Voyage'}</span>
-          <select value={voyage ?? ''} onChange={(e) => startVoyage(e.target.value || null)}>
-            <option value="">{locale === 'cs' ? 'Vyber putování' : 'Choose a journey'}</option>
-            {[...trails]
-              .sort((a, b) => t(a.title, locale).localeCompare(t(b.title, locale), locale))
-              .map((tr) => (
-                <option key={tr.id} value={tr.id}>
-                  {t(tr.title, locale)}
-                </option>
-              ))}
-          </select>
-        </label>
+        <VoyagePicker
+          trails={trails}
+          points={islandPoints}
+          voyage={voyage}
+          open={voyagesOpen}
+          setOpen={setVoyagesOpen}
+          onPick={startVoyage}
+          locale={locale}
+        />
         {/* předchozí a další proud v liště, aby byly vidět i se sbalenou legendou (2026-12-01, majitel) */}
         {lens === 'proudy' && !activeTrail && sortedThemes.length > 1 ? (
           <div className="sc-flow-steps" role="group" aria-label={locale === 'cs' ? 'Proud' : 'Current'}>
@@ -4000,7 +4038,16 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             </ol>
             <div className="sc-log__page" key={`${activeTrail.id}-${page}`} aria-live="polite">
               {script && scene ? (
-                <SceneView trail={activeTrail} page={scene} byId={byId} regionById={regionById} base={base} locale={locale} />
+                <SceneView
+                  trail={activeTrail}
+                  page={scene}
+                  byId={byId}
+                  regionById={regionById}
+                  base={base}
+                  locale={locale}
+                  onward={scene.kind === 'epilog' ? onwardTrails(activeTrail, trails) : undefined}
+                  onSail={startVoyage}
+                />
               ) : (
                 <LogPage
                   trail={activeTrail}

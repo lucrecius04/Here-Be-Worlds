@@ -342,6 +342,14 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
               {mainMd}
             </ReactMarkdown>
           )}
+          {trail?.sea && !pending ? (
+            // druhý a poslední odkaz na Moře: po dočtení eseje (2026-12-03, majitel: odkazů málo a na hlavních místech)
+            <p className="essay__sea-end">
+              <a href={withBase(base, trail.sea)}>
+                {uiT('trails.sailOnSea', locale)} <span aria-hidden="true">→</span>
+              </a>
+            </p>
+          ) : null}
           {trail ? (
             <>
               <TrailWorlds worlds={trail.worlds} base={base} locale={locale} />

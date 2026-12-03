@@ -1547,6 +1547,24 @@ html[data-theme='dark'] .hp-journey__img img {
   color: var(--color-ink-muted);
 }
 
+.hp-journey__sea {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.hp-journey__sea span {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.hp-journey__sea:hover span,
+.hp-journey__sea:focus-visible span {
+  transform: translateX(3px);
+}
+
 .hp-btn--ink {
   background: var(--color-ink);
   color: var(--color-paper);

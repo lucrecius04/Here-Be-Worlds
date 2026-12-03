@@ -365,6 +365,9 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                   {featuredTrail.info?.minutes ? (
                     <span className="hp-journey__meta">{uiT('home2.journeyEssay', locale).replace('{m}', String(featuredTrail.info.minutes))}</span>
                   ) : null}
+                  <a className="hp-journey__sea" href={withBase(base, `/more-svetu/?plavba=${trailSlug(featuredTrail.trail.id)}`)}>
+                    {uiT('trails.sailOnSea', locale)} <span aria-hidden="true">→</span>
+                  </a>
                 </p>
               </article>
               <div className="hp-journeys__more">
