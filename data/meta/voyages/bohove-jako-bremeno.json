@@ -1,0 +1,238 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Bohové jako břemeno (scénář)“.",
+  "trail": "gods-burden",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Uzurpovaný úřad",
+      "worlds": [
+        "baldurs-gate"
+      ]
+    },
+    {
+      "label": "Válka extrémů",
+      "worlds": [
+        "diablo",
+        "elder-scrolls"
+      ]
+    },
+    {
+      "label": "Zamrzlý řád",
+      "worlds": [
+        "dark-souls",
+        "elden-ring"
+      ]
+    },
+    {
+      "label": "Rodinný dohled",
+      "worlds": [
+        "pillars-of-eternity",
+        "hades"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Nejúčinnější vězení nepotřebuje mříže; stačí lidem namluvit, že jejich dozorci sedí na nebesích.",
+        "source": "Kronika Eory",
+        "world": "pillars-of-eternity"
+      },
+      "text": "V mnoha příbězích bývají bohové zárukou řádu, strážci spravedlnosti, kteří odpovídají na modlitby a drží svět pohromadě. Sedm fantasy světů – od byrokratického podsvětí až po chladnou kosmologii – se však k nebesům obrací mnohem podezíravěji a každý je staví z jiného materiálu. Spojuje je jediná otázka: co se musí stát s bohy, aby smrtelníci přestali být jejich pěšáky?",
+      "quote": "Božská moc v nich nebývá oporou, nýbrž tíhou, která drtí lidskou vůli – jednou proto, že bohové vedou války, v nichž jsou smrtelníci jen kořistí, jindy proto, že ze strachu ze změny odmítají odejít ze scény."
+    },
+    {
+      "kind": "frame",
+      "title": "Nebesa proti lidem",
+      "section": "Když nebesa nejsou na straně lidí",
+      "lens": "proudy",
+      "flow": "gods",
+      "lensWorlds": [
+        "baldurs-gate",
+        "diablo",
+        "dark-souls",
+        "elden-ring",
+        "pillars-of-eternity",
+        "hades",
+        "elder-scrolls"
+      ],
+      "text": "Proud Bohové protéká na mapě přes všech sedm ostrovů bez výjimky, protože nebesa visí nad každým z nich, a ponese celou naši plavbu. Teolog Rudolf Otto popsal posvátno, které leží před mravním dobrem a může se projevit i jako svévolný hněv. Mircea Eliade popsal stvořitele na odpočinku i mýtizaci dějin, která z vládců dělá bohy. Farah Mendlesohn a Edward James pak sledují cestu od Tolkiena a Moorcocka ke hrám Dungeons & Dragons, kde bohové vstoupili do politiky. Filozof René Girard k tomu dodává, že mýty cenzurují zakládající násilí.",
+      "quote": "Zvlášť pro naše putování je podstatný Girardův postřeh k aztéckému Teotihuacanu: bůh zrozený z oběti vyžaduje další oběti, jinak svět zhasne."
+    },
+    {
+      "kind": "island",
+      "world": "baldurs-gate",
+      "title": "Úřad po bozích",
+      "section": "Baldur's Gate: bohové z masa a ambicí",
+      "lens": "vraky",
+      "wreck": "Čas nesnází",
+      "text": "Na Mečovém pobřeží světa Baldur's Gate mají nebesa nebezpečně lidskou tvář. Už arcimág Karsus roku −339 DR zničil létající říši Netheril, když se pokusil ukrást moc bohyni magie, a tři smrtelní dobrodruzi – Bane, Myrkul a Bhaal – vykopli dveře sálu unaveného boha smrti Jergala, aby si hrou náhody rozebrali domény tyranie, mrtvých a vraždy. Když pak nejvyšší bůh Ao roku 1358 DR svrhl bohy v Čase nesnází do smrtelných těl, zplodil Bhaal před smrtí desítky dětí napříč všemi rasami.",
+      "quote": "Nebyly to děti z lásky, nýbrž pojistka: měly se navzájem vyvraždit, aby ten poslední posloužil jako schránka pro otcovo znovuzrození."
+    },
+    {
+      "kind": "island",
+      "world": "diablo",
+      "title": "Mezi Řádem a Chaosem",
+      "section": "Diablo: mezi sterilním Řádem a pekelným Chaosem",
+      "lens": "moc",
+      "sailFlow": "gods",
+      "text": "V temném světě Diabla uprchli odpadlý archanděl Inarius a démonka Lilith s ukradeným Kamenem světa z Věčného konfliktu, založili kapesní Svatyni a zplodili Nephalem. Nebeská Rada Angiris však málem odhlasovala vyhlazení lidstva jako nečisté anomálie – podle Mary Douglasové spolehlivý způsob, jak odchylku postavit mimo diskusi – a zachránil je až archanděl Tyrael, který si později strhl křídla. Kořen tohoto sporu leží na počátku, kdy si dokonalá bytost Anu vyrvala ze sebe temnotu, z níž povstal drak Tathamet, a z jejich zkázy vznikla Nebesa i Pekla.",
+      "quote": "Ve Svatyni není břemenem jediný tyran, ale kosmické rozštěpení, v němž je „dobro“ pro lidi stejně smrtící jako „zlo“."
+    },
+    {
+      "kind": "island",
+      "world": "dark-souls",
+      "title": "Pec, která nesmí vyhasnout",
+      "section": "Dark Souls: strach z přirozeného konce",
+      "lens": "vraky",
+      "wreck": "Slábnutí ohně",
+      "sailFlow": "gods",
+      "text": "V popelavých královstvích Dark Souls vnesl První plamen do šedého počátku světlo i tmu: bůh Gwyn vystavěl zářivé Anor Londo, zatímco úlomky Temné duše připadly lidem jako Lidskost. Oheň měl časem pohasnout a uvolnit místo Věku tmy, jenže v duchu toho, co Svetlana Boym nazývá obnovující nostalgií toužící udržet zlatý věk bez patiny, se Gwyn spálil v Peci prvního plamene jako první Pán popela – a odsoudil lidi k prokletí nemrtvých i nekonečnému krmení cizí výhně.",
+      "quote": "Trilogie Dark Souls staví božské břemeno na opačném pólu: na strachu vládce ze soumraku vlastního věku."
+    },
+    {
+      "kind": "island",
+      "world": "elden-ring",
+      "title": "Pozlacené hnití",
+      "section": "Elden Ring: pozlacené vězení bez smrti",
+      "lens": "pocasi",
+      "sailFlow": "gods",
+      "text": "V rozlehlém Mezizemí světa Elden Ring vytrhla královna Marika Věčná z Eldenského prstenu Runu smrti a Zlatým řádem pod Stromem světa zakázala umírání; děti narozené s rohy zvané Znamení nechala svrhnout do stok pod Leyndellem. Její minulost v Zemi stínu však odhaluje temný zlom: vyrostla v Šamanské vesnici mučené národem Rohatých, a když vystoupala k božství, vyslala utajeného syna Messmera Napichovače, aby Rohaté vyhladil, a pak na něj shodila vinu a zatáhla nad ním závoj.",
+      "quote": "Z oběti se stala bohyně, jejíž zářivý řád bez patiny (opět Boymina obnovující nostalgie) stojí na utajené genocidě a rodinné tragédii."
+    },
+    {
+      "kind": "island",
+      "world": "pillars-of-eternity",
+      "title": "Bohové z laboratoře",
+      "section": "Pillars of Eternity: bohové z laboratoře",
+      "lens": "vraky",
+      "wreck": "Apoteóza",
+      "sailFlow": "gods",
+      "text": "Svět Eora v Pillars of Eternity přistupuje k víře věcně: v Dyrwoodu zkoumá duše exaktní věda animancie, avšak zemi zasáhne pohroma Dětí bez duše rok po zničení boha Eothase bombou Božské kladivo. Stopy vedou k tajné sektě Olověný klíč a jejímu nesmrtelnému velmistru Thaosovi ix Arkannonovi, který vysává dětské duše pro bohyni Woedicu a po staletí vraždí učence animancie. Kdysi totiž Engwithané zjistili prázdnotu nebes a ukovali jedenáct umělých bohů z duší vlastního národa.",
+      "quote": "Za Thaosovým fanatismem neleží šílenství, ale dvoutisíciletá ochrana zakládajícího podvodu."
+    },
+    {
+      "kind": "island",
+      "world": "hades",
+      "title": "Rodinná klec",
+      "section": "Hades: břemeno u rodinného stolu",
+      "lens": "rad",
+      "sailFlow": "gods",
+      "text": "V Hades vedou bohové podsvětí jako přetížený úřad, jiskřivý řecký panteon však svazuje rodinná klec. První díl stojí na utajené minulosti: Zeus věnoval Persefonu bratrovi Hádovi, jejich syn Zagreus se narodil mrtvý a Persefona odešla; když bohyně noci Nyx dítě oživila, uvalil Hádes ze strachu z války s Olympem na celý dům mlčení. V pokračování Hades II vyvstává ještě krvavější kořen – rozsekaný Titán času Chronos povstává z Tartaru, zmrazí rodinu a čarodějka Melinoë zjišťuje, že prostá pomsta selhává.",
+      "quote": "Zničit Čas by znamenalo zničit svět."
+    },
+    {
+      "kind": "island",
+      "world": "elder-scrolls",
+      "title": "Bohové v cele",
+      "section": "Elder Scrolls: bohové v cele vlastního snu",
+      "lens": "moc",
+      "sailFlow": "gods",
+      "text": "Kontinent Tamriel v Elder Scrolls rozpoltil už vznik smrtelného světa Mundu, kdy duch Lorkhan přiměl Aedry obětovat část podstaty, zatímco Daedry si ponechaly moc. Spor, zda je svět darem či vězením, přerostl v politiku: dobyvatel Tiber Septim se v duchu Eliadeho mýtizace dějin stal bohem Talosem, jehož uctívání Thalmor později zakázal. Podle poloboha Sotha Sila však jedině vykořeněný Vězeň vidí za mříže osudu, kdežto bohové, králové i draci tvoří samotnou zeď své cely.",
+      "quote": "Božské břemeno tu tak nepadá jen na lidi: v hlubším smyslu jsou nejméně svobodnými bytostmi vesmíru sami bohové."
+    },
+    {
+      "kind": "medium",
+      "title": "Ryba s falešným světlem",
+      "section": "Pillars of Eternity: bohové z laboratoře",
+      "lens": "prisery",
+      "legend": "zatajena-pravda",
+      "lensWorlds": [
+        "elder-scrolls",
+        "pillars-of-eternity",
+        "hades"
+      ],
+      "text": "V moři mezi Eorou, Tamrielem a Domem Háda pluje na mapě ryba s falešným světlem: všechny tři světy legendy patří do našeho putování a každý stojí na zamlčené pravdě – Hádes mlčel o Persefoně, Engwithané o prázdných nebesích a v Tamrielu se národy přou, kdo koho při stvoření podvedl.",
+      "quote": "V pojmech egyptologa Jana Assmanna z knihy Kultura a paměť (1992) tu vidíme dokonalou alianci moci se zapomněním: kanonizovaná víra a uzavřená třída strážců pravdy brání smrtelníkům nahlédnout za oponu."
+    },
+    {
+      "kind": "faces",
+      "title": "Čtyři podoby břemene",
+      "section": "Čtyři podoby božské zátěže",
+      "steps": [
+        {
+          "text": "Sedm panteonů spojuje tíha shůry, ale jejich kořeny se liší – od lidských ambicí přes kosmické bojiště až po strach z rozkladu či přehnanou péči.",
+          "quote": "Položíme-li všech sedm světů vedle sebe, ukáže se, že božské břemeno nevyrůstá ze stejného kořene – a podle povahy zátěže se mění i to, co se s bohy musí stát."
+        },
+        {
+          "face": 0,
+          "text": "Nebesa tu nejsou nepochopitelnou propastí, nýbrž křeslem, jehož se lze zmocnit hrou náhody – a vlastní potomky pak využít jako pojistku moci.",
+          "quote": "Prvním je uzurpovaný úřad (Baldur's Gate): smrtelníci v božských šatech přenášejí na nebesa lidskou chamtivost."
+        },
+        {
+          "face": 1,
+          "text": "Kde proti sobě stojí sterilní řád a pekelný chaos nebo soupeřící božské síly, tam se smrtelník stává jen nečistou anomálií či pěšákem v cizím sporu.",
+          "quote": "Druhým je válka extrémů (Diablo a částečně spor Aedra/Daedra a elfů s lidmi v Elder Scrolls), kde člověk není cílem, nýbrž bojištěm cizích principů."
+        },
+        {
+          "face": 2,
+          "text": "Strach ze soumraku vlastního věku či ze samotné konečnosti vede k tomu, že vládci násilně prodlužují plamen nebo vytrhávají smrt ze zákonů světa.",
+          "quote": "Třetím je zamrzlý řád (Dark Souls a Elden Ring), v němž se božstvo odmítá vzdát moci, zakazuje konec nebo smrt a trestá svět stagnací."
+        },
+        {
+          "face": 3,
+          "text": "Kontrola zde nenosí tvář zjevného zla, ale péče: pravda o původu nebes nebo o ztracené matce zůstává zamčená pod záminkou ochrany před chaosem a válkou.",
+          "quote": "Čtvrtým je paternalistický či rodinný dohled (Pillars of Eternity a Hades), kdy bohové lidi (či vlastní děti) drží v nevědomosti údajně pro jejich vlastní bezpečí."
+        },
+        {
+          "face": "all",
+          "text": "Každý svět nese jednu podobu břemene, za všemi čtyřmi však stojí prvotní rozhodnutí ze strachu či pýchy – od Anua a Gwyna po Mariku, Engwithany a Háda –, z něhož podle Johna Cluta vyrůstá spoutání a řídnutí."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Mezera na hranici božské moci",
+      "section": "Čtyři podoby božské zátěže",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "diablo",
+        "dark-souls",
+        "pillars-of-eternity",
+        "hades"
+      ],
+      "text": "Nad čtveřicí ostrovů – Diablem, Dark Souls, Pillars of Eternity a Hades – se na mapě zavírají temné koule tajemství bez jediné pečeti: všechny čtyři zůstávají otevřené výkladu, takže odpověď na to, kam až sahá moc nebes, si musí složit každý sám.",
+      "quote": "Řízená mezera na kartách těchto světů téměř vždy leží přímo na hranici božské moci: zda ve Svatyni existuje svobodná vůle, jaký by byl Věk tmy, co leželo pod Kolem před Engwithany a co zamýšlejí Sudičky."
+    },
+    {
+      "kind": "medium",
+      "title": "Vzpoura v pravidlech",
+      "section": "Proč hry rády svrhávají nebesa",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Pravidla, která vyprávějí",
+        "href": "/poetika-svetu/#pravidla-ktera-vypravi"
+      },
+      "text": "Edward Castronova vidí v herních bozích placebo dodávající činům váhu, videohry však převádějí teologii přímo do mechanik. Jaroslav Švelch upozorňuje, že bytost s ukazatelem zdraví ztrácí vznešenost, a proto hry tento slib lámou: v duchu procedurální rétoriky Iana Bogosta nelze boha v Pillars of Eternity II porazit silou a v Hades II se Čas přetočí zpět. Podle testu převyprávění Jespera Juula pak pravidla splývají s božským zákonem – od ohnišť Dark Souls a řeky Styx až po svobodu Vězně v Elder Scrolls.",
+      "quote": "Hra vás nenechá o vzpouře proti nebesům jen číst – nutí vás v jejich pravidlech žít, dokud nepoznáte, kde tlačí."
+    },
+    {
+      "kind": "proof",
+      "title": "Bez černé a bílé",
+      "section": "Co se musí stát s bohy",
+      "lens": "vody",
+      "orderBy": "moralClarityAmbiguity",
+      "text": "Nejtěsnější shodu celého výběru ukazuje souřadnice Morálka, kde se všech sedm světů drží těsně kolem středu stupnice. Na mapě má voda kolem ostrovů jen dvě podoby, mělčiny a příboj – nikde se neobjevuje klidná hladina černobílého příběhu ani víry úplné relativizace. Marika zakázala smrt z traumatu ztráty, Engwithané ukovali bohy ze strachu z lidské krutosti, Hádes mlčel ze strachu z války a i Inarius kdysi hledal útočiště.",
+      "quote": "Právě proto je břemeno bohů tak tíživé: nebesa tu nejsou jen komiksovým padouchem."
+    },
+    {
+      "kind": "proof",
+      "title": "Jediná výjimka",
+      "section": "Co se musí stát s bohy",
+      "lens": "pocasi",
+      "orderBy": "hopeDespair",
+      "text": "Zatímco šest epických kosmologií drží bohy příliš vysoko a jejich Vyhlídka sahá od temných Diabla, Dark Souls a Elden Ringu po střed a opatrnou naději, jedinou výraznou výjimkou s intimním Měřítkem je Hades, kde nesmrtelní sedí u rodinného stolu. Počasí na mapě ukazuje náladu, ne Vyhlídku, a přidává pointu: nad Svatyní leží dusno, nad Lordranem a Eorou mlha, nad Mezizemím a Mečovým pobřežím mrak se sluncem, avšak nad Domem Háda se žene bouře vzdoru – naděje se tu nevyprosí, ale vybojuje.",
+      "quote": "Bohové se tu nesesazují mečem, ale smiřují v rodině – a teprve tehdy dokážou ustoupit i smrtelníkům."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Co se musí stát s bohy",
+      "text": "Sedm kronik dává na úvodní otázku střízlivou odpověď: samotná bohovražda málokdy stačí. Zabít Diabla znamená jen čekat na jeho návrat, srazit Gwyna znamená převzít jeho pec a prázdný božský trůn na Mečovém pobřeží okamžitě láká nové uchazeče. Vězení bez mříží, v němž dozorci sedí na nebesích, nepadá jedinou ránou meče. Smrtelníci přestávají být pěšáky až ve chvíli, kdy se nerozbije pouze tělo boha, ale jeho monopol na smysl celého světa.",
+      "quote": "Nebesa přestanou být břemenem teprve tehdy, když buď odejdou z dosahu lidských dějin, anebo se zmenší natolik, že dokážou přiznat chybu."
+    }
+  ]
+}
