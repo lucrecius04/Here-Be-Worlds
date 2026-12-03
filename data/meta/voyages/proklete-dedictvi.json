@@ -1,0 +1,203 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Prokleté dědictví (scénář)“.",
+  "trail": "cursed-legacy",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Dědictví v krvi a těle",
+      "worlds": [
+        "bloodborne",
+        "assassins-creed",
+        "horizon"
+      ]
+    },
+    {
+      "label": "Dluh jako řetězec náprav",
+      "worlds": [
+        "dragon-age",
+        "path-of-exile"
+      ]
+    },
+    {
+      "label": "Přepsaná a naprogramovaná paměť",
+      "worlds": [
+        "nier-automata",
+        "horizon",
+        "dragon-age"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Minulost není pohřbená v zemi; teče vám v žilách a čeká na stroj, který ji donutí promluvit.",
+        "source": "Kronika Bratrstva",
+        "world": "assassins-creed"
+      },
+      "text": "Klasický hrdina přichází do světa rozvráceného cizím vetřelcem: stačí porazit tyrana a země se uzdraví. V šesti herních světech napříč pěti žánry – od kosmického hororu a temné fantasy přes postapokalyptické sci-fi až po alternativní dějiny – však zkáza nepřišla zvenčí, ale z rukou těch, kdo svět zakládali. Minulost tu odmítá zůstat mrtvá a všechny spojuje jediná otázka: kdy se dá dávný hřích předků vůbec splatit, a kdy každá záchrana světa dluh jen prohloubí?",
+      "quote": "Hrdina neobjevuje jen nepřítele, ale účet, který před staletími podepsali jeho předkové – a jehož úroky rostou s každým pokusem ho zatajit nebo obejít."
+    },
+    {
+      "kind": "frame",
+      "title": "Dluh starší než hry",
+      "section": "Anatomie dluhu v mýtu a fantastice",
+      "lens": "proudy",
+      "flow": "uncovering-the-past",
+      "lensWorlds": [
+        "bloodborne",
+        "dragon-age",
+        "horizon",
+        "assassins-creed"
+      ],
+      "text": "Proud Odhalování minulosti na mapě spojuje čtyři ostrovy, kde se dávný hřích dá vykopat z trosek, kódů a archivů, a na prvních třech úsecích plavbu ponese. Noël Carroll popsal v hororu zápletku přesahovače, Darko Suvin demystifikaci, která v bozích odhalí starší civilizace, a Mircea Eliade úpadek věků. Jan Assmann popisuje plovoucí propast, Aleida Assmannová rozlišuje funkční paměť uhlazených příběhů a úložnou paměť archivů a trosek. John Clute pak popisuje řadu od spoutání přes poruchu a řídnutí až k uzdravení – a herní světy tohoto putování ji posouvají na ostří nože.",
+      "quote": "Ptají se, co se stane, když po rozpoznání (recognition) dávného hříchu nepřijde uzdravení (healing)."
+    },
+    {
+      "kind": "island",
+      "world": "bloodborne",
+      "title": "Město, které je až poslední",
+      "section": "Bloodborne: dluh, který pohřbil už tři říše",
+      "lens": "vraky",
+      "wreck": "Požár Starého Yharnamu",
+      "text": "Gotický kosmický horor Bloodborne zasazuje své dění do viktoriánského města Yharnam. Po rozkolu na akademii Byrgenwerth porušil Laurence varování mistra Willema „Obávej se Staré krve“, založil Léčivou církev a učinil z krve kosmických Velikých všelék i svátost, z níž vzešel Mor bestií; ještě starší vinou je znesvěcení mrtvé bohyně Kos v Rybářské osadě. Hluboko pod dlažbou se přitom táhnou kalichové hrobky Pthumeřanů, stejně jako trosky zemí Loran a Isz, jež všechny zahubil stejný pokus.",
+      "quote": "Yharnam není první město, které sáhlo po krvi spících bohů, jen to poslední v řadě."
+    },
+    {
+      "kind": "island",
+      "world": "dragon-age",
+      "title": "Záchrana na dluh",
+      "section": "Dragon Age: tři opravy, které pokaždé roztrhly svět",
+      "lens": "vody",
+      "sailFlow": "uncovering-the-past",
+      "text": "Temná fantasy Dragon Age sleduje kontinent Thedas, kde staré hříchy prostupují dějiny i kámen měst – od Kirkwallu, zbudovaného tevinterskými magistry jako obětiště otroků, až po opakované Nákazy Zplozenců. Proti nim stojí řád Šedých strážců. Rekruti při Obřadu přijetí pijí černou krev Zplozenců a přeživší mají zhruba třicet let, než je Volání zažene zemřít do Hlubokých cest. Samotného Arcidémona navíc dokáže zabít jen Šedý strážce vlastním životem, ledaže s čarodějkou Morrigan uzavře Temný rituál a přenese duši Starého boha do nenarozeného dítěte.",
+      "quote": "I záchrana světa má v Thedasu podobu směnečného dluhu."
+    },
+    {
+      "kind": "island",
+      "world": "horizon",
+      "title": "Účet z jednadvacátého století",
+      "section": "Horizon: předkové, kteří odmítli zemřít",
+      "lens": "vraky",
+      "wreck": "Farův mor",
+      "sailFlow": "uncovering-the-past",
+      "text": "V postapokalyptickém sci-fi Horizon žijí v jednatřicátém století kmeny uprostřed zarostlých trosek amerických měst. V duchu Suvinovy demystifikace se tu stará technika proměnila v náboženství: kmen Nora se modlí k zamčeným kovovým vratům jako k bohyni Všematce a zámořští Quen uctívají korporátní šéfy jako „Živoucí předky“. Za zánikem předchozí civilizace přitom stál miliardář Ted Faro, jehož bojoví roboti Chariot bez zadních vrátek vyvolali roku 2064 Farův mor – a Faro vzápětí smazal vzdělávací databázi APOLLO i s vedoucími Projektu Zero Dawn, aby utajil svou vinu.",
+      "quote": "Zatímco jiná postapokalyptická díla dělají z předků už jen mrtvé hlasy, Horizon mění dědictví v doslovný biologický svazek."
+    },
+    {
+      "kind": "island",
+      "world": "assassins-creed",
+      "title": "Minulost v krevní linii",
+      "section": "Assassin's Creed: minulost zapsaná v krevní linii",
+      "lens": "moc",
+      "sailFlow": "uncovering-the-past",
+      "text": "Na alternativních dějinách Assassin's Creed je Suvinova demystifikace vidět nejčistěji: dávná technologická rasa Isu stvořila lidi jako otroky ovladatelné Kousky ráje a přeživší si je po sluneční bouři zapamatovali jako bohy. O tyto artefakty vedou stínovou válku Templáři a Asasíni, zatímco přístroj Animus čte genetickou paměť z DNA a Krvavý efekt přelévá schopnosti předků do potomka. Když renesanční šlechtic Ezio roku 1499 vstoupí pod Vatikánem do krypty Isu, hologram Minervy se skrz jeho oči podívá přes pět století k barmanovi Desmondu Milesovi v roce 2012.",
+      "quote": "Celý Eziův boj posloužil jako telefonní kabel pro cizí varování."
+    },
+    {
+      "kind": "island",
+      "world": "path-of-exile",
+      "title": "Klec ze soucitu",
+      "section": "Path of Exile: klec, kterou nikdo neměl otevírat",
+      "lens": "vraky",
+      "wreck": "Pád Vaalů",
+      "text": "Temná fantasy Path of Exile sleduje na kontinentu Wraeclast trojí pád mocných říší: po vaalské královně Atziri se o Drahokamy ctnosti spálilo i Věčné impérium za císaře Chituse a vědce Malachaie a nakonec dobrá víra císaře Volla vyústila v Kataklyzma roku 1334 V. I. Samotné drahokamy přitom vykrystalizovaly z božské síly vysáté masitou Bestií, kterou pod horou Vysoká brána vypěstoval bůh Hřích, aby uspal tyranské bohy povýšené lidskou vírou a ukončil jejich krutovládu.",
+      "quote": "Kontinent Wraeclast obrací běžnou logiku prokletého dědictví naruby, protože jeho prvotní hřích nevznikl z pýchy, ale ze soucitu."
+    },
+    {
+      "kind": "island",
+      "world": "nier-automata",
+      "title": "Dluh bez věřitele",
+      "section": "NieR: Automata: vina zapsaná do kódu nevinných",
+      "lens": "rad",
+      "text": "Postapokalyptické sci-fi NieR: Automata sleduje Zemi, kde poslední člověk zemřel po ztroskotání Projektu Gestalt už roku 4198. V táboře Odboje přesto nesou nevinné lékařské androidky Devola a Popola naprogramovaný pocit viny za selhání jiných modelů téže řady před osmi tisíci lety. A nad celým povrchem dál běží téměř sedmitisíciletá Zástupná válka androidů se Strojovými formami života, jejíž prázdnotu Projekt YoRHa překrývá lží o přežívající Radě lidstva na Měsíci.",
+      "quote": "Rok 11945 ukazuje svět, kde už nejsou ani předkové, ani věřitelé, a přesto se dluh splácí s naprostou poslušností."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři pouta dědictví",
+      "section": "Tři způsoby, jak dědictví svazuje živé",
+      "steps": [
+        {
+          "text": "Od kalichových hrobek po Zemi bez lidí se v šesti světech neopakuje tentýž příběh. Pokaždé totiž pracuje jiný způsob, jakým minulost přechází na potomky a brání jim vykročit vlastní cestou.",
+          "quote": "Když šest světů položíme vedle sebe, ukáže se, že „prokleté dědictví“ není jeden motiv, ale tři odlišné mechanismy, kterými minulost drží živé pod krkem."
+        },
+        {
+          "face": 0,
+          "text": "V Bloodborne, Assassin's Creed a Horizonu se hřích nepřenáší jen vyprávěním, ale přímo biologií. Koluje ve Staré krvi, leží v lidské DNA s kódem rasy Isu nebo stojí v podobě Aloy, kterou umělá inteligence GAIA naklonovala z DNA své tvůrkyně Elisabet Sobeckové.",
+          "quote": "Tady dědic nemůže od minulosti jednoduše odejít, protože její stopu nosí ve vlastním těle."
+        },
+        {
+          "face": 1,
+          "text": "Dragon Age a Path of Exile ukazují řetězec, v němž každá náprava rodí další pohromu: Hříchova Bestie měla ukončit krutovládu bohů, v Thedasu stojí záchrana světa na krvi Šedých strážců. Lubomír Doležel tomu říká deontické dilema: střet dvou povinností, v němž nelze jednat bez přestupku.",
+          "quote": "Když hráč rozbije starou klec, vypustí to, co klec celou dobu zadržovala."
+        },
+        {
+          "face": 2,
+          "text": "V NieR: Automata, kmenových mýtech Horizonu i církevních dogmatech Thedasu v Dragon Age přežívá dědictví proto, že funkční paměť Aleidy Assmannové odřízla živé od úložného archivu a proměnila lidské činy v neotřesitelnou víru.",
+          "quote": "Skrze plovoucí propast Jana Assmanna se z technické katastrofy stane posvátná povinnost a nevinní (jako Devola a Popola) platí účet, na jehož konci už nestojí žádný věřitel."
+        },
+        {
+          "face": "all",
+          "text": "Zatímco čtveřice světů stojí v jediném druhu dědičného pouta, Horizon a Dragon Age v sobě spojují hned dvě různé podoby najednou. Žádný z šesti světů však nenese všechny tři současně."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Otázka na konci účtu",
+      "section": "Tři způsoby, jak dědictví svazuje živé",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "bloodborne",
+        "dragon-age",
+        "horizon",
+        "assassins-creed",
+        "path-of-exile",
+        "nier-automata"
+      ],
+      "text": "Prvotní hřích v těchto světech vždy spáchal konkrétní aktér, nikoli anonymní osud. Nad všemi šesti ostrovy se však na mapě zavírají temné koule: zapečetěná tvůrci je jediná u Dragon Age, u Assassin's Creed praporek čeká na pokračování a ostatní čtyři zůstávají otevřené výkladu – napevno neodpovídá žádný.",
+      "quote": "A řízená mezera – ať jde o motivaci Měsíčního přízraku, existenci Stvořitele, povahu Nemesis, plán vzkříšeného Basima, kosmické „Rodiče“ Maven nebo cyklus 2B a 9S – vždy sedí přímo na otázce, jestli dluh vůbec může skončit."
+    },
+    {
+      "kind": "medium",
+      "title": "Hrdina jako dlužník",
+      "section": "Proč hry dělají z hrdiny dlužníka",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Pravidla, která vyprávějí",
+        "href": "/poetika-svetu/#pravidla-ktera-vypravi"
+      },
+      "text": "Farah Mendlesohn a Edward James připomínají, že klasická fantasy vrcholí uzdravením země, jenže těchto šest her slib obrací samotnými pravidly. V duchu testu převyprávění Jespera Juula splývá mechanika se světem: Bloodborne začíná transfuzí Staré krve, Orby v Path of Exile jsou thaumaturgické artefakty a zdraví v Assassin's Creed měří Synchronizaci s pamětí předka. K procedurální rétorice Iana Bogosta a morální fyzice Janet H. Murrayové pak přistupuje herní smyčka namísto katarze – další noc Honu či další spuštění Animu.",
+      "quote": "Tím se z dědičného dluhu stává zkušenost v rukou hráče."
+    },
+    {
+      "kind": "proof",
+      "title": "Naděje roste s poznáním",
+      "section": "Kdy lze starý účet uzavřít",
+      "lens": "pocasi",
+      "orderBy": "knownUnknown",
+      "text": "V Horizonu má vina konkrétní jméno i hmatatelné technické řešení, zatímco v Bloodborne a Path of Exile se za hříchem smrtelníků otevírá nepochopitelný kosmos, v němž Clutovo řídnutí pokračuje dál; uprostřed stojí Dragon Age, Assassin's Creed a NieR: Automata s tvrdou cenou za pravdu. Na mapě počasí zachycuje náladu světů a tmavne v pořadí, jak se dluh vzdaluje poznání: od slunce nad Horizonem a Assassin's Creed přes zatažené slunce nad Dragon Age a mlhu nad NieR až po dusno nad Path of Exile a bouři nad Bloodborne.",
+      "quote": "Položíme-li k sobě všech šest světů tohoto putování, objeví se nápadný vzorec: čím poznatelnější je dluh, tím víc naděje svět svým obyvatelům dává."
+    },
+    {
+      "kind": "proof",
+      "title": "Krev i kód",
+      "section": "Kdy lze starý účet uzavřít",
+      "lens": "kompas",
+      "orderBy": "realismMetaphysical",
+      "text": "Na souřadnici Realita se putování dělí přesně napůl: zatímco v jedné polovině má vina v duchu Suvinovy demystifikace podobu techniky a biologie, ve druhé prorůstá s božskými silami. Na mapě u Horizonu střelka kompasu stojí, u Assassin's Creed a NieR: Automata se mírně odchyluje, u Dragon Age a Path of Exile se kývá a u Bloodborne se naplno točí – dědictví přitom svazuje obě poloviny stejně.",
+      "quote": "Přitom právě rozpětí Reality potvrzuje, že mechanismus prokletého dědictví nezávisí na kouzlech ani na bozích – funguje stejně přes roboty a DNA jako přes krev Velikých a Závoj."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Kdy lze starý účet uzavřít",
+      "image": 3,
+      "text": "Šest světů dává na úvodní otázku jasnou odpověď. Každá záchrana prohloubí starý dluh ve chvíli, kdy dědicové sahají po prostředcích původního hříchu – po Staré krvi, Drahokamech ctnosti či strojích Isu – v naději, že přemohou předky jejich vlastními zbraněmi. Přesto minulost tekoucí v žilách nemusí zůstat nezvratným prokletím. Zastavit ji lze tehdy, když dostane pravé jméno, vyjde ze stínu zatajených archivů a přestane se vydávat za nezměnitelný osud.",
+      "quote": "Teprve v okamžiku, kdy živí odmítnou být pouhým pokračováním cizí chyby, přestává být minulost rozsudkem a stává se znovu dějinami."
+    }
+  ]
+}
