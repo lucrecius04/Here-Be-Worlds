@@ -1,0 +1,176 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Nákaza s vlastní vůlí (scénář)“.",
+  "trail": "contagion",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Kolektivní pohlcení",
+      "worlds": [
+        "halo",
+        "starcraft",
+        "warcraft",
+        "elden-ring"
+      ]
+    },
+    {
+      "label": "Parazitická schránka",
+      "worlds": [
+        "diablo",
+        "warcraft",
+        "elden-ring"
+      ]
+    },
+    {
+      "label": "Krajinný a metafyzický rozklad",
+      "worlds": [
+        "elden-ring",
+        "pathfinder"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Jediný způsob, jak vyhrát válku s parazitem, který se živí vámi, je spálit celý dům i se sebou uvnitř.",
+        "source": "Kronika Prstenců",
+        "world": "halo"
+      },
+      "text": "Obyčejná nemoc se šíří slepě a zabíjí bez záměru. Ve chvílích, kdy fantastické světy přisoudí nákaze vlastní mysl, cíl nebo pána, však choroba neútočí jen na tělo: vstupuje do vzpomínek, přepisuje věrnost a dělá z oběti nástroj cizího plánu. Šest herních světů – od vojenské sci-fi a vesmírných rojů přes temné podzemí až po mytickou fantasy – klade jedinou otázku: co z člověka a ze světa zbude, když nákaza bere i paměť a vůli, a za jakou cenu se dá zastavit?",
+      "quote": "Odpovědi se neliší jen podle povahy choroby, ale hlavně podle toho, čeho jsou živí ochotni se vzdát, aby přežili."
+    },
+    {
+      "kind": "frame",
+      "title": "Anatomie cizí vůle",
+      "section": "Anatomie cizí vůle",
+      "text": "Strach z nákazy měnící podstatu člověka sahá hlouběji než biologie. Antropoložka Mary Douglasová vnímá nečistotu jako narušení hranic těla a řádu, které však rituál dokáže obrátit v sílu. Filozof René Girard čte mor jako ztrátu společenských rozdílů, zatímco historik Michel Foucault staví proti vyhnání malomocného přísně střežené morové město. Britský filozof Derek Parfit spojuje identitu osoby s návazností vzpomínek a pracuje i s jejich splynutím. Noël Carroll v hororu pojmenoval tyto nečisté proměny jako fúzi a zmnožení.",
+      "quote": "Nakažený stojí na hraně mezi živým a mrtvým, mezi vlastním já a cizí vůlí, mezi člověkem a hmyzem či plísní."
+    },
+    {
+      "kind": "island",
+      "world": "halo",
+      "title": "Pomsta v molekulární podobě",
+      "section": "Halo: vyhladovět parazita smrtí galaxie",
+      "lens": "vraky",
+      "wreck": "Potopa",
+      "text": "Vojenská sci-fi Halo staví lidstvo i mimozemské druhy proti parazitickému superorganismu zvanému Potopa. Ten zmutoval z prachu posledních božských Předchůdců, které kdysi téměř do jednoho vyvraždili jejich učedníci Stvořitelé. Parazit přestaví každé tělo s nervovou soustavou v bojovou schránku, z tisíců mrtvol staví kolektivní mozek Hrobomysl a prostřednictvím Logického moru dokázal dohnat k šílenství i umělé inteligence. Na Instalaci 04 tak parazit zaživa požírá mozek kapitána Jacoba Keyese, aby získal polohu Země.",
+      "quote": "V Parfitových pojmech tu nejde o pouhou smrt, ale o dravé splynutí, které oběti vykrade psychickou návaznost a přemění její vzpomínky v taktickou databázi cizí mysli."
+    },
+    {
+      "kind": "island",
+      "world": "starcraft",
+      "title": "Hlas, který spojuje i zotročuje",
+      "section": "StarCraft: dokonalost v područí cizího hlasu",
+      "lens": "moc",
+      "text": "Ve sci-fi vesmíru StarCraft se v sektoru Koprulu střetávají lidé, hrdí Protossové a zergský Roj. Společnost Protossů drželo po tisíce let posvátné telepatické pouto Khala, které skrze nervové úponky propojovalo mysli celého národa; ti, kdo se báli ztráty individuality a úponky si rituálně uřízli, skončili ve vyhnanství jako Temní templáři. Zergové naproti tomu pěstují budovy i lodě z živého masa a pod jediným ústředním mozkem zvaným Nadvědomí vstřebávají genetický kód cizích druhů.",
+      "quote": "V Carrollových pojmech spojuje Roj zmnožení s fúzí: jakmile pohltí člověka, zůstane lidská forma jen surovinou pro cizí evoluci."
+    },
+    {
+      "kind": "island",
+      "world": "warcraft",
+      "title": "Morové zrno",
+      "section": "Warcraft: morové zrno a trůn, který nesmí osiřet",
+      "lens": "moc",
+      "text": "Fantasy svět Azeroth ve Warcraftu zná nákazu vůle v dvojí podobě. Nemrtvá Pohroma, řízená Králem lichů, jehož duši démon připoutal k meči Mrazivý smutek, šíří morové obilí, jež mění obyvatele v poslušné šiky – mladý paladin Arthas Menethil kvůli němu nechal vyvraždit nakažené město Stratholme. V hlubinách dějin však leží opačný paradox: uvěznění Staří bohové kdysi seslali na kamenné a kovové služebníky Titánů Kletbu masa, která necitlivé výtvory proměnila ve smrtelné lidi, trpaslíky a gnómy.",
+      "quote": "V našem výkladu jde o čistý příklad Douglasové obratu anomálie v plodnost: bez nákazy, která narušila sterilní řád Titánů, by lidstvo na Azerothu vůbec neexistovalo."
+    },
+    {
+      "kind": "island",
+      "world": "diablo",
+      "title": "Šepot z drahokamu",
+      "section": "Diablo: kámen v čele a cena za záchranu těla",
+      "lens": "pocasi",
+      "text": "Temné fantasy Diablo zasazuje věčný spor Nebe a Pekel do smrtelného světa Svatyně. Prvotní zla – Diablo, Mephisto a Baal – byla uvězněna do Kamenů duší odštípnutých z Kamene světa, jenže z nitra drahokamů rozkládají své věznitele. V Tristramu tak šepot dohnal k šílenství krále Leorica a skrze arcibiskupa Lazara proměnil v nádobu jeho malého syna Albrechta. Mág Tal Rasha kdysi uzavřel Baalův drahokam ve vlastní hrudi, princ Aidan si po vítězství vrazil kámen do čela a Mephisto nakonec dostal tělo proroka Akarata.",
+      "quote": "Tragédie Svatyně spočívá v tom, že každý pokus uzavřít nákazu vlastním tělem ji jen přesune do silnějšího nositele."
+    },
+    {
+      "kind": "island",
+      "world": "elden-ring",
+      "title": "Řád, který nesmí skončit",
+      "section": "Elden Ring: božský rozklad a klid bez svobody",
+      "lens": "rad",
+      "text": "V temné fantasy Elden Ring ustrnulo roztříštěné Mezizemí ve stagnaci poté, co královna Marika vytrhla z Eldenského prstenu Runu smrti. Zatímco mrtvé tělo poloboha Godwyna prorůstá pod kořeny Stromu světa a Miquella chce nastolit mír odebráním svobodné vůle, neporažená šermířka Malenia nese od narození Šarlatovou hnilobu. V bitvě proti generálu Radahnovi tento božský květ rozkladu uvolnila.",
+      "quote": "Jediný rozkvět proměnil celou provincii Caelid v rudou, jedovatou pustinu plnou zmutovaných psů a vran – a generálu Radahnovi rozežral mozek k nepříčetnému lidožroutství."
+    },
+    {
+      "kind": "island",
+      "world": "pathfinder",
+      "title": "Rána v těle světa",
+      "section": "Pathfinder: rána v těle světa a moc z propasti",
+      "lens": "vraky",
+      "wreck": "Smrt Arodena",
+      "text": "Heroická fantasy Pathfinder v kampani Wrath of the Righteous zasazuje zkázu do planety Golarion. Roku 4606 A. R. zde bez vysvětlení zemřel bůh lidstva Aroden a vědkyně Areelu Vorlesh využila otřesu k sešití světa s démonickou Propastí. Z otevřené Světové rány se valí démoni, které sto let zadržoval řetěz Strážních kamenů a křížové výpravy. Průlom přináší teprve Velitel Páté křížové výpravy, který může svou Mýtickou moc vytvarovat deseti cestami od nebeského Anděla až po všežravý Kráčející roj.",
+      "quote": "Ať si však zvolí kteroukoliv cestu, musí nejprve unést pravdu o tom, z čeho jeho síla vlastně vyrostla."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři podoby nákazy",
+      "section": "Tři podoby nákazy a tři ceny za lék",
+      "steps": [
+        {
+          "text": "Šest světů spojuje choroba s vlastním záměrem, každý z nich však ukazuje jiný mechanismus, jímž cizí vůle přepisuje tělo, paměť nebo samotnou zemi.",
+          "quote": "Když všech šest světů položíme vedle sebe, ukáže se, že vědomá nákaza nepracuje jedním způsobem a nevyžaduje jedinou oběť."
+        },
+        {
+          "face": 0,
+          "text": "Potopa v Halo, zergský Roj ve StarCraftu, nemrtvá Pohroma ve Warcraftu i Sběsilý plamen v Elden Ringu ruší hranice mezi jednotlivci a slévají je do jediné masy.",
+          "quote": "Jednotlivec se rozpouští v jediné vůli, která místo něj myslí, mluví a zabíjí."
+        },
+        {
+          "face": 1,
+          "text": "Kameny duší v Diablu, prokletý meč Mrazivý smutek ve Warcraftu i Miquellovo okouzlení v Elden Ringu ponechávají oběti lidský obrys, ale přepisují její nitro zevnitř.",
+          "quote": "Nejhorší je tu klamný povrch: král Leoric pořád sedí na trůnu, Aidan vypadá jako vítězný hrdina a Mephisto kráčí v těle světce Akarata."
+        },
+        {
+          "face": 2,
+          "text": "Literární kritik John Clute popsal řídnutí, při němž zdravá země slábne a mění se v parodii sebe sama. V Elden Ringu a Pathfinderu přesahuje nákaza lidské tělo a zasahuje samotnou krajinu i řád reality.",
+          "quote": "Šarlatová hniloba v Caelidu, Godwynovy kořeny pod Stromem světa a Světová rána na Golarionu – mění podle Cluta samotnou „zemi“ v nemocný organismus, jehož rány mění zákonitosti celého okolí."
+        },
+        {
+          "face": "all",
+          "text": "Zatímco ostatní světy ukazují jednu podobu nákazy a Warcraft spojuje dvě, jediný Elden Ring v sobě nese všechny tři tváře rozkladu najednou."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Proč hry dělají z nákazy pravidlo",
+      "section": "Proč hry dělají z nákazy pravidlo",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Stopy v prostoru",
+        "href": "/poetika-svetu/#stopy-v-prostoru"
+      },
+      "text": "Videohry nevyprávějí o nákaze jen zvenčí, ale převádějí ji přímo do pravidel. Mediální teoretik Henry Jenkins upozorňuje na prostorové vyprávění: hráč sám prochází rudým Caelidem, Mrtvou brázdou ve Warcraftu i katakombami pod Tristramem. Ian Bogost ukazuje, že hra přesvědčuje i tím, co zakáže: Stratholme nejde vyléčit a Mýtická cesta v Pathfinderu přepíše hrdinův vztah k nečisté moci. A Jesper Juul ukazuje propojení pravidel se světem, když se v Halo uprostřed kampaně změní samotný cíl boje.",
+      "quote": "Mechanika boje s vlnami parazitů či správy křížové výpravy tak sama dokazuje, že nákazu s vlastní vůlí nelze vyřešit jednou čistou ránou."
+    },
+    {
+      "kind": "proof",
+      "title": "Bez čistých rukou",
+      "section": "Co zbude, když nákaza ustoupí",
+      "lens": "vody",
+      "orderBy": "moralClarityAmbiguity",
+      "text": "Jakmile má nákaza vlastní vůli, neomezuje se na jediný dům – ve všech šesti světech ohrožuje celé planety či galaxie. Tomu odpovídá i souřadnice Morálka: na mapě není u žádného ostrova klidná hladina ani zčeřená voda, čtyři leží v mělčinách a Elden Ring s Pathfinderem v příboji. Obrana proti parazitům totiž pokaždé rozmazává hranici mezi lékem a zločinem.",
+      "quote": "Kdo bojuje proti nákaze, musí sahat k činům, které se samy blíží zrůdnosti – od vypalování planet a měst až po přijímání démonické krve."
+    },
+    {
+      "kind": "proof",
+      "title": "Biologie i teologie",
+      "section": "Co zbude, když nákaza ustoupí",
+      "lens": "kompas",
+      "orderBy": "realismMetaphysical",
+      "text": "Souřadnice Realita propojuje všech šest světů v plynulé řadě od vojenské sci-fi Halo a StarCraftu přes Warcraft a Pathfinder až po temnou fantasy Diabla a Elden Ringu. Na mapě se střelky kompasů stáčí v souvislém oblouku: u Halo skoro stojí, zatímco na západě u Diabla a Elden Ringu se naplno točí, jako by cesta vedla od biologie k teologii.",
+      "quote": "Ukazuje to, že tentýž mechanismus – krádež paměti a vůle – funguje stejně přesvědčivě v biologii zmutovaného prachu jako v teologii démonických kamenů a Vnějších bohů."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Co zbude, když nákaza ustoupí",
+      "image": 3,
+      "text": "Šest světů tak dává na úvodní otázku neúprosnou odpověď. Když choroba bere paměť i vůli, zbude z člověka buď prázdná schránka v kolektivní mysli, nebo bytost, která si musela část sebe sama odříznout, aby přežila. Také ze světa zůstává krajina poznamenaná lékem skoro stejně hluboko jako samotnou nemocí – spálená pustina, roztržená země či ticho po zničeném řádu. Záchrana zde nikdy nepřichází bez hluboké jizvy.",
+      "quote": "Nákazu s vlastní vůlí nelze porazit čistýma rukama – buď zaplatíte kusem toho, co jste bránili, nebo musíte kousek jedu vzít do vlastních žil a naučit se ho ovládnout."
+    }
+  ]
+}
