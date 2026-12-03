@@ -1,0 +1,224 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Hra ví, že ji hraješ (scénář)“.",
+  "trail": "knows-you-play",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Obžaloba hráčských návyků",
+      "worlds": [
+        "bioshock",
+        "undertale"
+      ]
+    },
+    {
+      "label": "Útěk fikce ven ze stroje",
+      "worlds": [
+        "inscryption",
+        "undertale"
+      ]
+    },
+    {
+      "label": "Otevření skutečného vztahu",
+      "worlds": [
+        "nier-automata",
+        "pathologic"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "title": "Smlouva za sklem",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Každý tvůrce touží po tom, aby jeho svět ožil, ale málokterý unese, když si jeho postavy sednou k jeho vlastnímu stolu.",
+        "source": "Kronika Písařů",
+        "world": "inscryption"
+      },
+      "text": "Každá videohra stojí na tiché smlouvě: za bezpečným sklem běží jiný svět a každé selhání lze smazat návratem času. Pět herních vesmírů – od pohádkového podzemí, prokleté diskety a zpustošené Země androidů až po podmořskou dystopii a stepní město v morové zkoušce – však tuto dohodu vypovídá. Všechny se ptají, co se stane se světem a s hráčem ve chvíli, kdy hra zboří čtvrtou stěnu a obrátí pohled k člověku za obrazovkou.",
+      "quote": "Jak ukážeme, pád iluze nemusí vyprávění zničit – ale pokaždé nenávratně změní to, kdo v tomhle vztahu koho hraje."
+    },
+    {
+      "kind": "frame",
+      "title": "Skleněný pavilon",
+      "section": "Skleněná stěna mezi iluzí a hrou",
+      "lens": "proudy",
+      "flow": "identity-and-existence",
+      "lensWorlds": [
+        "undertale",
+        "inscryption",
+        "nier-automata"
+      ],
+      "text": "Proud Identita a existence na mapě spojuje první tři ostrovy a otázka, kde končí postava a začíná hráč, ponese plavbu až k NieR: Automata. Wolfgang Iser popsal roli implicitního čtenáře v literatuře a Marie-Laure Ryanová přirovnala střídání ponoření a interaktivity ke skleněnému pavilonu Dana Grahama, jenž se mění v zrcadlo. Janet H. Murrayová pak přidala pojem prahových objektů – ovladače a pravidel rozhraní, které hráče bezpečně převádějí přes digitální čtvrtou stěnu, ačkoli ani jedna z obou teoretiček tyto hry nerozebírala.",
+      "quote": "Díky tomuto pojmu ale vidíme, co pětice světů rozbíjí: ne zápletku, ale samotný práh mezi vaší rukou a obrazovkou."
+    },
+    {
+      "kind": "island",
+      "world": "undertale",
+      "title": "Hvězdička, která patří světu",
+      "section": "Undertale: paměť, kterou nevymaže reset",
+      "lens": "moc",
+      "text": "Pohádkové RPG Undertale se odehrává v Podzemí pod horou Ebott, kam lidé kdysi zahnali monstra. Na mapě tu moc pramení z Odhodlání v lidských duších, takže zlaté ukládací hvězdičky nejsou vnějším servisem programu, ale fyzikální silou světa. Kvítek Flowey si pamatuje smazané pokusy, král Asgore trojzubcem rozbije tlačítko Slitování, Omega Flowey přepíše ukládací soubor a kostlivec Sans v Poslední chodbě útočí přímo v menu.",
+      "quote": "Prahový objekt, který hráč považuje za svůj spínač mimo příběh, se stává předmětem boje uvnitř fikce."
+    },
+    {
+      "kind": "island",
+      "world": "inscryption",
+      "title": "Disketa v lese",
+      "section": "Inscryption: když hra sáhne po vašem počítači",
+      "lens": "vraky",
+      "wreck": "STARÁ_DATA",
+      "sailFlow": "identity-and-existence",
+      "text": "Karetní horor Inscryption začíná zašedlým tlačítkem Nová hra v temném srubu Písaře šelem Leshyho. Za prohru se tu platí zuby na misce vah i kartou smrti s vlastním jménem, zatímco mluvící karty ukrývají uvězněné Písaře – robota P03, Grimoru a Magnificuse. Po Leshyho porážce však kulisa praskne v záznamy sběratele Lukea Cardera, který v lese vykopal disketu; o její engine pak Písaři bojují od 2D Ostrova Písařů po továrnu Botopia.",
+      "quote": "Čtvrtá stěna tu má podobu cibule: každá vrstva, kterou považujete za skutečný rám, se ukáže jako další hrací deska."
+    },
+    {
+      "kind": "island",
+      "world": "nier-automata",
+      "title": "Čipy v hlavě",
+      "section": "NieR: Automata: vzpoura v závěrečných titulcích",
+      "lens": "prisery",
+      "legend": "co-je-clovek",
+      "lensWorlds": [
+        "nier-automata",
+        "inscryption"
+      ],
+      "sailFlow": "identity-and-existence",
+      "text": "Mezi NieR: Automata a Inscryption pluje na mapě Sepie – oba světy se ptají, co je člověk, když lze vědomí vyrobit či uvěznit v kartě. Postapokalyptické sci-fi roku 11945 sleduje válku androidů YoRHa se Stroji, kde rozhraní tvoří čipy v mozku; vyjmutí čipu OS přináší smrt a nákaza 2B bere obraz i zvuk. Konec A je teprve třetinou děje a po nehratelné přestřelce v titulcích se celý uložený postup mění v oběť pro cizího člověka.",
+      "quote": "Když před vámi mizí položky menu, přestává být hra bezpečnou simulací a stává se kanálem mezi dvěma skutečnými lidmi u různých monitorů."
+    },
+    {
+      "kind": "island",
+      "world": "bioshock",
+      "title": "Ruka, která drží provázky",
+      "section": "BioShock: zdvořilý rozkaz pro poslušného hráče",
+      "lens": "rad",
+      "text": "Podmořská dystopie BioShock zasazuje děj do zatopeného velkoměsta Rapture, vybudovaného průmyslníkem Andrewem Ryanem. Hra nerozbíjí soubory ani rámeček okna; míří na tichou smlouvu lineárních stříleček. Po celou první polovinu vede hrdinu přátelský hlas revolucionáře Atlase ve vysílačce a šipka nahoře na obrazovce, za níž hráč poslušně plní úkoly. Teprve v Ryanově pracovně zazní zdvořilý rozkaz a hra hráči zcela vezme ovládání – čímž odhalí, že ho po celou dobu stejně nepoužíval svobodně.",
+      "quote": "BioShock tak čtvrtou stěnu spíš prudce zprůhlední než rozbije: na okamžik za kulisou podmořské dystopie uvidíte samotnou ruku, která drží vaše provázky."
+    },
+    {
+      "kind": "island",
+      "world": "pathologic",
+      "title": "Zkouška v divadle",
+      "section": "Pathologic: zkouška v divadle a soucit v pískovišti",
+      "lens": "vraky",
+      "wreck": "Dvojí smrt",
+      "text": "Metafyzický horor Pathologic zasazuje dvanáctidenní boj s morem do stepního Města na Gorchonu, kde představení od prvního dne otevírá smrt. Nad ulicemi bdí Divadlo režiséra Marka Nesmrtelného s půlnoční pantomimou, zatímco Tragédové v bílých škraboškách a Exekutoři v ptačích maskách komentují hrdinovy chyby. V Pathologic 2 neznamená smrt Haruspexe Artěmije Buracha prosté načtení pozice: vrací ho na prkna jeviště za zkaženou zkoušku s trvalým postihem, z něhož posedmé nabízí výkup jen tajemný Spolucestující.",
+      "quote": "Svět se tu netváří, že existuje nezávisle na vašem pohledu; ustavičně vám připomíná, že sledujete herce v cizím scénáři."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři směry",
+      "section": "Tři směry prolomené stěny",
+      "steps": [
+        {
+          "text": "Pět herních světů od podzemí monster po stepní divadlo nebourá čtvrtou stěnu jediným trikem. Každý z nich zasahuje jinou vrstvu tiché dohody mezi monitorem a člověkem před ním.",
+          "quote": "Rozhoduje, jakou část hráčovy smlouvy hra zasáhne a co po něm chce."
+        },
+        {
+          "face": 0,
+          "text": "BioShock a Undertale berou reflexy naučené z desítek jiných her – sledovat šipku úkolu, sbírat čísla nebo vracet čas – a obracejí je ve zvrat, který soudí samotné hraní.",
+          "quote": "Hra zrcadlí vaši rutinu a ukáže, že bezmyšlenkovité plnění cílů není neutrální zábava."
+        },
+        {
+          "face": 1,
+          "text": "Inscryption a částečně i Undertale ruší představu počítače jako bezpečné klece. Ve skleněném pavilonu Marie-Laure Ryanové by tu přestalo být jasné, na které straně skla divák stojí.",
+          "quote": "Když P03 mění podobu celého programu, bere za rukojmí Lukeovy soubory a posílá kartu živému hráči na jiném počítači, přestává být fikce uzavřeným obrazem a stává se nezvaným hostem na vašem stole."
+        },
+        {
+          "face": 2,
+          "text": "NieR: Automata a Pathologic nesázejí na pád iluze kvůli ponížení ani hororu, ale kvůli soucitu – ať jde o obětovaný uložený postup, nebo o otázku soucitu s figurkami v pískovišti.",
+          "quote": "Obě přiznají, že postavy jsou daty nebo panenkami – a právě proto na vás přenesou břemeno jejich smyslu."
+        },
+        {
+          "face": "all",
+          "text": "Zatímco čtveřice světů směřuje jedinou cestou, jediný ostrov stojí ve dvou směrech prolomené stěny zároveň: Undertale, kde obžaloba hráčských návyků přerůstá až v útěk fikce ven ze stroje."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Kdo drží mezeru",
+      "section": "Co zbude po pádu čtvrté stěny",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "undertale",
+        "inscryption",
+        "nier-automata",
+        "bioshock",
+        "pathologic"
+      ],
+      "text": "Pětice světů sahá na souřadnici Poznatelnost od středu až po samý pól záhady – od doktora W. D. Gastera přes soubor OLD_DATA a zacyklení androidů až po podstatu moru a zákonitosti mnohovesmíru. Nad ostrovy se na mapě scházejí všechny tři podoby tajemství: jedině u Pathologic mezeru zapečetili sami tvůrci, u Undertale odpověď čeká na pokračování a u Inscryption, NieR: Automata i BioShocku zůstává otevřená výkladu.",
+      "quote": "Odhalení umělosti světa tedy nevede k tomu, že by záhada zmizela – v Inscryption ani v Pathologic rozbití iluze neodpoví na hlavní tajemství, naopak otevře hlubší vrstvu nejistoty."
+    },
+    {
+      "kind": "medium",
+      "title": "Kniha, která se nesmaže",
+      "section": "Proč si hry vidí do karet",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Průnik",
+        "href": "/poetika-svetu/#prunik"
+      },
+      "text": "Videohry boří stěnu čtyřmi pákami. Jesper Juul popisuje vědomý nesoulad pravidel a fikce, Espen Aarseth ideologii vlivu i trojí pozici při smrti a Jaroslav Švelch útěk monstra ze stroje od Psycho Mantise po Floweyho a P03. V procedurální rétorice Iana Bogosta pak hra promlouvá omezením: zašedlou Novou hrou, rozbitým Slitováním či vypnutým ovladačem.",
+      "quote": "Teprve zablokované tlačítko vás přinutí všimnout si, co jste brali jako samozřejmost."
+    },
+    {
+      "kind": "proof",
+      "title": "Malé jeviště",
+      "section": "Co zbude po pádu čtvrté stěny",
+      "lens": "mapa",
+      "lensWorlds": [
+        "undertale",
+        "inscryption",
+        "nier-automata",
+        "bioshock",
+        "pathologic"
+      ],
+      "orderBy": "intimateEpic",
+      "text": "Nejzřetelnější shoda celé pětice leží na souřadnici Měřítko, kde se žádný ze světů nekloní k epičnosti – od komorní intimity Undertale přes Inscryption a BioShock až po střední NieR: Automata a Pathologic. Na mapě jim odpovídá pětice malých ostrovů, jejichž velikost ukazuje prostorový dosah, nikoli Měřítko: nejmenší zůstává lokalita Inscryption, BioShock a Pathologic jsou města a ani největší Undertale a NieR: Automata nepřesáhnou velikost regionu.",
+      "quote": "Svět, který chce oslovit jednoho člověka před monitorem, se nerozprostírá přes galaktická impéria."
+    },
+    {
+      "kind": "proof",
+      "title": "Jediné slunce",
+      "section": "Co zbude po pádu čtvrté stěny",
+      "lens": "pocasi",
+      "lensWorlds": [
+        "undertale",
+        "inscryption",
+        "nier-automata",
+        "bioshock",
+        "pathologic"
+      ],
+      "orderBy": "hopeDespair",
+      "text": "Podobně vyhraněný obraz dává souřadnice Vyhlídka: čtveřice světů Inscryption, NieR: Automata, BioShock i nejtemnější Pathologic míří zřetelně k zoufalství, zatímco na straně naděje stojí jediné Undertale, ačkoliv v něm hráč může zvolit i cestu Genocidy. Počasí na mapě ukazuje náladu světů, nikoli Vyhlídku, a přesto kreslí totožný kontrast: jediné slunce celé plavby svítí nad Undertale, a i to se prodírá těžkým šedým mrakem, kdežto nad NieR: Automata leží mlha a nad zbývající trojicí dusno.",
+      "quote": "Jakmile hra zpochybní svobodu, paměť nebo realitu světa, málokdy z toho vzejde pohádka – a Undertale si naději drží proto, že vedle Genocidy nabízí cestu, na níž nemusí nikdo zemřít."
+    },
+    {
+      "kind": "proof",
+      "title": "Kód, nebo technika",
+      "section": "Co zbude po pádu čtvrté stěny",
+      "lens": "kompas",
+      "lensWorlds": [
+        "undertale",
+        "inscryption",
+        "nier-automata",
+        "bioshock",
+        "pathologic"
+      ],
+      "orderBy": "realismMetaphysical",
+      "text": "Na souřadnici Realita se pětice dělí do dvou ostrých skupin, což na mapě ukazuje kompas. U NieR: Automata a BioShocku se střelka jen mírně odchyluje – oba světy stojí na kybernetice, genetice a ideologii, a čtvrtou stěnu prolamují přes technologické rozhraní, podmíněný reflex či titulky. U Undertale, Inscryption a Pathologic se naproti tomu střelka kývá směrem k metafyzice, protože jejich zásah leží přímo v zákonech vesmíru: v Odhodlání, zakázaném kódu diskety i divadelním pískovišti.",
+      "quote": "K oslovení hráče tedy svět nepotřebuje metafyziku kódu, stačí mu vzít vážně vlastní techniku a pravidla."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Co zbude po pádu čtvrté stěny",
+      "image": 3,
+      "text": "Pět prolomených obrazovek vrací jasnou odpověď na úvodní otázku. Svět přichází o bezpečí uzavřené kulisy a mění se v zrcadlo či práh, kde pravidla programu přestávají být neviditelná a přenášejí ústřední spor z postav na člověka před monitorem. Ten zároveň ztrácí svou neviditelnost i alibi všemocného pána času: jeho poslušnost, zvědavost a soucit se náhle počítají doopravdy – jako stín, který se z obrazu rozlévá ven z rámu.",
+      "quote": "Právě tehdy, když skleněná stěna praskne, se ukáže, že hra nikdy nebyla jen na obrazovce – celou dobu probíhala na vaší straně stolu."
+    }
+  ]
+}
