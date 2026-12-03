@@ -1,0 +1,240 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Město, které dýchá (scénář)“.",
+  "trail": "living-city",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Archiv ran",
+      "worlds": [
+        "disco-elysium",
+        "cyberpunk-2077"
+      ]
+    },
+    {
+      "label": "Nemocný organismus",
+      "worlds": [
+        "dishonored",
+        "pathologic",
+        "bioshock"
+      ]
+    },
+    {
+      "label": "Vůle a víra",
+      "worlds": [
+        "silent-hill",
+        "planescape-torment",
+        "dishonored"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Každé město má své podzemí, ale jen v některých dláždění dýchá a krvácí.",
+        "source": "Kronika Mlhy",
+        "world": "silent-hill"
+      },
+      "text": "Sedm herních světů – od noir detektivky a kyberpunku přes psychologický horor až po planární fantasy – spojuje prostředí, které není pouhou kulisou. Jejich skutečným středem není žádný hrdina, nýbrž město samotné: zdi si pamatují víc než obyvatelé, čtvrti podléhají horečce a architektura klade člověku odpor. Všech sedm klade jedinou otázku: kdy přestává být město pozadím a stává se živou postavou – a co to udělá s člověkem, který uvnitř ní žije?",
+      "quote": "Odpověď neleží v počtu věží ani v rozloze mapy, ale v tom, jak město uchovává paměť, jak onemocní a jakou vůli dokáže svým obyvatelům vnutit."
+    },
+    {
+      "kind": "frame",
+      "title": "Město jako střed světa",
+      "section": "Tělo z kamene a paměti",
+      "lens": "proudy",
+      "flow": "faith",
+      "lensWorlds": [
+        "pathologic",
+        "silent-hill",
+        "bioshock",
+        "planescape-torment"
+      ],
+      "text": "Proud Víra na mapě spojuje čtveřici měst druhé poloviny plavby – Gorchon, Silent Hill, Rapture s Columbií a Sigil –, která drží posvátný střed či víra obyvatel, a na posledních třech úsecích plavbu ponese. Religionista Mircea Eliade ukázal, že staré kultury chápaly posvátné město jako střed světa. Filozof Gaston Bachelard zkoumal šťastný prostor domova s vertikálou jasné půdy a temného sklepa i bezpečnou ulitu vzdorující živlu. Herní světy však tento obraz převracejí: výšiny patří pýše a v podzemí leží krev či kráter.",
+      "quote": "Obývaný prostor tak přestává člověka chránit: stlačuje v sobě cizí hříchy a z domu, který měl být kolébkou, se stává bytost s vlastní pamětí, nemocí a vůlí."
+    },
+    {
+      "kind": "island",
+      "world": "disco-elysium",
+      "title": "Hodiny, které se zastavily",
+      "section": "Disco Elysium: hlas z rozstřílených fasád",
+      "lens": "vraky",
+      "wreck": "Revacholská komuna",
+      "text": "Noir detektivka Disco Elysium se odehrává v přístavní čtvrti Martinaise v okupovaném městě Revachol na isole Insulinde. Poté, co Koalice národů roku ’08 bombardovala Revacholskou komunu, zůstaly tu krátery po granátech, rozstřílené činžáky a zamrzlá zdymadla. Mezi isolami navíc leží Šeď, přebytek zkapalněné minulosti, jejíž dvoumilimetrovou trhlinu zkoumá v opuštěném kostele Soona Luukanen-Kilde. K detektivu Harrieru Du Bois tu v hlavě promlouvá řada vnitřních hlasů – a mezi nimi schopnost zvaná zachvění.",
+      "quote": "Zatímco ostatní hlasy v detektivově hlavě zastupují rozum, svaly nebo pudy, zachvění je hlasem samotného města."
+    },
+    {
+      "kind": "island",
+      "world": "cyberpunk-2077",
+      "title": "Drtička masa",
+      "section": "Cyberpunk 2077: město jako drtička masa",
+      "lens": "rad",
+      "text": "Kyberpunkový městský stát Night City založil roku 1994 Richard Night jako utopii bez vlád; po jeho vraždě jej však rozebraly megakorporace. Bachelardova vertikála tu nabývá tvrdé podoby: na Korporátním náměstí stojí věže Arasaky a Militechu s pravou vodou i nová věž nad jaderným kráterem z roku 2023. Dole v Megabudovách Watsonu se jí pasta z moučných červů, legendy se scházejí v baru Afterlife v bývalé márnici a honba za kyberwarem končí kyberpsychózou pod hlavněmi čet MaxTac.",
+      "quote": "Night City nepotřebuje nadpřirozeno, aby působilo jako živý predátor."
+    },
+    {
+      "kind": "island",
+      "world": "dishonored",
+      "title": "Cizí dech",
+      "section": "Dishonored: olej z velryb a stěny na ozubených kolech",
+      "lens": "moc",
+      "text": "V průmyslové Ostrovní říši světa Dishonored reagují velkoměsta na každý čin: v Dunwallu rozčlenil ulice roku 1837 krysí mor a Systém Chaosu proměňuje mrtvoly v roje krys a Krvavých much, zatímco v Karnace roku 1852 přestavuje Hodinové panství Kirina Jindoshe své zdi a Stiltonovo sídlo láme čas mezi ruinou a plesem. Celý průmysl přitom pohání objev Antona Sokolova: v Rothwildových docích porcují pily zaživa kytovce, jejichž těla současně zasahují do paralelní Prázdnoty.",
+      "quote": "Světelné stěny, lampy i strážní věže Dunwallu tak nesvítí z uhlí, ale z utrpení tvorů zpívajících v jiném světě."
+    },
+    {
+      "kind": "island",
+      "world": "pathologic",
+      "title": "Tělo v horečce",
+      "section": "Pathologic: anatomie města, které se léčí ztrátou snu",
+      "lens": "vraky",
+      "wreck": "Písečný mor",
+      "text": "Město na Gorchonu uprostřed euroasijské stepi připomíná sítí ulic anatomii býčího těla se čtvrtěmi Kůže, Žebra, Uzly a Kostní dřeň. Pro Příbuzenstvo je půda tělem matky Bodcho, do níž se na západě jako Bachelardova obrácená vertikála zarývá nosník věže Mnohostěn naproti starým Jatkám. Během dvanácti dnů Písečného moru drží Pathologic váhání Tzvetana Todorova mezi podivným a zázračným: Bakalář Daniil Dankovskij vidí bakterii, Haruspex Artěmij Burach ránu v zemi a Řeholnice Klára zázrak a hřích.",
+      "quote": "Hra neposkytne žádný nadřazený soud, který by řekl, které město je pravé."
+    },
+    {
+      "kind": "island",
+      "world": "silent-hill",
+      "title": "Mapa z viny",
+      "section": "Silent Hill: projektor svědomí a dům místo matky",
+      "lens": "rad",
+      "sailFlow": "faith",
+      "text": "Psychologický horor Silent Hill zasazuje děj do ospalého letoviska u jezera Toluca v Maine, někdejšího „Místa tichých duchů“. Neutrální sílu jezera přepsaly dějiny léčebny Brookhaven, zajateckého tábora, potopeného parníku Little Baroness i upálení Alessy Gillespie kultem Řádu; v sousedním Ashfieldu se prokletí sevřelo do jediného Pokoje 302. Město od té doby existuje ve třech vrstvách: pod Reálným světem leží odříznutý Mlžný svět a po zaznění sirény se strhne do zrezivělého Jiného světa.",
+      "quote": "Rozhodující vlastností Silent Hillu je ale to, že jeho architektura není pro všechny stejná."
+    },
+    {
+      "kind": "island",
+      "world": "bioshock",
+      "title": "Skleněná ulita",
+      "section": "BioShock: skleněná ulita a zrcadlo v oblacích",
+      "lens": "vraky",
+      "wreck": "Silvestr v Rapture",
+      "sailFlow": "faith",
+      "text": "Retrofuturistický BioShock staví na opačných koncích vertikály dvě uzavřené utopie. Podmořské Rapture budoval Andrew Ryan od roku 1946 na dně Atlantiku jako bezstátní Bachelardovu ulitu se zákazem návratu nad hladinu: kyslík vyrábějí zahrady Arcadia, tepnami koluje genetická látka ADAM a během občanské války po Silvestru 1958 dokonce Ryan napojil ventilaci na feromony poslušnosti. Jeho nebeské zrcadlo, teokratická Columbia roku 1912 držená v mracích kvantovým polem, zase stojí na skryté dřině dělnického Finktonu a krádežích skrze Trhliny.",
+      "quote": "Rapture a Columbia ukazují, že město dokáže zabít i bez moru zvenčí."
+    },
+    {
+      "kind": "island",
+      "world": "planescape-torment",
+      "title": "Prstenec z víry",
+      "section": "Planescape: Torment: prstenec z víry a dveří",
+      "lens": "moc",
+      "sailFlow": "faith",
+      "text": "Planární fantasy Planescape: Torment se odehrává v prstencovém městě Sigil, známém jako Město dveří i Klec, kde každý oblouk může skrývat portál do jiné sféry a nad řádem bdí tichá Paní bolesti se služebníky Dabusy. V celých Vnějších sférách tu víra doslova formuje skutečnost – frakce jako Pracháči spravují městské orgány a zradou prolezlé město Curst dokáže fyzicky sklouznout do vězeňské sféry. Samotný Sigil přitom stojí na nekonečně vysoké jehle v samém těžišti Outlands.",
+      "quote": "Sigil je nejpřímější odpovědí na Eliadeho symboliku středu v celém našem atlasu."
+    },
+    {
+      "kind": "medium",
+      "title": "Ta, která vyplave z paměti",
+      "section": "Silent Hill: projektor svědomí a dům místo matky",
+      "lens": "prisery",
+      "legend": "vina-a-zmena",
+      "lensWorlds": [
+        "silent-hill",
+        "disco-elysium",
+        "planescape-torment"
+      ],
+      "text": "V moři mezi třemi jižními ostrovy – Silent Hillem, Disco Elysium a Planescape: Torment – se na mapě vynořuje želva, legenda atlasu o osobní vině: tři města, v nichž návštěvníkovi neublíží nic zvenku, ale to, co si sám přinesl v paměti. Zatímco Sigil formuje přesvědčení a Revachol nese jizvy minulosti, u jezera Toluca se ulice přeskupují pro každého zvlášť – ve špitál pro Alessu, požár pro Angelu i hotel Lakeview pro Jamese Sunderlanda.",
+      "quote": "Silent Hill ukazuje krajní podobu živého města: takového, které nemá jedinou pevnou mapu, protože jeho pravými cihlami jsou hříchy a stesky návštěvníků."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři způsoby dechu",
+      "section": "Paměť, nemoc a vůle",
+      "steps": [
+        {
+          "text": "Sedm měst od zatopených chodeb po prstenec na jehle neplní jedinou roli. Každé z nich si podmaňuje obyvatele jiným mechanismem – a některá propojují více vrstev najednou.",
+          "quote": "Položíme-li sedm měst vedle sebe, neukáže se sedm náhodných kulis, ale tři způsoby, jakými prostor přebírá úlohu živé postavy."
+        },
+        {
+          "face": 0,
+          "text": "Teoretik Mark J. P. Wolf upozorňuje, že přesvědčivý svět stojí na provázaných infrastrukturách, z nichž město žije. Právě na okupačních zónách, korporátech a troskách minulosti staví první podoba oživení.",
+          "quote": "Revachol a Night City nenesou magické prokletí v tradičním smyslu, a přesto jejich minulost určuje každý krok přítomnosti."
+        },
+        {
+          "face": 1,
+          "text": "Dunwall, Město na Gorchonu i Rapture spojují infrastrukturu s doslovnou biologií. Velrybí olej, kyslík z Arcadie, oběh látky ADAM i Jatka s nosníkem Mnohostěnu tu fungují jako plíce, žaludek a tepny.",
+          "quote": "Nemoc je tu zároveň diagnózou toho, co si společnost udělala sama."
+        },
+        {
+          "face": 2,
+          "text": "V nejvyšší vrstvě, kterou Lubomír Doležel popisuje jako dyadický svět dvou domén s opačnými pravidly, se samotný prostor láme podle lidského nitra a přesvědčení.",
+          "quote": "Silent Hill, Sigil (s Curstem) a v krajních chvílích i Stiltonovo sídlo v Karnace ukazují nejvyšší stupeň oživení, pro nějž Wolf používá pojem ontologický vynález: mění se samy zákony hmoty a prostoru."
+        },
+        {
+          "face": "all",
+          "text": "Zatímco šest měst nese jednu převažující podobu dechu, Dishonored v sobě spojuje hned dvě – nemocný organismus ulic i proměnlivou architekturu Stiltonova sídla. Žádné ze sedmi měst však nestojí ve všech třech rolích najednou."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Co si město nechá pro sebe",
+      "section": "Paměť, nemoc a vůle",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "disco-elysium",
+        "cyberpunk-2077",
+        "pathologic",
+        "silent-hill"
+      ],
+      "text": "Všech sedm měst chrání svou řízenou mezeru. Nad čtveřicí měst se na mapě zavírají temné koule všech tří podob: Šeď v Revacholu zůstává otevřená výkladu, Night City čeká na pokračování kolem Pana Modrookého a nad Gorchonem i Silent Hillem leží pečeť, neboť odpověď zamkli sami tvůrci.",
+      "quote": "Kdybychom dostali vyčerpávající plán potrubí a přesné vysvětlení každé anomálie, město by se z postavy okamžitě smrsklo zpět na mechanickou mapu."
+    },
+    {
+      "kind": "medium",
+      "title": "Malé ostrovy",
+      "section": "Kdo tu vlastně bydlí v kom",
+      "lens": "mapa",
+      "lensWorlds": [
+        "disco-elysium",
+        "cyberpunk-2077",
+        "dishonored",
+        "pathologic",
+        "silent-hill",
+        "bioshock",
+        "planescape-torment"
+      ],
+      "text": "Nejpřekvapivější shodu celého výběru odhaluje souřadnice Měřítko: všech sedm světů se drží u intimního pólu, od komorního Silent Hillu a Martinaise přes milionové Night City a Dunwall až po stepní Gorchon. Odpovídá tomu i mapa, kde velikost ostrova nese prostorový dosah světa: všech sedm patří k nejmenším na celém Moři, jen Planescape: Torment se rozpadá v souostroví dveří vedoucích do mnohovesmíru, jež se však sbíhají do jediného prstence.",
+      "quote": "Důvod tvoří samotnou pointu tohoto putování: město se stává postavou jen tehdy, když se s ním potkáváte tváří v tvář, ne z nadhledu strategické mapy."
+    },
+    {
+      "kind": "medium",
+      "title": "Město, po kterém se chodí",
+      "section": "Proč hry dokážou město oživit",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Krajina jako výraz",
+        "href": "/poetika-svetu/#krajina-jako-vyraz"
+      },
+      "text": "Literární teoretička Marie-Laure Ryanová upozorňuje na sílu jmen míst, jež okamžitě otevřou celou krajinu, a Gordon Calleja na kognitivní mapu (pojem Edwarda Tolmana), kterou si člověk v hlavě staví chůzí souvislými ulicemi. K narativní architektuře Henryho Jenkinse a prostorovému vyprávění Harveyho Smithe a Matthiase Worcha pak videohry přidávají pravidla v duchu Jespera Juula a Iana Bogosta: v Pathologic čas nedovolí být na dvou místech najednou a v Dishonored se zabíjení mění v roje krys a Krvavých much.",
+      "quote": "Pravidla tu nejsou vnější mantinel – jsou vůlí, kterou město uplatňuje na člověku."
+    },
+    {
+      "kind": "proof",
+      "title": "Kouzla nejsou potřeba",
+      "section": "Kdo tu vlastně bydlí v kom",
+      "lens": "kompas",
+      "orderBy": "realismMetaphysical",
+      "text": "Souřadnice Realita v tomto výběru pokrývá celé rozpětí od čistého realismu po hluboké metafyzično. Na mapě u Night City střelka kompasu pevně stojí, u Revacholu a Rapture se mírně odchyluje, u Dunwallu a Gorchonu se kývá a u Silent Hillu se Sigilem se naplno točí – města přitom dýchají stejně silně na obou koncích.",
+      "quote": "Živé město nepotřebuje kouzla ani duchy. Ožívá stejně silně kybernetickým trhem a betonovou vertikálou jako prastarou mocí jezera nebo zákonem víry."
+    },
+    {
+      "kind": "proof",
+      "title": "Nad žádným městem slunce",
+      "section": "Kdo tu vlastně bydlí v kom",
+      "lens": "pocasi",
+      "orderBy": "hopeDespair",
+      "text": "Také Vyhlídka zůstává v celém výběru tmavá a Morálka se téměř všude kloní ke složitosti. Na mapě nad žádným ze sedmi měst nesvítí slunce: nad Sigilem a Revacholem leží mlha, nad Night City bludné větry a nad Dunwallem, Silent Hillem, Rapture i Gorchonem dusno. Počasí ukazuje náladu světa, ne Vyhlídku, a přesto kreslí tutéž tmu bez úplného dna.",
+      "quote": "Živá města atlasu se kloní k zoufalství, většinou však nepadají až na samé dno – právě v trhlině mezi úpadkem a posledním zbytkem lidského odporu zůstává důvod jejich ulicemi procházet."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Kdo tu vlastně bydlí v kom",
+      "text": "Sedm měst dává na úvodní otázku jasnou odpověď. Město přestává být pouhou kulisou a jeho dláždění začíná dýchat ve chvíli, kdy místo neutrálního prostoru nese vlastní paměť, zranitelnost a vůli – ať se brání horečkou, reaguje na prolitou krev, nebo pod nohama poutníků skládá stěny ze zatajené viny. S obyvatelem uvnitř to zruší poslední iluzi, že stojí venku a může ulicemi jen projít bez stopy.",
+      "quote": "Člověk si v takovém světě nevybírá jen to, kým bude – vybírá si, kolik z něj si město smí nechat."
+    }
+  ]
+}
