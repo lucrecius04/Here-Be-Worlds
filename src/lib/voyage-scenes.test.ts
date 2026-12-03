@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { VOYAGES, buildScript, essaySections, plainEssay, spoilerText, words } from './voyage-scenes';
+import { INTRO_VOYAGE, VOYAGES, buildScript, essaySections, plainEssay, spoilerText, words } from './voyage-scenes';
 import { essayFor } from './trail-pages';
 import { TRAILS } from './trails';
 import { LENSES, LENS_HUES } from './sea-signs';
 import themeTaxonomy from '../../data/meta/theme-taxonomy.json';
 import { worldWrecks } from './sea-wrecks';
+import { worlds } from './worlds';
 import seaLegends from '../../data/meta/sea-legends.json';
 
 const LENS_IDS = new Set(LENSES.map((l) => l.id));
@@ -53,7 +54,7 @@ describe('plavby ve scénách', () => {
         const sections = essaySections(md);
         const order = script.stops.map((id) => {
           const scene = v.scenes.find((s) => s.kind === 'island' && s.world === id)!;
-          return sections.indexOf(scene.section);
+          return sections.indexOf(scene.section ?? '');
         });
         expect(order.every((k) => k >= 0)).toBe(true);
         expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -62,7 +63,7 @@ describe('plavby ve scénách', () => {
       it('oddíly, pohledy, proudy, vraky a tváře existují', () => {
         const sections = new Set(essaySections(md).concat(['Úvodem']));
         for (const s of v.scenes) {
-          expect(sections.has(s.section), s.section).toBe(true);
+          expect(sections.has(s.section ?? ''), s.section).toBe(true);
           if (s.lens) expect(LENS_IDS.has(s.lens), s.lens).toBe(true);
           for (const slug of [s.flow, s.sailFlow]) if (slug) expect(THEMES.has(slug), slug).toBe(true);
           for (const id of s.lensWorlds ?? []) expect(script.stops).toContain(id);
@@ -84,4 +85,40 @@ describe('plavby ve scénách', () => {
       });
     });
   }
+});
+
+describe('úvodní plavba Jak plout po Moři', () => {
+  const v = INTRO_VOYAGE;
+  const script = buildScript(v);
+  const published = new Set(worlds.filter((w) => !w.draft).map((w) => w.id));
+
+  it('je schválená, bez citací a eseje, s vyplutím a přistáním', () => {
+    expect(v.approved).toBe(true);
+    expect(v.scenes[0].kind).toBe('prolog');
+    expect(v.scenes[v.scenes.length - 1].kind).toBe('epilog');
+    for (const s of v.scenes) {
+      expect(s.quote, s.title).toBeUndefined();
+      expect(s.section, s.title).toBeUndefined();
+    }
+  });
+
+  it('ostrovy jsou zveřejněné a výklad má nejvýš 100 slov', () => {
+    expect(script.stops.length).toBeGreaterThanOrEqual(3);
+    for (const id of script.stops) expect(published.has(id), id).toBe(true);
+    for (const page of script.pages) expect(words(page.text), page.text.slice(0, 60)).toBeLessThanOrEqual(MAX_WORDS);
+  });
+
+  it('pohledy, vraky a příšery existují', () => {
+    for (const s of v.scenes) {
+      if (s.lens) expect(LENS_IDS.has(s.lens), s.lens).toBe(true);
+      for (const id of s.lensWorlds ?? []) expect(script.stops).toContain(id);
+      if (s.wreck) expect(worldWrecks(s.world!).map((w) => w.title)).toContain(s.wreck);
+      if (s.legend) {
+        const l = LEGENDS.get(s.legend);
+        expect(l?.approved, s.legend).toBe(true);
+        expect(s.lens).toBe('prisery');
+        expect(l?.worlds).toContain(s.world);
+      }
+    }
+  });
 });

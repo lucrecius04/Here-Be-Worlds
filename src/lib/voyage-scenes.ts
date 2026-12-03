@@ -11,6 +11,7 @@ import { slugifyChronicleHeading } from './chronicle-toc';
 import type { TrailEssay } from './trail-pages';
 import { worlds } from './worlds';
 import type { AxisKey } from './axes';
+import introRaw from '../../data/meta/sea-intro.json';
 
 export type SceneKind = 'prolog' | 'frame' | 'island' | 'sea' | 'faces' | 'medium' | 'proof' | 'epilog';
 
@@ -19,7 +20,8 @@ type RawScene = {
   kind: SceneKind;
   title?: string;
   world?: string;
-  section: string;
+  /** Nadpis oddílu eseje (Číst v eseji); úvodní plavba Jak plout po Moři esej nemá. */
+  section?: string;
   lens?: LensId;
   lensWorlds?: string[];
   flow?: string;
@@ -147,7 +149,7 @@ export function buildScript(v: RawVoyage): VoyageScript {
       measure,
       motto: s.motto ?? null,
       link: s.link ?? null,
-      anchor: slugifyChronicleHeading(s.section),
+      anchor: s.section ? slugifyChronicleHeading(s.section) : '',
     };
     if (s.steps?.length) {
       s.steps.forEach((st, j) => {
@@ -166,6 +168,13 @@ export function buildScript(v: RawVoyage): VoyageScript {
   });
   return { stops, faces, pages };
 }
+
+/**
+ * Úvodní plavba „Jak plout po Moři“ (2026-12-04, majitel): průvodce mapou ve scénách, bez eseje a bez citací.
+ * Spouští se z legendy pohledu Ostrovy, z velké nápovědy a z rejstříku plaveb, nikdy sama (`data/meta/sea-intro.json`).
+ */
+export const INTRO_VOYAGE = introRaw as RawVoyage;
+export const INTRO_SLUG = 'jak-plout';
 
 /** Scénář plavby pro web: jen schválený a jen se schválenou esejí. */
 export function voyageScript(trailId: string, essay: TrailEssay | undefined): VoyageScript | null {

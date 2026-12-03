@@ -1,6 +1,7 @@
 /**
  * Rejstřík plaveb v liště Moře světů (2026-12-03, majitel): místo rozbalovacího seznamu panel se všemi plavbami,
- * u každé otázka eseje, počet ostrovů, doba čtení a malá trasa po mapě.
+ * u každé otázka eseje, počet ostrovů, doba čtení a malá trasa po mapě. Nahoře úvodní plavba Jak plout po Moři
+ * (průvodce mapou, 2026-12-04), oddělená od plaveb po putováních.
  */
 import { useEffect, useRef } from 'react';
 import type { LocalizedString } from '../../schemas/world';
@@ -34,8 +35,22 @@ function MiniRoute({ stops, points, byId }: { stops: string[]; points: Point[]; 
   );
 }
 
+/** Znak průvodce: větrná růžice se střelkou (rytý tah jako značky mapy). */
+export function GuideRose({ className = 'sc-voyages__rose' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="-24 -24 48 48" aria-hidden="true">
+      <circle r={19} className="sc-rose__ring" />
+      <circle r={14.5} className="sc-rose__ring is-thin" />
+      <path d="M0 -21L3.2 -3.2L0 0L-3.2 -3.2Z" className="sc-rose__north" />
+      <path d="M0 21L3.2 3.2L0 0L-3.2 3.2Z M21 0L3.2 3.2L0 0L3.2 -3.2Z M-21 0L-3.2 3.2L0 0L-3.2 -3.2Z" className="sc-rose__point" />
+      <circle r={1.6} className="sc-rose__pin" />
+    </svg>
+  );
+}
+
 export default function VoyagePicker({
   trails,
+  intro,
   points,
   voyage,
   open,
@@ -44,6 +59,8 @@ export default function VoyagePicker({
   locale,
 }: {
   trails: VoyageItem[];
+  /** Úvodní plavba Jak plout po Moři (průvodce mapou), nebo null. */
+  intro: VoyageItem | null;
   points: Point[];
   voyage: string | null;
   open: boolean;
@@ -54,7 +71,7 @@ export default function VoyagePicker({
   const cs = locale === 'cs';
   const ref = useRef<HTMLDivElement>(null);
   const byId = new Map(points.map((p) => [p.id, p]));
-  const current = voyage ? trails.find((tr) => tr.id === voyage) : null;
+  const current = voyage ? (trails.find((tr) => tr.id === voyage) ?? (intro?.id === voyage ? intro : null)) : null;
   const sorted = [...trails].sort((a, b) => t(a.title, locale).localeCompare(t(b.title, locale), locale));
 
   /* klik mimo panel ho zavře */
@@ -106,6 +123,27 @@ export default function VoyagePicker({
               </button>
             ) : null}
           </div>
+          {intro ? (
+            <button
+              type="button"
+              className={`sc-voyages__guide${intro.id === voyage ? ' is-current' : ''}`}
+              aria-current={intro.id === voyage ? 'true' : undefined}
+              onClick={() => {
+                setOpen(false);
+                onPick(intro.id);
+              }}
+            >
+              <GuideRose />
+              <span className="sc-voyages__text">
+                <span className="sc-voyages__kicker">{cs ? 'Poprvé na Moři?' : 'First time at sea?'}</span>
+                <span className="sc-voyages__title">{t(intro.title, locale)}</span>
+                <span className="sc-voyages__q">{t(intro.question, locale)}</span>
+                <span className="sc-voyages__meta">
+                  {cs ? 'průvodce mapou' : 'a guide to the map'} · {islandsWord(intro.stops.length, cs)}
+                </span>
+              </span>
+            </button>
+          ) : null}
           <ul className="sc-voyages__list">
             {sorted.map((tr) => (
               <li key={tr.id}>

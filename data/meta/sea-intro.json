@@ -1,0 +1,63 @@
+{
+  "_note": "Úvodní plavba „Jak plout po Moři“ (2026-12-04, majitel): průvodce mapou ve scénách bez eseje. Spouští se z legendy pohledu Ostrovy, z velké nápovědy a z rejstříku plaveb, nikdy sama. Stejné scény jako plavby po putováních (src/lib/voyage-scenes.ts), jen bez citací a odkazů do eseje. Výklad atlasu; po změně Moře (pohledy, značky) zkontrolovat, že věty platí.",
+  "trail": "intro",
+  "approved": true,
+  "scenes": [
+    {
+      "kind": "prolog",
+      "title": "Jak plout po Moři",
+      "lens": "mapa",
+      "text": "Moře světů je mapa atlasu. Každý ostrov je jeden herní svět a barva ostrova i jméno vepsané do moře u skupiny ostrovů patří kraji, tedy archetypu: zlatá Fantasy, azurová Science fiction a dalších pět. Ostrovy neleží náhodně. Čím víc mají dva světy společného, tím blíž sebe na mapě stojí. Krátká plavba tě provede pěti ostrovy. Tlačítkem dole pluješ dál, tečky nahoře tě přenesou na kterýkoli ostrov a mapu můžeš mezitím volně posouvat a přibližovat."
+    },
+    {
+      "kind": "island",
+      "world": "xenoblade",
+      "title": "Velikost a souostroví",
+      "lens": "mapa",
+      "text": "Velikost ostrova říká, kam až svět sahá: od jediného místa nebo města po celou galaxii. Xenoblade se rozpadá do souostroví, protože se odehrává na víc rovinách najednou. Klepni na kterýkoli ostrov a otevře se jeho karta s jádrem světa, třemi nejbližšími příbuznými, putováními, která jím vedou, a odkazem na celý spis. Od ostrova se k příbuzným natáhnou linky: čím pevnější linka, tím bližší příbuzný."
+    },
+    {
+      "kind": "island",
+      "world": "elder-scrolls",
+      "title": "Hloubka moře",
+      "lens": "mapa",
+      "text": "Kolem každého ostrova se vlní linky hloubky. Je to paměť světa: linek je tolik, kolik číslic má počet let, kam dějiny sahají. Elder Scrolls jich má čtyři a za nimi ještě tečkovanou linku, protože jeho dějiny ústí do mýtického času, kde se roky nepočítají. Mimo plavbu najdeš u břehů po přiblížení malé kotvy: jsou to přístavy putování a klepnutím na kotvu vyplouváš na plavbu, která ostrovem vede."
+    },
+    {
+      "kind": "proof",
+      "title": "Pohledy",
+      "lens": "pocasi",
+      "lensWorlds": ["xenoblade", "elder-scrolls", "dark-souls", "hades", "bloodborne"],
+      "orderBy": "hopeDespair",
+      "text": "Nad mapou je deset pohledů a každý ukáže přes všechny ostrovy jednu vrstvu atlasu. Teď je zapnuté Počasí, které kreslí Vyhlídku světa: nad Hades svítí slunce naděje, nad Bloodborne zuří bouře zoufalství. Pohledy jsou v liště ve skupinách: nad ostrovem (moc, řád společnosti), souřadnice (vyhlídka, morálka, realita), mezi ostrovy (témata jako mořské proudy) a pod hladinou. Legenda vpravo dole vysvětlí značky a klepnutím na řádek nechá vidět jen ostrovy s tou hodnotou."
+    },
+    {
+      "kind": "island",
+      "world": "dark-souls",
+      "title": "Vraky",
+      "lens": "vraky",
+      "wreck": "Zrození ohně",
+      "text": "Pod hladinou leží, co se ve světě stalo. Vrak lodi je fundamentální událost jeho dějin, zatopená svatyně patří mýtickému času, a čím je událost starší, tím hlouběji leží. U Dark Souls se otevřela svatyně Zrození ohně, z něhož celý svět vzešel. Okno vraku přinese slova kroniky a odkaz do Hlubiny času, kde jsou dějiny všech světů pod sebou."
+    },
+    {
+      "kind": "island",
+      "world": "hades",
+      "title": "Příšery",
+      "lens": "prisery",
+      "legend": "zatajena-pravda",
+      "text": "Kde mapa šeptá, plavou příšery. Každá je legenda o motivu, který sdílejí tři sousední světy. Ryba s falešným světlem spojuje Hades s Elder Scrolls a Pillars of Eternity: řád všech tří stojí na zamlčené pravdě. Klepnutím na příšeru se otevře její legenda s větou o každém světě a odkazem na srovnání všech tří."
+    },
+    {
+      "kind": "island",
+      "world": "bloodborne",
+      "title": "Tajemství",
+      "lens": "tajemstvi",
+      "text": "A co se neví? Pohled Tajemství zahalí sever ostrova temnou koulí. Znak uprostřed říká, jaký druh tajemství svět skrývá, a okraj koule, kdo drží klíč: pevný dvojitý obrys znamená, že odpověď zamkli sami tvůrci, oblouk jako ručička hodin čeká na pokračování a bloudící čárkované obrysy nechávají výklad na tobě. Bloodborne skrývá ztracenou událost a nechává ji otevřenou."
+    },
+    {
+      "kind": "epilog",
+      "title": "Na volné moře",
+      "text": "Teď už pluješ sám. Nejvíc Moře ukážou plavby po putováních: každá provází jednu esej atlasu ostrov po ostrově a v každé scéně zapne pohled, který její myšlenku dokládá. Najdeš je v rejstříku Plavba v liště. Svět hledej polem Najít svět, celou obrazovku zapneš klávesou F a maják na jednom z ostrovů ukazuje Svět dne."
+    }
+  ]
+}

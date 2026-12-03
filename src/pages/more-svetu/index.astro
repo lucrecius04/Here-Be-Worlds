@@ -14,7 +14,7 @@ import { islandRadius, islandShape, isArchipelago, regionLines, depthLines, onLa
 import type { ArcObstacle, RegionArc } from '../../lib/sea-chart';
 import { worldWrecks } from '../../lib/sea-wrecks';
 import legendData from '../../../data/meta/sea-legends.json';
-import { VOYAGES, buildScript, voyageScript } from '../../lib/voyage-scenes';
+import { INTRO_SLUG, INTRO_VOYAGE, VOYAGES, buildScript, voyageScript } from '../../lib/voyage-scenes';
 import { trailImages } from '../../lib/trail-images';
 import { climateOf, landmarkOf, orderOf, fogSpan, level, REEF_COUNT, COMPASS_DEVIATION } from '../../lib/sea-signs';
 import themeTaxonomy from '../../../data/meta/theme-taxonomy.json';
@@ -65,6 +65,23 @@ const trails = TRAILS.map((trail) => {
   };
 /* plout jde jen putování se scénářem (neschválený scénář jen s ?navrh, viz SeaChart) */
 }).filter((trail) => trail.stops.length >= 2 && (trail.script || trail.draft));
+
+/* Úvodní plavba „Jak plout po Moři“ (2026-12-04): průvodce mapou ve scénách, spouští se z legendy Ostrovů a z nápovědy. */
+const introScript = INTRO_VOYAGE.approved ? buildScript(INTRO_VOYAGE) : null;
+const intro =
+  introScript && introScript.stops.every((id) => positions[id] && published.some((w) => w.id === id))
+    ? {
+        id: 'intro',
+        slug: INTRO_SLUG,
+        title: { cs: 'Jak plout po Moři', en: 'How to sail the Sea' },
+        question: { cs: 'Co znamenají ostrovy, hloubky, pohledy a plavby?', en: 'What do the islands, depths, views and voyages mean?' },
+        minutes: null,
+        stops: introScript.stops,
+        images: [],
+        script: introScript,
+        intro: true,
+      }
+    : null;
 
 const islands = published
   .filter((w) => positions[w.id])
@@ -331,6 +348,7 @@ const stamp = `${today.getDate()}. ${today.getMonth() + 1}. ${today.getFullYear(
     islands={islands}
     regions={regions}
     trails={trails}
+    intro={intro}
     themes={themes}
     rose={chart.rose as [number, number]}
     empty={chart.empty as [number, number]}
