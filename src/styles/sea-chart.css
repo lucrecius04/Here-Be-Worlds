@@ -5107,3 +5107,145 @@ html.sc-locked body {
     transition: none;
   }
 }
+
+/* ---------- kompaktní karta ostrova (2026-12-04, návrh k posouzení majitelem) ----------
+   Údaje pohledů jsou sbalené pod jedním řádkem s ikonami (klik rozbalí, rozbalení platí i pro další ostrovy),
+   příbuzní a putování těsněji, putování jako řádek kotev. Karta se tak na počítači vejde bez posouvání. */
+.sc-card {
+  padding: 1.15rem 1.3rem 1.1rem;
+}
+.sc-card__title {
+  margin-bottom: 0.5rem;
+}
+.sc-card__core {
+  margin-bottom: 0.9rem;
+  -webkit-line-clamp: 4;
+}
+.sc-card__h {
+  padding-top: 0.7rem;
+  margin-bottom: 0.2rem;
+}
+.sc-card__kin {
+  margin-bottom: 0.75rem;
+}
+.sc-card__kin button {
+  padding: 0.3rem 0;
+}
+.sc-card__facts {
+  margin-bottom: 0.75rem;
+  padding-top: 0.65rem;
+  gap: 0.35rem;
+}
+
+.sc-card__views {
+  margin: 0 0 0.8rem;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+.sc-card__views-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  color: var(--sc-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.sc-card__views-label {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+.sc-card__views-icons {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  overflow: hidden;
+  color: var(--sc-muted);
+}
+.sc-card__views-icons svg {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+/* šipka: rytý úhel, po rozbalení se otočí */
+.sc-card__views-chev {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.15rem 0.2rem 0.1rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.sc-card__views.is-open .sc-card__views-chev {
+  transform: translateY(0.2rem) rotate(-135deg);
+}
+.sc-card__views-head:hover .sc-card__views-label,
+.sc-card__views-head:focus-visible .sc-card__views-label,
+.sc-card__views-head:hover .sc-card__views-icons,
+.sc-card__views-head:focus-visible .sc-card__views-icons {
+  color: var(--color-accent);
+}
+.sc-card__views-head:focus {
+  outline: none;
+}
+.sc-card__views-head:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.sc-card__views .sc-card__hub {
+  margin: 0;
+  border-bottom: 0;
+  animation: sc-card-in 0.2s ease-out;
+}
+.sc-card__views .sc-card__hub li:first-child {
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 60%, transparent);
+}
+
+/* putování jako řádek kotev, zalomený */
+.sc-card__trails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  margin-bottom: 0.85rem;
+}
+.sc-card__trails li {
+  max-width: 100%;
+}
+.sc-card__trails button {
+  width: auto;
+  max-width: 100%;
+  padding: 0.22rem 0;
+  border-bottom: 0;
+  font-size: 0.875rem;
+  gap: 0.4rem;
+}
+.sc-card__trails button span {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--sc-muted);
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 720px) {
+  .sc-card {
+    padding: 0.95rem 1.15rem 0.9rem;
+  }
+  /* telefon: pohledy sbalené za příbuznými, aby list začínal tím hlavním */
+  .sc-card__views {
+    order: 6;
+    margin-bottom: 0;
+  }
+  .sc-card__views-icons {
+    gap: 0.6rem;
+  }
+}

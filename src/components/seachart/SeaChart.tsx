@@ -890,6 +890,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   const [query, setQuery] = useState('');
   /* Sdílení ostrova: vlastní adresa /more-svetu/ostrov/<id>/ s kartou pro sdílení (SharePage). */
   const [shared, setShared] = useState<string | null>(null);
+  /* kompaktní karta ostrova (2026-12-04): údaje pohledů sbalené pod řádkem ikon; rozbalení platí i pro další ostrovy */
+  const [hubOpen, setHubOpen] = useState(false);
   const shareIsland = async (id: string, name: string) => {
     const url = new URL(withBase(base, `/more-svetu/ostrov/${id}/`), window.location.origin).href;
     const touch = window.matchMedia('(pointer: coarse)').matches;
@@ -4041,8 +4043,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             </dl>
             {/* rozcestník pohledů (majitel 2026-11-29): údaj slovy atlasu, ikonka pohledu, klik přepne mapu do pohledu
                 a u ostrova otevře jeho okno; čtenář se tak pohledy naučí z ostrova, který ho zajímá */}
-            <ul className="sc-card__hub" aria-label={locale === 'cs' ? 'Ukázat ostrov v pohledu' : 'Show the island in a view'}>
-              {(
+            {(() => {
+              const rows = (
                 [
                   ['pocasi', locale === 'cs' ? 'Vyhlídka' : 'Outlook', <HubBar key="b" value={sel.hope} words={HOPE_WORDS[locale === 'cs' ? 'cs' : 'en']} />],
                   ['moc', uiT('card.sourceOfPower', locale), capital(t(sel.power, locale))],
@@ -4079,9 +4081,21 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                       .join(' · ') || null,
                   ],
                 ] as Array<[LensId, string, ReactNode]>
-              )
-                .filter(([, , value]) => value)
-                .map(([id, label, value]) => (
+              ).filter(([, , value]) => value);
+              return (
+                <div className={`sc-card__views${hubOpen ? ' is-open' : ''}`}>
+                  <button type="button" className="sc-card__views-head" aria-expanded={hubOpen} aria-controls="sc-card-hub" onClick={() => setHubOpen((v) => !v)}>
+                    <span className="sc-card__views-label">{locale === 'cs' ? 'Ostrov v pohledech' : 'The island in views'}</span>
+                    <span className="sc-card__views-icons" aria-hidden="true">
+                      {rows.map(([id]) => (
+                        <LensIcon key={id} id={id} />
+                      ))}
+                    </span>
+                    <span className="sc-card__views-chev" aria-hidden="true" />
+                  </button>
+                  {hubOpen ? (
+            <ul className="sc-card__hub" id="sc-card-hub" aria-label={locale === 'cs' ? 'Ukázat ostrov v pohledu' : 'Show the island in a view'}>
+              {rows.map(([id, label, value]) => (
                   <li key={id}>
                     <button type="button" onClick={() => viewIn(id, sel.id)} title={locale === 'cs' ? `Ukázat v pohledu ${t(LENSES.find((l) => l.id === id)!.label, locale)}` : `Show in the ${t(LENSES.find((l) => l.id === id)!.label, locale)} view`}>
                       <span className="sc-card__hub-icon" aria-hidden="true">
@@ -4101,6 +4115,10 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                   </li>
                 ))}
             </ul>
+                  ) : null}
+                </div>
+              );
+            })()}
             {sel.trails.length ? (
               <div className="sc-card__sec sc-card__sec--trails">
                 <h3 className="sc-card__h">{locale === 'cs' ? 'Putování, která tudy vedou' : 'Journeys passing through'}</h3>
