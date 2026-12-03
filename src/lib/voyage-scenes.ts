@@ -25,6 +25,8 @@ type RawScene = {
   flow?: string;
   sailFlow?: string;
   wreck?: string;
+  /** Příšera: id legendy z `sea-legends.json`, jejíž list se po připlutí otevře (scéna s pohledem Příšery). */
+  legend?: string;
   image?: number;
   /** Pořadí, v jakém ostrovy scény naskočí (důkaz): od nejnižší hodnoty souřadnice po nejvyšší. */
   orderBy?: AxisKey;
@@ -60,6 +62,8 @@ export type ScenePage = {
   /** Mořský proud, který nese loď na úseku k tomuto ostrovu. */
   sailFlow: string | null;
   wreck: string | null;
+  /** Příšera, jejíž list legendy se otevře (pohled Příšery). */
+  legend: string | null;
   /** Pohled Tři tváře: které tváře svítí (indexy), null = pohled vypnutý. */
   faces: number[] | null;
   image: number | null;
@@ -119,6 +123,7 @@ export function buildScript(v: RawVoyage): VoyageScript {
       flow: s.flow ?? null,
       sailFlow: s.sailFlow ?? null,
       wreck: s.wreck ?? null,
+      legend: s.legend ?? null,
       image: s.image ?? null,
       order: s.orderBy ? orderOf(s.lensWorlds ?? stops, s.orderBy) : null,
       motto: s.motto ?? null,

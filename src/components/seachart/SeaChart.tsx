@@ -2183,7 +2183,9 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       // na telefonu zabírá deník spodek rámu: okna u ostrova se neotvírají samy
       if (wreck && isl && !narrow) setWreckOpen({ island: isl.id, key: wreck.key });
       else setWreckOpen(null);
-      setNote(pg.lens && pg.lens !== 'proudy' && pg.lens !== 'vraky' && world && !narrow ? world : null);
+      // příšera: list legendy vpravo jako karta ostrova (kamera patří scéně, adresa se nemění)
+      setTale(pg.lens === 'prisery' && pg.legend && !narrow ? pg.legend : null);
+      setNote(pg.lens && pg.lens !== 'proudy' && pg.lens !== 'vraky' && pg.lens !== 'prisery' && world && !narrow ? world : null);
     },
     [byId, narrow],
   );
@@ -2214,6 +2216,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         setCurrent(null);
         setNote(null);
         setWreckOpen(null);
+        setTale(null);
       };
       const sail = (k: number, t0: number, t1: number, then: () => void) => {
         quiet();

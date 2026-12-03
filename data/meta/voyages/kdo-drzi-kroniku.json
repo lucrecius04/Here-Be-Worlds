@@ -1,0 +1,214 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Kdo drží kroniku (scénář)“.",
+  "trail": "chronicle-keepers",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Uzamčený archiv",
+      "worlds": [
+        "warhammer-40k",
+        "pillars-of-eternity",
+        "doom"
+      ]
+    },
+    {
+      "label": "Kronika rozbitá do hlasů",
+      "worlds": [
+        "elder-scrolls",
+        "dragon-age"
+      ]
+    },
+    {
+      "label": "Zápis přepisovaný hráčem",
+      "worlds": [
+        "pentiment",
+        "elder-scrolls"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Žádnou chybu nelze z pergamenu seškrábat tak hluboko, aby pod novým písmem nezůstal stín starého hříchu.",
+        "source": "Kronika Tassingu",
+        "world": "pentiment"
+      },
+      "text": "Když ve středověku přestal vyhovovat starý text na drahém pergamenu, písař vzal nožík, seškrabal inkoust a přes staré řádky napsal nové. Takovému palimpsestu se podobají i dějiny: málokdy zmizí docela, spíš přes ně někdo položí novou vrstvu. Šest herních světů – od bavorského údolí a fantasy kontinentů po galaktické impérium a pekelnou krajinu – spojuje boj o zápis minulosti i jediná otázka: kdo smí rozhodnout, která verze platí, a co se stane s tím, kdo nahlédne za vrchní zápis?",
+      "quote": "Odpověď těchto šesti světů totiž nekončí u odhalení podvodu; začíná ve chvíli, kdy zůstanete s otevřeným archivem v rukou."
+    },
+    {
+      "kind": "frame",
+      "title": "Kánon za pečetí",
+      "section": "Kánon, archiv a moc psaní",
+      "lens": "proudy",
+      "flow": "faith",
+      "lensWorlds": [
+        "pentiment",
+        "elder-scrolls",
+        "dragon-age",
+        "warhammer-40k",
+        "pillars-of-eternity"
+      ],
+      "text": "Proud Víra na mapě spojuje pět ze šesti ostrovů, protože hlídaný kánon bývá kánonem církve – stranou stojí jen DOOM, jehož kroniku nepíšou kněží – a na prvních třech úsecích plavbu ponese. Egyptolog Jan Assmann popisuje kanonizaci jako uzavření tradice, jež oddělí pravověrnost od hereze. Michel Foucault přidává síť moci-vědění, kde výslech a spis mění člověka v případ, Mircea Eliade mýtizaci a Svetlana Boym nostalgii bez prasklin. Aleida Assmannová pak vedle funkční paměti, která ospravedlňuje moc, staví úložnou paměť zapomenutých archivů jako korektiv řádu.",
+      "quote": "Kde ji režim zničí, zmizí podle Assmannové i možnost změny."
+    },
+    {
+      "kind": "island",
+      "world": "pentiment",
+      "title": "Knihovna v plamenech",
+      "section": "Pentiment: freska na přepsané zdi",
+      "lens": "vraky",
+      "wreck": "Selské povstání",
+      "text": "Historická adventura Pentiment zasazuje spor o dějiny do bavorského údolí Tassing v roce 1518, kde norimberský iluminátor Andreas Maler seškrabává z telecího pergamenu pozlacenou iniciálu. Pod tlakem tištěných knih a Lutherových pamfletů upadá klášterní skriptorium opatství Kiersau, v jehož tajné knihovně střeží zakázané spisy částečně slepá sestra Illuminata, a po požáru kláštera svěří městská rada roku 1543 radniční fresku dějin Magdalene Druckerové. Postavy bez dabingu tu mluví různým písmem a jejich font se překreslí, jakmile Andreas změní úsudek.",
+      "quote": "Zápis tu nikdy není neutrální: vždy prozrazuje, jak mluvčího zařadil ten, kdo poslouchá."
+    },
+    {
+      "kind": "island",
+      "world": "elder-scrolls",
+      "title": "Svitek, který oslepuje",
+      "section": "Elder Scrolls: svitek, který oslepuje čtenáře",
+      "lens": "vraky",
+      "wreck": "Velká válka",
+      "sailFlow": "faith",
+      "text": "Epická fantasy Elder Scrolls vypráví dějiny kontinentu Tamriel ze stovek zaujatých knih, které si odporují, a ukazuje politickou úpravu paměti: zákaz uctívání boha Talose po Bělozlatém konkordátu rozvrací Skyrim v občanskou válku a při Dračím zlomu v Daggerfallu platilo šest konců současně. Nad celým děním stojí nezničitelné Prastaré svitky mimo čas, jež obsahují všechny možnosti najednou. Teprve pohled čtenáře proroctví uzamkne – za cenu zraku, jako u slepých Kněží můr –, zatímco tajemného Vězně bez rodokmenu Svitky nesvazují.",
+      "quote": "Kdo v Tamrielu drží pero, platí očima – jen ten, kdo v kronice dosud nemá řádek, smí psát svobodně."
+    },
+    {
+      "kind": "island",
+      "world": "dragon-age",
+      "title": "Výslech vypravěče",
+      "section": "Dragon Age: výslech vypravěče a církevní kodexy",
+      "lens": "rad",
+      "sailFlow": "faith",
+      "text": "Druhý díl temné fantasy Dragon Age, odehrávající se na kontinentu Thedas, stojí na Foucaultově napětí moci-vědění: Hledačka pravdy Cassandra Pentaghast vyslýchá trpasličího spisovatele Varrica Tethrase a přerušuje jeho přikrášlenou verzi, kterou hráč skutečně prožívá. Dějiny celého světa podávají jen zaujaté spisy – od Jižního Oltáře s Písní světla po severní církev Černého Božského –, zatímco skryté kodexy odhalují rituální minulost Kirkwallu. A jednu otázku slíbil tvůrce série David Gaider nikdy nepotvrdit ani nevyvrátit: zda vůbec existuje Stvořitel.",
+      "quote": "V Thedasu se dá odhalit skoro každá lež v kronice, ale za ní neleží definitivní kniha pravdy, jen další prázdné místo, s nímž se musí žít."
+    },
+    {
+      "kind": "island",
+      "world": "warhammer-40k",
+      "title": "Vymazané legie",
+      "section": "Warhammer 40 000: vymazané legie a kniha kacíře",
+      "lens": "vraky",
+      "wreck": "Věk sváru",
+      "sailFlow": "faith",
+      "text": "Válečná space opera Warhammer 40 000 podává všechny kodexy jako nespolehlivé dokumenty uvnitř galaktického Impéria, kde kněží přejmenovali Zlatý věk vědy na Temný věk technologie a Císař kdysi prosazoval ateistickou Imperiální pravdu. Nejvýraznější stopou cenzury jsou jeho synové: z dvaceti stvořených Primarchů a legií zůstalo osmnáct, protože II. a XI. legie – Zapomenutý a Očištěný – zmizely ze všech záznamů.",
+      "quote": "Prázdné řádky v seznamu dvaceti legií jsou děsivější než jakákoli popsaná zrada: ukazují, že Impérium umělo zabít nejen vlastního syna, ale i vědomí, že kdy existoval."
+    },
+    {
+      "kind": "island",
+      "world": "doom",
+      "title": "Kronika psaná strachem",
+      "section": "DOOM: přepsaný stvořitel a kronika nepřítele",
+      "lens": "vody",
+      "text": "Akční sci-fi sága DOOM staví proti sobě dva naprosto odlišné hlasy mluvící o jediném muži – Doom Slayerovi. Na marťanské základně korporace UAC nabádají satirické hologramy k obětem pro pokrok, démony nazývají „smrtelně znevýhodněnými občany“ a šéf marťanského programu Samuel Hayden z displeje racionálně obhajuje ztráty. V hlubinách Pekla však leží kamenné desky zvané Závěti zabijáka, na nichž zděšený démonický vypravěč varuje před cizincem nesoucím Znamení zabijáka: „Kdo se ho dotkne, propadne zkáze.“",
+      "quote": "Tam, kde korporace skutečnost uhlazuje eufemismy, zapisuje ji strach démonů bez příkras."
+    },
+    {
+      "kind": "island",
+      "world": "pillars-of-eternity",
+      "title": "Strážce zapomnění",
+      "section": "Pillars of Eternity: strážce zapomnění a živý archiv duší",
+      "lens": "moc",
+      "text": "Ve fantasy světě Eora, kde se odehrává Pillars of Eternity, zjistili dávní Engwithané prázdnotu nebes a z duší vlastního národa ukovali jedenáct umělých bohů. Zatímco hrdina jako Pozorovatel čte vzpomínky cizích duší za cenu hrozícího šílenství z Probuzení a bohyně Ondra za bouří ukryla Ukaizo, tajemství střeží inkviziční sekta Olověný klíč. Její velmistr Thaos ix Arkannon smí z daru bohyně Woedicy po každé smrti uchovat svou paměť a po staletí vraždí učence animancie.",
+      "quote": "Je to dokonalá asymetrie paměti – jeden jediný člověk si smí pamatovat dva tisíce let, aby celý zbytek světa zůstal v nevědomosti."
+    },
+    {
+      "kind": "medium",
+      "title": "Ryba s falešným světlem",
+      "section": "Pillars of Eternity: strážce zapomnění a živý archiv duší",
+      "lens": "prisery",
+      "legend": "zatajena-pravda",
+      "lensWorlds": [
+        "elder-scrolls",
+        "pillars-of-eternity"
+      ],
+      "text": "V moři mezi Elder Scrolls a Pillars of Eternity pluje na mapě ryba s falešným světlem – legenda, jíž atlas spojuje oba ostrovy s nepřítomným Hádovým podsvětím v motivu řádu drženého zamlčením, kde bývá odhalení nebezpečnější než samotná lež. Právě v Eoře přitom stojí vedle sebe násilná cenzura a milosrdné zapomnění: kacířka Iovara, mučená a popravená za odmítnutí lži o umělých bozích, a psionička Zarmoutek, jež ze soucitu obalí mysli vesničanů iluzí, že se jejich děti narodily zdravé.",
+      "quote": "Eora ukazuje, že nejúčinnější cenzura nespočívá v pálení papíru, ale v tom, komu je dovoleno pamatovat si napříč generacemi."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři ruce na peru",
+      "section": "Tři způsoby, jak svět drží pero",
+      "steps": [
+        {
+          "text": "Český literární teoretik Lubomír Doležel popisuje autentizaci – způsob, jakým text přiznává autoritu proměnit výpověď v platný fakt světa. Každý ze šesti světů tuto moc spravuje jinak a tomu, kdo nahlédne pod vrchní vrstvu, vystaví jinou cenu.",
+          "quote": "Když šest světů položíme vedle sebe, ukáže se, že kronika není jen pasivní kniha na polici."
+        },
+        {
+          "face": 0,
+          "text": "Warhammer 40 000, Pillars of Eternity i vítězný panteon v DOOM usilují o naprostý monopol paměti. Thaos vraždí učence animancie, Impérium maže celé legie: za cenzurou vždy leží prvotní hřích, který nelze přiznat bez pádu řádu.",
+          "quote": "Moc se tu bojí jediné věci – že se hranice mezi úložnou a funkční pamětí znovu otevře."
+        },
+        {
+          "face": 1,
+          "text": "Elder Scrolls a Dragon Age opouštějí jediného vypravěče a přecházejí k Doleželově stupňovité autentizaci: zaujaté knihy na policích Tamrielu, církevní kodexy Thedasu i Varricova výpověď zůstávají pouhými nepotvrzenými verzemi.",
+          "quote": "Svět vám dá dost stop k přemýšlení, ale odmítne vynést definitivní rozsudek za vás."
+        },
+        {
+          "face": 2,
+          "text": "Pentiment a v kosmickém měřítku i Elder Scrolls obracejí tok autority. Člověk v těchto světech nezůstává pouhým badatelem procházejícím dávné trosky a cizí zápisy.",
+          "quote": "Ve chvíli, kdy Magdalene míchá barvy na radniční fresku nebo kdy Vězeň vystoupí z předurčení Svitků, přebírá sám odpovědnost za to, jakou verzi minulosti svět ponese dál."
+        },
+        {
+          "face": "all",
+          "text": "Zatímco pět světů drží jednu dominantní podobu práce s kronikou, Elder Scrolls v sobě spojuje hned dvě – rozbité hlasy knih i svobodný zápis Vězně. Žádný ze šesti světů však nenese všechny tři ruce na peru najednou."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Pečetě na mezerách",
+      "section": "Tři způsoby, jak svět drží pero",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "pentiment",
+        "elder-scrolls",
+        "dragon-age",
+        "warhammer-40k"
+      ],
+      "text": "Většina ostrovů leží na souřadnici Poznatelnost uprostřed a Elder Scrolls ještě blíž záhadě: v archivu zůstává dost stop k usvědčení lži, ne však k uzavření dějin. Nad Pentimentem, Elder Scrolls, Dragon Age a Warhammerem 40 000 se na mapě zavírají čtyři temné zapečetěné koule, jejichž odpovědi tvůrci zamkli navždy – archiv mlčí i pro autory.",
+      "quote": "Právě zde žije řízená mezera – zmizení Dwemerů, existence Stvořitele, dva vymazaní Primarchové nebo skutečný vrah v Tassingu."
+    },
+    {
+      "kind": "medium",
+      "title": "Čtenář jako kronikář",
+      "section": "Proč hry dělají ze čtenáře kronikáře",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Nespolehlivé dějiny",
+        "href": "/poetika-svetu/#nespolehlive-dejiny"
+      },
+      "text": "Nespolehlivého vypravěče zná i literatura, videohry však z pasivního čtenáře dělají aktivního člena archivu. Wolfgang Iser popsal, jak prázdná místa nutí čtenáře skládat smysl z neúplných pohledů – a hry tuto Doleželovu fikční encyklopedii rozhazují do knih na policích Tamrielu, kodexů v Kirkwallu i desek v Pekle. Janet H. Murrayová k tomu přidává kaleidoskopické vyprávění, jaké nabízí Varricův výslech či Dračí zlom, a především dramatické jednání s trvalým důsledkem při volbě písma a radniční fresky v Pentimentu.",
+      "quote": "Přesně ve chvíli, kdy se čtenář stane kronikářem, pochopí, proč se o pero bojuje stejně nelítostně jako o trůn."
+    },
+    {
+      "kind": "proof",
+      "title": "Nožík i hvězdné lodě",
+      "section": "Komu nakonec patří kronika",
+      "lens": "kompas",
+      "orderBy": "realismMetaphysical",
+      "text": "Na souřadnicích Měřítko i Realita pokrývá šestice světů celé rozpětí atlasu – od jediného historického údolí bez špetky magie až po galaktické války a božské sféry. Na mapě u Pentimentu střelka kompasu pevně stojí, u Dragon Age, Pillars of Eternity a DOOM se kývá a u Elder Scrolls s Warhammerem 40 000 se naplno točí; boj o podobu minulosti však probíhá všude stejně.",
+      "quote": "Data atlasu tím potvrzují, že moc nad zápisem nepotřebuje bohy ani hvězdné lodě: stejný mechanismus, který maže legie v daleké budoucnosti, vede nožík po pergamenu v bavorském klášteře."
+    },
+    {
+      "kind": "proof",
+      "title": "Od slunce k bludným větrům",
+      "section": "Komu nakonec patří kronika",
+      "lens": "pocasi",
+      "orderBy": "hopeDespair",
+      "text": "Na souřadnici Vyhlídka leží oba póly na opačných koncích práce s archivem: nejblíž naději stojí Elder Scrolls, kde žádná moc neudrží jedinou verzi dějin. Počasí na mapě ukazuje náladu světů, a přesto tmavne ve stejném sestupu – od slunce nad Elder Scrolls přes zatažené slunce nad Pentimentem a Dragon Age, mlhu nad Pillars of Eternity a bouři nad DOOM až po bludné větry.",
+      "quote": "Na dně Zoufalství leží Warhammer 40 000 (Vyhlídka 5), kde cenzura a zapomnění proměnily říši v bezvýchodnou parodii jejího zakladatele."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Komu nakonec patří kronika",
+      "image": 3,
+      "text": "Šest světů dává na úvodní otázku střízlivou odpověď. Minulost zprvu patří tomu, kdo ovládne kánon, archiv a právo trestat pochybnost – církvi, inkvizici, vítěznému panteonu či korporaci. Kdo nahlédne pod seškrabaný pergamen, nikdy neodejde bez šrámu: ztrácí zrak, klid mysli, víru nebo iluzi neviny. Jakmile se však ukáže, že pod každou malbou i vrchním písmem prosvítá starší vrstva, ztrácí oficiální zápis svou nedotknutelnost.",
+      "quote": "Naděje těchto světů nezačíná tam, kde najdeme neomylnou kroniku bez škrtů. Začíná ve chvíli, kdy se archiv znovu otevře a nikdo už nemůže předstírat, že jeho verze byla jediná."
+    }
+  ]
+}

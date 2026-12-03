@@ -5,10 +5,12 @@ import { TRAILS } from './trails';
 import { LENSES, LENS_HUES } from './sea-signs';
 import themeTaxonomy from '../../data/meta/theme-taxonomy.json';
 import { worldWrecks } from './sea-wrecks';
+import seaLegends from '../../data/meta/sea-legends.json';
 
 const LENS_IDS = new Set(LENSES.map((l) => l.id));
 const THEMES = new Set((themeTaxonomy.themes as Array<{ slug: string }>).map((t) => t.slug));
 const MAX_WORDS = 100;
+const LEGENDS = new Map((seaLegends.legends as Array<{ id: string; approved?: boolean; worlds: string[] }>).map((l) => [l.id, l]));
 
 describe('plavby ve scénách', () => {
   it('aspoň jeden scénář existuje', () => {
@@ -66,6 +68,13 @@ describe('plavby ve scénách', () => {
           for (const id of s.lensWorlds ?? []) expect(script.stops).toContain(id);
           if (s.wreck) expect(worldWrecks(s.world!).map((w) => w.title)).toContain(s.wreck);
           if (s.motto?.world) expect(script.stops).toContain(s.motto.world);
+          if (s.legend) {
+            // příšera: schválená legenda, pohled Příšery a ostrovy scény z její trojice
+            const l = LEGENDS.get(s.legend);
+            expect(l?.approved, s.legend).toBe(true);
+            expect(s.lens).toBe('prisery');
+            for (const id of s.lensWorlds ?? []) expect(l?.worlds).toContain(id);
+          }
         }
         for (const f of v.faces ?? []) for (const id of f.worlds) expect(script.stops).toContain(id);
         // každá tvář má svou barvu (tvar0, tvar1, …)
