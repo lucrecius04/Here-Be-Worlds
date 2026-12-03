@@ -1,0 +1,209 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Ráj, který se nepovedl (scénář)“.",
+  "trail": "failed-paradise",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Ráj, který hnije zevnitř",
+      "worlds": [
+        "bioshock",
+        "fallout",
+        "pathologic"
+      ]
+    },
+    {
+      "label": "Ráj rozdrcený zvenčí",
+      "worlds": [
+        "disco-elysium"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "title": "Klika z jedné strany",
+      "section": "Úvodem",
+      "image": 3,
+      "motto": {
+        "text": "Každá utopie začíná majestátním majákem na obzoru a končí lidmi, kteří se ve tmě perou o zbytky.",
+        "source": "Kronika Majáků",
+        "world": "bioshock"
+      },
+      "text": "Stavitelé ráje málokdy mluví o moci – slibují záchranu, rozum, čistotu nebo konec utrpení. Čtyři herní světy čtyř odlišných žánrů – politická dystopie, postjaderná satira, noirová detektivka a surrealistická tragédie – zkoumají, proč se sen o dokonalé společnosti obrací proti lidem, které měl zachránit, a co ze světa zbude, když jeho zdi prasknou. Každý z nich nejprve nakreslí pevnou hranici, stanoví jedno správné pravidlo a slíbí, že tentokrát dějiny konečně dopadnou dobře.",
+      "quote": "Teprve když člověk vejde dovnitř, všimne si, že dveře mají kliku jen z jedné strany."
+    },
+    {
+      "kind": "frame",
+      "title": "Ostrov za zdí",
+      "section": "Architektura ráje a jeho stín",
+      "lens": "rad",
+      "lensWorlds": [
+        "bioshock",
+        "fallout",
+        "disco-elysium",
+        "pathologic"
+      ],
+      "text": "Na mapě nese každý ze čtyř ostrovů jiný řád a jinou podobu zdi, přesto jde pokaždé o klec. Ve čtení atlasu připomínají jejich stavitelé spíše techniku magie než okouzlení, jak tyto pojmy rozlišil J. R. R. Tolkien: usilují o nadvládu nad lidskou vůlí. Literární teoretik Darko Suvin čte utopii jako společenství uspořádané dokonaleji než autorova doba a vyzdvihuje díla otevřená. Klasický ráj však podle něj stojí na izolaci, přehledu a především na formální hierarchii jako nejvyšší hodnotě.",
+      "quote": "Jakmile řád povýšíte nad proměnlivost lidského života, každá odchylka přestane být názorem a stane se poruchou, kterou je nutné opravit nebo zamknout za dveře."
+    },
+    {
+      "kind": "frame",
+      "title": "Polder, který hnije zevnitř",
+      "section": "Architektura ráje a jeho stín",
+      "lens": "proudy",
+      "flow": "progress-and-its-costs",
+      "lensWorlds": [
+        "bioshock",
+        "pathologic"
+      ],
+      "text": "Proud Pokrok a jeho cena protéká na mapě prvním a posledním ostrovem plavby – BioShockem a Pathologic, dvěma stavbami pokoušejícími se překonat lidskou přirozenost, živou zemi i smrt. Svetlana Boym popisuje nostalgii i po zastaralých vizích budoucnosti a obnovující nostalgii, která chce ztracený domov postavit znovu bez patiny. Victor Turner připomíná, že svobodné pouto communitas se organizací mění v kontrolu, a René Girard, podle eseje vědomý redukcionista, mluví o zpětně vymyšleném původu i skryté oběti. John Clute nazval ohrazenou enklávu vzdorující špatnému času pojmem polder.",
+      "quote": "V herních utopiích tohoto putování uvidíme znepokojivý posun: uzavřený polder se tu často nerozpadá pod tlakem vnějšího chaosu, ale hnije zevnitř."
+    },
+    {
+      "kind": "island",
+      "world": "bioshock",
+      "title": "Město pro vlky",
+      "section": "BioShock: ráj, ve kterém někdo musí mýt záchody",
+      "lens": "moc",
+      "text": "V politické dystopii BioShock začal průmyslník Andrew Ryan roku 1946 stavět na dně severního Atlantiku město Rapture pod heslem „Žádní bohové ani králové. Pouze člověk.“ Zákaz návratu nad hladinu však uvěznil dělníky bez záchranné sítě, závislost na látce ADAM vedla k voperování plžů do žaludků sirotků zvaných Malé sestřičky a v občanské válce, která vypukla na Silvestra 1958, pustil Ryan do ventilace feromony poslušnosti. Stejně dopadly i zrcadlové utopie: kolektivistická Rodina Rapture i nebeská Columbia stojící na otroctví ve Finktonu.",
+      "quote": "Cena za dokonalost tu nikdy nepadá na tvůrce."
+    },
+    {
+      "kind": "island",
+      "world": "fallout",
+      "title": "Archa, která byla laboratoří",
+      "section": "Fallout: kryt, který nikdy nebyl archou",
+      "lens": "prisery",
+      "legend": "zopakuje-se-to",
+      "lensWorlds": [
+        "fallout"
+      ],
+      "text": "Postjaderná satira Fallout uvízla po poválečné Divergenci v optimismu padesátých let s maskotem Vault Boyem, než 23. října 2077 udeřila Velká válka. Ze 122 krytů firmy Vault-Tec sloužilo jako skutečné kontrolní kryty jen sedmnáct; zbytek tvořily pokusy, od nedovřených dveří Vaultu 12 po každoroční volbu oběti ve Vaultu 11. U ostrova na mapě pluje Uroboros, had koušící si ocas – legenda o světech, které po katastrofě stavějí tytéž klece znovu, jak dokazují Enkláva, Caesarova legie i Institut.",
+      "quote": "Klec se přitom neomezuje na podzemní kryty; pokaždé, když se z popela zvedne nová ambice napravit svět, vrací se logika čistoty a nadvlády."
+    },
+    {
+      "kind": "island",
+      "world": "disco-elysium",
+      "title": "Komuna, která nezestárla",
+      "section": "Disco Elysium: bezčasí po rozstřílené komuně",
+      "lens": "vraky",
+      "wreck": "Revacholská komuna",
+      "text": "Noirová detektivka Disco Elysium zasazuje děj do pobřežní čtvrti Martinaise roku ’51, kde detektiv Harrier Du Bois po boku poručíka Kima Kitsuragiho prochází ruinami rozstříleného Revacholu. Mladou Revacholskou komunu roku ’08 zasypaly kobercovým bombardováním vzducholodě Koalice národů a po její kapitulaci zavládlo čtyřicetileté bezčasí. Komunismus poražených, ultraliberalismus i fašismus se proměnily v berličky zlomených lidí, zatímco nad městem dohlíží na „pomalý, milimetrový pokrok“ okupační aliance Moralintern.",
+      "quote": "Moralismus je nejchladnější utopií tohoto putování, protože se za utopii vůbec nevydává."
+    },
+    {
+      "kind": "island",
+      "world": "pathologic",
+      "title": "Trn v těle země",
+      "section": "Pathologic: věž proti smrti zaražená do živé země",
+      "lens": "prisery",
+      "legend": "krev-v-zakladech",
+      "lensWorlds": [
+        "pathologic"
+      ],
+      "text": "Surrealistická tragédie Pathologic (původně Mor: Utopija) se odehrává ve stepním Městě na Gorchonu, kam lékař Daniil Dankovskij přijíždí porazit smrt. Rod Kainů a bratři Stamatinovi tu vztyčili Mnohostěn – nemožnou věž z papíru a skla, kde pro děti neplatí čas ani gravitace. Její nosný sloup však probodl živé tělo matky Bodcho a spolu s vykopanou jámou vyvolal Písečný mor. U ostrova se na mapě vynořuje Leviatan, legenda o světech, jejichž řád stojí na vraždě či znesvěcení posvátného.",
+      "quote": "V Městě na Gorchonu je ráj v podobě Mnohostěnu skutečný, krásný a bez špíny – a právě proto je neslučitelný s dýchajícím světem, do něhož zarazil svůj ocelový trn."
+    },
+    {
+      "kind": "faces",
+      "title": "Dvě podoby klece",
+      "section": "Čtyři podoby klece",
+      "steps": [
+        {
+          "text": "Čtyři ráje za zdí se neproměňují v past stejným způsobem. Liší se hlavně tím, z jaké strany přichází síla, která dokonalý řád rozkládá.",
+          "quote": "Každý svět zkouší jiný mechanismus, jímž se slib záchrany obrací proti svým obyvatelům."
+        },
+        {
+          "face": 0,
+          "text": "Zatímco polder Johna Cluta se běžně mění až pod tlakem zvenčí, BioShock, Fallout i Pathologic tento vzorec převracejí. Prvotní hřích jejich tvůrců rozkládá uzavřený ráj přímo zevnitř.",
+          "quote": "Rapture, Vault 11, Columbia ani Mnohostěn nepotřebují vnějšího nepřítele, protože zárodek zkázy nesou ve vlastní stavbě – v zákazu odejít, v tajném zadání experimentu, v otroctví pod oblaky nebo v nosníku zaraženém do země."
+        },
+        {
+          "face": 1,
+          "text": "Čtvrtý svět stojí v ostrém protikladu. Jeho sen o nové společnosti nedostal čas zhnít zevnitř, protože na něj dopadla cizí síla dřív, než stihl naplnit vlastní slib.",
+          "quote": "Jedinou výjimkou je Revacholská komuna v Disco Elysium: ta byla skutečným polderem rozdrceným zvenčí koaličními bombami, aby jej nahradila klec trvalého provizoria."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Chodby, kterými se musí projít",
+      "section": "Proč hry dokážou ráj usvědčit",
+      "image": 1,
+      "link": {
+        "label": "Poetika světů: Krajina jako výraz",
+        "href": "/poetika-svetu/#krajina-jako-vyraz"
+      },
+      "text": "Literární dystopie nechává čtenáře za zdmi, videohra však odstup ruší. V narativní architektuře Henryho Jenkinse čte hráč pravdu ze zatopených chodeb Rapture, ze zpráv Vault-Tecu vedle koster i z pohledu od Jatek k Mnohostěnu. V procedurální rétorice Iana Bogosta mluví hlavně zákazy – v Disco Elysium žádná ideologie neopraví zdymadlo a v Pathologic tikot dvanácti dnů nedovolí být všude. Clint Hocking na BioShocku pojmenoval riziko nesouladu pravidel a příběhu, avšak u Hooverovy přehrady či na jevišti Pathologic 2 nese váhu rozhodnutí sám hráč.",
+      "quote": "Utopie na papíře může působit jako čistý vzorec; teprve když musíte v jejích chodbách žít, rozhodovat se a platit její účet, ukáže se její skutečná váha."
+    },
+    {
+      "kind": "proof",
+      "title": "Malé zdi",
+      "section": "Co zbude, když prasknou zdi ráje",
+      "lens": "mapa",
+      "lensWorlds": [
+        "bioshock",
+        "fallout",
+        "disco-elysium",
+        "pathologic"
+      ],
+      "orderBy": "intimateEpic",
+      "text": "Přestože téměř každý ze čtveřice světů mluví o záchraně celého lidstva, na souřadnici Měřítko se ani jediný nekloní k epičnosti – od intimního Disco Elysium přes BioShock po střední Fallout a Pathologic. Na mapě jim odpovídají malé ostrovy, jejichž velikost ukazuje prostorový dosah, nikoli Měřítko: tři ostrovy zabírají jediné město a ani největší Fallout nepřesáhne rozsah regionu. Skutečný prostor nepovedeného ráje zůstává sevřený na jedinou čtvrť, podzemní kryt či osamělé stepní město.",
+      "quote": "Potvrzuje se tím Suvinův postřeh o uzavřeném ostrově a údolí: ráj potřebuje zdi, a když se pokazí, zmenší se na klaustrofobickou klec."
+    },
+    {
+      "kind": "proof",
+      "title": "Ráj z techniky",
+      "section": "Co zbude, když prasknou zdi ráje",
+      "lens": "kompas",
+      "lensWorlds": [
+        "bioshock",
+        "fallout",
+        "disco-elysium",
+        "pathologic"
+      ],
+      "orderBy": "realismMetaphysical",
+      "text": "Na souřadnici Realita panuje mezi čtveřicí světů téměř dokonalá shoda blízko realismu, z níž vystupuje jen jediná výjimka. Na mapě ukazuje kompas tři klidné střelky u BioShocku, Falloutu a Disco Elysium, které se jen mírně odchylují, zatímco u Pathologic se střelka výrazně kývá – pouze tam totiž utopie dostává podobu metafyzické stavby proti živé bohyni země.",
+      "quote": "Tři ze čtyř světů se totiž pokoušejí postavit ráj nikoli ze zázraku, ale z lidské techniky, ekonomiky a ideologie – z volného trhu, jaderného inženýrství, politické teorie či byrokratického dohledu."
+    },
+    {
+      "kind": "proof",
+      "title": "Od záznamu k záhadě",
+      "section": "Co zbude, když prasknou zdi ráje",
+      "lens": "tajemstvi",
+      "lensWorlds": [
+        "bioshock",
+        "fallout",
+        "disco-elysium",
+        "pathologic"
+      ],
+      "orderBy": "knownUnknown",
+      "text": "Na souřadnici Poznatelnost tvoří čtveřice plynulou řadu od jasného záznamu k neproniknutelné záhadě. Na mapě se v témže pořadí od nejpoznatelnějšího Falloutu po nejzáhadnější Pathologic zavírají čtyři temné koule tajemství – první i poslední zapečetili sami tvůrci, uprostřed zůstávají dvě otevřené výkladu, neboť falešná jistota by napodobila samotné utopie. Kde ráj stojí na technice a politice, tam v terminálech a nahrávkách stále zůstávají stopy lidského podvodu.",
+      "quote": "Čím víc naopak utopie srůstá s pamětí, entropií a metafyzikou, tím méně ji lze rozebrat jako stroj – v Městě na Gorchonu už žádné hlášení nerozsoudí spor mezi vědou a stepí."
+    },
+    {
+      "kind": "proof",
+      "title": "Ani jedno slunce",
+      "section": "Co zbude, když prasknou zdi ráje",
+      "lens": "pocasi",
+      "lensWorlds": [
+        "bioshock",
+        "fallout",
+        "disco-elysium",
+        "pathologic"
+      ],
+      "orderBy": "hopeDespair",
+      "text": "Na souřadnici Morálka se všechny čtyři světy drží v horní polovině stupnice bez pohádkového dobra a ještě temnější obraz přináší Vyhlídka. Počasí na mapě ukazuje náladu světa, nikoli Vyhlídku, přesto v jejím pořadí od Falloutu po Pathologic nevysvitne nad čtyřmi ostrovy jediné slunce: nad Falloutem a Disco Elysium leží mlha, nad BioShockem a Pathologic dusno. V Pustině sice lidé dál zakládají osady, v ostatních troskách však zbývá nanejvýš soukromá solidarita a krutá cena záchrany.",
+      "quote": "Ani jediný svět tohoto putování se nekloní k Naději."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Co zbude, když prasknou zdi ráje",
+      "image": 2,
+      "text": "Čtyři ztroskotané ráje vrací jasnou odpověď na úvodní otázku. Sen o dokonalé společnosti se obrací proti lidem proto, že zaměňuje péči za nadvládu a řád za cíl: jakmile plán nepřipustí patinu ani nesouhlas, mění živé lidi ve stavební materiál. Když však zdi konečně prasknou, zůstanou pod sutinami drobné, zranitelné vztahy – osady mimo kontrolu krytů, přátelství vyčerpaných policistů, hudba v kostele i obyčejný lidský soucit. V duchu Clutova uzdravení žádný z těchto světů neslibuje návrat do zlatého věku.",
+      "quote": "Naděje v nich nezačíná postavením dalšího majáku na obzoru, ale chvílí, kdy lidé opustí dokonalou klec a odváží se žít v neuspořádaném, smrtelném světě bez záruk."
+    }
+  ]
+}
