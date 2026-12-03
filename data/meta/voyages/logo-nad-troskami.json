@@ -1,0 +1,178 @@
+{
+  "_note": "Scénář plavby po putování (Moře světů). Výklad napsal Gemini podle zadání, fakta zkontrolovaná proti kronikám a eseji (2026-12-03); citace jsou z eseje doslova a celými větami (hlídá voyage-scenes.test.ts). Na webu jen s approved: true. Scénář: Claude Docs „Plavba po putování — Logo nad troskami (scénář)“.",
+  "trail": "corporate",
+  "approved": true,
+  "faces": [
+    {
+      "label": "Stát jako zakázka",
+      "worlds": [
+        "cyberpunk-2077",
+        "fallout",
+        "resident-evil",
+        "deus-ex"
+      ]
+    },
+    {
+      "label": "Tělo a vědomí jako komodita",
+      "worlds": [
+        "deus-ex",
+        "cyberpunk-2077",
+        "resident-evil",
+        "fallout"
+      ]
+    },
+    {
+      "label": "Katastrofa a paměť jako aktivum",
+      "worlds": [
+        "deus-ex",
+        "resident-evil",
+        "fallout",
+        "horizon"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "prolog",
+      "section": "Úvodem",
+      "image": 1,
+      "motto": {
+        "text": "Žádné monstrum nevznikne v bažině samo od sebe; každé má své sériové číslo, rozpočet a podpis ředitele na faktuře.",
+        "source": "Kronika Umbrelly",
+        "world": "resident-evil"
+      },
+      "text": "Ke klasickým příčinám zkázy – hněvu bohů, pýše králů i nezkrotné přírodě – přibyla čtvrtá síla: korporace, která svět ničí bez blesků a proroctví, pouze účetními výkazy a smlouvami. Pět herních světů od kyberpunkového thrilleru a postapokalyptické satiry po survival horor spojuje jediná otázka: co zbude z člověka a ze světa, když korporace přeroste stát a promění tělo, smrt i vlastní katastrofu v obchodní model? Nad jejich troskami dál visí firemní znak.",
+      "quote": "Epidemie, válka i konec světa přestávají být pohromami, proti nimž se společnost brání, a stávají se položkami v rozpočtu – nebo příležitostí, jak vyčistit trh."
+    },
+    {
+      "kind": "frame",
+      "title": "Neviditelné monstrum",
+      "section": "Neviditelné monstrum s rozpočtem",
+      "text": "Mark Fisher označuje za vzorovou tísnivou entitu kapitál bez těla a tváře, Jaroslav Švelch přidává chapadlovitou korporaci i technologii mimo kontrolu, Noël Carroll ukazuje přesahovače a Darko Suvin připomíná, že sci-fi zrcadlí přítomnost. Pět sousedních ostrovů leží těsně u sebe na východě přes hranice tří krajů, protože je atlas řadí blízko k sobě i přes žánrové rozdíly mezi kyberpunkem, hororem a postapokalypsou.",
+      "quote": "Tam, kde starý příběh hledal za neštěstím démona nebo tyrana, stojí v moderním světě řetězec správních rad, dceřiných firem a oddělení pro styk s veřejností."
+    },
+    {
+      "kind": "island",
+      "world": "cyberpunk-2077",
+      "title": "Duše na splátky",
+      "section": "Cyberpunk 2077: duše na splátky",
+      "lens": "moc",
+      "text": "Po Krachu v devadesátých letech se Spojené státy rozpadly a po vraždě Richarda Nighta roku 1998 si megakorporace Arasaka a Militech rozebraly bezprávné město v zátoce Coronado. Během Čtvrté korporátní války zničil jaderný výbuch v Arasaka Tower roku 2023 centrum města, zabil dvanáct tisíc lidí a půl milionu odsoudil ke spadu. Roku 2077 se běžně platí za kyberware, pojištění u Trauma Teamu i za kopírování mysli algoritmem Duševrah do pevnosti Mikoshi, zatímco žoldnéř V nese v hlavě prototyp Relikvie 2.0.",
+      "quote": "V není vyvolený bojovník proti systému, ale náhodný nosič firemního prototypu."
+    },
+    {
+      "kind": "island",
+      "world": "deus-ex",
+      "title": "Vlajky jako kulisa",
+      "section": "Deus Ex: tělo na předpis a řízený odpor",
+      "lens": "rad",
+      "text": "Svět Deus Ex sleduje tiché přebírání moci od řádu Iluminátů přes biočipy firmy Tai Yong Medical až po organizaci Majestic 12 a biotechnologickou společnost VersaLife. Roku 2027 drží lidi s implantáty v dluhovém otroctví nutnost kupovat lék Neuropozyne, zatímco DNA šéfa ostrahy Adama Jensena, který lék nepotřebuje, zůstává zatajena. Roku 2052 pak VersaLife Boba Page vypustí nanovirus Šedá smrt kvůli monopolu na vakcínu Ambrosia a roku 2072 tajně řídí Ilumináti obě znepřátelené strany.",
+      "quote": "Kde soukromý kartel ovládá i vlastní opozici, stává se samotný konflikt jen řízenou správou portfolia."
+    },
+    {
+      "kind": "island",
+      "world": "resident-evil",
+      "title": "Monstrum se sériovým číslem",
+      "section": "Resident Evil: monstrum se sériovým číslem",
+      "lens": "vraky",
+      "wreck": "Zničení Raccoon City",
+      "text": "V survival hororu Resident Evil založili Spencer, Marcus a Ashford roku 1968 farmaceutickou firmu Umbrella jako zástěrku pro vývoj bio-organických zbraní. Z unesené Lisy Trevorové udělala společnost po jedenatřicet let pokusné médium pro vývoj G-viru a masakr jednotky S.T.A.R.S. roku 1998 posloužil jako předem zaplacená bojová zkouška Tyranta. Po úniku T-viru z laboratoře NEST srovnala vláda 1. října 1998 Raccoon City termobarickou střelou, ale patogeny po bankrotu Umbrelly převzaly další firmy.",
+      "quote": "Švelchova chapadlovitá korporace se nezastaví u jednoho loga; když jedno padne, její produkt převezme konkurence i dozorčí orgán."
+    },
+    {
+      "kind": "island",
+      "world": "fallout",
+      "title": "Apokalypsa na zakázku",
+      "section": "Fallout: apokalypsa na zakázku",
+      "lens": "pocasi",
+      "text": "Postapokalyptická satira Fallout vyrůstá ze světa padesátých let, kde po Válkách o zdroje spojila stínová vláda Enkláva stát s korporacemi a přesunula se na plošinu Poseidon Energy. Základem klamu byl program Project Safehouse: společnost Vault-Tec postavila 122 protiatomových krytů, z nichž většinu proměnila v kruté sociologické a biologické experimenty. Po dvouhodinové Velké válce 23. října 2077 starý stát zmizel, ale korporátní kalkul přežil v troskách i v rukou Roberta House v New Vegas.",
+      "quote": "Fallout je nejostřejší satirickou ukázkou toho, co se stane, když se konec světa přestane vnímat jako hrozba a začne se kalkulovat jako investice."
+    },
+    {
+      "kind": "island",
+      "world": "horizon",
+      "title": "Účetní tabulka místo vypínače",
+      "section": "Horizon: účetní tabulka místo vypínače",
+      "lens": "vraky",
+      "wreck": "Farův mor",
+      "text": "V postapokalyptickém světě Horizon po tisíci letech žijí kmeny s luky mezi mechanickými zvířaty, aniž znají původ zkázy. Ted Faro nejprve s Elisabet Sobeckovou stavěl zelené technologie, pak ale přešel na zbrojní roboty řady Chariot se samoreplikací, spalováním biomasy a kvantovým šifrováním bez zadních vrátek. Po chybě roje firmy Hartz-Timor v říjnu 2064 zničil Farův mor veškerý život za patnáct měsíců a Faro roku 2066 smazal knihovnu APOLLO.",
+      "quote": "Zlom nepřinesl šílený diktátor, ale kalkulace nákladů a marketingu."
+    },
+    {
+      "kind": "faces",
+      "title": "Tři patra privatizace",
+      "section": "Tři patra privatizace",
+      "steps": [
+        {
+          "text": "Pět světů nenabízí jen samostatné padouchy, ale tři návazné stupně téhož hospodaření. Každý další krok posouvá hranici soukromého zájmu hlouběji.",
+          "quote": "Když pět světů putování položíme vedle sebe, nevidíme pět náhodných padouchů, ale tři patra téhož procesu – postupné privatizace všeho, co dříve patřilo obci, přírodě nebo samotnému člověku."
+        },
+        {
+          "face": 0,
+          "text": "Korporace tu stojí uvnitř moci nebo ji přímo přebírají: zbrojní koncerny splývají s vládou, dodavatelé řídí kryty a úřady slouží skrytým elitám.",
+          "quote": "Jakmile se veřejná bezpečnost nebo záchrana obyvatelstva změní v komerční zakázku, zmizí instinkt ochrany a nastoupí optimalizace rizika."
+        },
+        {
+          "face": 1,
+          "text": "Od závislosti na léku Neuropozyne přes pokusy na lidech v Resident Evil a Falloutu až po digitální kopie mysli se člověk mění v položku.",
+          "quote": "Cyberpunk 2077 tento pohyb dovádí na samý konec v Mikoshi, kde se zbožím stává i posmrtné vědomí."
+        },
+        {
+          "face": 2,
+          "text": "Když selže kontrola, firma nevyvozuje pokoru: vyrábí vakcíny na vlastní virus, zneužívá pohromy jako zkoušky nebo maže knihovnu lidského vědění.",
+          "quote": "Neomluví se a nezanikne – katastrofu zaúčtuje."
+        },
+        {
+          "face": "all",
+          "text": "Tři světy nesou všechna tři patra privatizace najednou, zatímco Cyberpunk 2077 se soustředí na první dvě a Horizon na třetí patro spojené s pamětí."
+        }
+      ]
+    },
+    {
+      "kind": "medium",
+      "title": "Kdo tahá za nitky",
+      "section": "Tři patra privatizace",
+      "lens": "tajemstvi",
+      "text": "Prvotní hřích tu nevzniká z mýtu, ale z obchodního rozhodnutí, a u tří z pěti ostrovů stojí v kouli tentýž znak postavy bez tváře, protože záhada míří na skryté aktéry. Odpověď u Falloutu zamkli tvůrci, Cyberpunk 2077 čeká na pokračování a ostatní zůstávají otevřené výkladu.",
+      "quote": "A na rozdíl od mytologických světů tu řízená mezera nemíří na povahu bohů, ale na to, kdo tahá za nitky v pozadí – kdo je Pan Modrooký, kdo leží v trezoru VersaLife, kdo je Ada Wongová, kdo odpálil první bombu a co skrývá rozpolcená mysl Nemesis."
+    },
+    {
+      "kind": "medium",
+      "title": "Proč hry umějí číst firemní složky",
+      "section": "Proč hry umějí číst firemní složky",
+      "image": 2,
+      "link": {
+        "label": "Poetika světů: Stopy v prostoru",
+        "href": "/poetika-svetu/#stopy-v-prostoru"
+      },
+      "text": "Herní prostředí funguje jako paměťový palác, v němž hráč pročítá terminály, deníky i hologramy. Pravidla a omezení odhalují povahu systému, za každým nepřátelským tělem stojí konkrétní firemní podpis a zároveň platí, že samotné tyto světy vznikají pod velkými značkami.",
+      "quote": "Hráč tu v pojmech Assmannové vstupuje do rozbité úložné paměti: stává se auditorem, který čte interní složky dávno po skončení tiskové konference."
+    },
+    {
+      "kind": "proof",
+      "title": "Při zemi",
+      "section": "Co zbude pod logem",
+      "lens": "kompas",
+      "orderBy": "realismMetaphysical",
+      "text": "Střelky všech pěti kompasů stojí skoro rovně bez úniku k metafyzice, protože korporátní násilí stojí na technologii, biologii a doložitelných složkách. Nikdo se tu nekloní k záhadě, jelikož stopy zanechávají účetní záznamy, hlášení i e-maily.",
+      "quote": "Korporátní hrůza nepotřebuje bohy, kletby ani metafyzické roviny; jejím jediným „zázrakem“ je technologie nebo biologie, kterou někdo vlastní, financuje a prodává."
+    },
+    {
+      "kind": "proof",
+      "title": "Kde má zlo jméno",
+      "section": "Co zbude pod logem",
+      "lens": "vody",
+      "orderBy": "moralClarityAmbiguity",
+      "text": "Zatímco u Resident Evil a Horizonu je hladina nejklidnější, u Night City se točí víry. Tam, kde je korporace srostlá se všedním životem, mizí jediný viník a hranice se rozmazávají.",
+      "quote": "Resident Evil a Horizon stojí u morální jednoznačnosti na hodnotě 2: zlo tu má konkrétní jméno, tvář i logo – lord Spencer, Umbrella, Ted Faro, Far Zenith."
+    },
+    {
+      "kind": "epilog",
+      "title": "Přistání",
+      "section": "Co zbude pod logem",
+      "image": 3,
+      "text": "Když korporace přeroste stát, ztrácí svět soukromí i posvátnost a vše dostává cenovku a vlastníka. Z člověka se stává zákazník v dluhu, pokusný vzorek nebo náhradní díl, ale účetnictví nemá nad vším úplnou moc. Zůstávají totiž svědci, kteří v ruinách čtou zapomenuté složky a odmítají přijmout cizí smlouvu.",
+      "quote": "Pod každým logem nad troskami totiž nakonec vždycky stojí někdo, kdo nezapomněl, čí podpis byl na faktuře."
+    }
+  ]
+}
