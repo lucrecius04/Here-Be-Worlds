@@ -4737,26 +4737,30 @@ html.sc-locked body {
 }
 
 /* ---------- důkaz: hodnota souřadnice u ostrova a v deníku (2026-12-03) ---------- */
+/* štítek pod jménem ostrova: papírová destička s jemnou linkou, pruh jako na spisu (plné dílky, svítí hodnota) */
 .sc-measure {
   animation: sc-measure-in 0.36s steps(4) both;
 }
 
-.sc-measure rect {
+.sc-measure__plate {
   fill: var(--sc-chart, var(--color-paper));
-  stroke: color-mix(in srgb, var(--sc-ink) 55%, transparent);
+  fill-opacity: 0.92;
+  stroke: color-mix(in srgb, var(--hue, var(--sc-gold)) 55%, transparent);
 }
 
-.sc-measure rect.is-lit {
-  fill: var(--sc-gold);
-  stroke: var(--sc-gold);
+.sc-measure rect:not(.sc-measure__plate) {
+  fill: color-mix(in srgb, var(--sc-ink) 22%, transparent);
+}
+
+.sc-measure rect.is-on {
+  fill: var(--hue, var(--sc-gold));
 }
 
 .sc-measure text {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  fill: var(--sc-gold);
-  stroke: var(--sc-chart, var(--color-paper));
-  paint-order: stroke;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  fill: var(--hue, var(--sc-gold));
 }
 
 @keyframes sc-measure-in {
@@ -4774,41 +4778,56 @@ html.sc-locked body {
   }
 }
 
+/* v deníku: souřadnice jako stupnice 1–5 s póly a kosočtverci ostrovů v barvě archetypu */
 .sc-scene__measure {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.8rem;
-  margin: 0.2rem 0 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-  color: var(--sc-muted);
+  margin: 0.35rem 0 1rem;
+  padding: 0.6rem 0 0.15rem;
+  border-top: 1px solid var(--color-line);
 }
 
 .sc-scene__measure-name {
-  text-transform: uppercase;
+  margin: 0 0 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
-  color: var(--sc-gold);
+  text-transform: uppercase;
+  color: var(--sc-muted);
 }
 
-.sc-scene__measure-scale {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+.sc-scene__measure-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--sc-ink);
 }
 
-.sc-scene__measure-scale svg {
-  width: 2.6rem;
-  height: 0.35rem;
+.sc-scene__measure-row > span {
+  padding-bottom: 1.15rem;
 }
 
-.sc-scene__measure-scale rect {
-  fill: none;
-  stroke: color-mix(in srgb, var(--sc-ink) 55%, transparent);
-  stroke-width: 0.8;
+.sc-scene__measure-row svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-.sc-scene__measure-scale rect.is-lit {
-  fill: none;
+.sc-scene__measure-axis {
+  stroke: color-mix(in srgb, var(--sc-ink) 45%, transparent);
+  stroke-width: 1;
+}
+
+.sc-scene__measure-num {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-anchor: middle;
+  fill: var(--sc-muted);
+}
+
+.sc-scene__measure-mark {
+  fill: var(--hue, var(--sc-gold));
+  stroke: var(--color-tile);
+  stroke-width: 1.5;
 }

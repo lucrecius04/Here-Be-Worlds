@@ -19,7 +19,8 @@ import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { CHART_W, CHART_H, beaconSpot, buoySpot, harbourPlan, islandShape, REGION_FONT, REGION_TRACK, voyageLegs, waterRings } from '../../lib/sea-chart';
 import type { FogSpec, Harbour, IslandShape } from '../../lib/sea-chart';
-import { LENSES, LENS_HUES, ORDERS, isLens } from '../../lib/sea-signs';
+import { CLIMATES, LENSES, LENS_HUES, ORDERS, isLens } from '../../lib/sea-signs';
+
 import type { Climate, Landmark, LensId, Order } from '../../lib/sea-signs';
 import { LensIcon, LensKey, LensMarks, LensNote, lensGroups, lensValues } from './lenses';
 import type { Legend, WreckMark } from './lenses';
@@ -112,26 +113,60 @@ type Trail = {
   draft?: { script: VoyageScript; stops: string[] } | null;
 };
 
-/** Důkaz: souřadnice, kterou scéna dokládá, s póly a pětidílným pruhem (u ostrovů na mapě stejný pruh). */
-function SceneMeasure({ axis, locale }: { axis: string; locale: 'cs' | 'en' }) {
-  const meta = axesMeta.axes.find((a) => a.id === axis);
+/**
+ * Důkaz v deníku: souřadnice, kterou scéna dokládá, jako stupnice 1–5 s póly a kosočtverci ostrovů scény v barvě
+ * archetypu (víc světů = kosočtverce, stejný jazyk jako Srovnání; 2026-12-03, majitel: pruh bez hodnot nezapadal).
+ */
+function SceneMeasure({
+  measure,
+  byId,
+  regionById,
+  locale,
+}: {
+  measure: NonNullable<ScenePage['measure']>;
+  byId: Map<string, Island>;
+  regionById: Map<string, Region>;
+  locale: 'cs' | 'en';
+}) {
+  const meta = axesMeta.axes.find((a) => a.id === measure.axis);
   if (!meta) return null;
-  const name = uiT(`map.name${axis.charAt(0).toUpperCase()}${axis.slice(1)}`, locale);
+  const name = uiT(`map.name${measure.axis.charAt(0).toUpperCase()}${measure.axis.slice(1)}`, locale);
+  const x = (v: number) => 10 + (v - 1) * 45;
+  const stack: Record<number, number> = {};
+  const marks = Object.entries(measure.values).map(([id, v]) => {
+    const k = (stack[v] = (stack[v] ?? -1) + 1);
+    const r = regionById.get(byId.get(id)?.chapterId ?? '');
+    return { id, v, k, style: r ? hueStyle(r.light, r.dark) : undefined };
+  });
+  const tall = Math.max(0, ...marks.map((m) => m.k));
+  const base = 16 + tall * 12;
   return (
-    <p className="sc-scene__measure">
-      <span className="sc-scene__measure-name">{name}</span>
-      <span className="sc-scene__measure-scale">
-        <span>1 {axisPoleLabel(meta, 'left', locale)}</span>
-        <svg viewBox="0 0 41 5" aria-hidden="true">
-          {[0, 1, 2, 3, 4].map((k) => (
-            <rect key={k} x={k * 8.6} y={0.5} width={7} height={4} className={k === 4 ? 'is-lit' : undefined} />
+    <div className="sc-scene__measure">
+      <p className="sc-scene__measure-name">{cs(locale) ? `Souřadnice · ${name}` : `Coordinate · ${name}`}</p>
+      <div className="sc-scene__measure-row">
+        <span>{axisPoleLabel(meta, 'left', locale)}</span>
+        <svg viewBox={`0 0 200 ${base + 17}`} role="img" aria-label={`${name}: ${marks.map((m) => `${t(byId.get(m.id)?.title ?? { en: m.id }, locale)} ${m.v}`).join(', ')}`}>
+          <line x1={x(1)} x2={x(5)} y1={base} y2={base} className="sc-scene__measure-axis" />
+          {[1, 2, 3, 4, 5].map((v) => (
+            <g key={v}>
+              <line x1={x(v)} x2={x(v)} y1={base - 3} y2={base + 3} className="sc-scene__measure-axis" />
+              <text x={x(v)} y={base + 15} className="sc-scene__measure-num">
+                {v}
+              </text>
+            </g>
+          ))}
+          {marks.map((m) => (
+            <path key={m.id} style={m.style} className="sc-scene__measure-mark" d={`M${x(m.v)} ${base - 13 - m.k * 12}l6 6l-6 6l-6-6Z`}>
+              <title>{t(byId.get(m.id)?.title ?? { en: m.id }, locale)}</title>
+            </path>
           ))}
         </svg>
-        <span>{axisPoleLabel(meta, 'right', locale)} 5</span>
-      </span>
-    </p>
+        <span>{axisPoleLabel(meta, 'right', locale)}</span>
+      </div>
+    </div>
   );
 }
+const cs = (locale: 'cs' | 'en') => locale === 'cs';
 
 /** Navazující plavby (2026-12-03): putování, která vedou přes přístav, kde plavba skončila; nejdřív ta, která
  *  z něj vyplouvají, pak ta, kde je blíž začátku. Nejvýš tři. */
@@ -142,6 +177,9 @@ function onwardTrails(trail: Trail, all: Trail[]): Trail[] {
     .sort((a, b) => a.stops.indexOf(port) - b.stops.indexOf(port) || a.stops.length - b.stops.length)
     .slice(0, 3);
 }
+
+/** Počasí podle stupně Vyhlídky (barva dílku v důkazu). */
+const CLIMATES_BY_OUTLOOK: Record<number, string> = Object.fromEntries(CLIMATES.map((c) => [c.outlook, c.id]));
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
@@ -668,7 +706,7 @@ function SceneView({
           })}
         </ul>
       ) : null}
-      {page.measure ? <SceneMeasure axis={page.measure.axis} locale={locale} /> : null}
+      {page.measure ? <SceneMeasure measure={page.measure} byId={byId} regionById={regionById} locale={locale} /> : null}
       <p className="sc-log__text sc-scene__text">{page.text}</p>
       {page.quote ? (
         <blockquote className={`sc-scene__quote${world ? ' is-hue' : ''}`}>
@@ -3345,31 +3383,37 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             ))}
           </g>
 
-          {/* důkaz: hodnota souřadnice u každého ostrova scény, naskočí ve stejném pořadí jako pohled (2026-12-03) */}
+          {/* důkaz: hodnota souřadnice u každého ostrova scény jako štítek pod jménem (pětidílný pruh jako na spisu,
+              svítí dílek hodnoty v barvě pohledu, vedle číslo); naskočí ve stejném pořadí jako pohled (2026-12-03) */}
           {scene?.kind === 'proof' && scene.measure ? (
             <g className="sc-measures" key={`m-${page}`} aria-hidden="true">
               {Object.entries(scene.measure.values).map(([id, v]) => {
                 const i = byId.get(id);
                 const sh = shapes.get(id);
                 if (!i || !sh) return null;
-                const k = upp * (narrow ? 1.45 : 1.3);
+                const k = upp * (narrow ? 1.1 : 1);
                 const idx = Math.max(0, scene.order ? scene.order.indexOf(id) : 0);
-                const y = sh.foot + nameSize * 1.25 + 6 * k;
-                const x0 = i.x - 25 * k;
+                const cw = 14 * k;
+                const gap = 3 * k;
+                const ch = 7.5 * k;
+                const barW = 5 * cw + 4 * gap;
+                const numW = 11 * k;
+                const padX = 6 * k;
+                const w = barW + 6 * k + numW + padX * 2;
+                const h = 18 * k;
+                const y = sh.foot + nameSize * 1.25 + 5 * k;
+                const x0 = i.x - w / 2;
+                const ax = scene.measure!.axis;
+                const toneKey =
+                  ax === 'hopeDespair' && scene.lens === 'pocasi' ? (CLIMATES_BY_OUTLOOK[v] ?? null) : ax === 'realismMetaphysical' ? `r${v - 1}` : ax === 'moralClarityAmbiguity' ? `m${v - 1}` : null;
+                const hue = toneKey ? LENS_HUES[toneKey] : null;
                 return (
-                  <g key={id} className="sc-measure" style={{ animationDelay: `${250 + idx * 420}ms` }}>
+                  <g key={id} className="sc-measure" style={{ animationDelay: `${250 + idx * 420}ms`, ...(hue ? hueStyle(hue.light, hue.dark) : {}) }}>
+                    <rect x={x0} y={y} width={w} height={h} className="sc-measure__plate" style={{ strokeWidth: 0.8 * k }} />
                     {[0, 1, 2, 3, 4].map((c) => (
-                      <rect
-                        key={c}
-                        x={x0 + c * 8.6 * k}
-                        y={y}
-                        width={7 * k}
-                        height={4.2 * k}
-                        className={c === v - 1 ? 'is-lit' : undefined}
-                        style={{ strokeWidth: 0.9 * k }}
-                      />
+                      <rect key={c} x={x0 + padX + c * (cw + gap)} y={y + (h - ch) / 2} width={cw} height={ch} className={c === v - 1 ? 'is-on' : undefined} />
                     ))}
-                    <text x={x0 + 43 * k + 4 * k} y={y + 4.6 * k} style={{ fontSize: 10 * k, strokeWidth: 3 * k }}>
+                    <text x={x0 + padX + barW + 6 * k} y={y + h / 2 + 5 * k} style={{ fontSize: 14.5 * k }}>
                       {v}
                     </text>
                   </g>
