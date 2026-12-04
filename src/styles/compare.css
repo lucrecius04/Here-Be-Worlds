@@ -2527,3 +2527,448 @@ html[data-theme='dark'] .cmp-emblem__b {
     font-size: 1.125rem;
   }
 }
+
+/* --- Dávka 3 (2026-12-04): obrazy z dat – znak oddílu, Hlubina času, příšera, podpis, kresby, Moře ---------- */
+
+/* znak oddílu: malá kresba tuší před nadpisem */
+.cmp-section__title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cmp-icon {
+  flex: none;
+  width: 1.45rem;
+  height: 1.45rem;
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hlubina času vedle sebe */
+.cmp-deep {
+  --deep-h: 15rem;
+  margin-top: 1rem;
+}
+
+.cmp-deep__scale {
+  padding-top: 1.1rem;
+}
+
+.cmp-deep__ruler {
+  position: relative;
+  height: var(--deep-h);
+  border-top: 2px solid var(--color-ink);
+}
+
+.cmp-deep__tick {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--color-ink-muted);
+}
+
+.cmp-deep__cell {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-top: 1.1rem;
+}
+
+.cmp-deep__col {
+  position: relative;
+  height: var(--deep-h);
+  border-top: 2px solid var(--color-ink);
+}
+
+/* vodítka stupnice: tečkovaně přes sloupec, aby šla hloubka porovnat mezi světy */
+.cmp-deep__guide {
+  position: absolute;
+  left: -0.4rem;
+  right: -0.4rem;
+  border-top: 1px dotted var(--color-line);
+}
+
+.cmp-deep__history,
+.cmp-deep__played {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.cmp-deep__history {
+  background: color-mix(in srgb, var(--slot-hue) 24%, var(--color-paper));
+}
+
+.cmp-deep__played {
+  background: var(--slot-hue);
+}
+
+.cmp-deep__part {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: var(--color-paper);
+  transform: translateY(-50%);
+}
+
+/* mýtický čas: kroužek na tečkované niti pod měřitelnou hloubkou */
+.cmp-deep__myth {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid var(--slot-hue);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.cmp-deep__myth::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  height: 0.5rem;
+  border-left: 1.5px dotted var(--slot-hue);
+}
+
+.cmp-deep__facts {
+  min-width: 0;
+}
+
+.cmp-deep__facts .cmp-kicker + .cmp-deep__value {
+  margin-top: 0.2rem;
+}
+
+.cmp-deep__value {
+  margin: 0 0 0.9rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cmp-deep__notes {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+.cmp-deep__go {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+
+/* příšera z Moře světů v oddílu Triáda */
+.cmp-monster {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-ink);
+  background: var(--color-band);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.cmp-monster + .cmp-monster {
+  margin-top: 0.6rem;
+}
+
+.cmp-monster__glyph {
+  width: 4.5rem;
+  height: 4.5rem;
+  color: var(--color-ink);
+}
+
+.cmp-monster__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.cmp-monster__name {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cmp-monster__name i {
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.cmp-monster__motif {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.cmp-monster__motif b {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.cmp-monster__go {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  color: var(--color-ink-muted);
+  transition: color 0.15s ease, transform 0.25s ease;
+}
+
+.cmp-monster:hover .cmp-monster__go,
+.cmp-monster:focus-visible .cmp-monster__go {
+  color: var(--color-accent);
+  transform: translateX(0.2rem);
+}
+
+.cmp-monster:hover .cmp-monster__name,
+.cmp-monster:focus-visible .cmp-monster__name {
+  color: var(--color-accent);
+}
+
+/* podpis světa v Poetice */
+.cmp-sigs {
+  margin-top: 0.75rem;
+  align-items: center;
+}
+
+.cmp-sigs__cell {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.cmp-sig {
+  display: block;
+  width: 6rem;
+  height: auto;
+}
+
+.cmp-sig path {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.cmp-sig path.is-own-off {
+  stroke-dasharray: 1.5 2;
+}
+
+.cmp-sig path.is-on {
+  stroke: var(--slot-hue);
+}
+
+/* kresby u společných putování */
+.cmp-trails__item.has-image {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.cmp-trails__body {
+  min-width: 0;
+}
+
+.cmp-trails__img img {
+  display: block;
+  width: 100%;
+  -webkit-mask-image: var(--pv-mask);
+  mask-image: var(--pv-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+html:not([data-theme='dark']) .cmp-trails__img img {
+  mix-blend-mode: multiply;
+}
+
+html:not([data-theme='dark']) .cmp-trails__img img.has-ink {
+  -webkit-mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  filter: brightness(1.06) saturate(0.8);
+}
+
+html[data-theme='dark'] .cmp-trails__img img {
+  filter: brightness(0.8);
+}
+
+.cmp-trails__list:has(.has-image) {
+  grid-template-columns: repeat(auto-fill, minmax(27rem, 1fr));
+}
+
+/* výřez Moře světů */
+.cmp-sea {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  border: 1px solid var(--color-line);
+}
+
+.cmp-sea__water {
+  fill: color-mix(in srgb, var(--color-band) 55%, var(--color-paper));
+}
+
+html[data-theme='dark'] .cmp-sea__water {
+  fill: var(--color-night, #0a0f1d);
+}
+
+.cmp-sea__other {
+  --hue: var(--hue-l);
+}
+
+html[data-theme='dark'] .cmp-sea__other {
+  --hue: var(--hue-d);
+}
+
+.cmp-sea__other path {
+  fill: color-mix(in srgb, var(--hue) 12%, var(--color-paper));
+  stroke: color-mix(in srgb, var(--hue) 55%, var(--color-paper));
+  stroke-width: 1;
+  opacity: 0.75;
+}
+
+.cmp-sea__mine path {
+  fill: color-mix(in srgb, var(--slot-hue) 32%, var(--color-paper));
+  stroke: var(--slot-hue);
+  stroke-width: 2.2;
+}
+
+.cmp-sea__mine text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  fill: var(--color-ink);
+  paint-order: stroke;
+  stroke: color-mix(in srgb, var(--color-band) 55%, var(--color-paper));
+  stroke-width: 4px;
+}
+
+html[data-theme='dark'] .cmp-sea__mine text {
+  stroke: var(--color-night, #0a0f1d);
+}
+
+.cmp-sea__link line {
+  stroke: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  stroke-width: 1.6;
+  stroke-dasharray: 7 6;
+}
+
+.cmp-sea__link.is-l5 line,
+.cmp-sea__link.is-l4 line {
+  stroke-dasharray: none;
+  stroke-width: 2.2;
+}
+
+.cmp-sea__link.is-l1 line {
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+
+.cmp-sea__link text {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--color-ink-muted);
+}
+
+@media (max-width: 720px) {
+  .cmp-deep {
+    --deep-h: 11rem;
+  }
+
+  .cmp-deep__scale {
+    display: none;
+  }
+
+  .cmp-deep__cell {
+    grid-template-columns: 1.8rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .cmp-deep__value {
+    font-size: 1.0625rem;
+  }
+
+  .cmp-monster {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    padding: 0.85rem 1rem;
+  }
+
+  .cmp-monster__glyph {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .cmp-monster__go {
+    grid-column: 2;
+  }
+
+  .cmp-sigs .cmp-grid__label {
+    grid-column: 1 / -1;
+  }
+
+  .cmp-sig {
+    width: 4.5rem;
+  }
+
+  .cmp-trails__list:has(.has-image) {
+    grid-template-columns: 1fr;
+  }
+
+  .cmp-trails__item.has-image {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+}
+
+/* kresba příšery: styly značek Moře (sea-chart.css se tu nenačítá), tuš a papír pásu */
+.cmp-monster__glyph .sg-line,
+.cmp-monster__glyph .sg-hair {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.cmp-monster__glyph .sg-line {
+  stroke-width: 1.5;
+}
+
+.cmp-monster__glyph .sg-hair {
+  stroke-width: 1;
+  stroke-opacity: 0.7;
+}
+
+.cmp-monster__glyph .sg-fill,
+.cmp-monster__glyph .sg-fill.sg-line {
+  fill: var(--color-band);
+}
+
+.cmp-monster__glyph .sg-dash {
+  stroke-dasharray: 2.2 1.8;
+}
+
+.cmp-monster__glyph .sg-ink,
+.cmp-monster__glyph .sg-hue {
+  fill: var(--color-ink);
+}

@@ -5,6 +5,12 @@ import { chapters, themeTaxonomy, axesMeta } from '../../lib/worlds';
 import { kinPublished, kinLabels } from '../../lib/kin-worlds';
 import { TRAILS, trailSlug } from '../../lib/trails';
 import { publishedEssayFor } from '../../lib/trail-pages';
+import { trailThumbs } from '../../lib/trail-images';
+import { DEEP_TIME, summarize, gameParts, depthY, measuredHeight, formatDuration } from '../../lib/deep-time';
+import { islandRadius, isArchipelago } from '../../lib/sea-chart';
+import { SIN_TYPES, DILEMMA_TYPES, MYSTERY_KINDS } from '../../lib/triad-types';
+import seaChart from '../../../data/meta/sea-chart.json';
+import seaLegends from '../../../data/meta/sea-legends.json';
 
 const base = import.meta.env.BASE_URL;
 const themeLabels = Object.fromEntries(themeTaxonomy.map((item) => [item.slug, item.label]));
@@ -14,6 +20,7 @@ const chapterCards = chapters.map((chapter) => ({
   short: 'short' in chapter ? chapter.short : undefined,
   accent: chapter.accent,
 }));
+const thumbs = trailThumbs(base);
 const trails = TRAILS.map((tr) => ({
   id: tr.id,
   slug: trailSlug(tr.id),
@@ -21,7 +28,65 @@ const trails = TRAILS.map((tr) => ({
   descKey: tr.descKey,
   members: tr.members,
   minutes: publishedEssayFor(tr.id)?.minutes ?? null,
+  image: publishedEssayFor(tr.id) ? (thumbs[tr.id] ?? null) : null,
 }));
+
+/* Hlubina času v malém (dávka 3, 2026-12-04): poloha na společné stupnici jako podíl celé hloubky (0 = hladina). */
+const H = measuredHeight();
+const unit = (years: number) => Math.round((depthY(years) / H) * 1000) / 1000;
+const both = (years: number) => ({ cs: formatDuration(years, 'cs'), en: formatDuration(years, 'en') });
+const deep = Object.fromEntries(
+  kinPublished
+    .filter((w) => DEEP_TIME[w.id])
+    .map((w) => {
+      const d = DEEP_TIME[w.id];
+      const s = summarize(d);
+      return [
+        w.id,
+        {
+          deepest: unit(s.deepest),
+          played: unit(s.played),
+          parts: [...new Set(gameParts(d).map((p) => unit(p.ago)))],
+          myth: s.hasMyth,
+          cycle: Boolean(d.cycle),
+          deepestLabel: s.deepest > 0 ? both(s.deepest) : null,
+          playedLabel: s.played > 0 ? both(s.played) : null,
+        },
+      ];
+    }),
+);
+const deepTicks = [
+  { y: unit(1), label: { cs: '1 rok', en: '1 year' } },
+  { y: unit(100), label: { cs: '100 let', en: '100 years' } },
+  { y: unit(10000), label: { cs: '10 000 let', en: '10,000 years' } },
+  { y: unit(1e6), label: { cs: '1 mil. let', en: '1 m years' } },
+  { y: unit(1e9), label: { cs: '1 mld. let', en: '1 bn years' } },
+];
+
+/* Moře světů v malém: poloha a velikost ostrovů (pobřeží si dopočítá prohlížeč z id, stejně jako mapa) */
+const positions = (seaChart as unknown as { worlds: Record<string, [number, number]> }).worlds;
+const islands = Object.fromEntries(
+  kinPublished
+    .filter((w) => positions[w.id])
+    .map((w) => [
+      w.id,
+      [positions[w.id][0], positions[w.id][1], islandRadius(w.metadata.spatialScope.en), isArchipelago(w.metadata.spatialScope.en) ? 1 : 0, w.chapterId],
+    ]),
+);
+
+/* Příšery z Moře světů (jen schválené): motiv je typ z triády, stejný u světů příšery */
+const typeLabel = (kind: string, id: string) =>
+  (kind === 'sin' ? SIN_TYPES : kind === 'dilemma' ? DILEMMA_TYPES : MYSTERY_KINDS).find((x) => x.id === id)?.label ?? { en: id };
+const legends = (seaLegends as unknown as { legends: Array<{ id: string; approved?: boolean; worlds: string[]; creature: string; epithet: { cs: string; en: string }; motif: { kind: string; type: string } }> }).legends
+  .filter((l) => l.approved)
+  .map((l) => ({
+    id: l.id,
+    worlds: l.worlds,
+    creature: l.creature,
+    epithet: l.epithet,
+    kind: l.motif.kind,
+    motif: typeLabel(l.motif.kind, l.motif.type),
+  }));
 ---
 
 <BaseLayout
@@ -34,6 +99,10 @@ const trails = TRAILS.map((tr) => ({
     worlds={kinPublished}
     kinLabels={kinLabels}
     trails={trails}
+    deep={deep}
+    deepTicks={deepTicks}
+    islands={islands}
+    legends={legends}
     chapters={chapterCards}
     themeLabels={themeLabels}
     axes={axesMeta}

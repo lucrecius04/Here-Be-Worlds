@@ -38,6 +38,9 @@ import {
 } from '../../lib/kin-evidence';
 import AxisOverlay from './AxisOverlay';
 import { kinGraph, kinPath, type KinEdge } from '../../lib/kin-path';
+import { islandShape } from '../../lib/sea-chart';
+import { OWN_FROM } from '../../lib/narrative-taxonomy';
+import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import '../../styles/compare.css';
 
 type ChapterInfo = {
@@ -61,10 +64,39 @@ type TrailInfo = {
   descKey: string;
   members: string[];
   minutes: number | null;
+  /** První kresba putování (jen u schválené eseje). */
+  image?: { src: string; ink?: string; inkLight?: string; mask: string } | null;
+};
+
+/** Hlubina času v malém: polohy jako podíl celé hloubky stupnice (0 = hladina). */
+type DeepInfo = {
+  deepest: number;
+  played: number;
+  parts: number[];
+  myth: boolean;
+  cycle: boolean;
+  deepestLabel: LocalizedString | null;
+  playedLabel: LocalizedString | null;
+};
+
+/** Ostrov na Moři světů: x, y, poloměr, souostroví (1/0), archetyp. */
+type IslandInfo = [number, number, number, number, string];
+
+type LegendInfo = {
+  id: string;
+  worlds: string[];
+  creature: string;
+  epithet: { cs: string; en: string };
+  kind: string;
+  motif: LocalizedString;
 };
 
 type Props = {
   trails?: TrailInfo[];
+  deep?: Record<string, DeepInfo>;
+  deepTicks?: Array<{ y: number; label: LocalizedString }>;
+  islands?: Record<string, IslandInfo>;
+  legends?: LegendInfo[];
   worlds: World[];
   chapters: ChapterInfo[];
   themeLabels: Record<string, LocalizedString>;
@@ -228,17 +260,22 @@ function Section({
   children,
   className = '',
   id,
+  icon,
 }: {
   title: string;
   tools?: ReactNode;
   children: ReactNode;
   className?: string;
   id?: string;
+  icon?: IconKind;
 }) {
   return (
     <section id={id} className={`cmp-section ${className}`} aria-label={title}>
       <div className="cmp-section__head">
-        <h2 className="cmp-section__title display">{title}</h2>
+        <h2 className="cmp-section__title display">
+          {icon ? <SectionIcon kind={icon} /> : null}
+          {title}
+        </h2>
         {tools ? <div className="cmp-section__tools">{tools}</div> : null}
       </div>
       {children}
@@ -443,7 +480,300 @@ function Venn({ worlds, hues, rows, locale }: { worlds: World[]; hues: string[];
   );
 }
 
-export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, axes, base, trails = [] }: Props) {
+type IconKind = 'axes' | 'character' | 'deep' | 'themes' | 'triad' | 'poetics' | 'trails' | 'sea';
+
+/**
+ * Znak oddílu (dávka 3, 2026-12-04): každý oddíl podrobností má svou malou kresbu tuší, aby se oddíly
+ * od sebe odlišily i obrazem (majitel: „at se to symbolicky oddělí“). Kreslí jen linkou, bez barvy.
+ */
+function SectionIcon({ kind }: { kind: IconKind }) {
+  const body: Record<IconKind, ReactNode> = {
+    axes: (
+      <>
+        <line x1="2" y1="12" x2="22" y2="12" />
+        <path d="M8.5 8.2 12.3 12l-3.8 3.8L4.7 12z" />
+        <path d="M15.5 8.2 19.3 12l-3.8 3.8L11.7 12z" />
+      </>
+    ),
+    character: (
+      <>
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="16" y2="12" />
+        <line x1="3" y1="18" x2="19" y2="18" />
+        <line x1="9" y1="3.5" x2="9" y2="20.5" />
+      </>
+    ),
+    deep: (
+      <>
+        <line x1="3" y1="4" x2="21" y2="4" />
+        <rect x="9" y="4" width="6" height="17" />
+        <line x1="9" y1="10" x2="15" y2="10" />
+        <line x1="9" y1="15" x2="15" y2="15" />
+      </>
+    ),
+    themes: (
+      <>
+        <circle cx="9" cy="12" r="6" />
+        <circle cx="15" cy="12" r="6" />
+      </>
+    ),
+    triad: (
+      <>
+        <path d="M12 3.5 21 19.5H3z" />
+        <circle cx="12" cy="14" r="1.6" />
+      </>
+    ),
+    poetics: (
+      <>
+        <path d="M3 19a9 9 0 0 1 18 0" />
+        <path d="M7 19a5 5 0 0 1 10 0" />
+        <path d="M10.5 19a1.5 1.5 0 0 1 3 0" />
+        <line x1="1.5" y1="19" x2="22.5" y2="19" />
+      </>
+    ),
+    trails: (
+      <>
+        <path d="M4 18 9 9l6 6 5-9" />
+        <circle cx="4" cy="18" r="1.7" />
+        <circle cx="9" cy="9" r="1.7" />
+        <circle cx="15" cy="15" r="1.7" />
+        <circle cx="20" cy="6" r="1.7" />
+      </>
+    ),
+    sea: (
+      <>
+        <path d="M5 12c0-3.5 3-6 6.5-5.6 2.4.3 3 2 5 2.4 2 .4 3 2 2.3 3.8-.8 2.2-3.3 2.4-5.4 2.2-2.6-.2-3.8 1.4-6 .8C5.9 15.2 5 13.8 5 12Z" />
+        <path d="M2 20c2 0 2-1.2 4-1.2S8 20 10 20s2-1.2 4-1.2 2 1.2 4 1.2 2-1.2 4-1.2" />
+      </>
+    ),
+  };
+  return (
+    <svg className="cmp-icon" viewBox="0 0 24 24" aria-hidden="true">
+      {body[kind]}
+    </svg>
+  );
+}
+
+/** Vypravěčský podpis světa jako na stránce Poetika světů: šest půlkruhů, plné v barvě světa, tloušťka podle počtu. */
+function SigGlyph({ counts }: { counts: number[] }) {
+  const cx = 30;
+  const cy = 27;
+  return (
+    <svg className="cmp-sig" viewBox="0 0 60 30" aria-hidden="true">
+      {counts.map((n, k) => {
+        const r = 4.5 + k * 4.2;
+        return (
+          <path
+            key={k}
+            className={n > 0 ? 'is-on' : k >= OWN_FROM ? 'is-own-off' : undefined}
+            style={n > 0 ? { strokeWidth: Math.min(1.4 + n * 0.9, 3.6) } : undefined}
+            d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
+/**
+ * Hlubina času vedle sebe (dávka 3): každý svět jako sloupec od hladiny dolů na společné stupnici
+ * (stejná jako na stránce Hlubina času): bledé dějiny, plné období her s ryskou za každý díl, mýtický čas pod ním.
+ */
+function DeepRow({
+  filled,
+  deep,
+  ticks,
+  locale,
+  base,
+}: {
+  filled: FilledSlot[];
+  deep: Record<string, DeepInfo>;
+  ticks: Array<{ y: number; label: LocalizedString }>;
+  locale: Locale;
+  base: string;
+}) {
+  const pct = (v: number) => `${(v * 100).toFixed(2)}%`;
+  return (
+    <div className="cmp-grid cmp-deep">
+      <div className="cmp-grid__label cmp-deep__scale" aria-hidden="true">
+        <div className="cmp-deep__ruler">
+          {ticks.map((tick) => (
+            <span key={tick.y} className="cmp-deep__tick" style={{ top: pct(tick.y) }}>
+              {t(tick.label, locale)}
+            </span>
+          ))}
+        </div>
+      </div>
+      {filled.map((item) => {
+        const d = deep[item.world.id];
+        return (
+          <div key={item.world.id} className="cmp-cell cmp-deep__cell" style={hueStyle(item.index)}>
+            <div className="cmp-deep__col" aria-hidden="true">
+              {ticks.map((tick) => (
+                <span key={tick.y} className="cmp-deep__guide" style={{ top: pct(tick.y) }} />
+              ))}
+              {d ? (
+                <>
+                  <span className="cmp-deep__history" style={{ height: pct(d.deepest) }} />
+                  <span className="cmp-deep__played" style={{ height: pct(Math.max(d.played, 0.006)) }} />
+                  {d.parts.map((y) => (
+                    <span key={y} className="cmp-deep__part" style={{ top: pct(y) }} />
+                  ))}
+                </>
+              ) : null}
+              {d?.myth ? <span className="cmp-deep__myth" /> : null}
+            </div>
+            <div className="cmp-deep__facts">
+              {d ? (
+                <>
+                  <p className="cmp-kicker">{uiT('compare.deepMemory', locale)}</p>
+                  <p className="cmp-deep__value display">{d.deepestLabel ? t(d.deepestLabel, locale) : uiT('compare.deepMyth', locale)}</p>
+                  {d.playedLabel ? (
+                    <>
+                      <p className="cmp-kicker">{uiT('compare.deepPlayed', locale)}</p>
+                      <p className="cmp-deep__value display">{t(d.playedLabel, locale)}</p>
+                    </>
+                  ) : null}
+                  {d.myth || d.cycle ? (
+                    <p className="cmp-deep__notes">
+                      {[d.myth ? uiT('compare.deepMyth', locale) : null, d.cycle ? uiT('compare.deepCycle', locale) : null]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </p>
+                  ) : null}
+                  <a className="cmp-textlink cmp-deep__go" href={withBase(base, `/hlubina-casu/?svet=${item.world.id}`)}>
+                    {uiT('compare.deepOpen', locale)} →
+                  </a>
+                </>
+              ) : (
+                <p className="cmp-deep__notes">–</p>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Výřez Moře světů (dávka 3): vybrané ostrovy v barvách srovnání, okolní ostrovy tlumeně v barvě kraje,
+ * mezi vybranými čárkovaná linka. Pobřeží počítá stejná funkce jako mapa, takže ostrovy vypadají stejně.
+ */
+function SeaExcerpt({
+  filled,
+  islands,
+  chapterById,
+  locale,
+  levelOf,
+}: {
+  filled: FilledSlot[];
+  islands: Record<string, IslandInfo>;
+  chapterById: Map<string, ChapterInfo>;
+  locale: Locale;
+  levelOf: (a: World, b: World) => KinshipLevel;
+}) {
+  const chosen = filled.filter((item) => islands[item.world.id]);
+  /* na telefonu vyšší výřez (3 : 2), jinak by ostrovy byly drobné */
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 720px)');
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+  const ratio = narrow ? 1.5 : 3;
+  const view = useMemo(() => {
+    if (!chosen.length) return null;
+    const pts = chosen.map((item) => islands[item.world.id]);
+    let x0 = Math.min(...pts.map((p) => p[0] - p[2])) - 70;
+    let x1 = Math.max(...pts.map((p) => p[0] + p[2])) + 70;
+    let y0 = Math.min(...pts.map((p) => p[1] - p[2])) - 60;
+    let y1 = Math.max(...pts.map((p) => p[1] + p[2])) + 80;
+    /* pás 3 : 1 (na telefonu 3 : 2), aspoň 540 (360) jednotek široký */
+    let w = Math.max(x1 - x0, narrow ? 360 : 540, (y1 - y0) * ratio);
+    let h = w / ratio;
+    if (h < y1 - y0) {
+      h = y1 - y0;
+      w = h * ratio;
+    }
+    const cx = (x0 + x1) / 2;
+    const cy = (y0 + y1) / 2;
+    x0 = cx - w / 2;
+    y0 = cy - h / 2;
+    x1 = x0 + w;
+    y1 = y0 + h;
+    const near = Object.entries(islands).filter(([, p]) => p[0] + p[2] > x0 && p[0] - p[2] < x1 && p[1] + p[2] > y0 && p[1] - p[2] < y1);
+    const shapes = near.map(([id, p]) => ({ id, p, sh: islandShape(id, p[0], p[1], p[2], Boolean(p[3])) }));
+    return { x0, y0, w, h, shapes };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chosen.map((item) => item.world.id).join('|'), islands, narrow]);
+  if (!view) return null;
+  const fs = view.w / (narrow ? 32 : 70);
+  const slotOf = new Map(chosen.map((item) => [item.world.id, item]));
+  const lines: Array<{ a: FilledSlot; b: FilledSlot }> = [];
+  for (let i = 0; i < chosen.length; i += 1) for (let j = i + 1; j < chosen.length; j += 1) lines.push({ a: chosen[i], b: chosen[j] });
+  return (
+    <svg className="cmp-sea" viewBox={`${view.x0} ${view.y0} ${view.w} ${view.h}`} role="img" aria-label={uiT('compare.seaTitle', locale)}>
+      <rect className="cmp-sea__water" x={view.x0} y={view.y0} width={view.w} height={view.h} />
+      {view.shapes
+        .filter((s) => !slotOf.has(s.id))
+        .map(({ id, p, sh }) => {
+          const ch = chapterById.get(p[4]);
+          return (
+            <g key={id} className="cmp-sea__other" style={{ '--hue-l': ch?.accent.light, '--hue-d': ch?.accent.dark } as CSSProperties}>
+              <path d={sh.coast} />
+            </g>
+          );
+        })}
+      {lines.map(({ a, b }) => {
+        const pa = islands[a.world.id];
+        const pb = islands[b.world.id];
+        const dx = pb[0] - pa[0];
+        const dy = pb[1] - pa[1];
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        const ga = pa[2] * (pa[3] ? 1.35 : 1.05) + 8;
+        const gb = pb[2] * (pb[3] ? 1.35 : 1.05) + 8;
+        const level = levelOf(a.world, b.world);
+        return (
+          <g key={`${a.world.id}-${b.world.id}`} className={`cmp-sea__link is-l${level}`}>
+            <line x1={pa[0] + ux * ga} y1={pa[1] + uy * ga} x2={pb[0] - ux * gb} y2={pb[1] - uy * gb} />
+          </g>
+        );
+      })}
+      {view.shapes
+        .filter((s) => slotOf.has(s.id))
+        .map(({ id, p, sh }) => {
+          const item = slotOf.get(id)!;
+          return (
+            <g key={id} className="cmp-sea__mine" style={hueStyle(item.index)}>
+              <path d={sh.coast} />
+              <text x={p[0]} y={sh.foot + fs * 1.35} style={{ fontSize: fs * 1.15 }} textAnchor="middle">
+                {t(item.world.gameTitle, locale)}
+              </text>
+            </g>
+          );
+        })}
+    </svg>
+  );
+}
+
+export default function ComparePage({
+  worlds,
+  chapters,
+  themeLabels,
+  kinLabels,
+  axes,
+  base,
+  trails = [],
+  deep = {},
+  deepTicks = [],
+  islands = {},
+  legends = [],
+}: Props) {
   const locale = useLocale();
   const catalog = useMemo(() => worlds.filter((world) => !world.draft), [worlds]);
   const validIds = useMemo(() => new Set(catalog.map((world) => world.id)), [catalog]);
@@ -700,6 +1030,14 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
     if (x && y) commit([x.id, y.id]);
   };
   /* Putování, kterými vybrané světy procházejí: nejdřív ta, kde jsou všechny, u tří světů i ta, kde jsou dva. */
+  /* příšery z Moře světů, které patří aspoň ke dvěma vybraným světům (motiv = typ z triády) */
+  const sharedLegends = ready
+    ? legends
+        .map((legend) => ({ legend, inside: filled.filter((item) => legend.worlds.includes(item.world.id)) }))
+        .filter((entry) => entry.inside.length >= 2)
+    : [];
+  const ringIds = Object.keys(kinLabels.ring);
+  const sigCounts = (world: World) => ringIds.map((id) => (world.kin?.tools ?? []).filter((tool) => tool.ring === id).length);
   const sharedTrails = ready
     ? trails
         .map((trail) => ({ trail, inside: filled.filter((item) => trail.members.includes(item.world.id)) }))
@@ -959,10 +1297,12 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
               {[
                 ['cmp-souradnice', 'compare.pillarAxes'],
                 ['cmp-charakter', 'compare.pillarCharacter'],
+                ...(Object.keys(deep).length ? [['cmp-hlubina', 'compare.deepTitle']] : []),
                 ['cmp-temata', 'compare.pillarThemes'],
                 ['cmp-triada', 'compare.pillarTriad'],
                 ['cmp-poetika', 'compare.pillarNarration'],
                 ...(sharedTrails.length ? [['cmp-putovani', 'compare.trailsTitle']] : []),
+                ...(Object.keys(islands).length ? [['cmp-more', 'compare.seaTitle']] : []),
               ].map(([id, key]) => (
                 <li key={id}>
                   <a href={`#${id}`}>{uiT(key, locale)}</a>
@@ -973,6 +1313,7 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
 
           <Section
             id="cmp-souradnice"
+            icon="axes"
             title={uiT('compare.axesTitle', locale)}
             tools={
               <a className="cmp-textlink" href={withBase(base, '/notes/#stupnice')}>
@@ -985,6 +1326,7 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
 
           <Section
             id="cmp-charakter"
+            icon="character"
             title={uiT('compare.factsTitle', locale)}
             tools={
               <div className="cmp-filter" role="group" aria-label={uiT('compare.factsTitle', locale)}>
@@ -1009,7 +1351,22 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
             <FactRows rows={factRows} filled={filled} filter={factFilter} locale={locale} />
           </Section>
 
-          <Section id="cmp-temata" title={uiT('compare.themesTitle', locale)}>
+          {Object.keys(deep).length ? (
+            <Section
+              id="cmp-hlubina"
+              icon="deep"
+              title={uiT('compare.deepTitle', locale)}
+              tools={
+                <a className="cmp-textlink" href={withBase(base, '/notes/#hlubina')}>
+                  {uiT('compare.deepWhat', locale)}
+                </a>
+              }
+            >
+              <DeepRow filled={filled} deep={deep} ticks={deepTicks} locale={locale} base={base} />
+            </Section>
+          ) : null}
+
+          <Section id="cmp-temata" icon="themes" title={uiT('compare.themesTitle', locale)}>
             {selected.length === 2 ? (
               <Venn
                 worlds={selected}
@@ -1053,6 +1410,7 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
 
           <Section
             id="cmp-triada"
+            icon="triad"
             title={uiT('compare.triadTitle', locale)}
             tools={
               <a className="cmp-textlink" href={withBase(base, '/notes/#triada')}>
@@ -1061,11 +1419,41 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
             }
           >
             <FactRows rows={triadRows} filled={filled} prose locale={locale} />
+            {/* příšera z Moře světů je vytažená z triády: stejný typ hříchu, dilematu nebo tajemství */}
+            {sharedLegends.map(({ legend, inside }) => (
+              <a
+                key={legend.id}
+                className="cmp-monster"
+                href={withBase(base, `/more-svetu/?pohled=prisery&jen=${legend.id}`)}
+              >
+                <svg className="cmp-monster__glyph" viewBox="-22 -22 44 44" aria-hidden="true">
+                  <CreatureGlyph kind={legend.creature as Parameters<typeof CreatureGlyph>[0]['kind']} x={0} y={0} size={36} />
+                </svg>
+                <span className="cmp-monster__body">
+                  <span className="cmp-kicker">{uiT('compare.monsterKicker', locale)}</span>
+                  <span className="cmp-monster__name display">
+                    {t(CREATURE_NAMES[legend.creature as keyof typeof CREATURE_NAMES] ?? { en: legend.creature }, locale)}
+                    <i> · {t(legend.epithet, locale)}</i>
+                  </span>
+                  <span className="cmp-monster__motif">
+                    {inside.map((item) => (
+                      <Mark key={item.world.id} hue={slotHue(item.index)} />
+                    ))}
+                    {uiT(legend.kind === 'sin' ? 'card.originalSin' : legend.kind === 'dilemma' ? 'card.centralDilemma' : 'card.ultimateMystery', locale)}:{' '}
+                    <b>{t(legend.motif, locale)}</b>
+                  </span>
+                </span>
+                <span className="cmp-monster__go" aria-hidden="true">
+                  {uiT('compare.seaFind', locale)} →
+                </span>
+              </a>
+            ))}
           </Section>
 
           {narrationRows.length ? (
             <Section
               id="cmp-poetika"
+              icon="poetics"
               title={uiT('compare.narrationTitle', locale)}
               tools={
                 <a className="cmp-textlink" href={withBase(base, '/notes/#poetika')}>
@@ -1073,6 +1461,15 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
                 </a>
               }
             >
+              {/* podpis světa: které z šesti kruhů svět používá (jako na stránce Poetika světů) */}
+              <div className="cmp-grid cmp-sigs">
+                <div className="cmp-grid__label">{uiT('compare.sigLabel', locale)}</div>
+                {filled.map((item) => (
+                  <div key={item.world.id} className="cmp-cell cmp-sigs__cell" style={hueStyle(item.index)}>
+                    <SigGlyph counts={sigCounts(item.world)} />
+                  </div>
+                ))}
+              </div>
               {selected.length === 2 ? (
                 <Venn
                   worlds={selected}
@@ -1120,10 +1517,33 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
           ) : null}
 
           {sharedTrails.length ? (
-            <Section id="cmp-putovani" title={uiT('compare.trailsTitle', locale)} className="cmp-trails">
+            <Section id="cmp-putovani" icon="trails" title={uiT('compare.trailsTitle', locale)} className="cmp-trails">
               <ul className="cmp-trails__list">
                 {sharedTrails.map(({ trail, inside }) => (
-                  <li key={trail.id} className="cmp-trails__item">
+                  <li key={trail.id} className={`cmp-trails__item${trail.image ? ' has-image' : ''}`}>
+                    {trail.image ? (
+                      <a className="cmp-trails__img" href={withBase(base, `/putovani/${trail.slug}/`)} tabIndex={-1} aria-hidden="true">
+                        <img
+                          src={trail.image.src}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className={trail.image.ink ? 'has-ink' : undefined}
+                          style={
+                            {
+                              '--pv-mask': `url("${trail.image.mask}")`,
+                              ...(trail.image.ink
+                                ? {
+                                    '--pv-mask-ink': `url("${trail.image.ink}")`,
+                                    '--pv-mask-ink-light': `url("${trail.image.inkLight ?? trail.image.ink}")`,
+                                  }
+                                : {}),
+                            } as CSSProperties
+                          }
+                        />
+                      </a>
+                    ) : null}
+                    <div className="cmp-trails__body">
                     <a className="cmp-trails__name display" href={withBase(base, `/putovani/${trail.slug}/`)}>
                       {uiT(trail.nameKey, locale)}
                     </a>
@@ -1143,9 +1563,25 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
                         </span>
                       ) : null}
                     </p>
+                    </div>
                   </li>
                 ))}
               </ul>
+            </Section>
+          ) : null}
+
+          {Object.keys(islands).length ? (
+            <Section
+              id="cmp-more"
+              icon="sea"
+              title={uiT('compare.seaTitle', locale)}
+              tools={
+                <a className="cmp-textlink" href={withBase(base, `/more-svetu/?ostrov=${selected[0].id}`)}>
+                  {uiT('compare.seaFind', locale)} →
+                </a>
+              }
+            >
+              <SeaExcerpt filled={filled} islands={islands} chapterById={chapterById} locale={locale} levelOf={pairLevel} />
             </Section>
           ) : null}
 
