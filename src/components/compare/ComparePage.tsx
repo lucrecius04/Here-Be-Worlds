@@ -666,8 +666,21 @@ function DeepRow({
       })}
     </div>
     {times ? (
-      <p className="cmp-deep__ratio display" style={hueStyle(deepestW.index)}>
-        {uiT('compare.deepTimes', locale).replace('{a}', t(deepestW.world.gameTitle, locale)).replace('{n}', times.toLocaleString(locale))}
+      <p className="cmp-deep__ratio display">
+        {uiT('compare.deepTimes', locale)
+          .replace('{n}', times.toLocaleString(locale))
+          .split(/(\{a\}|\{b\})/)
+          .map((part, i) => {
+            const who = part === '{a}' ? deepestW : part === '{b}' ? shallowW : null;
+            return who ? (
+              <span key={i} className="cmp-deep__who">
+                <Mark hue={slotHue(who.index)} />
+                {t(who.world.gameTitle, locale)}
+              </span>
+            ) : (
+              part
+            );
+          })}
       </p>
     ) : null}
     </>
@@ -783,6 +796,61 @@ function SeaExcerpt({
           );
         })}
     </svg>
+  );
+}
+
+/**
+ * Řada příbuzných (2026-12-04, majitel: místo pořadí čísly): pro každý vybraný svět všechny ostatní světy
+ * jako tečky od nejbližšího po nejvzdálenějšího, sytost tečky = stupeň, mezi stupni mezera. Druhý vybraný svět
+ * svítí ve své barvě, takže je hned vidět, jak vpředu stojí. Žádná čísla; jméno ukáže najetí.
+ */
+function KinRanks({ filled, worlds, locale }: { filled: FilledSlot[]; worlds: World[]; locale: Locale }) {
+  const rows = useMemo(
+    () => filled.map((item) => ({ item, ranking: kinshipRanking(item.world, worlds, worlds.length) })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [filled.map((item) => item.world.id).join('|'), worlds],
+  );
+  return (
+    <div className="cmp-ranks">
+      {rows.map(({ item, ranking }) => (
+        <div key={item.world.id} className="cmp-grid cmp-ranks__row">
+          <div className="cmp-grid__label cmp-ranks__who">
+            <Mark hue={slotHue(item.index)} />
+            {t(item.world.gameTitle, locale)}
+          </div>
+          <div className="cmp-ranks__line">
+            {ranking.map((r, i) => {
+              const other = filled.find((f) => f.world.id === r.world.id);
+              const gap = i > 0 && ranking[i - 1].level !== r.level;
+              const name = t(r.world.gameTitle, locale);
+              return (
+                <span
+                  key={r.world.id}
+                  className={`cmp-ranks__dot is-l${r.level}${other ? ' is-other' : ''}${gap ? ' is-gap' : ''}`}
+                  style={other ? hueStyle(other.index) : undefined}
+                  title={`${name} · ${uiT(`compare.kinLevel${r.level}`, locale)}`}
+                >
+                  {other ? (
+                    <span
+                      className={`cmp-ranks__name${i / Math.max(1, ranking.length - 1) < 0.15 ? ' is-start' : i / Math.max(1, ranking.length - 1) > 0.85 ? ' is-end' : ''}`}
+                    >
+                      {name}
+                    </span>
+                  ) : null}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      <div className="cmp-grid cmp-ranks__axis" aria-hidden="true">
+        <span className="cmp-grid__label" />
+        <span className="cmp-ranks__ends">
+          <span>{uiT('compare.rankNear', locale)}</span>
+          <span>{uiT('compare.rankFar', locale)}</span>
+        </span>
+      </div>
+    </div>
   );
 }
 
@@ -1235,6 +1303,7 @@ export default function ComparePage({
                   )}
                 </div>
               </div>
+              <KinRanks filled={filled} worlds={worlds} locale={locale} />
               {activePair
                 ? (() => {
                     const bridge = bridgeOf(selected[activePair.left], selected[activePair.right]);
