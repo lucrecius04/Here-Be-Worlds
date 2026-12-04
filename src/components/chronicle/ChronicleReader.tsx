@@ -198,6 +198,8 @@ export default function ChronicleReader({
   const desk = useReaderDesk();
   const pageFlow = usePageFlow();
   const [active, setActive] = useState('');
+  // obrázek kroniky zvětšený přes celou obrazovku (klik na přílohu)
+  const [zoom, setZoom] = useState<{ src: string; alt: string } | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef('');
   const formatted = useMemo(() => formatChronicleMarkdown(markdown), [markdown]);
@@ -380,16 +382,36 @@ export default function ChronicleReader({
           const path = typeof src === 'string' ? src : '';
           // Rozměry z doby sestavení: líně načtený obrázek drží místo, text pod čtenářem neodjede.
           const size = imageSizes?.[path];
+          const url = path.startsWith('/') ? withBase(import.meta.env.BASE_URL, path) : path;
+          // Příloha atlasu (dávka A, 2026-12-05): bílý podklad schématu splyne s papírem (v noci se
+          // obrátí do světlých linek na noci), pod ním popisek „Schéma 1“ + text z alt; klik zvětší.
+          const cap = /^((?:Schéma|Graf|Mapa|Obrázek|Tabulka|Diagram)\s+\d+)\s*[:.]\s*(.*)$/i.exec(alt.trim());
           return (
-            <img
-              className="chronicle-figure"
-              src={path.startsWith('/') ? withBase(import.meta.env.BASE_URL, path) : path}
-              alt={alt}
-              width={size?.[0]}
-              height={size?.[1]}
-              loading="lazy"
-              decoding="async"
-            />
+            <span className="chronicle-plate">
+              <button type="button" className="chronicle-plate__zoom" onClick={() => setZoom({ src: url, alt })} aria-label={`${uiT('world.plateZoom', locale)}: ${alt}`}>
+                <img
+                  className="chronicle-figure"
+                  src={url}
+                  alt={alt}
+                  width={size?.[0]}
+                  height={size?.[1]}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              {alt ? (
+                <span className="chronicle-plate__cap">
+                  {cap ? (
+                    <>
+                      <span className="chronicle-plate__label">{cap[1]}</span>
+                      {cap[2]}
+                    </>
+                  ) : (
+                    alt
+                  )}
+                </span>
+              ) : null}
+            </span>
           );
         },
       }}
@@ -460,6 +482,33 @@ export default function ChronicleReader({
           {prose}
         </article>
       </div>
+      {zoom ? <PlateZoom src={zoom.src} alt={zoom.alt} onClose={() => setZoom(null)} /> : null}
+    </div>
+  );
+}
+
+/** Příloha kroniky přes celou obrazovku: klik nebo Esc zavře. */
+function PlateZoom({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+  const locale = useLocale();
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+  return (
+    <div className="chronicle-zoom" role="dialog" aria-modal="true" aria-label={alt} onClick={onClose}>
+      <img src={src} alt={alt} />
+      {alt ? <p className="chronicle-zoom__cap">{alt}</p> : null}
+      <button type="button" className="chronicle-zoom__close" onClick={onClose} aria-label={uiT('world.plateClose', locale)}>
+        ×
+      </button>
     </div>
   );
 }

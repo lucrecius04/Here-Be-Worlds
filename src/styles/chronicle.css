@@ -588,19 +588,118 @@
   }
 }
 
-/* Grafy a schémata z brožur */
-.chronicle-prose img.chronicle-figure {
+/* Grafy a schémata z brožur jako přílohy atlasu (dávka A, 2026-12-05): bílý podklad splyne
+   s papírem (multiply), v noci se schéma obrátí do světlých linek na noci (invert + screen),
+   barvy zůstanou přibližně stejné (hue-rotate). Nad schématem linka v barvě archetypu, pod ním
+   popisek; klik zvětší přes celou obrazovku. */
+.chronicle-plate {
   display: block;
-  max-width: min(100%, 34rem);
-  height: auto;
-  margin: 1.8rem auto 0.5rem;
-  border-radius: var(--radius-sm);
+  max-width: 36rem;
+  margin: 2.25rem auto 0.5rem;
+  padding-top: 0.875rem;
+  border-top: 2px solid var(--hue, var(--color-line));
+  text-indent: 0;
+  text-align: left;
+  /* prolínání (multiply / screen) potřebuje papír uvnitř vlastní skupiny */
+  isolation: isolate;
 }
 
-.chronicle-prose p:has(> img.chronicle-figure) {
+.chronicle-plate__zoom {
+  background: var(--color-paper) !important;
+}
+
+.chronicle-plate__zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.chronicle-prose img.chronicle-figure,
+.chronicle-zoom img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  mix-blend-mode: multiply;
+}
+
+html[data-theme='dark'] .chronicle-prose img.chronicle-figure,
+html[data-theme='dark'] .chronicle-zoom img {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) saturate(1.15);
+  mix-blend-mode: screen;
+}
+
+.chronicle-plate__cap {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.chronicle-plate__label {
+  margin-right: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hue, var(--color-ink-muted));
+}
+
+.chronicle-prose p:has(> .chronicle-plate) {
   text-indent: 0;
-  text-align: center;
   margin: 0;
+}
+
+.chronicle-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 3rem 2rem 2rem;
+  background: var(--color-paper);
+  isolation: isolate;
+  cursor: zoom-out;
+}
+
+.chronicle-zoom img {
+  max-width: min(100%, 72rem);
+  max-height: calc(100vh - 9rem);
+  width: auto;
+  object-fit: contain;
+}
+
+.chronicle-zoom__cap {
+  max-width: 48rem;
+  margin: 0;
+  font-family: var(--font-text);
+  font-style: italic;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+.chronicle-zoom__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-ink);
+  cursor: pointer;
 }
 
 /*

@@ -1239,3 +1239,474 @@ html[data-theme='dark'] .wj-route__stop {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* ---------- Dávka A (2026-12-05): karta mluví ---------- */
+
+/* Podpis světa u nadpisu Poetika světa a znak kruhu u každého způsobu (stejná kresba jako na Poetice světů). */
+.wc-label--sig {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.wc-sig {
+  display: inline-flex;
+  margin-top: -0.6rem;
+}
+
+.wc-rings {
+  display: block;
+  width: 3.25rem;
+  height: auto;
+  overflow: visible;
+}
+
+.wc-rings path {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.wc-rings path.is-own-off {
+  stroke-dasharray: 1.5 2;
+}
+
+.wc-rings path.is-on {
+  stroke: var(--hue);
+}
+
+.wc-rings--mark {
+  width: 1.375rem;
+}
+
+.wc-rings--mark path.is-on {
+  stroke-width: 2.6;
+}
+
+.wc-lex__list .wc-ring {
+  display: inline-block;
+  margin-right: 0.45rem;
+  vertical-align: 0.05em;
+}
+
+.wc-emergent {
+  margin-left: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  cursor: help;
+}
+
+/* „také: …“ pod typem hříchu, dilematu a tajemství: světy se stejným typem, od nejbližšího příbuzného */
+.wc-triad__peers {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.wc-triad__peers a {
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--color-line);
+}
+
+.wc-triad__peers a:hover,
+.wc-triad__peers a:focus-visible {
+  color: var(--color-accent);
+  border-bottom-color: currentColor;
+}
+
+/* Příšera z Moře světů pod triádou (jako na Srovnání) */
+.wc-monster {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--hue);
+  background: var(--color-band);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.wc-monster + .wc-monster {
+  margin-top: 0.5rem;
+}
+
+.wc-monster__glyph {
+  width: 4.5rem;
+  height: 4.5rem;
+  color: var(--color-ink);
+}
+
+.wc-monster__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.wc-monster__body .wc-label {
+  margin: 0;
+}
+
+.wc-monster__name {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.wc-monster__name i {
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.wc-monster__motif,
+.wc-monster__with {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.wc-monster__motif b {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.wc-monster__world {
+  color: var(--color-ink);
+}
+
+.wc-monster__world i {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.3rem;
+  background: var(--w-light);
+  vertical-align: 0.05em;
+}
+
+html[data-theme='dark'] .wc-monster__world i {
+  background: var(--w-dark);
+}
+
+.wc-monster__go {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  color: var(--color-ink-muted);
+  transition: color 0.15s ease, transform 0.25s ease;
+}
+
+.wc-monster:hover .wc-monster__name,
+.wc-monster:focus-visible .wc-monster__name,
+.wc-monster:hover .wc-monster__go,
+.wc-monster:focus-visible .wc-monster__go {
+  color: var(--color-accent);
+}
+
+.wc-monster:hover .wc-monster__go,
+.wc-monster:focus-visible .wc-monster__go {
+  transform: translateX(0.2rem);
+}
+
+/* Pozvánka do kroniky: název, upoutávka, knihy jako zastávky na lince, zlatý štítek „Začít číst“ */
+.wc-invite {
+  margin-top: 4.5rem;
+  padding-top: 1.375rem;
+  border-top: 2px solid var(--color-ink);
+}
+
+.wc-invite__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 2.875rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.wc-invite__teaser {
+  max-width: 44rem;
+  margin: 0.6rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+  text-wrap: pretty;
+}
+
+.wc-invite__route {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 0;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wc-invite__stop {
+  position: relative;
+  min-width: 0;
+}
+
+/* linka od tečky k další tečce */
+.wc-invite__stop:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  right: -6px;
+  height: 2px;
+  background: var(--hue);
+  opacity: 0.55;
+}
+
+.wc-invite__stop button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0 0.75rem 0 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.wc-invite__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--hue);
+  box-shadow: 0 0 0 3px var(--color-paper);
+  transition: transform 0.2s ease;
+}
+
+.wc-invite__name {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.wc-invite__stop button:hover .wc-invite__name,
+.wc-invite__stop button:focus-visible .wc-invite__name {
+  color: var(--color-accent);
+}
+
+.wc-invite__stop button:hover .wc-invite__dot,
+.wc-invite__stop button:focus-visible .wc-invite__dot {
+  transform: scale(1.35);
+}
+
+.wc-invite__stop button:focus-visible {
+  outline: none;
+}
+
+.wc-invite__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2rem;
+}
+
+/* zlatý štítek ze znaku atlasu, jako „Vydat se na putování“ na titulní straně */
+.wc-invite__start {
+  padding: 0.875rem 2.125rem 0.875rem 1.375rem;
+  border: 0;
+  background: var(--mark-glow, #e5be7e);
+  color: var(--color-night);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 50%, 100% 100%, 0 100%);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.wc-invite__start:hover,
+.wc-invite__start:focus-visible {
+  background: color-mix(in srgb, var(--mark-glow, #e5be7e) 70%, #fff);
+}
+
+.wc-invite__start:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.wc-invite__min {
+  font-weight: 400;
+}
+
+.wc-invite__more {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.wc-invite__more:hover,
+.wc-invite__more:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 720px) {
+  .wc-invite {
+    margin-top: 3rem;
+  }
+
+  /* na telefonu zastávky pod sebou, linka svisle */
+  .wc-invite__route {
+    grid-template-columns: 1fr;
+    margin-top: 1.5rem;
+  }
+
+  .wc-invite__stop:not(:last-child)::before {
+    top: 6px;
+    bottom: -6px;
+    left: 5px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .wc-invite__stop button {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.35rem 0;
+  }
+
+  .wc-invite__stop:first-child button {
+    padding-top: 0;
+  }
+
+  .wc-invite__name {
+    font-size: 0.9375rem;
+  }
+
+  .wc-monster {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
+  }
+
+  .wc-monster__glyph {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .wc-monster__go {
+    display: none;
+  }
+
+  /* kratší karta: rejstřík jako řádky s tečkami místo svislých seznamů, šest údajů ve dvou sloupcích */
+  .wc-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+
+  .wc-meta__value {
+    font-size: 1.0625rem;
+  }
+
+  .wc-meta__sub {
+    font-size: 0.875rem;
+  }
+
+  .wc-lex__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0;
+    font-size: 1rem;
+  }
+
+  .wc-lex__list li + li {
+    margin-top: 0;
+  }
+
+  .wc-lex__list li:not(:last-child)::after {
+    content: '·';
+    margin: 0 0.5rem;
+    color: var(--color-ink-muted);
+  }
+}
+
+/* Záložky na telefonu: okraj, za kterým řádek pokračuje, se ztrácí do pásu */
+@media (max-width: 720px) {
+  .wp-tabs.is-more-right {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+  }
+
+  .wp-tabs.is-more-left {
+    mask-image: linear-gradient(90deg, transparent, #000 3rem);
+  }
+
+  .wp-tabs.is-more-left.is-more-right {
+    mask-image: linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+  }
+}
+
+/* pozvánka stojí mezi kartou a Příbuzenstvem; linka nahoře jen přes šířku obsahu */
+.world-page__pane-scroll > .wc-invite {
+  max-width: var(--content-max);
+  margin-inline: max(var(--gutter), (100% - var(--content-max)) / 2);
+}
+
+/* kresba příšery: styly značek Moře (sea-chart.css se tu nenačítá), tuš a papír pásu */
+.wc-monster__glyph .sg-line,
+.wc-monster__glyph .sg-hair {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.wc-monster__glyph .sg-line {
+  stroke-width: 1.5;
+}
+
+.wc-monster__glyph .sg-hair {
+  stroke-width: 1;
+  stroke-opacity: 0.7;
+}
+
+.wc-monster__glyph .sg-fill,
+.wc-monster__glyph .sg-fill.sg-line {
+  fill: var(--color-band);
+}
+
+.wc-monster__glyph .sg-dash {
+  stroke-dasharray: 2.2 1.8;
+}
+
+.wc-monster__glyph .sg-ink,
+.wc-monster__glyph .sg-hue {
+  fill: var(--color-ink);
+}
+
+@media (max-width: 720px) {
+  .wc-lex__list .wc-ring {
+    display: none;
+  }
+}

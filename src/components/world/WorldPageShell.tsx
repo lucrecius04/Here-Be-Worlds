@@ -7,7 +7,8 @@ import type { ChapterAccent } from '../../lib/worlds';
 import { loadChronicleMarkdown, type ChronicleDoc } from '../../lib/chronicles';
 import { findAnalysisHeadingId, splitChronicleMarkdown, type TriadAnchor } from '../../lib/chronicle-toc';
 import WorldPageMasthead from './WorldPageMasthead';
-import WorldCard from './WorldCard';
+import WorldCard, { type CardMonster, type TriadPeers } from './WorldCard';
+import ChronicleInvite, { type ChronicleInviteData } from './ChronicleInvite';
 import SimilarWorlds, { type ChapterAccentMap, type RelatedItem } from './SimilarWorlds';
 import WorldJourneys, { type WorldJourney } from './WorldJourneys';
 import ChronicleReader from '../chronicle/ChronicleReader';
@@ -30,6 +31,12 @@ type Props = {
   journeys?: WorldJourney[];
   /** Rozměry obrázků kroniky (`/chronicles/…png` → [šířka, výška]) z doby sestavení. */
   imageSizes?: Record<string, [number, number]>;
+  /** Pozvánka do kroniky: doba čtení a knihy (z doby sestavení). */
+  invite?: ChronicleInviteData | null;
+  /** Světy se stejným typem hříchu, dilematu a tajemství, od nejbližšího příbuzného. */
+  triadPeers?: TriadPeers | null;
+  /** Příšery z Moře světů, ke kterým svět patří. */
+  monsters?: CardMonster[];
 };
 
 export default function WorldPageShell({
@@ -45,6 +52,9 @@ export default function WorldPageShell({
   chapterAccents = {},
   journeys = [],
   imageSizes,
+  invite = null,
+  triadPeers = null,
+  monsters = [],
 }: Props) {
   const locale = useLocale();
   const [mode, setMode] = useState<ViewMode>('card');
@@ -91,6 +101,25 @@ export default function WorldPageShell({
     if (left < list.scrollLeft || left + active.offsetWidth > list.scrollLeft + list.clientWidth) {
       list.scrollLeft = Math.max(0, left - 16);
     }
+  }, [mode]);
+
+  /* Řádek záložek na telefonu pokračuje do strany: okraj, za kterým něco je, se ztrácí do pásu. */
+  const tabsRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const mark = () => {
+      const more = el.scrollWidth - el.clientWidth;
+      el.classList.toggle('is-more-right', more > 2 && el.scrollLeft < more - 2);
+      el.classList.toggle('is-more-left', more > 2 && el.scrollLeft > 2);
+    };
+    mark();
+    el.addEventListener('scroll', mark, { passive: true });
+    window.addEventListener('resize', mark);
+    return () => {
+      el.removeEventListener('scroll', mark);
+      window.removeEventListener('resize', mark);
+    };
   }, [mode]);
 
   const needsChronicle = mode === 'chronicle' || mode === 'appendices' || mode === 'analysis';
@@ -228,6 +257,15 @@ export default function WorldPageShell({
     ...(journeys.length ? [{ id: 'journeys' as ViewMode, labelKey: 'world.viewJourneys' }] : []),
   ];
 
+  /* Přepnutí záložky z obsahu stránky (pozvánka do kroniky): případně rovnou na knihu kroniky. */
+  const openView = (view: ViewMode, target: string | null = null) => {
+    setAnalysisAnchor(null);
+    if (view !== 'card' && view !== 'journeys' && chronicle === null) setChronicleLoading(true);
+    setHashTarget(target);
+    setMode(view);
+    window.scrollTo({ top: 0 });
+  };
+
   const missing = (
     <p>
       {uiT('world.chronicleMissing', locale)} <code>npm run import:chronicle</code>.
@@ -246,7 +284,7 @@ export default function WorldPageShell({
       >
         <div className="world-page__wrap">
           <WorldPageMasthead base={base} world={world} chapterTitle={chapterTitle} overlapTitle={overlapTitle} memory={memory} />
-          <nav className="wp-tabs" aria-label={uiT('world.tabsAria', locale)}>
+          <nav ref={tabsRef} className="wp-tabs" aria-label={uiT('world.tabsAria', locale)}>
             <div className="wp-tabs__list" role="tablist">
               {tabs.map((tab) => {
                 return (
@@ -291,12 +329,23 @@ export default function WorldPageShell({
               world={world}
               themeLabels={themeLabels}
               baseUrl={baseUrl}
+              triadPeers={triadPeers}
+              monsters={monsters}
               onOpenAnalysis={(anchor) => {
                 if (chronicle === null) setChronicleLoading(true);
                 setAnalysisAnchor(anchor);
                 setMode('analysis');
               }}
             />
+            {invite && world.chronicleTitle ? (
+              <ChronicleInvite
+                world={world}
+                data={invite}
+                onOpen={(target) => openView('chronicle', target)}
+                onOpenAppendices={() => openView('appendices')}
+                onOpenAnalysis={() => openView('analysis')}
+              />
+            ) : null}
             <SimilarWorlds items={related} sourceId={world.id} base={base} chapterAccents={chapterAccents} />
           </div>
         ) : mode === 'journeys' ? (

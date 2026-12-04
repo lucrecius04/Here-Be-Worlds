@@ -17,6 +17,11 @@ import { publishedEssayFor } from '../../lib/trail-pages';
 import { trailImages } from '../../lib/trail-images';
 import { chronicleImageSizes } from '../../lib/chronicle-images';
 import { formatDuration } from '../../lib/deep-time';
+import { kinshipRanking } from '../../lib/compare';
+import { kinPublished } from '../../lib/kin-worlds';
+import { WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_TYPES, MYSTERY_KINDS } from '../../lib/triad-types';
+import { chronicleStats, extractChronicleToc, splitChronicleMarkdown } from '../../lib/chronicle-toc';
+import seaLegends from '../../../data/meta/sea-legends.json';
 
 export function getStaticPaths() {
   // svět, který čeká na odkrytí (publishAt v budoucnosti), stránku ještě nemá; drafty a vzorky ano (náhled)
@@ -65,6 +70,51 @@ const journeys = TRAILS.filter((tr) => tr.members.includes(world.id)).map((tr) =
 // Rozměry obrázků kroniky, aby se text při jejich dočtení neposouval (skoky z obsahu).
 const imageSizes = chronicleImageSizes(world.chronicleSlug);
 
+/* Pozvánka do kroniky: doba čtení a knihy jako zastávky (počítá se při sestavení z markdownu). */
+const CHRONICLES = import.meta.glob('../../../content/chronicles/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const chronicleRaw = (CHRONICLES[`../../../content/chronicles/${world.chronicleSlug}.md`] ?? '').replace(/^---\r?\n[\s\S]*?\r?\n---\s*/, '');
+const invite = chronicleRaw
+  ? {
+      minutes: chronicleStats(chronicleRaw).minutes,
+      stops: extractChronicleToc(splitChronicleMarkdown(chronicleRaw).narrative).map((e) => ({ id: e.id, label: e.title ?? e.label })),
+    }
+  : null;
+
+/* Světy podle příbuznosti (od nejbližšího): pořadí pro „také: …“ pod typy triády. */
+const kinSelf = kinWorlds.find((w) => w.id === world.id) ?? world;
+const kinOrder = world.draft ? [] : kinshipRanking(kinSelf, kinPublished, kinPublished.length).map((r) => r.world);
+const myTypes = WORLD_TRIAD_TYPES[world.id];
+const peersBy = (pick: (id: string) => string | undefined) => {
+  const mine = pick(world.id);
+  return mine ? kinOrder.filter((w) => pick(w.id) === mine).slice(0, 3).map((w) => ({ id: w.id, title: w.gameTitle })) : [];
+};
+const triadPeers = myTypes
+  ? {
+      originalSin: peersBy((id) => WORLD_TRIAD_TYPES[id]?.sin),
+      centralDilemma: peersBy((id) => WORLD_TRIAD_TYPES[id]?.dilemma),
+      ultimateMystery: peersBy((id) => WORLD_TRIAD_TYPES[id]?.mystery),
+    }
+  : null;
+
+/* Příšery z Moře světů: motiv sdílený se sousedními ostrovy, vytažený z triády (jen schválené a se všemi světy zveřejněnými). */
+type Legend = { id: string; approved?: boolean; worlds: string[]; creature: string; epithet: { cs: string; en: string }; motif: { kind: string; type: string } };
+const published = new Set(kinPublished.map((w) => w.id));
+const typeLabel = (kind: string, id: string) =>
+  (kind === 'sin' ? SIN_TYPES : kind === 'dilemma' ? DILEMMA_TYPES : MYSTERY_KINDS).find((x) => x.id === id)?.label ?? { en: id };
+const monsters = (seaLegends as unknown as { legends: Legend[] }).legends
+  .filter((l) => l.approved && l.worlds.includes(world.id) && l.worlds.every((id) => published.has(id)))
+  .map((l) => ({
+    id: l.id,
+    creature: l.creature,
+    epithet: l.epithet,
+    kind: l.motif.kind as 'sin' | 'dilemma' | 'mystery',
+    motif: typeLabel(l.motif.kind, l.motif.type),
+    others: l.worlds
+      .filter((id) => id !== world.id)
+      .map((id) => worlds.find((w) => w.id === id)!)
+      .map((w) => ({ id: w.id, title: w.gameTitle, accent: accentOf(w.chapterId) })),
+  }));
+
 const pageTitle = `${t(world.gameTitle, 'cs')} — Here Be Worlds`;
 
 // Paměť světa (Hlubina času) do hlavičky spisu: jak hluboko sahají dějiny světa
@@ -97,5 +147,8 @@ const memory = kinFacts
     journeys={journeys}
     imageSizes={imageSizes}
     memory={memory}
+    invite={invite}
+    triadPeers={triadPeers}
+    monsters={monsters}
   />
 </BaseLayout>

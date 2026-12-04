@@ -7,13 +7,33 @@ import { GALLERY_PATH, UNKNOWN_PATH, mysteryAnchor, triadTypesOf } from '../../l
 import { themePath } from '../../lib/themes';
 import { useLocale } from '../../lib/locale-store';
 import FiveAxes from './FiveAxes';
-import { NARR_TECHNIQUES, worldTechniques } from '../../lib/narrative-taxonomy';
+import { NARR_ASSIGNMENTS, NARR_RINGS, NARR_TECHNIQUES, OWN_FROM, familyIndex, techniqueOf, worldTechniques } from '../../lib/narrative-taxonomy';
+import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 
 /** „Poetika světa“: způsoby podle nástrojů kroniky, stejné jako na stránce Poetika světů a ve filtru atlasu. */
 const NARRATION_LABELS: Record<string, LocalizedString> = Object.fromEntries(NARR_TECHNIQUES.map((t) => [t.id, t.label]));
 import '../../styles/world-card.css';
 
 type MetadataField = World['metadata'][keyof World['metadata']];
+
+type PeerWorld = { id: string; title: LocalizedString };
+/** Světy se stejným typem v triádě, od nejbližšího příbuzného (nejvýš tři). */
+export type TriadPeers = Record<TriadAnchor, PeerWorld[]>;
+/** Příšera z Moře světů: motiv (typ z triády) sdílený se sousedními ostrovy. */
+export type CardMonster = {
+  id: string;
+  creature: string;
+  epithet: LocalizedString;
+  kind: 'sin' | 'dilemma' | 'mystery';
+  motif: LocalizedString;
+  others: Array<{ id: string; title: LocalizedString; accent: { light: string; dark: string } }>;
+};
+
+const MONSTER_FIELD: Record<CardMonster['kind'], string> = {
+  sin: 'card.originalSin',
+  dilemma: 'card.centralDilemma',
+  mystery: 'card.ultimateMystery',
+};
 
 type Props = {
   world: World;
@@ -22,6 +42,8 @@ type Props = {
   baseUrl?: string;
   hideHeader?: boolean;
   onOpenAnalysis?: (anchor: TriadAnchor) => void;
+  triadPeers?: TriadPeers | null;
+  monsters?: CardMonster[];
 };
 
 export default function WorldCard({
@@ -30,10 +52,16 @@ export default function WorldCard({
   baseUrl = '',
   hideHeader = false,
   onOpenAnalysis,
+  triadPeers = null,
+  monsters = [],
 }: Props) {
   const locale = useLocale();
   const actors = t(world.metadata.keyActors, locale);
   const narration = worldTechniques(world.id);
+  // podpis světa (šest kruhů) a způsoby, které vznikají při hraní
+  const assignments = NARR_ASSIGNMENTS[world.id] ?? [];
+  const ringCounts = NARR_RINGS.map((ring) => assignments.filter((a) => techniqueOf(a.t)?.family === ring.id).length);
+  const emergent = new Set(assignments.filter((a) => a.m === 'E').map((a) => a.t));
 
   const meta: Array<[string, MetadataField]> = [
     ['card.atmosphere', world.metadata.atmosphere],
@@ -83,19 +111,38 @@ export default function WorldCard({
 
         {narration.length ? (
           <section className="wc-lex" aria-labelledby="wc-narration">
-            <h2 id="wc-narration" className="wc-label">
+            <h2 id="wc-narration" className="wc-label wc-label--sig">
               <a href={`${baseUrl}/poetika-svetu/`}>
                 {uiT('card.narrationHeading', locale)}
               </a>
+              <a
+                className="wc-sig"
+                href={`${baseUrl}/poetika-svetu/#svety`}
+                title={uiT('card.signatureGlyph', locale)}
+                aria-label={uiT('card.signatureGlyph', locale)}
+              >
+                <RingsGlyph counts={ringCounts} />
+              </a>
             </h2>
             <ul className="wc-lex__list">
-              {narration.map((slug) => (
-                <li key={slug}>
-                  <a className="wc-lex__link" href={`${baseUrl}/poetika-svetu/#${slug}`}>
-                    {NARRATION_LABELS[slug] ? t(NARRATION_LABELS[slug], locale) : slug}
-                  </a>
-                </li>
-              ))}
+              {narration.map((slug) => {
+                const ring = familyIndex(techniqueOf(slug)?.family ?? '');
+                return (
+                  <li key={slug}>
+                    <span className="wc-ring" title={ring >= 0 ? t(NARR_RINGS[ring].label, locale) : undefined}>
+                      <RingsGlyph counts={NARR_RINGS.map((_, k) => (k === ring ? 1 : 0))} mark />
+                    </span>
+                    <a className="wc-lex__link" href={`${baseUrl}/poetika-svetu/#${slug}`}>
+                      {NARRATION_LABELS[slug] ? t(NARRATION_LABELS[slug], locale) : slug}
+                    </a>
+                    {emergent.has(slug) ? (
+                      <span className="wc-emergent" title={uiT('card.emergent', locale)} aria-label={uiT('card.emergent', locale)}>
+                        ↻
+                      </span>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ul>
           </section>
         ) : null}
@@ -155,9 +202,62 @@ export default function WorldCard({
               <p className="wc-triad__text">{t(world.triad[key], locale)}</p>
             )}
             <TriadTypeLink worldId={world.id} kind={key} baseUrl={baseUrl} />
+            {triadPeers?.[key]?.length ? (
+              <p className="wc-triad__peers">
+                {uiT('card.triadAlso', locale)}{' '}
+                {triadPeers[key].map((peer, i) => (
+                  <span key={peer.id}>
+                    {i ? ' · ' : ''}
+                    <a href={`${baseUrl}/worlds/${peer.id}/`}>{t(peer.title, locale)}</a>
+                  </span>
+                ))}
+              </p>
+            ) : null}
           </div>
         ))}
       </section>
+
+      {/* Příšera z Moře světů: vytažená z triády (stejný typ hříchu, dilematu nebo tajemství u sousedních ostrovů). */}
+      {monsters.map((monster) => (
+        <a
+          key={monster.id}
+          className="wc-monster"
+          href={`${baseUrl}/more-svetu/?pohled=prisery&jen=${monster.id}`}
+        >
+          <svg className="wc-monster__glyph" viewBox="-22 -22 44 44" aria-hidden="true">
+            <CreatureGlyph kind={monster.creature as Parameters<typeof CreatureGlyph>[0]['kind']} x={0} y={0} size={36} />
+          </svg>
+          <span className="wc-monster__body">
+            <span className="wc-label">{uiT('compare.monsterKicker', locale)}</span>
+            <span className="wc-monster__name">
+              {t(CREATURE_NAMES[monster.creature as keyof typeof CREATURE_NAMES] ?? { en: monster.creature }, locale)}
+              <i> · {t(monster.epithet, locale)}</i>
+            </span>
+            <span className="wc-monster__motif">
+              {uiT(MONSTER_FIELD[monster.kind], locale)}: <b>{t(monster.motif, locale)}</b>
+            </span>
+            {monster.others.length ? (
+              <span className="wc-monster__with">
+                {uiT('card.monsterWith', locale)}{' '}
+                {monster.others.map((w, i) => (
+                  <span
+                    key={w.id}
+                    className="wc-monster__world"
+                    style={{ ['--w-light' as string]: w.accent.light, ['--w-dark' as string]: w.accent.dark }}
+                  >
+                    {i ? (i === monster.others.length - 1 ? ` ${uiT('card.and', locale)} ` : ', ') : ''}
+                    <i aria-hidden="true" />
+                    {t(w.title, locale)}
+                  </span>
+                ))}
+              </span>
+            ) : null}
+          </span>
+          <span className="wc-monster__go" aria-hidden="true">
+            {uiT('compare.seaFind', locale)} →
+          </span>
+        </a>
+      ))}
     </>
   );
 
@@ -173,6 +273,27 @@ export default function WorldCard({
     <article className="world-card" id="world-card">
       {body}
     </article>
+  );
+}
+
+/** Šest půlkruhů od slova k hráči: podpis světa (tloušťka podle počtu nástrojů), nebo s `mark` jediný kruh způsobu. */
+function RingsGlyph({ counts, mark = false }: { counts: number[]; mark?: boolean }) {
+  const cx = 30;
+  const cy = 27;
+  return (
+    <svg className={mark ? 'wc-rings wc-rings--mark' : 'wc-rings'} viewBox="0 0 60 30" aria-hidden="true">
+      {counts.map((n, k) => {
+        const r = 4.5 + k * 4.2;
+        return (
+          <path
+            key={k}
+            className={n > 0 ? 'is-on' : k >= OWN_FROM ? 'is-own-off' : undefined}
+            style={n > 0 && !mark ? { strokeWidth: Math.min(1.4 + n * 0.9, 3.6) } : undefined}
+            d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
+          />
+        );
+      })}
+    </svg>
   );
 }
 

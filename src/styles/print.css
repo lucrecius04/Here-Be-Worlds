@@ -238,6 +238,7 @@
   figure,
   tr,
   .chronicle-prose p:has(> img.chronicle-figure),
+  .chronicle-plate,
   .essay-callout,
   .trail-world,
   .trail-axis__row {
@@ -246,6 +247,11 @@
 
   img {
     max-width: 100% !important;
+  }
+
+  /* příloha kroniky je obalená tlačítkem (klik zvětší); na papíře se tiskne */
+  .chronicle-plate .chronicle-plate__zoom {
+    display: block !important;
   }
 
   .chronicle-prose img.chronicle-figure {

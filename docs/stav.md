@@ -2,7 +2,18 @@
 
 Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje `CLAUDE.md`. Tady je jen to, co z něj nevyčteš: rozpracované a odložené věci, nápady čekající na rozhodnutí a tipy k prostředí. Po větším kusu práce soubor aktualizovat, hotové položky mazat.
 
-Naposledy aktualizováno: 2026-12-04.
+Naposledy aktualizováno: 2026-12-05.
+
+## Rozpracováno: stránka světa (od 2026-12-05)
+
+Rozbor a 24 návrhů v Claude Docs „Detail světa — rozbor a návrhy“ (https://claude.ai/artifact/1it8nBRtb96r2HghR9PQni); majitel schválil všech 24. Dávky:
+- **A · Karta mluví** (hotovo 2026-12-05): 6 pozvánka do kroniky · 7 příšera pod triádou · 8 „také: …“ u typů triády · 9 podpis Poetiky · 11 kratší karta na telefonu · 4 záložky na telefonu · 16 obrázky kroniky jako přílohy.
+- **B · Svět v obrazech:** 1 + 5 ostrov světa (`islandShape`) jako znak v hlavičce a ve staženém pruhu · 12 pás Hlubiny světa (vodorovný sloupec, navázat na údaj Historická hloubka, majitel) + 21 vraky v něm s odkazem do kroniky · 13 Příbuzenstvo s výřezem Moře a znaky příbuznosti · 14 řada všech příbuzných · 2 akce v hlavičce (Srovnat · Na Moři · Sdílet).
+- **C · Faktografie:** 18 časová osa jako osa se značkami Hlubiny · 19 rejstříky bez tabulek, obsah a hledání · 10 aktéři z karty jako odkazy na hesla.
+- **D · Anatomie:** 20 obsah vlevo a data na okraji (typy triády, druh tajemství, kruh a způsob u nástrojů).
+- **E · Kronika:** 15 marginálie z rejstříků Faktografie · 17 závěr Dočteno.
+- **F · Dokončení:** 3 Nově zmapováno · 22 Proplout po Moři u putování · 24 karta světa jako obrázek · nakonec 23 list světa k tisku (majitel: až bude karta hotová).
+- Majitelův nápad: obrys ostrova v kreslířském stylu obrázků putování (zkusit později u pár světů; riziko, že se rozejde s Mořem). Překreslení klíčových schémat kronik do stylu atlasu odloženo.
 
 ## Co se dělalo 2026-12-04: Moře po testu majitele
 
