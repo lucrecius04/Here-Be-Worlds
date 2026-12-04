@@ -3084,7 +3084,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     const out: Array<{ id: string; x: number; y: number; kicker: string; lines: string[] }> = [];
     for (const n of names) {
       const i = n.i;
-      if (i.id === selected || i.r / upp < (narrow ? 44 : 58) || (focusIds && !focusIds.has(i.id))) continue;
+      if (i.id === selected || i.r / upp < (narrow ? 62 : 86) || (focusIds && !focusIds.has(i.id))) continue;
       const lines = wrap(t(i.core, locale));
       if (lines.length > 5) continue;
       const kicker = t(i.genre, locale).toLocaleUpperCase(locale);
@@ -3225,8 +3225,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   };
 
   const regionLabelOpacity = upp < 0.45 ? 0.35 : 1;
-  /** Kartuše a měřítko jen při pohledu na většinu mapy. */
-  const chartSigns = upp * size.w >= CHART_W * 0.7;
+  /** Kartuše jen při pohledu na většinu mapy, a to jen na telefonu (na počítači ji majitel chce vždy, 2026-12-04). */
+  const chartSigns = !narrow || upp * size.w >= CHART_W * 0.7;
   /* loď: při plavbě tam, kde právě pluje, jinak kotví na rejdě aktuální zastávky; velikost stálá na obrazovce */
   const boatAt = activeTrail ? (boat ?? roadstead(activeTrail.id, activeTrail.stops[stop])) : null;
   const boatSize = 34 * upp;
@@ -3563,7 +3563,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
 
           <Harbours plan={voyagePlan} styles={styles} focusIds={focusIds} voyage={voyage} detail={upp < 0.8} titles={trailTitles} />
 
-          {/* kartuše a měřítko patří k celé mapě: při přiblížení zmizí, aby nezakrývaly ostrovy (2026-12-04, majitel);
+          {/* kartuše patří k celé mapě: na telefonu při přiblížení zmizí, aby nezakrývala ostrovy (2026-12-04, majitel);
               display, ne průhlednost (průhledná skupina se rozpadá na skládané vrstvy, B29) */}
           <g className="sc-cartouche" aria-hidden="true" style={chartSigns && inLayer(60, 808, 428, 946) ? undefined : { display: 'none' }}>
             <rect x={64} y={812} width={360} height={130} className="sc-cartouche__box" />
@@ -3583,19 +3583,20 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             </text>
           </g>
 
-          {/* měřítko vedle kartuše (2026-12-04: vpravo dole leželo pod legendou a ovládáním) */}
-          <g className="sc-scale" aria-hidden="true" style={chartSigns && inLayer(440, 850, 690, 946) ? undefined : { display: 'none' }}>
+          {/* měřítko vpravo dole proti kartuši (majitel 2026-12-04: vedle kartuše bylo nesouměrné), o kus výš než dřív,
+              aby nezajelo pod sbalenou legendu a ovládání */}
+          <g className="sc-scale" aria-hidden="true" style={inLayer(1260, 845, 1700, 910) ? undefined : { display: 'none' }}>
             {[0, 1, 2, 3, 4].map((k) => (
-              <rect key={k} x={452 + k * 44} y={880} width={44} height={6} className={k % 2 ? 'sc-scale__light' : 'sc-scale__dark'} />
+              <rect key={k} x={1270 + k * 44} y={874} width={44} height={6} className={k % 2 ? 'sc-scale__light' : 'sc-scale__dark'} />
             ))}
             {/* „blízko“ začíná s prvním dílkem, „daleko“ s posledním (majitel 2026-12-01; text-anchor drží CSS na start) */}
-            <text x={452} y={904} className="sc-scale__lab">
+            <text x={1270} y={898} className="sc-scale__lab">
               {locale === 'cs' ? 'BLÍZKO' : 'NEAR'}
             </text>
-            <text x={452 + 4 * 44} y={904} className="sc-scale__lab">
+            <text x={1270 + 4 * 44} y={898} className="sc-scale__lab">
               {locale === 'cs' ? 'DALEKO' : 'FAR'}
             </text>
-            <text x={452} y={868} className="sc-scale__note">
+            <text x={1270} y={862} className="sc-scale__note">
               {locale === 'cs' ? 'Poloha je přibližná.' : 'Positions are approximate.'}
             </text>
           </g>
