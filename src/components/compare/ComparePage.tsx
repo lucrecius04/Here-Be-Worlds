@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { LocalizedString, World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -151,6 +151,7 @@ function Mark({ hue }: { hue: string }) {
 function Bridge({
   chain,
   levels,
+  direct,
   hueA,
   hueB,
   canCompareThree,
@@ -160,6 +161,7 @@ function Bridge({
 }: {
   chain: World[];
   levels: KinshipLevel[];
+  direct: KinshipLevel;
   hueA: string;
   hueB: string;
   canCompareThree: boolean;
@@ -168,43 +170,66 @@ function Bridge({
   chapterById: Map<string, ChapterInfo>;
 }) {
   const last = chain.length - 1;
+  const middles = chain.slice(1, last).map((w) => t(w.gameTitle, locale));
+  const joined =
+    middles.length <= 1
+      ? middles.join('')
+      : `${middles.slice(0, -1).join(', ')} ${uiT('compare.and', locale)} ${middles[middles.length - 1]}`;
+  /* věta: jak daleko si jsou přímo a kdo mezi nimi tvoří most (jména v 1. pádě, aby se neskloňovala) */
+  const lead = uiT(middles.length > 1 ? 'compare.bridgeLeadMany' : 'compare.bridgeLead', locale)
+    .replace('{level}', uiT(`compare.kinLevel${direct}`, locale).toLocaleLowerCase(locale))
+    .replace('{middle}', joined);
   return (
     <div className="cmp-bridge">
-      <p className="cmp-kicker cmp-bridge__k">{uiT('compare.bridgeTitle', locale)}</p>
-      <ol className="cmp-bridge__chain">
-        {chain.map((w, k) => {
-          const accent = chapterById.get(w.chapterId)?.accent;
-          return (
-            <li key={w.id} className="cmp-bridge__item">
-              {k > 0 ? (
-                <span className={`cmp-bridge__step is-l${levels[k - 1]}`}>
-                  <span className="cmp-bridge__line" aria-hidden="true" />
-                  <span className="cmp-bridge__lvl">{uiT(`compare.kinLevel${levels[k - 1]}`, locale)}</span>
-                </span>
-              ) : null}
-              {k === 0 || k === last ? (
-                <span className="cmp-bridge__node">
-                  <Mark hue={k === 0 ? hueA : hueB} />
-                  {t(w.gameTitle, locale)}
-                </span>
-              ) : (
-                <a
-                  className="cmp-bridge__node is-middle"
-                  href={withBase(base, `/worlds/${w.id}/`)}
-                  style={accent ? ({ '--hue-l': accent.light, '--hue-d': accent.dark } as CSSProperties) : undefined}
+      <div className="cmp-grid cmp-bridge__head">
+        <p className="cmp-kicker cmp-bridge__k">{uiT('compare.bridgeTitle', locale)}</p>
+        <p className="cmp-bridge__lead">{lead}</p>
+      </div>
+      <div className="cmp-grid cmp-bridge__row">
+        <span className="cmp-grid__label" aria-hidden="true" />
+        <ol className="cmp-bridge__route">
+          {chain.map((w, k) => {
+            const accent = chapterById.get(w.chapterId)?.accent;
+            const end = k === 0 || k === last;
+            return (
+              <Fragment key={w.id}>
+                {k > 0 ? (
+                  <li className={`cmp-bridge__step is-l${levels[k - 1]}`} aria-label={uiT(`compare.kinLevel${levels[k - 1]}`, locale)}>
+                    <span className="cmp-bridge__lvl">{uiT(`compare.kinLevel${levels[k - 1]}`, locale)}</span>
+                    <span className="cmp-bridge__line" aria-hidden="true" />
+                  </li>
+                ) : null}
+                <li
+                  className={`cmp-bridge__stop${end ? ' is-end' : ' is-middle'}`}
+                  style={
+                    end
+                      ? ({ '--slot-hue': k === 0 ? hueA : hueB } as CSSProperties)
+                      : accent
+                        ? ({ '--hue-l': accent.light, '--hue-d': accent.dark } as CSSProperties)
+                        : undefined
+                  }
                 >
-                  <span className="cmp-bridge__dot" aria-hidden="true" />
-                  {t(w.gameTitle, locale)}
-                </a>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+                  <span className="cmp-bridge__pin" aria-hidden="true" />
+                  {end ? (
+                    <span className="cmp-bridge__name">{t(w.gameTitle, locale)}</span>
+                  ) : (
+                    <a className="cmp-bridge__name" href={withBase(base, `/worlds/${w.id}/`)}>
+                      {t(w.gameTitle, locale)}
+                    </a>
+                  )}
+                </li>
+              </Fragment>
+            );
+          })}
+        </ol>
+      </div>
       {canCompareThree ? (
-        <a className="cmp-textlink cmp-bridge__go" href={withBase(base, `/compare/?w=${chain.map((w) => w.id).join(',')}`)}>
-          {uiT('compare.bridgeThree', locale)} <span aria-hidden="true">→</span>
-        </a>
+        <div className="cmp-grid cmp-bridge__row">
+          <span className="cmp-grid__label" aria-hidden="true" />
+          <a className="cmp-textlink cmp-bridge__go" href={withBase(base, `/compare/?w=${chain.map((w) => w.id).join(',')}`)}>
+            {uiT('compare.bridgeThree', locale)} <span aria-hidden="true">→</span>
+          </a>
+        </div>
       ) : null}
     </div>
   );
@@ -640,12 +665,43 @@ function DeepRow({
   base: string;
 }) {
   const pct = (v: number) => `${(v * 100).toFixed(2)}%`;
-  /* jediný údaj navíc: kolikrát hlouběji sahá nejhlubší svět proti nejmělčímu (jen od dvojnásobku) */
-  const dated = filled.filter((item) => (deep[item.world.id]?.years ?? 0) > 0);
-  const deepestW = [...dated].sort((x, y) => deep[y.world.id].years - deep[x.world.id].years)[0];
-  const shallowW = [...dated].sort((x, y) => deep[x.world.id].years - deep[y.world.id].years)[0];
-  const ratio = deepestW && shallowW && deepestW !== shallowW ? deep[deepestW.world.id].years / deep[shallowW.world.id].years : 0;
-  const times = ratio >= 2 ? (ratio >= 100 ? Math.round(ratio / 10 ** Math.floor(Math.log10(ratio) - 1)) * 10 ** Math.floor(Math.log10(ratio) - 1) : Math.round(ratio)) : 0;
+  /* jediný údaj navíc: kolikrát hlouběji sahá nejhlubší svět proti ostatním (jen od dvojnásobku; u tří světů
+     jmenuje všechny, aby bylo jasné, k čemu se násobek váže) */
+  const dated = [...filled]
+    .filter((item) => (deep[item.world.id]?.years ?? 0) > 0)
+    .sort((x, y) => deep[y.world.id].years - deep[x.world.id].years);
+  const roundTimes = (r: number) =>
+    r >= 100
+      ? Math.round(r / 10 ** Math.floor(Math.log10(r) - 1)) * 10 ** Math.floor(Math.log10(r) - 1)
+      : r >= 10
+        ? Math.round(r)
+        : Math.round(r * 10) / 10;
+  const yearsOf = (item: FilledSlot) => deep[item.world.id].years;
+  let ratioKey = '';
+  let ratioWho: Record<string, FilledSlot> = {};
+  let ratioNums: Record<string, number> = {};
+  if (dated.length >= 2) {
+    const [a, b, c] = dated;
+    const rb = yearsOf(a) / yearsOf(b);
+    const rc = c ? yearsOf(a) / yearsOf(c) : 0;
+    if (!c && rb >= 2) {
+      ratioKey = 'compare.deepTimes';
+      ratioWho = { a, b };
+      ratioNums = { n: roundTimes(rb) };
+    } else if (c && rb >= 2 && yearsOf(b) / yearsOf(c) >= 2) {
+      ratioKey = 'compare.deepTimes3';
+      ratioWho = { a, b, c };
+      ratioNums = { n: roundTimes(rb), m: roundTimes(rc) };
+    } else if (c && rb >= 2) {
+      ratioKey = 'compare.deepTimesTwoShallow';
+      ratioWho = { a, b, c };
+      ratioNums = { n: roundTimes(rb) };
+    } else if (c && rc >= 2) {
+      ratioKey = 'compare.deepTimesTwoDeep';
+      ratioWho = { a, b, c };
+      ratioNums = { n: roundTimes(rc) };
+    }
+  }
   return (
     <>
     <div className="cmp-grid cmp-deep">
@@ -709,14 +765,14 @@ function DeepRow({
         );
       })}
     </div>
-    {times ? (
+    {ratioKey ? (
       <p className="cmp-deep__ratio display">
-        {uiT('compare.deepTimes', locale)
-          .replace('{n}', times.toLocaleString(locale))
-          .split(/(\{a\}|\{b\})/)
+        {Object.entries(ratioNums)
+          .reduce((text, [k, v]) => text.replace(`{${k}}`, v.toLocaleString(locale)), uiT(ratioKey, locale))
+          .split(/(\{[abc]\})/)
           .map((part, i) => {
-            const who = part === '{a}' ? deepestW : part === '{b}' ? shallowW : null;
-            return who ? (
+            const who = ratioWho[part.slice(1, -1)];
+            return who && /^\{[abc]\}$/.test(part) ? (
               <span key={i} className="cmp-deep__who">
                 <Mark hue={slotHue(who.index)} />
                 {t(who.world.gameTitle, locale)}
@@ -874,51 +930,68 @@ function SeaExcerpt({
  */
 function KinRanks({ filled, worlds, locale }: { filled: FilledSlot[]; worlds: World[]; locale: Locale }) {
   const rows = useMemo(
-    () => filled.map((item) => ({ item, ranking: kinshipRanking(item.world, worlds, worlds.length) })),
+    () =>
+      filled.map((item) => {
+        const ranking = kinshipRanking(item.world, worlds, worlds.length);
+        /* skupiny po stupních, aby šly oddělit linkou a pojmenovat */
+        const groups: Array<{ level: KinshipLevel; items: Array<{ r: (typeof ranking)[number]; i: number }> }> = [];
+        ranking.forEach((r, i) => {
+          const last = groups[groups.length - 1];
+          if (last && last.level === r.level) last.items.push({ r, i });
+          else groups.push({ level: r.level, items: [{ r, i }] });
+        });
+        return { item, total: ranking.length, groups };
+      }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [filled.map((item) => item.world.id).join('|'), worlds],
   );
   const [ref, seen] = useInView<HTMLDivElement>();
   return (
     <div ref={ref} className={`cmp-ranks cmp-reveal${seen ? ' is-in' : ''}`}>
-      {rows.map(({ item, ranking }) => (
+      <div className="cmp-grid cmp-ranks__head">
+        <p className="cmp-kicker cmp-ranks__k">{uiT('compare.rankTitle', locale)}</p>
+        <p className="cmp-ranks__legend">
+          <span className="cmp-ranks__dot is-l4" aria-hidden="true" /> {uiT('compare.rankLegend', locale)}
+        </p>
+      </div>
+      {rows.map(({ item, total, groups }) => (
         <div key={item.world.id} className="cmp-grid cmp-ranks__row">
           <div className="cmp-grid__label cmp-ranks__who">
             <Mark hue={slotHue(item.index)} />
             {t(item.world.gameTitle, locale)}
           </div>
           <div className="cmp-ranks__line">
-            {ranking.map((r, i) => {
-              const other = filled.find((f) => f.world.id === r.world.id);
-              const gap = i > 0 && ranking[i - 1].level !== r.level;
-              const name = t(r.world.gameTitle, locale);
-              return (
-                <span
-                  key={r.world.id}
-                  className={`cmp-ranks__dot is-l${r.level}${other ? ' is-other' : ''}${gap ? ' is-gap' : ''}`}
-                  style={{ ...(other ? hueStyle(other.index) : {}), '--i': i } as CSSProperties}
-                  title={`${name} · ${uiT(`compare.kinLevel${r.level}`, locale)}`}
-                >
-                  {other ? (
-                    <span
-                      className={`cmp-ranks__name${i / Math.max(1, ranking.length - 1) < 0.15 ? ' is-start' : i / Math.max(1, ranking.length - 1) > 0.85 ? ' is-end' : ''}`}
-                    >
-                      {name}
-                    </span>
-                  ) : null}
+            {groups.map((group) => (
+              <span
+                key={group.level}
+                className={`cmp-ranks__group is-l${group.level}${group.items.length >= 3 ? ' has-room' : ''}${group.items.length >= 7 ? ' has-space' : ''}`}
+                style={{ flexGrow: group.items.length } as CSSProperties}
+              >
+                <span className="cmp-ranks__dots">
+                  {group.items.map(({ r, i }) => {
+                    const other = filled.find((f) => f.world.id === r.world.id);
+                    const name = t(r.world.gameTitle, locale);
+                    const at = i / Math.max(1, total - 1);
+                    return (
+                      <span
+                        key={r.world.id}
+                        className={`cmp-ranks__dot is-l${r.level}${other ? ' is-other' : ''}`}
+                        style={{ ...(other ? hueStyle(other.index) : {}), '--i': i } as CSSProperties}
+                        title={`${name} · ${uiT(`compare.kinLevel${r.level}`, locale)}`}
+                      >
+                        {other ? (
+                          <span className={`cmp-ranks__name${at < 0.15 ? ' is-start' : at > 0.85 ? ' is-end' : ''}`}>{name}</span>
+                        ) : null}
+                      </span>
+                    );
+                  })}
                 </span>
-              );
-            })}
+                <span className="cmp-ranks__lvl">{uiT(`compare.rankLvl${group.level}`, locale)}</span>
+              </span>
+            ))}
           </div>
         </div>
       ))}
-      <div className="cmp-grid cmp-ranks__axis" aria-hidden="true">
-        <span className="cmp-grid__label" />
-        <span className="cmp-ranks__ends">
-          <span>{uiT('compare.rankNear', locale)}</span>
-          <span>{uiT('compare.rankFar', locale)}</span>
-        </span>
-      </div>
     </div>
   );
 }
@@ -1381,6 +1454,7 @@ export default function ComparePage({
                         key={`b|${selected[activePair.left].id}|${selected[activePair.right].id}`}
                         chain={bridge.chain}
                         levels={bridge.levels}
+                        direct={pairLevel(selected[activePair.left], selected[activePair.right])}
                         hueA={hues[activePair.left]}
                         hueB={hues[activePair.right]}
                         canCompareThree={selected.length === 2 && bridge.chain.length === 3}
