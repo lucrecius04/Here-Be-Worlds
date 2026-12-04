@@ -140,24 +140,46 @@ const legends = (legendData.legends as LegendRaw[])
     const trio = l.worlds.map((id) => islands.find((i) => i.id === id)!);
     const cx = trio.reduce((a, i) => a + i.x, 0) / trio.length;
     const cy = trio.reduce((a, i) => a + i.y, 0) / trio.length;
+    // dvojice (od 2026-12-04) leží v hustším moři: menší odstup od ostrovů a jiných příšer, aby zůstala u svých
+    // ostrovů; trojice mají odstupy beze změny (jejich místa schválil majitel)
+    const pair = trio.length === 2;
+    const margin = pair ? 30 : 46;
+    const spacing = pair ? 115 : 150;
+    const clearance = (x: number, y: number) =>
+      Math.min(
+        ...islands.map((i) => Math.hypot(x - i.x, y - i.y) - (i.arch ? i.r * 1.36 : i.r) - depthReach(i.depth, i.myth)),
+        ...legendPlaced.map((p) => (Math.hypot(x - p.x, y - p.y) * margin) / spacing),
+      );
     const free = (x: number, y: number) =>
       x > 90 && x < CHART_W - 90 && y > 80 && y < CHART_H - 80 &&
-      islands.every((i) => Math.hypot(x - i.x, y - i.y) > (i.arch ? i.r * 1.36 : i.r) + depthReach(i.depth, i.myth) + 46) &&
-      islands.every((i) => !(Math.abs(x - i.x) < 80 && y > i.y && y - i.y < i.r + 60)) &&
-      legendPlaced.every((p) => Math.hypot(x - p.x, y - p.y) > 150) &&
+      islands.every((i) => Math.hypot(x - i.x, y - i.y) > (i.arch ? i.r * 1.36 : i.r) + depthReach(i.depth, i.myth) + margin) &&
+      islands.every((i) => !(Math.abs(x - i.x) < (pair ? Math.max(80, (i.title.cs ?? i.title.en).length * 4.8 + 30) : 80) && y > i.y && y - i.y < i.r + (pair ? 75 : 60))) &&
+      legendPlaced.every((p) => Math.hypot(x - p.x, y - p.y) > spacing) &&
       regions.every((r) => !(Math.abs(x - r.x) < 150 && Math.abs(y - r.y) < 40));
     let at = { x: Math.round(cx), y: Math.round(cy) };
-    search: for (let d = 0; d < 320; d += 6) {
+    let found = false;
+    let best = { ...at, c: -Infinity };
+    // dvojice ostrovů daleko od sebe (od 2026-12-04 smí příšera patřit i ke dvěma světům) mají střed často
+    // v přeplněném moři: hledat dál, ale ne dál, než sahá trojice nebo dvojice sama
+    const reach = Math.max(320, ...trio.map((i) => Math.hypot(i.x - cx, i.y - cy)));
+    search: for (let d = 0; d < reach; d += 6) {
       for (let k = 0; k < 24; k += 1) {
         const a = (k / 24) * Math.PI * 2;
         const x = Math.round(cx + Math.cos(a) * d);
         const y = Math.round(cy + Math.sin(a) * d * 0.8);
         if (free(x, y)) {
           at = { x, y };
+          found = true;
           break search;
+        }
+        if (x > 90 && x < CHART_W - 90 && y > 80 && y < CHART_H - 80) {
+          const c = clearance(x, y);
+          if (c > best.c) best = { x, y, c };
         }
       }
     }
+    // nikde volné moře: místo s největším odstupem od ostrovů a příšer (dřív zůstala příšera na středu, i přes ostrov)
+    if (!found) at = { x: best.x, y: best.y };
     legendPlaced.push(at);
     const label = (list: Array<{ id: string; label: { cs?: string; en: string } }>) => list.find((x) => x.id === l.motif.type)?.label;
     const motifLabel = l.motif.kind === 'sin' ? label(SIN_TYPES) : l.motif.kind === 'dilemma' ? label(DILEMMA_TYPES) : label(MYSTERY_KINDS);

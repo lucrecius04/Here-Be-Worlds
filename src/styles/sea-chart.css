@@ -312,6 +312,66 @@
   border-top: 0;
 }
 
+/* značka nálady v hledání: prázdný kroužek s tečkou (nálada nemá pohled ani ikonu) */
+.sc-search__mood {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: 0 0.125rem;
+  border: 1px solid var(--sc-muted);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sc-muted) 0 22%, transparent 26%);
+}
+
+/* štítek zvýrazněné nálady nad mapou */
+.sc-moodchip {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.35rem 0.4rem 0.35rem 0.75rem;
+  background: var(--color-tile);
+  border: 1px solid var(--color-line);
+  border-top: 2px solid var(--sc-ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--sc-ink);
+}
+
+.sc-moodchip__k,
+.sc-moodchip__n {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+
+.sc-moodchip button {
+  border: 0;
+  background: none;
+  padding: 0 0.3rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--sc-muted);
+  cursor: pointer;
+}
+
+.sc-frame:has(> .sc-legend) .sc-moodchip {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .sc-moodchip {
+    top: 0.75rem;
+    left: 0.75rem;
+  }
+}
+
 .sc-search__list .sc-lens__icon {
   width: 1rem;
   height: 1rem;
@@ -5677,6 +5737,21 @@ html.sc-locked body {
   align-items: center;
   gap: 0.75rem 1.5rem;
   margin-top: 1.25rem;
+}
+
+.sc-poster__group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sc-poster__label {
+  margin-right: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
 }
 
 .sc-poster__btn {

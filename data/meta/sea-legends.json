@@ -1,5 +1,5 @@
 {
-  "_note": "Příšery na Moři světů (pohled Příšery, návrh B17 v docs/mapa-pohledy-a-grafika.md). Každá příšera žije v moři mezi třemi blízkými ostrovy, které sdílejí motiv z dat (typ prvotního hříchu, ústředního dilematu nebo druh hlavního tajemství z triad-types.json). Text píše atlas civilně a čtivě, každá věta o světě odpovídá triádě nebo kronice. `creature` = kresba (had, kraken, leviatan, meduza, ryba, oko, uroboros, sepie, zelva, hydra, sirena, hipokampus; každá příšera má od 2026-11-30 jinou), `epithet` = jméno tvora jako na staré mapě. Na webu jen s `approved: true` (schvaluje majitel); bez schválení je vidět jen s ?navrh v adrese. Poloha se počítá při sestavení (střed trojice, nejbližší volné moře).",
+  "_note": "Příšery na Moři světů (pohled Příšery, návrh B17 v docs/mapa-pohledy-a-grafika.md). Každá příšera žije v moři mezi dvěma nebo třemi blízkými ostrovy (od 2026-12-04; svět smí patřit nejvýš ke dvěma příšerám), které sdílejí motiv z dat (typ prvotního hříchu, ústředního dilematu nebo druh hlavního tajemství z triad-types.json). Text píše atlas civilně a čtivě, každá věta o světě odpovídá triádě nebo kronice. `creature` = kresba (had, kraken, leviatan, meduza, ryba, oko, uroboros, sepie, zelva, hydra, sirena, hipokampus, drak, lastura, mnich, rejnok, velryba, hvezdice; každá příšera má od 2026-11-30 jinou), `epithet` = jméno tvora jako na staré mapě. Na webu jen s `approved: true` (schvaluje majitel); bez schválení je vidět jen s ?navrh v adrese. Poloha se počítá při sestavení (střed trojice, nejbližší volné moře).",
   "legends": [
     {
       "id": "krev-v-zakladech",
@@ -358,6 +358,162 @@
       "close": {
         "cs": "Bhaalovy děti, Nyrissini králové i zaklínači byli stvořeni pro cizí účel. Každý z těch příběhů se ptá, jestli se nástroj může vzepřít ruce, která ho drží.",
         "en": "Bhaal’s children, Nyrissa’s kings and the witchers were all made for someone else’s purpose. Each of these stories asks whether a tool can defy the hand that holds it."
+      },
+      "approved": false
+    },
+    {
+      "id": "udrzet-nebo-skoncit",
+      "motif": { "kind": "dilemma", "type": "udrzet-nebo-skoncit" },
+      "worlds": ["dark-souls", "elden-ring"],
+      "creature": "drak",
+      "epithet": { "cs": "Drak, kterému v tlamě dohasíná oheň", "en": "The dragon with a dying fire in its jaws" },
+      "lead": {
+        "cs": "Dva sousední světy na tomhle místě moře se ptají na totéž: udržet řád, který dohasíná, nebo ho nechat skončit a vstoupit do neznáma? Plavci by řekli, že tu plave drak, kterému v tlamě dohasíná oheň, a nikdo se neodváží mu ho přiložit ani uhasit.",
+        "en": "Two neighbouring worlds in this stretch of sea ask the same thing: keep a fading order alive, or let it end and step into the unknown? Sailors would say a dragon swims here with a dying fire in its jaws, and no one dares either to feed it or to put it out."
+      },
+      "parts": {
+        "dark-souls": {
+          "cs": "Gwyn obětoval sám sebe jako palivo Prvního plamene, aby Věk ohně neskončil, a svět uvízl v kletbě nemrtvých. Na konci pouti stojí Vyvolený nemrtvý u ohniště: buď se nechá sežehnout a Věk ohně prodlouží, nebo oheň nechá vyhasnout.",
+          "en": "Gwyn gave himself as fuel for the First Flame so that the Age of Fire would not end, and the world was caught in the curse of the undead. At the end of the pilgrimage the Chosen Undead stands at the bonfire: either be burned to prolong the Age of Fire, or let the flame go out."
+        },
+        "elden-ring": {
+          "cs": "Marika vyrvala z Eldenského prstenu Runu smrti, aby už nikoho neztratila, a zastavila tím přirozený běh světa. Poskvrněný se rozhoduje, jestli zářivý Zlatý řád postavený na lži udrží, nebo přijme smrtelnost a svobodu bez bohů.",
+          "en": "Marika tore the Rune of Death out of the Elden Ring so that she would never lose anyone again, and with it she halted the natural course of the world. The Tarnished must decide whether to uphold the radiant Golden Order built on a lie, or to accept mortality and a freedom without gods."
+        }
+      },
+      "close": {
+        "cs": "Plamen i Strom světa svítí jen proto, že někdo odmítl nechat věci zemřít. Oba světy nechávají poslední slovo hráči.",
+        "en": "The Flame and the Erdtree shine only because someone refused to let things die. Both worlds leave the last word to the player."
+      },
+      "approved": false
+    },
+    {
+      "id": "ztracena-udalost",
+      "motif": { "kind": "mystery", "type": "ztracena-udalost" },
+      "worlds": ["pentiment", "inscryption"],
+      "creature": "lastura",
+      "epithet": { "cs": "Lastura, ve které šumí, co se stalo", "en": "The shell that murmurs what happened" },
+      "lead": {
+        "cs": "Dva sousední světy na tomhle místě moře skrývají událost, kterou nikdo neuvidí: stala se, nechala stopy, ale hra ji drží pod zámkem. Plavci by řekli, že tu na dně leží lastura; když si ji přiložíš k uchu, šumí v ní, co se stalo, jenže slova nerozeznáš.",
+        "en": "Two neighbouring worlds in this stretch of sea hide an event no one will ever see: it happened, it left traces, but the game keeps it under lock. Sailors would say a shell lies on the seabed; hold it to your ear and it murmurs what happened, but you cannot make out the words."
+      },
+      "parts": {
+        "pentiment": {
+          "cs": "Baron Lorenz je nalezen ubodaný v kapitulní síni a Andreas Maler musí sám rozhodnout, koho jeho svědectví pošle na popraviště. Kdo barona doopravdy zabil, hra záměrně neprozradí.",
+          "en": "Baron Lorenz is found stabbed in the chapter house, and Andreas Maler must decide for himself whom his testimony will send to the scaffold. Who really killed the baron, the game deliberately never tells."
+        },
+        "inscryption": {
+          "cs": "Když jsou všichni čtyři Písaři mrtví, zůstane na disketě jediný soubor OLD_DATA. Luke Carder ho otevře; co uvidí, nevíme, vidíme jen jeho zděšenou tvář a kladivo, kterým disketu rozbije.",
+          "en": "When all four Scrybes are dead, a single file remains on the disk: OLD_DATA. Luke Carder opens it; what he sees, we never learn – we see only his horrified face and the hammer he smashes the disk with."
+        }
+      },
+      "close": {
+        "cs": "Opatství i disketa skrývají odpověď, kterou nikdy neuslyšíš. Oba světy skončí dřív, než ji vysloví.",
+        "en": "The abbey and the disk both hide an answer you will never hear. Both worlds end before they say it."
+      },
+      "approved": false
+    },
+    {
+      "id": "postava-bez-tvare",
+      "motif": { "kind": "mystery", "type": "postava-bez-tvare" },
+      "worlds": ["undertale", "planescape-torment"],
+      "creature": "mnich",
+      "epithet": { "cs": "Mořský mnich, který nemá tvář", "en": "The sea monk with no face" },
+      "lead": {
+        "cs": "Dva sousední světy na tomhle místě moře mají uprostřed postavu, o které víme, že byla, ale ne kým. Plavci by řekli, že se tu z vody vynořuje mořský mnich: kápě, ruce, a pod kápí nic.",
+        "en": "Two neighbouring worlds in this stretch of sea have at their centre someone we know existed, but not who. Sailors would say a sea monk rises from the water here: a hood, two hands, and nothing under the hood."
+      },
+      "parts": {
+        "undertale": {
+          "cs": "Královský vědec W. D. Gaster postavil Jádro, které pohání celé Podzemí, a pak do svého vynálezu spadl. Byl vymazán z existence a roztříštěn napříč časem; mluví jen písmem Wingdings.",
+          "en": "The royal scientist W. D. Gaster built the Core that powers the whole Underground, and then fell into his own invention. He was erased from existence and shattered across time; he speaks only in Wingdings."
+        },
+        "planescape-torment": {
+          "cs": "Bezejmenný si po první smrti nepamatuje vlastní jméno ani zločin, před jehož trestem chtěl uniknout. Na konci své jméno získá zpět, ale hráč ho nikdy neuslyší.",
+          "en": "After his first death the Nameless One remembers neither his own name nor the crime whose punishment he wanted to escape. In the end he regains his name, but the player never hears it."
+        }
+      },
+      "close": {
+        "cs": "Gaster i Bezejmenný jsou známí jen z toho, co po sobě nechali ve světě. Pod kápí zůstává prázdno.",
+        "en": "Gaster and the Nameless One are known only by what they left behind in the world. Under the hood there is nothing."
+      },
+      "approved": false
+    },
+    {
+      "id": "ten-bez-jmena",
+      "motif": { "kind": "mystery", "type": "postava-bez-tvare" },
+      "worlds": ["resident-evil", "deus-ex"],
+      "creature": "rejnok",
+      "epithet": { "cs": "Rejnok, který leží pod pískem", "en": "The ray that lies beneath the sand" },
+      "lead": {
+        "cs": "Dva sousední světy na tomhle místě moře ovládají korporace a skryté spolky a v obou se pohybuje někdo, o kom nikdo neví, kým doopravdy je. Plavci by řekli, že tu pod pískem leží rejnok: vidíš jen obrys a nevíš, kdy bodne.",
+        "en": "Two neighbouring worlds in this stretch of sea are ruled by corporations and hidden societies, and in both moves someone no one truly knows. Sailors would say a ray lies under the sand here: you see only its outline and never know when it will strike."
+      },
+      "parts": {
+        "resident-evil": {
+          "cs": "Ada Wongová krade viry pro jednu tajnou organizaci za druhou a v rozhodující chvíli vždy zradí toho, pro koho zrovna pracuje. Nikdo nezná její minulost a ani jméno Ada Wong není pravé.",
+          "en": "Ada Wong steals viruses for one secret organisation after another, and at the decisive moment always betrays whoever she is working for. No one knows her past, and even the name Ada Wong is false."
+        },
+        "deus-ex": {
+          "cs": "Adam Jensen pracuje v Praze pro jednotku, kterou potají prorůstají Ilumináti, a zároveň pro hackery Januse, jehož tvář nikdo nezná. V trezoru korporace VersaLife pak najde tělo muže se svou vlastní tváří.",
+          "en": "In Prague Adam Jensen works for a task force secretly riddled with the Illuminati, and at the same time for the hackers of Janus, whose face no one knows. In a VersaLife vault he then finds the body of a man with his own face."
+        }
+      },
+      "close": {
+        "cs": "Umbrella i Ilumináti mají jména a sídla. Ada a Janus nemají ani jedno.",
+        "en": "Umbrella and the Illuminati have names and headquarters. Ada and Janus have neither."
+      },
+      "approved": false
+    },
+    {
+      "id": "buh-pod-ostrovem",
+      "motif": { "kind": "mystery", "type": "sila-bez-jmena" },
+      "worlds": ["warcraft", "dragon-age"],
+      "creature": "velryba",
+      "epithet": { "cs": "Velryba, kterou plavci mají za ostrov", "en": "The whale that sailors take for an island" },
+      "lead": {
+        "cs": "Dva sousední světy na tomhle místě moře stojí na síle, která nemá jméno ani tvář: na bohu, který spí, nebo mlčí. Plavci by řekli, že tu leží velryba, kterou mají za ostrov: přistanou na ní, rozdělají oheň a nevědí, na čem stojí.",
+        "en": "Two neighbouring worlds in this stretch of sea rest on a power with neither name nor face: a god who sleeps, or keeps silent. Sailors would say a whale lies here that they take for an island: they land on it, light a fire, and never know what they are standing on."
+      },
+      "parts": {
+        "warcraft": {
+          "cs": "Titáni bdí nad Dušemi světů, zárodky nových Titánů, které dřímají v jádrech planet. Jednou z nich je sama Azeroth; čím doopravdy je a co s ní Titáni zamýšlejí, má teprve ukázat sága Worldsoul.",
+          "en": "The titans watch over world-souls, the seeds of new titans slumbering in the cores of planets. Azeroth itself is one of them; what it truly is and what the titans intend for it, the Worldsoul saga has yet to show."
+        },
+        "dragon-age": {
+          "cs": "Píseň světla učí, že svět stvořil jediný Stvořitel, ale Corypheus našel ve Zlatém městě trůn prázdný. Jestli Stvořitel existuje, studio přísahalo nikdy definitivně nepotvrdit ani nevyvrátit.",
+          "en": "The Chant of Light teaches that the world was made by a single Maker, yet Corypheus found the throne in the Golden City empty. Whether the Maker exists, the studio has sworn never to confirm or deny."
+        }
+      },
+      "close": {
+        "cs": "Azeroth i Thedas žijí na hřbetě něčeho, co je větší než oni. Probudit se to může kdykoli, nebo nikdy.",
+        "en": "Azeroth and Thedas both live on the back of something greater than themselves. It may wake at any moment, or never."
+      },
+      "approved": false
+    },
+    {
+      "id": "brana-vesmiru",
+      "motif": { "kind": "mystery", "type": "sila-bez-jmena" },
+      "worlds": ["xenoblade", "outer-wilds"],
+      "creature": "hvezdice",
+      "epithet": { "cs": "Hvězdice, ve které svítí cizí nebe", "en": "The starfish in which a foreign sky shines" },
+      "lead": {
+        "cs": "Dva sousední světy na tomhle místě moře se točí kolem brány, ze které se rodí vesmíry, a nikdo neví, jestli za ní někdo je. Plavci by řekli, že na dně leží hvězdice, ve které svítí cizí nebe.",
+        "en": "Two neighbouring worlds in this stretch of sea revolve around a gate from which universes are born, and no one knows whether anyone stands behind it. Sailors would say a starfish lies on the seabed, and a foreign sky shines inside it."
+      },
+      "parts": {
+        "xenoblade": {
+          "cs": "Klaus spustil Conduit, bránu do vyšších dimenzí s nekonečnou energií, a stvořil tím nové vesmíry, ve kterých se odehrává celá sága. Co Conduit je a kam vede modré světlo na konci Future Redeemed, zůstává otevřené.",
+          "en": "Klaus activated the Conduit, a gate to higher dimensions with limitless energy, and with it created the new universes in which the whole saga takes place. What the Conduit is, and where the blue light at the end of Future Redeemed leads, remains open."
+        },
+        "outer-wilds": {
+          "cs": "Obyvatelé Cizince zjistili, že Oko vesmíru znamená konec jejich světa, a jeho volání umlčeli. Jestli je Oko vědomá bytost, nebo slepý kvantový mechanismus zrodu vesmírů, hra neříká.",
+          "en": "The inhabitants of the Stranger learned that the Eye of the Universe meant the end of their world, and they silenced its call. Whether the Eye is a conscious being or a blind quantum mechanism of universe-birth, the game does not say."
+        }
+      },
+      "close": {
+        "cs": "Conduit i Oko otevírají cestu k novému začátku. Kdo nebo co čeká na druhé straně, nechávají oba světy ve tmě.",
+        "en": "The Conduit and the Eye both open the way to a new beginning. Who or what waits on the other side, both worlds leave in the dark."
       },
       "approved": false
     }

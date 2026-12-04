@@ -42,9 +42,11 @@ describe('vraky na Moři světů', () => {
 
 describe('příšery na Moři světů', () => {
   const ids = new Set(published.map((w) => w.id));
-  it('každá příšera spojuje tři publikované světy se společným motivem z Galerie triád', () => {
+  // pravidla od 2026-12-04 (majitel): příšera spojuje dva nebo tři světy, svět smí patřit nejvýš ke dvěma příšerám
+  it('každá příšera spojuje dva nebo tři publikované světy se společným motivem z Galerie triád', () => {
     for (const l of legendData.legends) {
-      expect(l.worlds).toHaveLength(3);
+      expect(l.worlds.length).toBeGreaterThanOrEqual(2);
+      expect(l.worlds.length).toBeLessThanOrEqual(3);
       for (const id of l.worlds) {
         expect(ids.has(id)).toBe(true);
         const types = WORLD_TRIAD_TYPES[id] as unknown as Record<string, string>;
@@ -54,8 +56,9 @@ describe('příšery na Moři světů', () => {
     }
   });
 
-  it('žádný svět nepatří ke dvěma příšerám', () => {
-    const all = legendData.legends.flatMap((l) => l.worlds);
-    expect(new Set(all).size).toBe(all.length);
+  it('žádný svět nepatří k víc než dvěma příšerám', () => {
+    const count = new Map<string, number>();
+    for (const id of legendData.legends.flatMap((l) => l.worlds)) count.set(id, (count.get(id) ?? 0) + 1);
+    for (const [id, n] of count) expect(n, id).toBeLessThanOrEqual(2);
   });
 });

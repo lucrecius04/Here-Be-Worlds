@@ -343,7 +343,7 @@ export function TalePanel({ legend: l, islands, hues, locale, base, draft, onIsl
         <a href={withBase(base, l.motif.href)}>
           {t(l.motif.kind, locale)}: {t(l.motif.label, locale)} →
         </a>
-        <a href={withBase(base, `/compare/?w=${l.worlds.join(',')}`)}>{cs ? 'Srovnat tyto tři světy' : 'Compare these three worlds'} →</a>
+        <a href={withBase(base, `/compare/?w=${l.worlds.join(',')}`)}>{l.worlds.length === 2 ? (cs ? 'Srovnat tyto dva světy' : 'Compare these two worlds') : cs ? 'Srovnat tyto tři světy' : 'Compare these three worlds'} →</a>
       </div>
     </aside>
   );

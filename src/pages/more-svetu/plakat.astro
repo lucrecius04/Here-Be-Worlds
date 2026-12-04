@@ -66,9 +66,16 @@ const url = `${site.host}${base}/more-svetu/`;
     <header class="atlas-page__head page-band">
       <h1 class="atlas-page__title display">Moře světů jako plakát</h1>
       <div class="sc-poster__acts">
-        <button type="button" class="sc-poster__btn" data-poster="print">Vytisknout nebo uložit jako PDF</button>
-        <button type="button" class="sc-poster__btn" data-poster="light">Stáhnout obrázek · papír</button>
-        <button type="button" class="sc-poster__btn" data-poster="dark">Stáhnout obrázek · noc</button>
+        <div class="sc-poster__group" role="group" aria-label="Vytisknout nebo uložit jako PDF">
+          <span class="sc-poster__label">Tisk a PDF</span>
+          <button type="button" class="sc-poster__btn" data-poster="print" data-theme-pick="light">Papír</button>
+          <button type="button" class="sc-poster__btn" data-poster="print" data-theme-pick="dark">Noc</button>
+        </div>
+        <div class="sc-poster__group" role="group" aria-label="Stáhnout obrázek PNG">
+          <span class="sc-poster__label">Obrázek PNG</span>
+          <button type="button" class="sc-poster__btn" data-poster="image" data-theme-pick="light">Papír</button>
+          <button type="button" class="sc-poster__btn" data-poster="image" data-theme-pick="dark">Noc</button>
+        </div>
         <a class="sc-poster__link" href={withBase(base, '/more-svetu/')}>Otevřít Moře světů →</a>
       </div>
     </header>
@@ -85,18 +92,23 @@ const url = `${site.host}${base}/more-svetu/`;
   document.querySelectorAll<HTMLButtonElement>('[data-poster]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const kind = btn.dataset.poster;
+      const theme = btn.dataset.themePick === 'dark' ? 'dark' : 'light';
       if (kind === 'print') {
+        // noční tisk: BaseLayout a print.css nechají barvy noci; po tisku se vrátí výchozí světlý tisk
+        const root = document.documentElement;
+        if (theme === 'dark') root.setAttribute('data-print-theme', 'dark');
+        window.addEventListener('afterprint', () => root.removeAttribute('data-print-theme'), { once: true });
         window.print();
         return;
       }
       if (!svg || btn.getAttribute('aria-busy') === 'true') return;
       btn.setAttribute('aria-busy', 'true');
       const label = btn.textContent;
-      btn.textContent = 'Kreslím obrázek…';
+      btn.textContent = 'Kreslím…';
       try {
-        await downloadPoster(svg, kind === 'dark' ? 'dark' : 'light');
+        await downloadPoster(svg, theme);
       } catch {
-        btn.textContent = 'Obrázek se nepodařil, zkus to znovu';
+        btn.textContent = 'Nepovedlo se';
         setTimeout(() => (btn.textContent = label), 2500);
         return;
       } finally {

@@ -91,7 +91,8 @@ const published = worlds
         window.addEventListener('beforeprint', function () {
           var root = document.documentElement;
           saved = root.getAttribute('data-theme');
-          root.setAttribute('data-theme', 'light');
+          // plakát Moře světů smí tisknout i v nočním motivu (data-print-theme, 2026-12-04)
+          root.setAttribute('data-theme', root.getAttribute('data-print-theme') === 'dark' ? 'dark' : 'light');
           opened = Array.prototype.filter.call(document.querySelectorAll('details:not([open])'), function (d) {
             d.setAttribute('open', '');
             return true;

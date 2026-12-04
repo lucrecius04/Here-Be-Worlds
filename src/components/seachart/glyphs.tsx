@@ -389,7 +389,7 @@ export function ShrineGlyph({ x, y, size }: { x: number; y: number; size: number
 
 /* ---------- příšery (pohled Příšery): střed na hladině (0, 0), šířka kolem 34 jednotek ---------- */
 
-export type Creature = 'had' | 'kraken' | 'leviatan' | 'meduza' | 'ryba' | 'oko' | 'uroboros' | 'sepie' | 'zelva' | 'hydra' | 'sirena' | 'hipokampus';
+export type Creature = 'had' | 'kraken' | 'leviatan' | 'meduza' | 'ryba' | 'oko' | 'uroboros' | 'sepie' | 'zelva' | 'hydra' | 'sirena' | 'hipokampus' | 'drak' | 'lastura' | 'mnich' | 'rejnok' | 'velryba' | 'hvezdice';
 
 const CREATURE_ART: Record<Creature, ReactElement> = {
   /* mořský had: tři smyčky nad vodou, hlava s hřebenem a vousy, ocas s ploutví */
@@ -524,6 +524,72 @@ const CREATURE_ART: Record<Creature, ReactElement> = {
       <path className="sg-hair sg-dash" d="M8.4-7.1C5-3.2-3-4.2-8.4-1.4" />
       <circle className="sg-ink sg-hue" cx={8.4} cy={-7.1} r={0.8} />
       <path className="sg-fill sg-line" d="M3.4-0.4c1.6-1.4 3.8-1.6 5.4-0.6l-0.6 1.6-2.2-0.4" />
+    </>
+  ),
+  /* drak: rohatá hlava na dlouhém krku, v tlamě dohasíná plamínek, za ním hřbet s ostny (třetí vlna, 2026-12-04) */
+  drak: (
+    <>
+      <path className="sg-fill sg-line" d="M-12 2c0.6-3 2.8-4.6 5.2-4.6s4.4 1.6 4.8 4.6" />
+      <path className="sg-line" d="M-14.4 2c-1.2-1.4-1.4-3.2-0.6-4.6" />
+      <path className="sg-hair" d="M-10-1.4l-0.6-1.6M-7.6-2.4l-0.2-1.8M-5-2.2l0.4-1.6" />
+      <path className="sg-fill sg-line" d="M-3.6 2C-4.4-3.6-2.4-8.2 2.4-10.8L3.6-8.8C0-6.8-1.4-3-0.8 2Z" />
+      <path className="sg-fill sg-line" d="M3.4-12.2l-1.4-3 2.6 1.8M5.4-12.8l0.2-3 1.4 2.6" />
+      <path className="sg-fill sg-line" d="M2-11.2c1.6-1.6 4-2 6-1.2l3.4 1.6-3 0.8 2.6 1.2-3.4 0.4c-1.6 0.2-3.2-0.2-4.2-1.2Z" />
+      <circle className="sg-ink" cx={5.6} cy={-11.4} r={0.6} />
+      <path className="sg-ink sg-hue" d="M12.2-9.6c1-0.8 1.2-2 0.6-3.2 1.6 0.6 2.4 2.4 1.6 3.8-0.6 0.8-1.6 0.6-2.2-0.6Z" />
+      <path className="sg-hair" d="M15.2-12.6l0.6-0.8M16-10.4l1 0M-1.6-4.6l1.6-0.6M-1.4-1.6l1.6-0.4" />
+    </>
+  ),
+  /* lastura: velká ulita do půli ve vodě, ze spirály šumí ozvěna (třetí vlna, 2026-12-04) */
+  lastura: (
+    <>
+      <path className="sg-fill sg-line" d="M-8.6 2A8.8 8.8 0 1 1 8.6 2Z" />
+      <path className="sg-hair" d="M-0.6-4.6a0.9 0.9 0 1 1 1.8 0a2.4 2.4 0 1 1-4.6 0a4.2 4.2 0 1 1 8.2 0a6 6 0 1 1-11.8 0" />
+      <path className="sg-hair" d="M0-8.2v2M5.2-6.2l-1.4 1.4M-5.2-6.2l1.4 1.4M7.6-1.4l-2 0.2M-7.6-1.4l2 0.2" />
+      <circle className="sg-ink sg-hue" cx={0.2} cy={-4.6} r={0.8} />
+      <path className="sg-hair" d="M10.8-8.4q1.6 2 0 4M12.8-10q2.8 3.6 0 7.2M14.8-11.6q4 5.2 0 10.4" />
+    </>
+  ),
+  /* mořský mnich: postava v kápi vynořená z vody, místo tváře tma, ploutve místo rukou (třetí vlna, 2026-12-04) */
+  mnich: (
+    <>
+      <path className="sg-fill sg-line" d="M-7.6 2C-7-4-5-7.6-2.6-9.6L0-13.8l2.6 4.2C5-7.6 7-4 7.6 2Z" />
+      <path className="sg-ink" d="M-2.4-8.6c0.2-2 1-3.2 2.4-3.2s2.2 1.2 2.4 3.2c-0.6 1.4-1.4 2-2.4 2s-1.8-0.6-2.4-2Z" />
+      <path className="sg-hair" d="M-4.4-6.4q-1.2 3.6-1.4 8M4.4-6.4q1.2 3.6 1.4 8M-1.8-5.6q-0.4 3.6 0 7.4M1.8-5.6q0.4 3.6 0 7.4" />
+      <path className="sg-fill sg-line" d="M-6.2-2.6l-4.2-1.4 1.8 3.2M6.2-2.6l4.2-1.4-1.8 3.2" />
+      <circle className="sg-ink sg-hue" cx={0} cy={-3.4} r={0.7} />
+    </>
+  ),
+  /* rejnok: pod pískem jen obrys, dvě oči a ocas s trnem (třetí vlna, 2026-12-04) */
+  rejnok: (
+    <>
+      <path className="sg-fill sg-line" d="M-13 2c3-3.2 8-4.8 13-4.8S10-1.2 13 2" />
+      <path className="sg-hair sg-dash" d="M-9 1.2C-6-1.6-2.8-2.4 0-2.4S6-1.6 9 1.2" />
+      <circle className="sg-ink sg-hue" cx={-1.8} cy={-1.2} r={0.75} />
+      <circle className="sg-ink sg-hue" cx={1.8} cy={-1.2} r={0.75} />
+      <path className="sg-line" d="M8.4 0.6C11-2.4 14-3.6 17.4-3.4" />
+      <path className="sg-hair" d="M14.4-3.4l1-1.6M16-3.6l1.2-1.4M-11-0.6l0.4 0.2M-7.4-1.8l0.4 0.2M-4.2-0.4l0.4 0.1M4.4-0.6l0.4 0.1M6.8-1.4l0.4 0.1" />
+    </>
+  ),
+  /* velryba-ostrov (Jasconius): plavci na jejím hřbetě přistáli, roste na ní strom a hoří oheň (třetí vlna, 2026-12-04) */
+  velryba: (
+    <>
+      <path className="sg-fill sg-line" d="M-15 2c2-4 7-6.4 14-6.4 6 0 10.6 2.4 13 6.4" />
+      <path className="sg-fill sg-line" d="M-15 2l-3.4-3.6 3.8 1.4" />
+      <circle className="sg-ink" cx={9.4} cy={-1.4} r={0.6} />
+      <path className="sg-line" d="M-3-6.2v-4.4" />
+      <path className="sg-hair" d="M-3-10.6c-2-1-3.6-0.6-4.6 0.6M-3-10.6c2-1.2 3.8-0.8 4.8 0.4M-3-10.6c-0.6-1.6-0.2-3 1-3.8M-3-10.6c-1.6-0.4-2.6-1.6-2.8-3" />
+      <path className="sg-ink sg-hue" d="M3.6-5.2c0.8-0.6 1-1.6 0.6-2.6 1.2 0.6 1.8 1.8 1.2 2.8-0.4 0.6-1.2 0.6-1.8-0.2Z" />
+      <path className="sg-hair" d="M4.6-8.6q-1-1.6 0.2-3t0-3M-10.4-0.6q4-2.4 9-2.6M2.6-1.6q3.4-0.6 6 0.6" />
+    </>
+  ),
+  /* hvězdice: pět ramen nad hladinou, uprostřed svítí cizí nebe (třetí vlna, 2026-12-04) */
+  hvezdice: (
+    <>
+      <path className="sg-fill sg-line" d="M0.0 -14.6 2.1 -8.3 8.7 -8.2 3.4 -4.3 5.4 2.0 0.0 -1.8 -5.4 2.0 -3.4 -4.3 -8.7 -8.2 -2.1 -8.3Z" />
+      <circle className="sg-ink sg-hue" cx={0} cy={-5.4} r={1.5} />
+      <path className="sg-hair" d="M0-11.2v2.8M5.4-7.2l-2.4 0.8M-5.4-7.2l2.4 0.8M3.4-0.6l-1.6-2.2M-3.4-0.6l1.6-2.2" />
+      <path className="sg-hair" d="M-1.6-8.4l0.3 0M1.5-8.6l0.3 0M2.6-3.4l0.3 0M-2.8-3.6l0.3 0" />
     </>
   ),
   /* oko: obří oko vynořené z vody, kolem rozbíhavé kruhy na hladině */

@@ -274,6 +274,10 @@ const slowFlight = (from: View, to: View) => {
   return Math.round(Math.min(3400, 1500 + zoom * 650 + Math.min(dist, 2) * 450));
 };
 
+/** Klíče nálad ostrova (hlavní a vedlejší) pro zvýraznění z hledání: anglický název malými písmeny. */
+const moodKeys = (i: { mood: { main: LocalizedString; second: LocalizedString | null } }) =>
+  [i.mood.main.en, i.mood.second?.en].filter((v): v is string => Boolean(v)).map((v) => v.toLowerCase());
+
 const fold = (s: string) => s.toLocaleLowerCase('cs').normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 export function hueStyle(light: string, dark: string): CSSProperties {
@@ -914,6 +918,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     hoverHeld.current = undefined;
   }, [view]);
   const [region, setRegion] = useState<string | null>(null);
+  /* nálada z hledání (2026-12-04, majitel): bez vlastního pohledu, jen zvýrazní ostrovy s náladou (hlavní i vedlejší) */
+  const [mood, setMood] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
   const [query, setQuery] = useState('');
   /* Sdílení ostrova: vlastní adresa /more-svetu/ostrov/<id>/ s kartou pro sdílení (SharePage). */
@@ -1515,6 +1521,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       setBoat(null);
       setSelected(null);
       setRegion(id);
+      setMood(null);
       setCurrent(null);
       setLens('mapa');
       setOnly(null);
@@ -1613,6 +1620,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       setSelected(null);
       setRegion(null);
       setCurrent(slug);
+      setMood(null);
       setLens('proudy');
       setOnly(null);
       setTouched(true);
@@ -1653,6 +1661,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   const startVoyage = useCallback(
     (id: string | null) => {
       stopSail();
+      setMood(null);
       const tr = id ? (trailById.get(id) ?? null) : null;
       // scénář ještě není stažený: stáhnout a vyplout, až dorazí (efekt níž zavolá tuto funkci znovu)
       if (tr && !tr.script && tr.scriptUrl) {
@@ -1730,6 +1739,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       setTaleHover(null);
       setLegend(false);
       setLens(id);
+      setMood(null);
       setTouched(true);
       writeUrl({ pohled: id === 'mapa' ? null : id, jen: flow, plavba: null, ostrov: null, kraj: null, proud: null });
     },
@@ -2589,6 +2599,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     else if (current) startCurrent(null);
     else if (only) toggleOnly(only);
     else if (region) focusRegion(null);
+    else if (mood) setMood(null);
     else if (immersive) exitImmersive();
     else return false;
     return true;
@@ -2819,10 +2830,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     if (lens === 'prisery') return litWorlds ? new Set(litWorlds) : null;
     if (lens === 'vraky' && wreckOpen) return new Set([wreckOpen.island]);
     // legenda: najetí na řádek zvýrazní ostrovy s hodnotou, klik je nechá pracovat samotné
+    if (lens === 'mapa' && mood && !keyHover) return new Set(islands.filter((i) => moodKeys(i).includes(mood)).map((i) => i.id));
     const value = lens === 'mapa' ? (keyHover ?? region) : lens === 'proudy' ? null : (keyHover ?? only);
     if (value) return new Set(islands.filter((i) => lensValues(i, lens).includes(value)).map((i) => i.id));
     return null;
-  }, [sel, activeTrail, scene, region, islands, current, currentStops, lens, keyHover, only, litWorlds, wreckOpen]);
+  }, [sel, activeTrail, scene, region, islands, current, currentStops, lens, keyHover, only, litWorlds, wreckOpen, mood]);
   const stopId = activeTrail && !sel ? (activeTrail.stops[stop] ?? null) : null;
   /* plavba ve scénách: značky pohledu jen u ostrovů scény */
   const sceneIslands = useMemo(() => (sceneSet ? islands.filter((i) => sceneSet.has(i.id)) : islands), [sceneSet, islands]);
@@ -3118,6 +3130,20 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         }
       }
     }
+    // nálady: pohled nemají, hledání jen zvýrazní ostrovy, které ji mají jako hlavní nebo vedlejší
+    const moods = new Map<string, { label: string; count: number }>();
+    for (const i of islands) {
+      for (const m of [i.mood.main, i.mood.second]) {
+        if (!m) continue;
+        const key = m.en.toLowerCase();
+        const cur = moods.get(key) ?? { label: t(m, locale), count: 0 };
+        cur.count += 1;
+        moods.set(key, cur);
+      }
+    }
+    for (const [key, m] of moods) {
+      out.push({ key: `nalada:${key}`, label: m.label.charAt(0).toUpperCase() + m.label.slice(1), find: m.label, lens: 'mapa', tag: cs ? 'nálada' : 'mood', count: m.count, value: `nalada:${key}` });
+    }
     return out;
   }, [islands, regions, legends, themes, locale]);
   const layerMatches = useMemo(() => {
@@ -3132,7 +3158,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   const chooseLayer = (h: LayerHit) => {
     setQuery('');
     setSearchOpen(false);
-    if (h.lens === 'mapa') focusRegion(h.value);
+    if (h.value.startsWith('nalada:')) {
+      chooseLens('mapa');
+      setMood(h.value.slice(7));
+      flyTo(fitAll());
+    } else if (h.lens === 'mapa') focusRegion(h.value);
     else if (h.lens === 'proudy' && h.value) startCurrent(h.value);
     else {
       chooseLens(h.lens);
@@ -3318,7 +3348,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                 return (
                   <li key={h.key} role="option" aria-selected="false">
                     <button type="button" style={r ? hueStyle(r.light, r.dark) : undefined} onMouseDown={(e) => e.preventDefault()} onClick={() => chooseLayer(h)}>
-                      {r ? <span className="sc-tab__dot" aria-hidden="true" /> : <LensIcon id={h.lens} />}
+                      {r ? <span className="sc-tab__dot" aria-hidden="true" /> : h.value.startsWith('nalada:') ? <span className="sc-search__mood" aria-hidden="true" /> : <LensIcon id={h.lens} />}
                       <span>{h.label}</span>
                       <span className="sc-search__arch">
                         {h.tag}
@@ -3958,6 +3988,23 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
           </div>
         ) : null}
 
+        {/* nálada z hledání: štítek s počtem ostrovů a křížkem (2026-12-04) */}
+        {mood && lens === 'mapa' && !activeTrail ? (
+          (() => {
+            const hit = layerIndex.find((h) => h.value === `nalada:${mood}`);
+            return (
+              <p className="sc-moodchip" role="status">
+                <span className="sc-moodchip__k">{locale === 'cs' ? 'Nálada' : 'Mood'}</span>
+                <span className="sc-moodchip__v">{hit?.label ?? mood}</span>
+                {hit ? <span className="sc-moodchip__n">{hit.count}</span> : null}
+                <button type="button" onClick={() => setMood(null)} aria-label={locale === 'cs' ? 'Zrušit zvýraznění nálady' : 'Clear the mood highlight'}>
+                  ×
+                </button>
+              </p>
+            );
+          })()
+        ) : null}
+
         {!touched ? (
           <p className="sc-hint" aria-hidden="true">
             {coarse
@@ -4174,7 +4221,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                   ['proudy', '/temata/', 'Proudy', 'témata.', 'Currents', 'themes.'],
                   ['vraky', '/hlubina-casu/', 'Vraky', 'fundamentální události. Čím hlouběji, tím dávněji; svatyně = mýtický čas.', 'Wrecks', 'fundamental events. The deeper, the older; a shrine = mythic time.'],
                   ['tajemstvi', '/galerie-triad/#hlavni-tajemstvi', 'Tajemství', 'co svět neřekne. Znak = druh tajemství, okraj koule = kdo drží klíč.', 'Mystery', 'what the world never tells. Sign = kind, rim of the orb = who holds the key.'],
-                  ['prisery', '/galerie-triad/', 'Příšery', 'motiv, který sdílejí tři sousední světy.', 'Monsters', 'a motif shared by three neighbouring worlds.'],
+                  ['prisery', '/galerie-triad/', 'Příšery', 'motiv, který sdílejí dva nebo tři sousední světy.', 'Monsters', 'a motif shared by two or three neighbouring worlds.'],
                 ] as Array<[LensId, string, string, string, string, string]>
               ).map(([id, href, labelCs, cs, labelEn, en]) => (
                 <div key={id}>

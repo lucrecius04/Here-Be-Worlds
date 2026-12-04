@@ -18,8 +18,9 @@
 }
 
 @media print {
-  :root,
-  html[data-theme='dark'] {
+  /* noční tisk plakátu Moře světů (data-print-theme="dark") nechává barvy noci */
+  :root:not([data-print-theme='dark']),
+  html[data-theme='dark']:not([data-print-theme='dark']) {
     --color-paper: #fff;
     --color-tile: #fff;
     --color-band: transparent;
@@ -38,10 +39,17 @@
     font-size: 9pt;
   }
 
-  html,
-  body {
+  html:not([data-print-theme='dark']),
+  html:not([data-print-theme='dark']) body {
     background: #fff !important;
     color: #111;
+  }
+
+  html[data-print-theme='dark'],
+  html[data-print-theme='dark'] body {
+    background: var(--color-paper) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   /* Rám obrazovky (flex sloupce, oříznutí, výška okna) by na papíře text uřízl za první stránkou. */
