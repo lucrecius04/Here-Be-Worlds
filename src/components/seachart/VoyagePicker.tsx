@@ -56,6 +56,8 @@ export default function VoyagePicker({
   open,
   setOpen,
   onPick,
+  onPrefetch,
+  loading = false,
   locale,
 }: {
   trails: VoyageItem[];
@@ -66,6 +68,10 @@ export default function VoyagePicker({
   open: boolean;
   setOpen: (v: boolean) => void;
   onPick: (id: string | null) => void;
+  /** Najetí na plavbu: stáhnout scénář dopředu, aby vyplutí nečekalo. */
+  onPrefetch?: (id: string) => void;
+  /** Scénář se stahuje (tlačítko to ukáže). */
+  loading?: boolean;
   locale: 'cs' | 'en';
 }) {
   const cs = locale === 'cs';
@@ -102,6 +108,8 @@ export default function VoyagePicker({
         className="sc-voyage-pick__btn"
         aria-expanded={open}
         aria-controls="sc-voyages"
+        aria-busy={loading || undefined}
+        data-loading={loading || undefined}
         onClick={() => setOpen(!open)}
       >
         {current ? t(current.title, locale) : cs ? 'Vyber putování' : 'Choose a journey'}
@@ -128,6 +136,8 @@ export default function VoyagePicker({
               type="button"
               className={`sc-voyages__guide${intro.id === voyage ? ' is-current' : ''}`}
               aria-current={intro.id === voyage ? 'true' : undefined}
+              onPointerEnter={() => onPrefetch?.(intro.id)}
+              onFocus={() => onPrefetch?.(intro.id)}
               onClick={() => {
                 setOpen(false);
                 onPick(intro.id);
@@ -154,6 +164,8 @@ export default function VoyagePicker({
                   type="button"
                   className={`sc-voyages__item${tr.id === voyage ? ' is-current' : ''}`}
                   aria-current={tr.id === voyage ? 'true' : undefined}
+                  onPointerEnter={() => onPrefetch?.(tr.id)}
+                  onFocus={() => onPrefetch?.(tr.id)}
                   onClick={() => {
                     setOpen(false);
                     onPick(tr.id);

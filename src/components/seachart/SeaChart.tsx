@@ -108,10 +108,14 @@ type Trail = {
   stops: string[];
   /** Kresby putování (vinětky v deníku). */
   images: TrailImage[];
-  /** Plavba ve scénách (schválený scénář, src/lib/voyage-scenes.ts); bez něj putování na Moři plout nejde. */
-  script: VoyageScript | null;
+  /**
+   * Adresa scénáře plavby (schválený scénář, src/lib/sea-voyages.ts); bez něj putování na Moři plout nejde.
+   * Scénář se stáhne až po vyplutí (2026-12-04) a pak je v `script`.
+   */
+  scriptUrl: string | null;
+  script?: VoyageScript | null;
   /** Neschválený scénář: jen s ?navrh v adrese (náhled pro majitele), loď pak pluje v jeho pořadí. */
-  draft?: { script: VoyageScript; stops: string[] } | null;
+  draft?: { stops: string[]; scriptUrl: string } | null;
   /** Úvodní plavba „Jak plout po Moři“: průvodce mapou bez eseje (není v rejstříku plaveb ani v kotvách). */
   intro?: boolean;
 };
@@ -176,7 +180,7 @@ const cs = (locale: 'cs' | 'en') => locale === 'cs';
 function onwardTrails(trail: Trail, all: Trail[]): Trail[] {
   const port = trail.stops[trail.stops.length - 1];
   return all
-    .filter((tr) => tr.id !== trail.id && tr.script && tr.stops.includes(port))
+    .filter((tr) => tr.id !== trail.id && tr.scriptUrl && tr.stops.includes(port))
     .sort((a, b) => a.stops.indexOf(port) - b.stops.indexOf(port) || a.stops.length - b.stops.length)
     .slice(0, 3);
 }
@@ -774,7 +778,7 @@ function SceneView({
   );
 }
 
-export default function SeaChart({ base, islands: allIslands, regions, trails: allTrails, intro: guide, themes, rose, empty, waves, stamp, daily, wrecks, legends: allLegends, charting: realCharting, fresh: realFresh, preview }: Props) {
+export default function SeaChart({ base, islands: allIslands, regions, trails: allTrails, intro: rawGuide, themes, rose, empty, waves, stamp, daily, wrecks, legends: allLegends, charting: realCharting, fresh: realFresh, preview }: Props) {
   const locale = useLocale();
   /* příšery: schválené legendy, s ?navrh v adrese i návrhy (jen prohlížeč toho, kdo ho zapne) */
   const [draftLegends, setDraftLegends] = useState(false);
@@ -782,10 +786,35 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     setDraftLegends(new URLSearchParams(window.location.search).has('navrh'));
   }, []);
   const legends = useMemo(() => allLegends.filter((l) => l.approved || draftLegends), [allLegends, draftLegends]);
+  /* scénáře plaveb se stahují až po vyplutí (2026-12-04): adresa → scénář */
+  const [scripts, setScripts] = useState<Record<string, VoyageScript>>({});
+  const scriptLoads = useRef(new Map<string, Promise<VoyageScript | null>>());
+  const loadScript = useCallback((url: string) => {
+    let p = scriptLoads.current.get(url);
+    if (!p) {
+      p = fetch(url)
+        .then((r) => (r.ok ? (r.json() as Promise<VoyageScript>) : null))
+        .catch(() => null)
+        .then((sc) => {
+          if (sc) setScripts((m) => ({ ...m, [url]: sc }));
+          else scriptLoads.current.delete(url);
+          return sc;
+        });
+      scriptLoads.current.set(url, p);
+    }
+    return p;
+  }, []);
   /* plavby ve scénách: s ?navrh i neschválené scénáře (náhled pro majitele před schválením) */
   const trails = useMemo(
-    () => (draftLegends ? allTrails.map((tr) => (tr.draft ? { ...tr, script: tr.draft.script, stops: tr.draft.stops } : tr)) : allTrails).filter((tr) => tr.script),
-    [allTrails, draftLegends],
+    () =>
+      (draftLegends ? allTrails.map((tr) => (tr.draft ? { ...tr, scriptUrl: tr.draft.scriptUrl, stops: tr.draft.stops } : tr)) : allTrails)
+        .filter((tr) => tr.scriptUrl)
+        .map((tr) => ({ ...tr, script: scripts[tr.scriptUrl!] ?? null })),
+    [allTrails, draftLegends, scripts],
+  );
+  const guide = useMemo(
+    () => (rawGuide ? { ...rawGuide, script: rawGuide.scriptUrl ? (scripts[rawGuide.scriptUrl] ?? null) : null } : null),
+    [rawGuide, scripts],
   );
   /* postupné odkrývání: s ?navrh náhled (předposlední svět atlasu jako mapovaný, poslední jako nově zmapovaný) */
   const charting = realCharting ?? (draftLegends && preview ? preview.charting : null);
@@ -1606,11 +1635,25 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     [sortedThemes, current, startCurrent],
   );
 
+  /** Plavba, která čeká na stažení scénáře. */
+  const wantVoyage = useRef<string | null>(null);
+  const [voyageLoading, setVoyageLoading] = useState(false);
   const startVoyage = useCallback(
     (id: string | null) => {
       stopSail();
       const tr = id ? (trailById.get(id) ?? null) : null;
-      const wasScript = voyage ? Boolean(trailById.get(voyage)?.script) : false;
+      // scénář ještě není stažený: stáhnout a vyplout, až dorazí (efekt níž zavolá tuto funkci znovu)
+      if (tr && !tr.script && tr.scriptUrl) {
+        wantVoyage.current = tr.id;
+        setVoyageLoading(true);
+        loadScript(tr.scriptUrl).then((sc) => {
+          if (!sc && wantVoyage.current === tr.id) wantVoyage.current = null;
+          setVoyageLoading(false);
+        });
+        return;
+      }
+      wantVoyage.current = null;
+      const wasScript = voyage ? Boolean(trailById.get(voyage)?.scriptUrl) : false;
       setVoyage(tr ? tr.id : null);
       if (tr || wasScript) {
         // plavba je opačný řez než pohled: začíná na čisté mapě (plavba ve scénách pak zapíná pohled scény)
@@ -1638,7 +1681,20 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       padBottomRef.current = tr && narrow ? Math.round(size.h * 0.5) : 0;
       flyTo(tr ? routeView(tr.intro ? { ...tr, stops: islands.map((i) => i.id) } : tr) : fitAll());
     },
-    [stopSail, trailById, flyTo, routeView, fitAll, narrow, short, voyage, islands, size.h],
+    [stopSail, trailById, flyTo, routeView, fitAll, narrow, short, voyage, islands, size.h, loadScript],
+  );
+  /* vyplout, jakmile dorazí scénář plavby, o kterou si čtenář řekl */
+  useEffect(() => {
+    const id = wantVoyage.current;
+    if (id && trailById.get(id)?.script) startVoyage(id);
+  }, [trailById, startVoyage]);
+  /** Stáhnout scénář dopředu (najetí na plavbu v rejstříku), aby vyplutí nečekalo. */
+  const prefetchVoyage = useCallback(
+    (id: string) => {
+      const url = trailById.get(id)?.scriptUrl;
+      if (url) loadScript(url);
+    },
+    [trailById, loadScript],
   );
 
   /** Zapnout pohled: plavba, karta, kraj i filtr skončí, místo na mapě zůstává. */
@@ -1724,7 +1780,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
 
   const pickIsland = useCallback(
     (id: string, fly = false) => {
-      if (activeTrail?.script) {
+      if (activeTrail?.scriptUrl) {
         // plavba ve scénách: jen karta ostrova; pohled scény, kamera ani plavba se nemění
         if (!byId.has(id)) return;
         setSelected(id);
@@ -3086,6 +3142,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
           open={voyagesOpen}
           setOpen={setVoyagesOpen}
           onPick={startVoyage}
+          onPrefetch={prefetchVoyage}
+          loading={voyageLoading}
           locale={locale}
         />
         {/* předchozí a další proud v liště, aby byly vidět i se sbalenou legendou (2026-12-01, majitel) */}
@@ -3633,7 +3691,17 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                   </span>
                 </button>
               ) : null}
-              <button type="button" className="sc-key__more" onClick={() => setLegend((v) => !v)} aria-expanded={legend} aria-controls="sc-legend">
+              <button
+                type="button"
+                className="sc-key__more"
+                onClick={() => {
+                  // na telefonu by rozbalená legenda zakryla velkou nápovědu: sbalit ji
+                  if (!legend && (narrow || short)) setKeyOpen(false);
+                  setLegend(!legend);
+                }}
+                aria-expanded={legend}
+                aria-controls="sc-legend"
+              >
                 {locale === 'cs' ? 'Jak mapu číst' : 'How to read the chart'} <span aria-hidden="true">→</span>
               </button>
             </>
@@ -3990,8 +4058,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                 </dt>
                 <dd>
                   {locale === 'cs'
-                    ? 'Pohledy nad mapou: každý ukáže přes všechny ostrovy jedinou vrstvu. Počasí je vyhlídka světa od slunce naděje po bouři zoufalství, Moc původ moci, Řád struktura společnosti, Tajemství hlavní tajemství, Vody morálka, Kompas realita, Proudy téma a Vraky fundamentální události, na kterých svět stojí: vrak leží na lince hloubky podle toho, jak dávno se to stalo, zatopená svatyně patří mýtickému času. Legenda vpravo dole patří vždy k zapnutému pohledu; klik na její řádek nechá vidět jen ostrovy s tou hodnotou.'
-                    : 'The lenses above the chart each show a single layer across all islands. Weather is a world’s outlook, from the sunshine of hope to the storm of despair, Power its source of power, Order its societal order, Mystery its ultimate mystery, Waters its morality, Compass its reality, Currents a theme and Wrecks the fundamental events a world stands on: a wreck lies on the depth line matching how long ago it happened, a sunken shrine belongs to mythic time. The legend in the lower right always belongs to the active lens; click a row to see only the islands with that value.'}
+                    ? 'Pohledy nad mapou: každý ukáže přes všechny ostrovy jedinou vrstvu. Nad ostrovem stojí Moc (původ moci) a Řád (struktura společnosti). Souřadnice: Počasí je vyhlídka světa od slunce naděje po bouři zoufalství, Vody morálka a Kompas realita. Mezi ostrovy tečou Proudy, témata, která ostrovy sdílejí. Pod hladinou leží Vraky, fundamentální události, na kterých svět stojí (vrak leží na lince hloubky podle toho, jak dávno se to stalo, zatopená svatyně patří mýtickému času), Tajemství, tedy to, co svět nikdy neřekne, a Příšery, motivy, které sdílejí tři sousední světy. Legenda vpravo dole patří vždy k zapnutému pohledu; klik na její řádek nechá vidět jen ostrovy s tou hodnotou.'
+                    : 'The lenses above the chart each show a single layer across all islands. Above the island stand Power (the source of power) and Order (societal order). Coordinates: Weather is a world’s outlook, from the sunshine of hope to the storm of despair, Waters its morality and Compass its reality. Between the islands flow Currents, the themes islands share. Below the surface lie Wrecks, the fundamental events a world stands on (a wreck lies on the depth line matching how long ago it happened, a sunken shrine belongs to mythic time), Mystery, what a world never tells, and Monsters, motifs shared by three neighbouring worlds. The legend in the lower right always belongs to the active lens; click a row to see only the islands with that value.'}
                 </dd>
               </div>
               <div>
@@ -4013,7 +4081,9 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                   </svg>
                 </dt>
                 <dd>
-                  {locale === 'cs' ? 'Zlatá trasa: plavba po putování od přístavu k přístavu.' : 'Golden route: a voyage along a journey, from harbour to harbour.'}
+                  {locale === 'cs'
+                    ? 'Zlatá trasa: plavba po putování od přístavu k přístavu. Lodní deník vlevo provází esejí scénu po scéně a u ostrovů zapíná pohled, který její myšlenku dokládá. Všechny plavby najdeš v liště pod Plavba.'
+                    : 'Golden route: a voyage along a journey, from harbour to harbour. The ship’s log on the left follows the essay scene by scene and turns on the lens that proves its point. All voyages are under Voyage in the toolbar.'}
                 </dd>
               </div>
               <div>

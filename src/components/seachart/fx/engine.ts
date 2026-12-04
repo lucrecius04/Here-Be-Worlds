@@ -4,7 +4,7 @@
  * malíři v `paint-weather.ts` a `paint-lenses.ts`.
  *
  * Dvě vrstvy, každá má svou práci:
- *   - mlha (nálada a barva hodnoty): zrnitá razítka setřené tuše, předkreslená jednou pro každou barvu;
+ *   - mlha (atmosféra a barva hodnoty): zrnitá razítka setřené tuše, předkreslená jednou pro každou barvu;
  *   - čára (informace): vždy ostrá, stálé tloušťky na obrazovce (0,75 / 1,1 / 1,6 px), kreslená po dávkách:
  *     jedna cesta na barvu a sílu přes všechny ostrovy.
  * Poloha se hýbe plynule, kresba se „chvěje“ jen pár krát za sekundu; každý ostrov má fázi ze svého semínka.

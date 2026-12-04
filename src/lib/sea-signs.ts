@@ -1,15 +1,18 @@
 /**
- * Znaky na Mapě známých světů (2026-11-28, návrh schválil majitel): každá kategorie atlasu dostane jeden prvek,
+ * Znaky Moře světů (od 2026-11-28, návrhy schválil majitel): každá kategorie atlasu má jeden pohled a jeden prvek,
  * který ke staré námořní mapě přirozeně patří. Jen převodní tabulky a slovník, bez dat atlasu (smí do prohlížeče).
+ * Stav k 2026-12-04, v pořadí lišty pohledů (`LENSES`, skupiny `LENS_GROUPS`):
  *
- * - Vyhlídka (souřadnice) → počasí nad ostrovem, pět stupňů od slunce po bouři (2026-12-03, majitel; do té doby
- *   pět podnebí z 21 nálad).
- * - Původ moci → dominanta ostrova (šest rytých značek jako na starých mapách).
- * - Poznatelnost (souřadnice) → jak velký kus břehu leží v mlze.
- * - Druh hlavního tajemství → co v mlze prosvítá; kdo mezeru drží → jak ji kartograf zakreslil.
- * - Morálka (souřadnice) → úskalí a mělčiny kolem ostrova.
- * - Realita (souřadnice) → bludný kompas (odchylka střelky).
- * - Témata → mořské proudy mezi ostrovy (vrstva mapy a úseky plavby).
+ * - Ostrovy (výchozí): velikost = prostorový dosah, souostroví = více rovin, linky hloubky = paměť, tečkovaná = mýtus.
+ * - Moc = původ moci → dominanta ostrova (šest rytých značek jako na starých mapách).
+ * - Řád = struktura společnosti → šest řádů se značkou (`ORDERS`).
+ * - Počasí = Vyhlídka (souřadnice) → pět stupňů od slunce po bouři (2026-12-03, majitel; do té doby pět podnebí
+ *   z 21 nálad).
+ * - Vody = Morálka (souřadnice) → tři linky kolem ostrova od hladké po víry.
+ * - Kompas = Realita (souřadnice) → růžice s odchylkou střelky.
+ * - Proudy = témata → mořské proudy mezi ostrovy (i úseky plavby, `sailFlow`).
+ * - Vraky = fundamentální události (`sea-wrecks.json`), Tajemství = druh tajemství a kdo drží mezeru (koule na severu
+ *   ostrova), Příšery = motiv tří sousedních světů (`sea-legends.json`).
  */
 import type { LocalizedString } from '../schemas/world';
 

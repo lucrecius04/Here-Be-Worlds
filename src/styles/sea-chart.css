@@ -5274,3 +5274,26 @@ html.sc-locked body {
     gap: 0.6rem;
   }
 }
+
+/* scénář plavby se stahuje (2026-12-04): tlačítko Plavba krátce pulzuje, než loď vypluje */
+.sc-voyage-pick__btn[data-loading] {
+  animation: sc-voyage-loading 0.9s ease-in-out infinite alternate;
+}
+@keyframes sc-voyage-loading {
+  to {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-voyage-pick__btn[data-loading] {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* telefon: otevřená velká nápověda je list přes spodek mapy; ovládání a legenda by ho zakrývaly (2026-12-04) */
+@media (max-width: 720px), (max-height: 540px) and (pointer: coarse) {
+  .sc-stage:has(.sc-legend) .sc-controls {
+    display: none;
+  }
+}
