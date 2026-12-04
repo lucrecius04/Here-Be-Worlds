@@ -941,6 +941,14 @@ export default function ComparePage({
   const [imageBusy, setImageBusy] = useState(false);
   const [recent, setRecent] = useState<string[][]>([]);
   const [pageUrl, setPageUrl] = useState('');
+  /* tisk Srovnání na šířku: výchozí @page až za print.css, aby podle něj prohlížeč spočítal i šířku sazby */
+  useEffect(() => {
+    const style = document.createElement('style');
+    style.media = 'print';
+    style.textContent = '@page { size: A4 landscape; margin: 13mm 15mm 16mm; }';
+    document.head.appendChild(style);
+    return () => style.remove();
+  }, []);
   const [factFilter, setFactFilter] = useState<FactFilter>('all');
   const [activePairKey, setActivePairKey] = useState<string | null>(null);
   const [addingThird, setAddingThird] = useState(false);
@@ -1283,15 +1291,17 @@ export default function ComparePage({
                       {uiT('compare.addThird', locale)}
                     </button>
                   ) : null}
-                  <button type="button" className="cmp-textbtn" onClick={shareComparison}>
-                    {shareDone ? uiT('compare.shareDone', locale) : uiT('compare.share', locale)}
-                  </button>
-                  <button type="button" className="cmp-textbtn" onClick={saveImage} disabled={imageBusy}>
-                    {imageBusy ? uiT('compare.imageBusy', locale) : uiT('compare.saveImage', locale)}
-                  </button>
-                  <button type="button" className="cmp-textbtn" onClick={() => window.print()}>
-                    {uiT('compare.print', locale)}
-                  </button>
+                  <div className="cmp-actions__more">
+                    <button type="button" className="cmp-textbtn" onClick={shareComparison}>
+                      {shareDone ? uiT('compare.shareDone', locale) : uiT('compare.share', locale)}
+                    </button>
+                    <button type="button" className="cmp-textbtn" onClick={saveImage} disabled={imageBusy}>
+                      {imageBusy ? uiT('compare.imageBusy', locale) : uiT('compare.saveImage', locale)}
+                    </button>
+                    <button type="button" className="cmp-textbtn" onClick={() => window.print()}>
+                      {uiT('compare.print', locale)}
+                    </button>
+                  </div>
                 </div>
               ) : null}
             </div>

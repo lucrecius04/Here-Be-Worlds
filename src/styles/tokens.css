@@ -24,6 +24,8 @@
   --color-night-line: #1c2540;
   --color-night-soft: #c9ceda;
   --color-night-kicker: #e5be7e;
+  /* zlatý štítek na papíře (Podoba, Povaha na Srovnání); ve tmavém motivu zlato noci */
+  --color-gold-ink: #8b6a2b;
   --color-night-button: #f4f1ea;
   /* akcent na noci (odkazy na nočních plochách i ve světlém režimu) = akcent tmavého motivu */
   --color-night-accent: #9db0ff;
@@ -79,6 +81,7 @@
   --color-night-ink: #ece8e0;
   --color-night-muted: #8e97ad;
   --color-night-line: #1a2238;
+  --color-gold-ink: #e5be7e;
   --color-bar: #283149;
   --shadow-lift: 0 0 0 1px #1f2840;
   --masthead-wash: 10%;

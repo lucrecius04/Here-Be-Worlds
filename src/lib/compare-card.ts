@@ -121,15 +121,25 @@ export function compareCardSvg(data: CompareCardData): string {
     y += data.worlds.length > 2 ? 40 : 46;
   }
 
-  /* znak příbuznosti, stupeň, pruh a věta */
-  const emY = data.worlds.length > 2 ? 345 : 330;
-  parts.push(emblem(left + 92, emY, 58, pair));
+  /* znak příbuznosti, stupeň, pruh a věta; u tří světů nad stupněm jména dvojice, ke které verdikt patří */
+  const three = data.worlds.length > 2;
+  const emY = three ? 296 : 330;
+  const emR = three ? 46 : 58;
+  parts.push(emblem(left + 80, emY, emR, pair));
+  let gy = emY + 128;
+  if (three) {
+    const ny = emY + emR + 40;
+    parts.push(
+      `<text x="${left}" y="${ny}" font-family="${SANS}" font-size="17" font-weight="500" fill="${INK}"><tspan fill="${pair.a.hue}">■</tspan> ${esc(cut(pair.a.name, 22))}<tspan fill="${MUTED}">  ×  </tspan><tspan fill="${pair.b.hue}">■</tspan> ${esc(cut(pair.b.name, 22))}</text>`,
+    );
+    gy = ny + 58;
+  }
   parts.push(
-    `<text x="${left}" y="${emY + 128}" font-family="${DISPLAY}" font-size="${pair.levelWord.length > 14 ? 50 : 60}" font-weight="700" fill="${INK}">${esc(pair.levelWord)}</text>`,
+    `<text x="${left}" y="${gy}" font-family="${DISPLAY}" font-size="${pair.levelWord.length > 14 ? 50 : 60}" font-weight="700" fill="${INK}">${esc(pair.levelWord)}</text>`,
   );
-  parts.push(ticks(left, emY + 148, pair.level, 30, 7, 5));
+  parts.push(ticks(left, gy + 20, pair.level, 30, 7, 5));
   parts.push(
-    `<text x="${left}" y="${emY + 196}" font-family="${DISPLAY}" font-size="21" font-style="italic" fill="${SOFT}">${esc(cut(data.reading, 48))}</text>`,
+    `<text x="${left}" y="${gy + 66}" font-family="${DISPLAY}" font-size="21" font-style="italic" fill="${SOFT}">${esc(cut(data.reading, 48))}</text>`,
   );
 
   /* vpravo: dělicí linka */
