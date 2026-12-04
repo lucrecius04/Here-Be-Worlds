@@ -12,6 +12,8 @@ const base = import.meta.env.BASE_URL;
 const chapterCards = chapters.map((c) => ({
   id: c.id,
   title: c.title,
+  // krátké jméno kraje jako na Moři světů (Historické světy, Metafyzické světy), jinak celý název
+  short: (c as { short?: { en: string; cs?: string } }).short,
   thesis: c.thesis,
   accent: c.accent,
   count: worlds.filter((w) => w.chapterId === c.id && !w.draft).length,

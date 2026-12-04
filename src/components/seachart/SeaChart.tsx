@@ -4543,42 +4543,45 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       </div>
       </div>
 
-      <section className="sc-list" aria-labelledby="sc-list-title">
-        <div className="sc-list__head">
-          <h2 id="sc-list-title" className="sc-list__title">
-            {locale === 'cs' ? 'Ostrovy podle krajů' : 'Islands by region'}
+      {/* seznam ostrovů ve stejné podobě jako Zmapované světy na titulní straně (2026-12-04, majitel) */}
+      <section className="hp-index sc-list" aria-labelledby="sc-list-title">
+        <div className="hp-section-head">
+          <h2 id="sc-list-title" className="hp-h2">
+            {uiT('home2.index', locale)}
           </h2>
-          <a className="sc-list__poster" href={withBase(base, '/more-svetu/plakat/')}>
-            {locale === 'cs' ? 'Moře jako plakát' : 'The sea as a poster'} <span aria-hidden="true">→</span>
+          <a className="hp-link" href={withBase(base, '/more-svetu/plakat/')}>
+            {locale === 'cs' ? 'Moře jako plakát →' : 'The sea as a poster →'}
           </a>
         </div>
-        <div className="sc-list__grid">
+        <div className="hp-index__grid">
           {regions.map((r) => (
-            <div key={r.id} className="sc-list__group" style={hueStyle(r.light, r.dark)}>
-              <h3>
-                {t(r.short ?? r.title, locale)} <span>{r.count}</span>
-              </h3>
-              <ul>
-                {islands
-                  .filter((i) => i.chapterId === r.id)
-                  .sort((a, b) => t(a.title, locale).localeCompare(t(b.title, locale), 'cs'))
-                  .map((i) => (
-                    <li key={i.id}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          pick(i.id);
-                          wrapRef.current?.scrollIntoView({
-                            behavior: reduced() ? 'auto' : 'smooth',
-                            block: 'center',
-                          });
-                        }}
-                      >
-                        {t(i.title, locale)}
-                      </button>
-                    </li>
-                  ))}
-              </ul>
+            <div key={r.id} className="hp-index__col" style={hueStyle(r.light, r.dark)}>
+              <a className="hp-tab" href={withBase(base, `/chapters/${r.id}/`)}>
+                {t(r.short ?? r.title, locale)} · {r.count}
+              </a>
+              <div className="hp-index__body">
+                <ul className="hp-index__list">
+                  {islands
+                    .filter((i) => i.chapterId === r.id)
+                    .sort((a, b) => t(a.title, locale).localeCompare(t(b.title, locale), 'cs'))
+                    .map((i) => (
+                      <li key={i.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            pick(i.id);
+                            wrapRef.current?.scrollIntoView({
+                              behavior: reduced() ? 'auto' : 'smooth',
+                              block: 'center',
+                            });
+                          }}
+                        >
+                          <span>{t(i.title, locale)}</span>
+                        </button>
+                      </li>
+                    ))}
+                </ul>
+              </div>
             </div>
           ))}
         </div>

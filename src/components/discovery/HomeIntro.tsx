@@ -16,6 +16,7 @@ import { buildSky, windingPath } from '../../lib/sky';
 export type ChapterCardData = {
   id: string;
   title: LocalizedString;
+  short?: LocalizedString;
   thesis: LocalizedString;
   accent: { light: string; dark: string };
   count: number;
@@ -443,7 +444,8 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               return (
                 <div key={chapter.id} id={`rejstrik-${chapter.id}`} className="hp-index__col" style={hueVars(chapter.accent)}>
                   <a className="hp-tab" href={withBase(base, `/chapters/${chapter.id}/`)} title={t(chapter.title, locale)}>
-                    {uiT(SKY_NAME[chapter.id] ?? '', locale) || t(chapter.title, locale)} · {items.length}
+                    {/* celé jméno archetypu jako kraje na Moři světů (2026-12-04, majitel) */}
+                    {t(chapter.short ?? chapter.title, locale)} · {items.length}
                   </a>
                   <div className="hp-index__body">
                     <ul className="hp-index__list">

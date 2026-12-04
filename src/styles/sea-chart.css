@@ -1526,104 +1526,44 @@
 }
 
 /* ---------- seznam pod mapou ---------- */
-.sc-list {
-  padding-top: 2.5rem;
-}
-
-.sc-list__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  margin: 0 0 1.25rem;
-}
-
-.sc-list__poster,
 .sc-legend__poster {
+  display: block;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-line);
   font-family: var(--font-sans);
   font-size: 0.875rem;
   color: var(--color-accent);
   text-decoration: none;
 }
 
-.sc-list__poster:hover,
 .sc-legend__poster:hover {
   text-decoration: underline;
 }
 
-.sc-legend__poster {
-  display: block;
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--color-line);
+/* Zmapované světy pod mapou: podoba z titulní strany (`.hp-index` v home-page.css), jen položky jsou tlačítka,
+   která ostrov najdou na mapě (2026-12-04, majitel) */
+.sc-list.hp-index {
+  padding-top: 3.5rem;
 }
 
-.sc-list__title {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--sc-muted);
-}
-
-/* všech sedm krajů v jedné řadě (2026-12-04: Metafyzické světy dřív visely samy na druhém řádku) */
-.sc-list__grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 1.5rem 1.25rem;
-}
-
-@media (max-width: 1100px) {
-  .sc-list__grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 720px) {
-  .sc-list__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.sc-list__group h3 {
-  margin: 0 0 0.5rem;
-  padding-top: 0.55rem;
-  border-top: 2px solid var(--hue);
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--sc-ink);
-}
-
-.sc-list__group h3 span {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--sc-muted);
-}
-
-.sc-list__group ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sc-list__group button {
-  padding: 0.18rem 0;
+.sc-list .hp-index__list button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.1875rem 0;
   border: 0;
   background: none;
   font-family: var(--font-sans);
   font-size: 0.875rem;
-  color: var(--sc-ink);
+  line-height: 1.35;
+  color: var(--color-ink);
   text-align: left;
   cursor: pointer;
 }
 
-.sc-list__group button:hover,
-.sc-list__group button:focus-visible {
+.sc-list .hp-index__list button:hover,
+.sc-list .hp-index__list button:focus-visible {
   color: var(--color-accent);
 }
 
