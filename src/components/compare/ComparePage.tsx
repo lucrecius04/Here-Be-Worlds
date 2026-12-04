@@ -1372,10 +1372,8 @@ function WorldSlot({
         <p className="cmp-slot__years">{selected.yearRange}</p>
         <p className="cmp-slot__core display">{t(selected.core, locale)}</p>
         <div className="cmp-slot__tools">
-            {[
-              { href: `/worlds/${selected.id}/`, label: uiT('compare.openCard', locale) },
-              { href: `/worlds/${selected.id}/?view=chronicle`, label: uiT('compare.openChronicle', locale) },
-            ].map((link) => (
+            {/* na stránku světa vede název nahoře, tady jen kronika */}
+            {[{ href: `/worlds/${selected.id}/?view=chronicle`, label: uiT('compare.openChronicle', locale) }].map((link) => (
               <a key={link.href} className="cmp-go" href={withBase(base, link.href)}>
                 <span className="cmp-go__dot" aria-hidden="true" />
                 <span className="cmp-go__label">{link.label}</span>

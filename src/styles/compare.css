@@ -1887,6 +1887,11 @@ html[data-theme='dark'] .cmp-slot__option {
 
 /* stejná hodnota u všech světů: jedna buňka přes sloupce */
 .cmp-cell.is-merged {
+  text-align: center;
+}
+
+/* sdílená hodnota uprostřed přes oba sloupce, upřesnění každého světa zůstává ve svém sloupci */
+.cmp-cell.is-merged .cmp-cell__subs {
   text-align: left;
 }
 
