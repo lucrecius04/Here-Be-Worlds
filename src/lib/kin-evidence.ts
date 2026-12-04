@@ -113,17 +113,8 @@ export function pillarEvidence(key: PillarKey, a: World, b: World, ctx: Evidence
     if (ev.triad.dilemma) items.push(label(kinLabels.dilemma, ka.dilemma, locale));
     if (ev.triad.mystery) items.push(label(kinLabels.mystery, ka.mystery, locale));
     if (items.length) return cap(items);
-    /* bez shody: všechny tři části triády, ať je vidět, že se světy rozcházejí v každé */
-    const part = (leadKey: string, group: Record<string, LocalizedString>, x: string, y: string) =>
-      `${uiT(leadKey, locale)} ${versus(label(group, x, locale), label(group, y, locale))}`;
-    return {
-      items: [
-        part('compare.riftSin', kinLabels.sin, ka.sin, kb.sin),
-        part('compare.riftDilemma', kinLabels.dilemma, ka.dilemma, kb.dilemma),
-        part('compare.riftMystery', kinLabels.mystery, ka.mystery, kb.mystery),
-      ],
-      muted: true,
-    };
+    /* bez shody stačí jedna krátká věta, jednotlivé typy rozvádí oddíl Triáda (2026-12-04, majitel: stručně) */
+    return none(uiT('compare.evTriadNone', locale));
   }
 
   const items = ev.narration.techniques.map((id) => (kinLabels.technique[id] ? t(kinLabels.technique[id].label, locale) : id));

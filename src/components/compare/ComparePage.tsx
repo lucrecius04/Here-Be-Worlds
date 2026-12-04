@@ -308,19 +308,6 @@ function Threads({
   return (
     <div className="cmp-loom" style={{ '--thread-a': hueA, '--thread-b': hueB } as CSSProperties}>
       <p className="cmp-loom__reading display">{kinReading(halves, locale)}</p>
-      <div className="cmp-thread cmp-loom__ends" aria-hidden="true">
-        <span className="cmp-thread__label" />
-        <span className="cmp-loom__names">
-          <span>
-            <Mark hue={hueA} />
-            {t(a.gameTitle, locale)}
-          </span>
-          <span>
-            {t(b.gameTitle, locale)}
-            <Mark hue={hueB} />
-          </span>
-        </span>
-      </div>
       {(['look', 'nature'] as const).map((half) => (
         <div key={half} className="cmp-loom__half">
           <div className="cmp-loom__group">
@@ -330,7 +317,7 @@ function Threads({
               <span className="cmp-loom__group-word">{uiT(`compare.kinLevel${halves[half]}`, locale)}</span>
             </span>
           </div>
-          {group(half).map((pillar) => {
+          {group(half).map((pillar, at) => {
             const strength = pillarStrength(score[pillar.key], pillar.max);
             const evidence = pillarEvidence(pillar.key, a, b, ctx);
             const index = order;
@@ -338,7 +325,7 @@ function Threads({
             return (
               <a
                 key={pillar.key}
-                className={`cmp-thread is-${strength.toLowerCase()}`}
+                className={`cmp-thread is-${strength.toLowerCase()}${at === 0 ? ' has-ends' : ''}`}
                 href={`#${PILLAR_ANCHOR[pillar.key]}`}
                 style={{ '--i': index } as CSSProperties}
               >
@@ -350,6 +337,13 @@ function Threads({
                   <span className="cmp-thread__strength">{uiT(`compare.strength${strength}`, locale)}</span>
                 </span>
                 <span className="cmp-thread__line">
+                  {/* jména světů stojí na koncích prvního vlákna každé trojice (dřív samostatný řádek) */}
+                  {at === 0 ? (
+                    <>
+                      <span className="cmp-thread__end cmp-thread__end--a">{t(a.gameTitle, locale)}</span>
+                      <span className="cmp-thread__end cmp-thread__end--b">{t(b.gameTitle, locale)}</span>
+                    </>
+                  ) : null}
                   <span className="cmp-thread__cord" aria-hidden="true" />
                   <span className={`cmp-thread__ev${evidence.muted ? ' is-muted' : ''}`}>
                     {evidence.lead ? <span className="cmp-thread__lead">{evidence.lead} </span> : null}
@@ -365,6 +359,46 @@ function Threads({
               </a>
             );
           })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+type VennRow = { key: string; owners: number[]; label: string; href: string; note?: string };
+
+/**
+ * Dva světy: Jen první · Společné · Jen druhý (2026-12-04, majitel: přehledně, bez mřížky teček).
+ * Prostřední sloupec je společný, podbarvený a s linkou z barvy jednoho světa do barvy druhého.
+ */
+function Venn({ worlds, hues, rows, locale }: { worlds: World[]; hues: string[]; rows: VennRow[]; locale: Locale }) {
+  const cols = [
+    { id: 'a', head: uiT('compare.onlyIn', locale).replace('{v}', t(worlds[0].gameTitle, locale)), items: rows.filter((r) => r.owners.length === 1 && r.owners[0] === 0) },
+    { id: 'both', head: uiT('compare.bothShare', locale), items: rows.filter((r) => r.owners.length === 2) },
+    { id: 'b', head: uiT('compare.onlyIn', locale).replace('{v}', t(worlds[1].gameTitle, locale)), items: rows.filter((r) => r.owners.length === 1 && r.owners[0] === 1) },
+  ];
+  return (
+    <div className="cmp-venn" style={{ '--thread-a': hues[0], '--thread-b': hues[1] } as CSSProperties}>
+      {cols.map((col) => (
+        <div key={col.id} className={`cmp-venn__col cmp-venn__col--${col.id}`}>
+          <p className="cmp-venn__head">
+            {col.id === 'a' ? <Mark hue={hues[0]} /> : null}
+            <span>{col.head}</span>
+            <span className="cmp-venn__count">{col.items.length}</span>
+            {col.id === 'b' ? <Mark hue={hues[1]} /> : null}
+          </p>
+          {col.items.length ? (
+            <ul className="cmp-venn__list">
+              {col.items.map((item) => (
+                <li key={item.key}>
+                  <a href={item.href}>{item.label}</a>
+                  {item.note ? <span className="cmp-venn__note">{item.note}</span> : null}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="cmp-venn__empty">–</p>
+          )}
         </div>
       ))}
     </div>
@@ -738,7 +772,7 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
         <div style={gridStyle} data-cols={selected.length}>
           <div className="cmp-sticky-anchor">
           <div className={`cmp-sticky cmp-grid${stickyOn ? ' is-on' : ''}`} aria-hidden={!stickyOn}>
-            <span className="cmp-grid__label cmp-sticky__kicker">{uiT('compare.stickyKicker', locale)}</span>
+            <span className="cmp-grid__label cmp-sticky__kicker" aria-hidden="true" />
             {filled.map((item) => (
               <div key={item.world.id} className="cmp-sticky__world" style={hueStyle(item.index)}>
                 <span className="cmp-sticky__name">{worldName(item.world)}</span>
@@ -888,6 +922,19 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
           </Section>
 
           <Section id="cmp-temata" title={uiT('compare.themesTitle', locale)}>
+            {selected.length === 2 ? (
+              <Venn
+                worlds={selected}
+                hues={hues}
+                locale={locale}
+                rows={themeRows.map((item) => ({
+                  key: item.slug,
+                  owners: item.owners,
+                  label: themeLabels[item.slug] ? t(themeLabels[item.slug], locale) : item.slug,
+                  href: withBase(base, themePath(item.slug)),
+                }))}
+              />
+            ) : (
             <div className="cmp-rows cmp-themes">
               {themeRows.map((item) => {
                 const label = themeLabels[item.slug] ? t(themeLabels[item.slug], locale) : item.slug;
@@ -913,6 +960,7 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
                 );
               })}
             </div>
+            )}
           </Section>
 
           <Section
@@ -937,6 +985,23 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
                 </a>
               }
             >
+              {selected.length === 2 ? (
+                <Venn
+                  worlds={selected}
+                  hues={hues}
+                  locale={locale}
+                  rows={narrationRows.map((row) => {
+                    const info = kinLabels.technique[row.id];
+                    return {
+                      key: row.id,
+                      owners: row.owners,
+                      label: info ? t(info.label, locale) : row.id,
+                      href: withBase(base, `/poetika-svetu/#${row.id}`),
+                      note: info && kinLabels.ring[info.ring] ? t(kinLabels.ring[info.ring], locale) : undefined,
+                    };
+                  })}
+                />
+              ) : (
               <div className="cmp-rows cmp-themes">
                   {narrationRows.map((row) => {
                     const all = row.owners.length === selected.length;
@@ -946,9 +1011,7 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
                         <a className="cmp-grid__label cmp-themes__name" href={withBase(base, `/poetika-svetu/#${row.id}`)}>
                           {info ? t(info.label, locale) : row.id}
                           {info && kinLabels.ring[info.ring] ? (
-                            <span className="cmp-narr__ring">
-                              {uiT('compare.ringLabel', locale).replace('{v}', t(kinLabels.ring[info.ring], locale))}
-                            </span>
+                            <span className="cmp-narr__ring">{t(kinLabels.ring[info.ring], locale)}</span>
                           ) : null}
                         </a>
                         {selected.map((world, index) => (
@@ -964,6 +1027,7 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
                     );
                   })}
               </div>
+              )}
             </Section>
           ) : null}
 
@@ -997,24 +1061,6 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
             </Section>
           ) : null}
 
-          <div className="cmp-grid cmp-links">
-            <div className="cmp-grid__label" aria-hidden="true" />
-            {filled.map((item) => (
-              <div key={`links-${item.world.id}`} className="cmp-cell cmp-links__world" style={hueStyle(item.index)}>
-                <span className="cmp-links__name">{worldName(item.world)}</span>
-                {[
-                  { href: `/worlds/${item.world.id}/`, label: uiT('compare.openCard', locale) },
-                  { href: `/worlds/${item.world.id}/?view=chronicle`, label: uiT('compare.openChronicle', locale) },
-                ].map((link) => (
-                  <a key={link.href} className="cmp-go" href={withBase(base, link.href)}>
-                    <span className="cmp-go__dot" aria-hidden="true" />
-                    <span className="cmp-go__label">{link.label}</span>
-                    <span className="cmp-go__arrow" aria-hidden="true">→</span>
-                  </a>
-                ))}
-              </div>
-            ))}
-          </div>
         </div>
       ) : null}
     </div>
@@ -1126,10 +1172,30 @@ function FactRows({
         const freqs = valueFrequencies(row.values);
         /* u triády: stejný typ (z Galerie triád) u víc světů */
         const subFreqs = valueFrequencies(row.subs.map((sub, i) => sub ?? `-${i}`));
+        const merged = !prose && count >= 2 && row.values.every((value) => value === row.values[0]);
         return (
           <div key={row.id} className={`cmp-grid cmp-row cmp-row--${row.id}`}>
             <div className="cmp-grid__label">{row.label}</div>
-            {row.values.map((value, index) => {
+            {merged ? (
+              /* stejná hodnota u všech světů: jedna buňka přes všechny sloupce, pod ní upřesnění každého světa */
+              <div className="cmp-cell is-match is-merged" style={{ gridColumn: `span ${count}` }}>
+                <p className="cmp-cell__value">{row.values[0]}</p>
+                {row.subs.some(Boolean) ? (
+                  row.subs.every((sub) => sub === row.subs[0]) ? (
+                    <p className="cmp-cell__sub">{row.subs[0]}</p>
+                  ) : (
+                    <div className="cmp-cell__subs" style={{ '--cmp-cols': String(count) } as CSSProperties}>
+                      {row.subs.map((sub, index) => (
+                        <p key={index} className="cmp-cell__sub" style={hueStyle(filled[index].index)}>
+                          {sub ?? '–'}
+                        </p>
+                      ))}
+                    </div>
+                  )
+                ) : null}
+              </div>
+            ) : (
+            row.values.map((value, index) => {
               const matched = !prose && freqs[index] >= 2;
               const dimmed = !prose && filter === 'diffs' && matched && count > 2;
               return (
@@ -1151,7 +1217,8 @@ function FactRows({
                   ) : null}
                 </div>
               );
-            })}
+            })
+            )}
           </div>
         );
       })}
@@ -1305,6 +1372,17 @@ function WorldSlot({
         <p className="cmp-slot__years">{selected.yearRange}</p>
         <p className="cmp-slot__core display">{t(selected.core, locale)}</p>
         <div className="cmp-slot__tools">
+            {[
+              { href: `/worlds/${selected.id}/`, label: uiT('compare.openCard', locale) },
+              { href: `/worlds/${selected.id}/?view=chronicle`, label: uiT('compare.openChronicle', locale) },
+            ].map((link) => (
+              <a key={link.href} className="cmp-go" href={withBase(base, link.href)}>
+                <span className="cmp-go__dot" aria-hidden="true" />
+                <span className="cmp-go__label">{link.label}</span>
+                <span className="cmp-go__arrow" aria-hidden="true">→</span>
+              </a>
+            ))}
+            <span className="cmp-slot__gap" aria-hidden="true" />
             <button
               type="button"
               className="cmp-textbtn"

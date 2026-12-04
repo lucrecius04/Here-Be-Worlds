@@ -16,8 +16,7 @@ html[data-theme='dark'] .cmp {
 
 /* podbarvení světa: barva srovnání smíchaná s pozadím, v obou motivech čitelné */
 .cmp-slot.is-filled,
-.cmp-sticky__world,
-.cmp-links__world {
+.cmp-sticky__world {
   background: color-mix(in srgb, var(--slot-hue) var(--cmp-wash), var(--color-paper));
 }
 
@@ -143,9 +142,20 @@ html[data-theme='dark'] .cmp {
 
 .cmp-slot__tools {
   display: flex;
-  gap: 1.1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
   margin-top: auto;
   padding-top: 1rem;
+}
+
+.cmp-slot__tools .cmp-go {
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.cmp-slot__gap {
+  flex: 1;
 }
 
 .cmp-slot__title {
@@ -1296,40 +1306,10 @@ html[data-theme='dark'] .cmp-slot__option {
   color: var(--color-ink);
 }
 
-/* --- odkazy na spisy ------------------------------------------------------------------- */
-
-.cmp-links {
-  margin-top: 3rem;
-  border-top: 1px solid var(--color-ink);
-}
-
-.cmp-links__world {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding-top: 1rem;
-  padding-bottom: 0.25rem;
-  border-top: 3px solid var(--slot-hue);
-  margin-top: -1px;
-}
-
-.cmp-links__name {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 600;
-}
+/* --- odkazy na stránku světa a kroniku (od 2026-12-04 v kartách světů nahoře) --------- */
 
 /* Odkazy na spis a kroniku: tečka v barvě srovnání se září (jako hvězda Náhodného světa na titulní
    straně), název s tečkovanou linkou a šipka; při najetí tečka zazáří a šipka se posune. */
-.cmp-links__world {
-  gap: 0.15rem;
-  padding-bottom: 1rem;
-}
-
-.cmp-links__name {
-  margin-bottom: 0.35rem;
-}
-
 .cmp-go {
   display: inline-flex;
   align-items: center;
@@ -1687,8 +1667,7 @@ html[data-theme='dark'] .cmp-slot__option {
   }
 
   /* podbarvené boxy potřebují vnitřní okraj i v prvním sloupci */
-  .cmp-slots > .cmp-slot,
-  .cmp-links > .cmp-links__world {
+  .cmp-slots > .cmp-slot {
     padding-left: var(--cmp-pad);
     padding-right: var(--cmp-pad);
   }
@@ -1867,4 +1846,235 @@ html[data-theme='dark'] .cmp-slot__option {
 .cmp-bridge__go {
   display: inline-block;
   margin-top: 0.7rem;
+}
+
+
+/* --- Dávka 1 (2026-12-04): jména na koncích vláken, sloučené shody, Jen A · Společné · Jen B --- */
+
+/* jméno světa nad koncovou tečkou prvního vlákna trojice */
+.cmp-thread.has-ends .cmp-thread__line {
+  padding-top: 1.55rem;
+}
+
+.cmp-thread__end {
+  position: absolute;
+  top: 0.15rem;
+  max-width: 45%;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cmp-thread__end--a {
+  left: 0;
+}
+
+.cmp-thread__end--b {
+  right: 0;
+  text-align: right;
+}
+
+.cmp-thread.has-ends .cmp-thread__line::before,
+.cmp-thread.has-ends .cmp-thread__line::after,
+.cmp-thread.has-ends .cmp-thread__cord {
+  top: calc(50% + 0.6rem);
+}
+
+/* stejná hodnota u všech světů: jedna buňka přes sloupce */
+.cmp-cell.is-merged {
+  text-align: left;
+}
+
+.cmp-cell__subs {
+  display: grid;
+  grid-template-columns: repeat(var(--cmp-cols, 2), minmax(0, 1fr));
+  gap: 0 calc(var(--cmp-pad) * 2);
+}
+
+.cmp-cell__subs .cmp-cell__sub {
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--slot-hue);
+}
+
+/* Jen A · Společné · Jen B */
+.cmp-venn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  margin-top: 0.5rem;
+}
+
+.cmp-venn__col {
+  padding: 0.9rem var(--cmp-pad) 1.1rem;
+  border-top: 3px solid var(--thread-a);
+}
+
+.cmp-venn__col--a {
+  padding-left: 0;
+}
+
+.cmp-venn__col--b {
+  padding-right: 0;
+  border-top-color: var(--thread-b);
+  text-align: right;
+}
+
+.cmp-venn__col--both {
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--thread-a), var(--thread-b)) 1;
+  background: var(--color-band);
+  text-align: center;
+}
+
+.cmp-venn__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.cmp-venn__head .cmp-mark {
+  align-self: center;
+  margin: 0;
+}
+
+.cmp-venn__col--b .cmp-venn__head {
+  justify-content: flex-end;
+}
+
+.cmp-venn__col--both .cmp-venn__head {
+  justify-content: center;
+  color: var(--color-ink);
+}
+
+.cmp-venn__count {
+  color: var(--color-ink-muted);
+  opacity: 0.7;
+}
+
+.cmp-venn__list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmp-venn__list a {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.cmp-venn__col--both .cmp-venn__list a {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.cmp-venn__list a:hover,
+.cmp-venn__list a:focus-visible {
+  color: var(--color-accent);
+}
+
+.cmp-venn__note {
+  display: block;
+  margin-top: 0.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.cmp-venn__empty {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 720px) {
+  .cmp-thread.has-ends .cmp-thread__line {
+    padding-top: 2.6rem;
+  }
+
+  .cmp-thread.has-ends .cmp-thread__line::before,
+  .cmp-thread.has-ends .cmp-thread__line::after,
+  .cmp-thread.has-ends .cmp-thread__cord {
+    top: 1.9rem;
+  }
+
+  .cmp-thread__end {
+    font-size: 0.875rem;
+  }
+
+  .cmp-cell.is-merged {
+    grid-column: 1 / -1 !important;
+  }
+
+  .cmp-venn {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cmp-venn__col--both {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-left: var(--cmp-pad);
+    padding-right: var(--cmp-pad);
+  }
+
+  .cmp-venn__col--a {
+    padding-right: 0.5rem;
+  }
+
+  .cmp-venn__col--b {
+    padding-left: 0.5rem;
+  }
+}
+
+/* tři světy: tečky témat a poetiky uprostřed sloupců, téma všech tří spojuje linka */
+@media (min-width: 721px) {
+  .cmp-themes .cmp-row {
+    position: relative;
+  }
+
+  .cmp-themes__cell {
+    justify-content: center;
+  }
+
+  .cmp-themes .cmp-row.is-shared::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(var(--cmp-label-w) + (100% - var(--cmp-label-w)) / (2 * var(--cmp-cols)));
+    right: calc((100% - var(--cmp-label-w)) / (2 * var(--cmp-cols)));
+    height: 2px;
+    background: var(--color-ink-muted);
+    opacity: 0.45;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .cmp-themes__dot {
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 3px var(--color-paper);
+  }
+}
+
+@media (max-width: 720px) {
+  .cmp-grid > .cmp-grid__label + .cmp-cell.is-merged {
+    padding: 0.6rem 0.75rem 0.8rem;
+  }
 }
