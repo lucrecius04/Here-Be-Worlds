@@ -3619,3 +3619,73 @@ html[data-theme='dark'] .cmp-sea__mine text {
     gap: 0.55rem;
   }
 }
+
+/* --- Dotyk (2026-12-05): klepnutí na řadu příbuzných ukáže jméno a stupeň, klepnutí na „+N“ rozbalí důkaz --- */
+.cmp-ranks__line {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cmp-ranks__dot.is-peek {
+  z-index: 3;
+  box-shadow:
+    0 0 0 3px var(--cmp-panel-bg),
+    0 0 0 4px var(--color-ink);
+}
+
+.cmp-ranks__peek {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.3rem 0.55rem 0.35rem;
+  border-top: 2px solid var(--color-ink);
+  background: var(--cmp-panel-bg, var(--color-paper));
+  outline: 1px solid var(--color-line);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.cmp-ranks__peek.is-start {
+  left: -0.4rem;
+  align-items: flex-start;
+  transform: none;
+}
+
+.cmp-ranks__peek.is-end {
+  left: auto;
+  right: -0.4rem;
+  align-items: flex-end;
+  transform: none;
+}
+
+.cmp-ranks__peek b {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.cmp-ranks__peek span {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.cmp-thread__more[role='button'] {
+  cursor: pointer;
+  border-bottom: 1px dotted currentColor;
+}
+
+@media print {
+  .cmp-ranks__peek {
+    display: none;
+  }
+}

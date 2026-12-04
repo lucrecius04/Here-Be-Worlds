@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from 'react';
 import type { LocalizedString, World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -38,6 +38,7 @@ import {
   type KinLabels,
 } from '../../lib/kin-evidence';
 import AxisOverlay from './AxisOverlay';
+import { readRecent, rememberRecent } from '../../lib/compare-recent';
 import { islandShape } from '../../lib/sea-chart';
 import { OWN_FROM } from '../../lib/narrative-taxonomy';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
@@ -343,6 +344,8 @@ function Threads({
   kinLabels: KinLabels;
 }) {
   const ctx = evidenceCtx(locale, chapterById, themeLabels, kinLabels);
+  /* rozbalený důkaz: klepnutí na „+N“ ukáže zbytek přímo ve vlákně (na dotyku jediná cesta, myš má i popisek) */
+  const [opened, setOpened] = useState<Set<string>>(() => new Set());
   const group = (half: KinHalf) => PILLARS.filter((pillar) => pillar.half === half);
   let order = 0;
   return (
@@ -387,14 +390,32 @@ function Threads({
                   <span className="cmp-thread__cord" aria-hidden="true" />
                   <span className={`cmp-thread__ev${evidence.muted ? ' is-muted' : ''}`}>
                     {evidence.lead ? <span className="cmp-thread__lead">{evidence.lead} </span> : null}
-                    {evidence.items.map((item, i) => (
+                    {(opened.has(pillar.key) ? [...evidence.items, ...(evidence.rest ?? [])] : evidence.items).map((item, i, all) => (
                       <span key={item} className="cmp-thread__item">
                         <span className="cmp-thread__text">{item}</span>
-                        {i < evidence.items.length - 1 ? <i aria-hidden="true">·</i> : null}
+                        {i < all.length - 1 ? <i aria-hidden="true">·</i> : null}
                       </span>
                     ))}
-                    {evidence.more ? (
-                      <span className="cmp-thread__more" title={evidence.rest?.join(' · ')}>
+                    {evidence.more && !opened.has(pillar.key) ? (
+                      <span
+                        className="cmp-thread__more"
+                        role="button"
+                        tabIndex={0}
+                        aria-expanded={false}
+                        aria-label={evidence.rest?.join(' · ')}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setOpened((prev) => new Set(prev).add(pillar.key));
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setOpened((prev) => new Set(prev).add(pillar.key));
+                          }
+                        }}
+                      >
                         {' '}+{evidence.more}
                         {evidence.rest?.length ? (
                           <span className="cmp-thread__rest" aria-hidden="true">
@@ -842,6 +863,33 @@ function KinRanks({ filled, worlds, locale }: { filled: FilledSlot[]; worlds: Wo
     [filled.map((item) => item.world.id).join('|'), worlds],
   );
   const [ref, seen] = useInView<HTMLDivElement>();
+  /* klepnutí na řadu ukáže jméno a stupeň nejbližší tečky (na dotyku popisek prohlížeče nefunguje);
+     tečky jsou drobné, proto se hledá nejbližší tečka k místu klepnutí, ne přesný zásah */
+  const [peek, setPeek] = useState<{ row: string; id: string } | null>(null);
+  const pickNearest = (row: string, e: ReactMouseEvent<HTMLDivElement>) => {
+    const dots = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[data-id]'));
+    let best: HTMLElement | null = null;
+    let bestD = Infinity;
+    for (const dot of dots) {
+      const box = dot.getBoundingClientRect();
+      const d = Math.abs(box.left + box.width / 2 - e.clientX);
+      if (d < bestD) {
+        bestD = d;
+        best = dot;
+      }
+    }
+    const id = best?.dataset.id;
+    if (!id) return;
+    setPeek((prev) => (prev && prev.row === row && prev.id === id ? null : { row, id }));
+  };
+  useEffect(() => {
+    if (!peek) return;
+    const close = (e: PointerEvent) => {
+      if (!(e.target as Element | null)?.closest?.('.cmp-ranks__line')) setPeek(null);
+    };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
+  }, [peek]);
   return (
     <div ref={ref} className={`cmp-ranks cmp-reveal${seen ? ' is-in' : ''}`}>
       <p className="cmp-kicker cmp-ranks__k">{uiT('compare.rankTitle', locale)}</p>
@@ -855,7 +903,7 @@ function KinRanks({ filled, worlds, locale }: { filled: FilledSlot[]; worlds: Wo
               <Mark hue={slotHue(item.index)} />
               {t(item.world.gameTitle, locale)}
             </div>
-            <div className="cmp-ranks__line">
+            <div className="cmp-ranks__line" onClick={(e) => pickNearest(item.world.id, e)}>
               {ranking.map((r, i) => {
                 const other = filled.find((f) => f.world.id === r.world.id);
                 const name = t(r.world.gameTitle, locale);
@@ -865,13 +913,22 @@ function KinRanks({ filled, worlds, locale }: { filled: FilledSlot[]; worlds: Wo
                   below = prevAt >= 0 && at - prevAt < 0.2;
                   prevAt = below ? -1 : at;
                 }
+                const peeked = !other && peek?.row === item.world.id && peek.id === r.world.id;
+                const edge = at < 0.12 ? ' is-start' : at > 0.88 ? ' is-end' : '';
                 return (
                   <span
                     key={r.world.id}
-                    className={`cmp-ranks__dot is-l${r.level}${other ? ' is-other' : ''}`}
+                    data-id={r.world.id}
+                    className={`cmp-ranks__dot is-l${r.level}${other ? ' is-other' : ''}${peeked ? ' is-peek' : ''}`}
                     style={{ ...(other ? hueStyle(other.index) : {}), '--i': i } as CSSProperties}
                     title={`${name} · ${uiT(`compare.kinLevel${r.level}`, locale)}`}
                   >
+                    {peeked ? (
+                      <span className={`cmp-ranks__peek${edge}`} role="status">
+                        <b>{name}</b>
+                        <span>{uiT(`compare.kinLevel${r.level}`, locale)}</span>
+                      </span>
+                    ) : null}
                     {other ? (
                       <span className={`cmp-ranks__name${below ? ' is-below' : ''}${at < 0.12 ? ' is-start' : at > 0.88 ? ' is-end' : ''}`}>
                         {name}
@@ -886,30 +943,6 @@ function KinRanks({ filled, worlds, locale }: { filled: FilledSlot[]; worlds: Wo
       })}
     </div>
   );
-}
-
-/** Naposledy srovnávané (dávka C): nejvýš pět sestav světů, nejnovější první; jen v tomto prohlížeči. */
-const RECENT_KEY = 'hbw_compare_recent';
-const RECENT_MAX = 5;
-
-function readRecent(): string[][] {
-  try {
-    const raw = JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]');
-    return Array.isArray(raw) ? raw.filter((ids) => Array.isArray(ids) && ids.length >= 2).slice(0, RECENT_MAX) : [];
-  } catch {
-    return [];
-  }
-}
-
-function rememberRecent(ids: string[]): string[][] {
-  const key = [...ids].sort().join('|');
-  const next = [ids, ...readRecent().filter((other) => [...other].sort().join('|') !== key)].slice(0, RECENT_MAX);
-  try {
-    localStorage.setItem(RECENT_KEY, JSON.stringify(next));
-  } catch {
-    /* plné nebo zakázané úložiště: seznam se jen neuloží */
-  }
-  return next;
 }
 
 export default function ComparePage({
