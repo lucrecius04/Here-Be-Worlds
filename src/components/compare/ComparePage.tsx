@@ -1732,7 +1732,8 @@ function FactRows({
               </div>
             ) : (
             row.values.map((value, index) => {
-              const matched = !prose && freqs[index] >= 2;
+              /* v triádě se podbarví buňky se stejným typem (jako shody v Charakteru) */
+              const matched = prose ? subFreqs[index] >= 2 : freqs[index] >= 2;
               const dimmed = !prose && filter === 'diffs' && matched && count > 2;
               return (
                 <div

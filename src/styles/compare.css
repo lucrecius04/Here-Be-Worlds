@@ -2778,8 +2778,8 @@ html[data-theme='dark'] .cmp-emblem__b {
 /* kresby u společných putování */
 .cmp-trails__item.has-image {
   display: grid;
-  grid-template-columns: 10rem minmax(0, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.5rem;
   align-items: start;
 }
 
@@ -2813,7 +2813,7 @@ html[data-theme='dark'] .cmp-trails__img img {
 }
 
 .cmp-trails__list:has(.has-image) {
-  grid-template-columns: repeat(auto-fill, minmax(27rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(36rem, 1fr));
 }
 
 /* výřez Moře světů */
@@ -2936,7 +2936,8 @@ html[data-theme='dark'] .cmp-sea__mine text {
   }
 
   .cmp-trails__item.has-image {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
   }
 }
 
@@ -2971,4 +2972,15 @@ html[data-theme='dark'] .cmp-sea__mine text {
 .cmp-monster__glyph .sg-ink,
 .cmp-monster__glyph .sg-hue {
   fill: var(--color-ink);
+}
+
+/* triáda: v podbarvené buňce se stejným typem se ≡ neopakuje před textem, nese ho štítek typu */
+.cmp-facts--prose .cmp-cell.is-match .cmp-cell__value::before {
+  content: none;
+}
+
+@media (max-width: 720px) {
+  .cmp-trails__img {
+    max-width: 22rem;
+  }
 }
