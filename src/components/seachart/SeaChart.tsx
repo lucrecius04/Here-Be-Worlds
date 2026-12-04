@@ -617,7 +617,7 @@ const MORAL_WORDS: Record<'cs' | 'en', string[]> = {
 };
 const REAL_WORDS: Record<'cs' | 'en', string[]> = {
   cs: ['realismus', 'spíš realismus', 'na pomezí', 'spíš metafyzično', 'metafyzično'],
-  en: ['realism', 'mostly realism', 'in between', 'mostly metaphysical', 'metaphysical'],
+  en: ['realism', 'mostly realism', 'in between', 'more metaphysical', 'metaphysical'],
 };
 const islandsWord = (n: number, cs: boolean) => (cs ? (n >= 5 ? `${n} ostrovů` : `${n} ostrovy`) : `${n} islands`);
 
