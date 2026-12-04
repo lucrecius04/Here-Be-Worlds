@@ -299,7 +299,7 @@
         "cs": "Jablko, zdvořilá věta i šepot pyramidy berou lidem vůli tak, aby si toho nevšimli. Kdo je poslouchá, slyší v nich sám sebe.",
         "en": "The Apple, the polite phrase and the pyramid’s whisper take away people’s will so that they never notice. Whoever listens hears their own voice in them."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "lidskost-nebo-preziti",
@@ -329,7 +329,7 @@
         "cs": "Mariňák, Královna čepelí i Impérium přežili, protože se vzdali kusu toho, co chtěli zachránit. A hydře dál dorůstají hlavy.",
         "en": "The marine, the Queen of Blades and the Imperium all survived by giving up part of what they meant to save. And the hydra’s heads keep growing back."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "tvor-jako-nastroj",
@@ -359,7 +359,7 @@
         "cs": "Bhaalovy děti, Nyrissini králové i zaklínači byli stvořeni pro cizí účel. Každý z těch příběhů se ptá, jestli se nástroj může vzepřít ruce, která ho drží.",
         "en": "Bhaal’s children, Nyrissa’s kings and the witchers were all made for someone else’s purpose. Each of these stories asks whether a tool can defy the hand that holds it."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "udrzet-nebo-skoncit",
@@ -385,7 +385,7 @@
         "cs": "Plamen i Strom světa svítí jen proto, že někdo odmítl nechat věci zemřít. Oba světy nechávají poslední slovo hráči.",
         "en": "The Flame and the Erdtree shine only because someone refused to let things die. Both worlds leave the last word to the player."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "ztracena-udalost",
@@ -411,7 +411,7 @@
         "cs": "Opatství i disketa skrývají odpověď, kterou nikdy neuslyšíš. Oba světy skončí dřív, než ji vysloví.",
         "en": "The abbey and the disk both hide an answer you will never hear. Both worlds end before they say it."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "postava-bez-tvare",
@@ -437,7 +437,7 @@
         "cs": "Gaster i Bezejmenný jsou známí jen z toho, co po sobě nechali ve světě. Pod kápí zůstává prázdno.",
         "en": "Gaster and the Nameless One are known only by what they left behind in the world. Under the hood there is nothing."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "ten-bez-jmena",
@@ -463,7 +463,7 @@
         "cs": "Umbrella i Ilumináti mají jména a sídla. Ada a Janus nemají ani jedno.",
         "en": "Umbrella and the Illuminati have names and headquarters. Ada and Janus have neither."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "buh-pod-ostrovem",
@@ -489,7 +489,7 @@
         "cs": "Azeroth i Thedas žijí na hřbetě něčeho, co je větší než oni. Probudit se to může kdykoli, nebo nikdy.",
         "en": "Azeroth and Thedas both live on the back of something greater than themselves. It may wake at any moment, or never."
       },
-      "approved": false
+      "approved": true
     },
     {
       "id": "brana-vesmiru",
@@ -515,7 +515,7 @@
         "cs": "Conduit i Oko otevírají cestu k novému začátku. Kdo nebo co čeká na druhé straně, nechávají oba světy ve tmě.",
         "en": "The Conduit and the Eye both open the way to a new beginning. Who or what waits on the other side, both worlds leave in the dark."
       },
-      "approved": false
+      "approved": true
     }
   ]
 }
