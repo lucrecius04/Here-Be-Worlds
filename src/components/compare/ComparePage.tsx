@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { LocalizedString, World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -38,7 +38,6 @@ import {
   type KinLabels,
 } from '../../lib/kin-evidence';
 import AxisOverlay from './AxisOverlay';
-import { kinGraph, kinPath, type KinEdge } from '../../lib/kin-path';
 import { islandShape } from '../../lib/sea-chart';
 import { OWN_FROM } from '../../lib/narrative-taxonomy';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
@@ -141,98 +140,6 @@ function hueStyle(index: number): CSSProperties {
 
 function Mark({ hue }: { hue: string }) {
   return <span className="cmp-mark" style={{ '--slot-hue': hue } as CSSProperties} aria-hidden="true" />;
-}
-
-/**
- * Most mezi vzdálenými světy (2026-11-29, místo Cesty mezi světy na Moři): u Cizích a Vzdálených příbuzných
- * řetěz nejbližších příbuzných, který je spojuje (`src/lib/kin-path.ts`, jen z indexu příbuznosti). Světy
- * uprostřed jsou odkazy na spis; s jediným světem uprostřed jde všechny tři rovnou srovnat.
- */
-function Bridge({
-  chain,
-  levels,
-  direct,
-  hueA,
-  hueB,
-  canCompareThree,
-  locale,
-  base,
-  chapterById,
-}: {
-  chain: World[];
-  levels: KinshipLevel[];
-  direct: KinshipLevel;
-  hueA: string;
-  hueB: string;
-  canCompareThree: boolean;
-  locale: Locale;
-  base: string;
-  chapterById: Map<string, ChapterInfo>;
-}) {
-  const last = chain.length - 1;
-  const middles = chain.slice(1, last).map((w) => t(w.gameTitle, locale));
-  const joined =
-    middles.length <= 1
-      ? middles.join('')
-      : `${middles.slice(0, -1).join(', ')} ${uiT('compare.and', locale)} ${middles[middles.length - 1]}`;
-  /* věta: jak daleko si jsou přímo a kdo mezi nimi tvoří most (jména v 1. pádě, aby se neskloňovala) */
-  const lead = uiT(middles.length > 1 ? 'compare.bridgeLeadMany' : 'compare.bridgeLead', locale)
-    .replace('{level}', uiT(`compare.kinLevel${direct}`, locale).toLocaleLowerCase(locale))
-    .replace('{middle}', joined);
-  return (
-    <div className="cmp-bridge">
-      <div className="cmp-grid cmp-bridge__head">
-        <p className="cmp-kicker cmp-bridge__k">{uiT('compare.bridgeTitle', locale)}</p>
-        <p className="cmp-bridge__lead">{lead}</p>
-      </div>
-      <div className="cmp-grid cmp-bridge__row">
-        <span className="cmp-grid__label" aria-hidden="true" />
-        <ol className="cmp-bridge__route">
-          {chain.map((w, k) => {
-            const accent = chapterById.get(w.chapterId)?.accent;
-            const end = k === 0 || k === last;
-            return (
-              <Fragment key={w.id}>
-                {k > 0 ? (
-                  <li className={`cmp-bridge__step is-l${levels[k - 1]}`} aria-label={uiT(`compare.kinLevel${levels[k - 1]}`, locale)}>
-                    <span className="cmp-bridge__lvl">{uiT(`compare.kinLevel${levels[k - 1]}`, locale)}</span>
-                    <span className="cmp-bridge__line" aria-hidden="true" />
-                  </li>
-                ) : null}
-                <li
-                  className={`cmp-bridge__stop${end ? ' is-end' : ' is-middle'}`}
-                  style={
-                    end
-                      ? ({ '--slot-hue': k === 0 ? hueA : hueB } as CSSProperties)
-                      : accent
-                        ? ({ '--hue-l': accent.light, '--hue-d': accent.dark } as CSSProperties)
-                        : undefined
-                  }
-                >
-                  <span className="cmp-bridge__pin" aria-hidden="true" />
-                  {end ? (
-                    <span className="cmp-bridge__name">{t(w.gameTitle, locale)}</span>
-                  ) : (
-                    <a className="cmp-bridge__name" href={withBase(base, `/worlds/${w.id}/`)}>
-                      {t(w.gameTitle, locale)}
-                    </a>
-                  )}
-                </li>
-              </Fragment>
-            );
-          })}
-        </ol>
-      </div>
-      {canCompareThree ? (
-        <div className="cmp-grid cmp-bridge__row">
-          <span className="cmp-grid__label" aria-hidden="true" />
-          <a className="cmp-textlink cmp-bridge__go" href={withBase(base, `/compare/?w=${chain.map((w) => w.id).join(',')}`)}>
-            {uiT('compare.bridgeThree', locale)} <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      ) : null}
-    </div>
-  );
 }
 
 function Ticks({ level }: { level: KinshipLevel }) {
@@ -930,68 +837,53 @@ function SeaExcerpt({
  */
 function KinRanks({ filled, worlds, locale }: { filled: FilledSlot[]; worlds: World[]; locale: Locale }) {
   const rows = useMemo(
-    () =>
-      filled.map((item) => {
-        const ranking = kinshipRanking(item.world, worlds, worlds.length);
-        /* skupiny po stupních, aby šly oddělit linkou a pojmenovat */
-        const groups: Array<{ level: KinshipLevel; items: Array<{ r: (typeof ranking)[number]; i: number }> }> = [];
-        ranking.forEach((r, i) => {
-          const last = groups[groups.length - 1];
-          if (last && last.level === r.level) last.items.push({ r, i });
-          else groups.push({ level: r.level, items: [{ r, i }] });
-        });
-        return { item, total: ranking.length, groups };
-      }),
+    () => filled.map((item) => ({ item, ranking: kinshipRanking(item.world, worlds, worlds.length) })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [filled.map((item) => item.world.id).join('|'), worlds],
   );
   const [ref, seen] = useInView<HTMLDivElement>();
   return (
     <div ref={ref} className={`cmp-ranks cmp-reveal${seen ? ' is-in' : ''}`}>
-      <div className="cmp-grid cmp-ranks__head">
-        <p className="cmp-kicker cmp-ranks__k">{uiT('compare.rankTitle', locale)}</p>
-        <p className="cmp-ranks__legend">
-          <span className="cmp-ranks__dot is-l4" aria-hidden="true" /> {uiT('compare.rankLegend', locale)}
-        </p>
-      </div>
-      {rows.map(({ item, total, groups }) => (
-        <div key={item.world.id} className="cmp-grid cmp-ranks__row">
-          <div className="cmp-grid__label cmp-ranks__who">
-            <Mark hue={slotHue(item.index)} />
-            {t(item.world.gameTitle, locale)}
-          </div>
-          <div className="cmp-ranks__line">
-            {groups.map((group) => (
-              <span
-                key={group.level}
-                className={`cmp-ranks__group is-l${group.level}${group.items.length >= 3 ? ' has-room' : ''}${group.items.length >= 7 ? ' has-space' : ''}`}
-                style={{ flexGrow: group.items.length } as CSSProperties}
-              >
-                <span className="cmp-ranks__dots">
-                  {group.items.map(({ r, i }) => {
-                    const other = filled.find((f) => f.world.id === r.world.id);
-                    const name = t(r.world.gameTitle, locale);
-                    const at = i / Math.max(1, total - 1);
-                    return (
-                      <span
-                        key={r.world.id}
-                        className={`cmp-ranks__dot is-l${r.level}${other ? ' is-other' : ''}`}
-                        style={{ ...(other ? hueStyle(other.index) : {}), '--i': i } as CSSProperties}
-                        title={`${name} · ${uiT(`compare.kinLevel${r.level}`, locale)}`}
-                      >
-                        {other ? (
-                          <span className={`cmp-ranks__name${at < 0.15 ? ' is-start' : at > 0.85 ? ' is-end' : ''}`}>{name}</span>
-                        ) : null}
+      <p className="cmp-kicker cmp-ranks__k">{uiT('compare.rankTitle', locale)}</p>
+      {rows.map(({ item, ranking }) => {
+        const last = Math.max(1, ranking.length - 1);
+        /* jména vybraných světů nad tečkou; když by se dvě v řadě srazila, druhé jde pod linku */
+        let prevAt = -1;
+        return (
+          <div key={item.world.id} className="cmp-grid cmp-ranks__row">
+            <div className="cmp-grid__label cmp-ranks__who">
+              <Mark hue={slotHue(item.index)} />
+              {t(item.world.gameTitle, locale)}
+            </div>
+            <div className="cmp-ranks__line">
+              {ranking.map((r, i) => {
+                const other = filled.find((f) => f.world.id === r.world.id);
+                const name = t(r.world.gameTitle, locale);
+                const at = i / last;
+                let below = false;
+                if (other) {
+                  below = prevAt >= 0 && at - prevAt < 0.2;
+                  prevAt = below ? -1 : at;
+                }
+                return (
+                  <span
+                    key={r.world.id}
+                    className={`cmp-ranks__dot is-l${r.level}${other ? ' is-other' : ''}`}
+                    style={{ ...(other ? hueStyle(other.index) : {}), '--i': i } as CSSProperties}
+                    title={`${name} · ${uiT(`compare.kinLevel${r.level}`, locale)}`}
+                  >
+                    {other ? (
+                      <span className={`cmp-ranks__name${below ? ' is-below' : ''}${at < 0.12 ? ' is-start' : at > 0.88 ? ' is-end' : ''}`}>
+                        {name}
                       </span>
-                    );
-                  })}
-                </span>
-                <span className="cmp-ranks__lvl">{uiT(`compare.rankLvl${group.level}`, locale)}</span>
-              </span>
-            ))}
+                    ) : null}
+                  </span>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -1108,33 +1000,6 @@ export default function ComparePage({
   );
   const draw = (pool: DiscoveryPair[], salt: number) => pickSome(pool, 3, seed ? seed + salt : 0);
   const pairLevel = (a: World, b: World) => kinshipLevel(a, b, worlds);
-  /* graf příbuzných pro most mezi vzdálenými světy (stejná cesta jako dřív na Moři světů) */
-  const kinNet = useMemo(() => {
-    const index = new Map(worlds.map((w, i) => [w.id, i]));
-    const levels = new Map<string, KinshipLevel>();
-    const edges: KinEdge[] = [];
-    for (let i = 0; i < worlds.length; i += 1) {
-      for (let j = i + 1; j < worlds.length; j += 1) {
-        const level = kinshipLevel(worlds[i], worlds[j], worlds);
-        levels.set(`${i}-${j}`, level);
-        edges.push([i, j, level]);
-      }
-    }
-    return { index, levels, graph: kinGraph(worlds.length, edges) };
-  }, [worlds]);
-  const bridgeOf = (a: World, b: World) => {
-    if (pairLevel(a, b) > 2) return null;
-    const ia = kinNet.index.get(a.id);
-    const ib = kinNet.index.get(b.id);
-    if (ia === undefined || ib === undefined) return null;
-    const path = kinPath(kinNet.graph, ia, ib);
-    if (!path || path.length < 3) return null;
-    const levels = path.slice(1).map((v, k) => {
-      const u = path[k];
-      return kinNet.levels.get(u < v ? `${u}-${v}` : `${v}-${u}`)!;
-    });
-    return { chain: path.map((k) => worlds[k]), levels };
-  };
 
   const coverage = ready ? themeCoverage(selected) : [];
   const pairScores = ready ? kinshipPairs(selected) : [];
@@ -1446,25 +1311,6 @@ export default function ComparePage({
                 </div>
               </div>
               <KinRanks filled={filled} worlds={worlds} locale={locale} />
-              {activePair
-                ? (() => {
-                    const bridge = bridgeOf(selected[activePair.left], selected[activePair.right]);
-                    return bridge ? (
-                      <Bridge
-                        key={`b|${selected[activePair.left].id}|${selected[activePair.right].id}`}
-                        chain={bridge.chain}
-                        levels={bridge.levels}
-                        direct={pairLevel(selected[activePair.left], selected[activePair.right])}
-                        hueA={hues[activePair.left]}
-                        hueB={hues[activePair.right]}
-                        canCompareThree={selected.length === 2 && bridge.chain.length === 3}
-                        locale={locale}
-                        base={base}
-                        chapterById={chapterById}
-                      />
-                    ) : null;
-                  })()
-                : null}
               {activePair ? (
                 <Threads
                   key={`${selected[activePair.left].id}|${selected[activePair.right].id}`}
