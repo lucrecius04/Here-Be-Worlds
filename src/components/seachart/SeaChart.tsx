@@ -3974,6 +3974,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                 </span>
               </button>
             ) : null}
+            <p className="sc-legend__sub">{locale === 'cs' ? 'Značky mapy' : 'Map signs'}</p>
             <dl className="sc-legend__body">
               <div>
                 <dt>
@@ -4038,29 +4039,40 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                     <path d="M2 15H32" className="lg-kin" />
                   </svg>
                 </dt>
-                <dd>{locale === 'cs' ? 'Linky k příbuzným: silná Sourozenci, plná Blízcí příbuzní, čárkovaná Spříznění.' : 'Lines to kin: thick siblings, solid close kin, dashed kindred.'}</dd>
+                <dd>
+                  <a className="sc-legend__term" href={withBase(base, '/notes/#pribuznost')}>
+                    {locale === 'cs' ? 'Linky k příbuzným' : 'Lines to kin'}
+                  </a>
+                  {locale === 'cs' ? ': silná Sourozenci, plná Blízcí příbuzní, čárkovaná Spříznění.' : ': thick siblings, solid close kin, dashed kindred.'}
+                </dd>
               </div>
             </dl>
             <p className="sc-legend__sub">{locale === 'cs' ? 'Pohledy' : 'Lenses'}</p>
             <dl className="sc-legend__body sc-legend__body--lenses">
+              {/* název pohledu vede na stránku nebo do Vysvětlivek, kde je pojem vyložený (2026-12-04, majitel) */}
               {(
                 [
-                  ['moc', 'Moc: původ moci.', 'Power: source of power.'],
-                  ['rad', 'Řád: struktura společnosti.', 'Order: societal order.'],
-                  ['pocasi', 'Počasí: vyhlídka, od slunce (naděje) po bouři (zoufalství).', 'Weather: outlook, from sun (hope) to storm (despair).'],
-                  ['vody', 'Vody: morálka, od hladké (jednoznačná) po víry (komplexní).', 'Waters: morality, from smooth (clear-cut) to whirlpools (complex).'],
-                  ['kompas', 'Kompas: realita, od pevné střelky (realismus) po bloudící (metafyzično).', 'Compass: reality, from a steady needle (realism) to a wandering one (metaphysical).'],
-                  ['proudy', 'Proudy: témata.', 'Currents: themes.'],
-                  ['vraky', 'Vraky: fundamentální události. Čím hlouběji, tím dávněji; svatyně = mýtický čas.', 'Wrecks: fundamental events. The deeper, the older; a shrine = mythic time.'],
-                  ['tajemstvi', 'Tajemství: co svět neřekne. Znak = druh tajemství, okraj koule = kdo drží klíč.', 'Mystery: what the world never tells. Sign = kind, rim of the orb = who holds the key.'],
-                  ['prisery', 'Příšery: motiv, který sdílejí tři sousední světy.', 'Monsters: a motif shared by three neighbouring worlds.'],
-                ] as Array<[LensId, string, string]>
-              ).map(([id, cs, en]) => (
+                  ['moc', '/notes/#charakter', 'Moc', 'původ moci.', 'Power', 'source of power.'],
+                  ['rad', '/notes/#charakter', 'Řád', 'struktura společnosti.', 'Order', 'societal order.'],
+                  ['pocasi', '/notes/#stupnice', 'Počasí', 'vyhlídka, od slunce (naděje) po bouři (zoufalství).', 'Weather', 'outlook, from sun (hope) to storm (despair).'],
+                  ['vody', '/notes/#stupnice', 'Vody', 'morálka, od hladké (jednoznačná) po víry (komplexní).', 'Waters', 'morality, from smooth (clear-cut) to whirlpools (complex).'],
+                  ['kompas', '/notes/#stupnice', 'Kompas', 'realita, od pevné střelky (realismus) po bloudící (metafyzično).', 'Compass', 'reality, from a steady needle (realism) to a wandering one (metaphysical).'],
+                  ['proudy', '/temata/', 'Proudy', 'témata.', 'Currents', 'themes.'],
+                  ['vraky', '/hlubina-casu/', 'Vraky', 'fundamentální události. Čím hlouběji, tím dávněji; svatyně = mýtický čas.', 'Wrecks', 'fundamental events. The deeper, the older; a shrine = mythic time.'],
+                  ['tajemstvi', '/galerie-triad/#hlavni-tajemstvi', 'Tajemství', 'co svět neřekne. Znak = druh tajemství, okraj koule = kdo drží klíč.', 'Mystery', 'what the world never tells. Sign = kind, rim of the orb = who holds the key.'],
+                  ['prisery', '/galerie-triad/', 'Příšery', 'motiv, který sdílejí tři sousední světy.', 'Monsters', 'a motif shared by three neighbouring worlds.'],
+                ] as Array<[LensId, string, string, string, string, string]>
+              ).map(([id, href, labelCs, cs, labelEn, en]) => (
                 <div key={id}>
                   <dt>
                     <LensIcon id={id} />
                   </dt>
-                  <dd>{locale === 'cs' ? cs : en}</dd>
+                  <dd>
+                    <a className="sc-legend__term" href={withBase(base, href)}>
+                      {locale === 'cs' ? labelCs : labelEn}
+                    </a>
+                    : {locale === 'cs' ? cs : en}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -4072,7 +4084,13 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                     <path d={ANCHOR} className="lg-anchor" transform="scale(1.5)" />
                   </svg>
                 </dt>
-                <dd>{locale === 'cs' ? 'Kotva: putování, které ostrovem vede. Klik = vyplutí.' : 'Anchor: a journey through the island. Click to sail.'}</dd>
+                <dd>
+                  {locale === 'cs' ? 'Kotva: ' : 'Anchor: '}
+                  <a className="sc-legend__term" href={withBase(base, '/putovani/')}>
+                    {locale === 'cs' ? 'putování' : 'a journey'}
+                  </a>
+                  {locale === 'cs' ? ', které ostrovem vede. Klik = vyplutí.' : ' through the island. Click to sail.'}
+                </dd>
               </div>
               <div>
                 <dt>

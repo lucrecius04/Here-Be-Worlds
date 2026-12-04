@@ -5318,3 +5318,20 @@ html.sc-locked body {
   width: 1.15rem;
   height: 1.15rem;
 }
+/* pojem v nápovědě je zároveň odkaz na jeho výklad: tuš s tečkovanou linkou, akcent až při najetí */
+.sc-legend__body a.sc-legend__term {
+  color: inherit;
+  white-space: normal;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--sc-muted);
+  text-underline-offset: 0.22em;
+}
+.sc-legend__body a.sc-legend__term:hover,
+.sc-legend__body a.sc-legend__term:focus-visible {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+.sc-legend__sub:first-of-type {
+  margin-top: 0.4rem;
+}
