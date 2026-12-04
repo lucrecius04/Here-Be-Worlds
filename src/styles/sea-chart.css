@@ -1025,22 +1025,23 @@
   gap: 0.6rem;
 }
 
-/* celá obrazovka je hlavní akce mapy: plný akcent, aby ji čtenář zahlédl */
+/* celá obrazovka: stejný panel jako přiblížení, akcentem svítí jen ikona (2026-12-04, majitel: plný modrý
+   čtverec byl nejhlasitější věc na mapě) */
 .sc-full-ctl {
   display: grid;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
   padding: 0;
-  border: 1px solid var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-paper);
+  border: 1px solid var(--color-line);
+  background: var(--color-tile);
+  color: var(--color-accent);
   cursor: pointer;
 }
 
 .sc-full-ctl:hover,
 .sc-full-ctl:focus-visible {
-  background: color-mix(in srgb, var(--color-accent) 82%, var(--sc-ink));
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-tile));
 }
 
 .sc-full-ctl.is-on {
@@ -1085,6 +1086,8 @@
 }
 
 .sc-hint {
+  /* naskočí až po chvilce, ať neblikne čtenáři, který ji v této relaci už viděl */
+  animation: sc-hint-in 0.4s ease-out 0.9s both;
   position: absolute;
   left: 50%;
   bottom: 1.1rem;
@@ -1098,6 +1101,12 @@
   color: var(--sc-muted);
   white-space: nowrap;
   pointer-events: none;
+}
+
+@keyframes sc-hint-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* s otevřenou nápovědou Jak mapu číst je řádek s ovládáním zbytečný (a pletl se legendě) */
@@ -1135,6 +1144,20 @@
         var(--color-tile) calc(var(--sc-card-head) + 1px)
       )
       local;
+}
+
+/* karta pokračuje: u spodního okraje text vybledne, dokud není dočtená (2026-12-04, majitel) */
+.sc-card.is-more::after {
+  content: '';
+  position: sticky;
+  bottom: -1rem;
+  order: 99;
+  display: block;
+  flex: none;
+  height: 2.75rem;
+  margin: -2.75rem 0 -1rem;
+  background: linear-gradient(to bottom, transparent, var(--color-tile) 85%);
+  pointer-events: none;
 }
 
 @keyframes sc-card-in {
@@ -5740,7 +5763,9 @@ html.sc-locked body {
     width: 2.25rem;
     height: 2.25rem;
     padding: 0;
-    border: 1px solid var(--color-line);
+    /* jen linka dole jako pole Pohled a Plavba (2026-12-04) */
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .sc-stage:not(.is-immersive) .sc-full-btn svg {
@@ -5783,7 +5808,8 @@ html.sc-locked body {
   .sc-stage:not(.is-immersive) .sc-search input {
     height: 100%;
     padding: 0;
-    border: 1px solid var(--color-line);
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
     color: transparent;
     cursor: pointer;
   }
@@ -5817,7 +5843,7 @@ html.sc-locked body {
   .sc-stage:not(.is-immersive) .sc-search:focus-within input {
     height: 2.25rem;
     padding: 0 0.75rem 0 2.1rem;
-    border-color: var(--color-accent);
+    border: 1px solid var(--color-accent);
     color: var(--sc-ink);
     cursor: text;
   }

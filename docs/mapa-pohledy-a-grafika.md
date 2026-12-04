@@ -716,6 +716,14 @@ Pohled Počasí už neukazuje náladu (21 nálad v pěti podnebích), ale souřa
 - **Úprava po zkoušce majitele:** hlavička a pás pohledů už nesplývají, dělí je linka přes celou šířku (`.sc-lensband::after`, tuš 28 % do tónu pásu) a pod úvodem je kus vzduchu (`--band-pad: 1.6rem`). Řádek s hledáním, plavbou a celou obrazovkou je nižší (ovládání 29 px místo 34, menší mezery nad i pod).
 - **Deník plavby:** záhlaví s trasou (`.sc-log__top`) a spodní řádek s počítadlem a tlačítkem jsou lehce do zlata plaveb (v noci tmavší než panel s nádechem zlata, zlato přes modř šedlo), text mezi nimi na čistém panelu.
 
+## B37. Poslední dohlazení (2026-12-04, majitel schválil body 1, 3, 4, 6)
+
+- **Celá obrazovka** v rohu mapy už není plný ultramarínový čtverec, ale stejný panel jako přiblížení; akcentem svítí jen ikona.
+- **Karta ostrova, která pokračuje pod okrajem,** dole vybledne (`is-more`, lepivý přechod do plochy panelu), dokud není dočtená.
+- **Nápověda k ovládání** („Táhni pro posun…“) jen při první návštěvě v relaci (`hbw_sea_hint` v sessionStorage), po prvním tahu nebo kliknutí už se neukáže; naskočí až po 0,9 s, aby nikomu neblikla.
+- **Telefon:** lupa a celá obrazovka v liště mají jen linku dole jako pole Pohled a Plavba (dřív orámované čtverce).
+- **Nedělalo se:** menší jména krajů při přiblížení (majitelovi nevadí), posun useknutých jmen u okraje dovnitř (majitel nechal).
+
 ## Příloha: podrobný popis stránky z CLAUDE.md (archiv k 2026-12-04)
 
 Při úklidu 2026-12-04 se popis Moře v `CLAUDE.md` zkrátil na platný stav. Původní podrobný popis (se staršími vrstvami, např. o náladě v Počasí, mlze a úskalích etapy 2) je tady beze změny, aby se neztratily podrobnosti; kde odporuje oddílu „Platný stav“, platí ten.

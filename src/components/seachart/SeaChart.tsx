@@ -924,6 +924,22 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   /* nálada z hledání (2026-12-04, majitel): bez vlastního pohledu, jen zvýrazní ostrovy s náladou (hlavní i vedlejší) */
   const [mood, setMood] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
+  /* nápověda k ovládání jen při první návštěvě v relaci: po prvním tahu nebo kliknutí už se neukáže (2026-12-04) */
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('hbw_sea_hint')) setTouched(true);
+    } catch {
+      /* úložiště nemusí být dostupné */
+    }
+  }, []);
+  useEffect(() => {
+    if (!touched) return;
+    try {
+      sessionStorage.setItem('hbw_sea_hint', '1');
+    } catch {
+      /* úložiště nemusí být dostupné */
+    }
+  }, [touched]);
   const [query, setQuery] = useState('');
   /* Sdílení ostrova: vlastní adresa /more-svetu/ostrov/<id>/ s kartou pro sdílení (SharePage). */
   const [shared, setShared] = useState<string | null>(null);
@@ -1527,6 +1543,13 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   /* výška záhlaví karty ostrova (archetyp, jméno, jádro) pro podbarvení; na telefonu leží mezi jménem a jádrem
      tlačítka, takže se měří spodek jádra, ať je v pořadí kdekoli */
   const coreRef = useRef<HTMLParagraphElement | null>(null);
+  /* karta, která pokračuje pod okrajem, dole vybledne (2026-12-04) */
+  const cardRef = useRef<HTMLElement | null>(null);
+  const [moreBelow, setMoreBelow] = useState(false);
+  const cardMore = useCallback(() => {
+    const el = cardRef.current;
+    setMoreBelow(Boolean(el && el.scrollHeight - el.scrollTop - el.clientHeight > 6));
+  }, []);
   const [cardHead, setCardHead] = useState(0);
   useLayoutEffect(() => {
     const el = coreRef.current;
@@ -1536,10 +1559,15 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       setCardHead(Math.round(el.offsetTop + el.offsetHeight + mb * 0.6));
     };
     measure();
-    const ro = new ResizeObserver(measure);
+    cardMore();
+    const ro = new ResizeObserver(() => {
+      measure();
+      cardMore();
+    });
     ro.observe(el);
+    if (cardRef.current) ro.observe(cardRef.current);
     return () => ro.disconnect();
-  }, [selected, locale]);
+  }, [selected, locale, cardMore]);
 
   const deselect = useCallback(() => {
     setSelected(null);
@@ -4358,7 +4386,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         ) : null}
 
         {sel && selRegion ? (
-          <aside className={`sc-card${cardHead ? ' has-head' : ''}`} style={{ ...hueStyle(selRegion.light, selRegion.dark), ...(cardHead ? { '--sc-card-head': `${cardHead}px` } : {}) } as CSSProperties} aria-live="polite">
+          <aside ref={cardRef} onScroll={cardMore} className={`sc-card${cardHead ? ' has-head' : ''}${moreBelow ? ' is-more' : ''}`} style={{ ...hueStyle(selRegion.light, selRegion.dark), ...(cardHead ? { '--sc-card-head': `${cardHead}px` } : {}) } as CSSProperties} aria-live="polite">
             <button type="button" className="sc-card__close" onClick={deselect} aria-label={locale === 'cs' ? 'Zavřít' : 'Close'}>
               ×
             </button>

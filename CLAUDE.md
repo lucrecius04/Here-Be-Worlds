@@ -168,6 +168,7 @@ Styly: `src/styles/tokens.css`, `layout.css`, `typography.css`, `home-page.css` 
 | `hbw_reader_desk` | `reader-desk.ts` | `ReaderDesk`, `WorldPageShell` (`touchRecent`), `ChronicleReader` |
 | `hbw_map_rotate` | `SeaChart.tsx` | nabídka otočit telefon na Moři světů už byla zavřená (nebo telefon otočený) |
 | `hbw_sea_seen` | `SeaChart.tsx` | nově zmapované ostrovy, které se čtenáři už vynořily z mlhy (Moře světů) |
+| `hbw_sea_hint` (sessionStorage) | `SeaChart.tsx` | nápověda k ovládání Moře se v této relaci už ukázala a čtenář s mapou pohnul |
 | `hbw_mystery` | `DailyMystery.tsx` | odpovědi hádanky za posledních 7 dní (den → „klíč hádanky|id volby“), hádat jde jednou |
 
 Stav srovnání = URL `?w=id1,id2[,id3]` (alias čtení `?worlds=`, zápis vždy `w`). Zásobník srovnání (`hbw_compare`, `CompareTray`) je od 2026-11-28 pryč: „Srovnat →“ na spisu světa, v katalogu a na stránce archetypu vede rovnou na `/compare/?w=<id>`; s jedním světem ukáže Kde začít jeho nejbližší příbuzné.
