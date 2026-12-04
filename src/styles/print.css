@@ -486,6 +486,18 @@
     transform-origin: left center;
   }
 
+  /* vlákno bez shody: maska se do PDF nepřenese, konce proto kreslí přímo pozadí */
+  .cmp-thread.is-none .cmp-thread__cord {
+    background: linear-gradient(
+      90deg,
+      var(--thread-a) 0 2.1rem,
+      transparent 2.1rem calc(100% - 2.1rem),
+      var(--thread-b) calc(100% - 2.1rem)
+    ) !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
   .cmp-print-foot {
     display: flex !important;
     justify-content: space-between;
