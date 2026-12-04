@@ -1524,6 +1524,23 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     [byId, narrow, short, size, aspect, flyTo],
   );
 
+  /* výška záhlaví karty ostrova (archetyp, jméno, jádro) pro podbarvení; na telefonu leží mezi jménem a jádrem
+     tlačítka, takže se měří spodek jádra, ať je v pořadí kdekoli */
+  const coreRef = useRef<HTMLParagraphElement | null>(null);
+  const [cardHead, setCardHead] = useState(0);
+  useLayoutEffect(() => {
+    const el = coreRef.current;
+    if (!el) return setCardHead(0);
+    const measure = () => {
+      const mb = parseFloat(getComputedStyle(el).marginBottom) || 0;
+      setCardHead(Math.round(el.offsetTop + el.offsetHeight + mb * 0.6));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [selected, locale]);
+
   const deselect = useCallback(() => {
     setSelected(null);
     writeUrl({ ostrov: null });
@@ -3272,6 +3289,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       <DebugPanel target={wrapRef} />
       <div className="sc-bar">
         {/* pohledy po skupinách s nadpisem (2026-12-03, majitel); na telefonu rozbalovací výběr LensPicker */}
+        {/* pohledy leží na pásu hlavičky jako záložky spisu, hledání a plavba pod ním na papíře (2026-12-04, majitel) */}
+        <div className="sc-lensband">
         <div className="sc-lenses" role="toolbar" aria-label={locale === 'cs' ? 'Pohledy mapy' : 'Chart lenses'}>
           {(() => {
             const list = LENSES.filter((l) => l.id !== 'prisery' || legends.length);
@@ -3298,6 +3317,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
               </div>
             ));
           })()}
+        </div>
         </div>
         <LensPicker lens={lens} active={!activeTrail} hasMonsters={legends.length > 0} onPick={chooseLens} locale={locale} />
         <VoyagePicker
@@ -4075,6 +4095,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
 
         {activeTrail ? (
           <aside className={`sc-log${sel ? ' is-under' : ''}`} aria-label={locale === 'cs' ? 'Lodní deník' : 'Ship’s log'}>
+            <div className="sc-log__top">
             <header className="sc-log__head">
               <p className="sc-log__kicker">
                 {locale === 'cs' ? 'Lodní deník' : 'Ship’s log'} ·{' '}
@@ -4102,6 +4123,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                 );
               })}
             </ol>
+            </div>
             <div className="sc-log__page" key={`${activeTrail.id}-${page}`} aria-live="polite">
               {scene ? (
                 <SceneView
@@ -4336,7 +4358,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         ) : null}
 
         {sel && selRegion ? (
-          <aside className="sc-card" style={hueStyle(selRegion.light, selRegion.dark)} aria-live="polite">
+          <aside className={`sc-card${cardHead ? ' has-head' : ''}`} style={{ ...hueStyle(selRegion.light, selRegion.dark), ...(cardHead ? { '--sc-card-head': `${cardHead}px` } : {}) } as CSSProperties} aria-live="polite">
             <button type="button" className="sc-card__close" onClick={deselect} aria-label={locale === 'cs' ? 'Zavřít' : 'Close'}>
               ×
             </button>
@@ -4346,7 +4368,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
               {fresh.includes(sel.id) ? <span className="sc-card__today"> · {locale === 'cs' ? 'Nově zmapováno' : 'Newly charted'}</span> : null}
             </p>
             <h2 className="sc-card__title">{t(sel.title, locale)}</h2>
-            <p className="sc-card__core">{t(sel.core, locale)}</p>
+            <p className="sc-card__core" ref={coreRef}>{t(sel.core, locale)}</p>
             <div className="sc-card__sec sc-card__sec--kin">
               <h3 className="sc-card__h">{locale === 'cs' ? 'Nejbližší příbuzní' : 'Closest kin'}</h3>
               <ul className="sc-card__kin">

@@ -15,6 +15,11 @@
   /* zlato plaveb: na papíře ztmavené, aby drželo kontrast, na noci zlato ze znaku */
   --sc-gold: color-mix(in srgb, var(--mark-glow) 58%, #5a3c00);
   --sc-boat: var(--color-ink);
+  /* panely nad mapou (karta, deník, legenda, okna): o stupeň světlejší než arch, záhlaví podbarvené (2026-12-04,
+     majitel: bloky se mají od sebe víc odlišovat) */
+  --sc-panel: var(--color-tile);
+  --sc-panel-line: var(--color-line);
+  --sc-panel-tint: 9%;
 }
 
 [data-theme='dark'] .sc-page {
@@ -25,6 +30,21 @@
   --sc-land: 16%;
   --sc-gold: var(--mark-glow);
   --sc-boat: var(--mark-light);
+  /* v noci byl panel (#141b2f) skoro stejný jako arch: zvednout ho i s linkou rámu */
+  --sc-panel: color-mix(in srgb, var(--color-band) 80%, #4a6190);
+  --sc-panel-line: color-mix(in srgb, var(--color-ink) 24%, var(--color-band));
+  --sc-panel-tint: 15%;
+}
+
+/* zlato přes noční modř šedne: záhlaví a spodek deníku v noci tmavší než panel, do zlata jen nádechem */
+[data-theme='dark'] .sc-log__top,
+[data-theme='dark'] .sc-log__nav {
+  background: color-mix(in srgb, var(--sc-gold) 7%, var(--color-band));
+}
+
+/* uvnitř mapy nese plocha panelů jedna proměnná (legenda, hledání, okna, karta) */
+.sc-stage {
+  --color-tile: var(--sc-panel);
 }
 
 .sc-page [style*='--hue-l'] {
@@ -105,6 +125,36 @@
   align-items: flex-end;
   gap: 0.6rem 2rem;
   padding: 1.4rem 0 0.9rem;
+}
+
+/* pohledy leží na pásu hlavičky stránky jako záložky spisu světa; pás končí pod nimi a hledání, plavba a celá
+   obrazovka jsou už na papíře (2026-12-04, majitel: oddělit ikonky pohledů od řádku pod nimi) */
+.sc-lensband {
+  flex: 1 1 100%;
+  position: relative;
+  z-index: 0;
+  margin-bottom: 0.45rem;
+}
+
+.sc-lensband::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--sc-bar-top, 1.4rem) - 2px);
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--color-band);
+  box-shadow: 0 0 0 100vmax var(--color-band);
+  clip-path: inset(0 -100vmax);
+  pointer-events: none;
+}
+
+@media (min-width: 721px) {
+  /* pás hlavičky pokračuje přes pohledy, proto pod úvodem bez vlastního dolního okraje */
+  .sc-page:has(.sc-lensband) .sc-head.page-band {
+    --band-pad: 0px;
+  }
 }
 
 /* pohledy na vlastním řádku, pod nimi plavba, celá obrazovka a hledání */
@@ -1029,13 +1079,25 @@
   overflow: auto;
   padding: 1.35rem 1.4rem 1.25rem;
   background: var(--color-tile);
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--sc-panel-line);
   border-top: 3px solid var(--hue);
   animation: sc-card-in 0.28s ease-out;
 }
 
 .sc-card > * {
   flex-shrink: 0;
+}
+
+/* záhlaví karty ostrova (archetyp, jméno, jádro) lehce v barvě kraje a od zbytku oddělené linkou; výšku záhlaví
+   měří SeaChart (`--sc-card-head`), pozadí jede s obsahem karty (2026-12-04, majitel) */
+.sc-card.has-head {
+  background:
+    linear-gradient(
+        color-mix(in srgb, var(--hue) var(--sc-panel-tint), var(--color-tile)) 0 var(--sc-card-head),
+        var(--sc-panel-line) var(--sc-card-head) calc(var(--sc-card-head) + 1px),
+        var(--color-tile) calc(var(--sc-card-head) + 1px)
+      )
+      local;
 }
 
 @keyframes sc-card-in {
@@ -1578,7 +1640,7 @@
   }
 
   /* na telefonu místo řádku pohledů rozbalovací výběr se skupinami (2026-12-03) */
-  .sc-lenses {
+  .sc-lensband {
     display: none;
   }
 
@@ -1810,10 +1872,18 @@
   width: 25.5rem;
   display: flex;
   flex-direction: column;
-  background: var(--color-paper);
-  border: 1px solid var(--color-line);
+  background: var(--color-tile);
+  border: 1px solid var(--sc-panel-line);
   border-top: 3px solid var(--sc-gold);
   animation: sc-card-in 0.28s ease-out;
+}
+
+/* záhlaví deníku s trasou a spodní řádek s počítadlem a tlačítkem lehce do zlata plaveb, text mezi nimi na
+   čistém panelu (2026-12-04, majitel) */
+.sc-log__top {
+  flex: none;
+  background: color-mix(in srgb, var(--sc-gold) var(--sc-panel-tint), var(--color-tile));
+  border-bottom: 1px solid var(--sc-panel-line);
 }
 
 .sc-log__head {
@@ -1858,7 +1928,6 @@
   margin: 0.8rem 1.35rem 0;
   padding: 0 0 0.85rem;
   list-style: none;
-  border-bottom: 1px solid var(--color-line);
 }
 
 .sc-log__route::before {
@@ -1890,7 +1959,7 @@
   height: 0.6rem;
   border-radius: 50%;
   border: 1.5px solid var(--hue);
-  background: var(--color-paper);
+  background: var(--color-tile);
   transition: transform 0.25s, background 0.25s;
 }
 
@@ -1901,7 +1970,7 @@
 .sc-log__route .is-here .sc-log__dot {
   background: var(--hue);
   transform: scale(1.45);
-  box-shadow: 0 0 0 2.5px var(--color-paper), 0 0 0 3.5px var(--sc-gold);
+  box-shadow: 0 0 0 2.5px var(--color-tile), 0 0 0 3.5px var(--sc-gold);
 }
 
 .sc-log__route button:hover .sc-log__dot,
@@ -2236,7 +2305,8 @@ html[data-theme='dark'] .sc-log__img--dark {
   align-items: center;
   gap: 0.6rem;
   padding: 0.75rem 1.35rem;
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--sc-panel-line);
+  background: color-mix(in srgb, var(--sc-gold) var(--sc-panel-tint), var(--color-tile));
 }
 
 .sc-log__count {
@@ -2448,6 +2518,7 @@ html.sc-locked body {
 }
 
 .sc-stage.is-immersive .sc-bar {
+  --sc-bar-top: 0.6rem;
   flex: none;
   padding: 0.6rem 1.25rem;
   border-bottom: 1px solid var(--color-line);
@@ -2551,7 +2622,7 @@ html.sc-locked body {
 }
 
 .sc-stage.is-short.is-immersive .sc-search,
-.sc-stage.is-short.is-immersive .sc-lenses,
+.sc-stage.is-short.is-immersive .sc-lensband,
 .sc-stage.is-short.is-immersive.is-voyage .sc-lens-pick {
   display: none;
 }
@@ -4624,7 +4695,7 @@ html.sc-locked body {
 
 /* lišta na počítači: vlevo Najít svět a Plavba, vpravo jen celá obrazovka (majitel 2026-11-29) */
 @media (min-width: 721px) {
-  .sc-stage:not(.is-short) .sc-bar .sc-lenses {
+  .sc-stage:not(.is-short) .sc-bar .sc-lensband {
     order: 0;
   }
   .sc-stage:not(.is-short) .sc-bar .sc-search {
