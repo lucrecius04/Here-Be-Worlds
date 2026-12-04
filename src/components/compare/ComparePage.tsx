@@ -941,14 +941,6 @@ export default function ComparePage({
   const [imageBusy, setImageBusy] = useState(false);
   const [recent, setRecent] = useState<string[][]>([]);
   const [pageUrl, setPageUrl] = useState('');
-  /* tisk Srovnání na šířku: výchozí @page až za print.css, aby podle něj prohlížeč spočítal i šířku sazby */
-  useEffect(() => {
-    const style = document.createElement('style');
-    style.media = 'print';
-    style.textContent = '@page { size: A4 landscape; margin: 13mm 15mm 16mm; }';
-    document.head.appendChild(style);
-    return () => style.remove();
-  }, []);
   const [factFilter, setFactFilter] = useState<FactFilter>('all');
   const [activePairKey, setActivePairKey] = useState<string | null>(null);
   const [addingThird, setAddingThird] = useState(false);

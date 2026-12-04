@@ -1406,9 +1406,10 @@ html[data-theme='dark'] .cmp-slot__option {
   }
 }
 
-/* --- telefon: popisky nad řádky, světy ve sloupcích, dlouhé texty pod sebou ---------- */
+/* --- telefon: popisky nad řádky, světy ve sloupcích, dlouhé texty pod sebou ----------
+   Jen na obrazovce: tisk má vždy rozložení počítače, ať prohlížeč sází na výšku, nebo na šířku. */
 
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .cmp {
     --cmp-pad: 0.75rem;
   }
@@ -1946,7 +1947,7 @@ html[data-theme='dark'] .cmp-slot__option {
   color: var(--color-ink-muted);
 }
 
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .cmp-thread.has-ends .cmp-thread__line {
     padding-top: 2.6rem;
   }
@@ -1986,7 +1987,7 @@ html[data-theme='dark'] .cmp-slot__option {
 }
 
 /* tři světy: tečky témat a poetiky uprostřed sloupců, téma všech tří spojuje linka */
-@media (min-width: 721px) {
+@media print, (min-width: 721px) {
   .cmp-themes .cmp-row {
     position: relative;
   }
@@ -2015,7 +2016,7 @@ html[data-theme='dark'] .cmp-slot__option {
   }
 }
 
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .cmp-grid > .cmp-grid__label + .cmp-cell.is-merged {
     padding: 0.6rem 0.75rem 0.8rem;
   }
@@ -2395,7 +2396,7 @@ html[data-theme='dark'] .cmp-emblem__b {
   stroke-width: 3.5;
 }
 
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .cmp {
     --cmp-panel-pad: var(--gutter);
   }
@@ -2826,7 +2827,7 @@ html[data-theme='dark'] .cmp-sea__mine text {
   fill: var(--color-ink-muted);
 }
 
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .cmp-deep {
     --deep-h: 11rem;
   }
@@ -2914,7 +2915,7 @@ html[data-theme='dark'] .cmp-sea__mine text {
   content: none;
 }
 
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .cmp-trails__img {
     max-width: 22rem;
   }
@@ -3127,7 +3128,7 @@ html[data-theme='dark'] .cmp-sea__mine text {
   opacity: 0.85;
 }
 
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .cmp-slot__tools .cmp-go {
     flex-basis: 100%;
   }
@@ -3312,7 +3313,7 @@ html[data-theme='dark'] .cmp-sea__mine text {
   transform: none;
 }
 
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .cmp-ranks .cmp-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3605,7 +3606,7 @@ html[data-theme='dark'] .cmp-sea__mine text {
   display: none;
 }
 
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .cmp-recent {
     flex-basis: 100%;
     padding: 1rem 0 0;

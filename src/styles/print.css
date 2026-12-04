@@ -317,11 +317,8 @@
 }
 
 /* ---------- Srovnání (2026-12-04, dávka C) ----------
-   Na šířku A4 (viz ComparePage) jako dvojstrana spisu: nahoře spisy světů, pak verdikt na papíře (noční pás by byl blok tuše),
+   Na výšku i na šířku (volí čtenář v dialogu tisku; rozložení telefonu platí v compare.css jen na obrazovce): nahoře spisy světů, pak verdikt na papíře (noční pás by byl blok tuše),
    řada příbuzných, vlákna a podrobnosti; barvy srovnání se tisknou (rozlišují světy). Dole adresa srovnání. */
-/* Stránka na šířku nastavuje sama stránka Srovnání (ComparePage vloží @page { size: A4 landscape }),
-   aby podle ní prohlížeč počítal i šířku sazby; pojmenovaná stránka by sazbu nechala na výšku. */
-
 @media print {
   .cmp {
     -webkit-print-color-adjust: exact;
