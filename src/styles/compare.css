@@ -2083,3 +2083,447 @@ html[data-theme='dark'] .cmp-slot__option {
     padding: 0.6rem 0.75rem 0.8rem;
   }
 }
+
+/* --- Dávka 2 (2026-12-04): srovnání v kostce jako zvednutý panel, znak příbuznosti, prázdný stav ---
+   Panel nese vlastní plochu (o stupeň světlejší než papír, v noci o stupeň světlejší než noc) a jemný rám,
+   bez stínu. Obsah uvnitř drží zarovnání s oddíly pod panelem (panel přesahuje o svůj vnitřní okraj). */
+
+.cmp {
+  --cmp-panel-pad: 1.75rem;
+  --cmp-panel-bg: color-mix(in srgb, var(--color-tile) 55%, #ffffff);
+  --cmp-panel-line: color-mix(in srgb, var(--color-ink) 16%, var(--color-paper));
+}
+
+html[data-theme='dark'] .cmp {
+  --cmp-panel-bg: color-mix(in srgb, var(--color-band) 82%, #4a6190);
+  --cmp-panel-line: color-mix(in srgb, var(--color-ink) 22%, var(--color-band));
+}
+
+.cmp-panel {
+  position: relative;
+  margin: 2.25rem calc(-1 * var(--cmp-panel-pad)) 0;
+  padding: var(--cmp-panel-pad);
+  background: var(--cmp-panel-bg);
+  border: 1px solid var(--cmp-panel-line);
+}
+
+.cmp-panel > .cmp-slots {
+  margin-top: 0;
+}
+
+/* plochy, které „přerušují“ linku nebo podbarvují, berou barvu panelu místo papíru */
+.cmp-panel .cmp-slot.is-filled {
+  background: color-mix(in srgb, var(--slot-hue) var(--cmp-wash), var(--cmp-panel-bg));
+}
+
+.cmp-panel .cmp-slot.is-empty {
+  background: color-mix(in srgb, var(--slot-hue) 5%, var(--cmp-panel-bg));
+}
+
+.cmp-panel .cmp-thread__ev,
+.cmp-panel .cmp-method__pop,
+.cmp-panel .cmp-slot__picker,
+.cmp-panel .cmp-slot.is-empty .cmp-slot__list {
+  background: var(--cmp-panel-bg);
+}
+
+/* tečka archetypu: kruh (srovnání nese čtverečky), malá, aby se nepřela s barvou karty */
+.cmp-archdot {
+  --hue: var(--hue-l);
+  display: inline-block;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--hue);
+  vertical-align: 0.08em;
+}
+
+html[data-theme='dark'] .cmp-archdot {
+  --hue: var(--hue-d);
+}
+
+.cmp-slot__years {
+  line-height: 1.5;
+}
+
+/* --- příbuznost v panelu ------------------------------------------------------------- */
+
+.cmp-kin {
+  margin-top: 1.5rem;
+}
+
+.cmp-kin__verdict {
+  align-items: center;
+  margin: 0 calc(-1 * var(--cmp-panel-pad));
+  padding: 1.6rem var(--cmp-panel-pad);
+  border-top: 1px solid var(--cmp-panel-line);
+}
+
+/* u dvou světů se barvy obou setkají v jednom pásu: z jedné strany do druhé */
+.cmp-kin__verdict.is-pair {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--emb-a) 9%, var(--cmp-panel-bg)),
+    color-mix(in srgb, var(--emb-b) 9%, var(--cmp-panel-bg))
+  );
+}
+
+.cmp-kin__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  align-self: stretch;
+  padding-top: 0.2rem;
+  padding-bottom: 0;
+}
+
+.cmp-kin__kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.cmp-kin__side .cmp-method__pop {
+  left: 0;
+  right: auto;
+}
+
+.cmp-kin__body {
+  grid-column: 2 / -1;
+  min-width: 0;
+}
+
+.cmp-verdict {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2rem;
+  margin: 0;
+}
+
+.cmp-verdict__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.cmp-verdict__grade {
+  font-size: clamp(2.2rem, 4.4vw, 3.25rem);
+}
+
+.cmp-verdict__reading {
+  margin: 0.15rem 0 0;
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+/* znak příbuznosti: dva kruhy, překryv = stupeň */
+.cmp-emblem {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.cmp-emblem--lg {
+  width: 10.5rem;
+  height: auto;
+}
+
+.cmp-emblem--sm {
+  width: 3.4rem;
+  height: auto;
+}
+
+.cmp-emblem circle {
+  stroke-width: 2;
+  mix-blend-mode: multiply;
+}
+
+.cmp-emblem--sm circle {
+  stroke-width: 3;
+}
+
+.cmp-emblem__a {
+  fill: color-mix(in srgb, var(--emb-a) 30%, transparent);
+  stroke: var(--emb-a);
+}
+
+.cmp-emblem__b {
+  fill: color-mix(in srgb, var(--emb-b) 30%, transparent);
+  stroke: var(--emb-b);
+}
+
+html[data-theme='dark'] .cmp-emblem circle {
+  mix-blend-mode: screen;
+}
+
+html[data-theme='dark'] .cmp-emblem__a {
+  fill: color-mix(in srgb, var(--emb-a) 38%, transparent);
+}
+
+html[data-theme='dark'] .cmp-emblem__b {
+  fill: color-mix(in srgb, var(--emb-b) 38%, transparent);
+}
+
+/* velký znak se při načtení sjede z odstupu Cizích do svého překryvu */
+.cmp-emblem--lg .cmp-emblem__a {
+  animation: cmp-emblem-a 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+}
+
+.cmp-emblem--lg .cmp-emblem__b {
+  animation: cmp-emblem-b 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+}
+
+@keyframes cmp-emblem-a {
+  from {
+    transform: translateX(calc(var(--emb-shift) - 34.5px));
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes cmp-emblem-b {
+  from {
+    transform: translateX(calc(34.5px - var(--emb-shift)));
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmp-emblem--lg circle {
+    animation: none;
+  }
+}
+
+/* tři světy: dvojice se znakem vlevo */
+.cmp-kin__pairs .cmp-pairs {
+  margin: 0;
+}
+
+.cmp-pair {
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+}
+
+.cmp-panel .cmp-pair {
+  background: var(--cmp-panel-bg);
+}
+
+.cmp-panel .cmp-pair:hover,
+.cmp-panel .cmp-pair:focus-visible {
+  background: var(--color-band);
+}
+
+.cmp-panel .cmp-pair.is-on {
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--cmp-panel-bg));
+}
+
+.cmp-pair:not(.is-on) .cmp-emblem {
+  opacity: 0.55;
+}
+
+.cmp-panel .cmp-loom {
+  margin-top: 1.75rem;
+}
+
+/* tři světy: věta o vybrané dvojici stojí nad vlákny */
+.cmp-panel .cmp-loom__reading {
+  margin-top: 0;
+}
+
+.cmp-panel .cmp-bridge {
+  border-top: 0;
+}
+
+/* --- prázdný stav: výběr světů jako hlavní věc, pod ním los ------------------------------ */
+
+.cmp-panel.is-start .cmp-slot {
+  min-height: 8.5rem;
+  padding-top: 1.1rem;
+}
+
+.cmp-panel.is-start .cmp-slot.is-empty .cmp-slot__input {
+  margin-top: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 2px solid var(--color-ink-muted);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.cmp-panel.is-start .cmp-slot.is-empty .cmp-slot__input:focus {
+  border-bottom-color: var(--color-accent);
+}
+
+.cmp-panel__foot {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 1.25rem;
+}
+
+.cmp-dice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--color-ink);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.cmp-dice__icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  transition: transform 0.35s ease;
+}
+
+.cmp-dice__icon rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.cmp-dice__icon circle {
+  fill: currentColor;
+}
+
+.cmp-dice:hover,
+.cmp-dice:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  outline: none;
+}
+
+.cmp-dice:hover .cmp-dice__icon,
+.cmp-dice:focus-visible .cmp-dice__icon {
+  transform: rotate(90deg);
+}
+
+/* Kde začít: znak, dvě jména pod sebou, stupeň pruhem */
+.cmp-start__item {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding: 0.95rem 0;
+}
+
+.cmp-start__item .cmp-emblem {
+  margin-top: 0.35rem;
+}
+
+.cmp-start__body {
+  display: block;
+  min-width: 0;
+}
+
+.cmp-start__name {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.cmp-start__level {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+}
+
+.cmp-start__level .cmp-ticks i {
+  width: 0.8rem;
+  height: 0.25rem;
+}
+
+.cmp-start__item:hover .cmp-emblem circle {
+  stroke-width: 3.5;
+}
+
+@media (max-width: 720px) {
+  .cmp {
+    --cmp-panel-pad: var(--gutter);
+  }
+
+  .cmp-panel {
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .cmp-kin__verdict {
+    padding-top: 1.1rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .cmp-kin__body {
+    grid-column: 1 / -1;
+  }
+
+  .cmp-kin__side {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 0 0.75rem;
+  }
+
+  .cmp-kin__side .cmp-method__pop {
+    left: auto;
+    right: 0;
+  }
+
+  .cmp-verdict {
+    gap: 1.1rem;
+  }
+
+  .cmp-emblem--lg {
+    width: 6.25rem;
+  }
+
+  .cmp-verdict__reading {
+    font-size: 1.0625rem;
+  }
+
+  .cmp-pair {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .cmp-pair .cmp-emblem {
+    grid-row: span 2;
+  }
+
+  .cmp-pair__names {
+    grid-column: 2 / -1;
+  }
+
+  .cmp-pair .cmp-ticks {
+    grid-column: 3;
+  }
+
+  .cmp-panel.is-start .cmp-slot {
+    min-height: 0;
+  }
+
+  .cmp-panel.is-start .cmp-slot.is-empty .cmp-slot__input {
+    font-size: 1.125rem;
+  }
+}

@@ -185,6 +185,42 @@ function Ticks({ level }: { level: KinshipLevel }) {
   );
 }
 
+/** Vzdálenost středů kruhů v poloměrech podle stupně: Sourozenci se skoro kryjí, Cizí se nedotknou. */
+const EMBLEM_GAP: Record<KinshipLevel, number> = { 5: 0.45, 4: 0.8, 3: 1.15, 2: 1.55, 1: 2.3 };
+
+/**
+ * Znak příbuznosti (2026-12-04, dávka 2): dva kruhy v barvách světů, překryv = stupeň příbuznosti.
+ * Sdělení na první pohled, bez textu; slovo stupně stojí vedle.
+ */
+function KinEmblem({ level, hueA, hueB, size = 'lg' }: { level: KinshipLevel; hueA: string; hueB: string; size?: 'lg' | 'sm' }) {
+  const r = 30;
+  const span = 2 * r + EMBLEM_GAP[1] * r;
+  const shift = (EMBLEM_GAP[level] * r) / 2;
+  const cx = span / 2 + 2;
+  return (
+    <svg
+      className={`cmp-emblem cmp-emblem--${size} is-l${level}`}
+      viewBox={`0 0 ${span + 4} ${2 * r + 4}`}
+      style={{ '--emb-a': hueA, '--emb-b': hueB, '--emb-shift': `${shift}px` } as CSSProperties}
+      aria-hidden="true"
+    >
+      <circle className="cmp-emblem__a" cx={cx - shift} cy={r + 2} r={r} />
+      <circle className="cmp-emblem__b" cx={cx + shift} cy={r + 2} r={r} />
+    </svg>
+  );
+}
+
+/** Tečka v barvě archetypu (jiný tvar než čtvereček srovnání, aby se barvy nepletly). */
+function ArchDot({ chapter }: { chapter?: ChapterInfo }) {
+  return (
+    <span
+      className="cmp-archdot"
+      style={{ '--hue-l': chapter?.accent.light, '--hue-d': chapter?.accent.dark } as CSSProperties}
+      aria-hidden="true"
+    />
+  );
+}
+
 /** Oddíl srovnání: nadpis přes celou šířku s linkou nahoře, vpravo volitelné nástroje. */
 function Section({
   title,
@@ -290,11 +326,13 @@ function Threads({
   chapterById,
   themeLabels,
   kinLabels,
+  showReading = true,
 }: {
   a: World;
   b: World;
   hueA: string;
   hueB: string;
+  showReading?: boolean;
   score: AffinityBreakdown;
   halves: Record<KinHalf, KinshipLevel>;
   locale: Locale;
@@ -307,7 +345,7 @@ function Threads({
   let order = 0;
   return (
     <div className="cmp-loom" style={{ '--thread-a': hueA, '--thread-b': hueB } as CSSProperties}>
-      <p className="cmp-loom__reading display">{kinReading(halves, locale)}</p>
+      {showReading ? <p className="cmp-loom__reading display">{kinReading(halves, locale)}</p> : null}
       {(['look', 'nature'] as const).map((half) => (
         <div key={half} className="cmp-loom__half">
           <div className="cmp-loom__group">
@@ -648,6 +686,19 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
 
   const single = filled.length === 1 ? filled[0].world : null;
   const closest = single ? kinshipRanking(single, catalog, 4) : [];
+  /* Náhodná dvojice (u jednoho vybraného světa náhodný druhý): prostě los z katalogu, bez výběru „zajímavých“ */
+  const randomPick = () => {
+    const pool = catalog.filter((world) => !taken.has(world.id));
+    const draw1 = () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+    if (single) {
+      const other = draw1();
+      if (other) fillFree(other.id);
+      return;
+    }
+    const x = draw1();
+    const y = draw1();
+    if (x && y) commit([x.id, y.id]);
+  };
   /* Putování, kterými vybrané světy procházejí: nejdřív ta, kde jsou všechny, u tří světů i ta, kde jsou dva. */
   const sharedTrails = ready
     ? trails
@@ -658,51 +709,178 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
 
   return (
     <div className="cmp">
+      {ready ? (
+      <div className="cmp-sticky-anchor">
+      <div className={`cmp-sticky cmp-grid${stickyOn ? ' is-on' : ''}`} style={gridStyle} aria-hidden={!stickyOn}>
+        <span className="cmp-grid__label cmp-sticky__kicker" aria-hidden="true" />
+        {filled.map((item) => (
+          <div key={item.world.id} className="cmp-sticky__world" style={hueStyle(item.index)}>
+            <span className="cmp-sticky__name">{worldName(item.world)}</span>
+            <button
+              type="button"
+              className="cmp-sticky__remove"
+              tabIndex={stickyOn ? 0 : -1}
+              onClick={() => setSlot(item.index, null)}
+              aria-label={`${uiT('compare.clear', locale)} ${worldName(item.world)}`}
+            >
+              ×
+            </button>
+          </div>
+        ))}
+      </div>
+      </div>
+      ) : null}
       <div className="cmp-top">
       <header className="atlas-page__head cmp-head page-band">
         <h1 className="atlas-page__title display">{uiT('compare.title', locale)}</h1>
         <p className="atlas-page__lead">
           {uiT('compare.lead', locale)}{' '}
-          <a className="atlas-page__lead-link" href={withBase(base, '/map/')}>
+          <a className="atlas-page__lead-link" href={withBase(base, '/more-svetu/')}>
             {uiT('compare.leadMap', locale)}
           </a>
         </p>
       </header>
 
-      <div className={`cmp-grid cmp-slots${ready ? '' : ' is-loose'}`} ref={slotsRef} style={slotGridStyle} data-cols={colCount}>
-        <div className="cmp-grid__label cmp-slots__side">
-          {ready ? (
-            <div className="cmp-actions">
-              {filled.length === 2 && !addingThird ? (
-                <button type="button" className="cmp-textbtn cmp-textbtn--accent" onClick={() => setAddingThird(true)}>
-                  {uiT('compare.addThird', locale)}
-                </button>
+        {/* srovnání v kostce jako zvednutý panel: světy nahoře, pod nimi příbuznost (2026-12-04, dávka 2) */}
+        <div className={`cmp-panel${ready ? ' is-ready' : ' is-start'}`}>
+          <div className={`cmp-grid cmp-slots${ready ? '' : ' is-loose'}`} ref={slotsRef} style={slotGridStyle} data-cols={colCount}>
+            <div className="cmp-grid__label cmp-slots__side">
+              {ready ? (
+                <div className="cmp-actions">
+                  {filled.length === 2 && !addingThird ? (
+                    <button type="button" className="cmp-textbtn cmp-textbtn--accent" onClick={() => setAddingThird(true)}>
+                      {uiT('compare.addThird', locale)}
+                    </button>
+                  ) : null}
+                  <button type="button" className="cmp-textbtn" onClick={shareComparison}>
+                    {shareDone ? uiT('compare.shareDone', locale) : uiT('compare.share', locale)}
+                  </button>
+                </div>
               ) : null}
-              <button type="button" className="cmp-textbtn" onClick={shareComparison}>
-                {shareDone ? uiT('compare.shareDone', locale) : uiT('compare.share', locale)}
+            </div>
+            {shownSlots.map((id, index) => {
+              if (index === 2 && !id && !addingThird) return null;
+              return (
+                <WorldSlot
+                  key={`slot-${index}`}
+                  index={index}
+                  selectedId={id}
+                  catalog={sortedCatalog}
+                  taken={taken}
+                  chapterById={chapterById}
+                  locale={locale}
+                  base={base}
+                  autoOpen={index === 2 && addingThird}
+                  onPick={(worldId) => setSlot(index, worldId)}
+                  onClear={() => (index === 2 && !id ? setAddingThird(false) : setSlot(index, null))}
+                />
+              );
+            })}
+          </div>
+          {!ready ? (
+            <div className="cmp-panel__foot">
+              <button type="button" className="cmp-dice" onClick={randomPick}>
+                <svg className="cmp-dice__icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="15" height="15" />
+                  <circle cx="7" cy="7" r="1.3" />
+                  <circle cx="13" cy="13" r="1.3" />
+                  <circle cx="10" cy="10" r="1.3" />
+                </svg>
+                {uiT(single ? 'compare.randomPartner' : 'compare.randomPair', locale)}
               </button>
             </div>
           ) : null}
+          {ready ? (
+            <section className="cmp-kin" style={gridStyle} aria-label={uiT('compare.kinship', locale)}>
+              {/* shrnutí na první pohled: znak (překryv kruhů), stupeň slovy a věta o podobě a povaze */}
+              <div className={`cmp-grid cmp-kin__verdict${selected.length === 2 ? ' is-pair' : ''}`} style={{ '--emb-a': hues[0], '--emb-b': hues[1] } as CSSProperties}>
+                <div className="cmp-grid__label cmp-kin__side">
+                  <h2 className="cmp-kin__kicker">{uiT('compare.kinship', locale)}</h2>
+                  <MethodHint locale={locale} />
+                </div>
+                <div className="cmp-kin__body">
+                  {selected.length === 2 && verdictLevel ? (
+                    <div className="cmp-verdict">
+                      <KinEmblem level={verdictLevel} hueA={hues[0]} hueB={hues[1]} />
+                      <div className="cmp-verdict__text">
+                        <p className="cmp-verdict__grade display">{uiT(`compare.kinLevel${verdictLevel}`, locale)}</p>
+                        <Ticks level={verdictLevel} />
+                        <p className="cmp-verdict__reading display">{kinReading(kinshipHalves(selected[0], selected[1], worlds), locale)}</p>
+                      </div>
+                    </div>
+                  ) : (
+                  <div className="cmp-kin__pairs">
+                  <ul className="cmp-pairs" aria-label={uiT('compare.pairsTitle', locale)}>
+                    {pairScores.map((pair) => {
+                      const key = pairKey(pair);
+                      const on = key === resolvedPairKey;
+                      const level = pairLevel(selected[pair.left], selected[pair.right]);
+                      return (
+                        <li key={key}>
+                          <button
+                            type="button"
+                            className={`cmp-pair${on ? ' is-on' : ''}`}
+                            aria-pressed={on}
+                            onClick={() => setActivePairKey(key)}
+                          >
+                            <KinEmblem level={level} hueA={hues[pair.left]} hueB={hues[pair.right]} size="sm" />
+                            <span className="cmp-pair__names">
+                              <Mark hue={hues[pair.left]} />
+                              {worldName(selected[pair.left])}
+                              <span className="cmp-pair__x" aria-hidden="true">
+                                ×
+                              </span>
+                              <Mark hue={hues[pair.right]} />
+                              {worldName(selected[pair.right])}
+                            </span>
+                            <span className="cmp-pair__level display">{uiT(`compare.kinLevel${level}`, locale)}</span>
+                            <Ticks level={level} />
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  </div>
+                  )}
+                </div>
+              </div>
+              {activePair
+                ? (() => {
+                    const bridge = bridgeOf(selected[activePair.left], selected[activePair.right]);
+                    return bridge ? (
+                      <Bridge
+                        key={`b|${selected[activePair.left].id}|${selected[activePair.right].id}`}
+                        chain={bridge.chain}
+                        levels={bridge.levels}
+                        hueA={hues[activePair.left]}
+                        hueB={hues[activePair.right]}
+                        canCompareThree={selected.length === 2 && bridge.chain.length === 3}
+                        locale={locale}
+                        base={base}
+                        chapterById={chapterById}
+                      />
+                    ) : null;
+                  })()
+                : null}
+              {activePair ? (
+                <Threads
+                  key={`${selected[activePair.left].id}|${selected[activePair.right].id}`}
+                  a={selected[activePair.left]}
+                  b={selected[activePair.right]}
+                  hueA={hues[activePair.left]}
+                  hueB={hues[activePair.right]}
+                  score={activePair.breakdown}
+                  halves={kinshipHalves(selected[activePair.left], selected[activePair.right], worlds)}
+                  locale={locale}
+                  chapterById={chapterById}
+                  themeLabels={themeLabels}
+                  kinLabels={kinLabels}
+                  showReading={selected.length !== 2}
+                />
+              ) : null}
+            </section>
+          ) : null}
         </div>
-        {shownSlots.map((id, index) => {
-          if (index === 2 && !id && !addingThird) return null;
-          return (
-            <WorldSlot
-              key={`slot-${index}`}
-              index={index}
-              selectedId={id}
-              catalog={sortedCatalog}
-              taken={taken}
-              chapterById={chapterById}
-              locale={locale}
-              base={base}
-              autoOpen={index === 2 && addingThird}
-              onPick={(worldId) => setSlot(index, worldId)}
-              onClear={() => (index === 2 && !id ? setAddingThird(false) : setSlot(index, null))}
-            />
-          );
-        })}
-      </div>
       </div>
 
       {!ready ? (
@@ -721,11 +899,13 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
                 title={`${uiT('compare.closestTo', locale)} ${worldName(single)}`}
                 items={closest.map((item) => ({
                   key: item.world.id,
-                  label: worldName(item.world),
+                  /* u nejbližších příbuzných jednoho světa stačí jméno příbuzného */
+                  pair: [item.world],
                   level: item.level,
                   onPick: () => fillFree(item.world.id),
                 }))}
                 locale={locale}
+                chapterById={chapterById}
               />
             ) : (
               <PairList
@@ -735,34 +915,37 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
                   const why = natureBond(a, b, startCtx);
                   return {
                     key: `${a.id}-${b.id}`,
-                    label: `${worldName(a)} × ${worldName(b)}`,
+                    pair: [a, b] as World[],
                     level,
                     why: { label: uiT(PILLAR_LABEL[why.pillar], locale), text: evidenceItems(why.evidence) },
                     onPick: () => commit([a.id, b.id]),
                   };
                 })}
                 locale={locale}
+                chapterById={chapterById}
               />
             )}
             <PairList
               title={uiT('compare.unexpected', locale)}
               items={draw(discovery.unexpected, 2).map(({ a, b, level }) => ({
                 key: `${a.id}-${b.id}`,
-                label: `${worldName(a)} × ${worldName(b)}`,
+                pair: [a, b] as World[],
                 level,
                 onPick: () => commit([a.id, b.id]),
               }))}
               locale={locale}
+              chapterById={chapterById}
             />
             <PairList
               title={uiT('compare.opposites', locale)}
               items={draw(discovery.opposites, 3).map(({ a, b, level }) => ({
                 key: `${a.id}-${b.id}`,
-                label: `${worldName(a)} × ${worldName(b)}`,
+                pair: [a, b] as World[],
                 level,
                 onPick: () => commit([a.id, b.id]),
               }))}
               locale={locale}
+              chapterById={chapterById}
             />
           </div>
         </Section>
@@ -770,101 +953,6 @@ export default function ComparePage({ worlds, chapters, themeLabels, kinLabels, 
 
       {ready ? (
         <div style={gridStyle} data-cols={selected.length}>
-          <div className="cmp-sticky-anchor">
-          <div className={`cmp-sticky cmp-grid${stickyOn ? ' is-on' : ''}`} aria-hidden={!stickyOn}>
-            <span className="cmp-grid__label cmp-sticky__kicker" aria-hidden="true" />
-            {filled.map((item) => (
-              <div key={item.world.id} className="cmp-sticky__world" style={hueStyle(item.index)}>
-                <span className="cmp-sticky__name">{worldName(item.world)}</span>
-                <button
-                  type="button"
-                  className="cmp-sticky__remove"
-                  tabIndex={stickyOn ? 0 : -1}
-                  onClick={() => setSlot(item.index, null)}
-                  aria-label={`${uiT('compare.clear', locale)} ${worldName(item.world)}`}
-                >
-                  ×
-                </button>
-              </div>
-            ))}
-          </div>
-          </div>
-
-          <Section title={uiT('compare.kinship', locale)} tools={<MethodHint locale={locale} />} className="cmp-kin">
-            {selected.length === 2 && verdictLevel ? (
-              <div className="cmp-verdict">
-                <p className="cmp-verdict__grade display">{uiT(`compare.kinLevel${verdictLevel}`, locale)}</p>
-                <Ticks level={verdictLevel} />
-              </div>
-            ) : (
-              <>
-              <p className="cmp-kicker cmp-pairs__hint">{uiT('compare.pairsHint', locale)}</p>
-              <ul className="cmp-pairs" aria-label={uiT('compare.pairsTitle', locale)}>
-                {pairScores.map((pair) => {
-                  const key = pairKey(pair);
-                  const on = key === resolvedPairKey;
-                  const level = pairLevel(selected[pair.left], selected[pair.right]);
-                  return (
-                    <li key={key}>
-                      <button
-                        type="button"
-                        className={`cmp-pair${on ? ' is-on' : ''}`}
-                        aria-pressed={on}
-                        onClick={() => setActivePairKey(key)}
-                      >
-                        <span className="cmp-pair__names">
-                          <Mark hue={hues[pair.left]} />
-                          {worldName(selected[pair.left])}
-                          <span className="cmp-pair__x" aria-hidden="true">
-                            ×
-                          </span>
-                          <Mark hue={hues[pair.right]} />
-                          {worldName(selected[pair.right])}
-                        </span>
-                        <span className="cmp-pair__level display">{uiT(`compare.kinLevel${level}`, locale)}</span>
-                        <Ticks level={level} />
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-              </>
-            )}
-            {activePair
-              ? (() => {
-                  const bridge = bridgeOf(selected[activePair.left], selected[activePair.right]);
-                  return bridge ? (
-                    <Bridge
-                      key={`b|${selected[activePair.left].id}|${selected[activePair.right].id}`}
-                      chain={bridge.chain}
-                      levels={bridge.levels}
-                      hueA={hues[activePair.left]}
-                      hueB={hues[activePair.right]}
-                      canCompareThree={selected.length === 2 && bridge.chain.length === 3}
-                      locale={locale}
-                      base={base}
-                      chapterById={chapterById}
-                    />
-                  ) : null;
-                })()
-              : null}
-            {activePair ? (
-              <Threads
-                key={`${selected[activePair.left].id}|${selected[activePair.right].id}`}
-                a={selected[activePair.left]}
-                b={selected[activePair.right]}
-                hueA={hues[activePair.left]}
-                hueB={hues[activePair.right]}
-                score={activePair.breakdown}
-                halves={kinshipHalves(selected[activePair.left], selected[activePair.right], worlds)}
-                locale={locale}
-                chapterById={chapterById}
-                themeLabels={themeLabels}
-                kinLabels={kinLabels}
-              />
-            ) : null}
-          </Section>
-
           <nav className="cmp-details" aria-label={uiT('compare.detailsKicker', locale)}>
             <p className="cmp-details__kicker">{uiT('compare.detailsKicker', locale)}</p>
             <ul className="cmp-details__nav">
@@ -1081,17 +1169,19 @@ function PairList({
   title,
   items,
   locale,
+  chapterById,
 }: {
   title: string;
   items: Array<{
     key: string;
-    label: string;
+    pair: World[];
     level: KinshipLevel;
     /** Čím jsou si světy blízké (jen Skrytí příbuzní). */
     why?: { label: string; text: string };
     onPick: () => void;
   }>;
   locale: Locale;
+  chapterById: Map<string, ChapterInfo>;
 }) {
   return (
     <div className="cmp-start__col">
@@ -1100,14 +1190,24 @@ function PairList({
         {items.map((item) => (
           <li key={item.key}>
             <button type="button" className="cmp-start__item" onClick={item.onPick}>
-              <span className="cmp-start__name display">{item.label}</span>
-              <span className="cmp-start__level">{uiT(`compare.kinLevel${item.level}`, locale)}</span>
-              {item.why ? (
-                <span className="cmp-start__why">
-                  <b>{item.why.label}</b>{' '}
-                  {item.why.text}
+              <KinEmblem level={item.level} hueA={slotHue(0)} hueB={slotHue(1)} size="sm" />
+              <span className="cmp-start__body">
+                {item.pair.map((world) => (
+                  <span key={world.id} className="cmp-start__name display">
+                    <ArchDot chapter={chapterById.get(world.chapterId)} />
+                    {t(world.gameTitle, locale)}
+                  </span>
+                ))}
+                <span className="cmp-start__level">
+                  <Ticks level={item.level} />
+                  {uiT(`compare.kinLevel${item.level}`, locale)}
                 </span>
-              ) : null}
+                {item.why ? (
+                  <span className="cmp-start__why">
+                    <b>{item.why.label}</b> {item.why.text}
+                  </span>
+                ) : null}
+              </span>
             </button>
           </li>
         ))}
@@ -1362,6 +1462,7 @@ function WorldSlot({
     return (
       <div className="cmp-slot is-filled" ref={rootRef} style={hueStyle(index)}>
         <p className="cmp-kicker">
+          <ArchDot chapter={chapter} />
           {chapter ? t(chapter.title, locale) : selected.chapterId}
           {/* archetyp · profil; přesahy obou jsou v tabulce Charakter */}
           <span className="cmp-kicker__sub"> · {t(selected.metadata.genreProfile, locale)}</span>
@@ -1369,11 +1470,14 @@ function WorldSlot({
         <h2 className="cmp-slot__title display">
           <a href={withBase(base, `/worlds/${selected.id}/`)}>{t(selected.gameTitle, locale)}</a>
         </h2>
-        <p className="cmp-slot__years">{selected.yearRange}</p>
+        <p className="cmp-slot__years">
+          {selected.studios.join(', ')} · {selected.yearRange}
+        </p>
         <p className="cmp-slot__core display">{t(selected.core, locale)}</p>
         <div className="cmp-slot__tools">
             {/* na stránku světa vede název nahoře, tady jen kronika */}
-            {[{ href: `/worlds/${selected.id}/?view=chronicle`, label: uiT('compare.openChronicle', locale) }].map((link) => (
+            {/* odkaz nese název kroniky (podtitul), ne obecné „Kronika“ */}
+            {[{ href: `/worlds/${selected.id}/?view=chronicle`, label: t(selected.subtitlePoetic, locale) }].map((link) => (
               <a key={link.href} className="cmp-go" href={withBase(base, link.href)}>
                 <span className="cmp-go__dot" aria-hidden="true" />
                 <span className="cmp-go__label">{link.label}</span>
