@@ -25,6 +25,7 @@ import type { Climate, Landmark, LensId, Order } from '../../lib/sea-signs';
 import { LensIcon, LensKey, LensMarks, LensNote, lensGroups, lensValues } from './lenses';
 import type { Legend, WreckMark } from './lenses';
 import { LegendHits, LegendMarks, TalePanel, WreckHits, WreckMarks, WreckNote, WRECK_PX } from './depths';
+import { CREATURE_NAMES, CreatureGlyph } from './glyphs';
 import { FxLayer } from './fx/FxLayer';
 import type { FxFlow, FxFrame, FxIsland, FxLens } from './fx/FxLayer';
 import { windingPath } from '../../lib/sky';
@@ -263,6 +264,8 @@ const STOP_W = 560;
 const ANCHOR = 'M0 -4.6a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0 -2.6M0 -2V4.4M-2.5 -0.6H2.5M-3.9 1.3C-3.6 3.4 -1.9 4.4 0 4.4C1.9 4.4 3.6 3.4 3.9 1.3';
 
 const MIN_W = 240;
+/** Kolik stolu smí vykouknout za okrajem archu u přiblížené mapy (jednotky mapy). */
+const EDGE = 8;
 const NAME_PX = 12.5;
 const EASE = (k: number) => 1 - (1 - k) ** 3;
 /** Pomalý přelet plavby: plynulý rozjezd i dojezd (kamera na detail najede a oddálí se pomalu). */
@@ -1266,10 +1269,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   /* Karta ostrova zakrývá pravou část rámu (2026-12-02, majitel: jako deník při plavbě, jen vpravo): při
      oddálení se celá mapa vejde vlevo vedle karty. Šířka = karta a její okraj od rámu (`.sc-card`). */
   const padRightRef = useRef(0);
-  padRightRef.current = selected && !voyage && !narrow ? (short ? 312 : 400) : 0;
-  /* na telefonu leží deník jako list přes spodní polovinu rámu */
+  padRightRef.current = (selected || tale) && !voyage && !narrow ? (short ? 312 : 400) : 0;
+  /* na telefonu leží deník jako list přes spodní polovinu rámu, karta ostrova přes spodních 46 % (`.sc-card`);
+     kamera s nimi počítá, aby list nezakryl ostrov, na který čtenář klepl (2026-12-04, majitel) */
   const padBottomRef = useRef(0);
-  padBottomRef.current = voyage && narrow ? Math.round(size.h * 0.5) : 0;
+  padBottomRef.current = narrow ? Math.round(size.h * (voyage ? 0.5 : selected || tale ? 0.46 : 0)) : 0;
   /** Podíl rámu, který nezakrývá deník ani karta. */
   const freeFrac = () => Math.max(0.45, 1 - (padLeftRef.current + padRightRef.current) / Math.max(1, size.w));
   /** Nejširší pohled: celá mapa se právě vejde do volné části rámu (na šířku nebo na výšku, podle toho,
@@ -1282,19 +1286,28 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     return Math.max(CHART_W / free, CHART_H / (asp * freeY)) * (panel ? 1.02 : 1.05);
   };
   const clamp = useCallback(
-    (v: View, asp = aspect): View => {
+    (v: View, asp = aspect, loose = false): View => {
       const free = freeFrac();
       const maxW = maxViewW(asp);
       const w = Math.min(maxW, Math.max(MIN_W, v.w));
       const h = w * asp;
-      // Střed pohledu zůstane nad mapou (ostrovy u okraje jdou dostat do středu i vedle karty).
-      const cx = Math.min(CHART_W, Math.max(0, v.x + v.w / 2));
-      const cy = Math.min(CHART_H, Math.max(0, v.y + (v.w * asp) / 2));
+      const cx = v.x + v.w / 2;
+      const cy = v.y + (v.w * asp) / 2;
       // celá šířka mapy ve volné části rámu: mapa na střed vedle deníku (vlevo) nebo karty (vpravo)
       const left = padLeftRef.current / Math.max(1, size.w);
-      const x = w * free >= CHART_W ? -w * left - (w * free - CHART_W) / 2 : cx - w / 2;
       const freeY = Math.max(0.4, 1 - padBottomRef.current / Math.max(1, size.h));
-      const y = h * freeY >= CHART_H ? (CHART_H - h * freeY) / 2 : cy - h / 2;
+      /* Přiblížená mapa vyplní volnou část rámu: za okraj archu smí vykouknout jen proužek stolu (EDGE), dřív
+         mohl střed pohledu stát až na okraji a půlku obrazovky zabral stůl (2026-12-04, majitel). Volně (`loose`)
+         smí pohled za okraj jako dřív, aby se nad ostrovem u horního okraje vešlo okno pohledu. */
+      const room = (lo: number, hi: number, c: number, span: number) => {
+        if (loose) return Math.min(hi + span / 2, Math.max(lo - span / 2, c));
+        return Math.min(hi, Math.max(lo, c));
+      };
+      const x =
+        w * free >= CHART_W
+          ? -w * left - (w * free - CHART_W) / 2
+          : room(-w * left - EDGE, CHART_W - w * (left + free) + EDGE, cx - w / 2, w);
+      const y = h * freeY >= CHART_H ? (CHART_H - h * freeY) / 2 : room(-EDGE, CHART_H - h * freeY + EDGE, cy - h / 2, h);
       return { x, y, w };
     },
     [aspect, fitAll, size.w, size.h],
@@ -1350,9 +1363,9 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const flyTo = useCallback(
-    (target: View, opts: { slow?: boolean; dur?: number } = {}) => {
+    (target: View, opts: { slow?: boolean; dur?: number; loose?: boolean } = {}) => {
       stopAnim();
-      const to = clamp(target);
+      const to = clamp(target, undefined, opts.loose);
       const from = live.current ?? viewRef.current;
       if (reduced()) {
         live.current = null;
@@ -1495,6 +1508,9 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       // pohled se počítá s kartou ostrova (viewFor ji zohlední až po vykreslení), proto výpočet zde
       const panelPx = !narrow ? 380 : 0;
       const sheetPx = narrow ? size.h * 0.46 : 0;
+      // kamera hlídá okraj archu s kartou už teď, ne až po vykreslení karty
+      padRightRef.current = narrow ? 0 : short ? 312 : 400;
+      padBottomRef.current = Math.round(sheetPx);
       const pad = 60;
       const availW = Math.max(200, size.w - panelPx);
       const availH = Math.max(160, size.h - sheetPx);
@@ -1505,7 +1521,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       const cy = (y0 + y1) / 2 + (sheetPx * upp) / 2;
       flyTo({ x: cx - w / 2, y: cy - (w * aspect) / 2, w });
     },
-    [byId, narrow, size, aspect, flyTo],
+    [byId, narrow, short, size, aspect, flyTo],
   );
 
   const deselect = useCallback(() => {
@@ -1825,10 +1841,10 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       setTouched(true);
       if (fly) {
         const w = Math.min(viewRef.current.w, narrow ? 520 : 760);
-        flyTo(roomForNote(isl, { x: isl.x - w / 2, y: isl.y - (w * aspect) / 2, w }));
+        flyTo(roomForNote(isl, { x: isl.x - w / 2, y: isl.y - (w * aspect) / 2, w }), { loose: true });
       } else {
         const v = roomForNote(isl);
-        if (v !== (live.current ?? viewRef.current)) flyTo(v);
+        if (v !== (live.current ?? viewRef.current)) flyTo(v, { loose: true });
       }
     },
     [lens, activeTrail, pick, byId, narrow, aspect, flyTo, roomForNote],
@@ -1858,14 +1874,17 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
       const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
       const span = Math.max(Math.max(...xs) - Math.min(...xs) + 220, (Math.max(...ys) - Math.min(...ys) + 200) / aspect);
-      // list legendy leží vpravo jako karta ostrova (na telefonu dole): obsah posunout doleva, na telefonu nahoru
+      // list legendy leží vpravo jako karta ostrova (na telefonu dole): obsah na střed volné části rámu vedle listu
       const w = Math.min(CHART_W, Math.max(narrow ? 420 : 620, span * (narrow ? 1.05 : 1.7)));
-      const shiftX = narrow ? 0 : w * 0.16;
-      const shiftY = narrow ? w * aspect * 0.18 : 0;
+      const u = w / Math.max(1, size.w);
+      const shiftX = narrow ? 0 : ((short ? 312 : 400) * u) / 2;
+      const shiftY = narrow ? (size.h * 0.46 * u) / 2 : 0;
+      padRightRef.current = narrow ? 0 : short ? 312 : 400;
+      padBottomRef.current = narrow ? Math.round(size.h * 0.46) : 0;
       flyTo({ x: cx - w / 2 + shiftX, y: cy - (w * aspect) / 2 + shiftY, w });
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [allLegends, byId, aspect, narrow, flyTo],
+    [allLegends, byId, aspect, narrow, short, size, flyTo],
   );
   const closeTale = useCallback(() => {
     setTale(null);
@@ -1889,7 +1908,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       setNote(islandId);
       if (id !== 'proudy' && id !== 'vraky') {
         const v = roomForNote(isl, undefined, id);
-        if (v !== (live.current ?? viewRef.current)) flyTo(v);
+        if (v !== (live.current ?? viewRef.current)) flyTo(v, { loose: true });
       }
     },
     [byId, chooseLens, openTale, startCurrent, themes, roomForNote, flyTo],
@@ -1941,9 +1960,9 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
    * zrovna drží mapu (tahá prstem nebo myší), kamera mu ji nebere. Stejně pomalu i po „Doplout hned“.
    */
   const pageFly = useCallback(
-    (target: View) => {
+    (target: View, loose = false) => {
       if (pointers.current.size > 0) return;
-      flyTo(target, { slow: true });
+      flyTo(target, { slow: true, loose });
     },
     [flyTo],
   );
@@ -2140,7 +2159,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
           setStop(k);
           const at = roadstead(tr.id, tr.stops[k]);
           if (group) pageFly(group);
-          else if (at) pageFly(sceneView(pg, tr.stops[k], at));
+          else if (at) pageFly(sceneView(pg, tr.stops[k], at), true);
           applyScene(pg, tr);
         };
         if (forward && prev && k > 0) {
@@ -2152,7 +2171,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         setWake([]);
         const at = roadstead(tr.id, tr.stops[k]);
         if (group) pageFly(group);
-        else if (at) pageFly(sceneView(pg, tr.stops[k], at));
+        else if (at) pageFly(sceneView(pg, tr.stops[k], at), true);
         applyScene(pg, tr);
         return;
       }
@@ -3038,6 +3057,55 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     return out;
   }, [islands, selected, hovered, stopId, sel, focusIds, regions, locale, drawn, layerW, layerH, nameSize, upp, shapes, lensOn, charting, lens, activeTrail, buoys, buoyPx, sceneSet]);
 
+  /* Rytá poznámka u břehu (2026-12-04, majitel): při velkém přiblížení se pod jménem ostrova vypíše drobně profil
+     archetypu a jádro světa, jako poznámky na starých mapách. Jen na čisté mapě (Ostrovy, mimo plavbu), jen u
+     ostrovů, které jsou na obrazovce dost velké, a jen tam, kde nic nepřekryje. */
+  const engraves = useMemo(() => {
+    if (lens !== 'mapa' || activeTrail) return [];
+    const KICK = 8.6; // profil archetypu, px na obrazovce
+    const CORE = 11; // jádro
+    const per = narrow ? 24 : 30; // znaků na řádek jádra
+    const placed: Array<[number, number, number, number]> = names.map((n) => {
+      const w = t(n.i.title, locale).length * nameSize * 0.5;
+      return [n.x - w / 2, n.y - nameSize, n.x + w / 2, n.y + nameSize * 0.3];
+    });
+    const wrap = (text: string) => {
+      const lines: string[] = [];
+      let cur = '';
+      for (const word of text.split(/\s+/)) {
+        if (cur && (cur + ' ' + word).length > per) {
+          lines.push(cur);
+          cur = word;
+        } else cur = cur ? `${cur} ${word}` : word;
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    };
+    const out: Array<{ id: string; x: number; y: number; kicker: string; lines: string[] }> = [];
+    for (const n of names) {
+      const i = n.i;
+      if (i.id === selected || i.r / upp < (narrow ? 44 : 58) || (focusIds && !focusIds.has(i.id))) continue;
+      const lines = wrap(t(i.core, locale));
+      if (lines.length > 5) continue;
+      const kicker = t(i.genre, locale).toLocaleUpperCase(locale);
+      const y = n.y + nameSize * 0.55 + KICK * 1.5 * upp;
+      const w = Math.max(kicker.length * KICK * 0.78, Math.max(...lines.map((l) => l.length)) * CORE * 0.47) * upp;
+      const h = (KICK * 1.2 + lines.length * CORE * 1.32) * upp;
+      const box: [number, number, number, number] = [n.x - w / 2, y - KICK * upp, n.x + w / 2, y + h];
+      const hit = (b: [number, number, number, number]) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1];
+      const own = placed.findIndex((b, k) => names[k]?.i.id === i.id);
+      if (placed.some((b, k) => k !== own && hit(b))) continue;
+      // celá na obrazovce (vrstva sahá za okraj, poznámka bez svého ostrova by visela u kraje)
+      const vh = view.w * aspect;
+      if (box[0] < view.x + 6 * upp || box[2] > view.x + view.w - 6 * upp || box[1] < view.y || box[3] > view.y + vh - 6 * upp) continue;
+      // ani přes cizí ostrov
+      if (islands.some((o) => o.id !== i.id && o.x + o.r * 0.85 > box[0] && o.x - o.r * 0.85 < box[2] && o.y + o.r * 0.85 > box[1] && o.y - o.r * 0.85 < box[3])) continue;
+      placed.push(box);
+      out.push({ id: i.id, x: n.x, y, kicker, lines });
+    }
+    return out;
+  }, [lens, activeTrail, names, nameSize, upp, narrow, locale, selected, focusIds, islands, view, aspect]);
+
   // Loxodromy k nejbližším příbuzným vybraného ostrova.
   const kinLines = useMemo(() => {
     if (!sel) return [];
@@ -3062,34 +3130,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       .filter((l): l is NonNullable<typeof l> => Boolean(l));
   }, [sel, byId]);
 
-  // Stupeň příbuznosti u linky jen tam, kde se vejde (jinak ho nese karta ostrova).
-  const kinLabels = useMemo(() => {
-    const placed: Array<[number, number, number, number]> = [];
-    const nameBoxes = names.map((n) => {
-      const w = t(n.i.title, locale).length * nameSize * 0.5;
-      return [n.x - w / 2, n.y - nameSize, n.x + w / 2, n.y + nameSize * 0.3] as [number, number, number, number];
-    });
-    // popisek stupně: nejdřív uprostřed linky, když tam překáží jméno nebo jiný popisek, zkusí se posunout po lince;
-    // stupeň nese i tvar linky (jako most na Srovnání), takže bez popisku se nic neztratí
-    const out: Array<(typeof kinLines)[number] & { lx: number; ly: number }> = [];
-    for (const l of kinLines) {
-      const len = Math.hypot(l.x2 - l.x1, l.y2 - l.y1) / upp;
-      const label = uiT(`compare.kinLevel${l.level}`, locale);
-      const w = (label.length * 6.6 + 12) * upp;
-      if (len < label.length * 6.6 + 24) continue;
-      for (const f of [0.5, 0.4, 0.6, 0.3, 0.7]) {
-        const mx = l.x1 + (l.x2 - l.x1) * f;
-        const my = l.y1 + (l.y2 - l.y1) * f;
-        const box: [number, number, number, number] = [mx - w / 2, my - 7 * upp, mx + w / 2, my + 7 * upp];
-        const hit = (b: [number, number, number, number]) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1];
-        if (placed.some(hit) || nameBoxes.some(hit)) continue;
-        placed.push(box);
-        out.push({ ...l, lx: mx, ly: my });
-        break;
-      }
-    }
-    return out;
-  }, [kinLines, names, nameSize, upp, locale]);
+  /* Stupeň příbuznosti u linek se nevypisuje (2026-12-04, majitel): popisky se opakovaly a křížily, stupeň nese
+     tvar linky a karta ostrova ho říká slovy. */
 
   const matches = useMemo(() => {
     const q = fold(query.trim());
@@ -3121,7 +3163,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
           out.push({
             key: `${l.id}:${r.value}`,
             label: r.label.charAt(0).toUpperCase() + r.label.slice(1),
-            find: `${r.label} ${epithet ? t(epithet, locale) : ''}`,
+            find: `${r.label} ${r.note ?? ''} ${epithet ? t(epithet, locale) : ''}`,
             lens: l.id,
             tag: l.id === 'mapa' ? (cs ? 'kraj' : 'region') : name,
             count: r.count,
@@ -3183,6 +3225,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   };
 
   const regionLabelOpacity = upp < 0.45 ? 0.35 : 1;
+  /** Kartuše a měřítko jen při pohledu na většinu mapy. */
+  const chartSigns = upp * size.w >= CHART_W * 0.7;
   /* loď: při plavbě tam, kde právě pluje, jinak kotví na rejdě aktuální zastávky; velikost stálá na obrazovce */
   const boatAt = activeTrail ? (boat ?? roadstead(activeTrail.id, activeTrail.stops[stop])) : null;
   const boatSize = 34 * upp;
@@ -3519,7 +3563,9 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
 
           <Harbours plan={voyagePlan} styles={styles} focusIds={focusIds} voyage={voyage} detail={upp < 0.8} titles={trailTitles} />
 
-          <g className="sc-cartouche" aria-hidden="true" style={inLayer(60, 808, 428, 946) ? undefined : { display: 'none' }}>
+          {/* kartuše a měřítko patří k celé mapě: při přiblížení zmizí, aby nezakrývaly ostrovy (2026-12-04, majitel);
+              display, ne průhlednost (průhledná skupina se rozpadá na skládané vrstvy, B29) */}
+          <g className="sc-cartouche" aria-hidden="true" style={chartSigns && inLayer(60, 808, 428, 946) ? undefined : { display: 'none' }}>
             <rect x={64} y={812} width={360} height={130} className="sc-cartouche__box" />
             <rect x={70} y={818} width={348} height={118} className="sc-cartouche__box sc-cartouche__box--in" />
             <text x={244} y={862} className="sc-cartouche__title">
@@ -3537,19 +3583,20 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             </text>
           </g>
 
-          <g className="sc-scale" aria-hidden="true" style={inLayer(1280, 870, 1700, 940) ? undefined : { display: 'none' }}>
+          {/* měřítko vedle kartuše (2026-12-04: vpravo dole leželo pod legendou a ovládáním) */}
+          <g className="sc-scale" aria-hidden="true" style={chartSigns && inLayer(440, 850, 690, 946) ? undefined : { display: 'none' }}>
             {[0, 1, 2, 3, 4].map((k) => (
-              <rect key={k} x={1290 + k * 44} y={904} width={44} height={6} className={k % 2 ? 'sc-scale__light' : 'sc-scale__dark'} />
+              <rect key={k} x={452 + k * 44} y={880} width={44} height={6} className={k % 2 ? 'sc-scale__light' : 'sc-scale__dark'} />
             ))}
             {/* „blízko“ začíná s prvním dílkem, „daleko“ s posledním (majitel 2026-12-01; text-anchor drží CSS na start) */}
-            <text x={1290} y={928} className="sc-scale__lab">
+            <text x={452} y={904} className="sc-scale__lab">
               {locale === 'cs' ? 'BLÍZKO' : 'NEAR'}
             </text>
-            <text x={1290 + 4 * 44} y={928} className="sc-scale__lab">
+            <text x={452 + 4 * 44} y={904} className="sc-scale__lab">
               {locale === 'cs' ? 'DALEKO' : 'FAR'}
             </text>
-            <text x={1290} y={892} className="sc-scale__note">
-              {locale === 'cs' ? 'Poloha je přibližná, příbuznost ukazují linky.' : 'Positions are approximate; lines show kinship.'}
+            <text x={452} y={868} className="sc-scale__note">
+              {locale === 'cs' ? 'Poloha je přibližná.' : 'Positions are approximate.'}
             </text>
           </g>
         </svg>
@@ -3671,6 +3718,23 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             ))}
           </g>
 
+          {engraves.length ? (
+            <g className="sc-engraves" aria-hidden="true">
+              {engraves.map((e) => (
+                <text key={e.id} x={e.x} y={e.y} style={{ strokeWidth: 3 * upp }}>
+                  <tspan className="sc-engrave__kick" x={e.x} style={{ fontSize: 8.6 * upp }}>
+                    {e.kicker}
+                  </tspan>
+                  {e.lines.map((l, k) => (
+                    <tspan key={k} className="sc-engrave__core" x={e.x} dy={(k ? 11 * 1.32 : 8.6 * 1.2 + 11 * 0.95) * upp} style={{ fontSize: 11 * upp }}>
+                      {l}
+                    </tspan>
+                  ))}
+                </text>
+              ))}
+            </g>
+          ) : null}
+
           {/* důkaz: hodnota souřadnice u každého ostrova scény jako štítek pod jménem (pětidílný pruh jako na spisu,
               svítí dílek hodnoty v barvě pohledu, vedle číslo); naskočí ve stejném pořadí jako pohled (2026-12-03) */}
           {scene?.kind === 'proof' && scene.measure ? (
@@ -3733,15 +3797,6 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             </g>
           ) : null}
 
-          {sel ? (
-            <g className="sc-kin-labels" aria-hidden="true" style={{ fontSize: 10 * upp }}>
-              {kinLabels.map((l) => (
-                <text key={l.id} x={l.lx} y={l.ly + 3.5 * upp} style={{ strokeWidth: 7 * upp }}>
-                  {uiT(`compare.kinLevel${l.level}`, locale)}
-                </text>
-              ))}
-            </g>
-          ) : null}
         </svg>
         </div>
 
@@ -4313,7 +4368,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             <dl className="sc-card__facts">
               {/* nálada už nemá pohled (Počasí ukazuje Vyhlídku, 2026-12-03), zůstává jako údaj */}
               <div>
-                <dt>{uiT('card.atmosphere', locale)}</dt>
+                <dt>{locale === 'cs' ? 'Nálada' : 'Mood'}</dt>
                 <dd>{capital(t(sel.mood.main, locale)) + (sel.mood.second ? ` · ${t(sel.mood.second, locale)}` : '')}</dd>
               </div>
               <div>
@@ -4406,6 +4461,34 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                   ) : null}
                 </div>
               );
+            })()}
+            {/* příšery, které u ostrova žijí (2026-12-04, majitel): kresba tvora, jméno a motiv; klik otevře legendu */}
+            {(() => {
+              const mine = legends.filter((l) => sel.legends.includes(l.id));
+              return mine.length ? (
+                <div className="sc-card__sec sc-card__sec--monsters">
+                  <h3 className="sc-card__h">{locale === 'cs' ? 'Příšery u ostrova' : 'Monsters by the island'}</h3>
+                  <ul className="sc-card__monsters" style={LENS_HUES.prisera ? hueStyle(LENS_HUES.prisera.light, LENS_HUES.prisera.dark) : undefined}>
+                    {mine.map((l) => (
+                      <li key={l.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            chooseLens('prisery');
+                            openTale(l.id);
+                          }}
+                        >
+                          <svg viewBox="-19 -15 38 22" aria-hidden="true">
+                            <CreatureGlyph kind={l.creature} x={0} y={0} size={32} />
+                          </svg>
+                          <span className="sc-card__monster-name">{CREATURE_NAMES[l.creature][locale === 'cs' ? 'cs' : 'en']}</span>
+                          <span className="sc-card__monster-motif">{t(l.motif.label, locale)}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null;
             })()}
             {sel.trails.length ? (
               <div className="sc-card__sec sc-card__sec--trails">

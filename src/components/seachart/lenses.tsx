@@ -14,7 +14,7 @@ import { t } from '../../lib/i18n';
 import type { FogSpec, IslandShape } from '../../lib/sea-chart';
 import { CLIMATES, COMPASS_DEVIATION, COMPASS_WORDS, LANDMARKS, LENSES, LENS_HUES, ORDERS, WATER_WORDS } from '../../lib/sea-signs';
 import type { Climate, Landmark, LensId, Order } from '../../lib/sea-signs';
-import { ClimateGlyph, Compass, CreatureGlyph, LandmarkGlyph, MysteryGlyph, OrderGlyph, Seal, ShrineGlyph, SurveyFlag, WreckGlyph } from './glyphs';
+import { ClimateGlyph, Compass, CREATURE_NAMES, CreatureGlyph, LandmarkGlyph, MysteryGlyph, OrderGlyph, Seal, ShrineGlyph, SurveyFlag, WreckGlyph } from './glyphs';
 import type { Creature, MysteryKind } from './glyphs';
 import { orbRadius } from './fx/paint-sea';
 
@@ -504,23 +504,34 @@ export function lensGroups(lens: LensId, islands: LensIsland[], regions: LensReg
           })),
         },
       ];
-    case 'prisery':
-      return [
-        {
-          title: locale === 'cs' ? 'Společný motiv' : 'Shared motif',
-          rows: legends.map((l) => ({
-            value: l.id,
-            label: t(l.motif.label, locale),
-            count: l.worlds.length,
-            style: tone('prisera'),
-            glyph: (
-              <svg viewBox="-19 -15 38 22">
-                <CreatureGlyph kind={l.creature} x={0} y={0} size={32} />
-              </svg>
-            ),
-          })),
-        },
+    case 'prisery': {
+      /* řádek = tvor, motiv drobně pod ním; skupiny podle druhu motivu (2026-12-04, majitel: dřív se opakovaly
+         stejné řádky „Postava bez tváře“ a „Síla bez jména“) */
+      const kinds: Array<[string, string]> = [
+        ['Original sin', locale === 'cs' ? 'Prvotní hříchy' : 'Original sins'],
+        ['Central dilemma', locale === 'cs' ? 'Ústřední dilemata' : 'Central dilemmas'],
+        ['Ultimate mystery', locale === 'cs' ? 'Hlavní tajemství' : 'Ultimate mysteries'],
       ];
+      return kinds
+        .map(([kind, title]) => ({
+          title,
+          rows: legends
+            .filter((l) => l.motif.kind.en === kind)
+            .map((l) => ({
+              value: l.id,
+              label: CREATURE_NAMES[l.creature][locale === 'cs' ? 'cs' : 'en'],
+              note: capital(t(l.motif.label, locale)),
+              count: l.worlds.length,
+              style: tone('prisera'),
+              glyph: (
+                <svg viewBox="-19 -15 38 22">
+                  <CreatureGlyph kind={l.creature} x={0} y={0} size={32} />
+                </svg>
+              ),
+            })),
+        }))
+        .filter((g) => g.rows.length);
+    }
   }
 }
 

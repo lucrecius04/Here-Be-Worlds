@@ -786,6 +786,33 @@
   transition: opacity 0.3s;
 }
 
+/* rytá poznámka u břehu při velkém přiblížení (profil archetypu a jádro, 2026-12-04) */
+.sc-engraves text {
+  text-anchor: middle;
+  stroke: var(--sc-chart);
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+  animation: sc-engrave-in 0.5s ease-out;
+}
+.sc-engrave__kick {
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  fill: var(--sc-muted);
+}
+.sc-engrave__core {
+  font-family: var(--font-text);
+  font-style: italic;
+  fill: var(--sc-ink);
+  fill-opacity: 0.82;
+}
+@keyframes sc-engrave-in {
+  from {
+    fill-opacity: 0;
+    stroke-opacity: 0;
+  }
+}
+
 .sc-name.is-strong {
   font-weight: 620;
 }
@@ -820,17 +847,6 @@
 .sc-kin line.is-level-1 {
   stroke-width: 1.4;
   stroke-dasharray: 0.1 9;
-}
-
-.sc-kin-labels text {
-  font-family: var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-anchor: middle;
-  fill: var(--sc-muted);
-  stroke: var(--sc-chart);
-  stroke-linejoin: round;
-  paint-order: stroke;
 }
 
 /* kartuše a měřítko */
@@ -1617,6 +1633,7 @@
     order: 4;
   }
 
+  .sc-card__sec--monsters,
   .sc-card__sec--trails {
     order: 5;
   }
@@ -5466,6 +5483,53 @@ html.sc-locked body {
 }
 .sc-card__views .sc-card__hub li:first-child {
   border-top: 1px solid color-mix(in srgb, var(--color-line) 60%, transparent);
+}
+
+/* příšery u ostrova: kresba tvora, jméno a motiv drobně (2026-12-04) */
+.sc-card__monsters {
+  margin: 0 0 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+.sc-card__monsters button {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.6rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--sc-ink);
+}
+.sc-card__monsters svg {
+  grid-row: 1 / span 2;
+  width: 2.6rem;
+  height: 1.6rem;
+  overflow: visible;
+}
+.sc-card__monster-name {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--sc-muted);
+  text-underline-offset: 0.25em;
+}
+.sc-card__monster-motif {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--sc-muted);
+}
+.sc-card__monsters button:hover .sc-card__monster-name,
+.sc-card__monsters button:focus-visible .sc-card__monster-name {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
 }
 
 /* putování jako řádek kotev, zalomený */

@@ -391,6 +391,28 @@ export function ShrineGlyph({ x, y, size }: { x: number; y: number; size: number
 
 export type Creature = 'had' | 'kraken' | 'leviatan' | 'meduza' | 'ryba' | 'oko' | 'uroboros' | 'sepie' | 'zelva' | 'hydra' | 'sirena' | 'hipokampus' | 'drak' | 'lastura' | 'mnich' | 'rejnok' | 'velryba' | 'hvezdice';
 
+/** Jména tvorů pro legendu a hledání (2026-12-04, majitel: řádky legendy podle tvora, motiv drobně pod ním). */
+export const CREATURE_NAMES: Record<Creature, { cs: string; en: string }> = {
+  had: { cs: 'Mořský had', en: 'Sea serpent' },
+  kraken: { cs: 'Kraken', en: 'Kraken' },
+  leviatan: { cs: 'Leviatan', en: 'Leviathan' },
+  meduza: { cs: 'Medúza', en: 'Jellyfish' },
+  ryba: { cs: 'Ďas', en: 'Anglerfish' },
+  oko: { cs: 'Oko', en: 'The Eye' },
+  uroboros: { cs: 'Uroboros', en: 'Ouroboros' },
+  sepie: { cs: 'Sépie', en: 'Cuttlefish' },
+  zelva: { cs: 'Želva', en: 'Turtle' },
+  hydra: { cs: 'Hydra', en: 'Hydra' },
+  sirena: { cs: 'Siréna', en: 'Siren' },
+  hipokampus: { cs: 'Hipokampus', en: 'Hippocampus' },
+  drak: { cs: 'Drak', en: 'Dragon' },
+  lastura: { cs: 'Lastura', en: 'Conch' },
+  mnich: { cs: 'Mořský mnich', en: 'Sea monk' },
+  rejnok: { cs: 'Rejnok', en: 'Ray' },
+  velryba: { cs: 'Velryba', en: 'Whale' },
+  hvezdice: { cs: 'Hvězdice', en: 'Starfish' },
+};
+
 const CREATURE_ART: Record<Creature, ReactElement> = {
   /* mořský had: tři smyčky nad vodou, hlava s hřebenem a vousy, ocas s ploutví */
   had: (

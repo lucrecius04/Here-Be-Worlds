@@ -9,7 +9,7 @@ import { t } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import { LENS_HUES } from '../../lib/sea-signs';
 import type { LocalizedString } from '../../schemas/world';
-import { CreatureGlyph, ShrineGlyph, WreckGlyph } from './glyphs';
+import { CREATURE_NAMES, CreatureGlyph, ShrineGlyph, WreckGlyph } from './glyphs';
 import type { Legend, LensIsland, WreckMark } from './lenses';
 
 type Locale = 'cs' | 'en';
@@ -250,7 +250,7 @@ export function LegendMarks({ legends, byId, upp, active, hover, locale }: Legen
           </g>
           {l.id === lit ? (
             <text className="sc-legend__name" x={l.x} y={l.y + size * 0.44} fontSize={11 * upp}>
-              {t(l.motif.label, locale)}
+              {CREATURE_NAMES[l.creature][locale === 'cs' ? 'cs' : 'en']}
             </text>
           ) : null}
         </g>
@@ -275,7 +275,7 @@ export function LegendHits({ legends, upp, locale, onPick, onHover }: { legends:
           ry={size * 0.42}
           role="button"
           tabIndex={0}
-          aria-label={`${t(l.motif.label, locale)} · ${t(l.epithet, locale)}`}
+          aria-label={`${CREATURE_NAMES[l.creature][locale === 'cs' ? 'cs' : 'en']} · ${t(l.motif.label, locale)}`}
           onPointerEnter={(e) => (e.pointerType === 'mouse' ? onHover(l.id) : undefined)}
           onPointerLeave={() => onHover(null)}
           onKeyDown={(e) => {
