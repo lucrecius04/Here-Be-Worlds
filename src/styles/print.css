@@ -315,3 +315,197 @@
     box-shadow: none !important;
   }
 }
+
+/* ---------- Srovnání (2026-12-04, dávka C) ----------
+   Na šířku A4 jako dvojstrana spisu: nahoře spisy světů, pak verdikt na papíře (noční pás by byl blok tuše),
+   řada příbuzných, vlákna a podrobnosti; barvy srovnání se tisknou (rozlišují světy). Dole adresa srovnání. */
+@page compare {
+  size: A4 landscape;
+  margin: 13mm 15mm 16mm;
+
+  @bottom-center {
+    content: counter(page);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 8pt;
+    color: #6b6760;
+  }
+}
+
+@media print {
+  .cmp {
+    page: compare;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 9pt;
+  }
+
+  .cmp-sticky-anchor,
+  .cmp-sticky,
+  .cmp-details__nav,
+  .cmp-method,
+  .cmp-slot__picker,
+  .cmp-slot__tools,
+  .cmp-section__tools,
+  .cmp-textlink,
+  .cmp-monster__go,
+  .cmp-thread__rest,
+  .cmp-head .atlas-page__lead,
+  .cmp-head p {
+    display: none !important;
+  }
+
+  .cmp-head {
+    max-width: none !important;
+    margin: 0 0 3mm !important;
+    padding: 0 0 2mm !important;
+    border-bottom: 1.5pt solid #111;
+  }
+
+  .cmp-head h1 {
+    margin: 0 !important;
+    font-size: 16pt !important;
+  }
+
+  /* panel bez vlastní plochy a rámu, sloupce popisků užší */
+  .cmp {
+    --cmp-label-w: 34mm;
+    --cmp-panel-bg: #fff;
+  }
+
+  .cmp-panel {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+  }
+
+  .cmp-slots {
+    grid-template-columns: var(--cmp-label-w) repeat(var(--cmp-cols), minmax(0, 1fr));
+  }
+
+  .cmp-slot.is-filled {
+    break-inside: avoid;
+  }
+
+  /* sloupec popisků vedle spisů zůstane prázdný, aby spisy stály nad svými sloupci */
+  .cmp-slots__side {
+    visibility: hidden;
+  }
+
+  /* verdikt na papíře: silná tušová linka, znak a stupeň, žádná noc */
+  .cmp-kin__verdict.is-night,
+  .cmp-kin__verdict.is-night.is-pair {
+    --color-ink: #111;
+    --color-ink-muted: #55524c;
+    --color-line: #c9c4ba;
+    --color-accent: #111;
+    --color-band: #f1efea;
+    --cmp-panel-bg: #fff;
+    margin: 3mm 0 0 !important;
+    padding: 3mm 0 !important;
+    border-top: 1.5pt solid #111 !important;
+    border-bottom: 0.5pt solid #111 !important;
+    background: none !important;
+    color: #111;
+  }
+
+  .cmp-kin__verdict .cmp-kicker,
+  .cmp-kin__kicker {
+    color: #111 !important;
+    white-space: nowrap;
+  }
+
+  .cmp-verdict__grade {
+    font-size: 26pt !important;
+  }
+
+  .cmp-kin__verdict,
+  .cmp-ranks,
+  .cmp-loom__half,
+  .cmp-deep,
+  .cmp-venn,
+  .cmp-sea,
+  .cmp-monster,
+  .cmp-trails li,
+  .cmp-row,
+  .cmp-axis {
+    break-inside: avoid;
+  }
+
+  .cmp-section {
+    margin-top: 6mm !important;
+    padding-top: 3mm !important;
+  }
+
+  .cmp-section__head,
+  .cmp-details {
+    break-after: avoid;
+  }
+
+  .cmp-details {
+    margin-top: 8mm !important;
+  }
+
+  .cmp-sea {
+    max-height: 70mm;
+  }
+
+  .cmp-trails__img {
+    max-width: 38mm;
+  }
+
+  /* srovnání v kostce se má vejít na první dvě stránky: řady a vlákna hustěji */
+  .cmp-ranks {
+    padding-top: 3mm !important;
+  }
+
+  /* vlákna celá na druhé stránce: první strana jsou spisy, verdikt a řada příbuzných */
+  .cmp-loom {
+    margin-top: 0 !important;
+    break-before: page;
+  }
+
+  /* u tří světů jsou dvojice tlačítka; na papíře zůstanou jako řádky (vybraná s tušovou ryskou) */
+  .cmp .cmp-pair {
+    display: grid !important;
+    break-inside: avoid;
+    background: none !important;
+    color: #111 !important;
+  }
+
+  .cmp .cmp-pair.is-on {
+    border-color: #111 !important;
+    border-left-color: #111 !important;
+  }
+
+  .cmp .cmp-pair * {
+    color: #111 !important;
+  }
+
+  .cmp-loom__half {
+    margin-top: 3mm !important;
+    padding-top: 2mm !important;
+  }
+
+  .cmp-thread {
+    min-height: 7.5mm !important;
+  }
+
+  .cmp-verdict .cmp-emblem {
+    transform: scale(0.8);
+    transform-origin: left center;
+  }
+
+  .cmp-print-foot {
+    display: flex !important;
+    justify-content: space-between;
+    gap: 6mm;
+    margin-top: 8mm;
+    padding-top: 2mm;
+    border-top: 0.5pt solid #111;
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    color: #55524c;
+    break-inside: avoid;
+  }
+}

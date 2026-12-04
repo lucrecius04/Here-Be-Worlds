@@ -38,7 +38,7 @@ const FONT_CSS =
 let fontCache: Promise<string> | null = null;
 
 /** @font-face písem plakátu s daty přímo v textu (jen latinka a rozšířená latinka kvůli češtině). */
-function embeddedFonts(): Promise<string> {
+export function embeddedFonts(): Promise<string> {
   fontCache ??= (async () => {
     try {
       const css = await (await fetch(FONT_CSS)).text();
@@ -115,6 +115,11 @@ export async function downloadPoster(svg: SVGSVGElement, theme: 'light' | 'dark'
     clone.insertBefore(style, clone.firstChild);
   }
   const xml = new XMLSerializer().serializeToString(clone);
+  await downloadSvgAsPng(xml, width, height, theme === 'dark' ? 'more-svetu-noc.png' : 'more-svetu.png');
+}
+
+/** Vykreslí hotový text SVG (s písmy uvnitř) na plátno a stáhne ho jako PNG; sdílí plakát i obrázek srovnání. */
+export async function downloadSvgAsPng(xml: string, width: number, height: number, filename: string): Promise<void> {
   const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
   try {
     const img = new Image();
@@ -130,7 +135,7 @@ export async function downloadPoster(svg: SVGSVGElement, theme: 'light' | 'dark'
     if (!blob) throw new Error('PNG se nepodařilo vytvořit');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = theme === 'dark' ? 'more-svetu-noc.png' : 'more-svetu.png';
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     a.remove();

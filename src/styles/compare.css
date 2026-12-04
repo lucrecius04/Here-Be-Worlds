@@ -3340,8 +3340,9 @@ html[data-theme='dark'] .cmp-sea__mine text {
 
 /* --- Oddíly ožívají při posunu (2026-12-04, dávka B) -------------------------------------------------
    Jednou, jen bez omezení pohybu; `is-in` přidá `useInView` v ComparePage. Hlubina se provrtá od hladiny,
-   kosočtverce souřadnic dojedou ze středu na své místo, ostrovy se vynoří, tečky příbuzných naskočí zleva. */
-@media (prefers-reduced-motion: no-preference) {
+   kosočtverce souřadnic dojedou ze středu na své místo, ostrovy se vynoří, tečky příbuzných naskočí zleva.
+   Jen na obrazovce: v tisku jsou všechny oddíly hned celé (i ty, ke kterým čtenář nedojel). */
+@media screen and (prefers-reduced-motion: no-preference) {
   .cmp-reveal > :not(.cmp-section__head) {
     transition:
       opacity 0.7s ease,
@@ -3509,4 +3510,70 @@ html[data-theme='dark'] .cmp-sea__mine text {
   fill: var(--color-ink);
   font-weight: 600;
   opacity: 1;
+}
+
+/* --- Naposledy srovnávané (2026-12-04, dávka C): pod losem na prázdné stránce ---------------------------- */
+.cmp-panel__foot:has(.cmp-recent) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.6rem;
+}
+
+.cmp-recent {
+  width: 100%;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.cmp-recent__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.2rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmp-recent__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.cmp-recent__names {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  border-bottom: 1px dotted color-mix(in srgb, var(--color-ink) 40%, transparent);
+}
+
+.cmp-recent__names i {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.cmp-recent__item:hover .cmp-recent__names,
+.cmp-recent__item:focus-visible .cmp-recent__names {
+  color: var(--color-accent);
+  border-bottom-color: currentColor;
+}
+
+/* jen pro tisk: patička se jménem atlasu a adresou srovnání */
+.cmp-print-foot {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .cmp-recent__list {
+    flex-direction: column;
+    gap: 0.55rem;
+  }
 }

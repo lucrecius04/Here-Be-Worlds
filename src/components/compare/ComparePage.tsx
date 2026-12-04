@@ -888,6 +888,30 @@ function KinRanks({ filled, worlds, locale }: { filled: FilledSlot[]; worlds: Wo
   );
 }
 
+/** Naposledy srovnávané (dávka C): nejvýš pět sestav světů, nejnovější první; jen v tomto prohlížeči. */
+const RECENT_KEY = 'hbw_compare_recent';
+const RECENT_MAX = 5;
+
+function readRecent(): string[][] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]');
+    return Array.isArray(raw) ? raw.filter((ids) => Array.isArray(ids) && ids.length >= 2).slice(0, RECENT_MAX) : [];
+  } catch {
+    return [];
+  }
+}
+
+function rememberRecent(ids: string[]): string[][] {
+  const key = [...ids].sort().join('|');
+  const next = [ids, ...readRecent().filter((other) => [...other].sort().join('|') !== key)].slice(0, RECENT_MAX);
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+  } catch {
+    /* plné nebo zakázané úložiště: seznam se jen neuloží */
+  }
+  return next;
+}
+
 export default function ComparePage({
   worlds,
   chapters,
@@ -914,6 +938,9 @@ export default function ComparePage({
   const [slots, setSlots] = useState<Array<string | null>>([null, null]);
   const [stickyOn, setStickyOn] = useState(false);
   const [shareDone, setShareDone] = useState(false);
+  const [imageBusy, setImageBusy] = useState(false);
+  const [recent, setRecent] = useState<string[][]>([]);
+  const [pageUrl, setPageUrl] = useState('');
   const [factFilter, setFactFilter] = useState<FactFilter>('all');
   const [activePairKey, setActivePairKey] = useState<string | null>(null);
   const [addingThird, setAddingThird] = useState(false);
@@ -968,6 +995,15 @@ export default function ComparePage({
   const selected = filled.map((item) => item.world);
   const hues = filled.map((item) => slotHue(item.index));
   const ready = selected.length >= 2;
+  const selectedKey = selected.map((w) => w.id).join(',');
+  useEffect(() => {
+    setRecent(ready ? rememberRecent(selected.map((w) => w.id)) : readRecent());
+    setPageUrl(decodeURIComponent(window.location.href).replace(/^https?:\/\//, ''));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedKey]);
+  const recentSets = recent
+    .map((ids) => ids.map((id) => byId.get(id)).filter((w): w is World => Boolean(w)))
+    .filter((set) => set.length >= 2 && set.map((w) => w.id).join(',') !== selectedKey);
   const taken = new Set(slots.filter((slot): slot is string => Boolean(slot)));
   const shownSlots = addingThird && slots.length === 2 ? [...slots, null] : slots;
   const colCount = shownSlots.filter((id, i) => !(i === 2 && !id && !addingThird)).length;
@@ -1011,6 +1047,62 @@ export default function ComparePage({
         ? pairKey(pairScores[0])
         : null;
   const activePair = pairScores.find((pair) => pairKey(pair) === resolvedPairKey) ?? pairScores[0];
+  /* srovnání jako obrázek (dávka C): karta 1200 × 630 z dat, knihovna se načte až po kliknutí */
+  const saveImage = async () => {
+    if (!ready || !activePair || imageBusy) return;
+    setImageBusy(true);
+    try {
+      const { downloadCompareCard } = await import('../../lib/compare-card');
+      const A = selected[activePair.left];
+      const B = selected[activePair.right];
+      const mk = (i: number) => ({ name: t(selected[i].gameTitle, locale), hue: hues[i] });
+      const level = pairLevel(A, B);
+      const halves = kinshipHalves(A, B, worlds);
+      const score = activePair.breakdown;
+      await downloadCompareCard(
+        {
+          kicker: uiT('compare.cardKicker', locale),
+          worlds: selected.map((_, i) => mk(i)),
+          pair: { a: mk(activePair.left), b: mk(activePair.right), level, levelWord: uiT(`compare.kinLevel${level}`, locale), gap: EMBLEM_GAP[level] },
+          reading: kinReading(halves, locale),
+          url: decodeURIComponent(window.location.href).replace(/^https?:\/\//, ''),
+          halves:
+            selected.length === 2
+              ? (['look', 'nature'] as const).map((half) => ({
+                  label: uiT(half === 'look' ? 'compare.halfLook' : 'compare.halfNature', locale),
+                  level: halves[half],
+                  levelWord: uiT(`compare.kinLevel${halves[half]}`, locale),
+                  pillars: PILLARS.filter((pillar) => pillar.half === half).map((pillar) => {
+                    const strength = pillarStrength(score[pillar.key], pillar.max);
+                    const ev = pillarEvidence(pillar.key, A, B, startCtx);
+                    return {
+                      label: uiT(PILLAR_LABEL[pillar.key], locale),
+                      strength,
+                      strengthWord: uiT(`compare.strength${strength}`, locale),
+                      evidence: ev.items.slice(0, 2).join(' · '),
+                      muted: ev.muted,
+                    };
+                  }),
+                }))
+              : undefined,
+          pairs:
+            selected.length > 2
+              ? pairScores.map((p) => {
+                  const l = pairLevel(selected[p.left], selected[p.right]);
+                  return { a: mk(p.left), b: mk(p.right), level: l, levelWord: uiT(`compare.kinLevel${l}`, locale), gap: EMBLEM_GAP[l], active: p === activePair };
+                })
+              : undefined,
+          pairsTitle: uiT('compare.cardPairs', locale),
+        },
+        `srovnani-${selected.map((w) => w.id).join('-')}.png`,
+      );
+    } catch {
+      /* obrázek se nepovedl (starý prohlížeč): nic se nestane, stránka zůstane, jak byla */
+    } finally {
+      setImageBusy(false);
+    }
+  };
+
   const verdictLevel: KinshipLevel | null = ready
     ? selected.length === 2
       ? pairLevel(selected[0], selected[1])
@@ -1194,6 +1286,12 @@ export default function ComparePage({
                   <button type="button" className="cmp-textbtn" onClick={shareComparison}>
                     {shareDone ? uiT('compare.shareDone', locale) : uiT('compare.share', locale)}
                   </button>
+                  <button type="button" className="cmp-textbtn" onClick={saveImage} disabled={imageBusy}>
+                    {imageBusy ? uiT('compare.imageBusy', locale) : uiT('compare.saveImage', locale)}
+                  </button>
+                  <button type="button" className="cmp-textbtn" onClick={() => window.print()}>
+                    {uiT('compare.print', locale)}
+                  </button>
                 </div>
               ) : null}
             </div>
@@ -1227,6 +1325,28 @@ export default function ComparePage({
                 </svg>
                 {uiT(single ? 'compare.randomPartner' : 'compare.randomPair', locale)}
               </button>
+              {recentSets.length ? (
+                <div className="cmp-recent">
+                  <p className="cmp-kicker">{uiT('compare.recentTitle', locale)}</p>
+                  <ul className="cmp-recent__list">
+                    {recentSets.map((set) => (
+                      <li key={set.map((w) => w.id).join(',')}>
+                        <button type="button" className="cmp-recent__item" onClick={() => commit(set.map((w) => w.id))}>
+                          <KinEmblem level={pairLevel(set[0], set[1])} hueA={slotHue(0)} hueB={slotHue(1)} size="sm" />
+                          <span className="cmp-recent__names">
+                            {set.map((w, k) => (
+                              <span key={w.id}>
+                                {k > 0 ? <i aria-hidden="true"> × </i> : null}
+                                {t(w.gameTitle, locale)}
+                              </span>
+                            ))}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </div>
           ) : null}
           {ready ? (
@@ -1705,6 +1825,12 @@ export default function ComparePage({
           ) : null}
 
         </div>
+      ) : null}
+      {ready ? (
+        <p className="cmp-print-foot">
+          <span>{uiT('compare.printFoot', locale)}</span>
+          <span>{pageUrl}</span>
+        </p>
       ) : null}
     </div>
   );
