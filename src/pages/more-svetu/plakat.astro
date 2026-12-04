@@ -1,0 +1,108 @@
+---
+/**
+ * Moře světů jako plakát (2026-12-04, majitel): celá mapa ke stažení jako obrázek nebo k tisku a uložení
+ * do PDF. SVG se skládá při sestavení (SeaPoster.tsx, bez skriptu Reactu), obrázek dělá src/lib/poster-export.ts.
+ * Data jsou stejná jako na mapě (polohy ze sea-chart.json, pobřeží ze semínka id, přístavy kvůli tvaru břehu).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SeaPoster from '../../components/seachart/SeaPoster';
+import { chapters } from '../../lib/worlds';
+import { kinWorlds as worlds } from '../../lib/kin-worlds';
+import { islandRadius, isArchipelago, regionLines, depthLines, harbourPlan } from '../../lib/sea-chart';
+import { seaVoyages } from '../../lib/sea-voyages';
+import chart from '../../../data/meta/sea-chart.json';
+import { withBase } from '../../lib/base-url';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const positions = chart.worlds as Record<string, [number, number]>;
+const published = worlds.filter((w) => !w.draft && positions[w.id]);
+
+const geo = published.map((w) => {
+  const [x, y] = positions[w.id];
+  return { id: w.id, x, y, r: islandRadius(w.metadata.spatialScope.en), arch: isArchipelago(w.metadata.spatialScope.en) };
+});
+// přístavy jen kvůli tvaru břehu, aby plakát měl stejné pobřeží jako mapa
+const plan = harbourPlan(geo, seaVoyages(base).map((v) => ({ id: v.id, stops: v.stops })));
+
+const islands = published.map((w, k) => ({
+  ...geo[k],
+  title: w.gameTitle.cs ?? w.gameTitle.en,
+  chapterId: w.chapterId,
+  depth: depthLines(w.kin?.memory ?? null),
+  myth: Boolean(w.kin?.myth),
+  harbours: (plan[w.id] ?? []).map((h) => h.angle),
+}));
+
+const regions = chapters
+  .filter((c) => islands.some((i) => i.chapterId === c.id))
+  .map((c) => {
+    const pos = (chart.regions as Record<string, [number, number]>)[c.id] ?? [800, 500];
+    const short = (c as { short?: { cs?: string; en?: string } }).short;
+    return {
+      id: c.id,
+      title: c.title.cs ?? c.title.en,
+      lines: regionLines(short?.cs ?? c.title.cs ?? c.title.en),
+      x: pos[0],
+      y: pos[1],
+      light: c.accent.light,
+      dark: c.accent.dark,
+      count: islands.filter((i) => i.chapterId === c.id).length,
+    };
+  });
+
+const today = new Date();
+const stamp = `${today.getDate()}. ${today.getMonth() + 1}. ${today.getFullYear()}`;
+const site = new URL(Astro.site ?? 'https://lucrecius04.github.io');
+const url = `${site.host}${base}/more-svetu/`;
+---
+
+<BaseLayout
+  title="Moře světů jako plakát · Here Be Worlds"
+  ogImage="/og/more-svetu.jpg"
+  ogImageAlt="Moře světů – herní světy jako ostrovy na jedné mapě"
+  description="Moře světů jako plakát: celá mapa herních světů ke stažení jako obrázek nebo k tisku."
+>
+  <div class="sc-page sc-poster">
+    <header class="atlas-page__head page-band">
+      <h1 class="atlas-page__title display">Moře světů jako plakát</h1>
+      <div class="sc-poster__acts">
+        <button type="button" class="sc-poster__btn" data-poster="print">Vytisknout nebo uložit jako PDF</button>
+        <button type="button" class="sc-poster__btn" data-poster="light">Stáhnout obrázek · papír</button>
+        <button type="button" class="sc-poster__btn" data-poster="dark">Stáhnout obrázek · noc</button>
+        <a class="sc-poster__link" href={withBase(base, '/more-svetu/')}>Otevřít Moře světů →</a>
+      </div>
+    </header>
+    <figure class="sc-poster__figure">
+      <SeaPoster islands={islands} regions={regions} rose={chart.rose as [number, number]} empty={chart.empty as [number, number]} stamp={stamp} url={url} />
+    </figure>
+  </div>
+</BaseLayout>
+
+<script>
+  import { downloadPoster } from '../../lib/poster-export';
+
+  const svg = document.querySelector<SVGSVGElement>('.sc-poster__svg');
+  document.querySelectorAll<HTMLButtonElement>('[data-poster]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const kind = btn.dataset.poster;
+      if (kind === 'print') {
+        window.print();
+        return;
+      }
+      if (!svg || btn.getAttribute('aria-busy') === 'true') return;
+      btn.setAttribute('aria-busy', 'true');
+      const label = btn.textContent;
+      btn.textContent = 'Kreslím obrázek…';
+      try {
+        await downloadPoster(svg, kind === 'dark' ? 'dark' : 'light');
+      } catch {
+        btn.textContent = 'Obrázek se nepodařil, zkus to znovu';
+        setTimeout(() => (btn.textContent = label), 2500);
+        return;
+      } finally {
+        btn.removeAttribute('aria-busy');
+      }
+      btn.textContent = label;
+    });
+  });
+</script>

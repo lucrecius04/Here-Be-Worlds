@@ -389,7 +389,7 @@ export function ShrineGlyph({ x, y, size }: { x: number; y: number; size: number
 
 /* ---------- příšery (pohled Příšery): střed na hladině (0, 0), šířka kolem 34 jednotek ---------- */
 
-export type Creature = 'had' | 'kraken' | 'leviatan' | 'meduza' | 'ryba' | 'oko' | 'uroboros' | 'sepie' | 'zelva';
+export type Creature = 'had' | 'kraken' | 'leviatan' | 'meduza' | 'ryba' | 'oko' | 'uroboros' | 'sepie' | 'zelva' | 'hydra' | 'sirena' | 'hipokampus';
 
 const CREATURE_ART: Record<Creature, ReactElement> = {
   /* mořský had: tři smyčky nad vodou, hlava s hřebenem a vousy, ocas s ploutví */
@@ -480,6 +480,50 @@ const CREATURE_ART: Record<Creature, ReactElement> = {
       <path className="sg-line" d="M15.6 0.2l1.8 0.4" />
       <path className="sg-fill sg-line" d="M-11 2l-3.4 2.4 4.6-0.6" />
       <path className="sg-hair" d="M-3.2-8.8a0.8 0.8 0 1 0 0.1 0M2.6-8.4a0.6 0.6 0 1 0 0.1 0M-8.4-4.4a0.6 0.6 0 1 0 0.1 0" />
+    </>
+  ),
+  /* hydra: tři krky s hlavami nad hřbetem, za každou useknutou dorostou dvě (druhá vlna, 2026-12-04) */
+  hydra: (
+    <>
+      <path className="sg-fill sg-line" d="M-8.4 2c0.8-3.8 3.8-5.8 8.4-5.8s7.6 2 8.4 5.8" />
+      <path className="sg-fill sg-line" d="M-6.2-2.8C-9.4-4.8-11.8-8-12-11.4L-9.8-11.8C-9.6-8.8-7.4-6.4-4-4.4Z" />
+      <path className="sg-fill sg-line" d="M-10.2-11.2c-0.4-1.6-1.8-2.6-3.6-2.4l-2.6 1.2 2.4 0.6-2.2 1 2.8 0.4c1.4 0.2 2.8-0.2 3.2-0.8Z" />
+      <circle className="sg-ink sg-hue" cx={-12.6} cy={-12.6} r={0.7} />
+      <path className="sg-fill sg-line" d="M-1.2-5.6C-1.8-9.2-1.4-12.6 0-15.4L2.2-15C1-12.4 0.8-9.2 1.2-5.6Z" />
+      <path className="sg-fill sg-line" d="M0.4-14.6c0.6-1.8 2.4-2.6 4-2.2l2.4 1.2-2.4 0.6 2 1-2.6 0.4c-1.4 0.2-2.8-0.2-3.4-1Z" />
+      <circle className="sg-ink sg-hue" cx={2.8} cy={-15.6} r={0.7} />
+      <path className="sg-fill sg-line" d="M6.2-2.8C9.4-4.8 11.8-8 12-11.4L9.8-11.8C9.6-8.8 7.4-6.4 4-4.4Z" />
+      <path className="sg-fill sg-line" d="M10.2-11.2c0.4-1.6 1.8-2.6 3.6-2.4l2.6 1.2-2.4 0.6 2.2 1-2.8 0.4c-1.4 0.2-2.8-0.2-3.2-0.8Z" />
+      <circle className="sg-ink sg-hue" cx={12.6} cy={-12.6} r={0.7} />
+      <path className="sg-hair" d="M-5-0.6q2-2.6 5-2.8M-1.6 1q1.8-2 4.6-2M-14.6-17l1.2 1.4M-15.6-15.2l1.4 0.4M14.6-17l-1.2 1.4M15.6-15.2l-1.4 0.4" />
+    </>
+  ),
+  /* siréna: dlouhé vlasy splývají do vody, za ní ocasní ploutev, z úst se šíří píseň (druhá vlna, 2026-12-04) */
+  sirena: (
+    <>
+      <path className="sg-fill sg-line" d="M-9.4 2C-10.8 0.4-11.2-1.6-10.6-3.2L-9-2.6C-9.4-1.2-9 0.4-8 1.8Z" />
+      <path className="sg-fill sg-line" d="M-10.4-3.2l-3.4-1.8 2.6-0.4 0.2-2.6 1.8 2.2 2.4-1.2-1 2.6Z" />
+      <path className="sg-fill sg-line" d="M-0.4-14.4C-3.8-14.6-5.6-12-5.4-9-5.2-6-6.4-3-8.6-0.6L-6 0.6C-4.6-1.4-3.6-3.8-3.2-6.4Z" />
+      <path className="sg-fill sg-line" d="M-3.4-6.4C-3-8.2-1.6-9.2 0.4-9.2S3.8-8.2 4.2-6.4L3.4 2H-2.8Z" />
+      <circle className="sg-fill sg-line" cx={0.6} cy={-11.8} r={2.5} />
+      <path className="sg-fill sg-line" d="M-1.8-11.2C-2.4-13.4-1.2-14.8 0.8-14.6 2.2-14.5 3-13.8 3.2-13" />
+      <circle className="sg-ink sg-hue" cx={1.8} cy={-12} r={0.45} />
+      <path className="sg-line" d="M3.6-6.8C5.2-7.2 5.8-8.6 5-10.2" />
+      <path className="sg-hair" d="M5.4-13.2q1.2 1.2 0 2.6M7-14.4q2.4 2.6 0 5.2M8.6-15.6q3.6 3.8 0 7.6M-1.4-4.6q1.4-1 3-0.8M-1.6-1.4q1.6-0.8 3.2-0.6" />
+    </>
+  ),
+  /* hipokampus: koňská hlava s hřívou a udidlem, volné otěže, za ní rybí ocas (druhá vlna, 2026-12-04) */
+  hipokampus: (
+    <>
+      <path className="sg-fill sg-line" d="M-6.4 2C-8.8-0.2-10-2.8-9.6-5.4L-7.8-5C-8.2-2.8-7.2-0.6-4.8 1.6Z" />
+      <path className="sg-fill sg-line" d="M-8.8-5.2l-3.8-2.2 2.8-0.4-0.6-3 2.8 2.4 1.6-2.6 0.2 3.2Z" />
+      <path className="sg-fill sg-line" d="M-4 2C-4.6-4-3.6-9.6 1-13.2L2.6-15.6 3.4-13C6-12 8.8-10.2 10.4-8.4C11.2-7.6 10.8-6.6 9.8-6.6L7-6.8C5.6-6.9 4.6-7.4 3.8-8.2C2.4-5.4 2.4-1.6 3.6 2" />
+      <circle className="sg-ink sg-hue" cx={4.8} cy={-11} r={0.7} />
+      <path className="sg-hair" d="M-8.8-2.6l1.4-0.4M-8-0.8l1.4-0.6M0.6-12.4q-2.6 0.4-3.6 2.6M-0.8-10.6q-2.6 0.8-3.2 3M-2-8.2q-2.4 1.2-2.6 3.6M-2.8-5.4q-2.2 1.2-2.2 3.4M9.6-7.8l0.5 0.3" />
+      <path className="sg-hair" d="M3.4-12.8L5.6-8.4 8.2-7.2M5.6-8.4Q7.8-9.4 9.4-9.2" />
+      <path className="sg-hair sg-dash" d="M8.4-7.1C5-3.2-3-4.2-8.4-1.4" />
+      <circle className="sg-ink sg-hue" cx={8.4} cy={-7.1} r={0.8} />
+      <path className="sg-fill sg-line" d="M3.4-0.4c1.6-1.4 3.8-1.6 5.4-0.6l-0.6 1.6-2.2-0.4" />
     </>
   ),
   /* oko: obří oko vynořené z vody, kolem rozbíhavé kruhy na hladině */

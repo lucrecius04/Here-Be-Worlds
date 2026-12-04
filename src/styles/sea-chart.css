@@ -1392,8 +1392,37 @@
   padding-top: 2.5rem;
 }
 
-.sc-list__title {
+.sc-list__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
   margin: 0 0 1.25rem;
+}
+
+.sc-list__poster,
+.sc-legend__poster {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.sc-list__poster:hover,
+.sc-legend__poster:hover {
+  text-decoration: underline;
+}
+
+.sc-legend__poster {
+  display: block;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.sc-list__title {
+  margin: 0;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 500;
@@ -5623,5 +5652,161 @@ html.sc-locked body {
 
   .sc-stage:not(.is-immersive) .sc-search:focus-within input::placeholder {
     color: var(--sc-muted);
+  }
+}
+
+/* ---------- plakát Moře světů (2026-12-04): /more-svetu/plakat/, SeaPoster.tsx ---------- */
+.sc-poster {
+  padding-bottom: 2rem;
+}
+
+.sc-poster__figure {
+  margin: 1.5rem 0 0;
+}
+
+.sc-poster__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+}
+
+.sc-poster__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.sc-poster__btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.sc-poster__btn:hover,
+.sc-poster__btn:focus-visible {
+  background: var(--color-band);
+}
+
+.sc-poster__btn[aria-busy='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.sc-poster__link {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--color-accent);
+}
+
+.sc-poster__paper {
+  fill: var(--color-paper);
+}
+
+.sc-poster__title {
+  font-family: var(--font-display);
+  font-size: 58px;
+  font-weight: 700;
+  fill: var(--sc-ink);
+}
+
+.sc-poster__lead {
+  font-family: var(--font-text);
+  font-size: 20px;
+  font-style: italic;
+  fill: var(--sc-muted);
+}
+
+.sc-poster__kicker {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-anchor: end;
+  fill: var(--sc-ink);
+}
+
+.sc-poster__kicker--soft,
+.sc-poster__url {
+  fill: var(--sc-muted);
+}
+
+.sc-poster__key {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  fill: var(--sc-ink);
+}
+
+.sc-poster__sign {
+  fill: color-mix(in srgb, var(--sc-ink) 10%, var(--sc-chart));
+  stroke: var(--sc-ink);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+
+.sc-poster__ring {
+  fill: none;
+  stroke: var(--sc-ink);
+  stroke-width: 0.6;
+  stroke-opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+
+.sc-poster__ring--myth {
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 4.4;
+  stroke-opacity: 0.7;
+}
+
+.sc-poster__url {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-anchor: end;
+}
+
+/* tisk: jen plakát přes celou stránku na šířku (print.css přepne na světlý motiv) */
+@media print {
+  @page {
+    size: landscape;
+    margin: 8mm;
+  }
+
+  body:has(.sc-poster) .site-header,
+  body:has(.sc-poster) .site-footer,
+  body:has(.sc-poster) footer,
+  .sc-poster .page-band,
+  .sc-poster__acts {
+    display: none !important;
+  }
+
+  body:has(.sc-poster) .site-main,
+  .sc-poster {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .sc-poster__figure {
+    margin: 0;
+    break-inside: avoid;
+  }
+
+  .sc-poster__svg {
+    border: 0;
+    max-height: 92vh;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
   }
 }

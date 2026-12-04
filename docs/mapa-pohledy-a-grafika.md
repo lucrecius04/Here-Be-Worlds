@@ -35,7 +35,7 @@ Měřítko a Poznatelnost pohled nemají (Měřítko by se tlouklo s velikostí 
 
 **Grafika a výkon.** Plátno nad SVG ve stylu „noční monotypie“ (část C), barvy hodnot `LENS_HUES` (B14), plynulost a skládané vrstvy podle B13 a B29 (po větší úpravě SVG `npm run sea-layers`), cílový telefon Samsung S22.
 
-**Zatím ne / odloženo.** Plakát k tisku; síť příbuznosti přes mapu (cesta mezi světy zkoušena a odebrána, B16); mlha shaderem (zamítnuto, B12).
+**Plakát** `/more-svetu/plakat/` (B33). **Zatím ne / odloženo.** Síť příbuznosti přes mapu (cesta mezi světy zkoušena a odebrána, B16); mlha shaderem (zamítnuto, B12).
 
 ---
 
@@ -684,6 +684,11 @@ Pohled Počasí už neukazuje náladu (21 nálad v pěti podnebích), ale souřa
 - **Telefon:** řádek s ovládáním je nahoře (dole ležel pod legendou); lišta v jednom řádku: Pohled · Plavba (popisky nad hodnotou) · lupa · celá obrazovka ikonou; lupa se po klepnutí roztáhne přes celý řádek; nabídky výběrů se kotví k liště. Mapa tak začíná hned pod ohybem.
 - **Hledání na mapě** (pole „Hledat na mapě“, dřív „Najít svět“): pod světy skupina „Na mapě“ s pohledy podle jména, hodnotami pohledů (bouře, magie, …: zapne pohled s filtrem), tématy (proud), kraji a příšerami (podle motivu i jména tvora). Rejstřík jsou řádky legend všech pohledů (`layerIndex` v `SeaChart.tsx`), hledá od dvou písmen bez diakritiky.
 - **Ostrovy podle krajů** pod mapou v sedmi sloupcích s krátkými jmény krajů (Historické světy, Metafyzické světy); na užším displeji čtyři, na telefonu dva.
+
+## B33. Plakát a druhá vlna příšer (2026-12-04, majitel)
+
+- **Plakát** (`/more-svetu/plakat/`, `SeaPoster.tsx`, `src/lib/poster-export.ts`): celá mapa v jednom SVG v poměru stran A-formátu, nahoře „Moře světů“, věta o tom, co mapa ukazuje, a adresa, dole legenda značek základní mapy (velikost, linky hloubky, mýtický čas); kartuše a měřítko jako na mapě. Ostrovy, rám, loxodromy a růžice jsou tytéž komponenty jako na mapě, takže plakát se mění s mapou (i s postupným odkrýváním, stránka se sestavuje každé ráno). Jména ostrovů pod ostrovem, a když by se překryla s jiným jménem, krajem nebo ostrovem, o kousek níž, nad ostrovem nebo vedle něj. Tisk: jen plakát na šířku přes celou stránku (A4 i A3 na jednu stranu), print.css přepne na světlý motiv; uložení do PDF dá vektorový soubor. Obrázek: PNG 5160 × 3648 ve světlém nebo nočním motivu, vzniká v prohlížeči (kopie SVG s vepsanými spočítanými styly, bez přechodů, písma stažená z Google Fonts a vložená jako data URL; tahy `non-scaling-stroke` převedené na jednotky plakátu, 1 px = 1,3 jednotky jako mapa na počítači). Bez připojení k Google Fonts dostane obrázek náhradní písma. Odkazy: konec velké nápovědy a nadpis seznamu ostrovů pod mapou.
+- **Druhá vlna příšer** (čeká na schválení majitelem, `approved: false`, vidět s `?navrh`): pravidlo „jeden svět patří jen k jedné příšeře“ a blízkost na mapě dovolí ze 16 zbývajících světů jen tři trojice. *Siréna* (Ta, jejíž píseň zní jako vlastní vůle) = Svoboda, nebo správce: Assassin's Creed, BioShock, Control. *Hydra* (Hydra, které dorůstají hlavy) = Lidskost, nebo přežití: DOOM, StarCraft, Warhammer 40 000. *Hipokampus* (Kůň s rybím ocasem a udidlem v tlamě) = Tvor jako nástroj: Baldur's Gate, Pathfinder, Zaklínač. Nové kresby v `glyphs.tsx` (`hydra`, `sirena`, `hipokampus`). Zbylých sedm světů (Dark Souls, Elden Ring, Warcraft, Xenoblade, Resident Evil, Pentiment, Undertale) další trojici netvoří; Dark Souls a Elden Ring sdílejí hřích i dilema, třetí svět by ale musel patřit i k jiné příšeře.
 
 ## Příloha: podrobný popis stránky z CLAUDE.md (archiv k 2026-12-04)
 

@@ -276,14 +276,14 @@ const slowFlight = (from: View, to: View) => {
 
 const fold = (s: string) => s.toLocaleLowerCase('cs').normalize('NFD').replace(/[̀-ͯ]/g, '');
 
-function hueStyle(light: string, dark: string): CSSProperties {
+export function hueStyle(light: string, dark: string): CSSProperties {
   return { '--hue-l': light, '--hue-d': dark } as CSSProperties;
 }
 
 /* ---------- Ozdoby mapy (neměnné, kreslí se jednou) ---------- */
 
 /** Rám mapy: dvojitá linka a mezi ní střídavé dílky jako na ryté námořní mapě. */
-const Neatline = memo(function Neatline() {
+export const Neatline = memo(function Neatline() {
   const o = 22;
   const i = 32;
   const step = 50;
@@ -311,7 +311,7 @@ const Neatline = memo(function Neatline() {
 });
 
 /** Loxodromy z růžice přes celé moře (typický znak portolánů). */
-const Rhumbs = memo(function Rhumbs({ rose }: { rose: [number, number] }) {
+export const Rhumbs = memo(function Rhumbs({ rose }: { rose: [number, number] }) {
   const len = 2400;
   const lines: string[] = [];
   for (let k = 0; k < 32; k += 1) {
@@ -327,7 +327,7 @@ const Rhumbs = memo(function Rhumbs({ rose }: { rose: [number, number] }) {
 });
 
 /** Růžice: šestnáct cípů kolem čepu střelky. */
-const Rose = memo(function Rose({ at }: { at: [number, number] }) {
+export const Rose = memo(function Rose({ at }: { at: [number, number] }) {
   const [cx, cy] = at;
   const point = (a: number, len: number, wide: number) => {
     const tip = [cx + Math.cos(a) * len, cy + Math.sin(a) * len];
@@ -392,7 +392,7 @@ type IslandsProps = {
 
 /* Základní mapa je čistá: ostrov, linky hloubky a mýtický čas. Všechno ostatní (počasí, dominanta, tajemství,
    vody, kompas) patří pohledům a kreslí se ve vrchní vrstvě (`LensMarks`). */
-const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds, selected, hovered, labels, onPick, onHover, emerging, rising, wreckLines }: IslandsProps) {
+export const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds, selected, hovered, labels, onPick, onHover, emerging, rising, wreckLines }: IslandsProps) {
   const dimmed = (id: string) => (focusIds ? !focusIds.has(id) : false);
   const em = (id: string) => (emerging?.has(id) ? (rising ? ' is-emerging is-rising' : ' is-emerging') : '');
   // Moře mělčích ostrovů se kreslí přes moře hlubších, takže se linky sousedů nekříží.
@@ -4225,6 +4225,10 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                 <dd>{locale === 'cs' ? 'Mořský proud: téma, které ostrovy spojuje.' : 'Sea current: a theme linking the islands.'}</dd>
               </div>
             </dl>
+            {/* plakát k tisku a ke stažení (2026-12-04, majitel) */}
+            <a className="sc-legend__poster" href={withBase(base, '/more-svetu/plakat/')}>
+              {locale === 'cs' ? 'Moře jako plakát: tisk, PDF, obrázek' : 'The sea as a poster: print, PDF, image'} <span aria-hidden="true">→</span>
+            </a>
           </div>
         ) : null}
 
@@ -4387,9 +4391,14 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       </div>
 
       <section className="sc-list" aria-labelledby="sc-list-title">
-        <h2 id="sc-list-title" className="sc-list__title">
-          {locale === 'cs' ? 'Ostrovy podle krajů' : 'Islands by region'}
-        </h2>
+        <div className="sc-list__head">
+          <h2 id="sc-list-title" className="sc-list__title">
+            {locale === 'cs' ? 'Ostrovy podle krajů' : 'Islands by region'}
+          </h2>
+          <a className="sc-list__poster" href={withBase(base, '/more-svetu/plakat/')}>
+            {locale === 'cs' ? 'Moře jako plakát' : 'The sea as a poster'} <span aria-hidden="true">→</span>
+          </a>
+        </div>
         <div className="sc-list__grid">
           {regions.map((r) => (
             <div key={r.id} className="sc-list__group" style={hueStyle(r.light, r.dark)}>

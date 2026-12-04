@@ -1,5 +1,5 @@
 {
-  "_note": "Příšery na Moři světů (pohled Příšery, návrh B17 v docs/mapa-pohledy-a-grafika.md). Každá příšera žije v moři mezi třemi blízkými ostrovy, které sdílejí motiv z dat (typ prvotního hříchu, ústředního dilematu nebo druh hlavního tajemství z triad-types.json). Text píše atlas civilně a čtivě, každá věta o světě odpovídá triádě nebo kronice. `creature` = kresba (had, kraken, leviatan, meduza, ryba, oko, uroboros, sepie, zelva; každá příšera má od 2026-11-30 jinou), `epithet` = jméno tvora jako na staré mapě. Na webu jen s `approved: true` (schvaluje majitel); bez schválení je vidět jen s ?navrh v adrese. Poloha se počítá při sestavení (střed trojice, nejbližší volné moře).",
+  "_note": "Příšery na Moři světů (pohled Příšery, návrh B17 v docs/mapa-pohledy-a-grafika.md). Každá příšera žije v moři mezi třemi blízkými ostrovy, které sdílejí motiv z dat (typ prvotního hříchu, ústředního dilematu nebo druh hlavního tajemství z triad-types.json). Text píše atlas civilně a čtivě, každá věta o světě odpovídá triádě nebo kronice. `creature` = kresba (had, kraken, leviatan, meduza, ryba, oko, uroboros, sepie, zelva, hydra, sirena, hipokampus; každá příšera má od 2026-11-30 jinou), `epithet` = jméno tvora jako na staré mapě. Na webu jen s `approved: true` (schvaluje majitel); bez schválení je vidět jen s ?navrh v adrese. Poloha se počítá při sestavení (střed trojice, nejbližší volné moře).",
   "legends": [
     {
       "id": "krev-v-zakladech",
@@ -270,6 +270,96 @@
         "en": "In all three worlds there is only one way out: admitting what you have done."
       },
       "approved": true
+    },
+    {
+      "id": "svoboda-nebo-spravce",
+      "motif": { "kind": "dilemma", "type": "svoboda-nebo-spravce" },
+      "worlds": ["assassins-creed", "bioshock", "control"],
+      "creature": "sirena",
+      "epithet": { "cs": "Ta, jejíž píseň zní jako vlastní vůle", "en": "She whose song sounds like your own will" },
+      "lead": {
+        "cs": "Tři světy v téhle části moře se ptají na totéž: patří osud lidem, nebo těm, kdo je potichu řídí? V každém z nich zní hlas, který rozkazuje tak, že poslušný má pocit, že se rozhodl sám. Plavci by řekli, že tu zpívá siréna a kormidelník si myslí, že kormidlo drží on.",
+        "en": "Three worlds in this stretch of sea ask the same thing: does fate belong to people, or to those who quietly steer them? In each of them a voice gives orders in such a way that the obedient feel they chose for themselves. Sailors would say a siren sings here, and the helmsman thinks his hand is on the wheel."
+      },
+      "parts": {
+        "assassins-creed": {
+          "cs": "Isu stvořili lidi jako poslušné nářadí s přijímačem v mozku a Jablko ráje zlomilo vůli každému, komu ho držitel ukázal. Templáři i Asasíni chtějí mír: jedni ho chtějí vykoupit kontrolou, druzí svobodou.",
+          "en": "The Isu created humans as obedient tools with a receiver in the brain, and an Apple of Eden broke the will of anyone its holder showed it to. Templars and Assassins both want peace: one side would buy it with control, the other with freedom."
+        },
+        "bioshock": {
+          "cs": "Andrew Ryan postavil Rapture jako ráj svobodné volby, a přece Jacka celou cestu vedla zdvořilá věta „Byl bys tak laskav?“. Ryan mu ji před smrtí vrátil: člověk si volí, otrok poslouchá.",
+          "en": "Andrew Ryan built Rapture as a paradise of free choice, and yet Jack was led the whole way by a polite phrase: “Would you kindly?” Before he died, Ryan turned it back on him: a man chooses, a slave obeys."
+        },
+        "control": {
+          "cs": "Úřadu pro kontrolu vládne Rada, která mluví Ředitelce přímo do mysli, a chodbami Nejstaršího domu zní z úst ovládnutých agentů mantra Zvuku. Jesse se nakonec vzepře oběma hlasům.",
+          "en": "The Bureau of Control is ruled by the Board, which speaks straight into the Director’s mind, while the corridors of the Oldest House echo with the Hiss’s chant from the mouths of possessed agents. In the end Jesse defies both voices."
+        }
+      },
+      "close": {
+        "cs": "Jablko, zdvořilá věta i šepot pyramidy berou lidem vůli tak, aby si toho nevšimli. Kdo je poslouchá, slyší v nich sám sebe.",
+        "en": "The Apple, the polite phrase and the pyramid’s whisper take away people’s will so that they never notice. Whoever listens hears their own voice in them."
+      },
+      "approved": false
+    },
+    {
+      "id": "lidskost-nebo-preziti",
+      "motif": { "kind": "dilemma", "type": "lidskost-nebo-preziti" },
+      "worlds": ["doom", "starcraft", "warhammer-40k"],
+      "creature": "hydra",
+      "epithet": { "cs": "Hydra, které dorůstají hlavy", "en": "The hydra whose heads grow back" },
+      "lead": {
+        "cs": "Tři světy v téhle části moře vedou válku, která nemá konec, a každý z nich se ptá, kolik ze sebe smí člověk obětovat, aby vůbec přežil. Plavci by řekli, že tu žije hydra: za každou useknutou hlavu dorostou dvě a kdo s ní bojuje dost dlouho, začne se jí podobat.",
+        "en": "Three worlds in this stretch of sea fight a war without end, and each asks how much of oneself may be sacrificed just to survive. Sailors would say a hydra lives here: for every head cut off two grow back, and whoever fights it long enough begins to resemble it."
+      },
+      "parts": {
+        "doom": {
+          "cs": "Mariňák se rozhodl zůstat v Pekle a bojovat věčně, aby démoni už nikdy nenapadli Zemi, a zaplatil za to klidem, řečí i kusem lidství. Maykrové mezitím lisovali mučené lidské duše na Argentovou energii, aby jejich říše žila dál.",
+          "en": "The marine chose to stay in Hell and fight forever so that the demons would never again invade Earth, and he paid for it with his peace, his speech and part of his humanity. Meanwhile the Maykrs pressed tortured human souls into Argent Energy to keep their realm alive."
+        },
+        "starcraft": {
+          "cs": "Sarah Kerriganovou proměnili Zergové v Královnu čepelí a později se do zergské podoby vrátila sama, protože jako člověk by Mengskovu pevnost nedobyla. Celá sága se ptá, jestli lze porazit monstra, aniž se člověk sám stane monstrem.",
+          "en": "The Zerg turned Sarah Kerrigan into the Queen of Blades, and later she returned to Zerg form of her own will, because as a human she could never have taken Mengsk’s stronghold. The whole saga asks whether monsters can be beaten without becoming one."
+        },
+        "warhammer-40k": {
+          "cs": "Císař sedí deset tisíc let na Zlatém trůnu jako tlející kostra a jeho mysl svítí lodím ve Warpu jako maják. Aby nezhasl, spálí Impérium každý den tisíc mladých psykerů.",
+          "en": "For ten thousand years the Emperor has sat on the Golden Throne as a rotting corpse, his mind shining in the Warp as a beacon for ships. To keep it lit, the Imperium burns a thousand young psykers every day."
+        }
+      },
+      "close": {
+        "cs": "Mariňák, Královna čepelí i Impérium přežili, protože se vzdali kusu toho, co chtěli zachránit. A hydře dál dorůstají hlavy.",
+        "en": "The marine, the Queen of Blades and the Imperium all survived by giving up part of what they meant to save. And the hydra’s heads keep growing back."
+      },
+      "approved": false
+    },
+    {
+      "id": "tvor-jako-nastroj",
+      "motif": { "kind": "sin", "type": "tvor-jako-nastroj" },
+      "worlds": ["baldurs-gate", "pathfinder", "the-witcher"],
+      "creature": "hipokampus",
+      "epithet": { "cs": "Kůň s rybím ocasem a udidlem v tlamě", "en": "The horse with a fish’s tail and a bit in its mouth" },
+      "lead": {
+        "cs": "Tři světy v téhle části moře stojí na tom, že někdo zplodil, vyšlechtil nebo přetvořil živé bytosti, aby mu posloužily jako nástroj. Plavci by řekli, že tu plave kůň s rybím ocasem: tvor složený z cizích částí a zapřažený do služby, kterou si nevybral.",
+        "en": "Three worlds in this stretch of sea rest on someone fathering, breeding or reshaping living beings to serve as tools. Sailors would say a horse with a fish’s tail swims here: a creature made of borrowed parts and harnessed to a service it never chose."
+      },
+      "parts": {
+        "baldurs-gate": {
+          "cs": "Bůh vraždy Bhaal zplodil po celém kontinentu desítky dětí, aby se navzájem vyvraždily a poslední mu posloužilo jako schránka pro návrat. Kult Absolutna pak lidem vkládal do očí pulce Mozkožroutů, aby z nich udělal poslušné pěšáky.",
+          "en": "Bhaal, the god of murder, fathered dozens of children across the continent so that they would slaughter one another and the last would serve as the vessel for his return. Later the Cult of the Absolute put mind flayer tadpoles into people’s eyes to make them obedient pawns."
+        },
+        "pathfinder": {
+          "cs": "Víla Nyrissa nechávala smrtelníky budovat království, aby je pak zničila a sebrala z každého zrnko prachu do číše. Velitel křížové výpravy se zase dozví, že mu jeho mýtickou moc voperovala do duše Areelu Vorlesh.",
+          "en": "The fey Nyrissa let mortals build kingdoms only to destroy them and gather a grain of dust from each into her cup. The Knight Commander of the crusade learns that his mythic power was grafted into his soul by Areelu Vorlesh."
+        },
+        "the-witcher": {
+          "cs": "Čarodějové brali osiřelé chlapce a mutageny z nich ve Zkoušce trav dělali zaklínače; z deseti přežili sotva tři. Lidé pak své zachránce odkopli jako mutanty bez duše.",
+          "en": "Sorcerers took orphaned boys and used mutagens in the Trial of the Grasses to turn them into witchers; barely three in ten survived. Afterwards people cast their saviours aside as soulless mutants."
+        }
+      },
+      "close": {
+        "cs": "Bhaalovy děti, Nyrissini králové i zaklínači byli stvořeni pro cizí účel. Každý z těch příběhů se ptá, jestli se nástroj může vzepřít ruce, která ho drží.",
+        "en": "Bhaal’s children, Nyrissa’s kings and the witchers were all made for someone else’s purpose. Each of these stories asks whether a tool can defy the hand that holds it."
+      },
+      "approved": false
     }
   ]
 }
