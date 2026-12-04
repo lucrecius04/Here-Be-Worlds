@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { LocalizedString, World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -257,6 +257,35 @@ function ArchDot({ chapter }: { chapter?: ChapterInfo }) {
 }
 
 /** Oddíl srovnání: nadpis přes celou šířku s linkou nahoře, vpravo volitelné nástroje. */
+/**
+ * Oddíl ožije, až do něj čtenář dojede (2026-12-04, dávka B): třída `is-in` se přidá jednou a už se nesundá.
+ * Co se pohne, určuje CSS a jen při `prefers-reduced-motion: no-preference`; bez pozorovatele je vše hned vidět.
+ */
+function useInView<T extends Element>(): [RefObject<T | null>, boolean] {
+  const ref = useRef<T | null>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || seen) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setSeen(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setSeen(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [seen]);
+  return [ref, seen];
+}
+
 function Section({
   title,
   tools,
@@ -272,8 +301,9 @@ function Section({
   id?: string;
   icon?: IconKind;
 }) {
+  const [ref, seen] = useInView<HTMLElement>();
   return (
-    <section id={id} className={`cmp-section ${className}`} aria-label={title}>
+    <section ref={ref} id={id} className={`cmp-section cmp-reveal${seen ? ' is-in' : ''} ${className}`} aria-label={title}>
       <div className="cmp-section__head">
         <h2 className="cmp-section__title display">
           {icon ? <SectionIcon kind={icon} /> : null}
@@ -431,7 +461,21 @@ function Threads({
                         {i < evidence.items.length - 1 ? <i aria-hidden="true">·</i> : null}
                       </span>
                     ))}
-                    {evidence.more ? <span className="cmp-thread__more"> +{evidence.more}</span> : null}
+                    {evidence.more ? (
+                      <span className="cmp-thread__more" title={evidence.rest?.join(' · ')}>
+                        {' '}+{evidence.more}
+                        {evidence.rest?.length ? (
+                          <span className="cmp-thread__rest" aria-hidden="true">
+                            {evidence.rest.map((item, i) => (
+                              <span key={item} className="cmp-thread__item">
+                                <span className="cmp-thread__text">{item}</span>
+                                {i < evidence.rest!.length - 1 ? <i aria-hidden="true">·</i> : null}
+                              </span>
+                            ))}
+                          </span>
+                        ) : null}
+                      </span>
+                    ) : null}
                   </span>
                 </span>
               </a>
@@ -622,7 +666,7 @@ function DeepRow({
       {filled.map((item) => {
         const d = deep[item.world.id];
         return (
-          <div key={item.world.id} className="cmp-cell cmp-deep__cell" style={hueStyle(item.index)}>
+          <div key={item.world.id} className="cmp-cell cmp-deep__cell" style={{ ...hueStyle(item.index), '--i': item.index } as CSSProperties}>
             <div className="cmp-deep__col" aria-hidden="true">
               {d ? (
                 <>
@@ -698,9 +742,11 @@ function SeaExcerpt({
   locale,
   levelOf,
   names,
+  onPick,
 }: {
   filled: FilledSlot[];
   islands: Record<string, IslandInfo>;
+  onPick?: (id: string) => void;
   chapterById: Map<string, ChapterInfo>;
   locale: Locale;
   levelOf: (a: World, b: World) => KinshipLevel;
@@ -755,7 +801,29 @@ function SeaExcerpt({
         .map(({ id, p, sh }) => {
           const ch = chapterById.get(p[4]);
           return (
-            <g key={id} className="cmp-sea__other" style={{ '--hue-l': ch?.accent.light, '--hue-d': ch?.accent.dark } as CSSProperties}>
+            <g
+              key={id}
+              className={`cmp-sea__other${onPick ? ' is-pick' : ''}`}
+              style={{ '--hue-l': ch?.accent.light, '--hue-d': ch?.accent.dark } as CSSProperties}
+              {...(onPick
+                ? {
+                    role: 'button',
+                    tabIndex: 0,
+                    onClick: () => onPick(id),
+                    onKeyDown: (e: ReactKeyboardEvent) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onPick(id);
+                      }
+                    },
+                  }
+                : {})}
+            >
+              {onPick ? (
+                <title>
+                  {uiT(filled.length < MAX_COMPARE ? 'compare.seaAdd' : 'compare.seaSwap', locale).replace('{name}', names.get(id) ?? id)}
+                </title>
+              ) : null}
               <path d={sh.coast} />
               {names.get(id) && p[0] > view.x0 + view.w * 0.06 && p[0] < view.x0 + view.w * 0.94 && sh.foot + fs * 1.3 < view.y0 + view.h ? (
                 <text x={p[0]} y={sh.foot + fs * 1.05} style={{ fontSize: fs * 0.82 }} textAnchor="middle">
@@ -787,7 +855,7 @@ function SeaExcerpt({
         .map(({ id, p, sh }) => {
           const item = slotOf.get(id)!;
           return (
-            <g key={id} className="cmp-sea__mine" style={hueStyle(item.index)}>
+            <g key={id} className="cmp-sea__mine" style={{ ...hueStyle(item.index), '--i': item.index } as CSSProperties}>
               <path d={sh.coast} />
               <text x={p[0]} y={sh.foot + fs * 1.35} style={{ fontSize: fs * 1.15 }} textAnchor="middle">
                 {t(item.world.gameTitle, locale)}
@@ -810,8 +878,9 @@ function KinRanks({ filled, worlds, locale }: { filled: FilledSlot[]; worlds: Wo
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [filled.map((item) => item.world.id).join('|'), worlds],
   );
+  const [ref, seen] = useInView<HTMLDivElement>();
   return (
-    <div className="cmp-ranks">
+    <div ref={ref} className={`cmp-ranks cmp-reveal${seen ? ' is-in' : ''}`}>
       {rows.map(({ item, ranking }) => (
         <div key={item.world.id} className="cmp-grid cmp-ranks__row">
           <div className="cmp-grid__label cmp-ranks__who">
@@ -827,7 +896,7 @@ function KinRanks({ filled, worlds, locale }: { filled: FilledSlot[]; worlds: Wo
                 <span
                   key={r.world.id}
                   className={`cmp-ranks__dot is-l${r.level}${other ? ' is-other' : ''}${gap ? ' is-gap' : ''}`}
-                  style={other ? hueStyle(other.index) : undefined}
+                  style={{ ...(other ? hueStyle(other.index) : {}), '--i': i } as CSSProperties}
                   title={`${name} · ${uiT(`compare.kinLevel${r.level}`, locale)}`}
                 >
                   {other ? (
@@ -1703,7 +1772,15 @@ export default function ComparePage({
                 </a>
               }
             >
-              <SeaExcerpt filled={filled} islands={islands} chapterById={chapterById} locale={locale} levelOf={pairLevel} names={seaNames} />
+              <SeaExcerpt
+                filled={filled}
+                islands={islands}
+                chapterById={chapterById}
+                locale={locale}
+                levelOf={pairLevel}
+                names={seaNames}
+                onPick={(id) => (filled.length < MAX_COMPARE ? fillFree(id) : setSlot(MAX_COMPARE - 1, id))}
+              />
             </Section>
           ) : null}
 

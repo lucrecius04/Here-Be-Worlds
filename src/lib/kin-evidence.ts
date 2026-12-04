@@ -27,7 +27,7 @@ export type EvidenceCtx = {
 };
 
 /** Položky důkazu, případný úvod („shodné souřadnice:“), počet nevypsaných a příznak „tady shoda není“. */
-export type Evidence = { items: string[]; lead?: string; more?: number; muted?: boolean };
+export type Evidence = { items: string[]; lead?: string; more?: number; rest?: string[]; muted?: boolean };
 
 export const PILLAR_LABEL: Record<PillarKey, string> = {
   archetype: 'compare.pillarArchetype',
@@ -51,7 +51,9 @@ const SUB_PREFIX = /^(overlap|přesah|secondary|vedlejší)\s*:\s*/i;
 const EVIDENCE_MAX = 4;
 
 const cap = (items: string[], lead?: string): Evidence =>
-  items.length > EVIDENCE_MAX ? { items: items.slice(0, EVIDENCE_MAX), more: items.length - EVIDENCE_MAX, lead } : { items, lead };
+  items.length > EVIDENCE_MAX
+    ? { items: items.slice(0, EVIDENCE_MAX), more: items.length - EVIDENCE_MAX, rest: items.slice(EVIDENCE_MAX), lead }
+    : { items, lead };
 const none = (text: string, lead?: string): Evidence => ({ items: [text], lead, muted: true });
 const versus = (a: string, b: string) => `${a} × ${b}`;
 const label = (group: Record<string, LocalizedString>, id: string, locale: Locale) => (group[id] ? t(group[id], locale) : id);

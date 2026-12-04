@@ -3406,3 +3406,176 @@ html[data-theme='dark'] .cmp-sea__mine text {
     display: none;
   }
 }
+
+/* --- Oddíly ožívají při posunu (2026-12-04, dávka B) -------------------------------------------------
+   Jednou, jen bez omezení pohybu; `is-in` přidá `useInView` v ComparePage. Hlubina se provrtá od hladiny,
+   kosočtverce souřadnic dojedou ze středu na své místo, ostrovy se vynoří, tečky příbuzných naskočí zleva. */
+@media (prefers-reduced-motion: no-preference) {
+  .cmp-reveal > :not(.cmp-section__head) {
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .cmp-reveal:not(.is-in) > :not(.cmp-section__head) {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  /* Hlubina: sloupec se provrtá od hladiny dolů, světy po sobě */
+  .cmp-reveal .cmp-deep__history,
+  .cmp-reveal .cmp-deep__played {
+    transform-origin: top;
+    transition: transform 1.4s cubic-bezier(0.3, 0.6, 0.2, 1) calc(0.25s + var(--i, 0) * 0.22s);
+  }
+
+  .cmp-reveal .cmp-deep__part,
+  .cmp-reveal .cmp-deep__myth {
+    transition: opacity 0.5s ease calc(1.3s + var(--i, 0) * 0.22s);
+  }
+
+  .cmp-reveal:not(.is-in) .cmp-deep__history,
+  .cmp-reveal:not(.is-in) .cmp-deep__played {
+    transform: scaleY(0);
+  }
+
+  .cmp-reveal:not(.is-in) .cmp-deep__part,
+  .cmp-reveal:not(.is-in) .cmp-deep__myth {
+    opacity: 0;
+  }
+
+  /* Souřadnice: kosočtverce vyjedou ze středu stupnice, pás rozpětí se rozevře */
+  .cmp-reveal .cmp-axis__mark {
+    transition: left 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.2s;
+  }
+
+  .cmp-reveal .cmp-axis__span {
+    transition: opacity 0.6s ease 0.9s;
+  }
+
+  .cmp-reveal:not(.is-in) .cmp-axis__mark {
+    left: 50% !important;
+  }
+
+  .cmp-reveal:not(.is-in) .cmp-axis__span {
+    opacity: 0;
+  }
+
+  /* Moře: vybrané ostrovy se vynoří, linka mezi nimi naskočí po nich */
+  .cmp-reveal .cmp-sea__mine {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      opacity 0.9s ease calc(0.3s + var(--i, 0) * 0.2s),
+      transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.3s + var(--i, 0) * 0.2s);
+  }
+
+  .cmp-reveal .cmp-sea__link {
+    transition: opacity 0.8s ease 1.2s;
+  }
+
+  .cmp-reveal:not(.is-in) .cmp-sea__mine {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+
+  .cmp-reveal:not(.is-in) .cmp-sea__link {
+    opacity: 0;
+  }
+
+  /* Řada příbuzných: tečky naskočí od nejbližšího */
+  .cmp-ranks.cmp-reveal > :not(.cmp-section__head) {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .cmp-ranks .cmp-ranks__dot {
+    transition:
+      opacity 0.35s ease calc(var(--i, 0) * 18ms),
+      transform 0.35s ease calc(var(--i, 0) * 18ms);
+  }
+
+  .cmp-ranks:not(.is-in) .cmp-ranks__dot {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+/* --- Celý důkaz při najetí na vlákno (2026-12-04, dávka B): místo „+N“ se pod důkazem rozevře zbytek ----- */
+.cmp-thread__more {
+  position: relative;
+}
+
+.cmp-thread__rest {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + 0.45rem);
+  left: 50%;
+  width: max-content;
+  max-width: min(26rem, 80vw);
+  padding: 0.45rem 0.85rem 0.5rem;
+  border-top: 2px solid var(--color-ink);
+  background: var(--cmp-panel-bg, var(--color-paper));
+  outline: 1px solid var(--color-line);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--color-ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -0.25rem);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.cmp-thread:hover .cmp-thread__rest,
+.cmp-thread:focus-visible .cmp-thread__rest {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.cmp-thread:hover .cmp-thread__more,
+.cmp-thread:focus-visible .cmp-thread__more {
+  color: var(--color-ink);
+}
+
+@media (hover: none) {
+  .cmp-thread__rest {
+    display: none;
+  }
+}
+
+/* --- Okolní ostrov na Moři jde přidat do srovnání (2026-12-04, dávka B) ----------------------------- */
+.cmp-sea__other.is-pick {
+  cursor: pointer;
+  outline: none;
+}
+
+.cmp-sea__other.is-pick path,
+.cmp-sea__other.is-pick text {
+  transition:
+    fill 0.18s ease,
+    stroke 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.cmp-sea__other.is-pick:hover path,
+.cmp-sea__other.is-pick:focus-visible path {
+  fill: color-mix(in srgb, var(--hue) 30%, var(--color-paper));
+  stroke: var(--hue);
+  stroke-width: 1.5;
+  opacity: 1;
+}
+
+.cmp-sea__other.is-pick:hover text,
+.cmp-sea__other.is-pick:focus-visible text {
+  fill: var(--color-ink);
+  font-weight: 600;
+  opacity: 1;
+}
