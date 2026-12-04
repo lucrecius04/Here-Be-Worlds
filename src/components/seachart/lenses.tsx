@@ -536,16 +536,20 @@ type KeyProps = {
   onToggle: (value: string) => void;
   /** Vlastní obsah místo řádků (plavba) nebo pod nimi (značky základní mapy, výběr tématu). */
   heading?: string;
+  /** Sbalenou legendu jednou upozornit (první návštěva základní mapy). */
+  hint?: boolean;
   children?: ReactNode;
 };
 
-export function LensKey({ lens, locale, groups, active, open, onOpen, onHover, onToggle, heading, children }: KeyProps) {
+export function LensKey({ lens, locale, groups, active, open, onOpen, onHover, onToggle, heading, hint, children }: KeyProps) {
   const def = LENSES.find((l) => l.id === lens)!;
   const activeLabel = active ? groups.flatMap((g) => g.rows).find((r) => r.value === active)?.label : null;
   return (
-    <section className={`sc-key${open ? ' is-open' : ''}`} aria-label={locale === 'cs' ? 'Legenda' : 'Legend'}>
+    <section className={`sc-key${open ? ' is-open' : ''}${hint && !open ? ' is-hint' : ''}`} aria-label={locale === 'cs' ? 'Legenda' : 'Legend'}>
       <button type="button" className="sc-key__head" onClick={onOpen} aria-expanded={open}>
         <span className="sc-key__title">
+          {/* sbalená legenda základní mapy se představí jménem, aby si jí čtenář všiml */}
+          {!open && !heading && lens === 'mapa' ? <span className="sc-key__name">{locale === 'cs' ? 'Legenda · ' : 'Legend · '}</span> : null}
           {heading ?? t(def.label, locale)}
           {!heading && def.measures ? <span className="sc-key__measures"> · {t(def.measures, locale)}</span> : null}
           {!open && activeLabel ? <span className="sc-key__picked"> · {activeLabel}</span> : null}

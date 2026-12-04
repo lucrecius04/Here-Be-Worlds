@@ -125,7 +125,7 @@ export const LENSES: Array<{ id: LensId; group: number; label: LocalizedString; 
   { id: 'kompas', group: 2, label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' }, measures: { cs: 'realita', en: 'reality' } },
   { id: 'proudy', group: 3, label: { cs: 'Proudy', en: 'Currents' }, question: { cs: 'Které téma světy spojuje?', en: 'Which theme joins the worlds?' }, measures: { cs: 'témata', en: 'themes' } },
   { id: 'vraky', group: 4, label: { cs: 'Vraky', en: 'Wrecks' }, question: { cs: 'Co stojí v základech světa?', en: 'What lies in the foundations of the world?' }, measures: { cs: 'fundamentální události', en: 'fundamental events' } },
-  { id: 'tajemstvi', group: 4, label: { cs: 'Tajemství', en: 'Mystery' }, question: { cs: 'Co svět nikdy neřekne?', en: 'What will the world never tell?' }, measures: { cs: 'hlavní tajemství', en: 'ultimate mystery' } },
+  { id: 'tajemstvi', group: 4, label: { cs: 'Tajemství', en: 'Mystery' }, question: { cs: 'Co svět nikdy neřekne?', en: 'What will the world never tell?' }, measures: { cs: 'co svět neřekne', en: 'what the world withholds' } },
   { id: 'prisery', group: 4, label: { cs: 'Příšery', en: 'Monsters' }, question: { cs: 'Co si sousední světy vyprávějí podobně?', en: 'What story do neighbouring worlds share?' }, measures: { cs: 'společný motiv', en: 'shared motif' } },
 ];
 

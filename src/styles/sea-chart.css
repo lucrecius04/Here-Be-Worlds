@@ -43,6 +43,61 @@
   max-width: 44rem;
 }
 
+/* „Poprvé tady? Jak plout po Moři →“ v pásu: tichý odkaz jako Náhodný svět na titulní straně (2026-12-04) */
+.sc-head__guide {
+  margin: 1.1rem 0 0;
+}
+
+.sc-head__guide button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sc-head__guide-rose {
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--color-ink);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sc-head__guide-k {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.sc-head__guide-t {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  border-bottom: 1px dotted currentColor;
+}
+
+.sc-head__guide-arrow {
+  color: var(--sc-gold);
+  transition: transform 0.25s ease;
+}
+
+.sc-head__guide button:hover .sc-head__guide-rose,
+.sc-head__guide button:focus-visible .sc-head__guide-rose {
+  transform: rotate(-22deg);
+}
+
+.sc-head__guide button:hover .sc-head__guide-arrow,
+.sc-head__guide button:focus-visible .sc-head__guide-arrow {
+  transform: translateX(0.25rem);
+}
+
 /* ---------- lišta: kraje a hledání ---------- */
 .sc-bar {
   display: flex;
@@ -238,6 +293,29 @@
 .sc-search__list button:hover,
 .sc-search__list button:focus-visible {
   background: var(--color-band);
+}
+
+.sc-search__group {
+  margin: 0.3rem 0.75rem 0.15rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+
+.sc-search__group:first-child {
+  margin-top: 0.1rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sc-search__list .sc-lens__icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--sc-muted);
 }
 
 .sc-search__arch {
@@ -859,6 +937,11 @@
   pointer-events: none;
 }
 
+/* s otevřenou nápovědou Jak mapu číst je řádek s ovládáním zbytečný (a pletl se legendě) */
+.sc-frame:has(> .sc-legend) .sc-hint {
+  display: none;
+}
+
 /* ---------- karta ostrova ---------- */
 .sc-card {
   position: absolute;
@@ -1163,15 +1246,17 @@
   border-bottom-color: var(--sc-ink);
 }
 
-/* ---------- legenda ---------- */
+/* ---------- velká nápověda Jak mapu číst: pás vlevo přes celou výšku jako lodní deník, mapa ustoupí vedle
+   (2026-12-04, majitel; šířka jako deník, `padLeftRef` v SeaChart.tsx) ---------- */
 .sc-legend {
   position: absolute;
+  top: 1.25rem;
   left: 1.25rem;
   bottom: 1.25rem;
-  width: 23rem;
+  width: 25.5rem;
   max-width: calc(100% - 2.5rem);
-  max-height: calc(100% - 2.5rem);
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 1.1rem 1.25rem 0.9rem;
   background: var(--color-tile);
   border: 1px solid var(--color-line);
@@ -1317,10 +1402,23 @@
   color: var(--sc-muted);
 }
 
+/* všech sedm krajů v jedné řadě (2026-12-04: Metafyzické světy dřív visely samy na druhém řádku) */
 .sc-list__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
-  gap: 1.5rem 2rem;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+@media (max-width: 1100px) {
+  .sc-list__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .sc-list__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .sc-list__group h3 {
@@ -1439,6 +1537,7 @@
   }
 
   .sc-legend {
+    top: auto;
     left: 0;
     right: 0;
     bottom: 0;
@@ -1468,12 +1567,15 @@
     bottom: 0.75rem;
   }
 
+  /* na telefonu nahoře: dole leží legenda a ovládání (2026-12-04) */
   .sc-hint {
-    bottom: 0.9rem;
-    left: 0.9rem;
-    transform: none;
-    white-space: normal;
-    max-width: calc(100% - 5rem);
+    top: 0.75rem;
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    max-width: calc(100% - 1.5rem);
+    font-size: 0.625rem;
   }
 }
 
@@ -2431,8 +2533,10 @@ html.sc-locked body {
 }
 
 .sc-frame.is-short .sc-legend {
+  top: 0.5rem;
+  left: 0.5rem;
   bottom: 0.5rem;
-  max-height: calc(100% - 1rem);
+  width: 20rem;
 }
 
 .sc-frame.is-short .sc-controls {
@@ -3055,6 +3159,33 @@ html.sc-locked body {
 
 .sc-key:not(.is-open) {
   width: auto;
+}
+
+/* sbalená legenda (2026-12-04): zlatá linka nahoře a jméno, při první návštěvě dvakrát zablikne */
+.sc-key:not(.is-open) {
+  border-top: 2px solid var(--sc-gold);
+}
+
+.sc-key__name {
+  color: var(--sc-gold);
+}
+
+.sc-key.is-hint {
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  animation: sc-key-hint 1.3s ease-in-out 1.2s 3;
+}
+
+@keyframes sc-key-hint {
+  50% {
+    outline-color: var(--sc-gold);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-key.is-hint {
+    animation: none;
+  }
 }
 
 .sc-key__head {
@@ -4408,6 +4539,15 @@ html.sc-locked body {
 .sc-key__measures {
   color: var(--sc-muted);
 }
+/* dlouhá hlavička (Vraky · fundamentální události) se zalomí zarovnaná vlevo, ne na střed tlačítka */
+.sc-key__title {
+  text-align: left;
+  line-height: 1.35;
+}
+.sc-key__head {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
 .sc-card__facts a {
   color: inherit;
   text-decoration: underline dotted;
@@ -5334,4 +5474,154 @@ html.sc-locked body {
 }
 .sc-legend__sub:first-of-type {
   margin-top: 0.4rem;
+}
+
+/* ---------- lišta na telefonu v jednom řádku (2026-12-04, majitel): Pohled · Plavba · lupa · celá obrazovka.
+   Popisky nad hodnotou, hledání je ikona, která se po klepnutí roztáhne přes celý řádek; nabídky výběrů se
+   kotví k liště, ne k tlačítku (jinak by u prostředního výběru přetekly z obrazovky). ---------- */
+@media (max-width: 720px) {
+  .sc-stage:not(.is-immersive) .sc-bar {
+    position: relative;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.6rem 0.9rem;
+    padding: 1rem 0 0.75rem;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-lens-pick,
+  .sc-stage:not(.is-immersive) .sc-voyage-pick {
+    position: static;
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.05rem;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-lens-pick {
+    order: 1;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-voyage-pick {
+    order: 2;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-voyage-pick__label {
+    font-size: 0.625rem;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-lens-pick__btn,
+  .sc-stage:not(.is-immersive) .sc-voyage-pick__btn {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.875rem;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-lens-pick__panel,
+  .sc-stage:not(.is-immersive) .sc-voyages {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-flow-steps {
+    order: 5;
+    flex: 1 1 100%;
+  }
+
+  /* celá obrazovka jen ikonou */
+  .sc-stage:not(.is-immersive) .sc-bar .sc-full-btn {
+    order: 4;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--color-line);
+  }
+
+  .sc-stage:not(.is-immersive) .sc-full-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-full-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* hledání: lupa, po klepnutí pole přes celý řádek */
+  .sc-stage:not(.is-immersive) .sc-search {
+    order: 3;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-search::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    background: var(--sc-ink);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.8' cy='6.8' r='4.8' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='M10.3 10.3L14.5 14.5' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.8' cy='6.8' r='4.8' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='M10.3 10.3L14.5 14.5' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-search input {
+    height: 100%;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    color: transparent;
+    cursor: pointer;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-search input::placeholder {
+    color: transparent;
+  }
+
+  /* roztažené pole zakryje celý řádek i s popisky výběrů */
+  .sc-stage:not(.is-immersive) .sc-search:focus-within {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0.5rem;
+    bottom: 0.75rem;
+    z-index: 25;
+    display: flex;
+    align-items: flex-end;
+    width: auto;
+    height: auto;
+    background: var(--color-paper);
+  }
+
+  .sc-stage:not(.is-immersive) .sc-search:focus-within::before {
+    left: 0.75rem;
+    top: auto;
+    bottom: calc(1.125rem - 8px);
+    margin: 0;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-search:focus-within input {
+    height: 2.25rem;
+    padding: 0 0.75rem 0 2.1rem;
+    border-color: var(--color-accent);
+    color: var(--sc-ink);
+    cursor: text;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-search:focus-within input::placeholder {
+    color: var(--sc-muted);
+  }
 }

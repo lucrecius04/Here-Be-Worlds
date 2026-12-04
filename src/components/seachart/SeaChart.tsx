@@ -992,7 +992,14 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   const [lens, setLens] = useState<LensId>('mapa');
   const [only, setOnly] = useState<string | null>(null);
   const [keyHover, setKeyHover] = useState<string | null>(null);
-  const [keyOpen, setKeyOpen] = useState(true);
+  /* Legenda začíná sbalená i na počítači, aby nezakrývala mapu (2026-12-04, majitel); hlavička je výrazná a jednou
+     zabliká. Rozbalí se sama s prvním jiným pohledem než Ostrovy (je to jeho filtr), dokud ji čtenář sám neovládl. */
+  const [keyOpen, setKeyOpenRaw] = useState(false);
+  const keyTouched = useRef(false);
+  const setKeyOpen = useCallback((v: boolean | ((x: boolean) => boolean)) => {
+    keyTouched.current = true;
+    setKeyOpenRaw(v);
+  }, []);
   /* při plavbě je místa málo (deník, zastávka): výklad značek plavby začíná sbalený */
   const [voyageKeyOpen, setVoyageKeyOpen] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -1247,7 +1254,9 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   /* lodní deník zakrývá levou část rámu: při plavbě smí mapa ustoupit doprava a oddálit se víc,
      aby se celá trasa vešla vedle deníku (plavby ve scénách vedou i na okraj mapy) */
   const padLeftRef = useRef(0);
-  padLeftRef.current = voyage && !narrow ? (short ? 336 : 432) : 0;
+  /* stejně ustoupí velké nápovědě Jak mapu číst: pás vlevo přes celou výšku jako deník (2026-12-04, majitel);
+     při plavbě leží nápověda vpravo a místo vlevo patří deníku */
+  padLeftRef.current = (voyage || legend) && !narrow ? (short ? 336 : 432) : 0;
   /* Karta ostrova zakrývá pravou část rámu (2026-12-02, majitel: jako deník při plavbě, jen vpravo): při
      oddálení se celá mapa vejde vlevo vedle karty. Šířka = karta a její okraj od rámu (`.sc-card`). */
   const padRightRef = useRef(0);
@@ -1291,17 +1300,19 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   /* Karta ostrova se otevřela nebo zavřela, když je vidět celá mapa: mapa plynule odjede vedle karty
      a po zavření zpět na střed. Když už kamera letí (výběr ostrova najíždí na ostrov), nic se neděje. */
   const padRight = padRightRef.current;
-  const lastPadRight = useRef(padRight);
+  const padLeft = padLeftRef.current;
+  const lastPads = useRef([padLeft, padRight]);
   useEffect(() => {
-    const prev = lastPadRight.current;
-    lastPadRight.current = padRight;
-    if (prev === padRight || !ready.current || anim.current !== null || live.current) return;
+    const [prevL, prevR] = lastPads.current;
+    lastPads.current = [padLeft, padRight];
+    if ((prevL === padLeft && prevR === padRight) || !ready.current || anim.current !== null || live.current) return;
     const v = viewRef.current;
-    const prevFree = Math.max(0.45, 1 - (padLeftRef.current + prev) / Math.max(1, size.w));
-    if (v.w * prevFree < CHART_W * 0.98) return; // přiblíženo: karta mapě nevadí
-    flyTo(v);
+    const prevFree = Math.max(0.45, 1 - (prevL + prevR) / Math.max(1, size.w));
+    if (v.w * prevFree < CHART_W * 0.98) return; // přiblíženo: karta ani nápověda mapě nevadí
+    // byla vidět celá mapa: celá mapa do volné části rámu vedle panelu, po zavření zpět přes celý rám
+    flyTo(padLeft + padRight > 0 ? clamp({ x: 0, y: 0, w: maxViewW() }) : clamp(fitAll()));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [padRight]);
+  }, [padLeft, padRight]);
 
   const stopAnim = () => {
     if (anim.current !== null) {
@@ -1411,10 +1422,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     // staré odkazy ?proud=<téma> vedou do pohledu Proudy
     const proud = params.get('proud') ?? (pohled === 'proudy' ? jen : null);
     // na telefonu (na výšku i na šířku) začíná legenda sbalená do jednoho řádku
-    if (size.w < 720 || window.innerHeight <= 540) setKeyOpen(false);
+    if (size.w < 720 || window.innerHeight <= 540) setKeyOpenRaw(false);
     if (plavba) setTimeout(() => startVoyage(plavba.id), 60);
     else if (proud && themes.some((th) => th.slug === proud)) setTimeout(() => startCurrent(proud), 60);
     else if (isLens(pohled) && pohled !== 'mapa') {
+      if (size.w >= 720 && window.innerHeight > 540) setKeyOpenRaw(true);
       if (pohled === 'proudy') chooseLens('proudy');
       else if (pohled === 'prisery') {
         setLens(pohled);
@@ -1700,6 +1712,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   /** Zapnout pohled: plavba, karta, kraj i filtr skončí, místo na mapě zůstává. */
   const chooseLens = useCallback(
     (id: LensId) => {
+      if (id !== 'mapa' && !keyTouched.current && window.innerWidth >= 720 && window.innerHeight > 540) setKeyOpenRaw(true);
       stopSail();
       setVoyage(null);
       setBoat(null);
@@ -3075,6 +3088,63 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       .slice(0, 7);
   }, [query, islands, locale]);
 
+  /* Hledání najde i vrstvy mapy (2026-12-04, majitel): pohled podle jména, hodnotu pohledu (bouře, magie…)
+     s filtrem, téma jako proud, kraj a příšeru. Rejstřík jsou řádky legend všech pohledů. */
+  type LayerHit = { key: string; label: string; find: string; lens: LensId; tag: string; count: number; value: string };
+  const layerIndex = useMemo(() => {
+    const out: LayerHit[] = [];
+    const cs = locale === 'cs';
+    for (const l of LENSES) {
+      if (l.id === 'prisery' && !legends.length) continue;
+      const name = t(l.label, locale);
+      if (l.id !== 'mapa') out.push({ key: `lens:${l.id}`, label: name, find: `${name} ${l.measures ? t(l.measures, locale) : ''}`, lens: l.id, tag: cs ? 'pohled' : 'lens', count: 0, value: '' });
+      if (l.id === 'proudy') {
+        for (const th of themes) out.push({ key: `proudy:${th.slug}`, label: t(th.label, locale), find: t(th.label, locale), lens: 'proudy', tag: name, count: th.count, value: th.slug });
+        continue;
+      }
+      for (const g of lensGroups(l.id, islands, regions, locale, legends)) {
+        for (const r of g.rows) {
+          if (!r.count) continue;
+          const epithet = l.id === 'prisery' ? legends.find((x) => x.id === r.value)?.epithet : null;
+          out.push({
+            key: `${l.id}:${r.value}`,
+            label: r.label.charAt(0).toUpperCase() + r.label.slice(1),
+            find: `${r.label} ${epithet ? t(epithet, locale) : ''}`,
+            lens: l.id,
+            tag: l.id === 'mapa' ? (cs ? 'kraj' : 'region') : name,
+            count: r.count,
+            value: r.value,
+          });
+        }
+      }
+    }
+    return out;
+  }, [islands, regions, legends, themes, locale]);
+  const layerMatches = useMemo(() => {
+    const q = fold(query.trim());
+    if (q.length < 2) return [];
+    const words = (h: LayerHit) => fold(h.find).split(/[^a-z0-9]+/);
+    return layerIndex
+      .filter((h) => fold(h.find).includes(q))
+      .sort((a, b) => Number(!words(a).some((w) => w.startsWith(q))) - Number(!words(b).some((w) => w.startsWith(q))))
+      .slice(0, 5);
+  }, [query, layerIndex]);
+  const chooseLayer = (h: LayerHit) => {
+    setQuery('');
+    setSearchOpen(false);
+    if (h.lens === 'mapa') focusRegion(h.value);
+    else if (h.lens === 'proudy' && h.value) startCurrent(h.value);
+    else {
+      chooseLens(h.lens);
+      if (h.lens === 'prisery' && h.value) setTimeout(() => openTale(h.value), 60);
+      else if (h.value) {
+        setOnly(h.value);
+        writeUrl({ jen: h.value });
+      }
+    }
+    svgRef.current?.focus({ preventScroll: true });
+  };
+
   const choose = (id: string) => {
     setQuery('');
     setSearchOpen(false);
@@ -3097,9 +3167,31 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         <h1 className="atlas-page__title display">{locale === 'cs' ? 'Moře světů' : 'Sea of Worlds'}</h1>
         <p className="atlas-page__lead">
           {locale === 'cs'
-            ? 'Každý svět je ostrov. Blízcí příbuzní leží u sebe a kraje jsou archetypy. Hloubka moře je paměť světa a kotvy jsou putování, po kterých se dá vyplout. Pohledy nad mapou ukážou vždy jednu další vrstvu: naději, nebo zoufalství, původ moci, tajemství, morálku, realitu nebo téma.'
-            : 'Every world is an island. Close kin lie together and regions are archetypes. The depth of the sea is the memory of its world, and the anchors are journeys you can sail. The lenses above the chart each show one more layer: hope or despair, source of power, mystery, morality, reality or a theme.'}
+            ? 'Každý svět je ostrov: blízcí příbuzní leží u sebe, kraje jsou archetypy a hloubka moře je paměť světa. Pohledy nad mapou ukážou vždy jednu další vrstvu a po putováních se dá vyplout.'
+            : 'Every world is an island: close kin lie together, regions are archetypes and the depth of the sea is the memory of its world. The lenses above the chart each show one more layer, and you can set sail along the journeys.'}
         </p>
+        {/* průvodce mapou hned u vstupu: nováček sem přichází (2026-12-04, majitel) */}
+        {guide ? (
+          <p className="sc-head__guide">
+            <button
+              type="button"
+              onClick={() => {
+                // rám mapy pod lištu webu: výška rámu je spočítaná tak, aby se pod ni vešel celý i s deníkem
+                const frame = wrapRef.current;
+                if (frame) {
+                  const bar = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
+                  window.scrollTo({ top: frame.getBoundingClientRect().top + window.scrollY - bar - 12, behavior: reduced() ? 'auto' : 'smooth' });
+                }
+                startVoyage(guide.id);
+              }}
+            >
+              <GuideRose className="sc-head__guide-rose" />
+              <span className="sc-head__guide-k">{locale === 'cs' ? 'Poprvé tady?' : 'First time here?'}</span>
+              <span className="sc-head__guide-t">{t(guide.title, locale)}</span>
+              <span className="sc-head__guide-arrow" aria-hidden="true">→</span>
+            </button>
+          </p>
+        ) : null}
       </header>
 
       <div className={`sc-stage${immersive ? ' is-immersive' : ''}${short ? ' is-short' : ''}${activeTrail ? ' is-voyage' : ''}`} ref={stageRef}>
@@ -3180,10 +3272,10 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
           <input
             type="search"
             value={query}
-            placeholder={locale === 'cs' ? 'Najít svět' : 'Find a world'}
-            aria-label={locale === 'cs' ? 'Najít svět na mapě' : 'Find a world on the chart'}
+            placeholder={locale === 'cs' ? 'Hledat na mapě' : 'Search the chart'}
+            aria-label={locale === 'cs' ? 'Hledat na mapě: svět, kraj, téma nebo hodnotu pohledu' : 'Search the chart: a world, region, theme or lens value'}
             role="combobox"
-            aria-expanded={searchOpen && matches.length > 0}
+            aria-expanded={searchOpen && matches.length + layerMatches.length > 0}
             aria-controls="sc-search-list"
             onChange={(e) => {
               setQuery(e.target.value);
@@ -3192,16 +3284,17 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             onFocus={() => setSearchOpen(true)}
             onBlur={() => setTimeout(() => setSearchOpen(false), 150)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && matches[0]) {
+              if (e.key === 'Enter' && (matches[0] || layerMatches[0])) {
                 e.preventDefault();
-                choose(matches[0].id);
+                if (matches[0]) choose(matches[0].id);
+                else chooseLayer(layerMatches[0]);
               } else if (e.key === 'Escape') {
                 setQuery('');
                 setSearchOpen(false);
               }
             }}
           />
-          {searchOpen && matches.length > 0 ? (
+          {searchOpen && matches.length + layerMatches.length > 0 ? (
             <ul className="sc-search__list" id="sc-search-list" role="listbox">
               {matches.map((m) => {
                 const r = regionById.get(m.chapterId)!;
@@ -3211,6 +3304,26 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                       <span className="sc-tab__dot" aria-hidden="true" />
                       <span>{t(m.title, locale)}</span>
                       <span className="sc-search__arch">{t(r.title, locale)}</span>
+                    </button>
+                  </li>
+                );
+              })}
+              {layerMatches.length ? (
+                <li className="sc-search__group" role="presentation">
+                  {locale === 'cs' ? 'Na mapě' : 'On the chart'}
+                </li>
+              ) : null}
+              {layerMatches.map((h) => {
+                const r = h.lens === 'mapa' ? regionById.get(h.value) : null;
+                return (
+                  <li key={h.key} role="option" aria-selected="false">
+                    <button type="button" style={r ? hueStyle(r.light, r.dark) : undefined} onMouseDown={(e) => e.preventDefault()} onClick={() => chooseLayer(h)}>
+                      {r ? <span className="sc-tab__dot" aria-hidden="true" /> : <LensIcon id={h.lens} />}
+                      <span>{h.label}</span>
+                      <span className="sc-search__arch">
+                        {h.tag}
+                        {h.count ? ` · ${h.count}` : ''}
+                      </span>
                     </button>
                   </li>
                 );
@@ -3629,6 +3742,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
           onHover={setKeyHover}
           onToggle={toggleOnly}
           heading={activeTrail ? (locale === 'cs' ? 'Plavba' : 'Voyage') : undefined}
+          hint={!intro && !activeTrail && lens === 'mapa' && !keyTouched.current && !sel}
         >
           {activeTrail ? (
             <ul className="sc-key__signs">
@@ -3695,8 +3809,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                 type="button"
                 className="sc-key__more"
                 onClick={() => {
-                  // na telefonu by rozbalená legenda zakryla velkou nápovědu: sbalit ji
-                  if (!legend && (narrow || short)) setKeyOpen(false);
+                  // velká nápověda obsahuje vše z legendy: legenda se sbalí, aby mapa měla místo vedle pásu
+                  if (!legend) setKeyOpen(false);
                   setLegend(!legend);
                 }}
                 aria-expanded={legend}
@@ -4280,7 +4394,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
           {regions.map((r) => (
             <div key={r.id} className="sc-list__group" style={hueStyle(r.light, r.dark)}>
               <h3>
-                {t(r.title, locale)} <span>{r.count}</span>
+                {t(r.short ?? r.title, locale)} <span>{r.count}</span>
               </h3>
               <ul>
                 {islands

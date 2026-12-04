@@ -24,12 +24,12 @@ Oddíl **Platný stav** hned níže říká, co platí dnes. Části A a B jsou 
 | Souřadnice | Kompas | Realita | růžice s písmenem R a odchylkou střelky (B26) |
 | Mezi ostrovy | Proudy | téma | proudnice mezi ostrovy s tématem (B25) |
 | Pod hladinou | Vraky | fundamentální události | vrak na lince hloubky podle stáří, svatyně = mýtus (B17, B24) |
-| Pod hladinou | Tajemství | hlavní tajemství | černá koule na severu ostrova: znak a barva = druh, okraj = kdo drží mezeru (B22) |
+| Pod hladinou | Tajemství | co svět neřekne | černá koule na severu ostrova: znak a barva = druh, okraj = kdo drží mezeru (B22) |
 | Pod hladinou | Příšery | motiv tří sousedních světů | rytý tvor v moři, list legendy (B17, B23) |
 
 Měřítko a Poznatelnost pohled nemají (Měřítko by se tlouklo s velikostí ostrova; obojí ukazuje Mapa souřadnic). Nálada pohled nemá od 2026-12-03, zůstává jako údaj v kartě.
 
-**Legenda a okna.** Legenda vpravo dole patří zapnutému pohledu (hodnoty, počty, klik = filtr `?jen=`); u Ostrovů kraje, Maják, úvodní plavba a „Jak mapu číst“ (velká nápověda). Klik na ostrov: v Ostrovech karta ostrova (příbuzní, nálada, paměť, „Ostrov v pohledech“ sbalený pod řádkem ikon v pořadí lišty, putování, Prozkoumat svět, Sdílet ostrov), v ostatních pohledech okno nad ostrovem s odpovědí pohledu; když nad ostrovem není místo, kamera ostrov posune níž (B31).
+**Legenda a okna.** Legenda vpravo dole patří zapnutému pohledu (hodnoty, počty, klik = filtr `?jen=`); u Ostrovů kraje, Maják, úvodní plavba a „Jak mapu číst“ (velká nápověda jako pás vlevo přes celou výšku, mapa ustoupí vedle, B32). Legenda začíná sbalená a sama se rozbalí s prvním jiným pohledem (B32). Hledání najde i pohledy, jejich hodnoty, témata, kraje a příšery (B32). Klik na ostrov: v Ostrovech karta ostrova (příbuzní, nálada, paměť, „Ostrov v pohledech“ sbalený pod řádkem ikon v pořadí lišty, putování, Prozkoumat svět, Sdílet ostrov), v ostatních pohledech okno nad ostrovem s odpovědí pohledu; když nad ostrovem není místo, kamera ostrov posune níž (B31).
 
 **Plavby ve scénách** (B28, `docs/plavby.md`): úvodní plavba Jak plout po Moři a 22 plaveb po putováních; rejstřík plaveb v liště, kotvy, karta ostrova, Odtud dál. Deník provází esejí, scéna zapne pohled jen u svých ostrovů, důkaz se souřadnicí má štítky s pruhem a číslem. Scénář se stahuje až po vyplutí (B31).
 
@@ -674,6 +674,16 @@ Pohled Počasí už neukazuje náladu (21 nálad v pěti podnebích), ale souřa
 - **Lišta:** skupina Základ se jmenuje Na hladině (k Nad ostrovem · Mezi ostrovy · Pod hladinou); rozbalené výběry Plavba a Pohled mají jasný rám, aby nesplývaly s mapou.
 - **Jména krajů zpět rovně:** jednořádkové jméno po oblouku ve volné vodě (2026-12-03) majitel vrátil, zakřivení nic nenese.
 - **Scénáře až po vyplutí:** stránka dřív nesla všech 22 scénářů v datech ostrova React (asi 40 % dat ostrova, celá stránka 2,4 MB). Teď jde do prohlížeče jen seznam plaveb (jméno, otázka, ostrovy v pořadí, kresby) a scénář se stáhne po vyplutí ze `/more-svetu/plavby/<slug>.json` (při najetí na plavbu v rejstříku dopředu, tlačítko Plavba mezitím pulzuje). Stránka má 1,8 MB. Kód `src/lib/sea-voyages.ts`, `loadScript` v `SeaChart.tsx`, test `sea-voyages.test.ts`.
+
+## B32. Vstup na Moře: pás s průvodcem, sbalená legenda, nápověda vlevo, lišta telefonu, hledání vrstev (2026-12-04, majitel)
+
+- **Pás hlavičky:** úvod zkrácený na dvě věty (dřív vyjmenovával jen část pohledů) a pod ním „Poprvé tady? Jak plout po Moři →“ (tichý odkaz s růžicí jako Náhodný svět na titulní straně); klik sjede na rám mapy a spustí úvodní plavbu.
+- **Legenda začíná sbalená i na počítači** (dřív otevřená zakrývala Cyberpunk, Fallout, SOMA a jméno Postapokalypsy). Sbalená má zlatou linku nahoře, u Ostrovů hlavičku „Legenda · Ostrovy“ a při první návštěvě dvakrát zabliká zlatým rámečkem (ne při vynoření mapy ani při `prefers-reduced-motion`). S prvním jiným pohledem než Ostrovy se rozbalí sama (je to filtr pohledu), dokud ji čtenář sám neotevřel nebo nezavřel (`keyTouched`); s `?pohled=` začíná rozbalená. Na telefonu zůstává sbalená.
+- **Velká nápověda Jak mapu číst** je pás vlevo přes celou výšku rámu jako lodní deník (šířka jako deník, na nízkém okně 20 rem), mapa ustoupí do volné části (`padLeftRef`; když byla vidět celá mapa, vejde se celá vedle pásu a po zavření se vrátí). Legenda se při otevření nápovědy sbalí, řádek s ovládáním zmizí. Na telefonu dál list zespodu.
+- **Hlavička legendy** se zalamuje zarovnaná vlevo; Tajemství měří „co svět neřekne“ (dřív zdvojené „Tajemství · hlavní tajemství“).
+- **Telefon:** řádek s ovládáním je nahoře (dole ležel pod legendou); lišta v jednom řádku: Pohled · Plavba (popisky nad hodnotou) · lupa · celá obrazovka ikonou; lupa se po klepnutí roztáhne přes celý řádek; nabídky výběrů se kotví k liště. Mapa tak začíná hned pod ohybem.
+- **Hledání na mapě** (pole „Hledat na mapě“, dřív „Najít svět“): pod světy skupina „Na mapě“ s pohledy podle jména, hodnotami pohledů (bouře, magie, …: zapne pohled s filtrem), tématy (proud), kraji a příšerami (podle motivu i jména tvora). Rejstřík jsou řádky legend všech pohledů (`layerIndex` v `SeaChart.tsx`), hledá od dvou písmen bez diakritiky.
+- **Ostrovy podle krajů** pod mapou v sedmi sloupcích s krátkými jmény krajů (Historické světy, Metafyzické světy); na užším displeji čtyři, na telefonu dva.
 
 ## Příloha: podrobný popis stránky z CLAUDE.md (archiv k 2026-12-04)
 
