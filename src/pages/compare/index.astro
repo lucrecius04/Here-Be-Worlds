@@ -44,6 +44,7 @@ const deep = Object.fromEntries(
       return [
         w.id,
         {
+          years: s.deepest,
           deepest: unit(s.deepest),
           played: unit(s.played),
           parts: [...new Set(gameParts(d).map((p) => unit(p.ago)))],

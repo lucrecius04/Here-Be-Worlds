@@ -25,6 +25,8 @@
   --color-night-soft: #c9ceda;
   --color-night-kicker: #e5be7e;
   --color-night-button: #f4f1ea;
+  /* akcent na noci (odkazy na nočních plochách i ve světlém režimu) = akcent tmavého motivu */
+  --color-night-accent: #9db0ff;
   --color-night-edge: #3a4562;
   --color-sky-line: #26304a;
   --color-sky-tick: #3a4562;

@@ -31,6 +31,7 @@ import {
 import {
   PILLAR_LABEL,
   evidenceItems,
+  kinshipBonds,
   natureBond,
   pillarEvidence,
   type EvidenceCtx,
@@ -70,6 +71,8 @@ type TrailInfo = {
 
 /** Hlubina času v malém: polohy jako podíl celé hloubky stupnice (0 = hladina). */
 type DeepInfo = {
+  /** Paměť světa v letech (pro poměr hloubek). */
+  years: number;
   deepest: number;
   played: number;
   parts: number[];
@@ -455,7 +458,7 @@ function Venn({ worlds, hues, rows, locale }: { worlds: World[]; hues: string[];
   return (
     <div className="cmp-venn" style={{ '--thread-a': hues[0], '--thread-b': hues[1] } as CSSProperties}>
       {cols.map((col) => (
-        <div key={col.id} className={`cmp-venn__col cmp-venn__col--${col.id}`}>
+        <div key={col.id} className={`cmp-venn__col cmp-venn__col--${col.id}${col.items.length ? '' : ' is-empty'}`}>
           <p className="cmp-venn__head">
             {col.id === 'a' ? <Mark hue={hues[0]} /> : null}
             <span>{col.head}</span>
@@ -472,7 +475,7 @@ function Venn({ worlds, hues, rows, locale }: { worlds: World[]; hues: string[];
               ))}
             </ul>
           ) : (
-            <p className="cmp-venn__empty">–</p>
+            <p className="cmp-venn__empty">{col.id === 'both' ? uiT('compare.nothingShared', locale) : '–'}</p>
           )}
         </div>
       ))}
@@ -593,8 +596,20 @@ function DeepRow({
   base: string;
 }) {
   const pct = (v: number) => `${(v * 100).toFixed(2)}%`;
+  /* jediný údaj navíc: kolikrát hlouběji sahá nejhlubší svět proti nejmělčímu (jen od dvojnásobku) */
+  const dated = filled.filter((item) => (deep[item.world.id]?.years ?? 0) > 0);
+  const deepestW = [...dated].sort((x, y) => deep[y.world.id].years - deep[x.world.id].years)[0];
+  const shallowW = [...dated].sort((x, y) => deep[x.world.id].years - deep[y.world.id].years)[0];
+  const ratio = deepestW && shallowW && deepestW !== shallowW ? deep[deepestW.world.id].years / deep[shallowW.world.id].years : 0;
+  const times = ratio >= 2 ? (ratio >= 100 ? Math.round(ratio / 10 ** Math.floor(Math.log10(ratio) - 1)) * 10 ** Math.floor(Math.log10(ratio) - 1) : Math.round(ratio)) : 0;
   return (
+    <>
     <div className="cmp-grid cmp-deep">
+      <div className="cmp-deep__guides" aria-hidden="true">
+        {ticks.map((tick) => (
+          <span key={tick.y} className="cmp-deep__guide" style={{ top: pct(tick.y) }} />
+        ))}
+      </div>
       <div className="cmp-grid__label cmp-deep__scale" aria-hidden="true">
         <div className="cmp-deep__ruler">
           {ticks.map((tick) => (
@@ -609,9 +624,6 @@ function DeepRow({
         return (
           <div key={item.world.id} className="cmp-cell cmp-deep__cell" style={hueStyle(item.index)}>
             <div className="cmp-deep__col" aria-hidden="true">
-              {ticks.map((tick) => (
-                <span key={tick.y} className="cmp-deep__guide" style={{ top: pct(tick.y) }} />
-              ))}
               {d ? (
                 <>
                   <span className="cmp-deep__history" style={{ height: pct(d.deepest) }} />
@@ -653,6 +665,12 @@ function DeepRow({
         );
       })}
     </div>
+    {times ? (
+      <p className="cmp-deep__ratio display" style={hueStyle(deepestW.index)}>
+        {uiT('compare.deepTimes', locale).replace('{a}', t(deepestW.world.gameTitle, locale)).replace('{n}', times.toLocaleString(locale))}
+      </p>
+    ) : null}
+    </>
   );
 }
 
@@ -666,12 +684,14 @@ function SeaExcerpt({
   chapterById,
   locale,
   levelOf,
+  names,
 }: {
   filled: FilledSlot[];
   islands: Record<string, IslandInfo>;
   chapterById: Map<string, ChapterInfo>;
   locale: Locale;
   levelOf: (a: World, b: World) => KinshipLevel;
+  names: Map<string, string>;
 }) {
   const chosen = filled.filter((item) => islands[item.world.id]);
   /* na telefonu vyšší výřez (3 : 2), jinak by ostrovy byly drobné */
@@ -724,6 +744,11 @@ function SeaExcerpt({
           return (
             <g key={id} className="cmp-sea__other" style={{ '--hue-l': ch?.accent.light, '--hue-d': ch?.accent.dark } as CSSProperties}>
               <path d={sh.coast} />
+              {names.get(id) && p[0] > view.x0 + view.w * 0.06 && p[0] < view.x0 + view.w * 0.94 && sh.foot + fs * 1.3 < view.y0 + view.h ? (
+                <text x={p[0]} y={sh.foot + fs * 1.05} style={{ fontSize: fs * 0.82 }} textAnchor="middle">
+                  {names.get(id)}
+                </text>
+              ) : null}
             </g>
           );
         })}
@@ -1037,6 +1062,7 @@ export default function ComparePage({
         .filter((entry) => entry.inside.length >= 2)
     : [];
   const ringIds = Object.keys(kinLabels.ring);
+  const seaNames = useMemo(() => new Map(catalog.map((world) => [world.id, t(world.gameTitle, locale)])), [catalog, locale]);
   const sigCounts = (world: World) => ringIds.map((id) => (world.kin?.tools ?? []).filter((tool) => tool.ring === id).length);
   const sharedTrails = ready
     ? trails
@@ -1082,7 +1108,7 @@ export default function ComparePage({
         {/* srovnání v kostce jako zvednutý panel: světy nahoře, pod nimi příbuznost (2026-12-04, dávka 2) */}
         <div className={`cmp-panel${ready ? ' is-ready' : ' is-start'}`}>
           <div className={`cmp-grid cmp-slots${ready ? '' : ' is-loose'}`} ref={slotsRef} style={slotGridStyle} data-cols={colCount}>
-            <div className="cmp-grid__label cmp-slots__side">
+            <div className="cmp-grid__label cmp-slots__side is-top">
               {ready ? (
                 <div className="cmp-actions">
                   {filled.length === 2 && !addingThird ? (
@@ -1131,7 +1157,7 @@ export default function ComparePage({
           {ready ? (
             <section className="cmp-kin" style={gridStyle} aria-label={uiT('compare.kinship', locale)}>
               {/* shrnutí na první pohled: znak (překryv kruhů), stupeň slovy a věta o podobě a povaze */}
-              <div className={`cmp-grid cmp-kin__verdict${selected.length === 2 ? ' is-pair' : ''}`} style={{ '--emb-a': hues[0], '--emb-b': hues[1] } as CSSProperties}>
+              <div className={`cmp-grid cmp-kin__verdict is-night${selected.length === 2 ? ' is-pair' : ''}`} style={{ '--emb-a': hues[0], '--emb-b': hues[1] } as CSSProperties}>
                 <div className="cmp-grid__label cmp-kin__side">
                   <h2 className="cmp-kin__kicker">{uiT('compare.kinship', locale)}</h2>
                   <MethodHint locale={locale} />
@@ -1144,6 +1170,27 @@ export default function ComparePage({
                         <p className="cmp-verdict__grade display">{uiT(`compare.kinLevel${verdictLevel}`, locale)}</p>
                         <Ticks level={verdictLevel} />
                         <p className="cmp-verdict__reading display">{kinReading(kinshipHalves(selected[0], selected[1], worlds), locale)}</p>
+                        {(() => {
+                          /* co je nejvíc pojí a co nejvíc dělí (stejně jako Příbuzenstvo na stránce světa), jedním řádkem */
+                          const bonds = kinshipBonds(selected[0], selected[1], startCtx);
+                          const short = (ev: { items: string[]; lead?: string }) => ev.items.slice(0, 2).join(' · ');
+                          const label = (pillar: PillarKey, lead?: string) => {
+                            const l = lead?.replace(/:\s*$/, '');
+                            return l ? l.charAt(0).toLocaleUpperCase(locale) + l.slice(1) : uiT(PILLAR_LABEL[pillar], locale);
+                          };
+                          return (
+                            <p className="cmp-verdict__bonds">
+                              <span className="cmp-verdict__bond">
+                                <b>{uiT('world.kinBond', locale)}</b> {label(bonds.bond.pillar, bonds.bond.evidence.lead)}: {short(bonds.bond.evidence)}
+                              </span>
+                              {bonds.rift ? (
+                                <span className="cmp-verdict__bond is-rift">
+                                  <b>{uiT('world.kinRift', locale)}</b> {label(bonds.rift.pillar, bonds.rift.evidence.lead)}: {short(bonds.rift.evidence)}
+                                </span>
+                              ) : null}
+                            </p>
+                          );
+                        })()}
                       </div>
                     </div>
                   ) : (
@@ -1178,6 +1225,12 @@ export default function ComparePage({
                       );
                     })}
                   </ul>
+                  {/* věta o vybrané dvojici patří do pásu i u tří světů */}
+                  {activePair ? (
+                    <p className="cmp-verdict__reading display">
+                      {kinReading(kinshipHalves(selected[activePair.left], selected[activePair.right], worlds), locale)}
+                    </p>
+                  ) : null}
                   </div>
                   )}
                 </div>
@@ -1213,7 +1266,7 @@ export default function ComparePage({
                   chapterById={chapterById}
                   themeLabels={themeLabels}
                   kinLabels={kinLabels}
-                  showReading={selected.length !== 2}
+                  showReading={false}
                 />
               ) : null}
             </section>
@@ -1581,7 +1634,7 @@ export default function ComparePage({
                 </a>
               }
             >
-              <SeaExcerpt filled={filled} islands={islands} chapterById={chapterById} locale={locale} levelOf={pairLevel} />
+              <SeaExcerpt filled={filled} islands={islands} chapterById={chapterById} locale={locale} levelOf={pairLevel} names={seaNames} />
             </Section>
           ) : null}
 
@@ -1922,6 +1975,7 @@ function WorldSlot({
               </a>
             ))}
             <span className="cmp-slot__gap" aria-hidden="true" />
+            <span className="cmp-slot__btns">
             <button
               type="button"
               className="cmp-textbtn"
@@ -1936,6 +1990,7 @@ function WorldSlot({
             <button type="button" className="cmp-textbtn" onClick={onClear}>
               {uiT('compare.clear', locale)}
             </button>
+            </span>
         </div>
         {open ? (
           <div className="cmp-slot__picker">

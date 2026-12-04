@@ -2984,3 +2984,259 @@ html[data-theme='dark'] .cmp-sea__mine text {
     max-width: 22rem;
   }
 }
+
+/* --- Dávka A (2026-12-04, druhé kolo): pás příbuznosti jako noc, Pojí je · Dělí je, drobnosti ---------------
+   Pás verdiktu je nejdůležitější místo stránky: v obou motivech noční obloha (jako noční pás titulní strany),
+   z boků do ní prosvítají barvy obou světů, kruhy znaku na ní září. Uvnitř pásu se přepnou barvy na noční,
+   takže dvojice u tří světů, nápověda i pruh stupně fungují beze změny. */
+.cmp-kin__verdict.is-night {
+  --color-ink: var(--color-night-ink);
+  --color-ink-muted: var(--color-night-muted);
+  --color-line: color-mix(in srgb, var(--color-night-ink) 20%, transparent);
+  --color-accent: var(--color-night-accent);
+  --color-band: color-mix(in srgb, var(--color-night-ink) 9%, var(--color-night));
+  --cmp-panel-bg: var(--color-night);
+  padding-top: 2rem;
+  padding-bottom: 2.1rem;
+  border-top: 0;
+  color: var(--color-ink);
+  background:
+    radial-gradient(circle at 4% 88%, rgba(236, 232, 224, 0.55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 18% 78%, rgba(236, 232, 224, 0.35) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 27% 9%, rgba(236, 232, 224, 0.4) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 46% 86%, rgba(236, 232, 224, 0.3) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 63% 18%, rgba(236, 232, 224, 0.45) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 74% 70%, rgba(236, 232, 224, 0.35) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 86% 30%, rgba(229, 190, 126, 0.6) 0 1.1px, transparent 1.8px),
+    radial-gradient(circle at 94% 82%, rgba(236, 232, 224, 0.4) 0 1px, transparent 1.6px),
+    var(--color-night);
+}
+
+.cmp-kin__verdict.is-night.is-pair {
+  background:
+    radial-gradient(circle at 4% 88%, rgba(236, 232, 224, 0.55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 18% 78%, rgba(236, 232, 224, 0.35) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 27% 9%, rgba(236, 232, 224, 0.4) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 46% 86%, rgba(236, 232, 224, 0.3) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 63% 18%, rgba(236, 232, 224, 0.45) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 74% 70%, rgba(236, 232, 224, 0.35) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 86% 30%, rgba(229, 190, 126, 0.6) 0 1.1px, transparent 1.8px),
+    radial-gradient(circle at 94% 82%, rgba(236, 232, 224, 0.4) 0 1px, transparent 1.6px),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--emb-a) 22%, transparent),
+      transparent 38%,
+      transparent 62%,
+      color-mix(in srgb, var(--emb-b) 22%, transparent)
+    ),
+    var(--color-night);
+}
+
+.cmp-kin__verdict.is-night .cmp-kin__kicker {
+  color: var(--color-night-kicker);
+}
+
+.cmp-kin__verdict.is-night .cmp-emblem--lg {
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--color-night-ink) 22%, transparent));
+}
+
+.cmp-kin__verdict.is-night .cmp-emblem circle {
+  mix-blend-mode: screen;
+  stroke-width: 2.4;
+}
+
+.cmp-kin__verdict.is-night .cmp-emblem__a {
+  fill: color-mix(in srgb, var(--emb-a) 42%, transparent);
+}
+
+.cmp-kin__verdict.is-night .cmp-emblem__b {
+  fill: color-mix(in srgb, var(--emb-b) 42%, transparent);
+}
+
+.cmp-kin__verdict.is-night .cmp-verdict__grade {
+  font-size: clamp(2.4rem, 4.8vw, 3.6rem);
+}
+
+.cmp-kin__verdict.is-night .cmp-pair:not(.is-on) .cmp-emblem {
+  opacity: 0.7;
+}
+
+/* dvojice u tří světů: na noci vybraná dvojice zlatou linkou vlevo */
+.cmp-kin__verdict.is-night .cmp-pair.is-on {
+  border-left-color: var(--color-night-kicker);
+  background: color-mix(in srgb, var(--color-night-ink) 10%, var(--color-night));
+}
+
+.cmp-kin__verdict.is-night .cmp-pair.is-on::after {
+  color: var(--color-night-kicker);
+}
+
+/* Pojí je · Dělí je */
+.cmp-verdict__bonds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.75rem;
+  margin: 0.25rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.cmp-verdict__bond b {
+  margin-right: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.cmp-verdict__bond::before {
+  content: '';
+  display: inline-block;
+  width: 1.1rem;
+  margin-right: 0.5rem;
+  border-top: 2px solid var(--color-ink);
+  vertical-align: 0.25em;
+}
+
+.cmp-verdict__bond.is-rift::before {
+  border-top-style: dashed;
+  border-top-width: 1.5px;
+}
+
+/* prázdný společný sloupec: úzký pruh s kurzívou místo velkého prázdného obdélníku */
+.cmp-venn__col--both.is-empty {
+  background: color-mix(in srgb, var(--color-band) 55%, transparent);
+}
+
+.cmp-venn__col.is-empty .cmp-venn__empty {
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+.cmp-venn:has(.cmp-venn__col--both.is-empty) {
+  align-items: start;
+}
+
+.cmp-venn__col--both.is-empty {
+  align-self: start;
+}
+
+/* Hlubina: vodítka stupnice přes celý řádek, aby šla hloubka porovnat mezi vzdálenými sloupci */
+.cmp-deep {
+  position: relative;
+}
+
+.cmp-deep__guides {
+  position: absolute;
+  z-index: 0;
+  top: calc(1.1rem + 2px);
+  left: 0;
+  right: 0;
+  height: var(--deep-h);
+  pointer-events: none;
+}
+
+.cmp-deep__guides .cmp-deep__guide {
+  left: 5.5rem;
+  right: 0;
+}
+
+.cmp-deep__cell,
+.cmp-deep__scale {
+  position: relative;
+  z-index: 1;
+}
+
+.cmp-deep__facts {
+  align-self: start;
+}
+
+.cmp-deep__ratio {
+  margin: 1.25rem 0 0 calc(var(--cmp-label-w));
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--color-ink);
+}
+
+.cmp-deep__ratio::before {
+  content: '';
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.55rem;
+  background: var(--slot-hue);
+  vertical-align: 0.05em;
+}
+
+/* akce srovnání nahoře vedle názvů světů (dřív dole, nad nimi zůstával prázdný roh) */
+.cmp-slots__side.is-top {
+  align-items: flex-start;
+  padding-top: 1.1rem;
+}
+
+.cmp-slot__btns {
+  display: inline-flex;
+  gap: 1.1rem;
+}
+
+/* jména sousedních ostrovů ve výřezu Moře: tlumeně, aby vybrané vynikly */
+.cmp-sea__other text {
+  font-family: var(--font-sans);
+  fill: var(--color-ink-muted);
+  stroke: none;
+  opacity: 0.85;
+}
+
+@media (max-width: 720px) {
+  .cmp-slot__tools .cmp-go {
+    flex-basis: 100%;
+  }
+
+  .cmp-slot__gap {
+    display: none;
+  }
+
+  .cmp-kin__verdict.is-night {
+    padding-top: 1.4rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .cmp-verdict__bonds {
+    flex-direction: column;
+    font-size: 0.8125rem;
+  }
+
+  .cmp-deep__ratio {
+    margin-left: 0;
+    font-size: 1rem;
+  }
+
+  .cmp-deep__guides .cmp-deep__guide {
+    left: 0;
+  }
+
+  .cmp-sea__other text {
+    display: none;
+  }
+}
+
+.cmp-kin__pairs .cmp-verdict__reading {
+  margin-top: 1rem;
+}
+
+.cmp-slot__tools .cmp-go {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cmp-slot__tools .cmp-go__label {
+  overflow: hidden;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
