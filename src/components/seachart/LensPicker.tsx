@@ -1,6 +1,6 @@
 /**
  * Výběr pohledu na telefonu (2026-12-03, majitel): místo dlouhého řádku do strany tlačítko „Pohled“ s rozbalovacím
- * seznamem po skupinách (Základ · Nad ostrovem · Souřadnice · Mezi ostrovy · Pod hladinou).
+ * seznamem po skupinách (Na hladině · Nad ostrovem · Souřadnice · Mezi ostrovy · Pod hladinou).
  */
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../../lib/i18n';

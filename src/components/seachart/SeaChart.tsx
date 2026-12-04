@@ -17,8 +17,8 @@ import type { LocalizedString } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
-import { CHART_W, CHART_H, beaconSpot, buoySpot, harbourPlan, islandShape, REGION_ARC_FONT, REGION_TRACK, voyageLegs, waterRings } from '../../lib/sea-chart';
-import type { FogSpec, Harbour, IslandShape, RegionArc } from '../../lib/sea-chart';
+import { CHART_W, CHART_H, beaconSpot, buoySpot, harbourPlan, islandShape, REGION_FONT, REGION_TRACK, voyageLegs, waterRings } from '../../lib/sea-chart';
+import type { FogSpec, Harbour, IslandShape } from '../../lib/sea-chart';
 import { CLIMATES, LENSES, LENS_GROUPS, LENS_HUES, ORDERS, isLens } from '../../lib/sea-signs';
 
 import type { Climate, Landmark, LensId, Order } from '../../lib/sea-signs';
@@ -193,7 +193,6 @@ type Region = {
   linesCs: string[];
   linesEn: string[];
   /** Jméno kraje po oblouku ve volné vodě (2026-12-03), pro každý jazyk zvlášť. */
-  arc: { cs: RegionArc; en: RegionArc };
   x: number;
   y: number;
   light: string;
@@ -1695,6 +1694,34 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
    * vždy karta ostrova: pohled patří scéně (kreslí se jen u jejích ostrovů a její okno se otevře samo), ne mapě,
    * takže klik nedává u každé scény jinou nabídku (rozhodnutí majitele 2026-12-02).
    */
+  /** Jak vysoko nad ostrovem sahá kresba pohledu: koule tajemství a mraky počasí přesahují sever ostrova. */
+  const noteReach = useCallback(
+    (isl: Island, l: LensId = lens) => isl.r * (l === 'tajemstvi' ? 1.95 : l === 'pocasi' ? 1.55 : isl.arch ? 1.35 : 1.05),
+    [lens],
+  );
+
+  /**
+   * Místo pro okno nad ostrovem (2026-12-04, majitel): okno pohledu leží nad ostrovem a překrývalo kouli tajemství
+   * nebo se zmenšilo s posuvníkem. Když nad ostrovem není dost místa, posune pohled tak, aby ostrov sjel níž
+   * (spodek ostrova i jeho jméno zůstanou na obrazovce). Na telefonu se okna samy neotvírají, pohled zůstane.
+   */
+  const roomForNote = useCallback(
+    (isl: Island, from?: View, l: LensId = lens): View => {
+      const v = from ?? live.current ?? viewRef.current;
+      if (narrow) return v;
+      const { w: sw, h } = sizeRef.current;
+      const u = v.w / sw;
+      const pad = voyagePad();
+      const topPx = (isl.y - noteReach(isl, l) - v.y) / u;
+      const bottomPx = (isl.y + isl.r * (isl.arch ? 1.35 : 1.05) - v.y) / u + 34;
+      const need = Math.min(h * 0.5, 400);
+      const shift = Math.min(need - topPx, h - pad.bottom - 16 - bottomPx);
+      if (shift <= 4) return v;
+      return { ...v, y: v.y - shift * u };
+    },
+    [lens, narrow, noteReach, voyagePad],
+  );
+
   const pickIsland = useCallback(
     (id: string, fly = false) => {
       if (activeTrail?.script) {
@@ -1719,10 +1746,13 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       setTouched(true);
       if (fly) {
         const w = Math.min(viewRef.current.w, narrow ? 520 : 760);
-        flyTo({ x: isl.x - w / 2, y: isl.y - (w * aspect) / 2, w });
+        flyTo(roomForNote(isl, { x: isl.x - w / 2, y: isl.y - (w * aspect) / 2, w }));
+      } else {
+        const v = roomForNote(isl);
+        if (v !== (live.current ?? viewRef.current)) flyTo(v);
       }
     },
-    [lens, activeTrail, pick, byId, narrow, aspect, flyTo],
+    [lens, activeTrail, pick, byId, narrow, aspect, flyTo, roomForNote],
   );
 
   /** Vrak: okno u něj (výňatek z kroniky); šipky v okně projdou vraky ostrova po řadě. */
@@ -1778,8 +1808,12 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         startCurrent(own[0]?.slug ?? null);
       } else chooseLens(id);
       setNote(islandId);
+      if (id !== 'proudy' && id !== 'vraky') {
+        const v = roomForNote(isl, undefined, id);
+        if (v !== (live.current ?? viewRef.current)) flyTo(v);
+      }
     },
-    [byId, chooseLens, openTale, startCurrent, themes],
+    [byId, chooseLens, openTale, startCurrent, themes, roomForNote, flyTo],
   );
 
   /** Ostrov, který právě mapujeme: malé okno s datem; z legendy (`fly`) k němu mapa i dopluje. */
@@ -1955,6 +1989,17 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
    * Plavba ve scénách: přejít na stránku scénáře. Krok dopředu k dalšímu ostrovu (nebo na moře mezi nimi)
    * loď propluje a pohled scény naskočí až po připlutí; ostatní skoky jsou okamžité.
    */
+  /** Kamera na ostrov scény: když scéna otevře okno pohledu nad ostrovem, ostrov sjede níž, aby se okno vešlo. */
+  const sceneView = useCallback(
+    (pg: ScenePage, world: string, at: [number, number]): View => {
+      const base = stopView(at[0], at[1]);
+      const isl = byId.get(world);
+      const opens = pg.lens && pg.lens !== 'proudy' && pg.lens !== 'vraky' && pg.lens !== 'prisery' && pg.lens !== 'mapa';
+      return isl && opens ? roomForNote(isl, base, pg.lens!) : base;
+    },
+    [stopView, byId, roomForNote],
+  );
+
   const goScene = useCallback(
     (target: number, animate = true) => {
       const tr = activeTrail;
@@ -2016,7 +2061,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
           setStop(k);
           const at = roadstead(tr.id, tr.stops[k]);
           if (group) pageFly(group);
-          else if (at) pageFly(stopView(at[0], at[1]));
+          else if (at) pageFly(sceneView(pg, tr.stops[k], at));
           applyScene(pg, tr);
         };
         if (forward && prev && k > 0) {
@@ -2028,7 +2073,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         setWake([]);
         const at = roadstead(tr.id, tr.stops[k]);
         if (group) pageFly(group);
-        else if (at) pageFly(stopView(at[0], at[1]));
+        else if (at) pageFly(sceneView(pg, tr.stops[k], at));
         applyScene(pg, tr);
         return;
       }
@@ -2039,7 +2084,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       pageFly(routeView(tr.intro && (pg.kind === 'prolog' || pg.kind === 'epilog') ? { ...tr, stops: islands.map((i) => i.id) } : tr));
       applyScene(pg, tr);
     },
-    [activeTrail, page, sailLeg, roadstead, pageFly, stopView, routeView, applyScene, islands],
+    [activeTrail, page, sailLeg, roadstead, pageFly, stopView, sceneView, routeView, applyScene, islands],
   );
 
   const go = goScene;
@@ -2878,7 +2923,12 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         boxes.push([b.x - bw / 2, b.y - 19 * k, b.x + bw / 2, b.y + 4 * k]);
       }
     }
-    const regionBoxes = regions.flatMap((r) => r.arc[locale === 'cs' ? 'cs' : 'en'].boxes);
+    const regionBoxes = regions.map((r) => {
+      const lines = locale === 'cs' ? r.linesCs : r.linesEn;
+      const w = Math.max(...lines.map((l) => l.length)) * REGION_FONT * (0.72 + REGION_TRACK);
+      const h = lines.length * REGION_FONT * 1.25;
+      return [r.x - w / 2, r.y - h / 2, r.x + w / 2, r.y + h / 2] as [number, number, number, number];
+    });
     const out: Array<{ i: Island; x: number; y: number; strong: boolean }> = [];
     const visible = (x: number, y: number) => x > drawn.x - 40 && x < drawn.x + layerW * drawn.u + 40 && y > drawn.y - 40 && y < drawn.y + layerH * drawn.u + 40;
     for (const i of order) {
@@ -3150,26 +3200,30 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
 
           <g className={`sc-regions${focusIds ? ' is-muted' : ''}`} style={{ '--sc-regions-fade': regionLabelOpacity } as CSSProperties} aria-hidden="true">
             {regions.map((r) => {
-              const arc = r.arc[locale === 'cs' ? 'cs' : 'en'];
+              const lines = locale === 'cs' ? r.linesCs : r.linesEn;
               const active = region === r.id || selRegion?.id === r.id;
-              if (!inLayer(...arc.bbox)) return null;
-              const label = locale === 'cs' ? (r.short?.cs ?? r.title.cs ?? r.title.en) : (r.short?.en ?? r.title.en);
+              // odhad obrysu jména (s rezervou): znak zabere nejvýš písmo × (1 + proklad)
+              const half = (Math.max(...lines.map((l) => l.length)) * REGION_FONT * (1 + REGION_TRACK)) / 2 + REGION_FONT;
+              const tall = lines.length * REGION_FONT * 1.25;
+              if (!inLayer(r.x - half, r.y - tall, r.x + half, r.y + tall)) return null;
               return (
-                <g key={r.id}>
-                  <path id={`sc-rg-${r.id}`} d={arc.d} fill="none" stroke="none" />
-                  <text
-                    className={`sc-region${active ? ' is-active' : ''}`}
-                    style={{
-                      ...hueStyle(r.light, r.dark),
-                      fontSize: REGION_ARC_FONT,
-                      letterSpacing: `${REGION_TRACK}em`,
-                    }}
-                  >
-                    <textPath href={`#sc-rg-${r.id}`} startOffset="50%">
-                      {label}
-                    </textPath>
-                  </text>
-                </g>
+                <text
+                  key={r.id}
+                  className={`sc-region${active ? ' is-active' : ''}`}
+                  style={{
+                    ...hueStyle(r.light, r.dark),
+                    fontSize: REGION_FONT,
+                    letterSpacing: `${REGION_TRACK}em`,
+                  }}
+                  x={r.x}
+                  y={r.y - ((lines.length - 1) * REGION_FONT * 1.25) / 2 + REGION_FONT * 0.36}
+                >
+                  {lines.map((l, k) => (
+                    <tspan key={k} x={r.x} dy={k === 0 ? 0 : REGION_FONT * 1.25}>
+                      {l}
+                    </tspan>
+                  ))}
+                </text>
               );
             })}
           </g>
@@ -3644,7 +3698,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             locale={locale}
             at={{
               x: (noted.x - view.x) / viewUpp,
-              top: (noted.y - noted.r * (noted.arch ? 1.35 : 1.05) - view.y) / viewUpp,
+              top: (noted.y - noteReach(noted) - view.y) / viewUpp,
               bottom: ((shapes.get(noted.id)?.foot ?? noted.y) - view.y) / viewUpp + 22,
             }}
             frame={size}
@@ -4081,7 +4135,10 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                       .join(' · ') || null,
                   ],
                 ] as Array<[LensId, string, ReactNode]>
-              ).filter(([, , value]) => value);
+              )
+                .filter(([, , value]) => value)
+                // stejné pořadí jako pohledy v liště (majitel 2026-12-04)
+                .sort(([a], [b]) => LENSES.findIndex((l) => l.id === a) - LENSES.findIndex((l) => l.id === b));
               return (
                 <div className={`sc-card__views${hubOpen ? ' is-open' : ''}`}>
                   <button type="button" className="sc-card__views-head" aria-expanded={hubOpen} aria-controls="sc-card-hub" onClick={() => setHubOpen((v) => !v)}>

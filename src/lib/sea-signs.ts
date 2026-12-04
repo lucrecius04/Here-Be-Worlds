@@ -128,7 +128,7 @@ export const LENSES: Array<{ id: LensId; group: number; label: LocalizedString; 
 
 /** Nadpisy skupin pohledů v liště (2026-12-03, majitel): čtenář hned vidí, že pohledy mají logiku. */
 export const LENS_GROUPS: Record<number, LocalizedString> = {
-  0: { cs: 'Základ', en: 'Base' },
+  0: { cs: 'Na hladině', en: 'On the surface' },
   1: { cs: 'Nad ostrovem', en: 'Above the island' },
   2: { cs: 'Souřadnice', en: 'Coordinates' },
   3: { cs: 'Mezi ostrovy', en: 'Between islands' },

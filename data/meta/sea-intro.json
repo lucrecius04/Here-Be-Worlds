@@ -14,7 +14,7 @@
       "world": "xenoblade",
       "title": "Velikost a souostroví",
       "lens": "mapa",
-      "text": "Velikost ostrova říká, kam až svět sahá: od jediného místa nebo města po celou galaxii. Xenoblade se rozpadá do souostroví, protože se odehrává na víc rovinách najednou. Klepni na kterýkoli ostrov a otevře se jeho karta s jádrem světa, třemi nejbližšími příbuznými, putováními, která jím vedou, a odkazem na celý spis. Od ostrova se k příbuzným natáhnou linky: čím pevnější linka, tím bližší příbuzný."
+      "text": "Velikost ostrova říká, kam až svět sahá: od jediného místa nebo města po celou galaxii. Xenoblade se rozpadá do souostroví, protože se odehrává na víc rovinách najednou. Klepni na kterýkoli ostrov a otevře se jeho karta s jádrem světa, třemi nejbližšími příbuznými a putováními, která jím vedou; odkaz Prozkoumat svět tě z ní přenese na stránku světa. Od ostrova se k příbuzným natáhnou linky: čím pevnější linka, tím bližší příbuzný."
     },
     {
       "kind": "island",
@@ -45,7 +45,7 @@
       "title": "Příšery",
       "lens": "prisery",
       "legend": "zatajena-pravda",
-      "text": "Kde mapa šeptá, plavou příšery. Každá je legenda o motivu, který sdílejí tři sousední světy. Ryba s falešným světlem spojuje Hades s Elder Scrolls a Pillars of Eternity: řád všech tří stojí na zamlčené pravdě. Klepnutím na příšeru se otevře její legenda s větou o každém světě a odkazem na srovnání všech tří."
+      "text": "Mezi ostrovy plavou příšery. Každá je legenda o motivu, který sdílejí tři sousední světy. Ryba s falešným světlem spojuje Hades s Elder Scrolls a Pillars of Eternity: řád všech tří stojí na zamlčené pravdě. Klepnutím na příšeru se otevře její legenda s větou o každém světě a odkazem na srovnání všech tří."
     },
     {
       "kind": "island",

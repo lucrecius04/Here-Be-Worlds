@@ -10,8 +10,7 @@ import { chapters } from '../../lib/worlds';
 import { kinWorlds as worlds } from '../../lib/kin-worlds';
 import { kinshipRanking } from '../../lib/compare';
 import { ICONIC } from '../../lib/sky';
-import { islandRadius, islandShape, isArchipelago, regionLines, depthLines, onLand, seededRandom, wreckSpots, depthReach, footprint, regionArc, REGION_ARC_FONT, CHART_W, CHART_H } from '../../lib/sea-chart';
-import type { ArcObstacle, RegionArc } from '../../lib/sea-chart';
+import { islandRadius, islandShape, isArchipelago, regionLines, depthLines, onLand, seededRandom, wreckSpots, depthReach, CHART_W, CHART_H } from '../../lib/sea-chart';
 import { worldWrecks } from '../../lib/sea-wrecks';
 import legendData from '../../../data/meta/sea-legends.json';
 import { INTRO_SLUG, INTRO_VOYAGE, VOYAGES, buildScript, voyageScript } from '../../lib/voyage-scenes';
@@ -159,42 +158,6 @@ const themes = (themeTaxonomy.themes as Array<{ slug: string; label: { cs?: stri
   .map((th) => ({ slug: th.slug, label: th.label, count: islands.filter((i) => i.themes.includes(th.slug)).length }))
   .filter((th) => th.count >= 3);
 
-/* Jména krajů po oblouku ve volné vodě (2026-12-03): překážky jsou ostrovy s linkami hloubky, jejich jména,
-   růžice, kartuše, měřítko a „zde budou světy“; každé umístěné jméno je překážkou pro další (pro každý jazyk zvlášť). */
-const arcObstacles: ArcObstacle[] = [
-  ...islands.flatMap((i) => {
-    const reach = footprint(i.r, i.arch) - 12 + depthReach(i.depth, i.myth) * 0.7 + 4;
-    const nameY = i.y + (i.arch ? i.r * 1.3 : i.r * 1.05) + 16;
-    const half = Math.max(18, (i.title.cs ?? i.title.en).length * 3.4);
-    return [
-      { x: i.x, y: i.y, r: reach },
-      { x: i.x - half * 0.55, y: nameY, r: 11 },
-      { x: i.x, y: nameY, r: 11 },
-      { x: i.x + half * 0.55, y: nameY, r: 11 },
-    ];
-  }),
-  { x: (chart.rose as [number, number])[0], y: (chart.rose as [number, number])[1], r: 128 },
-  ...[0, 1, 2, 3, 4].map((k) => ({ x: 100 + k * 72, y: 877, r: 70 })),
-  ...[0, 1, 2, 3].map((k) => ({ x: 1300 + k * 60, y: 905, r: 38 })),
-  ...[-1, 0, 1].map((k) => ({ x: (chart.empty as [number, number])[0] + k * 80, y: (chart.empty as [number, number])[1] - 6, r: 34 })),
-];
-const arcPlaced: Record<'cs' | 'en', ArcObstacle[]> = { cs: [], en: [] };
-const regionOrder = [...chapters].sort((a, b) => islands.filter((i) => i.chapterId === b.id).length - islands.filter((i) => i.chapterId === a.id).length);
-const regionArcs: Record<string, { cs: RegionArc; en: RegionArc }> = {};
-for (const c of regionOrder) {
-  if (!islands.some((i) => i.chapterId === c.id)) continue;
-  const pos = (chart.regions as Record<string, [number, number]>)[c.id] ?? [800, 500];
-  const short = (c as { short?: { cs?: string; en?: string } }).short;
-  const arcs = {} as { cs: RegionArc; en: RegionArc };
-  for (const lang of ['cs', 'en'] as const) {
-    const label = lang === 'cs' ? (short?.cs ?? c.title.cs ?? c.title.en) : (short?.en ?? c.title.en);
-    const arc = regionArc(label, pos, [...arcObstacles, ...arcPlaced[lang]]);
-    arcPlaced[lang].push(...arc.glyphs.map(([x, y]) => ({ x, y, r: REGION_ARC_FONT * 0.6 })));
-    arcs[lang] = arc;
-  }
-  regionArcs[c.id] = arcs;
-}
-
 const regions = chapters
   .filter((c) => islands.some((i) => i.chapterId === c.id))
   .map((c) => {
@@ -206,7 +169,6 @@ const regions = chapters
       short: short ? { en: short.en ?? c.title.en, cs: short.cs } : undefined,
       linesCs: regionLines(short?.cs ?? c.title.cs ?? c.title.en),
       linesEn: regionLines(short?.en ?? c.title.en),
-      arc: regionArcs[c.id],
       x: pos[0],
       y: pos[1],
       light: c.accent.light,

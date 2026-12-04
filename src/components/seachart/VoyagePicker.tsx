@@ -135,12 +135,15 @@ export default function VoyagePicker({
             >
               <GuideRose />
               <span className="sc-voyages__text">
-                <span className="sc-voyages__kicker">{cs ? 'Poprvé na Moři?' : 'First time at sea?'}</span>
+                <span className="sc-voyages__kicker">
+                  {cs ? 'Poprvé na Moři?' : 'First time at sea?'}
+                  <span className="sc-voyages__kicker-meta">
+                    {' '}
+                    · {cs ? 'průvodce mapou' : 'a guide to the map'} · {islandsWord(intro.stops.length, cs)}
+                  </span>
+                </span>
                 <span className="sc-voyages__title">{t(intro.title, locale)}</span>
                 <span className="sc-voyages__q">{t(intro.question, locale)}</span>
-                <span className="sc-voyages__meta">
-                  {cs ? 'průvodce mapou' : 'a guide to the map'} · {islandsWord(intro.stops.length, cs)}
-                </span>
               </span>
             </button>
           ) : null}
