@@ -439,7 +439,10 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           </div>
           <div className="hp-index__grid">
             {chapters.map((chapter) => {
-              const items = worlds.filter((w) => w.chapterId === chapter.id).sort((a, b) => a.number - b.number);
+              // podle abecedy jako pod Mořem světů (2026-12-04, majitel)
+              const items = worlds
+                .filter((w) => w.chapterId === chapter.id)
+                .sort((a, b) => t(a.gameTitle, locale).localeCompare(t(b.gameTitle, locale), 'cs'));
               if (!items.length) return null;
               return (
                 <div key={chapter.id} id={`rejstrik-${chapter.id}`} className="hp-index__col" style={hueVars(chapter.accent)}>

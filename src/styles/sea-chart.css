@@ -150,10 +150,47 @@
   pointer-events: none;
 }
 
+/* hlavička stránky a pohledy mají stejný tón, ale nesmí splývat: dělí je linka přes celou šířku
+   (2026-12-04, majitel) */
+.sc-lensband::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--sc-bar-top, 1.4rem));
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-ink) 28%, var(--color-band));
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--color-ink) 28%, var(--color-band));
+  clip-path: inset(0 -100vmax);
+  pointer-events: none;
+}
+
+.sc-stage.is-immersive .sc-lensband::after {
+  display: none;
+}
+
 @media (min-width: 721px) {
-  /* pás hlavičky pokračuje přes pohledy, proto pod úvodem bez vlastního dolního okraje */
+  /* pás hlavičky pokračuje přes pohledy; pod úvodem jen kus vzduchu nad linkou */
   .sc-page:has(.sc-lensband) .sc-head.page-band {
-    --band-pad: 0px;
+    --band-pad: 1.6rem;
+  }
+
+  /* řádek s hledáním, plavbou a celou obrazovkou nižší (2026-12-04, majitel: zbytečně vysoký) */
+  .sc-bar {
+    row-gap: 0.5rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .sc-lensband {
+    margin-bottom: 0;
+  }
+
+  .sc-bar .sc-search input,
+  .sc-bar .sc-voyage-pick__btn,
+  .sc-bar .sc-full-btn {
+    padding-top: 0.25rem;
+    padding-bottom: 0.3rem;
   }
 }
 
