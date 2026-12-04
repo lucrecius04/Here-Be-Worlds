@@ -5299,3 +5299,22 @@ html.sc-locked body {
     display: none;
   }
 }
+
+/* velká nápověda po oddílech (2026-12-04, majitel: stručně, pohledy po ikonách) */
+.sc-legend__sub {
+  margin: 1rem 0 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+.sc-legend__body--lenses dt {
+  display: flex;
+  justify-content: center;
+  color: var(--sc-ink);
+}
+.sc-legend__body--lenses dt svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}

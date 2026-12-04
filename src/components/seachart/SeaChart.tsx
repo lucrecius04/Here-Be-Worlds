@@ -3982,11 +3982,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                     <ellipse cx="25" cy="10" rx="7.5" ry="6" className="lg-land" />
                   </svg>
                 </dt>
-                <dd>
-                  {locale === 'cs'
-                    ? 'Velikost ostrova: prostorový dosah světa, od jediného místa po galaxii. Souostroví je svět o více rovinách.'
-                    : 'Island size: the reach of the world, from a single place to a galaxy. An archipelago is a world of many planes.'}
-                </dd>
+                <dd>{locale === 'cs' ? 'Velikost ostrova: prostorový dosah. Souostroví: svět o více rovinách.' : 'Island size: spatial reach. Archipelago: a world of many planes.'}</dd>
               </div>
               <div>
                 <dt>
@@ -3997,10 +3993,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                     ))}
                   </svg>
                 </dt>
-                <dd>
-                  {locale === 'cs'
-                    ? 'Linky hloubky: paměť světa. Jedna linka za každý řád let, takže tisíc let má čtyři linky a miliarda deset. '
-                    : 'Depth lines: the memory of the world. One line per order of magnitude, so a thousand years has four lines and a billion ten. '}
+                <dd>{locale === 'cs' ? 'Linky hloubky: paměť světa, jedna linka na řád let. ' : 'Depth lines: the world’s memory, one line per order of magnitude. '}
                   <a href={withBase(base, '/hlubina-casu/')}>{locale === 'cs' ? 'Hlubina času' : 'Deep time'} →</a>
                 </dd>
               </div>
@@ -4011,7 +4004,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                     <ellipse cx="17" cy="10" rx="11" ry="7" className="lg-myth" />
                   </svg>
                 </dt>
-                <dd>{locale === 'cs' ? 'Tečkovaná linka: mýtický čas, dějiny bez letopočtu.' : 'Dotted line: mythic time, history without dates.'}</dd>
+                <dd>{locale === 'cs' ? 'Tečkovaná linka: mýtický čas.' : 'Dotted line: mythic time.'}</dd>
               </div>
               <div>
                 <dt>
@@ -4019,11 +4012,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                     <LighthouseGlyph x={0} y={0} h={1} />
                   </svg>
                 </dt>
-                <dd>
-                  {locale === 'cs'
-                    ? 'Maják: Svět dne. Každý den svítí u jiného ostrova (stejně jako Svět dne na titulní straně); klikni na něj.'
-                    : 'Lighthouse: the World of the day. Each day it shines by a different island, like the World of the day on the front page; click it.'}
-                </dd>
+                <dd>{locale === 'cs' ? 'Maják: Svět dne.' : 'Lighthouse: World of the day.'}</dd>
               </div>
               <div>
                 <dt>
@@ -4031,11 +4020,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                     <BuoyGlyph x={0} y={0} size={12} />
                   </svg>
                 </dt>
-                <dd>
-                  {locale === 'cs'
-                    ? 'Bóje: nově zmapovaný svět. Atlas odkrývá světy postupně; ostrov, který přibyl, nese pár dní bóji a při první návštěvě se vynoří z mlhy.'
-                    : 'Buoy: a newly charted world. The atlas reveals worlds one by one; a new island carries a buoy for a few days and rises from the fog on your first visit.'}
-                </dd>
+                <dd>{locale === 'cs' ? 'Bóje: nově zmapovaný svět.' : 'Buoy: a newly charted world.'}</dd>
               </div>
               <div>
                 <dt>
@@ -4043,62 +4028,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                     <path className="sc-key__charting" d="M-7 1C-7-5-1-8 3-6S8 2 5 5S-7 7-7 1Z" />
                   </svg>
                 </dt>
-                <dd>
-                  {locale === 'cs'
-                    ? 'Tečkovaný obrys v mlze: ostrov, který právě mapujeme. Jméno se dozvíš, až se vynoří; datum je u něj.'
-                    : 'A dotted outline in the fog: the island being charted now. Its name comes when it rises; the date is beside it.'}
-                </dd>
-              </div>
-              <div>
-                <dt>
-                  <svg viewBox="0 0 20 20" className="lg-lens" aria-hidden="true">
-                    <path d="M4.2 9.6h10.9a2.6 2.6 0 0 0 .3-5.2 4 4 0 0 0-7.6-.9 3.1 3.1 0 0 0-3.6 6.1Z" />
-                    <path d="M6.6 12.2l-1.3 4M10 12.2l-1.3 4M13.4 12.2l-1.3 4" />
-                  </svg>
-                </dt>
-                <dd>
-                  {locale === 'cs'
-                    ? 'Pohledy nad mapou: každý ukáže přes všechny ostrovy jedinou vrstvu. Nad ostrovem stojí Moc (původ moci) a Řád (struktura společnosti). Souřadnice: Počasí je vyhlídka světa od slunce naděje po bouři zoufalství, Vody morálka a Kompas realita. Mezi ostrovy tečou Proudy, témata, která ostrovy sdílejí. Pod hladinou leží Vraky, fundamentální události, na kterých svět stojí (vrak leží na lince hloubky podle toho, jak dávno se to stalo, zatopená svatyně patří mýtickému času), Tajemství, tedy to, co svět nikdy neřekne, a Příšery, motivy, které sdílejí tři sousední světy. Legenda vpravo dole patří vždy k zapnutému pohledu; klik na její řádek nechá vidět jen ostrovy s tou hodnotou.'
-                    : 'The lenses above the chart each show a single layer across all islands. Above the island stand Power (the source of power) and Order (societal order). Coordinates: Weather is a world’s outlook, from the sunshine of hope to the storm of despair, Waters its morality and Compass its reality. Between the islands flow Currents, the themes islands share. Below the surface lie Wrecks, the fundamental events a world stands on (a wreck lies on the depth line matching how long ago it happened, a sunken shrine belongs to mythic time), Mystery, what a world never tells, and Monsters, motifs shared by three neighbouring worlds. The legend in the lower right always belongs to the active lens; click a row to see only the islands with that value.'}
-                </dd>
-              </div>
-              <div>
-                <dt>
-                  <svg viewBox="-17 -10 34 20" aria-hidden="true">
-                    <path d={ANCHOR} className="lg-anchor" transform="scale(1.5)" />
-                  </svg>
-                </dt>
-                <dd>
-                  {locale === 'cs'
-                    ? 'Kotva: putování, které světem prochází. Klikni na ni a vypluješ po jeho trase.'
-                    : 'Anchor: a journey that passes through the world. Click it to sail its route.'}
-                </dd>
-              </div>
-              <div>
-                <dt>
-                  <svg viewBox="0 0 34 20" aria-hidden="true">
-                    <path d="M2 14C10 2 22 18 32 6" className="lg-route" />
-                  </svg>
-                </dt>
-                <dd>
-                  {locale === 'cs'
-                    ? 'Zlatá trasa: plavba po putování od přístavu k přístavu. Lodní deník vlevo provází esejí scénu po scéně a u ostrovů zapíná pohled, který její myšlenku dokládá. Všechny plavby najdeš v liště pod Plavba.'
-                    : 'Golden route: a voyage along a journey, from harbour to harbour. The ship’s log on the left follows the essay scene by scene and turns on the lens that proves its point. All voyages are under Voyage in the toolbar.'}
-                </dd>
-              </div>
-              <div>
-                <dt>
-                  <svg viewBox="0 0 34 20" aria-hidden="true">
-                    <path d="M2 13C10 4 22 16 32 7" className="lg-current-band" />
-                    <path d="M2 13C10 4 22 16 32 7" className="lg-current" />
-                    <path d="M9.4 6.6l3 1.4-2.2 2.5M21.2 10.6l3 .4-1.6 2.8" className="lg-current" />
-                  </svg>
-                </dt>
-                <dd>
-                  {locale === 'cs'
-                    ? 'Mořský proud: téma, které ostrovy sdílejí. Vyber ho v pohledu Proudy a proud poteče mezi všemi světy, kterých se týká. Na plavbě nese loď mezi ostrovy se společným tématem.'
-                    : 'A sea current: a theme the islands share. Choose it in the Currents lens and the current flows between all the worlds it touches. On a voyage it carries the ship between islands sharing a theme.'}
-                </dd>
+                <dd>{locale === 'cs' ? 'Obrys v mlze: svět, který právě mapujeme.' : 'Outline in the fog: the world being charted now.'}</dd>
               </div>
               <div>
                 <dt>
@@ -4108,11 +4038,59 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                     <path d="M2 15H32" className="lg-kin" />
                   </svg>
                 </dt>
-                <dd>
-                  {locale === 'cs'
-                    ? 'Linky k příbuzným: tři nejbližší příbuzní vybraného ostrova. Silná linka Sourozenci, tenká plná Blízcí příbuzní, čárkovaná Spříznění.'
-                    : 'Lines to kin: the three closest kin of the selected island. Thick line siblings, thin solid close kin, dashed kindred.'}
-                </dd>
+                <dd>{locale === 'cs' ? 'Linky k příbuzným: silná Sourozenci, plná Blízcí příbuzní, čárkovaná Spříznění.' : 'Lines to kin: thick siblings, solid close kin, dashed kindred.'}</dd>
+              </div>
+            </dl>
+            <p className="sc-legend__sub">{locale === 'cs' ? 'Pohledy' : 'Lenses'}</p>
+            <dl className="sc-legend__body sc-legend__body--lenses">
+              {(
+                [
+                  ['moc', 'Moc: původ moci.', 'Power: source of power.'],
+                  ['rad', 'Řád: struktura společnosti.', 'Order: societal order.'],
+                  ['pocasi', 'Počasí: vyhlídka, od slunce (naděje) po bouři (zoufalství).', 'Weather: outlook, from sun (hope) to storm (despair).'],
+                  ['vody', 'Vody: morálka, od hladké (jednoznačná) po víry (komplexní).', 'Waters: morality, from smooth (clear-cut) to whirlpools (complex).'],
+                  ['kompas', 'Kompas: realita, od pevné střelky (realismus) po bloudící (metafyzično).', 'Compass: reality, from a steady needle (realism) to a wandering one (metaphysical).'],
+                  ['proudy', 'Proudy: témata.', 'Currents: themes.'],
+                  ['vraky', 'Vraky: fundamentální události. Čím hlouběji, tím dávněji; svatyně = mýtický čas.', 'Wrecks: fundamental events. The deeper, the older; a shrine = mythic time.'],
+                  ['tajemstvi', 'Tajemství: co svět neřekne. Znak = druh tajemství, okraj koule = kdo drží klíč.', 'Mystery: what the world never tells. Sign = kind, rim of the orb = who holds the key.'],
+                  ['prisery', 'Příšery: motiv, který sdílejí tři sousední světy.', 'Monsters: a motif shared by three neighbouring worlds.'],
+                ] as Array<[LensId, string, string]>
+              ).map(([id, cs, en]) => (
+                <div key={id}>
+                  <dt>
+                    <LensIcon id={id} />
+                  </dt>
+                  <dd>{locale === 'cs' ? cs : en}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="sc-legend__sub">{locale === 'cs' ? 'Plavby' : 'Voyages'}</p>
+            <dl className="sc-legend__body">
+              <div>
+                <dt>
+                  <svg viewBox="-17 -10 34 20" aria-hidden="true">
+                    <path d={ANCHOR} className="lg-anchor" transform="scale(1.5)" />
+                  </svg>
+                </dt>
+                <dd>{locale === 'cs' ? 'Kotva: putování, které ostrovem vede. Klik = vyplutí.' : 'Anchor: a journey through the island. Click to sail.'}</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg viewBox="0 0 34 20" aria-hidden="true">
+                    <path d="M2 14C10 2 22 18 32 6" className="lg-route" />
+                  </svg>
+                </dt>
+                <dd>{locale === 'cs' ? 'Zlatá trasa: plavba po putování.' : 'Golden route: a voyage along a journey.'}</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg viewBox="0 0 34 20" aria-hidden="true">
+                    <path d="M2 13C10 4 22 16 32 7" className="lg-current-band" />
+                    <path d="M2 13C10 4 22 16 32 7" className="lg-current" />
+                    <path d="M9.4 6.6l3 1.4-2.2 2.5M21.2 10.6l3 .4-1.6 2.8" className="lg-current" />
+                  </svg>
+                </dt>
+                <dd>{locale === 'cs' ? 'Mořský proud: téma, které ostrovy spojuje.' : 'Sea current: a theme linking the islands.'}</dd>
               </div>
             </dl>
           </div>
