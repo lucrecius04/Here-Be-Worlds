@@ -2779,18 +2779,18 @@ html[data-theme='dark'] .wc-image .world-image__dark {
    (z-index), tak ať má kresba papír pod sebou. */
 .wc-top.has-image {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: auto auto;
+  /* text nahoře jako u světů bez obrázku: volné místo vedle vysokého obrázku jde až pod profil (majitel 2026-12-05) */
+  grid-template-rows: auto 1fr;
   column-gap: clamp(2rem, 4vw, 4.5rem);
   row-gap: 2.75rem;
-  align-content: center;
   background: var(--color-paper);
 }
-.wc-top.has-image > .wc-core { grid-column: 1; grid-row: 1; align-self: end; }
-.wc-top.has-image > .wc-profile { grid-column: 1; grid-row: 2; }
+.wc-top.has-image > .wc-core { grid-column: 1; grid-row: 1; align-self: start; }
+.wc-top.has-image > .wc-profile { grid-column: 1; grid-row: 2; align-self: start; }
 .wc-top.has-image > .wc-image {
   grid-column: 2;
   grid-row: 1 / span 2;
-  align-self: center;
+  align-self: start;
   justify-self: center;
   width: min(100%, 34rem);
   /* kresba má nahoře prázdný papír, tak ji vytáhne do odsazení karty; dolů ne: mimo .wc-top by kresba neměla
@@ -2800,7 +2800,6 @@ html[data-theme='dark'] .wc-image .world-image__dark {
 /* tablet: vedle obrázku by se profil světa nevešel (pruhy zmizí), proto jádro a obrázek napůl, profil pod nimi */
 @media (max-width: 1000px) {
   .wc-top.has-image { grid-template-rows: none; }
-  .wc-top.has-image > .wc-core { align-self: center; }
   .wc-top.has-image > .wc-image { grid-row: 1; margin: 0; }
   .wc-top.has-image > .wc-profile { grid-column: 1 / -1; grid-row: 2; }
 }
