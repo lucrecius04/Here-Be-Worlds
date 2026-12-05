@@ -30,6 +30,10 @@ export const WORLD_IMAGES: Record<string, number> = {
   'death-stranding': 2,
   'nier-automata': 2,
   bioshock: 2,
+  'cyberpunk-2077': 2,
+  control: 2,
+  undertale: 2,
+  warcraft: 2,
 };
 
 function versioned(base: string, path: string): string {
