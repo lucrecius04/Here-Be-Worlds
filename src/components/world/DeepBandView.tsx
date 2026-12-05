@@ -9,6 +9,8 @@ const MYTH_TO = 10;
 
 type Props = {
   band: DeepBand;
+  /** Historická hloubka ze šesti údajů (pás na ni navazuje). */
+  depth?: string;
   worldId: string;
   base: string;
   /** Otevře kroniku nebo Faktografii na kotvě (vrak z Moře světů). */
@@ -21,7 +23,7 @@ type Props = {
  * s ryskami dílů, tušové zlomy fundamentálních událostí, šrafovaný odhad, mýtický čas za mezerou.
  * Najetí na značku ukáže událost; u fundamentální události výňatek z kroniky a odkaz na místo v kronice.
  */
-export default function DeepBandView({ band, worldId, base, onOpen }: Props) {
+export default function DeepBandView({ band, depth, worldId, base, onOpen }: Props) {
   const locale = useLocale();
   const [open, setOpen] = useState<string | null>(null);
   const [pinned, setPinned] = useState(false);
@@ -64,12 +66,12 @@ export default function DeepBandView({ band, worldId, base, onOpen }: Props) {
     };
   }, [pinned]);
 
-  const facts = [
-    band.memory ? `${uiT('world.deepMemory', locale)} ${t(band.memory, locale)}` : null,
-    band.playedSpan ? `${uiT('world.deepPlayed', locale)} ${t(band.playedSpan, locale)}` : null,
-    band.myth.length ? uiT('world.deepMyth', locale) : null,
-    band.cycle ? uiT('world.deepCycle', locale) : null,
-  ].filter(Boolean);
+  const facts: Array<{ label: string; value: string }> = [
+    depth ? { label: uiT('card.historicalDepth', locale), value: depth } : null,
+    band.memory ? { label: uiT('world.memory', locale), value: t(band.memory, locale) } : null,
+    band.playedSpan ? { label: uiT('world.deepPlayedLabel', locale), value: t(band.playedSpan, locale) } : null,
+  ].filter((f): f is { label: string; value: string } => Boolean(f));
+  const marks = [band.myth.length ? 'myth' : null, band.cycle ? 'cycle' : null].filter(Boolean) as Array<'myth' | 'cycle'>;
 
   const mythStep = band.myth.length ? (MYTH_TO - 2) / band.myth.length : 0;
   const markKey = (m: DeepMark, i: number) => `${m.when}-${i}`;
@@ -82,14 +84,29 @@ export default function DeepBandView({ band, worldId, base, onOpen }: Props) {
   return (
     <section className="wd" id="hlubina-sveta" aria-labelledby="wd-title" ref={ref}>
       <div className="wd__head">
-        <h2 id="wd-title" className="wc-label wd__kicker">
+        <h2 id="wd-title" className="wd__kicker">
           {uiT('world.deepKicker', locale)}
         </h2>
-        <p className="wd__facts">{facts.join(' · ')}</p>
         <a className="wd__open" href={`${base}/hlubina-casu/?svet=${worldId}`}>
           {uiT('world.deepOpen', locale)} <span aria-hidden="true">→</span>
         </a>
       </div>
+      <dl className="wd__facts">
+        {facts.map((f) => (
+          <div key={f.label} className="wd__fact">
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+        {marks.map((m) => (
+          <div key={m} className="wd__fact is-mark" title={m === 'cycle' ? band.cycle ?? undefined : undefined}>
+            <dt>
+              {m === 'myth' ? <span className="wd__mythmark" aria-hidden="true" /> : <span className="wd__cyclemark" aria-hidden="true">↻</span>}
+            </dt>
+            <dd>{uiT(m === 'myth' ? 'world.deepMythLabel' : 'world.deepCycleLabel', locale)}</dd>
+          </div>
+        ))}
+      </dl>
 
       <div className="wd__band">
         {/* dějiny před hrou, nejhlubší odhad se ztrácí do ztracena */}

@@ -56,3 +56,19 @@ Převedeno 31 z 60. Známé vady převodů: křížek na koruně u kolébky (pro
 ## Obrázek eseje Anatomie herního lore (2026-11-27)
 
 Stejný styl a šablona jako u putování. Na webu kalamář, do jehož inkoustu se noří pero a od hrotu se přes odraženou noc se srpkem roztáčí vír (z inkoustu vzniká svět). Soubor `public/putovani-obrazky/anatomie-herniho-lore-1.jpg` (z Gemini zrůžovělý, přebarvený `scripts/recolor-trail-image.py`; drobná čmáranice podobná písmenům na skle vpravo dole zůstala, majitel retuš nechtěl), masky `maska/anatomie-herniho-lore-1(-light).png`, v kódu `anatomyImage()` v `src/lib/trail-images.ts`. Je na titulní straně v pásu s esejí (`hp-essay__img`) a na začátku eseje (`EssayPage hero` + `heroLive`; esej nemá úvodní citát, obrázek proto stojí před první kapitolou). Jinam zatím ne. Zkoušené: glóbus s výřezem a letokruhy (dobrý, ale skutečné kontinenty; možná pro Hlubinu času), stetoskop na kopci (měřítko, vypadá jako na hroudě), herbář s krajinou (herbář nepoznat, hory s kořeny), rozříznutá loděnka s komůrkami a dveřmi uprostřed (dobrá, nevybraná, záloha), kalamář jako „galaxie ve sklenici“ (svítící hvězdy, klišé), kalamář bez pera (nečte se jako kalamář). Pěticípé hvězdičky v inkoustu Gemini kreslí dekorativně; pomohlo zmenšit je („tiny pinpoint stars“).
+
+## Ostrovy jako znak světa (zkouška od 2026-12-05)
+
+Majitel chce na stránce světa místo vypočítaného ostrova kreslený ostrov ve stylu obrázků putování, jen **světlejší**. Tvar musí sedět na ostrov z Moře světů: předlohu (černý obrys shora, 1024 × 1024) dělá `npx tsx scripts/island-outlines.ts <id …>` do `bundles/ostrovy/obrys-<id>.png` (necommituje se). Gemini, nový chat, dvě přílohy: nejdřív vzor stylu `public/navrh-obrazku/25-styl-vicko.jpg`, pak obrys. Úhel pohledu se u každého ostrova trochu liší: nadhled 30–45° a světová strana, odkud se díváme (jihozápad, jih, jihovýchod, západ, východ), aby ostrovy nebyly všechny stejné. Zatím jen holý ostrov; dominanta (původ moci) nebo počasí (Vyhlídka) se přidá až po zkoušce. Šablona (mění se jen řádek Scene):
+
+```
+Use the first attached image as the style reference: keep exactly the same technique, paper, ink, mist, line work, palette and mood. Do not copy its subject, objects or its small lamp.
+The second attached image is only a map outline: the black silhouette of an island seen from directly above. Use it as the exact coastline of the island; do not draw the black silhouette itself.
+Style: a dark-field ink monotype printed on warm off-white paper, in the tradition of Degas' monotypes: soft foggy indigo ink pressed and wiped into mist, the image dissolving irregularly into the bare paper at the edges. Over the soft print, confident hand-drawn ink and pencil lines with varied thickness and some cross-hatching define the main forms; the mist stays dominant and the image stays quiet. No ruled frame, no border.
+Colour: monochrome indigo and midnight blue ink (#1B2547, #0D1324) on cream paper only. No gold, no yellow, no warm light, no glowing windows, no lamps, lanterns or candles.
+Tone: lighter and airier than the reference: a thin, pale mist and plenty of bare cream paper; the darkest ink only on the cliff edge and a few lines. The image reads as a light page of an old sea chart, not a dark night scene.
+Mood: quiet and imaginary, like a vignette in an explorer's sea chart of a land nobody has ever visited: calm, slightly uncanny, never fantasy-game art.
+Scene: [OSTROV, ÚHEL, SVĚTOVÁ STRANA]
+Composition: square 1:1, the island in the centre taking about two thirds of the width, quiet empty paper around it, the image dissolving irregularly into bare paper at all edges, legible even as a small thumbnail.
+Avoid: text, letters, signatures, frames, compass roses, grid lines, buildings, people, ships, video game characters, logos, religious symbols, photorealism, ink splatter, airbrush, random decorative lamps or candles.
+```

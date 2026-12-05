@@ -108,7 +108,15 @@ export default function WorldCard({
         ))}
       </dl>
 
-      {deep ? <DeepBandView band={deep} worldId={world.id} base={baseUrl} onOpen={onOpenDeep} /> : null}
+      {deep ? (
+        <DeepBandView
+          band={deep}
+          depth={[t(world.metadata.historicalDepth, locale), world.metadata.historicalDepth.sub ? t(world.metadata.historicalDepth.sub, locale) : ''].filter(Boolean).join(' · ')}
+          worldId={world.id}
+          base={baseUrl}
+          onOpen={onOpenDeep}
+        />
+      ) : null}
 
       <div className="wc-lexicon">
         <section className="wc-lex" aria-labelledby="wc-themes">
