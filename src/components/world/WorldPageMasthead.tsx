@@ -117,9 +117,9 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
           <svg className="wp-head__tone" focusable="false">
             <filter id="wp-image-tone" colorInterpolationFilters="sRGB">
               <feComponentTransfer>
-                <feFuncR type="gamma" amplitude="1.011" exponent="1.25" offset="0" />
-                <feFuncG type="gamma" amplitude="1.092" exponent="1.25" offset="0" />
-                <feFuncB type="gamma" amplitude="1.178" exponent="1.25" offset="0" />
+                <feFuncR type="gamma" amplitude="1.011" exponent="1" offset="0" />
+                <feFuncG type="gamma" amplitude="1.092" exponent="1" offset="0" />
+                <feFuncB type="gamma" amplitude="1.178" exponent="1" offset="0" />
               </feComponentTransfer>
             </filter>
           </svg>

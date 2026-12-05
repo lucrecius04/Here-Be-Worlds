@@ -2627,7 +2627,7 @@ html[data-theme='dark'] .wp-head__image img.has-ink {
   mask-image: var(--pv-mask-ink);
 }
 html[data-theme='dark'] .wp-head__image img {
-  filter: brightness(0.8);
+  filter: brightness(0.9);
 }
 .wp-head__tone {
   position: absolute;
