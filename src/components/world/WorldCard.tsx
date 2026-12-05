@@ -7,6 +7,8 @@ import { GALLERY_PATH, UNKNOWN_PATH, mysteryAnchor, triadTypesOf } from '../../l
 import { themePath } from '../../lib/themes';
 import { useLocale } from '../../lib/locale-store';
 import FiveAxes from './FiveAxes';
+import WorldImage, { type ImageLayout } from './WorldImage';
+import type { TrailImage } from '../../lib/trail-images';
 import { NARR_ASSIGNMENTS, NARR_RINGS, NARR_TECHNIQUES, OWN_FROM, familyIndex, techniqueOf, worldTechniques } from '../../lib/narrative-taxonomy';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import DeepBandView from './DeepBandView';
@@ -39,6 +41,9 @@ const MONSTER_FIELD: Record<CardMonster['kind'], string> = {
 
 type Props = {
   world: World;
+  /** Obrázek světa; v kartě jen u uspořádání jadro (mezi jádrem a profilem) a vlevo (před jádrem). */
+  image?: TrailImage | null;
+  imageLayout?: ImageLayout;
   chapterTitle?: LocalizedString;
   themeLabels?: Record<string, LocalizedString>;
   baseUrl?: string;
@@ -53,6 +58,8 @@ type Props = {
 
 export default function WorldCard({
   world,
+  image = null,
+  imageLayout = 'jadro',
   themeLabels = {},
   baseUrl = '',
   hideHeader = false,
@@ -83,7 +90,8 @@ export default function WorldCard({
     <>
       {/* Nahoře jádro a vedle něj profil světa; pod nimi šest údajů a pak rejstřík
           (témata, poetika světa, klíčoví aktéři) ve stejné podobě: linka, popisek, seznam. */}
-      <div className="wc-top">
+      <div className={`wc-top${image && (imageLayout === 'jadro' || imageLayout === 'vlevo') ? ` has-image is-${imageLayout}` : ''}`}>
+        {image && (imageLayout === 'jadro' || imageLayout === 'vlevo') ? <WorldImage image={image!} className="wc-image" /> : null}
         <p className="wc-core">{t(world.core, locale)}</p>
         <div className="wc-profile">
           <FiveAxes world={world} notesHref={baseUrl ? `${baseUrl}/notes/` : undefined} />

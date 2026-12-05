@@ -1,9 +1,9 @@
-import { useEffect, useState, type CSSProperties } from 'react';
 import type { LocalizedString, World } from '../../schemas/world';
 import type { TrailImage } from '../../lib/trail-images';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
+import WorldImage, { CARD_LAYOUTS, type ImageLayout } from './WorldImage';
 
 type Props = {
   base: string;
@@ -13,31 +13,16 @@ type Props = {
   overlapTitle?: LocalizedString;
   /** Paměť světa slovy (Hlubina času) a zda sahá do mýtického času; odkaz vede na průřez světa v Hlubině. */
   memory?: { span: LocalizedString | null; myth: boolean } | null;
-  /** Obrázek světa: první vybraný, další zkušební varianty (?obrazek=2). */
-  images?: TrailImage[];
+  /** Obrázek světa a jeho uspořádání (useWorldImage ve WorldPageShell). */
+  image?: TrailImage | null;
+  layout?: ImageLayout;
 };
 
 /** Hlavička spisu světa: drobečky, záložka archetypu, velký název a kartotéční údaje. */
-/** Uspořádání hlavičky s obrázkem světa (zkouška, docs/obrazky-putovani.md → Obrázky světů). */
-const HEAD_LAYOUTS = ['pas', 'frontispis', 'medailon', 'vineta'] as const;
-type HeadLayout = (typeof HEAD_LAYOUTS)[number];
-const DEFAULT_LAYOUT: HeadLayout = 'pas';
-
-export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle, memory = null, images = [] }: Props) {
+export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle, memory = null, image: worldImage = null, layout = 'jadro' }: Props) {
   const locale = useLocale();
-  // zkouška obrázků světů: ?obrazek=2 ukáže druhou variantu (jen v prohlížeči, výchozí první)
-  const [pick, setPick] = useState(0);
-  useEffect(() => {
-    const n = Number(new URLSearchParams(window.location.search).get('obrazek'));
-    if (n >= 1 && n <= images.length) setPick(n - 1);
-  }, [images.length]);
-  const image = images[pick] ?? null;
-  // zkouška uspořádání hlavičky s obrázkem (2026-12-05): ?hlavicka=pas|frontispis|medailon|vineta
-  const [layout, setLayout] = useState<HeadLayout>(DEFAULT_LAYOUT);
-  useEffect(() => {
-    const v = new URLSearchParams(window.location.search).get('hlavicka');
-    if (v && (HEAD_LAYOUTS as readonly string[]).includes(v)) setLayout(v as HeadLayout);
-  }, []);
+  // v hlavičce jen u variant hlavičky; u jadro / vlevo leží obrázek v kartě
+  const image = worldImage && !CARD_LAYOUTS.includes(layout) ? worldImage : null;
   const universe = (world.universe ?? []).map((name) => t(name, locale)).filter(Boolean);
   const genre = t(world.metadata.genreProfile, locale);
   const genreSub = world.metadata.genreProfile.sub ? t(world.metadata.genreProfile.sub, locale) : '';
@@ -105,38 +90,7 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
             </div>
           ))}
         </dl>
-        {image ? (
-          <div className="wp-head__image" aria-hidden="true">
-            <img
-              src={image.src}
-              alt=""
-              decoding="async"
-              width={800}
-              height={800}
-              className={`wp-head__light${image.ink ? ' has-ink' : ''}${image.dark ? ' has-dark' : ''}`}
-              style={
-                {
-                  '--pv-mask': `url("${image.mask}")`,
-                  ...(image.ink
-                    ? { '--pv-mask-ink': `url("${image.ink}")`, '--pv-mask-ink-light': `url("${image.inkLight ?? image.ink}")` }
-                    : {}),
-                } as CSSProperties
-              }
-            />
-            {/* tmavý motiv: negativ (papír černý, tahy světlé) přes noc v režimu screen, bez masky */}
-            {image.dark ? <img className="wp-head__dark" src={image.dark} alt="" decoding="async" width={800} height={800} /> : null}
-            {/* tónová křivka jako u Putování dne: krémový papír do bílé, aby po multiply splynul s pásem */}
-            <svg className="wp-head__tone" focusable="false">
-              <filter id="wp-image-tone" colorInterpolationFilters="sRGB">
-                <feComponentTransfer>
-                  <feFuncR type="gamma" amplitude="1.011" exponent="1" offset="0" />
-                  <feFuncG type="gamma" amplitude="1.092" exponent="1" offset="0" />
-                  <feFuncB type="gamma" amplitude="1.178" exponent="1" offset="0" />
-                </feComponentTransfer>
-              </filter>
-            </svg>
-          </div>
-        ) : null}
+        {image ? <WorldImage image={image} className="wp-head__image" /> : null}
       </div>
     </header>
   );

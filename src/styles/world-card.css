@@ -2609,7 +2609,7 @@ html[data-theme='dark'] .kin-row__dot {
     pointer-events: none;
   }
 }
-.wp-head__image img {
+:is(.wp-head__image, .wc-image) img {
   display: block;
   width: 100%;
   height: auto;
@@ -2620,19 +2620,19 @@ html[data-theme='dark'] .kin-row__dot {
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
-html:not([data-theme='dark']) .wp-head__image img {
+html:not([data-theme='dark']) :is(.wp-head__image, .wc-image) img {
   mix-blend-mode: multiply;
 }
-html:not([data-theme='dark']) .wp-head__image img.has-ink {
+html:not([data-theme='dark']) :is(.wp-head__image, .wc-image) img.has-ink {
   -webkit-mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
   mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
   filter: url(#wp-image-tone) saturate(0.85);
 }
-html[data-theme='dark'] .wp-head__image img.has-ink {
+html[data-theme='dark'] :is(.wp-head__image, .wc-image) img.has-ink {
   -webkit-mask-image: var(--pv-mask-ink);
   mask-image: var(--pv-mask-ink);
 }
-html[data-theme='dark'] .wp-head__image img {
+html[data-theme='dark'] :is(.wp-head__image, .wc-image) img {
   filter: brightness(0.9);
 }
 .wp-head__tone {
@@ -2812,13 +2812,13 @@ html[data-theme='dark'] .wd .wd__band::before {
 /* Obrázek světa v tmavém motivu (2026-12-05, majitel: vršek obrázku nebyl vidět a kolem svítil lem):
    negativ přes noc v režimu screen, papír zmizí a okraj se ztratí do tmy; světlá podoba se schová. */
 /* dvě třídy, aby přebily .wp-head__image img { display: block } (jinak se ve světlém motivu ukázal i negativ) */
-.wp-head__image .wp-head__dark {
+:is(.wp-head__image, .wc-image) .wp-head__dark {
   display: none;
 }
-html[data-theme='dark'] .wp-head__image img.has-dark {
+html[data-theme='dark'] :is(.wp-head__image, .wc-image) img.has-dark {
   display: none;
 }
-html[data-theme='dark'] .wp-head__image .wp-head__dark {
+html[data-theme='dark'] :is(.wp-head__image, .wc-image) .wp-head__dark {
   display: block;
   width: 100%;
   height: auto;
@@ -2917,4 +2917,55 @@ html[data-theme='dark'] .wp-head__image .wp-head__dark {
   .wp-head--medailon .wp-head__titles {
     flex: 1 1 auto;
   }
+}
+
+/* ---------- Obrázek světa v kartě (2026-12-05, majitel: hlavička má zůstat jako u světů bez obrázku,
+   název první, údaje pod sebou; obrázek větší). ?obraz=jadro: jádro · obrázek · profil světa;
+   ?obraz=vlevo: obrázek · jádro · profil. ---------- */
+.wc-image {
+  pointer-events: none;
+}
+/* podklad pro multiply / screen: panel záložky má vlastní vrstvu (z-index), tak ať má kresba papír pod sebou */
+.wc-top.has-image {
+  background: var(--color-paper);
+}
+.wc-top.has-image > .wc-core {
+  grid-row: 1;
+}
+.wc-top.has-image > .wc-profile {
+  grid-row: 1;
+}
+.wc-top.has-image > .wc-image {
+  grid-row: 1;
+  align-self: center;
+  width: clamp(13rem, 19vw, 19rem);
+  /* bez záporných okrajů: mimo .wc-top by kresba neměla papír pod sebou a ukázal by se lem */
+  margin: 0;
+}
+.wc-top.is-jadro {
+  grid-template-columns: minmax(0, 6fr) auto minmax(0, 5fr);
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+}
+.wc-top.is-jadro > .wc-core { grid-column: 1; }
+.wc-top.is-jadro > .wc-image { grid-column: 2; }
+.wc-top.is-jadro > .wc-profile { grid-column: 3; }
+.wc-top.is-vlevo {
+  grid-template-columns: auto minmax(0, 6fr) minmax(0, 5fr);
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+}
+.wc-top.is-vlevo > .wc-image { grid-column: 1; }
+.wc-top.is-vlevo > .wc-core { grid-column: 2; }
+.wc-top.is-vlevo > .wc-profile { grid-column: 3; }
+@media (max-width: 1000px) {
+  /* užší displej: jádro s obrázkem vedle sebe, profil pod nimi přes celou šířku */
+  .wc-top.is-jadro,
+  .wc-top.is-vlevo {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .wc-top.is-jadro > .wc-core,
+  .wc-top.is-vlevo > .wc-core { grid-column: 1; grid-row: 1; }
+  .wc-top.is-jadro > .wc-image,
+  .wc-top.is-vlevo > .wc-image { grid-column: 2; grid-row: 1; margin: 0; width: clamp(8rem, 26vw, 15rem); }
+  .wc-top.is-jadro > .wc-profile,
+  .wc-top.is-vlevo > .wc-profile { grid-column: 1 / -1; grid-row: 2; }
 }
