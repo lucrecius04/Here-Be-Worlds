@@ -18,6 +18,10 @@ export const WORLD_IMAGES: Record<string, number> = {
   'mass-effect': 2,
   'planescape-torment': 2,
   'elder-scrolls': 2,
+  'pillars-of-eternity': 2,
+  fallout: 2,
+  bloodborne: 2,
+  'outer-wilds': 2,
 };
 
 function versioned(base: string, path: string): string {
