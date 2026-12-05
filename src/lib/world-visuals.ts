@@ -164,7 +164,8 @@ export function deepBand(world: World): DeepBand | null {
       kind: e.kind,
       when: e.when,
       text: e.text,
-      age: both((l) => formatAgo(e, l)),
+      // „23–13 let nazpět“: samotné číslo čtenář nepoznal (majitel 2026-12-06); měří se od přítomnosti světa (Teď na pásu)
+      age: both((l) => (typeof e.ago === 'number' || isRange(e.ago) ? `${formatAgo(e, l)} ${l === 'cs' ? 'nazpět' : 'ago'}` : formatAgo(e, l))),
       ...(wr && wr.excerpt && wr.anchor
         ? { wreck: { title: wr.title, excerpt: wr.excerpt, view: wr.source === 'faktografie' ? 'appendices' : 'chronicle', anchor: wr.anchor } }
         : {}),
