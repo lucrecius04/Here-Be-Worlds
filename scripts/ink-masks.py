@@ -11,7 +11,10 @@ import sys
 # --fill: vyplní světlá místa uvnitř kresby (morfologické uzavření), když je papír součástí motivu
 # (mezera mezi konci mostu u mesto-ktere-dycha-2), jinak by v tmavém motivu zmizel střed obrázku
 FILL = '--fill' in sys.argv
-files = [a for a in sys.argv[1:] if a != '--fill']
+# --tight: užší maska pro tmavý motiv, když kolem kresby leží světlá šedá lavírka (obrázky světů,
+# elder-scrolls-1): okraj masky pak padne do tmavší tuše a v noci kolem nesvítí světlý lem
+TIGHT = '--tight' in sys.argv
+files = [a for a in sys.argv[1:] if a not in ('--fill', '--tight')]
 src = 'public/navrh-obrazku'
 out = os.path.join(src, 'maska')
 os.makedirs(out, exist_ok=True)
@@ -48,6 +51,15 @@ for f in (files or sorted(glob.glob(os.path.join(src, '[0-9]*.jpg')))):
     u = np.linspace(0, 1, w)[None, :]; v = np.linspace(0, 1, h)[:, None]
     alpha *= smooth(0, 0.12, np.minimum(u, 1 - u)) * smooth(0, 0.16, np.minimum(v, 1 - v))
     m = Image.fromarray((alpha * 255).astype(np.uint8), 'L').filter(ImageFilter.GaussianBlur(w / 50))
+    if TIGHT:
+        # díry uvnitř kresby (světlý polštář) vyplnit, pak strmější okraj posunutý dovnitř tvaru
+        from scipy import ndimage
+        mf = np.asarray(m, np.float32) / 255
+        solid = ndimage.binary_fill_holes(mf > 0.4).astype(np.float32)
+        solid = np.asarray(Image.fromarray((solid * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(w / 40)), np.float32) / 255
+        mf = np.maximum(mf, solid)
+        mt = smooth(0.35, 1.0, mf) ** 1.8
+        m = Image.fromarray((mt * 255).astype(np.uint8), 'L').filter(ImageFilter.GaussianBlur(w / 120))
     o = Image.new('LA', (w, h), 0); o.putalpha(m)
     name = os.path.basename(f).replace('.jpg', '.png')
     o.save(os.path.join(out, name), optimize=True)

@@ -2,7 +2,7 @@
 # zesvětlí střední tóny o stupeň (LAB L ** 0.8) a přitom nechá nejtmavší tahy, aby kresba nebyla vyprana,
 # zmenší na čtverec 800 px a jemně doostří linky.
 # Spuštění: python3 scripts/lighten-world-image.py vstup.jpg public/svety-obrazky/<id>-<n>.jpg
-# Potom masky: python3 scripts/ink-masks.py public/svety-obrazky/<id>-<n>.jpg
+# Potom masky: python3 scripts/ink-masks.py --tight public/svety-obrazky/<id>-<n>.jpg
 import sys
 import cv2
 import numpy as np
