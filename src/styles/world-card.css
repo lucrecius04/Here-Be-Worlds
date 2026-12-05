@@ -2804,7 +2804,8 @@ html[data-theme='dark'] .wd .wd__band::before {
 
 /* Obrázek světa v tmavém motivu (2026-12-05, majitel: vršek obrázku nebyl vidět a kolem svítil lem):
    negativ přes noc v režimu screen, papír zmizí a okraj se ztratí do tmy; světlá podoba se schová. */
-.wp-head__dark {
+/* dvě třídy, aby přebily .wp-head__image img { display: block } (jinak se ve světlém motivu ukázal i negativ) */
+.wp-head__image .wp-head__dark {
   display: none;
 }
 html[data-theme='dark'] .wp-head__image img.has-dark {
