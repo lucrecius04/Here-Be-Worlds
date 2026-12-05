@@ -2572,18 +2572,42 @@ html[data-theme='dark'] .kin-row__dot {
 }
 
 /* ---------- Obrázek světa v hlavičce (zkouška 2026-12-05, world-images.ts) ----------
-   Alegorie jádra nebo prvotního hříchu ve stylu kreseb k putováním. Od 2026-12-05 odpoledne (majitel: obrázek
-   byl vytržený) leží pod linkou archetypu jako třetí sloupec hlavičky: název · údaje · obrázek; linka jde přes
-   celou šířku jako u světů bez obrázku, obrázek drží spodní hranu s údaji. Ve staženém pruhu není. */
-.wp-head.has-image .wp-head__titles {
-  flex-basis: 22rem;
-}
-.wp-head__image {
-  flex: 0 0 auto;
-  align-self: center;
-  width: clamp(12rem, 16vw, 16.5rem);
-  margin: -0.75rem -0.5rem -0.5rem 0;
-  pointer-events: none;
+   Alegorie jádra nebo prvotního hříchu ve stylu kreseb k putováním. Třetí podoba (2026-12-05 večer, majitel:
+   ve sloupcích bylo nad názvem moc místa): obrázek leží vpravo na lince archetypu jako viněta, horní část
+   vyplní prázdné místo vedle drobečků a záložky, spodní sahá k údajům; název a údaje pod linkou jdou nahoru
+   bez mezery. Linka jde přes celou šířku jako u světů bez obrázku. Ve staženém pruhu není. */
+@media (min-width: 721px) {
+  .wp-head.has-image .wp-head__main {
+    --wp-img: clamp(12rem, 17vw, 16.5rem);
+    position: relative;
+    align-items: flex-start;
+    min-height: calc(var(--wp-img) * 0.62);
+    padding-right: calc(var(--wp-img) + clamp(1rem, 2vw, 2rem));
+  }
+  .wp-head.has-image .wp-head__facts {
+    margin-top: 0.25rem;
+  }
+  /* linka archetypu se ztratí do mlhy obrázku (neprochází jeho kresbou) */
+  .wp-head.has-image .wp-head__main {
+    border-top-color: transparent;
+  }
+  .wp-head.has-image .wp-head__main::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 0;
+    right: calc(var(--wp-img) * 0.72);
+    height: 4px;
+    background: linear-gradient(90deg, var(--hue) calc(100% - 4rem), transparent);
+  }
+  /* bez z-indexu: vlastní vrstva by zrušila multiply / screen s pásem pod obrázkem */
+  .wp-head__image {
+    position: absolute;
+    right: -0.5rem;
+    top: calc(var(--wp-img) * -0.4);
+    width: var(--wp-img);
+    pointer-events: none;
+  }
 }
 .wp-head__image img {
   display: block;
