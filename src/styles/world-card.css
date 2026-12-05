@@ -2797,3 +2797,18 @@ html[data-theme='dark'] .wc-image .world-image__dark {
   .wc-top.has-image > .wc-image { width: clamp(8rem, 26vw, 15rem); }
   .wc-top.has-image > .wc-profile { grid-column: 1 / -1; grid-row: 2; }
 }
+/* telefon: vedle velkého jádra by byl obrázek titěrný (majitel 2026-12-05), proto pod jádrem přes celou šířku */
+@media (max-width: 720px) {
+  .wc-top.has-image {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wc-top.has-image > .wc-image {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+    width: min(100%, 24rem);
+    /* kresba má nahoře i dole prázdný papír, tak ať jádro a profil nestojí daleko (pořád uvnitř .wc-top) */
+    margin-block: -2.25rem -1.75rem;
+  }
+  .wc-top.has-image > .wc-profile { grid-column: 1; grid-row: 3; }
+}
