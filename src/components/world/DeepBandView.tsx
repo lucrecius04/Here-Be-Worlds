@@ -126,10 +126,16 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
           <span key={x} className="wd__part" style={{ left: at(x) }} />
         ))}
         {band.marks
-          // praskliny jen v dějinách před hrou, fundamentální události (tušový zlom) i v období her (Elder Scrolls: Velká válka před 30 lety)
-          .filter((m) => m.kind !== 'game' && (m.kind === 'catastrophe' || m.x > band.played))
+          // každá událost, na kterou jde najet, má na pásu značku (majitel 2026-12-05: žádný bod bez rysky):
+          // fundamentální událost tušový zlom, ostatní prasklina, i uvnitř období her (Elder Scrolls: Tiber Septim před 634 lety);
+          // hry nesou rysky dílů (band.parts)
+          .filter((m) => m.kind !== 'game')
           .map((m, i) => (
-            <span key={`m-${i}`} className={m.kind === 'catastrophe' ? 'wd__fault' : 'wd__crack'} style={{ left: at(m.x2 !== undefined ? (m.x + m.x2) / 2 : m.x) }} />
+            <span
+              key={`m-${i}`}
+              className={m.kind === 'catastrophe' ? 'wd__fault' : `wd__crack${m.x <= band.played ? ' is-played' : ''}`}
+              style={{ left: at(m.x2 !== undefined ? (m.x + m.x2) / 2 : m.x) }}
+            />
           ))}
         {/* zlom stupnice: 100 000 let – milion */}
         <span className="wd__break" style={{ left: at(band.breakAt[1]), width: span(band.breakAt[1] - band.breakAt[0]) }} aria-hidden="true">

@@ -1861,6 +1861,12 @@ html[data-theme='dark'] .wc-monster__world i {
   width: 1px;
   background: var(--color-paper);
 }
+/* prasklina uvnitř období her: v plné barvě archetypu by tenká linka splynula s ryskou dílu, proto o kus silnější,
+   ale bez přesahu nad a pod pás (rysky dílů přesahují), takže je od dílu poznat */
+.wd__crack.is-played {
+  width: 1.5px;
+  margin-left: -0.75px;
+}
 
 .wd__fault {
   position: absolute;
