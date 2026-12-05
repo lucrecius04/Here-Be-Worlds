@@ -126,7 +126,8 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
           <span key={x} className="wd__part" style={{ left: at(x) }} />
         ))}
         {band.marks
-          .filter((m) => m.kind !== 'game' && m.x > band.played)
+          // praskliny jen v dějinách před hrou, fundamentální události (tušový zlom) i v období her (Elder Scrolls: Velká válka před 30 lety)
+          .filter((m) => m.kind !== 'game' && (m.kind === 'catastrophe' || m.x > band.played))
           .map((m, i) => (
             <span key={`m-${i}`} className={m.kind === 'catastrophe' ? 'wd__fault' : 'wd__crack'} style={{ left: at(m.x2 !== undefined ? (m.x + m.x2) / 2 : m.x) }} />
           ))}
@@ -140,7 +141,10 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
         {/* přítomnost světa */}
         <span className="wd__present" title={band.present} aria-hidden="true" />
         {/* mýtický čas */}
-        {band.myth.length ? <span className="wd__myth" style={{ width: `${MYTH_TO}%` }} /> : null}
+        {/* mýtický čas: nit jen mezi kroužky, od posledního už nic nevede (je to počátek světa) */}
+        {band.myth.length > 1 ? (
+          <span className="wd__myth" style={{ left: `${1 + mythStep * 0.5}%`, width: `${mythStep * (band.myth.length - 1)}%` }} />
+        ) : null}
 
         {/* body pro najetí a klepnutí */}
         {all.map(({ m, key, left }) => (
