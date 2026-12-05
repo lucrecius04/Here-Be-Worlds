@@ -1,7 +1,7 @@
 /**
  * Obrázky světů (zkouška od 2026-12-05, docs/obrazky-putovani.md → Obrázky světů): alegorie jádra
- * nebo prvotního hříchu ve stylu kreseb k putováním, v hlavičce stránky světa vpravo od názvu.
- * Soubory public/svety-obrazky/<id>-<n>.jpg a <id>-<n>-dark.jpg (negativ pro tmavý motiv, scripts/dark-world-image.py) (čtverec 800 px, z originálu scripts/lighten-world-image.py), masky podle tuše v maska/ (scripts/ink-masks.py --tight).
+ * nebo prvotního hříchu ve stylu kreseb k putováním, v kartě světa vedle jádra a profilu.
+ * Soubory public/svety-obrazky/<id>-<n>.jpg a <id>-<n>-dark.jpg (negativ pro tmavý motiv, scripts/dark-world-image.py) (z originálu scripts/lighten-world-image.py, oříznuté na kresbu scripts/trim-world-image.py), masky podle tuše v maska/ (scripts/ink-masks.py --tight).
  * První obrázek se ukazuje, další jsou zkušební varianty (?obrazek=2 v adrese stránky světa).
  * Jen při sestavení (čte soubory).
  */

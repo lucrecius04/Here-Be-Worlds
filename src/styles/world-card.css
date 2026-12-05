@@ -2793,9 +2793,16 @@ html[data-theme='dark'] .wc-image .world-image__dark {
   align-self: start;
   justify-self: center;
   width: min(100%, 34rem);
-  /* kresba má nahoře prázdný papír, tak ji vytáhne do odsazení karty; dolů ne: mimo .wc-top by kresba neměla
-     papír pod sebou a ukázal by se lem */
-  margin: -2.5rem 0 0;
+  /* obrázky jsou oříznuté na kresbu (scripts/trim-world-image.py), takže začínají u horního okraje jádra;
+     bez záporných okrajů: mimo .wc-top by kresba neměla papír pod sebou a ukázal by se lem */
+  margin: 0.25rem 0 0;
+}
+/* kresby mají různý poměr stran: širokou omezí šířka, vysokou nejvyšší výška, aby nesahala hluboko pod profil */
+.wc-top.has-image > .wc-image img {
+  width: auto;
+  max-width: 100%;
+  max-height: 27rem;
+  margin-inline: auto;
 }
 /* tablet: vedle obrázku by se profil světa nevešel (pruhy zmizí), proto jádro a obrázek napůl, profil pod nimi */
 @media (max-width: 1000px) {
@@ -2813,8 +2820,7 @@ html[data-theme='dark'] .wc-image .world-image__dark {
     grid-row: 2;
     justify-self: center;
     width: min(100%, 24rem);
-    /* kresba má nahoře i dole prázdný papír, tak ať jádro a profil nestojí daleko (pořád uvnitř .wc-top) */
-    margin-block: -2.25rem -1.75rem;
+    margin-block: 0;
   }
   .wc-top.has-image > .wc-profile { grid-column: 1; grid-row: 3; }
 }
