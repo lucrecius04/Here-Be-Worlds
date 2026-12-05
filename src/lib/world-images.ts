@@ -26,6 +26,10 @@ export const WORLD_IMAGES: Record<string, number> = {
   hades: 2,
   'silent-hill': 2,
   'disco-elysium': 2,
+  'the-witcher': 2,
+  'death-stranding': 2,
+  'nier-automata': 2,
+  bioshock: 2,
 };
 
 function versioned(base: string, path: string): string {
