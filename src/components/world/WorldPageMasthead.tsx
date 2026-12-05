@@ -1,9 +1,7 @@
 import type { LocalizedString, World } from '../../schemas/world';
-import type { TrailImage } from '../../lib/trail-images';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
-import WorldImage, { CARD_LAYOUTS, type ImageLayout } from './WorldImage';
 
 type Props = {
   base: string;
@@ -13,16 +11,11 @@ type Props = {
   overlapTitle?: LocalizedString;
   /** Paměť světa slovy (Hlubina času) a zda sahá do mýtického času; odkaz vede na průřez světa v Hlubině. */
   memory?: { span: LocalizedString | null; myth: boolean } | null;
-  /** Obrázek světa a jeho uspořádání (useWorldImage ve WorldPageShell). */
-  image?: TrailImage | null;
-  layout?: ImageLayout;
 };
 
 /** Hlavička spisu světa: drobečky, záložka archetypu, velký název a kartotéční údaje. */
-export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle, memory = null, image: worldImage = null, layout = 'jadro' }: Props) {
+export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle, memory = null }: Props) {
   const locale = useLocale();
-  // v hlavičce jen u variant hlavičky; u jadro / vlevo leží obrázek v kartě
-  const image = worldImage && !CARD_LAYOUTS.includes(layout) ? worldImage : null;
   const universe = (world.universe ?? []).map((name) => t(name, locale)).filter(Boolean);
   const genre = t(world.metadata.genreProfile, locale);
   const genreSub = world.metadata.genreProfile.sub ? t(world.metadata.genreProfile.sub, locale) : '';
@@ -43,7 +36,7 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
   const archetype = chapterTitle ? t(chapterTitle, locale) : '';
 
   return (
-    <header className={`wp-head${image ? ` has-image wp-head--${layout}` : ''}`}>
+    <header className="wp-head">
       <p className="wp-head__crumbs">
         <a href={withBase(base, '/atlas/')}>{uiT('nav.atlas', locale)}</a>
         {archetype ? (
@@ -90,7 +83,6 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
             </div>
           ))}
         </dl>
-        {image ? <WorldImage image={image} className="wp-head__image" /> : null}
       </div>
     </header>
   );

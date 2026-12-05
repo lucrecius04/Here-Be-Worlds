@@ -2571,93 +2571,6 @@ html[data-theme='dark'] .kin-row__dot {
   }
 }
 
-/* ---------- Obrázek světa v hlavičce (zkouška 2026-12-05, world-images.ts) ----------
-   Alegorie jádra nebo prvotního hříchu ve stylu kreseb k putováním. Třetí podoba (2026-12-05 večer, majitel:
-   ve sloupcích bylo nad názvem moc místa): obrázek leží vpravo na lince archetypu jako viněta, horní část
-   vyplní prázdné místo vedle drobečků a záložky, spodní sahá k údajům; název a údaje pod linkou jdou nahoru
-   bez mezery. Linka jde přes celou šířku jako u světů bez obrázku. Ve staženém pruhu není. */
-@media (min-width: 721px) {
-  .wp-head--vineta .wp-head__main {
-    --wp-img: clamp(12rem, 17vw, 16.5rem);
-    position: relative;
-    align-items: flex-start;
-    min-height: calc(var(--wp-img) * 0.62);
-    padding-right: calc(var(--wp-img) + clamp(1rem, 2vw, 2rem));
-  }
-  .wp-head--vineta .wp-head__facts {
-    margin-top: 0.25rem;
-  }
-  /* linka archetypu se ztratí do mlhy obrázku (neprochází jeho kresbou) */
-  .wp-head--vineta .wp-head__main {
-    border-top-color: transparent;
-  }
-  .wp-head--vineta .wp-head__main::before {
-    content: '';
-    position: absolute;
-    top: -4px;
-    left: 0;
-    right: calc(var(--wp-img) * 0.72);
-    height: 4px;
-    background: linear-gradient(90deg, var(--hue) calc(100% - 4rem), transparent);
-  }
-  /* bez z-indexu: vlastní vrstva by zrušila multiply / screen s pásem pod obrázkem */
-  .wp-head--vineta .wp-head__image {
-    position: absolute;
-    right: -0.5rem;
-    top: calc(var(--wp-img) * -0.4);
-    width: var(--wp-img);
-    pointer-events: none;
-  }
-}
-:is(.wp-head__image, .wc-image) img {
-  display: block;
-  width: 100%;
-  height: auto;
-  -webkit-mask-image: var(--pv-mask);
-  mask-image: var(--pv-mask);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-html:not([data-theme='dark']) :is(.wp-head__image, .wc-image) img {
-  mix-blend-mode: multiply;
-}
-html:not([data-theme='dark']) :is(.wp-head__image, .wc-image) img.has-ink {
-  -webkit-mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
-  mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
-  filter: url(#wp-image-tone) saturate(0.85);
-}
-html[data-theme='dark'] :is(.wp-head__image, .wc-image) img.has-ink {
-  -webkit-mask-image: var(--pv-mask-ink);
-  mask-image: var(--pv-mask-ink);
-}
-html[data-theme='dark'] :is(.wp-head__image, .wc-image) img {
-  filter: brightness(0.9);
-}
-.wp-head__tone {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-.world-card--page.is-compact .wp-head__image {
-  display: none;
-}
-@media (max-width: 720px) {
-  /* na telefonu vedle názvu (údaje jsou skryté) */
-  .wp-head.has-image .wp-head__main {
-    flex-wrap: nowrap;
-    align-items: center;
-  }
-  .wp-head.has-image .wp-head__titles {
-    flex: 1 1 auto;
-  }
-  .wp-head__image {
-    width: 6.75rem;
-    margin: -0.5rem -0.5rem -0.5rem 0;
-  }
-}
-
 /* ---------- Stupnice pásu Hlubiny (2026-12-05, majitel: osa splývala s pozadím) ----------
    Měřitelná část je kanál s tónem a linkami nahoře i dole, pod ním pravítko: základní linka a rysky
    po řádech (popsané delší). Prázdný úsek kanálu je vidět, takže pás čte jako osa i tam, kde nic není. */
@@ -2809,163 +2722,78 @@ html[data-theme='dark'] .wd .wd__band::before {
   }
 }
 
-/* Obrázek světa v tmavém motivu (2026-12-05, majitel: vršek obrázku nebyl vidět a kolem svítil lem):
-   negativ přes noc v režimu screen, papír zmizí a okraj se ztratí do tmy; světlá podoba se schová. */
-/* dvě třídy, aby přebily .wp-head__image img { display: block } (jinak se ve světlém motivu ukázal i negativ) */
-:is(.wp-head__image, .wc-image) .wp-head__dark {
-  display: none;
+/* ---------- Obrázek světa (2026-12-05, world-images.ts) ----------
+   Alegorie jádra nebo prvotního hříchu ve stylu kreseb k putováním. Leží v kartě mezi jádrem a profilem světa
+   (majitel 2026-12-05: hlavička zůstane jako u světů bez obrázku, název první, údaje pod sebou; obrázek větší).
+   Světlý motiv: kresba přes papír v režimu multiply s tónovou křivkou; tmavý motiv: negativ přes noc v režimu
+   screen, bez masky (papír zmizí a okraj se ztratí do tmy). Na užším displeji jádro s obrázkem vedle sebe,
+   profil pod nimi. */
+.wc-image {
+  pointer-events: none;
 }
-html[data-theme='dark'] :is(.wp-head__image, .wc-image) img.has-dark {
-  display: none;
-}
-html[data-theme='dark'] :is(.wp-head__image, .wc-image) .wp-head__dark {
+.wc-image img {
   display: block;
   width: 100%;
   height: auto;
+  -webkit-mask-image: var(--pv-mask);
+  mask-image: var(--pv-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+html:not([data-theme='dark']) .wc-image img {
+  mix-blend-mode: multiply;
+}
+html:not([data-theme='dark']) .wc-image img.has-ink {
+  -webkit-mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  filter: url(#world-image-tone) saturate(0.85);
+}
+html[data-theme='dark'] .wc-image img.has-ink {
+  -webkit-mask-image: var(--pv-mask-ink);
+  mask-image: var(--pv-mask-ink);
+}
+html[data-theme='dark'] .wc-image img {
+  filter: brightness(0.9);
+}
+/* dvě třídy, aby přebily .wc-image img { display: block } (jinak se ve světlém motivu ukázal i negativ) */
+.wc-image .world-image__dark,
+html[data-theme='dark'] .wc-image img.has-dark {
+  display: none;
+}
+html[data-theme='dark'] .wc-image .world-image__dark {
+  display: block;
   mix-blend-mode: screen;
   filter: none;
   -webkit-mask-image: none;
   mask-image: none;
 }
-
-/* ---------- Uspořádání hlavičky s obrázkem: další návrhy (2026-12-05, zkouška ?hlavicka=) ---------- */
-@media (min-width: 721px) {
-  /* A · Kresba v pásu: velká kresba vpravo přes celou výšku pásu (od drobečků po záložky), linka archetypu
-     se do ní ztratí, pod názvem údaje v jedné řadě jako tiráž (popisek nad hodnotou). */
-  .wp-head--pas {
-    --wp-img: clamp(15rem, 21vw, 19.5rem);
-    position: relative;
-    min-height: calc(var(--wp-img) * 0.86);
-    padding-right: calc(var(--wp-img) * 0.82);
-  }
-  .wp-head--pas .wp-head__main {
-    position: static;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.125rem;
-    border-top-color: transparent;
-  }
-  .wp-head--pas .wp-head__tab {
-    position: relative;
-  }
-  .wp-head--pas .wp-head__main {
-    background:
-      linear-gradient(90deg, var(--hue) calc(100% - 3rem), transparent) top left / calc(100% + var(--wp-img) * 0.2) 4px no-repeat;
-  }
-  .wp-head--pas .wp-head__titles {
-    flex: 0 0 auto;
-  }
-  .wp-head--pas .wp-head__facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 2rem;
-    max-width: none;
-    margin-top: 0;
-  }
-  .wp-head--pas .wp-head__fact {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    max-width: 16rem;
-  }
-  .wp-head--pas .wp-head__fact dt {
-    padding-top: 0;
-  }
-  .wp-head--pas .wp-head__image {
-    position: absolute;
-    right: -1rem;
-    /* bez transform: ta by založila vlastní vrstvu a zrušila multiply / screen s pásem */
-    top: calc(50% - var(--wp-img) * 0.46);
-    width: var(--wp-img);
-    pointer-events: none;
-  }
-
-  /* B · Frontispis: kresba vlevo jako protější strana titulního listu, vše ostatní vedle ní. */
-  .wp-head--frontispis {
-    --wp-img: clamp(12rem, 16vw, 15rem);
-    position: relative;
-    min-height: calc(var(--wp-img) * 0.92);
-    padding-left: calc(var(--wp-img) + clamp(1.25rem, 2.5vw, 2.5rem));
-  }
-  .wp-head--frontispis .wp-head__image {
-    position: absolute;
-    left: -0.75rem;
-    top: calc(50% - var(--wp-img) * 0.5);
-    width: var(--wp-img);
-    pointer-events: none;
-  }
-
-  /* C · Medailon: malá kulatá kresba těsně před názvem jako pečeť, údaje vpravo jako dnes. */
-  .wp-head--medailon .wp-head__main {
-    flex-wrap: nowrap;
-    align-items: center;
-  }
-  .wp-head--medailon .wp-head__image {
-    order: -1;
-    flex: 0 0 auto;
-    width: clamp(8rem, 10.5vw, 10.5rem);
-    margin: -0.5rem 0 -0.5rem -0.75rem;
-    pointer-events: none;
-  }
-  .wp-head--medailon .wp-head__image img,
-  .wp-head--medailon .wp-head__image .wp-head__dark {
-    -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%) !important;
-    mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%) !important;
-    -webkit-mask-size: 100% 100% !important;
-    mask-size: 100% 100% !important;
-  }
-  .wp-head--medailon .wp-head__titles {
-    flex: 1 1 auto;
-  }
-}
-
-/* ---------- Obrázek světa v kartě (2026-12-05, majitel: hlavička má zůstat jako u světů bez obrázku,
-   název první, údaje pod sebou; obrázek větší). ?obraz=jadro: jádro · obrázek · profil světa;
-   ?obraz=vlevo: obrázek · jádro · profil. ---------- */
-.wc-image {
-  pointer-events: none;
+.world-image__tone {
+  position: absolute;
+  width: 0;
+  height: 0;
 }
 /* podklad pro multiply / screen: panel záložky má vlastní vrstvu (z-index), tak ať má kresba papír pod sebou */
 .wc-top.has-image {
+  grid-template-columns: minmax(0, 6fr) auto minmax(0, 5fr);
+  column-gap: clamp(1.5rem, 3vw, 3rem);
   background: var(--color-paper);
 }
-.wc-top.has-image > .wc-core {
-  grid-row: 1;
-}
-.wc-top.has-image > .wc-profile {
-  grid-row: 1;
-}
+.wc-top.has-image > .wc-core { grid-column: 1; grid-row: 1; }
 .wc-top.has-image > .wc-image {
+  grid-column: 2;
   grid-row: 1;
   align-self: center;
   width: clamp(13rem, 19vw, 19rem);
   /* bez záporných okrajů: mimo .wc-top by kresba neměla papír pod sebou a ukázal by se lem */
   margin: 0;
 }
-.wc-top.is-jadro {
-  grid-template-columns: minmax(0, 6fr) auto minmax(0, 5fr);
-  column-gap: clamp(1.5rem, 3vw, 3rem);
-}
-.wc-top.is-jadro > .wc-core { grid-column: 1; }
-.wc-top.is-jadro > .wc-image { grid-column: 2; }
-.wc-top.is-jadro > .wc-profile { grid-column: 3; }
-.wc-top.is-vlevo {
-  grid-template-columns: auto minmax(0, 6fr) minmax(0, 5fr);
-  column-gap: clamp(1.5rem, 3vw, 3rem);
-}
-.wc-top.is-vlevo > .wc-image { grid-column: 1; }
-.wc-top.is-vlevo > .wc-core { grid-column: 2; }
-.wc-top.is-vlevo > .wc-profile { grid-column: 3; }
+.wc-top.has-image > .wc-profile { grid-column: 3; grid-row: 1; }
 @media (max-width: 1000px) {
-  /* užší displej: jádro s obrázkem vedle sebe, profil pod nimi přes celou šířku */
-  .wc-top.is-jadro,
-  .wc-top.is-vlevo {
+  .wc-top.has-image {
     grid-template-columns: minmax(0, 1fr) auto;
   }
-  .wc-top.is-jadro > .wc-core,
-  .wc-top.is-vlevo > .wc-core { grid-column: 1; grid-row: 1; }
-  .wc-top.is-jadro > .wc-image,
-  .wc-top.is-vlevo > .wc-image { grid-column: 2; grid-row: 1; margin: 0; width: clamp(8rem, 26vw, 15rem); }
-  .wc-top.is-jadro > .wc-profile,
-  .wc-top.is-vlevo > .wc-profile { grid-column: 1 / -1; grid-row: 2; }
+  .wc-top.has-image > .wc-image { width: clamp(8rem, 26vw, 15rem); }
+  .wc-top.has-image > .wc-profile { grid-column: 1 / -1; grid-row: 2; }
 }

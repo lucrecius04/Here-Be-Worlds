@@ -13,7 +13,7 @@ Rozbor a 24 návrhů v Claude Docs „Detail světa — rozbor a návrhy“ (htt
 - **D · Anatomie:** 20 obsah vlevo a data na okraji (typy triády, druh tajemství, kruh a způsob u nástrojů).
 - **E · Kronika:** 15 marginálie z rejstříků Faktografie · 17 závěr Dočteno.
 - **F · Dokončení:** 3 Nově zmapováno · 22 Proplout po Moři u putování · 24 karta světa jako obrázek · nakonec 23 list světa k tisku (majitel: až bude karta hotová).
-- **Obrázky světů** (zkouška 2026-12-05): alegorie jádra nebo hříchu v hlavičce stránky světa místo odloženého ostrova; zatím 4 světy po dvou variantách (`?obrazek=2`), čeká se na verdikt majitele, pak náměty pro ostatní světy po dávkách (`docs/obrazky-putovani.md` → Obrázky světů).
+- **Obrázky světů** (2026-12-05): alegorie jádra nebo hříchu v kartě světa mezi jádrem a profilem (podobu majitel vybral, ostatní varianty smazané); zatím 4 světy po dvou variantách (`?obrazek=2`), výběr variant čeká na majitele, pak náměty pro ostatní světy po dávkách (`docs/obrazky-putovani.md` → Obrázky světů). Obrázky putování jsou od 2026-12-05 všechny zesvětlené stejným postupem (`scripts/lighten-trail-image.py`, jen z originálu).
 - Majitelův nápad: obrys ostrova v kreslířském stylu obrázků putování (zkusit později u pár světů; riziko, že se rozejde s Mořem). Překreslení klíčových schémat kronik do stylu atlasu odloženo.
 
 ## Co se dělalo 2026-12-04: Moře po testu majitele

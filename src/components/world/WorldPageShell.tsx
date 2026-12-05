@@ -71,7 +71,7 @@ export default function WorldPageShell({
   kinDots = [],
 }: Props) {
   const locale = useLocale();
-  const { image: worldImage, layout: imageLayout } = useWorldImage(images);
+  const worldImage = useWorldImage(images);
   const [mode, setMode] = useState<ViewMode>('card');
   const [chronicle, setChronicle] = useState<ChronicleDoc | null>(null);
   const [chronicleLoading, setChronicleLoading] = useState(false);
@@ -316,7 +316,7 @@ export default function WorldPageShell({
         className={`world-page__masthead${floating ? ' is-floating' : ''}${floating && hidden ? ' is-hidden' : ''}${floating && animated ? ' is-animated' : ''}`}
       >
         <div className="world-page__wrap">
-          <WorldPageMasthead base={base} world={world} chapterTitle={chapterTitle} overlapTitle={overlapTitle} memory={memory} image={worldImage} layout={imageLayout} />
+          <WorldPageMasthead base={base} world={world} chapterTitle={chapterTitle} overlapTitle={overlapTitle} memory={memory} />
           <nav ref={tabsRef} className="wp-tabs" aria-label={uiT('world.tabsAria', locale)}>
             <div className="wp-tabs__list" role="tablist">
               {tabs.map((tab) => {
@@ -371,7 +371,6 @@ export default function WorldPageShell({
               monsters={monsters}
               deep={deep}
               image={worldImage}
-              imageLayout={imageLayout}
               onOpenDeep={(view, anchor) => openView(view, anchor)}
               onOpenAnalysis={(anchor) => {
                 if (chronicle === null) setChronicleLoading(true);
