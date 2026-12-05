@@ -103,7 +103,7 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
             decoding="async"
             width={800}
             height={800}
-            className={image.ink ? 'has-ink' : undefined}
+            className={`wp-head__light${image.ink ? ' has-ink' : ''}${image.dark ? ' has-dark' : ''}`}
             style={
               {
                 '--pv-mask': `url("${image.mask}")`,
@@ -113,6 +113,8 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
               } as CSSProperties
             }
           />
+          {/* tmavý motiv: negativ (papír černý, tahy světlé) přes noc v režimu screen, bez masky */}
+          {image.dark ? <img className="wp-head__dark" src={image.dark} alt="" decoding="async" width={800} height={800} /> : null}
           {/* tónová křivka jako u Putování dne: krémový papír do bílé, aby po multiply splynul s pásem */}
           <svg className="wp-head__tone" focusable="false">
             <filter id="wp-image-tone" colorInterpolationFilters="sRGB">

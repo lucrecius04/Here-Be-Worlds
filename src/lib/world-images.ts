@@ -1,7 +1,7 @@
 /**
  * Obrázky světů (zkouška od 2026-12-05, docs/obrazky-putovani.md → Obrázky světů): alegorie jádra
  * nebo prvotního hříchu ve stylu kreseb k putováním, v hlavičce stránky světa vpravo od názvu.
- * Soubory public/svety-obrazky/<id>-<n>.jpg (čtverec 800 px, z originálu scripts/lighten-world-image.py), masky podle tuše v maska/ (scripts/ink-masks.py --tight).
+ * Soubory public/svety-obrazky/<id>-<n>.jpg a <id>-<n>-dark.jpg (negativ pro tmavý motiv, scripts/dark-world-image.py) (čtverec 800 px, z originálu scripts/lighten-world-image.py), masky podle tuše v maska/ (scripts/ink-masks.py --tight).
  * První obrázek se ukazuje, další jsou zkušební varianty (?obrazek=2 v adrese stránky světa).
  * Jen při sestavení (čte soubory).
  */
@@ -28,8 +28,10 @@ function versioned(base: string, path: string): string {
 function image(base: string, file: string): TrailImage {
   const ink = `${DIR}/maska/${file.replace(/\.jpg$/, '.png')}`;
   const inkLight = ink.replace(/\.png$/, '-light.png');
+  const dark = `${DIR}/${file.replace(/\.jpg$/, '-dark.jpg')}`;
   return {
     src: versioned(base, `${DIR}/${file}`),
+    dark: existsSync(`public/${dark}`) ? versioned(base, dark) : undefined,
     ink: existsSync(`public/${ink}`) ? versioned(base, ink) : undefined,
     inkLight: existsSync(`public/${inkLight}`) ? versioned(base, inkLight) : undefined,
     mask: withBase(base, '/putovani-obrazky/maska/freska.png'),
