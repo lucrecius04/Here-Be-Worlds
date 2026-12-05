@@ -9,6 +9,7 @@ import { findAnalysisHeadingId, splitChronicleMarkdown, type TriadAnchor } from 
 import WorldPageMasthead from './WorldPageMasthead';
 import WorldCard, { type CardMonster, type TriadPeers } from './WorldCard';
 import ChronicleInvite, { type ChronicleInviteData } from './ChronicleInvite';
+import type { TrailImage } from '../../lib/trail-images';
 import type { DeepBand, KinDot, SeaView } from '../../lib/world-visuals';
 import SimilarWorlds, { type ChapterAccentMap, type RelatedItem } from './SimilarWorlds';
 import WorldJourneys, { type WorldJourney } from './WorldJourneys';
@@ -25,6 +26,8 @@ type Props = {
   chapterTitle?: LocalizedString;
   overlapTitle?: LocalizedString;
   memory?: { span: LocalizedString | null; myth: boolean } | null;
+  /** Obrázek světa (world-images.ts): první vybraný, další zkušební varianty. */
+  images?: TrailImage[];
   chapterAccent?: ChapterAccent;
   themeLabels: Record<string, LocalizedString>;
   related?: RelatedItem[];
@@ -51,6 +54,7 @@ export default function WorldPageShell({
   chapterTitle,
   overlapTitle,
   memory = null,
+  images = [],
   chapterAccent,
   themeLabels,
   related = [],
@@ -310,7 +314,7 @@ export default function WorldPageShell({
         className={`world-page__masthead${floating ? ' is-floating' : ''}${floating && hidden ? ' is-hidden' : ''}${floating && animated ? ' is-animated' : ''}`}
       >
         <div className="world-page__wrap">
-          <WorldPageMasthead base={base} world={world} chapterTitle={chapterTitle} overlapTitle={overlapTitle} memory={memory} />
+          <WorldPageMasthead base={base} world={world} chapterTitle={chapterTitle} overlapTitle={overlapTitle} memory={memory} images={images} />
           <nav ref={tabsRef} className="wp-tabs" aria-label={uiT('world.tabsAria', locale)}>
             <div className="wp-tabs__list" role="tablist">
               {tabs.map((tab) => {

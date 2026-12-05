@@ -23,6 +23,7 @@ import { WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_TYPES, MYSTERY_KINDS } from '../.
 import { chronicleStats, extractChronicleToc, splitChronicleMarkdown } from '../../lib/chronicle-toc';
 import seaLegends from '../../../data/meta/sea-legends.json';
 import { seaExcerpt, deepBand, kinRow } from '../../lib/world-visuals';
+import { worldImages } from '../../lib/world-images';
 
 export function getStaticPaths() {
   // svět, který čeká na odkrytí (publishAt v budoucnosti), stránku ještě nemá; drafty a vzorky ano (náhled)
@@ -128,6 +129,7 @@ const pageTitle = `${t(world.gameTitle, 'cs')} — Here Be Worlds`;
 
 // Paměť světa (Hlubina času) do hlavičky spisu: jak hluboko sahají dějiny světa
 const kinFacts = kinWorlds.find((w) => w.id === world.id)?.kin;
+const images = worldImages(base, world.id);
 const memory = kinFacts
   ? {
       span: kinFacts.memory ? { cs: formatDuration(kinFacts.memory, 'cs'), en: formatDuration(kinFacts.memory, 'en') } : null,
@@ -156,6 +158,7 @@ const memory = kinFacts
     journeys={journeys}
     imageSizes={imageSizes}
     memory={memory}
+    images={images}
     invite={invite}
     triadPeers={triadPeers}
     monsters={monsters}
