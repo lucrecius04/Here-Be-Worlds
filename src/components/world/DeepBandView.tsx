@@ -75,8 +75,9 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
 
   const mythStep = band.myth.length ? (MYTH_TO - 2) / band.myth.length : 0;
   const markKey = (m: DeepMark, i: number) => `${m.when}-${i}`;
+  // bod pro najetí leží vždy na své značce: u odhadu uprostřed, kde je ryska dílu i prasklina (majitel 2026-12-06)
   const all: Array<{ m: DeepMark; key: string; left: number }> = [
-    ...band.marks.map((m, i) => ({ m, key: markKey(m, i), left: pos(m.x2 !== undefined && m.kind === 'catastrophe' ? (m.x + m.x2) / 2 : m.x) })),
+    ...band.marks.map((m, i) => ({ m, key: markKey(m, i), left: pos(m.x2 !== undefined ? (m.x + m.x2) / 2 : m.x) })),
     ...band.myth.map((m, i) => ({ m, key: `myth-${markKey(m, i)}`, left: 1 + mythStep * (i + 0.5) })),
   ];
   const current = all.find((a) => a.key === open) ?? null;
