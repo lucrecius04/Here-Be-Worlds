@@ -2774,27 +2774,34 @@ html[data-theme='dark'] .wc-image .world-image__dark {
   width: 0;
   height: 0;
 }
-/* podklad pro multiply / screen: panel záložky má vlastní vrstvu (z-index), tak ať má kresba papír pod sebou */
+/* Počítač: obrázek přes polovinu karty, vedle něj pod sebou jádro a profil světa (majitel 2026-12-05: mezi jádrem
+   a profilem byl moc malý). Podklad v barvě papíru je pro multiply / screen: panel záložky má vlastní vrstvu
+   (z-index), tak ať má kresba papír pod sebou. */
 .wc-top.has-image {
-  grid-template-columns: minmax(0, 6fr) auto minmax(0, 5fr);
-  column-gap: clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: clamp(2rem, 4vw, 4.5rem);
+  row-gap: 2.75rem;
+  align-content: center;
   background: var(--color-paper);
 }
-.wc-top.has-image > .wc-core { grid-column: 1; grid-row: 1; }
+.wc-top.has-image > .wc-core { grid-column: 1; grid-row: 1; align-self: end; }
+.wc-top.has-image > .wc-profile { grid-column: 1; grid-row: 2; }
 .wc-top.has-image > .wc-image {
   grid-column: 2;
-  grid-row: 1;
+  grid-row: 1 / span 2;
   align-self: center;
-  width: clamp(13rem, 19vw, 19rem);
-  /* bez záporných okrajů: mimo .wc-top by kresba neměla papír pod sebou a ukázal by se lem */
-  margin: 0;
+  justify-self: center;
+  width: min(100%, 34rem);
+  /* kresba má nahoře prázdný papír, tak ji vytáhne do odsazení karty; dolů ne: mimo .wc-top by kresba neměla
+     papír pod sebou a ukázal by se lem */
+  margin: -2.5rem 0 0;
 }
-.wc-top.has-image > .wc-profile { grid-column: 3; grid-row: 1; }
+/* tablet: vedle obrázku by se profil světa nevešel (pruhy zmizí), proto jádro a obrázek napůl, profil pod nimi */
 @media (max-width: 1000px) {
-  .wc-top.has-image {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .wc-top.has-image > .wc-image { width: clamp(8rem, 26vw, 15rem); }
+  .wc-top.has-image { grid-template-rows: none; }
+  .wc-top.has-image > .wc-core { align-self: center; }
+  .wc-top.has-image > .wc-image { grid-row: 1; margin: 0; }
   .wc-top.has-image > .wc-profile { grid-column: 1 / -1; grid-row: 2; }
 }
 /* telefon: vedle velkého jádra by byl obrázek titěrný (majitel 2026-12-05), proto pod jádrem přes celou šířku */
