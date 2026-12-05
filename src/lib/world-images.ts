@@ -22,6 +22,10 @@ export const WORLD_IMAGES: Record<string, number> = {
   fallout: 2,
   bloodborne: 2,
   'outer-wilds': 2,
+  'elden-ring': 2,
+  hades: 2,
+  'silent-hill': 2,
+  'disco-elysium': 2,
 };
 
 function versioned(base: string, path: string): string {
