@@ -1,13 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { kinPublished } from './kin-worlds';
-import { deepBand, emblemShape, islandEmblem, kinRow, seaExcerpt } from './world-visuals';
+import { deepBand, kinRow, seaExcerpt } from './world-visuals';
 import { kinshipRanking } from './compare';
 
 describe('obrazy stránky světa', () => {
-  it('každý zveřejněný svět má ostrov, výřez Moře s příbuznými a řadu příbuzných', () => {
+  it('každý zveřejněný svět má výřez Moře s příbuznými a řadu příbuzných', () => {
     for (const w of kinPublished) {
-      const emblem = islandEmblem(w);
-      expect(emblemShape(emblem!).coast.length, w.id).toBeGreaterThan(20);
       const rel = kinshipRanking(w, kinPublished, 3).map((r) => ({ id: r.world.id, level: r.level }));
       const sea = seaExcerpt(w, rel, kinPublished);
       expect(sea, w.id).not.toBeNull();

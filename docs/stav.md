@@ -9,7 +9,6 @@ Naposledy aktualizováno: 2026-12-05.
 Rozbor a 24 návrhů v Claude Docs „Detail světa — rozbor a návrhy“ (https://claude.ai/artifact/1it8nBRtb96r2HghR9PQni); majitel schválil všech 24. Dávky:
 - **A · Karta mluví** (hotovo 2026-12-05): 6 pozvánka do kroniky · 7 příšera pod triádou · 8 „také: …“ u typů triády · 9 podpis Poetiky · 11 kratší karta na telefonu · 4 záložky na telefonu · 16 obrázky kroniky jako přílohy.
 - **B · Svět v obrazech** (hotovo 2026-12-05): 1 + 5 ostrov světa (`islandShape`) jako znak v hlavičce a ve staženém pruhu · 12 pás Hlubiny světa (vodorovný sloupec, navázat na údaj Historická hloubka, majitel) + 21 vraky v něm s odkazem do kroniky · 13 Příbuzenstvo s výřezem Moře a znaky příbuznosti · 14 řada všech příbuzných · 2 akce v hlavičce (Srovnat · Na Moři · Sdílet).
-- **Čeká na majitele (2026-12-05):** podoba znaku ostrova v hlavičce spisu – plochý ostrov působil jako skvrna; zkouška tří podob přes `?znak=pecet|vineta|vyrez|plosny` (výchozí zatím `vineta`: ostrov v nadhledu s útesem, dominantou podle původu moci a počasím podle Vyhlídky; `pecet` = kulatá pečeť Moře světů s rysky; `vyrez` = výřez námořní mapy s dělenou stupnicí a severkou). Po rozhodnutí přepínač smazat (`WorldPageMasthead.tsx`, `IslandMark.tsx`). Majitel 2026-12-05: vineta lepší, ale ne ono; zkouší kreslené ostrovy v Gemini podle obrysů z Moře (`scripts/island-outlines.ts`, šablona v `docs/obrazky-putovani.md`, oddíl Ostrovy jako znak světa), testovací Dark Souls, Mass Effect, Planescape, Elder Scrolls.
 - **C · Faktografie:** 18 časová osa jako osa se značkami Hlubiny · 19 rejstříky bez tabulek, obsah a hledání · 10 aktéři z karty jako odkazy na hesla.
 - **D · Anatomie:** 20 obsah vlevo a data na okraji (typy triády, druh tajemství, kruh a způsob u nástrojů).
 - **E · Kronika:** 15 marginálie z rejstříků Faktografie · 17 závěr Dočteno.
@@ -102,6 +101,8 @@ Rozbor a 24 návrhů v Claude Docs „Detail světa — rozbor a návrhy“ (htt
 - **Hlavička:** bez odkazu Esej, motiv jedním tlačítkem. Lupa hledá v rejstříku i v plných textech kronik a esejí.
 
 ## Odložené (majitel řekl „později“ / „zatím ne“)
+
+- **Ostrov světa jako znak v hlavičce spisu** (2026-12-05, odloženo): zkoušený plochý ostrov z Moře, pak tři podoby (pečeť, vineta v nadhledu s dominantou a počasím, výřez mapy) a kreslené ostrovy z Gemini podle obrysů. Majitel i Claude: mimo Moře je ostrov tvar bez souvislostí a kresba z něj dělá „zeměpis“ světa, který hráči znají jinak (paralelní realita). Ostrov zůstává jen ve výřezu Moře v Příbuzenstvu. Zbylo: `scripts/island-outlines.ts` (obrysy) a šablona v `docs/obrazky-putovani.md`; podoby jsou v historii gitu (commit 3430f46).
 
 - **Přepočet indexu příbuznosti.** Pravidlo „ručně spojené dvojice aspoň Blízcí příbuzní“ je zrušené. Majitel chce index ještě někdy promyslet a překalibrovat.
 - **Barva archetypu v hlavičce spisu.** Zkoušely se čtyři varianty: štítek názvu, tónované desky, plná barva, barevné pole. Majiteli nesedla žádná, „zatím to necháme“.
