@@ -3,9 +3,9 @@ import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import type { DeepBand, DeepMark } from '../../lib/world-visuals';
 
-/** Kolik šířky pásu patří měřitelné stupnici; za mezerou leží mýtický čas. */
+/** Kolik šířky pásu patří měřitelné stupnici (vpravo, hladina na pravém okraji); vlevo za mezerou mýtický čas. */
 const MEASURED = 86;
-const MYTH_FROM = 90;
+const MYTH_TO = 10;
 
 type Props = {
   band: DeepBand;
@@ -37,7 +37,10 @@ export default function DeepBandView({ band, worldId, base, onOpen }: Props) {
     if (timer.current) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setOpen(null), 220);
   };
-  const at = (x: number) => `${(x * MEASURED).toFixed(2)}%`;
+  /* čas plyne zleva doprava jako na naší časové ose v Hlubině času: hluboká minulost vlevo, přítomnost vpravo */
+  const pos = (x: number) => 100 - x * MEASURED;
+  const at = (x: number) => `${pos(x).toFixed(2)}%`;
+  const span = (x: number) => `${(x * MEASURED).toFixed(2)}%`;
 
   useEffect(() => {
     if (!pinned) return;
@@ -68,11 +71,11 @@ export default function DeepBandView({ band, worldId, base, onOpen }: Props) {
     band.cycle ? uiT('world.deepCycle', locale) : null,
   ].filter(Boolean);
 
-  const mythStep = band.myth.length ? (100 - MYTH_FROM - 3) / band.myth.length : 0;
+  const mythStep = band.myth.length ? (MYTH_TO - 2) / band.myth.length : 0;
   const markKey = (m: DeepMark, i: number) => `${m.when}-${i}`;
   const all: Array<{ m: DeepMark; key: string; left: number }> = [
-    ...band.marks.map((m, i) => ({ m, key: markKey(m, i), left: m.x * MEASURED })),
-    ...band.myth.map((m, i) => ({ m, key: `myth-${markKey(m, i)}`, left: MYTH_FROM + 1.5 + mythStep * (i + 0.5) })),
+    ...band.marks.map((m, i) => ({ m, key: markKey(m, i), left: pos(m.x2 !== undefined && m.kind === 'catastrophe' ? (m.x + m.x2) / 2 : m.x) })),
+    ...band.myth.map((m, i) => ({ m, key: `myth-${markKey(m, i)}`, left: 1 + mythStep * (i + 0.5) })),
   ];
   const current = all.find((a) => a.key === open) ?? null;
 
@@ -93,15 +96,15 @@ export default function DeepBandView({ band, worldId, base, onOpen }: Props) {
         {band.deepest > 0 ? (
           <span
             className={`wd__history${band.fadeFrom !== null ? ' is-fading' : ''}`}
-            style={{ width: at(band.deepest), '--fade': band.fadeFrom !== null ? `${((band.fadeFrom / band.deepest) * 100).toFixed(1)}%` : '100%' } as CSSProperties}
+            style={{ width: span(band.deepest), '--fade': band.fadeFrom !== null ? `${((band.fadeFrom / band.deepest) * 100).toFixed(1)}%` : '100%' } as CSSProperties}
           />
         ) : null}
         {band.marks
           .filter((m) => m.x2 !== undefined)
           .map((m, i) => (
-            <span key={`est-${i}`} className="wd__estimate" style={{ left: at(m.x2!), width: at(m.x - m.x2!) }} />
+            <span key={`est-${i}`} className="wd__estimate" style={{ left: at(m.x), width: span(m.x - m.x2!) }} />
           ))}
-        <span className="wd__played" style={{ width: at(Math.max(band.played, 0.006)) }} />
+        <span className="wd__played" style={{ width: span(Math.max(band.played, 0.006)) }} />
         {band.parts.map((x) => (
           <span key={x} className="wd__part" style={{ left: at(x) }} />
         ))}
@@ -111,7 +114,7 @@ export default function DeepBandView({ band, worldId, base, onOpen }: Props) {
             <span key={`m-${i}`} className={m.kind === 'catastrophe' ? 'wd__fault' : 'wd__crack'} style={{ left: at(m.x2 !== undefined ? (m.x + m.x2) / 2 : m.x) }} />
           ))}
         {/* zlom stupnice: 100 000 let – milion */}
-        <span className="wd__break" style={{ left: at(band.breakAt[0]), width: at(band.breakAt[1] - band.breakAt[0]) }} aria-hidden="true">
+        <span className="wd__break" style={{ left: at(band.breakAt[1]), width: span(band.breakAt[1] - band.breakAt[0]) }} aria-hidden="true">
           <svg viewBox="0 0 10 40" preserveAspectRatio="none">
             <polyline points="2,0 4,5 1,10 4,15 1,20 4,25 1,30 4,35 2,40" />
             <polyline points="8,0 10,5 7,10 10,15 7,20 10,25 7,30 10,35 8,40" />
@@ -120,7 +123,7 @@ export default function DeepBandView({ band, worldId, base, onOpen }: Props) {
         {/* přítomnost světa */}
         <span className="wd__present" title={band.present} aria-hidden="true" />
         {/* mýtický čas */}
-        {band.myth.length ? <span className="wd__myth" style={{ left: `${MYTH_FROM}%` }} /> : null}
+        {band.myth.length ? <span className="wd__myth" style={{ width: `${MYTH_TO}%` }} /> : null}
 
         {/* body pro najetí a klepnutí */}
         {all.map(({ m, key, left }) => (
@@ -142,13 +145,13 @@ export default function DeepBandView({ band, worldId, base, onOpen }: Props) {
       </div>
 
       <div className="wd__scale" aria-hidden="true">
-        <span style={{ left: 0 }}>{uiT('world.deepNow', locale)}</span>
         {band.ticks.map((tick) => (
           <span key={tick.x} style={{ left: at(tick.x) }}>
             {t(tick.label, locale)}
           </span>
         ))}
         {band.myth.length ? <span className="wd__scale-myth">{uiT('world.deepMyth', locale)}</span> : null}
+        <span className="wd__scale-now">{uiT('world.deepNow', locale)}</span>
       </div>
 
       {current ? (

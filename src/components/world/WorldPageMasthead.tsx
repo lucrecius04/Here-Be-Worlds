@@ -3,7 +3,8 @@ import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import type { IslandEmblem } from '../../lib/world-visuals';
-import IslandMark from './IslandMark';
+import IslandMark, { type EmblemVariant } from './IslandMark';
+import { useEffect, useState } from 'react';
 
 type Props = {
   base: string;
@@ -20,6 +21,12 @@ type Props = {
 /** Hlavička spisu světa: drobečky, záložka archetypu, velký název a kartotéční údaje. */
 export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle, memory = null, emblem = null }: Props) {
   const locale = useLocale();
+  /* zkouška podob znaku (?znak=pecet|vineta|vyrez|plosny), dočasně do rozhodnutí majitele */
+  const [variant, setVariant] = useState<EmblemVariant>('vineta');
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get('znak');
+    if (v === 'pecet' || v === 'vineta' || v === 'vyrez' || v === 'plosny') setVariant(v);
+  }, []);
   const universe = (world.universe ?? []).map((name) => t(name, locale)).filter(Boolean);
   const genre = t(world.metadata.genreProfile, locale);
   const genreSub = world.metadata.genreProfile.sub ? t(world.metadata.genreProfile.sub, locale) : '';
@@ -73,12 +80,12 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
         </div>
         {emblem && !world.draft ? (
           <a
-            className="wp-head__island"
+            className={`wp-head__island is-${variant}`}
             href={withBase(base, `/more-svetu/?ostrov=${world.id}`)}
             title={uiT('world.islandOnSea', locale)}
             aria-label={uiT('world.islandOnSea', locale)}
           >
-            <IslandMark emblem={emblem} />
+            <IslandMark emblem={emblem} variant={variant} />
           </a>
         ) : null}
         <dl className="wp-head__facts">

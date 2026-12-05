@@ -20,6 +20,7 @@ import {
   summarize,
 } from './deep-time';
 import { worldWrecks } from './sea-wrecks';
+import { climateOf, landmarkOf, type Climate, type Landmark } from './sea-signs';
 import { chapters } from './worlds';
 import { kinshipRanking, type KinshipLevel } from './compare';
 
@@ -34,7 +35,16 @@ const POSITIONS = (seaChart as unknown as { worlds: Record<string, [number, numb
 /* ---------- ostrov jako znak ---------- */
 
 /** Ostrov světa: jen parametry, pobřeží a linky hloubky dopočítá `islandShape` (na serveru i v prohlížeči stejně). */
-export type IslandEmblem = { id: string; r: number; arch: boolean; lines: number; myth: boolean };
+export type IslandEmblem = {
+  id: string;
+  r: number;
+  arch: boolean;
+  lines: number;
+  myth: boolean;
+  /** rytá dominanta podle původu moci a počasí podle Vyhlídky (stejné značky jako pohledy Moc a Počasí na Moři) */
+  landmark: Landmark | null;
+  climate: Climate | null;
+};
 
 export function islandEmblem(world: World): IslandEmblem | null {
   const scope = world.metadata.spatialScope.en;
@@ -44,6 +54,8 @@ export function islandEmblem(world: World): IslandEmblem | null {
     arch: isArchipelago(scope),
     lines: depthLines(world.kin?.memory ?? null),
     myth: Boolean(world.kin?.myth),
+    landmark: landmarkOf(world.metadata.sourceOfPower.en),
+    climate: climateOf(world.axes.hopeDespair.value),
   };
 }
 
@@ -51,7 +63,16 @@ export function islandEmblem(world: World): IslandEmblem | null {
 export function emblemShape(e: IslandEmblem) {
   const sh = islandShape(e.id, 0, 0, e.r, e.arch, { depth: e.lines, myth: e.myth });
   const reach = (e.arch ? e.r * 1.42 : e.r * 1.12) + depthReach(e.lines, e.myth) + 3;
-  return { box: [-reach, -reach, reach * 2, reach * 2] as const, coast: sh.coast, depths: sh.depths, myth: sh.myth };
+  return {
+    box: [-reach, -reach, reach * 2, reach * 2] as const,
+    reach,
+    coast: sh.coast,
+    depths: sh.depths,
+    myth: sh.myth,
+    crest: sh.crest,
+    crestSize: sh.crestSize,
+    foot: sh.foot,
+  };
 }
 
 /* ---------- výřez Moře s příbuznými ---------- */

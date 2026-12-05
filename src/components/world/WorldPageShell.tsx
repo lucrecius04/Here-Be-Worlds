@@ -341,16 +341,11 @@ export default function WorldPageShell({
               })}
             </div>
             {/* Srovnat = rovnou stránka srovnání s tímto světem v prvním okénku (2026-11-28, majitel;
-                dřívější zásobník srovnání byl neintuitivní); dávka B: k tomu ostrov na Moři a sdílení */}
+                dřívější zásobník srovnání byl neintuitivní); dávka B: k tomu sdílení (na Moře vede ostrov v hlavičce a výřez v Příbuzenstvu) */}
             <span className="wp-actions">
               <a className="wp-tabs__compare" href={withBase(base, `/compare/?w=${world.id}`)}>
                 {uiT('home.compareAdd', locale)}
               </a>
-              {!world.draft ? (
-                <a className="wp-tabs__compare wp-actions__more" href={withBase(base, `/more-svetu/?ostrov=${world.id}`)}>
-                  {uiT('world.actionSea', locale)} <span aria-hidden="true">→</span>
-                </a>
-              ) : null}
               <button type="button" className="wp-tabs__compare wp-actions__more" onClick={share}>
                 {shared ? uiT('world.actionShared', locale) : uiT('world.actionShare', locale)}
               </button>

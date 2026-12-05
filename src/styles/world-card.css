@@ -1842,8 +1842,9 @@ html[data-theme='dark'] .wc-monster__world i {
 /* Pás Hlubiny světa */
 .wd {
   position: relative;
-  margin-top: 2.5rem;
+  margin-top: 3.25rem;
   padding-top: 0.875rem;
+  padding-bottom: 1.25rem;
   border-top: 1px solid var(--color-ink);
   scroll-margin-top: calc(var(--wp-bar-h, 0px) + 1.5rem);
 }
@@ -1853,7 +1854,7 @@ html[data-theme='dark'] .wc-monster__world i {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.35rem 1.25rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 2rem;
 }
 
 .wd__kicker {
@@ -1903,7 +1904,11 @@ html[data-theme='dark'] .wc-monster__world i {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
+  right: 0;
+}
+
+.wd__estimate {
+  right: auto;
 }
 
 .wd__history {
@@ -1911,7 +1916,7 @@ html[data-theme='dark'] .wc-monster__world i {
 }
 
 .wd__history.is-fading {
-  mask-image: linear-gradient(90deg, #000 var(--fade), transparent);
+  mask-image: linear-gradient(270deg, #000 var(--fade), transparent);
 }
 
 .wd__estimate {
@@ -1973,10 +1978,10 @@ html[data-theme='dark'] .wc-monster__world i {
   vector-effect: non-scaling-stroke;
 }
 
-/* přítomnost světa: kosočtverec na hladině */
+/* přítomnost světa: kosočtverec na hladině (vpravo) */
 .wd__present {
   position: absolute;
-  left: 0;
+  left: 100%;
   top: 50%;
   width: 0.7rem;
   height: 0.7rem;
@@ -1988,7 +1993,7 @@ html[data-theme='dark'] .wc-monster__world i {
 /* mýtický čas: tečkovaná nit s kroužky (kroužky kreslí body pro najetí) */
 .wd__myth {
   position: absolute;
-  right: 0;
+  left: 0;
   top: 50%;
   border-top: 1.5px dotted var(--hue);
 }
@@ -2073,7 +2078,9 @@ html[data-theme='dark'] .wc-monster__world i {
   transform: translateX(-50%);
 }
 
-.wd__scale span:first-child {
+.wd__scale .wd__scale-now {
+  left: auto;
+  right: 0;
   transform: none;
 }
 
@@ -2148,9 +2155,9 @@ html[data-theme='dark'] .wc-monster__world i {
     height: 2.25rem;
   }
 
-  .wd__scale span:nth-child(2),
-  .wd__scale span:nth-child(5),
-  .wd__scale span:nth-child(6) {
+  .wd__scale span:nth-child(1),
+  .wd__scale span:nth-child(4),
+  .wd__scale span:nth-child(5) {
     display: none;
   }
 
@@ -2457,8 +2464,7 @@ html[data-theme='dark'] .kin-row__dot {
 }
 
 .wd__scale .wd__scale-myth {
-  left: auto;
-  right: 0;
+  left: 0;
   transform: none;
 }
 
@@ -2527,4 +2533,187 @@ html[data-theme='dark'] .kin-row__dot {
   .kin-sea__wait {
     aspect-ratio: 1.45 !important;
   }
+}
+
+/* Znak spisu: podoby ostrova (zkouška 2026-12-05) */
+.island-mark {
+  --im-ink: var(--color-ink);
+  --im-land: color-mix(in srgb, var(--hue) 22%, var(--color-paper));
+  --sc-ink: var(--color-ink);
+  --sc-chart: var(--im-land);
+  --sc-muted: color-mix(in srgb, var(--color-ink) 55%, transparent);
+}
+
+.island-mark .sg-line,
+.island-mark .sg-hair {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.island-mark .sg-line {
+  stroke: var(--sc-ink);
+  stroke-width: 1;
+}
+
+.island-mark .sg-hair {
+  stroke: var(--sc-ink);
+  stroke-width: 0.6;
+  stroke-opacity: 0.7;
+}
+
+.island-mark .sg-fill,
+.island-mark .sg-fill.sg-line {
+  fill: var(--color-paper);
+}
+
+.island-mark .sg-ink {
+  fill: var(--sc-ink);
+}
+
+.island-mark .sg-hue {
+  fill: var(--hue);
+}
+
+.island-mark .sg-dash {
+  stroke-dasharray: 2.2 1.8;
+}
+
+.island-mark .sg-climate .sg-line,
+.island-mark .sg-climate .sg-hair {
+  stroke: var(--sc-muted);
+}
+
+.island-mark .island-mark__shadow {
+  fill: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  stroke: none !important;
+}
+
+.island-mark .island-mark__cliff {
+  fill: color-mix(in srgb, var(--hue) 45%, var(--color-paper));
+  stroke: var(--im-ink);
+  stroke-width: 1.1;
+}
+
+.island-mark__hatch {
+  stroke: var(--im-ink);
+  stroke-width: 0.5;
+  stroke-opacity: 0.6;
+}
+
+.island-mark__water {
+  fill: none;
+  stroke: var(--hue);
+  stroke-width: 0.8;
+  stroke-opacity: 0.55;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.island-mark .island-mark__disc {
+  fill: color-mix(in srgb, var(--color-band) 60%, var(--color-paper));
+}
+
+.island-mark__ring,
+.island-mark__tick,
+.island-mark__frame {
+  fill: none;
+  stroke: var(--im-ink);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.island-mark__ring.is-outer,
+.island-mark__frame.is-inner {
+  stroke-width: 0.7;
+}
+
+.island-mark__tick {
+  stroke-width: 0.8;
+}
+
+.island-mark__legend {
+  font-family: 'Cinzel Decorative', var(--font-display);
+  fill: var(--hue);
+  letter-spacing: 0.08em;
+}
+
+.island-mark__legend.is-corner {
+  font-family: var(--font-mono);
+  fill: var(--color-ink-muted);
+  text-transform: uppercase;
+}
+
+.island-mark .island-mark__sheet {
+  fill: color-mix(in srgb, var(--color-band) 60%, var(--color-paper));
+}
+
+.island-mark__grad {
+  fill: var(--im-ink);
+}
+
+.island-mark__north {
+  fill: var(--im-ink);
+}
+
+.island-mark__n {
+  font-family: 'Cinzel Decorative', var(--font-display);
+  fill: var(--im-ink);
+}
+
+.wp-head__island.is-pecet {
+  width: 8.75rem;
+}
+
+.wp-head__island.is-vineta {
+  width: 10rem;
+}
+
+.wp-head__island.is-vyrez {
+  width: 10.5rem;
+}
+
+.world-card--page.is-compact .wp-head__island.is-pecet,
+.world-card--page.is-compact .wp-head__island.is-vineta,
+.world-card--page.is-compact .wp-head__island.is-vyrez {
+  width: 2.6rem;
+}
+
+@media (max-width: 720px) {
+  .wp-head__island.is-pecet,
+  .wp-head__island.is-vineta,
+  .wp-head__island.is-vyrez {
+    width: 5.25rem;
+  }
+}
+
+.island-mark .island-mark__wall {
+  fill: color-mix(in srgb, var(--hue) 50%, var(--color-ink));
+  stroke: none;
+}
+
+.island-mark .island-mark__cliff {
+  fill: color-mix(in srgb, var(--hue) 50%, var(--color-ink));
+  stroke: var(--im-ink);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+
+.island-mark .island-mark__cliff-hatch {
+  stroke: none;
+  opacity: 0.6;
+}
+
+.island-mark__water {
+  stroke-opacity: 0.4;
+}
+
+.island-mark--pecet .island-mark__water {
+  stroke-opacity: 0.32;
+}
+
+.island-mark--vineta .island-mark__land,
+.island-mark--pecet .island-mark__land {
+  stroke-width: 1.3;
 }
