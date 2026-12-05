@@ -75,3 +75,7 @@ Scene: [OSTROV, ÚHEL, SVĚTOVÁ STRANA]
 Composition: square 1:1, the island in the centre taking about two thirds of the width, quiet empty paper around it, the image dissolving irregularly into bare paper at all edges, legible even as a small thumbnail.
 Avoid: text, letters, signatures, frames, compass roses, grid lines, buildings, people, ships, video game characters, logos, religious symbols, photorealism, ink splatter, airbrush, random decorative lamps or candles.
 ```
+
+## Obrázky světů (zkouška od 2026-12-05)
+
+Místo odloženého ostrova dostane stránka světa vlastní obrázek ve stylu putování: **alegorie jádra světa nebo prvotního hříchu**, klidně malý detail nebo narážka, ale s jasnou vazbou na svět. **Nikdy skutečné předměty, místa ani postavy z her** (žádný Estus, Normandy, znaky frakcí): obraz neříká, jak svět vypadá, ale co znamená. Rekvizity hlídat proti seznamu „Už použité rekvizity“ výš. Šablona putování beze změny, jen Composition je čtverec pro hlavičku (místo 16 : 9). Zkušební náměty 2026-12-05: Dark Souls (pařez s popelavými letokruhy a poslední jiskrou · kovářský měch ze samých záplat u vyhasínající výhně), Mass Effect (obilné pole ve spirále galaxie pod srpkem jako kosou · rub výšivky hvězdné oblohy), Planescape: Torment (kufr s nálepkami, které jsou zhojené jizvy · otisky dlaní v písku, každý s jinými čarami života), Elder Scrolls (krajina na polštáři jako záhyby povlečení · roztočená káča s městečkem, která se začíná naklánět).
