@@ -80,6 +80,11 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
     ...band.myth.map((m, i) => ({ m, key: `myth-${markKey(m, i)}`, left: 1 + mythStep * (i + 0.5) })),
   ];
   const current = all.find((a) => a.key === open) ?? null;
+  const [breakLo, breakHi] = [Math.min(...band.breakAt), Math.max(...band.breakAt)];
+  const inBreak = (m: DeepMark) => {
+    const x = m.x2 !== undefined ? (m.x + m.x2) / 2 : m.x;
+    return x > breakLo && x < breakHi;
+  };
 
   return (
     <section className="wd" id="hlubina-sveta" aria-labelledby="wd-title" ref={ref}>
@@ -129,7 +134,7 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
           // každá událost, na kterou jde najet, má na pásu značku (majitel 2026-12-05: žádný bod bez rysky):
           // fundamentální událost tušový zlom, ostatní prasklina, i uvnitř období her (Elder Scrolls: Tiber Septim před 634 lety);
           // hry nesou rysky dílů (band.parts)
-          .filter((m) => m.kind !== 'game')
+          .filter((m) => m.kind !== 'game' && !inBreak(m))
           .map((m, i) => (
             <span
               key={`m-${i}`}
@@ -144,6 +149,17 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
             <polyline points="8,0 10,5 7,10 10,15 7,20 10,25 7,30 10,35 8,40" />
           </svg>
         </span>
+        {/* události ve zlomu stupnice se kreslí přes papír zlomu jako na stránce Hlubina času (Halo, Outer Wilds):
+            fundamentální událost tušovou spárou, jiné linkou v barvě archetypu */}
+        {band.marks
+          .filter((m) => m.kind !== 'game' && inBreak(m))
+          .map((m, i) => (
+            <span
+              key={`b-${i}`}
+              className={m.kind === 'catastrophe' ? 'wd__fault is-break' : 'wd__crack is-break'}
+              style={{ left: at(m.x2 !== undefined ? (m.x + m.x2) / 2 : m.x) }}
+            />
+          ))}
         {/* přítomnost světa */}
         <span className="wd__present" title={band.present} aria-hidden="true" />
         {/* mýtický čas */}

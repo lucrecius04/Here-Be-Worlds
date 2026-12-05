@@ -1861,6 +1861,18 @@ html[data-theme='dark'] .wc-monster__world i {
   width: 1px;
   background: var(--color-paper);
 }
+/* událost ve zlomu stupnice leží přes papír zlomu: prasklina v barvě papíru by zmizela, proto linka v barvě archetypu */
+.wd__crack.is-break {
+  top: -6px;
+  bottom: -6px;
+  width: 1.5px;
+  margin-left: -0.75px;
+  background: var(--hue);
+}
+.wd .wd__crack.is-break {
+  background: var(--hue);
+}
+
 /* prasklina uvnitř období her: v plné barvě archetypu by tenká linka splynula s ryskou dílu, proto o kus silnější,
    ale bez přesahu nad a pod pás (rysky dílů přesahují), takže je od dílu poznat */
 .wd__crack.is-played {
