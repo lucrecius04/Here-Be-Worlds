@@ -2710,3 +2710,94 @@ html[data-theme='dark'] .wd .wd__band::before {
 .wd .wd__scale {
   margin-right: 0.5rem;
 }
+
+/* Mezi všemi světy na telefonu (2026-12-05, majitel): tečky ve čtyřech řadách po třinácti, větší;
+   klepnutá tečka ukáže jméno, stupeň a Srovnat pod mřížkou (popisek u tečky by v mřížce přetékal). */
+.kin-row__caption {
+  display: none;
+}
+@media (max-width: 720px) {
+  .kin-row__line {
+    display: grid;
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    row-gap: 0.55rem;
+    justify-items: center;
+    align-items: center;
+    height: auto;
+  }
+  .kin-row__line::before {
+    display: none;
+  }
+  .kin-row__dot.is-l5 {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  .kin-row__dot.is-l4 {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+  .kin-row__dot.is-l3 {
+    width: 0.78rem;
+    height: 0.78rem;
+  }
+  .kin-row__dot.is-l2 {
+    width: 0.62rem;
+    height: 0.62rem;
+  }
+  .kin-row__dot.is-l1 {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+  /* větší plocha pro prst než samotná tečka */
+  .kin-row__dot::before {
+    content: '';
+    position: absolute;
+    inset: -0.45rem;
+  }
+  .kin-row__dot .kin-row__tip {
+    display: none !important;
+  }
+  .kin-row__dot.is-peek {
+    transform: none;
+    opacity: 1;
+    box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 3.5px var(--h);
+  }
+  .kin-row__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    min-height: 1.6rem;
+    margin: 0.85rem 0 0;
+  }
+  .kin-row__caption i {
+    align-self: center;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--hue-l);
+  }
+  html[data-theme='dark'] .kin-row__caption i {
+    background: var(--hue-d);
+  }
+  .kin-row__caption b {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .kin-row__caption span {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+  .kin-row__caption a {
+    margin-left: auto;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+}

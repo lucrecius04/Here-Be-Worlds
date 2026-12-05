@@ -59,6 +59,12 @@ for f in (files or sorted(glob.glob(os.path.join(src, '[0-9]*.jpg')))):
         solid = np.asarray(Image.fromarray((solid * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(w / 40)), np.float32) / 255
         mf = np.maximum(mf, solid)
         mt = smooth(0.35, 1.0, mf) ** 1.8
+        # tahy kresby (tmavé linky) zůstanou celé, i když leží u okraje ve světlé lavírce
+        # (u elder-scrolls-1 jinak mizely vrcholky hor na polštáři)
+        lines = np.clip((0.5 - a) / 0.22, 0, 1)
+        lines = ndimage.grey_dilation(lines, size=(max(3, w // 160),) * 2)
+        lines = np.asarray(Image.fromarray((lines * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(w / 160)), np.float32) / 255
+        mt = np.maximum(mt, lines * solid)
         m = Image.fromarray((mt * 255).astype(np.uint8), 'L').filter(ImageFilter.GaussianBlur(w / 120))
     o = Image.new('LA', (w, h), 0); o.putalpha(m)
     name = os.path.basename(f).replace('.jpg', '.png')

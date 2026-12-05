@@ -117,7 +117,7 @@ export function KinRow({ dots, selfId, base, accents }: { dots: KinDot[]; selfId
   useEffect(() => {
     if (!peek) return;
     const close = (e: PointerEvent) => {
-      if (!(e.target as Element | null)?.closest?.('.kin-row__line')) setPeek(null);
+      if (!(e.target as Element | null)?.closest?.('.kin-row__line, .kin-row__caption')) setPeek(null);
     };
     document.addEventListener('pointerdown', close);
     return () => document.removeEventListener('pointerdown', close);
@@ -156,6 +156,22 @@ export function KinRow({ dots, selfId, base, accents }: { dots: KinDot[]; selfId
           );
         })}
       </div>
+      {/* na telefonu jméno klepnuté tečky pod mřížkou (popisek u tečky by v mřížce přetékal) */}
+      {(() => {
+        const d = peek ? dots.find((x) => x.id === peek) : null;
+        return (
+          <p className="kin-row__caption" aria-live="polite">
+            {d ? (
+              <>
+                <i style={hue(accents[d.ch], 'hue') as CSSProperties} aria-hidden="true" />
+                <b>{t(d.title, locale)}</b>
+                <span>{uiT(`compare.kinLevel${d.level}`, locale)}</span>
+                <a href={withBase(base, `/compare/?w=${selfId},${d.id}`)}>{uiT('compare.compareWith', locale)} →</a>
+              </>
+            ) : null}
+          </p>
+        );
+      })()}
     </div>
   );
 }
