@@ -142,6 +142,8 @@ export type DeepBand = {
   present: string;
   breakAt: [number, number];
   ticks: Array<{ x: number; label: LocalizedString }>;
+  /** rysky stupnice po řádech bez popisku (10, 1 000, 100 000, 10 mil., 100 mil. let) */
+  minor: number[];
   memory: LocalizedString | null;
   playedSpan: LocalizedString | null;
 };
@@ -188,6 +190,7 @@ export function deepBand(world: World): DeepBand | null {
       { x: u(1e6), label: { cs: '1 mil.', en: '1 m' } },
       { x: u(1e9), label: { cs: '1 mld. let', en: '1 bn years' } },
     ],
+    minor: [10, 1000, 1e5, 1e7, 1e8].map(u),
     memory: s.deepest > 0 ? both((l) => formatDuration(s.deepest, l)) : null,
     playedSpan: s.played > 0 ? both((l) => formatDuration(s.played, l)) : null,
   };

@@ -108,7 +108,7 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
         ))}
       </dl>
 
-      <div className="wd__band">
+      <div className="wd__band" style={{ '--measured': `${MEASURED}%` } as CSSProperties}>
         {/* dějiny před hrou, nejhlubší odhad se ztrácí do ztracena */}
         {band.deepest > 0 ? (
           <span
@@ -161,6 +161,16 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
         ))}
       </div>
 
+      {/* pravítko: základní linka měřitelné stupnice s ryskami po řádech (popsané delší) */}
+      <div className="wd__ruler" style={{ marginLeft: `${(100 - MEASURED).toFixed(2)}%` }} aria-hidden="true">
+        {band.ticks.map((tick) => (
+          <span key={`M${tick.x}`} className="is-major" style={{ left: `${((1 - tick.x) * 100).toFixed(2)}%` }} />
+        ))}
+        {(band.minor ?? []).map((x) => (
+          <span key={`m${x}`} style={{ left: `${((1 - x) * 100).toFixed(2)}%` }} />
+        ))}
+        <span className="is-now" style={{ left: '100%' }} />
+      </div>
       <div className="wd__scale" aria-hidden="true">
         {band.ticks.map((tick) => (
           <span key={tick.x} style={{ left: at(tick.x) }}>
