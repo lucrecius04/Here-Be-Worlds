@@ -18,6 +18,11 @@ type Props = {
 };
 
 /** Hlavička spisu světa: drobečky, záložka archetypu, velký název a kartotéční údaje. */
+/** Uspořádání hlavičky s obrázkem světa (zkouška, docs/obrazky-putovani.md → Obrázky světů). */
+const HEAD_LAYOUTS = ['pas', 'frontispis', 'medailon', 'vineta'] as const;
+type HeadLayout = (typeof HEAD_LAYOUTS)[number];
+const DEFAULT_LAYOUT: HeadLayout = 'pas';
+
 export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle, memory = null, images = [] }: Props) {
   const locale = useLocale();
   // zkouška obrázků světů: ?obrazek=2 ukáže druhou variantu (jen v prohlížeči, výchozí první)
@@ -27,6 +32,12 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
     if (n >= 1 && n <= images.length) setPick(n - 1);
   }, [images.length]);
   const image = images[pick] ?? null;
+  // zkouška uspořádání hlavičky s obrázkem (2026-12-05): ?hlavicka=pas|frontispis|medailon|vineta
+  const [layout, setLayout] = useState<HeadLayout>(DEFAULT_LAYOUT);
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get('hlavicka');
+    if (v && (HEAD_LAYOUTS as readonly string[]).includes(v)) setLayout(v as HeadLayout);
+  }, []);
   const universe = (world.universe ?? []).map((name) => t(name, locale)).filter(Boolean);
   const genre = t(world.metadata.genreProfile, locale);
   const genreSub = world.metadata.genreProfile.sub ? t(world.metadata.genreProfile.sub, locale) : '';
@@ -47,7 +58,7 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
   const archetype = chapterTitle ? t(chapterTitle, locale) : '';
 
   return (
-    <header className={`wp-head${image ? ' has-image' : ''}`}>
+    <header className={`wp-head${image ? ` has-image wp-head--${layout}` : ''}`}>
       <p className="wp-head__crumbs">
         <a href={withBase(base, '/atlas/')}>{uiT('nav.atlas', locale)}</a>
         {archetype ? (

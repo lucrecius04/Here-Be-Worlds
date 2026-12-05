@@ -2577,21 +2577,21 @@ html[data-theme='dark'] .kin-row__dot {
    vyplní prázdné místo vedle drobečků a záložky, spodní sahá k údajům; název a údaje pod linkou jdou nahoru
    bez mezery. Linka jde přes celou šířku jako u světů bez obrázku. Ve staženém pruhu není. */
 @media (min-width: 721px) {
-  .wp-head.has-image .wp-head__main {
+  .wp-head--vineta .wp-head__main {
     --wp-img: clamp(12rem, 17vw, 16.5rem);
     position: relative;
     align-items: flex-start;
     min-height: calc(var(--wp-img) * 0.62);
     padding-right: calc(var(--wp-img) + clamp(1rem, 2vw, 2rem));
   }
-  .wp-head.has-image .wp-head__facts {
+  .wp-head--vineta .wp-head__facts {
     margin-top: 0.25rem;
   }
   /* linka archetypu se ztratí do mlhy obrázku (neprochází jeho kresbou) */
-  .wp-head.has-image .wp-head__main {
+  .wp-head--vineta .wp-head__main {
     border-top-color: transparent;
   }
-  .wp-head.has-image .wp-head__main::before {
+  .wp-head--vineta .wp-head__main::before {
     content: '';
     position: absolute;
     top: -4px;
@@ -2601,7 +2601,7 @@ html[data-theme='dark'] .kin-row__dot {
     background: linear-gradient(90deg, var(--hue) calc(100% - 4rem), transparent);
   }
   /* bez z-indexu: vlastní vrstva by zrušila multiply / screen s pásem pod obrázkem */
-  .wp-head__image {
+  .wp-head--vineta .wp-head__image {
     position: absolute;
     right: -0.5rem;
     top: calc(var(--wp-img) * -0.4);
@@ -2826,4 +2826,95 @@ html[data-theme='dark'] .wp-head__image .wp-head__dark {
   filter: none;
   -webkit-mask-image: none;
   mask-image: none;
+}
+
+/* ---------- Uspořádání hlavičky s obrázkem: další návrhy (2026-12-05, zkouška ?hlavicka=) ---------- */
+@media (min-width: 721px) {
+  /* A · Kresba v pásu: velká kresba vpravo přes celou výšku pásu (od drobečků po záložky), linka archetypu
+     se do ní ztratí, pod názvem údaje v jedné řadě jako tiráž (popisek nad hodnotou). */
+  .wp-head--pas {
+    --wp-img: clamp(15rem, 21vw, 19.5rem);
+    position: relative;
+    min-height: calc(var(--wp-img) * 0.86);
+    padding-right: calc(var(--wp-img) * 0.82);
+  }
+  .wp-head--pas .wp-head__main {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.125rem;
+    border-top-color: transparent;
+  }
+  .wp-head--pas .wp-head__tab {
+    position: relative;
+  }
+  .wp-head--pas .wp-head__main {
+    background:
+      linear-gradient(90deg, var(--hue) calc(100% - 3rem), transparent) top left / calc(100% + var(--wp-img) * 0.2) 4px no-repeat;
+  }
+  .wp-head--pas .wp-head__titles {
+    flex: 0 0 auto;
+  }
+  .wp-head--pas .wp-head__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    max-width: none;
+    margin-top: 0;
+  }
+  .wp-head--pas .wp-head__fact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    max-width: 16rem;
+  }
+  .wp-head--pas .wp-head__fact dt {
+    padding-top: 0;
+  }
+  .wp-head--pas .wp-head__image {
+    position: absolute;
+    right: -1rem;
+    /* bez transform: ta by založila vlastní vrstvu a zrušila multiply / screen s pásem */
+    top: calc(50% - var(--wp-img) * 0.46);
+    width: var(--wp-img);
+    pointer-events: none;
+  }
+
+  /* B · Frontispis: kresba vlevo jako protější strana titulního listu, vše ostatní vedle ní. */
+  .wp-head--frontispis {
+    --wp-img: clamp(12rem, 16vw, 15rem);
+    position: relative;
+    min-height: calc(var(--wp-img) * 0.92);
+    padding-left: calc(var(--wp-img) + clamp(1.25rem, 2.5vw, 2.5rem));
+  }
+  .wp-head--frontispis .wp-head__image {
+    position: absolute;
+    left: -0.75rem;
+    top: calc(50% - var(--wp-img) * 0.5);
+    width: var(--wp-img);
+    pointer-events: none;
+  }
+
+  /* C · Medailon: malá kulatá kresba těsně před názvem jako pečeť, údaje vpravo jako dnes. */
+  .wp-head--medailon .wp-head__main {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .wp-head--medailon .wp-head__image {
+    order: -1;
+    flex: 0 0 auto;
+    width: clamp(8rem, 10.5vw, 10.5rem);
+    margin: -0.5rem 0 -0.5rem -0.75rem;
+    pointer-events: none;
+  }
+  .wp-head--medailon .wp-head__image img,
+  .wp-head--medailon .wp-head__image .wp-head__dark {
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%) !important;
+    mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%) !important;
+    -webkit-mask-size: 100% 100% !important;
+    mask-size: 100% 100% !important;
+  }
+  .wp-head--medailon .wp-head__titles {
+    flex: 1 1 auto;
+  }
 }
