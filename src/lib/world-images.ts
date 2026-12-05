@@ -34,6 +34,10 @@ export const WORLD_IMAGES: Record<string, number> = {
   control: 2,
   undertale: 2,
   warcraft: 2,
+  'baldurs-gate': 2,
+  diablo: 2,
+  dishonored: 2,
+  'half-life': 2,
 };
 
 function versioned(base: string, path: string): string {
