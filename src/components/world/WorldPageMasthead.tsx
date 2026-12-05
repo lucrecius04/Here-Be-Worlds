@@ -94,39 +94,39 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
             </div>
           ))}
         </dl>
+        {image ? (
+          <div className="wp-head__image" aria-hidden="true">
+            <img
+              src={image.src}
+              alt=""
+              decoding="async"
+              width={800}
+              height={800}
+              className={`wp-head__light${image.ink ? ' has-ink' : ''}${image.dark ? ' has-dark' : ''}`}
+              style={
+                {
+                  '--pv-mask': `url("${image.mask}")`,
+                  ...(image.ink
+                    ? { '--pv-mask-ink': `url("${image.ink}")`, '--pv-mask-ink-light': `url("${image.inkLight ?? image.ink}")` }
+                    : {}),
+                } as CSSProperties
+              }
+            />
+            {/* tmavý motiv: negativ (papír černý, tahy světlé) přes noc v režimu screen, bez masky */}
+            {image.dark ? <img className="wp-head__dark" src={image.dark} alt="" decoding="async" width={800} height={800} /> : null}
+            {/* tónová křivka jako u Putování dne: krémový papír do bílé, aby po multiply splynul s pásem */}
+            <svg className="wp-head__tone" focusable="false">
+              <filter id="wp-image-tone" colorInterpolationFilters="sRGB">
+                <feComponentTransfer>
+                  <feFuncR type="gamma" amplitude="1.011" exponent="1" offset="0" />
+                  <feFuncG type="gamma" amplitude="1.092" exponent="1" offset="0" />
+                  <feFuncB type="gamma" amplitude="1.178" exponent="1" offset="0" />
+                </feComponentTransfer>
+              </filter>
+            </svg>
+          </div>
+        ) : null}
       </div>
-      {image ? (
-        <div className="wp-head__image" aria-hidden="true">
-          <img
-            src={image.src}
-            alt=""
-            decoding="async"
-            width={800}
-            height={800}
-            className={`wp-head__light${image.ink ? ' has-ink' : ''}${image.dark ? ' has-dark' : ''}`}
-            style={
-              {
-                '--pv-mask': `url("${image.mask}")`,
-                ...(image.ink
-                  ? { '--pv-mask-ink': `url("${image.ink}")`, '--pv-mask-ink-light': `url("${image.inkLight ?? image.ink}")` }
-                  : {}),
-              } as CSSProperties
-            }
-          />
-          {/* tmavý motiv: negativ (papír černý, tahy světlé) přes noc v režimu screen, bez masky */}
-          {image.dark ? <img className="wp-head__dark" src={image.dark} alt="" decoding="async" width={800} height={800} /> : null}
-          {/* tónová křivka jako u Putování dne: krémový papír do bílé, aby po multiply splynul s pásem */}
-          <svg className="wp-head__tone" focusable="false">
-            <filter id="wp-image-tone" colorInterpolationFilters="sRGB">
-              <feComponentTransfer>
-                <feFuncR type="gamma" amplitude="1.011" exponent="1" offset="0" />
-                <feFuncG type="gamma" amplitude="1.092" exponent="1" offset="0" />
-                <feFuncB type="gamma" amplitude="1.178" exponent="1" offset="0" />
-              </feComponentTransfer>
-            </filter>
-          </svg>
-        </div>
-      ) : null}
     </header>
   );
 }

@@ -2572,25 +2572,17 @@ html[data-theme='dark'] .kin-row__dot {
 }
 
 /* ---------- Obrázek světa v hlavičce (zkouška 2026-12-05, world-images.ts) ----------
-   Alegorie jádra nebo prvotního hříchu ve stylu kreseb k putováním: vpravo od názvu přes celou výšku
-   hlavičky, okraj do ztracena maskou podle tuše; ve staženém pruhu není. */
-.wp-head.has-image {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: clamp(1.5rem, 3vw, 3rem);
-}
-.wp-head.has-image > * {
-  grid-column: 1;
-}
-.wp-head.has-image > .wp-head__tab {
-  justify-self: start;
+   Alegorie jádra nebo prvotního hříchu ve stylu kreseb k putováním. Od 2026-12-05 odpoledne (majitel: obrázek
+   byl vytržený) leží pod linkou archetypu jako třetí sloupec hlavičky: název · údaje · obrázek; linka jde přes
+   celou šířku jako u světů bez obrázku, obrázek drží spodní hranu s údaji. Ve staženém pruhu není. */
+.wp-head.has-image .wp-head__titles {
+  flex-basis: 22rem;
 }
 .wp-head__image {
-  grid-column: 2 !important;
-  grid-row: 1 / span 3;
-  align-self: end;
-  width: clamp(12.5rem, 19vw, 18.5rem);
-  margin: -1.5rem -0.75rem -0.75rem 0;
+  flex: 0 0 auto;
+  align-self: center;
+  width: clamp(12rem, 16vw, 16.5rem);
+  margin: -0.75rem -0.5rem -0.5rem 0;
   pointer-events: none;
 }
 .wp-head__image img {
@@ -2627,27 +2619,18 @@ html[data-theme='dark'] .wp-head__image img {
 .world-card--page.is-compact .wp-head__image {
   display: none;
 }
-.world-card--page.is-compact .wp-head.has-image {
-  display: block;
-}
 @media (max-width: 720px) {
-  /* na telefonu vedle názvu pod linkou archetypu, aby se nezalomila záložka profilu */
-  .wp-head.has-image > * {
-    grid-column: 1 / -1;
-  }
-  .wp-head.has-image > .wp-head__main {
-    grid-row: 3;
-    position: relative;
-    z-index: 1;
+  /* na telefonu vedle názvu (údaje jsou skryté) */
+  .wp-head.has-image .wp-head__main {
+    flex-wrap: nowrap;
+    align-items: center;
   }
   .wp-head.has-image .wp-head__titles {
-    padding-right: 6.75rem;
+    flex: 1 1 auto;
   }
   .wp-head__image {
-    grid-row: 3;
-    align-self: center;
-    width: 7rem;
-    margin: 0.5rem -0.5rem -0.25rem 0;
+    width: 6.75rem;
+    margin: -0.5rem -0.5rem -0.5rem 0;
   }
 }
 
