@@ -22,6 +22,7 @@ import { kinPublished } from '../../lib/kin-worlds';
 import { WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_TYPES, MYSTERY_KINDS } from '../../lib/triad-types';
 import { chronicleStats, extractChronicleToc, splitChronicleMarkdown } from '../../lib/chronicle-toc';
 import seaLegends from '../../../data/meta/sea-legends.json';
+import { islandEmblem, seaExcerpt, deepBand, kinRow } from '../../lib/world-visuals';
 
 export function getStaticPaths() {
   // svět, který čeká na odkrytí (publishAt v budoucnosti), stránku ještě nemá; drafty a vzorky ano (náhled)
@@ -115,6 +116,15 @@ const monsters = (seaLegends as unknown as { legends: Legend[] }).legends
       .map((w) => ({ id: w.id, title: w.gameTitle, accent: accentOf(w.chapterId) })),
   }));
 
+/* Obrazy z dat (dávka B): ostrov světa, výřez Moře s příbuznými, pás Hlubiny, řada všech příbuzných. */
+const emblem = kinSelf.kin ? islandEmblem(kinSelf) : null;
+const relLevels = related.filter((r) => r.id && r.level).map((r) => ({ id: r.id!, level: r.level as 1 | 2 | 3 | 4 | 5 }));
+const sea = world.draft ? null : seaExcerpt(kinSelf, relLevels, kinPublished);
+/* na telefonu vyšší výřez, jinak by ostrovy byly drobné */
+const seaNarrow = world.draft ? null : seaExcerpt(kinSelf, relLevels, kinPublished, 1.45, 300);
+const deep = deepBand(world);
+const kinDots = world.draft ? [] : kinRow(kinSelf, kinPublished);
+
 const pageTitle = `${t(world.gameTitle, 'cs')} — Here Be Worlds`;
 
 // Paměť světa (Hlubina času) do hlavičky spisu: jak hluboko sahají dějiny světa
@@ -150,5 +160,10 @@ const memory = kinFacts
     invite={invite}
     triadPeers={triadPeers}
     monsters={monsters}
+    emblem={emblem}
+    sea={sea}
+    seaNarrow={seaNarrow}
+    deep={deep}
+    kinDots={kinDots}
   />
 </BaseLayout>

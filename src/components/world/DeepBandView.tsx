@@ -1,0 +1,178 @@
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { t, uiT } from '../../lib/i18n';
+import { useLocale } from '../../lib/locale-store';
+import type { DeepBand, DeepMark } from '../../lib/world-visuals';
+
+/** Kolik šířky pásu patří měřitelné stupnici; za mezerou leží mýtický čas. */
+const MEASURED = 86;
+const MYTH_FROM = 90;
+
+type Props = {
+  band: DeepBand;
+  worldId: string;
+  base: string;
+  /** Otevře kroniku nebo Faktografii na kotvě (vrak z Moře světů). */
+  onOpen?: (view: 'chronicle' | 'appendices', anchor: string) => void;
+};
+
+/**
+ * Pás Hlubiny světa (dávka B, 2026-12-05): sloupec světa z Hlubiny času položený vodorovně, vlevo hladina
+ * (přítomnost světa), doprava do hloubky na společné logaritmické stupnici. Bledé dějiny, plné období her
+ * s ryskami dílů, tušové zlomy fundamentálních událostí, šrafovaný odhad, mýtický čas za mezerou.
+ * Najetí na značku ukáže událost; u fundamentální události výňatek z kroniky a odkaz na místo v kronice.
+ */
+export default function DeepBandView({ band, worldId, base, onOpen }: Props) {
+  const locale = useLocale();
+  const [open, setOpen] = useState<string | null>(null);
+  const [pinned, setPinned] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  // zavření popisku s malým zpožděním, aby šlo myší přejet z pásu na popisek (odkaz do kroniky)
+  const timer = useRef<number | null>(null);
+  const show = (key: string) => {
+    if (timer.current) window.clearTimeout(timer.current);
+    setOpen(key);
+  };
+  const hide = () => {
+    if (pinned) return;
+    if (timer.current) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setOpen(null), 220);
+  };
+  const at = (x: number) => `${(x * MEASURED).toFixed(2)}%`;
+
+  useEffect(() => {
+    if (!pinned) return;
+    const close = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) {
+        setPinned(false);
+        setOpen(null);
+      }
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPinned(false);
+        setOpen(null);
+      }
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', key);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', key);
+    };
+  }, [pinned]);
+
+  const facts = [
+    band.memory ? `${uiT('world.deepMemory', locale)} ${t(band.memory, locale)}` : null,
+    band.playedSpan ? `${uiT('world.deepPlayed', locale)} ${t(band.playedSpan, locale)}` : null,
+    band.myth.length ? uiT('world.deepMyth', locale) : null,
+    band.cycle ? uiT('world.deepCycle', locale) : null,
+  ].filter(Boolean);
+
+  const mythStep = band.myth.length ? (100 - MYTH_FROM - 3) / band.myth.length : 0;
+  const markKey = (m: DeepMark, i: number) => `${m.when}-${i}`;
+  const all: Array<{ m: DeepMark; key: string; left: number }> = [
+    ...band.marks.map((m, i) => ({ m, key: markKey(m, i), left: m.x * MEASURED })),
+    ...band.myth.map((m, i) => ({ m, key: `myth-${markKey(m, i)}`, left: MYTH_FROM + 1.5 + mythStep * (i + 0.5) })),
+  ];
+  const current = all.find((a) => a.key === open) ?? null;
+
+  return (
+    <section className="wd" id="hlubina-sveta" aria-labelledby="wd-title" ref={ref}>
+      <div className="wd__head">
+        <h2 id="wd-title" className="wc-label wd__kicker">
+          {uiT('world.deepKicker', locale)}
+        </h2>
+        <p className="wd__facts">{facts.join(' · ')}</p>
+        <a className="wd__open" href={`${base}/hlubina-casu/?svet=${worldId}`}>
+          {uiT('world.deepOpen', locale)} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div className="wd__band">
+        {/* dějiny před hrou, nejhlubší odhad se ztrácí do ztracena */}
+        {band.deepest > 0 ? (
+          <span
+            className={`wd__history${band.fadeFrom !== null ? ' is-fading' : ''}`}
+            style={{ width: at(band.deepest), '--fade': band.fadeFrom !== null ? `${((band.fadeFrom / band.deepest) * 100).toFixed(1)}%` : '100%' } as CSSProperties}
+          />
+        ) : null}
+        {band.marks
+          .filter((m) => m.x2 !== undefined)
+          .map((m, i) => (
+            <span key={`est-${i}`} className="wd__estimate" style={{ left: at(m.x2!), width: at(m.x - m.x2!) }} />
+          ))}
+        <span className="wd__played" style={{ width: at(Math.max(band.played, 0.006)) }} />
+        {band.parts.map((x) => (
+          <span key={x} className="wd__part" style={{ left: at(x) }} />
+        ))}
+        {band.marks
+          .filter((m) => m.kind !== 'game' && m.x > band.played)
+          .map((m, i) => (
+            <span key={`m-${i}`} className={m.kind === 'catastrophe' ? 'wd__fault' : 'wd__crack'} style={{ left: at(m.x2 !== undefined ? (m.x + m.x2) / 2 : m.x) }} />
+          ))}
+        {/* zlom stupnice: 100 000 let – milion */}
+        <span className="wd__break" style={{ left: at(band.breakAt[0]), width: at(band.breakAt[1] - band.breakAt[0]) }} aria-hidden="true">
+          <svg viewBox="0 0 10 40" preserveAspectRatio="none">
+            <polyline points="2,0 4,5 1,10 4,15 1,20 4,25 1,30 4,35 2,40" />
+            <polyline points="8,0 10,5 7,10 10,15 7,20 10,25 7,30 10,35 8,40" />
+          </svg>
+        </span>
+        {/* přítomnost světa */}
+        <span className="wd__present" title={band.present} aria-hidden="true" />
+        {/* mýtický čas */}
+        {band.myth.length ? <span className="wd__myth" style={{ left: `${MYTH_FROM}%` }} /> : null}
+
+        {/* body pro najetí a klepnutí */}
+        {all.map(({ m, key, left }) => (
+          <button
+            key={key}
+            type="button"
+            className={`wd__hit${key.startsWith('myth-') ? ' is-myth' : ''}${m.kind === 'catastrophe' || m.kind === 'origin' ? ' is-deep' : ''}${open === key ? ' is-open' : ''}`}
+            style={{ left: `${left.toFixed(2)}%` }}
+            aria-label={`${m.when}: ${m.text}`}
+            onMouseEnter={() => !pinned && show(key)}
+            onMouseLeave={hide}
+            onFocus={() => setOpen(key)}
+            onClick={() => {
+              setOpen(key);
+              setPinned(true);
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="wd__scale" aria-hidden="true">
+        <span style={{ left: 0 }}>{uiT('world.deepNow', locale)}</span>
+        {band.ticks.map((tick) => (
+          <span key={tick.x} style={{ left: at(tick.x) }}>
+            {t(tick.label, locale)}
+          </span>
+        ))}
+        {band.myth.length ? <span className="wd__scale-myth">{uiT('world.deepMyth', locale)}</span> : null}
+      </div>
+
+      {current ? (
+        <div
+          className={`wd__tip${current.left > 62 ? ' is-right' : ''}`}
+          style={{ left: `${current.left.toFixed(2)}%` }}
+          role="status"
+          onMouseEnter={() => show(current.key)}
+          onMouseLeave={hide}
+        >
+          <p className="wd__tip-age">{t(current.m.age, locale)}</p>
+          <p className="wd__tip-when">{current.m.wreck?.title ?? current.m.when}</p>
+          <p className="wd__tip-text">{current.m.wreck?.excerpt || current.m.text}</p>
+          {current.m.wreck && onOpen ? (
+            <button
+              type="button"
+              className="wd__tip-go"
+              onClick={() => onOpen(current.m.wreck!.view, current.m.wreck!.anchor)}
+            >
+              {uiT(current.m.wreck.view === 'appendices' ? 'world.deepToTimeline' : 'world.deepToChronicle', locale)} →
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+    </section>
+  );
+}

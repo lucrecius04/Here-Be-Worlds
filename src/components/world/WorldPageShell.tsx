@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { LocalizedString, World } from '../../schemas/world';
 import { withBase } from '../../lib/base-url';
-import { uiT } from '../../lib/i18n';
+import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import type { ChapterAccent } from '../../lib/worlds';
 import { loadChronicleMarkdown, type ChronicleDoc } from '../../lib/chronicles';
@@ -9,6 +9,7 @@ import { findAnalysisHeadingId, splitChronicleMarkdown, type TriadAnchor } from 
 import WorldPageMasthead from './WorldPageMasthead';
 import WorldCard, { type CardMonster, type TriadPeers } from './WorldCard';
 import ChronicleInvite, { type ChronicleInviteData } from './ChronicleInvite';
+import type { DeepBand, IslandEmblem, KinDot, SeaView } from '../../lib/world-visuals';
 import SimilarWorlds, { type ChapterAccentMap, type RelatedItem } from './SimilarWorlds';
 import WorldJourneys, { type WorldJourney } from './WorldJourneys';
 import ChronicleReader from '../chronicle/ChronicleReader';
@@ -37,6 +38,11 @@ type Props = {
   triadPeers?: TriadPeers | null;
   /** Příšery z Moře světů, ke kterým svět patří. */
   monsters?: CardMonster[];
+  emblem?: IslandEmblem | null;
+  sea?: SeaView | null;
+  seaNarrow?: SeaView | null;
+  deep?: DeepBand | null;
+  kinDots?: KinDot[];
 };
 
 export default function WorldPageShell({
@@ -55,6 +61,11 @@ export default function WorldPageShell({
   invite = null,
   triadPeers = null,
   monsters = [],
+  emblem = null,
+  sea = null,
+  seaNarrow = null,
+  deep = null,
+  kinDots = [],
 }: Props) {
   const locale = useLocale();
   const [mode, setMode] = useState<ViewMode>('card');
@@ -257,6 +268,24 @@ export default function WorldPageShell({
     ...(journeys.length ? [{ id: 'journeys' as ViewMode, labelKey: 'world.viewJourneys' }] : []),
   ];
 
+  /* Sdílet: systémové sdílení, jinak zkopírovat adresu (bez parametrů záložky) */
+  const [shared, setShared] = useState(false);
+  const share = async () => {
+    const url = window.location.origin + window.location.pathname;
+    const title = `${t(world.gameTitle, locale)} — Here Be Worlds`;
+    try {
+      if (navigator.share && window.matchMedia('(hover: none)').matches) {
+        await navigator.share({ title, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setShared(true);
+      window.setTimeout(() => setShared(false), 2200);
+    } catch {
+      /* sdílení zrušené */
+    }
+  };
+
   /* Přepnutí záložky z obsahu stránky (pozvánka do kroniky): případně rovnou na knihu kroniky. */
   const openView = (view: ViewMode, target: string | null = null) => {
     setAnalysisAnchor(null);
@@ -283,7 +312,7 @@ export default function WorldPageShell({
         className={`world-page__masthead${floating ? ' is-floating' : ''}${floating && hidden ? ' is-hidden' : ''}${floating && animated ? ' is-animated' : ''}`}
       >
         <div className="world-page__wrap">
-          <WorldPageMasthead base={base} world={world} chapterTitle={chapterTitle} overlapTitle={overlapTitle} memory={memory} />
+          <WorldPageMasthead base={base} world={world} chapterTitle={chapterTitle} overlapTitle={overlapTitle} memory={memory} emblem={emblem} />
           <nav ref={tabsRef} className="wp-tabs" aria-label={uiT('world.tabsAria', locale)}>
             <div className="wp-tabs__list" role="tablist">
               {tabs.map((tab) => {
@@ -312,10 +341,20 @@ export default function WorldPageShell({
               })}
             </div>
             {/* Srovnat = rovnou stránka srovnání s tímto světem v prvním okénku (2026-11-28, majitel;
-                dřívější zásobník srovnání byl neintuitivní) */}
-            <a className="wp-tabs__compare" href={withBase(base, `/compare/?w=${world.id}`)}>
-              {uiT('home.compareAdd', locale)}
-            </a>
+                dřívější zásobník srovnání byl neintuitivní); dávka B: k tomu ostrov na Moři a sdílení */}
+            <span className="wp-actions">
+              <a className="wp-tabs__compare" href={withBase(base, `/compare/?w=${world.id}`)}>
+                {uiT('home.compareAdd', locale)}
+              </a>
+              {!world.draft ? (
+                <a className="wp-tabs__compare wp-actions__more" href={withBase(base, `/more-svetu/?ostrov=${world.id}`)}>
+                  {uiT('world.actionSea', locale)} <span aria-hidden="true">→</span>
+                </a>
+              ) : null}
+              <button type="button" className="wp-tabs__compare wp-actions__more" onClick={share}>
+                {shared ? uiT('world.actionShared', locale) : uiT('world.actionShare', locale)}
+              </button>
+            </span>
           </nav>
         </div>
       </div>
@@ -331,6 +370,8 @@ export default function WorldPageShell({
               baseUrl={baseUrl}
               triadPeers={triadPeers}
               monsters={monsters}
+              deep={deep}
+              onOpenDeep={(view, anchor) => openView(view, anchor)}
               onOpenAnalysis={(anchor) => {
                 if (chronicle === null) setChronicleLoading(true);
                 setAnalysisAnchor(anchor);
@@ -346,7 +387,16 @@ export default function WorldPageShell({
                 onOpenAnalysis={() => openView('analysis')}
               />
             ) : null}
-            <SimilarWorlds items={related} sourceId={world.id} base={base} chapterAccents={chapterAccents} />
+            <SimilarWorlds
+              items={related}
+              sourceId={world.id}
+              base={base}
+              chapterAccents={chapterAccents}
+              sea={sea}
+              seaNarrow={seaNarrow}
+              kinDots={kinDots}
+              selfAccent={chapterAccent}
+            />
           </div>
         ) : mode === 'journeys' ? (
           <div className="world-page__pane-scroll">

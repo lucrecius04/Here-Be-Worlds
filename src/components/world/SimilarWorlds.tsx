@@ -3,6 +3,8 @@ import type { LocalizedString, RelatedWorld } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
+import type { KinDot, SeaView } from '../../lib/world-visuals';
+import { KinPair, KinRow, KinSea } from './KinVisuals';
 
 export type ChapterAccentMap = Record<string, { light: string; dark: string; title?: LocalizedString }>;
 
@@ -25,11 +27,18 @@ type Props = {
   sourceId?: string;
   base?: string;
   chapterAccents?: ChapterAccentMap;
+  /** Výřez Moře světů s ostrovem a třemi příbuznými. */
+  sea?: SeaView | null;
+  seaNarrow?: SeaView | null;
+  /** Všechny ostatní světy od nejbližšího příbuzného. */
+  kinDots?: KinDot[];
+  /** Barva archetypu tohoto světa (levý kruh znaku příbuznosti). */
+  selfAccent?: { light: string; dark: string };
 };
 
 /** Příbuzenstvo: tři nejbližší světy podle indexu příbuznosti (compare.ts) se slovním stupněm,
  *  pod jménem nejsilnější pouto („Pojí je“) a nejslabší („Dělí je“). */
-export default function SimilarWorlds({ items, sourceId, base = '', chapterAccents = {} }: Props) {
+export default function SimilarWorlds({ items, sourceId, base = '', chapterAccents = {}, sea = null, seaNarrow = null, kinDots = [], selfAccent }: Props) {
   const locale = useLocale();
   if (items.length === 0) return null;
   return (
@@ -40,15 +49,18 @@ export default function SimilarWorlds({ items, sourceId, base = '', chapterAccen
         </h2>
         {sourceId ? (
           <span className="related-worlds__links">
-            <a className="related-worlds__map" href={withBase(base, `/more-svetu/?ostrov=${sourceId}`)}>
-              {uiT('world.showOnSea', locale)}
-            </a>
+            {sea ? null : (
+              <a className="related-worlds__map" href={withBase(base, `/more-svetu/?ostrov=${sourceId}`)}>
+                {uiT('world.showOnSea', locale)}
+              </a>
+            )}
             <a className="related-worlds__map" href={withBase(base, `/map/?svet=${sourceId}`)}>
               {uiT('world.showOnMap', locale)}
             </a>
           </span>
         ) : null}
       </div>
+      {sea && sourceId ? <KinSea sea={sea} narrow={seaNarrow} selfId={sourceId} base={base} /> : null}
       <div className="related-worlds__grid">
         {items.map((item) => {
           const title = t(item.title, locale);
@@ -64,7 +76,10 @@ export default function SimilarWorlds({ items, sourceId, base = '', chapterAccen
               <span className="related-worlds__meta">
                 <span>{accent?.title ? t(accent.title, locale) : ''}</span>
                 {item.level ? (
-                  <span className="related-worlds__kin">{uiT(`compare.kinLevel${item.level}`, locale)}</span>
+                  <span className="related-worlds__kin">
+                    <KinPair level={item.level} a={selfAccent} b={accent} />
+                    {uiT(`compare.kinLevel${item.level}`, locale)}
+                  </span>
                 ) : null}
               </span>
               <span className="related-worlds__name">{title}</span>
@@ -110,6 +125,7 @@ export default function SimilarWorlds({ items, sourceId, base = '', chapterAccen
           );
         })}
       </div>
+      {kinDots.length && sourceId ? <KinRow dots={kinDots} selfId={sourceId} base={base} accents={chapterAccents} /> : null}
     </section>
   );
 }

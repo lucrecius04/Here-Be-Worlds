@@ -2,6 +2,8 @@ import type { LocalizedString, World } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
+import type { IslandEmblem } from '../../lib/world-visuals';
+import IslandMark from './IslandMark';
 
 type Props = {
   base: string;
@@ -11,10 +13,12 @@ type Props = {
   overlapTitle?: LocalizedString;
   /** Paměť světa slovy (Hlubina času) a zda sahá do mýtického času; odkaz vede na průřez světa v Hlubině. */
   memory?: { span: LocalizedString | null; myth: boolean } | null;
+  /** Ostrov světa z Moře světů (znak spisu). */
+  emblem?: IslandEmblem | null;
 };
 
 /** Hlavička spisu světa: drobečky, záložka archetypu, velký název a kartotéční údaje. */
-export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle, memory = null }: Props) {
+export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle, memory = null, emblem = null }: Props) {
   const locale = useLocale();
   const universe = (world.universe ?? []).map((name) => t(name, locale)).filter(Boolean);
   const genre = t(world.metadata.genreProfile, locale);
@@ -67,6 +71,16 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
           <h1 className="wp-head__title">{t(world.gameTitle, locale)}</h1>
           {chronicleTitle ? <p className="wp-head__chronicle">{chronicleTitle}</p> : null}
         </div>
+        {emblem && !world.draft ? (
+          <a
+            className="wp-head__island"
+            href={withBase(base, `/more-svetu/?ostrov=${world.id}`)}
+            title={uiT('world.islandOnSea', locale)}
+            aria-label={uiT('world.islandOnSea', locale)}
+          >
+            <IslandMark emblem={emblem} />
+          </a>
+        ) : null}
         <dl className="wp-head__facts">
           {facts.map((fact) => (
             <div key={fact.label} className="wp-head__fact">

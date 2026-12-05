@@ -9,6 +9,8 @@ import { useLocale } from '../../lib/locale-store';
 import FiveAxes from './FiveAxes';
 import { NARR_ASSIGNMENTS, NARR_RINGS, NARR_TECHNIQUES, OWN_FROM, familyIndex, techniqueOf, worldTechniques } from '../../lib/narrative-taxonomy';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
+import DeepBandView from './DeepBandView';
+import type { DeepBand } from '../../lib/world-visuals';
 
 /** „Poetika světa“: způsoby podle nástrojů kroniky, stejné jako na stránce Poetika světů a ve filtru atlasu. */
 const NARRATION_LABELS: Record<string, LocalizedString> = Object.fromEntries(NARR_TECHNIQUES.map((t) => [t.id, t.label]));
@@ -44,6 +46,9 @@ type Props = {
   onOpenAnalysis?: (anchor: TriadAnchor) => void;
   triadPeers?: TriadPeers | null;
   monsters?: CardMonster[];
+  /** Pás Hlubiny světa (pod šesti údaji, navázaný na Historickou hloubku). */
+  deep?: DeepBand | null;
+  onOpenDeep?: (view: 'chronicle' | 'appendices', anchor: string) => void;
 };
 
 export default function WorldCard({
@@ -54,6 +59,8 @@ export default function WorldCard({
   onOpenAnalysis,
   triadPeers = null,
   monsters = [],
+  deep = null,
+  onOpenDeep,
 }: Props) {
   const locale = useLocale();
   const actors = t(world.metadata.keyActors, locale);
@@ -87,11 +94,21 @@ export default function WorldCard({
         {meta.map(([labelKey, field]) => (
           <div className="wc-meta__item" key={labelKey}>
             <dt className="wc-label">{uiT(labelKey, locale)}</dt>
-            <dd className="wc-meta__value">{t(field, locale)}</dd>
+            <dd className="wc-meta__value">
+              {labelKey === 'card.historicalDepth' && deep ? (
+                <a className="wc-meta__jump" href="#hlubina-sveta">
+                  {t(field, locale)}
+                </a>
+              ) : (
+                t(field, locale)
+              )}
+            </dd>
             {field.sub ? <dd className="wc-meta__sub">{t(field.sub, locale)}</dd> : null}
           </div>
         ))}
       </dl>
+
+      {deep ? <DeepBandView band={deep} worldId={world.id} base={baseUrl} onOpen={onOpenDeep} /> : null}
 
       <div className="wc-lexicon">
         <section className="wc-lex" aria-labelledby="wc-themes">

@@ -1710,3 +1710,821 @@ html[data-theme='dark'] .wc-monster__world i {
     display: none;
   }
 }
+
+/* ---------- Dávka B (2026-12-05): svět v obrazech ---------- */
+
+/* Ostrov světa jako znak spisu: stejné pobřeží jako na Moři, pevnina v barvě archetypu, linky hloubky */
+.wp-head__island {
+  flex: none;
+  align-self: center;
+  display: block;
+  width: 8.5rem;
+  margin-left: auto;
+  color: var(--color-ink);
+  transition: transform 0.4s ease;
+}
+
+.wp-head__island:hover,
+.wp-head__island:focus-visible {
+  transform: translateY(-2px) rotate(-2deg);
+}
+
+.island-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.island-mark path {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+
+.island-mark__land {
+  fill: color-mix(in srgb, var(--hue) 26%, var(--color-band)) !important;
+  stroke: var(--color-ink);
+  stroke-width: 1.4;
+}
+
+.island-mark__depth {
+  stroke: var(--hue);
+  stroke-width: 1;
+}
+
+.island-mark__myth {
+  stroke: var(--hue);
+  stroke-width: 1.2;
+  stroke-dasharray: 1.5 3;
+  stroke-linecap: round;
+}
+
+/* na užší obrazovce bez údajů hlavičky stojí ostrov vpravo od názvu */
+@media (max-width: 1000px) {
+  .wp-head__island {
+    width: 6.5rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .wp-head__main {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .wp-head__titles {
+    flex: 1 1 0;
+  }
+
+  .wp-head__island {
+    width: 4.25rem;
+  }
+}
+
+/* stažený pruh: drobný ostrov vlevo od názvu jako kotva */
+.world-card--page.is-compact .wp-head__main {
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.875rem;
+}
+
+.world-card--page.is-compact .wp-head__titles {
+  flex: 0 1 auto;
+}
+
+.world-card--page.is-compact .wp-head__island {
+  order: -1;
+  width: 2.25rem;
+  margin-left: 0;
+}
+
+/* Akce v hlavičce: Srovnat · Na Moři · Sdílet */
+.wp-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+}
+
+.wp-actions__more {
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+.wp-actions__more:hover,
+.wp-actions__more:focus-visible {
+  color: var(--color-accent);
+}
+
+@media (max-width: 720px) {
+  .wp-actions {
+    gap: 1.25rem;
+    flex-wrap: nowrap;
+  }
+}
+
+/* Historická hloubka vede na pás Hlubiny světa */
+.wc-meta__jump {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--color-ink-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.wc-meta__jump:hover,
+.wc-meta__jump:focus-visible {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
+/* Pás Hlubiny světa */
+.wd {
+  position: relative;
+  margin-top: 2.5rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--color-ink);
+  scroll-margin-top: calc(var(--wp-bar-h, 0px) + 1.5rem);
+}
+
+.wd__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.wd__kicker {
+  margin: 0;
+}
+
+.wd__facts {
+  margin: 0;
+  flex: 1 1 auto;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.wd__open {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.wd__open:hover,
+.wd__open:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.wd__band {
+  position: relative;
+  height: 2.75rem;
+}
+
+/* hladina: tečkovaná linka přes celou šířku */
+.wd__band::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dotted var(--color-line);
+}
+
+.wd__history,
+.wd__played,
+.wd__estimate {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.wd__history {
+  background: color-mix(in srgb, var(--hue) 22%, var(--color-paper));
+}
+
+.wd__history.is-fading {
+  mask-image: linear-gradient(90deg, #000 var(--fade), transparent);
+}
+
+.wd__estimate {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--hue) 45%, transparent) 0 1px, transparent 1px 5px);
+}
+
+.wd__played {
+  background: var(--hue);
+}
+
+/* ryska hraného dílu: linka papíru s přesahem v barvě archetypu */
+.wd__part {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 1.5px;
+  margin-left: -0.75px;
+  background: var(--color-paper);
+  box-shadow: 0 -3px 0 0 var(--hue), 0 3px 0 0 var(--hue);
+  clip-path: inset(-4px 0);
+}
+
+/* prasklina mezi událostmi (bledé dějiny) a tušová spára fundamentální události */
+.wd__crack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-paper);
+}
+
+.wd__fault {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-ink);
+}
+
+.wd__break {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  background: var(--color-paper);
+}
+
+.wd__break svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wd__break polyline {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* přítomnost světa: kosočtverec na hladině */
+.wd__present {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--color-ink);
+  border: 2px solid var(--color-paper);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* mýtický čas: tečkovaná nit s kroužky (kroužky kreslí body pro najetí) */
+.wd__myth {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  border-top: 1.5px dotted var(--hue);
+}
+
+.wd__cycle {
+  position: absolute;
+  right: -0.25rem;
+  top: -1.4rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--hue);
+}
+
+.wd__hit {
+  position: absolute;
+  top: -0.5rem;
+  bottom: -0.5rem;
+  width: 1.25rem;
+  margin-left: -0.625rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.wd__hit::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 2px var(--color-paper);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.wd__hit.is-myth::after {
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--color-paper);
+  border: 1.5px solid var(--hue);
+  box-shadow: none;
+  opacity: 1;
+}
+
+.wd__hit:hover::after,
+.wd__hit:focus-visible::after,
+.wd__hit.is-open::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.35);
+}
+
+.wd__hit.is-myth:hover::after,
+.wd__hit.is-myth.is-open::after {
+  background: var(--hue);
+}
+
+.wd__hit:focus-visible {
+  outline: none;
+}
+
+.wd__scale {
+  position: relative;
+  height: 1.5rem;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.wd__scale span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.wd__scale span:first-child {
+  transform: none;
+}
+
+.wd__tip {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% - 1rem);
+  width: min(22rem, 80vw);
+  padding: 0.75rem 0.9rem 0.8rem;
+  border-top: 2px solid var(--hue);
+  background: var(--color-paper);
+  outline: 1px solid var(--color-line);
+  transform: translateX(-1.25rem);
+}
+
+.wd__tip.is-right {
+  transform: translateX(calc(-100% + 1.25rem));
+}
+
+.wd__tip p {
+  margin: 0;
+}
+
+.wd__tip-age {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.wd__tip-when {
+  margin-top: 0.2rem !important;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.wd__tip-text {
+  margin-top: 0.35rem !important;
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.wd__tip-go {
+  margin-top: 0.55rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.wd__tip-go:hover,
+.wd__tip-go:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 720px) {
+  .wd {
+    margin-top: 2rem;
+  }
+
+  .wd__band {
+    height: 2.25rem;
+  }
+
+  .wd__scale span:nth-child(2),
+  .wd__scale span:nth-child(5),
+  .wd__scale span:nth-child(6) {
+    display: none;
+  }
+
+  .wd__tip {
+    position: relative;
+    top: auto;
+    left: 0 !important;
+    width: auto;
+    margin-top: 0.5rem;
+    transform: none !important;
+  }
+}
+
+/* Výřez Moře světů nad Příbuzenstvem */
+.kin-sea {
+  position: relative;
+  margin: 0 0 1.5rem;
+}
+
+.kin-sea svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+}
+
+.kin-sea__water {
+  fill: color-mix(in srgb, var(--color-band) 55%, var(--color-paper));
+}
+
+html[data-theme='dark'] .kin-sea__water {
+  fill: var(--color-night, #0a0f1d);
+}
+
+.kin-sea__other,
+.kin-sea__kin,
+.kin-sea__self {
+  --h: var(--hue-l);
+}
+
+html[data-theme='dark'] .kin-sea__other,
+html[data-theme='dark'] .kin-sea__kin,
+html[data-theme='dark'] .kin-sea__self {
+  --h: var(--hue-d);
+}
+
+.kin-sea__other path {
+  fill: color-mix(in srgb, var(--h) 12%, var(--color-paper));
+  stroke: color-mix(in srgb, var(--h) 55%, var(--color-paper));
+  stroke-width: 1;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+}
+
+.kin-sea__other text {
+  font-family: var(--font-display);
+  fill: var(--color-ink-muted);
+  opacity: 0.8;
+}
+
+.kin-sea__other:hover path,
+.kin-sea__other:focus-visible path {
+  opacity: 1;
+  stroke: var(--h);
+}
+
+.kin-sea__other:hover text,
+.kin-sea__other:focus-visible text,
+.kin-sea__kin:hover text,
+.kin-sea__kin:focus-visible text {
+  fill: var(--color-accent);
+}
+
+.kin-sea__kin path,
+.kin-sea__self path {
+  fill: color-mix(in srgb, var(--h) 32%, var(--color-paper));
+  stroke: var(--h);
+  stroke-width: 2;
+}
+
+.kin-sea__self path {
+  stroke: var(--color-ink);
+  stroke-width: 2.6;
+}
+
+.kin-sea__kin text,
+.kin-sea__self text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  fill: var(--color-ink);
+  paint-order: stroke;
+  stroke: color-mix(in srgb, var(--color-band) 55%, var(--color-paper));
+  stroke-width: 4px;
+}
+
+html[data-theme='dark'] .kin-sea__kin text,
+html[data-theme='dark'] .kin-sea__self text {
+  stroke: var(--color-night, #0a0f1d);
+}
+
+.kin-sea__link {
+  stroke: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  stroke-width: 1.6;
+  stroke-dasharray: 7 6;
+}
+
+.kin-sea__link.is-l5,
+.kin-sea__link.is-l4 {
+  stroke-dasharray: none;
+  stroke-width: 2.2;
+}
+
+.kin-sea__link.is-l1 {
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+
+.kin-sea__go {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.kin-sea__go:hover,
+.kin-sea__go:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Znak příbuznosti u stupně: dva kruhy v barvách archetypů */
+.related-worlds__kin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.kin-pair {
+  --a: var(--a-l);
+  --b: var(--b-l);
+  display: block;
+  width: 2.1rem;
+  height: auto;
+  overflow: visible;
+}
+
+html[data-theme='dark'] .kin-pair {
+  --a: var(--a-d);
+  --b: var(--b-d);
+}
+
+.kin-pair circle {
+  stroke-width: 3.5;
+  mix-blend-mode: multiply;
+}
+
+html[data-theme='dark'] .kin-pair circle {
+  mix-blend-mode: screen;
+}
+
+.kin-pair__a {
+  fill: color-mix(in srgb, var(--a) 30%, transparent);
+  stroke: var(--a);
+}
+
+.kin-pair__b {
+  fill: color-mix(in srgb, var(--b) 30%, transparent);
+  stroke: var(--b);
+}
+
+/* Řada všech příbuzných: tečky v barvě archetypu, velikost podle stupně */
+.kin-row {
+  margin-top: 2.25rem;
+}
+
+.kin-row__line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  height: 1.25rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kin-row__line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px solid var(--color-line);
+}
+
+.kin-row__dot {
+  --h: var(--hue-l);
+  position: relative;
+  z-index: 1;
+  flex: none;
+  border-radius: 50%;
+  background: var(--h);
+  transition: transform 0.15s ease;
+}
+
+html[data-theme='dark'] .kin-row__dot {
+  --h: var(--hue-d);
+}
+
+.kin-row__dot.is-l5 {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.kin-row__dot.is-l4 {
+  width: 0.68rem;
+  height: 0.68rem;
+  opacity: 0.85;
+}
+
+.kin-row__dot.is-l3 {
+  width: 0.52rem;
+  height: 0.52rem;
+  opacity: 0.7;
+}
+
+.kin-row__dot.is-l2 {
+  width: 0.4rem;
+  height: 0.4rem;
+  opacity: 0.55;
+}
+
+.kin-row__dot.is-l1 {
+  width: 0.3rem;
+  height: 0.3rem;
+  opacity: 0.45;
+}
+
+.kin-row__dot:hover,
+.kin-row__dot:focus-visible,
+.kin-row__dot.is-peek {
+  z-index: 3;
+  opacity: 1;
+  transform: scale(1.5);
+  outline: none;
+}
+
+.kin-row__tip {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 0.55rem);
+  left: 50%;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.3rem 0.55rem 0.35rem;
+  border-top: 2px solid var(--h);
+  background: var(--color-paper);
+  outline: 1px solid var(--color-line);
+  transform: translateX(-50%) scale(0.667);
+  transform-origin: top center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.kin-row__tip.is-start {
+  left: -0.3rem;
+  align-items: flex-start;
+  transform: scale(0.667);
+  transform-origin: top left;
+}
+
+.kin-row__tip.is-end {
+  left: auto;
+  right: -0.3rem;
+  align-items: flex-end;
+  transform: scale(0.667);
+  transform-origin: top right;
+}
+
+.kin-row__dot:hover .kin-row__tip,
+.kin-row__dot:focus-visible .kin-row__tip,
+.kin-row__dot.is-peek .kin-row__tip {
+  display: flex;
+}
+
+.kin-row__tip b {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.kin-row__tip span {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.wd__scale .wd__scale-myth {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.kin-sea .kin-sea__go {
+  position: static;
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.kin-sea {
+  text-align: right;
+}
+
+.kin-sea__narrow {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .kin-sea__wide {
+    display: none !important;
+  }
+
+  .kin-sea__narrow {
+    display: block !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .kin-row__line {
+    gap: 0;
+  }
+
+  .kin-row__dot.is-l5 {
+    width: 0.6rem;
+    height: 0.6rem;
+  }
+
+  .kin-row__dot.is-l4 {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  .kin-row__dot.is-l3 {
+    width: 0.4rem;
+    height: 0.4rem;
+  }
+
+  .kin-row__dot.is-l2 {
+    width: 0.3rem;
+    height: 0.3rem;
+  }
+
+  .kin-row__dot.is-l1 {
+    width: 0.25rem;
+    height: 0.25rem;
+  }
+}
+
+.kin-sea__wait {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-band) 55%, var(--color-paper));
+}
+
+@media (max-width: 720px) {
+  .kin-sea__wait {
+    aspect-ratio: 1.45 !important;
+  }
+}
