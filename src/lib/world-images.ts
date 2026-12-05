@@ -35,7 +35,6 @@ export const WORLD_IMAGES: Record<string, number> = {
   undertale: 2,
   warcraft: 2,
   'baldurs-gate': 2,
-  diablo: 2,
   dishonored: 2,
   'half-life': 2,
 };
