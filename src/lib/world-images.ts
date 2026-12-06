@@ -38,6 +38,10 @@ export const WORLD_IMAGES: Record<string, number> = {
   dishonored: 2,
   'half-life': 2,
   'deus-ex': 2,
+  diablo: 2,
+  'assassins-creed': 2,
+  pentiment: 2,
+  soma: 2,
 };
 
 function versioned(base: string, path: string): string {
