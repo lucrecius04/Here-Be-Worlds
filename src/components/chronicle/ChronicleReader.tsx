@@ -26,7 +26,7 @@ import {
   renamedPartHeading,
   splitCoverTitle,
 } from '../../lib/chronicle-format';
-import { matchTimeline, timelineTables, type AxisMark, type TimelineMeta } from '../../lib/timeline-axis';
+import { matchTimeline, stripTimelineFigures, timelineTables, type AxisMark, type TimelineMeta } from '../../lib/timeline-axis';
 import TimelineAxis from './TimelineAxis';
 import { AppendixContext, IndexBar, IndexTable, SectionWrap } from './AppendixIndex';
 import { matchesQuery, sectionTables, splitAppendix, timelineSearch, type IndexTableData } from '../../lib/appendix-index';
@@ -228,7 +228,8 @@ export default function ChronicleReader({
     if (!matched) return null;
     const legend = [...new Set(matched.flat().flatMap((r) => r.marks))] as AxisMark[];
     const est = matched.flat().some((r) => r.est);
-    return { byLine: new Map(tables.map((tb, i) => [tb.line, { table: tb, rows: matched[i], first: i === 0 }])), legend, est };
+    // legenda u osy, která je na obrazovce první: nejmladší tabulka (Mass Effect: Moderní éra nad Hlubokým časem)
+    return { byLine: new Map(tables.map((tb, i) => [tb.line, { table: tb, rows: matched[i], first: i === tables.length - 1 }])), legend, est };
   }, [variant, timeline, formatted]);
   const cover = coverTitle ? splitCoverTitle(coverTitle) : null;
   const range = rangeFromCover(coverTitle, coverRange);
@@ -399,8 +400,26 @@ export default function ChronicleReader({
       if (all.length) counts.set(s.id, all.length);
       searchOf.set(s.id, all);
     }
-    return { ...split, indexByLine, counts, searchOf };
-  }, [variant, formatted, locale]);
+    // s osou: obrázek časové osy v oddílu je navíc (osa ho nahrazuje) a oddíly časové osy jdou od nejmladšího
+    // jako řádky osy (Mass Effect: Moderní éra nad Hlubokým časem)
+    let sections = split.sections;
+    if (axes) {
+      sections = sections.map((s) => (s.kind === 'timeline' ? { ...s, md: stripTimelineFigures(s.md) } : s));
+      const out: typeof sections = [];
+      for (let i = 0; i < sections.length; ) {
+        if (sections[i].kind !== 'timeline') {
+          out.push(sections[i++]);
+          continue;
+        }
+        let j = i;
+        while (j < sections.length && sections[j].kind === 'timeline') j++;
+        out.push(...sections.slice(i, j).reverse());
+        i = j;
+      }
+      sections = out;
+    }
+    return { ...split, sections, indexByLine, counts, searchOf };
+  }, [variant, formatted, locale, axes]);
   const indexByLine = appendix?.indexByLine;
   const [query, setQuery] = useState('');
   const appendixCtx = useMemo(() => {

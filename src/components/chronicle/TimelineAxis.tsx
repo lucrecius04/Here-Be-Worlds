@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
-import type { AxisMark, TimelineRowMeta, TimelineTable } from '../../lib/timeline-axis';
+import { newestFirst, type AxisMark, type TimelineRowMeta, type TimelineTable } from '../../lib/timeline-axis';
 import { matchesQuery, normText } from '../../lib/appendix-index';
 import { useAppendixQuery } from './AppendixIndex';
 
@@ -41,7 +41,8 @@ function Glyph({ k }: { k: string }) {
 }
 
 /**
- * Časová osa Faktografie (dávka C, bod 18, 2026-12-06): období vlevo, text vpravo, mezi nimi svislá osa
+ * Časová osa Faktografie (dávka C, bod 18, 2026-12-06): nejmladší nahoře a dolů do minulosti jako
+ * v Hlubině času (úprava téhož dne), období vlevo na tónu pásu, text vpravo, mezi nimi svislá osa
  * ve vrstvách Hlubiny času (mýtický čas tečkovaně, dějiny před hrou bledě, období her plnou barvou
  * archetypu, pozdější díly čárkovaně) a na ní značky: tušový zlom u fundamentální události, ryska
  * u hraného dílu, mýtický kroužek, šrafování u odhadu, kosočtverec přítomnosti. Texty řádků zůstávají
@@ -88,8 +89,7 @@ export default function TimelineAxis({ table, rows, deepHref, legend, legendEst 
         </figcaption>
       ) : null}
       <ol className="tl__rows">
-        {table.rows.map((cells, i) => {
-          const meta = rows[i];
+        {newestFirst(table.rows, rows).map(({ cells, meta }, i) => {
           const extra: ReactNode[] = [];
           for (let c = mainAt + 1; c < cells.length; c++) {
             if (!cells[c]) continue;
@@ -106,13 +106,18 @@ export default function TimelineAxis({ table, rows, deepHref, legend, legendEst 
                 <span className="tl__period">
                   <Cell text={cells[0] ?? ''} />
                 </span>
-                {meta.age ? <span className="tl__age">{t(meta.age, locale)}</span> : null}
+                {meta.age ? (
+                  <span className="tl__age">{t(meta.age, locale)}</span>
+                ) : /\d/.test(cells[0] ?? '') ? null : (
+                  // období bez letopočtu a bez stáří v Hlubině času (2026-12-06, majitel); „2165“ datum nese samo
+                  <span className="tl__age is-undated">{uiT('world.tlUndated', locale)}</span>
+                )}
               </div>
               <div className="tl__axis" aria-hidden="true">
                 <span className="tl__line" />
                 {meta.est ? <span className="tl__est" /> : null}
                 {marks.includes('crack') ? <span className="tl__crack" /> : null}
-                {marks.includes('game') ? <span className={`tl__part${marks.includes('fault') ? ' is-below' : ''}`} /> : null}
+                {marks.includes('game') ? <span className={`tl__part${marks.includes('fault') ? ' is-after' : ''}`} /> : null}
                 {marks.includes('fault') ? <span className="tl__fault" /> : null}
                 {marks.includes('myth') ? <span className="tl__myth" /> : null}
                 {marks.includes('laterGame') ? <span className="tl__later is-game" /> : marks.includes('later') ? <span className="tl__later" /> : null}

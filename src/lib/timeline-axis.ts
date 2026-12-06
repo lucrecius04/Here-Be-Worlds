@@ -106,3 +106,29 @@ export function matchTimeline(tables: TimelineTable[], meta: TimelineMeta | unde
   }
   return out;
 }
+
+/**
+ * Pořadí na obrazovce (2026-12-06, majitel): jako v Hlubině času nejmladší nahoře a dolů do minulosti.
+ * Údaje jsou v pořadí kroniky (od nejstaršího); úsek osy pod řádkem vede k řádku pod ním, tedy
+ * k předchozímu řádku kroniky: obrácený řádek bere úsek, který v kronice vede od předchozího řádku k němu.
+ */
+export function newestFirst<T>(cells: T[], rows: TimelineRowMeta[]): Array<{ cells: T; meta: TimelineRowMeta }> {
+  return rows
+    .map((meta, k) => ({ cells: cells[k], meta: { ...meta, line: k === 0 ? ('none' as AxisLine) : rows[k - 1].line } }))
+    .reverse();
+}
+
+/** Obrázek časové osy v oddílu s osou (Graf „Hlavní milníky…“) a řádek s jeho popiskem: osa ho nahrazuje. */
+export function stripTimelineFigures(md: string): string {
+  const lines = md.split('\n');
+  const alts = new Set<string>();
+  for (let i = 0; i < lines.length; i++) {
+    const m = /^\s*!\[([^\]]*)\]\([^)]*\)\s*$/.exec(lines[i]);
+    if (m) {
+      alts.add(m[1].trim());
+      lines[i] = '';
+    }
+  }
+  // popisek pod obrázkem kurzívou (*Graf 2: …*): počet řádků se nemění, aby seděla čísla řádků tabulek
+  return lines.map((l) => (alts.has(l.trim().replace(/^\*(.*)\*$/, '$1').trim()) && /^\s*\*.*\*\s*$/.test(l) ? '' : l)).join('\n');
+}
