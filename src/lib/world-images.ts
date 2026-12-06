@@ -38,7 +38,7 @@ export const WORLD_IMAGES: Record<string, number> = {
   dishonored: 2,
   'half-life': 2,
   'deus-ex': 2,
-  diablo: 1,
+  diablo: 2,
   'assassins-creed': 2,
   pentiment: 2,
   soma: 2,
@@ -53,6 +53,10 @@ export const WORLD_IMAGES: Record<string, number> = {
   'path-of-exile': 2,
   pathfinder: 2,
   halo: 2,
+  doom: 2,
+  starcraft: 2,
+  'warhammer-40k': 2,
+  xcom: 2,
 };
 
 function versioned(base: string, path: string): string {
