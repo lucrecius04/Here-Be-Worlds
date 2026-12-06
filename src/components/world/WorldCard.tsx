@@ -13,6 +13,7 @@ import { NARR_ASSIGNMENTS, NARR_RINGS, NARR_TECHNIQUES, OWN_FROM, familyIndex, t
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import DeepBandView from './DeepBandView';
 import type { DeepBand } from '../../lib/world-visuals';
+import type { ActorSegments } from '../../lib/actor-links';
 
 /** „Poetika světa“: způsoby podle nástrojů kroniky, stejné jako na stránce Poetika světů a ve filtru atlasu. */
 const NARRATION_LABELS: Record<string, LocalizedString> = Object.fromEntries(NARR_TECHNIQUES.map((t) => [t.id, t.label]));
@@ -53,6 +54,8 @@ type Props = {
   /** Pás Hlubiny světa (pod šesti údaji, navázaný na Historickou hloubku). */
   deep?: DeepBand | null;
   onOpenDeep?: (view: 'chronicle' | 'appendices', anchor: string) => void;
+  /** Klíčoví aktéři rozdělení na text a odkazy na hesla Faktografie (české znění; dávka C, bod 10). */
+  actorLinks?: ActorSegments[] | null;
 };
 
 export default function WorldCard({
@@ -66,6 +69,7 @@ export default function WorldCard({
   monsters = [],
   deep = null,
   onOpenDeep,
+  actorLinks = null,
 }: Props) {
   const locale = useLocale();
   const actors = t(world.metadata.keyActors, locale);
@@ -187,9 +191,41 @@ export default function WorldCard({
               {actors
                 .split(/\s+·\s+/)
                 .filter(Boolean)
-                .map((actor) => (
-                  <li key={actor}>{actor}</li>
-                ))}
+                .map((actor, i) => {
+                  // jméno, které má heslo ve Faktografii, je odkaz na heslo; při najetí jeho první věta
+                  const segs = locale === 'cs' && actorLinks?.[i] && actorLinks[i].map((p) => (typeof p === 'string' ? p : p.text)).join('') === actor ? actorLinks[i] : null;
+                  return (
+                    <li key={actor}>
+                      {segs
+                        ? segs.map((p, k) =>
+                            typeof p === 'string' ? (
+                              p
+                            ) : (
+                              <a
+                                key={k}
+                                className="wc-lex__link wc-actor"
+                                href={`?view=appendices#${p.id}`}
+                                aria-label={p.note ? `${p.text} — ${p.note}` : undefined}
+                                onClick={(e) => {
+                                  if (!onOpenDeep || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                                  e.preventDefault();
+                                  onOpenDeep('appendices', p.id);
+                                }}
+                              >
+                                {p.text}
+                                {p.note ? (
+                                  <span className="wc-actor__tip" aria-hidden="true">
+                                    <span className="wc-actor__term">{p.term}</span>
+                                    {p.note}
+                                  </span>
+                                ) : null}
+                              </a>
+                            ),
+                          )
+                        : actor}
+                    </li>
+                  );
+                })}
             </ul>
           </section>
         ) : null}

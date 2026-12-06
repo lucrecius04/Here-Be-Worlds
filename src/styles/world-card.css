@@ -2842,3 +2842,59 @@ html[data-theme='dark'] .wc-image .world-image__dark {
   }
   .wc-top.has-image > .wc-profile { grid-column: 1; grid-row: 3; }
 }
+
+/* Klíčoví aktéři jako odkazy na hesla Faktografie (dávka C, bod 10, 2026-12-06): jméno, které má heslo,
+   je tichý odkaz; při najetí pod ním heslo a jeho první věta jako popisek pásu Hlubiny světa */
+.wc-actor {
+  position: relative;
+}
+
+.wc-actor__tip {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + 0.45rem);
+  left: -0.9rem;
+  width: max-content;
+  max-width: min(19rem, 80vw);
+  padding: 0.65rem 0.9rem 0.7rem;
+  border-top: 2px solid var(--hue);
+  background: var(--color-paper);
+  outline: 1px solid var(--color-line);
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-0.2rem);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
+}
+
+.wc-actor__term {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@media (hover: hover) {
+  .wc-actor:hover .wc-actor__tip,
+  .wc-actor:focus-visible .wc-actor__tip {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+}
+
+@media print {
+  .wc-actor__tip {
+    display: none;
+  }
+}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import type { LocalizedString, World } from '../../schemas/world';
 import { withBase } from '../../lib/base-url';
 import type { TimelineMeta } from '../../lib/timeline-axis';
+import type { ActorSegments } from '../../lib/actor-links';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import type { ChapterAccent } from '../../lib/worlds';
@@ -49,6 +50,8 @@ type Props = {
   kinDots?: KinDot[];
   /** Časová osa Faktografie: značky Hlubiny času a stáří k řádkům tabulky (timeline-axis-data.ts). */
   timeline?: TimelineMeta;
+  /** Klíčoví aktéři rozdělení na text a odkazy na hesla Faktografie (české znění). */
+  actors?: ActorSegments[] | null;
 };
 
 export default function WorldPageShell({
@@ -72,6 +75,7 @@ export default function WorldPageShell({
   seaNarrow = null,
   deep = null,
   timeline,
+  actors = null,
   kinDots = [],
 }: Props) {
   const locale = useLocale();
@@ -389,6 +393,7 @@ export default function WorldPageShell({
               monsters={monsters}
               deep={deep}
               image={worldImage}
+              actorLinks={actors}
               onOpenDeep={(view, anchor) => openView(view, anchor)}
               onOpenAnalysis={(anchor) => {
                 if (chronicle === null) setChronicleLoading(true);
