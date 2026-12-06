@@ -42,6 +42,10 @@ export const WORLD_IMAGES: Record<string, number> = {
   'assassins-creed': 2,
   pentiment: 2,
   soma: 2,
+  metro: 2,
+  horizon: 2,
+  pathologic: 2,
+  inscryption: 2,
 };
 
 function versioned(base: string, path: string): string {
