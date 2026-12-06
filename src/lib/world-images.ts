@@ -52,7 +52,6 @@ export const WORLD_IMAGES: Record<string, number> = {
   'dragon-age': 2,
   'path-of-exile': 2,
   pathfinder: 2,
-  doom: 2,
   halo: 2,
 };
 
