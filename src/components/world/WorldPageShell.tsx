@@ -226,10 +226,24 @@ export default function WorldPageShell({
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    // výška staženého pruhu (--wp-bar-h) i bez dalšího posunu: po skoku na kotvu (heslo ve Faktografii) žádný
+    // posun nepřijde a lišta rejstříku by se lepila pod pruh ve špatné výšce
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            const head = mastheadRef.current;
+            if (isFloating && head && head.offsetHeight !== barHeight) {
+              barHeight = head.offsetHeight;
+              document.documentElement.style.setProperty('--wp-bar-h', `${barHeight}px`);
+            }
+          })
+        : null;
+    if (mastheadRef.current) ro?.observe(mastheadRef.current);
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
+      ro?.disconnect();
       if (frame) cancelAnimationFrame(frame);
       cancelAnimationFrame(arm);
       window.removeEventListener('scroll', onScroll);

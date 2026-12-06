@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import '../../styles/chronicle.css';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useLocale } from '../../lib/locale-store';
 import ReadingToc from '../reading/ReadingToc';
@@ -28,6 +28,8 @@ import {
 } from '../../lib/chronicle-format';
 import { matchTimeline, timelineTables, type AxisMark, type TimelineMeta } from '../../lib/timeline-axis';
 import TimelineAxis from './TimelineAxis';
+import { AppendixContext, IndexBar, IndexTable, SectionWrap } from './AppendixIndex';
+import { matchesQuery, sectionTables, splitAppendix, timelineSearch, type IndexTableData } from '../../lib/appendix-index';
 
 function rangeFromCover(title?: string, range?: string) {
   if (range) return range;
@@ -73,6 +75,13 @@ function scrollHeadingIntoView(root: HTMLElement | null, id: string) {
   cancelPendingJump?.();
   // Skok rovnou na místo jako u esejí: plynulý posun přes celou kroniku míjel všechny kapitoly.
   el.scrollIntoView({ behavior: 'auto', block: 'start' });
+  // heslo Faktografie, na které vede odkaz, se krátce podbarví (:target nefunguje, heslo vzniká až po načtení)
+  if (el.classList.contains('ix-entry') || el.classList.contains('ix-work')) {
+    el.classList.remove('is-target');
+    void el.offsetWidth;
+    el.classList.add('is-target');
+    window.setTimeout(() => el.classList.remove('is-target'), 3000);
+  }
   jumpLock = { id, until: Date.now() + 3200 };
   // Obrázky nad cílem se dočítají až po skoku a odsunou ho: chvíli dorovnávat,
   // dokud čtenář sám nezačne posouvat.
@@ -369,11 +378,55 @@ export default function ChronicleReader({
      kapitoly v obsahu celý článek znovu připojil (nové komponenty), obrázky se načítaly znovu
      a odsouvaly text pod čtenářem. */
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const prose = useMemo(
-    () => (
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      components={{
+  // Faktografie jako rejstřík (dávka C, bod 19): oddíly podle ###, tabulky jako hesla s kotvami
+  const appendix = useMemo(() => {
+    if (variant !== 'appendices') return null;
+    const split = splitAppendix(formatted, locale);
+    const used = new Set<string>();
+    const indexByLine = new Map<number, IndexTableData>();
+    const counts = new Map<string, number>();
+    const searchOf = new Map<string, string[]>();
+    for (const s of split.sections) {
+      if (s.kind === 'timeline') {
+        const rows = timelineSearch(s);
+        counts.set(s.id, rows.length);
+        searchOf.set(s.id, rows);
+        continue;
+      }
+      const tables = sectionTables(s, used);
+      for (const t of tables) indexByLine.set(s.offset + t.line, t);
+      const all = tables.flatMap((t) => t.entries.map((e) => e.search));
+      if (all.length) counts.set(s.id, all.length);
+      searchOf.set(s.id, all);
+    }
+    return { ...split, indexByLine, counts, searchOf };
+  }, [variant, formatted, locale]);
+  const indexByLine = appendix?.indexByLine;
+  const [query, setQuery] = useState('');
+  const appendixCtx = useMemo(() => {
+    const hits = new Map<string, number>();
+    if (appendix && query.trim()) {
+      for (const [id, list] of appendix.searchOf) hits.set(id, list.filter((t) => matchesQuery(t, query)).length);
+    }
+    return { q: query.trim(), hits };
+  }, [appendix, query]);
+  const totals = useMemo(() => {
+    if (!appendix) return { total: 0, found: 0 };
+    let total = 0;
+    let found = 0;
+    for (const [id, list] of appendix.searchOf) {
+      total += list.length;
+      found += appendixCtx.hits.get(id) ?? 0;
+    }
+    return { total, found };
+  }, [appendix, appendixCtx]);
+
+  /* Text kroniky se vykreslí jen při změně obsahu nebo jazyka. */
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const makeComponents = useMemo(
+    () =>
+      (offset: number) =>
+        ({
         p: ({ children, node }) => {
           const text = nodesToText(children).trim();
           const book = parseBookLabel(text);
@@ -396,7 +449,10 @@ export default function ChronicleReader({
         h3: ({ children }) => headingEl('h3', children),
         hr: () => <Ornament />,
         table: ({ node, children }) => {
-          const axis = axes?.byLine.get(node?.position?.start.line ?? -1);
+          const line = (node?.position?.start.line ?? -1000) + offset;
+          const index = indexByLine?.get(line);
+          if (index) return <IndexTable data={index} />;
+          const axis = axes?.byLine.get(line);
           if (!axis) return <table>{children}</table>;
           return (
             <TimelineAxis
@@ -445,13 +501,37 @@ export default function ChronicleReader({
             </span>
           );
         },
-      }}
-    >
-      {formatted}
-    </ReactMarkdown>
-    ),
-    [formatted, locale, imageSizes, axes, deepHref],
+      }) as Components,
+    [locale, imageSizes, axes, deepHref, indexByLine],
   );
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const prose = useMemo(() => {
+    if (appendix) {
+      return {
+        intro: (
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={makeComponents(0)}>
+            {appendix.intro}
+          </ReactMarkdown>
+        ),
+        sections: appendix.sections.map((s) => (
+          <SectionWrap key={s.id} section={s} count={s.kind === 'timeline' ? undefined : appendix.counts.get(s.id)}>
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={makeComponents(s.offset)}>
+              {s.md}
+            </ReactMarkdown>
+          </SectionWrap>
+        )),
+      };
+    }
+    return {
+      intro: (
+        <ReactMarkdown remarkPlugins={[remarkGfm]} components={makeComponents(0)}>
+          {formatted}
+        </ReactMarkdown>
+      ),
+      sections: null,
+    };
+  }, [formatted, appendix, makeComponents]);
 
   return (
     <div
@@ -510,7 +590,30 @@ export default function ChronicleReader({
           lang={locale}
           className={`chronicle-prose chronicle-prose--body chronicle-prose--${variant}${showToc ? '' : ' chronicle-prose--wide'}`}
         >
-          {prose}
+          {prose.intro}
+          {appendix && prose.sections ? (
+            <>
+              <IndexBar
+                sections={appendix.sections}
+                counts={appendixCtx.q ? appendixCtx.hits : appendix.counts}
+                q={query}
+                onQuery={setQuery}
+                total={totals.total}
+                found={totals.found}
+              />
+              <AppendixContext.Provider value={appendixCtx}>
+                {appendixCtx.q && totals.found === 0 ? (
+                  <p className="ix-none">
+                    {uiT('world.ixNone', locale)}{' '}
+                    <button type="button" onClick={() => setQuery('')}>
+                      {uiT('world.ixClear', locale)}
+                    </button>
+                  </p>
+                ) : null}
+                {prose.sections}
+              </AppendixContext.Provider>
+            </>
+          ) : null}
         </article>
       </div>
       {zoom ? <PlateZoom src={zoom.src} alt={zoom.alt} onClose={() => setZoom(null)} /> : null}

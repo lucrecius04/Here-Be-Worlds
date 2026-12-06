@@ -1463,3 +1463,426 @@ html[data-theme='dark'] .chronicle-zoom img {
     break-after: avoid;
   }
 }
+
+/* ---------- Faktografie jako rejstřík (dávka C, bod 19, 2026-12-06) ----------
+   Oddíly Příloh mají nad nadpisem kroniky znak, štítek a počet hesel; tabulky jsou hesla ve dvou sloupcích
+   se svislou linkou mezi nimi (heslo Fraunces, výklad Source Serif, linky mezi hesly, bez rámečků) a díla
+   řada s rokem vydání vlevo. Nahoře lišta s oddíly a hledáním bez diakritiky. */
+.ix-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin: 0.75rem 0 1.5rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-paper);
+}
+
+@media (min-width: 721px) {
+  .ix-bar {
+    position: sticky;
+    top: var(--wp-bar-h, 0px);
+    z-index: 6;
+  }
+}
+
+.ix-bar__nav {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ix-bar__nav::-webkit-scrollbar {
+  display: none;
+}
+
+.ix-bar__nav ul {
+  display: flex;
+  gap: 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.chronicle-prose--body .ix-bar__nav li {
+  text-indent: 0;
+}
+
+.ix-bar__nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0 0.4rem;
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.ix-bar__nav a:hover,
+.ix-bar__nav a:focus-visible {
+  color: var(--color-ink);
+}
+
+.ix-bar__nav a.is-active {
+  color: var(--color-ink);
+  border-bottom-color: var(--hue, var(--color-accent));
+}
+
+.ix-bar__nav a.is-off {
+  opacity: 0.35;
+}
+
+.ix-bar__nav .ix-glyph {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--hue, var(--color-accent));
+}
+
+.ix-bar__n {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-ink-muted);
+}
+
+.ix-bar__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 0.6rem;
+}
+
+.ix-bar__lens {
+  position: absolute;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-ink-muted);
+  pointer-events: none;
+}
+
+.ix-bar__search input {
+  width: 14rem;
+  padding: 0.4rem 0.2rem 0.4rem 1.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-ink-muted);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ix-bar__search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.ix-bar__search input:focus {
+  border-bottom-color: var(--color-accent);
+}
+
+.ix-bar__found {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.ix-bar__clear {
+  padding: 0 0.2rem;
+  border: 0;
+  background: none;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.ix-bar__clear:hover {
+  color: var(--color-ink);
+}
+
+.ix-none {
+  margin: 0.5rem 0 2rem;
+  font-family: var(--font-text);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+.ix-none button {
+  margin-left: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* oddíl */
+.ix-section {
+  margin-top: 3rem;
+}
+
+.ix-section:first-of-type {
+  margin-top: 0.5rem;
+}
+
+.ix-section.is-hidden {
+  display: none;
+}
+
+.chronicle-prose--appendices .ix-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hue, var(--color-accent));
+}
+
+.ix-kicker .ix-glyph {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.ix-kicker__n {
+  margin-left: 0.25rem;
+  color: var(--color-ink-muted);
+}
+
+.chronicle-prose--appendices .ix-section > .chronicle-chapter {
+  margin-top: 0.1rem;
+}
+
+.chronicle-prose--appendices .ix-section h3[id],
+.ix-entry,
+.ix-work {
+  scroll-margin-top: calc(var(--wp-bar-h, 7rem) + 4.25rem);
+}
+
+/* hesla ve dvou sloupcích se svislou linkou */
+.ix-list {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 3rem;
+  column-rule: 1px solid var(--color-line);
+}
+
+.ix-list.is-short {
+  columns: 1;
+  max-width: 46rem;
+}
+
+.chronicle-prose--body .ix-list > li,
+.chronicle-prose--body .ix-works > li {
+  text-indent: 0;
+}
+
+.ix-entry {
+  break-inside: avoid;
+  padding: 0.75rem 0 0.9rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.ix-entry.is-hidden,
+.ix-work.is-hidden {
+  display: none;
+}
+
+.chronicle-prose--appendices .ix-term {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.ix-num {
+  margin-right: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--hue, var(--color-accent));
+}
+
+.chronicle-prose--appendices .ix-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.9rem;
+  margin: 0 0 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.chronicle-prose--appendices .ix-body {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-text);
+  font-size: 0.97rem;
+  line-height: 1.52;
+  color: var(--color-ink);
+}
+
+.chronicle-prose--appendices .ix-body.is-labelled {
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+}
+
+.ix-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--hue, var(--color-accent));
+}
+
+.ix-term mark {
+  padding: 0 0.05em;
+  background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  color: inherit;
+}
+
+/* heslo, na které vede odkaz: krátce se podbarví */
+.ix-entry:target,
+.ix-work:target,
+.ix-entry.is-target,
+.ix-work.is-target {
+  animation: ix-target 2.8s ease-out;
+}
+
+@keyframes ix-target {
+  0%,
+  35% {
+    background: color-mix(in srgb, var(--hue, var(--color-accent)) 16%, transparent);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+/* díla: rok vydání vlevo, svislá linka, název a obsah */
+.ix-works {
+  max-width: 52rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ix-work {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  border-top: 1px solid var(--color-line);
+}
+
+.ix-work__year {
+  padding: 0.85rem 1rem 0.85rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: right;
+  color: var(--hue, var(--color-accent));
+}
+
+.ix-work__main {
+  padding: 0.75rem 0 0.85rem 1.1rem;
+  border-left: 3px solid color-mix(in srgb, var(--hue) 32%, var(--color-paper));
+}
+
+.tl__row.is-dim > .tl__when,
+.tl__row.is-dim > .tl__body {
+  opacity: 0.28;
+}
+
+@media (max-width: 1000px) {
+  .ix-list {
+    columns: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .ix-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .ix-bar__nav ul {
+    gap: 1.1rem;
+  }
+
+  .ix-bar__search {
+    padding-bottom: 0.6rem;
+  }
+
+  .ix-bar__search input {
+    flex: 1;
+    width: auto;
+  }
+
+  .ix-work {
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+  }
+
+  .ix-work__year {
+    padding-right: 0.6rem;
+    font-size: 0.82rem;
+  }
+
+  .ix-work__main {
+    padding-left: 0.8rem;
+  }
+}
+
+@media print {
+  .ix-bar,
+  .ix-none {
+    display: none;
+  }
+
+  .ix-entry,
+  .ix-work {
+    break-inside: avoid;
+  }
+
+  .ix-list {
+    columns: 2;
+    column-gap: 2rem;
+  }
+
+  .ix-list.is-short {
+    columns: 1;
+  }
+
+  .ix-work__main {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* řádek oddílů pokračuje do strany: na konci se ztrácí */
+.ix-bar__nav.is-more {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+}

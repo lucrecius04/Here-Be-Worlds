@@ -4,6 +4,8 @@ import remarkGfm from 'remark-gfm';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import type { AxisMark, TimelineRowMeta, TimelineTable } from '../../lib/timeline-axis';
+import { matchesQuery, normText } from '../../lib/appendix-index';
+import { useAppendixQuery } from './AppendixIndex';
 
 type Props = {
   table: TimelineTable;
@@ -47,6 +49,8 @@ function Glyph({ k }: { k: string }) {
  */
 export default function TimelineAxis({ table, rows, deepHref, legend, legendEst }: Props) {
   const locale = useLocale();
+  // hledání v rejstříku: řádky bez shody se ztlumí (osa zůstane celá)
+  const { q } = useAppendixQuery();
   const cols = table.header.length;
   // u tabulek se třemi sloupci, kde druhý je krátký název (Warhammer: Název éry, Deus Ex: Hra / událost),
   // je druhý sloupec titulkem a třetí textem
@@ -97,7 +101,7 @@ export default function TimelineAxis({ table, rows, deepHref, legend, legendEst 
           }
           const marks = meta.marks;
           return (
-            <li key={i} className={`tl__row is-${meta.line}`}>
+            <li key={i} className={`tl__row is-${meta.line}${q && !matchesQuery(normText(cells.join(' ')), q) ? ' is-dim' : ''}`}>
               <div className="tl__when">
                 <span className="tl__period">
                   <Cell text={cells[0] ?? ''} />
