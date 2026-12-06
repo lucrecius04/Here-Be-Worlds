@@ -28,10 +28,14 @@ export function SignatureNote({ worldId }: { worldId: string }) {
   const counts = NARR_RINGS.map((ring) => tools.filter((a) => techniqueOf(a.t)?.family === ring.id).length);
   return (
     <aside className="an-note an-note--sig">
+      <span className="an-note__kicker">{uiT('card.narrationHeading', locale)}</span>
       <a className="an-note__sig" href={href('/poetika-svetu/#svety')}>
         <RingsGlyph counts={counts} />
-        <span>{uiT('world.anSignature', locale)}</span>
+        <span>
+          {uiT('world.anSignature', locale)} <span aria-hidden="true">→</span>
+        </span>
       </a>
+      <span className="an-note__hint">{uiT('world.anSignatureHint', locale)}</span>
     </aside>
   );
 }
@@ -98,7 +102,10 @@ export function ToolNote({ a }: { a: NarrAssignment }) {
         {fam ? t(ring >= 0 ? fam.label : fam.short, locale) : null}
       </span>
       <a className="an-note__link" href={href(`/poetika-svetu/#${tech.id}`)}>
-        {t(tech.label, locale)} <span aria-hidden="true">→</span>
+        {t(tech.label, locale)}
+        <span className="an-note__where">
+          {uiT('world.anInPoetics', locale)} <span aria-hidden="true">→</span>
+        </span>
       </a>
       {a.m === 'E' ? <span className="an-note__emergent">↻ {uiT('card.emergent', locale)}</span> : null}
       {also ? (

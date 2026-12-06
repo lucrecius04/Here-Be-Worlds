@@ -2068,6 +2068,32 @@ html[data-theme='dark'] .chronicle-zoom img {
   color: var(--color-accent);
 }
 
+/* kam vede odkaz způsobu: Poetika světů (majitel 2026-12-07) */
+.an-note__link .an-note__where {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+.an-note__link .an-note__where span {
+  color: var(--color-accent);
+}
+
+.an-note__link:hover .an-note__where {
+  color: var(--color-accent);
+}
+
+.an-note__hint {
+  margin-top: 0.45rem;
+  font-family: var(--font-text);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
 .an-note__emergent {
   margin-top: 0.35rem;
   font-family: var(--font-mono);
@@ -2152,6 +2178,17 @@ html[data-theme='dark'] .chronicle-zoom img {
   .an-note:not(.an-note--sig) > * {
     display: inline-flex !important;
     margin: 0 !important;
+  }
+
+  /* v řádku: mezera před šipkou a před „v Poetice světů“ (inline-flex mezery mezi slovy spolkne) */
+  .an-note__link {
+    align-items: baseline;
+    gap: 0.3rem;
+  }
+
+  .an-note__link .an-note__where {
+    display: inline;
+    margin: 0 0 0 0.35rem;
   }
 
   .an-note--sig {
