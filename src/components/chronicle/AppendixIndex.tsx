@@ -151,10 +151,11 @@ export function IndexBar({ sections, counts, q, onQuery, total, found }: BarProp
     };
   }, [sections, q]);
 
+  // skok na oddíl: na hlavu oddílu (tónovaný blok se znakem), ne na nadpis pod ní
   const go = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    (el.closest('.ix-section') ?? el).scrollIntoView({ behavior: 'auto', block: 'start' });
   };
 
   return (

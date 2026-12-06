@@ -146,6 +146,8 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
         {/* zlom stupnice: 100 000 let – milion */}
         <span className="wd__break" style={{ left: at(band.breakAt[1]), width: span(band.breakAt[1] - band.breakAt[0]) }} aria-hidden="true">
           <svg viewBox="0 0 10 40" preserveAspectRatio="none">
+            {/* papír zlomu je vykousnutý podle klikatých linek (2026-12-06, majitel), tón kanálu sahá až k nim */}
+            <polygon points="2,0 4,5 1,10 4,15 1,20 4,25 1,30 4,35 2,40 8,40 10,35 7,30 10,25 7,20 10,15 7,10 10,5 8,0" />
             <polyline points="2,0 4,5 1,10 4,15 1,20 4,25 1,30 4,35 2,40" />
             <polyline points="8,0 10,5 7,10 10,15 7,20 10,25 7,30 10,35 8,40" />
           </svg>

@@ -1703,6 +1703,8 @@ html[data-theme='dark'] .chronicle-zoom img {
    v barvě archetypu nahoře jako desky spisu, hesla pod ní na papíře; mezi oddíly vzduch */
 .ix-section {
   margin-top: 4rem;
+  /* skok z lišty: hlava oddílu těsně pod lepivou lištou oddílů (stažený pruh světa + lišta) */
+  scroll-margin-top: calc(var(--wp-bar-h, 7rem) + 4.4rem);
 }
 
 .ix-section:first-of-type {
@@ -1931,6 +1933,10 @@ html[data-theme='dark'] .chronicle-zoom img {
 }
 
 @media (max-width: 720px) {
+  .ix-section {
+    scroll-margin-top: calc(var(--wp-bar-h, 0px) + 0.75rem);
+  }
+
   .ix-bar {
     flex-direction: column;
     align-items: stretch;

@@ -1893,7 +1893,11 @@ html[data-theme='dark'] .wc-monster__world i {
   position: absolute;
   top: -6px;
   bottom: -6px;
-  background: var(--color-paper);
+}
+
+.wd__break polygon {
+  fill: var(--wd-bg, var(--color-paper));
+  stroke: none;
 }
 
 .wd__break svg {
@@ -2561,9 +2565,7 @@ html[data-theme='dark'] .kin-row__dot {
   background: var(--wd-bg);
 }
 
-.wd .wd__break {
-  background: var(--wd-bg);
-}
+
 
 .wd .wd__present {
   border-color: var(--wd-bg);

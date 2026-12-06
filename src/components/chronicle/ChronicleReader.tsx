@@ -403,8 +403,10 @@ export default function ChronicleReader({
     // s osou: obrázek časové osy v oddílu je navíc (osa ho nahrazuje) a oddíly časové osy jdou od nejmladšího
     // jako řádky osy (Mass Effect: Moderní éra nad Hlubokým časem)
     let sections = split.sections;
+    let intro = split.intro;
     if (axes) {
-      sections = sections.map((s) => (s.kind === 'timeline' ? { ...s, md: stripTimelineFigures(s.md) } : s));
+      intro = stripTimelineFigures(intro);
+      sections = sections.map((s) => ({ ...s, md: stripTimelineFigures(s.md) }));
       const out: typeof sections = [];
       for (let i = 0; i < sections.length; ) {
         if (sections[i].kind !== 'timeline') {
@@ -418,7 +420,7 @@ export default function ChronicleReader({
       }
       sections = out;
     }
-    return { ...split, sections, indexByLine, counts, searchOf };
+    return { ...split, intro, sections, indexByLine, counts, searchOf };
   }, [variant, formatted, locale, axes]);
   const indexByLine = appendix?.indexByLine;
   const [query, setQuery] = useState('');

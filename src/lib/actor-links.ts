@@ -14,12 +14,16 @@ export type ActorLink = { text: string; id: string; term: string; note: string }
 /** Aktér rozdělený na kousky textu a odkazy na hesla. */
 export type ActorSegments = Array<string | ActorLink>;
 
-type Candidate = { id: string; term: string; note: string; stems: string[]; kind: IndexKind; len: number; alias?: string };
+type Candidate = { id: string; term: string; note: string; stems: string[]; kind: IndexKind; len: number; alias?: string; proper?: boolean };
 
 /** Tituly, které samy o sobě nejsou jméno postavy. */
 const TITLES = new Set(
   ['kral', 'kralovna', 'pan', 'pani', 'buh', 'bohyne', 'doktor', 'doktorka', 'matka', 'otec', 'lord', 'lady', 'cisar', 'cisarovna', 'princ', 'princezna', 'velitel', 'kapitan', 'hrabe', 'knize', 'knezna', 'sestra', 'bratr', 'mistr', 'svaty', 'temny', 'velky', 'stary', 'mlady', 'prvni', 'posledni', 'agent', 'agentka', 'general', 'admiral', 'serzant', 'profesor', 'reditel', 'reditelka', 'prorok', 'mluvci', 'zastupkyne', 'zastupce'].map((w) => w.toLowerCase()),
 );
+
+/** Obecné slovo v čele nebo na konci hesla, bez kterého jméno pořád platí. */
+const HEADS = new Set(['bratrstvo', 'rad', 'cisarstvi', 'projekt', 'mestecko', 'vesnice', 'kmen', 'koalice', 'opatstvi', 'akademie', 'skola']);
+const TAILS = new Set(['corporation', 'science', 'industries', 'inc']);
 
 const KIND_RANK: Partial<Record<IndexKind, number>> = { people: 0, factions: 1, places: 2, other: 3, terms: 4 };
 
@@ -52,6 +56,9 @@ function candidates(markdown: string): Candidate[] {
         // jméno bez titulu (Doktorka Elisabet Sobecková) a s přezdívkou (Clifford „Cliff“ Unger)
         const main = term.replace(/\s*\(.*?\)\s*/g, ' ').trim();
         const variants = new Set<string>();
+        // jednoslovné jméno vzaté ze složeného hesla platí jen jako vlastní jméno (velké písmeno v aktérovi:
+        // „Věk hvězd“ nenajde „Temný měsíc a Hvězdy“)
+        const partOf = new Set<string>();
         for (const part of [main, ...[...term.matchAll(/\(([^)]+)\)/g)].map((m) => m[1])]) {
           for (const v of part.split(/\s+\/\s+/)) {
             const name = v.trim();
@@ -63,10 +70,28 @@ function candidates(markdown: string): Candidate[] {
             if (nick) variants.add(`${nick[1]} ${nick[2]}`);
           }
         }
+        // složené heslo (2026-12-06, majitel: chyběly odkazy): „Daedalus, Icarus a Helios“, „Homo Demens a Duchařští
+        // mechové“, „Militech a NUSA“ → i jednotlivá jména; anglický člen „The Covenant“ → „Covenant“; obecné slovo
+        // v čele („Bratrstvo Asasínů“, „Projekt XCOM“, „Koalice ADVENT“) nebo na konci („Arasaka Corporation“) se smí vynechat
+        for (const name of [...variants]) {
+          const parts = name.split(/\s*,\s*|\s+(?:a|&|and)\s+/).map((x) => x.trim());
+          if (parts.length > 1)
+            for (const part of parts)
+              if (part.length >= 3 && /^[\p{Lu}\p{N}]/u.test(part) && !variants.has(part)) {
+                variants.add(part);
+                partOf.add(part);
+              }
+        }
+        for (const name of [...variants]) {
+          const words = name.split(/\s+/);
+          if (/^the$/i.test(words[0]) && words.length > 1) variants.add(words.slice(1).join(' '));
+          if (words.length === 2 && HEADS.has(foldCz(words[0]))) variants.add(words[1]);
+          if (words.length === 2 && TAILS.has(foldCz(words[1]))) variants.add(words[0]);
+        }
         for (const name of variants) {
           const stems = name.split(/[\s,–-]+/).filter(Boolean).map(key).filter(Boolean);
           if (!stems.length || name.length < 3) continue;
-          out.push({ id: e.id, term, note, stems, kind: s.kind, len: name.length });
+          out.push({ id: e.id, term, note, stems, kind: s.kind, len: name.length, ...(partOf.has(name) && stems.length === 1 ? { proper: true } : {}) });
         }
         // u postav i samotné vlastní jméno z víceslovného hesla („Marika“ z „Královna Marika Věčná“),
         // jen když ho nemá žádné jiné heslo (níže) a není to titul
@@ -104,6 +129,7 @@ export function linkActor(actor: string, cands: Candidate[]): ActorSegments {
         const w = foldCz(tokens[i].text);
         if (w.length < 4 || c.alias.length > w.length || (c.alias.length === w.length && c.alias !== w)) continue;
       }
+      if (c.proper && !/^[\p{Lu}\p{N}]/u.test(tokens[i].text)) continue;
       hits.push({ from: i, to: i + c.stems.length - 1, c });
     }
   }
@@ -112,7 +138,8 @@ export function linkActor(actor: string, cands: Candidate[]): ActorSegments {
   const taken: Hit[] = [];
   for (const h of hits) {
     if (taken.some((t) => !(h.to < t.from || h.from > t.to))) continue;
-    if (taken.some((t) => t.c.id === h.c.id)) continue;
+    // stejné heslo smí mít víc odkazů jen u složeného hesla („UI Helios a Daedalus“ → Daedalus, Icarus a Helios)
+    if (taken.some((t) => t.c.id === h.c.id && t.c.term === h.c.term && !/,| a /.test(h.c.term))) continue;
     taken.push(h);
   }
   taken.sort((a, b) => a.from - b.from);

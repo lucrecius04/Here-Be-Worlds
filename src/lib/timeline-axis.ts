@@ -118,13 +118,17 @@ export function newestFirst<T>(cells: T[], rows: TimelineRowMeta[]): Array<{ cel
     .reverse();
 }
 
-/** Obrázek časové osy v oddílu s osou (Graf „Hlavní milníky…“) a řádek s jeho popiskem: osa ho nahrazuje. */
+/**
+ * Obrázek časové osy (`fig_osa.png`, `fig_casova_osa.png`: Graf „Hlavní milníky…“, Schéma „Časová osa …“) a řádek
+ * s jeho popiskem: osa ho nahrazuje. Platí pro celé Přílohy (u Planescape, Bloodborne, Warcraftu… stojí obrázek
+ * v úvodu Příloh, u Elder Scrolls ve Slovníčku); jiné grafy (rok vydání a rok děje) zůstávají.
+ */
 export function stripTimelineFigures(md: string): string {
   const lines = md.split('\n');
   const alts = new Set<string>();
   for (let i = 0; i < lines.length; i++) {
-    const m = /^\s*!\[([^\]]*)\]\([^)]*\)\s*$/.exec(lines[i]);
-    if (m) {
+    const m = /^\s*!\[([^\]]*)\]\(([^)]*)\)\s*$/.exec(lines[i]);
+    if (m && /\/fig_(casova_)?osa\.png$/.test(m[2].trim())) {
       alts.add(m[1].trim());
       lines[i] = '';
     }

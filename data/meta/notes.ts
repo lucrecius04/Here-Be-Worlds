@@ -250,7 +250,7 @@ export const noteNarrationTerms: NoteField[] = [
     },
   },
   {
-    term: { cs: 'Vzniká při hraní', en: 'Emerges in play' },
+    term: { cs: 'Rodí se při hraní', en: 'Born in play' },
     help: {
       cs: 'Značka u nástroje, jehož výsledek nenapsal autor. Vzešel z pravidel a z toho, jak hraješ.',
       en: 'A mark on a tool whose outcome no author wrote. It came out of the rules and of how you play.',
