@@ -1032,3 +1032,434 @@ html[data-theme='dark'] .chronicle-zoom img {
   font-style: italic;
   color: var(--color-ink-muted);
 }
+
+/* ---------- Faktografie: časová osa jako osa (dávka C, bod 18, 2026-12-06) ----------
+   Tabulka „Období / Událost“ se kreslí jako svislá osa ve vrstvách Hlubiny času: mýtický čas tečkovaně,
+   dějiny před hrou bledě, období her plnou barvou archetypu, pozdější díly čárkovaně. Značky ze stejného
+   slovníku jako sloupec v Hlubině času (tušový zlom, ryska dílu, prasklina, kroužek, šrafování, kosočtverec). */
+.tl {
+  --tl-y: 0.82rem; /* výška značky v řádku: střed prvního řádku období */
+  --tl-w: 6px; /* šířka sloupce */
+  margin: 1.1rem 0 2.5rem;
+  max-width: 64rem;
+}
+
+.tl__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.tl__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.tl__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tl__open {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tl__open:hover,
+.tl__open:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.tl__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chronicle-prose--body .tl__rows > li {
+  text-indent: 0;
+}
+
+.tl__row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 13rem) 2.5rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+}
+
+/* mezera mezi řádky patří buňkám, aby se sloupec osy natáhl až ke značce dalšího řádku */
+.tl__when,
+.tl__body {
+  padding-bottom: 1.35rem;
+}
+
+.tl__when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  text-align: right;
+}
+
+.tl__period {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.tl__age {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-muted);
+}
+
+.tl__body {
+  min-width: 0;
+}
+
+.chronicle-prose--appendices .tl__body p {
+  margin: 0 0 0.35rem;
+  text-indent: 0;
+}
+
+.tl__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tl__text {
+  font-family: var(--font-text);
+  line-height: 1.55;
+}
+
+.chronicle-prose--appendices .tl__extra {
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+}
+
+.tl__label {
+  margin-right: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--hue, var(--color-accent));
+}
+
+/* osa: úsek od značky řádku ke značce dalšího řádku */
+.tl__axis {
+  position: relative;
+}
+
+.tl__line {
+  position: absolute;
+  top: var(--tl-y);
+  left: 50%;
+  height: 100%;
+  width: var(--tl-w);
+  margin-left: calc(var(--tl-w) / -2);
+}
+
+.is-history > .tl__axis .tl__line {
+  background: color-mix(in srgb, var(--hue) 32%, var(--color-paper));
+}
+
+.is-played > .tl__axis .tl__line {
+  background: var(--hue);
+}
+
+.is-myth > .tl__axis .tl__line {
+  width: 0;
+  margin-left: -0.75px;
+  border-left: 1.5px dotted var(--hue);
+}
+
+.is-later > .tl__axis .tl__line {
+  width: 0;
+  margin-left: -0.75px;
+  border-left: 1.5px dashed var(--hue);
+}
+
+.is-gap > .tl__axis .tl__line,
+.is-none > .tl__axis .tl__line {
+  display: none;
+}
+
+/* značky leží na středu prvního řádku období */
+.tl__axis > span:not(.tl__line) {
+  position: absolute;
+  left: 50%;
+  top: var(--tl-y);
+  transform: translate(-50%, -50%);
+}
+
+/* prasklina: tenká mezera v barvě papíru přes sloupec */
+.tl__crack {
+  width: calc(var(--tl-w) + 2px);
+  height: 2px;
+  background: var(--color-paper);
+  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--hue) 40%, transparent);
+}
+
+/* ryska hraného dílu: linka papíru přes sloupec s přesahem v barvě archetypu */
+.tl__part {
+  width: calc(var(--tl-w) + 10px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--hue) 0 5px, var(--color-paper) 5px calc(100% - 5px), var(--hue) calc(100% - 5px));
+}
+
+.tl__axis > .tl__part.is-below {
+  top: calc(var(--tl-y) + 6px);
+}
+
+/* fundamentální událost: tušová spára */
+.tl__fault {
+  width: calc(var(--tl-w) + 16px);
+  height: 2.5px;
+  background: var(--color-ink);
+}
+
+/* mýtický čas: kroužek na tečkované niti */
+.tl__myth {
+  width: 0.72rem;
+  height: 0.72rem;
+  border: 1.5px solid var(--hue);
+  border-radius: 50%;
+  background: var(--color-paper);
+}
+
+/* pozdější díl: kroužek nad čárkovaným výběžkem, plný = hra */
+.tl__later {
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 1.5px solid var(--hue);
+  border-radius: 50%;
+  background: var(--color-paper);
+}
+
+.tl__later.is-game {
+  background: var(--hue);
+}
+
+/* přítomnost světa: kosočtverec jako v Hlubině času */
+.tl__present {
+  width: 0.72rem;
+  height: 0.72rem;
+  background: var(--color-ink);
+  border: 2px solid var(--color-paper);
+}
+
+.tl__axis > .tl__present {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* odhad: šrafování přes sloupec kolem značky */
+.tl__est {
+  width: calc(var(--tl-w) + 12px);
+  height: 1.7rem;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--hue) 55%, transparent) 0 1px, transparent 1px 5px);
+}
+
+/* legenda: malé značky v řádku */
+.tl-glyph {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 1.1rem;
+  height: 0.75rem;
+}
+
+.tl-glyph::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: var(--tl-w, 6px);
+  margin-left: -3px;
+}
+
+.tl-glyph--game::before {
+  background: var(--hue);
+}
+
+.tl-glyph--game::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(90deg, var(--hue) 0 30%, var(--color-paper) 30% 70%, var(--hue) 70%);
+}
+
+.tl-glyph--history::before {
+  background: color-mix(in srgb, var(--hue) 32%, var(--color-paper));
+}
+
+.tl-glyph--fault::before {
+  background: color-mix(in srgb, var(--hue) 32%, var(--color-paper));
+}
+
+.tl-glyph--fault::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2.5px;
+  margin-top: -1.25px;
+  background: var(--color-ink);
+}
+
+.tl-glyph--est::before {
+  width: auto;
+  left: 0.15rem;
+  right: 0.15rem;
+  margin-left: 0;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--hue) 55%, transparent) 0 1px, transparent 1px 4px);
+}
+
+.tl-glyph--myth::before {
+  width: 0.7rem;
+  height: 0.7rem;
+  top: 50%;
+  bottom: auto;
+  margin: -0.35rem 0 0 -0.35rem;
+  box-sizing: border-box;
+  border: 1.5px solid var(--hue);
+  border-radius: 50%;
+}
+
+.tl-glyph--laterGame::before {
+  width: 0.6rem;
+  height: 0.6rem;
+  top: 50%;
+  bottom: auto;
+  margin: -0.3rem 0 0 -0.3rem;
+  border-radius: 50%;
+  background: var(--hue);
+}
+
+.tl-glyph--present::before {
+  width: 0.6rem;
+  height: 0.6rem;
+  top: 50%;
+  bottom: auto;
+  margin: -0.3rem 0 0 -0.3rem;
+  background: var(--color-ink);
+  transform: rotate(45deg);
+}
+
+/* sloupec textu se nesmí roztáhnout podle nejširší tabulky (Mass Effect: rejstříky o čtyřech sloupcích
+   dělaly článek na telefonu širší než displej a useklý byl i text časové osy); široká tabulka se posouvá do strany */
+.chronicle-scroll {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .chronicle-prose--body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* telefon a úzký displej: osa vlevo, období a stáří nad textem */
+@media (max-width: 720px) {
+  .tl {
+    --tl-y: 0.72rem;
+  }
+
+  .tl__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tl__row {
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+    grid-template-areas:
+      'axis when'
+      'axis body';
+    column-gap: 0.7rem;
+  }
+
+  .tl__when {
+    padding-bottom: 0;
+  }
+
+  .tl__body {
+    padding-bottom: 1.15rem;
+  }
+
+  .tl__axis {
+    grid-area: axis;
+  }
+
+  .tl__when {
+    grid-area: when;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.6rem;
+    margin-bottom: 0.2rem;
+    text-align: left;
+  }
+
+  .tl__body {
+    grid-area: body;
+  }
+}
+
+@media print {
+  .tl__open {
+    display: none;
+  }
+
+  /* osa a značky jsou kresba z pozadí: tisknout i s barvou */
+  .tl__axis span,
+  .tl-glyph,
+  .tl-glyph::before,
+  .tl-glyph::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* osa se smí rozdělit mezi stránky (tisk jinak nedělí obrázky a obrazce), řádek ne */
+  .tl,
+  .tl__rows {
+    break-inside: auto;
+  }
+
+  .tl__row {
+    break-inside: avoid;
+  }
+
+  .tl__head {
+    break-after: avoid;
+  }
+}

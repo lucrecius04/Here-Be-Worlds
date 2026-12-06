@@ -26,6 +26,8 @@ import {
   renamedPartHeading,
   splitCoverTitle,
 } from '../../lib/chronicle-format';
+import { matchTimeline, timelineTables, type AxisMark, type TimelineMeta } from '../../lib/timeline-axis';
+import TimelineAxis from './TimelineAxis';
 
 function rangeFromCover(title?: string, range?: string) {
   if (range) return range;
@@ -52,6 +54,10 @@ type Props = {
   resumeOnMount?: boolean;
   /** Rozměry obrázků (`/chronicles/…png` → [šířka, výška]): místo se vyhradí předem. */
   imageSizes?: Record<string, [number, number]>;
+  /** Faktografie: údaje k řádkům časové osy (značky Hlubiny času, stáří); bez nich zůstane tabulka. */
+  timeline?: TimelineMeta;
+  /** odkaz na průřez světa v Hlubině času nad časovou osou */
+  deepHref?: string;
 };
 
 /** Zvýraznění v obsahu je během skoku zamčené na cíli (jinak by při dorovnávání blikalo). */
@@ -193,6 +199,8 @@ export default function ChronicleReader({
   worldTitle,
   resumeOnMount = false,
   imageSizes,
+  timeline,
+  deepHref,
 }: Props) {
   const locale = useLocale();
   const desk = useReaderDesk();
@@ -203,6 +211,16 @@ export default function ChronicleReader({
   const scrollRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef('');
   const formatted = useMemo(() => formatChronicleMarkdown(markdown), [markdown]);
+  // časové osy Faktografie: tabulka → osa, když údaje sedí na řádky v kronice (jinak zůstane tabulka)
+  const axes = useMemo(() => {
+    if (variant !== 'appendices' || !timeline) return null;
+    const tables = timelineTables(formatted);
+    const matched = matchTimeline(tables, timeline);
+    if (!matched) return null;
+    const legend = [...new Set(matched.flat().flatMap((r) => r.marks))] as AxisMark[];
+    const est = matched.flat().some((r) => r.est);
+    return { byLine: new Map(tables.map((tb, i) => [tb.line, { table: tb, rows: matched[i], first: i === 0 }])), legend, est };
+  }, [variant, timeline, formatted]);
   const cover = coverTitle ? splitCoverTitle(coverTitle) : null;
   const range = rangeFromCover(coverTitle, coverRange);
   const tocSource = variant === 'narrative' ? markdown : formatted;
@@ -377,6 +395,19 @@ export default function ChronicleReader({
         h2: ({ children }) => headingEl('h2', children),
         h3: ({ children }) => headingEl('h3', children),
         hr: () => <Ornament />,
+        table: ({ node, children }) => {
+          const axis = axes?.byLine.get(node?.position?.start.line ?? -1);
+          if (!axis) return <table>{children}</table>;
+          return (
+            <TimelineAxis
+              table={axis.table}
+              rows={axis.rows}
+              legend={axis.first ? axes!.legend : null}
+              legendEst={axes!.est}
+              deepHref={axis.first ? deepHref : undefined}
+            />
+          );
+        },
         strong: ({ children }) => <strong>{children}</strong>,
         img: ({ src = '', alt = '' }) => {
           const path = typeof src === 'string' ? src : '';
@@ -419,7 +450,7 @@ export default function ChronicleReader({
       {formatted}
     </ReactMarkdown>
     ),
-    [formatted, locale, imageSizes],
+    [formatted, locale, imageSizes, axes, deepHref],
   );
 
   return (

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { LocalizedString, World } from '../../schemas/world';
 import { withBase } from '../../lib/base-url';
+import type { TimelineMeta } from '../../lib/timeline-axis';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import type { ChapterAccent } from '../../lib/worlds';
@@ -46,6 +47,8 @@ type Props = {
   seaNarrow?: SeaView | null;
   deep?: DeepBand | null;
   kinDots?: KinDot[];
+  /** Časová osa Faktografie: značky Hlubiny času a stáří k řádkům tabulky (timeline-axis-data.ts). */
+  timeline?: TimelineMeta;
 };
 
 export default function WorldPageShell({
@@ -68,6 +71,7 @@ export default function WorldPageShell({
   sea = null,
   seaNarrow = null,
   deep = null,
+  timeline,
   kinDots = [],
 }: Props) {
   const locale = useLocale();
@@ -424,6 +428,8 @@ export default function WorldPageShell({
             <ChronicleReader
               imageSizes={imageSizes}
               markdown={parts.appendices}
+              timeline={timeline}
+              deepHref={withBase(base, `/hlubina-casu/?svet=${world.id}`)}
               variant="appendices"
               showToc={false}
               showCover={false}
