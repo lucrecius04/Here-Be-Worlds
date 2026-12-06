@@ -50,6 +50,10 @@ export const WORLD_IMAGES: Record<string, number> = {
   'resident-evil': 2,
   'tides-of-numenera': 2,
   'dragon-age': 2,
+  'path-of-exile': 2,
+  pathfinder: 2,
+  doom: 2,
+  halo: 2,
 };
 
 function versioned(base: string, path: string): string {
