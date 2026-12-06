@@ -17,6 +17,8 @@ import type { DeepBand, KinDot, SeaView } from '../../lib/world-visuals';
 import SimilarWorlds, { type ChapterAccentMap, type RelatedItem } from './SimilarWorlds';
 import WorldJourneys, { type WorldJourney } from './WorldJourneys';
 import ChronicleReader from '../chronicle/ChronicleReader';
+import ChronicleEnd, { type ChronicleRelative } from '../chronicle/ChronicleEnd';
+import { chronicleGlossary } from '../../lib/actor-links';
 import { touchRecent } from '../../lib/reader-desk';
 import { BAR_HIDES_QUERY, useMediaQuery, usePageFlow } from '../../lib/page-flow';
 
@@ -52,6 +54,8 @@ type Props = {
   timeline?: TimelineMeta;
   /** Klíčoví aktéři rozdělení na text a odkazy na hesla Faktografie (české znění). */
   actors?: ActorSegments[] | null;
+  /** Dočteno: nejbližší příbuzný s názvem jeho kroniky. */
+  chronicleRelative?: ChronicleRelative | null;
 };
 
 export default function WorldPageShell({
@@ -67,6 +71,7 @@ export default function WorldPageShell({
   related = [],
   chapterAccents = {},
   journeys = [],
+  chronicleRelative = null,
   imageSizes,
   invite = null,
   triadPeers = null,
@@ -279,6 +284,12 @@ export default function WorldPageShell({
     [chronicle?.markdown],
   );
 
+  // marginálie kroniky: hesla Faktografie se složí v prohlížeči z už načtené kroniky (stránka je nenese dvakrát)
+  const glossary = useMemo(
+    () => (mode === 'chronicle' && chronicle?.markdown ? chronicleGlossary(chronicle.markdown, [world.gameTitle.cs ?? '', world.gameTitle.en]) : []),
+    [mode === 'chronicle', chronicle?.markdown],
+  );
+
   const chapterVars = chapterAccent
     ? ({
         '--chapter-hue-light': chapterAccent.light,
@@ -441,6 +452,17 @@ export default function WorldPageShell({
             worldTitle={world.gameTitle}
             resumeOnMount={resume && !hashTarget}
             scrollToId={hashTarget}
+            glossary={glossary}
+            ending={
+              <ChronicleEnd
+                base={base}
+                chronicleTitle={world.chronicleTitle}
+                journey={journeys.find((j) => j.image) ?? journeys[0]}
+                relative={chronicleRelative}
+                selfAccent={chapterAccent}
+                onOpen={(view) => openView(view)}
+              />
+            }
           />
         ) : mode === 'appendices' ? (
           parts.appendices ? (

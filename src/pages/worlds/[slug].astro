@@ -49,6 +49,18 @@ const related = resolveRelatedWorlds(world, kinWorlds, themeLabels, baseUrl).map
   ...item,
   ...(item.id ? relatedBonds(world.id, item.id) ?? {} : {}),
 }));
+// Dočteno (závěr kroniky): nejbližší příbuzný s názvem jeho kroniky
+const closest = related.find((r) => r.id && r.level);
+const closestWorld = closest ? kinWorlds.find((w) => w.id === closest.id) : undefined;
+const chronicleRelative = closest && closestWorld
+  ? {
+      id: closestWorld.id,
+      title: closestWorld.gameTitle,
+      chronicle: closestWorld.chronicleTitle,
+      level: closest.level as number,
+      accent: chapters.find((c) => c.id === closestWorld.chapterId)?.accent ?? { light: 'currentColor', dark: 'currentColor' },
+    }
+  : null;
 const chapterAccents = Object.fromEntries(chapters.map((c) => [c.id, { ...c.accent, title: c.title }]));
 
 // Putování, kterými svět prochází (záložka Putování): trasa světů v barvách archetypů.
@@ -173,5 +185,6 @@ const memory = kinFacts
     seaNarrow={seaNarrow}
     deep={deep}
     kinDots={kinDots}
+    chronicleRelative={chronicleRelative}
   />
 </BaseLayout>

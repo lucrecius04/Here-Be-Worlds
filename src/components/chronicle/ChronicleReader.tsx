@@ -30,6 +30,9 @@ import { matchTimeline, stripTimelineFigures, timelineTables, type AxisMark, typ
 import TimelineAxis from './TimelineAxis';
 import { AppendixContext, IndexBar, IndexTable, SectionWrap } from './AppendixIndex';
 import { SectionNote, SignatureNote, ToolNote, anatomyAssignments, toolLines } from './AnatomyNotes';
+import { GlossRef, GlossSheet, glossEntries, useMarginFit } from './Marginalia';
+import { remarkGlossary } from '../../lib/remark-glossary';
+import type { Candidate } from '../../lib/glossary-match';
 import { matchesQuery, sectionTables, splitAppendix, timelineSearch, type IndexTableData } from '../../lib/appendix-index';
 
 function rangeFromCover(title?: string, range?: string) {
@@ -61,6 +64,10 @@ type Props = {
   timeline?: TimelineMeta;
   /** odkaz na průřez světa v Hlubině času nad časovou osou */
   deepHref?: string;
+  /** Kronika: hesla Faktografie pro marginálie (první zmínka v textu, dávka E, bod 15). */
+  glossary?: Candidate[];
+  /** Kronika: závěr za posledním oddílem (Dočteno, dávka E, bod 17). */
+  ending?: ReactNode;
 };
 
 /** Zvýraznění v obsahu je během skoku zamčené na cíli (jinak by při dorovnávání blikalo). */
@@ -211,6 +218,8 @@ export default function ChronicleReader({
   imageSizes,
   timeline,
   deepHref,
+  glossary,
+  ending,
 }: Props) {
   const locale = useLocale();
   const desk = useReaderDesk();
@@ -221,6 +230,14 @@ export default function ChronicleReader({
   const scrollRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef('');
   const formatted = useMemo(() => formatChronicleMarkdown(markdown), [markdown]);
+  // marginálie: hesla Faktografie téže kroniky, první zmínka v textu (jen kronika, ne Přílohy a rozbor)
+  const gloss = useMemo(() => {
+    if (variant !== 'narrative' || !glossary?.length) return null;
+    return { entries: glossEntries(glossary), plugin: remarkGlossary(glossary) };
+  }, [variant, glossary]);
+  const [glossOpen, setGlossOpen] = useState<string | null>(null);
+  const articleRef = useRef<HTMLElement | null>(null);
+  useMarginFit(articleRef, Boolean(gloss), gloss);
   // časové osy Faktografie: tabulka → osa, když údaje sedí na řádky v kronice (jinak zůstane tabulka)
   const axes = useMemo(() => {
     if (variant !== 'appendices' || !timeline) return null;
@@ -529,6 +546,12 @@ export default function ChronicleReader({
           );
         },
         strong: ({ children }) => <strong>{children}</strong>,
+        span: ({ node: _node, className, children, ...rest }) => {
+          const id = (rest as Record<string, unknown>)['data-id'];
+          const entry = typeof id === 'string' && String(className).includes('mg-ref') ? gloss?.entries.get(id) : undefined;
+          if (entry) return <GlossRef entry={entry} onOpen={setGlossOpen}>{children}</GlossRef>;
+          return <span className={className}>{children}</span>;
+        },
         img: ({ src = '', alt = '' }) => {
           const path = typeof src === 'string' ? src : '';
           // Rozměry z doby sestavení: líně načtený obrázek drží místo, text pod čtenářem neodjede.
@@ -566,7 +589,7 @@ export default function ChronicleReader({
           );
         },
       }) as Components,
-    [locale, imageSizes, axes, deepHref, indexByLine, tools, variant, worldId],
+    [locale, imageSizes, axes, deepHref, indexByLine, tools, variant, worldId, gloss],
   );
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -589,13 +612,13 @@ export default function ChronicleReader({
     }
     return {
       intro: (
-        <ReactMarkdown remarkPlugins={[remarkGfm]} components={makeComponents(0)}>
+        <ReactMarkdown remarkPlugins={gloss ? [remarkGfm, gloss.plugin] : [remarkGfm]} components={makeComponents(0)}>
           {formatted}
         </ReactMarkdown>
       ),
       sections: null,
     };
-  }, [formatted, appendix, makeComponents]);
+  }, [formatted, appendix, makeComponents, gloss]);
 
   return (
     <div
@@ -651,8 +674,9 @@ export default function ChronicleReader({
           )
         ) : null}
         <article
+          ref={articleRef}
           lang={locale}
-          className={`chronicle-prose chronicle-prose--body chronicle-prose--${variant}${showToc ? '' : ' chronicle-prose--wide'}`}
+          className={`chronicle-prose chronicle-prose--body chronicle-prose--${variant}${showToc ? '' : ' chronicle-prose--wide'}${gloss ? ' has-margins' : ''}`}
         >
           {prose.intro}
           {appendix && prose.sections ? (
@@ -679,7 +703,11 @@ export default function ChronicleReader({
             </>
           ) : null}
         </article>
+        {ending}
       </div>
+      {glossOpen && gloss?.entries.get(glossOpen) ? (
+        <GlossSheet entry={gloss.entries.get(glossOpen)!} onClose={() => setGlossOpen(null)} />
+      ) : null}
       {zoom ? <PlateZoom src={zoom.src} alt={zoom.alt} onClose={() => setZoom(null)} /> : null}
     </div>
   );

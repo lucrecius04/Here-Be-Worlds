@@ -2170,3 +2170,347 @@ html[data-theme='dark'] .chronicle-zoom img {
     display: none;
   }
 }
+
+/* ── Marginálie kroniky (dávka E, bod 15, 2026-12-07) ─────────────────────────────────────────
+   První zmínka postavy, místa, frakce nebo pojmu, které mají heslo ve Faktografii: tečkované podtržení
+   v textu a na počítači poznámka na pravém okraji ve výšce řádku (druh, heslo, první věta výkladu).
+   Pod 1261 px poznámka na okraji není a klepnutí na jméno otevře list zespodu. */
+.mg-anchor {
+  display: inline;
+}
+
+.mg-ref {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, var(--hue, var(--color-accent)) 70%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+
+.mg-ref:hover,
+.mg-ref:focus-visible,
+.mg-anchor:hover .mg-ref {
+  color: var(--color-ink);
+  text-decoration-style: solid;
+  text-decoration-color: var(--hue, var(--color-accent));
+}
+
+.mg-note {
+  display: none;
+}
+
+@media (min-width: 1261px) {
+  .mg-note {
+    float: right;
+    clear: right;
+    display: block;
+    box-sizing: border-box;
+    width: 13.5rem;
+    margin: 0.3rem -16.25rem 0.9rem 2.75rem;
+    padding: 0.45rem 0 0;
+    border-top: 1px solid color-mix(in srgb, var(--hue, var(--color-accent)) 55%, var(--color-line));
+    font-family: var(--font-text);
+    font-size: 0.8rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.42;
+    letter-spacing: 0;
+    text-indent: 0;
+    text-align: left;
+    color: var(--color-ink-muted);
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .mg-note > * {
+    display: block;
+  }
+
+  .mg-anchor.is-far .mg-note {
+    display: none;
+  }
+
+  .mg-anchor:hover .mg-note {
+    color: var(--color-ink);
+    border-top-color: var(--hue, var(--color-accent));
+  }
+}
+
+.mg-note__kind {
+  margin-bottom: 0.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--hue, var(--color-accent));
+}
+
+.mg-note__term {
+  margin-bottom: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+/* list zespodu (telefon, užší okno) */
+.mg-sheet {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 0;
+  box-sizing: border-box;
+  width: min(100%, 34rem);
+  transform: translateX(-50%);
+  padding: 1rem 1.25rem calc(1.1rem + env(safe-area-inset-bottom));
+  border-top: 3px solid var(--hue, var(--color-accent));
+  background: var(--color-band);
+  color: var(--color-ink);
+  box-shadow: 0 -0.5rem 2rem rgb(0 0 0 / 0.18);
+  animation: mg-sheet-in 0.22s ease-out;
+}
+
+@keyframes mg-sheet-in {
+  from {
+    transform: translate(-50%, 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-sheet {
+    animation: none;
+  }
+}
+
+.mg-sheet .mg-note__kind {
+  display: block;
+}
+
+.mg-sheet__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.mg-sheet__term {
+  margin: 0.15rem 2rem 0.35rem 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mg-sheet__text {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.mg-sheet__go {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.mg-sheet__go:hover {
+  text-decoration: underline;
+}
+
+@media print {
+  .mg-note,
+  .mg-sheet {
+    display: none !important;
+  }
+
+  .mg-ref {
+    text-decoration: none;
+  }
+}
+
+/* ── Dočteno: závěr kroniky (dávka E, bod 17, 2026-12-07) ─────────────────────────────────────
+   Zadní desky spisu: tónovaný pás s linkou v barvě archetypu, nadpis a tři cesty dál ve sloupcích
+   se svislými linkami (jako Tři cesty na titulní straně). */
+.ce {
+  box-sizing: border-box;
+  max-width: 43rem;
+  margin: 4.5rem 0 2rem;
+  padding: 2.25rem 2.5rem 2.5rem;
+  border-top: 3px solid var(--hue, var(--color-accent));
+  background: var(--color-band);
+}
+
+.ce__kicker {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hue, var(--color-accent));
+}
+
+.ce__title {
+  margin: 0 0 1.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.ce__ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1.75rem 0;
+}
+
+.ce__way {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0 1.5rem;
+  border-left: 1px solid var(--color-line);
+}
+
+.ce__way:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.ce__way:last-child {
+  padding-right: 0;
+}
+
+.ce__label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.ce__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-decoration: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.ce__name {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color 0.15s;
+}
+
+.ce__link:hover .ce__name,
+.ce__link:focus-visible .ce__name {
+  color: var(--color-accent);
+}
+
+.ce__desc {
+  font-family: var(--font-text);
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.ce__go {
+  margin-top: auto;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.ce__go span {
+  display: inline-block;
+  transition: transform 0.15s;
+}
+
+.ce__go:hover span {
+  transform: translateX(0.2rem);
+}
+
+.ce__img {
+  width: 100%;
+  max-width: 13rem;
+}
+
+/* na počítači s marginálemi zadní desky zarovnané s textem a přes okraj s poznámkami */
+@media (min-width: 1261px) {
+  .chronicle-prose--narrative + .ce {
+    width: calc(43rem + 16.25rem);
+    max-width: 100%;
+  }
+}
+
+.ce__kin {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-ink);
+}
+
+.ce__kin .kin-pair,
+.ce__kin svg {
+  flex: none;
+  width: 2.4rem;
+  height: auto;
+}
+
+@media (max-width: 720px) {
+  .ce {
+    margin: 3rem calc(-1 * var(--frame-pad-x, 1rem)) 0;
+    padding: 1.75rem var(--frame-pad-x, 1rem) 2rem;
+  }
+
+  .ce__ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ce__way {
+    padding: 1.4rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .ce__way:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+@media print {
+  .ce {
+    display: none;
+  }
+}

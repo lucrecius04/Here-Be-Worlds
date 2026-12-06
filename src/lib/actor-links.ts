@@ -7,14 +7,11 @@
 import type { World } from '../schemas/world';
 import { formatChronicleMarkdown } from './chronicle-format';
 import { splitChronicleMarkdown } from './chronicle-toc';
-import { czStem, foldCz } from './cz-stem';
+import { foldCz } from './cz-stem';
 import { sectionTables, splitAppendix, type IndexKind } from './appendix-index';
 
-export type ActorLink = { text: string; id: string; term: string; note: string };
-/** Aktér rozdělený na kousky textu a odkazy na hesla. */
-export type ActorSegments = Array<string | ActorLink>;
-
-type Candidate = { id: string; term: string; note: string; stems: string[]; kind: IndexKind; len: number; alias?: string; proper?: boolean };
+import { linkActor, type ActorSegments, type Candidate } from './glossary-match';
+export { linkActor, type ActorLink, type ActorSegments, type Candidate } from './glossary-match';
 
 /** Tituly, které samy o sobě nejsou jméno postavy. */
 const TITLES = new Set(
@@ -25,12 +22,9 @@ const TITLES = new Set(
 const HEADS = new Set(['bratrstvo', 'rad', 'cisarstvi', 'projekt', 'mestecko', 'vesnice', 'kmen', 'koalice', 'opatstvi', 'akademie', 'skola']);
 const TAILS = new Set(['corporation', 'science', 'industries', 'inc']);
 
-const KIND_RANK: Partial<Record<IndexKind, number>> = { people: 0, factions: 1, places: 2, other: 3, terms: 4 };
-
 const plain = (s: string) => s.replace(/\*\*|__|\*|_|`/g, '').replace(/\s+/g, ' ').trim();
 
-/** Klíč slova pro porovnání: kmen, u krátkých slov celé slovo bez diakritiky. */
-const key = (w: string) => czStem(w) || foldCz(w).replace(/[^a-z0-9]/g, '');
+import { key } from './glossary-match';
 
 /** První věta výkladu (popisek při najetí); delší se zkrátí na hranici slova. */
 export function firstSentence(text: string, max = 180): string {
@@ -41,7 +35,8 @@ export function firstSentence(text: string, max = 180): string {
   return s.replace(/\.$/, '');
 }
 
-function candidates(markdown: string): Candidate[] {
+/** Hesla Faktografie (postavy, frakce, místa, pojmy) jako kandidáti na shodu jmen; jen při sestavení. */
+export function candidates(markdown: string, noteMax = 180): Candidate[] {
   const { sections } = splitAppendix(formatChronicleMarkdown(splitChronicleMarkdown(markdown).appendices));
   const used = new Set<string>();
   const out: Candidate[] = [];
@@ -51,7 +46,7 @@ function candidates(markdown: string): Candidate[] {
     for (const t of tables) {
       for (const e of t.entries) {
         const term = plain(e.term);
-        const note = e.body[0]?.value ? firstSentence(e.body[0].value) : '';
+        const note = e.body[0]?.value ? firstSentence(e.body[0].value, noteMax) : '';
         // hlavní jméno bez závorky a jména v závorce, varianty za lomítkem (Samuel Hayden / Samur Maykr),
         // jméno bez titulu (Doktorka Elisabet Sobecková) a s přezdívkou (Clifford „Cliff“ Unger)
         const main = term.replace(/\s*\(.*?\)\s*/g, ' ').trim();
@@ -115,47 +110,6 @@ function candidates(markdown: string): Candidate[] {
   return out.filter((c) => !c.alias || ((owners.get(c.stems[0])?.size ?? 0) === 1 && !plainStems.has(c.stems[0])));
 }
 
-/** Rozdělí aktéra na text a odkazy: najde nejdelší jména hesel jako souvislou řadu slov. */
-export function linkActor(actor: string, cands: Candidate[]): ActorSegments {
-  const tokens = [...actor.matchAll(/[\p{L}\p{N}'’]+/gu)].map((m) => ({ text: m[0], at: m.index ?? 0, key: key(m[0]) }));
-  type Hit = { from: number; to: number; c: Candidate };
-  const hits: Hit[] = [];
-  for (const c of cands) {
-    for (let i = 0; i + c.stems.length <= tokens.length; i++) {
-      if (!c.stems.every((s, k) => tokens[i + k].key === s)) continue;
-      // samotné vlastní jméno: slovo aspoň o 4 písmenech a v heslu nesmí být ohnuté víc než v aktérovi
-      // („ADVENT“ nenajde „Mluvčí ADVENTu“, „Far Zenith“ nenajde „Ted Faro“)
-      if (c.alias) {
-        const w = foldCz(tokens[i].text);
-        if (w.length < 4 || c.alias.length > w.length || (c.alias.length === w.length && c.alias !== w)) continue;
-      }
-      if (c.proper && !/^[\p{Lu}\p{N}]/u.test(tokens[i].text)) continue;
-      hits.push({ from: i, to: i + c.stems.length - 1, c });
-    }
-  }
-  // nejdelší jména první, při stejné délce postavy před frakcemi, místy a pojmy; bez překryvů
-  hits.sort((a, b) => b.c.len - a.c.len || (KIND_RANK[a.c.kind] ?? 9) - (KIND_RANK[b.c.kind] ?? 9));
-  const taken: Hit[] = [];
-  for (const h of hits) {
-    if (taken.some((t) => !(h.to < t.from || h.from > t.to))) continue;
-    // stejné heslo smí mít víc odkazů jen u složeného hesla („UI Helios a Daedalus“ → Daedalus, Icarus a Helios)
-    if (taken.some((t) => t.c.id === h.c.id && t.c.term === h.c.term && !/,| a /.test(h.c.term))) continue;
-    taken.push(h);
-  }
-  taken.sort((a, b) => a.from - b.from);
-  const out: ActorSegments = [];
-  let at = 0;
-  for (const h of taken) {
-    const start = tokens[h.from].at;
-    const end = tokens[h.to].at + tokens[h.to].text.length;
-    if (start > at) out.push(actor.slice(at, start));
-    out.push({ text: actor.slice(start, end), id: h.c.id, term: h.c.term, note: h.c.note });
-    at = end;
-  }
-  if (at < actor.length) out.push(actor.slice(at));
-  return out;
-}
-
 /** Aktéři světa (české znění karty) rozdělení na text a odkazy na hesla Faktografie. */
 export function actorLinks(world: World, markdown: string): ActorSegments[] | null {
   const actors = world.metadata.keyActors.cs ?? world.metadata.keyActors.en;
@@ -165,4 +119,19 @@ export function actorLinks(world: World, markdown: string): ActorSegments[] | nu
     .split(/\s+·\s+/)
     .filter(Boolean)
     .map((a) => linkActor(a, cands));
+}
+
+/**
+ * Marginálie kroniky (dávka E, bod 15): hesla Faktografie jako kandidáti pro první zmínku v textu kroniky
+ * (bez díla a časové osy, s kratší první větou; název hry s rokem v závorce označí remark-glossary jako dílo). Skládá se v prohlížeči z už načtené kroniky. Jednoslovná
+ * část složeného hesla se vynechá: v próze bývá dvojznačná („Lothricu“ = království, ne princ z hesla
+ * „Lothric a Lorian“); aktérům na kartě dál pomáhá.
+ */
+export function chronicleGlossary(markdown: string, exclude: string[] = []): Candidate[] {
+  if (!markdown) return [];
+  // název hry v próze bývá série, ne heslo („Mass Effect“ ≠ Efekt hmotnosti)
+  const titles = new Set(
+    exclude.map((x) => x.replace(/^the\s+/i, '').split(/[\s,:–-]+/).filter(Boolean).map(key).join(' ')),
+  );
+  return candidates(markdown, 120).filter((c) => !c.proper && !titles.has(c.stems.join(' ')));
 }
