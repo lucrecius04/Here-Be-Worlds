@@ -46,6 +46,10 @@ export const WORLD_IMAGES: Record<string, number> = {
   horizon: 2,
   pathologic: 2,
   inscryption: 2,
+  xenoblade: 2,
+  'resident-evil': 2,
+  'tides-of-numenera': 2,
+  'dragon-age': 2,
 };
 
 function versioned(base: string, path: string): string {
