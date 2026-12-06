@@ -2,7 +2,7 @@
 
 Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje `CLAUDE.md`. Tady je jen to, co z něj nevyčteš: rozpracované a odložené věci, nápady čekající na rozhodnutí a tipy k prostředí. Po větším kusu práce soubor aktualizovat, hotové položky mazat.
 
-Naposledy aktualizováno: 2026-12-05.
+Naposledy aktualizováno: 2026-12-07.
 
 ## Rozpracováno: stránka světa (od 2026-12-05)
 
@@ -10,10 +10,10 @@ Rozbor a 24 návrhů v Claude Docs „Detail světa — rozbor a návrhy“ (htt
 - **A · Karta mluví** (hotovo 2026-12-05): 6 pozvánka do kroniky · 7 příšera pod triádou · 8 „také: …“ u typů triády · 9 podpis Poetiky · 11 kratší karta na telefonu · 4 záložky na telefonu · 16 obrázky kroniky jako přílohy.
 - **B · Svět v obrazech** (hotovo 2026-12-05): 1 + 5 ostrov světa (`islandShape`) jako znak v hlavičce a ve staženém pruhu · 12 pás Hlubiny světa (vodorovný sloupec, navázat na údaj Historická hloubka, majitel) + 21 vraky v něm s odkazem do kroniky · 13 Příbuzenstvo s výřezem Moře a znaky příbuznosti · 14 řada všech příbuzných · 2 akce v hlavičce (Srovnat · Na Moři · Sdílet).
 - **C · Faktografie:** 18 časová osa jako osa se značkami Hlubiny (hotovo 2026-12-06, `timeline-rows.json` páruje řádky kronik s událostmi Hlubiny; otevřená otázka pro majitele: Silent Hill: Origins je v Hlubině jako díl u upálení Alessy, na ose má rysku řádek Origins) · 19 rejstříky bez tabulek, obsah a hledání (hotovo 2026-12-06: hesla s kotvami `heslo-…`, lišta oddílů a Hledat v rejstříku) · 10 aktéři z karty jako odkazy na hesla (hotovo 2026-12-06, `actor-links.ts`). **Dávka C je celá hotová.**
-- **D · Anatomie:** 20 obsah vlevo a data na okraji (typy triády, druh tajemství, kruh a způsob u nástrojů).
+- **D · Anatomie:** 20 obsah vlevo a data na okraji (hotovo 2026-12-07, `AnatomyNotes.tsx`).
 - **E · Kronika:** 15 marginálie z rejstříků Faktografie · 17 závěr Dočteno.
 - **F · Dokončení:** 3 Nově zmapováno · 22 Proplout po Moři u putování · 24 karta světa jako obrázek · nakonec 23 list světa k tisku (majitel: až bude karta hotová).
-- **Obrázky světů** (2026-12-05): alegorie jádra nebo hříchu v kartě světa mezi jádrem a profilem (podobu majitel vybral, ostatní varianty smazané); zatím 4 světy po dvou variantách (`?obrazek=2`), výběr variant čeká na majitele, pak náměty pro ostatní světy po dávkách (`docs/obrazky-putovani.md` → Obrázky světů). Obrázky putování jsou od 2026-12-05 všechny zesvětlené stejným postupem (`scripts/lighten-trail-image.py`, jen z originálu).
+- **Obrázky světů** (2026-12-05 až 2026-12-06): hotovo, všech 43 světů má dvě varianty (`?obrazek=2`), první vybral majitel; postup a náměty v `docs/obrazky-putovani.md` → Obrázky světů. Obrázky putování jsou od 2026-12-05 všechny zesvětlené stejným postupem (`scripts/lighten-trail-image.py`, jen z originálu).
 - Majitelův nápad: obrys ostrova v kreslířském stylu obrázků putování (zkusit později u pár světů; riziko, že se rozejde s Mořem). Překreslení klíčových schémat kronik do stylu atlasu odloženo.
 
 ## Co se dělalo 2026-12-04: Moře po testu majitele

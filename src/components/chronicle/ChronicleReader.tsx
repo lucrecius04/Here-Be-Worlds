@@ -29,6 +29,7 @@ import {
 import { matchTimeline, stripTimelineFigures, timelineTables, type AxisMark, type TimelineMeta } from '../../lib/timeline-axis';
 import TimelineAxis from './TimelineAxis';
 import { AppendixContext, IndexBar, IndexTable, SectionWrap } from './AppendixIndex';
+import { SectionNote, SignatureNote, ToolNote, anatomyAssignments, toolLines } from './AnatomyNotes';
 import { matchesQuery, sectionTables, splitAppendix, timelineSearch, type IndexTableData } from '../../lib/appendix-index';
 
 function rangeFromCover(title?: string, range?: string) {
@@ -234,10 +235,25 @@ export default function ChronicleReader({
   const cover = coverTitle ? splitCoverTitle(coverTitle) : null;
   const range = rangeFromCover(coverTitle, coverRange);
   const tocSource = variant === 'narrative' ? markdown : formatted;
-  const toc = useMemo(
-    () => (showToc ? extractChronicleToc(tocSource) : []),
-    [tocSource, showToc],
-  );
+  const toc = useMemo(() => {
+    if (!showToc) return [];
+    // Anatomie vyprávění (dávka D, bod 20): obsah z číslovaných oddílů rozboru a Zdrojů
+    if (variant === 'analysis') {
+      return formatted
+        .split('\n')
+        .map((l) => /^##\s+(.+?)\s*$/.exec(l)?.[1] ?? '')
+        .filter((h) => /^\d+\.\s/.test(h) || /^zdroje a literatura$/i.test(h))
+        .map((h) => ({ id: slugifyChronicleHeading(h), label: h, title: '', kind: 'section' as const }));
+    }
+    return extractChronicleToc(tocSource);
+  }, [tocSource, showToc, variant, formatted]);
+  // Anatomie: nástroje oddílu 5 v pořadí `narrative-tools.json` (když počet nesedí, poznámky se nekreslí)
+  const tools = useMemo(() => {
+    if (variant !== 'analysis' || !worldId) return null;
+    const list = anatomyAssignments(worldId);
+    const lines = toolLines(formatted);
+    return list.length && lines.size === list.length ? { list, lines } : null;
+  }, [variant, worldId, formatted]);
   const trackProgress = variant === 'narrative' && Boolean(worldId && worldTitle);
   const saved =
     SHOW_READING_PROGRESS &&
@@ -368,11 +384,30 @@ export default function ChronicleReader({
         : renamed === 'analysis'
           ? uiT('world.viewAnalysis', locale)
           : children;
-    return (
+    const heading = (
       <Tag id={slugifyChronicleHeading(text)} className={className}>
         {label}
       </Tag>
     );
+    // Anatomie vyprávění: údaje z dat na okraji (podpis světa nahoře, typy triády u oddílů 1, 2 a 4)
+    if (variant === 'analysis' && worldId) {
+      if (renamed === 'analysis')
+        return (
+          <>
+            {heading}
+            <SignatureNote worldId={worldId} />
+          </>
+        );
+      const n = kind === 'numbered' ? Number(/^\s*(\d+)\./.exec(nodesToText(children))?.[1]) : NaN;
+      if (n === 1 || n === 2 || n === 4)
+        return (
+          <>
+            {heading}
+            <SectionNote worldId={worldId} n={n} />
+          </>
+        );
+    }
+    return heading;
   };
 
   /* Text kroniky se vykreslí jen při změně obsahu nebo jazyka. Dřív se při každé změně aktivní
@@ -464,6 +499,14 @@ export default function ChronicleReader({
               <p className={quoted ? 'chronicle-epigraph' : 'chronicle-italic'}>{children}</p>
             );
           }
+          const tool = tools?.lines.get((node?.position?.start.line ?? -1000) + offset);
+          if (tool !== undefined)
+            return (
+              <>
+                <ToolNote a={tools!.list[tool]} />
+                <p>{children}</p>
+              </>
+            );
           return <p>{children}</p>;
         },
         h2: ({ children }) => headingEl('h2', children),
@@ -523,7 +566,7 @@ export default function ChronicleReader({
           );
         },
       }) as Components,
-    [locale, imageSizes, axes, deepHref, indexByLine],
+    [locale, imageSizes, axes, deepHref, indexByLine, tools, variant, worldId],
   );
 
   // eslint-disable-next-line react-hooks/exhaustive-deps

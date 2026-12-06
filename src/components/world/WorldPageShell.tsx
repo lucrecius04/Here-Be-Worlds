@@ -462,7 +462,8 @@ export default function WorldPageShell({
             imageSizes={imageSizes}
             markdown={parts.analysis}
             variant="analysis"
-            showToc={false}
+            worldId={world.id}
+            showToc
             showCover={false}
             scrollToId={
               analysisAnchor ? findAnalysisHeadingId(parts.analysis, analysisAnchor) : hashTarget
