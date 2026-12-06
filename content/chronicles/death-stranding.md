@@ -211,13 +211,13 @@ V současnosti (na podzim roku 2026), necelý rok po desátém výročí založe
 
 ### Hry a adaptace
 
-| Dílo | Rok | Platforma / tvůrci | Obsah |
+| Dílo | Rok | Studio / platforma | Obsah |
 | --- | --- | --- | --- |
-| Death Stranding | 2019 | PlayStation 4 | První díl, Sam propojí Ameriku |
-| Death Stranding (PC) | 2020 | PC, vydavatel 505 Games | Verze pro osobní počítače |
-| Death Stranding Director’s Cut | 2021 | PlayStation 5, později PC a Xbox | Rozšířená verze prvního dílu |
-| Death Stranding 2: On the Beach | 2025 | PlayStation 5 | Mexiko, Austrálie, loď Magellan |
-| Death Stranding 2 (PC) | 2026 | PC, port Nixxes | Verze pro osobní počítače (19. 3. 2026) |
+| Death Stranding | 2019 | Kojima Productions, PlayStation 4 | První díl, Sam propojí Ameriku |
+| Death Stranding (PC) | 2020 | Kojima Productions, PC (vydavatel 505 Games) | Verze pro osobní počítače |
+| Death Stranding Director’s Cut | 2021 | Kojima Productions, PlayStation 5, později PC a Xbox | Rozšířená verze prvního dílu |
+| Death Stranding 2: On the Beach | 2025 | Kojima Productions, PlayStation 5 | Mexiko, Austrálie, loď Magellan |
+| Death Stranding 2 (PC) | 2026 | Kojima Productions, PC (port Nixxes) | Verze pro osobní počítače (19. 3. 2026) |
 | Death Stranding Mosquito | v přípravě | animovaný film (Guzikowski, Mijamoto) | Původní příběh ze světa hry |
 | Death Stranding (film) | v přípravě | hraný film A24 (Sarnoski) | Nová kapitola s novými postavami |
 

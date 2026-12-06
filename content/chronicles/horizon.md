@@ -195,16 +195,16 @@ V současnosti (v roce 2026) stojí svět Aloy na prahu vyvrcholení. Zatímco p
 
 ### Hry a adaptace
 
-| Dílo | Rok | Platforma / forma | Obsah |
+| Dílo | Rok | Studio / platforma | Obsah |
 | --- | --- | --- | --- |
-| Horizon Zero Dawn | 2017 | PS4 (PC 2020) | Aloy, HADES a pravda o Zero Dawn (3040) |
-| The Frozen Wilds | 2017 | rozšíření | Banukové a Yellowstone |
-| Horizon Forbidden West | 2022 | PS4, PS5 (PC 2024) | GAIA, Zenitové a Nemesis (3041) |
-| Horizon Call of the Mountain | 2023 | PS VR2 | Vedlejší příběh ze Slunečního království |
-| Burning Shores | 2023 | rozšíření | Los Angeles, Walter Londra a Seyka |
-| Horizon Zero Dawn Remastered | 2024 | PS5, PC | Remaster prvního dílu |
-| LEGO Horizon Adventures | 2024 | PS5, PC, Switch | Rodinné převyprávění prvního dílu |
-| Horizon Hunters Gathering | ohlášeno 2026 | PS5, PC | Kooperativní online lov strojů |
+| Horizon Zero Dawn | 2017 | Guerrilla Games, PS4 (PC 2020) | Aloy, HADES a pravda o Zero Dawn (3040) |
+| The Frozen Wilds | 2017 | Guerrilla Games, rozšíření | Banukové a Yellowstone |
+| Horizon Forbidden West | 2022 | Guerrilla Games, PS4, PS5 (PC 2024) | GAIA, Zenitové a Nemesis (3041) |
+| Horizon Call of the Mountain | 2023 | Guerrilla Games a Firesprite, PS VR2 | Vedlejší příběh ze Slunečního království |
+| Burning Shores | 2023 | Guerrilla Games, rozšíření | Los Angeles, Walter Londra a Seyka |
+| Horizon Zero Dawn Remastered | 2024 | Nixxes Software s Guerrilla Games, PS5, PC | Remaster prvního dílu |
+| LEGO Horizon Adventures | 2024 | Studio Gobo s Guerrilla Games, PS5, PC, Switch | Rodinné převyprávění prvního dílu |
+| Horizon Hunters Gathering | ohlášeno 2026 | Guerrilla Games, PS5, PC | Kooperativní online lov strojů |
 | Horizon Steel Frontiers | plánováno 2027 | online hra (NCSoft) | Samostatná online hra ve světě Horizon |
 | Horizon Zero Dawn (film) | plánováno 2027 | Sony / Columbia | Hraná filmová adaptace |
 

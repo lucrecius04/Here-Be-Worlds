@@ -533,6 +533,12 @@
   margin: 2.1rem 0 0.85rem;
 }
 
+/* Faktografie a Anatomie vyprávění začínají hned pod hlavičkou spisu (2026-12-06, nad nadpisem bylo moc místa) */
+.chronicle-prose--appendices > .chronicle-part:first-child,
+.chronicle-prose--analysis > .chronicle-part:first-child {
+  margin-top: 0;
+}
+
 .chronicle-prose--appendices p {
   text-indent: 0;
   margin: 0.35rem 0 0.85rem;
@@ -1052,7 +1058,7 @@ html[data-theme='dark'] .chronicle-zoom img {
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
   margin: 0;
-  padding: 0.8rem 1.1rem;
+  padding: 0.8rem 1.25rem;
   background: var(--color-band);
   border-top: 2px solid var(--hue, var(--color-ink));
 }
@@ -1624,6 +1630,40 @@ html[data-theme='dark'] .chronicle-zoom img {
   white-space: nowrap;
 }
 
+.ix-bar__steps {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+
+.ix-bar__step {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.ix-bar__step:hover,
+.ix-bar__step:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.ix-bar__step svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .ix-bar__clear {
   padding: 0 0.2rem;
   border: 0;
@@ -1659,17 +1699,48 @@ html[data-theme='dark'] .chronicle-zoom img {
 }
 
 /* oddíl */
-/* oddíly od sebe dělí silná tušová linka a vzduch (2026-12-06: dřív slévaly dohromady); první pod lištou linku nemá */
+/* oddíly (2026-12-06, druhé kolo): hlava oddílu (znak, štítek, nadpis) leží v tónovaném bloku s linkou
+   v barvě archetypu nahoře jako desky spisu, hesla pod ní na papíře; mezi oddíly vzduch */
 .ix-section {
-  margin-top: 4.5rem;
-  padding-top: 1.1rem;
-  border-top: 2px solid var(--color-ink);
+  margin-top: 4rem;
 }
 
 .ix-section:first-of-type {
-  margin-top: 0.5rem;
-  padding-top: 0;
-  border-top: 0;
+  margin-top: 0.25rem;
+}
+
+.chronicle-prose--appendices .ix-section > .ix-kicker {
+  margin: 0;
+  padding: 0.85rem 1.25rem 0.1rem;
+  border-top: 3px solid var(--hue, var(--color-ink));
+  background: var(--color-band);
+}
+
+.chronicle-prose--appendices .ix-section > .ix-kicker + * {
+  margin: 0;
+  padding: 0.1rem 1.25rem 0.9rem;
+  background: var(--color-band);
+  text-align: left;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* časová osa: legenda navazuje na hlavu oddílu, oddělená jen tenkou linkou */
+.ix-section > .ix-kicker + * + .tl {
+  max-width: none;
+  margin-top: 0;
+}
+
+.ix-section > .ix-kicker + * + .tl .tl__head {
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, var(--color-band));
+}
+
+/* hledání: heslo, na kterém právě stojíš (šipky ↑ ↓) */
+.is-current-hit {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  background: color-mix(in srgb, var(--color-accent) 7%, transparent);
 }
 
 .ix-section.is-hidden {
@@ -1699,7 +1770,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 }
 
 .chronicle-prose--appendices .ix-section > .chronicle-chapter {
-  margin-top: 0.1rem;
+  margin-top: 0;
 }
 
 .chronicle-prose--appendices .ix-section h3[id],
@@ -1837,6 +1908,12 @@ html[data-theme='dark'] .chronicle-zoom img {
   color: var(--hue, var(--color-accent));
 }
 
+.ix-work__year.is-loose {
+  padding-top: 1rem;
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
 .ix-work__main {
   padding: 0.75rem 0 0.85rem 1.1rem;
   border-left: 3px solid color-mix(in srgb, var(--hue) 32%, var(--color-paper));
@@ -1880,6 +1957,10 @@ html[data-theme='dark'] .chronicle-zoom img {
   .ix-work__year {
     padding-right: 0.6rem;
     font-size: 0.82rem;
+  }
+
+  .ix-work__year.is-loose {
+    font-size: 0.6rem;
   }
 
   .ix-work__main {

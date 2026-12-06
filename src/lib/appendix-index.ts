@@ -176,7 +176,10 @@ export function tableEntries(header: string[], rows: string[][], used: Set<strin
   const numbered = cols >= 3 && (header[0] === '' || rows.every((r) => NUM.test((r[0] ?? '').trim())));
   const termAt = numbered ? 1 : 0;
   const yearAt =
-    kind === 'works' ? header.findIndex((h, c) => c > termAt && YEAR_HEAD.test(h.trim()) && rows.every((r) => /\d{4}/.test(r[c] ?? ''))) : -1;
+    kind === 'works'
+      ? // řada podle roku vydání i s díly „v přípravě“ (Death Stranding): stačí, když rok má většina řádků
+        header.findIndex((h, c) => c > termAt && YEAR_HEAD.test(h.trim()) && rows.filter((r) => /\d{4}/.test(r[c] ?? '')).length * 3 >= rows.length * 2)
+      : -1;
   const entries = rows.map((r) => {
     const meta: IndexEntry['meta'] = [];
     const body: Array<{ label?: string; value: string; col: number }> = [];

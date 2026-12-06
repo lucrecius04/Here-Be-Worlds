@@ -86,6 +86,28 @@ export function IndexBar({ sections, counts, q, onQuery, total, found }: BarProp
   const [more, setMore] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  // přechod mezi nalezenými hesly (2026-12-06, majitel): šipky ↑ ↓ vedle pole, Enter a Shift+Enter
+  const [hit, setHit] = useState(-1);
+  useEffect(() => {
+    setHit(-1);
+    document.querySelectorAll('.is-current-hit').forEach((el) => el.classList.remove('is-current-hit'));
+  }, [q]);
+  const hits = () =>
+    [
+      ...document.querySelectorAll<HTMLElement>(
+        '.ix-section:not(.is-hidden) .ix-entry:not(.is-hidden), .ix-section:not(.is-hidden) .ix-work:not(.is-hidden), .ix-section:not(.is-hidden) .tl__row:not(.is-dim)',
+      ),
+    ].filter((el) => el.offsetParent !== null);
+  const step = (dir: 1 | -1) => {
+    const list = hits();
+    if (!list.length) return;
+    const next = hit < 0 ? (dir === 1 ? 0 : list.length - 1) : (hit + dir + list.length) % list.length;
+    document.querySelectorAll('.is-current-hit').forEach((el) => el.classList.remove('is-current-hit'));
+    const el = list[next];
+    el.classList.add('is-current-hit');
+    el.scrollIntoView({ behavior: 'auto', block: 'center' });
+    setHit(next);
+  };
 
   // řádek oddílů, který se nevejde, se na konci ztrácí (jen když opravdu pokračuje)
   useEffect(() => {
@@ -155,7 +177,7 @@ export function IndexBar({ sections, counts, q, onQuery, total, found }: BarProp
                 >
                   <KindGlyph kind={s.kind} />
                   <span>{s.label}</span>
-                  {n !== undefined ? <span className="ix-bar__n">{n}</span> : null}
+                  {n !== undefined && (q || s.kind !== 'timeline') ? <span className="ix-bar__n">{n}</span> : null}
                 </a>
               </li>
             );
@@ -178,12 +200,25 @@ export function IndexBar({ sections, counts, q, onQuery, total, found }: BarProp
             if (e.key === 'Escape' && q) {
               e.preventDefault();
               onQuery('');
+            } else if (q && (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+              e.preventDefault();
+              step(e.key === 'ArrowUp' || (e.key === 'Enter' && e.shiftKey) ? -1 : 1);
             }
           }}
         />
         {q ? (
           <span className="ix-bar__found" aria-live="polite">
-            {found} {locale === 'cs' ? 'z' : 'of'} {total} {entriesWord(total, locale)}
+            {hit >= 0 && found ? `${Math.min(hit + 1, found)} / ${found}` : `${found} ${locale === 'cs' ? 'z' : 'of'} ${total} ${entriesWord(total, locale)}`}
+          </span>
+        ) : null}
+        {q && found ? (
+          <span className="ix-bar__steps">
+            <button type="button" className="ix-bar__step" aria-label={uiT('world.ixPrev', locale)} onClick={() => step(-1)}>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" /></svg>
+            </button>
+            <button type="button" className="ix-bar__step" aria-label={uiT('world.ixNext', locale)} onClick={() => step(1)}>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5 4.5-4.5" /></svg>
+            </button>
           </span>
         ) : null}
         {q ? (
@@ -304,7 +339,7 @@ export function IndexTable({ data }: { data: IndexTableData }) {
       <ol className="ix-works">
         {data.entries.map((e) => (
           <li key={e.id} id={e.id} className={`ix-work${shown.includes(e) ? '' : ' is-hidden'}`}>
-            <span className="ix-work__year">{e.year}</span>
+            <span className={`ix-work__year${/^\d{4}$/.test(e.year ?? '') ? '' : ' is-loose'}`}>{e.year}</span>
             <div className="ix-work__main">
               <p className="ix-term">
                 <Term text={e.term} q={q} />
