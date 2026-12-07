@@ -457,8 +457,9 @@ export default function WorldPageShell({
               <ChronicleEnd
                 base={base}
                 worldId={world.id}
+                scope={world.metadata.spatialScope.en}
                 chronicleTitle={world.chronicleTitle}
-                journeys={[...journeys].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))).slice(0, 2)}
+                journeys={journeys.filter((j) => j.image).slice(0, 2)}
                 relatives={chronicleRelatives}
                 selfAccent={chapterAccent}
                 onOpen={(view) => openView(view)}

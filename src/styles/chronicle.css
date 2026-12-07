@@ -2400,16 +2400,28 @@ a.mg-note__term:focus-visible span {
   }
 }
 
-/* ── Dočteno: závěr kroniky (dávka E, bod 17, 2026-12-07) ─────────────────────────────────────
-   Zadní desky spisu: tónovaný pás s linkou v barvě archetypu, nadpis a tři cesty dál ve sloupcích
-   se svislými linkami (jako Tři cesty na titulní straně). */
+/* ── Kam dál: závěr kroniky (dávka E, bod 17, 2026-12-07, podoba podle majitele) ────────────
+   Tónovaný pás s linkou v barvě archetypu: nahoře otázka, pod ní dvě putování s kresbou vedle sebe a vpravo
+   „police“ s kronikami tří nejbližších příbuzných (zvednutá papírová plocha, každá kronika jako hřbet knihy
+   s linkou v barvě svého archetypu). Dole noční proužek „Zůstaň u tohoto světa“ (barvy noci v obou motivech,
+   jako pás verdiktu na Srovnání): Anatomie vyprávění s podpisem světa a ostrov světa na Moři světů. */
 .ce {
   box-sizing: border-box;
   max-width: 43rem;
   margin: 4.5rem 0 2rem;
-  padding: 2.25rem 2.5rem 2.5rem;
   border-top: 3px solid var(--hue, var(--color-accent));
   background: var(--color-band);
+}
+
+@media (min-width: 1261px) {
+  .chronicle-prose--narrative + .ce {
+    width: calc(43rem + 16.25rem);
+    max-width: 100%;
+  }
+}
+
+.ce__head {
+  padding: 2.1rem 2.5rem 0;
 }
 
 .ce__kicker {
@@ -2423,7 +2435,7 @@ a.mg-note__term:focus-visible span {
 }
 
 .ce__title {
-  margin: 0 0 1.9rem;
+  margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 2.6vw, 2.2rem);
   font-weight: 600;
@@ -2431,32 +2443,16 @@ a.mg-note__term:focus-visible span {
   color: var(--color-ink);
 }
 
-.ce__ways {
+.ce__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: 1.75rem 0;
-}
-
-.ce__way {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.85rem;
-  padding: 0 1.5rem;
-  border-left: 1px solid var(--color-line);
-}
-
-.ce__way:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.ce__way:last-child {
-  padding-right: 0;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  padding: 1.75rem 2.5rem 2.25rem;
 }
 
 .ce__label {
-  margin: 0;
+  margin: 0 0 0.9rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 500;
@@ -2465,126 +2461,284 @@ a.mg-note__term:focus-visible span {
   color: var(--color-ink-muted);
 }
 
-.ce__link {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: left;
-  text-decoration: none;
-  color: var(--color-ink);
-  cursor: pointer;
-}
-
-.ce__name {
-  font-family: var(--font-display);
-  font-size: 1.22rem;
-  font-weight: 600;
-  line-height: 1.2;
-  transition: color 0.15s;
-}
-
-.ce__link:hover .ce__name,
-.ce__link:focus-visible .ce__name {
-  color: var(--color-accent);
-}
-
-.ce__desc {
-  font-family: var(--font-text);
-  font-size: 0.92rem;
-  font-style: italic;
-  line-height: 1.45;
-  color: var(--color-ink-muted);
-}
-
-.ce__go {
-  margin-top: auto;
-  font-family: var(--font-sans);
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--color-accent);
-  text-decoration: none;
-}
-
-.ce__go span {
-  display: inline-block;
-  transition: transform 0.15s;
-}
-
-.ce__go:hover span {
-  transform: translateX(0.2rem);
-}
-
-.ce__img {
-  width: 100%;
-  max-width: 13rem;
-  margin-bottom: 0.6rem;
+/* dvě putování vedle sebe */
+.ce__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .ce__journey {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  gap: 0.25rem;
+  text-decoration: none;
+  color: var(--color-ink);
 }
 
-.ce__journey + .ce__journey,
-.ce__rel + .ce__rel {
-  padding-top: 0.85rem;
+.ce__img {
+  display: block;
+  margin-bottom: 0.55rem;
+}
+
+.ce__img img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.ce__tone {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+html:not([data-theme='dark']) .ce__img img.has-ink {
+  filter: url(#ce-journey-tone) saturate(0.85);
+}
+
+.ce__journey:hover .ce__img img {
+  transform: scale(1.025);
+}
+
+.ce__name {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color 0.15s;
+}
+
+.ce__journey:hover .ce__name,
+.ce__journey:focus-visible .ce__name,
+.ce__book:hover .ce__name,
+.ce__book:focus-visible .ce__name {
+  color: var(--color-accent);
+}
+
+.ce__desc {
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+/* police s kronikami příbuzných: zvednutá papírová plocha */
+.ce__shelf {
+  padding: 1.1rem 1.25rem 0.5rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+}
+
+.ce__books {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ce__books li {
+  --hue: var(--hue-l, var(--color-line));
+}
+
+html[data-theme='dark'] .ce__books li {
+  --hue: var(--hue-d, var(--color-line));
+}
+
+.ce__books li + li {
   border-top: 1px solid var(--color-line);
-  align-self: stretch;
 }
 
-.ce__rel .ce__kin {
-  margin-bottom: 0.3rem;
+.ce__book {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0.75rem 0;
+  padding-left: 0.85rem;
+  border-left: 4px solid var(--hue);
+  text-decoration: none;
+  color: var(--color-ink);
 }
 
-/* na počítači s marginálemi zadní desky zarovnané s textem a přes okraj s poznámkami */
-@media (min-width: 1261px) {
-  .chronicle-prose--narrative + .ce {
-    width: calc(43rem + 16.25rem);
-    max-width: 100%;
-  }
+.ce__book .ce__name {
+  font-size: 1.05rem;
+}
+
+.ce__game {
+  font-family: var(--font-text);
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--color-ink-muted);
 }
 
 .ce__kin {
   display: flex;
-  font-weight: 400;
   align-items: center;
-  gap: 0.6rem;
-  margin: 0;
+  gap: 0.45rem;
+  margin-top: 0.3rem;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
-  color: var(--color-ink);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
 }
 
-.ce__kin .kin-pair,
 .ce__kin svg {
   flex: none;
-  width: 2.4rem;
+  width: 1.9rem;
   height: auto;
+}
+
+/* noční proužek: zůstaň u tohoto světa */
+.ce__night {
+  --hue: var(--chapter-hue-dark, var(--color-night-accent));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 1.2rem 2.5rem;
+  background: var(--color-night);
+  color: var(--color-night-ink);
+}
+
+.ce__night-label {
+  margin: 0;
+  max-width: 7rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-night-kicker);
+}
+
+.ce__stay {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ce__stay .wc-rings,
+.ce-isle {
+  flex: none;
+  width: 3.4rem;
+  height: auto;
+}
+
+.ce__stay .wc-rings path {
+  stroke: var(--color-night-edge);
+}
+
+.ce__stay .wc-rings path.is-on {
+  stroke: var(--hue);
+}
+
+.ce-isle {
+  height: 3.4rem;
+  overflow: visible;
+}
+
+.ce-isle__coast {
+  fill: color-mix(in srgb, var(--hue) 28%, var(--color-night));
+  stroke: var(--hue);
+  stroke-width: 1.6;
+}
+
+.ce-isle__depth {
+  fill: none;
+  stroke: var(--color-night-edge);
+  stroke-width: 1.2;
+}
+
+.ce__stay-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.ce__stay-name {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-night-ink);
+  transition: color 0.15s;
+}
+
+.ce__stay-name span {
+  display: inline-block;
+  color: var(--color-night-accent);
+  transition: transform 0.15s;
+}
+
+.ce__stay:hover .ce__stay-name,
+.ce__stay:focus-visible .ce__stay-name {
+  color: var(--color-night-accent);
+}
+
+.ce__stay:hover .ce__stay-name span {
+  transform: translateX(0.2rem);
+}
+
+.ce__stay-desc {
+  font-family: var(--font-text);
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--color-night-muted);
+}
+
+/* užší okno (pás jen nad textem): police pod putováními, kroniky vedle sebe */
+@media (max-width: 1260px) {
+  .ce__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ce__books {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 1rem;
+  }
+
+  .ce__books li + li {
+    border-top: 0;
+  }
+
+  .ce__night {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .ce__night-label {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
 }
 
 @media (max-width: 720px) {
   .ce {
     margin: 3rem calc(-1 * var(--frame-pad-x, 1rem)) 0;
-    padding: 1.75rem var(--frame-pad-x, 1rem) 2rem;
   }
 
-  .ce__ways {
+  .ce__head,
+  .ce__grid,
+  .ce__night {
+    padding-left: var(--frame-pad-x, 1rem);
+    padding-right: var(--frame-pad-x, 1rem);
+  }
+
+  .ce__pair,
+  .ce__books,
+  .ce__night {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .ce__way {
-    padding: 1.4rem 0 0;
-    border-left: 0;
+  .ce__books li + li {
     border-top: 1px solid var(--color-line);
-  }
-
-  .ce__way:first-child {
-    padding-top: 0;
-    border-top: 0;
   }
 }
 

@@ -20,12 +20,18 @@ export function anatomyAssignments(worldId: string): NarrAssignment[] {
   return NARR_ASSIGNMENTS[worldId] ?? [];
 }
 
+/** Počet nástrojů světa v každém ze šesti kruhů (podpis světa). */
+export function signatureCounts(worldId: string): number[] {
+  const tools = anatomyAssignments(worldId);
+  return NARR_RINGS.map((ring) => tools.filter((a) => techniqueOf(a.t)?.family === ring.id).length);
+}
+
 /** Podpis světa nahoře na okraji (šest půlkruhů, tloušťka podle počtu nástrojů v kruhu). */
 export function SignatureNote({ worldId }: { worldId: string }) {
   const locale = useLocale();
   const tools = anatomyAssignments(worldId);
   if (!tools.length) return null;
-  const counts = NARR_RINGS.map((ring) => tools.filter((a) => techniqueOf(a.t)?.family === ring.id).length);
+  const counts = signatureCounts(worldId);
   return (
     <aside className="an-note an-note--sig">
       <span className="an-note__kicker">{uiT('card.narrationHeading', locale)}</span>
