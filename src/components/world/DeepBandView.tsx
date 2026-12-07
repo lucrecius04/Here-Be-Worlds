@@ -94,7 +94,7 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
           {uiT('world.deepKicker', locale)}
         </h2>
         <a className="wd__open" href={`${base}/hlubina-casu/?svet=${worldId}`}>
-          {uiT('world.deepOpen', locale)} <span aria-hidden="true">→</span>
+          {uiT('world.deepOpen', locale)}
         </a>
       </div>
       <dl className="wd__facts">
@@ -227,7 +227,7 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
               className="wd__tip-go"
               onClick={() => onOpen(current.m.wreck!.view, current.m.wreck!.anchor)}
             >
-              {uiT(current.m.wreck.view === 'appendices' ? 'world.deepToTimeline' : 'world.deepToChronicle', locale)} →
+              {uiT(current.m.wreck.view === 'appendices' ? 'world.deepToTimeline' : 'world.deepToChronicle', locale)}
             </button>
           ) : null}
         </div>

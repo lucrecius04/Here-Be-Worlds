@@ -3689,3 +3689,73 @@ html[data-theme='dark'] .cmp-sea__mine text {
     display: none;
   }
 }
+
+
+/* ---------- Vlastní hlas (2026-12-07, rozbor „Jak poznat web od AI“) ----------
+   Popisky kurzívou textového písma, mono jen pro čísla. */
+.cmp-grid__label,
+.cmp-kicker,
+.cmp-slot__option-meta,
+.cmp-start__level,
+.cmp-start__why b,
+.cmp-note__label,
+.cmp-loom__group-name,
+.cmp-thread__name,
+.cmp-narr__ring,
+.cmp-facts--prose .cmp-cell__who,
+.cmp-details__kicker,
+.cmp-venn__head,
+.cmp-venn__note,
+.cmp-kin__kicker,
+.cmp-verdict__bond b,
+.cmp-ranks__peek span {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cmp-grid__label,
+.cmp-kicker,
+.cmp-details__kicker,
+.cmp-kin__kicker,
+.cmp-venn__head {
+  font-size: 0.9375rem;
+}
+
+.cmp-slot__option-meta,
+.cmp-start__level,
+.cmp-start__why b,
+.cmp-note__label,
+.cmp-thread__name,
+.cmp-narr__ring,
+.cmp-facts--prose .cmp-cell__who,
+.cmp-venn__note,
+.cmp-verdict__bond b,
+.cmp-ranks__peek span {
+  font-size: 0.875rem;
+}
+
+.cmp-loom__group-name {
+  font-size: 1.0625rem;
+}
+
+.cmp-cell__type {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cmp-trails__min {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.cmp-sea__link text {
+  font-family: var(--font-label);
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}

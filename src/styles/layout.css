@@ -829,3 +829,25 @@ body:has(.world-card--page) .site-main {
     --frame-pad-y: 1.125rem;
   }
 }
+
+
+/* ---------- Vlastní hlas (2026-12-07): podtitul znaku a štítky stránek kurzívou ---------- */
+.site-header__tagline,
+.site-footer__tagline,
+.site-footer__heading,
+.doc-kicker {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.site-header__tagline {
+  font-size: 0.9375rem;
+}
+
+.site-footer__heading,
+.doc-kicker {
+  font-size: 1rem;
+}

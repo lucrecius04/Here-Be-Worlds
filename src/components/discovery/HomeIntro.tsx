@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useLocale } from '../../lib/locale-store';
-import { t, uiCount, uiT, type Locale } from '../../lib/i18n';
+import { t, uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import type { LocalizedString, World } from '../../schemas/world';
 import { dayNumber, featuredWorldIndex } from '../../lib/calendar';
@@ -151,10 +151,11 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
       <section className="hp-night" aria-labelledby="hp-title">
         <div className="hp-wrap hp-hero">
           <div className="hp-hero__main">
-            <p className="hp-kicker hp-kicker--night">{uiCount('home2.kicker', worlds.length, locale)}</p>
+            {/* Bez štítku nad nadpisem a bez jednoho slova kurzívou (2026-12-07, rozbor „Jak poznat web od AI“):
+                obojí patří k šabloně, první dojem nese obloha. */}
             <h1 id="hp-title" className="hp-hero__title">
               {titleA}
-              {titleEm ? <em>{titleEm}</em> : null}
+              {titleEm}
               {titleB}
             </h1>
           </div>
@@ -164,14 +165,15 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               <a className="hp-btn hp-btn--tab" href={withBase(base, '/putovani/')}>
                 {uiT('home2.heroJourneys', locale)}
               </a>
-              <a className="hp-btn hp-btn--ghost" href={withBase(base, '/atlas/')}>
+            </p>
+            <p className="hp-hero__quiet">
+              <a className="hp-hero__atlas" href={withBase(base, '/atlas/')}>
                 {uiT('home2.openAtlas', locale)}
               </a>
               <button type="button" className="hp-hero__random" onClick={openRandom}>
                 {/* hvězda jako na obloze: náhodný svět je jedna z nich */}
                 <span className="hp-hero__random-star" aria-hidden="true" />
                 <span className="hp-hero__random-label">{uiT('home2.random', locale)}</span>
-                <span className="hp-hero__random-arrow" aria-hidden="true">→</span>
               </button>
             </p>
           </div>
@@ -416,7 +418,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               <p className="hp-featured__core">{t(featured.core, locale)}</p>
               <AxisBars world={featured} locale={locale} />
               <p className="hp-featured__links">
-                <a href={withBase(base, `/worlds/${featured.id}/`)}>{uiT('world.viewCard', locale)} →</a>
+                <a href={withBase(base, `/worlds/${featured.id}/`)}>{uiT('world.viewCard', locale)}</a>
                 <a href={withBase(base, `/worlds/${featured.id}/?view=chronicle`)}>{uiT('home.readChronicle', locale)}</a>
               </p>
             </article>

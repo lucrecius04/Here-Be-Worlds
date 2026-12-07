@@ -107,7 +107,7 @@ export default function WorldCard({
         </div>
         <section className="wc-triad" aria-label={uiT('card.triadAria', locale)}>
           <a className="wc-triad__help" href={`${baseUrl}/notes/#triada`}>
-            {uiT('compare.triadWhat', locale)} <span aria-hidden="true">→</span>
+            {uiT('compare.triadWhat', locale)}
           </a>
           {(
             [
@@ -179,7 +179,7 @@ export default function WorldCard({
               ) : null}
             </span>
             <span className="wc-monster__go" aria-hidden="true">
-              {uiT('compare.seaFind', locale)} →
+              {uiT('compare.seaFind', locale)}
             </span>
           </a>
         ))}
@@ -369,7 +369,7 @@ function TriadTypeLink({ worldId, kind, baseUrl }: { worldId: string; kind: Tria
         href={`${baseUrl}${UNKNOWN_PATH}#${mysteryAnchor(worldId)}`}
         aria-label={`${t(types.mystery.label, locale)}, ${t(types.holder.label, locale)} – ${uiT('card.triadMysteryIn', locale)}`}
       >
-        {t(types.mystery.label, locale)} · {t(types.holder.label, locale)} <span aria-hidden="true">→</span>
+        {t(types.mystery.label, locale)} · {t(types.holder.label, locale)}
       </a>
     );
   }
@@ -381,7 +381,7 @@ function TriadTypeLink({ worldId, kind, baseUrl }: { worldId: string; kind: Tria
       href={`${baseUrl}${GALLERY_PATH}#${type.id}`}
       aria-label={`${t(type.label, locale)} – ${uiT('card.triadTypeIn', locale)}`}
     >
-      {t(type.label, locale)} <span aria-hidden="true">→</span>
+      {t(type.label, locale)}
     </a>
   );
 }

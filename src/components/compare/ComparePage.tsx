@@ -682,7 +682,7 @@ function DeepRow({
                     </p>
                   ) : null}
                   <a className="cmp-textlink cmp-deep__go" href={withBase(base, `/hlubina-casu/?svet=${item.world.id}`)}>
-                    {uiT('compare.deepOpen', locale)} →
+                    {uiT('compare.deepOpen', locale)}
                   </a>
                 </>
               ) : (
@@ -1710,7 +1710,7 @@ export default function ComparePage({
                   </span>
                 </span>
                 <span className="cmp-monster__go" aria-hidden="true">
-                  {uiT('compare.seaFind', locale)} →
+                  {uiT('compare.seaFind', locale)}
                 </span>
               </a>
             ))}
@@ -1843,7 +1843,7 @@ export default function ComparePage({
               title={uiT('compare.seaTitle', locale)}
               tools={
                 <a className="cmp-textlink" href={withBase(base, `/more-svetu/?ostrov=${selected[0].id}`)}>
-                  {uiT('compare.seaFind', locale)} →
+                  {uiT('compare.seaFind', locale)}
                 </a>
               }
             >

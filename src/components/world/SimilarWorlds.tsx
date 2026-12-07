@@ -115,7 +115,7 @@ export default function SimilarWorlds({ items, sourceId, base = '', chapterAccen
               )}
               {compareHref ? (
                 <a className="related-worlds__compare" href={compareHref}>
-                  {uiT('compare.compareWith', locale)} →
+                  {uiT('compare.compareWith', locale)}
                 </a>
               ) : null}
             </div>

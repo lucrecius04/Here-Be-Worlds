@@ -52,10 +52,10 @@ export default function ChronicleInvite({ world, data, onOpen, onOpenAppendices,
           {data.minutes ? <span className="wc-invite__min"> · {data.minutes} min</span> : null}
         </button>
         <button type="button" className="wc-invite__more" onClick={onOpenAppendices}>
-          {uiT('world.viewAppendices', locale)} <span aria-hidden="true">→</span>
+          {uiT('world.viewAppendices', locale)}
         </button>
         <button type="button" className="wc-invite__more" onClick={onOpenAnalysis}>
-          {uiT('world.viewAnalysis', locale)} <span aria-hidden="true">→</span>
+          {uiT('world.viewAnalysis', locale)}
         </button>
       </div>
     </section>

@@ -1902,3 +1902,88 @@ html[data-theme='dark'] .hp-journey__img img {
     transform: scale(1.6);
   }
 }
+
+
+/* ---------- Vlastní hlas (2026-12-07, rozbor „Jak poznat web od AI“) ----------
+   Popisky kurzívou textového písma; jména souhvězdí jako na starých hvězdných mapách (prostrkané
+   verzálky patkovým písmem); mono jen pro čísla. Úvod bez štítku nad nadpisem, jedno zlaté tlačítko
+   a pod ním tiché odkazy Otevřít atlas a Náhodný svět. */
+.hp-kicker,
+.hp-sky__caption,
+.hp-sky__legend a,
+.hp-featured__meta,
+.hp-mystery__lines dt,
+.hp-mystery__note,
+.hp-tab,
+.atlas-page__kicker,
+.atlas-page__more-label,
+.hp-journey__quote cite,
+.hp-star__new {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hp-kicker,
+.atlas-page__kicker,
+.atlas-page__more-label,
+.hp-tab {
+  font-size: 1rem;
+}
+
+.hp-sky__caption,
+.hp-sky__legend a,
+.hp-featured__meta,
+.hp-mystery__lines dt,
+.hp-mystery__note,
+.hp-journey__quote cite {
+  font-size: 0.9375rem;
+}
+
+.hp-star__new {
+  font-size: 0.8125rem;
+}
+
+.hp-sky__group {
+  font-family: var(--font-text);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+}
+
+.hp-journey__meta,
+.hp-mystery__scale {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.hp-hero__quiet {
+  margin: 1.125rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+}
+
+.hp-hero__quiet .hp-hero__random {
+  flex-basis: auto;
+  margin-top: 0;
+}
+
+.hp-hero__atlas {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-night-ink, #ece8e0);
+  text-decoration: none;
+  border-bottom: 1px solid rgb(236 232 224 / 0.35);
+  padding-bottom: 0.05rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.hp-hero__atlas:hover,
+.hp-hero__atlas:focus-visible {
+  color: #fff;
+  border-bottom-color: #fff;
+}

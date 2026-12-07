@@ -84,7 +84,7 @@ export default function WorldTeaser({
       <div className="world-teaser__foot">
         <a href={`${href}?view=chronicle`}>
           {uiT('chapterPage.chronicleLink', locale).replace('{m}', String(extra?.minutes ?? ''))}
-          <span aria-hidden="true"> →</span>
+          
         </a>
         {journeys > 0 ? (
           <a href={`${href}?view=journeys`}>
@@ -92,7 +92,7 @@ export default function WorldTeaser({
               '{n}',
               String(journeys),
             )}
-            <span aria-hidden="true"> →</span>
+            
           </a>
         ) : null}
       </div>

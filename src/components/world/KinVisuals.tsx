@@ -166,7 +166,7 @@ export function KinRow({ dots, selfId, base, accents }: { dots: KinDot[]; selfId
                 <i style={hue(accents[d.ch], 'hue') as CSSProperties} aria-hidden="true" />
                 <b>{t(d.title, locale)}</b>
                 <span>{uiT(`compare.kinLevel${d.level}`, locale)}</span>
-                <a href={withBase(base, `/compare/?w=${selfId},${d.id}`)}>{uiT('compare.compareWith', locale)} →</a>
+                <a href={withBase(base, `/compare/?w=${selfId},${d.id}`)}>{uiT('compare.compareWith', locale)}</a>
               </>
             ) : null}
           </p>

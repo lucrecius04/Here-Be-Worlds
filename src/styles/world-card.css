@@ -3046,3 +3046,76 @@ html[data-theme='dark'] .wc-image .world-image__dark {
     margin-top: calc(var(--wc-gap) + 1rem);
   }
 }
+
+
+/* ---------- Vlastní hlas (2026-12-07, rozbor „Jak poznat web od AI“) ----------
+   Popisky polí kurzívou textového písma jako v atlasech a na mapách, s velkým písmenem jen na začátku.
+   Mono zůstává jen tam, kde nese číslo nebo data (stupnice, roky, minuty). */
+.wp-head__crumbs,
+.wp-head__fact dt,
+.wc-label,
+.wc-triad__label,
+.related-worlds__meta,
+.related-worlds__tie-label,
+.kin-row__tip span,
+.wd__fact dt,
+.kin-row__caption span,
+.wc-act--world .wd__kicker {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.wc-label,
+.wc-act--world .wd__kicker,
+.kin-row__caption span {
+  font-size: 0.9375rem;
+}
+
+.wp-head__crumbs {
+  font-size: 0.9375rem;
+}
+
+.wp-head__fact dt {
+  font-size: 0.875rem;
+}
+
+.wc-triad .wc-triad__label {
+  font-size: 1rem;
+}
+
+.related-worlds__meta,
+.wd__fact dt {
+  font-size: 0.875rem;
+}
+
+.related-worlds__tie-label {
+  font-size: 0.875rem;
+}
+
+/* záložka profilu archetypu: kurzíva na barvě archetypu */
+.wp-head__tab {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.9375rem;
+}
+
+/* typ pole triády: tichý odkaz bezpatkovým písmem, bez verzálek a bez šipky */
+.wc-triad__type {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.wj-item__min,
+.wd__scale,
+.wd__tip-age {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}

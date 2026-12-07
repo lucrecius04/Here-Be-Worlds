@@ -48,6 +48,8 @@
   --font-text: 'Source Serif 4', Georgia, serif;
   --font-sans: 'Public Sans', Inter, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* popisky polí: kurzíva textového písma jako v atlasech a na mapách (2026-12-07); mono jen pro čísla a data */
+  --font-label: var(--font-text);
 
   --radius-sm: 3px;
   --radius-md: 6px;

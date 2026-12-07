@@ -223,7 +223,7 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
           </div>
           {answered && riddle.more ? (
             <p className="hp-mystery__more">
-              <a href={withBase(base, riddle.more.href)}>{t(riddle.more.label, locale)} →</a>
+              <a href={withBase(base, riddle.more.href)}>{t(riddle.more.label, locale)}</a>
             </p>
           ) : null}
         </>
