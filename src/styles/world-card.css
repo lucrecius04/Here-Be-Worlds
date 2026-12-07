@@ -786,81 +786,6 @@ html[data-theme='dark'] .world-card--page {
   text-underline-offset: 0.22em;
 }
 
-.triad-help {
-  position: static;
-}
-
-.triad-help__toggle {
-  width: 1.5rem;
-  height: 1.5rem;
-  padding: 0;
-  border: none;
-  background: none;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--color-accent);
-  cursor: pointer;
-}
-
-.triad-help__toggle:hover,
-.triad-help__toggle:focus-visible,
-.triad-help__toggle[aria-expanded='true'] {
-  text-decoration: underline;
-  outline: none;
-}
-
-.triad-help__toggle:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.triad-help__pop {
-  position: absolute;
-  z-index: 20;
-  top: 3.25rem;
-  left: 0;
-  right: 0;
-  padding: 0.875rem 1rem 0.8rem;
-  border: 1px solid var(--color-line);
-  border-top: 2px solid var(--color-accent);
-  background: var(--color-tile);
-  box-shadow: var(--shadow-lift);
-  text-align: left;
-}
-
-.triad-help__term {
-  margin: 0 0 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.triad-help__text {
-  margin: 0 0 0.6rem;
-  font-family: var(--font-text);
-  font-size: 1.02rem;
-  line-height: 1.45;
-  color: var(--color-ink);
-}
-
-.triad-help__more {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-accent);
-  text-decoration: none;
-}
-
-.triad-help__more:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-}
-
 /* ---------- Příbuzenstvo ---------- */
 
 .related-worlds {
@@ -1850,7 +1775,8 @@ html[data-theme='dark'] .wc-monster__world i {
   padding-top: 0.875rem;
   padding-bottom: 1.25rem;
   border-top: 1px solid var(--color-ink);
-  scroll-margin-top: calc(var(--wp-bar-h, 0px) + 1.5rem);
+  /* skok z plné hlavičky: stažený pruh se objeví až po skoku, proto aspoň jeho výška */
+  scroll-margin-top: calc(max(var(--wp-bar-h, 0px), 7rem) + 1.5rem);
 }
 
 .wd__head {
@@ -2988,5 +2914,135 @@ html[data-theme='dark'] .wc-image .world-image__dark {
 @media print {
   .wc-actor__tip {
     display: none;
+  }
+}
+
+/* ---------- Dávka G (2026-12-07): karta ve třech dějstvích ----------
+   Podstata (jádro, obrázek, profil, triáda, příšera) · Svět (údaje, charakteristika, Hlubina, rejstřík) ·
+   Souvislosti (pozvánka do kroniky, Příbuzenstvo). Uvnitř dějství jedna mezera (3 rem), mezi dějstvími
+   dvojnásobek a silná tušová linka. Velké nadpisy Fraunces jen pro cíle (Kronika …, Příbuzenstvo),
+   vše, co popisuje svět, má mono štítek. */
+.world-card--page {
+  --wc-gap: 3rem;
+  --wc-act-gap: 6rem;
+}
+
+.wc-act--world {
+  margin-top: var(--wc-act-gap);
+  border-top: 2px solid var(--color-ink);
+}
+
+.wc-act--world > .wc-meta {
+  padding-top: 0.5rem;
+}
+
+/* první řada údajů leží rovnou pod linkou dějství, vlastní linku nepotřebuje */
+.wc-act--world > .wc-meta > .wc-meta__item:nth-child(-n + 3) {
+  border-top-color: transparent;
+}
+
+@media (max-width: 1000px) {
+  .wc-act--world > .wc-meta > .wc-meta__item:nth-child(3) {
+    border-top-color: var(--color-line);
+  }
+}
+
+/* triáda hned pod profilem; jeden odkaz Co je triáda? místo tří otazníků */
+.wc-act--essence > .wc-triad {
+  position: relative;
+  margin-top: calc(var(--wc-gap) + 0.75rem);
+  border-top-width: 1px;
+}
+
+.wc-triad__help {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.wc-triad__help:hover,
+.wc-triad__help:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.wc-triad .wc-triad__label {
+  margin-bottom: 0.75rem;
+}
+
+/* Čím je svět charakteristický: mono štítek s linkou jako rejstřík, na počítači dva sloupce */
+.wc-act--world > .wc-signature {
+  padding-top: 0;
+  margin-top: var(--wc-gap);
+  border-top: 1px solid var(--color-ink);
+}
+
+.wc-act--world > .wc-signature .wc-label {
+  margin: 0;
+  padding: 0.875rem 0 0.25rem;
+}
+
+.wc-act--world .wc-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.5rem;
+  border-top: none;
+}
+
+.wc-act--world .wc-bullets li {
+  font-size: 1.1875rem;
+}
+
+/* Hlubina světa: mono štítek jako ostatní pole Světa, linka v barvě archetypu zůstává */
+.wc-act--world > .wd {
+  margin-top: var(--wc-gap);
+}
+
+.wc-act--world .wd__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.wc-act--world > .wc-lexicon {
+  padding-top: var(--wc-gap);
+}
+
+/* Na Mapě souřadnic · Jak číst tento atlas u Profilu světa */
+.wc-axes__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+/* Souvislosti: pozvánka do kroniky začíná třetí dějství */
+.world-page__pane-scroll > .wc-invite {
+  margin-top: var(--wc-act-gap, 6rem);
+}
+
+@media (max-width: 720px) {
+  .world-card--page {
+    --wc-gap: 2.25rem;
+    --wc-act-gap: 3.75rem;
+  }
+
+  .wc-act--world .wc-bullets {
+    grid-template-columns: 1fr;
+  }
+
+  .wc-act--world .wc-bullets li {
+    font-size: 1.0625rem;
+  }
+
+  .wc-act--essence > .wc-triad {
+    margin-top: calc(var(--wc-gap) + 1rem);
   }
 }

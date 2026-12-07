@@ -54,9 +54,6 @@ export default function SimilarWorlds({ items, sourceId, base = '', chapterAccen
                 {uiT('world.showOnSea', locale)}
               </a>
             )}
-            <a className="related-worlds__map" href={withBase(base, `/map/?svet=${sourceId}`)}>
-              {uiT('world.showOnMap', locale)}
-            </a>
           </span>
         ) : null}
       </div>

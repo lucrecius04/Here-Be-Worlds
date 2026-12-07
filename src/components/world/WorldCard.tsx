@@ -1,4 +1,3 @@
-import { useEffect, useId, useRef, useState } from 'react';
 import type { LocalizedString, World } from '../../schemas/world';
 
 import { t, uiT } from '../../lib/i18n';
@@ -91,241 +90,242 @@ export default function WorldCard({
 
   const body = (
     <>
-      {/* Nahoře jádro a vedle něj profil světa; pod nimi šest údajů a pak rejstřík
-          (témata, poetika světa, klíčoví aktéři) ve stejné podobě: linka, popisek, seznam. */}
-      <div className={`wc-top${image ? ' has-image' : ''}`}>
-        {image ? <WorldImage image={image} className="wc-image" /> : null}
-        <p className="wc-core">{t(world.core, locale)}</p>
-        <div className="wc-profile">
-          <FiveAxes world={world} notesHref={baseUrl ? `${baseUrl}/notes/` : undefined} />
+      {/* Stránka ve třech dějstvích (dávka G, 2026-12-07): Podstata (jádro, obrázek, profil, triáda, příšera) ·
+          Svět (šest údajů, čím je charakteristický, Hlubina, rejstřík) · Souvislosti (pozvánka do kroniky a
+          Příbuzenstvo ve WorldPageShell). Dějství dělí větší mezera a silná linka. */}
+      <div className="wc-act wc-act--essence">
+        <div className={`wc-top${image ? ' has-image' : ''}`}>
+          {image ? <WorldImage image={image} className="wc-image" /> : null}
+          <p className="wc-core">{t(world.core, locale)}</p>
+          <div className="wc-profile">
+            <FiveAxes
+              world={world}
+              notesHref={baseUrl ? `${baseUrl}/notes/` : undefined}
+              mapHref={baseUrl ? `${baseUrl}/map/?svet=${world.id}` : undefined}
+            />
+          </div>
         </div>
+        <section className="wc-triad" aria-label={uiT('card.triadAria', locale)}>
+          <a className="wc-triad__help" href={`${baseUrl}/notes/#triada`}>
+            {uiT('compare.triadWhat', locale)} <span aria-hidden="true">→</span>
+          </a>
+          {(
+            [
+              ['originalSin', 'card.originalSin', 'card.triadHelpOriginalSin'],
+              ['centralDilemma', 'card.centralDilemma', 'card.triadHelpCentralDilemma'],
+              ['ultimateMystery', 'card.ultimateMystery', 'card.triadHelpUltimateMystery'],
+            ] as const
+          ).map(([key, labelKey, helpKey]) => (
+            <div className="wc-triad__cell" key={key}>
+              <h3 className="wc-triad__label" title={uiT(helpKey, locale)}>
+                {uiT(labelKey, locale)}
+              </h3>
+              {onOpenAnalysis ? (
+                <button type="button" className="wc-triad__text wc-triad__text--jump" onClick={() => onOpenAnalysis(key)}>
+                  {t(world.triad[key], locale)}
+                </button>
+              ) : (
+                <p className="wc-triad__text">{t(world.triad[key], locale)}</p>
+              )}
+              <TriadTypeLink worldId={world.id} kind={key} baseUrl={baseUrl} />
+              {triadPeers?.[key]?.length ? (
+                <p className="wc-triad__peers">
+                  {uiT('card.triadAlso', locale)}{' '}
+                  {triadPeers[key].map((peer, i) => (
+                    <span key={peer.id}>
+                      {i ? ' · ' : ''}
+                      <a href={`${baseUrl}/worlds/${peer.id}/`}>{t(peer.title, locale)}</a>
+                    </span>
+                  ))}
+                </p>
+              ) : null}
+            </div>
+          ))}
+        </section>
+        {/* Příšera z Moře světů: vytažená z triády (stejný typ hříchu, dilematu nebo tajemství u sousedních ostrovů). */}
+        {monsters.map((monster) => (
+          <a
+            key={monster.id}
+            className="wc-monster"
+            href={`${baseUrl}/more-svetu/?pohled=prisery&jen=${monster.id}`}
+          >
+            <svg className="wc-monster__glyph" viewBox="-22 -22 44 44" aria-hidden="true">
+              <CreatureGlyph kind={monster.creature as Parameters<typeof CreatureGlyph>[0]['kind']} x={0} y={0} size={36} />
+            </svg>
+            <span className="wc-monster__body">
+              <span className="wc-label">{uiT('compare.monsterKicker', locale)}</span>
+              <span className="wc-monster__name">
+                {t(CREATURE_NAMES[monster.creature as keyof typeof CREATURE_NAMES] ?? { en: monster.creature }, locale)}
+                <i> · {t(monster.epithet, locale)}</i>
+              </span>
+              <span className="wc-monster__motif">
+                {uiT(MONSTER_FIELD[monster.kind], locale)}: <b>{t(monster.motif, locale)}</b>
+              </span>
+              {monster.others.length ? (
+                <span className="wc-monster__with">
+                  {uiT('card.monsterWith', locale)}{' '}
+                  {monster.others.map((w, i) => (
+                    <span
+                      key={w.id}
+                      className="wc-monster__world"
+                      style={{ ['--w-light' as string]: w.accent.light, ['--w-dark' as string]: w.accent.dark }}
+                    >
+                      {i ? (i === monster.others.length - 1 ? ` ${uiT('card.and', locale)} ` : ', ') : ''}
+                      <i aria-hidden="true" />
+                      {t(w.title, locale)}
+                    </span>
+                  ))}
+                </span>
+              ) : null}
+            </span>
+            <span className="wc-monster__go" aria-hidden="true">
+              {uiT('compare.seaFind', locale)} →
+            </span>
+          </a>
+        ))}
       </div>
 
-      <dl className="wc-meta" aria-label={uiT('card.metadataAria', locale)}>
-        {meta.map(([labelKey, field]) => (
-          <div className="wc-meta__item" key={labelKey}>
-            <dt className="wc-label">{uiT(labelKey, locale)}</dt>
-            <dd className="wc-meta__value">
-              {labelKey === 'card.historicalDepth' && deep ? (
-                <a className="wc-meta__jump" href="#hlubina-sveta">
-                  {t(field, locale)}
-                </a>
-              ) : (
-                t(field, locale)
-              )}
-            </dd>
-            {field.sub ? <dd className="wc-meta__sub">{t(field.sub, locale)}</dd> : null}
-          </div>
-        ))}
-      </dl>
-
-      {deep ? (
-        <DeepBandView
-          band={deep}
-          depth={[t(world.metadata.historicalDepth, locale), world.metadata.historicalDepth.sub ? t(world.metadata.historicalDepth.sub, locale) : ''].filter(Boolean).join(' · ')}
-          worldId={world.id}
-          base={baseUrl}
-          onOpen={onOpenDeep}
-        />
-      ) : null}
-
-      <div className="wc-lexicon">
-        <section className="wc-lex" aria-labelledby="wc-themes">
-          <h2 id="wc-themes" className="wc-label">
-            {uiT('card.themesHeading', locale)}
-          </h2>
-          <ul className="wc-lex__list">
-            {world.themes.map((slug) => (
-              <li key={slug}>
-                <a className="wc-lex__link" href={`${baseUrl}${themePath(slug)}`}>
-                  {themeLabels[slug] ? t(themeLabels[slug], locale) : slug}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {narration.length ? (
-          <section className="wc-lex" aria-labelledby="wc-narration">
-            <h2 id="wc-narration" className="wc-label wc-label--sig">
-              <a href={`${baseUrl}/poetika-svetu/`}>
-                {uiT('card.narrationHeading', locale)}
-              </a>
-              <a
-                className="wc-sig"
-                href={`${baseUrl}/poetika-svetu/#svety`}
-                title={uiT('card.signatureGlyph', locale)}
-                aria-label={uiT('card.signatureGlyph', locale)}
-              >
-                <RingsGlyph counts={ringCounts} />
-              </a>
-            </h2>
-            <ul className="wc-lex__list">
-              {narration.map((slug) => {
-                const ring = familyIndex(techniqueOf(slug)?.family ?? '');
-                return (
-                  <li key={slug}>
-                    <span className="wc-ring" title={ring >= 0 ? t(NARR_RINGS[ring].label, locale) : undefined}>
-                      <RingsGlyph counts={NARR_RINGS.map((_, k) => (k === ring ? 1 : 0))} mark />
-                    </span>
-                    <a className="wc-lex__link" href={`${baseUrl}/poetika-svetu/#${slug}`}>
-                      {NARRATION_LABELS[slug] ? t(NARRATION_LABELS[slug], locale) : slug}
-                    </a>
-                    {emergent.has(slug) ? (
-                      <span className="wc-emergent" title={uiT('card.emergent', locale)} aria-label={uiT('card.emergent', locale)}>
-                        ↻
-                      </span>
-                    ) : null}
-                  </li>
-                );
-              })}
+      <div className="wc-act wc-act--world">
+        <dl className="wc-meta" aria-label={uiT('card.metadataAria', locale)}>
+          {meta.map(([labelKey, field]) => (
+            <div className="wc-meta__item" key={labelKey}>
+              <dt className="wc-label">{uiT(labelKey, locale)}</dt>
+              <dd className="wc-meta__value">
+                {labelKey === 'card.historicalDepth' && deep ? (
+                  <a className="wc-meta__jump" href="#hlubina-sveta">
+                    {t(field, locale)}
+                  </a>
+                ) : (
+                  t(field, locale)
+                )}
+              </dd>
+              {field.sub ? <dd className="wc-meta__sub">{t(field.sub, locale)}</dd> : null}
+            </div>
+          ))}
+        </dl>
+        {world.signatureBullets?.length ? (
+          <section className="wc-signature" aria-label={uiT('card.signatureAria', locale)}>
+            <h2 className="wc-label">{uiT('card.signatureHeading', locale)}</h2>
+            <ul className="wc-bullets">
+              {world.signatureBullets.map((b) => (
+                <li key={b.en ?? b.cs}>
+                  <SignatureLead text={t(b, locale)} />
+                </li>
+              ))}
             </ul>
           </section>
         ) : null}
-
-        {actors ? (
-          <section className="wc-lex" aria-labelledby="wc-actors">
-            <h2 id="wc-actors" className="wc-label">
-              {uiT('card.keyActors', locale)}
+        {deep ? (
+          <DeepBandView
+            band={deep}
+            worldId={world.id}
+            base={baseUrl}
+            onOpen={onOpenDeep}
+          />
+        ) : null}
+        <div className="wc-lexicon">
+          <section className="wc-lex" aria-labelledby="wc-themes">
+            <h2 id="wc-themes" className="wc-label">
+              {uiT('card.themesHeading', locale)}
             </h2>
             <ul className="wc-lex__list">
-              {actors
-                .split(/\s+·\s+/)
-                .filter(Boolean)
-                .map((actor, i) => {
-                  // jméno, které má heslo ve Faktografii, je odkaz na heslo; při najetí jeho první věta
-                  const segs = locale === 'cs' && actorLinks?.[i] && actorLinks[i].map((p) => (typeof p === 'string' ? p : p.text)).join('') === actor ? actorLinks[i] : null;
+              {world.themes.map((slug) => (
+                <li key={slug}>
+                  <a className="wc-lex__link" href={`${baseUrl}${themePath(slug)}`}>
+                    {themeLabels[slug] ? t(themeLabels[slug], locale) : slug}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {narration.length ? (
+            <section className="wc-lex" aria-labelledby="wc-narration">
+              <h2 id="wc-narration" className="wc-label wc-label--sig">
+                <a href={`${baseUrl}/poetika-svetu/`}>
+                  {uiT('card.narrationHeading', locale)}
+                </a>
+                <a
+                  className="wc-sig"
+                  href={`${baseUrl}/poetika-svetu/#svety`}
+                  title={uiT('card.signatureGlyph', locale)}
+                  aria-label={uiT('card.signatureGlyph', locale)}
+                >
+                  <RingsGlyph counts={ringCounts} />
+                </a>
+              </h2>
+              <ul className="wc-lex__list">
+                {narration.map((slug) => {
+                  const ring = familyIndex(techniqueOf(slug)?.family ?? '');
                   return (
-                    <li key={actor}>
-                      {segs
-                        ? segs.map((p, k) =>
-                            typeof p === 'string' ? (
-                              p
-                            ) : (
-                              <a
-                                key={k}
-                                className="wc-lex__link wc-actor"
-                                href={`?view=appendices#${p.id}`}
-                                aria-label={p.note ? `${p.text} — ${p.note}` : undefined}
-                                onClick={(e) => {
-                                  if (!onOpenDeep || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-                                  e.preventDefault();
-                                  onOpenDeep('appendices', p.id);
-                                }}
-                              >
-                                {p.text}
-                                {p.note ? (
-                                  <span className="wc-actor__tip" aria-hidden="true">
-                                    <span className="wc-actor__term">{p.term}</span>
-                                    {p.note}
-                                  </span>
-                                ) : null}
-                              </a>
-                            ),
-                          )
-                        : actor}
+                    <li key={slug}>
+                      <span className="wc-ring" title={ring >= 0 ? t(NARR_RINGS[ring].label, locale) : undefined}>
+                        <RingsGlyph counts={NARR_RINGS.map((_, k) => (k === ring ? 1 : 0))} mark />
+                      </span>
+                      <a className="wc-lex__link" href={`${baseUrl}/poetika-svetu/#${slug}`}>
+                        {NARRATION_LABELS[slug] ? t(NARRATION_LABELS[slug], locale) : slug}
+                      </a>
+                      {emergent.has(slug) ? (
+                        <span className="wc-emergent" title={uiT('card.emergent', locale)} aria-label={uiT('card.emergent', locale)}>
+                          ↻
+                        </span>
+                      ) : null}
                     </li>
                   );
                 })}
-            </ul>
-          </section>
-        ) : null}
+              </ul>
+            </section>
+          ) : null}
+
+          {actors ? (
+            <section className="wc-lex" aria-labelledby="wc-actors">
+              <h2 id="wc-actors" className="wc-label">
+                {uiT('card.keyActors', locale)}
+              </h2>
+              <ul className="wc-lex__list">
+                {actors
+                  .split(/\s+·\s+/)
+                  .filter(Boolean)
+                  .map((actor, i) => {
+                    // jméno, které má heslo ve Faktografii, je odkaz na heslo; při najetí jeho první věta
+                    const segs = locale === 'cs' && actorLinks?.[i] && actorLinks[i].map((p) => (typeof p === 'string' ? p : p.text)).join('') === actor ? actorLinks[i] : null;
+                    return (
+                      <li key={actor}>
+                        {segs
+                          ? segs.map((p, k) =>
+                              typeof p === 'string' ? (
+                                p
+                              ) : (
+                                <a
+                                  key={k}
+                                  className="wc-lex__link wc-actor"
+                                  href={`?view=appendices#${p.id}`}
+                                  aria-label={p.note ? `${p.text} — ${p.note}` : undefined}
+                                  onClick={(e) => {
+                                    if (!onOpenDeep || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                                    e.preventDefault();
+                                    onOpenDeep('appendices', p.id);
+                                  }}
+                                >
+                                  {p.text}
+                                  {p.note ? (
+                                    <span className="wc-actor__tip" aria-hidden="true">
+                                      <span className="wc-actor__term">{p.term}</span>
+                                      {p.note}
+                                    </span>
+                                  ) : null}
+                                </a>
+                              ),
+                            )
+                          : actor}
+                      </li>
+                    );
+                  })}
+              </ul>
+            </section>
+          ) : null}
+        </div>
       </div>
-
-      {world.signatureBullets?.length ? (
-        <section className="wc-signature" aria-label={uiT('card.signatureAria', locale)}>
-          <h2 className="wc-h2">{uiT('card.signatureHeading', locale)}</h2>
-          <ul className="wc-bullets">
-            {world.signatureBullets.map((b) => (
-              <li key={b.en ?? b.cs}>
-                <SignatureLead text={t(b, locale)} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <section className="wc-triad" aria-label={uiT('card.triadAria', locale)}>
-        {(
-          [
-            ['originalSin', 'card.originalSin', 'card.triadHelpOriginalSin', 'prvotni-hrich'],
-            ['centralDilemma', 'card.centralDilemma', 'card.triadHelpCentralDilemma', 'ustredni-otazka'],
-            ['ultimateMystery', 'card.ultimateMystery', 'card.triadHelpUltimateMystery', 'rizena-mezera'],
-          ] as const
-        ).map(([key, labelKey, helpKey, anchor]) => (
-          <div className="wc-triad__cell" key={key}>
-            <div className="wc-triad__head">
-              <h3 className="wc-triad__label">{uiT(labelKey, locale)}</h3>
-              <TriadHelp
-                label={uiT(labelKey, locale)}
-                text={uiT(helpKey, locale)}
-                href={`${baseUrl}/anatomie-herniho-lore/#${anchor}`}
-              />
-            </div>
-            {onOpenAnalysis ? (
-              <button type="button" className="wc-triad__text wc-triad__text--jump" onClick={() => onOpenAnalysis(key)}>
-                {t(world.triad[key], locale)}
-              </button>
-            ) : (
-              <p className="wc-triad__text">{t(world.triad[key], locale)}</p>
-            )}
-            <TriadTypeLink worldId={world.id} kind={key} baseUrl={baseUrl} />
-            {triadPeers?.[key]?.length ? (
-              <p className="wc-triad__peers">
-                {uiT('card.triadAlso', locale)}{' '}
-                {triadPeers[key].map((peer, i) => (
-                  <span key={peer.id}>
-                    {i ? ' · ' : ''}
-                    <a href={`${baseUrl}/worlds/${peer.id}/`}>{t(peer.title, locale)}</a>
-                  </span>
-                ))}
-              </p>
-            ) : null}
-          </div>
-        ))}
-      </section>
-
-      {/* Příšera z Moře světů: vytažená z triády (stejný typ hříchu, dilematu nebo tajemství u sousedních ostrovů). */}
-      {monsters.map((monster) => (
-        <a
-          key={monster.id}
-          className="wc-monster"
-          href={`${baseUrl}/more-svetu/?pohled=prisery&jen=${monster.id}`}
-        >
-          <svg className="wc-monster__glyph" viewBox="-22 -22 44 44" aria-hidden="true">
-            <CreatureGlyph kind={monster.creature as Parameters<typeof CreatureGlyph>[0]['kind']} x={0} y={0} size={36} />
-          </svg>
-          <span className="wc-monster__body">
-            <span className="wc-label">{uiT('compare.monsterKicker', locale)}</span>
-            <span className="wc-monster__name">
-              {t(CREATURE_NAMES[monster.creature as keyof typeof CREATURE_NAMES] ?? { en: monster.creature }, locale)}
-              <i> · {t(monster.epithet, locale)}</i>
-            </span>
-            <span className="wc-monster__motif">
-              {uiT(MONSTER_FIELD[monster.kind], locale)}: <b>{t(monster.motif, locale)}</b>
-            </span>
-            {monster.others.length ? (
-              <span className="wc-monster__with">
-                {uiT('card.monsterWith', locale)}{' '}
-                {monster.others.map((w, i) => (
-                  <span
-                    key={w.id}
-                    className="wc-monster__world"
-                    style={{ ['--w-light' as string]: w.accent.light, ['--w-dark' as string]: w.accent.dark }}
-                  >
-                    {i ? (i === monster.others.length - 1 ? ` ${uiT('card.and', locale)} ` : ', ') : ''}
-                    <i aria-hidden="true" />
-                    {t(w.title, locale)}
-                  </span>
-                ))}
-              </span>
-            ) : null}
-          </span>
-          <span className="wc-monster__go" aria-hidden="true">
-            {uiT('compare.seaFind', locale)} →
-          </span>
-        </a>
-      ))}
     </>
   );
 
@@ -383,53 +383,5 @@ function TriadTypeLink({ worldId, kind, baseUrl }: { worldId: string; kind: Tria
     >
       {t(type.label, locale)} <span aria-hidden="true">→</span>
     </a>
-  );
-}
-
-/** Otazník u pole triády: krátká definice a odkaz do eseje Anatomie herního lore. */
-function TriadHelp({ label, text, href }: { label: string; text: string; href: string }) {
-  const locale = useLocale();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const id = useId();
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('mousedown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onDown);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
-
-  return (
-    <div className="triad-help" ref={ref}>
-      <button
-        type="button"
-        className="triad-help__toggle"
-        aria-expanded={open}
-        aria-controls={id}
-        aria-label={`${uiT('card.triadHelpButton', locale)} ${label}?`}
-        onClick={() => setOpen((v) => !v)}
-      >
-        ?
-      </button>
-      {open ? (
-        <div className="triad-help__pop" id={id} role="dialog" aria-label={label}>
-          <p className="triad-help__term">{label}</p>
-          <p className="triad-help__text">{text}</p>
-          <a className="triad-help__more" href={href}>
-            {uiT('card.triadHelpMore', locale)} →
-          </a>
-        </div>
-      ) : null}
-    </div>
   );
 }

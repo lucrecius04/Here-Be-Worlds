@@ -31,7 +31,7 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
       ? {
           label: uiT('world.memory', locale),
           value: [memory.span ? t(memory.span, locale) : '', memory.myth ? uiT('world.memoryMyth', locale) : ''].filter(Boolean).join(' · '),
-          href: withBase(base, `/hlubina-casu/?svet=${world.id}`),
+          href: withBase(base, `/worlds/${world.id}/#hlubina-sveta`),
         }
       : null,
   ].filter((item): item is { label: string; value: string; href?: string } => Boolean(item && item.value));
@@ -82,7 +82,7 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
               <dt>{fact.label}</dt>
               <dd>
                 {fact.href ? (
-                  <a href={fact.href} className="wp-head__fact-link" title={uiT('world.memoryLink', locale)}>
+                  <a href={fact.href} className="wp-head__fact-link" title={uiT('world.deepKicker', locale)}>
                     {fact.value}
                   </a>
                 ) : (

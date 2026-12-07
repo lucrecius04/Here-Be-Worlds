@@ -3,20 +3,29 @@ import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import axesMeta from '../../../data/meta/axes.json';
 
-type Props = { world: World; notesHref?: string };
+type Props = { world: World; notesHref?: string; mapHref?: string };
 
 /** Profil světa: pět os po pěti dílcích, zvýrazněný dílek v barvě archetypu. */
-export default function FiveAxes({ world, notesHref }: Props) {
+export default function FiveAxes({ world, notesHref, mapHref }: Props) {
   const locale = useLocale();
 
   return (
     <section className="wc-block wc-axes" aria-label={uiT('card.axesAria', locale)}>
       <div className="wc-axes__head">
         <h2 className="wc-label">{uiT('card.profileWorld', locale)}</h2>
-        {notesHref ? (
-          <a className="wc-axes__notes" href={notesHref}>
-            {uiT('world.howJudged', locale)}
-          </a>
+        {notesHref || mapHref ? (
+          <span className="wc-axes__links">
+            {mapHref ? (
+              <a className="wc-axes__notes" href={mapHref}>
+                {uiT('world.showOnMap', locale)}
+              </a>
+            ) : null}
+            {notesHref ? (
+              <a className="wc-axes__notes" href={notesHref}>
+                {uiT('world.howJudged', locale)}
+              </a>
+            ) : null}
+          </span>
         ) : null}
       </div>
       <div className="wc-axes__rows">

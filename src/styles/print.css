@@ -538,8 +538,9 @@
   [data-view='card'] .wd,
   [data-view='card'] .wc-invite,
   [data-view='card'] .wc-axes__notes,
+  [data-view='card'] .wc-axes__links,
+  [data-view='card'] .wc-triad__help,
   [data-view='card'] .wc-triad__peers,
-  [data-view='card'] .triad-help,
   [data-view='card'] .kin-sea,
   [data-view='card'] .kin-row,
   [data-view='card'] .related-worlds__links,
@@ -678,6 +679,14 @@
   }
 
   /* tisková šířka (asi 610 px) by jinak zapnula rozložení telefonu: šest údajů a triáda ve třech sloupcích */
+  [data-view='card'] .wc-act--world {
+    margin-top: 5mm !important;
+  }
+
+  [data-view='card'] .wc-act--essence > .wc-triad {
+    margin-top: 4mm !important;
+  }
+
   [data-view='card'] .wc-meta {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 0 6mm !important;
