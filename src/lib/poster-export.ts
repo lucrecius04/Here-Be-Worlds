@@ -62,7 +62,7 @@ export function embeddedFonts(): Promise<string> {
   return fontCache;
 }
 
-function inlineStyles(src: SVGSVGElement, theme: 'light' | 'dark'): SVGSVGElement {
+export function inlineStyles(src: SVGSVGElement, theme: 'light' | 'dark'): SVGSVGElement {
   const root = document.documentElement;
   const saved = root.getAttribute('data-theme');
   // bez přechodů: jinak by spočítaný styl po přepnutí motivu vrátil ještě barvu starého motivu (sc-land má transition)

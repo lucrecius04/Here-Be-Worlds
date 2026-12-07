@@ -514,3 +514,240 @@
     break-inside: avoid;
   }
 }
+
+/* list světa má užší okraje (pojmenovaná stránka), aby se vešel na jednu stranu */
+@page world-sheet {
+  margin: 13mm 15mm 14mm;
+}
+
+/* ---------- Charakter světa jako list A4 (dávka F, bod 23, 2026-12-07) ----------
+   Jedna strana jako u Srovnání: hlavička (záložka profilu, název, kronika, údaje), obrázek světa s jádrem
+   a profilem, šest údajů, triáda, příšera, tři nejbližší příbuzní a dole adresa. Rejstřík, Čím je svět
+   charakteristický, pás Hlubiny, pozvánka do kroniky a mapy příbuzenstva na list nepatří. Barvy archetypu
+   se tisknou. */
+@media print {
+  [data-view='card'] {
+    page: world-sheet;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  [data-view='card'] .wc-lexicon,
+  [data-view='card'] .wc-signature,
+  [data-view='card'] .wc-monster__go,
+  [data-view='card'] .wd,
+  [data-view='card'] .wc-invite,
+  [data-view='card'] .wc-axes__notes,
+  [data-view='card'] .wc-triad__peers,
+  [data-view='card'] .triad-help,
+  [data-view='card'] .kin-sea,
+  [data-view='card'] .kin-row,
+  [data-view='card'] .related-worlds__links,
+  [data-view='card'] .related-worlds__ties,
+  [data-view='card'] .related-worlds__compare,
+  [data-view='card'] .wp-actions__glyph {
+    display: none !important;
+  }
+
+  [data-view='card'] .wp-head {
+    margin-bottom: 4mm;
+    padding-bottom: 3mm;
+  }
+
+  [data-view='card'] .wp-head__tab {
+    padding: 0.6mm 2.2mm 0.4mm;
+    background: var(--hue) !important;
+    color: #fff !important;
+  }
+
+  [data-view='card'] .wp-head__title {
+    font-size: 30pt !important;
+  }
+
+  /* obrázek, jádro a profil: dva sloupce jako na počítači, obrázek menší */
+  [data-view='card'] .wc-top,
+  [data-view='card'] .wc-top.has-image {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    column-gap: 8mm !important;
+    row-gap: 4mm !important;
+    margin: 0 0 4mm !important;
+    padding: 0 !important;
+    background: #fff !important;
+    break-inside: avoid;
+  }
+
+  [data-view='card'] .wc-top > .wc-core {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 15pt !important;
+  }
+
+  [data-view='card'] .wc-top > .wc-profile {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  [data-view='card'] .wc-top > .wc-image {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  [data-view='card'] .wc-top > .wc-image img {
+    max-height: 58mm !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin-inline: auto;
+  }
+
+  /* šest údajů a triáda hustěji */
+  [data-view='card'] .wc-meta,
+  [data-view='card'] .wc-triad,
+  [data-view='card'] .wc-monster {
+    break-inside: avoid;
+  }
+
+  [data-view='card'] .world-card .wc-block,
+  [data-view='card'] .wc-meta,
+  [data-view='card'] .wc-triad {
+    margin-top: 0 !important;
+    margin-bottom: 4mm !important;
+  }
+
+  /* příšera bez podkladu; dvě příšery vedle sebe */
+  [data-view='card'] .wc-monster {
+    display: inline-grid !important;
+    grid-template-columns: 3.4rem minmax(0, 1fr) !important;
+    gap: 3mm !important;
+    width: calc(50% - 3mm);
+    vertical-align: top;
+    margin: 0 0 4mm !important;
+    padding: 0 0 0 3mm !important;
+    background: none !important;
+  }
+
+  [data-view='card'] .wc-monster + .wc-monster {
+    margin-left: 5mm !important;
+  }
+
+  /* tři příbuzní v řádku */
+  [data-view='card'] .related-worlds {
+    margin: 0 !important;
+    padding: 3mm 0 0 !important;
+    break-inside: avoid;
+  }
+
+  [data-view='card'] .related-worlds__grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4mm !important;
+  }
+
+  [data-view='card'] .related-worlds__card {
+    padding: 0 !important;
+  }
+
+  [data-view='card'] .wp-print-foot {
+    display: flex !important;
+    justify-content: space-between;
+    gap: 6mm;
+    margin: 0;
+    padding-top: 2mm;
+    border-top: 0.5pt solid #111;
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    color: #55524c;
+    order: 9;
+  }
+
+  /* tisková šířka (asi 610 px) by jinak zapnula rozložení telefonu: šest údajů a triáda ve třech sloupcích */
+  [data-view='card'] .wc-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 6mm !important;
+    padding-top: 0 !important;
+  }
+
+  [data-view='card'] .wc-triad {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 6mm !important;
+    margin-top: 0 !important;
+  }
+
+  [data-view='card'] .wc-axis {
+    grid-template-columns: 8.5rem minmax(0, 1fr) 8.5rem !important;
+    gap: 0.6rem !important;
+    font-size: 8pt !important;
+  }
+
+  [data-view='card'] .wc-axis__cells i {
+    height: 7px;
+  }
+
+  /* text triády je na obrazovce tlačítko (otevře rozbor); na papíře je to text */
+  [data-view='card'] .wc-triad__text--jump {
+    display: block !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    font-size: 9.5pt !important;
+    line-height: 1.38 !important;
+    text-align: left !important;
+    color: #111 !important;
+  }
+
+  /* hlavička: název vlevo, údaje vpravo jako na počítači (na úzkém papíře by šly pod sebe) */
+  [data-view='card'] .wp-head__main {
+    flex-wrap: nowrap !important;
+    align-items: flex-end;
+    gap: 6mm !important;
+    padding-top: 2mm !important;
+  }
+
+  [data-view='card'] .wp-head__facts {
+    flex: none;
+    font-size: 7.5pt !important;
+  }
+
+  /* obsah karty na šířku hlavičky, bez okrajů obrazovky */
+  [data-view='card'] .world-page__pane-scroll > .world-card__body,
+  [data-view='card'] .world-page__pane-scroll > .related-worlds {
+    max-width: none !important;
+    padding-inline: 0 !important;
+    margin-inline: 0 !important;
+  }
+
+  [data-view='card'] .world-page__pane-scroll {
+    padding-bottom: 0 !important;
+  }
+
+  /* hustší rytmus, aby se list vešel na jednu stranu */
+  [data-view='card'] .wc-meta__item {
+    padding: 2mm 0 2.2mm !important;
+  }
+
+  [data-view='card'] .wc-triad__cell {
+    padding: 2.5mm 0 2.5mm !important;
+  }
+
+  [data-view='card'] .wc-axes__rows {
+    gap: 1.6mm !important;
+  }
+
+  [data-view='card'] .related-worlds .wc-h2 {
+    font-size: 13pt !important;
+    margin-bottom: 1.5mm !important;
+  }
+
+  [data-view='card'] .related-worlds__head {
+    margin: 0 0 1.5mm !important;
+  }
+
+  /* pata až za příbuznými */
+  [data-view='card'] .world-page__pane-scroll {
+    display: flex !important;
+    flex-direction: column;
+  }
+}

@@ -19,6 +19,9 @@ import WorldJourneys, { type WorldJourney } from './WorldJourneys';
 import ChronicleReader from '../chronicle/ChronicleReader';
 import ChronicleEnd, { type ChronicleRelative } from '../chronicle/ChronicleEnd';
 import { chronicleGlossary } from '../../lib/actor-links';
+import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
+import { axisPoleLabel } from '../discovery/MiniAxes';
+import axesMeta from '../../../data/meta/axes.json';
 import { touchRecent } from '../../lib/reader-desk';
 import { BAR_HIDES_QUERY, useMediaQuery, usePageFlow } from '../../lib/page-flow';
 
@@ -326,6 +329,60 @@ export default function WorldPageShell({
     }
   };
 
+  /* Uložit jako obrázek (dávka F, bod 24): karta 1200 × 630 z dat; příšera se kreslí ze skryté kresby níže
+     (její styly se vepíšou ve světlém motivu, karta je papírová). Knihovny se načtou až po kliknutí. */
+  const glyphRef = useRef<SVGSVGElement>(null);
+  const [pageUrl, setPageUrl] = useState('');
+  useEffect(() => setPageUrl(`${window.location.host}${window.location.pathname}`), []);
+  const [cardBusy, setCardBusy] = useState(false);
+  const saveCard = async () => {
+    if (cardBusy) return;
+    setCardBusy(true);
+    try {
+      const [{ downloadWorldCard }, { inlineStyles }] = await Promise.all([
+        import('../../lib/world-card-image'),
+        import('../../lib/poster-export'),
+      ]);
+      const monster = monsters[0];
+      const glyph = monster && glyphRef.current ? inlineStyles(glyphRef.current, 'light').innerHTML : undefined;
+      const field = monster
+        ? uiT(monster.kind === 'sin' ? 'card.originalSin' : monster.kind === 'dilemma' ? 'card.centralDilemma' : 'card.ultimateMystery', locale)
+        : '';
+      const genre = t(world.metadata.genreProfile, locale);
+      const genreSub = world.metadata.genreProfile.sub ? t(world.metadata.genreProfile.sub, locale) : '';
+      await downloadWorldCard(
+        {
+          // záložka jako v hlavičce stránky: profil archetypu (s přesahem, když se vejde)
+          tab: genreSub && genre.length + genreSub.length < 58 ? `${genre} · ${genreSub}` : genre,
+          hue: chapterAccent?.light ?? '#2b44c9',
+          title: t(world.gameTitle, locale),
+          chronicle: t(world.chronicleTitle, locale),
+          core: t(world.core, locale),
+          axesLabel: uiT('card.profileWorld', locale),
+          axes: axesMeta.axes.map((axis) => ({
+            left: axisPoleLabel(axis, 'left', locale),
+            right: axisPoleLabel(axis, 'right', locale),
+            value: world.axes[axis.id as keyof World['axes']].value,
+          })),
+          image: worldImage ? { src: worldImage.src, mask: worldImage.inkLight ?? worldImage.ink } : undefined,
+          monster: monster
+            ? {
+                kicker: uiT('compare.monsterKicker', locale),
+                // přízvisko už jméno tvora obsahuje („Drak, kterému v tlamě dohasíná oheň“)
+                name: t(monster.epithet, locale) || t(CREATURE_NAMES[monster.creature as keyof typeof CREATURE_NAMES] ?? { en: monster.creature }, locale),
+                motif: `${field}: ${t(monster.motif, locale)}`,
+                glyph,
+              }
+            : undefined,
+          url: `${window.location.host}${window.location.pathname}`,
+        },
+        `${world.id}.png`,
+      );
+    } finally {
+      setCardBusy(false);
+    }
+  };
+
   /* Přepnutí záložky z obsahu stránky (pozvánka do kroniky): případně rovnou na knihu kroniky. */
   const openView = (view: ViewMode, target: string | null = null) => {
     setAnalysisAnchor(null);
@@ -345,6 +402,7 @@ export default function WorldPageShell({
     <article
       className={`world-card world-card--page${floating ? ' is-compact' : ''}${pageFlow ? ' is-page-flow' : ''}`}
       data-chapter={world.chapterId}
+      data-view={mode}
       style={chapterVars}
     >
       <div
@@ -389,6 +447,18 @@ export default function WorldPageShell({
               <button type="button" className="wp-tabs__compare wp-actions__more" onClick={share}>
                 {shared ? uiT('world.actionShared', locale) : uiT('world.actionShare', locale)}
               </button>
+              <button type="button" className="wp-tabs__compare wp-actions__more wp-actions__image" onClick={saveCard} disabled={cardBusy}>
+                {cardBusy ? uiT('compare.imageBusy', locale) : uiT('world.actionImage', locale)}
+              </button>
+              {/* dávka F, bod 23: tisk záložky, kterou čteš (Charakter světa jako list A4, kronika jako dosud) */}
+              <button type="button" className="wp-tabs__compare wp-actions__more wp-actions__image" onClick={() => window.print()}>
+                {uiT('world.actionPrint', locale)}
+              </button>
+              {monsters[0] ? (
+                <svg ref={glyphRef} className="wc-monster__glyph wp-actions__glyph" viewBox="-22 -22 44 44" aria-hidden="true">
+                  <CreatureGlyph kind={monsters[0].creature as Parameters<typeof CreatureGlyph>[0]['kind']} x={0} y={0} size={36} />
+                </svg>
+              ) : null}
             </span>
           </nav>
         </div>
@@ -424,6 +494,10 @@ export default function WorldPageShell({
                 onOpenAnalysis={() => openView('analysis')}
               />
             ) : null}
+            <p className="wp-print-foot" aria-hidden="true">
+              <span>Here Be Worlds · {uiT('world.printFoot', locale)}</span>
+              <span>{pageUrl}</span>
+            </p>
             <SimilarWorlds
               items={related}
               sourceId={world.id}

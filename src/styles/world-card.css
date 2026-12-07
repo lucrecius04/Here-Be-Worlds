@@ -1794,11 +1794,38 @@ html[data-theme='dark'] .wc-monster__world i {
   color: var(--color-accent);
 }
 
+/* skrytá kresba příšery pro obrázek karty (její styly se při uložení vepíšou do obrázku) */
+.wp-actions__glyph {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wp-actions__image[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
 @media (max-width: 720px) {
   .wp-actions {
     gap: 1.25rem;
     flex-wrap: nowrap;
   }
+
+}
+
+/* obrázek a tisk jen na počítači: na tabletu a telefonu by se lišta zalomila (tisk jde dál přes prohlížeč) */
+@media (max-width: 1000px) {
+  .wp-actions__image {
+    display: none;
+  }
+}
+
+.wp-print-foot {
+  display: none;
 }
 
 /* Historická hloubka vede na pás Hlubiny světa */
