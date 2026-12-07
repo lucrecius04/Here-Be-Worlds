@@ -54,8 +54,8 @@ type Props = {
   timeline?: TimelineMeta;
   /** Klíčoví aktéři rozdělení na text a odkazy na hesla Faktografie (české znění). */
   actors?: ActorSegments[] | null;
-  /** Dočteno: nejbližší příbuzný s názvem jeho kroniky. */
-  chronicleRelative?: ChronicleRelative | null;
+  /** Kam dál (závěr kroniky): nejbližší příbuzní s názvy jejich kronik. */
+  chronicleRelatives?: ChronicleRelative[];
 };
 
 export default function WorldPageShell({
@@ -71,7 +71,7 @@ export default function WorldPageShell({
   related = [],
   chapterAccents = {},
   journeys = [],
-  chronicleRelative = null,
+  chronicleRelatives = [],
   imageSizes,
   invite = null,
   triadPeers = null,
@@ -456,9 +456,10 @@ export default function WorldPageShell({
             ending={
               <ChronicleEnd
                 base={base}
+                worldId={world.id}
                 chronicleTitle={world.chronicleTitle}
-                journey={journeys.find((j) => j.image) ?? journeys[0]}
-                relative={chronicleRelative}
+                journeys={[...journeys].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))).slice(0, 2)}
+                relatives={chronicleRelatives}
                 selfAccent={chapterAccent}
                 onOpen={(view) => openView(view)}
               />

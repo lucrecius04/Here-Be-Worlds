@@ -89,7 +89,9 @@ export function GlossRef({ entry, children, onOpen }: { entry: GlossEntry; child
     <span className="mg-anchor">
       <span className="mg-note" role="note">
         <Kind kind={entry.kind} />
-        <span className="mg-note__term">{entry.term}</span>
+        <a className="mg-note__term" href={glossHref(entry.id)} tabIndex={-1}>
+          {entry.term} <span aria-hidden="true">→</span>
+        </a>
         {entry.note ? <span className="mg-note__text">{entry.note}</span> : null}
       </span>
       <a className="mg-ref" href={glossHref(entry.id)} onClick={onClick} title={entry.note || entry.term}>

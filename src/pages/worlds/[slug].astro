@@ -49,18 +49,13 @@ const related = resolveRelatedWorlds(world, kinWorlds, themeLabels, baseUrl).map
   ...item,
   ...(item.id ? relatedBonds(world.id, item.id) ?? {} : {}),
 }));
-// Dočteno (závěr kroniky): nejbližší příbuzný s názvem jeho kroniky
-const closest = related.find((r) => r.id && r.level);
-const closestWorld = closest ? kinWorlds.find((w) => w.id === closest.id) : undefined;
-const chronicleRelative = closest && closestWorld
-  ? {
-      id: closestWorld.id,
-      title: closestWorld.gameTitle,
-      chronicle: closestWorld.chronicleTitle,
-      level: closest.level as number,
-      accent: chapters.find((c) => c.id === closestWorld.chapterId)?.accent ?? { light: 'currentColor', dark: 'currentColor' },
-    }
-  : null;
+// Kam dál (závěr kroniky): tři nejbližší příbuzní s názvy jejich kronik
+const chronicleRelatives = related.flatMap((r) => {
+  const w = r.id && r.level ? kinWorlds.find((k) => k.id === r.id) : undefined;
+  if (!w) return [];
+  const accent = chapters.find((c) => c.id === w.chapterId)?.accent ?? { light: 'currentColor', dark: 'currentColor' };
+  return [{ id: w.id, title: w.gameTitle, chronicle: w.chronicleTitle, level: r.level as number, accent }];
+}).slice(0, 3);
 const chapterAccents = Object.fromEntries(chapters.map((c) => [c.id, { ...c.accent, title: c.title }]));
 
 // Putování, kterými svět prochází (záložka Putování): trasa světů v barvách archetypů.
@@ -185,6 +180,6 @@ const memory = kinFacts
     seaNarrow={seaNarrow}
     deep={deep}
     kinDots={kinDots}
-    chronicleRelative={chronicleRelative}
+    chronicleRelatives={chronicleRelatives}
   />
 </BaseLayout>

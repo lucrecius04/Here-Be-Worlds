@@ -2283,6 +2283,29 @@ html[data-theme='dark'] .chronicle-zoom img {
   color: var(--hue, var(--color-accent));
 }
 
+a.mg-note__term {
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+a.mg-note__term:hover,
+a.mg-note__term:focus-visible {
+  color: var(--color-accent);
+}
+
+a.mg-note__term span {
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: 0.8em;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.mg-anchor:hover a.mg-note__term span,
+a.mg-note__term:focus-visible span {
+  opacity: 1;
+}
+
 .mg-note__term {
   margin-bottom: 0.15rem;
   font-family: var(--font-display);
@@ -2497,6 +2520,24 @@ html[data-theme='dark'] .chronicle-zoom img {
 .ce__img {
   width: 100%;
   max-width: 13rem;
+  margin-bottom: 0.6rem;
+}
+
+.ce__journey {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ce__journey + .ce__journey,
+.ce__rel + .ce__rel {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-line);
+  align-self: stretch;
+}
+
+.ce__rel .ce__kin {
+  margin-bottom: 0.3rem;
 }
 
 /* na počítači s marginálemi zadní desky zarovnané s textem a přes okraj s poznámkami */
@@ -2509,6 +2550,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 
 .ce__kin {
   display: flex;
+  font-weight: 400;
   align-items: center;
   gap: 0.6rem;
   margin: 0;
