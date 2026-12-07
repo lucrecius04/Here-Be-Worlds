@@ -193,7 +193,7 @@ Guilliman (a spolu s ním nedávno probuzený druhý bratr, Lion El'Jonson, pán
 
 ### Nepřátelé a frakce galaxie
 
-| Síla | Kdo jsou | Čeho chtějí |
+| Síla | Kdo jsou | O co usilují |
 | --- | --- | --- |
 | Legie Chaosu | Zrádní Vesmírní mariňáci a jejich démoni | Zničit Císaře a podrobit galaxii bohům Chaosu |
 | Démoni | Bytosti Warpu, projevy Bohů Chaosu | Pozřít duše a přetvořit skutečnost |

@@ -596,6 +596,20 @@
     margin: 0 !important;
   }
 
+  /* obrázek na bílém papíře bez míšení a bez SVG filtru (#world-image-tone): některé prohlížeče
+     a tiskárny je v tisku zahodí i s obrázkem; krémový papír kresby do bílé dotáhne obyčejný filtr */
+  [data-view='card'] .wc-image img.world-image__light {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    mix-blend-mode: normal !important;
+    filter: brightness(1.07) saturate(0.85) !important;
+  }
+
+  [data-view='card'] .wc-image .world-image__dark {
+    display: none !important;
+  }
+
   [data-view='card'] .wc-top > .wc-image img {
     max-height: 58mm !important;
     width: auto !important;

@@ -2,7 +2,7 @@
  * Karta světa jako obrázek (dávka F, bod 24, 2026-12-07): 1200 × 630, stažená ve dvojnásobném rozlišení.
  * Papír jako stránka světa: záložka archetypu s linkou v jeho barvě, vlevo název, kronika, jádro a pět
  * souřadnic (pruh se zvýrazněným dílkem jako na kartě), vpravo obrázek světa přes masku podle tuše a pod ním
- * příšera z Moře světů. Dole adresa stránky. Na rozdíl od karty pro sdílení (jen název a archetyp) nese obsah.
+ * příšera z Moře světů. Dole noční pruh se znakem, nápisem a adresou stránky. Na rozdíl od karty pro sdílení (jen název a archetyp) nese obsah.
  * Kresbu skládá z dat; obrázek a masku vkládá jako data URL (obrázek SVG cizí soubory nenačte).
  */
 import { markSvg, SAIL_VIEWBOX } from './brand-mark';
@@ -33,6 +33,8 @@ const LINE = '#D6D1C8';
 const BAR = '#DEDAD2';
 const NIGHT = '#0D1324';
 const GOLD = '#E5BE7E';
+const NIGHT_INK = '#ECE8E0';
+const NIGHT_MUTED = '#8E97AD';
 const DISPLAY = "'Fraunces', Georgia, serif";
 const MONO = "'IBM Plex Mono', ui-monospace, monospace";
 const SANS = "'Public Sans', system-ui, sans-serif";
@@ -78,15 +80,6 @@ export function worldCardSvg(data: WorldCardData): string {
   );
   parts.push(`<rect x="${left}" y="72" width="${W - 2 * left}" height="3" fill="${data.hue}"/>`);
 
-  /* znak a nápis vpravo nahoře, znak v nočním čtverci jako na kartách pro sdílení */
-  parts.push(`<rect x="${W - left - 214}" y="30" width="36" height="36" fill="${NIGHT}"/>`);
-  parts.push(
-    `<svg x="${W - left - 210}" y="34" width="28" height="28" viewBox="${SAIL_VIEWBOX}">${markSvg({ light: '#F4F1EA', glow: GOLD, shade: '#AEB3BE', gap: NIGHT })}</svg>`,
-  );
-  parts.push(
-    `<text x="${W - left - 168}" y="56" font-family="${DISPLAY}" font-size="20" font-weight="700" fill="${INK}">Here <tspan font-style="italic" font-weight="500">Be</tspan> Worlds</text>`,
-  );
-
   /* vlevo: název, kronika, jádro */
   const titleSize = data.title.length > 22 ? 44 : data.title.length > 14 ? 54 : 64;
   let y = 108 + titleSize;
@@ -131,8 +124,8 @@ export function worldCardSvg(data: WorldCardData): string {
   /* vpravo: obrázek světa přes masku podle tuše, krémový papír kresby do bílé a přes papír (multiply) */
   const boxX = 676;
   const boxW = W - left - boxX;
-  const boxY = 100;
-  const boxH = data.monster ? 372 : 456;
+  const boxY = 96;
+  const boxH = data.monster ? 340 : 446;
   if (data.image) {
     const scale = Math.min(boxW / data.image.w, boxH / data.image.h);
     const iw = data.image.w * scale;
@@ -172,9 +165,18 @@ export function worldCardSvg(data: WorldCardData): string {
     });
   }
 
-  /* dole adresa stránky světa */
-  parts.push(`<line x1="${left}" y1="${H - 52}" x2="${W - left}" y2="${H - 52}" stroke="${LINE}" stroke-width="1"/>`);
-  parts.push(`<text x="${left}" y="${H - 26}" font-family="${MONO}" font-size="12" letter-spacing="0.6" fill="${MUTED}">${esc(data.url)}</text>`);
+  /* dole noční pruh jako patička webu: znak a nápis vlevo, adresa stránky vpravo */
+  const footH = 58;
+  parts.push(`<rect x="0" y="${H - footH}" width="${W}" height="${footH}" fill="${NIGHT}"/>`);
+  parts.push(
+    `<svg x="${left - 4}" y="${H - footH + 11}" width="36" height="36" viewBox="${SAIL_VIEWBOX}">${markSvg({ light: '#F4F1EA', glow: GOLD, shade: '#AEB3BE', gap: NIGHT })}</svg>`,
+  );
+  parts.push(
+    `<text x="${left + 42}" y="${H - footH / 2 + 7}" font-family="${DISPLAY}" font-size="20" font-weight="700" fill="${NIGHT_INK}">Here <tspan font-style="italic" font-weight="500">Be</tspan> Worlds</text>`,
+  );
+  parts.push(
+    `<text x="${W - left}" y="${H - footH / 2 + 4}" text-anchor="end" font-family="${MONO}" font-size="12" letter-spacing="0.6" fill="${NIGHT_MUTED}">${esc(data.url)}</text>`,
+  );
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${defs.join('')}</defs>${parts.join('')}</svg>`;
 }

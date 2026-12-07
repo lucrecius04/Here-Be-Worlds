@@ -222,7 +222,7 @@ Válka se totiž opravdu nikdy nemění. Ani po dvou stech letech v popelu.
 
 ### Frakce a síly Pustiny
 
-| Síla | Kdo jsou | Čeho chtějí |
+| Síla | Kdo jsou | O co usilují |
 | --- | --- | --- |
 | Vault-Tec | Předválečná korporace, která stavěla kryty pro vládu | Vydávala záchranu za zakázku, ve skutečnosti prováděla experimenty; její vedení přežívá ve Vaultu 31 |
 | Enkláva | Potomci předválečné vlády a elit | Vrátit se k moci a vyhladit „nečisté“ obyvatele Pustiny |
