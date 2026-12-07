@@ -1,6 +1,7 @@
 ---
 import { timelineMeta } from '../../lib/timeline-axis-data';
 import { actorLinks } from '../../lib/actor-links';
+import { isFresh } from '../../lib/atlas-news';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WorldPageShell from '../../components/world/WorldPageShell';
 import {
@@ -181,5 +182,6 @@ const memory = kinFacts
     deep={deep}
     kinDots={kinDots}
     chronicleRelatives={chronicleRelatives}
+    fresh={isFresh(world)}
   />
 </BaseLayout>

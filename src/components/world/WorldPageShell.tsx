@@ -56,6 +56,8 @@ type Props = {
   actors?: ActorSegments[] | null;
   /** Kam dál (závěr kroniky): nejbližší příbuzní s názvy jejich kronik. */
   chronicleRelatives?: ChronicleRelative[];
+  /** Svět odkrytý v posledních dnech (štítek Nově zmapováno). */
+  fresh?: boolean;
 };
 
 export default function WorldPageShell({
@@ -72,6 +74,7 @@ export default function WorldPageShell({
   chapterAccents = {},
   journeys = [],
   chronicleRelatives = [],
+  fresh = false,
   imageSizes,
   invite = null,
   triadPeers = null,
@@ -349,7 +352,7 @@ export default function WorldPageShell({
         className={`world-page__masthead${floating ? ' is-floating' : ''}${floating && hidden ? ' is-hidden' : ''}${floating && animated ? ' is-animated' : ''}`}
       >
         <div className="world-page__wrap">
-          <WorldPageMasthead base={base} world={world} chapterTitle={chapterTitle} overlapTitle={overlapTitle} memory={memory} />
+          <WorldPageMasthead base={base} world={world} chapterTitle={chapterTitle} overlapTitle={overlapTitle} fresh={fresh} memory={memory} />
           <nav ref={tabsRef} className="wp-tabs" aria-label={uiT('world.tabsAria', locale)}>
             <div className="wp-tabs__list" role="tablist">
               {tabs.map((tab) => {

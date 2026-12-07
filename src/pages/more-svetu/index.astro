@@ -20,7 +20,8 @@ import { MYSTERY_HOLDERS, MYSTERY_KINDS, WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_T
 import { formatDuration } from '../../lib/deep-time';
 import chart from '../../../data/meta/sea-chart.json';
 import { scheduledWorlds } from '../../lib/worlds';
-import { ATLAS_TODAY, daysBetween } from '../../lib/reveal';
+import { ATLAS_TODAY } from '../../lib/reveal';
+import { isFresh } from '../../lib/atlas-news';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const published = worlds.filter((w) => !w.draft);
@@ -206,8 +207,6 @@ const legends = (legendData.legends as LegendRaw[])
 
 /* Drobné vlnky na volném moři (rytecká kresba, jemně se pohupují), jen mimo ostrovy a jejich hloubky. */
 /* ---------- postupné odkrývání (src/lib/reveal.ts): ostrov, který právě mapujeme, a nově zmapované ---------- */
-/** Kolik dní po odkrytí nese ostrov bóji „Nově zmapováno“ (týdenní rytmus: do příštího odkrytí). */
-const FRESH_DAYS = 10;
 const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 /** Obrys budoucího ostrova bez jména: jen pobřeží (tvar ze semínka id, takže sedí na pozdější ostrov) a kraj. */
 const silhouette = (w: (typeof published)[number], date: string) => {
@@ -221,7 +220,7 @@ const silhouette = (w: (typeof published)[number], date: string) => {
 const nextWorld = scheduledWorlds.find((w) => positions[w.id]);
 const charting = nextWorld ? silhouette(nextWorld, nextWorld.publishAt!) : null;
 const fresh = published
-  .filter((w) => w.publishAt && positions[w.id] && daysBetween(w.publishAt, ATLAS_TODAY) >= 0 && daysBetween(w.publishAt, ATLAS_TODAY) < FRESH_DAYS)
+  .filter((w) => positions[w.id] && isFresh(w))
   .map((w) => w.id);
 /* náhled pro majitele (?navrh), dokud nic nečeká na odkrytí: předposlední svět atlasu jako mapovaný, poslední jako nově zmapovaný */
 const byNumber = published.filter((w) => positions[w.id]).sort((a, b) => b.number - a.number);

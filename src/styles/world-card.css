@@ -142,6 +142,38 @@ html[data-theme='dark'] .world-card--page {
   text-underline-offset: 0.2em;
 }
 
+/* Nově zmapováno (dávka F, bod 3, 2026-12-07): zlatá hvězda se září jako u nových světů na obloze */
+.wp-head__new {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 0.4rem;
+  color: var(--color-gold-ink);
+  font-weight: 600;
+}
+
+.wp-head__new-star {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--mark-glow);
+  box-shadow: 0 0 0 3px rgb(229 190 126 / 0.18), 0 0 9px 1px rgb(229 190 126 / 0.6);
+  animation: wp-new-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes wp-new-pulse {
+  50% {
+    box-shadow: 0 0 0 4px rgb(229 190 126 / 0.1), 0 0 14px 3px rgb(229 190 126 / 0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-head__new-star {
+    animation: none;
+  }
+}
+
 .wp-head__tab {
   display: inline-block;
   max-width: 100%;
@@ -1224,9 +1256,40 @@ html[data-theme='dark'] .wj-route__stop {
   font-weight: 700;
 }
 
+.wj-item__ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.5rem;
+  margin: 1.1rem 0 0;
+}
+
+.wj-item__sea {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+  transition: color 0.15s;
+}
+
+.wj-item__sea span {
+  display: inline-block;
+  color: var(--color-accent);
+  transition: transform 0.15s;
+}
+
+.wj-item__sea:hover,
+.wj-item__sea:focus-visible {
+  color: var(--color-accent);
+}
+
+.wj-item__sea:hover span {
+  transform: translateX(3px);
+}
+
 .wj-item__go {
   display: inline-block;
-  margin-top: 1.1rem;
   font-family: var(--font-sans);
   font-size: 0.9375rem;
   font-weight: 600;

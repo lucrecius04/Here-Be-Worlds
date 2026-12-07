@@ -9,12 +9,14 @@ type Props = {
   chapterTitle?: LocalizedString;
   /** Název archetypu, do kterého svět přesahuje (`secondaryChapterId`). */
   overlapTitle?: LocalizedString;
+  /** Svět odkrytý v posledních dnech (`isFresh` v atlas-news.ts): štítek „Nově zmapováno“ v drobečcích. */
+  fresh?: boolean;
   /** Paměť světa slovy (Hlubina času) a zda sahá do mýtického času; odkaz vede na průřez světa v Hlubině. */
   memory?: { span: LocalizedString | null; myth: boolean } | null;
 };
 
 /** Hlavička spisu světa: drobečky, záložka archetypu, velký název a kartotéční údaje. */
-export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle, memory = null }: Props) {
+export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle, fresh = false, memory = null }: Props) {
   const locale = useLocale();
   const universe = (world.universe ?? []).map((name) => t(name, locale)).filter(Boolean);
   const genre = t(world.metadata.genreProfile, locale);
@@ -56,6 +58,13 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
               <a href={withBase(base, `/chapters/${world.secondaryChapterId}/`)}>{t(overlapTitle, locale)}</a>
             </span>
           </>
+        ) : null}
+        {/* postupné odkrývání: zlatá hvězda jako u nově zmapovaných světů na obloze titulní strany */}
+        {fresh ? (
+          <span className="wp-head__new">
+            <span className="wp-head__new-star" aria-hidden="true" />
+            {uiT('home2.newWorld', locale)}
+          </span>
         ) : null}
       </p>
       <span className="wp-head__tab" title={uiT('card.genreProfile', locale)}>
