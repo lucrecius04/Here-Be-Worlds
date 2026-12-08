@@ -6,6 +6,12 @@ import { TRAILS } from '../lib/trails';
 import { essayFor } from '../lib/trail-pages';
 import { riddleCounts } from '../lib/riddles';
 import { anatomyImage, trailImages } from '../lib/trail-images';
+import { kinPublished } from '../lib/kin-worlds';
+import { kinshipRanking } from '../lib/compare';
+import { islandRadius, isArchipelago, regionLines, depthLines, harbourPlan, voyageLegs, islandShape, onLand, seededRandom, depthReach } from '../lib/sea-chart';
+import { seaVoyages } from '../lib/sea-voyages';
+import { scheduledWorlds } from '../lib/worlds';
+import chart from '../../data/meta/sea-chart.json';
 
 const base = import.meta.env.BASE_URL;
 
@@ -43,6 +49,82 @@ const journeys = TRAILS.map((trail) => {
   };
 });
 const atlasUrl = `${base.replace(/\/$/, '')}/atlas/`;
+
+/* Moře světů na titulní straně (2026-12-08, majitel: jeden jazyk, svět je všude ostrov; obloha zůstává v kódu
+   skrytá, ukáže ji ?obloha). Polohy, pobřeží, linky hloubky a trasy plaveb jsou stejné jako na Moři světů:
+   pobřeží si komponenta spočítá ze semínka id, trasy plaveb (voyageLegs) se složí tady. */
+const positions = chart.worlds as Record<string, [number, number]>;
+const kinPub = kinPublished.filter((w) => positions[w.id]);
+const seaGeo = kinPub.map((w) => {
+  const [x, y] = positions[w.id];
+  return { id: w.id, x, y, r: islandRadius(w.metadata.spatialScope.en), arch: isArchipelago(w.metadata.spatialScope.en) };
+});
+const voyageList = seaVoyages(base).filter((v) => v.script);
+const plan = harbourPlan(seaGeo, voyageList.map((v) => ({ id: v.id, stops: v.stops })));
+const seaIslands = kinPub.map((w, k) => ({
+  ...seaGeo[k],
+  title: w.gameTitle,
+  chapterId: w.chapterId,
+  genre: w.metadata.genreProfile,
+  core: w.core,
+  depth: depthLines(w.kin?.memory ?? null),
+  myth: Boolean(w.kin?.myth),
+  harbours: (plan[w.id] ?? []).map((h) => Math.round(h.angle * 1000) / 1000),
+  kin: kinshipRanking(w, kinPub, 3).map((r) => r.world.id),
+}));
+const seaVoyageLines = voyageList.map((v) => ({
+  id: v.id,
+  slug: v.slug,
+  stops: v.stops,
+  d: voyageLegs({ id: v.id, stops: v.stops }, seaGeo, plan).map((leg) => leg.d),
+}));
+const seaRegions = chapters
+  .filter((c) => seaIslands.some((i) => i.chapterId === c.id))
+  .map((c) => {
+    const pos = (chart.regions as Record<string, [number, number]>)[c.id] ?? [800, 500];
+    const short = (c as { short?: { cs?: string; en?: string } }).short;
+    return {
+      id: c.id,
+      linesCs: regionLines(short?.cs ?? c.title.cs ?? c.title.en),
+      linesEn: regionLines(short?.en ?? c.title.en),
+      x: pos[0],
+      y: pos[1],
+    };
+  });
+/* rytecké vlnky na volném moři (mimo ostrovy s linkami hloubky, kraje a růžici) */
+const rnd = seededRandom('vlnky-titulni');
+const seaWaves: Array<[number, number]> = [];
+const land = seaIslands.map((i) => ({ id: i.id, x: i.x, y: i.y, r: i.r + 16 + depthReach(i.depth, i.myth), arch: i.arch }));
+for (let gy = 110; gy < 920; gy += 56) {
+  for (let gx = 90; gx < 1520; gx += 78) {
+    const x = Math.round(gx + (rnd() - 0.5) * 46);
+    const y = Math.round(gy + (rnd() - 0.5) * 30);
+    if (rnd() < 0.4) continue;
+    if (onLand([x, y], land, 4)) continue;
+    if (seaRegions.some((r) => Math.abs(x - r.x) < 170 && Math.abs(y - r.y) < 42)) continue;
+    const [rx, ry] = chart.rose as [number, number];
+    if (Math.hypot(x - rx, y - ry) < 95) continue;
+    seaWaves.push([x, y]);
+  }
+}
+/* ostrov, který právě mapujeme (postupné odkrývání): jen obrys v mlze */
+const nextWorld = scheduledWorlds.find((w) => positions[w.id]);
+const seaCharting = nextWorld
+  ? (() => {
+      const [x, y] = positions[nextWorld.id];
+      const scope = nextWorld.metadata.spatialScope.en;
+      const sh = islandShape(nextWorld.id, x, y, islandRadius(scope), isArchipelago(scope), {});
+      return { x, y, r: islandRadius(scope), coast: sh.coast, foot: sh.foot, chapterId: nextWorld.chapterId };
+    })()
+  : null;
+const seaHero = {
+  islands: seaIslands,
+  regions: seaRegions,
+  voyages: seaVoyageLines,
+  rose: chart.rose as [number, number],
+  waves: seaWaves,
+  charting: seaCharting,
+};
 ---
 
 <BaseLayout
@@ -57,6 +139,20 @@ const atlasUrl = `${base.replace(/\/$/, '')}/atlas/`;
     inLanguage: ['cs', 'en'],
   }}
 >
+  <script is:inline>
+    // Vynoření Moře světů při první návštěvě v relaci: třída se nastaví před vykreslením, aby mapa nebliknula
+    // (HomeSea ji po vynoření odstraní; pojistka ji smaže po 7 s).
+    (function () {
+      try {
+        if (/[?&]obloha\b/.test(location.search)) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (sessionStorage.getItem('hbw_home_sea')) return;
+        var el = document.documentElement;
+        el.classList.add('hs-intro');
+        setTimeout(function () { el.classList.remove('hs-intro'); }, 7000);
+      } catch (e) {}
+    })();
+  </script>
   <script is:inline define:vars={{ atlasUrl }}>
     // Starší odkazy na filtry katalogu (/?theme=…, /?trail=…) vedou do atlasu.
     (function () {
@@ -64,5 +160,5 @@ const atlasUrl = `${base.replace(/\/$/, '')}/atlas/`;
       if (/[?&](theme|trail)=/.test(q)) location.replace(atlasUrl + q + location.hash);
     })();
   </script>
-  <HomeIntro client:load chapters={chapterCards} worlds={published} journeys={journeys} riddleCounts={riddleCounts()} essayImage={anatomyImage(base)} base={base.replace(/\/$/, '')} />
+  <HomeIntro client:load chapters={chapterCards} worlds={published} journeys={journeys} riddleCounts={riddleCounts()} essayImage={anatomyImage(base)} sea={seaHero} base={base.replace(/\/$/, '')} />
 </BaseLayout>

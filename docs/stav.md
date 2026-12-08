@@ -4,6 +4,13 @@ Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje
 
 Naposledy aktualizováno: 2026-12-08.
 
+## Rozpracováno: jeden jazyk, svět je všude ostrov (od 2026-12-08)
+
+Majitel zvolil „cestu dvě“ z rozboru dvou jazyků (obloha × Moře): svět je všude ostrov, obloha z titulní strany zmizí. **Krok 1 hotový 2026-12-08:** titulní strana má místo oblohy noční Moře světů (`HomeSea.tsx`, `home-sea.css`, popis v `CLAUDE.md` u routy `/`). Obloha zůstává v kódu skrytá (`?obloha` ji ukáže, kód v `HomeIntro.tsx`, `sky.ts`, styly `hp-sky*` v `home-page.css`); smazat až po rozhodnutí majitele.
+- **Čeká na reakci majitele:** poznámky kartografa (tři věty kurzívou s linkou, zmizí při prvním najetí na ostrov) jsou výjimka z pravidla „bez vysvětlujících vět“, protože čtenář ostrovům zpočátku nerozumí; přechod jména ostrova do nadpisu stránky světa (cross-document view transition, Firefox zatím bez podpory, tam se jen přejde); loď po Putování dne a lucerna u kurzoru.
+- **Další kroky cesty dvě:** stránky témat (`ThemeSky` → výřez Moře s proudem tématu, pohled Proudy už to umí), vinětka „ostrov světa“ místo pečeti (skutečná velikost, dominanta Moci, příšera, linky hloubky; klik vede na ostrov na Moři), sladit jazyk zbytku webu (slova „hvězda“, „souhvězdí“, „Trasy oblohou“ v i18n a textech, karta `og/site.jpg` s oblohou).
+- Známé drobnosti: v hustém moři se jméno ostrova a štítek Svět dne občas dotknou; na telefonu mapa začíná uprostřed, kraj Fantasy je vidět až po posunu.
+
 ## Rozpracováno: stránka světa (od 2026-12-05)
 
 Rozbor a 24 návrhů v Claude Docs „Detail světa — rozbor a návrhy“ (https://claude.ai/artifact/1it8nBRtb96r2HghR9PQni); majitel schválil všech 24. Dávky:

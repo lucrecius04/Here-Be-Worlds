@@ -1,0 +1,29 @@
+/*
+ * Přechod mezi stránkami (2026-12-08): z Moře světů na titulní straně do stránky světa. Obě stránky se k přechodu
+ * přihlásí (`@view-transition`), jméno ostrova z karty na mapě dostane při kliknutí `view-transition-name`
+ * (HomeSea.tsx) a přeletí do nadpisu stránky světa. Prohlížeč bez podpory jen normálně přejde na stránku.
+ * Načítá se jen na titulní straně a na stránce světa.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+.wp-head__title {
+  view-transition-name: hbw-world-title;
+}
+
+::view-transition-group(hbw-world-title) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

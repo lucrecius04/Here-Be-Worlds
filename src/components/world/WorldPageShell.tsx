@@ -18,6 +18,7 @@ import SimilarWorlds, { type ChapterAccentMap, type RelatedItem } from './Simila
 import WorldJourneys, { type WorldJourney } from './WorldJourneys';
 import ChronicleReader from '../chronicle/ChronicleReader';
 import ChronicleEnd, { type ChronicleRelative } from '../chronicle/ChronicleEnd';
+import '../../styles/view-transition.css';
 import { chronicleGlossary } from '../../lib/actor-links';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import { axisPoleLabel } from '../discovery/MiniAxes';

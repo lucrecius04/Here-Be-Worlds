@@ -12,6 +12,7 @@ import type { RiddleCounts } from '../../lib/riddle-day';
 import ReaderDesk from './ReaderDesk';
 import WorldCompass from './WorldCompass';
 import { buildSky, windingPath } from '../../lib/sky';
+import HomeSea, { type HomeSeaData } from './HomeSea';
 
 export type ChapterCardData = {
   id: string;
@@ -39,6 +40,8 @@ type Props = {
   riddleCounts?: RiddleCounts;
   /** Obrázek eseje Anatomie herního lore v posledním pásu (src a masky jako u putování). */
   essayImage?: { src: string; ink?: string; inkLight?: string; mask: string };
+  /** Moře světů v nočním pásu (od 2026-12-08 místo oblohy). */
+  sea?: HomeSeaData;
   base: string;
 };
 
@@ -73,7 +76,7 @@ function routeVars(
 }
 
 
-export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, base }: Props) {
+export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, sea, base }: Props) {
   const locale = useLocale();
   const [today, setToday] = useState<Date | null>(null);
   const [litGroup, setLitGroup] = useState<string | null>(null);
@@ -82,6 +85,8 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   const [route, setRoute] = useState<string | null>(null);
   // Trasy oblohou: při každém načtení stránky jiná trojice putování (jiná než Putování dne).
   const [skyPick, setSkyPick] = useState<string[] | null>(null);
+  // Obloha je od 2026-12-08 skrytá (majitel: jeden jazyk, svět je všude ostrov); `?obloha` ji ukáže pro srovnání.
+  const [showSky, setShowSky] = useState(false);
 
   // Popsané světy se po skupinkách střídají pořád; stojí jen při rozsvíceném souhvězdí (kurzor na
   // názvu archetypu), na kartě v pozadí a u čtenáře, který nechce pohyb. Na úzkém a dotykovém
@@ -106,7 +111,8 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
       [pool[i], pool[k]] = [pool[k], pool[i]];
     }
     setSkyPick(pool.slice(0, 3));
-  }, []);
+    setShowSky(/[?&]obloha\b/.test(window.location.search) || !sea);
+  }, [sea]);
 
   const chapterById = useMemo(() => Object.fromEntries(chapters.map((c, i) => [c.id, { ...c, index: i }])), [chapters]);
   // Dva naposledy zmapované světy na obloze pulzují a na počítači mají trvale jméno se štítkem.
@@ -171,7 +177,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                 {uiT('home2.openAtlas', locale)}
               </a>
               <button type="button" className="hp-hero__random" onClick={openRandom}>
-                {/* hvězda jako na obloze: náhodný svět je jedna z nich */}
+                {/* zlatá tečka jako bóje a lucerna na Moři světů */}
                 <span className="hp-hero__random-star" aria-hidden="true" />
                 <span className="hp-hero__random-label">{uiT('home2.random', locale)}</span>
               </button>
@@ -179,6 +185,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           </div>
         </div>
 
+        {showSky ? (
         <div className="hp-wrap">
           <div className="hp-sky-scroll">
           <div
@@ -289,6 +296,63 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             ) : null}
           </p>
         </div>
+        ) : sea ? (
+          <>
+            <HomeSea
+              sea={sea}
+              chapters={chapters}
+              locale={locale}
+              base={base}
+              featuredId={featured?.id}
+              newIds={[...newIds]}
+              dailyVoyage={today ? featuredTrail?.trail.id : undefined}
+              shownVoyage={route}
+            />
+            <div className="hp-wrap">
+              <div className="hp-sea__caption">
+                <div className="hp-sea__voyages">
+                  {featuredTrail && today ? (
+                    <p className="hp-sea__daily">
+                      {/* loď na mapě pluje po Putování dne */}
+                      <i className="hp-sea__wake" aria-hidden="true" />
+                      {locale === 'cs' ? 'Loď dnes pluje po putování' : 'Today the ship sails'}{' '}
+                      <a href={withBase(base, `/more-svetu/?plavba=${trailSlug(featuredTrail.trail.id)}`)}>
+                        {locale === 'en' ? '“' : '„'}
+                        {uiT(featuredTrail.trail.nameKey, locale)}
+                        {locale === 'en' ? '”' : '“'}
+                      </a>
+                    </p>
+                  ) : null}
+                  {skyRoutes.length ? (
+                    <p className="hp-sea__more">
+                      {locale === 'cs' ? 'Další plavby' : 'More voyages'}:{' '}
+                      {skyRoutes.map((trail, i) => (
+                        <span key={trail.id}>
+                          {i > 0 ? (i === skyRoutes.length - 1 ? (locale === 'en' ? ' and ' : ' a ') : ', ') : ''}
+                          <a
+                            href={withBase(base, `/more-svetu/?plavba=${trailSlug(trail.id)}`)}
+                            className={route === trail.id ? 'is-on' : undefined}
+                            onMouseEnter={() => setRoute(trail.id)}
+                            onMouseLeave={() => setRoute(null)}
+                            onFocus={() => setRoute(trail.id)}
+                            onBlur={() => setRoute(null)}
+                          >
+                            {locale === 'en' ? '“' : '„'}
+                            {uiT(trail.nameKey, locale)}
+                            {locale === 'en' ? '”' : '“'}
+                          </a>
+                        </span>
+                      ))}
+                    </p>
+                  ) : null}
+                </div>
+                <a className="hp-sea__go" href={withBase(base, '/more-svetu/')}>
+                  {locale === 'cs' ? 'Proplout po Moři světů' : 'Sail the Sea of Worlds'} <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </>
+        ) : null}
       </section>
 
       <div className="hp-wrap hp-body">
