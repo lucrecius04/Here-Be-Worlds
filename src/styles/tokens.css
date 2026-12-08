@@ -42,8 +42,8 @@
   --masthead-wash: 8%;
   color-scheme: light;
 
-  /* Fraunces: nadpisy a názvy světů; Source Serif 4: dlouhé texty; Public Sans: rozhraní; Plex Mono: štítky a čísla. */
-  --font-display: 'Fraunces', 'Source Serif 4', Georgia, serif;
+  /* Brygada 1918 (od 2026-12-08, dřív Fraunces): nadpisy a názvy světů; Source Serif 4: dlouhé texty; Public Sans: rozhraní; Plex Mono: štítky a čísla. */
+  --font-display: 'Brygada 1918', 'Source Serif 4', Georgia, serif;
   --font-serif: var(--font-display);
   --font-text: 'Source Serif 4', Georgia, serif;
   --font-sans: 'Public Sans', Inter, system-ui, sans-serif;

@@ -33,7 +33,7 @@ const MUTED = '#8E97AD';
 const SOFT = '#C9CEDA';
 const LINE = '#2A3452';
 const GOLD = '#E5BE7E';
-const DISPLAY = "'Fraunces', Georgia, serif";
+const DISPLAY = "'Brygada 1918', Georgia, serif";
 const MONO = "'IBM Plex Mono', ui-monospace, monospace";
 const SANS = "'Public Sans', system-ui, sans-serif";
 

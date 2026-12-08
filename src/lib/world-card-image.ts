@@ -35,7 +35,7 @@ const NIGHT = '#0D1324';
 const GOLD = '#E5BE7E';
 const NIGHT_INK = '#ECE8E0';
 const NIGHT_MUTED = '#8E97AD';
-const DISPLAY = "'Fraunces', Georgia, serif";
+const DISPLAY = "'Brygada 1918', Georgia, serif";
 const MONO = "'IBM Plex Mono', ui-monospace, monospace";
 const SANS = "'Public Sans', system-ui, sans-serif";
 

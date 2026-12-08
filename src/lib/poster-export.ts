@@ -33,7 +33,7 @@ const PROPS = [
 const UNITS_PER_PX = 1.3;
 
 const FONT_CSS =
-  'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=Public+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Cinzel+Decorative&display=swap';
+  'https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=Public+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Cinzel+Decorative&display=swap';
 
 let fontCache: Promise<string> | null = null;
 

@@ -56,7 +56,7 @@ function fontHead() {
     });
     return `<style>${css}</style>`;
   }
-  return '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=block">';
+  return '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=block">';
 }
 
 /** Znak (podoba O2, src/lib/brand-mark.ts): loď s brkem v kruhu otevřeném dole, mezery v barvě noci. */
@@ -72,7 +72,7 @@ const badge = (glow, size) =>
 const BASE_CSS = `
 *{box-sizing:border-box}body{margin:0;font-variation-settings:'SOFT' 0,'WONK' 0}
 .card{position:relative;width:1200px;height:630px;overflow:hidden}
-.word{font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:-0.015em}
+.word{font-family:'Brygada 1918',Georgia,serif;font-weight:700;letter-spacing:-0.015em}
 .word em{font-style:italic;font-weight:500}
 /* Vlastní hlas (2026-12-08): popisky kurzívou textového písma jako na webu, ne mono verzálky */
 .mono{font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
@@ -91,7 +91,7 @@ function siteHtml() {
   return `<div class="card" style="background:#0D1324;color:#ECE8E0">${sky}
 <div style="position:absolute;left:80px;top:84px;width:640px">
 <div style="display:flex;align-items:center;gap:16px">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', 56)}<span class="word" style="font-size:44px;color:#F4F1EA">Here <em>Be</em> Worlds</span></div>
-<h1 style="margin:50px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:72px;line-height:.98;letter-spacing:-.025em;color:#F4F1EA">Tajemství světů, které nikdy neexistovaly</h1>
+<h1 style="margin:50px 0 0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:72px;line-height:.98;letter-spacing:-.025em;color:#F4F1EA">Tajemství světů, které nikdy neexistovaly</h1>
 <p style="margin:26px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:24px;line-height:1.45;color:#C9CEDA;max-width:520px">Průvodce herním lore od temné fantasy přes vesmírné opery po rozpadlé dystopie.</p>
 </div>
 <div style="position:absolute;left:80px;right:80px;bottom:44px">
@@ -114,8 +114,8 @@ function worldHtml(w) {
 <div style="margin-top:58px">
 <span class="mono" style="display:inline-block;max-width:100%;padding:7px 14px 6px;border-radius:3px 3px 0 0;background:${hue};color:#F4F2EE;font-size:20px;font-weight:400">${esc(genre)}${sub ? ` · ${esc(sub)}` : ''}</span>
 <div style="border-top:5px solid ${hue};padding-top:24px">
-<h1 id="t" style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:104px;line-height:.95;letter-spacing:-.025em;white-space:nowrap">${esc(cs(w.gameTitle))}</h1>
-<p id="c" style="margin:22px 0 0;max-width:960px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:30px;line-height:1.3">${esc(cs(w.core))}</p>
+<h1 id="t" style="margin:0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:104px;line-height:.95;letter-spacing:-.025em;white-space:nowrap">${esc(cs(w.gameTitle))}</h1>
+<p id="c" style="margin:22px 0 0;max-width:960px;font-family:'Brygada 1918',Georgia,serif;font-style:italic;font-size:30px;line-height:1.3">${esc(cs(w.core))}</p>
 </div></div>
 <p class="mono" style="margin:auto 0 0;padding-top:14px;border-top:1px solid #D6D1C8;display:flex;justify-content:space-between;font-size:19px;color:#57534D"><span>Kronika · Faktografie · Anatomie vyprávění</span><span>Atlas herních světů</span></p>
 </div>`;
@@ -160,7 +160,7 @@ function compareHtml() {
   return `<div class="card" style="background:#0D1324;color:#ECE8E0">
 <div style="position:absolute;left:80px;top:64px;display:flex;align-items:center;gap:16px">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', 46)}<span class="word" style="font-size:34px;color:#F4F1EA">Here <em>Be</em> Worlds</span></div>
 <div style="position:absolute;left:80px;top:170px;width:560px">
-<h1 style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:92px;line-height:.95;letter-spacing:-.025em;color:#F4F1EA">Srovnání světů</h1>
+<h1 style="margin:0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:92px;line-height:.95;letter-spacing:-.025em;color:#F4F1EA">Srovnání světů</h1>
 <p style="margin:26px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:27px;line-height:1.4;color:#C9CEDA">Jak blízko mají k sobě světy, které o sobě nikdy neslyšely.</p>
 </div>
 <div style="position:absolute;right:80px;top:64px;width:${W}px">
@@ -237,7 +237,7 @@ function seaHtml() {
     .join('');
   const names = isl
     .filter((i) => onRoute.has(i.id))
-    .map((i) => `<text x="${i.x}" y="${(shapes.get(i.id).foot + 17 * u).toFixed(1)}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="${(17 * u).toFixed(1)}" fill="#ECE8E0" stroke="${NIGHT}" stroke-width="${(5 * u).toFixed(1)}" paint-order="stroke">${esc(i.title)}</text>`)
+    .map((i) => `<text x="${i.x}" y="${(shapes.get(i.id).foot + 17 * u).toFixed(1)}" text-anchor="middle" font-family="'Brygada 1918', Georgia, serif" font-style="italic" font-size="${(17 * u).toFixed(1)}" fill="#ECE8E0" stroke="${NIGHT}" stroke-width="${(5 * u).toFixed(1)}" paint-order="stroke">${esc(i.title)}</text>`)
     .join('');
   const route = legs
     .map((leg) => `<path d="${leg.d}" fill="none" stroke="#E5BE7E" stroke-width="${(3.4 * u).toFixed(2)}" stroke-linecap="round" stroke-dasharray="${(0.01 * u).toFixed(3)} ${(7.5 * u).toFixed(2)}"/>`)
@@ -253,7 +253,7 @@ function seaHtml() {
   return `<div class="card" style="background:${NIGHT};color:#ECE8E0">${map}${fade}
 <div style="position:absolute;left:80px;top:64px;display:flex;align-items:center;gap:16px">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', 46)}<span class="word" style="font-size:34px;color:#F4F1EA">Here <em>Be</em> Worlds</span></div>
 <div style="position:absolute;left:80px;top:182px;width:520px">
-<h1 style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:96px;line-height:.95;letter-spacing:-.025em;color:#F4F1EA">Moře světů</h1>
+<h1 style="margin:0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:96px;line-height:.95;letter-spacing:-.025em;color:#F4F1EA">Moře světů</h1>
 <p style="margin:26px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:27px;line-height:1.4;color:#C9CEDA">Každý svět je ostrov. Blízcí příbuzní leží u sebe a po putováních se mezi nimi dá plout.</p>
 </div>
 <p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>Ostrovy · plavby · počasí · moc · tajemství</span><span>Atlas herních světů</span></p>
@@ -335,7 +335,7 @@ function islandHtml(w) {
     })
     .join('');
   const label = (i, size, fill, weight) =>
-    `<text x="${i.x}" y="${(shapes.get(i.id).foot + size * u).toFixed(1)}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="${weight}" font-size="${(size * u).toFixed(1)}" fill="${fill}" stroke="${NIGHT}" stroke-width="${(5 * u).toFixed(1)}" paint-order="stroke">${esc(i.title)}</text>`;
+    `<text x="${i.x}" y="${(shapes.get(i.id).foot + size * u).toFixed(1)}" text-anchor="middle" font-family="'Brygada 1918', Georgia, serif" font-style="italic" font-weight="${weight}" font-size="${(size * u).toFixed(1)}" fill="${fill}" stroke="${NIGHT}" stroke-width="${(5 * u).toFixed(1)}" paint-order="stroke">${esc(i.title)}</text>`;
   const names = isl.filter((i) => nearSet.has(i.id)).map((i) => label(i, 16, '#C9CEDA', 400)).join('') + label(me, 20, '#F4F1EA', 600);
   const [rx, ry] = chart.rose ?? [1480, 160];
   const rays = Array.from({ length: 16 }, (_, n) => {
@@ -352,7 +352,7 @@ function islandHtml(w) {
 <div style="position:absolute;left:80px;top:64px;display:flex;align-items:center;gap:16px">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', 46)}<span class="word" style="font-size:34px;color:#F4F1EA">Here <em>Be</em> Worlds</span></div>
 <div style="position:absolute;left:80px;top:178px;width:540px">
 <p class="mono" style="margin:0;font-size:20px;color:${h}">Ostrov · kraj ${esc(cs(ch?.title))}</p>
-<h1 id="it" style="margin:16px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:84px;line-height:.98;letter-spacing:-.025em;color:#F4F1EA">${esc(cs(w.gameTitle))}</h1>
+<h1 id="it" style="margin:16px 0 0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:84px;line-height:.98;letter-spacing:-.025em;color:#F4F1EA">${esc(cs(w.gameTitle))}</h1>
 ${list ? `<p id="in" style="margin:26px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:25px;line-height:1.4;color:#C9CEDA">Nejblíž mu leží ${esc(list)}.</p>` : ''}
 </div>
 <p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>Moře světů · ostrovy · plavby</span><span>Atlas herních světů</span></p>
@@ -393,7 +393,7 @@ function route(members, { width = 1040 } = {}) {
       const w = worlds.find((x) => x.id === id);
       return `<div style="position:absolute;top:0;left:${xs[i] - slot / 2}px;width:${slot}px;text-align:center">
 <span style="display:inline-block;width:21px;height:21px;border-radius:50%;background:${hueOf(id)};box-shadow:0 0 0 4px #F4F2EE"></span>
-<span class="rn" style="display:block;margin:12px auto 0;max-width:${slot - 14}px;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:19px;line-height:1.15;color:#17161A">${esc(cs(w.gameTitle))}</span></div>`;
+<span class="rn" style="display:block;margin:12px auto 0;max-width:${slot - 14}px;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:19px;line-height:1.15;color:#17161A">${esc(cs(w.gameTitle))}</span></div>`;
     })
     .join('');
   return `<div style="position:relative;height:84px;width:${width}px">${segs}${stops}</div>`;
@@ -415,8 +415,8 @@ function trailHtml(trail) {
 <div style="position:absolute;left:80px;top:56px">${brand()}</div>
 <div style="position:absolute;left:80px;top:150px;width:400px">
 <p class="mono" style="margin:0;font-size:19px;color:#57534D">${esc(kicker)}</p>
-<h1 id="tt" style="margin:18px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:56px;line-height:1;letter-spacing:-.025em">${esc(essay.title)}</h1>
-<p id="tq" style="margin:20px 0 0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:24px;line-height:1.3;color:#2B2A2E">${esc(essay.tagline)}</p>
+<h1 id="tt" style="margin:18px 0 0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:56px;line-height:1;letter-spacing:-.025em">${esc(essay.title)}</h1>
+<p id="tq" style="margin:20px 0 0;font-family:'Brygada 1918',Georgia,serif;font-style:italic;font-size:24px;line-height:1.3;color:#2B2A2E">${esc(essay.tagline)}</p>
 </div>
 <div style="position:absolute;left:80px;bottom:30px;padding-top:24px;border-top:1px solid #D6D1C8">${route(trail.members)}</div>
 </div>`;
@@ -424,8 +424,8 @@ function trailHtml(trail) {
   return `<div class="card" style="background:#F4F2EE;color:#17161A">
 <div style="position:absolute;left:80px;right:80px;top:56px;display:flex;justify-content:space-between;align-items:center">${brand()}<span class="mono" style="font-size:20px;color:#57534D">${esc(kicker)}</span></div>
 <div style="position:absolute;left:80px;top:184px;width:1040px">
-<h1 id="t" style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:96px;line-height:.98;letter-spacing:-.025em;white-space:nowrap">${esc(essay.title)}</h1>
-<p id="c" style="margin:24px 0 0;max-width:960px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:30px;line-height:1.3">${esc(essay.tagline)}</p>
+<h1 id="t" style="margin:0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:96px;line-height:.98;letter-spacing:-.025em;white-space:nowrap">${esc(essay.title)}</h1>
+<p id="c" style="margin:24px 0 0;max-width:960px;font-family:'Brygada 1918',Georgia,serif;font-style:italic;font-size:30px;line-height:1.3">${esc(essay.tagline)}</p>
 </div>
 <div style="position:absolute;left:80px;bottom:30px;padding-top:24px;border-top:1px solid #D6D1C8">${route(trail.members)}</div>
 </div>`;
@@ -452,8 +452,8 @@ function trailsIndexHtml() {
 <div style="position:absolute;left:80px;top:56px">${brand()}</div>
 <div style="position:absolute;left:80px;top:168px;width:390px">
 <p class="mono" style="margin:0;font-size:19px;color:#57534D">${n} esejí · ${worlds.length} světů</p>
-<h1 style="margin:18px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:76px;line-height:.96;letter-spacing:-.025em">Putování světy</h1>
-<p style="margin:22px 0 0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:26px;line-height:1.3">Otázky, které si herní světy kladou – a cesty, kterými na ně odpovídají.</p>
+<h1 style="margin:18px 0 0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:76px;line-height:.96;letter-spacing:-.025em">Putování světy</h1>
+<p style="margin:22px 0 0;font-family:'Brygada 1918',Georgia,serif;font-style:italic;font-size:26px;line-height:1.3">Otázky, které si herní světy kladou – a cesty, kterými na ně odpovídají.</p>
 </div>
 <p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #D6D1C8;display:flex;justify-content:space-between;font-size:19px;color:#57534D"><span>Eseje · světy na cestě · prameny</span><span>Atlas herních světů</span></p>
 </div>`;
