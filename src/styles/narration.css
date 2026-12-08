@@ -1261,3 +1261,14 @@ html[data-theme='dark'] .nv-matrix tbody tr {
 .nv-ringlist__kin {
   font-size: 0.825rem;
 }
+
+/* ---------- Vlastní hlas, úklid (2026-12-08): poslední slova v mono a verzálkách převedena na kurzívu textového písma ---------- */
+.nv-family__count,
+.nv-tech__count {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.9375rem;
+}

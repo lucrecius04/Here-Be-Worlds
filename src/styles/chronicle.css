@@ -2816,3 +2816,13 @@ html[data-theme='dark'] .ce__books li {
     font-size: 4.6em;
   }
 }
+
+/* ---------- Vlastní hlas, úklid (2026-12-08): poslední slova v mono a verzálkách převedena na kurzívu textového písma ---------- */
+.tl__age {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.875rem;
+}

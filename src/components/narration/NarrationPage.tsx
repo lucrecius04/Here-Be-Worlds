@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { joinList } from '../../lib/list-join';
 import type { LocalizedString } from '../../schemas/world';
 import { t, uiT, worldCountLabel, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -305,8 +306,10 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
             {!isOutside ? <RingGlyph active={k!} own={ownFrom} /> : null}
             <p className="nv-family__desc">{t(f.desc, locale)}</p>
             <p className="nv-family__count">
-              {toolsLabel(count, locale)} · {worldCountLabel(worldsInFamily(f.id), locale)}
-              {famTechniques.length > 1 ? ` · ${techLabel(famTechniques.length, locale)}` : ''}
+              {joinList(
+                [toolsLabel(count, locale), worldCountLabel(worldsInFamily(f.id), locale), famTechniques.length > 1 ? techLabel(famTechniques.length, locale) : null],
+                locale,
+              )}
             </p>
           </div>
         </header>

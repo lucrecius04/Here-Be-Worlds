@@ -1,4 +1,5 @@
 import type { LocalizedString, World } from '../../schemas/world';
+import { joinList } from '../../lib/list-join';
 import { t, uiT, type Locale } from '../../lib/i18n';
 
 /** Údaje ke světu, které se skládají při sestavení (kronika, putování). */
@@ -36,7 +37,9 @@ export default function WorldTeaser({
 }) {
   const genre = t(world.metadata.genreProfile, locale);
   const universe = (world.universe ?? []).slice(0, 2).map((u) => t(u, locale));
-  const meta = [world.studios.join(', '), world.yearRange, universe.join(', ')].filter(Boolean).join(' · ');
+  /* studio a roky na jednom řádku, vesmír na druhém (Vlastní hlas 2026-12-08: bez řetězu „A · B · C“) */
+  const meta = [joinList(world.studios, locale), world.yearRange].filter(Boolean).join(', ');
+  const place = joinList(universe, locale);
   const dilemma = t(world.triad.centralDilemma, locale);
   const themes = themeLabels
     ? world.themes.slice(0, 4).map((slug) => (themeLabels[slug] ? t(themeLabels[slug], locale) : slug))
@@ -56,7 +59,12 @@ export default function WorldTeaser({
           {t(world.gameTitle, locale)}
           {genre ? <span className="world-teaser__genre"> ({genre})</span> : null}
         </h3>
-        {meta ? <p className="world-teaser__meta">{meta}</p> : null}
+        {meta || place ? (
+          <p className="world-teaser__meta">
+            {meta}
+            {place ? <span className="world-teaser__place">{place}</span> : null}
+          </p>
+        ) : null}
         <p className="world-teaser__core">{t(world.core, locale)}</p>
         {dilemma ? (
           <div className="world-teaser__dilemma">
@@ -77,7 +85,7 @@ export default function WorldTeaser({
         </dl>
         {themes.length ? (
           <p className="world-teaser__themes" aria-label={uiT('card.themesHeading', locale)}>
-            {themes.join(' · ')}
+            {joinList(themes, locale)}
           </p>
         ) : null}
       </a>

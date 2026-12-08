@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { joinList } from '../../lib/list-join';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
@@ -93,7 +94,7 @@ export default function NotesPage({ base, rings }: Props) {
               <dt className="notes-list__term">{t(field.term, locale)}</dt>
               <dd className="notes-list__body">
                 <p className="notes-list__help">{t(field.help, locale)}</p>
-                {field.values ? <p className="notes-list__values">{t(field.values, locale)}</p> : null}
+                {field.values ? <p className="notes-list__values">{valuesText(t(field.values, locale), locale)}</p> : null}
               </dd>
             </div>
           ))}
@@ -329,4 +330,15 @@ function TypeList({
       </dl>
     </>
   );
+}
+
+/** Výčet hodnot pole jako ve větě (Vlastní hlas 2026-12-08): v datech „A · B · C“, na stránce „A, B a C“;
+ *  když některá hodnota sama obsahuje čárku (výklad v závorce), oddělí se středníkem. */
+function valuesText(text: string, locale: string): string {
+  const intro = text.match(/^([^:·]+:)\s*/);
+  const body = intro ? text.slice(intro[0].length) : text;
+  const items = body.split(' · ');
+  if (items.length < 2) return text;
+  const list = items.some((item) => item.includes(',')) ? items.join('; ') : joinList(items, locale);
+  return intro ? `${intro[1]} ${list}` : list;
 }

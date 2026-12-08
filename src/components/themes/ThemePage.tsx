@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react';
+import { joinList } from '../../lib/list-join';
 import type { LocalizedString } from '../../schemas/world';
 import { countWord, t, uiT, worldsCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -52,7 +53,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sky, spread, 
           </p>
           <h1 className="doc-title">{t(theme.label, locale)}</h1>
           <p className="th-head__question">{t(theme.question, locale)}</p>
-          <p className="th-head__stats">{stats.join(' · ')}</p>
+          <p className="th-head__stats">{joinList(stats as string[], locale)}</p>
         </div>
         <ThemeSky
           sky={sky}

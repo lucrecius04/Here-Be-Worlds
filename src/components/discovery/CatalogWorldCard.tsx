@@ -52,7 +52,7 @@ export default function CatalogWorldCard({
         <p className="catalog-card__themes" aria-label={uiT('card.themesHeading', locale)}>
           {world.themes.map((slug, i) => (
             <span key={slug}>
-              {i > 0 ? <span className="catalog-card__sep" aria-hidden="true"> · </span> : null}
+              {i > 0 ? <span className="catalog-card__sep">, </span> : null}
               <a href={withBase(base, `/atlas/?theme=${encodeURIComponent(slug)}`)}>
                 {themeLabels[slug] ? t(themeLabels[slug], locale) : slug}
               </a>

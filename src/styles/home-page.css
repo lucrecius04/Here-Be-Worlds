@@ -1987,3 +1987,15 @@ html[data-theme='dark'] .hp-journey__img img {
   color: #fff;
   border-bottom-color: #fff;
 }
+
+/* ---------- Vlastní hlas, úklid (2026-12-08): poslední slova v mono a verzálkách převedena na kurzívu textového písma ---------- */
+.hp-journey__meta,
+.hp-journey-small__meta,
+.hp-mystery__nav-btn {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.9375rem;
+}

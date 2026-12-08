@@ -37,7 +37,7 @@
   --mark-shade: #aeb3be;
   --mark-light: #f4f1ea;
   --mark-glow: #e5be7e;
-  --shadow-lift: 0 14px 30px rgba(23, 22, 26, 0.09);
+  --shadow-lift: 0 0 0 1px rgba(23, 22, 26, 0.08); /* Vlastní hlas 2026-12-08: bez vrženého stínu, jen vlasová linka */
   --gutter: 2.5rem;
   --masthead-wash: 8%;
   color-scheme: light;

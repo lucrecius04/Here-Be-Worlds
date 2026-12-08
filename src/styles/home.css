@@ -1065,3 +1065,13 @@ html[data-theme='dark'] .catalog-group {
 .catalog-card__new {
   font-size: 0.9075rem;
 }
+
+/* ---------- Vlastní hlas, úklid (2026-12-08): poslední slova v mono a verzálkách převedena na kurzívu textového písma ---------- */
+/* vesmír pod studiem a roky na vlastním řádku (dřív řetěz „studio · roky · vesmír“) */
+.world-teaser__place {
+  display: block;
+}
+
+.catalog-card__sep {
+  opacity: 1;
+}

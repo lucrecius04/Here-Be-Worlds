@@ -1,4 +1,5 @@
 import type { LocalizedString, World } from '../../schemas/world';
+import { joinList } from '../../lib/list-join';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
@@ -23,14 +24,14 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
   const genreSub = world.metadata.genreProfile.sub ? t(world.metadata.genreProfile.sub, locale) : '';
   const chronicleTitle = t(world.chronicleTitle, locale);
   const facts = [
-    world.studios.length ? { label: uiT('world.studio', locale), value: world.studios.join(' · ') } : null,
+    world.studios.length ? { label: uiT('world.studio', locale), value: joinList(world.studios, locale) } : null,
     world.yearRange ? { label: uiT('world.years', locale), value: world.yearRange } : null,
-    universe.length ? { label: uiT('world.universe', locale), value: universe.join(' · ') } : null,
+    universe.length ? { label: uiT('world.universe', locale), value: joinList(universe, locale) } : null,
     { label: uiT('world.canonScope', locale), value: t(world.canonScope, locale) },
     memory && (memory.span || memory.myth)
       ? {
           label: uiT('world.memory', locale),
-          value: [memory.span ? t(memory.span, locale) : '', memory.myth ? uiT('world.memoryMyth', locale) : ''].filter(Boolean).join(' · '),
+          value: [memory.span ? t(memory.span, locale) : '', memory.myth ? uiT('world.memoryMyth', locale) : ''].filter(Boolean).join(', '),
           href: withBase(base, `/worlds/${world.id}/#hlubina-sveta`),
         }
       : null,

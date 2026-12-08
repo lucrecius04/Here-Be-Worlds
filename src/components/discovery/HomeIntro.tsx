@@ -261,7 +261,9 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               <span className="hp-sky__routes-set">
               {skyRoutes.map((trail, i) => (
                 <span key={trail.id}>
-                  {i > 0 ? ' · ' : ''}
+                  {/* názvy putování obsahují čárky, proto v uvozovkách a výčtem jako ve větě (Vlastní hlas 2026-12-08) */}
+                  {i > 0 ? (i === skyRoutes.length - 1 ? (locale === 'en' ? ' and ' : ' a ') : ', ') : ''}
+                  {locale === 'en' ? '“' : '„'}
                   <a
                     href={withBase(base, `/putovani/${trailSlug(trail.id)}/`)}
                     className={shownRoute === trail.id ? 'is-on' : undefined}
@@ -272,6 +274,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                   >
                     {uiT(trail.nameKey, locale)}
                   </a>
+                  {locale === 'en' ? '”' : '“'}
                 </span>
               ))}
               </span>

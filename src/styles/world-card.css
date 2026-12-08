@@ -3154,3 +3154,13 @@ html[data-theme='dark'] .wc-image .world-image__dark {
 .wc-monster__world i {
   background: var(--w-dark);
 }
+
+/* ---------- Vlastní hlas, úklid (2026-12-08): poslední slova v mono a verzálkách převedena na kurzívu textového písma ---------- */
+.wd__scale .wd__scale-myth,
+.wd__scale .wd__scale-now {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}

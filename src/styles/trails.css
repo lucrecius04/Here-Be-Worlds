@@ -563,3 +563,13 @@ html[data-theme='dark'] .trails-row__img img.has-ink {
   text-transform: none;
   letter-spacing: 0.02em;
 }
+
+/* ---------- Vlastní hlas, úklid (2026-12-08): poslední slova v mono a verzálkách převedena na kurzívu textového písma ---------- */
+.trails-row__essay {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.9375rem;
+}

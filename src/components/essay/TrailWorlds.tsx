@@ -139,7 +139,7 @@ export function TrailThemes({
       <span className="trail-themes__label">{uiT('card.themesHeading', locale)}</span>
       {themes.map((th, i) => (
         <span key={th.slug}>
-          {i > 0 ? <span className="trail-themes__sep" aria-hidden="true"> · </span> : null}
+          {i > 0 ? <span className="trail-themes__sep">, </span> : null}
           <a href={withBase(base, `/putovani/?tema=${encodeURIComponent(th.slug)}`)}>{th.label}</a>
         </span>
       ))}

@@ -873,3 +873,14 @@ body:has(.world-card--page) .site-main {
   background-position: 0 2px;
   background-repeat: no-repeat;
 }
+
+/* ---------- Vlastní hlas, úklid (2026-12-08): poslední slova v mono a verzálkách převedena na kurzívu textového písma ---------- */
+.site-footer__meta,
+.site-footer__copy {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.875rem;
+}

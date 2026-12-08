@@ -4113,11 +4113,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
           <p className="sc-hint" aria-hidden="true">
             {coarse
               ? locale === 'cs'
-                ? 'Táhni prstem · roztáhni dvěma prsty · klepni na ostrov'
-                : 'Drag · pinch to zoom · tap an island'
+                ? 'Táhni prstem, roztáhni dvěma prsty, klepni na ostrov.'
+                : 'Drag, pinch to zoom, tap an island.'
               : locale === 'cs'
-                ? 'Táhni pro posun · kolečkem přibližuj · klikni na ostrov · F celá obrazovka'
-                : 'Drag to pan · wheel to zoom · click an island · F full screen'}
+                ? 'Táhni pro posun, kolečkem přibližuj, klikni na ostrov. Klávesa F přepne celou obrazovku.'
+                : 'Drag to pan, scroll to zoom, click an island. Press F for full screen.'}
           </p>
         ) : null}
 
@@ -4449,7 +4449,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                       .filter((th) => sel.themes.includes(th.slug))
                       .slice(0, 3)
                       .map((th) => t(th.label, locale))
-                      .join(' · ') || null,
+                      .join(', ') || null,
                   ],
                   [
                     'vraky',
@@ -4469,7 +4469,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                     legends
                       .filter((l) => sel.legends.includes(l.id))
                       .map((l) => t(l.motif.label, locale))
-                      .join(' · ') || null,
+                      .join(', ') || null,
                   ],
                 ] as Array<[LensId, string, ReactNode]>
               )

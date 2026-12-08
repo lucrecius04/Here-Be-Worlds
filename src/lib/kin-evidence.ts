@@ -4,6 +4,7 @@
  * Jen skládá texty; body a shody počítá `compare.ts`. Používá ho Srovnání (vlákna) i Příbuzenstvo
  * na spisu světa, takže obě místa říkají totéž stejnými slovy.
  */
+import { joinList } from './list-join';
 import type { LocalizedString, World } from '../schemas/world';
 import { AXIS_KEYS } from './axes';
 import { PILLARS, affinityBreakdown, kinshipEvidence, type PillarKey } from './compare';
@@ -237,7 +238,9 @@ export function natureBond(a: World, b: World, ctx: EvidenceCtx): { pillar: Pill
   return { pillar, evidence: pillarEvidence(pillar, a, b, ctx) };
 }
 
-/** Položky důkazu jako jeden řádek, bez úvodu („A · B · C +2“). */
-export function evidenceItems(evidence: Evidence): string {
-  return `${evidence.items.join(' · ')}${evidence.more ? ` +${evidence.more}` : ''}`;
+/** Položky důkazu jako jeden řádek, bez úvodu, výčtem jako ve větě („A, B a C“, „A, B, C a 2 další“). */
+export function evidenceItems(evidence: Evidence, locale: string = 'cs'): string {
+  if (!evidence.more) return joinList(evidence.items, locale);
+  const more = locale === 'en' ? `${evidence.more} more` : `${evidence.more} další`;
+  return joinList([...evidence.items, more], locale);
 }

@@ -133,7 +133,7 @@ export default function WorldCard({
                   {uiT('card.triadAlso', locale)}{' '}
                   {triadPeers[key].map((peer, i) => (
                     <span key={peer.id}>
-                      {i ? ' · ' : ''}
+                      {i ? (i === triadPeers[key].length - 1 ? (locale === 'en' ? ' and ' : ' a ') : ', ') : ''}
                       <a href={`${baseUrl}/worlds/${peer.id}/`}>{t(peer.title, locale)}</a>
                     </span>
                   ))}

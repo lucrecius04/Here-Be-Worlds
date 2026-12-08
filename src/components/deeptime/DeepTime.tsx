@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { joinList } from '../../lib/list-join';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
@@ -204,7 +205,7 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
     };
   }, [items]);
 
-  const names = (list: typeof items) => list.map((w) => t(w.title, locale)).join(' · ');
+  const names = (list: typeof items) => joinList(list.map((w) => t(w.title, locale)), locale);
 
   return (
     <div className="dt-page">

@@ -703,3 +703,18 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
 .un-item__holder {
   font-size: 0.9075rem;
 }
+
+/* ---------- Vlastní hlas, úklid (2026-12-08): poslední slova v mono a verzálkách převedena na kurzívu textového písma ---------- */
+.tg-type__count,
+.tg-entry__also,
+.tg-entry__also a {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tg-type__count {
+  font-size: 0.9375rem;
+}

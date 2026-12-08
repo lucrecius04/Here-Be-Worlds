@@ -108,12 +108,12 @@ export function relatedBonds(aId: string, bId: string): { bond: RelatedBond; rif
   return {
     bond: {
       label: localized((bonds, locale) => bondLabel(bonds.bond.pillar, bonds.bond.evidence, locale)),
-      text: localized((bonds) => evidenceItems(bonds.bond.evidence)),
+      text: localized((bonds, locale) => evidenceItems(bonds.bond.evidence, locale)),
     },
     rift: per[0].bonds.rift
       ? {
           label: localized((bonds, locale) => bondLabel(bonds.rift!.pillar, bonds.rift!.evidence, locale)),
-          text: localized((bonds) => evidenceItems(bonds.rift!.evidence)),
+          text: localized((bonds, locale) => evidenceItems(bonds.rift!.evidence, locale)),
         }
       : null,
   };

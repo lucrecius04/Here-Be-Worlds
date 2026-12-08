@@ -459,3 +459,13 @@ html[data-theme='dark'] .chapter-overlap__list li {
   text-transform: none;
   letter-spacing: 0.02em;
 }
+
+/* ---------- Vlastní hlas, úklid (2026-12-08): poslední slova v mono a verzálkách převedena na kurzívu textového písma ---------- */
+.chapter-hero__count {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 1rem;
+}

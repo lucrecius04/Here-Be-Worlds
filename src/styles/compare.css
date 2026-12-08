@@ -3759,3 +3759,21 @@ html[data-theme='dark'] .cmp-sea__mine text {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* ---------- Vlastní hlas, úklid (2026-12-08): poslední slova v mono a verzálkách převedena na kurzívu textového písma ---------- */
+.cmp-slot__years {
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* klíčoví aktéři každý na svém řádku místo řetězu „A · B · C“ */
+.cmp-row--keyActors .cmp-cell__value {
+  white-space: pre-line;
+}
+
+/* důkaz na vlákně jako výčet s čárkami, ne „A · B · C“ (2026-12-08) */
+.cmp-thread__ev i {
+  margin-left: 0;
+}

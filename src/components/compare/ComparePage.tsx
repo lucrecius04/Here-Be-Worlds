@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from 'react';
+import { joinList } from '../../lib/list-join';
 import type { LocalizedString, World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -393,7 +394,7 @@ function Threads({
                     {(opened.has(pillar.key) ? [...evidence.items, ...(evidence.rest ?? [])] : evidence.items).map((item, i, all) => (
                       <span key={item} className="cmp-thread__item">
                         <span className="cmp-thread__text">{item}</span>
-                        {i < all.length - 1 ? <i aria-hidden="true">·</i> : null}
+                        {i < all.length - 1 ? <i aria-hidden="true">,</i> : null}
                       </span>
                     ))}
                     {evidence.more && !opened.has(pillar.key) ? (
@@ -422,7 +423,7 @@ function Threads({
                             {evidence.rest.map((item, i) => (
                               <span key={item} className="cmp-thread__item">
                                 <span className="cmp-thread__text">{item}</span>
-                                {i < evidence.rest!.length - 1 ? <i aria-hidden="true">·</i> : null}
+                                {i < evidence.rest!.length - 1 ? <i aria-hidden="true">,</i> : null}
                               </span>
                             ))}
                           </span>
@@ -678,7 +679,7 @@ function DeepRow({
                     <p className="cmp-deep__notes">
                       {[d.myth ? uiT('compare.deepMyth', locale) : null, d.cycle ? uiT('compare.deepCycle', locale) : null]
                         .filter(Boolean)
-                        .join(' · ')}
+                        .join(', ')}
                     </p>
                   ) : null}
                   <a className="cmp-textlink cmp-deep__go" href={withBase(base, `/hlubina-casu/?svet=${item.world.id}`)}>
@@ -1112,7 +1113,7 @@ export default function ComparePage({
                       label: uiT(PILLAR_LABEL[pillar.key], locale),
                       strength,
                       strengthWord: uiT(`compare.strength${strength}`, locale),
-                      evidence: ev.items.slice(0, 2).join(' · '),
+                      evidence: joinList(ev.items.slice(0, 2), locale),
                       muted: ev.muted,
                     };
                   }),
@@ -1403,7 +1404,7 @@ export default function ComparePage({
                         {(() => {
                           /* co je nejvíc pojí a co nejvíc dělí (stejně jako Příbuzenstvo na stránce světa), jedním řádkem */
                           const bonds = kinshipBonds(selected[0], selected[1], startCtx);
-                          const short = (ev: { items: string[]; lead?: string }) => ev.items.slice(0, 2).join(' · ');
+                          const short = (ev: { items: string[]; lead?: string }) => joinList(ev.items.slice(0, 2), locale);
                           const label = (pillar: PillarKey, lead?: string) => {
                             const l = lead?.replace(/:\s*$/, '');
                             return l ? l.charAt(0).toLocaleUpperCase(locale) + l.slice(1) : uiT(PILLAR_LABEL[pillar], locale);
@@ -1521,7 +1522,7 @@ export default function ComparePage({
                     key: `${a.id}-${b.id}`,
                     pair: [a, b] as World[],
                     level,
-                    why: { label: uiT(PILLAR_LABEL[why.pillar], locale), text: evidenceItems(why.evidence) },
+                    why: { label: uiT(PILLAR_LABEL[why.pillar], locale), text: evidenceItems(why.evidence, locale) },
                     onPick: () => commit([a.id, b.id]),
                   };
                 })}
@@ -1936,7 +1937,8 @@ function factField(worlds: World[], locale: Locale, key: keyof World['metadata']
   return {
     id: key,
     label,
-    values: worlds.map((world) => t(world.metadata[key], locale)),
+    /* klíčoví aktéři jsou v datech oddělení „ · “; ve srovnání každý na svém řádku (Vlastní hlas 2026-12-08) */
+    values: worlds.map((world) => (key === 'keyActors' ? t(world.metadata[key], locale).split(' · ').join('\n') : t(world.metadata[key], locale))),
     subs: worlds.map((world) => (world.metadata[key].sub ? t(world.metadata[key].sub!, locale) : null)),
   };
 }
@@ -2188,7 +2190,7 @@ function WorldSlot({
           <a href={withBase(base, `/worlds/${selected.id}/`)}>{t(selected.gameTitle, locale)}</a>
         </h2>
         <p className="cmp-slot__years">
-          {selected.studios.join(', ')} · {selected.yearRange}
+          {selected.studios.join(', ')}, {selected.yearRange}
         </p>
         <p className="cmp-slot__core display">{t(selected.core, locale)}</p>
         <div className="cmp-slot__tools">
