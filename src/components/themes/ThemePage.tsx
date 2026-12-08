@@ -1,14 +1,15 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { joinList } from '../../lib/list-join';
 import type { LocalizedString } from '../../schemas/world';
 import { countWord, t, uiT, worldsCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import type { AxisSpread } from '../../lib/chapter-portrait';
-import type { ThemeChapter, ThemeJourney, ThemeLink, ThemeSkyData, ThemeWorld } from '../../lib/theme-pages';
+import type { ThemeChapter, ThemeJourney, ThemeLink, ThemeSeaData, ThemeSkyData, ThemeWorld } from '../../lib/theme-pages';
 import { THEMES_PATH } from '../../lib/themes';
 import AxisRange from '../discovery/AxisRange';
 import ThemeSky from './ThemeSky';
+import ThemeSea from './ThemeSea';
 import '../../styles/chapter.css';
 import '../../styles/themes.css';
 
@@ -18,6 +19,8 @@ type Props = {
   worlds: ThemeWorld[];
   chapters: ThemeChapter[];
   sky: ThemeSkyData;
+  /** výřez Moře světů s proudem tématu (od 2026-12-09 místo oblohy, ta zůstává skrytá pro ?obloha) */
+  sea?: ThemeSeaData;
   spread: AxisSpread | null;
   atlasMean: Record<string, number>;
   journeys: ThemeJourney[];
@@ -27,11 +30,14 @@ type Props = {
 export const hueVars = (accent: { light: string; dark: string }) =>
   ({ '--th-hue-l': accent.light, '--th-hue-d': accent.dark }) as CSSProperties;
 
-export default function ThemePage({ base, theme, worlds, chapters, sky, spread, atlasMean, journeys, neighbours }: Props) {
+export default function ThemePage({ base, theme, worlds, chapters, sky, sea, spread, atlasMean, journeys, neighbours }: Props) {
   const locale = useLocale();
-  // Najetí na svět nebo archetyp rozsvítí jeho hvězdy na obloze v hlavičce.
+  // Najetí na svět nebo archetyp rozsvítí jeho ostrovy na Moři v hlavičce (dřív hvězdy na obloze).
   const [active, setActive] = useState<string | null>(null);
   const [activeChapter, setActiveChapter] = useState<string | null>(null);
+  // Obloha je od 2026-12-09 skrytá i tady (jeden jazyk: svět je ostrov); `?obloha` ji ukáže pro srovnání.
+  const [showSky, setShowSky] = useState(false);
+  useEffect(() => setShowSky(!sea || /[?&]obloha\b/.test(window.location.search)), [sea]);
   const chapterShort = (id: string) => t(chapters.find((c) => c.id === id)?.short ?? { cs: id, en: id }, locale);
   const present = chapters.filter((c) => worlds.some((w) => w.chapterId === c.id));
   const lit = new Set(
@@ -55,14 +61,26 @@ export default function ThemePage({ base, theme, worlds, chapters, sky, spread, 
           <p className="th-head__question">{t(theme.question, locale)}</p>
           <p className="th-head__stats">{joinList(stats as string[], locale)}</p>
         </div>
-        <ThemeSky
-          sky={sky}
-          base={base}
-          locale={locale}
-          label={uiT('themesPage.sky', locale)}
-          highlight={lit}
-          onHover={setActive}
-        />
+        {showSky || !sea ? (
+          <ThemeSky
+            sky={sky}
+            base={base}
+            locale={locale}
+            label={uiT('themesPage.sky', locale)}
+            highlight={lit}
+            onHover={setActive}
+          />
+        ) : (
+          <ThemeSea
+            sea={sea}
+            base={base}
+            locale={locale}
+            label={locale === 'cs' ? `Moře světů: ostrovy s tématem ${t(theme.label, locale).toLowerCase()} a proud, který je spojuje` : `Sea of Worlds: islands sharing this theme and the current that joins them`}
+            theme={{ slug: theme.slug, name: t(theme.label, locale) }}
+            highlight={lit}
+            onHover={setActive}
+          />
+        )}
       </header>
 
       <section className="th-section th-section--first" aria-labelledby="th-worlds">

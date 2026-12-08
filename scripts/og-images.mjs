@@ -353,9 +353,9 @@ function islandHtml(w) {
 <div style="position:absolute;left:80px;top:178px;width:540px">
 <p class="mono" style="margin:0;font-size:20px;color:${h}">Ostrov · kraj ${esc(cs(ch?.title))}</p>
 <h1 id="it" style="margin:16px 0 0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:84px;line-height:.98;letter-spacing:-.025em;color:#F4F1EA">${esc(cs(w.gameTitle))}</h1>
-${list ? `<p id="in" style="margin:26px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:25px;line-height:1.4;color:#C9CEDA">Nejblíž mu leží ${esc(list)}.</p>` : ''}
+${list ? `<p id="in" style="margin:26px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:25px;line-height:1.4;color:#C9CEDA">Nejbližší příbuzní: ${esc(list)}.</p>` : ''}
 </div>
-<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>Moře světů · ostrovy · plavby</span><span>Atlas herních světů</span></p>
+<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>Moře světů, ostrovy a plavby</span><span>Atlas herních světů</span></p>
 </div>`;
 }
 

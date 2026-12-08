@@ -6,10 +6,10 @@ import { TRAILS } from '../lib/trails';
 import { essayFor } from '../lib/trail-pages';
 import { riddleCounts } from '../lib/riddles';
 import { anatomyImage, trailImages } from '../lib/trail-images';
-import { kinPublished } from '../lib/kin-worlds';
 import { kinshipRanking } from '../lib/compare';
-import { islandRadius, isArchipelago, regionLines, depthLines, harbourPlan, voyageLegs, islandShape, onLand, seededRandom, depthReach } from '../lib/sea-chart';
+import { islandRadius, isArchipelago, regionLines, voyageLegs, islandShape, onLand, seededRandom, depthReach } from '../lib/sea-chart';
 import { seaVoyages } from '../lib/sea-voyages';
+import { seaPositions as positions, seaKinWorlds as kinPub, seaGeo, seaPlan as plan, seaIslandBase } from '../lib/sea-geo';
 import { scheduledWorlds } from '../lib/worlds';
 import chart from '../../data/meta/sea-chart.json';
 
@@ -53,23 +53,13 @@ const atlasUrl = `${base.replace(/\/$/, '')}/atlas/`;
 /* Moře světů na titulní straně (2026-12-08, majitel: jeden jazyk, svět je všude ostrov; obloha zůstává v kódu
    skrytá, ukáže ji ?obloha). Polohy, pobřeží, linky hloubky a trasy plaveb jsou stejné jako na Moři světů:
    pobřeží si komponenta spočítá ze semínka id, trasy plaveb (voyageLegs) se složí tady. */
-const positions = chart.worlds as Record<string, [number, number]>;
-const kinPub = kinPublished.filter((w) => positions[w.id]);
-const seaGeo = kinPub.map((w) => {
-  const [x, y] = positions[w.id];
-  return { id: w.id, x, y, r: islandRadius(w.metadata.spatialScope.en), arch: isArchipelago(w.metadata.spatialScope.en) };
-});
 const voyageList = seaVoyages(base).filter((v) => v.script);
-const plan = harbourPlan(seaGeo, voyageList.map((v) => ({ id: v.id, stops: v.stops })));
 const seaIslands = kinPub.map((w, k) => ({
-  ...seaGeo[k],
+  ...seaIslandBase[k],
   title: w.gameTitle,
   chapterId: w.chapterId,
   genre: w.metadata.genreProfile,
   core: w.core,
-  depth: depthLines(w.kin?.memory ?? null),
-  myth: Boolean(w.kin?.myth),
-  harbours: (plan[w.id] ?? []).map((h) => Math.round(h.angle * 1000) / 1000),
   kin: kinshipRanking(w, kinPub, 3).map((r) => r.world.id),
 }));
 const seaVoyageLines = voyageList.map((v) => ({

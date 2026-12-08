@@ -11,6 +11,9 @@ import { TRAILS, trailSlug } from './trails';
 import { publishedEssayFor } from './trail-pages';
 import { trailImages, type TrailImage } from './trail-images';
 import { THEMES, neighbourThemes, themeMatrix, themePageSlug, type ThemeDef } from './themes';
+import { seaIslandBase, currentLegs } from './sea-geo';
+import { depthReach, regionLines, CHART_W, CHART_H } from './sea-chart';
+import chart from '../../data/meta/sea-chart.json';
 
 type Accent = { light: string; dark: string };
 
@@ -50,6 +53,28 @@ export type ThemeSkyData = {
   lines: Array<{ x1: number; y1: number; x2: number; y2: number }>;
   route: Array<[number, number]>;
   groups: Array<{ id: string; x: number; y: number; label: LocalizedString; accent: Accent; lit: boolean }>;
+};
+
+/** Výřez Moře světů v hlavičce stránky tématu (od 2026-12-09 místo oblohy): ostrovy s tématem a jejich proud. */
+export type ThemeSeaData = {
+  view: [number, number, number, number];
+  islands: Array<{
+    id: string;
+    x: number;
+    y: number;
+    r: number;
+    arch: boolean;
+    depth: number;
+    myth: boolean;
+    harbours: number[];
+    accent: Accent;
+    title: LocalizedString;
+    lit: boolean;
+  }>;
+  current: Array<Array<[number, number]>>;
+  /** úsek proudu, podél kterého je napsané jméno tématu (nejdelší) */
+  labelLeg: number;
+  regions: Array<{ id: string; x: number; y: number; cs: string[]; en: string[]; accent: Accent; lit: boolean }>;
 };
 
 const published = worlds.filter((w) => !w.draft);
@@ -102,6 +127,63 @@ function themeSky(ids: Set<string>): ThemeSkyData {
   };
 }
 
+/** Poměr stran výřezu: stejný prostor, jaký měla obloha. */
+const SEA_ASPECT = 1.72;
+function themeSea(slug: string, ids: Set<string>): ThemeSeaData {
+  const islands = seaIslandBase.map((b) => {
+    const w = published.find((x) => x.id === b.id)!;
+    return { ...b, accent: accentOf(w), title: w.gameTitle, lit: ids.has(b.id) };
+  });
+  const lit = islands.filter((i) => i.lit);
+  // výřez: ostrovy s tématem i s linkami hloubky a místem pro jména, doplněný na poměr stran a držený na mapě
+  const reach = (i: (typeof islands)[number]) => (i.arch ? i.r * 1.32 : i.r) + depthReach(i.depth, i.myth) + 10;
+  let x0 = Math.min(...lit.map((i) => i.x - reach(i))) - 50;
+  let x1 = Math.max(...lit.map((i) => i.x + reach(i))) + 50;
+  let y0 = Math.min(...lit.map((i) => i.y - reach(i))) - 40;
+  let y1 = Math.max(...lit.map((i) => i.y + reach(i))) + 60;
+  let w = Math.max(x1 - x0, 620);
+  let h = Math.max(y1 - y0, w / SEA_ASPECT);
+  w = Math.max(w, h * SEA_ASPECT);
+  if (w > CHART_W) {
+    w = CHART_W;
+    h = w / SEA_ASPECT;
+  }
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2;
+  x0 = Math.min(Math.max(0, cx - w / 2), CHART_W - w);
+  y0 = Math.min(Math.max(0, cy - h / 2), CHART_H - h);
+  if (h > CHART_H) y0 = (CHART_H - h) / 2;
+  const order = windingPath(lit.map((i) => [i.x, i.y] as [number, number])).map((k) => lit[k].id);
+  const current = currentLegs(slug, order);
+  let labelLeg = -1;
+  let best = 0;
+  current.forEach((leg, k) => {
+    const d = Math.hypot(leg[leg.length - 1][0] - leg[0][0], leg[leg.length - 1][1] - leg[0][1]);
+    if (d > best) {
+      best = d;
+      labelLeg = k;
+    }
+  });
+  const regions = chapters
+    .map((c) => {
+      const pos = (chart.regions as Record<string, [number, number]>)[c.id];
+      if (!pos) return null;
+      const short = (c as { short?: { cs?: string; en?: string } }).short;
+      return {
+        id: c.id,
+        x: pos[0],
+        y: pos[1],
+        cs: regionLines(short?.cs ?? c.title.cs ?? c.title.en),
+        en: regionLines(short?.en ?? c.title.en),
+        accent: c.accent,
+        lit: lit.some((i) => published.find((p) => p.id === i.id)?.chapterId === c.id),
+      };
+    })
+    .filter((r): r is NonNullable<typeof r> => Boolean(r));
+  const r1 = (v: number) => Math.round(v);
+  return { view: [r1(x0), r1(y0), r1(w), r1(h)], islands, current, labelLeg, regions };
+}
+
 function journeysFor(slug: string, base: string): ThemeJourney[] {
   return TRAILS.filter((tr) => tr.themes.includes(slug))
     .sort((a, b) => a.themes.indexOf(slug) - b.themes.indexOf(slug))
@@ -136,6 +218,7 @@ export function themePageData(slug: string, base: string) {
     theme: { ...link(theme), question: theme.question },
     worlds: own.map(toThemeWorld),
     sky: themeSky(new Set(own.map((w) => w.id))),
+    sea: themeSea(slug, new Set(own.map((w) => w.id))),
     spread: axisSpread(own),
     journeys: journeysFor(slug, base),
     neighbours: neighbourThemes(slug, published)

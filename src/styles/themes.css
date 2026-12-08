@@ -82,8 +82,8 @@ body:has(.th-head) {
   left: calc(var(--th-text-col) + 0.5rem);
   right: calc(50% - 50vw);
   background: var(--color-night);
-  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='12.8'><circle cx='-3.20' cy='-3.20' r='0.20'/><circle cx='3.20' cy='-3.20' r='0.24'/><circle cx='9.60' cy='-3.20' r='0.36'/><circle cx='16.00' cy='-3.20' r='0.50'/><circle cx='22.40' cy='-3.20' r='0.65'/><circle cx='28.80' cy='-3.20' r='0.82'/><circle cx='35.20' cy='-3.20' r='0.99'/><circle cx='41.60' cy='-3.20' r='1.17'/><circle cx='48.00' cy='-3.20' r='1.37'/><circle cx='54.40' cy='-3.20' r='1.56'/><circle cx='60.80' cy='-3.20' r='1.77'/><circle cx='67.20' cy='-3.20' r='1.97'/><circle cx='73.60' cy='-3.20' r='2.19'/><circle cx='80.00' cy='-3.20' r='2.41'/><circle cx='86.40' cy='-3.20' r='2.63'/><circle cx='92.80' cy='-3.20' r='2.86'/><circle cx='99.20' cy='-3.20' r='3.09'/><circle cx='105.60' cy='-3.20' r='3.32'/><circle cx='112.00' cy='-3.20' r='3.56'/><circle cx='118.40' cy='-3.20' r='3.80'/><circle cx='124.80' cy='-3.20' r='4.05'/><circle cx='131.20' cy='-3.20' r='4.30'/><circle cx='137.60' cy='-3.20' r='4.55'/><circle cx='144.00' cy='-3.20' r='4.80'/><circle cx='150.40' cy='-3.20' r='5.06'/><circle cx='156.80' cy='-3.20' r='5.32'/><circle cx='163.20' cy='-3.20' r='5.45'/><circle cx='169.60' cy='-3.20' r='5.45'/><circle cx='-6.40' cy='3.20' r='0.20'/><circle cx='0.00' cy='3.20' r='0.20'/><circle cx='6.40' cy='3.20' r='0.29'/><circle cx='12.80' cy='3.20' r='0.42'/><circle cx='19.20' cy='3.20' r='0.57'/><circle cx='25.60' cy='3.20' r='0.73'/><circle cx='32.00' cy='3.20' r='0.90'/><circle cx='38.40' cy='3.20' r='1.08'/><circle cx='44.80' cy='3.20' r='1.27'/><circle cx='51.20' cy='3.20' r='1.46'/><circle cx='57.60' cy='3.20' r='1.66'/><circle cx='64.00' cy='3.20' r='1.87'/><circle cx='70.40' cy='3.20' r='2.08'/><circle cx='76.80' cy='3.20' r='2.30'/><circle cx='83.20' cy='3.20' r='2.52'/><circle cx='89.60' cy='3.20' r='2.74'/><circle cx='96.00' cy='3.20' r='2.97'/><circle cx='102.40' cy='3.20' r='3.20'/><circle cx='108.80' cy='3.20' r='3.44'/><circle cx='115.20' cy='3.20' r='3.68'/><circle cx='121.60' cy='3.20' r='3.92'/><circle cx='128.00' cy='3.20' r='4.17'/><circle cx='134.40' cy='3.20' r='4.42'/><circle cx='140.80' cy='3.20' r='4.67'/><circle cx='147.20' cy='3.20' r='4.93'/><circle cx='153.60' cy='3.20' r='5.19'/><circle cx='160.00' cy='3.20' r='5.45'/><circle cx='166.40' cy='3.20' r='5.45'/><circle cx='-3.20' cy='9.60' r='0.20'/><circle cx='3.20' cy='9.60' r='0.24'/><circle cx='9.60' cy='9.60' r='0.36'/><circle cx='16.00' cy='9.60' r='0.50'/><circle cx='22.40' cy='9.60' r='0.65'/><circle cx='28.80' cy='9.60' r='0.82'/><circle cx='35.20' cy='9.60' r='0.99'/><circle cx='41.60' cy='9.60' r='1.17'/><circle cx='48.00' cy='9.60' r='1.37'/><circle cx='54.40' cy='9.60' r='1.56'/><circle cx='60.80' cy='9.60' r='1.77'/><circle cx='67.20' cy='9.60' r='1.97'/><circle cx='73.60' cy='9.60' r='2.19'/><circle cx='80.00' cy='9.60' r='2.41'/><circle cx='86.40' cy='9.60' r='2.63'/><circle cx='92.80' cy='9.60' r='2.86'/><circle cx='99.20' cy='9.60' r='3.09'/><circle cx='105.60' cy='9.60' r='3.32'/><circle cx='112.00' cy='9.60' r='3.56'/><circle cx='118.40' cy='9.60' r='3.80'/><circle cx='124.80' cy='9.60' r='4.05'/><circle cx='131.20' cy='9.60' r='4.30'/><circle cx='137.60' cy='9.60' r='4.55'/><circle cx='144.00' cy='9.60' r='4.80'/><circle cx='150.40' cy='9.60' r='5.06'/><circle cx='156.80' cy='9.60' r='5.32'/><circle cx='163.20' cy='9.60' r='5.45'/><circle cx='169.60' cy='9.60' r='5.45'/><circle cx='-6.40' cy='16.00' r='0.20'/><circle cx='0.00' cy='16.00' r='0.20'/><circle cx='6.40' cy='16.00' r='0.29'/><circle cx='12.80' cy='16.00' r='0.42'/><circle cx='19.20' cy='16.00' r='0.57'/><circle cx='25.60' cy='16.00' r='0.73'/><circle cx='32.00' cy='16.00' r='0.90'/><circle cx='38.40' cy='16.00' r='1.08'/><circle cx='44.80' cy='16.00' r='1.27'/><circle cx='51.20' cy='16.00' r='1.46'/><circle cx='57.60' cy='16.00' r='1.66'/><circle cx='64.00' cy='16.00' r='1.87'/><circle cx='70.40' cy='16.00' r='2.08'/><circle cx='76.80' cy='16.00' r='2.30'/><circle cx='83.20' cy='16.00' r='2.52'/><circle cx='89.60' cy='16.00' r='2.74'/><circle cx='96.00' cy='16.00' r='2.97'/><circle cx='102.40' cy='16.00' r='3.20'/><circle cx='108.80' cy='16.00' r='3.44'/><circle cx='115.20' cy='16.00' r='3.68'/><circle cx='121.60' cy='16.00' r='3.92'/><circle cx='128.00' cy='16.00' r='4.17'/><circle cx='134.40' cy='16.00' r='4.42'/><circle cx='140.80' cy='16.00' r='4.67'/><circle cx='147.20' cy='16.00' r='4.93'/><circle cx='153.60' cy='16.00' r='5.19'/><circle cx='160.00' cy='16.00' r='5.45'/><circle cx='166.40' cy='16.00' r='5.45'/></svg>") 0 0 / var(--th-dusk) auto repeat-y, linear-gradient(#000, #000) var(--th-dusk) 0 / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='12.8'><circle cx='-3.20' cy='-3.20' r='0.20'/><circle cx='3.20' cy='-3.20' r='0.24'/><circle cx='9.60' cy='-3.20' r='0.36'/><circle cx='16.00' cy='-3.20' r='0.50'/><circle cx='22.40' cy='-3.20' r='0.65'/><circle cx='28.80' cy='-3.20' r='0.82'/><circle cx='35.20' cy='-3.20' r='0.99'/><circle cx='41.60' cy='-3.20' r='1.17'/><circle cx='48.00' cy='-3.20' r='1.37'/><circle cx='54.40' cy='-3.20' r='1.56'/><circle cx='60.80' cy='-3.20' r='1.77'/><circle cx='67.20' cy='-3.20' r='1.97'/><circle cx='73.60' cy='-3.20' r='2.19'/><circle cx='80.00' cy='-3.20' r='2.41'/><circle cx='86.40' cy='-3.20' r='2.63'/><circle cx='92.80' cy='-3.20' r='2.86'/><circle cx='99.20' cy='-3.20' r='3.09'/><circle cx='105.60' cy='-3.20' r='3.32'/><circle cx='112.00' cy='-3.20' r='3.56'/><circle cx='118.40' cy='-3.20' r='3.80'/><circle cx='124.80' cy='-3.20' r='4.05'/><circle cx='131.20' cy='-3.20' r='4.30'/><circle cx='137.60' cy='-3.20' r='4.55'/><circle cx='144.00' cy='-3.20' r='4.80'/><circle cx='150.40' cy='-3.20' r='5.06'/><circle cx='156.80' cy='-3.20' r='5.32'/><circle cx='163.20' cy='-3.20' r='5.45'/><circle cx='169.60' cy='-3.20' r='5.45'/><circle cx='-6.40' cy='3.20' r='0.20'/><circle cx='0.00' cy='3.20' r='0.20'/><circle cx='6.40' cy='3.20' r='0.29'/><circle cx='12.80' cy='3.20' r='0.42'/><circle cx='19.20' cy='3.20' r='0.57'/><circle cx='25.60' cy='3.20' r='0.73'/><circle cx='32.00' cy='3.20' r='0.90'/><circle cx='38.40' cy='3.20' r='1.08'/><circle cx='44.80' cy='3.20' r='1.27'/><circle cx='51.20' cy='3.20' r='1.46'/><circle cx='57.60' cy='3.20' r='1.66'/><circle cx='64.00' cy='3.20' r='1.87'/><circle cx='70.40' cy='3.20' r='2.08'/><circle cx='76.80' cy='3.20' r='2.30'/><circle cx='83.20' cy='3.20' r='2.52'/><circle cx='89.60' cy='3.20' r='2.74'/><circle cx='96.00' cy='3.20' r='2.97'/><circle cx='102.40' cy='3.20' r='3.20'/><circle cx='108.80' cy='3.20' r='3.44'/><circle cx='115.20' cy='3.20' r='3.68'/><circle cx='121.60' cy='3.20' r='3.92'/><circle cx='128.00' cy='3.20' r='4.17'/><circle cx='134.40' cy='3.20' r='4.42'/><circle cx='140.80' cy='3.20' r='4.67'/><circle cx='147.20' cy='3.20' r='4.93'/><circle cx='153.60' cy='3.20' r='5.19'/><circle cx='160.00' cy='3.20' r='5.45'/><circle cx='166.40' cy='3.20' r='5.45'/><circle cx='-3.20' cy='9.60' r='0.20'/><circle cx='3.20' cy='9.60' r='0.24'/><circle cx='9.60' cy='9.60' r='0.36'/><circle cx='16.00' cy='9.60' r='0.50'/><circle cx='22.40' cy='9.60' r='0.65'/><circle cx='28.80' cy='9.60' r='0.82'/><circle cx='35.20' cy='9.60' r='0.99'/><circle cx='41.60' cy='9.60' r='1.17'/><circle cx='48.00' cy='9.60' r='1.37'/><circle cx='54.40' cy='9.60' r='1.56'/><circle cx='60.80' cy='9.60' r='1.77'/><circle cx='67.20' cy='9.60' r='1.97'/><circle cx='73.60' cy='9.60' r='2.19'/><circle cx='80.00' cy='9.60' r='2.41'/><circle cx='86.40' cy='9.60' r='2.63'/><circle cx='92.80' cy='9.60' r='2.86'/><circle cx='99.20' cy='9.60' r='3.09'/><circle cx='105.60' cy='9.60' r='3.32'/><circle cx='112.00' cy='9.60' r='3.56'/><circle cx='118.40' cy='9.60' r='3.80'/><circle cx='124.80' cy='9.60' r='4.05'/><circle cx='131.20' cy='9.60' r='4.30'/><circle cx='137.60' cy='9.60' r='4.55'/><circle cx='144.00' cy='9.60' r='4.80'/><circle cx='150.40' cy='9.60' r='5.06'/><circle cx='156.80' cy='9.60' r='5.32'/><circle cx='163.20' cy='9.60' r='5.45'/><circle cx='169.60' cy='9.60' r='5.45'/><circle cx='-6.40' cy='16.00' r='0.20'/><circle cx='0.00' cy='16.00' r='0.20'/><circle cx='6.40' cy='16.00' r='0.29'/><circle cx='12.80' cy='16.00' r='0.42'/><circle cx='19.20' cy='16.00' r='0.57'/><circle cx='25.60' cy='16.00' r='0.73'/><circle cx='32.00' cy='16.00' r='0.90'/><circle cx='38.40' cy='16.00' r='1.08'/><circle cx='44.80' cy='16.00' r='1.27'/><circle cx='51.20' cy='16.00' r='1.46'/><circle cx='57.60' cy='16.00' r='1.66'/><circle cx='64.00' cy='16.00' r='1.87'/><circle cx='70.40' cy='16.00' r='2.08'/><circle cx='76.80' cy='16.00' r='2.30'/><circle cx='83.20' cy='16.00' r='2.52'/><circle cx='89.60' cy='16.00' r='2.74'/><circle cx='96.00' cy='16.00' r='2.97'/><circle cx='102.40' cy='16.00' r='3.20'/><circle cx='108.80' cy='16.00' r='3.44'/><circle cx='115.20' cy='16.00' r='3.68'/><circle cx='121.60' cy='16.00' r='3.92'/><circle cx='128.00' cy='16.00' r='4.17'/><circle cx='134.40' cy='16.00' r='4.42'/><circle cx='140.80' cy='16.00' r='4.67'/><circle cx='147.20' cy='16.00' r='4.93'/><circle cx='153.60' cy='16.00' r='5.19'/><circle cx='160.00' cy='16.00' r='5.45'/><circle cx='166.40' cy='16.00' r='5.45'/></svg>") 0 0 / var(--th-dusk) auto repeat-y, linear-gradient(#000, #000) var(--th-dusk) 0 / 100% 100% no-repeat;
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='12.8'><circle cx='-3.20' cy='-3.20' r='0.20'/><circle cx='3.20' cy='-3.20' r='0.24'/><circle cx='9.60' cy='-3.20' r='0.36'/><circle cx='16.00' cy='-3.20' r='0.50'/><circle cx='22.40' cy='-3.20' r='0.65'/><circle cx='28.80' cy='-3.20' r='0.82'/><circle cx='35.20' cy='-3.20' r='0.99'/><circle cx='41.60' cy='-3.20' r='1.17'/><circle cx='48.00' cy='-3.20' r='1.37'/><circle cx='54.40' cy='-3.20' r='1.56'/><circle cx='60.80' cy='-3.20' r='1.77'/><circle cx='67.20' cy='-3.20' r='1.97'/><circle cx='73.60' cy='-3.20' r='2.19'/><circle cx='80.00' cy='-3.20' r='2.41'/><circle cx='86.40' cy='-3.20' r='2.63'/><circle cx='92.80' cy='-3.20' r='2.86'/><circle cx='99.20' cy='-3.20' r='3.09'/><circle cx='105.60' cy='-3.20' r='3.32'/><circle cx='112.00' cy='-3.20' r='3.56'/><circle cx='118.40' cy='-3.20' r='3.80'/><circle cx='124.80' cy='-3.20' r='4.05'/><circle cx='131.20' cy='-3.20' r='4.30'/><circle cx='137.60' cy='-3.20' r='4.55'/><circle cx='144.00' cy='-3.20' r='4.80'/><circle cx='150.40' cy='-3.20' r='5.06'/><circle cx='156.80' cy='-3.20' r='5.32'/><circle cx='163.20' cy='-3.20' r='5.45'/><circle cx='169.60' cy='-3.20' r='5.45'/><circle cx='-6.40' cy='3.20' r='0.20'/><circle cx='0.00' cy='3.20' r='0.20'/><circle cx='6.40' cy='3.20' r='0.29'/><circle cx='12.80' cy='3.20' r='0.42'/><circle cx='19.20' cy='3.20' r='0.57'/><circle cx='25.60' cy='3.20' r='0.73'/><circle cx='32.00' cy='3.20' r='0.90'/><circle cx='38.40' cy='3.20' r='1.08'/><circle cx='44.80' cy='3.20' r='1.27'/><circle cx='51.20' cy='3.20' r='1.46'/><circle cx='57.60' cy='3.20' r='1.66'/><circle cx='64.00' cy='3.20' r='1.87'/><circle cx='70.40' cy='3.20' r='2.08'/><circle cx='76.80' cy='3.20' r='2.30'/><circle cx='83.20' cy='3.20' r='2.52'/><circle cx='89.60' cy='3.20' r='2.74'/><circle cx='96.00' cy='3.20' r='2.97'/><circle cx='102.40' cy='3.20' r='3.20'/><circle cx='108.80' cy='3.20' r='3.44'/><circle cx='115.20' cy='3.20' r='3.68'/><circle cx='121.60' cy='3.20' r='3.92'/><circle cx='128.00' cy='3.20' r='4.17'/><circle cx='134.40' cy='3.20' r='4.42'/><circle cx='140.80' cy='3.20' r='4.67'/><circle cx='147.20' cy='3.20' r='4.93'/><circle cx='153.60' cy='3.20' r='5.19'/><circle cx='160.00' cy='3.20' r='5.45'/><circle cx='166.40' cy='3.20' r='5.45'/><circle cx='-3.20' cy='9.60' r='0.20'/><circle cx='3.20' cy='9.60' r='0.24'/><circle cx='9.60' cy='9.60' r='0.36'/><circle cx='16.00' cy='9.60' r='0.50'/><circle cx='22.40' cy='9.60' r='0.65'/><circle cx='28.80' cy='9.60' r='0.82'/><circle cx='35.20' cy='9.60' r='0.99'/><circle cx='41.60' cy='9.60' r='1.17'/><circle cx='48.00' cy='9.60' r='1.37'/><circle cx='54.40' cy='9.60' r='1.56'/><circle cx='60.80' cy='9.60' r='1.77'/><circle cx='67.20' cy='9.60' r='1.97'/><circle cx='73.60' cy='9.60' r='2.19'/><circle cx='80.00' cy='9.60' r='2.41'/><circle cx='86.40' cy='9.60' r='2.63'/><circle cx='92.80' cy='9.60' r='2.86'/><circle cx='99.20' cy='9.60' r='3.09'/><circle cx='105.60' cy='9.60' r='3.32'/><circle cx='112.00' cy='9.60' r='3.56'/><circle cx='118.40' cy='9.60' r='3.80'/><circle cx='124.80' cy='9.60' r='4.05'/><circle cx='131.20' cy='9.60' r='4.30'/><circle cx='137.60' cy='9.60' r='4.55'/><circle cx='144.00' cy='9.60' r='4.80'/><circle cx='150.40' cy='9.60' r='5.06'/><circle cx='156.80' cy='9.60' r='5.32'/><circle cx='163.20' cy='9.60' r='5.45'/><circle cx='169.60' cy='9.60' r='5.45'/><circle cx='-6.40' cy='16.00' r='0.20'/><circle cx='0.00' cy='16.00' r='0.20'/><circle cx='6.40' cy='16.00' r='0.29'/><circle cx='12.80' cy='16.00' r='0.42'/><circle cx='19.20' cy='16.00' r='0.57'/><circle cx='25.60' cy='16.00' r='0.73'/><circle cx='32.00' cy='16.00' r='0.90'/><circle cx='38.40' cy='16.00' r='1.08'/><circle cx='44.80' cy='16.00' r='1.27'/><circle cx='51.20' cy='16.00' r='1.46'/><circle cx='57.60' cy='16.00' r='1.66'/><circle cx='64.00' cy='16.00' r='1.87'/><circle cx='70.40' cy='16.00' r='2.08'/><circle cx='76.80' cy='16.00' r='2.30'/><circle cx='83.20' cy='16.00' r='2.52'/><circle cx='89.60' cy='16.00' r='2.74'/><circle cx='96.00' cy='16.00' r='2.97'/><circle cx='102.40' cy='16.00' r='3.20'/><circle cx='108.80' cy='16.00' r='3.44'/><circle cx='115.20' cy='16.00' r='3.68'/><circle cx='121.60' cy='16.00' r='3.92'/><circle cx='128.00' cy='16.00' r='4.17'/><circle cx='134.40' cy='16.00' r='4.42'/><circle cx='140.80' cy='16.00' r='4.67'/><circle cx='147.20' cy='16.00' r='4.93'/><circle cx='153.60' cy='16.00' r='5.19'/><circle cx='160.00' cy='16.00' r='5.45'/><circle cx='166.40' cy='16.00' r='5.45'/></svg>") 0 0 / var(--th-dusk) auto repeat-y, linear-gradient(#000, #000) calc(var(--th-dusk) - 2px) 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='12.8'><circle cx='-3.20' cy='-3.20' r='0.20'/><circle cx='3.20' cy='-3.20' r='0.24'/><circle cx='9.60' cy='-3.20' r='0.36'/><circle cx='16.00' cy='-3.20' r='0.50'/><circle cx='22.40' cy='-3.20' r='0.65'/><circle cx='28.80' cy='-3.20' r='0.82'/><circle cx='35.20' cy='-3.20' r='0.99'/><circle cx='41.60' cy='-3.20' r='1.17'/><circle cx='48.00' cy='-3.20' r='1.37'/><circle cx='54.40' cy='-3.20' r='1.56'/><circle cx='60.80' cy='-3.20' r='1.77'/><circle cx='67.20' cy='-3.20' r='1.97'/><circle cx='73.60' cy='-3.20' r='2.19'/><circle cx='80.00' cy='-3.20' r='2.41'/><circle cx='86.40' cy='-3.20' r='2.63'/><circle cx='92.80' cy='-3.20' r='2.86'/><circle cx='99.20' cy='-3.20' r='3.09'/><circle cx='105.60' cy='-3.20' r='3.32'/><circle cx='112.00' cy='-3.20' r='3.56'/><circle cx='118.40' cy='-3.20' r='3.80'/><circle cx='124.80' cy='-3.20' r='4.05'/><circle cx='131.20' cy='-3.20' r='4.30'/><circle cx='137.60' cy='-3.20' r='4.55'/><circle cx='144.00' cy='-3.20' r='4.80'/><circle cx='150.40' cy='-3.20' r='5.06'/><circle cx='156.80' cy='-3.20' r='5.32'/><circle cx='163.20' cy='-3.20' r='5.45'/><circle cx='169.60' cy='-3.20' r='5.45'/><circle cx='-6.40' cy='3.20' r='0.20'/><circle cx='0.00' cy='3.20' r='0.20'/><circle cx='6.40' cy='3.20' r='0.29'/><circle cx='12.80' cy='3.20' r='0.42'/><circle cx='19.20' cy='3.20' r='0.57'/><circle cx='25.60' cy='3.20' r='0.73'/><circle cx='32.00' cy='3.20' r='0.90'/><circle cx='38.40' cy='3.20' r='1.08'/><circle cx='44.80' cy='3.20' r='1.27'/><circle cx='51.20' cy='3.20' r='1.46'/><circle cx='57.60' cy='3.20' r='1.66'/><circle cx='64.00' cy='3.20' r='1.87'/><circle cx='70.40' cy='3.20' r='2.08'/><circle cx='76.80' cy='3.20' r='2.30'/><circle cx='83.20' cy='3.20' r='2.52'/><circle cx='89.60' cy='3.20' r='2.74'/><circle cx='96.00' cy='3.20' r='2.97'/><circle cx='102.40' cy='3.20' r='3.20'/><circle cx='108.80' cy='3.20' r='3.44'/><circle cx='115.20' cy='3.20' r='3.68'/><circle cx='121.60' cy='3.20' r='3.92'/><circle cx='128.00' cy='3.20' r='4.17'/><circle cx='134.40' cy='3.20' r='4.42'/><circle cx='140.80' cy='3.20' r='4.67'/><circle cx='147.20' cy='3.20' r='4.93'/><circle cx='153.60' cy='3.20' r='5.19'/><circle cx='160.00' cy='3.20' r='5.45'/><circle cx='166.40' cy='3.20' r='5.45'/><circle cx='-3.20' cy='9.60' r='0.20'/><circle cx='3.20' cy='9.60' r='0.24'/><circle cx='9.60' cy='9.60' r='0.36'/><circle cx='16.00' cy='9.60' r='0.50'/><circle cx='22.40' cy='9.60' r='0.65'/><circle cx='28.80' cy='9.60' r='0.82'/><circle cx='35.20' cy='9.60' r='0.99'/><circle cx='41.60' cy='9.60' r='1.17'/><circle cx='48.00' cy='9.60' r='1.37'/><circle cx='54.40' cy='9.60' r='1.56'/><circle cx='60.80' cy='9.60' r='1.77'/><circle cx='67.20' cy='9.60' r='1.97'/><circle cx='73.60' cy='9.60' r='2.19'/><circle cx='80.00' cy='9.60' r='2.41'/><circle cx='86.40' cy='9.60' r='2.63'/><circle cx='92.80' cy='9.60' r='2.86'/><circle cx='99.20' cy='9.60' r='3.09'/><circle cx='105.60' cy='9.60' r='3.32'/><circle cx='112.00' cy='9.60' r='3.56'/><circle cx='118.40' cy='9.60' r='3.80'/><circle cx='124.80' cy='9.60' r='4.05'/><circle cx='131.20' cy='9.60' r='4.30'/><circle cx='137.60' cy='9.60' r='4.55'/><circle cx='144.00' cy='9.60' r='4.80'/><circle cx='150.40' cy='9.60' r='5.06'/><circle cx='156.80' cy='9.60' r='5.32'/><circle cx='163.20' cy='9.60' r='5.45'/><circle cx='169.60' cy='9.60' r='5.45'/><circle cx='-6.40' cy='16.00' r='0.20'/><circle cx='0.00' cy='16.00' r='0.20'/><circle cx='6.40' cy='16.00' r='0.29'/><circle cx='12.80' cy='16.00' r='0.42'/><circle cx='19.20' cy='16.00' r='0.57'/><circle cx='25.60' cy='16.00' r='0.73'/><circle cx='32.00' cy='16.00' r='0.90'/><circle cx='38.40' cy='16.00' r='1.08'/><circle cx='44.80' cy='16.00' r='1.27'/><circle cx='51.20' cy='16.00' r='1.46'/><circle cx='57.60' cy='16.00' r='1.66'/><circle cx='64.00' cy='16.00' r='1.87'/><circle cx='70.40' cy='16.00' r='2.08'/><circle cx='76.80' cy='16.00' r='2.30'/><circle cx='83.20' cy='16.00' r='2.52'/><circle cx='89.60' cy='16.00' r='2.74'/><circle cx='96.00' cy='16.00' r='2.97'/><circle cx='102.40' cy='16.00' r='3.20'/><circle cx='108.80' cy='16.00' r='3.44'/><circle cx='115.20' cy='16.00' r='3.68'/><circle cx='121.60' cy='16.00' r='3.92'/><circle cx='128.00' cy='16.00' r='4.17'/><circle cx='134.40' cy='16.00' r='4.42'/><circle cx='140.80' cy='16.00' r='4.67'/><circle cx='147.20' cy='16.00' r='4.93'/><circle cx='153.60' cy='16.00' r='5.19'/><circle cx='160.00' cy='16.00' r='5.45'/><circle cx='166.40' cy='16.00' r='5.45'/></svg>") 0 0 / var(--th-dusk) auto repeat-y, linear-gradient(#000, #000) calc(var(--th-dusk) - 2px) 0 / 100% 100% no-repeat;
   pointer-events: none;
 }
 
@@ -797,8 +797,8 @@ html[data-theme='dark'] .th-journey__img img {
     left: calc(50% - 50vw);
     width: 100vw;
     background: var(--color-night);
-    -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12.8' height='115.2'><circle cx='-3.20' cy='-3.20' r='0.20'/><circle cx='-3.20' cy='3.20' r='0.26'/><circle cx='-3.20' cy='9.60' r='0.43'/><circle cx='-3.20' cy='16.00' r='0.64'/><circle cx='-3.20' cy='22.40' r='0.88'/><circle cx='-3.20' cy='28.80' r='1.13'/><circle cx='-3.20' cy='35.20' r='1.39'/><circle cx='-3.20' cy='41.60' r='1.67'/><circle cx='-3.20' cy='48.00' r='1.96'/><circle cx='-3.20' cy='54.40' r='2.25'/><circle cx='-3.20' cy='60.80' r='2.56'/><circle cx='-3.20' cy='67.20' r='2.88'/><circle cx='-3.20' cy='73.60' r='3.20'/><circle cx='-3.20' cy='80.00' r='3.53'/><circle cx='-3.20' cy='86.40' r='3.86'/><circle cx='-3.20' cy='92.80' r='4.21'/><circle cx='-3.20' cy='99.20' r='4.55'/><circle cx='-3.20' cy='105.60' r='4.91'/><circle cx='-3.20' cy='112.00' r='5.27'/><circle cx='-3.20' cy='118.40' r='5.45'/><circle cx='-3.20' cy='124.80' r='5.45'/><circle cx='3.20' cy='-6.40' r='0.20'/><circle cx='3.20' cy='0.00' r='0.20'/><circle cx='3.20' cy='6.40' r='0.34'/><circle cx='3.20' cy='12.80' r='0.54'/><circle cx='3.20' cy='19.20' r='0.76'/><circle cx='3.20' cy='25.60' r='1.00'/><circle cx='3.20' cy='32.00' r='1.26'/><circle cx='3.20' cy='38.40' r='1.53'/><circle cx='3.20' cy='44.80' r='1.81'/><circle cx='3.20' cy='51.20' r='2.10'/><circle cx='3.20' cy='57.60' r='2.41'/><circle cx='3.20' cy='64.00' r='2.72'/><circle cx='3.20' cy='70.40' r='3.04'/><circle cx='3.20' cy='76.80' r='3.36'/><circle cx='3.20' cy='83.20' r='3.69'/><circle cx='3.20' cy='89.60' r='4.03'/><circle cx='3.20' cy='96.00' r='4.38'/><circle cx='3.20' cy='102.40' r='4.73'/><circle cx='3.20' cy='108.80' r='5.09'/><circle cx='3.20' cy='115.20' r='5.45'/><circle cx='3.20' cy='121.60' r='5.45'/><circle cx='9.60' cy='-3.20' r='0.20'/><circle cx='9.60' cy='3.20' r='0.26'/><circle cx='9.60' cy='9.60' r='0.43'/><circle cx='9.60' cy='16.00' r='0.64'/><circle cx='9.60' cy='22.40' r='0.88'/><circle cx='9.60' cy='28.80' r='1.13'/><circle cx='9.60' cy='35.20' r='1.39'/><circle cx='9.60' cy='41.60' r='1.67'/><circle cx='9.60' cy='48.00' r='1.96'/><circle cx='9.60' cy='54.40' r='2.25'/><circle cx='9.60' cy='60.80' r='2.56'/><circle cx='9.60' cy='67.20' r='2.88'/><circle cx='9.60' cy='73.60' r='3.20'/><circle cx='9.60' cy='80.00' r='3.53'/><circle cx='9.60' cy='86.40' r='3.86'/><circle cx='9.60' cy='92.80' r='4.21'/><circle cx='9.60' cy='99.20' r='4.55'/><circle cx='9.60' cy='105.60' r='4.91'/><circle cx='9.60' cy='112.00' r='5.27'/><circle cx='9.60' cy='118.40' r='5.45'/><circle cx='9.60' cy='124.80' r='5.45'/><circle cx='16.00' cy='-6.40' r='0.20'/><circle cx='16.00' cy='0.00' r='0.20'/><circle cx='16.00' cy='6.40' r='0.34'/><circle cx='16.00' cy='12.80' r='0.54'/><circle cx='16.00' cy='19.20' r='0.76'/><circle cx='16.00' cy='25.60' r='1.00'/><circle cx='16.00' cy='32.00' r='1.26'/><circle cx='16.00' cy='38.40' r='1.53'/><circle cx='16.00' cy='44.80' r='1.81'/><circle cx='16.00' cy='51.20' r='2.10'/><circle cx='16.00' cy='57.60' r='2.41'/><circle cx='16.00' cy='64.00' r='2.72'/><circle cx='16.00' cy='70.40' r='3.04'/><circle cx='16.00' cy='76.80' r='3.36'/><circle cx='16.00' cy='83.20' r='3.69'/><circle cx='16.00' cy='89.60' r='4.03'/><circle cx='16.00' cy='96.00' r='4.38'/><circle cx='16.00' cy='102.40' r='4.73'/><circle cx='16.00' cy='108.80' r='5.09'/><circle cx='16.00' cy='115.20' r='5.45'/><circle cx='16.00' cy='121.60' r='5.45'/></svg>") 0 0 / 0.8rem 7.2rem repeat-x, linear-gradient(#000, #000) 0 7.2rem / 100% 100% no-repeat;
-    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12.8' height='115.2'><circle cx='-3.20' cy='-3.20' r='0.20'/><circle cx='-3.20' cy='3.20' r='0.26'/><circle cx='-3.20' cy='9.60' r='0.43'/><circle cx='-3.20' cy='16.00' r='0.64'/><circle cx='-3.20' cy='22.40' r='0.88'/><circle cx='-3.20' cy='28.80' r='1.13'/><circle cx='-3.20' cy='35.20' r='1.39'/><circle cx='-3.20' cy='41.60' r='1.67'/><circle cx='-3.20' cy='48.00' r='1.96'/><circle cx='-3.20' cy='54.40' r='2.25'/><circle cx='-3.20' cy='60.80' r='2.56'/><circle cx='-3.20' cy='67.20' r='2.88'/><circle cx='-3.20' cy='73.60' r='3.20'/><circle cx='-3.20' cy='80.00' r='3.53'/><circle cx='-3.20' cy='86.40' r='3.86'/><circle cx='-3.20' cy='92.80' r='4.21'/><circle cx='-3.20' cy='99.20' r='4.55'/><circle cx='-3.20' cy='105.60' r='4.91'/><circle cx='-3.20' cy='112.00' r='5.27'/><circle cx='-3.20' cy='118.40' r='5.45'/><circle cx='-3.20' cy='124.80' r='5.45'/><circle cx='3.20' cy='-6.40' r='0.20'/><circle cx='3.20' cy='0.00' r='0.20'/><circle cx='3.20' cy='6.40' r='0.34'/><circle cx='3.20' cy='12.80' r='0.54'/><circle cx='3.20' cy='19.20' r='0.76'/><circle cx='3.20' cy='25.60' r='1.00'/><circle cx='3.20' cy='32.00' r='1.26'/><circle cx='3.20' cy='38.40' r='1.53'/><circle cx='3.20' cy='44.80' r='1.81'/><circle cx='3.20' cy='51.20' r='2.10'/><circle cx='3.20' cy='57.60' r='2.41'/><circle cx='3.20' cy='64.00' r='2.72'/><circle cx='3.20' cy='70.40' r='3.04'/><circle cx='3.20' cy='76.80' r='3.36'/><circle cx='3.20' cy='83.20' r='3.69'/><circle cx='3.20' cy='89.60' r='4.03'/><circle cx='3.20' cy='96.00' r='4.38'/><circle cx='3.20' cy='102.40' r='4.73'/><circle cx='3.20' cy='108.80' r='5.09'/><circle cx='3.20' cy='115.20' r='5.45'/><circle cx='3.20' cy='121.60' r='5.45'/><circle cx='9.60' cy='-3.20' r='0.20'/><circle cx='9.60' cy='3.20' r='0.26'/><circle cx='9.60' cy='9.60' r='0.43'/><circle cx='9.60' cy='16.00' r='0.64'/><circle cx='9.60' cy='22.40' r='0.88'/><circle cx='9.60' cy='28.80' r='1.13'/><circle cx='9.60' cy='35.20' r='1.39'/><circle cx='9.60' cy='41.60' r='1.67'/><circle cx='9.60' cy='48.00' r='1.96'/><circle cx='9.60' cy='54.40' r='2.25'/><circle cx='9.60' cy='60.80' r='2.56'/><circle cx='9.60' cy='67.20' r='2.88'/><circle cx='9.60' cy='73.60' r='3.20'/><circle cx='9.60' cy='80.00' r='3.53'/><circle cx='9.60' cy='86.40' r='3.86'/><circle cx='9.60' cy='92.80' r='4.21'/><circle cx='9.60' cy='99.20' r='4.55'/><circle cx='9.60' cy='105.60' r='4.91'/><circle cx='9.60' cy='112.00' r='5.27'/><circle cx='9.60' cy='118.40' r='5.45'/><circle cx='9.60' cy='124.80' r='5.45'/><circle cx='16.00' cy='-6.40' r='0.20'/><circle cx='16.00' cy='0.00' r='0.20'/><circle cx='16.00' cy='6.40' r='0.34'/><circle cx='16.00' cy='12.80' r='0.54'/><circle cx='16.00' cy='19.20' r='0.76'/><circle cx='16.00' cy='25.60' r='1.00'/><circle cx='16.00' cy='32.00' r='1.26'/><circle cx='16.00' cy='38.40' r='1.53'/><circle cx='16.00' cy='44.80' r='1.81'/><circle cx='16.00' cy='51.20' r='2.10'/><circle cx='16.00' cy='57.60' r='2.41'/><circle cx='16.00' cy='64.00' r='2.72'/><circle cx='16.00' cy='70.40' r='3.04'/><circle cx='16.00' cy='76.80' r='3.36'/><circle cx='16.00' cy='83.20' r='3.69'/><circle cx='16.00' cy='89.60' r='4.03'/><circle cx='16.00' cy='96.00' r='4.38'/><circle cx='16.00' cy='102.40' r='4.73'/><circle cx='16.00' cy='108.80' r='5.09'/><circle cx='16.00' cy='115.20' r='5.45'/><circle cx='16.00' cy='121.60' r='5.45'/></svg>") 0 0 / 0.8rem 7.2rem repeat-x, linear-gradient(#000, #000) 0 7.2rem / 100% 100% no-repeat;
+    -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12.8' height='115.2'><circle cx='-3.20' cy='-3.20' r='0.20'/><circle cx='-3.20' cy='3.20' r='0.26'/><circle cx='-3.20' cy='9.60' r='0.43'/><circle cx='-3.20' cy='16.00' r='0.64'/><circle cx='-3.20' cy='22.40' r='0.88'/><circle cx='-3.20' cy='28.80' r='1.13'/><circle cx='-3.20' cy='35.20' r='1.39'/><circle cx='-3.20' cy='41.60' r='1.67'/><circle cx='-3.20' cy='48.00' r='1.96'/><circle cx='-3.20' cy='54.40' r='2.25'/><circle cx='-3.20' cy='60.80' r='2.56'/><circle cx='-3.20' cy='67.20' r='2.88'/><circle cx='-3.20' cy='73.60' r='3.20'/><circle cx='-3.20' cy='80.00' r='3.53'/><circle cx='-3.20' cy='86.40' r='3.86'/><circle cx='-3.20' cy='92.80' r='4.21'/><circle cx='-3.20' cy='99.20' r='4.55'/><circle cx='-3.20' cy='105.60' r='4.91'/><circle cx='-3.20' cy='112.00' r='5.27'/><circle cx='-3.20' cy='118.40' r='5.45'/><circle cx='-3.20' cy='124.80' r='5.45'/><circle cx='3.20' cy='-6.40' r='0.20'/><circle cx='3.20' cy='0.00' r='0.20'/><circle cx='3.20' cy='6.40' r='0.34'/><circle cx='3.20' cy='12.80' r='0.54'/><circle cx='3.20' cy='19.20' r='0.76'/><circle cx='3.20' cy='25.60' r='1.00'/><circle cx='3.20' cy='32.00' r='1.26'/><circle cx='3.20' cy='38.40' r='1.53'/><circle cx='3.20' cy='44.80' r='1.81'/><circle cx='3.20' cy='51.20' r='2.10'/><circle cx='3.20' cy='57.60' r='2.41'/><circle cx='3.20' cy='64.00' r='2.72'/><circle cx='3.20' cy='70.40' r='3.04'/><circle cx='3.20' cy='76.80' r='3.36'/><circle cx='3.20' cy='83.20' r='3.69'/><circle cx='3.20' cy='89.60' r='4.03'/><circle cx='3.20' cy='96.00' r='4.38'/><circle cx='3.20' cy='102.40' r='4.73'/><circle cx='3.20' cy='108.80' r='5.09'/><circle cx='3.20' cy='115.20' r='5.45'/><circle cx='3.20' cy='121.60' r='5.45'/><circle cx='9.60' cy='-3.20' r='0.20'/><circle cx='9.60' cy='3.20' r='0.26'/><circle cx='9.60' cy='9.60' r='0.43'/><circle cx='9.60' cy='16.00' r='0.64'/><circle cx='9.60' cy='22.40' r='0.88'/><circle cx='9.60' cy='28.80' r='1.13'/><circle cx='9.60' cy='35.20' r='1.39'/><circle cx='9.60' cy='41.60' r='1.67'/><circle cx='9.60' cy='48.00' r='1.96'/><circle cx='9.60' cy='54.40' r='2.25'/><circle cx='9.60' cy='60.80' r='2.56'/><circle cx='9.60' cy='67.20' r='2.88'/><circle cx='9.60' cy='73.60' r='3.20'/><circle cx='9.60' cy='80.00' r='3.53'/><circle cx='9.60' cy='86.40' r='3.86'/><circle cx='9.60' cy='92.80' r='4.21'/><circle cx='9.60' cy='99.20' r='4.55'/><circle cx='9.60' cy='105.60' r='4.91'/><circle cx='9.60' cy='112.00' r='5.27'/><circle cx='9.60' cy='118.40' r='5.45'/><circle cx='9.60' cy='124.80' r='5.45'/><circle cx='16.00' cy='-6.40' r='0.20'/><circle cx='16.00' cy='0.00' r='0.20'/><circle cx='16.00' cy='6.40' r='0.34'/><circle cx='16.00' cy='12.80' r='0.54'/><circle cx='16.00' cy='19.20' r='0.76'/><circle cx='16.00' cy='25.60' r='1.00'/><circle cx='16.00' cy='32.00' r='1.26'/><circle cx='16.00' cy='38.40' r='1.53'/><circle cx='16.00' cy='44.80' r='1.81'/><circle cx='16.00' cy='51.20' r='2.10'/><circle cx='16.00' cy='57.60' r='2.41'/><circle cx='16.00' cy='64.00' r='2.72'/><circle cx='16.00' cy='70.40' r='3.04'/><circle cx='16.00' cy='76.80' r='3.36'/><circle cx='16.00' cy='83.20' r='3.69'/><circle cx='16.00' cy='89.60' r='4.03'/><circle cx='16.00' cy='96.00' r='4.38'/><circle cx='16.00' cy='102.40' r='4.73'/><circle cx='16.00' cy='108.80' r='5.09'/><circle cx='16.00' cy='115.20' r='5.45'/><circle cx='16.00' cy='121.60' r='5.45'/></svg>") 0 0 / 0.8rem 7.2rem repeat-x, linear-gradient(#000, #000) 0 calc(7.2rem - 2px) / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12.8' height='115.2'><circle cx='-3.20' cy='-3.20' r='0.20'/><circle cx='-3.20' cy='3.20' r='0.26'/><circle cx='-3.20' cy='9.60' r='0.43'/><circle cx='-3.20' cy='16.00' r='0.64'/><circle cx='-3.20' cy='22.40' r='0.88'/><circle cx='-3.20' cy='28.80' r='1.13'/><circle cx='-3.20' cy='35.20' r='1.39'/><circle cx='-3.20' cy='41.60' r='1.67'/><circle cx='-3.20' cy='48.00' r='1.96'/><circle cx='-3.20' cy='54.40' r='2.25'/><circle cx='-3.20' cy='60.80' r='2.56'/><circle cx='-3.20' cy='67.20' r='2.88'/><circle cx='-3.20' cy='73.60' r='3.20'/><circle cx='-3.20' cy='80.00' r='3.53'/><circle cx='-3.20' cy='86.40' r='3.86'/><circle cx='-3.20' cy='92.80' r='4.21'/><circle cx='-3.20' cy='99.20' r='4.55'/><circle cx='-3.20' cy='105.60' r='4.91'/><circle cx='-3.20' cy='112.00' r='5.27'/><circle cx='-3.20' cy='118.40' r='5.45'/><circle cx='-3.20' cy='124.80' r='5.45'/><circle cx='3.20' cy='-6.40' r='0.20'/><circle cx='3.20' cy='0.00' r='0.20'/><circle cx='3.20' cy='6.40' r='0.34'/><circle cx='3.20' cy='12.80' r='0.54'/><circle cx='3.20' cy='19.20' r='0.76'/><circle cx='3.20' cy='25.60' r='1.00'/><circle cx='3.20' cy='32.00' r='1.26'/><circle cx='3.20' cy='38.40' r='1.53'/><circle cx='3.20' cy='44.80' r='1.81'/><circle cx='3.20' cy='51.20' r='2.10'/><circle cx='3.20' cy='57.60' r='2.41'/><circle cx='3.20' cy='64.00' r='2.72'/><circle cx='3.20' cy='70.40' r='3.04'/><circle cx='3.20' cy='76.80' r='3.36'/><circle cx='3.20' cy='83.20' r='3.69'/><circle cx='3.20' cy='89.60' r='4.03'/><circle cx='3.20' cy='96.00' r='4.38'/><circle cx='3.20' cy='102.40' r='4.73'/><circle cx='3.20' cy='108.80' r='5.09'/><circle cx='3.20' cy='115.20' r='5.45'/><circle cx='3.20' cy='121.60' r='5.45'/><circle cx='9.60' cy='-3.20' r='0.20'/><circle cx='9.60' cy='3.20' r='0.26'/><circle cx='9.60' cy='9.60' r='0.43'/><circle cx='9.60' cy='16.00' r='0.64'/><circle cx='9.60' cy='22.40' r='0.88'/><circle cx='9.60' cy='28.80' r='1.13'/><circle cx='9.60' cy='35.20' r='1.39'/><circle cx='9.60' cy='41.60' r='1.67'/><circle cx='9.60' cy='48.00' r='1.96'/><circle cx='9.60' cy='54.40' r='2.25'/><circle cx='9.60' cy='60.80' r='2.56'/><circle cx='9.60' cy='67.20' r='2.88'/><circle cx='9.60' cy='73.60' r='3.20'/><circle cx='9.60' cy='80.00' r='3.53'/><circle cx='9.60' cy='86.40' r='3.86'/><circle cx='9.60' cy='92.80' r='4.21'/><circle cx='9.60' cy='99.20' r='4.55'/><circle cx='9.60' cy='105.60' r='4.91'/><circle cx='9.60' cy='112.00' r='5.27'/><circle cx='9.60' cy='118.40' r='5.45'/><circle cx='9.60' cy='124.80' r='5.45'/><circle cx='16.00' cy='-6.40' r='0.20'/><circle cx='16.00' cy='0.00' r='0.20'/><circle cx='16.00' cy='6.40' r='0.34'/><circle cx='16.00' cy='12.80' r='0.54'/><circle cx='16.00' cy='19.20' r='0.76'/><circle cx='16.00' cy='25.60' r='1.00'/><circle cx='16.00' cy='32.00' r='1.26'/><circle cx='16.00' cy='38.40' r='1.53'/><circle cx='16.00' cy='44.80' r='1.81'/><circle cx='16.00' cy='51.20' r='2.10'/><circle cx='16.00' cy='57.60' r='2.41'/><circle cx='16.00' cy='64.00' r='2.72'/><circle cx='16.00' cy='70.40' r='3.04'/><circle cx='16.00' cy='76.80' r='3.36'/><circle cx='16.00' cy='83.20' r='3.69'/><circle cx='16.00' cy='89.60' r='4.03'/><circle cx='16.00' cy='96.00' r='4.38'/><circle cx='16.00' cy='102.40' r='4.73'/><circle cx='16.00' cy='108.80' r='5.09'/><circle cx='16.00' cy='115.20' r='5.45'/><circle cx='16.00' cy='121.60' r='5.45'/></svg>") 0 0 / 0.8rem 7.2rem repeat-x, linear-gradient(#000, #000) 0 calc(7.2rem - 2px) / 100% 100% no-repeat;
     pointer-events: none;
   }
 
@@ -899,4 +899,231 @@ html[data-theme='dark'] .th-journey__img img {
 .th-sort__label,
 .th-entry__meta {
   font-size: 0.9075rem;
+}
+
+/* ---------- Moře světů v hlavičce (2026-12-09, místo oblohy; ThemeSea.tsx) ----------
+   Leží na noci jako obloha před ním, proto vždy tmavá podoba barev archetypů. Proud tématu má barvu mořské
+   vody jako pohled Proudy na Moři (`proud` v sea-signs.ts, tmavá podoba). Tloušťky násobí --u (jednotky mapy
+   na pixel), takže blízký i celý výřez vypadá stejně jemně. */
+.th-sea {
+  --proud: #67d0dc;
+  position: relative;
+}
+
+.th-sea svg {
+  overflow: hidden;
+  /* okraje výřezu se ztrácejí do noci, ostrovy na kraji nekončí tvrdým řezem */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+
+.th-sea__regions text {
+  font-family: 'Cinzel Decorative', var(--font-display);
+  letter-spacing: 0.2em;
+  text-anchor: middle;
+  fill: var(--th-hue-d);
+  fill-opacity: 0.32;
+}
+
+.th-sea__regions text.is-lit {
+  fill-opacity: 0.6;
+}
+
+.th-sea__others path {
+  fill: color-mix(in srgb, var(--th-hue-d) 8%, var(--color-night));
+  stroke: var(--th-hue-d);
+  stroke-opacity: 0.32;
+  stroke-width: calc(0.9px * var(--u));
+}
+
+.th-sea__band {
+  fill: none;
+  stroke: var(--proud);
+  stroke-opacity: 0.09;
+  stroke-width: calc(18px * var(--u));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.th-sea__strand {
+  fill: none;
+  stroke: var(--proud);
+  stroke-opacity: 0.42;
+  stroke-width: calc(0.8px * var(--u));
+  stroke-linecap: round;
+}
+
+/* světlé čárky plují po směru proudu; každá proudnice trochu jinak rychle */
+.th-sea__flow {
+  fill: none;
+  stroke: #c9f3f7;
+  stroke-opacity: 0.85;
+  stroke-width: calc(1.3px * var(--u));
+  stroke-linecap: round;
+  stroke-dasharray: calc(5px * var(--u)) calc(34px * var(--u));
+  animation: th-flow 3.2s linear infinite;
+}
+
+.th-sea__flow--1 {
+  animation-duration: 2.7s;
+  stroke-dashoffset: calc(-13px * var(--u));
+}
+
+.th-sea__flow--2 {
+  animation-duration: 3.6s;
+  stroke-dashoffset: calc(-24px * var(--u));
+}
+
+@keyframes th-flow {
+  to {
+    stroke-dashoffset: calc(-39px * var(--u));
+  }
+}
+
+.th-sea__label {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: calc(14px * var(--u));
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  fill: var(--proud);
+  paint-order: stroke;
+  stroke: var(--color-night);
+  stroke-width: calc(3.5px * var(--u));
+}
+
+.th-sea__isle {
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.th-sea__isle.is-dim {
+  opacity: 0.35;
+}
+
+.th-sea__water {
+  fill: var(--color-night);
+  stroke: var(--th-hue-d);
+  stroke-width: calc(0.65px * var(--u));
+  stroke-opacity: max(0.14, calc(0.6 - 0.045 * var(--k, 0)));
+}
+
+.th-sea__water--myth {
+  stroke-width: calc(1.5px * var(--u));
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 calc(4.4px * var(--u));
+  stroke-opacity: 0.6;
+}
+
+.th-sea__glow {
+  fill: none;
+  stroke: var(--th-hue-d);
+  stroke-opacity: 0.12;
+  stroke-width: calc(8px * var(--u));
+  stroke-linejoin: round;
+}
+
+.th-sea__land {
+  fill: color-mix(in srgb, var(--th-hue-d) 20%, #0f182c);
+  stroke: var(--th-hue-d);
+  stroke-width: calc(1.4px * var(--u));
+  stroke-linejoin: round;
+  transition: fill 0.2s;
+}
+
+.th-sea__isle.is-hover .th-sea__land,
+.th-sea__isle:focus-visible .th-sea__land {
+  fill: color-mix(in srgb, var(--th-hue-d) 34%, #0f182c);
+}
+
+.th-sea__isle.is-hover .th-sea__glow,
+.th-sea__isle:focus-visible .th-sea__glow {
+  stroke-opacity: 0.3;
+}
+
+.th-sea__isle:focus-visible {
+  outline: none;
+}
+
+.th-sea__names text {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-anchor: middle;
+  fill: var(--color-night-soft);
+  stroke: var(--color-night);
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.th-sea__names text.is-strong {
+  fill: var(--color-night-ink);
+  font-weight: 620;
+}
+
+.th-sea__names text.is-dim {
+  opacity: 0.3;
+}
+
+.th-sea__go {
+  margin: 0.25rem 0 0;
+  text-align: right;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.th-sea__go a {
+  color: var(--mark-glow);
+  text-decoration: none;
+}
+
+.th-sea__go a:hover,
+.th-sea__go a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.th-sea svg {
+  animation: th-sea-in 0.9s ease-out both;
+}
+
+@keyframes th-sea-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-sea__flow,
+  .th-sea svg {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .th-sea__names,
+  .th-sea__regions,
+  .th-sea__label {
+    display: none;
+  }
+
+  .th-sea__land {
+    stroke-width: calc(2.4px * var(--u));
+  }
+
+  .th-sea__strand {
+    stroke-width: calc(1.4px * var(--u));
+  }
+
+  .th-sea__flow {
+    stroke-width: calc(2.2px * var(--u));
+  }
+
+  .th-sea__go {
+    text-align: left;
+  }
 }
