@@ -347,7 +347,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                   ) : null}
                 </div>
                 <a className="hp-sea__go" href={withBase(base, '/more-svetu/')}>
-                  {locale === 'cs' ? 'Proplout po Moři světů' : 'Sail the Sea of Worlds'} <span aria-hidden="true">→</span>
+                  {locale === 'cs' ? 'Prozkoumat Moře světů' : 'Explore the Sea of Worlds'} <span aria-hidden="true">→</span>
                 </a>
               </div>
             </div>

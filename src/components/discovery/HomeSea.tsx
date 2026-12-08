@@ -198,9 +198,9 @@ function notesFor(byId: Map<string, HomeSeaIsland>): Note[] {
   if (er && ds)
     out.push({
       key: 'kin',
-      text: { cs: 'Blízcí příbuzní leží u sebe.', en: 'Close kin lie side by side.' },
+      text: { cs: 'Čím jsou si světy příbuznější\npodobou i povahou, tím blíž leží.', en: 'The closer two worlds are\nin look and nature, the nearer they lie.' },
       x: 112,
-      y: 694,
+      y: 688,
       anchor: 'start',
       from: [128, 676],
       to: [fx((er.x + ds.x) / 2 - 18), fx((er.y + ds.y) / 2 + 8)],
@@ -274,6 +274,11 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
   const [litRegion, setLitRegion] = useState<string | null>(null);
   const [moored, setMoored] = useState<string | null>(null);
   const [notesGone, setNotesGone] = useState(false);
+  // poznámky kartografa vydrží půl minuty od chvíle, kdy se mapa objeví, pak samy zmizí (nebo dřív, s prvním ostrovem)
+  useEffect(() => {
+    const timer = window.setTimeout(() => setNotesGone(true), 30000);
+    return () => window.clearTimeout(timer);
+  }, []);
   const touchRef = useRef(false);
   // Mapa se kreslí až v prohlížeči: pobřeží a linky hloubky by do HTML přidaly přes megabajt cest
   // (stránka nese jen prázdné místo se správným poměrem stran, takže nic neposkočí).
@@ -323,7 +328,10 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
           const isl = geo.find((g) => g.id === id);
           if (!isl) return null;
           const harbours = (byId.get(id)?.harbours ?? []).map((angle) => ({ angle }) as Harbour);
-          return { id, ...buoySpot(isl, geo, harbours, beacon && beacon.id === id ? beacon.angle : null) };
+          // místo vybere buoySpot jako na Moři, ale bóje stojí těsně u břehu, aby bylo jasné, ke kterému ostrovu patří
+          const spot = buoySpot(isl, geo, harbours, beacon && beacon.id === id ? beacon.angle : null);
+          const pull = 16;
+          return { id, angle: spot.angle, x: spot.x - Math.cos(spot.angle) * pull, y: spot.y - Math.sin(spot.angle) * pull };
         })
         .filter((b): b is { id: string; x: number; y: number; angle: number } => Boolean(b)),
     [newIds, geo, byId, beacon],
@@ -532,7 +540,7 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
         <p className="hs-card__core">{t(activeIsland.core, locale)}</p>
         {kin.length ? (
           <p className="hs-card__kin">
-            <span>{locale === 'cs' ? 'Nejblíž mu leží' : 'Nearest kin'}</span> {joinList(kin.map((k) => t(k.title, locale)), locale)}
+            <span>{locale === 'cs' ? 'Nejbližší příbuzní' : 'Closest kin'}</span> {joinList(kin.map((k) => t(k.title, locale)), locale)}
           </p>
         ) : null}
         <a className="hs-card__go" href={withBase(base, `/worlds/${activeIsland.id}/`)} onClick={flyName}>
@@ -555,25 +563,53 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
     : [];
 
   const lantern = beacon ? { x: beacon.x, y: beacon.y - TOWER * 0.72 } : null;
-  // štítek Světa dne vedle věže, na straně, kde nepřekryje jméno ostrova (nad věží by ležel na jménech sousedů)
-  const todayLabel = (() => {
-    if (!beacon) return null;
-    const text = locale === 'cs' ? 'Svět dne' : 'World of the day';
-    const w = text.length * 13 * 0.5;
-    const y = beacon.y - TOWER * 0.42;
-    const clash = (x0: number, x1: number) =>
-      islands.some((i) => {
+  // Štítky u značek (Svět dne, Nově zmapováno): vedle značky, na straně, kde nepřekryjí jméno ani ostrov.
+  const regionBoxes = regions.map((r) => {
+    const lines = locale === 'cs' ? r.linesCs : r.linesEn;
+    const w = Math.max(...lines.map((l) => l.length)) * REGION * 0.86;
+    const h = lines.length * REGION * 1.25;
+    return [r.x - w / 2, r.y - h / 2, r.x + w / 2, r.y + h / 2] as const;
+  });
+  const taken: Array<[number, number, number, number]> = [];
+  const sideLabel = (x: number, y: number, text: string, gap: number, preferRight: boolean) => {
+    const w = text.length * 13.5 * 0.48;
+    const box = (x0: number, yy: number): [number, number, number, number] => [x0, yy - 11, x0 + w, yy + 3];
+    const area = (a: readonly number[], b: readonly number[]) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+    // čím víc štítek něco překrývá, tím hůř: jména a štítky nejvíc, pak kraje a ostrovy, okraj mapy vůbec
+    const cost = (b: [number, number, number, number]) => {
+      let c = 0;
+      for (const i of islands) {
         const n = names.get(i.id);
-        if (!n) return false;
-        const nw = t(i.title, locale).length * NAME * 0.25;
-        return x0 < n.x + nw && x1 > n.x - nw && Math.abs(n.y - y) < NAME * 1.1;
-      }) ||
-      islands.some((i) => Math.hypot(Math.max(x0, Math.min(i.x, x1)) - i.x, y - 4 - i.y) < i.r * (i.arch ? 1.3 : 1));
-    const right = { x: beacon.x + 11, anchor: 'start' as const };
-    const left = { x: beacon.x - 11, anchor: 'end' as const };
-    const pick = !clash(right.x, right.x + w) ? right : !clash(left.x - w, left.x) ? left : Math.cos(beacon.angle) >= 0 ? right : left;
-    return { ...pick, y, text };
-  })();
+        if (n) {
+          const nw = t(i.title, locale).length * NAME * 0.25;
+          c += area(b, [n.x - nw, n.y - NAME, n.x + nw, n.y + 3]) * 6;
+        }
+        const rr = i.r * (i.arch ? 1.3 : 1);
+        c += area(b, [i.x - rr, i.y - rr, i.x + rr, i.y + rr]) * 2;
+      }
+      for (const o of regionBoxes) c += area(b, o) * 3;
+      for (const o of taken) c += area(b, o) * 6;
+      c += (Math.max(0, VB.x + 6 - b[0]) + Math.max(0, b[2] - (VB.x + VB.w - 6))) * 2000;
+      return c;
+    };
+    const opts = [
+      { x: x + gap, y, anchor: 'start' as const, b: box(x + gap, y), pref: preferRight ? 0 : 1 },
+      { x: x - gap, y, anchor: 'end' as const, b: box(x - gap - w, y), pref: preferRight ? 1 : 0 },
+      { x: x + gap - 4, y: y - 14, anchor: 'start' as const, b: box(x + gap - 4, y - 14), pref: 2 },
+      { x: x - gap + 4, y: y - 14, anchor: 'end' as const, b: box(x - gap + 4 - w, y - 14), pref: 2 },
+      { x: x + gap - 4, y: y + 14, anchor: 'start' as const, b: box(x + gap - 4, y + 14), pref: 3 },
+      { x: x - gap + 4, y: y + 14, anchor: 'end' as const, b: box(x - gap + 4 - w, y + 14), pref: 3 },
+      { x, y: y - gap - 6, anchor: 'middle' as const, b: box(x - w / 2, y - gap - 6), pref: 4 },
+      { x, y: y + gap + 12, anchor: 'middle' as const, b: box(x - w / 2, y + gap + 12), pref: 4 },
+    ];
+    const pick = opts.reduce((a, o) => (cost(o.b) + o.pref < cost(a.b) + a.pref ? o : a));
+    taken.push(pick.b);
+    return { x: pick.x, y: pick.y, anchor: pick.anchor, text };
+  };
+  const todayLabel = mounted && beacon ? sideLabel(beacon.x, beacon.y - TOWER * 0.42, locale === 'cs' ? 'Svět dne' : 'World of the day', 11, Math.cos(beacon.angle) >= 0) : null;
+  const buoyLabels = mounted
+    ? new Map(buoys.map((b) => [b.id, sideLabel(b.x, b.y + 4, locale === 'cs' ? 'Nově zmapováno' : 'Newly charted', 13, Math.cos(b.angle) >= 0)]))
+    : new Map<string, ReturnType<typeof sideLabel>>();
   const featured = featuredId ? byId.get(featuredId) : undefined;
   const chartingHue = charting ? chapterById.get(charting.chapterId)?.accent : undefined;
 
@@ -594,7 +630,7 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
           className="hs-svg"
           viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`}
           role="group"
-          aria-label={locale === 'cs' ? 'Moře světů: každý ostrov je jeden herní svět, blízcí příbuzní leží u sebe a kraje jsou archetypy' : 'Sea of Worlds: every island is one game world, close kin lie together and regions are archetypes'}
+          aria-label={locale === 'cs' ? 'Moře světů: každý ostrov je jeden herní svět, čím jsou si světy příbuznější, tím blíž leží, a kraje jsou archetypy' : 'Sea of Worlds: every island is one game world, close kin lie together and regions are archetypes'}
         >
           <defs>
             {/* loxodromy se od růžice ztrácejí do noci, aby síť nekončila tvrdě na okraji výřezu */}
@@ -766,7 +802,11 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
                 <path d={`M${n.from[0]} ${n.from[1]}Q${fx((n.from[0] + n.to[0]) / 2 + (n.to[1] - n.from[1]) * 0.18)} ${fx((n.from[1] + n.to[1]) / 2 - (n.to[0] - n.from[0]) * 0.18)} ${n.to[0]} ${n.to[1]}`} className="hs-note__lead" />
                 <circle cx={n.to[0]} cy={n.to[1]} r={2} className="hs-note__dot" />
                 <text x={n.x} y={n.y} style={{ textAnchor: n.anchor }} className="hs-note__text">
-                  {locale === 'cs' ? n.text.cs : n.text.en}
+                  {(locale === 'cs' ? n.text.cs : n.text.en).split('\n').map((line, k) => (
+                    <tspan key={k} x={n.x} dy={k === 0 ? 0 : 20}>
+                      {line}
+                    </tspan>
+                  ))}
                 </text>
               </g>
             ))}
@@ -784,6 +824,11 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
               <circle cx={fx(b.x)} cy={fx(b.y)} r={9} className="hs-buoy__ring" />
               <circle cx={fx(b.x)} cy={fx(b.y)} r={3.6} className="hs-buoy__dot" />
               <path d={`M${fx(b.x)} ${fx(b.y - 3.6)}V${fx(b.y - 13)}`} className="hs-buoy__mast" />
+              {buoyLabels.get(b.id) ? (
+                <text x={fx(buoyLabels.get(b.id)!.x)} y={fx(buoyLabels.get(b.id)!.y)} style={{ textAnchor: buoyLabels.get(b.id)!.anchor }} className="hs-buoy__label">
+                  {buoyLabels.get(b.id)!.text}
+                </text>
+              ) : null}
             </g>
           ))}
 
@@ -813,8 +858,8 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
       {card && narrow ? card : (
       <p className="hs-hint">
         {locale === 'cs'
-          ? 'Každý ostrov je jeden herní svět a blízcí příbuzní leží u sebe. Mapu posuneš do stran, klepnutím na ostrov se o něm dozvíš víc.'
-          : 'Every island is one game world, and close kin lie side by side. Swipe the map sideways and tap an island to learn more.'}
+          ? 'Každý ostrov je jeden herní svět. Čím jsou si světy příbuznější, tím blíž leží. Mapu posuneš do stran, klepnutím na ostrov se o něm dozvíš víc.'
+          : 'Every island is one game world. The more closely two worlds are related, the nearer they lie. Swipe the map sideways and tap an island to learn more.'}
       </p>
       )}
     </div>

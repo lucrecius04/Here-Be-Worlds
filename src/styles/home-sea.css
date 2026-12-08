@@ -546,7 +546,7 @@
 }
 
 .hs-note {
-  transition: opacity 0.6s ease;
+  transition: opacity 1.4s ease;
 }
 
 .hs.notes-gone .hs-note,
@@ -759,7 +759,8 @@ html.hs-intro .hs-beam {
     stroke-width: 5;
   }
 
-  .hs-today__label {
+  .hs-today__label,
+  .hs-buoy__label {
     font-size: 19px;
     stroke-width: 4.4;
   }
@@ -789,6 +790,7 @@ html.hs-intro .hs-beam {
 
   .hs-notes,
   .hs-today__label,
+  .hs-buoy__label,
   .hs-charting__label,
   .hs-name.is-strong {
     display: none;
