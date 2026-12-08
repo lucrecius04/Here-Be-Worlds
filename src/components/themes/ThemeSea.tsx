@@ -76,7 +76,6 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
     [inView, mounted],
   );
   const lit = useMemo(() => inView.filter((i) => i.lit), [inView]);
-  const dim = (id: string) => highlight.size > 0 && !highlight.has(id);
 
   const strands = useMemo(
     () =>
@@ -205,7 +204,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
                 <a
                   key={i.id}
                   href={withBase(base, `/worlds/${i.id}/`)}
-                  className={`th-sea__isle${highlight.has(i.id) ? ' is-hover' : ''}${dim(i.id) ? ' is-dim' : ''}`}
+                  className={`th-sea__isle${highlight.has(i.id) ? ' is-hover' : ''}`}
                   style={hue(i.accent)}
                   onMouseEnter={() => onHover(i.id)}
                   onMouseLeave={() => onHover(null)}
@@ -228,7 +227,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
                   key={i.id}
                   x={names.get(i.id)?.x ?? i.x}
                   y={names.get(i.id)?.y ?? i.y}
-                  className={`${one === i.id ? 'is-strong' : ''}${dim(i.id) ? ' is-dim' : ''}`}
+                  className={`${one === i.id ? 'is-strong' : ''}`}
                   style={{ fontSize: `${13 * u}px`, strokeWidth: `${3.6 * u}px`, textAnchor: names.get(i.id)?.anchor ?? 'middle' }}
                 >
                   {t(i.title, locale)}

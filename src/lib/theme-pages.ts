@@ -137,11 +137,12 @@ function themeSea(slug: string, ids: Set<string>): ThemeSeaData {
   const lit = islands.filter((i) => i.lit);
   // výřez: ostrovy s tématem i s linkami hloubky a místem pro jména, doplněný na poměr stran a držený na mapě
   const reach = (i: (typeof islands)[number]) => (i.arch ? i.r * 1.32 : i.r) + depthReach(i.depth, i.myth) + 10;
-  let x0 = Math.min(...lit.map((i) => i.x - reach(i))) - 50;
-  let x1 = Math.max(...lit.map((i) => i.x + reach(i))) + 50;
-  let y0 = Math.min(...lit.map((i) => i.y - reach(i))) - 40;
-  let y1 = Math.max(...lit.map((i) => i.y + reach(i))) + 60;
-  let w = Math.max(x1 - x0, 620);
+  // (2026-12-09, majitel: ostrovy blíž) okraje jen na jména a ztracení do noci
+  let x0 = Math.min(...lit.map((i) => i.x - reach(i))) - 24;
+  let x1 = Math.max(...lit.map((i) => i.x + reach(i))) + 24;
+  let y0 = Math.min(...lit.map((i) => i.y - reach(i))) - 22;
+  let y1 = Math.max(...lit.map((i) => i.y + reach(i))) + 40;
+  let w = Math.max(x1 - x0, 500);
   let h = Math.max(y1 - y0, w / SEA_ASPECT);
   w = Math.max(w, h * SEA_ASPECT);
   if (w > CHART_W) {

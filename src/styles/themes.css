@@ -208,7 +208,8 @@ body:has(.th-head) {
 }
 
 .th-section--first .th-section__title {
-  padding-top: 0;
+  /* bez silné linky; tenkou linku rámu (layout.css) drží kousek nad nadpisem */
+  padding-top: 1rem;
   border-top: 0;
 }
 
@@ -234,10 +235,6 @@ body:has(.th-head) {
   padding-top: 0.75rem;
   border-top: 3px solid var(--th-hue);
   transition: opacity 0.2s ease;
-}
-
-.th-world.is-dim {
-  opacity: 0.55;
 }
 
 .th-world__name {
@@ -910,6 +907,18 @@ html[data-theme='dark'] .th-journey__img img {
   position: relative;
 }
 
+/* mapa větší než obloha: okraj výřezu se stejně ztrácí do noci, smí zasáhnout do rastru */
+@media (min-width: 761px) {
+  .th-sky.th-sea {
+    padding: 0.25rem 0 0.25rem calc(var(--th-dusk) - 5.5rem);
+    margin-right: -1.5rem;
+  }
+
+  .th-sea .th-sea__go {
+    margin-right: 1.5rem;
+  }
+}
+
 .th-sea svg {
   overflow: hidden;
   /* okraje výřezu se ztrácejí do noci, ostrovy na kraji nekončí tvrdým řezem */
@@ -962,23 +971,28 @@ html[data-theme='dark'] .th-journey__img img {
   stroke-opacity: 0.85;
   stroke-width: calc(1.3px * var(--u));
   stroke-linecap: round;
+  /* čárka 5 + mezera 34 = perioda 39; animace posune vzor přesně o jednu periodu, takže smyčka nemá skok */
+  --o: 0;
   stroke-dasharray: calc(5px * var(--u)) calc(34px * var(--u));
-  animation: th-flow 3.2s linear infinite;
+  animation: th-flow 4.2s linear infinite;
 }
 
 .th-sea__flow--1 {
-  animation-duration: 2.7s;
-  stroke-dashoffset: calc(-13px * var(--u));
+  --o: -13;
+  animation-duration: 3.7s;
 }
 
 .th-sea__flow--2 {
-  animation-duration: 3.6s;
-  stroke-dashoffset: calc(-24px * var(--u));
+  --o: -26;
+  animation-duration: 4.8s;
 }
 
 @keyframes th-flow {
+  from {
+    stroke-dashoffset: calc(var(--o) * 1px * var(--u));
+  }
   to {
-    stroke-dashoffset: calc(-39px * var(--u));
+    stroke-dashoffset: calc((var(--o) - 39) * 1px * var(--u));
   }
 }
 
@@ -997,10 +1011,6 @@ html[data-theme='dark'] .th-journey__img img {
 .th-sea__isle {
   cursor: pointer;
   transition: opacity 0.25s ease;
-}
-
-.th-sea__isle.is-dim {
-  opacity: 0.35;
 }
 
 .th-sea__water {
@@ -1064,9 +1074,7 @@ html[data-theme='dark'] .th-journey__img img {
   font-weight: 620;
 }
 
-.th-sea__names text.is-dim {
-  opacity: 0.3;
-}
+
 
 .th-sea__go {
   margin: 0.25rem 0 0;

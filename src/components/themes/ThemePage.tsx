@@ -91,7 +91,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sky, sea, spr
           {worlds.map((w) => (
             <li
               key={w.id}
-              className={`th-world${lit.size && !lit.has(w.id) ? ' is-dim' : ''}`}
+              className="th-world"
               style={hueVars(w.accent)}
               onMouseEnter={() => setActive(w.id)}
               onMouseLeave={() => setActive(null)}
