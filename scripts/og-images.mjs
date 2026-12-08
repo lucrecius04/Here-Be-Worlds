@@ -74,7 +74,8 @@ const BASE_CSS = `
 .card{position:relative;width:1200px;height:630px;overflow:hidden}
 .word{font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:-0.015em}
 .word em{font-style:italic;font-weight:500}
-.mono{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+/* Vlastní hlas (2026-12-08): popisky kurzívou textového písma jako na webu, ne mono verzálky */
+.mono{font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
 `;
 
 function siteHtml() {
@@ -95,7 +96,7 @@ function siteHtml() {
 </div>
 <div style="position:absolute;left:80px;right:80px;bottom:44px">
 <div style="height:9px;border-right:1px solid #3A4562;background-image:linear-gradient(to right,#3A4562 1px,transparent 1px),linear-gradient(to right,#26304A 1px,transparent 1px);background-size:10% 9px,2% 4px;background-position:0 100%,0 100%;background-repeat:repeat-x"></div>
-<p class="mono" style="margin:0;padding-top:12px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:14px;color:#8E97AD"><span>${count} ${word}</span><span>Kroniky · anatomie vyprávění · faktografie</span></p>
+<p class="mono" style="margin:0;padding-top:12px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>${count} ${word}</span><span>Kroniky · Faktografie · Anatomie vyprávění</span></p>
 </div></div>`;
 }
 
@@ -108,15 +109,15 @@ function worldHtml(w) {
   return `<div class="card" style="background:#F4F2EE;color:#17161A;padding:56px 80px 48px;display:flex;flex-direction:column">
 <div style="display:flex;justify-content:space-between;align-items:center">
 <span style="display:flex;align-items:center;gap:14px">${badge(ch?.accent?.dark ?? '#E5BE7E', 46)}<span class="word" style="font-size:26px">Here <em>Be</em> Worlds</span></span>
-<span class="mono" style="font-size:15px;color:#57534D">${esc(cs(ch?.title))}</span>
+<span class="mono" style="font-size:20px;color:#57534D">${esc(cs(ch?.title))}</span>
 </div>
 <div style="margin-top:58px">
-<span class="mono" style="display:inline-block;max-width:100%;padding:7px 14px 6px;border-radius:3px 3px 0 0;background:${hue};color:#F4F2EE;font-size:15px;font-weight:600;letter-spacing:.04em">${esc(genre)}${sub ? ` · ${esc(sub)}` : ''}</span>
+<span class="mono" style="display:inline-block;max-width:100%;padding:7px 14px 6px;border-radius:3px 3px 0 0;background:${hue};color:#F4F2EE;font-size:20px;font-weight:400">${esc(genre)}${sub ? ` · ${esc(sub)}` : ''}</span>
 <div style="border-top:5px solid ${hue};padding-top:24px">
 <h1 id="t" style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:104px;line-height:.95;letter-spacing:-.025em;white-space:nowrap">${esc(cs(w.gameTitle))}</h1>
 <p id="c" style="margin:22px 0 0;max-width:960px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:30px;line-height:1.3">${esc(cs(w.core))}</p>
 </div></div>
-<p class="mono" style="margin:auto 0 0;padding-top:14px;border-top:1px solid #D6D1C8;display:flex;justify-content:space-between;font-size:14px;color:#57534D"><span>Kronika · Faktografie · Anatomie vyprávění</span><span>Atlas herních světů</span></p>
+<p class="mono" style="margin:auto 0 0;padding-top:14px;border-top:1px solid #D6D1C8;display:flex;justify-content:space-between;font-size:19px;color:#57534D"><span>Kronika · Faktografie · Anatomie vyprávění</span><span>Atlas herních světů</span></p>
 </div>`;
 }
 
@@ -166,7 +167,7 @@ function compareHtml() {
 <div style="display:flex">${columns}</div>
 <svg width="${W}" height="330" viewBox="0 0 ${W} 330" style="display:block;margin-top:14px">${tracks}</svg>
 </div>
-<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:14px;color:#8E97AD"><span>Příbuznost · Pět souřadnic · Témata · Charakter</span><span>Atlas herních světů</span></p>
+<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>Příbuznost · Pět souřadnic · Témata · Charakter</span><span>Atlas herních světů</span></p>
 </div>`;
 }
 
@@ -255,7 +256,7 @@ function seaHtml() {
 <h1 style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:96px;line-height:.95;letter-spacing:-.025em;color:#F4F1EA">Moře světů</h1>
 <p style="margin:26px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:27px;line-height:1.4;color:#C9CEDA">Každý svět je ostrov. Blízcí příbuzní leží u sebe a po putováních se mezi nimi dá plout.</p>
 </div>
-<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:14px;color:#8E97AD"><span>Ostrovy · plavby · počasí · moc · tajemství</span><span>Atlas herních světů</span></p>
+<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>Ostrovy · plavby · počasí · moc · tajemství</span><span>Atlas herních světů</span></p>
 </div>`;
 }
 
@@ -350,11 +351,11 @@ function islandHtml(w) {
   return `<div class="card" style="background:${NIGHT};color:#ECE8E0">${map}${fade}
 <div style="position:absolute;left:80px;top:64px;display:flex;align-items:center;gap:16px">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', 46)}<span class="word" style="font-size:34px;color:#F4F1EA">Here <em>Be</em> Worlds</span></div>
 <div style="position:absolute;left:80px;top:178px;width:540px">
-<p class="mono" style="margin:0;font-size:15px;color:${h}">Ostrov · kraj ${esc(cs(ch?.title))}</p>
+<p class="mono" style="margin:0;font-size:20px;color:${h}">Ostrov · kraj ${esc(cs(ch?.title))}</p>
 <h1 id="it" style="margin:16px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:84px;line-height:.98;letter-spacing:-.025em;color:#F4F1EA">${esc(cs(w.gameTitle))}</h1>
 ${list ? `<p id="in" style="margin:26px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:25px;line-height:1.4;color:#C9CEDA">Nejblíž mu leží ${esc(list)}.</p>` : ''}
 </div>
-<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:14px;color:#8E97AD"><span>Moře světů · ostrovy · plavby</span><span>Atlas herních světů</span></p>
+<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>Moře světů · ostrovy · plavby</span><span>Atlas herních světů</span></p>
 </div>`;
 }
 
@@ -413,7 +414,7 @@ function trailHtml(trail) {
 <img src="${dataUrl(img, 'image/jpeg')}" style="position:absolute;right:-6px;top:26px;width:790px;height:441px;object-fit:cover;mix-blend-mode:multiply;filter:brightness(1.06) saturate(.8);${m}">
 <div style="position:absolute;left:80px;top:56px">${brand()}</div>
 <div style="position:absolute;left:80px;top:150px;width:400px">
-<p class="mono" style="margin:0;font-size:14px;color:#57534D">${esc(kicker)}</p>
+<p class="mono" style="margin:0;font-size:19px;color:#57534D">${esc(kicker)}</p>
 <h1 id="tt" style="margin:18px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:56px;line-height:1;letter-spacing:-.025em">${esc(essay.title)}</h1>
 <p id="tq" style="margin:20px 0 0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:24px;line-height:1.3;color:#2B2A2E">${esc(essay.tagline)}</p>
 </div>
@@ -421,7 +422,7 @@ function trailHtml(trail) {
 </div>`;
   }
   return `<div class="card" style="background:#F4F2EE;color:#17161A">
-<div style="position:absolute;left:80px;right:80px;top:56px;display:flex;justify-content:space-between;align-items:center">${brand()}<span class="mono" style="font-size:15px;color:#57534D">${esc(kicker)}</span></div>
+<div style="position:absolute;left:80px;right:80px;top:56px;display:flex;justify-content:space-between;align-items:center">${brand()}<span class="mono" style="font-size:20px;color:#57534D">${esc(kicker)}</span></div>
 <div style="position:absolute;left:80px;top:184px;width:1040px">
 <h1 id="t" style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:96px;line-height:.98;letter-spacing:-.025em;white-space:nowrap">${esc(essay.title)}</h1>
 <p id="c" style="margin:24px 0 0;max-width:960px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:30px;line-height:1.3">${esc(essay.tagline)}</p>
@@ -450,11 +451,11 @@ function trailsIndexHtml() {
 <div style="position:absolute;right:24px;top:52px;width:696px;height:460px">${cells}</div>
 <div style="position:absolute;left:80px;top:56px">${brand()}</div>
 <div style="position:absolute;left:80px;top:168px;width:390px">
-<p class="mono" style="margin:0;font-size:14px;color:#57534D">${n} esejí · ${worlds.length} světů</p>
+<p class="mono" style="margin:0;font-size:19px;color:#57534D">${n} esejí · ${worlds.length} světů</p>
 <h1 style="margin:18px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:76px;line-height:.96;letter-spacing:-.025em">Putování světy</h1>
 <p style="margin:22px 0 0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:26px;line-height:1.3">Otázky, které si herní světy kladou – a cesty, kterými na ně odpovídají.</p>
 </div>
-<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #D6D1C8;display:flex;justify-content:space-between;font-size:14px;color:#57534D"><span>Eseje · světy na cestě · prameny</span><span>Atlas herních světů</span></p>
+<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #D6D1C8;display:flex;justify-content:space-between;font-size:19px;color:#57534D"><span>Eseje · světy na cestě · prameny</span><span>Atlas herních světů</span></p>
 </div>`;
 }
 
