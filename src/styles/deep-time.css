@@ -1277,3 +1277,35 @@ html[data-theme='dark'] .dt-ours__row * {
   stroke: var(--dt-hue);
   stroke-width: 2;
 }
+
+
+/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
+   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
+.dt-records dt,
+.dt-sort__label,
+.dt-scale__now,
+.dt-panel__kicker,
+.dt-world__facts dt,
+.dt-world__sub,
+.dt-ours__side,
+.dt-ours__today-label {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.dt-group text {
+  font-family: var(--font-text);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+}
+
+.dt-records dt,
+.dt-sort__label,
+.dt-panel__kicker,
+.dt-world__facts dt,
+.dt-world__sub {
+  font-size: 0.9075rem;
+}

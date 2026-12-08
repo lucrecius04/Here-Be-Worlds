@@ -1038,3 +1038,30 @@ html[data-theme='dark'] .catalog-group {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
+
+
+/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
+   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
+.reader-desk__label, .reader-desk__pct,
+.compass__badge,
+.home-section-title,
+.catalog-toolbar .field-label,
+.catalog-group__tab,
+.catalog-card__tag,
+.catalog-card__new {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.reader-desk__label, .reader-desk__pct,
+.compass__badge,
+.home-section-title,
+.catalog-toolbar .field-label,
+.catalog-group__tab,
+.catalog-card__tag,
+.catalog-card__new {
+  font-size: 0.9075rem;
+}

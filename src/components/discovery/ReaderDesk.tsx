@@ -25,7 +25,7 @@ export default function ReaderDesk({ locale, base }: Props) {
         </a>
         <span className="reader-desk__pct">{chronicle.scrollPercent} %</span>
         <a className="reader-desk__resume" href={resumeHref}>
-          {uiT('home.deskResume', locale)} →
+          {uiT('home.deskResume', locale)}
         </a>
       </p>
       <button type="button" className="reader-desk__dismiss" onClick={() => clearReaderDesk()}>

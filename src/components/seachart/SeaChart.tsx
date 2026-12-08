@@ -771,12 +771,12 @@ function SceneView({
           )}
           {page.link ? (
             <a href={withBase(base, page.link.href)}>
-              {page.link.label} <span aria-hidden="true">→</span>
+              {page.link.label}
             </a>
           ) : null}
           {world && page.kind === 'island' ? (
             <a href={withBase(base, `/worlds/${world.id}/?view=chronicle`)}>
-              {cs ? 'Kronika' : 'Chronicle'} <span aria-hidden="true">→</span>
+              {cs ? 'Kronika' : 'Chronicle'}
             </a>
           ) : null}
         </p>
@@ -3950,7 +3950,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                 aria-expanded={legend}
                 aria-controls="sc-legend"
               >
-                {locale === 'cs' ? 'Jak mapu číst' : 'How to read the chart'} <span aria-hidden="true">→</span>
+                {locale === 'cs' ? 'Jak mapu číst' : 'How to read the chart'}
               </button>
             </>
           ) : lens === 'proudy' ? (
@@ -4262,7 +4262,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                   </svg>
                 </dt>
                 <dd>{locale === 'cs' ? 'Linky hloubky: paměť světa, jedna linka na řád let. ' : 'Depth lines: the world’s memory, one line per order of magnitude. '}
-                  <a href={withBase(base, '/hlubina-casu/')}>{locale === 'cs' ? 'Hlubina času' : 'Deep time'} →</a>
+                  <a href={withBase(base, '/hlubina-casu/')}>{locale === 'cs' ? 'Hlubina času' : 'Deep time'}</a>
                 </dd>
               </div>
               <div>
@@ -4380,7 +4380,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             </dl>
             {/* plakát k tisku a ke stažení (2026-12-04, majitel) */}
             <a className="sc-legend__poster" href={withBase(base, '/more-svetu/plakat/')}>
-              {locale === 'cs' ? 'Moře jako plakát: tisk, PDF, obrázek' : 'The sea as a poster: print, PDF, image'} <span aria-hidden="true">→</span>
+              {locale === 'cs' ? 'Moře jako plakát: tisk, PDF, obrázek' : 'The sea as a poster: print, PDF, image'}
             </a>
           </div>
         ) : null}
@@ -4498,12 +4498,12 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                       <span className="sc-card__hub-label">{label}</span>
                       <span className="sc-card__hub-value">{value}</span>
                       <span className="sc-card__hub-go" aria-hidden="true">
-                        {t(LENSES.find((l) => l.id === id)!.label, locale)} →
+                        {t(LENSES.find((l) => l.id === id)!.label, locale)}
                       </span>
                     </button>
                     {id === 'tajemstvi' ? (
                       <a className="sc-card__hub-link" href={withBase(base, `/galerie-triad/#t-${sel.id}`)}>
-                        {locale === 'cs' ? 'Detail v Galerii triád' : 'Detail in the Triad gallery'} →
+                        {locale === 'cs' ? 'Detail v Galerii triád' : 'Detail in the Triad gallery'}
                       </a>
                     ) : null}
                   </li>
@@ -4578,7 +4578,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             {uiT('home2.index', locale)}
           </h2>
           <a className="hp-link" href={withBase(base, '/more-svetu/plakat/')}>
-            {locale === 'cs' ? 'Moře jako plakát →' : 'The sea as a poster →'}
+            {locale === 'cs' ? 'Moře jako plakát' : 'The sea as a poster'}
           </a>
         </div>
         <div className="hp-index__grid">

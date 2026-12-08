@@ -3119,3 +3119,38 @@ html[data-theme='dark'] .wc-image .world-image__dark {
   text-transform: none;
   letter-spacing: 0.02em;
 }
+
+/* Příšera z Moře světů jako noční proužek (2026-12-08, Vlastní hlas): příšera připlouvá z Moře, které je
+   noční, takže leží na noci v obou motivech a kresba svítí zlatě. Dřív tónovaný box s barevným pruhem
+   vlevo, jediné místo, kde linka v barvě nenesla údaj. */
+.wc-monster {
+  --color-ink: var(--color-night-ink);
+  --color-ink-muted: var(--color-night-muted);
+  --color-band: var(--color-night);
+  --color-accent: var(--color-night-accent);
+  border-left: 0;
+  background: var(--color-night);
+  color: var(--color-night-ink);
+}
+
+.wc-monster .wc-label {
+  color: var(--mark-glow, #e5be7e);
+}
+
+.wc-monster__glyph .sg-line,
+.wc-monster__glyph .sg-hair {
+  stroke: var(--mark-glow, #e5be7e);
+}
+
+.wc-monster__glyph .sg-ink,
+.wc-monster__glyph .sg-hue {
+  fill: var(--mark-glow, #e5be7e);
+}
+
+.wc-monster__glyph {
+  filter: drop-shadow(0 0 6px rgb(229 190 126 / 0.35));
+}
+
+.wc-monster__world i {
+  background: var(--w-dark);
+}

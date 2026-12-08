@@ -154,7 +154,7 @@ export default function MysterySection({ base, sorted, arch, title }: Props) {
                           {holderLabel(h)}
                         </span>
                         <a className="un-item__read" href={analysis}>
-                          {uiT('unknown.readings', locale)} <span aria-hidden="true">→</span>
+                          {uiT('unknown.readings', locale)}
                         </a>
                       </p>
                     </li>

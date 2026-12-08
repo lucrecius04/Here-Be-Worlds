@@ -2747,3 +2747,72 @@ html[data-theme='dark'] .ce__books li {
     display: none;
   }
 }
+
+
+/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
+   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
+.chronicle-plate__label,
+.tl__label,
+.chronicle-prose--appendices .ix-kicker,
+.ix-label,
+.an-note__kicker,
+.an-note__emergent,
+.an-note__sig,
+.mg-note__kind,
+.ce__kicker,
+.ce__label,
+.ce__night-label {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.chronicle-plate__label {
+  font-size: 0.9075rem;
+}
+
+.tl__label,
+.ce__label,
+.ce__night-label {
+  font-size: 0.8976rem;
+}
+
+.chronicle-prose--appendices .ix-kicker {
+  font-size: 0.924rem;
+}
+
+.ix-label,
+.mg-note__kind {
+  font-size: 0.8448rem;
+}
+
+.an-note__kicker,
+.an-note__emergent,
+.an-note__sig {
+  font-size: 0.8712rem;
+}
+
+.ce__kicker {
+  font-size: 0.9504rem;
+}
+
+/* Iniciála (2026-12-08, Vlastní hlas): první odstavec každé knihy kroniky začíná velkým písmenem přes tři
+   řádky v barvě archetypu, jako v tištěné knize. Jen v Kronice (vyprávění), ne v Přílohách a rozboru. */
+.chronicle-prose--narrative > .chronicle-epigraph + p:not([class])::first-letter {
+  float: left;
+  margin: 0.06em 0.12em 0 -0.02em;
+  font-family: var(--font-display);
+  font-size: 5.35em;
+  font-weight: 600;
+  line-height: 0.8;
+  color: var(--hue, var(--color-ink));
+  font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0;
+}
+
+@media (max-width: 720px) {
+  .chronicle-prose--narrative > .chronicle-epigraph + p:not([class])::first-letter {
+    font-size: 4.6em;
+  }
+}

@@ -28,7 +28,7 @@
   --color-gold-ink: #8b6a2b;
   --color-night-button: #f4f1ea;
   /* akcent na noci (odkazy na nočních plochách i ve světlém režimu) = akcent tmavého motivu */
-  --color-night-accent: #9db0ff;
+  --color-night-accent: #8fb8ff;
   --color-night-edge: #3a4562;
   --color-sky-line: #26304a;
   --color-sky-tick: #3a4562;
@@ -72,8 +72,8 @@
   --color-ink: #ece8e0;
   --color-ink-muted: #a3aabb;
   --color-line: #283149;
-  --color-accent: #9db0ff;
-  --color-accent-soft: #4b5a99;
+  --color-accent: #8fb8ff;
+  --color-accent-soft: #45629e;
   --color-chip: #1c2640;
   --color-chip-line: #34406a;
   --color-desk: #0d1324;

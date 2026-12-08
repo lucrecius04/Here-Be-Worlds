@@ -6023,3 +6023,92 @@ html.sc-locked body {
     margin: 0 auto;
   }
 }
+
+
+/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
+   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
+.sc-head__guide-k,
+.sc-lens-group__label,
+.sc-search__group,
+.sc-moodchip__k, .sc-moodchip__n,
+.sc-card__kicker,
+.sc-card__h,
+.sc-card__facts dt,
+.sc-voyage-pick__label,
+.sc-legend__head,
+.sc-log__kicker,
+.sc-log__quote cite, .sc-log__motto cite,
+.sc-scene__quote cite,
+.sc-log__vignette.is-empty span,
+.sc-key__head,
+.sc-key__h, .sc-key__pole, .sc-key__sep,
+.sc-note__kicker,
+.sc-key__beacon-k,
+.sc-legend__name,
+.sc-wnote__when dt,
+.sc-wnote__src,
+.sc-card__hub-label,
+.sc-card__hub-go,
+.sc-voyages__head,
+.sc-onward__head,
+.sc-scene__measure-name,
+.sc-lens-pick__head,
+.sc-voyages__kicker,
+.sc-key__guide-k,
+.sc-card__views-label,
+.sc-legend__sub,
+.sc-poster__label {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.sc-head__guide-k,
+.sc-moodchip__k, .sc-moodchip__n,
+.sc-card__kicker,
+.sc-card__h,
+.sc-card__facts dt,
+.sc-voyage-pick__label,
+.sc-legend__head,
+.sc-log__kicker,
+.sc-key__head,
+.sc-card__hub-label,
+.sc-voyages__head,
+.sc-onward__head,
+.sc-scene__measure-name,
+.sc-card__views-label,
+.sc-legend__sub,
+.sc-poster__label {
+  font-size: 0.9075rem;
+}
+
+.sc-lens-group__label,
+.sc-search__group,
+.sc-log__quote cite, .sc-log__motto cite,
+.sc-scene__quote cite,
+.sc-log__vignette.is-empty span,
+.sc-key__h, .sc-key__pole, .sc-key__sep,
+.sc-note__kicker,
+.sc-wnote__when dt,
+.sc-card__hub-go,
+.sc-lens-pick__head {
+  font-size: 0.825rem;
+}
+
+.sc-key__beacon-k,
+.sc-voyages__kicker,
+.sc-key__guide-k {
+  font-size: 0.8712rem;
+}
+
+.sc-wnote__src {
+  font-size: 0.8125rem;
+}
+
+.sc-log__date,
+.sc-note__wreck-age {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}

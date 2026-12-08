@@ -180,8 +180,8 @@ export function WreckNote({ island: i, wreck: w, locale, base, at, frame, island
         {w.source === 'atlas' ? (cs ? 'Text atlasu podle kroniky' : 'Atlas text based on the chronicle') : appendix ? (cs ? 'Z Faktografie kroniky' : 'From the chronicle factography') : cs ? 'Z kroniky' : 'From the chronicle'}
       </p>
       <div className="sc-wnote__links">
-        <a href={chronicle}>{appendix ? (cs ? 'Časová osa ve Faktografii' : 'Timeline in the Factography') : cs ? 'Číst v kronice' : 'Read in the chronicle'} →</a>
-        <a href={withBase(base, `/hlubina-casu/?svet=${i.id}`)}>{cs ? 'Ve Hlubině času' : 'In the Deep Time'} →</a>
+        <a href={chronicle}>{appendix ? (cs ? 'Časová osa ve Faktografii' : 'Timeline in the Factography') : cs ? 'Číst v kronice' : 'Read in the chronicle'}</a>
+        <a href={withBase(base, `/hlubina-casu/?svet=${i.id}`)}>{cs ? 'Ve Hlubině času' : 'In the Deep Time'}</a>
       </div>
       {i.wrecks.length > 1 ? (
         <div className="sc-wnote__steps">
@@ -341,9 +341,9 @@ export function TalePanel({ legend: l, islands, hues, locale, base, draft, onIsl
       <p className="sc-tale__close">{t(l.close, locale)}</p>
       <div className="sc-tale__links">
         <a href={withBase(base, l.motif.href)}>
-          {t(l.motif.kind, locale)}: {t(l.motif.label, locale)} →
+          {t(l.motif.kind, locale)}: {t(l.motif.label, locale)}
         </a>
-        <a href={withBase(base, `/compare/?w=${l.worlds.join(',')}`)}>{l.worlds.length === 2 ? (cs ? 'Srovnat tyto dva světy' : 'Compare these two worlds') : cs ? 'Srovnat tyto tři světy' : 'Compare these three worlds'} →</a>
+        <a href={withBase(base, `/compare/?w=${l.worlds.join(',')}`)}>{l.worlds.length === 2 ? (cs ? 'Srovnat tyto dva světy' : 'Compare these two worlds') : cs ? 'Srovnat tyto tři světy' : 'Compare these three worlds'}</a>
       </div>
     </aside>
   );

@@ -83,7 +83,7 @@ export default function TimelineAxis({ table, rows, deepHref, legend, legendEst 
           </ul>
           {deepHref ? (
             <a className="tl__open" href={deepHref}>
-              {uiT('world.deepOpen', locale)} <span aria-hidden="true">→</span>
+              {uiT('world.deepOpen', locale)}
             </a>
           ) : null}
         </figcaption>

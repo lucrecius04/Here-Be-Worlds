@@ -38,7 +38,7 @@ export function SignatureNote({ worldId }: { worldId: string }) {
       <a className="an-note__sig" href={href('/poetika-svetu/#svety')}>
         <RingsGlyph counts={counts} />
         <span>
-          {uiT('world.anSignature', locale)} <span aria-hidden="true">→</span>
+          {uiT('world.anSignature', locale)}
         </span>
       </a>
       <span className="an-note__hint">{uiT('world.anSignatureHint', locale)}</span>
@@ -56,7 +56,7 @@ export function SectionNote({ worldId, n }: { worldId: string; n: number }) {
       <aside className="an-note">
         <span className="an-note__kicker">{uiT('card.centralDilemma', locale)}</span>
         <a className="an-note__link" href={href(`${GALLERY_PATH}#${types.dilemma.id}`)}>
-          {t(types.dilemma.label, locale)} <span aria-hidden="true">→</span>
+          {t(types.dilemma.label, locale)}
         </a>
       </aside>
     );
@@ -66,7 +66,7 @@ export function SectionNote({ worldId, n }: { worldId: string; n: number }) {
       <aside className="an-note">
         <span className="an-note__kicker">{uiT('card.originalSin', locale)}</span>
         <a className="an-note__link" href={href(`${GALLERY_PATH}#${types.sin.id}`)}>
-          {t(types.sin.label, locale)} <span aria-hidden="true">→</span>
+          {t(types.sin.label, locale)}
         </a>
         {types.sinAlso ? (
           <span className="an-note__also">
@@ -81,7 +81,7 @@ export function SectionNote({ worldId, n }: { worldId: string; n: number }) {
       <aside className="an-note">
         <span className="an-note__kicker">{uiT('card.ultimateMystery', locale)}</span>
         <a className="an-note__link" href={href(`${UNKNOWN_PATH}#${mysteryAnchor(worldId)}`)}>
-          {t(types.mystery.label, locale)} <span aria-hidden="true">→</span>
+          {t(types.mystery.label, locale)}
         </a>
         <span className="an-note__holder">
           <HolderIcon id={types.holder.id} className="an-note__icon" />
@@ -110,7 +110,7 @@ export function ToolNote({ a }: { a: NarrAssignment }) {
       <a className="an-note__link" href={href(`/poetika-svetu/#${tech.id}`)}>
         {t(tech.label, locale)}
         <span className="an-note__where">
-          {uiT('world.anInPoetics', locale)} <span aria-hidden="true">→</span>
+          {uiT('world.anInPoetics', locale)}
         </span>
       </a>
       {a.m === 'E' ? <span className="an-note__emergent">↻ {uiT('card.emergent', locale)}</span> : null}

@@ -152,7 +152,7 @@ export default function ChronicleEnd({ base, worldId, scope, chronicleTitle, jou
           <RingsGlyph counts={signatureCounts(worldId)} />
           <span className="ce__stay-text">
             <span className="ce__stay-name">
-              {uiT('world.viewAnalysis', locale)} <span aria-hidden="true">→</span>
+              {uiT('world.viewAnalysis', locale)}
             </span>
             <span className="ce__stay-desc">{uiT('world.ceAnalysisDesc', locale)}</span>
           </span>
@@ -161,7 +161,7 @@ export default function ChronicleEnd({ base, worldId, scope, chronicleTitle, jou
           <IslandGlyph id={worldId} scope={scope} />
           <span className="ce__stay-text">
             <span className="ce__stay-name">
-              {uiT('world.ceSea', locale)} <span aria-hidden="true">→</span>
+              {uiT('world.ceSea', locale)}
             </span>
             <span className="ce__stay-desc">{uiT('world.ceSeaDesc', locale)}</span>
           </span>

@@ -983,3 +983,42 @@ html:not([data-theme='dark']) .essay-hero img.is-dark-only {
 html[data-theme='dark'] .essay-hero img.is-dark-only {
   filter: brightness(0.8);
 }
+
+
+/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
+   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
+.essay__kicker,
+.essay-callout__label,
+.essay-spoiler summary::before,
+.essay-spoiler__hint::after,
+.essay-table th,
+.trail-world__genre,
+.trail-world__tag,
+.trail-themes,
+.trail-cast__kind {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.essay__kicker,
+.essay-callout__label,
+.essay-spoiler summary::before,
+.essay-spoiler__hint::after,
+.essay-table th,
+.trail-world__genre,
+.trail-world__tag,
+.trail-cast__kind {
+  font-size: 0.9075rem;
+}
+
+.trail-themes {
+  font-size: 0.99rem;
+}
+
+.essay__meta {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}

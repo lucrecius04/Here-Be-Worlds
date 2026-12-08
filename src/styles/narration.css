@@ -1208,3 +1208,56 @@ html[data-theme='dark'] .nv-matrix tbody tr {
     padding: 0.45rem 0 !important;
   }
 }
+
+
+/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
+   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
+.nv-head__meta,
+.nv-jump a,
+.nv-rings__title,
+.nv-map__caption,
+.nv-readout--hint,
+.nv-readout__arch, .nv-readout__where,
+.nv-family__kin,
+.nv-tool__arch,
+.nv-tool__tag,
+.nv-matrix__band,
+.nv-matrix__corner,
+.nv-matrix__group-meta,
+.nv-ringlist__kin {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.nv-map__caption {
+  font-size: 0.99rem;
+}
+
+.nv-family__count,
+.nv-tech__count {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.nv-head__meta,
+.nv-jump a,
+.nv-rings__title,
+.nv-readout--hint {
+  font-size: 0.99rem;
+}
+
+.nv-family__kin,
+.nv-matrix__group-meta {
+  font-size: 0.9075rem;
+}
+
+.nv-tool__arch,
+.nv-tool__tag,
+.nv-matrix__band,
+.nv-matrix__corner,
+.nv-ringlist__kin {
+  font-size: 0.825rem;
+}

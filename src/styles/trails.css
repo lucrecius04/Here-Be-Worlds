@@ -541,3 +541,25 @@ html[data-theme='dark'] .trails-row__img img.has-ink {
     transition: none;
   }
 }
+
+
+/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
+   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
+.trails-toolbar .field-label,
+.trails-row__themes {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.trails-toolbar .field-label,
+.trails-row__themes {
+  font-size: 0.9075rem;
+}
+
+.trails-row__essay {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}

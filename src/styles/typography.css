@@ -25,7 +25,19 @@ body {
   background-color: var(--color-desk);
   /* Fraunces bez „rozverných“ tvarů: kronikářský, ne hravý. */
   font-variation-settings: 'SOFT' 0, 'WONK' 0;
+  /* Vlastní hlas (2026-12-08): v textu skloněné číslice jako v knihách (Source Serif a Fraunces je mají;
+     Public Sans a Plex Mono je nemají, rozhraní a data tak zůstávají rovná). Velké nadpisy rovné. */
+  font-variant-numeric: oldstyle-nums proportional-nums;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+.display,
+table,
+input,
+select,
+button {
+  font-variant-numeric: lining-nums;
 }
 
 h1,

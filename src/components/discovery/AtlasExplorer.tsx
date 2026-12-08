@@ -460,7 +460,7 @@ export default function AtlasExplorer({
         {theme && themeLabels[theme] ? (
           <p className="catalog-status__theme">
             <a href={withBase(baseUrl, themePath(theme))}>
-              {uiT('atlasPage.aboutTheme', locale).replace('{name}', t(themeLabels[theme], locale))} →
+              {uiT('atlasPage.aboutTheme', locale).replace('{name}', t(themeLabels[theme], locale))}
             </a>
           </p>
         ) : null}

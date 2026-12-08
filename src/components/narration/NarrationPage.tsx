@@ -273,7 +273,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               </summary>
               <div className="nv-tool__body">
                 <p>{tool.text}</p>
-                <a href={withBase(base, `/worlds/${w.id}/?view=analysis#${w.anchor}`)}>{uiT('narrPage.readAnalysis', locale)} →</a>
+                <a href={withBase(base, `/worlds/${w.id}/?view=analysis#${w.anchor}`)}>{uiT('narrPage.readAnalysis', locale)}</a>
               </div>
             </details>
           </li>
@@ -354,8 +354,8 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
         <h1 className="atlas-page__title display">{uiT('narrPage.title', locale)}</h1>
         <p className="atlas-page__lead">{uiT('narrPage.lead', locale)}</p>
         <p className="nv-head__meta">
-          {toolsLabel(ringToolCount, locale)} · {worldCountLabel(worlds.length, locale)} · {ringLabel(rings.length, locale)} ·{' '}
-          {techLabel(techniques.filter((x) => x.family !== outside.id).length, locale)}
+          {toolsLabel(ringToolCount, locale)}, {worldCountLabel(worlds.length, locale)}, {ringLabel(rings.length, locale)}{' '}
+          {locale === 'cs' ? 'a' : 'and'} {techLabel(techniques.filter((x) => x.family !== outside.id).length, locale)}
         </p>
         <p className="nv-head__links">
           <a href={withBase(base, '/notes/#poetika')}>{uiT('narrPage.whatIs', locale)}</a>

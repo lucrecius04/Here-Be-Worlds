@@ -73,7 +73,7 @@ export default function NotesPage({ base, rings }: Props) {
         <p className="doc-kicker">{uiT('notes.kicker', locale)}</p>
         <h1 className="doc-title">{uiT('notes.title', locale)}</h1>
         <p className="doc-lead">
-          <a href={withBase(base, '/anatomie-herniho-lore/')}>{uiT('notes.essayLink', locale)} →</a>
+          <a href={withBase(base, '/anatomie-herniho-lore/')}>{uiT('notes.essayLink', locale)}</a>
         </p>
       </header>
 
@@ -151,10 +151,10 @@ export default function NotesPage({ base, rings }: Props) {
               <dd className="notes-list__body">
                 <p className="notes-list__help">{uiT(help, locale)}</p>
                 <p className="notes-list__more">
-                  <a href={withBase(base, `/anatomie-herniho-lore/#${anchor}`)}>{uiT('card.triadHelpMore', locale)} →</a>
+                  <a href={withBase(base, `/anatomie-herniho-lore/#${anchor}`)}>{uiT('card.triadHelpMore', locale)}</a>
                 </p>
                 <p className="notes-list__more">
-                  <a href={withBase(base, view)}>{uiT(viewLabel, locale)} →</a>
+                  <a href={withBase(base, view)}>{uiT(viewLabel, locale)}</a>
                 </p>
               </dd>
             </div>
@@ -167,12 +167,12 @@ export default function NotesPage({ base, rings }: Props) {
         <TypeList title={uiT('notes.triadSinTypes', locale)} types={SIN_TYPES} locale={locale} />
         <TypeList title={uiT('notes.triadDilemmaTypes', locale)} types={DILEMMA_TYPES} locale={locale} />
         <p className="notes-list__more notes-section__foot">
-          <a href={withBase(base, GALLERY_PATH)}>{uiT('notes.triadToGallery', locale)} →</a>
+          <a href={withBase(base, GALLERY_PATH)}>{uiT('notes.triadToGallery', locale)}</a>
         </p>
         <TypeList title={uiT('notes.triadMysteryKinds', locale)} types={MYSTERY_KINDS} locale={locale} />
         <TypeList title={uiT('notes.triadHolders', locale)} types={MYSTERY_HOLDERS} locale={locale} icons />
         <p className="notes-list__more notes-section__foot">
-          <a href={withBase(base, `${UNKNOWN_PATH}#${MYSTERIES_ANCHOR}`)}>{uiT('notes.triadToUnknown', locale)} →</a>
+          <a href={withBase(base, `${UNKNOWN_PATH}#${MYSTERIES_ANCHOR}`)}>{uiT('notes.triadToUnknown', locale)}</a>
         </p>
       </section>
 
@@ -207,10 +207,10 @@ export default function NotesPage({ base, rings }: Props) {
           ))}
         </dl>
         <p className="notes-list__more notes-section__foot">
-          <a href={withBase(base, '/poetika-svetu/')}>{uiT('notes.narrationLink', locale)} →</a>
+          <a href={withBase(base, '/poetika-svetu/')}>{uiT('notes.narrationLink', locale)}</a>
         </p>
         <p className="notes-list__more">
-          <a href={withBase(base, '/anatomie-herniho-lore/#poetika-svetu')}>{uiT('notes.narrationEssay', locale)} →</a>
+          <a href={withBase(base, '/anatomie-herniho-lore/#poetika-svetu')}>{uiT('notes.narrationEssay', locale)}</a>
         </p>
       </section>
 
@@ -279,7 +279,7 @@ export default function NotesPage({ base, rings }: Props) {
           ))}
         </dl>
         <p className="notes-list__more notes-section__foot">
-          <a href={withBase(base, '/hlubina-casu/')}>{uiT('notes.deepTimeLink', locale)} →</a>
+          <a href={withBase(base, '/hlubina-casu/')}>{uiT('notes.deepTimeLink', locale)}</a>
         </p>
       </section>
 

@@ -90,7 +90,7 @@ export function GlossRef({ entry, children, onOpen }: { entry: GlossEntry; child
       <span className="mg-note" role="note">
         <Kind kind={entry.kind} />
         <a className="mg-note__term" href={glossHref(entry.id)} tabIndex={-1}>
-          {entry.term} <span aria-hidden="true">→</span>
+          {entry.term}
         </a>
         {entry.note ? <span className="mg-note__text">{entry.note}</span> : null}
       </span>
@@ -128,7 +128,7 @@ export function GlossSheet({ entry, onClose }: { entry: GlossEntry; onClose: () 
       <p className="mg-sheet__term">{entry.term}</p>
       {entry.note ? <p className="mg-sheet__text">{entry.note}</p> : null}
       <a className="mg-sheet__go" href={glossHref(entry.id)}>
-        {uiT('world.mgOpen', locale)} <span aria-hidden="true">→</span>
+        {uiT('world.mgOpen', locale)}
       </a>
     </aside>
   );

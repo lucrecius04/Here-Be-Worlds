@@ -231,8 +231,8 @@ export default function ThemePage({ base, theme, worlds, chapters, sky, spread, 
       ) : null}
 
       <nav className="th-foot" aria-label={uiT('themesPage.more', locale)}>
-        <a href={withBase(base, `/atlas/?theme=${theme.slug}`)}>{uiT('themesPage.inAtlas', locale)} →</a>
-        <a href={withBase(base, THEMES_PATH)}>{uiT('themesPage.all', locale)} →</a>
+        <a href={withBase(base, `/atlas/?theme=${theme.slug}`)}>{uiT('themesPage.inAtlas', locale)}</a>
+        <a href={withBase(base, THEMES_PATH)}>{uiT('themesPage.all', locale)}</a>
       </nav>
     </article>
   );

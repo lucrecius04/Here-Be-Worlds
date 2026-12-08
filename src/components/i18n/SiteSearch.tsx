@@ -205,7 +205,7 @@ export default function SiteSearch({ base }: Props) {
       key: 'random',
       group: 'archetypes',
       href: '/atlas/',
-      label: <>{uiT('siteSearch.random', locale)} →</>,
+      label: <>{uiT('siteSearch.random', locale)}</>,
       onPick: () => {
         const w = worlds[Math.floor(Math.random() * worlds.length)];
         if (w) window.location.href = withBase(base, w.href);
@@ -388,7 +388,7 @@ export default function SiteSearch({ base }: Props) {
                         </a>
                         {e?.kind === 'theme' && e.altHref ? (
                           <a className="ss-item__alt" href={withBase(base, e.altHref)}>
-                            {uiT('siteSearch.trailsForTheme', locale)} →
+                            {uiT('siteSearch.trailsForTheme', locale)}
                           </a>
                         ) : null}
                       </li>
@@ -418,7 +418,7 @@ export default function SiteSearch({ base }: Props) {
             {q && status === 'ready' ? (
               <p className="ss__atlas">
                 <a href={withBase(base, `/atlas/?q=${encodeURIComponent(q)}`)}>
-                  {uiT('siteSearch.inAtlas', locale).replace('{q}', q)} →
+                  {uiT('siteSearch.inAtlas', locale).replace('{q}', q)}
                 </a>
               </p>
             ) : null}

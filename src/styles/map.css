@@ -956,3 +956,34 @@ html[data-theme='dark'] .cm [style*='--c-l'] {
     font-size: 1.7rem;
   }
 }
+
+
+/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
+   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
+.cm-kicker,
+.cm-field > span,
+.cm-poles,
+.cm-card__facts dt,
+.cm-yaxis,
+.cm-xaxis {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cm-kicker,
+.cm-field > span {
+  font-size: 0.9075rem;
+}
+
+.cm-poles,
+.cm-yaxis,
+.cm-xaxis {
+  font-size: 0.9075rem;
+}
+
+.cm-card__facts dt {
+  font-size: 0.825rem;
+}

@@ -161,3 +161,22 @@
     display: block;
   }
 }
+
+
+/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
+   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
+.rtoc__head,
+.rtoc__kicker,
+.rtoc__toggle .rtoc__label {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.rtoc__head,
+.rtoc__kicker,
+.rtoc__toggle .rtoc__label {
+  font-size: 0.9075rem;
+}

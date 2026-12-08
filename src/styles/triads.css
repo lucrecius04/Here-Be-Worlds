@@ -671,3 +671,35 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
     margin-top: 0;
   }
 }
+
+
+/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
+   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
+.tg-jump a,
+.tg-filter__label,
+.tg-type__kicker,
+.tg-entry__arch,
+.un-grid__corner span, .un-grid__col-desc,
+.un-item__holder {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tg-type__count {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.tg-jump a {
+  font-size: 0.99rem;
+}
+
+.tg-filter__label,
+.tg-type__kicker,
+.tg-entry__arch,
+.un-item__holder {
+  font-size: 0.9075rem;
+}

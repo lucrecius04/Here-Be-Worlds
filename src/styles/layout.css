@@ -851,3 +851,25 @@ body:has(.world-card--page) .site-main {
 .doc-kicker {
   font-size: 1rem;
 }
+
+/* ---------- Vlastní hlas (2026-12-08): dvojitá linka jako rám staré mapy ----------
+   Hlavní předěly (dějství karty světa, knihy kroniky, kapitoly esejí, oddíly galerií) mají pod silnou
+   linkou ještě tenkou, jako rámeček (neatline) na mapách a v atlasech. Tenkou linku kreslí pozadí,
+   takže nic jiného na prvku nemění. */
+.wc-act--world,
+.wc-invite,
+.essay-chapter,
+.tg-section__title,
+.th-section__title,
+.nv-family__head,
+.nv-worlds,
+.dt-ours__title,
+.cmp-details,
+.chronicle-prose--analysis p.chronicle-book-label,
+.chronicle-prose--narrative > p:not(.chronicle-book-label):not(.chronicle-italic):not(.chronicle-epigraph) + .chronicle-book-label {
+  border-top-width: 2px;
+  background-image: linear-gradient(var(--color-ink), var(--color-ink));
+  background-size: 100% 1px;
+  background-position: 0 2px;
+  background-repeat: no-repeat;
+}

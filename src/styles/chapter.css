@@ -424,3 +424,38 @@ html[data-theme='dark'] .chapter-overlap__list li {
     margin-top: 2.25rem;
   }
 }
+
+
+/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
+   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
+.chapter-hero__kicker,
+.chapter-portrait__kicker,
+.chapter-portrait__extremes span,
+.world-teaser__chronicle,
+.world-teaser__label,
+.chapter-overlap__label,
+.chapter-overlap__list span {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.chapter-hero__kicker,
+.chapter-portrait__kicker,
+.world-teaser__chronicle,
+.chapter-overlap__label,
+.chapter-overlap__list span {
+  font-size: 0.9075rem;
+}
+
+.chapter-portrait__extremes span,
+.world-teaser__label {
+  font-size: 0.825rem;
+}
+
+.chapter-hero__count {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}

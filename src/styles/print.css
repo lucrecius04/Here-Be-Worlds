@@ -642,6 +642,30 @@
     margin: 0 0 4mm !important;
     padding: 0 0 0 3mm !important;
     background: none !important;
+    /* noční proužek v tisku zpět na papír a tuš */
+    --color-ink: #1a1a1a;
+    --color-ink-muted: #555;
+    --color-band: #fff;
+    color: #1a1a1a !important;
+    border-left: 2px solid var(--hue) !important;
+  }
+
+  [data-view='card'] .wc-monster .wc-label {
+    color: #555 !important;
+  }
+
+  [data-view='card'] .wc-monster__glyph {
+    filter: none !important;
+  }
+
+  [data-view='card'] .wc-monster__glyph .sg-line,
+  [data-view='card'] .wc-monster__glyph .sg-hair {
+    stroke: #1a1a1a !important;
+  }
+
+  [data-view='card'] .wc-monster__glyph .sg-ink,
+  [data-view='card'] .wc-monster__glyph .sg-hue {
+    fill: #1a1a1a !important;
   }
 
   [data-view='card'] .wc-monster + .wc-monster {

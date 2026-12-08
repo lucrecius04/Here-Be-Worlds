@@ -715,7 +715,7 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
           </p>
         ) : null}
         <a className="sc-note__link" href={mysteryHref}>
-          {cs ? 'Hlavní tajemství' : 'Ultimate mystery'} →
+          {cs ? 'Hlavní tajemství' : 'Ultimate mystery'}
         </a>
       </>
     );
@@ -797,7 +797,7 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
       {(lens === 'pocasi' || lens === 'vody' || lens === 'kompas') && axesHelpHref ? (
         <div className="sc-note__foot">
           <button type="button" className="sc-note__card" onClick={onCard}>
-            {cs ? 'Vše o ostrově' : 'All about this island'} <span aria-hidden="true">→</span>
+            {cs ? 'Vše o ostrově' : 'All about this island'}
           </button>
           {/* výklad pěti souřadnic ve Vysvětlivkách (2026-12-01, majitel) */}
           <a className="sc-note__help" href={axesHelpHref}>
@@ -807,7 +807,7 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
       ) : lens === 'proudy' && themesHelpHref ? (
         <div className="sc-note__foot">
           <button type="button" className="sc-note__card" onClick={onCard}>
-            {cs ? 'Vše o ostrově' : 'All about this island'} <span aria-hidden="true">→</span>
+            {cs ? 'Vše o ostrově' : 'All about this island'}
           </button>
           {/* výklad témat ve Vysvětlivkách (2026-12-01, majitel) */}
           <a className="sc-note__help" href={themesHelpHref}>
@@ -816,7 +816,7 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
         </div>
       ) : (
         <button type="button" className="sc-note__card" onClick={onCard}>
-          {cs ? 'Vše o ostrově' : 'All about this island'} <span aria-hidden="true">→</span>
+          {cs ? 'Vše o ostrově' : 'All about this island'}
         </button>
       )}
     </aside>

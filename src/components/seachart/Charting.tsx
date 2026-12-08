@@ -360,7 +360,7 @@ export function ChartingNote({ isle, regionTitle, hue, locale, base, at, frame, 
           : `The cartographers are still drawing the coast of the next world. It lies in the ${regionTitle} region and will rise from the fog ${when === 'today' || when === 'tomorrow' ? when : `on ${when}`}.`}
       </p>
       <div className="sc-wnote__links">
-        <a href={withBase(base, '/rss.xml')}>{cs ? 'Novinky (RSS)' : 'News (RSS)'} →</a>
+        <a href={withBase(base, '/rss.xml')}>{cs ? 'Novinky (RSS)' : 'News (RSS)'}</a>
       </div>
     </aside>
   );

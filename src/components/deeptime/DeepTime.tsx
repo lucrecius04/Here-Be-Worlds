@@ -723,7 +723,7 @@ function WorldPanel({
       <ol className="dt-events">{down.map(row)}</ol>
       <p className="dt-world__more">
         <a href={withBase(base, `/worlds/${world.id}/?view=appendices${world.anchor ? `#${world.anchor}` : ''}`)}>
-          {uiT('deepTime.full', locale)} →
+          {uiT('deepTime.full', locale)}
         </a>
       </p>
     </div>

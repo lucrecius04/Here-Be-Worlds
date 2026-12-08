@@ -95,7 +95,7 @@ export default function AboutPage({ base, stats, latest, next, nextReveal = null
                   '{date}',
                   new Intl.DateTimeFormat(locale === 'cs' ? 'cs' : 'en-GB', { day: 'numeric', month: 'long' }).format(new Date(`${nextReveal}T12:00:00`)),
                 )}{' '}
-                <a href={withBase(base, '/more-svetu/')}>{uiT('about.nextRevealSea', locale)} →</a>
+                <a href={withBase(base, '/more-svetu/')}>{uiT('about.nextRevealSea', locale)}</a>
               </p>
             ) : null}
             {latest ? (
@@ -120,17 +120,17 @@ export default function AboutPage({ base, stats, latest, next, nextReveal = null
             <ul className="doc-links">
               <li>
                 <a href={withBase(base, '/notes/')}>
-                  {uiT('notes.title', locale)} <span aria-hidden="true">→</span>
+                  {uiT('notes.title', locale)}
                 </a>
               </li>
               <li>
                 <a href={withBase(base, '/anatomie-herniho-lore/')}>
-                  {uiT('footer.essay', locale)} <span aria-hidden="true">→</span>
+                  {uiT('footer.essay', locale)}
                 </a>
               </li>
               <li>
                 <a href={withBase(base, '/contact/')}>
-                  {uiT('contact.title', locale)} <span aria-hidden="true">→</span>
+                  {uiT('contact.title', locale)}
                 </a>
               </li>
             </ul>
