@@ -231,7 +231,7 @@ export const noteNarrationTerms: NoteField[] = [
   {
     term: { cs: 'Způsob', en: 'Technique' },
     help: {
-      cs: 'Typ nástroje, který se opakuje aspoň u dvou světů, například Postavy a rozhovory nebo Stopy v prostoru. Způsoby vidíš na kartě světa (Poetika světa), ve filtru atlasu a ve Srovnání.',
+      cs: 'Typ nástroje, který se opakuje aspoň u dvou světů, například Postavy a rozhovory nebo Stopy v prostoru. Způsoby vidíš na stránce světa (Poetika světa), ve filtru atlasu a ve Srovnání.',
       en: 'A type of tool that recurs in at least two worlds, such as Characters and conversations or Traces in space. You see techniques on the world card (Poetics of the world), in the atlas filter and in Compare.',
     },
   },
@@ -259,7 +259,7 @@ export const noteNarrationTerms: NoteField[] = [
   {
     term: { cs: 'Mimo kruhy', en: 'Outside the rings' },
     help: {
-      cs: 'Zákony světa, jeho fyzika a metafyzika. Kronika je vyzdvihla, ale nevyprávějí: jsou tím, co se vypráví. Mezi způsoby na kartě světa ani ve filtru se nepočítají.',
+      cs: 'Zákony světa, jeho fyzika a metafyzika. Kronika je vyzdvihla, ale nevyprávějí: jsou tím, co se vypráví. Mezi způsoby na stránce světa ani ve filtru se nepočítají.',
       en: 'The laws of a world, its physics and metaphysics. The chronicle singles them out, yet they do not tell: they are what is told. They are not counted among the techniques on the world card or in the filter.',
     },
   },

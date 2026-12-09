@@ -967,3 +967,272 @@ html[data-theme='dark'] .trails-row__img img.has-ink {
   font-weight: 700;
   color: var(--color-ink);
 }
+
+/* ══════════ Putování, druhé kolo podle majitele (2026-12-09): logické bloky ══════════ */
+
+/* Putování dne jako zvednutý panel (vlastní plocha o stupeň světlejší než papír, v noci světlejší než noc,
+   jemný rám bez stínu, jako srovnání v kostce): je vidět, kde blok končí a kde začíná rejstřík */
+.trails-daily {
+  margin: 0 0 5rem;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2.25rem) 2rem;
+  background: color-mix(in srgb, var(--color-paper) 55%, #fff);
+  border: 1px solid var(--color-line);
+}
+html[data-theme='dark'] .trails-daily {
+  background: color-mix(in srgb, var(--color-paper) 92%, #fff);
+}
+.trails-daily__grid {
+  border-top-width: 2px;
+}
+
+/* všechna putování: vlastní nadpis nad filtrem */
+.trails-all__title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.trails-toolbar {
+  margin-bottom: 3rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* okruh: nadpis jako pás v tónu hlavičky (ne linka nad obrázkem), počet vpravo, pod ním vzduch */
+.trails-group + .trails-group {
+  margin-top: 4.5rem;
+}
+.trails-group__head {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.25rem 2rem;
+  align-items: baseline;
+  margin: 0 0 1.75rem;
+  padding: 1.15rem 1.5rem 1.2rem;
+  border-top: 0;
+  border-left: 3px solid var(--color-ink);
+  background: var(--color-band);
+  background-image: none;
+}
+.trails-group__count {
+  margin: 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  color: var(--color-ink-muted);
+}
+.trails-group .trails-index > .trails-row:nth-child(-n + 2) {
+  border-top: 0;
+  padding-top: 0;
+}
+@media (max-width: 720px) {
+  .trails-group__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0.95rem 1rem 1rem;
+  }
+  .trails-group__q {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .trails-group .trails-index > .trails-row:nth-child(2) {
+    border-top: 1px solid var(--color-line);
+    padding-top: 1rem;
+  }
+}
+
+/* ── Mapa plaveb ─────────────────────────────────────────────────────────────── */
+.tsea {
+  margin: 5.5rem 0 0;
+}
+.tsea__title {
+  margin: 0 0 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--color-ink);
+  background-image: linear-gradient(var(--color-ink), var(--color-ink));
+  background-size: 100% 1px;
+  background-position: 0 2px;
+  background-repeat: no-repeat;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.tsea__grid {
+  display: grid;
+  grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.tsea__group + .tsea__group {
+  margin-top: 1.1rem;
+}
+.tsea__group-name {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+}
+.tsea__list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tsea__trail {
+  display: block;
+  padding: 0.18rem 0 0.18rem 0.75rem;
+  border-left: 2px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tsea__trail:hover,
+.tsea__trail:focus-visible {
+  color: var(--color-accent);
+}
+.tsea__trail.is-on {
+  border-left-color: var(--color-gold-ink);
+  font-weight: 600;
+}
+
+/* mapa: ve světlém motivu rytina tuší na tónu pásu, v tmavém noc; okraje se ztrácejí */
+.tsea__map {
+  position: relative;
+  margin: 0;
+  background: var(--color-band);
+}
+html[data-theme='dark'] .tsea__map {
+  background: var(--color-night);
+}
+.tsea__map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 82% 82% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 82% at 50% 50%, #000 72%, transparent 100%);
+}
+.tsea__isles path {
+  --ts-hue: var(--ts-hue-l, var(--color-ink));
+  fill: color-mix(in srgb, var(--ts-hue) 10%, transparent);
+  stroke: color-mix(in srgb, var(--color-ink) 28%, transparent);
+  stroke-width: calc(1px * var(--u));
+}
+html[data-theme='dark'] .tsea__isles path {
+  --ts-hue: var(--ts-hue-d, var(--color-ink));
+  stroke: color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+.tsea__wake path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-gold-ink) 24%, transparent);
+  stroke-width: calc(1.1px * var(--u));
+  stroke-linecap: round;
+  transition: stroke 0.2s;
+}
+/* široká neviditelná stopa pro snazší najetí */
+.tsea__wake {
+  cursor: pointer;
+}
+.tsea__wake path.tsea__hit {
+  stroke: transparent;
+  stroke-width: calc(14px * var(--u));
+}
+.tsea__wake:hover path:not(.tsea__hit) {
+  stroke: color-mix(in srgb, var(--color-gold-ink) 75%, transparent);
+}
+.tsea__route path {
+  fill: none;
+  stroke: var(--color-gold-ink);
+  stroke-width: calc(2.6px * var(--u));
+  stroke-dasharray: calc(8px * var(--u)) calc(6px * var(--u));
+  stroke-linecap: round;
+  animation: tsea-sail 1.6s linear infinite;
+}
+@keyframes tsea-sail {
+  to {
+    stroke-dashoffset: calc(-14px * var(--u));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tsea__route path {
+    animation: none;
+  }
+}
+.tsea__isle {
+  --ts-hue: var(--ts-hue-l, var(--color-ink));
+}
+html[data-theme='dark'] .tsea__isle {
+  --ts-hue: var(--ts-hue-d, var(--color-ink));
+}
+.tsea__land {
+  fill: color-mix(in srgb, var(--ts-hue) 26%, var(--color-band));
+  stroke: var(--ts-hue);
+  stroke-width: calc(1.8px * var(--u));
+}
+html[data-theme='dark'] .tsea__land {
+  fill: color-mix(in srgb, var(--ts-hue) 30%, var(--color-night));
+}
+.tsea__water {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ts-hue) calc(55% - var(--k, 0) * 12%), transparent);
+  stroke-width: calc(0.9px * var(--u));
+}
+.tsea__water--myth {
+  stroke-dasharray: calc(1.5px * var(--u)) calc(3px * var(--u));
+}
+.tsea__isle:hover .tsea__land {
+  stroke-width: calc(2.6px * var(--u));
+}
+.tsea__names text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  fill: var(--color-ink);
+  stroke: var(--color-band);
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+html[data-theme='dark'] .tsea__names text {
+  fill: var(--color-night-ink);
+  stroke: var(--color-night);
+}
+.tsea__caption {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.tsea__caption a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.tsea__caption a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .tsea__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tsea__list {
+    order: 2;
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+  .tsea__group {
+    break-inside: avoid;
+  }
+}
+@media (max-width: 520px) {
+  .tsea__list {
+    column-count: 1;
+  }
+  .tsea__caption {
+    right: 0.75rem;
+    bottom: 0.5rem;
+    font-size: 0.85rem;
+  }
+}

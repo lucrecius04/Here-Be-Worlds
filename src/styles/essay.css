@@ -1765,3 +1765,95 @@ html[data-theme='dark'] .essay-triad tbody th {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ══════════ Putování, druhé kolo podle majitele (2026-12-09) ══════════ */
+
+/* štítek „Putování atlasem“ vede do rejstříku všech putování */
+.essay__kicker a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: 0.22em;
+}
+.essay__kicker a:hover,
+.essay__kicker a:focus-visible {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
+/* Kam dál: putování přes celou šířku, kroniky pod nimi jako řada hřbetů na polici (vpravo byl sloupec vyšší
+   než putování a nad i pod ním zůstávalo prázdné místo) */
+.ee__grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+.ee__pair {
+  gap: 2rem 2.5rem;
+}
+.ee__shelf {
+  padding: 1rem 1.25rem 0.25rem;
+}
+.ee__books,
+.essay-prose .ee__books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.25rem, 1fr));
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+}
+.essay-prose .ee__books li {
+  margin: 0;
+  padding: 0;
+}
+.ee__books li + li {
+  border-top: 0;
+}
+.ee__book {
+  margin: 0.4rem 0 0.85rem;
+}
+
+/* plavba ve světlém motivu na papíře s kresbou tuší (černý pruh byl na papíře příliš ostrý); v tmavém noc */
+html:not([data-theme='dark']) .ee__night {
+  background: var(--color-paper);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-ink);
+}
+html:not([data-theme='dark']) .ee__night-label {
+  color: var(--color-gold-ink);
+}
+html:not([data-theme='dark']) .ee__night-name {
+  color: var(--color-ink);
+}
+html:not([data-theme='dark']) .ee__night-name span {
+  color: var(--color-gold-ink);
+}
+html:not([data-theme='dark']) .ee__night:hover .ee__night-name,
+html:not([data-theme='dark']) .ee__night:focus-visible .ee__night-name {
+  color: var(--color-accent);
+}
+html:not([data-theme='dark']) .ee__night-desc {
+  color: var(--color-ink-muted);
+}
+html:not([data-theme='dark']) .ee-sea__others path {
+  stroke: color-mix(in srgb, var(--color-ink) 22%, var(--color-paper));
+  opacity: 1;
+}
+html:not([data-theme='dark']) .ee-sea__route path {
+  stroke: var(--color-gold-ink);
+}
+html:not([data-theme='dark']) .ee-sea__isle {
+  --ee-hue: var(--ee-hue-l, var(--color-ink));
+}
+html:not([data-theme='dark']) .ee-sea__land {
+  fill: color-mix(in srgb, var(--ee-hue) 22%, var(--color-paper));
+}
+html:not([data-theme='dark']) .ee-sea__names text {
+  fill: var(--color-ink);
+  stroke: var(--color-paper);
+}
+
+@media (max-width: 720px) {
+  .ee__books {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

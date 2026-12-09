@@ -282,7 +282,7 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
                     </details>
                   );
                 }
-                const kind = /^na kartě/i.test(label) ? 'card' : /^upozornění/i.test(label) ? 'note' : 'atlas';
+                const kind = /^na (kartě|stránce) světa/i.test(label) ? 'card' : /^upozornění/i.test(label) ? 'note' : 'atlas';
                 return (
                   <aside className={`essay-callout essay-callout--${kind}`}>
                     {label ? <p className="essay-callout__label">{label}</p> : null}
@@ -298,7 +298,12 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
     <article className="essay">
       <div className="essay__top page-band">
       <header className="essay__head">
-        {kicker ? <p className="essay__kicker">{kicker}</p> : null}
+        {kicker ? (
+          <p className="essay__kicker">
+            {/* u putování je štítek cestou do rejstříku všech putování (2026-12-09, majitel) */}
+            {trail ? <a href={withBase(base, '/putovani/')}>{kicker}</a> : kicker}
+          </p>
+        ) : null}
         <h1 className="essay__title">{title}</h1>
         {tagline ? <p className="essay__tagline">{tagline}</p> : null}
         {pending ? null : (
@@ -396,7 +401,8 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
               {/* Zdroje menším stupněm (dávka D, 2026-12-09) */}
               <div className="essay-sources">
                 <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
-                  {sourcesMd}
+                  {/* kroniky světů stojí na polici v Kam dál; ve Zdrojích je podruhé nevypisujeme (2026-12-09, majitel) */}
+                  {end?.shelf.length ? sourcesMd.replace(/\n\*\*Kroniky atlasu\*\*\n+(?:- .*(?:\n|$))+/g, '\n') : sourcesMd}
                 </ReactMarkdown>
               </div>
             </>

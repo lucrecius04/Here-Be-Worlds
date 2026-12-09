@@ -123,9 +123,9 @@ Z tabulky vyrůstají tři zřetelné cesty, jakými hry odstup ruší.
 
 Ve všech pěti světech hraje klíčovou roli také [řízená mezera](/anatomie-herniho-lore/#rizena-mezera). Hlavní tajemství tu neleží na okrajovém detailu, ale přímo na otázce viny a sebepoznání: v Silent Hillu 2 neexistuje jediný schválený konec Jamesova soudu, v Planescape nikdy neuslyšíme pravé jméno Bezejmenného ani znění prvního zločinu, v Dishonored zůstává nejisté, zda byla Delilah skutečně dcerou císaře. Kdyby hra dala na tyto otázky uzavřenou odpověď, zrcadlo by se zakalilo v pouhou detektivku.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Posun od vnějšího nepřítele dovnitř je vidět i v triádách karet. U všech pěti světů míří **Ústřední dilema** přímo na lidský postoj – zda pohlédnout do tváře hříchu, odolat zvědavosti, změnit svou povahu, ušetřit nehodné nebo najít smysl v oběti pro druhého. A dlaždice **Perspektiva hráče** přesně rozlišuje: poutník na okraji (Silent Hill, Planescape: Torment, Dishonored) a svědek v soukolí (NieR: Automata) proti jedinému světu, kde je součástí děje přímo sám hráč (Undertale).
+> Posun od vnějšího nepřítele dovnitř je vidět i v triádách světů. U všech pěti světů míří **Ústřední dilema** přímo na lidský postoj – zda pohlédnout do tváře hříchu, odolat zvědavosti, změnit svou povahu, ušetřit nehodné nebo najít smysl v oběti pro druhého. A dlaždice **Perspektiva hráče** přesně rozlišuje: poutník na okraji (Silent Hill, Planescape: Torment, Dishonored) a svědek v soukolí (NieR: Automata) proti jedinému světu, kde je součástí děje přímo sám hráč (Undertale).
 
 ## Proč hry nastavují zrcadlo krutěji než knihy
 
@@ -139,7 +139,7 @@ Třetím důvodem je **paměť a druhé čtení**. Todorov si všiml, že u př�
 
 ## Co zůstane, když poznáme vlastní tvář
 
-Když položíme vedle sebe souřadnice všech pěti světů z karet atlasu, ukáže se vzorec, který téma putování zřetelně vymezuje.
+Když položíme vedle sebe souřadnice všech pěti světů ze stránek atlasu, ukáže se vzorec, který téma putování zřetelně vymezuje.
 
 První nápadnou shodou je **Měřítko**. Všechny světy leží blízko pólu Intimity: Silent Hill, Undertale i Planescape: Torment na hodnotě 1, Dishonored na hodnotě 2 a NieR: Automata na hodnotě 3. Ani tam, kde se děj dotýká celého mnohovesmíru nebo tisícileté války na troskách planety, nejde ve skutečnosti o mapu říší, nýbrž o několik blízkých lidí – o manžele, otce a dceru, dvojici androidů nebo dítě v pruhovaném tričku. Netvor v zrcadle potřebuje blízkost: v davu a na velké mapě se ztrácí tvář.
 

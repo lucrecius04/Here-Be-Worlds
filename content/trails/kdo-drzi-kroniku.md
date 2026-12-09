@@ -142,9 +142,9 @@ V pozadí této tabulky pracují tři odlišné modely správy minulosti, které
 
 **Zápis přepisovaný hráčem.** Pentiment – a v kosmickém měřítku i Vězeň v Elder Scrolls – obrací tok autority. Hráč tu nezůstává jen cestovatelem Pausaniem, o němž píše Assmannová, tedy badatelem procházejícím zpustlé stopy minulosti. Ve chvíli, kdy Magdalene míchá barvy na radniční fresku nebo kdy Vězeň vystoupí z předurčení Svitků, přebírá sám odpovědnost za to, jakou verzi minulosti svět ponese dál.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Zápas o kroniku se zrcadlí i v triádě na kartách světů. **Prvotní hřích** pojmenovává čin, který bylo nutné zatajit nebo přepsat (přepsání pohanských bohů v Tassingu, zrada Davotha, výroba bohů Engwithany). **Hlavní tajemství** pak leží přesně v místě, kde archiv navzdory všemu mlčí – od neznámého vraha v Pentimentu po dva vymazané Primarchy a existenci Stvořitele.
+> Zápas o kroniku se zrcadlí i v triádě na stránkách světů. **Prvotní hřích** pojmenovává čin, který bylo nutné zatajit nebo přepsat (přepsání pohanských bohů v Tassingu, zrada Davotha, výroba bohů Engwithany). **Hlavní tajemství** pak leží přesně v místě, kde archiv navzdory všemu mlčí – od neznámého vraha v Pentimentu po dva vymazané Primarchy a existenci Stvořitele.
 
 ## Proč hry dělají ze čtenáře kronikáře
 

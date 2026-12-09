@@ -153,9 +153,9 @@ Položíme-li sedm měst vedle sebe, neukáže se sedm náhodných kulis, ale t�
 
 Právě tady se také nejostřeji uplatňuje [řízená mezera](/anatomie-herniho-lore/#rizena-mezera). Všech sedm měst si nechává kus svého nitra pro sebe: co přesně je Šeď, kdo skutečně stojí za Panem Modrookým, zda je Písečný mor bakterie nebo hněv bohyně, jakou povahu má realita Silent Hillu. Kdybychom dostali vyčerpávající plán potrubí a přesné vysvětlení každé anomálie, město by se z postavy okamžitě smrsklo zpět na mechanickou mapu.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Živou povahu města poznáte i z karet v atlasu. Dlaždice **Prostorový dosah** má u šesti ze sedmi světů přímo hodnotu *Město* – jedinou výjimkou je Planescape: Torment, jenž otevírá *Multiverzum a více rovin*, ale všechny jeho dveře se sbíhají zpět do prstence Sigilu. A **Klíčoví aktéři** na kartách neuvádějí jen lidi: vedle frakcí tu jako aktéři vystupují samotná Šeď, mor, step, síla jezera Toluca i průmysl ADAMu.
+> Živou povahu města poznáte i ze stránek světů v atlasu. Dlaždice **Prostorový dosah** má u šesti ze sedmi světů přímo hodnotu *Město* – jedinou výjimkou je Planescape: Torment, jenž otevírá *Multiverzum a více rovin*, ale všechny jeho dveře se sbíhají zpět do prstence Sigilu. A **Klíčoví aktéři** na stránkách světů neuvádějí jen lidi: vedle frakcí tu jako aktéři vystupují samotná Šeď, mor, step, síla jezera Toluca i průmysl ADAMu.
 
 ## Proč hry dokážou město oživit
 

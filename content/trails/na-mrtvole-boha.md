@@ -109,9 +109,9 @@ Když položíme pět světů vedle sebe, ukáže se, že mrtvé božstvo v nich
 
 **Prázdné místo.** Mrtvý bůh je mezera. Arodenova smrt nemá vysvětlení, Císařova mysl na trůnu mlčí a Lorkhan je „chybějící bůh“. Wolfgang Iser by mluvil o prázdných místech, která text nechává čtenáři k vyplnění. Esej *Anatomie herního lore* tomu říká [řízená mezera](/anatomie-herniho-lore/#rizena-mezera) a stanoví pro ni pravidla: autor zná pravdu, stopy jsou v díle a mezera leží na tématu, ne na technickém detailu. Smrt boha je ideální mezera, protože leží přímo na hlavní otázce světa. Kdo zabil Arodena, není drobnost pro fanoušky. Je to otázka, jestli má svět vůbec nějaký plán.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Tři role mrtvého boha najdete i na kartě každého světa. **Prvotní hřích** říká, kdo ostatek zneužil. **Ústřední dilema** se ptá, co dál. A **Hlavní tajemství** často míří přímo na prázdné místo po bohu – u Pathfinderu doslova: kdo nebo co zabilo boha Arodena?
+> Tři role mrtvého boha najdete i na stránce každého světa. **Prvotní hřích** říká, kdo ostatek zneužil. **Ústřední dilema** se ptá, co dál. A **Hlavní tajemství** často míří přímo na prázdné místo po bohu – u Pathfinderu doslova: kdo nebo co zabilo boha Arodena?
 
 ## Proč to hry milují
 

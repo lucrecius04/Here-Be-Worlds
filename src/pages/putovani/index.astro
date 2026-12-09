@@ -4,6 +4,7 @@ import TrailsIndex from '../../components/trails/TrailsIndex';
 import { trailThumbs } from '../../lib/trail-images';
 import { TRAILS, TRAIL_GROUPS, dailyTrails, trailSlug } from '../../lib/trails';
 import { dayNumber } from '../../lib/calendar';
+import { voyagesChart } from '../../lib/trail-end';
 import { worlds, chapters, themeTaxonomy } from '../../lib/worlds';
 import { publishedEssayFor } from '../../lib/trail-pages';
 
@@ -50,5 +51,6 @@ const trailWorlds = worlds
     images={trailThumbs(base)}
     groups={TRAIL_GROUPS}
     daily={daily}
+    seaChart={voyagesChart()}
   />
 </BaseLayout>

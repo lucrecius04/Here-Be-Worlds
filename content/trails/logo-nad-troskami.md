@@ -129,9 +129,9 @@ Když pět světů putování položíme vedle sebe, nevidíme pět náhodných 
 
 Tady se putování přímo napojuje na pojmy eseje [Anatomie herního lore](/anatomie-herniho-lore/). Ve všech pěti světech leží [prvotní hřích](/anatomie-herniho-lore/#prvotni-hrich) v konkrétním obchodním či mocenském rozhodnutí, ne v kosmické kletbě: v krádeži Duševraha, v zatajení Jensenovy DNA, v africké jeskyni, v projektu Vault-Tec a v robotické řadě Chariot. A na rozdíl od mytologických světů tu [řízená mezera](/anatomie-herniho-lore/#rizena-mezera) nemíří na povahu bohů, ale na to, kdo tahá za nitky v pozadí – kdo je Pan Modrooký, kdo leží v trezoru VersaLife, kdo je Ada Wongová, kdo odpálil první bombu a co skrývá rozpolcená mysl Nemesis.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Všechny tři vrstvy se zrcadlí na kartách těchto pěti světů. V kolonce **Původ moci** stojí čtyřikrát Technologie a kybernetika a jednou Biologie, geny a mutace – ani jednou magie či víra. A **Ústřední dilema** každého světa se ptá, zda má jednotlivec proti systému šanci zůstat člověkem, nebo se stane jen kolečkem, loutkou či pokusným vzorkem.
+> Všechny tři vrstvy se zrcadlí na stránkách těchto pěti světů. V kolonce **Původ moci** stojí čtyřikrát Technologie a kybernetika a jednou Biologie, geny a mutace – ani jednou magie či víra. A **Ústřední dilema** každého světa se ptá, zda má jednotlivec proti systému šanci zůstat člověkem, nebo se stane jen kolečkem, loutkou či pokusným vzorkem.
 
 ## Proč hry umějí číst firemní složky
 

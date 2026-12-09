@@ -246,3 +246,27 @@ export const worldNotes: EssayNote[] = published
       accent: accentOf(w.chapterId),
     };
   });
+
+/* ---------- Mapa plaveb v rejstříku putování (2026-12-09) ---------- */
+
+export type VoyagesChart = {
+  islands: TrailVoyageChart['islands'];
+  routes: Array<{ id: string; slug: string; d: string[]; stops: string[] }>;
+};
+
+/** Celé Moře se všemi plavbami: ostrovy (bez cest, pobřeží se počítá v prohlížeči) a úseky každé plavby. */
+export function voyagesChart(): VoyagesChart {
+  const islands = seaIslandBase.map((b) => {
+    const w = published.find((x) => x.id === b.id)!;
+    return { ...b, lit: false, accent: accentOf(w.chapterId), title: w.gameTitle };
+  });
+  const routes = seaVoyages('/')
+    .filter((v) => v.stops.length > 1 && TRAILS.some((tr) => tr.id === v.id))
+    .map((v) => ({
+      id: v.id,
+      slug: v.slug,
+      d: voyageLegs({ id: v.id, stops: v.stops }, seaGeo, seaPlan).map((leg) => leg.d),
+      stops: v.stops,
+    }));
+  return { islands, routes };
+}

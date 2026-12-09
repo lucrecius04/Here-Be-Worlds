@@ -118,9 +118,9 @@ Když šest světů položíme vedle sebe, ukáže se, že „prokleté dědictv
 
 Všech šest světů přitom přesně naplňuje pravidlo eseje [Anatomie herního lore](/anatomie-herniho-lore/#prvotni-hrich): [prvotní hřích](/anatomie-herniho-lore/#prvotni-hrich) spáchal konkrétní aktér, který se rozhodl (Laurence, Solas, Ted Faro, Isu, Hřích), nikoli anonymní osud. A [řízená mezera](/anatomie-herniho-lore/#rizena-mezera) – ať jde o motivaci Měsíčního přízraku, existenci Stvořitele, povahu Nemesis, plán vzkříšeného Basima, kosmické „Rodiče“ Maven nebo cyklus 2B a 9S – vždy sedí přímo na otázce, jestli dluh vůbec může skončit.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Prokleté dědictví se na kartách světů propisuje do dvou míst. Dlaždice **Historická hloubka** stojí u všech šesti světů na stupních Civilizační nebo Mytická – dluh potřebuje propast věků, aby se stihl proměnit v osud. A triáda **Prvotní hřích – Ústřední dilema – Hlavní tajemství** vždy spojuje dávné rozhodnutí předků s dnešní pastí hrdiny a s otázkou, zda účet vůbec někdo uzavře.
+> Prokleté dědictví se na stránkách světů propisuje do dvou míst. Dlaždice **Historická hloubka** stojí u všech šesti světů na stupních Civilizační nebo Mytická – dluh potřebuje propast věků, aby se stihl proměnit v osud. A triáda **Prvotní hřích – Ústřední dilema – Hlavní tajemství** vždy spojuje dávné rozhodnutí předků s dnešní pastí hrdiny a s otázkou, zda účet vůbec někdo uzavře.
 
 ## Proč hry dělají z hrdiny dlužníka
 

@@ -112,9 +112,9 @@ Všechny čtyři podoby se sbíhají v triádě, na níž stojí metoda eseje *A
 
 A třetím bodem je [řízená mezera](/anatomie-herniho-lore/#rizena-mezera). Všech čtyřech světů se drží tajemství, které leží přímo na jejich hlavní otázce. Ve Falloutu se nikdy s konečnou jistotou nedozvíme, kdo odpálil první bombu – protože v popelu už nezáleží na tom, kdo začal, ale proč elity s válkou počítaly jako s příležitostí. V BioShocku zůstává otevřený paradox mnohovesmíru a majáků, který naznačuje, že člověk v různých kulisách staví tutéž klec znovu a znovu. V Disco Elysium nevíme, zda je Šeď skutečnou entropií živenou lidskou pamětí, ani zda Harry skutečně slyší hlas města. A v Pathologicu neexistuje žádný nadřazený soudce, který by rozhodl, zda má pravdu věda, mýtus, nebo víra. Kdyby některá z těchto her mezeru definitivně uzavřela, dala by hráči přesně tu falešnou jistotu, kterou samy utopie prodávají.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Prasklina v ráji se promítá i do dlaždice **Struktura společnosti** na kartách jednotlivých světů: BioShock je „totalitní a korporátní klec“, Fallout „roztříštěné enklávy po kolapsu“, Disco Elysium „umírající svět v troskách“ a Pathologic „uzavřený mikrokosmos“. Odlišné výchozí podoby, týž pocit zdi, přes kterou se nedá snadno přejít.
+> Prasklina v ráji se promítá i do dlaždice **Struktura společnosti** na stránkách jednotlivých světů: BioShock je „totalitní a korporátní klec“, Fallout „roztříštěné enklávy po kolapsu“, Disco Elysium „umírající svět v troskách“ a Pathologic „uzavřený mikrokosmos“. Odlišné výchozí podoby, týž pocit zdi, přes kterou se nedá snadno přejít.
 
 ## Proč hry dokážou ráj usvědčit
 
@@ -128,7 +128,7 @@ Třetím nástrojem je **spoluvina a nesoulad pravidel**. V BioShocku hráče ne
 
 ## Co zbude, když prasknou zdi ráje
 
-Na pěti souřadnicích, na nichž atlas zakresluje své světy, odhalí čtveřice tohoto putování jasný vzorec. Hodnota 5 na kartách znamená Zoufalství, Záhadu, Epičnost, Morálně komplexní a Metafyzično; hodnota 1 opačné póly.
+Na pěti souřadnicích, na nichž atlas zakresluje své světy, odhalí čtveřice tohoto putování jasný vzorec. Hodnota 5 na stránkách světů znamená Zoufalství, Záhadu, Epičnost, Morálně komplexní a Metafyzično; hodnota 1 opačné póly.
 
 Nejvýmluvnější je na první pohled **Měřítko**: Disco Elysium má hodnotu 1, BioShock 2, Fallout 3 a Pathologic 3. Žádný z těchto světů se nekloní k epičnosti, přestože téměř každý mluví o záchraně celého lidstva. Skutečný prostor nepovedeného ráje je malý a sevřený – jedna přístavní čtvrť, jedno podmořské či létající město, jeden podzemní kryt nebo osamělé město uprostřed stepi. Potvrzuje se tím Suvinův postřeh o uzavřeném ostrově a údolí: ráj potřebuje zdi, a když se pokazí, zmenší se na klaustrofobickou klec.
 

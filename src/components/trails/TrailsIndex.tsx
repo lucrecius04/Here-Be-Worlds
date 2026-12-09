@@ -4,6 +4,8 @@ import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { dayNumber } from '../../lib/calendar';
 import { dailyTrails } from '../../lib/trails';
+import TrailsSea from './TrailsSea';
+import type { VoyagesChart } from '../../lib/trail-end';
 import '../../styles/trails.css';
 
 export type TrailsIndexWorld = {
@@ -42,6 +44,8 @@ type Props = {
   groups?: TrailsGroup[];
   /** Putování dne podle dne sestavení (id); prohlížeč je přepočítá, kdyby den mezitím uplynul. */
   daily?: string[];
+  /** Mapa plaveb: celé Moře se všemi trasami. */
+  seaChart?: VoyagesChart;
 };
 
 type ViewMode = 'auto' | 'images' | 'list';
@@ -57,7 +61,7 @@ function trailsCount(n: number, locale: Locale) {
  * Stránka /putovani/: rejstřík všech stezek (název, popis, světy s linkou v barvě archetypu,
  * témata eseje, doba čtení), filtr podle světa a tématu a mřížka, kde se stezky kříží.
  */
-export default function TrailsIndex({ base, trails, worlds, themeLabels, images, trailHref = '/putovani/', groups, daily: dailyBuild }: Props) {
+export default function TrailsIndex({ base, trails, worlds, themeLabels, images, trailHref = '/putovani/', groups, daily: dailyBuild, seaChart }: Props) {
   const locale = useLocale();
   const [world, setWorld] = useState('');
   const [theme, setTheme] = useState('');
@@ -278,6 +282,9 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
         </section>
       ) : null}
 
+      {/* všechna putování jako samostatný blok s vlastním nadpisem: Putování dne nad ním je oddělené (2026-12-09, majitel) */}
+      <h2 className="trails-all__title display">{uiT('trailsPage.allTitle', locale).replace('{n}', String(trails.length))}</h2>
+
       <div className="trails-toolbar">
         <div className="trails-toolbar__field">
           <label className="field-label" htmlFor="trails-world">
@@ -339,6 +346,7 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
                     {uiT(`trailsPage.group${sec.key[0].toUpperCase()}${sec.key.slice(1)}`, locale)}
                   </h2>
                   <p className="trails-group__q">{uiT(`trailsPage.group${sec.key[0].toUpperCase()}${sec.key.slice(1)}Q`, locale)}</p>
+                  <p className="trails-group__count">{trailsCount(sec.items.length, locale)}</p>
                 </header>
               ) : null}
               <ol className="trails-index">
@@ -390,6 +398,15 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
           );
         })}
       </div>
+
+      {seaChart && groups?.length ? (
+        <TrailsSea
+          base={base}
+          chart={seaChart}
+          initial={daily[0]}
+          groups={sections.filter((sec) => sec.key).map((sec) => ({ key: sec.key, trails: sec.items.map((tr) => ({ id: tr.id, slug: tr.slug, nameKey: tr.nameKey })) }))}
+        />
+      ) : null}
 
       <section className="trails-cross" aria-labelledby="kde-se-stezky-krizi">
         <h2 id="kde-se-stezky-krizi" className="trails-cross__title">

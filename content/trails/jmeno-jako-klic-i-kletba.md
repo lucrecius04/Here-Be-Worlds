@@ -128,9 +128,9 @@ Položíme-li šest světů vedle sebe, jméno se v nich láme do čtyř podob p
 
 Na jménu či jeho prázdném místě leží i [řízená mezera](/anatomie-herniho-lore/#rizena-mezera) z *Anatomie herního lore*: kým je Gaster, zda je Delilah Kaldwinovou, zda Jesse a Dylan nesli jedno jméno, zda v Posledním odvrženém zůstala jiskra Měnícího se boha. Nedořečené jméno drží svět otevřený déle než jakýkoli kodex.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Napětí kolem jména se propisuje do triády karet. V Dishonored a Dragon Age míří **Prvotní hřích** k bytostem, jejichž pravé jméno tvoří jádro zvratu. V Control a Undertale stojí na nejasném jménu samotné **Hlavní tajemství** (Jesse a Dylan jako jedna bytost, W. D. Gaster). A v Tides of Numenera se bezejmennost ptá v **Ústředním dilematu**, jakou cenu má odhozená ulita.
+> Napětí kolem jména se propisuje do triád na stránkách světů. V Dishonored a Dragon Age míří **Prvotní hřích** k bytostem, jejichž pravé jméno tvoří jádro zvratu. V Control a Undertale stojí na nejasném jménu samotné **Hlavní tajemství** (Jesse a Dylan jako jedna bytost, W. D. Gaster). A v Tides of Numenera se bezejmennost ptá v **Ústředním dilematu**, jakou cenu má odhozená ulita.
 
 ## Proč hry umějí pojmenovat
 

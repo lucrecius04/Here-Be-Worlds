@@ -91,7 +91,6 @@ export default function ChronicleEnd({ base, worldId, scope, chronicleTitle, jou
   return (
     <section className="ce" aria-labelledby="ce-title">
       <header className="ce__head">
-        <p className="ce__kicker">{uiT('world.ceKicker', locale)}</p>
         <h2 id="ce-title" className="ce__title display">
           {uiT('world.ceTitle', locale).replace('{title}', title)}
         </h2>

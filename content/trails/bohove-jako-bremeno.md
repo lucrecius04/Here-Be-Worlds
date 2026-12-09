@@ -133,9 +133,9 @@ V datech tabulky se rýsují čtyři odlišné mechanismy břemene. Prvním je *
 
 Tato čtveřice přesně odpovídá pojmům naší metody. Všech sedm světů stojí na [prvotním hříchu](/anatomie-herniho-lore/#prvotni-hrich), který není slepou pohromou, nýbrž božským rozhodnutím ze strachu nebo pýchy: Gwyn se bál tmy, Marika ztráty, Engwithané prázdných nebes, Anu vlastní nedokonalosti, Hádes války s Olympem. Výsledkem je stav, pro který má literární kritik John Clute v *Encyklopedii fantasy* (1997) slovo spoutání a řídnutí (*thinning*): řád, který se odmítá proměnit, vysává ze světa život. Rozdíl mezi světy pak leží v tom, zda po okamžiku rozpoznání umožní uzdravení – nebo zda se záchrana zadrhne v dalším kole téhož úpadku.
 
-[Řízená mezera](/anatomie-herniho-lore/#rizena-mezera) na kartách těchto světů téměř vždy leží přímo na hranici božské moci: zda ve Svatyni existuje svobodná vůle, jaký by byl Věk tmy, co leželo pod Kolem před Engwithany a co zamýšlejí Sudičky.
+[Řízená mezera](/anatomie-herniho-lore/#rizena-mezera) na stránkách těchto světů téměř vždy leží přímo na hranici božské moci: zda ve Svatyni existuje svobodná vůle, jaký by byl Věk tmy, co leželo pod Kolem před Engwithany a co zamýšlejí Sudičky.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
 > **Ústřední dilema** pěti karet staví před tutéž volbu: udržet zářivý, ale svazující řád, nebo zaplatit nejistotou za vlastní svobodu (Baldur's Gate, Diablo, Dark Souls, Elden Ring, Pillars of Eternity). Hades ji obrací k rodině – zda lze kruh křivd prolomit pravdou a odpuštěním – a Elder Scrolls k pravdě samé ve světě, kde vítězové přepisují kroniky.
 
@@ -149,7 +149,7 @@ Druhým důvodem je **mechanika jako božský zákon**. Herní teoretik Jesper J
 
 ## Co se musí stát s bohy
 
-Když si srovnáme pět souřadnic všech sedmi světů z karet atlasu, rýsuje se překvapivě ostrý vzorec.
+Když si srovnáme pět souřadnic všech sedmi světů ze stránek atlasu, rýsuje se překvapivě ostrý vzorec.
 
 Nejtěsnější shodou celého putování je **Morálka**. Všech sedm světů leží na hodnotě 3 (Baldur's Gate, Diablo, Hades, Elder Scrolls) nebo 4 (Dark Souls, Elden Ring, Pillars of Eternity). Žádný nestojí na pólu černobílého dobra a zla ani na úplné relativizaci. Právě proto je břemeno bohů tak tíživé: nebesa tu nejsou jen komiksovým padouchem. Marika zakázala smrt z traumatu ztráty, Engwithané vyrobili bohy ze strachu z lidské krutosti, Hádes lhal ze strachu z války a dokonce i Inarius kdysi hledal útočiště před vražděním.
 

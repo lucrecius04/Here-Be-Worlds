@@ -117,7 +117,7 @@ Rýsují se tři směry, jimiž se hra k člověku za monitorem otočí.
 
 Všech pět světů přitom pevně drží metoda atlasu. Jejich [prvotní hřích](/anatomie-herniho-lore/#prvotni-hrich) neleží v samotném metanarativním triku, nýbrž v konkrétním provinění uvnitř fikce – v zazdění monster pod horou, v přepisu okultního kódu na disketu, ve lži Projektu YoRHa, v proměně dětí v továrny na ADAM či v zaražení nosníku Mnohostěnu do těla země. Stejně přesně pracuje i [řízená mezera](/anatomie-herniho-lore/#rizena-mezera): W. D. Gaster v *Undertale*, obsah souboru OLD_DATA v *Inscryption*, příčina zacyklení 2B a 9S i původ Červených dívek v *NieR: Automata*, podstata moru a smrti Šimona Kaina v *Pathologic* i paradox mnohovesmíru v *BioShocku* zůstávají nedořečené, aby se prolomená stěna neproměnila v rébus s jedním řešením.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
 > Zvláštní postavení těchto světů vidíte i na dlaždici **Perspektiva hráče**. Zatímco *NieR: Automata*, *BioShock* a *Pathologic* vás řadí do role svědka a přeživšího v soukolí, *Undertale* a *Inscryption* nesou výjimečné označení **Hráč jako součást světa** – člověk u klávesnice je v nich doslova jedním z aktérů děje.
 

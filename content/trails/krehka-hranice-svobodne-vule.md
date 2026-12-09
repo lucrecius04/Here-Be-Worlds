@@ -138,7 +138,7 @@ Když všech šest světů položíme vedle sebe, ukáže se, že svobodnou vůl
 
 Všech šest světů pak staví svou [řízenou mezeru](/anatomie-herniho-lore/#rizena-mezera) přímo na hranu svobodné vůle. Nevysvětlují, pro koho pracuje G-Man, kdo leží v trezoru VersaLife, zda si Císař uchoval kousek Balduranovy duše, ani jak přesně mnohovesmír dovolil přežití posledního Comstocka.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
 > Rozdíl mezi pouty se propisuje i do karet světů. Dlaždice **Původ moci** ukazuje, čím svět vůli svazuje – od biologie a genů (BioShock) přes technologii a kybernetiku (Half-Life, Deus Ex) a magii (Baldur's Gate, Zaklínač) až po božskou a kosmickou esenci (Xenoblade). A **Perspektiva hráče** odlišuje vyšetřovatele a poutníka na okraji (Deus Ex, Zaklínač) od svědka v soukolí (BioShock) a zdánlivého vyvoleného, jehož vyvolení se ukáže jako past (Baldur's Gate, Xenoblade, Half-Life).
 
@@ -158,7 +158,7 @@ Už vizní dokument *Planescape: Torment* (1997) zapsal zásadu, že hra je gene
 
 ## Co zbude ze svobodné vůle
 
-Položíme-li vedle sebe souřadnice šesti světů z karet atlasu, vyvstane nápadně čistý vzorec toho, kdy má člověk proti cizí moci šanci.
+Položíme-li vedle sebe souřadnice šesti světů ze stránek atlasu, vyvstane nápadně čistý vzorec toho, kdy má člověk proti cizí moci šanci.
 
 Nejvýraznější souvislost leží mezi **Realitou** a **Vyhlídkou**. Tam, kde vůli ohrožuje bůh nebo kosmický řád – **Baldur's Gate** (Realita 4, Vyhlídka 2) a **Xenoblade** (Realita 4, Vyhlídka 2) –, leží světy nejblíž pólu naděje. Bůh, jakkoli obrovský, má jméno, tvář i slabé místo: dá se mu postavit, dá se rozetnout nebo mu lze odmítnout poslušnost. Naopak tam, kde vůli svazuje člověk, ideologie, korporace či chladný byrokratický aparát – **Deus Ex** (Realita 1, Vyhlídka 3), **Half-Life** (Realita 2, Vyhlídka 3) a **BioShock** (Realita 2, Vyhlídka 4) –, se Vyhlídka posouvá směrem k zoufalství. Systém se totiž po smrti jednoho vládce nezboří: po Ryanovi nastoupí Lambová, po Pageovi zůstanou v pozadí Ilumináti a po Breenovi stojí nad Městem 17 dál G-Man.
 

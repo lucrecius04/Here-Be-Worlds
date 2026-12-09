@@ -147,7 +147,7 @@ Když všech sedm světů položíme vedle sebe, ukáže se, že v temném svět
 
 **Smích jako past a obrácený úder.** Inscryption, Undertale (na Genocidní cestě) a zčásti i DOOM mění humor ve zbraň namířenou přímo na hráče a jeho návyky. Všechno začíná jako zábavná hra s pravidly, ale v určité chvíli se smích zlomí a odhalí prázdnotu: tichou rozlučkovou partii bez misek vah, bezcitný účet za zabíjení nebo osamělý pád zpět do kamenného sarkofágu. Stejně jako v *Anatomii herního lore* tu na nejtěžším místě často leží [řízená mezera](/anatomie-herniho-lore/#rizena-mezera): co přesně Luke uviděl v souboru OLD_DATA, co zamýšlejí Sudičky, kdo odpálil první bombu nebo čí hlas vykřikl „Ne!“ po smrti Khan Maykr. Kde se vtip utne, zůstává otázka, na kterou se nedá odpovědět úsměvem.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
 > Kde je **Prvotní hřích** chladnou institucionální lží (Vault-Tec, FBC, Maykrové), mívá humor ostří satiry a kafkovské absurdity. Kde leží v rodinné lži či osobní ráně (Hades, Disco Elysium) nebo ve strachu z druhých (Undertale), roste z něj spíš společenství – a s ním bolest, pokud o něj přijdete.
 

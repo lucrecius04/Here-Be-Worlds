@@ -143,9 +143,9 @@ Ze srovnání vystupují tři logiky uvěznění.
 
 **Kruh jako laboratoř zrání a štafeta.** *Outer Wilds* (u Nováčka), *Hades* a druhá vrstva *Mass Effectu* ukazují, kdy opakování přestává být vězením: ve chvíli, kdy se v něm **něco ukládá**. Paměť astronauta v *Outer Wilds*, smíření v Domě Háda a plány Crucible předávané přes vyhlazené civilizace proměňují uzavřený kruh ve spirálu. Čas se tu neopakuje zbytečně – každé kolo přidává váhu, která nakonec stačí k přetržení smyčky. A nad všemi sedmi světy přitom zůstává [řízená mezera](/anatomie-herniho-lore/#rizena-mezera) právě na tom, co přijde **za** kruhem: jaký bude Věk tmy v *Dark Souls*, co přesně je Oko vesmíru v *Outer Wilds*, co zamýšlejí Sudičky v *Hades* nebo proč Smrťáci ve skutečnosti sklízejí po opuštění linky o temné energii. Svět, který po rozbití kruhu dopředu ukáže hotový ráj, by zradil vlastní téma.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Rozdíl mezi těmito třemi logikami najdete i na kartách v triádě **Prvotní hřích – Ústřední dilema – Hlavní tajemství**. Zatímco Prvotní hřích skoro vždy pojmenuje toho, kdo kruh zamkl (Gwyn, Leviathani, YoRHa, Klaus, Hádes), Ústřední dilema se ptá, zda dokážeme z kruhu vystoupit do nejistoty, a Hlavní tajemství střeží právě to, co leží za jeho okrajem.
+> Rozdíl mezi těmito třemi logikami najdete i na stránkách světů v triádě **Prvotní hřích – Ústřední dilema – Hlavní tajemství**. Zatímco Prvotní hřích skoro vždy pojmenuje toho, kdo kruh zamkl (Gwyn, Leviathani, YoRHa, Klaus, Hádes), Ústřední dilema se ptá, zda dokážeme z kruhu vystoupit do nejistoty, a Hlavní tajemství střeží právě to, co leží za jeho okrajem.
 
 ## Proč hry žijí z návratů
 

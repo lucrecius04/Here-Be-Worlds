@@ -160,7 +160,6 @@ export default function EssayEnd({ base, name, neighbours, shelf, voyage, seaHre
   return (
     <section className="ee" aria-labelledby="ee-title">
       <header className="ee__head">
-        <p className="ee__kicker">{uiT('essay.endKicker', locale)}</p>
         <h2 id="ee-title" className="ee__title display">
           {uiT('essay.endTitle', locale).replace('{name}', name)}
         </h2>

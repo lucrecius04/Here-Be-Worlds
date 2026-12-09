@@ -10,7 +10,7 @@ description: Co dělá herní lore silným? Rozbor 43 herních světů – úst�
 
 Silné herní světy nestojí na množství lore, ale na jedné otázce, kterou svět doslova ztělesňuje a hráč na ni svým jednáním odpovídá. To je hlavní závěr, k němuž jsme došli při psaní kronik tohoto atlasu.
 
-Tahle esej vysvětluje, jak toho světy dosahují, kde selhávají a proč karty v atlasu vypadají právě tak, jak vypadají. Je to zároveň klíč k pojmům, které na kartách najdete: prvotní hřích, ústřední dilema a hlavní tajemství nejsou ozdobné nadpisy, ale tři pilíře, na kterých stojí každý rozbor.
+Tahle esej vysvětluje, jak toho světy dosahují, kde selhávají a proč stránky světů v atlasu vypadají právě tak, jak vypadají. Je to zároveň klíč k pojmům, které na stránkách světů najdete: prvotní hřích, ústřední dilema a hlavní tajemství nejsou ozdobné nadpisy, ale tři pilíře, na kterých stojí každý rozbor.
 
 Text vychází z rozborů všech kronik atlasu, dnes čtyřiceti tří světů. Každá kronika končí kapitolou Anatomie vyprávění a matice na konci eseje je shrnuje všechny. Další světy přibývají s každou novou kronikou.
 
@@ -51,9 +51,9 @@ První dva pilíře jsou nejdůležitější a všechny ostatní z nich vyrůsta
 
 Silný svět bere metaforu doslova a dělá z ní fyzikální zákon. Literární věda má pro tento princip pojem objektivní korelativ (T. S. Eliot): vnější objekt nese vnitřní stav. Hry ho navíc umožňují projít.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Ústřední otázku najdete na kartě jako **Ústřední dilema**. Formulujeme ho jako volbu, před kterou svět staví své obyvatele i hráče: udržovat oheň, nebo ho nechat zhasnout? Na stupnici [Morálně jednoznačné ↔ Morálně komplexní](/notes/#stupnice) pak hodnotíme, jak těžké je na ni odpovědět.
+> Ústřední otázku najdete na stránce světa jako **Ústřední dilema**. Formulujeme ho jako volbu, před kterou svět staví své obyvatele i hráče: udržovat oheň, nebo ho nechat zhasnout? Na stupnici [Morálně jednoznačné ↔ Morálně komplexní](/notes/#stupnice) pak hodnotíme, jak těžké je na ni odpovědět.
 
 ### Tři stupně zhmotnění
 
@@ -83,9 +83,9 @@ Elden Ring dotahuje prvotní hřích do metafyziky: bohyně doslova vyjme smrt z
 
 Ze světů, které běží desítky let, plyne jedno pravidlo. **Původcem viny má být někdo, kdo se rozhodl, ne další, ještě starší loutkovodič.** StarCraft II zpětně připsal stvoření Zergů padlému bohu Amonovi a Kerriganová přestala být aktérkou tragédie a stala se obětí. Warcraft udělal totéž, když Shadowlands připsaly pád Krále lichů dosud nezmíněnému Vězniteli. Resident Evil Requiem naopak Spencerovi vinu nebere, ale dává mu pokání, a jeho postavu tím prohlubuje. Doležel by řekl, že pokračování, které mělo svět rozšířit, ho ve skutečnosti přepsalo: z doplnění mezery (expanze) se stala jiná verze, která původní svět popírá (dislokace).
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> **Prvotní hřích** je první ze tří polí triády na kartě každého světa. Jednou větou říká, které provinění svět zformovalo a kdo ho spáchal.
+> **Prvotní hřích** je první ze tří polí triády na stránce každého světa. Jednou větou říká, které provinění svět zformovalo a kdo ho spáchal.
 
 ## Architektura pravdy
 
@@ -135,7 +135,7 @@ Hra přivede hráče k činu a pak mu ukáže jeho význam. BioShock odhalí, ž
 
 Němý hrdina (Gordon Freeman, Vyvolený nemrtvý z Dark Souls) je nádoba pro hráče a svět vypráví místo něj. Ozvučený hrdina (Shepard, Harry Du Bois, James) je postava s vlastní vůlí a hráč ji vede. Disco Elysium má třetí cestu: hrdina je celý sbor vnitřních hlasů, které se přou o to, kým bude. Bachtin by mluvil o polyfonii. Cyberpunk 2077 přidává čtvrtou: druhý hlas přímo v hlavě hrdiny, který je zároveň společníkem, protivníkem i nespolehlivým svědkem vlastní minulosti.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
 > Tuto dvojici zachycuje dlaždice **Perspektiva hráče**: zda svět prožíváme jako vyvolený, poutník na okraji, svědek v soukolí, vyšetřovatel a hledač pravdy, vůdce frakcí, nebo zda je součástí světa sám hráč.
 
@@ -165,9 +165,9 @@ Hra nemůže příběh jen vykládat, musí ho rozložit do prostoru a do činno
 
 Tabulka ukazuje nejčastější nástroje, ne jejich hranice. Soubor nástrojů, kterými svět vypráví a kterými při tom vyniká, nazýváme jeho **poetikou**. Na stránce [Poetika světů](/poetika-svetu/) řadíme všechny nástroje z kronik do **šesti kruhů** podle toho, co z hraní potřebují, aby přežily převyprávění. Uprostřed stojí **Slovo a stavba**, které vychází z literatury, kolem něj **Obraz a zvuk** z filmu a **Prostor a stopy** z architektury a archivu. Další tři kruhy vycházejí z hraní: **Čin a pravidla** stojí na hráčově jednání podle pravidel, **Zákulisí** na herních konvencích, které se staly příběhem (smrt a návrat, uložení, rozhraní), a **Hráč** na tom, kdo sedí u ovladače. Odpovídají třem věcem, bez kterých se podle testu převyprávění Jespera Juula musí obejít popis hry, aby obstál jako děj ve fikčním světě: pravidlům, herním rekvizitám a skutečné situaci hraní. Juul testem zkouší soudržnost celého světa, my ho volně přenášíme na jednotlivé nástroje. Archeologii mezer v Dark Souls kniha unese, Vyhasínání, které postihne nemrtvého ve chvíli, kdy to vzdá hráč u ovladače, ne. Ze 156 nástrojů, kterými světy v kronikách vynikají, leží 96 v kruzích z tradičních umění a 60 v kruzích z hraní: i herní světy si velkou část svých nejvýraznějších nástrojů půjčují.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Každá karta má řádek **Poetika světa** se způsoby, kterými svět vypráví podle oddílu Hlavní nástroje vyprávění ve své kronice. Atlas rozlišuje 27 způsobů v šesti kruzích a jmenuje je podle stránky [Poetika světů](/poetika-svetu/), ne podle této tabulky. Podle všech lze světy filtrovat i v katalogu.
+> Každá stránka světa má řádek **Poetika světa** se způsoby, kterými svět vypráví podle oddílu Hlavní nástroje vyprávění ve své kronice. Atlas rozlišuje 27 způsobů v šesti kruzích a jmenuje je podle stránky [Poetika světů](/poetika-svetu/), ne podle této tabulky. Podle všech lze světy filtrovat i v katalogu.
 
 ### Dramaturgie odhalování
 
@@ -191,9 +191,9 @@ Nedořečenost je nástroj, ne náhoda. Wolfgang Iser ji v estetice recepce naz�
 
 Český teoretik Lubomír Doležel v knize *Heterocosmica* (1998) Iserův pojem zpřesňuje a zároveň s ním polemizuje. Rozlišuje, co text řekne přímo, co nechá vyvodit ze stop (implicitní textura) a o čem mlčí docela (nulová textura). Jen to poslední je skutečná mezera: na otázku, kolik dětí měla lady Macbethová, odpověď neexistuje, protože ve světě není nic ke zjištění. Iser podle Doležela dovoluje čtenáři doplňovat mezery podle vlastní zkušenosti, a tím do fikce zadními dveřmi vrací skutečný svět. Sám Iser ale v knize *Der implizite Leser* (1972) zdůrazňuje, že prázdná místa řídí pokyny textu a čtenář volí jen uvnitř rámce, který mu text nastaví. Pro herní lore z toho plyne užitečné rozlišení: silná mezera bývá implicitní, stopy ve hře k výkladu vedou a autor pravdu zná. Prázdné místo bez stop je jen pozvánka k libovůli.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Řízenou mezeru najdete na kartě jako **Hlavní tajemství**, třetí pole triády. Kolik ze skutečné podstaty světa může hráč odhalit, ukazuje osa [Poznání ↔ Záhada](/notes/#stupnice). Ke každé velké mezeře patří v kronice rámeček **Jak se to vykládá**.
+> Řízenou mezeru najdete na stránce světa jako **Hlavní tajemství**, třetí pole triády. Kolik ze skutečné podstaty světa může hráč odhalit, ukazuje osa [Poznání ↔ Záhada](/notes/#stupnice). Ke každé velké mezeře patří v kronice rámeček **Jak se to vykládá**.
 
 ### Dobrá mezera, špatná mezera
 
@@ -225,7 +225,7 @@ K tomu dva menší jevy. **Retcony** bývají problém tam, kde svět staví na 
 
 ## Matice světů
 
-Každý svět atlasu se dá popsat čtyřmi sloupci: ústřední dilema, prvotní hřích, hlavní tajemství a hlavní zvrat. Kde je některý sloupec slabý, oslabuje se celý svět. Matice shrnuje všech 43 světů. Formulace jsou zkratky triády z karet světů, kde najdete plné znění.
+Každý svět atlasu se dá popsat čtyřmi sloupci: ústřední dilema, prvotní hřích, hlavní tajemství a hlavní zvrat. Kde je některý sloupec slabý, oslabuje se celý svět. Matice shrnuje všech 43 světů. Formulace jsou zkratky triády ze stránek světů, kde najdete plné znění.
 
 | Svět | Ústřední dilema | Prvotní hřích | Hlavní tajemství |
 |---|---|---|---|

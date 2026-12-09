@@ -119,9 +119,9 @@ Položíme-li pět probuzení vedle sebe, ukáže se, že „probudit se bez seb
 
 Ke všem třem zlomům navíc patří dva principy stavby světa. Teoretik médií Mark J. P. Wolf v knize *Building Imaginary Worlds* (2012) popisuje **narativní rozlišení**: předpříběh bývá podán v nízkém rozlišení náznaků, zatímco přítomný děj v rozlišení vysokém. Hry o amnézii dělají z přechodu od nízkého rozlišení k vysokému samotný motor vyprávění – a přitom si na samém jádru identity nechávají [řízenou mezeru](/anatomie-herniho-lore/#rizena-mezera). Neprozrazené pravé jméno Bezejmenného, nejednoznačnost Harryho vhledů, otevřená povaha Posledního odvrženého, spor o duši Císaře i otázka po budoucnosti WAU jsou tím, čemu Wolf říká katalyzátory spekulace.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Otázku putování kladou přímo ústřední dilemata tří karet: Co dokáže změnit povahu člověka (*Planescape: Torment*), Co z nás dělá nás, když lze vědomí zkopírovat (*SOMA*), a Jsou smrtelníci jen nádobami vůle svých stvořitelů (*Baldur's Gate*). *Disco Elysium* a *Tides of Numenera* ji obracejí k ceně života: má smysl vstát z podlahy ve světě, který prohrál revoluci i lásku, a jakou cenu má život, který vznikl jako odhozená ulita nesmrtelného?
+> Otázku putování kladou přímo ústřední dilemata tří světů: Co dokáže změnit povahu člověka (*Planescape: Torment*), Co z nás dělá nás, když lze vědomí zkopírovat (*SOMA*), a Jsou smrtelníci jen nádobami vůle svých stvořitelů (*Baldur's Gate*). *Disco Elysium* a *Tides of Numenera* ji obracejí k ceně života: má smysl vstát z podlahy ve světě, který prohrál revoluci i lásku, a jakou cenu má život, který vznikl jako odhozená ulita nesmrtelného?
 
 ## Proč se hry tak rády probouzejí bez paměti
 

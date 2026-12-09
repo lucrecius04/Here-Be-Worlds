@@ -123,9 +123,9 @@ Z tabulky vystupují tři podoby práce bez konce.
 
 **Práce jako absurdní tvorba.** Třetí cesta nastupuje tam, kde selžou staré instituce i velké sliby. Camus označuje tvůrce za nejabsurdnější postavu, protože tvoří „pro nic“, bez záruky věčnosti, a přesto „dává prázdnotě barvy“. V tomto putování ji nesou okrajové postavy: Gael sbírající krev Temné duše na konci věků, Magdalene přebírající štětec po zániku skriptoria i Tomorrow vyrážející do světa s odloženým šestým vymíráním. Každý z pěti světů si přitom hlídá [řízenou mezeru](/anatomie-herniho-lore/#rizena-mezera): nevíme, zda spojení lidstvo zachrání, co přinese Věk tmy, pro koho jedná G-Man ani zda Revachol opravdu shoří. Právě tato nejistota drží práci na hraně svobodné volby místo obchodu se zaručenou výplatou.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Napětí mezi poutem a trestem propisují karty do své triády. **Prvotní hřích** často zakládá úkol, který pak nesou jiní (Gwyn se obětoval jako palivo, vědci Black Mesa drancovali Xen kvůli prestiži a dotacím), zatímco **Ústřední dilema** zkouší, zda má cenu v takovém světě dál jednat.
+> Napětí mezi poutem a trestem propisují stránky světů do své triády. **Prvotní hřích** často zakládá úkol, který pak nesou jiní (Gwyn se obětoval jako palivo, vědci Black Mesa drancovali Xen kvůli prestiži a dotacím), zatímco **Ústřední dilema** zkouší, zda má cenu v takovém světě dál jednat.
 
 ## Proč hry potřebují naši dřinu
 
@@ -141,7 +141,7 @@ Hra tak ruší bezpečný odstup, z něhož o Sisyfovi uvažuje filozofie. Čten
 
 ## Kdy je práce smyslem a kdy trestem
 
-Položíme-li vedle sebe souřadnice všech pěti světů na kartách atlasu, vystoupí z nich zřetelná zákonitost.
+Položíme-li vedle sebe souřadnice všech pěti světů na stránkách atlasu, vystoupí z nich zřetelná zákonitost.
 
 Největší rozpětí má souřadnice **Realita**, která pokrývá celou stupnici od 1 do 5: od historického realismu Pentimentu (1) přes civilní Disco Elysium (2) a technokratický Half-Life (2) po mystickou apokalypsu Death Stranding (4) a kosmický mýtus Dark Souls (5). Data atlasu tak potvrzují, že napětí mezi dřinou a důstojností nepotřebuje bohy ani mimozemské impérium: stejně tvrdě doléhá na alpskou vesnici jako na poušť popela.
 

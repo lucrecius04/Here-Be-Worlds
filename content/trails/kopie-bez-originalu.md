@@ -138,9 +138,9 @@ Když všech šest světů položíme vedle sebe, nevidíme jednotný strach z t
 
 **Splynutí a rozštěpení.** Helios spojený s JC Dentonem v Deus Ex, prolínání V a Johnnyho v Cyberpunku i kolektivní mysl Nemesis v Horizonu ukazují hranici, na níž se rozpadá představa jediného, uzavřeného já. Všude tu působí dva pilíře z *Anatomie herního lore*: [prvotní hřích](/anatomie-herniho-lore/#prvotni-hrich) stvořitelů, kteří si člověka nebo mysl přivlastnili jako surovinu (Arasaka s Duševrahem, Halseyová s únosy dětí), a [řízená mezera](/anatomie-herniho-lore/#rizena-mezera) na samém okraji identity – tělo s tváří Adama Jensena v pražském trezoru nebo nejasná povaha rozpolcené Nemesis.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Všech šest světů spojuje jediný **Původ moci**: *Technologie a kybernetika*. Na rozdíl od fantasy, kde duši zaručují bohové nebo posmrtné světy, tady není nad hlavou žádná metafyzická pojistka. Kdo ovládne klonování, sken mozku nebo čip, drží v rukou samotnou definici člověka – a přesně to se vrací v **Ústředních dilematech** karet od Halo přes Deus Ex až po Cyberpunk 2077.
+> Všech šest světů spojuje jediný **Původ moci**: *Technologie a kybernetika*. Na rozdíl od fantasy, kde duši zaručují bohové nebo posmrtné světy, tady není nad hlavou žádná metafyzická pojistka. Kdo ovládne klonování, sken mozku nebo čip, drží v rukou samotnou definici člověka – a přesně to se vrací v **Ústředních dilematech** světů od Halo přes Deus Ex až po Cyberpunk 2077.
 
 ## Proč kopie bolí nejvíc v rukou hráče
 

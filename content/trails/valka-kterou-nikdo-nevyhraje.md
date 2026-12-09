@@ -146,9 +146,9 @@ Právě u Warcraftu a StarCraftu se přitom ostře projevuje pravidlo, které fo
 
 A v každém z těchto světů zůstává [řízená mezera](/anatomie-herniho-lore/#rizena-mezera) přímo na hranici míru: co se stane, až selže Zlatý trůn; zda se 2B a 9S po Konci E znovu nezacyklí; jakou podstatu má Duše světa Azeroth; proč lidé v románu *Metro 2035* odmítli vyjít ven; a zda ze Země v sektoru Koprulu nepřiletí hlavní flotila UED. Kde válka nemá jistý konec, tam se tajemství stěhuje do otázky, zda je mír vůbec možný.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Tři motory se odrážejí i na kartách. **Prvotní hřích** pojmenovává okamžik, kdy se stroj války rozjel – od odmítnutí Prastarých po rušičky generálů. **Ústřední dilema** se ptá po ceně přežití: zda boj s monstry člověka nepromění v monstrum (StarCraft), zda má smysl bránit lidstvo za cenu lidskosti (Warhammer 40 000), zda národy prolomí cyklus odplaty (Warcraft). A **Struktura společnosti** ukazuje, jaký prostor válku drží: od totalitní klece a roztříštěných enkláv až po zápasící říše.
+> Tři motory se odrážejí i na stránkách světů. **Prvotní hřích** pojmenovává okamžik, kdy se stroj války rozjel – od odmítnutí Prastarých po rušičky generálů. **Ústřední dilema** se ptá po ceně přežití: zda boj s monstry člověka nepromění v monstrum (StarCraft), zda má smysl bránit lidstvo za cenu lidskosti (Warhammer 40 000), zda národy prolomí cyklus odplaty (Warcraft). A **Struktura společnosti** ukazuje, jaký prostor válku drží: od totalitní klece a roztříštěných enkláv až po zápasící říše.
 
 ## Proč hry neumějí uzavřít mír
 
@@ -166,7 +166,7 @@ V takto rozrostlých světech se ale nevyhnutelně otevírá spor o kánon, kter
 
 ## Kde válka končí
 
-Souřadnice šesti světů z karet atlasu skládají překvapivě čistý vzorec.
+Souřadnice šesti světů ze stránek atlasu skládají překvapivě čistý vzorec.
 
 Všechny světy se shodují na dvou místech. Prvním je **Poznatelnost**, která se drží v úzkém pásmu 2 až 3. Nekonečnou válku tedy neudržuje neproniknutelná záhada: hrdinové i hráči dříve či později poznají, kdo ji spustil i jakou lží se živí, a přesto to samo o sobě ke složení zbraní nestačí. Druhou shodou je **Morálka** v horní polovině stupnice (3 až 5). Válka bez vítěze funguje tam, kde nikdo nemá docela čisté ruce a každá strana má kus pravdy nebo vlastní strach.
 

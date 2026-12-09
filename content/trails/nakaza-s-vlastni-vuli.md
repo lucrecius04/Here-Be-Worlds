@@ -128,9 +128,9 @@ Stejně jasně se dělí i tři ceny, jimiž se světy vykupují. První je **to
 
 Ve všech šesti světech přitom nákaza nevyrůstá z náhody, ale přímo z [prvotního hříchu](/anatomie-herniho-lore/#prvotni-hrich) – často v podobě Carrollovy zápletky přesahovače. Stvořitelé vyvraždili Předchůdce, Amon zmanipuloval evoluci dvou ras, Marika vytrhla Runu smrti a Areelu roztrhla hranici sfér. A [řízená mezera](/anatomie-herniho-lore/#rizena-mezera) leží právě na hraně toho, co po nákaze zůstává: zda je Velitel dítětem Areelu nebo novým člověkem, kým jsou Nekoneční imunní vůči Halo a zda lidstvo ve Svatyni vůbec má svobodnou vůli.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Všimněte si, jak se motiv cizí vůle promítá do triád karet: **Prvotní hřích** v Halo (vyvraždění Předchůdců), StarCraftu (Amonovo zotročení ras), Elden Ringu (vytržení Runy smrti) i Pathfinderu (rozsudek nad dítětem Areelu) pojmenovává okamžik, kdy někdo zasáhl do řádu a vypustil nákazu; **Ústřední dilema** se pak ptá, co boj s nákazou udělá s tím, kdo bojuje – ve StarCraftu doslova, zda lze bojovat s monstry, aniž se člověk sám stane monstrem.
+> Všimněte si, jak se motiv cizí vůle promítá do triád světů: **Prvotní hřích** v Halo (vyvraždění Předchůdců), StarCraftu (Amonovo zotročení ras), Elden Ringu (vytržení Runy smrti) i Pathfinderu (rozsudek nad dítětem Areelu) pojmenovává okamžik, kdy někdo zasáhl do řádu a vypustil nákazu; **Ústřední dilema** se pak ptá, co boj s nákazou udělá s tím, kdo bojuje – ve StarCraftu doslova, zda lze bojovat s monstry, aniž se člověk sám stane monstrem.
 
 ## Proč hry dělají z nákazy pravidlo
 

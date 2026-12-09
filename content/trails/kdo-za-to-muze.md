@@ -124,7 +124,7 @@ Když všech šest světů položíme vedle sebe, ukáže se, že rozhoduje mís
 
 K tomu se pojí [řízená mezera](/anatomie-herniho-lore/#rizena-mezera). Hlavní tajemství těchto světů leží přímo na otázce viny: v Pentimentu jméno skutečného vraha, v Pathologicu podstata moru, v Dragon Age existence Stvořitele, v Silent Hillu 2 pravý konec Jamesovy pouti. Kdyby Pentiment v epilogu vypsal jméno pachatele, ulevilo by se vám – a celý význam obětního beránka by se vytratil.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
 > Tři role se propisují i do karet světů. Dlaždice **Perspektiva hráče** odlišuje poutníka a psance na okraji (Dishonored, Silent Hill, Zaklínač) a svědka v soukolí (Pathologic) od vyšetřovatele (Pentiment) a vůdce frakcí (Dragon Age). A triáda **Prvotní hřích – Ústřední dilema – Hlavní tajemství** vždy ukazuje, z jaké staré oběti svět vyrostl, koho nutí obětovat dnes a kterou pravdu mu odmítá potvrdit.
 

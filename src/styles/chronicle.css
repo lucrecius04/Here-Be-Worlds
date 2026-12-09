@@ -2904,3 +2904,8 @@ html[data-theme='dark'] .ce__books li {
     display: none;
   }
 }
+
+/* Kam dál z kroniky bez štítku „Dočteno“ (2026-12-09, majitel): nadpis stojí sám */
+.ce__head {
+  padding-top: 2.25rem;
+}

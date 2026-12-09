@@ -133,9 +133,9 @@ Když všech pět světů položíme vedle sebe, ukáže se, že „hlasy mrtvý
 
 Všech pět světů přitom spojuje způsob, jakým archivy zacházejí s [prvotním hříchem](/anatomie-herniho-lore/#prvotni-hrich) a [řízenou mezerou](/anatomie-herniho-lore/#rizena-mezera). Každý archiv vede zpět k vědomému rozhodnutí konkrétních lidí – k Ryanově a Fontaineově přeměně lidského kódu ve zboží, ke svěření posádky stroji WAU, ke smazání databáze APOLLO Tedem Farem, k umlčení Oka Obyvateli Cizince i k loupeži africké květiny zakladateli Umbrelly. A zároveň žádný z těchto archivů neřekne všechno. Teoretik imaginárních světů Mark J. P. Wolf v knize *Building Imaginary Worlds* (2012) upozorňuje, že předpříběh funguje v nižším narativním rozlišení než hlavní děj a že nejsilnější světy zasévají **katalyzátory spekulace** – dost stop pro víc výkladů, ale ne dost k definitivnímu důkazu. Otevřené zůstává, zda má Oko vesmíru vědomí, zda je WAU jediná naděje života na Zemi, co je Nemesis nebo kým je ve skutečnosti Ada Wongová.
 
-> **Na kartě světa**
+> **Na stránce světa**
 >
-> Pozici živého vůči hlasům mrtvých najdete i na kartách těchto pěti světů. Většina z nich řadí **Perspektivu hráče** ke svědkovi a přeživšímu v soukolí (BioShock, SOMA, Resident Evil), zatímco Outer Wilds staví hrdinu do role vyšetřovatele a hledače pravdy a Horizon do role šampiona, který pravdu promění v čin. A **Hlavní tajemství** u všech pěti leží tam, kam žádný záznam nedosáhne: mnohovesmír v BioShocku, budoucnost WAU, povaha Nemesis, vědomí Oka vesmíru a skutečné jméno Ady Wongové.
+> Pozici živého vůči hlasům mrtvých najdete i na stránkách těchto pěti světů. Většina z nich řadí **Perspektivu hráče** ke svědkovi a přeživšímu v soukolí (BioShock, SOMA, Resident Evil), zatímco Outer Wilds staví hrdinu do role vyšetřovatele a hledače pravdy a Horizon do role šampiona, který pravdu promění v čin. A **Hlavní tajemství** u všech pěti leží tam, kam žádný záznam nedosáhne: mnohovesmír v BioShocku, budoucnost WAU, povaha Nemesis, vědomí Oka vesmíru a skutečné jméno Ady Wongové.
 
 ## Proč mrtví mluví nejhlasitěji právě ve hrách
 
