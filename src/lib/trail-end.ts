@@ -270,3 +270,18 @@ export function voyagesChart(): VoyagesChart {
     }));
   return { islands, routes };
 }
+
+/**
+ * Poznámky na okraj pro jednu esej: jen ty, jejichž jméno v textu (před Zdroji) opravdu stojí, aby do prohlížeče
+ * nešla zbytečná data. Teoretické zázemí prameny na okraji nemá (odkazovalo by samo na sebe).
+ */
+export function notesFor(markdown: string, opts: { sources?: boolean } = {}): EssayNote[] {
+  const text = markdown.split(/^## (?:Zdroje|Na čem putování stojí)\s*$/m)[0] ?? '';
+  const pool = opts.sources === false ? worldNotes : [...worldNotes, ...sourceNotes];
+  return pool.filter((n) =>
+    n.forms.some((f) => {
+      const w = f.split(' ')[0];
+      return text.includes(w.slice(0, Math.max(4, w.length - 2)));
+    }),
+  );
+}

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EssayPage from '../../components/essay/EssayPage';
 import raw from '../../../content/essays/teoreticke-zazemi.md?raw';
 import { worlds } from '../../lib/worlds';
+import { notesFor } from '../../lib/trail-end';
 
 const base = import.meta.env.BASE_URL;
 
@@ -10,6 +11,9 @@ const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\s*/);
 const meta = (key: string) =>
   fm ? new RegExp(`^${key}:\\s*(.+?)\\s*$`, 'm').exec(fm[1])?.[1]?.trim() : undefined;
 const markdown = fm ? raw.slice(fm[0].length).trim() : raw.trim();
+
+// Marginálie světů (2026-12-09, majitel): stejné jako v esejích putování.
+const notes = notesFor(markdown, { sources: false });
 
 const title = meta('title') ?? 'Teoretické zázemí';
 
@@ -31,5 +35,6 @@ const worldLinks = worlds
     kicker={meta('kicker')}
     tagline={meta('tagline')}
     worlds={worldLinks}
+    notes={notes}
   />
 </BaseLayout>

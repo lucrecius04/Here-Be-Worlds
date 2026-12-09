@@ -30,7 +30,7 @@ function wordPattern(word: string): string {
   return `${esc(word)}${end}`;
 }
 
-export type NotesState = { seen: Set<string>; chapter: number };
+export type NotesState = { seen: Set<string>; chapter: number; done?: boolean };
 export const newNotesState = (): NotesState => ({ seen: new Set(), chapter: 0 });
 
 export function remarkEssayNotes(notes: NoteForms[], state: NotesState) {
@@ -65,8 +65,12 @@ export function remarkEssayNotes(notes: NoteForms[], state: NotesState) {
       return out;
     };
     const walk = (node: MdNode) => {
-      if (node.type === 'heading' && node.depth === 2) state.chapter += 1;
-      if (!node.children || SKIP.has(node.type) || isMotto(node)) return;
+      if (node.type === 'heading' && node.depth === 2) {
+        state.chapter += 1;
+        // seznam literatury na konci (Anatomie a Teoretické zázemí ho nemají oddělený) se neoznačuje
+        if (/^Zdroje$/.test((node.children ?? []).map((c) => c.value ?? '').join('').trim())) state.done = true;
+      }
+      if (state.done || !node.children || SKIP.has(node.type) || isMotto(node)) return;
       const out: MdNode[] = [];
       for (const child of node.children) {
         if (child.type !== 'text' || !child.value) {
