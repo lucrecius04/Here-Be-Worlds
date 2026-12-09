@@ -1444,3 +1444,182 @@ html[data-theme='dark'] .tsea__caption-hint {
     margin-left: 0;
   }
 }
+
+/* Mapa plaveb, třetí kolo (2026-12-09): vždy jedna trasa; klik na ostrov otevře nabídku jeho plaveb,
+   seznam pod mapou jsou tlačítka (vybírají, neodvádějí) */
+.tsea__stage {
+  position: relative;
+}
+.tsea__isle {
+  outline: none;
+}
+.tsea__isle:focus-visible .tsea__land {
+  stroke: var(--color-accent);
+  stroke-width: calc(2.6px * var(--u));
+}
+.tsea__names text.is-hover {
+  font-weight: 500;
+  fill: var(--color-ink-muted);
+}
+html[data-theme='dark'] .tsea__names text.is-hover {
+  fill: var(--color-night-muted);
+}
+.tsea__menu {
+  position: absolute;
+  z-index: 3;
+  left: var(--mx);
+  top: calc(var(--my) + var(--mr));
+  margin-top: 0.6rem;
+  transform: translateX(-50%);
+  min-width: 14rem;
+  max-width: 19rem;
+  padding: 0.75rem 0 0.6rem;
+  background: var(--color-paper);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+  border-top: 2px solid var(--color-gold-ink);
+  font-family: var(--font-sans);
+}
+.tsea__menu.is-left {
+  transform: translateX(calc(-100% + 2.5rem));
+}
+.tsea__menu.is-right {
+  transform: translateX(-2.5rem);
+}
+.tsea__menu.is-up {
+  top: auto;
+  bottom: calc(100% - var(--my) + var(--mr));
+  margin: 0 0 0.6rem;
+}
+html[data-theme='dark'] .tsea__menu {
+  background: var(--color-night);
+  border-color: color-mix(in srgb, var(--color-night-ink) 22%, transparent);
+  border-top-color: var(--color-night-kicker);
+  color: var(--color-night-ink);
+}
+.tsea__menu-head {
+  margin: 0 1rem 0.45rem;
+  line-height: 1.25;
+}
+.tsea__menu-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.tsea__menu-count {
+  display: block;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+html[data-theme='dark'] .tsea__menu-count {
+  color: var(--color-night-muted);
+}
+.tsea__menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tsea__menu button {
+  display: block;
+  width: 100%;
+  padding: 0.4rem 1rem 0.4rem calc(1rem - 2px);
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+.tsea__menu button:hover,
+.tsea__menu button:focus-visible {
+  background: var(--color-band);
+  color: var(--color-accent);
+}
+html[data-theme='dark'] .tsea__menu button:hover,
+html[data-theme='dark'] .tsea__menu button:focus-visible {
+  background: var(--color-band);
+  color: var(--color-night-accent);
+}
+.tsea__menu button.is-on {
+  border-left-color: var(--color-gold-ink);
+  font-weight: 600;
+}
+.tsea__menu-world {
+  display: block;
+  margin: 0.45rem 1rem 0;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--color-line);
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+.tsea__menu-world:hover {
+  color: var(--color-accent);
+}
+html[data-theme='dark'] .tsea__menu-world {
+  color: var(--color-night-muted);
+  border-top-color: color-mix(in srgb, var(--color-night-ink) 18%, transparent);
+}
+.tsea__caption-go {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 1.25rem;
+}
+.tsea__essay {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.tsea__essay:hover {
+  text-decoration: underline;
+}
+/* seznam pod mapou: tlačítka vypadají jako dosavadní řádky */
+button.tsea__trail {
+  width: calc(100% + 0.6rem);
+  background: none;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  text-align: left;
+  cursor: pointer;
+}
+button.tsea__trail:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+html[data-theme='dark'] button.tsea__trail {
+  color: var(--color-ink);
+}
+@media (max-width: 620px) {
+  .tsea__menu {
+    min-width: 12rem;
+  }
+  .tsea__caption-go {
+    gap: 1rem;
+  }
+}
+/* na telefonu je mapa malá: nabídka leží přes spodek mapy po celé šířce (nevyjede přes nadpis) */
+@media (max-width: 620px) {
+  .tsea__menu,
+  .tsea__menu.is-up,
+  .tsea__menu.is-left,
+  .tsea__menu.is-right {
+    left: 0.5rem;
+    right: 0.5rem;
+    top: auto;
+    bottom: 0.5rem;
+    margin: 0;
+    transform: none;
+    max-width: none;
+    min-width: 0;
+  }
+}
