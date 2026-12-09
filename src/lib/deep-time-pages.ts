@@ -7,6 +7,7 @@ import { worlds, chapters } from './worlds';
 import { slugifyChronicleHeading } from './chronicle-toc';
 import { DEEP_TIME, type DeepWorld } from './deep-time';
 import { themeChapters, type ThemeChapter } from './theme-pages';
+import { worldWrecks } from './sea-wrecks';
 
 export type DeepTimeWorld = {
   id: string;
@@ -17,7 +18,20 @@ export type DeepTimeWorld = {
   deep: DeepWorld;
   /** Kotva časové osy ve Faktografii (?view=appendices#…). */
   anchor: string | null;
+  /** Vraky z Moře světů s výňatkem (klíč = `when` události): text a kotva v kronice nebo ve Faktografii. */
+  wrecks: Record<string, DeepWreck>;
 };
+
+export type DeepWreck = { title: string; excerpt: string; view: 'chronicle' | 'appendices'; anchor: string };
+
+function wrecksOf(id: string): Record<string, DeepWreck> {
+  const out: Record<string, DeepWreck> = {};
+  for (const w of worldWrecks(id)) {
+    if (!w.excerpt) continue;
+    out[w.key] = { title: w.title, excerpt: w.excerpt, view: w.source === 'faktografie' ? 'appendices' : 'chronicle', anchor: w.anchor };
+  }
+  return out;
+}
 
 const CHRONICLES = import.meta.glob('../../content/chronicles/*.md', {
   query: '?raw',
@@ -41,6 +55,7 @@ export const deepTimeWorlds: DeepTimeWorld[] = worlds
     number: w.number,
     deep: DEEP_TIME[w.id],
     anchor: timelineAnchor(w.chronicleSlug),
+    wrecks: wrecksOf(w.id),
   }));
 
 export const deepTimeChapters: ThemeChapter[] = themeChapters;

@@ -1316,3 +1316,660 @@ html[data-theme='dark'] .dt-ours__row * {
   font-family: var(--font-label);
   letter-spacing: 0;
 }
+
+/* ---------- Přehlednost (2026-12-10, rozbor „Hlubina času — rozbor a návrhy“, dávky A–F) ---------- */
+.dt-ix__row,
+.dt-share__row,
+.dt-slicebox li,
+.dt-foot {
+  --dt-hue: var(--dt-hue-l, var(--color-ink-muted));
+}
+
+html[data-theme='dark'] .dt-ix__row,
+html[data-theme='dark'] .dt-share__row,
+html[data-theme='dark'] .dt-slicebox li,
+html[data-theme='dark'] .dt-foot {
+  --dt-hue: var(--dt-hue-d, var(--color-ink-muted));
+}
+
+/* A · mřížka plnou vlasovou linkou a pásy po řádech jako vrstvy horniny */
+.dt-grid {
+  stroke-dasharray: none;
+  stroke-opacity: 0.7;
+}
+
+.dt-stratum {
+  fill: var(--color-ink);
+  opacity: 0.028;
+  pointer-events: none;
+}
+
+html[data-theme='dark'] .dt-stratum {
+  fill: white;
+  opacity: 0.035;
+}
+
+/* jméno u dna sloupce */
+.dt-foot {
+  transition:
+    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.dt-foot text {
+  font-family: var(--font-sans);
+  fill: var(--dt-hue);
+  paint-order: stroke;
+  stroke: var(--color-paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.dt-chart svg.has-focus .dt-foot:not(.is-focus),
+.dt-chart svg.has-slice .dt-foot:not(.is-hit),
+.dt-chart svg.has-slice .dt-core:not(.is-hit) {
+  opacity: 0.26;
+}
+
+.dt-foot.is-focus text {
+  font-weight: 700;
+}
+
+/* B · klíč jako anatomie sloupce */
+.dt-key {
+  display: grid;
+  grid-template-columns: minmax(0, 35rem) minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  align-items: center;
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--color-band);
+}
+
+.dt-key__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  --dt-hue: var(--color-ink-muted);
+}
+
+.dt-key__label line {
+  stroke: var(--color-ink-muted);
+  stroke-width: 0.8;
+}
+
+.dt-key__label text {
+  font-family: var(--font-label);
+  font-style: italic;
+  fill: var(--color-ink);
+}
+
+.dt-key__note {
+  fill: var(--color-ink-muted);
+}
+
+.dt-key__now {
+  fill: var(--color-ink-muted);
+  stroke: var(--color-band);
+  stroke-width: 1.5;
+}
+
+.dt-key .dt-myth {
+  fill: var(--color-band);
+}
+
+.dt-key .dt-crack,
+.dt-key .dt-part line,
+.dt-key .dt-unsure-line {
+  stroke: var(--color-band);
+}
+
+.dt-key .dt-later-end {
+  fill: var(--color-band);
+}
+
+.dt-key .dt-later-end.is-game {
+  fill: var(--dt-hue);
+}
+
+.dt-key__side {
+  display: grid;
+  gap: 1rem;
+  max-width: 24rem;
+  font: 400 0.9375rem/1.45 var(--font-text);
+  color: var(--color-ink);
+}
+
+.dt-key__side p {
+  margin: 0;
+}
+
+.dt-key__scale {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.dt-key__ruler {
+  flex: none;
+  width: 5rem;
+  height: auto;
+}
+
+.dt-key__ruler line {
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.dt-key__ruler text {
+  font: 400 10px var(--font-mono);
+  fill: var(--color-ink-muted);
+}
+
+.dt-key__slice {
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+.dt-key__more a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.22em;
+}
+
+.dt-sticky + .dt-key {
+  margin-top: 1.25rem;
+}
+
+/* C · řez napříč */
+.dt-gutter {
+  fill: transparent;
+  cursor: row-resize;
+  touch-action: pan-x;
+}
+
+.dt-scale__label {
+  pointer-events: none;
+}
+
+.dt-slice line {
+  stroke: var(--color-accent);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+}
+
+.dt-slice circle {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  pointer-events: none;
+}
+
+.dt-slicebox {
+  position: absolute;
+  z-index: 5;
+  width: min(21rem, 70vw);
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem 0.7rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-top: 2px solid var(--color-accent);
+  font: 400 0.8125rem/1.35 var(--font-sans);
+  color: var(--color-ink);
+}
+
+.dt-slicebox p {
+  margin: 0;
+}
+
+.dt-slicebox__head {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-accent);
+}
+
+.dt-slicebox__none,
+.dt-slicebox__more {
+  margin-top: 0.35rem !important;
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+.dt-slicebox ul {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dt-slicebox li {
+  display: grid;
+  gap: 0.05rem;
+  padding: 0.3rem 0 0.3rem 0.6rem;
+  border-left: 3px solid var(--dt-hue);
+}
+
+.dt-slicebox li + li {
+  margin-top: 0.25rem;
+}
+
+.dt-slicebox__name {
+  font-weight: 600;
+}
+
+.dt-slicebox__text {
+  font-family: var(--font-text);
+  color: var(--color-ink);
+}
+
+/* E · poznámky kartografa */
+.dt-notes {
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.dt-notes.is-hidden {
+  opacity: 0;
+}
+
+.dt-note text {
+  font-family: var(--font-text);
+  font-style: italic;
+  fill: var(--color-ink);
+  paint-order: stroke;
+  stroke: var(--color-paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.dt-note__name {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.dt-note__leader {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 0.8;
+}
+
+/* D · přepínač Graf · Rejstřík (vedle řazení, za svislou linkou) */
+.dt-view {
+  display: inline-flex;
+  gap: 1.25rem;
+  margin: 0 auto 0 -0.75rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--color-line);
+}
+
+.dt-view button {
+  appearance: none;
+  min-height: 2.25rem;
+  padding: 0.3rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: 500 0.875rem var(--font-sans);
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.dt-view button:hover,
+.dt-view button[aria-pressed='true'] {
+  color: var(--color-ink);
+}
+
+.dt-view button[aria-pressed='true'] {
+  border-bottom-color: var(--color-ink);
+}
+
+/* rejstřík hlubin */
+.dt-ix {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-ink);
+}
+
+.dt-ix__row button {
+  appearance: none;
+  display: grid;
+  grid-template-columns: minmax(10rem, 13rem) 15rem minmax(6.5rem, 9rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  width: 100%;
+  padding: 0.6rem 0.25rem 0.6rem 0.85rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: none;
+  text-align: left;
+  color: var(--color-ink);
+  cursor: pointer;
+  position: relative;
+}
+
+.dt-ix__row button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  bottom: 0.65rem;
+  width: 3px;
+  background: var(--dt-hue);
+}
+
+.dt-ix__row.is-hover button,
+.dt-ix__row button:focus-visible {
+  background: color-mix(in srgb, var(--dt-hue) 7%, transparent);
+}
+
+.dt-ix__row.is-picked button {
+  background: color-mix(in srgb, var(--dt-hue) 13%, transparent);
+}
+
+.dt-ix__name {
+  display: grid;
+  font: 600 0.9375rem/1.25 var(--font-sans);
+}
+
+.dt-ix__arch {
+  font: 400 0.8125rem var(--font-label);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+.dt-ix__strip {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dt-ix__axis {
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.dt-ix__part {
+  stroke: var(--color-paper);
+  stroke-width: 1;
+}
+
+.dt-ix__now {
+  fill: var(--dt-hue);
+  stroke: var(--color-paper);
+  stroke-width: 1.2;
+}
+
+.dt-ix__break rect {
+  fill: var(--color-paper);
+}
+
+.dt-ix__break line {
+  stroke: var(--color-ink-muted);
+  stroke-width: 0.8;
+}
+
+.dt-ix__depth {
+  font: 500 0.875rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-ix__text {
+  font: 400 0.9375rem/1.4 var(--font-text);
+}
+
+/* E · kolik dějin si zahraješ */
+.dt-share {
+  margin-top: 3.5rem;
+}
+
+.dt-share__key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.6rem 0 1rem;
+  font: 400 0.875rem var(--font-label);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+.dt-share__glyph {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-ink);
+}
+
+.dt-share__glyph.is-played {
+  background: var(--color-ink);
+}
+
+.dt-share__glyph.is-memory {
+  margin-left: 1rem;
+}
+
+.dt-share__chart {
+  margin: 0;
+}
+
+.dt-share__chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dt-share__tick line {
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.dt-share__tick text {
+  font-family: var(--font-mono);
+  fill: var(--color-ink-muted);
+}
+
+.dt-share__row {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s ease;
+}
+
+.dt-share__chart svg.has-focus .dt-share__row:not(.is-focus) {
+  opacity: 0.3;
+}
+
+.dt-share__name {
+  font-family: var(--font-sans);
+  fill: var(--color-ink);
+}
+
+.dt-share__row.is-focus .dt-share__name {
+  font-weight: 700;
+}
+
+.dt-share__span {
+  stroke: var(--dt-hue);
+  stroke-width: 2.4;
+  opacity: 0.55;
+}
+
+.dt-share__played {
+  fill: var(--dt-hue);
+}
+
+.dt-share__memory {
+  fill: var(--color-paper);
+  stroke: var(--dt-hue);
+  stroke-width: 1.6;
+}
+
+.dt-share__word {
+  font-family: var(--font-label);
+  font-style: italic;
+  fill: var(--color-ink-muted);
+}
+
+.dt-share__len {
+  font-family: var(--font-mono);
+  fill: var(--color-ink);
+  paint-order: stroke;
+  stroke: var(--color-paper);
+  stroke-width: 4px;
+}
+
+.dt-share__moments {
+  margin: 1rem 0 0;
+  max-width: 48rem;
+  font: 400 0.875rem/1.5 var(--font-sans);
+  color: var(--color-ink);
+}
+
+.dt-share__moments span {
+  font-family: var(--font-label);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+/* průřez světa: výňatek vraku */
+.dt-ev__excerpt {
+  display: block;
+  margin-top: 0.35rem;
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--dt-hue);
+  font: italic 400 0.875rem/1.45 var(--font-text);
+  color: var(--color-ink-muted);
+}
+
+.dt-ev__go {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font: 500 0.8125rem var(--font-sans);
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.22em;
+}
+
+@media (max-width: 1100px) {
+  .dt-ix__row button {
+    grid-template-columns: minmax(9rem, 12rem) 13rem minmax(0, 1fr);
+  }
+
+  .dt-ix__text {
+    grid-column: 1 / -1;
+  }
+}
+
+/* D · telefon: rejstřík jako řádky, graf posuvný do strany, rekordy vedle sebe */
+@media (max-width: 760px) {
+  .dt-records {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+  }
+
+  .dt-records > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .dt-records__value {
+    font-size: 1.5rem;
+  }
+
+  .dt-key {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+  }
+
+  .dt-key__svg {
+    max-width: 22rem;
+  }
+
+  .dt-toolbar {
+    gap: 0.25rem 1.25rem;
+  }
+
+  .dt-sort {
+    flex-basis: 100%;
+  }
+
+  .dt-view {
+    margin: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .dt-toolbar .dt-pickrow {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .dt-toolbar .dt-pick select {
+    min-width: 0;
+  }
+
+  .dt-scroll.is-wide {
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .dt-scroll.is-wide .dt-chart svg {
+    width: 100%;
+  }
+
+  .dt-ix__row button {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 0.75rem;
+    padding: 0.7rem 0 0.75rem 0.85rem;
+  }
+
+  .dt-ix__strip {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .dt-ix__depth {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    text-align: right;
+  }
+
+  .dt-ix__text {
+    grid-column: 1 / -1;
+    font-size: 0.875rem;
+  }
+
+  .dt-slicebox {
+    width: min(18rem, 78vw);
+  }
+}
+
+/* F · naše časová osa: tenčí zlom */
+.dt-break__edge.is-thin {
+  stroke-width: 0.8;
+  stroke: var(--color-ink-muted);
+}
+
+.dt-share__group line {
+  stroke: var(--color-ink-muted);
+  stroke-width: 1;
+}
+
+.dt-share__group text {
+  font-family: var(--font-label);
+  font-style: italic;
+  fill: var(--color-ink);
+}

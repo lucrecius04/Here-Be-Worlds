@@ -17,6 +17,8 @@ import {
   summarize,
   gameParts,
   laterParts,
+  roundYears,
+  yearsAt,
   type DeepEvent,
   type DeepKind,
   type GamePart,
@@ -26,10 +28,16 @@ import type { DeepTimeWorld } from '../../lib/deep-time-pages';
 import type { ThemeChapter } from '../../lib/theme-pages';
 import OurTimeline from './OurTimeline';
 import PartTip, { markOf, tipFor, type PartMark, type TipState } from './PartTip';
+import AnatomyKey from './AnatomyKey';
+import DeepIndex from './DeepIndex';
+import PlayedShare from './PlayedShare';
 import '../../styles/deep-time.css';
 
 type Props = { base: string; worlds: DeepTimeWorld[]; chapters: ThemeChapter[]; now: number };
 type Sort = 'depth' | 'archetype';
+type View = 'auto' | 'chart' | 'index';
+/** Řez napříč světy: hloubka v jednotkách grafu a strana stupnice, ze které čtenář řez vede. */
+type Slice = { y: number; side: 'l' | 'r' };
 
 const hue = (accent: { light: string; dark: string }) =>
   ({ '--dt-hue-l': accent.light, '--dt-hue-d': accent.dark }) as CSSProperties;
@@ -46,12 +54,12 @@ function geometry(compact: boolean, focusCount = 0, longestName = 0, hasLater = 
     const lz = hasLater ? 34 : 0;
     // Nad hladinou jen tolik místa, kolik potřebuje nejdelší jméno (a pozdější díly).
     const top = Math.round(18 + longestName * 7.4) + lz;
-    return { gutter: 80, pitch, col: Math.round(pitch * 0.5), top, groupGap: 0, label: 12.5, decade: 68, lz, ear: 3, ring: 2.6 };
+    return { gutter: 80, right: 0, pitch, col: Math.round(pitch * 0.5), top, groupGap: 0, label: 12.5, decade: 68, lz, ear: 3, ring: 2.6 };
   }
-  // V přehledu na telefonu se přesah rysky mezi úzké vrty nevejde: díl je jen tenká linka uvnitř období her.
+  // Na telefonu (od 2026-12-10) graf ve čitelném měřítku se jmény, posouvá se do stran; `right` = stupnice i vpravo.
   return compact
-    ? { gutter: 58, pitch: 7.6, col: 5, top: 36, groupGap: 5, label: 9.5, decade: 58, lz: 22, ear: 0, ring: 2 }
-    : { gutter: 132, pitch: 19, col: 11, top: 200, groupGap: 14, label: 10.5, decade: SCALE.decade, lz: 50, ear: 3, ring: 3 };
+    ? { gutter: 62, right: 50, pitch: 14, col: 8, top: 150, groupGap: 8, label: 10, decade: 62, lz: 26, ear: 2, ring: 2.2 }
+    : { gutter: 132, right: 76, pitch: 19, col: 11, top: 200, groupGap: 14, label: 10.5, decade: SCALE.decade, lz: 50, ear: 3, ring: 3 };
 }
 
 /**
@@ -96,6 +104,15 @@ function useCompact() {
   return compact;
 }
 
+/** Šířka jména v jednotkách grafu (odhad podle počtu znaků, Public Sans). */
+const nameLen = (name: string, size: number) => name.length * size * 0.56;
+
+function useTouch() {
+  const [touch, setTouch] = useState(false);
+  useEffect(() => setTouch(window.matchMedia('(hover: none)').matches), []);
+  return touch;
+}
+
 /** Nejhlubší umístěná událost slovy (u odhadu „řádově tisíce let“). */
 function deepLabel(sum: ReturnType<typeof summarize>, locale: Locale) {
   return sum.deepestEvent ? formatAgo(sum.deepestEvent, locale) : formatDuration(sum.deepest, locale);
@@ -122,6 +139,11 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
   const [only, setOnly] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
+  const [view, setView] = useState<View>('auto');
+  const [slice, setSlice] = useState<Slice | null>(null);
+  const touch = useTouch();
+  // Na telefonu je výchozí Rejstřík hlubin, na počítači graf.
+  const listView = view === 'index' || (view === 'auto' && compact);
   const panelRef = useRef<HTMLElement>(null);
   // Odkaz s ?svet=<id> (např. z vraku na Moři světů) rovnou otevře průřez světa.
   useEffect(() => {
@@ -179,7 +201,8 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
       prev = w.chapterId;
     }
     // Na telefonu s jedním archetypem drží graf šířku displeje, takže se nezvětšuje.
-    return { sorted, xs, groups, width: compact && focusOn ? Math.max(x + 8, 390) : x + 8 };
+    const colsEnd = compact && focusOn ? Math.max(x + 8, 390) : x + 8;
+    return { sorted, xs, groups, colsEnd, width: colsEnd + g.right };
   }, [shown, sort, g, chapterOrder, compact, focusOn]);
 
   const MEASURED_HEIGHT = measuredHeight(g.decade);
@@ -191,6 +214,95 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
 
   const focus = picked ?? hover;
   const active = items.find((w) => w.id === focus) ?? null;
+
+  // Řez napříč: události všech světů, které leží v hloubce řezu (± 7 jednotek grafu).
+  const sliceYears = slice ? yearsAt(slice.y - g.top, g.decade) : null;
+  const sliceHits = useMemo(() => {
+    if (!slice || sliceYears === null) return [];
+    const out: Array<{ w: (typeof items)[number]; e: DeepEvent; y: number }> = [];
+    for (const w of layout.sorted) {
+      for (const e of w.deep.events) {
+        const m = agoMid(e.ago);
+        if (e.after !== undefined || m === null || m <= 0) continue;
+        const y = g.top + depthY(m, g.decade);
+        if (Math.abs(y - slice.y) <= 7) out.push({ w, e, y });
+      }
+    }
+    return out;
+  }, [slice, sliceYears, layout.sorted, g]);
+  const sliceIds = new Set(sliceHits.map((h) => h.w.id));
+  const sliceAt = (ev: { clientY: number }, side: 'l' | 'r') => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const r = svg.getBoundingClientRect();
+    const y = ((ev.clientY - r.top) * height) / r.height;
+    const max = g.top + MEASURED_HEIGHT;
+    setSlice(y < g.top + 1 || y > max ? null : { y, side });
+  };
+  // Na dotyku řez zavře klepnutí mimo stupnici.
+  useEffect(() => {
+    if (!slice) return;
+    const close = (e: PointerEvent) => {
+      if (!(e.target as Element).closest('.dt-gutter, .dt-slicebox')) setSlice(null);
+    };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
+  }, [slice]);
+  const showNotes = !compact && !listView && sort === 'depth' && !focus && !slice;
+
+  // Jméno u dna sloupce (dávka A): pod nejhlubší událostí, svisle jako jméno nahoře; vynechá se, kde by
+  // narazilo na mýtické kroužky nebo spodek grafu.
+  const footSize = g.label - 0.5;
+  const footOf = (w: (typeof items)[number]) => {
+    const yEnd = w.sum.deepest > 0 ? Y(w.sum.deepest) : g.top;
+    const y0 = yEnd + (w.sum.deepest > 0 ? 7 : 8);
+    const len = nameLen(t(w.title, locale), footSize);
+    const limit = w.deep.events.some((e) => e.ago === 'myth') ? mythY(0) - 8 : g.top + MYTH_TOP + SCALE.myth - 4;
+    return y0 + len > limit ? null : { y0, len };
+  };
+
+  // Poznámky kartografa (dávka E): jen na počítači, při řazení podle hloubky a bez výběru.
+  const notes = useMemo(() => {
+    if (compact || sort !== 'depth') return [];
+    const xOf = (id: string) => layout.xs.get(id);
+    const out: Array<{ key: string; name: string; text: string; x: number; y: number; anchor: 'start' | 'end'; leader: string | null }> = [];
+    const width = 34; // znaků na řádek
+    const me = items.find((w) => w.id === 'mass-effect');
+    const xm = xOf('mass-effect');
+    const leftmostShallow = layout.sorted.findIndex((w) => w.sum.deepest < 10 ** SCALE.abyssLog);
+    if (me && xm !== undefined && leftmostShallow > 0) {
+      const tx = g.gutter + (leftmostShallow + 1) * g.pitch + 6;
+      const ty = Y(10 ** 6.45);
+      out.push({ key: 'me', name: t(me.title, locale), text: uiT('deepTime.noteMass', locale), x: tx, y: ty, anchor: 'start', leader: null });
+    }
+    const nier = items.find((w) => w.id === 'nier-automata');
+    const xn = xOf('nier-automata');
+    if (nier && xn !== undefined && leftmostShallow > 0) {
+      const tx = g.gutter + (leftmostShallow + 15) * g.pitch + 6;
+      const ty = Y(10 ** 6.45);
+      out.push({ key: 'nier', name: t(nier.title, locale), text: uiT('deepTime.noteNier', locale), x: tx, y: ty, anchor: 'start', leader: null });
+    }
+    const pat = items.find((w) => w.id === 'pathologic');
+    const xp = xOf('pathologic');
+    if (pat && xp !== undefined) {
+      const tx = xp + g.col + 3;
+      const ty = Y(2.2e4);
+      out.push({ key: 'pat', name: t(pat.title, locale), text: uiT('deepTime.notePatho', locale), x: tx, y: ty, anchor: 'end', leader: `M${tx},${g.top + 4} V${ty - 15}` });
+    }
+    return out.map((n) => {
+      const words = n.text.split(' ');
+      const lines: string[] = [];
+      let line = '';
+      for (const wd of words) {
+        if ((line + ' ' + wd).trim().length > width && line) {
+          lines.push(line);
+          line = wd;
+        } else line = (line + ' ' + wd).trim();
+      }
+      if (line) lines.push(line);
+      return { ...n, lines };
+    });
+  }, [compact, sort, layout, items, locale, g]);
 
   const records = useMemo(() => {
     const deepest = Math.max(...items.map((w) => w.sum.deepest));
@@ -246,6 +358,13 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
             </button>
           ))}
         </div>
+        <div className="dt-view" role="group" aria-label={uiT('deepTime.viewLabel', locale)}>
+          {(['chart', 'index'] as const).map((key) => (
+            <button key={key} type="button" aria-pressed={(key === 'index') === listView} onClick={() => setView(key)}>
+              {uiT(key === 'chart' ? 'deepTime.viewChart' : 'deepTime.viewIndex', locale)}
+            </button>
+          ))}
+        </div>
         <div className="dt-pickrow">
         <label className="dt-pick">
           <span className="visually-hidden">{uiT('deepTime.pick', locale)}</span>
@@ -267,7 +386,7 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
         ) : null}
         </div>
       </div>
-      {compact && sort === 'archetype' ? (
+      {compact && sort === 'archetype' && !listView ? (
         <div className="dt-only" role="group" aria-label={uiT('deepTime.onlyLabel', locale)}>
           <button type="button" aria-pressed={!only} onClick={() => setOnly(null)}>
             {uiT('deepTime.onlyAll', locale)}
@@ -281,13 +400,28 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
         </div>
       ) : null}
       </div>
-      <Legend locale={locale} />
+      <AnatomyKey locale={locale} base={base} compact={compact} touch={touch} />
 
       <div className={`dt-layout${active && picked ? ' has-panel' : ''}`}>
         <div className="dt-main">
+        {listView ? (
+          <DeepIndex
+            items={layout.sorted}
+            chapters={chapters}
+            locale={locale}
+            picked={picked}
+            hover={hover}
+            onPick={setPicked}
+            onHover={setHover}
+            mythLabel={uiT('deepTime.myth', locale)}
+            noDatesLabel={uiT('deepTime.noDatesShort', locale)}
+          />
+        ) : (
+        <div className={`dt-scroll${compact && !focusOn ? ' is-wide' : ''}`}>
         <figure
           className="dt-chart"
           ref={figRef}
+          style={compact && !focusOn ? { width: `${layout.width}px` } : undefined}
           onMouseLeave={() => {
             setHover(null);
             setTip(null);
@@ -296,7 +430,7 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
           <svg
             ref={svgRef}
             viewBox={`0 0 ${layout.width} ${height}`}
-            className={focus ? 'has-focus' : undefined}
+            className={slice ? 'has-slice' : focus ? 'has-focus' : undefined}
             role="group"
             aria-label={uiT('deepTime.chartLabel', locale)}
           >
@@ -320,20 +454,26 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
             </defs>
 
             {/* hlubina: tmavne dolů, pod ní mýtický čas v mlze */}
-            <rect x={g.gutter - 6} y={g.top} width={layout.width - g.gutter + 6} height={MEASURED_HEIGHT} fill="url(#dt-abyss)" />
-            <rect className="dt-myth-band" x={g.gutter - 6} y={g.top + MYTH_TOP} width={layout.width - g.gutter + 6} height={SCALE.myth} />
-            <rect x={g.gutter - 6} y={g.top + MYTH_TOP} width={layout.width - g.gutter + 6} height={SCALE.myth} fill="url(#dt-fog)" />
+            <rect x={g.gutter - 6} y={g.top} width={layout.colsEnd - g.gutter + 6} height={MEASURED_HEIGHT} fill="url(#dt-abyss)" />
+            {/* pásy po řádech jako vrstvy horniny: každý druhý řád o tón tmavší */}
+            {DECADES.filter((d) => d % 2 === 1 && d !== SCALE.detailLog).map((d) => {
+              const a = Y(10 ** d);
+              const b = Y(10 ** Math.min(d + 1, SCALE.maxLog));
+              return <rect key={`s${d}`} className="dt-stratum" x={g.gutter - 6} y={a} width={layout.colsEnd - g.gutter + 6} height={b - a} />;
+            })}
+            <rect className="dt-myth-band" x={g.gutter - 6} y={g.top + MYTH_TOP} width={layout.colsEnd - g.gutter + 6} height={SCALE.myth} />
+            <rect x={g.gutter - 6} y={g.top + MYTH_TOP} width={layout.colsEnd - g.gutter + 6} height={SCALE.myth} fill="url(#dt-fog)" />
 
             {/* stupnice */}
             <g className="dt-scale" aria-hidden="true">
-              <rect className="dt-subyear" x={g.gutter - 6} y={g.top} width={layout.width - g.gutter + 6} height={SCALE.subYear} />
+              <rect className="dt-subyear" x={g.gutter - 6} y={g.top} width={layout.colsEnd - g.gutter + 6} height={SCALE.subYear} />
               {DECADES.map((d) => {
                 // V propasti na telefonu jen milion a miliarda.
                 if (compact && d > SCALE.detailLog && d !== 6 && d !== 9) return null;
                 const y = Y(10 ** d);
                 return (
                   <g key={d}>
-                    <line className="dt-grid" x1={g.gutter - 6} x2={layout.width} y1={y} y2={y} />
+                    <line className="dt-grid" x1={g.gutter - 6} x2={layout.colsEnd} y1={y} y2={y} />
                     <text
                       className="dt-scale__label"
                       x={g.gutter - 12}
@@ -344,6 +484,16 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
                     >
                       {uiT(compact ? `${DECADE_KEYS[d]}s` : DECADE_KEYS[d], locale)}
                     </text>
+                    {g.right ? (
+                      <text
+                        className="dt-scale__label"
+                        x={layout.colsEnd + 10}
+                        y={y + (d === SCALE.detailLog ? 6.5 : d === SCALE.abyssLog ? 0.5 : 3.5)}
+                        fontSize={g.label}
+                      >
+                        {uiT(`${DECADE_KEYS[d]}s`, locale)}
+                      </text>
+                    ) : null}
                   </g>
                 );
               })}
@@ -406,6 +556,8 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
                 ...w.later.map((l, i) => markOf(`l${i}`, g.top - heights[i], l.e, true)),
               ];
               const tipKeys = tip?.id === w.id ? tip.keys : [];
+              const foot = footOf(w);
+              const threadFrom = foot ? foot.y0 + foot.len + 5 : Math.max(yEnd, g.top) + 2;
               const label = `${t(w.title, locale)}: ${
                 w.sum.noDates ? uiT('deepTime.noDatesShort', locale) : deepLabel(w.sum, locale)
               }`;
@@ -413,7 +565,7 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
               return (
                 <g
                   key={w.id}
-                  className={`dt-core${isFocus ? ' is-focus' : ''}${picked === w.id ? ' is-picked' : ''}`}
+                  className={`dt-core${isFocus ? ' is-focus' : ''}${picked === w.id ? ' is-picked' : ''}${sliceIds.has(w.id) ? ' is-hit' : ''}`}
                   style={{ ...hue(w.accent), transform: `translate(${x}px, 0)` }}
                   role="button"
                   tabIndex={0}
@@ -440,11 +592,9 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
                   }}
                 >
                   <rect className="dt-hit" x={-(g.pitch - g.col) / 2} y={0} width={g.pitch} height={height} />
-                  {!compact || focusOn ? (
-                    <text className="dt-name" transform={`translate(${g.col / 2 + 3.5}, ${g.top - 10 - g.lz}) rotate(-90)`} fontSize={g.label + 0.5}>
-                      {t(w.title, locale)}
-                    </text>
-                  ) : null}
+                  <text className="dt-name" transform={`translate(${g.col / 2 + 3.5}, ${g.top - 10 - g.lz}) rotate(-90)`} fontSize={g.label + 0.5}>
+                    {t(w.title, locale)}
+                  </text>
                   <g className="dt-drill" style={{ transformOrigin: `0px ${g.top}px`, animationDelay: `${layout.sorted.indexOf(w) * 22}ms` }}>
                   {/* vrstvy dějin */}
                   {layers.map(([a, b], i) => (
@@ -500,13 +650,13 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
                       r={g.ring + (tipKeys.includes(`l${i}`) ? 1.2 : 0)}
                     />
                   ))}
-                  {/* mýtický čas */}
-                  {myths.length || w.sum.noDates ? (
+                  {/* mýtický čas: nit začíná pod jménem u dna */}
+                  {(myths.length || w.sum.noDates) && threadFrom < (myths.length ? mythY(0) - 4 : g.top + MYTH_TOP - 4) - 3 ? (
                     <line
                       className="dt-thread"
                       x1={g.col / 2}
                       x2={g.col / 2}
-                      y1={Math.max(yEnd, g.top) + 2}
+                      y1={threadFrom}
                       y2={myths.length ? mythY(0) - 4 : g.top + MYTH_TOP - 4}
                     />
                   ) : null}
@@ -543,7 +693,7 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
               const y0 = g.top + b0 + 3;
               const y1 = g.top + b1 - 3;
               const x0 = g.gutter - 6;
-              const x1 = layout.width;
+              const x1 = layout.colsEnd;
               const step = compact ? 8 : 12;
               const amp = compact ? 2.5 : 3.5;
               const zig = (y: number) => {
@@ -577,15 +727,93 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
               );
             })()}
 
+            {/* jména u dna sloupců (nad zlomem stupnice, aby je nepřekryl) */}
+            <g className="dt-feet" aria-hidden="true">
+              {layout.sorted.map((w) => {
+                const f = footOf(w);
+                if (!f) return null;
+                const x = layout.xs.get(w.id) ?? 0;
+                return (
+                  <g
+                    key={w.id}
+                    className={`dt-foot${focus === w.id ? ' is-focus' : ''}${sliceIds.has(w.id) ? ' is-hit' : ''}`}
+                    style={{ ...hue(w.accent), transform: `translate(${x}px, 0)` }}
+                  >
+                    <text transform={`translate(${g.col / 2 + 3.4}, ${f.y0}) rotate(-90)`} textAnchor="end" fontSize={footSize}>
+                      {t(w.title, locale)}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+
+            {/* poznámky kartografa */}
+            <g className={`dt-notes${showNotes ? '' : ' is-hidden'}`} aria-hidden={!showNotes}>
+              {notes.map((n) => (
+                <g key={n.key} className="dt-note">
+                  {n.leader ? <path className="dt-note__leader" d={n.leader} /> : null}
+                  <text x={n.x} y={n.y} textAnchor={n.anchor} fontSize={12.5}>
+                    <tspan className="dt-note__name">{n.name}</tspan>
+                    {n.lines.map((l, i) => (
+                      <tspan key={i} x={n.x} dy={15.5}>
+                        {l}
+                      </tspan>
+                    ))}
+                  </text>
+                </g>
+              ))}
+            </g>
+
+            {/* řez napříč: linka přes všechny sloupce a značky událostí v té hloubce */}
+            {slice ? (
+              <g className="dt-slice" aria-hidden="true">
+                <line x1={g.gutter - 6} x2={layout.colsEnd} y1={slice.y} y2={slice.y} />
+                {sliceHits.map((h, i) => (
+                  <circle key={i} cx={(layout.xs.get(h.w.id) ?? 0) + g.col / 2} cy={h.y} r={compact ? 3.4 : 4.6} />
+                ))}
+              </g>
+            ) : null}
+            {/* stupnice vlevo a vpravo: najetí vede řez */}
+            {(['l', 'r'] as const).map((side) =>
+              side === 'r' && !g.right ? null : (
+                <rect
+                  key={side}
+                  className="dt-gutter"
+                  x={side === 'l' ? 0 : layout.colsEnd + 2}
+                  y={g.top}
+                  width={side === 'l' ? g.gutter - 8 : g.right - 2}
+                  height={MEASURED_HEIGHT}
+                  onPointerMove={(e) => sliceAt(e, side)}
+                  onPointerDown={(e) => sliceAt(e, side)}
+                  onPointerLeave={(e) => {
+                    if (e.pointerType === 'mouse') setSlice(null);
+                  }}
+                />
+              ),
+            )}
+
             {/* hladina: teď */}
-            <line className="dt-surface" x1={g.gutter - 6} x2={layout.width} y1={g.top} y2={g.top} />
+            <line className="dt-surface" x1={g.gutter - 6} x2={layout.colsEnd} y1={g.top} y2={g.top} />
             <text className="dt-scale__now" x={g.gutter - 12} y={g.top + 4} textAnchor="end" fontSize={g.label}>
               {uiT('deepTime.now', locale)}
             </text>
           </svg>
           {tip ? <PartTip tip={tip} locale={locale} accent={items.find((w) => w.id === tip.id)?.accent} /> : null}
+          {slice ? (
+            <SliceBox
+              years={sliceYears}
+              hits={sliceHits}
+              side={slice.side}
+              top={(slice.y / height) * 100}
+              edge={((slice.side === 'l' ? g.gutter : layout.width - layout.colsEnd) / layout.width) * 100}
+              locale={locale}
+            />
+          ) : null}
         </figure>
-        <OurTimeline worlds={items} chapterOrder={sort === 'archetype' ? chapterOrder : undefined} now={now} locale={locale} compact={compact} picked={picked} onPick={setPicked} />
+        </div>
+        )}
+        <PlayedShare items={items} locale={locale} compact={compact} picked={picked} hover={hover} onPick={setPicked} onHover={setHover} />
+        <OurTimeline worlds={items} chapterOrder={sort === 'archetype' ? chapterOrder : undefined} now={now} locale={locale} compact={compact} picked={picked} onPick={setPicked} hover={hover} onHover={setHover} />
         </div>
 
         <aside className="dt-panel" aria-live="polite" ref={panelRef}>
@@ -598,30 +826,43 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
   );
 }
 
-/** Jediná legenda pro oba grafy (vrty i naši časovou osu). */
-function Legend({ locale }: { locale: Locale }) {
-  const rows: Array<[string, string]> = [
-    ['played', 'deepTime.legendPlayed'],
-    ['layers', 'deepTime.legendLayers'],
-    ['seam', 'deepTime.legendSeam'],
-    ['unsure', 'deepTime.legendUnsure'],
-    ['now', 'deepTime.legendNow'],
-    ['later', 'deepTime.legendLater'],
-    ['myth', 'deepTime.legendMyth'],
-    ['cycle', 'deepTime.legendCycle'],
-  ];
+/** Řez napříč světy: hloubka a události všech světů, které v ní leží. */
+function SliceBox({
+  years,
+  hits,
+  side,
+  top,
+  edge,
+  locale,
+}: {
+  years: number | null;
+  hits: Array<{ w: DeepTimeWorld; e: DeepEvent; y: number }>;
+  side: 'l' | 'r';
+  top: number;
+  edge: number;
+  locale: Locale;
+}) {
+  const MAX = 6;
+  const head = years === null ? uiT('deepTime.sliceBreak', locale) : `${formatDuration(roundYears(years), locale)} ${uiT('deepTime.ago', locale)}`;
   return (
-    <div className="dt-legend">
-      <h2 className="visually-hidden">{uiT('deepTime.howTo', locale)}</h2>
-      <ul>
-        {rows.map(([key, label]) => (
-          <li key={key}>
-            {key === 'cycle' ? <CycleIcon /> : <span className={`dt-glyph dt-glyph--${key}`} aria-hidden="true" />}
-            <span>{uiT(label, locale)}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="dt-legend__note">{uiT('deepTime.legendLog', locale)}</p>
+    <div
+      className={`dt-slicebox dt-slicebox--${side}`}
+      style={{ top: `${top}%`, [side === 'l' ? 'left' : 'right']: `calc(${edge}% + 0.5rem)` } as CSSProperties}
+      role="status"
+    >
+      <p className="dt-slicebox__head">{head}</p>
+      {years !== null && !hits.length ? <p className="dt-slicebox__none">{uiT('deepTime.sliceNone', locale)}</p> : null}
+      {hits.length ? (
+        <ul>
+          {hits.slice(0, MAX).map((h, i) => (
+            <li key={i} style={hue(h.w.accent)}>
+              <span className="dt-slicebox__name">{t(h.w.title, locale)}</span>
+              <span className="dt-slicebox__text">{h.e.text}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {hits.length > MAX ? <p className="dt-slicebox__more">{uiT('deepTime.sliceMore', locale).replace('{n}', String(hits.length - MAX))}</p> : null}
     </div>
   );
 }
@@ -658,17 +899,29 @@ function WorldPanel({
       : '';
   // Od hladiny dolů: přítomnost nahoře, nejstarší dole (jako vrt).
   const down = world.deep.events.filter((e) => e.after === undefined).slice().reverse();
-  const row = (e: DeepEvent, i: number) => (
-    <li key={i} className={`dt-ev dt-ev--${e.kind}${e.ago === 'myth' ? ' is-myth' : ''}${e.ago === null ? ' is-undated' : ''}`}>
-      <span className="dt-ev__depth">{formatAgo(e, locale)}</span>
-      <span className="dt-ev__body">
-        <span className="dt-ev__when">
-          <KindMark kind={e.kind} /> {e.when}
+  const row = (e: DeepEvent, i: number) => {
+    // Vrak z Moře světů: výňatek z kroniky a odkaz na místo, odkud je (dávka E).
+    const wr = world.wrecks[e.when];
+    return (
+      <li key={i} className={`dt-ev dt-ev--${e.kind}${e.ago === 'myth' ? ' is-myth' : ''}${e.ago === null ? ' is-undated' : ''}`}>
+        <span className="dt-ev__depth">{formatAgo(e, locale)}</span>
+        <span className="dt-ev__body">
+          <span className="dt-ev__when">
+            <KindMark kind={e.kind} /> {e.when}
+          </span>
+          <span className="dt-ev__text">{e.text}</span>
+          {wr ? (
+            <>
+              <span className="dt-ev__excerpt">{wr.excerpt}</span>
+              <a className="dt-ev__go" href={withBase(base, `/worlds/${world.id}/?view=${wr.view}${wr.anchor ? `#${wr.anchor}` : ''}`)}>
+                {uiT(wr.view === 'appendices' ? 'world.deepToTimeline' : 'world.deepToChronicle', locale)}
+              </a>
+            </>
+          ) : null}
         </span>
-        <span className="dt-ev__text">{e.text}</span>
-      </span>
-    </li>
-  );
+      </li>
+    );
+  };
   return (
     <div className="dt-world" style={hue(world.accent)}>
       <div className="dt-world__top">

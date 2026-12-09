@@ -178,3 +178,6 @@ Co Moře dnes umí a proč, je v `CLAUDE.md` (řádek `/more-svetu/`), v `docs/m
 - **Nápady odložené:** vyplutí plavby od růžice, Tři tváře i mimo plavbu, Moře v hlavičce webu (zatím ne, majitel), zvuk až bude jádro hotové.
 - **Když by vadilo:** zbylá krátká zadrhnutí při přiblížení na S22 (stálá podkladová vrstva celé mapy, větší zásah).
 
+## Hlubina času — přehlednost (2026-12-10)
+
+Rozbor „Hlubina času — rozbor a návrhy“ (Claude Docs, https://claude.ai/artifact/NCTostbpNfTvn7oTdBMbQB); majitel schválil všechny dávky A–F a jsou na webu (popis v CLAUDE.md u `/hlubina-casu/`). Z rozboru odloženo: malý vodorovný pás Hlubiny nahoře v průřezu světa (vedle je sloupec v grafu; podklady `deepBand` pro 43 světů by zvětšily stránku) a jemnější odlišení rysky dílu, praskliny a zlomu (při kontrole se nepletly).

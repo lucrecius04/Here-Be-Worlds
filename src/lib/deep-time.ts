@@ -150,6 +150,28 @@ export function depthY(years: number, decade = SCALE.decade): number {
   return detail + brk + (l - SCALE.abyssLog) * decade * SCALE.abyssShare;
 }
 
+/**
+ * Opak `depthY`: kolik let leží v dané hloubce pod hladinou (jednotky SVG). Ve zlomu stupnice vrací `null`
+ * (mezi 100 000 lety a milionem žádný svět neleží a stupnice tam neměří). Řez napříč světy.
+ */
+export function yearsAt(y: number, decade = SCALE.decade): number | null {
+  if (y <= 0) return 0;
+  if (y <= SCALE.subYear) return (y / SCALE.subYear) ** 2;
+  const detailEnd = SCALE.subYear + SCALE.detailLog * decade;
+  if (y <= detailEnd) return 10 ** ((y - SCALE.subYear) / decade);
+  const brk = decade * SCALE.breakShare;
+  if (y < detailEnd + brk) return null;
+  return 10 ** Math.min(SCALE.maxLog, SCALE.abyssLog + (y - detailEnd - brk) / (decade * SCALE.abyssShare));
+}
+
+/** Zaokrouhlení na kulaté číslo pro popisek hloubky (1 500, 20 000, 3 miliony). */
+export function roundYears(years: number): number {
+  if (years < 1) return years;
+  const p = 10 ** Math.floor(Math.log10(years));
+  const step = years / p < 3 ? p / 2 : p;
+  return Math.max(1, Math.round(years / step) * step);
+}
+
 /** Zlom stupnice: od–do v jednotkách SVG pod hladinou. */
 export const breakZone = (decade = SCALE.decade) => [depthY(10 ** SCALE.detailLog, decade), depthY(10 ** SCALE.abyssLog, decade)] as const;
 

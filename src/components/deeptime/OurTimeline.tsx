@@ -12,6 +12,9 @@ type Props = {
   compact: boolean;
   picked: string | null;
   onPick: (id: string | null) => void;
+  /** Sdílené najetí s horním grafem: řádek rozsvítí sloupec téhož světa a naopak. */
+  hover: string | null;
+  onHover: (id: string | null) => void;
   /** Při řazení podle archetypu: pořadí archetypů. */
   chapterOrder?: Map<string, number>;
 };
@@ -26,12 +29,14 @@ const FUTURE = 4.7;
  * Minulost má stejný zlom jako vrty nahoře: do 100 000 let od dneška podrobně po řádech,
  * pak přetržená linka a stlačená propast od milionu let (vzdálené světy a éry našeho světa).
  */
+/** Propast je tu užší než nahoře: sahá do ní jen pět světů (2026-12-10). */
+const ABYSS = 0.17;
 const PAST_UNITS =
-  SCALE.detailLog + SCALE.breakShare + (PAST - SCALE.abyssLog) * SCALE.abyssShare;
+  SCALE.detailLog + SCALE.breakShare + (PAST - SCALE.abyssLog) * ABYSS;
 /** Kulaté roky na stupnici (na telefonu jen čtyři) a v propasti vzdálenost slovy. */
 const TICK_YEARS = [-8000, 1000, 1900, 2000, 2050, 2100, 3000, 12000];
 const TICK_YEARS_COMPACT = [-8000, 1900, 2100, 12000];
-const DEEP_TICKS = [6, 9];
+const DEEP_TICKS = [9];
 
 /** Rok na stupnici: „1900“, „12 000“, „−8 000“. */
 function yearLabel(year: number, locale: Locale): string {
@@ -43,7 +48,7 @@ function pastUnits(log: number): number {
   const l = Math.min(log, PAST);
   if (l <= SCALE.detailLog) return l;
   if (l < SCALE.abyssLog) return SCALE.detailLog + ((l - SCALE.detailLog) / (SCALE.abyssLog - SCALE.detailLog)) * SCALE.breakShare;
-  return SCALE.detailLog + SCALE.breakShare + (l - SCALE.abyssLog) * SCALE.abyssShare;
+  return SCALE.detailLog + SCALE.breakShare + (l - SCALE.abyssLog) * ABYSS;
 }
 
 /** Krátký popisek roku na stupnici: zaokrouhlený na dvě platné číslice u let před n. l. */
@@ -61,15 +66,14 @@ function tickLabel(year: number, locale: Locale): string {
  * Vlevo minulost, vpravo budoucnost, obojí logaritmicky podle vzdálenosti od dneška;
  * každý svět je vodorovný vrt od nejstarší datované události po svou přítomnost.
  */
-export default function OurTimeline({ worlds, now, locale, compact, picked, onPick, chapterOrder }: Props) {
-  const [hover, setHover] = useState<string | null>(null);
+export default function OurTimeline({ worlds, now, locale, compact, picked, onPick, hover, onHover: setHover, chapterOrder }: Props) {
   const [tip, setTip] = useState<TipState | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const figRef = useRef<HTMLElement>(null);
   // `ear` = přesah rysky dílu nad a pod vrt (jako u vrtů nahoře), `ring` = kroužek pozdějšího dílu.
   const g = compact
     ? { width: 390, gutter: 100, top: 54, row: 19, bar: 4, label: 8.5, zone: 6, bottom: 40, ear: 2, ring: 2 }
-    : { width: 1000, gutter: 156, top: 52, row: 24, bar: 6, label: 11, zone: 10, bottom: 84, ear: 3, ring: 3 };
+    : { width: 1000, gutter: 156, top: 132, row: 24, bar: 6, label: 11, zone: 10, bottom: 22, ear: 3, ring: 3 };
   const plot = g.width - g.gutter - 12;
   const decade = (plot - 2 * g.zone) / (PAST_UNITS + FUTURE);
   const center = g.gutter + g.zone + PAST_UNITS * decade;
@@ -142,10 +146,10 @@ export default function OurTimeline({ worlds, now, locale, compact, picked, onPi
 
           {/* minulost a budoucnost */}
           <rect className="dt-ours__past" x={g.gutter} y={g.top - 8} width={center - g.gutter} height={rows.length * g.row + 16} />
-          <text className="dt-ours__side" x={g.gutter} y={compact ? 30 : 14} fontSize={g.label}>
+          <text className="dt-ours__side" x={compact ? g.gutter : center - 58} y={compact ? 30 : 15} textAnchor={compact ? 'start' : 'end'} fontSize={g.label}>
             ← {uiT('deepTime.past', locale)}
           </text>
-          <text className="dt-ours__side" x={g.width - 12} y={compact ? 30 : 14} textAnchor="end" fontSize={g.label}>
+          <text className="dt-ours__side" x={compact ? g.width - 12 : center + 58} y={compact ? 30 : 15} textAnchor={compact ? 'end' : 'start'} fontSize={g.label}>
             {uiT('deepTime.future', locale)} →
           </text>
 
@@ -179,10 +183,11 @@ export default function OurTimeline({ worlds, now, locale, compact, picked, onPi
                 </g>
               );
             }
-            const y = base + 22 + (i % 2) * 28;
+            // Na počítači nad grafem (2026-12-10): éry našeho světa se čtou dřív než světy.
+            const y = 38 + (i % 3) * 28;
             return (
               <g key={m.key} className={`dt-ours__yard${m.isBreak ? ' is-break' : ''}`}>
-                {m.isBreak ? null : <line x1={x} x2={x} y1={g.top - 8} y2={y - 9} />}
+                {m.isBreak ? null : <line x1={x} x2={x} y1={y + g.label + 5} y2={base + 8} />}
                 <text x={x} y={y} textAnchor="middle" fontSize={g.label - 1}>
                   {uiT(m.key, locale)}
                 </text>
@@ -336,8 +341,8 @@ export default function OurTimeline({ worlds, now, locale, compact, picked, onPi
             const xb = X(now - 10 ** SCALE.abyssLog) + 2.5;
             const y0 = g.top - 8;
             const y1 = g.top + rows.length * g.row + 8;
-            const step = compact ? 7 : 10;
-            const amp = compact ? 2 : 3;
+            const step = compact ? 7 : 8;
+            const amp = compact ? 2 : 2.2;
             const zig = (x: number) => {
               const pts: string[] = [];
               for (let y = y0, i = 0; y <= y1 + step; y += step, i++) pts.push(`${x + (i % 2 ? amp : -amp)},${Math.min(y, y1)}`);
@@ -348,8 +353,8 @@ export default function OurTimeline({ worlds, now, locale, compact, picked, onPi
             return (
               <g className="dt-break" aria-hidden="true">
                 <polygon className="dt-break__gap" points={`${a.join(' ')} ${b.reverse().join(' ')}`} />
-                <polyline className="dt-break__edge" points={zig(xa).join(' ')} />
-                <polyline className="dt-break__edge" points={zig(xb).join(' ')} />
+                <polyline className="dt-break__edge is-thin" points={zig(xa).join(' ')} />
+                <polyline className="dt-break__edge is-thin" points={zig(xb).join(' ')} />
                 {/* události, které padnou do zlomu: zlom jako tušová spára, jiné jako linka v barvě archetypu */}
                 {rows.flatMap((w, i) => {
                   const py = w.deep.presentYear!;
@@ -372,8 +377,8 @@ export default function OurTimeline({ worlds, now, locale, compact, picked, onPi
           })()}
 
           {/* dnes */}
-          <line className="dt-ours__today" x1={center} x2={center} y1={compact ? 16 : g.top - 26} y2={g.top + rows.length * g.row + 8} />
-          <text className="dt-ours__today-label" x={center} y={compact ? 11 : g.top - 30} textAnchor="middle" fontSize={g.label}>
+          <line className="dt-ours__today" x1={center} x2={center} y1={compact ? 16 : 21} y2={g.top + rows.length * g.row + 8} />
+          <text className="dt-ours__today-label" x={center} y={compact ? 11 : 15} textAnchor="middle" fontSize={g.label}>
             {uiT('deepTime.today', locale)} · {now}
           </text>
         </svg>
