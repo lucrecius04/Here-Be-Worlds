@@ -13,8 +13,8 @@ const meta = (key: string) =>
   fm ? new RegExp(`^${key}:\\s*(.+?)\\s*$`, 'm').exec(fm[1])?.[1]?.trim() : undefined;
 const markdown = fm ? raw.slice(fm[0].length).trim() : raw.trim();
 
-// Marginálie světů a pramenů (2026-12-09, majitel): stejné jako v esejích putování.
-const notes = notesFor(markdown);
+// Prameny na okraji jako v esejích putování, světy jen jako odkazy v textu (2026-12-10, majitel).
+const notes = notesFor(markdown, { inlineWorlds: true });
 
 const title = meta('title') ?? 'Anatomie herního lore';
 

@@ -63,6 +63,15 @@ function NoteText({ text }: { text: string }) {
 /** Jméno v textu eseje s poznámkou na okraji. */
 export function EssayNoteRef({ note, base, children, onOpen }: { note: EssayNote; base: string; children: ReactNode; onOpen: (key: string) => void }) {
   const href = withBase(base, note.href);
+  // svět bez poznámky na okraji (Anatomie herního lore, Teoretické zázemí): jen odkaz v textu
+  if (note.inline)
+    return (
+      <span className={`en-anchor en-anchor--${note.kind} is-inline`} style={hue(note)}>
+        <a className="en-ref" href={href} title={(note.text || note.term).replace(/\*/g, '')}>
+          {children}
+        </a>
+      </span>
+    );
   const onClick = (e: MouseEvent) => {
     if (!window.matchMedia(ESSAY_MARGIN_QUERY).matches) {
       e.preventDefault();

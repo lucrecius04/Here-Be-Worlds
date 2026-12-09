@@ -12,8 +12,8 @@ const meta = (key: string) =>
   fm ? new RegExp(`^${key}:\\s*(.+?)\\s*$`, 'm').exec(fm[1])?.[1]?.trim() : undefined;
 const markdown = fm ? raw.slice(fm[0].length).trim() : raw.trim();
 
-// Marginálie světů (2026-12-09, majitel): stejné jako v esejích putování.
-const notes = notesFor(markdown, { sources: false });
+// Světy jen jako odkazy v textu, bez poznámek na okraji (2026-12-10, majitel).
+const notes = notesFor(markdown, { sources: false, inlineWorlds: true });
 
 const title = meta('title') ?? 'Teoretické zázemí';
 

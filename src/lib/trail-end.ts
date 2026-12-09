@@ -156,6 +156,8 @@ export type EssayNote = {
   href: string;
   text: string;
   accent?: Accent;
+  /** jen odkaz v textu, bez poznámky na okraji (2026-12-10, majitel: v Anatomii a Teoretickém zázemí světy na okraji zahlcovaly) */
+  inline?: boolean;
 };
 
 /** První věta (nejvýš kolem 150 znaků) bez značek markdownu. */
@@ -273,11 +275,13 @@ export function voyagesChart(): VoyagesChart {
 
 /**
  * Poznámky na okraj pro jednu esej: jen ty, jejichž jméno v textu (před Zdroji) opravdu stojí, aby do prohlížeče
- * nešla zbytečná data. Teoretické zázemí prameny na okraji nemá (odkazovalo by samo na sebe).
+ * nešla zbytečná data. Teoretické zázemí prameny na okraji nemá (odkazovalo by samo na sebe); `inlineWorlds` nechá
+ * u světů jen odkaz v textu bez poznámky na okraji.
  */
-export function notesFor(markdown: string, opts: { sources?: boolean } = {}): EssayNote[] {
+export function notesFor(markdown: string, opts: { sources?: boolean; inlineWorlds?: boolean } = {}): EssayNote[] {
   const text = markdown.split(/^## (?:Zdroje|Na čem putování stojí)\s*$/m)[0] ?? '';
-  const pool = opts.sources === false ? worldNotes : [...worldNotes, ...sourceNotes];
+  const worlds = opts.inlineWorlds ? worldNotes.map((n) => ({ ...n, inline: true })) : worldNotes;
+  const pool = opts.sources === false ? worlds : [...worlds, ...sourceNotes];
   return pool.filter((n) =>
     n.forms.some((f) => {
       const w = f.split(' ')[0];
