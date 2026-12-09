@@ -1857,3 +1857,20 @@ html:not([data-theme='dark']) .ee-sea__names text {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* plavba ve světlém motivu (2026-12-09, druhé kolo): na papíře splývala se stránkou; teď vlastní mořský
+   tón jako stůl Moře světů, o stupeň tmavší než pás nad ní a zlatá linka nahoře, kresba tuší zůstává */
+html:not([data-theme='dark']) .ee__night {
+  --ee-sea-tone: color-mix(in srgb, var(--color-band) 88%, var(--color-ink)); /* stůl Moře světů ve světlém motivu (--sc-sea) */
+  background: var(--ee-sea-tone);
+  border-top: 3px solid var(--color-gold-ink);
+}
+html:not([data-theme='dark']) .ee-sea__others path {
+  stroke: color-mix(in srgb, var(--color-ink) 30%, transparent);
+}
+html:not([data-theme='dark']) .ee-sea__land {
+  fill: color-mix(in srgb, var(--ee-hue) 26%, var(--ee-sea-tone));
+}
+html:not([data-theme='dark']) .ee-sea__names text {
+  stroke: var(--ee-sea-tone);
+}

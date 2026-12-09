@@ -1236,3 +1236,211 @@ html[data-theme='dark'] .tsea__names text {
     font-size: 0.85rem;
   }
 }
+
+/* okruh jako jeden blok (2026-12-09, majitel: nadpis se ztrácel): tenká svislá linka od pásu nadpisu
+   vede podél všech putování okruhu a dole se zalomí do krátké vodorovné, jako hranatá závorka */
+.trails-group {
+  position: relative;
+  padding: 0 0 0.5rem 1.75rem;
+  border-left: 1px solid color-mix(in srgb, var(--color-ink) 38%, transparent);
+}
+.trails-group::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  bottom: 0;
+  width: 3.5rem;
+  height: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 38%, transparent);
+}
+.trails-group__head {
+  margin-left: calc(-1.75rem - 1px);
+}
+.trails-group + .trails-group {
+  margin-top: 3.5rem;
+}
+.trails-groups.has-pick .trails-group.is-empty {
+  border-left-color: transparent;
+}
+.trails-groups.has-pick .trails-group.is-empty::after {
+  display: none;
+}
+@media (max-width: 720px) {
+  .trails-group {
+    padding: 0 0 0.25rem 1rem;
+  }
+  .trails-group__head {
+    margin-left: calc(-1rem - 1px);
+  }
+  .trails-group + .trails-group {
+    margin-top: 2.5rem;
+  }
+}
+
+/* Mapa plaveb, druhé kolo (2026-12-09): mapa přes celou šířku, pod ní řádek s popisem a putování
+   v pěti sloupcích po okruzích; ostrovy reagují na najetí */
+.tsea__map {
+  width: 100%;
+}
+.tsea__map svg {
+  -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, #000 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, #000 78%, transparent 100%);
+}
+.tsea__sea {
+  fill: transparent;
+}
+.tsea__wakes {
+  pointer-events: none;
+}
+.tsea__wakes path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-gold-ink) 22%, transparent);
+  stroke-width: calc(1.1px * var(--u));
+  stroke-linecap: round;
+}
+.tsea__route {
+  pointer-events: none;
+}
+.tsea__route.is-many path {
+  stroke-width: calc(2.1px * var(--u));
+  animation: none;
+}
+.tsea__isle {
+  cursor: pointer;
+}
+.tsea__isle .tsea__hit {
+  fill: transparent;
+}
+.tsea__isle:not(.is-lit) .tsea__land {
+  fill: color-mix(in srgb, var(--ts-hue) 10%, transparent);
+  stroke: color-mix(in srgb, var(--color-ink) 28%, transparent);
+  stroke-width: calc(1px * var(--u));
+  transition: stroke 0.15s, fill 0.15s;
+}
+html[data-theme='dark'] .tsea__isle:not(.is-lit) .tsea__land {
+  stroke: color-mix(in srgb, var(--color-night-ink) 26%, transparent);
+}
+.tsea__isle:not(.is-lit):hover .tsea__land {
+  fill: color-mix(in srgb, var(--ts-hue) 30%, transparent);
+  stroke: var(--ts-hue);
+}
+.tsea__isle.is-picked .tsea__land {
+  stroke-width: calc(3px * var(--u));
+}
+/* ve výběru ostrova jsou ostatní ostrovy jeho plaveb jen barevné, jméno nese vybraný */
+.tsea__map.is-isle .tsea__isle.is-lit:not(.is-picked) .tsea__water {
+  display: none;
+}
+.tsea__caption {
+  position: static;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  min-height: 3.6rem;
+  margin: 0;
+  padding: 0.7rem 1.25rem 0.8rem;
+  border-top: 1px solid var(--color-line);
+  font-family: var(--font-text);
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+html[data-theme='dark'] .tsea__caption {
+  color: var(--color-night-ink);
+  border-top-color: color-mix(in srgb, var(--color-night-ink) 18%, transparent);
+}
+.tsea__caption em {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
+}
+.tsea__caption-hint {
+  margin-left: 0.75rem;
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+html[data-theme='dark'] .tsea__caption-hint {
+  color: var(--color-night-muted);
+}
+.tsea__caption-text a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.2em;
+}
+.tsea__caption-text a:hover,
+.tsea__caption-text a.is-on {
+  color: var(--color-accent);
+}
+.tsea__go {
+  flex: none;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.tsea__go:hover {
+  text-decoration: underline;
+}
+.tsea__clear {
+  flex: none;
+  border: 0;
+  background: none;
+  padding: 0 0.25rem;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+.tsea__clear:hover {
+  color: var(--color-accent);
+}
+.tsea__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+  column-count: auto;
+}
+.tsea__group + .tsea__group {
+  margin-top: 0;
+}
+.tsea__group {
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--color-line);
+}
+.tsea__trail {
+  padding-left: 0.6rem;
+  margin-left: -0.6rem;
+  transition: color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+.tsea__list.is-filtered .tsea__trail:not(.is-through) {
+  opacity: 0.38;
+}
+.tsea__list.is-filtered .tsea__trail.is-through {
+  border-left-color: var(--color-gold-ink);
+}
+@media (max-width: 1000px) {
+  .tsea__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .tsea__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tsea__caption {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.6rem 0.75rem 0.7rem;
+    font-size: 0.9rem;
+    min-height: 4.6rem;
+  }
+  .tsea__caption-hint {
+    display: block;
+    margin-left: 0;
+  }
+}
