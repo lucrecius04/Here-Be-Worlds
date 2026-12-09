@@ -3777,3 +3777,13 @@ html[data-theme='dark'] .cmp-sea__mine text {
 .cmp-thread__ev i {
   margin-left: 0;
 }
+
+/* ---------- Vlastní hlas, třetí úklid (2026-12-09): doba čtení u společných putování kurzívou ---------- */
+.cmp-trails__min {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.875rem;
+}

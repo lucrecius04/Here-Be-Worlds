@@ -6121,3 +6121,27 @@ html.sc-locked body {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* ---------- Vlastní hlas, třetí úklid (2026-12-09): poslední verzálky v mono na Moři ----------
+   Kartuše (počet světů a datum), měřítko blízko–daleko, štítek majáku, rytá poznámka u břehu a hlavička plakátu.
+   Texty se už píšou malými písmeny, kurzíva textového písma jako ostatní popisky mapy. */
+.sc-cartouche__meta,
+.sc-scale__lab,
+.sc-beacon__label,
+.sc-engrave__kick,
+.sc-poster__kicker {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.sc-cartouche__meta,
+.sc-scale__lab {
+  font-size: 13px;
+}
+
+.sc-poster__kicker {
+  font-size: 16px;
+}

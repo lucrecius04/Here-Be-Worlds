@@ -2826,3 +2826,34 @@ html[data-theme='dark'] .ce__books li {
   text-transform: none;
   font-size: 0.875rem;
 }
+
+/* ---------- Vlastní hlas, třetí úklid (2026-12-09): zbytky verzálek v kronice ----------
+   Štítek knihy („Kniha první“), „Jak se to vykládá“ v Anatomii vyprávění a záhlaví tabulek v textu kroniky
+   byly ještě prostrkané verzálky. Teď kurzíva textového písma jako ostatní popisky. */
+.chronicle-book-label,
+.chronicle-prose p.chronicle-book-label,
+.chronicle-prose--narrative p.chronicle-book-label,
+.chronicle-prose--analysis p.chronicle-book-label,
+.chronicle-prose .chronicle-interpret,
+.chronicle-prose--body th {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.chronicle-book-label,
+.chronicle-prose p.chronicle-book-label,
+.chronicle-prose--narrative p.chronicle-book-label,
+.chronicle-prose--analysis p.chronicle-book-label {
+  font-size: 1.05rem;
+}
+
+.chronicle-prose .chronicle-interpret {
+  font-size: 0.97rem;
+}
+
+.chronicle-prose--body th {
+  font-size: 0.9rem;
+}

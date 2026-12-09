@@ -3132,7 +3132,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       if (i.id === selected || i.r / upp < (narrow ? 62 : 86) || (focusIds && !focusIds.has(i.id))) continue;
       const lines = wrap(t(i.core, locale));
       if (lines.length > 5) continue;
-      const kicker = t(i.genre, locale).toLocaleUpperCase(locale);
+      const kicker = t(i.genre, locale);
       const y = n.y + nameSize * 0.55 + KICK * 1.5 * upp;
       const w = Math.max(kicker.length * KICK * 0.78, Math.max(...lines.map((l) => l.length)) * CORE * 0.47) * upp;
       const h = (KICK * 1.2 + lines.length * CORE * 1.32) * upp;
@@ -3627,7 +3627,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
               {locale === 'cs' ? 'Mapa známých světů' : 'Chart of known worlds'}
             </text>
             <text x={244} y={917} className="sc-cartouche__meta">
-              {locale === 'cs' ? `${total} SVĚTŮ · STAV K ${stamp}` : `${total} WORLDS · AS OF ${stamp}`}
+              {locale === 'cs' ? `${total} světů · stav k ${stamp}` : `${total} worlds · as of ${stamp}`}
             </text>
           </g>
 
@@ -3639,10 +3639,10 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             ))}
             {/* „blízko“ začíná s prvním dílkem, „daleko“ s posledním (majitel 2026-12-01; text-anchor drží CSS na start) */}
             <text x={1270} y={898} className="sc-scale__lab">
-              {locale === 'cs' ? 'BLÍZKO' : 'NEAR'}
+              {locale === 'cs' ? 'blízko' : 'near'}
             </text>
             <text x={1270 + 4 * 44} y={898} className="sc-scale__lab">
-              {locale === 'cs' ? 'DALEKO' : 'FAR'}
+              {locale === 'cs' ? 'daleko' : 'far'}
             </text>
             <text x={1270} y={862} className="sc-scale__note">
               {locale === 'cs' ? 'Poloha je přibližná.' : 'Positions are approximate.'}
@@ -3738,7 +3738,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
           ) : null}
 
           {beacon && showBeacon ? (
-            <LighthouseGlyph x={beacon.x} y={beacon.y} h={beaconH} label={locale === 'cs' ? 'SVĚT DNE' : 'WORLD OF THE DAY'} />
+            <LighthouseGlyph x={beacon.x} y={beacon.y} h={beaconH} label={locale === 'cs' ? 'Svět dne' : 'World of the day'} />
           ) : null}
 
           {charting && showBeacon ? (

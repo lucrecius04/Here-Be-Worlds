@@ -573,3 +573,12 @@ html[data-theme='dark'] .trails-row__img img.has-ink {
   text-transform: none;
   font-size: 0.9375rem;
 }
+
+/* ---------- Vlastní hlas, třetí úklid (2026-12-09): počet putování v seznamu na telefonu kurzívou ---------- */
+.trails-cross__list span {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}

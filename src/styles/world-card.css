@@ -3164,3 +3164,13 @@ html[data-theme='dark'] .wc-image .world-image__dark {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* ---------- Vlastní hlas, třetí úklid (2026-12-09): doba čtení slovy kurzívou i v záložce Putování ---------- */
+.wj-item__min {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.875rem;
+}

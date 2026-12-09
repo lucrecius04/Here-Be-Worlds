@@ -1309,3 +1309,10 @@ html[data-theme='dark'] .dt-ours__row * {
 .dt-world__sub {
   font-size: 0.9075rem;
 }
+
+/* ---------- Vlastní hlas, třetí úklid (2026-12-09): slova na stupnici (mýtický čas, cyklus, později) kurzívou textového písma ---------- */
+.dt-scale__myth,
+.dt-scale__later {
+  font-family: var(--font-label);
+  letter-spacing: 0;
+}

@@ -116,7 +116,7 @@ export default function SeaPoster({ islands, regions, rose, empty, stamp, url }:
         Herní světy jako ostrovy: blízcí příbuzní leží u sebe, kraje jsou archetypy, hloubka moře je paměť světa.
       </text>
       <text className="sc-poster__kicker" x={CHART_W - 22} y={-62}>
-        HERE BE WORLDS · ATLAS HERNÍCH VESMÍRŮ
+        Here Be Worlds · Atlas herních vesmírů
       </text>
       <text className="sc-poster__kicker sc-poster__kicker--soft" x={CHART_W - 22} y={-26}>
         {url}
@@ -179,7 +179,7 @@ export default function SeaPoster({ islands, regions, rose, empty, stamp, url }:
           Mapa známých světů
         </text>
         <text x={244} y={917} className="sc-cartouche__meta">
-          {`${islands.length} SVĚTŮ · STAV K ${stamp}`}
+          {`${islands.length} světů · stav k ${stamp}`}
         </text>
       </g>
       <g className="sc-scale">
@@ -187,10 +187,10 @@ export default function SeaPoster({ islands, regions, rose, empty, stamp, url }:
           <rect key={k} x={1290 + k * 44} y={904} width={44} height={6} className={k % 2 ? 'sc-scale__light' : 'sc-scale__dark'} />
         ))}
         <text x={1290} y={928} className="sc-scale__lab">
-          BLÍZKO
+          blízko
         </text>
         <text x={1290 + 4 * 44} y={928} className="sc-scale__lab">
-          DALEKO
+          daleko
         </text>
         <text x={1290} y={892} className="sc-scale__note">
           Poloha je přibližná.
