@@ -79,13 +79,8 @@ const BASE_CSS = `
 `;
 
 function siteHtml() {
-  const sky = `<svg width="560" height="460" viewBox="0 0 560 460" style="position:absolute;right:40px;top:70px">
-<g fill="none" stroke="#26304A" stroke-width="1.5"><path d="M40 70L120 58L200 76L272 40"/><path d="M120 58L132 118L214 130"/><path d="M330 150L410 140L470 182L540 168"/><path d="M90 300L170 290L250 312L300 270"/><path d="M380 330L452 348L520 316"/><path d="M60 420L130 404L200 430"/></g>
-<g fill="#E0B36A"><circle cx="40" cy="70" r="3.5"/><circle cx="120" cy="58" r="3"/><circle cx="200" cy="76" r="4"/><circle cx="132" cy="118" r="3"/><circle cx="214" cy="130" r="3.5"/><circle cx="272" cy="40" r="5"/></g>
-<g fill="#7EC0E0"><circle cx="330" cy="150" r="3"/><circle cx="410" cy="140" r="4"/><circle cx="470" cy="182" r="3"/><circle cx="540" cy="168" r="3.5"/></g>
-<g fill="#C49BC8"><circle cx="90" cy="300" r="3"/><circle cx="170" cy="290" r="3.5"/><circle cx="250" cy="312" r="3"/><circle cx="300" cy="270" r="4"/></g>
-<g fill="#D4848C"><circle cx="380" cy="330" r="3.5"/><circle cx="452" cy="348" r="3"/><circle cx="520" cy="316" r="4"/></g>
-<g fill="#6EC4A0"><circle cx="60" cy="420" r="3"/><circle cx="130" cy="404" r="3.5"/><circle cx="200" cy="430" r="3"/></g></svg>`;
+  // od 2026-12-09 Moře světů místo oblohy (jeden jazyk webu: svět je ostrov), celé moře vpravo
+  const sky = seaBackdrop({ fit: 'all', names: false, box: { x: 630, y: 26, w: 560, h: 480 } });
   const count = worlds.length;
   const word = count === 1 ? 'svět' : count >= 2 && count <= 4 ? 'světy' : 'světů';
   return `<div class="card" style="background:#0D1324;color:#ECE8E0">${sky}
@@ -96,7 +91,7 @@ function siteHtml() {
 </div>
 <div style="position:absolute;left:80px;right:80px;bottom:44px">
 <div style="height:9px;border-right:1px solid #3A4562;background-image:linear-gradient(to right,#3A4562 1px,transparent 1px),linear-gradient(to right,#26304A 1px,transparent 1px);background-size:10% 9px,2% 4px;background-position:0 100%,0 100%;background-repeat:repeat-x"></div>
-<p class="mono" style="margin:0;padding-top:12px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>${count} ${word}</span><span>Kroniky · Faktografie · Anatomie vyprávění</span></p>
+<p class="mono" style="margin:0;padding-top:12px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>${count} ${word}</span><span>Kroniky, faktografie a anatomie vyprávění</span></p>
 </div></div>`;
 }
 
@@ -117,7 +112,7 @@ function worldHtml(w) {
 <h1 id="t" style="margin:0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:104px;line-height:.95;letter-spacing:-.025em;white-space:nowrap">${esc(cs(w.gameTitle))}</h1>
 <p id="c" style="margin:22px 0 0;max-width:960px;font-family:'Brygada 1918',Georgia,serif;font-style:italic;font-size:30px;line-height:1.3">${esc(cs(w.core))}</p>
 </div></div>
-<p class="mono" style="margin:auto 0 0;padding-top:14px;border-top:1px solid #D6D1C8;display:flex;justify-content:space-between;font-size:19px;color:#57534D"><span>Kronika · Faktografie · Anatomie vyprávění</span><span>Atlas herních světů</span></p>
+<p class="mono" style="margin:auto 0 0;padding-top:14px;border-top:1px solid #D6D1C8;display:flex;justify-content:space-between;font-size:19px;color:#57534D"><span>Kronika, Faktografie a Anatomie vyprávění</span><span>Atlas herních světů</span></p>
 </div>`;
 }
 
@@ -167,7 +162,7 @@ function compareHtml() {
 <div style="display:flex">${columns}</div>
 <svg width="${W}" height="330" viewBox="0 0 ${W} 330" style="display:block;margin-top:14px">${tracks}</svg>
 </div>
-<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>Příbuznost · Pět souřadnic · Témata · Charakter</span><span>Atlas herních světů</span></p>
+<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>Příbuznost, pět souřadnic, témata a charakter</span><span>Atlas herních světů</span></p>
 </div>`;
 }
 
@@ -177,7 +172,12 @@ function compareHtml() {
  * Výřez skutečné mapy ostrovů (stejné polohy, tvary a linky hloubky jako na /more-svetu/) s plavbou po putování
  * Na mrtvole boha, ve vlastním nočním podání: země tónovaná barvou archetypu, linky hloubky, zlatá tečkovaná trasa.
  */
-function seaHtml() {
+/**
+ * Výřez Moře světů jako pozadí noční karty (Moře světů, titulní karta webu): ostrovy s linkami hloubky, zlatá plavba
+ * po putování Na mrtvole boha a loxodromy z růžice; vlevo se ztrácí do noci, aby se vešel text.
+ * `fit: 'route'` vepíše trasu plavby, `fit: 'all'` celé moře; `names` popíše ostrovy na trase.
+ */
+function seaBackdrop({ fit = 'route', names: showNames = true, box = { x: 610, y: 36, w: 560, h: 472 } } = {}) {
   const chart = JSON.parse(readFileSync(join(root, 'data/meta/sea-chart.json'), 'utf8'));
   const pos = chart.worlds;
   const kin = new Map(kinWorlds.map((w) => [w.id, w]));
@@ -196,14 +196,14 @@ function seaHtml() {
   const legs = seaLib.voyageLegs(voyage, isl, plan);
   const shapes = new Map(isl.map((i) => [i.id, seaLib.islandShape(i.id, i.x, i.y, i.r, i.arch, { depth: i.depth, myth: i.myth, harbours: (plan[i.id] ?? []).map((h) => h.angle) })]));
   // výřez: trasa plavby s okrajem, vepsaná do pravé části karty
-  const pts = stops.map((id) => pos[id]);
-  const pad = 46;
+  const pts = fit === 'all' ? isl.map((i) => [i.x, i.y]) : stops.map((id) => pos[id]);
+  const pad = fit === 'all' ? 60 : 46;
   const x0 = Math.min(...pts.map((p) => p[0])) - pad;
   const x1 = Math.max(...pts.map((p) => p[0])) + pad;
   const y0 = Math.min(...pts.map((p) => p[1])) - pad;
   const y1 = Math.max(...pts.map((p) => p[1])) + pad;
   // trasa se vepíše do obdélníku vpravo nad patkou karty (od x 610 do 1170, od y 36 do 508); mapa jde přes celou kartu
-  const BOX = { x: 610, y: 36, w: 560, h: 472 };
+  const BOX = box;
   const PW = 1200;
   const PH = 630;
   const k = Math.min(BOX.w / (x1 - x0), BOX.h / (y1 - y0));
@@ -236,7 +236,7 @@ function seaHtml() {
     })
     .join('');
   const names = isl
-    .filter((i) => onRoute.has(i.id))
+    .filter((i) => showNames && onRoute.has(i.id))
     .map((i) => `<text x="${i.x}" y="${(shapes.get(i.id).foot + 17 * u).toFixed(1)}" text-anchor="middle" font-family="'Brygada 1918', Georgia, serif" font-style="italic" font-size="${(17 * u).toFixed(1)}" fill="#ECE8E0" stroke="${NIGHT}" stroke-width="${(5 * u).toFixed(1)}" paint-order="stroke">${esc(i.title)}</text>`)
     .join('');
   const route = legs
@@ -250,13 +250,18 @@ function seaHtml() {
   }).join('');
   const map = `<svg width="${PW}" height="${PH}" viewBox="${vb}" style="position:absolute;right:0;top:0">${rays}${seas}${land}${route}${names}</svg>`;
   const fade = `<div style="position:absolute;inset:0;background:linear-gradient(to right, ${NIGHT} 0, ${NIGHT} 42%, rgba(13,19,36,.8) 48%, rgba(13,19,36,0) 58%),linear-gradient(to top, ${NIGHT} 0, ${NIGHT} 12%, rgba(13,19,36,0) 24%)"></div>`;
-  return `<div class="card" style="background:${NIGHT};color:#ECE8E0">${map}${fade}
+  return `${map}${fade}`;
+}
+
+function seaHtml() {
+  const NIGHT = '#0D1324';
+  return `<div class="card" style="background:${NIGHT};color:#ECE8E0">${seaBackdrop()}
 <div style="position:absolute;left:80px;top:64px;display:flex;align-items:center;gap:16px">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', 46)}<span class="word" style="font-size:34px;color:#F4F1EA">Here <em>Be</em> Worlds</span></div>
 <div style="position:absolute;left:80px;top:182px;width:520px">
 <h1 style="margin:0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:96px;line-height:.95;letter-spacing:-.025em;color:#F4F1EA">Moře světů</h1>
 <p style="margin:26px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:27px;line-height:1.4;color:#C9CEDA">Každý svět je ostrov. Blízcí příbuzní leží u sebe a po putováních se mezi nimi dá plout.</p>
 </div>
-<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>Ostrovy · plavby · počasí · moc · tajemství</span><span>Atlas herních světů</span></p>
+<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>Ostrovy, plavby, počasí, moc a tajemství</span><span>Atlas herních světů</span></p>
 </div>`;
 }
 
@@ -455,7 +460,7 @@ function trailsIndexHtml() {
 <h1 style="margin:18px 0 0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:76px;line-height:.96;letter-spacing:-.025em">Putování světy</h1>
 <p style="margin:22px 0 0;font-family:'Brygada 1918',Georgia,serif;font-style:italic;font-size:26px;line-height:1.3">Otázky, které si herní světy kladou – a cesty, kterými na ně odpovídají.</p>
 </div>
-<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #D6D1C8;display:flex;justify-content:space-between;font-size:19px;color:#57534D"><span>Eseje · světy na cestě · prameny</span><span>Atlas herních světů</span></p>
+<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #D6D1C8;display:flex;justify-content:space-between;font-size:19px;color:#57534D"><span>Eseje, světy na cestě a prameny</span><span>Atlas herních světů</span></p>
 </div>`;
 }
 

@@ -12,8 +12,8 @@ export const noteFields: NoteField[] = [
   {
     term: { cs: 'Archetyp', en: 'Archetype' },
     help: {
-      cs: 'Základní zařazení světa: jedna ze sedmi skupin podle toho, co svět určuje nejvíc. Archetyp dává světu barvu, souhvězdí na obloze atlasu a místo v katalogu.',
-      en: 'The basic placement of a world: one of seven groups, by what defines the world most. The archetype gives the world its colour, its constellation in the atlas sky and its place in the catalogue.',
+      cs: 'Základní zařazení světa: jedna ze sedmi skupin podle toho, co svět určuje nejvíc. Archetyp dává světu barvu, kraj na Moři světů a místo v katalogu.',
+      en: 'The basic placement of a world: one of seven groups, by what defines the world most. The archetype gives the world its colour, its region on the Sea of Worlds and its place in the catalogue.',
     },
     values: {
       cs: 'Fantasy · Science fiction · Postapokalypsa · Horor · Historické a alternativní světy · Dystopie · Metafyzické a experimentální světy',

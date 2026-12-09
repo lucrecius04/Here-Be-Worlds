@@ -60,7 +60,7 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
             </span>
           </>
         ) : null}
-        {/* postupné odkrývání: zlatá hvězda jako u nově zmapovaných světů na obloze titulní strany */}
+        {/* postupné odkrývání: zlaté světlo jako bóje u nově zmapovaných ostrovů na Moři světů */}
         {fresh ? (
           <span className="wp-head__new">
             <span className="wp-head__new-star" aria-hidden="true" />
