@@ -203,3 +203,49 @@ export function chronicleStats(markdown: string): ChronicleStats {
     analysisParts,
   };
 }
+
+/** Mota kapitol kronik: řádek *„…“* hned pod nadpisem kapitoly (bez citátů s uvedeným autorem). */
+export function chronicleMottos(md: string): Array<{ text: string; heading: string }> {
+  const out: Array<{ text: string; heading: string }> = [];
+  let heading = '';
+  for (const line of md.split('\n')) {
+    const h = /^##\s+(.+?)\s*$/.exec(line);
+    if (h) {
+      heading = h[1].replace(/\*\*/g, '').trim();
+      continue;
+    }
+    const m = /^\*„(.+)“\*\s*$/.exec(line.trim());
+    if (!m || !heading) continue;
+    const text = m[1];
+    if (text.includes('„') || text.includes('(') || text.length < 40 || text.length > 240) continue;
+    out.push({ text, heading });
+  }
+  return out;
+}
+
+/**
+ * Doba čtení jednotlivých zastávek kroniky (Úvodem, knihy, Epilog) v minutách, klíčem je stejná kotva jako
+ * v `extractChronicleToc` (dávka J, 2026-12-09: obsah kroniky a pozvánka). 200 slov za minutu jako `chronicleStats`.
+ */
+export function chronicleStopMinutes(narrative: string): Record<string, number> {
+  const words: Record<string, number> = {};
+  let current: string | null = null;
+  for (const raw of narrative.split('\n')) {
+    const book = parseBookLabel(raw);
+    if (book) {
+      current = slugifyChronicleHeading(book);
+      continue;
+    }
+    const heading = headingText(raw);
+    if (heading) {
+      if (/^Úvodem(?:\s|$)/i.test(heading)) current = slugifyChronicleHeading('Úvodem');
+      else if (/^Epilog(?:\s|$)/i.test(heading)) current = slugifyChronicleHeading('Epilog');
+      else if (/^(Přílohy|Rozbor vyprávění)(?:\s|$)/i.test(heading)) break;
+      continue;
+    }
+    if (!current) continue;
+    const n = raw.replace(/[#>*_`|[\]()-]+/g, ' ').split(/\s+/).filter(Boolean).length;
+    words[current] = (words[current] ?? 0) + n;
+  }
+  return Object.fromEntries(Object.entries(words).map(([id, n]) => [id, Math.max(1, Math.round(n / 200))]));
+}

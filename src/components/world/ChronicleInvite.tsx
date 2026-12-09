@@ -6,7 +6,9 @@ export type ChronicleInviteData = {
   /** Doba čtení vyprávění v minutách. */
   minutes: number;
   /** Knihy kroniky jako zastávky (Úvodem, knihy, Epilog); id = kotva v kronice. */
-  stops: Array<{ id: string; label: string }>;
+  stops: Array<{ id: string; label: string; minutes?: number }>;
+  /** Motto, kterým kronika začíná (řádek *„…“* pod nadpisem kapitoly); hlas kroniky v pozvánce (dávka J). */
+  motto?: string | null;
 };
 
 type Props = {
@@ -32,6 +34,7 @@ export default function ChronicleInvite({ world, data, onOpen, onOpenAppendices,
         {t(world.chronicleTitle, locale)}
       </h2>
       {teaser ? <p className="wc-invite__teaser">{teaser}</p> : null}
+      {data.motto ? <p className="wc-invite__motto">„{data.motto}“</p> : null}
 
       {data.stops.length > 1 ? (
         <ol className="wc-invite__route" style={{ ['--n' as string]: data.stops.length }}>
@@ -44,6 +47,13 @@ export default function ChronicleInvite({ world, data, onOpen, onOpenAppendices,
             </li>
           ))}
         </ol>
+      ) : null}
+      {/* telefon (dávka H): zastávky bez názvů na jedné vodorovné lince, pod ní jen první a poslední */}
+      {data.stops.length > 1 ? (
+        <p className="wc-invite__ends" aria-hidden="true">
+          <span>{data.stops[0].label}</span>
+          <span>{data.stops[data.stops.length - 1].label}</span>
+        </p>
       ) : null}
 
       <div className="wc-invite__actions">

@@ -135,24 +135,8 @@ function frontmatter(md: string, key: string): string | undefined {
 
 const chronicleOf = (w: World) => CHRONICLES[`../../content/chronicles/${w.chronicleSlug}.md`] ?? '';
 
-/** Mota kapitol kronik: řádek *„…“* hned pod nadpisem kapitoly (bez citátů s uvedeným autorem). */
-export function chronicleMottos(md: string): Array<{ text: string; heading: string }> {
-  const out: Array<{ text: string; heading: string }> = [];
-  let heading = '';
-  for (const line of md.split('\n')) {
-    const h = /^##\s+(.+?)\s*$/.exec(line);
-    if (h) {
-      heading = h[1].replace(/\*\*/g, '').trim();
-      continue;
-    }
-    const m = /^\*„(.+)“\*\s*$/.exec(line.trim());
-    if (!m || !heading) continue;
-    const text = m[1];
-    if (text.includes('„') || text.includes('(') || text.length < 40 || text.length > 240) continue;
-    out.push({ text, heading });
-  }
-  return out;
-}
+export { chronicleMottos } from './chronicle-toc';
+import { chronicleMottos } from './chronicle-toc';
 
 const mottos: Builder = (rand) =>
   published.flatMap((w) =>

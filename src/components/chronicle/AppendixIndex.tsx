@@ -11,9 +11,24 @@ export type AppendixQuery = {
   q: string;
   /** počet shod v oddílu (podle kotvy oddílu); bez dotazu prázdné */
   hits: Map<string, number>;
+  /** hesla s první zmínkou v kronice a otevření kroniky na ní (odkaz „V kronice“, dávka J) */
+  mentions?: Set<string>;
+  onMention?: (entryId: string) => void;
 };
 
 export const AppendixContext = createContext<AppendixQuery>({ q: '', hits: new Map() });
+
+/** „V kronice“: z hesla zpět na první zmínku v příběhu (opak marginálií). */
+function MentionLink({ id }: { id: string }) {
+  const { mentions, onMention } = useAppendixQuery();
+  const locale = useLocale();
+  if (!mentions?.has(id) || !onMention) return null;
+  return (
+    <button type="button" className="ix-mention" title={uiT('world.inChronicleHint', locale)} onClick={() => onMention(id)}>
+      {uiT('world.inChronicle', locale)}
+    </button>
+  );
+}
 export const useAppendixQuery = () => useContext(AppendixContext);
 
 /** České tvary: 1 heslo, 2–4 hesla, 5 hesel. */
@@ -344,6 +359,7 @@ export function IndexTable({ data }: { data: IndexTableData }) {
             <div className="ix-work__main">
               <p className="ix-term">
                 <Term text={e.term} q={q} />
+                <MentionLink id={e.id} />
               </p>
               <EntryBody entry={e} />
             </div>
@@ -359,6 +375,7 @@ export function IndexTable({ data }: { data: IndexTableData }) {
           <p className="ix-term">
             {e.num ? <span className="ix-num">{e.num}</span> : null}
             <Term text={e.term} q={q} />
+            <MentionLink id={e.id} />
           </p>
           <EntryBody entry={e} />
         </li>

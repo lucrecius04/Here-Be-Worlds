@@ -59,7 +59,8 @@ export function remarkGlossary(cands: Candidate[]) {
           if (hit) seen.add(`k:${hit.stems.join(' ')}`);
           out.push({
             type: 'glossaryRef',
-            data: { hName: 'span', hProperties: { className: ['mg-ref'], dataId: seg.id } },
+            // kotva první zmínky: z hesla ve Faktografii vede odkaz „V kronice“ (dávka J, 2026-12-09)
+            data: { hName: 'span', hProperties: { className: ['mg-ref'], dataId: seg.id, id: mentionId(seg.id) } },
             children: [{ type: 'text', value: seg.text }],
           });
         });
@@ -68,4 +69,26 @@ export function remarkGlossary(cands: Candidate[]) {
     };
     walk(tree);
   };
+}
+
+/** Kotva první zmínky hesla v kronice (`heslo-gwyn` → `zminka-gwyn`). */
+export const mentionId = (entryId: string) => entryId.replace(/^heslo-/, 'zminka-');
+
+/**
+ * Hesla, která mají v kronice první zmínku (stejná pravidla jako marginálie): podle nich Faktografie u hesla
+ * nabídne „V kronice“. Strom se skládá stejně jako ve čtečce (remark-parse + GFM), takže tabulky se přeskočí.
+ */
+export function glossaryMentions(tree: unknown, cands: Candidate[]): Set<string> {
+  remarkGlossary(cands)()(tree as MdNode);
+  const out = new Set<string>();
+  const walk = (n: MdNode) => {
+    if (n.type === 'glossaryRef') {
+      const id = n.data?.hProperties?.dataId;
+      if (typeof id === 'string') out.add(id);
+      return;
+    }
+    n.children?.forEach(walk);
+  };
+  walk(tree as MdNode);
+  return out;
 }

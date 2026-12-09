@@ -27,6 +27,8 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
   const locale = useLocale();
   const [open, setOpen] = useState<string | null>(null);
   const [pinned, setPinned] = useState(false);
+  // hra pod kurzorem v řádku her: její ryska na pásu se rozsvítí (dávka I)
+  const [litGame, setLitGame] = useState<number | null>(null);
   const ref = useRef<HTMLElement>(null);
   // zavření popisku s malým zpožděním, aby šlo myší přejet z pásu na popisek (odkaz do kroniky)
   const timer = useRef<number | null>(null);
@@ -81,7 +83,7 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
     ...band.myth.map((m, i) => ({ m, key: `myth-${markKey(m, i)}`, left: 1 + mythStep * (i + 0.5) })),
   ];
   const current = all.find((a) => a.key === open) ?? null;
-  const [breakLo, breakHi] = [Math.min(...band.breakAt), Math.max(...band.breakAt)];
+  const [breakLo, breakHi] = band.breakAt ? [Math.min(...band.breakAt), Math.max(...band.breakAt)] : [2, 2];
   const inBreak = (m: DeepMark) => {
     const x = m.x2 !== undefined ? (m.x + m.x2) / 2 : m.x;
     return x > breakLo && x < breakHi;
@@ -144,14 +146,29 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
             />
           ))}
         {/* zlom stupnice: 100 000 let – milion */}
-        <span className="wd__break" style={{ left: at(band.breakAt[1]), width: span(band.breakAt[1] - band.breakAt[0]) }} aria-hidden="true">
-          <svg viewBox="0 0 10 40" preserveAspectRatio="none">
-            {/* papír zlomu je vykousnutý podle klikatých linek (2026-12-06, majitel), tón kanálu sahá až k nim */}
-            <polygon points="2,0 4,5 1,10 4,15 1,20 4,25 1,30 4,35 2,40 8,40 10,35 7,30 10,25 7,20 10,15 7,10 10,5 8,0" />
-            <polyline points="2,0 4,5 1,10 4,15 1,20 4,25 1,30 4,35 2,40" />
-            <polyline points="8,0 10,5 7,10 10,15 7,20 10,25 7,30 10,35 8,40" />
-          </svg>
-        </span>
+        {band.breakAt ? (
+          <span className="wd__break" style={{ left: at(band.breakAt[1]), width: span(band.breakAt[1] - band.breakAt[0]) }} aria-hidden="true">
+            <svg viewBox="0 0 10 40" preserveAspectRatio="none">
+              {/* papír zlomu je vykousnutý podle klikatých linek (2026-12-06, majitel), tón kanálu sahá až k nim */}
+              <polygon points="2,0 4,5 1,10 4,15 1,20 4,25 1,30 4,35 2,40 8,40 10,35 7,30 10,25 7,20 10,15 7,10 10,5 8,0" />
+              <polyline points="2,0 4,5 1,10 4,15 1,20 4,25 1,30 4,35 2,40" />
+              <polyline points="8,0 10,5 7,10 10,15 7,20 10,25 7,30 10,35 8,40" />
+            </svg>
+          </span>
+        ) : null}
+        {/* oříznutá stupnice (dávka I): vlevo úzký zlom, hlouběji by stupnice pokračovala až k miliardě let */}
+        {band.cropped ? (
+          <span className="wd__break wd__break--crop" style={{ left: at(1) }} title={t(band.cropped, locale)} aria-hidden="true">
+            <svg viewBox="0 0 10 40" preserveAspectRatio="none">
+              <polygon points="2,0 4,5 1,10 4,15 1,20 4,25 1,30 4,35 2,40 8,40 10,35 7,30 10,25 7,20 10,15 7,10 10,5 8,0" />
+              <polyline points="2,0 4,5 1,10 4,15 1,20 4,25 1,30 4,35 2,40" />
+              <polyline points="8,0 10,5 7,10 10,15 7,20 10,25 7,30 10,35 8,40" />
+            </svg>
+          </span>
+        ) : null}
+        {litGame !== null && band.games[litGame]?.x !== null ? (
+          <span className="wd__part is-lit" style={{ left: at(band.games[litGame].x as number) }} aria-hidden="true" />
+        ) : null}
         {/* události ve zlomu stupnice se kreslí přes papír zlomu jako na stránce Hlubina času (Halo, Outer Wilds):
             fundamentální událost tušovou spárou, jiné linkou v barvě archetypu */}
         {band.marks
@@ -200,15 +217,35 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
         ))}
         <span className="is-now" style={{ left: '100%' }} />
       </div>
-      <div className="wd__scale" aria-hidden="true">
-        {band.ticks.map((tick) => (
-          <span key={tick.x} style={{ left: at(tick.x) }}>
+      <div className={`wd__scale${band.cropped ? ' is-cropped' : ''}`} aria-hidden="true">
+        {band.ticks.map((tick, i) => (
+          <span key={tick.x} className={!band.cropped && (i === 0 || i >= 3) ? 'is-phone-hidden' : undefined} style={{ left: at(tick.x) }}>
             {t(tick.label, locale)}
           </span>
         ))}
         {band.myth.length ? <span className="wd__scale-myth">{uiT('world.deepMyth', locale)}</span> : null}
         <span className="wd__scale-now">{uiT('world.deepNow', locale)}</span>
       </div>
+
+      {/* hry kánonu v pořadí kroniky s rokem děje; najetí rozsvítí rysku dílu na pásu (dávka I, 2026-12-09) */}
+      {band.games.length ? (
+        <p className="wd__games">
+          <span className="wd__games-label">{uiT('world.deepGames', locale)}</span>
+          {band.games.map((g, i) => (
+            <span key={g.name}>
+              <span
+                className={`wd__game${g.x !== null ? ' is-dated' : ''}${litGame === i ? ' is-lit' : ''}`}
+                onMouseEnter={() => g.x !== null && setLitGame(i)}
+                onMouseLeave={() => setLitGame(null)}
+              >
+                {g.name}
+                {g.when ? <span className="wd__game-when"> {g.when}</span> : null}
+              </span>
+              {i < band.games.length - 1 ? ', ' : ''}
+            </span>
+          ))}
+        </p>
+      ) : null}
 
       {current ? (
         <div

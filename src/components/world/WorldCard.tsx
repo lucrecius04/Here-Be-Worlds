@@ -56,7 +56,15 @@ type Props = {
   onOpenDeep?: (view: 'chronicle' | 'appendices', anchor: string) => void;
   /** Klíčoví aktéři rozdělení na text a odkazy na hesla Faktografie (české znění; dávka C, bod 10). */
   actorLinks?: ActorSegments[] | null;
+  /** Průměr archetypu na souřadnicích (dávka I): prázdný kosočtvereček v Profilu světa. */
+  archetypeAvg?: Record<string, number> | null;
+  archetypeTitle?: LocalizedString;
+  /** Kolik zveřejněných světů má každé téma světa; u nejvýš čtyř stojí za tématem počet (dávka I). */
+  themeCounts?: Record<string, number>;
 };
+
+/** Téma je vzácné, když ho mají nejvýš čtyři světy atlasu. */
+const RARE_THEME = 4;
 
 export default function WorldCard({
   world,
@@ -70,6 +78,9 @@ export default function WorldCard({
   deep = null,
   onOpenDeep,
   actorLinks = null,
+  archetypeAvg = null,
+  archetypeTitle,
+  themeCounts = {},
 }: Props) {
   const locale = useLocale();
   const actors = t(world.metadata.keyActors, locale);
@@ -102,6 +113,8 @@ export default function WorldCard({
               world={world}
               notesHref={baseUrl ? `${baseUrl}/notes/` : undefined}
               mapHref={baseUrl ? `${baseUrl}/map/?svet=${world.id}` : undefined}
+              average={archetypeAvg}
+              averageTitle={archetypeTitle ? t(archetypeTitle, locale) : undefined}
             />
           </div>
         </div>
@@ -229,13 +242,28 @@ export default function WorldCard({
               {uiT('card.themesHeading', locale)}
             </h2>
             <ul className="wc-lex__list">
-              {world.themes.map((slug) => (
-                <li key={slug}>
-                  <a className="wc-lex__link" href={`${baseUrl}${themePath(slug)}`}>
-                    {themeLabels[slug] ? t(themeLabels[slug], locale) : slug}
-                  </a>
-                </li>
-              ))}
+              {world.themes.map((slug) => {
+                const n = themeCounts[slug] ?? 0;
+                const rare = n > 0 && n <= RARE_THEME;
+                const note = rare
+                  ? n === 1
+                    ? uiT('world.themeRareOne', locale)
+                    : uiT('world.themeRareFew', locale).replace('{n}', String(n))
+                  : undefined;
+                return (
+                  <li key={slug}>
+                    <a className="wc-lex__link" href={`${baseUrl}${themePath(slug)}`} title={note}>
+                      {themeLabels[slug] ? t(themeLabels[slug], locale) : slug}
+                    </a>
+                    {/* vzácné téma (nejvýš čtyři světy atlasu): tichý počet světů, popisek při najetí */}
+                    {rare ? (
+                      <span className="wc-rare" title={note} aria-label={note}>
+                        {n}
+                      </span>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ul>
           </section>
 

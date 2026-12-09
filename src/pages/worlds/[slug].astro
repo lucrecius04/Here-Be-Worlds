@@ -23,7 +23,7 @@ import { formatDuration } from '../../lib/deep-time';
 import { kinshipRanking } from '../../lib/compare';
 import { kinPublished } from '../../lib/kin-worlds';
 import { WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_TYPES, MYSTERY_KINDS } from '../../lib/triad-types';
-import { chronicleStats, extractChronicleToc, splitChronicleMarkdown } from '../../lib/chronicle-toc';
+import { chronicleStats, chronicleMottos, chronicleStopMinutes, extractChronicleToc, splitChronicleMarkdown } from '../../lib/chronicle-toc';
 import seaLegends from '../../../data/meta/sea-legends.json';
 import { seaExcerpt, deepBand, kinRow } from '../../lib/world-visuals';
 import { worldImages } from '../../lib/world-images';
@@ -88,10 +88,14 @@ const CHRONICLES = import.meta.glob('../../../content/chronicles/*.md', { query:
 const chronicleRaw = (CHRONICLES[`../../../content/chronicles/${world.chronicleSlug}.md`] ?? '').replace(/^---\r?\n[\s\S]*?\r?\n---\s*/, '');
 // klíčoví aktéři jako odkazy na hesla Faktografie (dávka C, bod 10)
 const actors = chronicleRaw ? actorLinks(world, chronicleRaw) : null;
+const narrativeRaw = chronicleRaw ? splitChronicleMarkdown(chronicleRaw).narrative : '';
+// dávka J (2026-12-09): u každé knihy doba čtení (obsah kroniky) a motto, kterým kronika začíná (hlas kroniky v pozvánce)
+const stopMinutes = narrativeRaw ? chronicleStopMinutes(narrativeRaw) : {};
 const invite = chronicleRaw
   ? {
       minutes: chronicleStats(chronicleRaw).minutes,
-      stops: extractChronicleToc(splitChronicleMarkdown(chronicleRaw).narrative).map((e) => ({ id: e.id, label: e.title ?? e.label })),
+      stops: extractChronicleToc(narrativeRaw).map((e) => ({ id: e.id, label: e.title ?? e.label, minutes: stopMinutes[e.id] })),
+      motto: chronicleMottos(narrativeRaw)[0]?.text ?? null,
     }
   : null;
 
@@ -138,6 +142,20 @@ const seaNarrow = world.draft ? null : seaExcerpt(kinSelf, relLevels, kinPublish
 const deep = deepBand(world);
 const kinDots = world.draft ? [] : kinRow(kinSelf, kinPublished);
 
+/* Dávka I (2026-12-09): kontext z dat. Průměr archetypu na každé souřadnici (prázdný kosočtvereček v Profilu světa)
+   a počet zveřejněných světů s každým tématem světa (vzácné téma, nejvýš čtyři světy, dostane na kartě počet). */
+const archetypeWorlds = kinPublished.filter((w) => w.chapterId === world.chapterId);
+const archetypeAvg =
+  archetypeWorlds.length > 1
+    ? Object.fromEntries(
+        (Object.keys(world.axes) as Array<keyof typeof world.axes>).map((k) => [
+          k,
+          Math.round((archetypeWorlds.reduce((sum, w) => sum + w.axes[k].value, 0) / archetypeWorlds.length) * 10) / 10,
+        ]),
+      )
+    : null;
+const themeCounts = Object.fromEntries(world.themes.map((slug) => [slug, kinPublished.filter((w) => w.themes.includes(slug)).length]));
+
 const pageTitle = `${t(world.gameTitle, 'cs')} — Here Be Worlds`;
 
 // Paměť světa (Hlubina času) do hlavičky spisu: jak hluboko sahají dějiny světa
@@ -183,5 +201,8 @@ const memory = kinFacts
     kinDots={kinDots}
     chronicleRelatives={chronicleRelatives}
     fresh={isFresh(world)}
+    archetypeAvg={archetypeAvg}
+    archetypeShort={chapter ? (('short' in chapter ? chapter.short : undefined) ?? chapter.title) : undefined}
+    themeCounts={themeCounts}
   />
 </BaseLayout>

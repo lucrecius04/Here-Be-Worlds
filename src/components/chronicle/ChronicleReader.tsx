@@ -31,7 +31,9 @@ import TimelineAxis from './TimelineAxis';
 import { AppendixContext, IndexBar, IndexTable, SectionWrap } from './AppendixIndex';
 import { SectionNote, SignatureNote, ToolNote, anatomyAssignments, toolLines } from './AnatomyNotes';
 import { GlossRef, GlossSheet, glossEntries, useMarginFit } from './Marginalia';
-import { remarkGlossary } from '../../lib/remark-glossary';
+import { glossaryMentions, remarkGlossary } from '../../lib/remark-glossary';
+import { unified } from 'unified';
+import remarkParse from 'remark-parse';
 import type { Candidate } from '../../lib/glossary-match';
 import { matchesQuery, sectionTables, splitAppendix, timelineSearch, type IndexTableData } from '../../lib/appendix-index';
 
@@ -68,6 +70,11 @@ type Props = {
   glossary?: Candidate[];
   /** Kronika: závěr za posledním oddílem (Dočteno, dávka E, bod 17). */
   ending?: ReactNode;
+  /** Kronika: doba čtení každé knihy v minutách podle kotvy (obsah „Kniha druhá · 3 min“, dávka J). */
+  tocMinutes?: Record<string, number>;
+  /** Faktografie: text kroniky a hesla, podle kterých se u hesla nabídne „V kronice“ (první zmínka, dávka J). */
+  mentionSource?: { narrative: string; glossary: Candidate[] } | null;
+  onMention?: (entryId: string) => void;
 };
 
 /** Zvýraznění v obsahu je během skoku zamčené na cíli (jinak by při dorovnávání blikalo). */
@@ -82,9 +89,11 @@ function scrollHeadingIntoView(root: HTMLElement | null, id: string) {
   if (!el) return;
   cancelPendingJump?.();
   // Skok rovnou na místo jako u esejí: plynulý posun přes celou kroniku míjel všechny kapitoly.
-  el.scrollIntoView({ behavior: 'auto', block: 'start' });
+  const mention = el.classList.contains('mg-ref');
+  // první zmínka hesla (odkaz „V kronice“ z Faktografie) stojí uprostřed obrazovky, ne pod lištou
+  el.scrollIntoView({ behavior: 'auto', block: mention ? 'center' : 'start' });
   // heslo Faktografie, na které vede odkaz, se krátce podbarví (:target nefunguje, heslo vzniká až po načtení)
-  if (el.classList.contains('ix-entry') || el.classList.contains('ix-work')) {
+  if (el.classList.contains('ix-entry') || el.classList.contains('ix-work') || mention) {
     el.classList.remove('is-target');
     void el.offsetWidth;
     el.classList.add('is-target');
@@ -122,9 +131,10 @@ function scrollHeadingIntoView(root: HTMLElement | null, id: string) {
     if (stop) return;
     const target = document.getElementById(id);
     if (target) {
+      const box = target.getBoundingClientRect();
       const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-      const off = target.getBoundingClientRect().top - margin;
-      if (Math.abs(off) > 8) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      const off = mention ? box.top + box.height / 2 - window.innerHeight / 2 : box.top - margin;
+      if (Math.abs(off) > 8) target.scrollIntoView({ behavior: 'auto', block: mention ? 'center' : 'start' });
     }
     tries += 1;
     if (tries < 6) timer = window.setTimeout(settle, 500);
@@ -220,6 +230,9 @@ export default function ChronicleReader({
   deepHref,
   glossary,
   ending,
+  tocMinutes,
+  mentionSource = null,
+  onMention,
 }: Props) {
   const locale = useLocale();
   const desk = useReaderDesk();
@@ -476,13 +489,23 @@ export default function ChronicleReader({
   }, [variant, formatted, locale, axes]);
   const indexByLine = appendix?.indexByLine;
   const [query, setQuery] = useState('');
+  // hesla s první zmínkou v kronice: kronika se složí stejně jako ve čtečce (formát, GFM) a projde pravidly marginálií
+  const mentions = useMemo(() => {
+    if (variant !== 'appendices' || !mentionSource?.glossary.length || !mentionSource.narrative) return undefined;
+    try {
+      const tree = unified().use(remarkParse).use(remarkGfm).parse(formatChronicleMarkdown(mentionSource.narrative));
+      return glossaryMentions(tree, mentionSource.glossary);
+    } catch {
+      return undefined;
+    }
+  }, [variant, mentionSource]);
   const appendixCtx = useMemo(() => {
     const hits = new Map<string, number>();
     if (appendix && query.trim()) {
       for (const [id, list] of appendix.searchOf) hits.set(id, list.filter((t) => matchesQuery(t, query)).length);
     }
-    return { q: query.trim(), hits };
-  }, [appendix, query]);
+    return { q: query.trim(), hits, mentions, onMention };
+  }, [appendix, query, mentions, onMention]);
   const totals = useMemo(() => {
     if (!appendix) return { total: 0, found: 0 };
     let total = 0;
@@ -639,7 +662,7 @@ export default function ChronicleReader({
           {toc.length > 0 ? (
             <ReadingToc
               stacked
-              items={toc.map((h) => ({ id: h.id, title: h.title || h.label, kicker: h.title ? h.label : undefined }))}
+              items={toc.map((h) => ({ id: h.id, title: h.title || h.label, kicker: h.title ? h.label : undefined, minutes: tocMinutes?.[h.id] || undefined }))}
               active={active}
               label={uiT('essay.toc', locale)}
               ariaLabel={locale === 'cs' ? 'Obsah kroniky' : 'Chronicle contents'}

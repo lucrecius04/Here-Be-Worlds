@@ -2857,3 +2857,50 @@ html[data-theme='dark'] .ce__books li {
 .chronicle-prose--body th {
   font-size: 0.9rem;
 }
+
+/* ---------- Dávka J (2026-12-09): z hesla Faktografie zpět do kroniky ----------
+   „V kronice“ za heslem vede na první zmínku v příběhu (kotva `zminka-…` z marginálií); zmínka se krátce podbarví. */
+.ix-mention {
+  margin-left: 0.65rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  text-decoration: underline dotted;
+  text-underline-offset: 0.22em;
+  vertical-align: 0.1em;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.ix-entry:hover .ix-mention,
+.ix-work:hover .ix-mention,
+.ix-mention:focus-visible {
+  opacity: 1;
+}
+
+.ix-mention:hover,
+.ix-mention:focus-visible {
+  color: var(--color-accent);
+}
+
+@media (hover: none) {
+  .ix-mention {
+    opacity: 1;
+  }
+}
+
+.mg-ref.is-target {
+  animation: ix-target 2.8s ease-out;
+  border-radius: 0;
+}
+
+@media print {
+  .ix-mention {
+    display: none;
+  }
+}

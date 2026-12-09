@@ -26,4 +26,19 @@ describe('obrazy stránky světa', () => {
       }
     }
   });
+
+  it('stupnice pásu Hlubiny končí podle hloubky světa a hry kánonu mají polohu na stupnici', () => {
+    for (const w of kinPublished) {
+      const band = deepBand(w);
+      if (!band) continue;
+      // oříznutá stupnice nemá zlom 100 000 let – milion, celá ho má
+      expect(band.cropped === null, w.id).toBe(band.breakAt !== null);
+      expect(band.deepest, w.id).toBeLessThanOrEqual(1);
+      for (const t of band.ticks) expect(t.x, `${w.id} ${t.label.cs}`).toBeLessThanOrEqual(1);
+      // konec oříznuté stupnice je popsaný (čtenář vidí, kam stupnice sahá)
+      if (band.cropped) expect(band.ticks.some((t) => t.x === 1), w.id).toBe(true);
+      // Warhammer 40 000 hru v kronice nemá (deep-time.json), řádek her se pak nekreslí
+      for (const g of band.games) if (g.x !== null) expect(g.x, `${w.id} ${g.name}`).toBeLessThanOrEqual(1);
+    }
+  });
 });

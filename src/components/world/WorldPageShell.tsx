@@ -9,17 +9,19 @@ import type { ChapterAccent } from '../../lib/worlds';
 import { loadChronicleMarkdown, type ChronicleDoc } from '../../lib/chronicles';
 import { findAnalysisHeadingId, splitChronicleMarkdown, type TriadAnchor } from '../../lib/chronicle-toc';
 import WorldPageMasthead from './WorldPageMasthead';
+import WorldActions from './WorldActions';
 import { useWorldImage } from './WorldImage';
 import WorldCard, { type CardMonster, type TriadPeers } from './WorldCard';
 import ChronicleInvite, { type ChronicleInviteData } from './ChronicleInvite';
 import type { TrailImage } from '../../lib/trail-images';
 import type { DeepBand, KinDot, SeaView } from '../../lib/world-visuals';
 import SimilarWorlds, { type ChapterAccentMap, type RelatedItem } from './SimilarWorlds';
-import WorldJourneys, { type WorldJourney } from './WorldJourneys';
+import WorldJourneys, { CardJourneys, type WorldJourney } from './WorldJourneys';
 import ChronicleReader from '../chronicle/ChronicleReader';
 import ChronicleEnd, { type ChronicleRelative } from '../chronicle/ChronicleEnd';
 import '../../styles/view-transition.css';
 import { chronicleGlossary } from '../../lib/actor-links';
+import { mentionId } from '../../lib/remark-glossary';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import { axisPoleLabel } from '../discovery/MiniAxes';
 import axesMeta from '../../../data/meta/axes.json';
@@ -62,6 +64,12 @@ type Props = {
   chronicleRelatives?: ChronicleRelative[];
   /** Svět odkrytý v posledních dnech (štítek Nově zmapováno). */
   fresh?: boolean;
+  /** Průměr archetypu na každé souřadnici (prázdný kosočtvereček v Profilu světa, dávka I). */
+  archetypeAvg?: Record<string, number> | null;
+  /** Krátký název archetypu do popisku průměru (Historické světy). */
+  archetypeShort?: LocalizedString;
+  /** Počet zveřejněných světů s každým tématem světa (vzácné téma dostane počet, dávka I). */
+  themeCounts?: Record<string, number>;
 };
 
 export default function WorldPageShell({
@@ -89,6 +97,9 @@ export default function WorldPageShell({
   timeline,
   actors = null,
   kinDots = [],
+  archetypeAvg = null,
+  archetypeShort,
+  themeCounts = {},
 }: Props) {
   const locale = useLocale();
   const worldImage = useWorldImage(images);
@@ -291,10 +302,18 @@ export default function WorldPageShell({
     [chronicle?.markdown],
   );
 
-  // marginálie kroniky: hesla Faktografie se složí v prohlížeči z už načtené kroniky (stránka je nenese dvakrát)
+  // marginálie kroniky: hesla Faktografie se složí v prohlížeči z už načtené kroniky (stránka je nenese dvakrát);
+  // ve Faktografii podle nich hesla nabídnou „V kronice“ (první zmínka, dávka J)
   const glossary = useMemo(
-    () => (mode === 'chronicle' && chronicle?.markdown ? chronicleGlossary(chronicle.markdown, [world.gameTitle.cs ?? '', world.gameTitle.en]) : []),
-    [mode === 'chronicle', chronicle?.markdown],
+    () =>
+      (mode === 'chronicle' || mode === 'appendices') && chronicle?.markdown
+        ? chronicleGlossary(chronicle.markdown, [world.gameTitle.cs ?? '', world.gameTitle.en])
+        : [],
+    [mode === 'chronicle' || mode === 'appendices', chronicle?.markdown],
+  );
+  const mentionSource = useMemo(
+    () => (mode === 'appendices' && glossary.length ? { narrative: parts.narrative, glossary } : null),
+    [mode, glossary, parts.narrative],
   );
 
   const chapterVars = chapterAccent
@@ -304,11 +323,12 @@ export default function WorldPageShell({
       } as CSSProperties)
     : undefined;
 
-  const tabs: { id: ViewMode; labelKey: string }[] = [
-    { id: 'card', labelKey: 'world.viewCard' },
+  // krátké popisky záložek na telefonu (dávka H): Charakter · Kronika · Faktografie · Anatomie · Putování
+  const tabs: { id: ViewMode; labelKey: string; shortKey?: string }[] = [
+    { id: 'card', labelKey: 'world.viewCard', shortKey: 'world.viewCardShort' },
     { id: 'chronicle', labelKey: 'world.viewChronicle' },
     { id: 'appendices', labelKey: 'world.viewAppendices' },
-    { id: 'analysis', labelKey: 'world.viewAnalysis' },
+    { id: 'analysis', labelKey: 'world.viewAnalysis', shortKey: 'world.viewAnalysisShort' },
     ...(journeys.length ? [{ id: 'journeys' as ViewMode, labelKey: 'world.viewJourneys' }] : []),
   ];
 
@@ -411,7 +431,15 @@ export default function WorldPageShell({
         className={`world-page__masthead${floating ? ' is-floating' : ''}${floating && hidden ? ' is-hidden' : ''}${floating && animated ? ' is-animated' : ''}`}
       >
         <div className="world-page__wrap">
-          <WorldPageMasthead base={base} world={world} chapterTitle={chapterTitle} overlapTitle={overlapTitle} fresh={fresh} memory={memory} />
+          <WorldPageMasthead
+            base={base}
+            world={world}
+            chapterTitle={chapterTitle}
+            overlapTitle={overlapTitle}
+            fresh={fresh}
+            memory={memory}
+            actions={<WorldActions base={base} worldId={world.id} variant="icons" onShare={share} shared={shared} onImage={saveCard} imageBusy={cardBusy} />}
+          />
           <nav ref={tabsRef} className="wp-tabs" aria-label={uiT('world.tabsAria', locale)}>
             <div className="wp-tabs__list" role="tablist">
               {tabs.map((tab) => {
@@ -434,33 +462,29 @@ export default function WorldPageShell({
                       if (pageFlow) window.scrollTo({ top: 0 });
                     }}
                   >
-                    <span className="wp-tab__label">{uiT(tab.labelKey, locale)}</span>
+                    {tab.shortKey ? (
+                      <>
+                        <span className="wp-tab__label wp-tab__label--long">{uiT(tab.labelKey, locale)}</span>
+                        <span className="wp-tab__label wp-tab__label--short" aria-hidden="true">
+                          {uiT(tab.shortKey, locale)}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="wp-tab__label">{uiT(tab.labelKey, locale)}</span>
+                    )}
                   </button>
                 );
               })}
             </div>
-            {/* Srovnat = rovnou stránka srovnání s tímto světem v prvním okénku (2026-11-28, majitel;
-                dřívější zásobník srovnání byl neintuitivní); dávka B: k tomu sdílení (na Moře vede ostrov v hlavičce a výřez v Příbuzenstvu) */}
-            <span className="wp-actions">
-              <a className="wp-tabs__compare" href={withBase(base, `/compare/?w=${world.id}`)}>
-                {uiT('home.compareAdd', locale)}
-              </a>
-              <button type="button" className="wp-tabs__compare wp-actions__more" onClick={share}>
-                {shared ? uiT('world.actionShared', locale) : uiT('world.actionShare', locale)}
-              </button>
-              <button type="button" className="wp-tabs__compare wp-actions__more wp-actions__image" onClick={saveCard} disabled={cardBusy}>
-                {cardBusy ? uiT('compare.imageBusy', locale) : uiT('world.actionImage', locale)}
-              </button>
-              {/* dávka F, bod 23: tisk záložky, kterou čteš (Charakter světa jako list A4, kronika jako dosud) */}
-              <button type="button" className="wp-tabs__compare wp-actions__more wp-actions__image" onClick={() => window.print()}>
-                {uiT('world.actionPrint', locale)}
-              </button>
-              {monsters[0] ? (
-                <svg ref={glyphRef} className="wc-monster__glyph wp-actions__glyph" viewBox="-22 -22 44 44" aria-hidden="true">
-                  <CreatureGlyph kind={monsters[0].creature as Parameters<typeof CreatureGlyph>[0]['kind']} x={0} y={0} size={36} />
-                </svg>
-              ) : null}
-            </span>
+            {/* Srovnat = rovnou stránka srovnání s tímto světem v prvním okénku (2026-11-28, majitel; dřívější zásobník
+                srovnání byl neintuitivní). Sdílení odkazu, obrázek světa a tisk jsou od dávky H (2026-12-09) v jedné
+                nabídce Sdílet; na telefonu jsou obě akce ikonami u názvu světa (WorldPageMasthead). */}
+            <WorldActions base={base} worldId={world.id} variant="text" onShare={share} shared={shared} onImage={saveCard} imageBusy={cardBusy} />
+            {monsters[0] ? (
+              <svg ref={glyphRef} className="wc-monster__glyph wp-actions__glyph" viewBox="-22 -22 44 44" aria-hidden="true">
+                <CreatureGlyph kind={monsters[0].creature as Parameters<typeof CreatureGlyph>[0]['kind']} x={0} y={0} size={36} />
+              </svg>
+            ) : null}
           </nav>
         </div>
       </div>
@@ -479,6 +503,9 @@ export default function WorldPageShell({
               deep={deep}
               image={worldImage}
               actorLinks={actors}
+              archetypeAvg={archetypeAvg}
+              archetypeTitle={archetypeShort ?? chapterTitle}
+              themeCounts={themeCounts}
               onOpenDeep={(view, anchor) => openView(view, anchor)}
               onOpenAnalysis={(anchor) => {
                 if (chronicle === null) setChronicleLoading(true);
@@ -495,6 +522,7 @@ export default function WorldPageShell({
                 onOpenAnalysis={() => openView('analysis')}
               />
             ) : null}
+            <CardJourneys journeys={journeys} base={base} />
             <p className="wp-print-foot" aria-hidden="true">
               <span>Here Be Worlds · {uiT('world.printFoot', locale)}</span>
               <span>{pageUrl}</span>
@@ -531,6 +559,7 @@ export default function WorldPageShell({
             resumeOnMount={resume && !hashTarget}
             scrollToId={hashTarget}
             glossary={glossary}
+            tocMinutes={invite ? Object.fromEntries(invite.stops.map((st) => [st.id, st.minutes ?? 0])) : undefined}
             ending={
               <ChronicleEnd
                 base={base}
@@ -551,6 +580,8 @@ export default function WorldPageShell({
               markdown={parts.appendices}
               timeline={timeline}
               deepHref={withBase(base, `/hlubina-casu/?svet=${world.id}`)}
+              mentionSource={mentionSource}
+              onMention={(entryId) => openView('chronicle', mentionId(entryId))}
               variant="appendices"
               showToc={false}
               showCover={false}

@@ -4,6 +4,7 @@
  * z Faktografie). Na užší obrazovce poznámka není; klepnutí na jméno otevře list zespodu. Najetí na jméno
  * rozsvítí jeho poznámku a naopak. Klik na jméno na počítači otevře heslo ve Faktografii.
  */
+import { mentionId } from '../../lib/remark-glossary';
 import { useEffect, useLayoutEffect, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -94,7 +95,8 @@ export function GlossRef({ entry, children, onOpen }: { entry: GlossEntry; child
         </a>
         {entry.note ? <span className="mg-note__text">{entry.note}</span> : null}
       </span>
-      <a className="mg-ref" href={glossHref(entry.id)} onClick={onClick} title={entry.note || entry.term}>
+      {/* kotva první zmínky: z hesla ve Faktografii sem vede „V kronice“ (dávka J) */}
+      <a className="mg-ref" id={mentionId(entry.id)} href={glossHref(entry.id)} onClick={onClick} title={entry.note || entry.term}>
         {children}
       </a>
     </span>

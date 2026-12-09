@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   chronicleStats,
+  chronicleStopMinutes,
   extractChronicleToc,
   findAnalysisHeadingId,
   splitChronicleMarkdown,
@@ -122,5 +123,17 @@ describe('chronicleStats', () => {
   it('estimates reading time of the narrative only', () => {
     expect(chronicleStats(md).minutes).toBe(3);
     expect(chronicleStats('').minutes).toBe(0);
+  });
+});
+
+describe('chronicleStopMinutes', () => {
+  it('dává dobu čtení každé zastávce obsahu kroniky (Úvodem, knihy, Epilog)', () => {
+    const files = import.meta.glob('../../content/chronicles/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+    for (const [file, raw] of Object.entries(files)) {
+      const narrative = splitChronicleMarkdown(raw.replace(/^---\r?\n[\s\S]*?\r?\n---\s*/, '')).narrative;
+      const stops = extractChronicleToc(narrative);
+      const minutes = chronicleStopMinutes(narrative);
+      for (const stop of stops) expect(minutes[stop.id], `${file} ${stop.id}`).toBeGreaterThan(0);
+    }
   });
 });

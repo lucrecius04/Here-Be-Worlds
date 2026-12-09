@@ -140,8 +140,13 @@ export type DeepBand = {
   myth: DeepMark[];
   cycle: string | null;
   present: string;
-  breakAt: [number, number];
+  /** zlom stupnice 100 000 let – milion; u světů, kterým stupnice skončí dřív, chybí */
+  breakAt: [number, number] | null;
+  /** stupnice je oříznutá pod nejhlubší událostí (dávka I): vlevo jen úzký zlom, stupnice by pokračovala */
+  cropped: LocalizedString | null;
   ticks: Array<{ x: number; label: LocalizedString }>;
+  /** hry kánonu v pořadí kroniky, rok děje a poloha rysky (u dílu bez data a pozdějších dílů bez polohy) */
+  games: Array<{ name: string; when: string | null; x: number | null }>;
   /** rysky stupnice po řádech bez popisku (10, 1 000, 100 000, 10 mil., 100 mil. let) */
   minor: number[];
   memory: LocalizedString | null;
@@ -151,9 +156,15 @@ export type DeepBand = {
 export function deepBand(world: World): DeepBand | null {
   const d = DEEP_TIME[world.id];
   if (!d) return null;
-  const H = measuredHeight();
-  const u = (years: number) => Math.round((depthY(years) / H) * 10000) / 10000;
   const s = summarize(d);
+  /* Stupnice podle hloubky světa (dávka I, 2026-12-09): končí na nejbližším řádu nad nejhlubší událostí, takže
+     mělký svět (Cyberpunk 87 let) nemá dvě třetiny pásu prázdné. Nejhlubší světy (od milionu let) mají stupnici
+     celou i se zlomem jako dřív. */
+  const reach = Math.max(s.deepest, s.played, 0.5);
+  const limitLog = Math.min(SCALE.maxLog, Math.max(0, Math.ceil(Math.log10(reach * 1.12))));
+  const full = limitLog > SCALE.detailLog;
+  const H = full ? measuredHeight() : depthY(10 ** limitLog);
+  const u = (years: number) => Math.min(1, Math.round((depthY(years) / H) * 10000) / 10000);
   const wrecks = new Map(worldWrecks(world.id).map((w) => [w.key, w]));
   const toMark = (e: (typeof d.events)[number]): DeepMark => {
     const wr = wrecks.get(e.when);
@@ -174,6 +185,31 @@ export function deepBand(world: World): DeepBand | null {
   const placed = d.events.filter((e) => e.after === undefined && agoMid(e.ago) !== null && (agoMid(e.ago) ?? 0) > 0);
   const deepEv = s.deepestEvent;
   const [b0, b1] = breakZone();
+  const TICKS: Array<[number, LocalizedString]> = [
+    [1, { cs: '1 rok', en: '1 year' }],
+    [10, { cs: '10 let', en: '10 years' }],
+    [100, { cs: '100 let', en: '100 years' }],
+    [1000, { cs: '1 000 let', en: '1,000 years' }],
+    [10000, { cs: '10 000 let', en: '10,000 years' }],
+    [1e5, { cs: '100 000 let', en: '100,000 years' }],
+    [1e6, { cs: '1 mil.', en: '1 m' }],
+    [1e9, { cs: '1 mld. let', en: '1 bn years' }],
+  ];
+  // popsané rysky: u celé stupnice jako dřív, u oříznuté každý druhý řád a vždy konec stupnice
+  const major = full ? [1, 100, 10000, 1e6, 1e9] : TICKS.map(([y]) => y).filter((y) => y <= 10 ** limitLog && (Math.log10(y) % 2 === limitLog % 2 || y === 10 ** limitLog));
+  const ticks = TICKS.filter(([y]) => major.includes(y)).map(([y, label]) => ({ x: u(y), label }));
+  const minor = (full ? [10, 1000, 1e5, 1e7, 1e8] : TICKS.map(([y]) => y).filter((y) => y <= 10 ** limitLog && !major.includes(y))).map(u);
+  // hry kánonu: řádek pod pásem (najetí rozsvítí rysku dílu)
+  const games: DeepBand['games'] = [];
+  for (const e of d.events) {
+    if (!e.game || games.some((g) => g.name === e.game)) continue;
+    const mid = agoMid(e.ago);
+    games.push({
+      name: e.game,
+      when: e.when && e.when !== e.game ? e.when.replace(/\s*·.*$/, '') : null,
+      x: e.after === undefined && mid !== null ? u(mid) : null,
+    });
+  }
   return {
     deepest: u(s.deepest),
     played: u(s.played),
@@ -183,15 +219,11 @@ export function deepBand(world: World): DeepBand | null {
     myth: d.events.filter((e) => e.ago === 'myth').map(toMark),
     cycle: d.cycle ?? null,
     present: d.present,
-    breakAt: [Math.round((b0 / H) * 10000) / 10000, Math.round((b1 / H) * 10000) / 10000],
-    ticks: [
-      { x: u(1), label: { cs: '1 rok', en: '1 year' } },
-      { x: u(100), label: { cs: '100 let', en: '100 years' } },
-      { x: u(10000), label: { cs: '10 000 let', en: '10,000 years' } },
-      { x: u(1e6), label: { cs: '1 mil.', en: '1 m' } },
-      { x: u(1e9), label: { cs: '1 mld. let', en: '1 bn years' } },
-    ],
-    minor: [10, 1000, 1e5, 1e7, 1e8].map(u),
+    breakAt: full ? [Math.round((b0 / H) * 10000) / 10000, Math.round((b1 / H) * 10000) / 10000] : null,
+    cropped: full ? null : both((l) => formatDuration(10 ** limitLog, l)),
+    ticks,
+    minor,
+    games,
     memory: s.deepest > 0 ? both((l) => formatDuration(s.deepest, l)) : null,
     playedSpan: s.played > 0 ? both((l) => formatDuration(s.played, l)) : null,
   };

@@ -98,3 +98,61 @@ export default function WorldJourneys({ worldId, journeys, base }: Props) {
     </div>
   );
 }
+
+/**
+ * Putování na kartě světa (dávka I, 2026-12-09): v dějství Souvislosti za pozvánkou do kroniky všechna putování,
+ * kterými svět prochází (1–5), s první kresbou, názvem, otázkou eseje a dobou čtení. Záložka Putování zůstává
+ * (majitel 2026-12-07), karta jen řekne, že svět vede dál.
+ */
+export function CardJourneys({ journeys, base }: { journeys: WorldJourney[]; base: string }) {
+  const locale = useLocale();
+  if (!journeys.length) return null;
+  return (
+    <section className="wc-journeys" aria-labelledby="wc-journeys-title">
+      <h2 id="wc-journeys-title" className="wc-h2">
+        {uiT('world.viewJourneys', locale)}
+      </h2>
+      <ol className="wc-journeys__list">
+        {journeys.map((journey) => {
+          const href = withBase(base, `/putovani/${journey.slug}/`);
+          const question = locale === 'cs' && journey.tagline ? journey.tagline : uiT(journey.descKey, locale);
+          return (
+            <li key={journey.id} className={`wc-journey${journey.image ? ' has-image' : ''}`}>
+              <a className="wc-journey__link" href={href}>
+                {journey.image ? (
+                  <span className="wc-journey__img" aria-hidden="true">
+                    <img
+                      src={journey.image.src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className={journey.image.ink ? 'has-ink' : undefined}
+                      style={
+                        {
+                          '--pv-mask': `url("${journey.image.mask}")`,
+                          ...(journey.image.ink
+                            ? {
+                                '--pv-mask-ink': `url("${journey.image.ink}")`,
+                                '--pv-mask-ink-light': `url("${journey.image.inkLight ?? journey.image.ink}")`,
+                              }
+                            : {}),
+                        } as CSSProperties
+                      }
+                    />
+                  </span>
+                ) : null}
+                <span className="wc-journey__body">
+                  <span className="wc-journey__name">{uiT(journey.nameKey, locale)}</span>
+                  <span className="wc-journey__question">{question}</span>
+                  {journey.minutes ? (
+                    <span className="wc-journey__min">{uiT('compare.essayMin', locale).replace('{m}', String(journey.minutes))}</span>
+                  ) : null}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}

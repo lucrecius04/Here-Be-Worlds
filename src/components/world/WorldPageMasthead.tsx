@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { LocalizedString, World } from '../../schemas/world';
 import { joinList } from '../../lib/list-join';
 import { t, uiT } from '../../lib/i18n';
@@ -14,10 +15,12 @@ type Props = {
   fresh?: boolean;
   /** Paměť světa slovy (Hlubina času) a zda sahá do mýtického času; odkaz vede na průřez světa v Hlubině. */
   memory?: { span: LocalizedString | null; myth: boolean } | null;
+  /** Akce jako ikony u názvu (jen telefon, dávka H): Srovnat a nabídka Sdílet. */
+  actions?: ReactNode;
 };
 
 /** Hlavička spisu světa: drobečky, záložka archetypu, velký název a kartotéční údaje. */
-export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle, fresh = false, memory = null }: Props) {
+export default function WorldPageMasthead({ base, world, chapterTitle, overlapTitle, fresh = false, memory = null, actions = null }: Props) {
   const locale = useLocale();
   const universe = (world.universe ?? []).map((name) => t(name, locale)).filter(Boolean);
   const genre = t(world.metadata.genreProfile, locale);
@@ -37,6 +40,8 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
       : null,
   ].filter((item): item is { label: string; value: string; href?: string } => Boolean(item && item.value));
   const archetype = chapterTitle ? t(chapterTitle, locale) : '';
+  // na telefonu je blok údajů skrytý; studio a roky zůstanou jako jeden řádek pod názvem kroniky (dávka H)
+  const brief = [world.studios.length ? joinList(world.studios, locale) : '', world.yearRange ?? ''].filter(Boolean).join(' · ');
 
   return (
     <header className="wp-head">
@@ -76,7 +81,9 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
         <div className="wp-head__titles">
           <h1 className="wp-head__title">{t(world.gameTitle, locale)}</h1>
           {chronicleTitle ? <p className="wp-head__chronicle">{chronicleTitle}</p> : null}
+          {brief ? <p className="wp-head__brief">{brief}</p> : null}
         </div>
+        {actions}
         <dl className="wp-head__facts">
           {facts.map((fact) => (
             <div key={fact.label} className="wp-head__fact">

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react';
 import { islandShape } from '../../lib/sea-chart';
 import { t, uiT } from '../../lib/i18n';
+import { joinList } from '../../lib/list-join';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import type { KinDot, SeaView } from '../../lib/world-visuals';
@@ -156,6 +157,13 @@ export function KinRow({ dots, selfId, base, accents }: { dots: KinDot[]; selfId
           );
         })}
       </div>
+      {/* jména na koncích řady (dávka J, 2026-12-09): u prvních teček tři nejbližší, u poslední nejvzdálenější svět */}
+      {dots.length > 4 ? (
+        <p className="kin-row__ends" aria-hidden="true">
+          <span>{joinList(dots.slice(0, 3).map((d) => t(d.title, locale)), locale)}</span>
+          <span>{t(dots[dots.length - 1].title, locale)}</span>
+        </p>
+      ) : null}
       {/* na telefonu jméno klepnuté tečky pod mřížkou (popisek u tečky by v mřížce přetékal) */}
       {(() => {
         const d = peek ? dots.find((x) => x.id === peek) : null;

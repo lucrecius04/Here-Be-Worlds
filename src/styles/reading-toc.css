@@ -180,3 +180,21 @@
 .rtoc__toggle .rtoc__label {
   font-size: 0.9075rem;
 }
+
+/* doba čtení oddílu (kronika, dávka J 2026-12-09): tiše za štítkem knihy, číslo v mono jako jinde na webu */
+.rtoc__min {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-ink-muted);
+}
+
+.rtoc__title .rtoc__min {
+  font-weight: 400;
+}
+
+.rtoc__item.is-active .rtoc__min {
+  color: var(--color-ink-muted);
+}

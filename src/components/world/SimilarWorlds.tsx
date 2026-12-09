@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import type { LocalizedString, RelatedWorld } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -40,6 +40,8 @@ type Props = {
  *  pod jménem nejsilnější pouto („Pojí je“) a nejslabší („Dělí je“). */
 export default function SimilarWorlds({ items, sourceId, base = '', chapterAccents = {}, sea = null, seaNarrow = null, kinDots = [], selfAccent }: Props) {
   const locale = useLocale();
+  // telefon (dávka H): řádek ukáže jméno, stupeň a Pojí je; Dělí je a Srovnat až po klepnutí na Víc o dvojici
+  const [open, setOpen] = useState<Set<string>>(() => new Set());
   if (items.length === 0) return null;
   return (
     <section className="related-worlds" aria-labelledby="related-worlds-title">
@@ -104,8 +106,11 @@ export default function SimilarWorlds({ items, sourceId, base = '', chapterAccen
               ) : null}
             </>
           );
+          const key = item.id ?? title;
+          const isOpen = open.has(key);
+          const hasMore = Boolean(item.rift || compareHref);
           return (
-            <div key={item.id ?? title} className="related-worlds__item" style={style}>
+            <div key={key} className={`related-worlds__item${isOpen ? ' is-open' : ''}`} style={style}>
               {item.href ? (
                 <a className="related-worlds__card" href={item.href}>
                   {inner}
@@ -117,6 +122,23 @@ export default function SimilarWorlds({ items, sourceId, base = '', chapterAccen
                 <a className="related-worlds__compare" href={compareHref}>
                   {uiT('compare.compareWith', locale)}
                 </a>
+              ) : null}
+              {hasMore ? (
+                <button
+                  type="button"
+                  className="related-worlds__more"
+                  aria-expanded={isOpen}
+                  onClick={() =>
+                    setOpen((prev) => {
+                      const next = new Set(prev);
+                      if (next.has(key)) next.delete(key);
+                      else next.add(key);
+                      return next;
+                    })
+                  }
+                >
+                  {uiT(isOpen ? 'world.kinLess' : 'world.kinMore', locale)}
+                </button>
               ) : null}
             </div>
           );

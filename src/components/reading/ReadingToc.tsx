@@ -6,6 +6,8 @@ export type ReadingTocItem = {
   title: string;
   /** Číslo před názvem („01“). Úvodem, Epilog a Zdroje ho nemají, názvy přesto lícují. */
   kicker?: string;
+  /** Doba čtení oddílu v minutách (kronika: „Kniha druhá · 3 min“). */
+  minutes?: number;
 };
 
 type Props = {
@@ -73,8 +75,16 @@ export default function ReadingToc({ items, active, label, meta, ariaLabel, onSe
                   onSelect?.(item.id, e);
                 }}
               >
-                {item.kicker ? <span className="rtoc__kicker">{item.kicker}</span> : null}
-                <span className="rtoc__title">{item.title}</span>
+                {item.kicker ? (
+                  <span className="rtoc__kicker">
+                    {item.kicker}
+                    {item.minutes ? <span className="rtoc__min"> · {item.minutes} min</span> : null}
+                  </span>
+                ) : null}
+                <span className="rtoc__title">
+                  {item.title}
+                  {item.minutes && !item.kicker ? <span className="rtoc__min"> · {item.minutes} min</span> : null}
+                </span>
               </a>
             </li>
           );
