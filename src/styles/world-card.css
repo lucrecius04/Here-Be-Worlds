@@ -3731,3 +3731,105 @@ html[data-theme='dark'] .wc-journey__img img {
 .world-card--page[data-chapter='fantasy'] .wc-invite__stop:not(:last-child)::before {
   opacity: 0.35;
 }
+
+/* ---------- Pás Hlubiny a příšera, oprava podle majitele (2026-12-09) ---------- */
+/* ryska hry, na kterou čtenář najede v řádku Hry: výrazně, přes celý pás a s přesahem */
+.wd .wd__part.is-lit {
+  top: -12px;
+  bottom: -12px;
+  width: 4px;
+  margin-left: -2px;
+  z-index: 4;
+  background: var(--color-accent);
+  outline: 2px solid var(--color-paper);
+}
+
+/* pásmo mýtického času s tónem jako v Hlubině času, aby bylo vidět, kde mýtus leží */
+.wd__mythband {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--color-band);
+  border-block: 1px dotted color-mix(in srgb, var(--color-ink) 28%, var(--color-paper));
+}
+.wd .wd__myth,
+.wd .wd__mythmark {
+  z-index: 1;
+}
+
+/* rok našeho letopočtu pod popiskem rysky */
+.wd .wd__scale {
+  height: auto;
+  min-height: 1.5rem;
+}
+.wd__scale:has(.wd__scale-year) {
+  min-height: 2.6rem;
+}
+.wd__scale-year {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.6875rem;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+.wd__scale .wd__scale-now .wd__scale-year {
+  text-align: right;
+}
+
+/* popisek po klepnutí jde zavřít křížkem (a znovu klepnutím na značku, Esc nebo klepnutím mimo) */
+.wd__tip-close {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.35rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+.wd__tip-close:hover,
+.wd__tip-close:focus-visible {
+  color: var(--color-accent);
+}
+.wd__tip:has(.wd__tip-close) .wd__tip-age {
+  padding-right: 1.75rem;
+}
+.wd__tip-date {
+  font-family: var(--font-mono);
+}
+
+/* příšera ve světlém motivu: noční proužek byl na papíře nejtmavší plochou stránky (majitel 2026-12-09);
+   ve světlém leží na tónu pásu s kresbou v bronzovém zlatě, noc zůstává jen tmavému motivu */
+html:not([data-theme='dark']) .wc-monster {
+  --color-ink: inherit;
+  --color-ink-muted: inherit;
+  --color-band: inherit;
+  --color-accent: inherit;
+  background: var(--color-band);
+  color: var(--color-ink);
+}
+html:not([data-theme='dark']) .wc-monster .wc-label {
+  color: var(--color-gold-ink);
+}
+html:not([data-theme='dark']) .wc-monster__glyph .sg-line,
+html:not([data-theme='dark']) .wc-monster__glyph .sg-hair {
+  stroke: var(--color-gold-ink);
+}
+html:not([data-theme='dark']) .wc-monster__glyph .sg-ink,
+html:not([data-theme='dark']) .wc-monster__glyph .sg-hue {
+  fill: var(--color-gold-ink);
+}
+html:not([data-theme='dark']) .wc-monster__glyph {
+  filter: none;
+}
+html:not([data-theme='dark']) .wc-monster__world i {
+  background: var(--w-light);
+}

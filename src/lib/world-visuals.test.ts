@@ -42,3 +42,14 @@ describe('obrazy stránky světa', () => {
     }
   });
 });
+
+describe('rok našeho letopočtu v popisku pásu Hlubiny', () => {
+  it('doplní rok jen tam, kde datum z kroniky rok nemá', () => {
+    const sh = deepBand(kinPublished.find((w) => w.id === 'silent-hill')!);
+    const m = sh.marks.find((x) => x.when === '80. léta');
+    expect(m?.year).toMatch(/^19\d\d–19\d\d$/);
+    const cp = deepBand(kinPublished.find((w) => w.id === 'cyberpunk-2077')!);
+    expect(cp.marks.every((x) => x.year === undefined)).toBe(true);
+    expect(cp.presentYear).toBe(2077);
+  });
+});

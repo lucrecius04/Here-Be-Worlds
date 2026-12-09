@@ -70,8 +70,6 @@ type Props = {
   glossary?: Candidate[];
   /** Kronika: závěr za posledním oddílem (Dočteno, dávka E, bod 17). */
   ending?: ReactNode;
-  /** Kronika: doba čtení každé knihy v minutách podle kotvy (obsah „Kniha druhá · 3 min“, dávka J). */
-  tocMinutes?: Record<string, number>;
   /** Faktografie: text kroniky a hesla, podle kterých se u hesla nabídne „V kronice“ (první zmínka, dávka J). */
   mentionSource?: { narrative: string; glossary: Candidate[] } | null;
   onMention?: (entryId: string) => void;
@@ -230,7 +228,6 @@ export default function ChronicleReader({
   deepHref,
   glossary,
   ending,
-  tocMinutes,
   mentionSource = null,
   onMention,
 }: Props) {
@@ -662,7 +659,7 @@ export default function ChronicleReader({
           {toc.length > 0 ? (
             <ReadingToc
               stacked
-              items={toc.map((h) => ({ id: h.id, title: h.title || h.label, kicker: h.title ? h.label : undefined, minutes: tocMinutes?.[h.id] || undefined }))}
+              items={toc.map((h) => ({ id: h.id, title: h.title || h.label, kicker: h.title ? h.label : undefined }))}
               active={active}
               label={uiT('essay.toc', locale)}
               ariaLabel={locale === 'cs' ? 'Obsah kroniky' : 'Chronicle contents'}

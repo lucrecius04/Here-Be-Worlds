@@ -126,6 +126,8 @@ export type DeepMark = {
   when: string;
   text: string;
   age: LocalizedString;
+  /** rok našeho letopočtu, když ho datum z kroniky neuvádí (u světů s naším letopočtem, 2026-12-09) */
+  year?: string;
   /** vrak z Moře: výňatek a kotva do kroniky */
   wreck?: { title: string; excerpt: string; view: 'chronicle' | 'appendices'; anchor: string };
 };
@@ -144,7 +146,10 @@ export type DeepBand = {
   breakAt: [number, number] | null;
   /** stupnice je oříznutá pod nejhlubší událostí (dávka I): vlevo jen úzký zlom, stupnice by pokračovala */
   cropped: LocalizedString | null;
-  ticks: Array<{ x: number; label: LocalizedString }>;
+  /** popsané rysky; u světů s naším letopočtem i rok (`year`), `phone` = popisek zůstane i na telefonu */
+  ticks: Array<{ x: number; label: LocalizedString; year?: number; phone: boolean }>;
+  /** rok přítomnosti světa u světů s naším letopočtem (pod „teď“) */
+  presentYear: number | null;
   /** hry kánonu v pořadí kroniky, rok děje a poloha rysky (u dílu bez data a pozdějších dílů bez polohy) */
   games: Array<{ name: string; when: string | null; x: number | null }>;
   /** rysky stupnice po řádech bez popisku (10, 1 000, 100 000, 10 mil., 100 mil. let) */
@@ -169,6 +174,15 @@ export function deepBand(world: World): DeepBand | null {
   const toMark = (e: (typeof d.events)[number]): DeepMark => {
     const wr = wrecks.get(e.when);
     const [lo, hi] = isRange(e.ago) ? e.ago : [null, null];
+    // rok jen tam, kde datum z kroniky rok nemá („70. léta“, „Konec 90. let“) a do 1 000 let nazpět
+    const py = typeof d.presentYear === 'number' ? d.presentYear : null;
+    const nearEnough = lo !== null ? hi! <= 1000 : typeof e.ago === 'number' && e.ago <= 1000;
+    const year =
+      py !== null && nearEnough && !/\d{3,}/.test(e.when)
+        ? lo !== null
+          ? `${yearLabel(py - hi!)}–${yearLabel(py - lo)}`
+          : yearLabel(py - (e.ago as number))
+        : undefined;
     return {
       x: lo !== null ? u(hi!) : u(agoMid(e.ago) ?? 0),
       ...(lo !== null ? { x2: u(lo) } : {}),
@@ -177,6 +191,7 @@ export function deepBand(world: World): DeepBand | null {
       text: e.text,
       // „23–13 let nazpět“: samotné číslo čtenář nepoznal (majitel 2026-12-06); měří se od přítomnosti světa (Teď na pásu)
       age: both((l) => (typeof e.ago === 'number' || isRange(e.ago) ? `${formatAgo(e, l)} ${l === 'cs' ? 'nazpět' : 'ago'}` : formatAgo(e, l))),
+      ...(year ? { year } : {}),
       ...(wr && wr.excerpt && wr.anchor
         ? { wreck: { title: wr.title, excerpt: wr.excerpt, view: wr.source === 'faktografie' ? 'appendices' : 'chronicle', anchor: wr.anchor } }
         : {}),
@@ -195,10 +210,19 @@ export function deepBand(world: World): DeepBand | null {
     [1e6, { cs: '1 mil.', en: '1 m' }],
     [1e9, { cs: '1 mld. let', en: '1 bn years' }],
   ];
-  // popsané rysky: u celé stupnice jako dřív, u oříznuté každý druhý řád a vždy konec stupnice
-  const major = full ? [1, 100, 10000, 1e6, 1e9] : TICKS.map(([y]) => y).filter((y) => y <= 10 ** limitLog && (Math.log10(y) % 2 === limitLog % 2 || y === 10 ** limitLog));
-  const ticks = TICKS.filter(([y]) => major.includes(y)).map(([y, label]) => ({ x: u(y), label }));
-  const minor = (full ? [10, 1000, 1e5, 1e7, 1e8] : TICKS.map(([y]) => y).filter((y) => y <= 10 ** limitLog && !major.includes(y))).map(u);
+  /* popsané rysky (2026-12-09, majitel: chyběly popisky 10 a 1 000 let): u oříznuté stupnice každý řád, u celé
+     všechny kromě 100 000 let (stojí těsně u zlomu); na telefonu všechny, když jsou nejvýš tři, jinak každý druhý od konce stupnice, u celé 100 a 10 000 let */
+  const limit = 10 ** limitLog;
+  const labelled = full ? [1, 10, 100, 1000, 10000, 1e6, 1e9] : TICKS.map(([y]) => y).filter((y) => y <= limit);
+  const presentYear = typeof d.presentYear === 'number' ? d.presentYear : null;
+  const ticks = TICKS.filter(([y]) => labelled.includes(y)).map(([y, label]) => ({
+    x: u(y),
+    label,
+    // u našeho letopočtu i rok, dokud je čitelný (do 10 000 let nazpět)
+    ...(presentYear !== null && y <= 10000 ? { year: presentYear - y } : {}),
+    phone: full ? y === 100 || y === 10000 : labelled.length <= 3 || Math.round(Math.log10(y)) % 2 === limitLog % 2,
+  }));
+  const minor = (full ? [1e5, 1e7, 1e8] : []).map(u);
   // hry kánonu: řádek pod pásem (najetí rozsvítí rysku dílu)
   const games: DeepBand['games'] = [];
   for (const e of d.events) {
@@ -222,6 +246,7 @@ export function deepBand(world: World): DeepBand | null {
     breakAt: full ? [Math.round((b0 / H) * 10000) / 10000, Math.round((b1 / H) * 10000) / 10000] : null,
     cropped: full ? null : both((l) => formatDuration(10 ** limitLog, l)),
     ticks,
+    presentYear,
     minor,
     games,
     memory: s.deepest > 0 ? both((l) => formatDuration(s.deepest, l)) : null,
@@ -243,4 +268,9 @@ export function kinRow(world: World, all: World[]): KinDot[] {
     level: r.level,
     ch: r.world.chapterId,
   }));
+}
+
+/** Rok našeho letopočtu v popisku: 1975, před naším letopočtem „49 př. n. l.“ */
+function yearLabel(y: number): string {
+  return y > 0 ? String(y) : `${1 - y} př. n. l.`;
 }

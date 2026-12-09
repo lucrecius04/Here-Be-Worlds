@@ -182,7 +182,8 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
           ))}
         {/* přítomnost světa */}
         <span className="wd__present" title={band.present} aria-hidden="true" />
-        {/* mýtický čas */}
+        {/* mýtický čas: podklad pásma jako v Hlubině času (tón pásu), aby bylo vidět, kde mýtus leží (2026-12-09) */}
+        {band.myth.length ? <span className="wd__mythband" style={{ width: `${MYTH_TO}%` }} aria-hidden="true" /> : null}
         {/* mýtický čas: nit jen mezi kroužky, od posledního už nic nevede (je to počátek světa) */}
         {band.myth.length > 1 ? (
           <span className="wd__myth" style={{ left: `${1 + mythStep * 0.5}%`, width: `${mythStep * (band.myth.length - 1)}%` }} />
@@ -200,6 +201,12 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
             onMouseLeave={hide}
             onFocus={() => setOpen(key)}
             onClick={() => {
+              // druhé klepnutí na tutéž značku popisek zavře (2026-12-09, majitel nevěděl, jak ho zrušit)
+              if (pinned && open === key) {
+                setPinned(false);
+                setOpen(null);
+                return;
+              }
               setOpen(key);
               setPinned(true);
             }}
@@ -218,13 +225,18 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
         <span className="is-now" style={{ left: '100%' }} />
       </div>
       <div className={`wd__scale${band.cropped ? ' is-cropped' : ''}`} aria-hidden="true">
-        {band.ticks.map((tick, i) => (
-          <span key={tick.x} className={!band.cropped && (i === 0 || i >= 3) ? 'is-phone-hidden' : undefined} style={{ left: at(tick.x) }}>
+        {band.ticks.map((tick) => (
+          <span key={tick.x} className={tick.phone ? undefined : 'is-phone-hidden'} style={{ left: at(tick.x) }}>
             {t(tick.label, locale)}
+            {/* u světů s naším letopočtem i rok, ve kterém ryska leží (2026-12-09, majitel) */}
+            {tick.year !== undefined ? <em className="wd__scale-year">{formatYear(tick.year, locale)}</em> : null}
           </span>
         ))}
         {band.myth.length ? <span className="wd__scale-myth">{uiT('world.deepMyth', locale)}</span> : null}
-        <span className="wd__scale-now">{uiT('world.deepNow', locale)}</span>
+        <span className="wd__scale-now">
+          {uiT('world.deepNow', locale)}
+          {band.presentYear !== null ? <em className="wd__scale-year">{formatYear(band.presentYear, locale)}</em> : null}
+        </span>
       </div>
 
       {/* hry kánonu v pořadí kroniky s rokem děje; najetí rozsvítí rysku dílu na pásu (dávka I, 2026-12-09) */}
@@ -255,7 +267,25 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
           onMouseEnter={() => show(current.key)}
           onMouseLeave={hide}
         >
-          <p className="wd__tip-age">{t(current.m.age, locale)}</p>
+          {pinned ? (
+            <button
+              type="button"
+              className="wd__tip-close"
+              aria-label={uiT('world.deepClose', locale)}
+              onClick={() => {
+                setPinned(false);
+                setOpen(null);
+              }}
+            >
+              ×
+            </button>
+          ) : null}
+          <p className="wd__tip-age">
+            {t(current.m.age, locale)}
+            {/* když nadpis nese jméno vraku, datum z kroniky (u našeho letopočtu rok) stojí u stáří */}
+            {current.m.wreck?.title && current.m.when ? <span className="wd__tip-date"> · {current.m.when}</span> : null}
+            {current.m.year ? <span className="wd__tip-date"> · {current.m.year}</span> : null}
+          </p>
           <p className="wd__tip-when">{current.m.wreck?.title ?? current.m.when}</p>
           <p className="wd__tip-text">{current.m.wreck?.excerpt || current.m.text}</p>
           {current.m.wreck && onOpen ? (
@@ -271,4 +301,11 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
       ) : null}
     </section>
   );
+}
+
+/** Rok našeho letopočtu na stupnici: 2067, u roků před naším letopočtem „8 001 př. n. l.“ */
+function formatYear(year: number, locale: string): string {
+  if (year > 0) return String(year);
+  const bc = (1 - year).toLocaleString(locale === 'cs' ? 'cs-CZ' : 'en-GB').replace(/\u00a0/g, ' ');
+  return locale === 'cs' ? `${bc} př. n. l.` : `${bc} BC`;
 }

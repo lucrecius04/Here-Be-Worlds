@@ -559,7 +559,6 @@ export default function WorldPageShell({
             resumeOnMount={resume && !hashTarget}
             scrollToId={hashTarget}
             glossary={glossary}
-            tocMinutes={invite ? Object.fromEntries(invite.stops.map((st) => [st.id, st.minutes ?? 0])) : undefined}
             ending={
               <ChronicleEnd
                 base={base}
