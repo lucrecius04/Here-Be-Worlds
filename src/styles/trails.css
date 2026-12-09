@@ -1623,3 +1623,20 @@ html[data-theme='dark'] button.tsea__trail {
     min-width: 0;
   }
 }
+
+/* křižovatky: přepínač řazení vpravo vedle nadpisu (2026-12-09, majitel) */
+.trails-cross__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin: 0 0 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-ink);
+}
+.trails-cross__head .trails-cross__title {
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+}

@@ -68,6 +68,8 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
   const [hoverTrail, setHoverTrail] = useState('');
   const [hoverWorld, setHoverWorld] = useState('');
   const [view, setView] = useState<ViewMode>('auto');
+  // řazení světů v mřížce křižovatek: podle počtu putování (výchozí) nebo podle abecedy
+  const [crossSort, setCrossSort] = useState<'count' | 'alpha'>('count');
   const [daily, setDaily] = useState<string[]>(dailyBuild ?? []);
   useEffect(() => {
     // web se sestavuje každé ráno; kdyby stránka byla otevřená přes půlnoc, putování dne se přepočítá
@@ -98,9 +100,14 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
   // Mřížka křižovatek: všechny světy na putováních, i ty na jediném (rozhodnutí majitele 2026-11-22);
   // od 2026-12-09 (dávka C) seřazené podle počtu putování, uzly nahoře, při shodě podle abecedy.
   const gridWorlds = useMemo(
-    () => [...worldOptions].sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0) || title(a).localeCompare(title(b), locale)),
+    () =>
+      [...worldOptions].sort((a, b) =>
+        crossSort === 'alpha'
+          ? title(a).localeCompare(title(b), locale)
+          : (counts.get(b) ?? 0) - (counts.get(a) ?? 0) || title(a).localeCompare(title(b), locale),
+      ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [worldOptions, counts, locale],
+    [worldOptions, counts, locale, crossSort],
   );
 
   // Seznam na telefonu: světy na dvou a více stezkách, nejvíc nahoře.
@@ -109,9 +116,11 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
       [...counts.entries()]
         .filter(([, n]) => n >= 2)
         .sort((a, b) => b[1] - a[1] || title(a[0]).localeCompare(title(b[0]), locale))
+        .slice(0, 12)
+        .sort((a, b) => (crossSort === 'alpha' ? title(a[0]).localeCompare(title(b[0]), locale) : 0))
         .map(([id]) => id),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [counts, locale, byId],
+    [counts, locale, byId, crossSort],
   );
 
   const themeName = (slug: string) => (themeLabels[slug] ? t(themeLabels[slug], locale) : slug);
@@ -409,9 +418,24 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
       ) : null}
 
       <section className="trails-cross" aria-labelledby="kde-se-stezky-krizi">
-        <h2 id="kde-se-stezky-krizi" className="trails-cross__title">
-          {uiT('trailsPage.crossTitle', locale)}
-        </h2>
+        <div className="trails-cross__head">
+          <h2 id="kde-se-stezky-krizi" className="trails-cross__title">
+            {uiT('trailsPage.crossTitle', locale)}
+          </h2>
+          <div className="trails-view trails-cross__sort" role="group" aria-label={uiT('trailsPage.crossSortLabel', locale)}>
+            {(['count', 'alpha'] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                className={`trails-view__btn${crossSort === mode ? ' is-on' : ''}`}
+                aria-pressed={crossSort === mode}
+                onClick={() => setCrossSort(mode)}
+              >
+                {uiT(mode === 'count' ? 'trailsPage.crossByCount' : 'trailsPage.crossByName', locale)}
+              </button>
+            ))}
+          </div>
+        </div>
 
         <div className="trails-cross__wrap">
           <table
