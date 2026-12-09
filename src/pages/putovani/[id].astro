@@ -13,6 +13,7 @@ import {
   worldLinks,
 } from '../../lib/trail-pages';
 import { trailImages } from '../../lib/trail-images';
+import { trailNeighbours, trailShelf, trailVoyageChart, worldNotes, sourceNotes } from '../../lib/trail-end';
 
 /**
  * Stránka každého putování (/putovani/<slug>/; interně „stezka“, trail). Se schválenou esejí ukazuje esej,
@@ -30,6 +31,13 @@ const name = uiT(trail.nameKey, 'cs');
 const desc = uiT(trail.descKey, 'cs');
 const sources = trailSources(trail);
 const images = trailImages(base, trail.id);
+
+/* Marginálie a konec eseje (dávka A, 2026-12-09): do prohlížeče jen poznámky, jejichž jméno v eseji stojí. */
+const essayText = essay?.markdown.split(/^## (?:Zdroje|Na čem putování stojí)\s*$/m)[0] ?? '';
+const notes = essay ? [...worldNotes, ...sourceNotes].filter((n) => n.forms.some((f) => essayText.includes(f.split(' ')[0].slice(0, Math.max(4, f.split(' ')[0].length - 2))))) : [];
+const end = essay
+  ? { name, neighbours: trailNeighbours(trail, base), shelf: trailShelf(trail), voyage: trailVoyageChart(trail) }
+  : undefined;
 
 const pendingMarkdown = [
   '> **Esej připravujeme**',
@@ -65,5 +73,7 @@ const pendingMarkdown = [
     hero={essay && images[0] ? { ...images[0], alt: '' } : undefined}
     heroMore={essay ? images.slice(1).map((im) => ({ ...im, alt: '' })) : undefined}
     heroLive
+    notes={notes}
+    end={end}
   />
 </BaseLayout>

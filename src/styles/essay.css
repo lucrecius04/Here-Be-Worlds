@@ -1040,3 +1040,728 @@ html[data-theme='dark'] .essay-hero img.is-dark-only {
   text-transform: none;
   font-size: 0.875rem;
 }
+
+/* ══════════ Rozbor Putování, dávka A (2026-12-09) ══════════ */
+
+/* ── Marginálie eseje: první zmínka světa a pramenu ─────────────────────────────
+   Tečkované podtržení v textu, na počítači poznámka na pravém okraji ve výšce řádku (jako v kronice).
+   Svět nese barvu svého archetypu, pramen tuš. Pod 1261 px poznámka není, klepnutí otevře list zespodu. */
+.en-anchor {
+  --en-hue: var(--en-hue-l, var(--color-ink-muted));
+  display: inline;
+}
+html[data-theme='dark'] .en-anchor,
+html[data-theme='dark'] .en-sheet {
+  --en-hue: var(--en-hue-d, var(--color-ink-muted));
+}
+.en-sheet {
+  --en-hue: var(--en-hue-l, var(--color-ink-muted));
+}
+
+.essay-prose a.en-ref,
+.en-ref {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in srgb, var(--en-hue) 75%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.15s;
+}
+.essay-prose a.en-ref:hover,
+.essay-prose a.en-ref:focus-visible,
+.essay-prose .en-anchor:hover a.en-ref {
+  color: var(--color-ink);
+  text-decoration-style: solid;
+  text-decoration-color: var(--en-hue);
+}
+
+.en-note {
+  display: none;
+}
+
+@media (min-width: 1261px) {
+  .en-note {
+    float: right;
+    clear: right;
+    display: block;
+    box-sizing: border-box;
+    width: 12.5rem;
+    /* odstavec má 43 rem, poznámka stojí za jeho pravým okrajem v prázdném pruhu sloupce */
+    margin: 0.35rem -14.5rem 0.9rem 2rem;
+    padding: 0.5rem 0 0;
+    border-top: 2px solid color-mix(in srgb, var(--en-hue) 70%, var(--color-line));
+    font-family: var(--font-text);
+    font-size: 0.8125rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.42;
+    letter-spacing: 0;
+    text-align: left;
+    color: var(--color-ink-muted);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .en-anchor--source .en-note {
+    border-top-width: 1px;
+    border-top-color: var(--color-line);
+  }
+  .en-note > * {
+    display: block;
+  }
+  .en-anchor.is-far .en-note {
+    display: none;
+  }
+  .en-anchor:hover .en-note {
+    color: var(--color-ink);
+    border-top-color: var(--en-hue);
+  }
+  .en-anchor--source:hover .en-note {
+    border-top-color: var(--color-ink);
+  }
+}
+
+.en-note__kicker {
+  margin-bottom: 0.1rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--en-hue);
+}
+.en-anchor--source .en-note__kicker,
+.en-sheet--source .en-note__kicker {
+  color: var(--color-ink-muted);
+}
+
+.essay-prose a.en-note__term,
+a.en-note__term {
+  margin-bottom: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.essay-prose a.en-note__term:hover,
+.essay-prose a.en-note__term:focus-visible {
+  color: var(--color-accent);
+}
+.en-note__text em {
+  font-style: italic;
+}
+
+/* list zespodu (telefon, užší okno) */
+.en-sheet {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 0;
+  box-sizing: border-box;
+  width: min(100%, 34rem);
+  transform: translateX(-50%);
+  padding: 1rem 1.25rem calc(1.1rem + env(safe-area-inset-bottom));
+  border-top: 3px solid var(--en-hue);
+  background: var(--color-band);
+  color: var(--color-ink);
+  box-shadow: 0 -0.5rem 2rem rgb(0 0 0 / 0.18);
+  animation: en-sheet-in 0.22s ease-out;
+}
+.en-sheet--source {
+  border-top-color: var(--color-ink);
+}
+@keyframes en-sheet-in {
+  from {
+    transform: translate(-50%, 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .en-sheet {
+    animation: none;
+  }
+}
+.en-sheet .en-note__kicker {
+  display: block;
+}
+.en-sheet__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+.en-sheet__term {
+  margin: 0.15rem 2rem 0.35rem 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.en-sheet__text {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.en-sheet__go {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.en-sheet__go:hover {
+  text-decoration: underline;
+}
+
+/* ── Kam dál po putování ───────────────────────────────────────────────────────
+   Sourozenec závěru kroniky. Linka nahoře a štítek bronzovým zlatem putování (zlatý štítek, zlatá trasa). */
+.ee {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 4.5rem 0 1rem;
+  border-top: 3px solid var(--color-gold-ink);
+  background: var(--color-band);
+}
+@media (min-width: 1261px) {
+  .ee {
+    width: calc(43rem + 14.5rem);
+  }
+}
+.essay-prose > .ee {
+  max-width: 100%;
+}
+
+.ee__head {
+  padding: 2.1rem 2.5rem 0;
+}
+.ee__kicker {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-gold-ink);
+}
+.ee__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.ee__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  padding: 1.75rem 2.5rem 2.25rem;
+}
+.ee__label {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+}
+
+.ee__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.essay-prose .ee a {
+  color: inherit;
+  text-decoration: none;
+}
+.ee__journey {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+.ee__img {
+  display: block;
+  margin-bottom: 0.55rem;
+}
+.ee__img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  -webkit-mask-image: var(--pv-mask);
+  mask-image: var(--pv-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: transform 0.4s ease;
+}
+html:not([data-theme='dark']) .ee__img img {
+  mix-blend-mode: multiply;
+}
+html:not([data-theme='dark']) .ee__img img.has-ink {
+  -webkit-mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  filter: url(#ee-journey-tone) saturate(0.85);
+}
+html[data-theme='dark'] .ee__img img {
+  filter: brightness(0.8);
+}
+.ee__tone {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.ee__journey:hover .ee__img img {
+  transform: scale(1.025);
+}
+.ee__name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color 0.15s;
+}
+.ee__journey:hover .ee__name,
+.ee__journey:focus-visible .ee__name,
+.ee__book:hover .ee__book-name,
+.ee__book:focus-visible .ee__book-name {
+  color: var(--color-accent);
+}
+.ee__question {
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+.ee__shared {
+  margin-top: 0.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
+/* police s kronikami světů putování: zvednutá papírová plocha, hřbety s linkou v barvě archetypu */
+.ee__shelf {
+  padding: 1.1rem 1.25rem 0.5rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+}
+.ee__books {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ee__books li {
+  --ee-hue: var(--ee-hue-l, var(--color-line));
+}
+html[data-theme='dark'] .ee__books li {
+  --ee-hue: var(--ee-hue-d, var(--color-line));
+}
+.ee__books li + li {
+  border-top: 1px solid var(--color-line);
+}
+.ee__book {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0.7rem 0;
+  padding-left: 0.85rem;
+  border-left: 4px solid var(--ee-hue);
+  text-decoration: none;
+  color: var(--color-ink);
+}
+.ee__book-name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color 0.15s;
+}
+.ee__book-game,
+.ee__book-min {
+  font-family: var(--font-text);
+  font-size: 0.84rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--color-ink-muted);
+}
+
+/* noční proužek s plavbou: text vlevo, výřez Moře se zlatou trasou vpravo; celý je odkaz */
+.ee__night {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.9fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 1.5rem 2rem;
+  padding: 1.25rem 2.5rem 1.25rem;
+  background: var(--color-night);
+  color: var(--color-night-ink);
+  text-decoration: none;
+}
+.ee__night-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.ee__night-label {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--color-night-kicker);
+}
+.ee__night-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-night-ink);
+  transition: color 0.15s;
+}
+.ee__night-name span {
+  display: inline-block;
+  white-space: nowrap;
+  color: var(--color-night-kicker);
+  transition: transform 0.2s;
+}
+.ee__night:hover .ee__night-name,
+.ee__night:focus-visible .ee__night-name {
+  color: var(--color-night-kicker);
+}
+.ee__night:hover .ee__night-name span {
+  transform: translateX(0.25rem);
+}
+.ee__night-desc {
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-night-muted);
+}
+
+.ee-sea {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.2 / 1;
+  /* okraje výřezu se ztrácejí do noci */
+  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 70%, transparent 100%);
+}
+.ee-sea__others path {
+  fill: none;
+  stroke: var(--color-night-edge);
+  stroke-width: calc(1px * var(--u));
+  opacity: 0.6;
+}
+.ee-sea__route path {
+  fill: none;
+  stroke: var(--color-night-kicker);
+  stroke-width: calc(2.2px * var(--u));
+  stroke-dasharray: calc(7px * var(--u)) calc(6px * var(--u));
+  stroke-linecap: round;
+  opacity: 0.95;
+}
+.ee-sea__isle {
+  --ee-hue: var(--ee-hue-d, var(--color-night-ink));
+}
+.ee-sea__land {
+  fill: color-mix(in srgb, var(--ee-hue) 30%, var(--color-night));
+  stroke: var(--ee-hue);
+  stroke-width: calc(1.6px * var(--u));
+}
+.ee-sea__water {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ee-hue) calc(55% - var(--k, 0) * 12%), transparent);
+  stroke-width: calc(0.9px * var(--u));
+}
+.ee-sea__water--myth {
+  stroke-dasharray: calc(1.5px * var(--u)) calc(3px * var(--u));
+}
+.ee-sea__names text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  fill: var(--color-night-ink);
+  stroke: var(--color-night);
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 1260px) {
+  .ee__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ee__books {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    column-gap: 1.25rem;
+  }
+  .ee__books li + li {
+    border-top: 0;
+  }
+}
+@media (max-width: 720px) {
+  .ee,
+  .essay-prose > .ee {
+    width: auto;
+    margin-inline: calc(-1 * var(--gutter, 1rem));
+    max-width: none;
+  }
+  .ee__head,
+  .ee__grid {
+    padding-inline: 1.25rem;
+  }
+  .ee__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ee__night {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.25rem;
+  }
+}
+@media print {
+  .ee,
+  .en-note,
+  .en-sheet {
+    display: none !important;
+  }
+  .en-ref {
+    text-decoration: none;
+  }
+}
+
+/* ── Souřadnice světů putování: každý svět svým kosočtvercem v barvě archetypu ── */
+.trail-axis__diamonds {
+  display: flex;
+  justify-content: center;
+  gap: 0.2rem;
+}
+.trail-axis__diamonds .trail-axis__diamond,
+.trail-axis__names > span {
+  --tw-hue: var(--tw-hue-l, var(--color-ink));
+}
+html[data-theme='dark'] .trail-axis__diamonds .trail-axis__diamond,
+html[data-theme='dark'] .trail-axis__names > span {
+  --tw-hue: var(--tw-hue-d, var(--color-ink));
+}
+.trail-axis__diamonds .trail-axis__diamond {
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--tw-hue);
+}
+.trail-axis__names > span::before {
+  content: '';
+  display: inline-block;
+  width: 0.38rem;
+  height: 0.38rem;
+  margin: 0 0.35rem 0.1rem 0;
+  background: var(--tw-hue);
+  transform: rotate(45deg);
+}
+
+/* ══════════ Rozbor Putování, dávka D (2026-12-09): sazba eseje a telefon ══════════ */
+
+/* akcent jen u odkazů a akcí: štítek, čísla kapitol, rámečky a puntíky tuší */
+.essay__kicker {
+  color: var(--color-ink-muted);
+}
+.essay-chapter__no {
+  color: var(--color-ink-muted);
+}
+.essay-prose li::marker {
+  color: var(--color-ink-muted);
+}
+.essay-callout {
+  border-left-color: var(--color-ink);
+}
+.essay-callout__label {
+  color: var(--color-ink-muted);
+}
+.essay-spoiler summary::before {
+  color: var(--color-ink-muted);
+}
+
+/* první kapitola (Úvodem) bez tenké linky: stála přímo na diakritice nadpisu */
+.essay-prose > .essay-chapter:first-child {
+  background-image: none;
+}
+
+/* srovnávací tabulka jako hesla ve Faktografii: svět písmem nadpisů s linkou v barvě archetypu,
+   buňky textovým písmem místo drobného bezpatkového */
+.essay-table table {
+  font-family: var(--font-text);
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+.essay-table th {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.essay-table td {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+.essay-table td.essay-table__world {
+  --et-hue: var(--et-hue-l, var(--color-line));
+  position: relative;
+  padding-left: 0.85rem;
+}
+html[data-theme='dark'] .essay-table td.essay-table__world {
+  --et-hue: var(--et-hue-d, var(--color-line));
+}
+.essay-table td.essay-table__world::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.95rem;
+  bottom: 0.95rem;
+  width: 3px;
+  background: var(--et-hue);
+}
+.essay-prose .essay-table td.essay-table__world a {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.essay-prose .essay-table td.essay-table__world a:hover,
+.essay-prose .essay-table td.essay-table__world a:focus-visible {
+  color: var(--color-accent);
+}
+
+/* rámeček Na kartě světa: typy triády světů putování přímo pod textem */
+.essay-triad {
+  margin: 1rem 0 0.25rem;
+  overflow-x: auto;
+}
+.essay-triad table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+.essay-triad th,
+.essay-triad td {
+  padding: 0.45rem 0.75rem 0.45rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-line);
+}
+.essay-triad thead th {
+  padding-top: 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+  border-bottom-color: var(--color-ink);
+}
+.essay-triad tbody th {
+  --et-hue: var(--et-hue-l, var(--color-line));
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--et-hue);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+html[data-theme='dark'] .essay-triad tbody th {
+  --et-hue: var(--et-hue-d, var(--color-line));
+}
+.essay-prose .essay-triad a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.essay-prose .essay-triad a:hover,
+.essay-prose .essay-triad a:focus-visible {
+  color: var(--color-accent);
+}
+/* shodný typ u víc světů: podbarvení jako shody na Srovnání */
+.essay-triad td.is-shared {
+  background: color-mix(in srgb, var(--color-accent) 9%, transparent);
+  padding-left: 0.4rem;
+}
+.essay-triad td.is-shared a {
+  font-weight: 600;
+}
+
+/* Zdroje menším stupněm, puntíky tuší (jako Teoretické zázemí) */
+.essay-sources {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+.essay-sources p,
+.essay-sources ul {
+  max-width: 43rem;
+}
+.essay-sources li {
+  margin-bottom: 0.35rem;
+}
+.essay-sources p > strong:first-child {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+/* telefon: světy v hlavičce na jedné vodorovné řadě (linka v barvě archetypu nad jménem), bez archetypu */
+@media (max-width: 720px) {
+  .trail-cast {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .trail-cast__item {
+    gap: 0;
+    padding-top: 0.3rem;
+    border-top-width: 2px;
+  }
+  .trail-cast__kind {
+    display: none;
+  }
+  .trail-cast__title {
+    font-size: 1.02rem;
+  }
+}
+
+/* telefon: další putování jako řádky s malou kresbou vlevo (pás Kam dál byl přes dvě obrazovky) */
+@media (max-width: 720px) {
+  .ee__journey {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+  }
+  .ee__journey > :not(.ee__img) {
+    grid-column: 2;
+  }
+  .ee__img {
+    grid-row: 1 / span 3;
+    margin: 0;
+  }
+  .ee__img img {
+    aspect-ratio: 1 / 1;
+  }
+  .ee__books {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

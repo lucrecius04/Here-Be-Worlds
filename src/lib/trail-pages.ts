@@ -6,6 +6,7 @@ import { TRAILS, trailSlug, type TrailDef } from './trails';
 import { worlds, chapters, themeTaxonomy } from './worlds';
 import { AXIS_KEYS } from './axes';
 import { uiT } from './i18n';
+import { triadTypesOf } from './triad-types';
 import pramenyReadme from '../../docs/prameny/README.md?raw';
 
 const essayFiles = import.meta.glob('../../content/trails/*.md', {
@@ -97,6 +98,16 @@ export function trailWorldsInfo(trail: TrailDef | undefined) {
         genre: w.metadata.genreProfile.cs ?? w.metadata.genreProfile.en ?? '',
         accent: chapter?.accent ?? { light: 'currentColor', dark: 'currentColor' },
         axes: Object.fromEntries(AXIS_KEYS.map((key) => [key, w.axes[key].value])),
+        // typy triády pro rámečky „Na kartě světa“ v eseji (dávka D, 2026-12-09)
+        triad: (() => {
+          const tt = triadTypesOf(w.id);
+          if (!tt?.sin || !tt.dilemma || !tt.mystery) return undefined;
+          return {
+            sin: { id: tt.sin.id, label: tt.sin.label.cs ?? tt.sin.label.en },
+            dilemma: { id: tt.dilemma.id, label: tt.dilemma.label.cs ?? tt.dilemma.label.en },
+            mystery: { id: tt.mystery.id, label: tt.mystery.label.cs ?? tt.mystery.label.en },
+          };
+        })(),
       };
     });
 }
@@ -112,7 +123,11 @@ export function trailThemes(slugs: string[]) {
 /** Odkazy na světy v tabulkách eseje (stejně jako u Anatomie herního lore). */
 export const worldLinks = published
   .filter((w) => !w.id.startsWith('vzorek-'))
-  .map((w) => ({ id: w.id, titles: [w.gameTitle.cs, w.gameTitle.en].filter(Boolean) as string[] }));
+  .map((w) => ({
+    id: w.id,
+    titles: [w.gameTitle.cs, w.gameTitle.en].filter(Boolean) as string[],
+    accent: chapters.find((c) => c.id === w.chapterId)?.accent,
+  }));
 
 /**
  * Prameny stezky z tabulky „Prameny podle stezek“ v docs/prameny/README.md:

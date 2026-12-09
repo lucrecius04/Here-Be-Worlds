@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { uiT } from '../../lib/i18n';
@@ -7,9 +7,13 @@ import { withBase } from '../../lib/base-url';
 import { slugifyChronicleHeading } from '../../lib/chronicle-toc';
 import ReadingToc, { type ReadingTocItem } from '../reading/ReadingToc';
 import TrailWorlds, { TRAIL_WORLDS_ID, TrailCast, TrailThemes } from './TrailWorlds';
+import EssayEnd from './EssayEnd';
+import { EssayNoteRef, EssayNoteSheet, useNotesFit } from './EssayNotes';
+import { newNotesState, remarkEssayNotes } from '../../lib/remark-essay-notes';
+import type { EssayNote, TrailNeighbour, TrailShelfBook, TrailVoyageChart } from '../../lib/trail-end';
 import '../../styles/essay.css';
 
-export type EssayWorldLink = { id: string; titles: string[] };
+export type EssayWorldLink = { id: string; titles: string[]; accent?: { light: string; dark: string } };
 
 /** Svět stezky pro blok „Světy stezky“ pod esejem. */
 export type TrailWorldInfo = {
@@ -21,6 +25,8 @@ export type TrailWorldInfo = {
   genre: string;
   accent: { light: string; dark: string };
   axes: Record<string, number>;
+  /** Typy triády (Galerie triád) pro rámeček Na kartě světa. */
+  triad?: { sin: { id: string; label: string }; dilemma: { id: string; label: string }; mystery: { id: string; label: string } };
 };
 
 type Props = {
@@ -42,6 +48,10 @@ type Props = {
   heroMore?: { src: string; alt: string; dark?: string; ink?: string; inkLight?: string; mask?: string }[];
   /** Skutečná stránka (ne náhled): obrázky jen pod citátem a uprostřed, s maskami. */
   heroLive?: boolean;
+  /** Marginálie: světy a prameny, které esej zmiňuje (dávka A, 2026-12-09). */
+  notes?: EssayNote[];
+  /** Konec eseje Kam dál: další putování, kroniky světů a plavba (dávka A, 2026-12-09). */
+  end?: { name: string; neighbours: TrailNeighbour[]; shelf: TrailShelfBook[]; voyage: TrailVoyageChart | null };
 };
 
 /** Stabilní kotvy, na které odkazuje triáda na kartě světa. */
@@ -116,7 +126,7 @@ function heroImgProps(h: { ink?: string; inkLight?: string; mask?: string }, ext
   return { style: style as CSSProperties, className: cls || undefined };
 }
 
-export default function EssayPage({ base, markdown, title, kicker, tagline, worlds, trail, pending, hero, hero2, heroMore, heroLive }: Props) {
+export default function EssayPage({ base, markdown, title, kicker, tagline, worlds, trail, pending, hero, hero2, heroMore, heroLive, notes, end }: Props) {
   const locale = useLocale();
   const [mainMd, sourcesMd] = useMemo(
     () => (trail ? splitSources(markdown) : [markdown, '']),
@@ -133,10 +143,14 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
   const minutes = useMemo(() => readingMinutes(markdown), [markdown]);
 
   const [active, setActive] = useState(toc[0]?.id ?? '');
+  const proseRef = useRef<HTMLDivElement>(null);
+  const [noteOpen, setNoteOpen] = useState<string | null>(null);
+  const noteByKey = useMemo(() => new Map((notes ?? []).map((n) => [n.key, n])), [notes]);
+  useNotesFit(proseRef, notes);
 
   const worldHref = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const w of worlds) for (const t of w.titles) map.set(t.toLowerCase(), withBase(base, `/worlds/${w.id}/`));
+    const map = new Map<string, { href: string; accent?: { light: string; dark: string } }>();
+    for (const w of worlds) for (const t of w.titles) map.set(t.toLowerCase(), { href: withBase(base, `/worlds/${w.id}/`), accent: w.accent });
     return map;
   }, [worlds, base]);
 
@@ -200,7 +214,19 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
     return parts;
   }, [hero, heroLive, extras, mainMd]);
 
+  /* Marginálie: první zmínka se hledá napříč všemi kusy textu (text je rozdělený kolem obrázků), proto stav
+     vzniká znovu při každém vykreslení a kusy se zpracují v pořadí. */
+  const notesState = newNotesState();
+  const notePlugin = notes?.length ? remarkEssayNotes(notes, notesState) : null;
+  const mainPlugins = notePlugin ? [remarkGfm, notePlugin] : [remarkGfm];
+
   const mdComponents: Components = {
+              span: ({ node, children, ...rest }) => {
+                const props = rest as { className?: string; 'data-key'?: string };
+                const note = String(props.className ?? '').includes('en-ref') ? noteByKey.get(props['data-key'] ?? '') : undefined;
+                if (note) return <EssayNoteRef note={note} base={base} onOpen={setNoteOpen}>{children}</EssayNoteRef>;
+                return <span className={props.className}>{children}</span>;
+              },
               h2: ({ children }) => {
                 const text = textOf(children);
                 const id = anchorFor(text);
@@ -234,8 +260,14 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
                 </div>
               ),
               td: ({ children }) => {
-                const href = worldHref.get(textOf(children).trim().toLowerCase());
-                return <td>{href ? <a href={href}>{children}</a> : children}</td>;
+                const hit = worldHref.get(textOf(children).trim().toLowerCase());
+                if (!hit) return <td>{children}</td>;
+                // svět v tabulce s linkou v barvě archetypu, jako heslo ve Faktografii (dávka D, 2026-12-09)
+                return (
+                  <td className="essay-table__world" style={hit.accent ? ({ '--et-hue-l': hit.accent.light, '--et-hue-d': hit.accent.dark } as CSSProperties) : undefined}>
+                    <a href={hit.href}>{children}</a>
+                  </td>
+                );
               },
               blockquote: ({ children, node }) => {
                 const label = blockLabel(node as MdNode);
@@ -255,6 +287,8 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
                   <aside className={`essay-callout essay-callout--${kind}`}>
                     {label ? <p className="essay-callout__label">{label}</p> : null}
                     {stripLabel(children)}
+                    {/* rámeček Na kartě světa ukáže i samotné karty: typy triády světů putování (dávka D, 2026-12-09) */}
+                    {kind === 'card' && trail ? <TriadCards worlds={trail.worlds} base={base} /> : null}
                   </aside>
                 );
               },
@@ -295,7 +329,7 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
           <ReadingToc items={toc} active={active} label={uiT('essay.toc', locale)} />
         </aside>
 
-        <div className="essay-prose" lang="cs">
+        <div className="essay-prose" lang="cs" ref={proseRef}>
           {hero && !heroLive ? (
             <figure className="essay-hero essay-hero--inline">
               <img data-preview-img src={hero.src} alt={hero.alt} decoding="async" />
@@ -303,13 +337,13 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
           ) : null}
           {hero && quoteSplit ? (
             <>
-              <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
+              <ReactMarkdown remarkPlugins={mainPlugins} components={mdComponents}>
                 {quoteSplit[0]}
               </ReactMarkdown>
               <figure className={`essay-hero essay-hero--quote${heroLive ? ' essay-hero--live' : ''}`}>
                 <img data-preview-img src={hero.src} alt={hero.alt} decoding="async" {...heroImgProps(hero)} />
               </figure>
-              <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
+              <ReactMarkdown remarkPlugins={mainPlugins} components={mdComponents}>
                 {quoteSplit[1]}
               </ReactMarkdown>
               {quoteSplit.slice(2).map((part, k) => (
@@ -334,18 +368,21 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
                       />
                     ) : null}
                   </figure>
-                  <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
+                  <ReactMarkdown remarkPlugins={mainPlugins} components={mdComponents}>
                     {part}
                   </ReactMarkdown>
                 </Fragment>
               ))}
             </>
           ) : (
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
+            <ReactMarkdown remarkPlugins={mainPlugins} components={mdComponents}>
               {mainMd}
             </ReactMarkdown>
           )}
-          {trail?.sea && !pending ? (
+          {end && trail?.sea && !pending ? (
+            <EssayEnd base={base} name={end.name} neighbours={end.neighbours} shelf={end.shelf} voyage={end.voyage} seaHref={trail.sea} />
+          ) : null}
+          {trail?.sea && !pending && !end ? (
             // druhý a poslední odkaz na Moře: po dočtení eseje (2026-12-03, majitel: odkazů málo a na hlavních místech)
             <p className="essay__sea-end">
               <a href={withBase(base, trail.sea)}>
@@ -355,14 +392,20 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
           ) : null}
           {trail ? (
             <>
-              <TrailWorlds worlds={trail.worlds} base={base} locale={locale} />
-              <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
-                {sourcesMd}
-              </ReactMarkdown>
+              <TrailWorlds worlds={trail.worlds} base={base} locale={locale} withList={!end?.shelf.length} />
+              {/* Zdroje menším stupněm (dávka D, 2026-12-09) */}
+              <div className="essay-sources">
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
+                  {sourcesMd}
+                </ReactMarkdown>
+              </div>
             </>
           ) : null}
         </div>
       </div>
+      {noteOpen && noteByKey.get(noteOpen) ? (
+        <EssayNoteSheet note={noteByKey.get(noteOpen)!} base={base} onClose={() => setNoteOpen(null)} />
+      ) : null}
     </article>
   );
 }
@@ -383,4 +426,43 @@ function stripLabel(children: ReactNode): ReactNode {
     }
     return true;
   });
+}
+
+/** Typy triády světů putování (Galerie triád): řádek na svět, shodné typy podbarvené. */
+function TriadCards({ worlds, base }: { worlds: TrailWorldInfo[]; base: string }) {
+  const locale = useLocale();
+  const rows = worlds.filter((w) => w.triad);
+  if (rows.length < 2) return null;
+  const cols = ['sin', 'dilemma', 'mystery'] as const;
+  const count = (col: (typeof cols)[number], id: string) => rows.filter((w) => w.triad![col].id === id).length;
+  const href = (col: (typeof cols)[number], w: TrailWorldInfo) =>
+    withBase(base, col === 'mystery' ? `/galerie-triad/#t-${w.id}` : `/galerie-triad/#${w.triad![col].id}`);
+  return (
+    <div className="essay-triad">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" />
+            <th scope="col">{uiT('card.originalSin', locale)}</th>
+            <th scope="col">{uiT('card.centralDilemma', locale)}</th>
+            <th scope="col">{uiT('card.ultimateMystery', locale)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((w) => (
+            <tr key={w.id} style={{ '--et-hue-l': w.accent.light, '--et-hue-d': w.accent.dark } as CSSProperties}>
+              <th scope="row">
+                <a href={withBase(base, `/worlds/${w.id}/`)}>{w.title.replace(/(\d) (\d)/g, '$1\u00a0$2')}</a>
+              </th>
+              {cols.map((col) => (
+                <td key={col} className={count(col, w.triad![col].id) > 1 ? 'is-shared' : undefined}>
+                  <a href={href(col, w)}>{w.triad![col].label}</a>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }

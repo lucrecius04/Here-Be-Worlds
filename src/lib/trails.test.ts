@@ -59,3 +59,12 @@ describe('tematické stezky', () => {
     expect(seen.size).toBe(TRAILS.length);
   });
 });
+
+describe('okruhy putování', () => {
+  it('každé putování leží právě v jednom okruhu', async () => {
+    const { TRAIL_GROUPS, ALL_TRAILS } = await import('./trails');
+    const ids = TRAIL_GROUPS.flatMap((g) => g.trails);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect([...ids].sort()).toEqual(ALL_TRAILS.map((tr) => tr.id).sort());
+  });
+});

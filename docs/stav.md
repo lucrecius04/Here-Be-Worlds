@@ -2,7 +2,11 @@
 
 Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje `CLAUDE.md`. Tady je jen to, co z něj nevyčteš: rozpracované a odložené věci, nápady čekající na rozhodnutí a tipy k prostředí. Po větším kusu práce soubor aktualizovat, hotové položky mazat.
 
-Naposledy aktualizováno: 2026-12-08.
+Naposledy aktualizováno: 2026-12-09.
+
+## Rozpracováno: Putování (od 2026-12-09)
+
+Rozbor a 18 návrhů v Claude Docs „Putování — rozbor a návrhy“ (https://claude.ai/artifact/6cxkspXUJqEMPNtawSUv8R). Majitel řekl „dej se do práce“. **Hotovo 2026-12-09:** dávka A (Kam dál po putování, marginálie světů a pramenů, souřadnice v barvách archetypů), dávka D (sazba eseje, tabulka, rámeček Na kartě světa s typy triády, Zdroje, telefon), dávka B (Putování dne, pět okruhů, otázka na kartě, filtr s počtem, Proplout, Obrazy / Rejstřík) a z dávky C bod 11 (mřížka podle počtu a okruhů). Popis v `CLAUDE.md` u rout `/putovani/` a `/putovani/[id]/`. **Čeká na majitele:** rozdělení putování do okruhů a otázky okruhů (navrhl atlas, `TRAIL_GROUPS` a `trailsPage.group*`); bod 12 Mapa plaveb (výřez celého Moře se všemi trasami v rejstříku) jen s jeho souhlasem (po zamítnuté vinětce). Marginálie zatím jen v esejích putování; Anatomie herního lore a Teoretické zázemí je nemají (šlo by zapnout propem `notes`).
 
 ## Rozpracováno: jeden jazyk, svět je všude ostrov (od 2026-12-08)
 

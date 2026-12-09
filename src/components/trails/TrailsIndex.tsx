@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
+import { dayNumber } from '../../lib/calendar';
+import { dailyTrails } from '../../lib/trails';
 import '../../styles/trails.css';
 
 export type TrailsIndexWorld = {
@@ -21,7 +23,11 @@ export type TrailsIndexTrail = {
   themes: string[];
   /** Doba čtení schválené eseje v minutách; null = esej se teprve píše. */
   essayMinutes: number | null;
+  /** Otázka eseje (frontmatter `tagline`); na kartě místo popisu (dávka B, 2026-12-09). */
+  tagline?: string;
 };
+
+export type TrailsGroup = { id: string; key: string; trails: string[] };
 
 type Props = {
   base: string;
@@ -29,10 +35,16 @@ type Props = {
   worlds: TrailsIndexWorld[];
   themeLabels: Record<string, { en: string; cs?: string }>;
   /** Náhled obrázků (zatím jen skrytá stránka): id stezky → adresa obrázku. */
-  images?: Record<string, { src: string; ink?: string; mask?: string }>;
+  images?: Record<string, { src: string; ink?: string; inkLight?: string; mask?: string }>;
   /** Kam vedou odkazy na stránky stezek (výchozí /putovani/). */
   trailHref?: string;
+  /** Okruhy putování (TRAIL_GROUPS); bez nich jeden seznam. */
+  groups?: TrailsGroup[];
+  /** Putování dne podle dne sestavení (id); prohlížeč je přepočítá, kdyby den mezitím uplynul. */
+  daily?: string[];
 };
+
+type ViewMode = 'auto' | 'images' | 'list';
 
 const hue = (accent: { light: string; dark: string }) =>
   ({ '--tr-hue-l': accent.light, '--tr-hue-d': accent.dark }) as CSSProperties;
@@ -45,12 +57,20 @@ function trailsCount(n: number, locale: Locale) {
  * Stránka /putovani/: rejstřík všech stezek (název, popis, světy s linkou v barvě archetypu,
  * témata eseje, doba čtení), filtr podle světa a tématu a mřížka, kde se stezky kříží.
  */
-export default function TrailsIndex({ base, trails, worlds, themeLabels, images, trailHref = '/putovani/' }: Props) {
+export default function TrailsIndex({ base, trails, worlds, themeLabels, images, trailHref = '/putovani/', groups, daily: dailyBuild }: Props) {
   const locale = useLocale();
   const [world, setWorld] = useState('');
   const [theme, setTheme] = useState('');
   const [hoverTrail, setHoverTrail] = useState('');
   const [hoverWorld, setHoverWorld] = useState('');
+  const [view, setView] = useState<ViewMode>('auto');
+  const [daily, setDaily] = useState<string[]>(dailyBuild ?? []);
+  useEffect(() => {
+    // web se sestavuje každé ráno; kdyby stránka byla otevřená přes půlnoc, putování dne se přepočítá
+    if (!dailyBuild?.length) return;
+    const ids = dailyTrails(dayNumber(new Date())).map((tr) => tr.id);
+    if (ids.join() !== dailyBuild.join()) setDaily(ids);
+  }, [dailyBuild]);
 
   const byId = useMemo(() => new Map(worlds.map((w) => [w.id, w])), [worlds]);
   const counts = useMemo(() => {
@@ -71,9 +91,13 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
     [counts, locale, byId],
   );
 
-  // Mřížka křižovatek: všechny světy na stezkách podle abecedy (rozhodnutí majitele 2026-11-22),
-  // i ty na jediné stezce, aby bylo vidět, kde křížení chybí.
-  const gridWorlds = worldOptions;
+  // Mřížka křižovatek: všechny světy na putováních, i ty na jediném (rozhodnutí majitele 2026-11-22);
+  // od 2026-12-09 (dávka C) seřazené podle počtu putování, uzly nahoře, při shodě podle abecedy.
+  const gridWorlds = useMemo(
+    () => [...worldOptions].sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0) || title(a).localeCompare(title(b), locale)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [worldOptions, counts, locale],
+  );
 
   // Seznam na telefonu: světy na dvou a více stezkách, nejvíc nahoře.
   const crossWorlds = useMemo(
@@ -141,11 +165,68 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
     document.querySelector('.trails-toolbar')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
 
-  // Při výběru jdou odpovídající stezky nahoru, ostatní zůstanou ztlumené pod nimi.
-  const visible = trails
-    .map((tr, i) => ({ tr, i, on: filtering && matches(tr) }))
-    .sort((a, b) => Number(b.on) - Number(a.on) || a.i - b.i)
-    .map(({ tr }) => tr);
+  const byTrail = useMemo(() => new Map(trails.map((tr) => [tr.id, tr])), [trails]);
+  // okruhy: každé putování právě v jednom; co v žádném okruhu není, přijde na konec
+  const sections = useMemo(() => {
+    if (!groups?.length) return [{ id: 'vse', key: '', items: trails }];
+    const used = new Set<string>();
+    const out = groups.map((g) => {
+      const items = g.trails.map((id) => byTrail.get(id)).filter((tr): tr is TrailsIndexTrail => Boolean(tr));
+      items.forEach((tr) => used.add(tr.id));
+      return { id: g.id, key: g.key, items };
+    });
+    const rest = trails.filter((tr) => !used.has(tr.id));
+    if (rest.length) out.push({ id: 'dalsi', key: '', items: rest });
+    return out.filter((sec) => sec.items.length);
+  }, [groups, trails, byTrail]);
+  // pořadí putování v mřížce křižovatek podle okruhů, první putování okruhu má linku vlevo
+  const crossTrails = useMemo(() => sections.flatMap((sec) => sec.items.map((tr, i) => ({ tr, start: i === 0 && sec !== sections[0] }))), [sections]);
+  const found = trails.filter(matches).length;
+
+  const themeSep = <span className="trails-row__sep" aria-hidden="true">, </span>;
+  const sea = (tr: TrailsIndexTrail) => withBase(base, `/more-svetu/?plavba=${tr.slug}`);
+  const question = (tr: TrailsIndexTrail) => (locale === 'cs' && tr.tagline ? tr.tagline : uiT(tr.descKey, locale));
+
+  const renderImage = (tr: TrailsIndexTrail, big = false) =>
+    images?.[tr.id] ? (
+      <a className={`trails-row__img${big ? ' trails-row__img--big' : ''}`} href={withBase(base, `${trailHref}${tr.slug}/`)} tabIndex={-1} aria-hidden="true">
+        <img
+          src={images[tr.id].src}
+          alt=""
+          loading={big ? 'eager' : 'lazy'}
+          decoding="async"
+          className={images[tr.id].ink ? 'has-ink' : undefined}
+          style={
+            {
+              ...(images[tr.id].mask ? { '--pv-mask': `url("${images[tr.id].mask}")` } : {}),
+              ...(images[tr.id].ink
+                ? {
+                    '--pv-mask-ink': `url("${images[tr.id].ink}")`,
+                    '--pv-mask-ink-light': `url("${images[tr.id].inkLight ?? images[tr.id].ink!.replace(/\.png$/, '-light.png')}")`,
+                  }
+                : {}),
+            } as CSSProperties
+          }
+        />
+      </a>
+    ) : null;
+
+  const renderWorlds = (tr: TrailsIndexTrail) => (
+    <ul className="trails-row__worlds">
+      {tr.members.map((id) => {
+        const w = byId.get(id);
+        return (
+          <li key={id}>
+            <a className={`trails-row__world${id === world ? ' is-pick' : ''}`} style={w ? hue(w.accent) : undefined} href={withBase(base, `/worlds/${id}/`)}>
+              {title(id).replace(/(\d) (\d)/g, '$1\u00a0$2')}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  const dailyItems = daily.map((id) => byTrail.get(id)).filter((tr): tr is TrailsIndexTrail => Boolean(tr));
 
   return (
     <div className="trails-page">
@@ -153,6 +234,49 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
         <h1 className="atlas-page__title display">{uiT('trailsPage.title', locale)}</h1>
         <p className="atlas-page__lead">{uiT('trailsPage.lead', locale)}</p>
       </header>
+
+      {/* Putování dne: stejná trojice jako na titulní straně, vstup do rejstříku (dávka B, 2026-12-09) */}
+      {dailyItems.length ? (
+        <section className="trails-daily" aria-labelledby="putovani-dne">
+          <p id="putovani-dne" className="trails-daily__label">
+            {uiT('trailsPage.daily', locale)}
+          </p>
+          <div className="trails-daily__grid">
+            <article className="trails-daily__main">
+              {renderImage(dailyItems[0], true)}
+              <div className="trails-daily__text">
+                <h2 className="trails-daily__name display">
+                  <a href={withBase(base, `${trailHref}${dailyItems[0].slug}/`)}>{uiT(dailyItems[0].nameKey, locale)}</a>
+                </h2>
+                <p className="trails-daily__question">{question(dailyItems[0])}</p>
+                {renderWorlds(dailyItems[0])}
+                <p className="trails-daily__go">
+                  <a className="trails-daily__cta" href={withBase(base, `${trailHref}${dailyItems[0].slug}/`)}>
+                    {uiT('trailsPage.go', locale)} <span aria-hidden="true">→</span>
+                  </a>
+                  {dailyItems[0].essayMinutes !== null ? (
+                    <span className="trails-daily__min">{uiT('trailsPage.essay', locale).replace('{n}', String(dailyItems[0].essayMinutes))}</span>
+                  ) : null}
+                  <a className="trails-daily__sea" href={sea(dailyItems[0])}>
+                    {uiT('trailsPage.sailTitle', locale)} <span aria-hidden="true">→</span>
+                  </a>
+                </p>
+              </div>
+            </article>
+            {dailyItems.length > 1 ? (
+              <div className="trails-daily__more">
+                <p className="trails-daily__label">{uiT('trailsPage.dailyMore', locale)}</p>
+                {dailyItems.slice(1).map((tr) => (
+                  <a key={tr.id} className="trails-daily__small" href={withBase(base, `${trailHref}${tr.slug}/`)}>
+                    <span className="trails-daily__small-name">{uiT(tr.nameKey, locale)}</span>
+                    <span className="trails-daily__small-q">{question(tr)}</span>
+                  </a>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
       <div className="trails-toolbar">
         <div className="trails-toolbar__field">
@@ -182,96 +306,90 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
           </select>
         </div>
         {filtering ? (
-          <button type="button" className="trails-clear" onClick={clearAll}>
-            {uiT('trailsPage.clear', locale)}
-          </button>
+          <p className="trails-found" aria-live="polite">
+            {uiT('trailsPage.found', locale).replace('{n}', String(found)).replace('{total}', String(trails.length))}
+            <button type="button" className="trails-clear" onClick={clearAll}>
+              {uiT('trailsPage.clear', locale)}
+            </button>
+          </p>
         ) : null}
+        <div className="trails-view" role="group" aria-label={uiT('trailsPage.viewLabel', locale)}>
+          {(['images', 'list'] as const).map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              className={`trails-view__btn trails-view__btn--${mode}${view === mode ? ' is-on' : ''}`}
+              aria-pressed={view === mode}
+              onClick={() => setView(view === mode ? 'auto' : mode)}
+            >
+              {uiT(mode === 'images' ? 'trailsPage.viewImages' : 'trailsPage.viewList', locale)}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <ol className={`trails-index${filtering ? ' has-pick' : ''}`}>
-        {visible.map((tr) => {
-          const on = filtering && matches(tr);
+      <div className={`trails-groups is-${view}${filtering ? ' has-pick' : ''}`}>
+        {sections.map((sec) => {
+          const anyOn = !filtering || sec.items.some(matches);
           return (
-            <li
-              key={tr.id}
-              id={`stezka-${tr.slug}`}
-              className={`trails-row${on ? ' is-on' : ''}${images?.[tr.id] ? ' has-image' : ''}`}
-            >
-              <div className="trails-row__main">
-                <h2 className="trails-row__name">
-                  <a href={withBase(base, `${trailHref}${tr.slug}/`)}>{uiT(tr.nameKey, locale)}</a>
-                </h2>
-                <p className="trails-row__desc">{uiT(tr.descKey, locale)}</p>
-                <ul className="trails-row__worlds">
-                  {tr.members.map((id) => {
-                    const w = byId.get(id);
-                    return (
-                      <li key={id}>
-                        <a
-                          className={`trails-row__world${id === world ? ' is-pick' : ''}`}
-                          style={w ? hue(w.accent) : undefined}
-                          href={withBase(base, `/worlds/${id}/`)}
-                        >
-                          {title(id).replace(/(\d) (\d)/g, '$1\u00a0$2')}
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-                <p className="trails-row__themes" aria-label={uiT('card.themesHeading', locale)}>
-                  {tr.themes.map((slug, i) => (
-                    <span key={slug}>
-                      {i > 0 ? <span className="trails-row__sep" aria-hidden="true"> · </span> : null}
-                      <button
-                        type="button"
-                        className={`trails-row__theme${slug === theme ? ' is-pick' : ''}`}
-                        title={uiT('trailsPage.pickTheme', locale)}
-                        aria-pressed={slug === theme}
-                        onClick={() => pickTheme(slug)}
-                      >
-                        {themeName(slug)}
-                      </button>
-                    </span>
-                  ))}
-                  {tr.essayMinutes !== null ? (
-                    <a className="trails-row__essay trails-row__essay--inline" href={withBase(base, `${trailHref}${tr.slug}/`)}>
-                      {uiT('trailsPage.essay', locale).replace('{n}', String(tr.essayMinutes))}
-                    </a>
-                  ) : (
-                    <span className="trails-row__essay trails-row__essay--inline is-pending">
-                      {uiT('trailsPage.essayPending', locale)}
-                    </span>
-                  )}
-                </p>
-              </div>
-              {images?.[tr.id] ? (
-                <div className="trails-row__side">
-                  <a className="trails-row__img" href={withBase(base, `${trailHref}${tr.slug}/`)} tabIndex={-1} aria-hidden="true">
-                    <img
-                      src={images[tr.id].src}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className={images[tr.id].ink ? 'has-ink' : undefined}
-                      style={
-                        {
-                          ...(images[tr.id].mask ? { '--pv-mask': `url("${images[tr.id].mask}")` } : {}),
-                          ...(images[tr.id].ink
-                            ? {
-                                '--pv-mask-ink': `url("${images[tr.id].ink}")`,
-                                '--pv-mask-ink-light': `url("${images[tr.id].inkLight ?? images[tr.id].ink!.replace(/\.png$/, '-light.png')}")`,
-                              }
-                            : {}),
-                        } as CSSProperties
-                      }
-                    />
-                  </a>
-                </div>
+            <section key={sec.id} className={`trails-group${anyOn ? '' : ' is-empty'}`} aria-labelledby={sec.key ? `okruh-${sec.id}` : undefined}>
+              {sec.key ? (
+                <header className="trails-group__head">
+                  <h2 id={`okruh-${sec.id}`} className="trails-group__title display">
+                    {uiT(`trailsPage.group${sec.key[0].toUpperCase()}${sec.key.slice(1)}`, locale)}
+                  </h2>
+                  <p className="trails-group__q">{uiT(`trailsPage.group${sec.key[0].toUpperCase()}${sec.key.slice(1)}Q`, locale)}</p>
+                </header>
               ) : null}
-            </li>
+              <ol className="trails-index">
+                {sec.items.map((tr) => {
+                  const on = filtering && matches(tr);
+                  return (
+                    <li key={tr.id} id={`stezka-${tr.slug}`} className={`trails-row${on ? ' is-on' : ''}${images?.[tr.id] ? ' has-image' : ''}`}>
+                      {images?.[tr.id] ? <div className="trails-row__side">{renderImage(tr)}</div> : null}
+                      <div className="trails-row__main">
+                        <h3 className="trails-row__name">
+                          <a href={withBase(base, `${trailHref}${tr.slug}/`)}>{uiT(tr.nameKey, locale)}</a>
+                        </h3>
+                        <p className="trails-row__desc">{question(tr)}</p>
+                        {renderWorlds(tr)}
+                        <p className="trails-row__themes" aria-label={uiT('card.themesHeading', locale)}>
+                          {tr.themes.map((slug, i) => (
+                            <span key={slug}>
+                              {i > 0 ? themeSep : null}
+                              <button
+                                type="button"
+                                className={`trails-row__theme${slug === theme ? ' is-pick' : ''}`}
+                                title={uiT('trailsPage.pickTheme', locale)}
+                                aria-pressed={slug === theme}
+                                onClick={() => pickTheme(slug)}
+                              >
+                                {themeName(slug)}
+                              </button>
+                            </span>
+                          ))}
+                        </p>
+                        <p className="trails-row__foot">
+                          {tr.essayMinutes !== null ? (
+                            <a className="trails-row__essay" href={withBase(base, `${trailHref}${tr.slug}/`)}>
+                              {uiT('trailsPage.essay', locale).replace('{n}', String(tr.essayMinutes))}
+                            </a>
+                          ) : (
+                            <span className="trails-row__essay is-pending">{uiT('trailsPage.essayPending', locale)}</span>
+                          )}
+                          <a className="trails-row__sea" href={sea(tr)} title={uiT('trailsPage.sailTitle', locale)}>
+                            {uiT('trailsPage.sail', locale)}
+                          </a>
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
           );
         })}
-      </ol>
+      </div>
 
       <section className="trails-cross" aria-labelledby="kde-se-stezky-krizi">
         <h2 id="kde-se-stezky-krizi" className="trails-cross__title">
@@ -289,11 +407,11 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
             <thead>
               <tr onMouseEnter={() => setHoverWorld('')}>
                 <td />
-                {trails.map((tr) => (
+                {crossTrails.map(({ tr, start }) => (
                   <th
                     key={tr.id}
                     scope="col"
-                    className={`trails-cross__trail${hoverTrail === tr.id ? ' is-hover' : ''}`}
+                    className={`trails-cross__trail${hoverTrail === tr.id ? ' is-hover' : ''}${start ? ' is-group-start' : ''}`}
                     onMouseEnter={() => setHoverTrail(tr.id)}
                   >
                     <a href={withBase(base, `/putovani/${tr.slug}/`)}>
@@ -323,12 +441,12 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
                         {title(id)}
                       </button>
                     </th>
-                    {trails.map((tr) => {
+                    {crossTrails.map(({ tr, start }) => {
                       const has = tr.members.includes(id);
                       return (
                         <td
                           key={tr.id}
-                          className={`trails-cross__cell${hoverTrail === tr.id ? ' is-hover' : ''}`}
+                          className={`trails-cross__cell${hoverTrail === tr.id ? ' is-hover' : ''}${start ? ' is-group-start' : ''}`}
                           onMouseEnter={() => setHoverTrail(tr.id)}
                         >
                           {has ? (
@@ -341,20 +459,20 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
                         </td>
                       );
                     })}
-                    <td className="trails-cross__count">{counts.get(id)}</td>
+                    <td className={`trails-cross__count${(counts.get(id) ?? 0) >= 4 ? ' is-hub' : ''}`}>{counts.get(id)}</td>
                   </tr>
                 );
               })}
             </tbody>
-            {/* Názvy stezek i pod mřížkou: s přibývajícími světy se horní řádek vzdaluje. */}
+            {/* Názvy putování i pod mřížkou: s přibývajícími světy se horní řádek vzdaluje. */}
             <tfoot>
               <tr onMouseEnter={() => setHoverWorld('')}>
                 <td />
-                {trails.map((tr) => (
+                {crossTrails.map(({ tr, start }) => (
                   <th
                     key={tr.id}
                     scope="col"
-                    className={`trails-cross__trail trails-cross__trail--foot${hoverTrail === tr.id ? ' is-hover' : ''}`}
+                    className={`trails-cross__trail trails-cross__trail--foot${hoverTrail === tr.id ? ' is-hover' : ''}${start ? ' is-group-start' : ''}`}
                     onMouseEnter={() => setHoverTrail(tr.id)}
                   >
                     <a href={withBase(base, `/putovani/${tr.slug}/`)} tabIndex={-1} aria-hidden="true">

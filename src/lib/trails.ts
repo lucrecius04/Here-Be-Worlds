@@ -97,6 +97,18 @@ export function trailById(id: TrailId | null | undefined): TrailDef | undefined 
   return TRAILS.find((trail) => trail.id === id);
 }
 
+/**
+ * Okruhy putování v rejstříku (rozbor Putování, dávka B, 2026-12-09): pět velkých otázek, pod které putování
+ * patří. Rozdělení navrhl atlas, majitel ho může přeskládat. Pořadí putování uvnitř okruhu = pořadí v rejstříku.
+ */
+export const TRAIL_GROUPS: Array<{ id: string; key: string; trails: TrailId[] }> = [
+  { id: 'posvatno', key: 'sacred', trails: ['gods-burden', 'god-corpse', 'indifferent-stars', 'true-names'] },
+  { id: 'vina', key: 'guilt', trails: ['cursed-legacy', 'scapegoat', 'dead-speak', 'chronicle-keepers', 'loops'] },
+  { id: 'ja', key: 'self', trails: ['who-woke-up', 'monster-mirror', 'copies', 'knows-you-play'] },
+  { id: 'moc', key: 'power', trails: ['free-will', 'corporate', 'failed-paradise', 'house', 'living-city'] },
+  { id: 'konec', key: 'end', trails: ['endless-war', 'contagion', 'endless-work', 'laughter'] },
+];
+
 /** Stezky dne na titulní straně: každý den jiná trojice, za šest dní se vystřídají všechny. */
 export function dailyTrails(day: number, count = 3, trails: TrailDef[] = TRAILS): TrailDef[] {
   if (!trails.length) return [];

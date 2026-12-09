@@ -20,13 +20,17 @@ type Props = {
   worlds: TrailWorldInfo[];
   base: string;
   locale: Locale;
+  /** Seznam světů pod souřadnicemi; bez něj, když konec eseje ukazuje kroniky na polici (dávka A, 2026-12-09). */
+  withList?: boolean;
 };
+
+const tw = (w: TrailWorldInfo) => ({ '--tw-hue-l': w.accent.light, '--tw-hue-d': w.accent.dark }) as CSSProperties;
 
 /**
  * Světy stezky pod esejem: poloha všech světů na pěti souřadnicích
  * (kosočtverec na stupnici 1–5, pod ním jména světů) a seznam světů s jádrem.
  */
-export default function TrailWorlds({ worlds, base, locale }: Props) {
+export default function TrailWorlds({ worlds, base, locale, withList = true }: Props) {
   return (
     <section className="trail-worlds" aria-labelledby={TRAIL_WORLDS_ID}>
       <h2 id={TRAIL_WORLDS_ID} className="essay-chapter">
@@ -49,10 +53,17 @@ export default function TrailWorlds({ worlds, base, locale }: Props) {
                         <span className="trail-axis__tick" aria-hidden="true" />
                         {here.length ? (
                           <>
-                            <span className="trail-axis__diamond" aria-hidden="true" />
+                            {/* každý svět svým kosočtvercem v barvě archetypu (2026-12-09) */}
+                            <span className="trail-axis__diamonds" aria-hidden="true">
+                              {here.map((w) => (
+                                <span key={w.id} className="trail-axis__diamond" style={tw(w)} />
+                              ))}
+                            </span>
                             <span className="trail-axis__names">
                               {here.map((w) => (
-                                <span key={w.id}>{w.title}</span>
+                                <span key={w.id} style={tw(w)}>
+                                  {w.title}
+                                </span>
                               ))}
                             </span>
                           </>
@@ -70,6 +81,7 @@ export default function TrailWorlds({ worlds, base, locale }: Props) {
         })}
       </div>
 
+      {withList ? (
       <ul className="trail-list">
         {worlds.map((w) => (
           <li
@@ -91,6 +103,7 @@ export default function TrailWorlds({ worlds, base, locale }: Props) {
           </li>
         ))}
       </ul>
+      ) : null}
     </section>
   );
 }

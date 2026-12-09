@@ -582,3 +582,388 @@ html[data-theme='dark'] .trails-row__img img.has-ink {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* ══════════ Rozbor Putování, dávka B (2026-12-09): vstup, okruhy, karta, filtr, dvě podoby ══════════ */
+
+/* filtr ztlumí putování mimo výběr; okruh bez jediného zásahu se schová celý */
+.trails-groups.has-pick .trails-row:not(.is-on) {
+  opacity: 0.32;
+}
+.trails-groups.has-pick .trails-group.is-empty {
+  display: none;
+}
+
+/* Putování dne: velké putování s kresbou vlevo, další dvě vpravo jako tichý seznam */
+.trails-daily {
+  margin: 0 0 3.5rem;
+}
+.trails-daily__label {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-gold-ink);
+}
+.trails-daily__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--color-gold-ink);
+}
+.trails-daily__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.5rem 2rem;
+  align-items: center;
+}
+.trails-daily__main .trails-row__img img {
+  width: 100%;
+  margin: -0.5rem 0 0;
+}
+.trails-daily__name {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.trails-daily__name a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.trails-daily__name a:hover,
+.trails-daily__name a:focus-visible {
+  color: var(--color-accent);
+}
+.trails-daily__question {
+  margin: 0 0 1rem;
+  font-family: var(--font-text);
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+.trails-daily__go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 1.25rem;
+  margin: 1.1rem 0 0;
+}
+/* hlavní výzva jako na titulní straně: zlatý štítek ze znaku */
+.trails-daily__cta {
+  display: inline-block;
+  padding: 0.55rem 1.4rem 0.55rem 1rem;
+  background: var(--mark-glow, #e5be7e);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.65rem) 50%, 100% 100%, 0 100%);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1408;
+  text-decoration: none;
+}
+.trails-daily__cta:hover,
+.trails-daily__cta:focus-visible {
+  filter: brightness(1.06);
+}
+.trails-daily__min {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+.trails-daily__sea {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.trails-daily__sea:hover {
+  text-decoration: underline;
+}
+.trails-daily__more {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.trails-daily__more .trails-daily__label {
+  color: var(--color-ink-muted);
+}
+.trails-daily__small {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--color-line);
+  text-decoration: none;
+  color: var(--color-ink);
+}
+.trails-daily__small-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color 0.15s;
+}
+.trails-daily__small:hover .trails-daily__small-name,
+.trails-daily__small:focus-visible .trails-daily__small-name {
+  color: var(--color-accent);
+}
+.trails-daily__small-q {
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+/* nástrojová lišta: počet výsledků a přepínač podob */
+.trails-found {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.5rem 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+}
+.trails-view {
+  display: flex;
+  gap: 1.1rem;
+  margin-left: auto;
+  padding: 0.5rem 0;
+}
+.trails-view__btn {
+  appearance: none;
+  padding: 0 0 0.15rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+.trails-view__btn:hover {
+  color: var(--color-ink);
+}
+.trails-view__btn.is-on {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-ink);
+}
+/* bez volby ukazuje podtržení podoba, kterou okno samo zvolilo (počítač obrazy, telefon rejstřík) */
+.trails-toolbar:not(:has(.trails-view__btn.is-on)) .trails-view__btn--images {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-ink);
+}
+@media (max-width: 720px) {
+  .trails-toolbar:not(:has(.trails-view__btn.is-on)) .trails-view__btn--images {
+    color: var(--color-ink-muted);
+    border-bottom-color: transparent;
+  }
+  .trails-toolbar:not(:has(.trails-view__btn.is-on)) .trails-view__btn--list {
+    color: var(--color-ink);
+    border-bottom-color: var(--color-ink);
+  }
+}
+
+/* okruhy: nadpis písmem nadpisů s dvojitou linkou a otázka kurzívou, pod nimi karty */
+.trails-group + .trails-group {
+  margin-top: 3.5rem;
+}
+.trails-group__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 0.5rem 2.5rem;
+  align-items: baseline;
+  margin: 0 0 0.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--color-ink);
+  background-image: linear-gradient(var(--color-ink), var(--color-ink));
+  background-size: 100% 1px;
+  background-position: 0 2px;
+  background-repeat: no-repeat;
+}
+.trails-group__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.trails-group__q {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+.trails-group .trails-row {
+  border-top-color: var(--color-line);
+}
+
+/* karta: otázka eseje místo popisu, témata jako tiché odkazy, dole esej a plavba */
+.trails-row__name {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+}
+.trails-row__desc {
+  font-style: italic;
+  color: var(--color-ink);
+}
+.trails-row__themes {
+  display: block;
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+}
+.trails-row__sep {
+  display: inline;
+}
+.trails-row__theme,
+.trails-row__theme:hover,
+.trails-row__theme:focus-visible {
+  padding: 0;
+  background: none;
+  font-style: italic;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, var(--color-ink-muted) 60%, transparent);
+  text-underline-offset: 0.2em;
+}
+.trails-row__theme:hover,
+.trails-row__theme:focus-visible {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+.trails-row__theme.is-pick {
+  background: none;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration-style: solid;
+}
+.trails-row__foot {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin: 0.6rem 0 0;
+}
+.trails-row__sea {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.trails-row__sea:hover,
+.trails-row__sea:focus-visible {
+  text-decoration: underline;
+}
+
+/* podoba Rejstřík: hustý seznam, malá kresba vlevo, bez témat */
+.trails-groups.is-list .trails-index {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.trails-groups.is-list .trails-row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0 1.1rem;
+  padding: 1rem 0 1.1rem;
+}
+.trails-groups.is-list .trails-row:not(.has-image) .trails-row__main {
+  grid-column: 1 / -1;
+}
+.trails-groups.is-list .trails-row__side {
+  order: 0;
+  margin: 0;
+}
+.trails-groups.is-list .trails-row__img img {
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+.trails-groups.is-list .trails-row__name {
+  font-size: 1.25rem;
+}
+.trails-groups.is-list .trails-row__desc {
+  margin-bottom: 0.4rem;
+  font-size: 0.97rem;
+}
+.trails-groups.is-list .trails-row__worlds {
+  gap: 0.25rem 0.8rem;
+  margin-bottom: 0;
+}
+.trails-groups.is-list .trails-row__world {
+  padding-top: 0.15rem;
+  font-size: 0.8rem;
+}
+.trails-groups.is-list .trails-row__themes {
+  display: none;
+}
+@media (max-width: 720px) {
+  .trails-groups.is-auto .trails-index,
+  .trails-groups.is-list .trails-index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trails-groups.is-auto .trails-row {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0 1rem;
+    padding: 1rem 0 1.1rem;
+  }
+  .trails-groups.is-auto .trails-row__side {
+    order: 0;
+    margin: 0;
+  }
+  .trails-groups.is-auto .trails-row__img img {
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .trails-groups.is-auto .trails-row__name {
+    font-size: 1.2rem;
+  }
+  .trails-groups.is-auto .trails-row__desc {
+    margin-bottom: 0.4rem;
+    font-size: 0.97rem;
+  }
+  .trails-groups.is-auto .trails-row__worlds {
+    gap: 0.25rem 0.8rem;
+    margin-bottom: 0;
+  }
+  .trails-groups.is-auto .trails-row__world {
+    padding-top: 0.15rem;
+    font-size: 0.8rem;
+  }
+  .trails-groups.is-auto .trails-row__themes {
+    display: none;
+  }
+  .trails-group__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trails-daily__grid,
+  .trails-daily__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trails-view {
+    margin-left: 0;
+  }
+}
+
+/* ══════════ Dávka C (2026-12-09): mřížka křižovatek podle počtu putování a po okruzích ══════════ */
+.trails-cross__trail.is-group-start,
+.trails-cross__cell.is-group-start {
+  border-left: 1px solid var(--color-ink-muted);
+}
+.trails-cross__count.is-hub {
+  font-weight: 700;
+  color: var(--color-ink);
+}

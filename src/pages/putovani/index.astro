@@ -2,7 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TrailsIndex from '../../components/trails/TrailsIndex';
 import { trailThumbs } from '../../lib/trail-images';
-import { TRAILS, trailSlug } from '../../lib/trails';
+import { TRAILS, TRAIL_GROUPS, dailyTrails, trailSlug } from '../../lib/trails';
+import { dayNumber } from '../../lib/calendar';
 import { worlds, chapters, themeTaxonomy } from '../../lib/worlds';
 import { publishedEssayFor } from '../../lib/trail-pages';
 
@@ -17,7 +18,10 @@ const trails = TRAILS.map((tr) => ({
   members: tr.members,
   themes: tr.themes,
   essayMinutes: publishedEssayFor(tr.id)?.minutes ?? null,
+  tagline: publishedEssayFor(tr.id)?.tagline,
 }));
+/* Putování dne podle dne sestavení (web se sestavuje každé ráno), stejná trojice jako na titulní straně */
+const daily = dailyTrails(dayNumber(new Date())).map((tr) => tr.id);
 
 const themeLabels = Object.fromEntries(themeTaxonomy.map((t) => [t.slug, t.label]));
 
@@ -44,5 +48,7 @@ const trailWorlds = worlds
     worlds={trailWorlds}
     themeLabels={themeLabels}
     images={trailThumbs(base)}
+    groups={TRAIL_GROUPS}
+    daily={daily}
   />
 </BaseLayout>
