@@ -156,21 +156,22 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
     return () => document.documentElement.classList.remove('tg-sheet-open');
   }, [sheet]);
 
+  // pořadí oddílů (2026-12-10, majitel): triáda vcelku, mřížka Od viny k otázce jako shrnutí na konci
   const jumps = [
-    { id: PAIRS_ID, title: uiT('triads.pairsTitle', locale) },
     ...SECTIONS.map((s) => ({ id: s.id, title: uiT(s.titleKey, locale) })),
     { id: MYSTERIES_ID, title: uiT('triads.mysteriesTitle', locale) },
+    { id: PAIRS_ID, title: uiT('triads.pairsTitle', locale) },
   ];
 
   // Který oddíl právě čteš: zvýrazní se v lepivém pruhu.
-  const [current, setCurrent] = useState<string>(PAIRS_ID);
+  const [current, setCurrent] = useState<string>(SECTIONS[0].id);
   useEffect(() => {
-    const els = [PAIRS_ID, ...SECTIONS.map((s) => s.id), MYSTERIES_ID]
+    const els = [...SECTIONS.map((s) => s.id), MYSTERIES_ID, PAIRS_ID]
       .map((id) => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];
     const onScroll = () => {
       const line = window.innerHeight * 0.35;
-      let id = els[0]?.id ?? PAIRS_ID;
+      let id = els[0]?.id ?? SECTIONS[0].id;
       for (const el of els) if (el.getBoundingClientRect().top <= line) id = el.id;
       setCurrent(id);
     };
@@ -208,7 +209,6 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
           <ArchetypeFilter chapters={chapters} value={arch} onChange={setArch} label={uiT('triads.filter', locale)} />
         </div>
 
-        <PairMap sorted={sorted} arch={arch} title={uiT('triads.pairsTitle', locale)} />
 
         {SECTIONS.map((s) => {
           const membersOf = (typeId: string) => sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.[s.part] === typeId);
@@ -314,6 +314,8 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
         })}
 
         <MysterySection sorted={sorted} arch={arch} title={uiT('triads.mysteriesTitle', locale)} open={open} onToggle={toggleType} />
+
+        <PairMap sorted={sorted} arch={arch} title={uiT('triads.pairsTitle', locale)} />
 
         <nav className="tg-end" aria-labelledby="tg-end-h">
           <p className="tg-end__label" id="tg-end-h">
