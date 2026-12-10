@@ -2655,16 +2655,8 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
 
 /* ---------- Počítač: tvar a kontrast (2026-12-10, majitel: „na PC je to pořád nehezky, vše je hrozně stejné“) ----------
    Tři úrovně jako na telefonu, jen v šířce počítače: kapitola = tónovaný pás přes celou šířku okna s velkým nadpisem
-   a počtem typů; typ = deska přes celou šířku obsahu (vlevo viněta, vpravo znak, název, otázka, výklad, počet),
-   pod ní vlevo světy ve dvou sloupcích a vpravo úzký sloupec s větami z dat a mosty jinam. Deska má v tmavém motivu
-   vlastní světlejší plochu, aby se neztrácela v noci. Mapa typů s obrázky: viněta vlevo, text vpravo. */
-.tg-page {
-  --tg-plate: var(--color-band);
-}
-
-html[data-theme='dark'] .tg-page {
-  --tg-plate: color-mix(in srgb, var(--color-band) 82%, #4a6190);
-}
+   a počtem typů; karta typu zůstává vlevo (majitel: deska přes celou šířku se pletla s pásem kapitoly), jen s o něco
+   výraznějším rámem. Mapa typů s obrázky: viněta vlevo, text vpravo. */
 
 @media (min-width: 761px) {
   /* kapitola */
@@ -2698,102 +2690,10 @@ html[data-theme='dark'] .tg-page {
     color: var(--color-ink-muted);
   }
 
-  /* typ */
-  .tg-type {
-    grid-template-columns: minmax(0, 1fr) 17rem;
-    grid-template-areas:
-      'top top'
-      'body more';
-    column-gap: 3.5rem;
-    margin-top: 4rem;
-    padding: 0;
-    border-top: 0;
-  }
-
+  /* karta typu vlevo: o trošku výraznější rám */
   .tg-type__head {
-    display: contents;
-  }
-
-  .tg-type__top {
-    grid-area: top;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-    margin-bottom: 2.25rem;
-    padding: 1.9rem 2.25rem 1.8rem;
-    border-top: 3px solid var(--color-ink);
-    background: var(--tg-plate);
-    --tg-glyph-bg: var(--tg-plate);
-  }
-
-  .tg-type__top.has-art {
-    grid-template-columns: 15rem minmax(0, 1fr);
-    column-gap: 2.75rem;
-    padding: 1.6rem 2.25rem 1.6rem 1.75rem;
-  }
-
-  .tg-type__top.has-art > .tg-art--head {
-    grid-column: 1;
-    grid-row: 1 / span 5;
-    align-self: center;
-    height: 13rem;
-    margin: 0;
-  }
-
-  .tg-type__top.has-art > :not(.tg-art--head) {
-    grid-column: 2;
-  }
-
-  .tg-type__id {
-    gap: 1.1rem;
-  }
-
-  .tg-glyph--head {
-    width: 3.6rem;
-    height: 3.6rem;
-  }
-
-  .tg-glyph--head.is-wide {
-    height: 2.5rem;
-  }
-
-  .tg-type__name {
-    font-size: clamp(1.9rem, 2.6vw, 2.4rem);
-    line-height: 1.05;
-  }
-
-  .tg-type__q {
-    max-width: 44rem;
-    margin-top: 0.9rem;
-    font-size: 1.3rem;
-    line-height: 1.35;
-  }
-
-  .tg-type__desc {
-    max-width: 44rem;
-    margin-top: 0.55rem;
-    font-size: 1.0625rem;
-  }
-
-  .tg-type__count {
-    margin-top: 0.9rem;
-  }
-
-  .tg-type__body {
-    grid-area: body;
-    min-width: 0;
-  }
-
-  .tg-type__more {
-    grid-area: more;
-    align-self: start;
-    padding: 0 0 0 1.5rem;
-    border-left: 1px solid var(--color-line);
-    --tg-glyph-bg: var(--color-paper);
-  }
-
-  .tg-type__more .tg-sec:first-child {
-    padding-top: 0.1rem;
+    border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
+    border-top-color: var(--color-ink);
   }
 
   /* mapa typů s obrázky: viněta vlevo, text vpravo, místo malého obrázku nad prázdným pruhem */
@@ -2823,32 +2723,6 @@ html[data-theme='dark'] .tg-page {
 
   .tg-tiles.has-art .tg-tile a > :not(.tg-art--tile) {
     grid-column: 2;
-  }
-}
-
-@media (min-width: 761px) and (max-width: 1080px) {
-  .tg-type {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      'top'
-      'body'
-      'more';
-  }
-
-  .tg-type__more {
-    margin-top: 2rem;
-    padding: 1rem 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--color-line);
-  }
-
-  .tg-type__top.has-art {
-    grid-template-columns: 11rem minmax(0, 1fr);
-    column-gap: 1.75rem;
-  }
-
-  .tg-type__top.has-art > .tg-art--head {
-    height: 10rem;
   }
 }
 
