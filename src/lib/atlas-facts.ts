@@ -10,6 +10,8 @@ import type { LocalizedString, World } from '../schemas/world';
 import { withBase } from './base-url';
 import { formatDuration } from './deep-time';
 import { kinPublished } from './kin-worlds';
+import { buildSearchText } from './worlds';
+import { kinshipRanking } from './compare';
 import { regionLines } from './sea-chart';
 import { seaIslandBase } from './sea-geo';
 import type { TrailImage } from './trail-images';
@@ -34,6 +36,8 @@ export type AtlasWorld = {
   /** Rok vydání prvního dílu (z `yearRange`). */
   year: number | null;
   studio: string;
+  /** Tři nejbližší příbuzní (kinshipRanking), od nejbližšího. */
+  kin: string[];
 };
 
 export type AtlasIsland = {
@@ -91,6 +95,7 @@ export function firstYear(range: string | undefined): number | null {
 
 export function atlasWorlds(base: string, worlds: World[]): Record<string, AtlasWorld> {
   const kin = new Map(kinPublished.map((w) => [w.id, w.kin]));
+  const kinWorld = new Map(kinPublished.map((w) => [w.id, w]));
   return Object.fromEntries(
     worlds.map((w) => {
       const tt = WORLD_TRIAD_TYPES[w.id];
@@ -112,6 +117,7 @@ export function atlasWorlds(base: string, worlds: World[]): Record<string, Atlas
           memoryLabel: memory ? { cs: formatDuration(memory, 'cs'), en: formatDuration(memory, 'en') } : null,
           year: firstYear(w.yearRange),
           studio: w.studios.join(', '),
+          kin: kinWorld.has(w.id) ? kinshipRanking(kinWorld.get(w.id)!, kinPublished, 3).map((r) => r.world.id) : [],
         } satisfies AtlasWorld,
       ];
     }),
@@ -147,4 +153,40 @@ export function atlasSea(worlds: World[]): { islands: AtlasIsland[]; regions: At
     })
     .filter((r): r is AtlasRegion => Boolean(r));
   return { islands, regions };
+}
+
+/**
+ * Svět ořezaný pro prohlížeč (dávka E, 2026-12-11): jen pole, která katalog, filtry, hledání a kompas potřebují.
+ * Dlouhé texty (aktéři, upřesnění polí, triáda slovy, příbuzní z atlasu, odrážky) zůstanou na serveru;
+ * text pro hledání se složí předem (`searchText`), takže hledání najde totéž co dřív.
+ */
+export function atlasSlimWorld(w: World): World {
+  const md = w.metadata;
+  const field = (f: World['metadata']['atmosphere']) => (f ? { en: f.en, cs: f.cs, sub: f.sub } : f);
+  return {
+    id: w.id,
+    number: w.number,
+    chapterId: w.chapterId,
+    secondaryChapterId: w.secondaryChapterId,
+    addedAt: w.addedAt,
+    publishAt: w.publishAt,
+    draft: w.draft,
+    gameTitle: w.gameTitle,
+    studios: w.studios,
+    yearRange: w.yearRange,
+    universe: w.universe,
+    core: w.core,
+    themes: w.themes,
+    axes: Object.fromEntries(Object.entries(w.axes).map(([k, v]) => [k, { value: v.value }])),
+    metadata: {
+      genreProfile: field(md.genreProfile),
+      atmosphere: field(md.atmosphere),
+      spatialScope: field(md.spatialScope),
+      historicalDepth: field(md.historicalDepth),
+      societalOrder: field(md.societalOrder),
+      sourceOfPower: field(md.sourceOfPower),
+      protagonistPerspective: field(md.protagonistPerspective),
+    },
+    searchText: buildSearchText(w),
+  } as unknown as World;
 }

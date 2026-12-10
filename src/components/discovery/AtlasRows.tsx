@@ -8,6 +8,7 @@ import type { World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import type { AtlasWorld } from '../../lib/atlas-facts';
+import type { SortKey } from '../../lib/atlas-filters';
 import { CompareIcon, FeaturedMark, NewStar } from './CatalogWorldCard';
 
 type Props = {
@@ -20,18 +21,41 @@ type Props = {
   locale: Locale;
   /** Hlavička sloupců jen nad první skupinou. */
   head?: boolean;
+  /** Řazení klikem na záhlaví sloupce (dávka C, 2026-12-11): Svět = abeceda, Roky = rok, Paměť = hloubka paměti. */
+  sort?: SortKey;
+  onSort?: (key: SortKey) => void;
 };
 
-export default function AtlasRows({ worlds, facts, accentOf, newIds, featuredId, base, locale, head = false }: Props) {
+/** Hloubka paměti na logaritmické stupnici 1 rok – 1 mld. let jako podíl 0–1 (pásek v rejstříku). */
+const depthShare = (years: number | null) => (years && years > 0 ? Math.min(1, Math.max(0.04, Math.log10(years) / 9)) : 0);
+
+export default function AtlasRows({ worlds, facts, accentOf, newIds, featuredId, base, locale, head = false, sort, onSort }: Props) {
+  const col = (key: SortKey, label: string, cls: string) =>
+    onSort ? (
+      <button
+        type="button"
+        className={`atlas-row__cell ${cls} atlas-rows__sort${sort === key ? ' is-on' : ''}`}
+        aria-pressed={sort === key}
+        title={uiT('atlasPage.sortBy', locale).replace('{name}', label)}
+        onClick={() => onSort(key)}
+      >
+        {label}
+        <span className="atlas-rows__arrow" aria-hidden="true">
+          {sort === key ? (key === 'pamet' ? '↓' : '↑') : '↕'}
+        </span>
+      </button>
+    ) : (
+      <span className={`atlas-row__cell ${cls}`}>{label}</span>
+    );
   return (
     <div className="atlas-rows">
       {head ? (
-        <div className="atlas-rows__head" aria-hidden="true">
-          <span className="atlas-row__cell atlas-row__cell--world">{uiT('atlasPage.colWorld', locale)}</span>
+        <div className="atlas-rows__head">
+          {col('abeceda', uiT('atlasPage.colWorld', locale), 'atlas-row__cell--world')}
           <span className="atlas-row__cell atlas-row__cell--profile">{uiT('atlasPage.colProfile', locale)}</span>
           <span className="atlas-row__cell atlas-row__cell--studio">{uiT('atlasPage.colStudio', locale)}</span>
-          <span className="atlas-row__cell atlas-row__cell--years">{uiT('atlasPage.colYears', locale)}</span>
-          <span className="atlas-row__cell atlas-row__cell--memory">{uiT('atlasPage.colMemory', locale)}</span>
+          {col('rok', uiT('atlasPage.colYears', locale), 'atlas-row__cell--years')}
+          {col('pamet', uiT('atlasPage.colMemory', locale), 'atlas-row__cell--memory')}
         </div>
       ) : null}
       <ul className="atlas-rows__list">
@@ -43,6 +67,7 @@ export default function AtlasRows({ worlds, facts, accentOf, newIds, featuredId,
           return (
             <li
               key={w.id}
+              id={`atlas-row-${w.id}`}
               className={`atlas-row${featuredId === w.id ? ' is-featured' : ''}`}
               style={{ '--chapter-hue-light': accent.light, '--chapter-hue-dark': accent.dark } as CSSProperties}
             >
@@ -67,7 +92,10 @@ export default function AtlasRows({ worlds, facts, accentOf, newIds, featuredId,
                 <span className="atlas-row__cell atlas-row__cell--profile">{t(w.metadata.genreProfile, locale)}</span>
                 <span className="atlas-row__cell atlas-row__cell--studio">{f?.studio}</span>
                 <span className="atlas-row__cell atlas-row__cell--years">{w.yearRange}</span>
-                <span className="atlas-row__cell atlas-row__cell--memory">{memory}</span>
+                <span className="atlas-row__cell atlas-row__cell--memory">
+                  <span className={`atlas-row__depth${f?.myth ? ' is-myth' : ''}`} aria-hidden="true" style={{ '--d': depthShare(f?.memory ?? null) } as CSSProperties} />
+                  <span className="atlas-row__memory">{memory}</span>
+                </span>
               </a>
               <a
                 className="atlas-row__compare"

@@ -70,7 +70,8 @@ export function createWorldIndex(worlds: World[]) {
     title: w.gameTitle.en,
     chapterId: w.chapterId,
     themes: w.themes.join(' '),
-    body: buildSearchText(w),
+    // stránka atlasu posílá světy ořezané a text pro hledání hotový (searchText), jinak se skládá tady
+    body: w.searchText ?? buildSearchText(w),
   }));
 
   const mini = new MiniSearch<SearchDocument>({

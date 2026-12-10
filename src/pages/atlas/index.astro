@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AtlasExplorer from '../../components/discovery/AtlasExplorer';
 import { worlds, chapters, themeTaxonomy } from '../../lib/worlds';
-import { atlasSea, atlasTriadOptions, atlasWorlds } from '../../lib/atlas-facts';
+import { atlasSea, atlasSlimWorld, atlasTriadOptions, atlasWorlds } from '../../lib/atlas-facts';
 
 const base = import.meta.env.BASE_URL;
 const baseUrl = base.replace(/\/$/, '');
@@ -28,7 +28,7 @@ const sea = atlasSea(published);
 >
   <AtlasExplorer
     client:load
-    worlds={published}
+    worlds={published.map(atlasSlimWorld)}
     chapters={chapterCards}
     themeLabels={themeLabels}
     facts={facts}

@@ -1592,3 +1592,765 @@ html:not([data-theme='dark']) .atlas-sea__others path {
     font-size: 0.68rem;
   }
 }
+
+/* ═════════ Shrnutí stavu, dávky A–D (2026-12-11) ═════════
+   Claude Docs „Atlas — shrnutí stavu a co dál“: rytmus kapitol místo jednoho svitku karet, orientace při posunu,
+   Svět dne a vstupy otázkou nad katalogem, otisk atlasu v pásu hlavičky, karta a rejstřík. */
+
+/* ---------- B · otisk atlasu v pásu hlavičky (jen počítač) ---------- */
+.atlas-page__head.has-imprint {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 50rem) minmax(0, 1fr);
+  column-gap: 3.5rem;
+  align-items: end;
+}
+.atlas-page__head.has-imprint > * {
+  grid-column: 1;
+}
+.atlas-page__head.has-imprint > .atlas-imprint {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  justify-self: end;
+  align-self: end;
+}
+.atlas-imprint {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+}
+.atlas-imprint__row {
+  --chapter-hue: var(--chapter-hue-light);
+  display: grid;
+  grid-template-columns: 6.75rem auto 1.4rem;
+  align-items: center;
+  column-gap: 0.75rem;
+}
+html[data-theme='dark'] .atlas-imprint__row {
+  --chapter-hue: var(--chapter-hue-dark);
+}
+.atlas-imprint__name {
+  justify-self: end;
+  font: italic 400 0.875rem/1 var(--font-label);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  transition: opacity 0.25s;
+}
+.atlas-imprint__row.is-off .atlas-imprint__name {
+  opacity: 0.4;
+}
+.atlas-imprint__cells {
+  display: flex;
+  gap: 3px;
+}
+.atlas-imprint__cell {
+  display: block;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--chapter-hue);
+  transition: opacity 0.25s, transform 0.15s;
+}
+.atlas-imprint__cell.is-dim {
+  opacity: 0.16;
+}
+.atlas-imprint__cell.is-day {
+  box-shadow: 0 0 0 1.5px var(--color-band), 0 0 0 3px var(--color-gold-ink);
+}
+.atlas-imprint__cell:hover,
+.atlas-imprint__cell:focus-visible,
+.atlas-imprint__cell.is-hover {
+  opacity: 1;
+  transform: scale(1.35);
+  outline: 1.5px solid var(--color-ink);
+  outline-offset: 1px;
+}
+.atlas-imprint__count {
+  font: 400 0.75rem/1 var(--font-mono);
+  color: var(--color-ink-muted);
+}
+.atlas-imprint__caption {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  min-height: 1.4rem;
+  margin: 0.5rem 0 0 7.5rem;
+  font: italic 400 0.9375rem/1.3 var(--font-label);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+.atlas-imprint__caption strong {
+  font: 500 1rem/1.3 var(--font-display);
+  font-style: normal;
+  color: var(--color-ink);
+}
+@media (max-width: 1099px) {
+  .atlas-page__head.has-imprint {
+    display: block;
+    max-width: 64rem;
+  }
+  .atlas-imprint {
+    display: none;
+  }
+}
+
+/* ---------- A + D · Dnes v atlasu: Svět dne a Začni otázkou ---------- */
+.atlas-today {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 3rem;
+  margin: 0 0 4.5rem;
+}
+.atlas-day {
+  --chapter-hue: var(--chapter-hue-light);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 1.75rem 2rem 1.9rem;
+  background: color-mix(in srgb, var(--color-tile) 55%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 16%, var(--color-paper));
+  border-top: 3px solid var(--color-gold-ink);
+}
+html[data-theme='dark'] .atlas-day {
+  --chapter-hue: var(--chapter-hue-dark);
+  background: color-mix(in srgb, var(--color-band) 82%, #4a6190);
+  border-color: color-mix(in srgb, var(--color-ink) 22%, var(--color-band));
+  border-top-color: var(--color-gold-ink);
+}
+.atlas-day:not(.has-image) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.atlas-day__art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 17rem;
+}
+.atlas-day__art img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  -webkit-mask-image: var(--pv-mask);
+  mask-image: var(--pv-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: transform 0.4s ease;
+}
+.atlas-day__art:hover img {
+  transform: scale(1.025);
+}
+html:not([data-theme='dark']) .atlas-day__art img {
+  mix-blend-mode: multiply;
+  filter: url(#atlas-image-tone) saturate(0.85);
+}
+html:not([data-theme='dark']) .atlas-day__art img.has-ink {
+  -webkit-mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+}
+html[data-theme='dark'] .atlas-day__art img {
+  filter: brightness(0.82);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  mask-composite: intersect, intersect;
+}
+.atlas-day__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+  margin: 0 0 0.6rem;
+}
+.atlas-day__tag {
+  font: italic 400 0.9375rem/1.3 var(--font-label);
+  color: var(--chapter-hue);
+}
+.atlas-day__title {
+  margin: 0 0 0.6rem;
+  font: 500 clamp(2rem, 3vw, 2.6rem)/1.05 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.atlas-day__title a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.atlas-day__title a:hover,
+.atlas-day__title a:focus-visible {
+  color: var(--color-accent);
+}
+.atlas-day__core {
+  margin: 0 0 1.1rem;
+  font: italic 400 1.25rem/1.45 var(--font-display);
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+.atlas-day__facts {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0 0 1.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-line);
+}
+.atlas-day__facts > div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0 0.9rem;
+  align-items: baseline;
+}
+.atlas-day__facts dt {
+  font: italic 400 0.9375rem/1.35 var(--font-label);
+  color: var(--color-ink-muted);
+}
+.atlas-day__facts dd {
+  margin: 0;
+  font: 400 1rem/1.4 var(--font-text);
+}
+.atlas-day__facts a,
+.atlas-questions__latest a {
+  color: var(--color-ink);
+  text-decoration: none;
+  background-image: linear-gradient(to right, var(--color-ink-muted) 40%, transparent 0);
+  background-size: 4px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  padding-bottom: 1px;
+}
+.atlas-day__facts a:hover,
+.atlas-day__facts a:focus-visible,
+.atlas-questions__latest a:hover,
+.atlas-questions__latest a:focus-visible {
+  color: var(--color-accent);
+  background-image: linear-gradient(to right, var(--color-accent) 40%, transparent 0);
+}
+.atlas-day__go {
+  font: 600 1rem/1.3 var(--font-sans);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.atlas-day__go span {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+.atlas-day__go:hover span,
+.atlas-day__go:focus-visible span {
+  transform: translateX(0.25rem);
+}
+
+.atlas-questions {
+  align-self: start;
+}
+.atlas-questions__title {
+  margin: 0 0 0.6rem;
+  padding-top: 0.2rem;
+  font: 500 1.6rem/1.1 var(--font-display);
+}
+.atlas-questions__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-line);
+}
+.atlas-question {
+  appearance: none;
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.62rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  background: none;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.atlas-question__text {
+  font: 400 1.1rem/1.3 var(--font-display);
+  transition: color 0.15s;
+}
+.atlas-question__count {
+  flex: none;
+  font: italic 400 0.875rem/1 var(--font-label);
+  color: var(--color-ink-muted);
+}
+.atlas-question__n {
+  font: 400 0.8125rem/1 var(--font-mono);
+  font-style: normal;
+  color: var(--color-ink);
+}
+.atlas-question:hover .atlas-question__text,
+.atlas-question:focus-visible .atlas-question__text {
+  color: var(--color-accent);
+}
+.atlas-question:hover,
+.atlas-question:focus-visible {
+  outline: none;
+  box-shadow: inset 3px 0 0 var(--color-accent);
+  padding-left: 0.75rem;
+  transition: padding 0.15s, box-shadow 0.15s;
+}
+.atlas-questions__more {
+  display: none;
+}
+.atlas-questions__latest {
+  margin: 1.1rem 0 0;
+  font: 400 1rem/1.5 var(--font-text);
+}
+.atlas-questions__latest-label {
+  font: italic 400 0.9375rem/1 var(--font-label);
+  color: var(--color-gold-ink);
+}
+
+/* ---------- A · archetyp jako kapitola: tónovaný pás přes celou šířku okna ---------- */
+.atlas-results .catalog-group {
+  margin-bottom: 4.5rem;
+}
+.atlas-chapter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 1.1rem;
+  margin: 0 0 0.5rem;
+  padding: 1.5rem 0 1.45rem;
+  border-top: 3px solid var(--chapter-hue);
+  background: var(--color-band);
+  box-shadow: 0 0 0 100vmax var(--color-band);
+  clip-path: inset(0 -100vmax);
+  scroll-margin-top: calc(var(--site-header-height) + 4.25rem);
+}
+.atlas-chapter__name {
+  margin: 0;
+  font: 500 clamp(2rem, 3.2vw, 2.75rem)/1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.atlas-chapter__name a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.atlas-chapter__name a:hover,
+.atlas-chapter__name a:focus-visible {
+  color: var(--chapter-hue);
+}
+.atlas-chapter__count {
+  font: italic 400 1.0625rem/1 var(--font-label);
+  color: var(--color-ink-muted);
+}
+.atlas-chapter__n {
+  font: 400 0.9375rem/1 var(--font-mono);
+  font-style: normal;
+  color: var(--chapter-hue);
+}
+.atlas-chapter__thesis {
+  grid-column: 1 / -1;
+  max-width: 46rem;
+  margin: 0.55rem 0 0;
+  font: italic 400 1.125rem/1.45 var(--font-text);
+  color: var(--color-ink-muted);
+  text-wrap: pretty;
+}
+/* pod pásem karty a řádky bez vlastní barevné linky (nese ji pás) */
+.atlas-results .catalog-group:not(.is-flat) .catalog-grid,
+.atlas-results .catalog-group:not(.is-flat) .atlas-rows {
+  border-top: 0;
+}
+/* v rejstříku menší pás: jméno, počet a teze na jednom řádku */
+.atlas-results.is-rejstrik .atlas-chapter {
+  grid-template-columns: auto auto minmax(0, 1fr);
+  padding: 0.95rem 0 0.9rem;
+  margin-bottom: 0;
+}
+.atlas-results.is-rejstrik .atlas-chapter__name {
+  font-size: 1.6rem;
+}
+.atlas-results.is-rejstrik .atlas-chapter__thesis {
+  grid-column: auto;
+  margin: 0 0 0 0.5rem;
+  font-size: 1rem;
+}
+.atlas-results.is-rejstrik .catalog-group {
+  margin-bottom: 2.5rem;
+}
+.atlas-results.is-rejstrik .atlas-rows__head {
+  border-top: 1px solid var(--color-line);
+}
+
+/* ---------- B · lepivá lišta na počítači ---------- */
+.atlas-dock {
+  position: fixed;
+  top: var(--site-header-height);
+  left: 0;
+  right: 0;
+  z-index: 35;
+  background: color-mix(in srgb, var(--color-tile) 55%, #ffffff);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 16%, var(--color-paper));
+  transform: translateY(-105%);
+  opacity: 0;
+  transition: transform 0.28s ease, opacity 0.2s;
+  pointer-events: none;
+}
+html[data-theme='dark'] .atlas-dock {
+  background: color-mix(in srgb, var(--color-band) 82%, #4a6190);
+  border-bottom-color: color-mix(in srgb, var(--color-ink) 22%, var(--color-band));
+}
+.atlas-dock.is-on {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+.atlas-dock__inner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  min-height: 3rem;
+  margin: 0 auto;
+  padding: 0.35rem var(--gutter);
+}
+.atlas-dock__count {
+  flex: none;
+  font: italic 400 1rem/1 var(--font-label);
+  color: var(--color-ink);
+}
+.atlas-dock__chips {
+  display: flex;
+  gap: 0.4rem;
+  min-width: 0;
+  overflow: hidden;
+}
+.atlas-dock__chips .atlas-chip {
+  flex: none;
+  font-size: 0.8125rem;
+}
+.atlas-dock__jumps {
+  display: flex;
+  gap: 1.1rem;
+  min-width: 0;
+  overflow: hidden;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--color-line);
+}
+.atlas-dock__jump {
+  --chapter-hue: var(--chapter-hue-light);
+  appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.45rem 0 0.3rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: 500 0.875rem/1 var(--font-sans);
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+html[data-theme='dark'] .atlas-dock__jump {
+  --chapter-hue: var(--chapter-hue-dark);
+}
+.atlas-dock__jump::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  align-self: center;
+  background: var(--chapter-hue);
+}
+.atlas-dock__jump:hover,
+.atlas-dock__jump:focus-visible {
+  color: var(--color-ink);
+}
+.atlas-dock__jump.is-on {
+  color: var(--color-ink);
+  border-bottom-color: var(--chapter-hue);
+}
+.atlas-dock__n {
+  font: 400 0.75rem/1 var(--font-mono);
+  color: var(--chapter-hue);
+}
+.atlas-dock__filters {
+  appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0 auto;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  font: 600 0.875rem/1 var(--font-sans);
+  color: var(--color-accent);
+  cursor: pointer;
+}
+.atlas-dock__filters svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+@media (max-width: 720px) {
+  .atlas-dock {
+    display: none;
+  }
+}
+
+/* ---------- D · náhodný svět z výběru u počtu ---------- */
+.atlas-controls__count {
+  margin-right: 0;
+}
+.atlas-controls__random {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 auto 0 -0.75rem;
+  padding: 0 0 2px;
+  border: 0;
+  background: none;
+  font: 500 0.875rem/1.2 var(--font-sans);
+  color: var(--color-ink);
+  cursor: pointer;
+  background-image: linear-gradient(to right, var(--color-ink-muted) 40%, transparent 0);
+  background-size: 4px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+}
+.atlas-controls__random svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: var(--color-gold-ink);
+  transition: transform 0.3s;
+}
+.atlas-controls__random:hover,
+.atlas-controls__random:focus-visible {
+  color: var(--color-accent);
+}
+.atlas-controls__random:hover svg,
+.atlas-controls__random:focus-visible svg {
+  transform: rotate(45deg) scale(1.15);
+}
+
+/* ---------- C · karta: nejbližší příbuzní, témata nejvýš tři ---------- */
+.catalog-card__kin dd {
+  line-height: 1.45;
+}
+.atlas-catalog .catalog-card__themes a.is-active {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.catalog-card__more-themes {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: italic 400 0.875rem/1.4 var(--font-label);
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+.catalog-card__more-themes:hover,
+.catalog-card__more-themes:focus-visible {
+  color: var(--color-accent);
+}
+
+/* skok z otisku: karta nebo řádek se krátce podbarví */
+@keyframes atlas-flash {
+  0%,
+  35% {
+    background-color: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.catalog-card.is-flash,
+.atlas-row.is-flash {
+  animation: atlas-flash 1.8s ease-out;
+}
+.atlas-catalog .catalog-card,
+.atlas-row {
+  scroll-margin-top: calc(var(--site-header-height) + 4rem);
+}
+
+/* ---------- C · rejstřík: řazení záhlavím, pásek paměti ---------- */
+@media (min-width: 1101px) {
+  .atlas-rows__head,
+  .atlas-row__link {
+    grid-template-columns: minmax(0, 2.3fr) minmax(0, 1.5fr) minmax(0, 1.3fr) 6.5rem 11rem;
+  }
+}
+@media (min-width: 721px) and (max-width: 1100px) {
+  .atlas-rows__head,
+  .atlas-row__link {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) 6.25rem 10.5rem;
+  }
+}
+.atlas-rows__sort {
+  appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.atlas-rows__sort:hover,
+.atlas-rows__sort:focus-visible {
+  color: var(--color-accent);
+}
+.atlas-rows__arrow {
+  font: 400 0.75rem/1 var(--font-sans);
+  opacity: 0.45;
+}
+.atlas-rows__sort.is-on .atlas-rows__arrow {
+  opacity: 1;
+  color: var(--color-accent);
+}
+@media (min-width: 721px) {
+  .atlas-row__cell--memory {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+}
+.atlas-row__depth {
+  position: relative;
+  flex: none;
+  width: 3.25rem;
+  height: 0.35rem;
+  background: var(--color-bar);
+}
+.atlas-row__depth::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--d, 0) * 100%);
+  background: var(--chapter-hue);
+}
+.atlas-row__depth.is-myth::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -0.7rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border: 1.5px solid var(--chapter-hue);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+.atlas-row__memory {
+  min-width: 0;
+}
+
+/* ---------- telefon ---------- */
+@media (max-width: 1000px) {
+  .atlas-today {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+@media (max-width: 720px) {
+  /* Další pohledy v jednom řádku posuvném do strany, katalog začne výš */
+  .atlas-page__more {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: calc(-1 * var(--gutter));
+    padding: 0.1rem var(--gutter) 0.3rem 0;
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+    mask-image: linear-gradient(to right, #000 82%, transparent);
+  }
+  .atlas-page__more::-webkit-scrollbar {
+    display: none;
+  }
+  .atlas-page__more > * {
+    flex: none;
+  }
+  .atlas-today {
+    margin-bottom: 3rem;
+  }
+  .atlas-day {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 1.25rem var(--gutter) 1.4rem;
+    border-left: 0;
+    border-right: 0;
+  }
+  .atlas-day__art {
+    height: 11rem;
+  }
+  .atlas-day__title {
+    font-size: 1.9rem;
+  }
+  .atlas-day__core {
+    font-size: 1.1rem;
+  }
+  .atlas-day__facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atlas-questions__list li.is-extra {
+    display: none;
+  }
+  .atlas-questions.is-all .atlas-questions__list li.is-extra {
+    display: block;
+  }
+  .atlas-questions__more {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: 500 0.9375rem/1 var(--font-sans);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .atlas-question__text {
+    font-size: 1.05rem;
+  }
+  .atlas-chapter {
+    padding: 1rem 0 0.95rem;
+  }
+  .atlas-chapter__name,
+  .atlas-results.is-rejstrik .atlas-chapter__name {
+    font-size: 1.6rem;
+  }
+  .atlas-chapter__thesis,
+  .atlas-results.is-rejstrik .atlas-chapter__thesis {
+    grid-column: 1 / -1;
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+  }
+  .atlas-results.is-rejstrik .atlas-chapter,
+  .atlas-results.is-auto .atlas-chapter {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .atlas-results .catalog-group {
+    margin-bottom: 2.25rem;
+  }
+  .atlas-controls__random {
+    margin-left: 0;
+  }
+}

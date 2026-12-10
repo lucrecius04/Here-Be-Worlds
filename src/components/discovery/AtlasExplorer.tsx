@@ -19,6 +19,9 @@ import CatalogWorldCard from './CatalogWorldCard';
 import AtlasRows from './AtlasRows';
 import AtlasSea, { type SeaWorldInfo } from './AtlasSea';
 import AtlasProfile from './AtlasProfile';
+import AtlasImprint from './AtlasImprint';
+import AtlasToday from './AtlasToday';
+import { ATLAS_QUESTIONS } from '../../lib/atlas-questions';
 import { withBase } from '../../lib/base-url';
 import { themePath } from '../../lib/themes';
 import WorldCompass from './WorldCompass';
@@ -127,11 +130,17 @@ export default function AtlasExplorer({
   const [sheetOpen, setSheetOpen] = useState(false);
   const ready = useRef(false);
   // Svět dne jako na titulní straně (počítá se v prohlížeči podle dnešního dne, stejné pořadí světů)
-  const [featuredId, setFeaturedId] = useState<string | null>(null);
+  // (dávka A 2026-12-11: první výpočet už při sestavení, aby deska Světa dne neposkočila; prohlížeč přepočítá dnešek)
+  const [featuredId, setFeaturedId] = useState<string | null>(() => (worlds.length ? worlds[featuredWorldIndex(worlds.length, new Date())].id : null));
   useEffect(() => {
     if (worlds.length) setFeaturedId(worlds[featuredWorldIndex(worlds.length, new Date())].id);
   }, [worlds]);
   const tabsRef = useRef<HTMLDivElement>(null);
+  const consoleRef = useRef<HTMLDivElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  // lepivá lišta na počítači (dávka B): ukáže se, až panel filtrů odjede nad hlavičku webu
+  const [docked, setDocked] = useState(false);
+  const [currentGroup, setCurrentGroup] = useState('');
   const [tabEdges, setTabEdges] = useState('');
 
   // záložky archetypů na užším displeji: řádek se ztrácí na okraji, za kterým pokračuje
@@ -149,6 +158,36 @@ export default function AtlasExplorer({
     return () => {
       el.removeEventListener('scroll', sync);
       window.removeEventListener('resize', sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    let raf = 0;
+    const sync = () => {
+      raf = 0;
+      const el = consoleRef.current;
+      const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-header-height')) * 16 || 60;
+      if (!el) return;
+      const box = el.getBoundingClientRect();
+      const results = resultsRef.current?.getBoundingClientRect();
+      setDocked(box.bottom < head && Boolean(results && results.bottom > head + 120));
+      // archetyp, jehož pás je poslední nad čárou pod lištou
+      let cur = '';
+      for (const g of document.querySelectorAll<HTMLElement>('.atlas-chapter[data-chapter]')) {
+        if (g.getBoundingClientRect().top < head + 90) cur = g.dataset.chapter ?? '';
+      }
+      setCurrentGroup(cur);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(sync);
+    };
+    sync();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 
@@ -271,6 +310,51 @@ export default function AtlasExplorer({
     setFilters({});
   };
 
+  /** Vstup otázkou: zapne filtry otázky (ostatní zruší) a vrátí čtenáře k výsledkům. */
+  const ask = (next: Filters) => {
+    setQuery('');
+    setChapterId('');
+    setFilters(next);
+    if (EXTRA_KEYS.some((k) => next[k])) setMoreOpen(true);
+    requestAnimationFrame(() => consoleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+
+  /** Skok na svět z otisku: viditelná karta nebo řádek rejstříku, krátké podbarvení. */
+  const jumpTo = (id: string) => {
+    const el = [document.getElementById(`atlas-card-${id}`), document.getElementById(`atlas-row-${id}`)].find((x) => x && x.offsetParent !== null);
+    if (!el) return false;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.remove('is-flash');
+    void el.offsetWidth;
+    el.classList.add('is-flash');
+    window.setTimeout(() => el.classList.remove('is-flash'), 1800);
+    return true;
+  };
+
+  const jumpGroup = (id: string) => {
+    document.getElementById(`atlas-g-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const randomFrom = () => {
+    if (!filtered.length) return;
+    const w = filtered[Math.floor(Math.random() * filtered.length)];
+    window.location.href = withBase(baseUrl, `/worlds/${w.id}/`);
+  };
+
+  const titleOf = (id: string) => {
+    const w = worlds.find((x) => x.id === id);
+    return w ? t(w.gameTitle, locale) : id;
+  };
+  const shortName = (c: ChapterInfo) => uiT(SHORT_NAME[c.id] ?? '', locale) || t(c.title, locale);
+
+  const questions = useMemo(
+    () =>
+      ATLAS_QUESTIONS.map((q) => ({ q, count: worlds.filter((w) => matchesExcept(w, facts[w.id], q.filters, defs)).length })).filter((x) => x.count >= 2),
+    [worlds, facts, defs],
+  );
+  const latest = useMemo(() => latestAdded(worlds, 2), [worlds]);
+  const featuredWorld = featuredId ? worlds.find((w) => w.id === featuredId) ?? null : null;
+
   const activeTrail = trailBySlug(filters.trail);
   const activeChapter = chapterId ? chapterBy.get(chapterId) : undefined;
 
@@ -360,6 +444,8 @@ export default function AtlasExplorer({
           accent={accentOf(world)}
           isNew={newIds.has(world.id)}
           isFeatured={featuredId === world.id}
+          titleOf={titleOf}
+          activeTheme={filters.theme}
         />
       ))}
     </div>
@@ -367,7 +453,7 @@ export default function AtlasExplorer({
 
   return (
     <>
-      <header className="atlas-page__head page-band">
+      <header className="atlas-page__head page-band has-imprint">
         <h1 className="atlas-page__title display">{uiT('atlasPage.title', locale)}</h1>
         <p className="atlas-page__lead">
           {uiT('atlasPage.lead', locale)}
@@ -385,9 +471,10 @@ export default function AtlasExplorer({
           <a href={withBase(baseUrl, '/poetika-svetu/')}>{uiT('narrPage.title', locale)}</a>
           <a href={withBase(baseUrl, '/map/')}>{uiT('nav.map', locale)}</a>
         </nav>
+        <AtlasImprint worlds={worlds} chapters={chapters} shortName={shortName} lit={litIds} featuredId={featuredId} base={baseUrl} locale={locale} onJump={jumpTo} />
       </header>
       <section className="catalog atlas-catalog" id="catalog-results" aria-label={uiT('home.catalog', locale)}>
-        <div className="atlas-console">
+        <div className="atlas-console" ref={consoleRef}>
         <div className={`atlas-tabs${tabEdges}`} ref={tabsRef} role="group" aria-label={uiT('filter.chapter', locale)}>
           <button type="button" className={`atlas-tab${chapterId ? '' : ' is-on'}`} aria-pressed={!chapterId} onClick={() => setChapterId('')}>
             {uiT('atlasPage.allTab', locale)}
@@ -489,6 +576,14 @@ export default function AtlasExplorer({
             {anyFilter ? `${uiT('atlasPage.found', locale)} ` : ''}
             {worldCountLabel(filtered.length, locale)}
           </p>
+          {filtered.length > 1 ? (
+            <button type="button" className="atlas-controls__random" onClick={randomFrom}>
+              <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                <path d="M6 0.6l1.5 3.9 3.9 1.5-3.9 1.5L6 11.4 4.5 7.5 0.6 6l3.9-1.5z" />
+              </svg>
+              {uiT(anyFilter ? 'atlasPage.randomPickFrom' : 'atlasPage.randomPick', locale)}
+            </button>
+          ) : null}
           <div className="atlas-controls__end">
             <div className="atlas-controls__sort">{sortField('atlas-sort')}</div>
             <div className="atlas-view" role="group" aria-label={uiT('atlasPage.viewLabel', locale)}>
@@ -549,6 +644,20 @@ export default function AtlasExplorer({
           </p>
         ) : null}
 
+        {!anyFilter && shownView !== 'more' ? (
+          <AtlasToday
+            world={featuredWorld}
+            facts={facts}
+            titleOf={titleOf}
+            chapter={featuredWorld ? chapterBy.get(featuredWorld.chapterId) : undefined}
+            questions={questions}
+            latest={latest}
+            base={baseUrl}
+            locale={locale}
+            onAsk={ask}
+          />
+        ) : null}
+
         {anyFilter && filtered.length >= 2 ? <Summary list={filtered} all={worlds} accentOf={accentOf} themeLabels={themeLabels} skipTheme={filters.theme} base={baseUrl} locale={locale} /> : null}
 
         {filtered.length === 0 ? (
@@ -568,7 +677,7 @@ export default function AtlasExplorer({
         ) : shownView === 'more' ? (
           <AtlasSea islands={sea.islands} regions={sea.regions} lit={litIds} info={seaInfo} base={baseUrl} locale={locale} seaHref={seaHref} />
         ) : (
-          <div className={`atlas-results is-${shownView ?? 'auto'}`}>
+          <div className={`atlas-results is-${shownView ?? 'auto'}`} ref={resultsRef}>
             {grouped.map((group, gi) => {
               const hue = group.chapter
                 ? ({ '--chapter-hue-light': group.chapter.accent.light, '--chapter-hue-dark': group.chapter.accent.dark } as CSSProperties)
@@ -576,16 +685,34 @@ export default function AtlasExplorer({
               return (
                 <section className={`catalog-group${group.chapter ? '' : ' is-flat'}`} key={group.chapter?.id ?? 'all'} style={hue}>
                   {group.chapter ? (
-                    <h3 className="catalog-group__title">
-                      <a className="catalog-group__tab" href={withBase(baseUrl, `/chapters/${group.chapter.id}/`)} title={t(group.chapter.title, locale)}>
-                        {t(group.chapter.short ?? group.chapter.title, locale)} · {group.worlds.length}
-                      </a>
-                    </h3>
+                    <header className="atlas-chapter" id={`atlas-g-${group.chapter.id}`} data-chapter={group.chapter.id}>
+                      <h2 className="atlas-chapter__name">
+                        <a href={withBase(baseUrl, `/chapters/${group.chapter.id}/`)} title={uiT('atlasPage.chapterLink', locale).replace('{name}', t(group.chapter.title, locale))}>
+                          {t(group.chapter.short ?? group.chapter.title, locale)}
+                        </a>
+                      </h2>
+                      <span className="atlas-chapter__count">
+                        <span className="atlas-chapter__n">{group.worlds.length}</span>{' '}
+                        {worldCountLabel(group.worlds.length, locale).replace(/^\d+\s*/, '')}
+                      </span>
+                      <p className="atlas-chapter__thesis">{t(group.chapter.thesis, locale)}</p>
+                    </header>
                   ) : null}
                   {shownView !== 'rejstrik' ? <div className="atlas-results__cards">{renderCards(group.worlds)}</div> : null}
                   {shownView !== 'obrazy' ? (
                     <div className="atlas-results__rows">
-                      <AtlasRows worlds={group.worlds} facts={facts} accentOf={accentOf} newIds={newIds} featuredId={featuredId} base={baseUrl} locale={locale} head={gi === 0} />
+                      <AtlasRows
+                        worlds={group.worlds}
+                        facts={facts}
+                        accentOf={accentOf}
+                        newIds={newIds}
+                        featuredId={featuredId}
+                        base={baseUrl}
+                        locale={locale}
+                        head={gi === 0}
+                        sort={sortKey}
+                        onSort={(k) => setSort(k === sortKey ? null : k)}
+                      />
                     </div>
                   ) : null}
                 </section>
@@ -594,6 +721,48 @@ export default function AtlasExplorer({
           </div>
         )}
       </section>
+
+      {/* lepivá lišta na počítači (dávka B): počet, zapnuté filtry, skok na archetyp a návrat k filtrům */}
+      <div className={`atlas-dock${docked ? ' is-on' : ''}`} aria-hidden={!docked} inert={!docked}>
+        <div className="atlas-dock__inner">
+          <span className="atlas-dock__count">{worldCountLabel(filtered.length, locale)}</span>
+          {chips.length ? (
+            <span className="atlas-dock__chips">
+              {chips.map((c) => (
+                <button key={c.id} type="button" className="atlas-chip" onClick={c.clear} aria-label={uiT('atlasPage.removeFilter', locale).replace('{name}', c.label)}>
+                  {c.label}
+                  <span aria-hidden="true" className="atlas-chip__x">×</span>
+                </button>
+              ))}
+            </span>
+          ) : null}
+          {sortKey === 'archetyp' && shownView !== 'more' && grouped.length > 1 ? (
+            <nav className="atlas-dock__jumps" aria-label={uiT('filter.chapter', locale)}>
+              {grouped.map((g) =>
+                g.chapter ? (
+                  <button
+                    key={g.chapter.id}
+                    type="button"
+                    className={`atlas-dock__jump${currentGroup === g.chapter.id ? ' is-on' : ''}`}
+                    style={{ '--chapter-hue-light': g.chapter.accent.light, '--chapter-hue-dark': g.chapter.accent.dark } as CSSProperties}
+                    onClick={() => jumpGroup(g.chapter!.id)}
+                  >
+                    {shortName(g.chapter)}
+                    <span className="atlas-dock__n">{g.worlds.length}</span>
+                  </button>
+                ) : null,
+              )}
+            </nav>
+          ) : null}
+          <button type="button" className="atlas-dock__filters" onClick={() => consoleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M3 5h14M6 10h8M8.5 15h3" />
+            </svg>
+            {uiT('atlasPage.dockFilters', locale)}
+            {activeCount ? <span className="atlas-bar__badge">{activeCount}</span> : null}
+          </button>
+        </div>
+      </div>
 
       {/* tónová křivka kreseb ve světlém motivu jako u obrázku světa: krémový papír do bílé, po multiply splyne s papírem */}
       <svg className="atlas-tone" aria-hidden="true" focusable="false">

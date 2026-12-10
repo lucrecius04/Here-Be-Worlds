@@ -70,3 +70,41 @@ describe('katalog atlasu', () => {
     expect(readParams('?hrich=neexistuje&razeni=nic', defs, []).filters.sin).toBeUndefined();
   });
 });
+
+describe('vstupy otázkou a ořezané světy (2026-12-11)', () => {
+  it('každá otázka míří na existující možnost filtru a najde aspoň dva světy', async () => {
+    const { ATLAS_QUESTIONS } = await import('./atlas-questions');
+    for (const q of ATLAS_QUESTIONS) {
+      for (const [key, value] of Object.entries(q.filters)) {
+        const def = defs.find((d) => d.key === key);
+        expect(def, `${q.id}: ${key}`).toBeTruthy();
+        expect(def!.options.some((o) => o.value === value), `${q.id}: ${key}=${value}`).toBe(true);
+      }
+      const hits = published.filter((w) => matchesExcept(w, facts[w.id], q.filters, defs));
+      expect(hits.length, q.id).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('ořezaný svět filtruje a hledá stejně jako celý', async () => {
+    const { atlasSlimWorld } = await import('./atlas-facts');
+    const { createWorldIndex, searchWorldIds } = await import('./search');
+    const slim = published.map(atlasSlimWorld);
+    for (const def of defs) {
+      for (const o of def.options) {
+        const a = published.filter((w) => def.test(w, facts[w.id], o.value)).map((w) => w.id);
+        const b = slim.filter((w) => def.test(w, facts[w.id], o.value)).map((w) => w.id);
+        expect(b, `${def.key}=${o.value}`).toEqual(a);
+      }
+    }
+    const full = createWorldIndex(published);
+    const cut = createWorldIndex(slim);
+    for (const q of ['bůh', 'oheň', 'Rapture', 'kyberpunk', 'mrtví']) {
+      expect([...searchWorldIds(cut, q)].sort(), q).toEqual([...searchWorldIds(full, q)].sort());
+    }
+    expect(JSON.stringify(slim).length).toBeLessThan(JSON.stringify(published).length * 0.6);
+  });
+
+  it('každý svět má tři nejbližší příbuzné', () => {
+    for (const w of published) expect(facts[w.id].kin.length, w.id).toBe(3);
+  });
+});

@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import type { LocalizedString, World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
@@ -24,7 +24,19 @@ type Props = {
   accent?: { light: string; dark: string };
   isNew?: boolean;
   isFeatured?: boolean;
+  /** Jméno světa podle id (nejbližší příbuzní). */
+  titleOf?: (id: string) => string;
+  /** Téma z filtru: na kartě vždy vidět a tučně. */
+  activeTheme?: string;
 };
+
+/** Témat na kartě nejvýš tolik (dávka C, 2026-12-11), zbytek za „a další N“. */
+const THEMES_SHOWN = 3;
+
+export function moreLabel(n: number, locale: Locale) {
+  if (n === 1) return uiT('atlasPage.themesMoreOne', locale);
+  return uiT(n <= 4 ? 'atlasPage.themesMoreFew' : 'atlasPage.themesMore', locale).replace('{n}', String(n));
+}
 
 /** Ikona Srovnat: dva kruhy jako v hlavičce stránky světa. */
 export function CompareIcon() {
@@ -66,7 +78,12 @@ export function FeaturedMark({ locale }: { locale: Locale }) {
  * Karta světa v katalogu (přestavba 2026-12-10): kresba světa nahoře, profil archetypu a vesmír, název, celé jádro,
  * typ prvotního hříchu a ústředního dilematu (odkazy do Galerie triád) a témata (odkazy na stránky témat).
  */
-export default function CatalogWorldCard({ world, facts, locale, base, themeLabels, accent, isNew = false, isFeatured = false }: Props) {
+export default function CatalogWorldCard({ world, facts, locale, base, themeLabels, accent, isNew = false, isFeatured = false, titleOf, activeTheme }: Props) {
+  const [allThemes, setAllThemes] = useState(false);
+  // vybrané téma z filtru dopředu, aby bylo vidět i za třetím místem
+  const themes = activeTheme && world.themes.includes(activeTheme) ? [activeTheme, ...world.themes.filter((x) => x !== activeTheme)] : world.themes;
+  const shownThemes = allThemes ? themes : themes.slice(0, THEMES_SHOWN);
+  const hiddenThemes = themes.length - shownThemes.length;
   const genre = t(world.metadata.genreProfile, locale);
   const universe = world.universe?.[0] ? t(world.universe[0], locale) : '';
   const tag = [genre, universe].filter(Boolean).join(' · ');
@@ -81,7 +98,7 @@ export default function CatalogWorldCard({ world, facts, locale, base, themeLabe
     : undefined;
 
   return (
-    <article className={`catalog-card${image ? ' has-image' : ''}${isFeatured ? ' is-featured' : ''}`} style={hueVars}>
+    <article id={`atlas-card-${world.id}`} className={`catalog-card${image ? ' has-image' : ''}${isFeatured ? ' is-featured' : ''}`} style={hueVars}>
       <a className="catalog-card__body" href={href}>
         {image ? (
           <span className="catalog-card__art" aria-hidden="true">
@@ -147,6 +164,19 @@ export default function CatalogWorldCard({ world, facts, locale, base, themeLabe
               </dd>
             </div>
           ) : null}
+          {facts.kin?.length && titleOf ? (
+            <div className="catalog-card__kin">
+              <dt>{uiT('atlasPage.kin', locale)}</dt>
+              <dd>
+                {facts.kin.map((id, i) => (
+                  <span key={id}>
+                    {i > 0 ? (i === facts.kin.length - 1 ? (locale === 'en' ? ' and ' : ' a ') : ', ') : null}
+                    <a href={withBase(base, `/worlds/${id}/`)}>{titleOf(id)}</a>
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ) : null}
         </dl>
       ) : (
         <span className="catalog-card__triad is-empty" aria-hidden="true" />
@@ -154,12 +184,22 @@ export default function CatalogWorldCard({ world, facts, locale, base, themeLabe
       {CATALOG_AXES ? <AxisBars world={world} locale={locale} compact /> : null}
       {world.themes.length ? (
         <p className="catalog-card__themes" aria-label={uiT('card.themesHeading', locale)}>
-          {world.themes.map((slug, i) => (
+          {shownThemes.map((slug, i) => (
             <span key={slug}>
               {i > 0 ? <span className="catalog-card__sep">, </span> : null}
-              <a href={withBase(base, themePath(slug))}>{themeLabels[slug] ? t(themeLabels[slug], locale) : slug}</a>
+              <a href={withBase(base, themePath(slug))} className={slug === activeTheme ? 'is-active' : undefined}>
+                {themeLabels[slug] ? t(themeLabels[slug], locale) : slug}
+              </a>
             </span>
           ))}
+          {hiddenThemes > 0 ? (
+            <>
+              {' '}
+              <button type="button" className="catalog-card__more-themes" onClick={() => setAllThemes(true)}>
+                {moreLabel(hiddenThemes, locale)}
+              </button>
+            </>
+          ) : null}
         </p>
       ) : (
         <span className="catalog-card__themes is-empty" aria-hidden="true" />
