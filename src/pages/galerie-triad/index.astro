@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TriadGallery from '../../components/triads/TriadGallery';
 import { galleryLegends, triadChapters, triadFacts, triadWorlds } from '../../lib/triad-pages';
+import { triadImages } from '../../lib/triad-images';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -10,5 +11,5 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   title="Galerie triád · Here Be Worlds"
   description="Prvotní hříchy, ústřední dilemata a hlavní tajemství všech herních světů atlasu vedle sebe: od viny k otázce, typy jako zadržený konec, zatajená pravda nebo lék horší než nemoc."
 >
-  <TriadGallery client:load base={base} worlds={triadWorlds} chapters={triadChapters} legends={galleryLegends} facts={triadFacts} />
+  <TriadGallery client:load base={base} worlds={triadWorlds} chapters={triadChapters} legends={galleryLegends} facts={triadFacts} images={triadImages(base)} />
 </BaseLayout>

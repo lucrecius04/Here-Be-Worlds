@@ -1,0 +1,37 @@
+/**
+ * Ilustrace typů triády (zkouška od 2026-12-10, návrh v Claude Docs „Galerie triád — ilustrace typů (návrh)“):
+ * viněta ve stylu kreseb k putováním, jeden obecný předmět na typ. Soubory public/triady-obrazky/<id typu>.jpg
+ * (z originálu scripts/lighten-world-image.py, oříznuté scripts/trim-world-image.py), masky podle tuše v maska/
+ * (scripts/ink-masks.py --tight). Typ bez souboru zůstává jen se znakem tuší. `<id>-2.jpg` = záložní varianta,
+ * na webu se neukazuje. Jen při sestavení (čte soubory).
+ */
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { withBase } from './base-url';
+import type { TrailImage } from './trail-images';
+
+const DIR = 'triady-obrazky';
+
+function versioned(base: string, path: string): string {
+  const v = createHash('md5').update(readFileSync(`public/${path}`)).digest('hex').slice(0, 8);
+  return `${withBase(base, `/${path}`)}?v=${v}`;
+}
+
+/** Id typu → obrázek, jen typy, které soubor mají. */
+export function triadImages(base: string): Record<string, TrailImage> {
+  if (!existsSync(`public/${DIR}`)) return {};
+  const out: Record<string, TrailImage> = {};
+  for (const file of readdirSync(`public/${DIR}`)) {
+    if (!/^[a-z-]+\.jpg$/.test(file) || /-\d\.jpg$/.test(file)) continue;
+    const id = file.replace(/\.jpg$/, '');
+    const ink = `${DIR}/maska/${id}.png`;
+    const inkLight = `${DIR}/maska/${id}-light.png`;
+    out[id] = {
+      src: versioned(base, `${DIR}/${file}`),
+      ink: existsSync(`public/${ink}`) ? versioned(base, ink) : undefined,
+      inkLight: existsSync(`public/${inkLight}`) ? versioned(base, inkLight) : undefined,
+      mask: withBase(base, '/putovani-obrazky/maska/freska.png'),
+    };
+  }
+  return out;
+}

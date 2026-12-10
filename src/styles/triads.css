@@ -1991,3 +1991,111 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
 .ts-close {
   z-index: 1;
 }
+
+/* ---------- Ilustrace typů (zkouška 2026-12-10, triad-images.ts) ----------
+   Viněta tuší ve stylu kreseb k putováním. V desce typu nad znakem a názvem, v mapě typů nad názvem (jen když
+   obrázek má celá typologie oddílu). Světlý motiv: multiply přes tón desky s tónovou křivkou (papír kresby splyne
+   s podkladem), široká maska podle tuše; tmavý motiv: užší maska podle tuše a lehké ztlumení jako obrázky putování. */
+.tg-art-tone {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.tg-art {
+  display: block;
+  pointer-events: none;
+}
+
+.tg-art img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  -webkit-mask-image: var(--pv-mask);
+  mask-image: var(--pv-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+html:not([data-theme='dark']) .tg-art img {
+  mix-blend-mode: multiply;
+}
+
+html:not([data-theme='dark']) .tg-art img.has-ink {
+  -webkit-mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  filter: url(#tg-art-tone) saturate(0.85);
+}
+
+html[data-theme='dark'] .tg-art img {
+  filter: brightness(0.9);
+}
+
+html[data-theme='dark'] .tg-art img.has-ink {
+  -webkit-mask-image: var(--pv-mask-ink);
+  mask-image: var(--pv-mask-ink);
+}
+
+/* deska typu: viněta přes šířku desky, znak a název pod ní */
+.tg-art--head {
+  height: 14.5rem;
+  margin: 0.15rem auto 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.tg-type__top.has-art {
+  padding-top: 1.25rem;
+}
+
+/* mapa typů: viněta nad znakem, zarovnaná s textem dlaždice */
+.tg-art--tile {
+  height: 10.5rem;
+  margin: 0 0 0.85rem;
+}
+
+.tg-tiles.has-art .tg-tile a {
+  padding-top: 1.1rem;
+}
+
+/* znak u dlaždice s obrázkem jen drobně vedle počtu, obrázek nese typ */
+.tg-tiles.has-art .tg-tile__glyph {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.tg-tile a:hover .tg-art img {
+  filter: url(#tg-art-tone) saturate(0.85) brightness(0.96);
+}
+
+html[data-theme='dark'] .tg-tile a:hover .tg-art img {
+  filter: brightness(1);
+}
+
+@media (max-width: 760px) {
+  /* telefon: viněta jen v rozbaleném typu, pod otázkou přes celou šířku řádku */
+  .tg-type:not(.is-open) .tg-art--head {
+    display: none;
+  }
+
+  .tg-type__top.has-art {
+    padding-top: 0;
+  }
+
+  .tg-art--head {
+    grid-column: 1 / -1;
+    order: 10;
+    height: 13rem;
+    margin: 1rem auto 0.25rem;
+  }
+}
+
+@media print {
+  .tg-art img {
+    mix-blend-mode: normal;
+    filter: none;
+  }
+}

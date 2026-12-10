@@ -1,4 +1,4 @@
-import { createContext, useContext, type MouseEvent, type ReactNode } from 'react';
+import { createContext, useContext, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { t, uiT, worldCountLabel, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
@@ -13,6 +13,7 @@ import {
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import { PartArt, TypeGlyph } from './glyphs';
 import { typeInsights, zPrep, type Insight } from './insight';
+import type { TrailImage } from '../../lib/trail-images';
 import type { GalleryLegend, TriadChapter, TriadWorld, TypeFacts } from './shared';
 
 /* ---------- společný kontext galerie ---------- */
@@ -22,6 +23,8 @@ export type GalleryCtx = {
   chapters: TriadChapter[];
   legends: GalleryLegend[];
   facts: Record<string, TypeFacts>;
+  /** ilustrace typů (triad-images.ts), jen typy, které obrázek mají */
+  images: Record<string, TrailImage>;
   /** otevře list triády světa */
   openWorld: (id: string) => void;
   /** otevře typ (na telefonu rozbalí jeho záznamy) */
@@ -139,6 +142,45 @@ function insightText(ins: Insight, locale: Locale, chapters: TriadChapter[], par
   return fill(uiT(key, locale), { x: <TypeLink part={part === 'sin' ? 'dilemma' : 'sin'} id={ins.type} />, ...nums });
 }
 
+/* ---------- ilustrace typu (triad-images.ts): viněta tuší, ve světlém motivu multiply přes tón desky,
+   v tmavém maska podle tuše jako obrázky putování a světů ---------- */
+export function TypeIllustration({ image, className }: { image: TrailImage; className: string }) {
+  return (
+    <span className={className} aria-hidden="true">
+      <img
+        src={image.src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className={image.ink ? 'has-ink' : undefined}
+        style={
+          {
+            '--pv-mask': `url("${image.mask}")`,
+            ...(image.ink
+              ? { '--pv-mask-ink': `url("${image.ink}")`, '--pv-mask-ink-light': `url("${image.inkLight ?? image.ink}")` }
+              : {}),
+          } as CSSProperties
+        }
+      />
+    </span>
+  );
+}
+
+/** Tónová křivka (jako Putování dne): krémový papír kresby do bílé, aby po multiply splynul s podkladem. Jednou na stránce. */
+export function IllustrationTone() {
+  return (
+    <svg className="tg-art-tone" focusable="false" aria-hidden="true">
+      <filter id="tg-art-tone" colorInterpolationFilters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="gamma" amplitude="1.011" exponent="1" offset="0" />
+          <feFuncG type="gamma" amplitude="1.092" exponent="1" offset="0" />
+          <feFuncB type="gamma" amplitude="1.178" exponent="1" offset="0" />
+        </feComponentTransfer>
+      </filter>
+    </svg>
+  );
+}
+
 /* ---------- hlava typu: znak, název, otázka, výklad, počet, věty z dat a mosty jinam ---------- */
 export function TypeHead({
   part,
@@ -154,7 +196,8 @@ export function TypeHead({
   onToggle: () => void;
 }) {
   const locale = useLocale();
-  const { base, worlds, chapters, legends, facts } = useGallery();
+  const { base, worlds, chapters, legends, facts, images } = useGallery();
+  const image = images[type.id];
   const anchor = typeAnchor(part, type.id);
   const insights = typeInsights(part, type.id, worlds, chapters.length);
   const fact = facts[`${part}:${type.id}`];
@@ -177,7 +220,8 @@ export function TypeHead({
       >
         <span className="visually-hidden">{uiT('triads.toggle', locale)}</span>
       </button>
-      <div className="tg-type__top">
+      <div className={`tg-type__top${image ? ' has-art' : ''}`}>
+        {image ? <TypeIllustration image={image} className="tg-art tg-art--head" /> : null}
         <div className="tg-type__id">
           <TypeGlyph id={type.id} className="tg-glyph tg-glyph--head" />
           <div className="tg-type__titles">

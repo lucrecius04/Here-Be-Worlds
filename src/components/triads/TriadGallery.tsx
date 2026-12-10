@@ -7,7 +7,8 @@ import MysterySection, { MYSTERIES_ID } from './MysterySection';
 import PairMap, { PAIRS_ID } from './PairMap';
 import TriadSheet from './TriadSheet';
 import { TypeGlyph } from './glyphs';
-import { AlsoBox, AlsoMain, AlsoReach, Gallery, TriadFigure, TypeHead, WorldLink, typeAnchor, type GalleryCtx } from './parts';
+import { AlsoBox, AlsoMain, AlsoReach, Gallery, IllustrationTone, TriadFigure, TypeHead, TypeIllustration, WorldLink, typeAnchor, type GalleryCtx } from './parts';
+import type { TrailImage } from '../../lib/trail-images';
 import { hueVars, type GalleryLegend, type TriadChapter, type TriadWorld, type TypeFacts } from './shared';
 import '../../styles/triads.css';
 
@@ -19,6 +20,7 @@ type Props = {
   chapters: TriadChapter[];
   legends: GalleryLegend[];
   facts: Record<string, TypeFacts>;
+  images: Record<string, TrailImage>;
 };
 
 /** Archetypová legenda jako na mapě souřadnic: zvýrazní světy jednoho archetypu, ostatní ztlumí. Na telefonu výběr. */
@@ -75,7 +77,7 @@ const SECTIONS: { id: string; part: Exclude<TriadPart, 'mystery'>; titleKey: str
   { id: 'ustredni-dilemata', part: 'dilemma', titleKey: 'triads.dilemmasTitle', types: DILEMMA_TYPES, text: 'centralDilemma' },
 ];
 
-export default function TriadGallery({ base, worlds, chapters, legends, facts }: Props) {
+export default function TriadGallery({ base, worlds, chapters, legends, facts, images }: Props) {
   const locale = useLocale();
   const [arch, setArch] = useState<string | null>(null);
   const [sheet, setSheet] = useState<string | null>(null);
@@ -161,11 +163,12 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts }:
   }, []);
 
   const dim = (w: TriadWorld) => arch !== null && w.chapterId !== arch;
-  const ctx: GalleryCtx = { base, worlds, chapters, legends, facts, openWorld, openType };
+  const ctx: GalleryCtx = { base, worlds, chapters, legends, facts, images, openWorld, openType };
 
   return (
     <Gallery.Provider value={ctx}>
       <div className="tg-page">
+        <IllustrationTone />
         <header className="atlas-page__head page-band tg-head">
           <div className="tg-head__text">
             <h1 className="atlas-page__title display">{uiT('triads.title', locale)}</h1>
@@ -199,13 +202,19 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts }:
               </h2>
 
               {/* mapa typů: celá typologie na jedné obrazovce (na telefonu ji nahrazují sbalené typy) */}
-              <ol className={`tg-tiles tg-tiles--${s.part}`} aria-label={uiT('triads.typeMap', locale)}>
+              <ol
+                className={`tg-tiles tg-tiles--${s.part}${s.types.every((x) => images[x.id]) ? ' has-art' : ''}`}
+                aria-label={uiT('triads.typeMap', locale)}
+              >
                 {s.types.map((type) => {
+                  // obrázky v mapě typů jen když je má celá typologie oddílu, jinak by se mapa rozpadla na dvě podoby
+                  const art = s.types.every((x) => images[x.id]) ? images[type.id] : undefined;
                   const members = membersOf(type.id);
                   const lit = members.filter((w) => !dim(w));
                   return (
                     <li key={type.id} className="tg-tile">
                       <a href={`#${type.id}`} onClick={() => openType(type.id)}>
+                        {art ? <TypeIllustration image={art} className="tg-art tg-art--tile" /> : null}
                         <span className="tg-tile__top">
                           <TypeGlyph id={type.id} className="tg-glyph tg-tile__glyph" />
                           <span className="tg-tile__n">
