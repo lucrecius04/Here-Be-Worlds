@@ -2898,3 +2898,25 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     margin-left: 0;
   }
 }
+
+/* Viněty typů v tmavém motivu (2026-12-10, majitel: obrázky všude stejně jako v atlasu): celá kresba,
+   okraje mlhou do ztracena a zakulacené rohy místo masky podle tuše. */
+html[data-theme='dark'] .tg-art img,
+html[data-theme='dark'] .tg-art img.has-ink {
+  filter: brightness(0.82);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  mask-composite: intersect, intersect;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+html[data-theme='dark'] .tg-tile a:hover .tg-art img {
+  filter: brightness(0.92);
+}

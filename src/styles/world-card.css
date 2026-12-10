@@ -3925,3 +3925,23 @@ html:not([data-theme='dark']) .wc-monster__world i {
     text-align: right;
   }
 }
+
+/* Kresba světa v tmavém motivu (2026-12-10, majitel: obrázky všude stejně jako v atlasu): celý obrázek
+   beze změny, jen okraje se mlhou ztrácejí do pozadí a rohy se zakulatí. Maska podle tuše dělala kolem
+   kresby nepravidelné světlé ostrůvky. */
+html[data-theme='dark'] .wc-image img,
+html[data-theme='dark'] .wc-image img.has-ink {
+  filter: brightness(0.82);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  mask-composite: intersect, intersect;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}

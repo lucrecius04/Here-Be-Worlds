@@ -1,4 +1,5 @@
 /** Lazy-load chronicle Markdown so world pages stay light until Kronika tab. */
+import { withGamesList } from './games-list';
 
 export type ChronicleDoc = {
   markdown: string;
@@ -51,6 +52,7 @@ export async function loadChronicleMarkdown(slug: string): Promise<ChronicleDoc>
   const parsed = parseChronicleRaw(raw);
   return {
     ...parsed,
+    markdown: withGamesList(slug, parsed.markdown),
     coverRange: parsed.coverRange || COVER_RANGE[slug],
   };
 }

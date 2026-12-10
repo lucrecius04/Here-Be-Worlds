@@ -12,6 +12,7 @@ import { foldCz } from './cz-stem';
 import { worlds, chapters } from './worlds';
 import { TRAILS, trailSlug } from './trails';
 import { trailEssays } from './trail-pages';
+import { withGamesList } from './games-list';
 import { parseBookLabel, slugifyChronicleHeading, splitChronicleMarkdown } from './chronicle-toc';
 import type { TextDoc, TextMeta, TextPart, TextSection } from './text-search';
 import { uiT } from './i18n';
@@ -165,7 +166,7 @@ export function buildTextIndex(): TextIndexBuild {
     const file = Object.entries(chronicleFiles).find(([path]) => path.endsWith(`/${w.chronicleSlug}.md`));
     if (!file) continue;
     const { body } = stripFrontmatter(file[1]);
-    const parts = splitChronicleMarkdown(body.trim());
+    const parts = splitChronicleMarkdown(withGamesList(w.chronicleSlug, body.trim()));
     addDoc(
       {
         key: `c-${w.id}`,

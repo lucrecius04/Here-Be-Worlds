@@ -36,7 +36,7 @@ export function indexKind(heading: string, header: string[] = []): IndexKind {
   if (TIMELINE_HEADING.test(h)) return 'timeline';
   if (/postav/i.test(h)) return 'people';
   if (/slovníč|pojm|koncept/i.test(h)) return 'terms';
-  if (/\bhry\b|\bdíla\b|romány|knihy|předlohy|přehled her/i.test(h)) return 'works';
+  if (/\bhr[ay]\b|\bdíla\b|romány|knihy|předlohy|přehled her/i.test(h)) return 'works';
   if ((header.length >= 3 && /^kdo/i.test(header[2] ?? '')) || /frakc/i.test(h)) return 'factions';
   if (/míst|říše|planet|oblast|provinci|země|kontinent|čtvrt|sektory|ostrov|isoly|kmeny|světy/i.test(h)) return 'places';
   if (/ideolog|mocnost|síl[ay]\b|organizac|civilizac|korporac|národ|\bras[ay]?\b|panteon|boh|větve|proud|písař|patogen/i.test(h)) return 'factions';
@@ -187,7 +187,10 @@ export function tableEntries(header: string[], rows: string[][], used: Set<strin
       const value = (r[c] ?? '').trim();
       if (!value || c === yearAt) continue;
       const last = c === cols - 1;
+      const content = yearAt >= 0 && /obsah|přináší|jádro/i.test(header[c] ?? '');
       if (cols === 2) body.push({ value, col: c });
+      // u děl je obsah vždy popisem pod heslem, i když je krátký (2026-12-10: jednotná podoba všech výčtů her)
+      else if (content) body.push({ label: header[c], value, col: c });
       // krátký sloupec do řádku údajů; poslední jen když je opravdu krátký (Hrdina, Rok děje)
       else if (avg(c) <= (last ? 20 : 32)) meta.push({ label: header[c], value });
       else body.push({ label: header[c], value, col: c });

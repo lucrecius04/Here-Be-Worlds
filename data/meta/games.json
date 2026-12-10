@@ -1,0 +1,244 @@
+{
+  "_note": "Výčet her pro Faktografii u kronik, které vlastní tabulku her v Přílohách nemají (games-list.ts). Hry podle Zdrojů kroniky a Hlubiny času; roky vydání a studia ověřené 2026-12-10. Obsah krátce podle kroniky a deep-time.json. Kronika s vlastní tabulkou her se sem nepíše.",
+  "bioshock": {
+    "rows": [
+      ["BioShock", "2007", "Irrational Games", "Jack sestupuje do Rapture"],
+      ["BioShock 2", "2010", "2K Marin", "Subjekt Delta a Eleanor"],
+      ["Minerva’s Den", "2010", "2K Marin", "Příběhové rozšíření BioShock 2"],
+      ["BioShock Infinite", "2013", "Irrational Games", "Booker, Elizabeth a létající Columbia"],
+      ["Burial at Sea, Episodes 1 & 2", "2013–2014", "Irrational Games", "Rapture v předvečer občanské války"]
+    ]
+  },
+  "bloodborne": {
+    "heading": "Hra a rozšíření",
+    "rows": [
+      ["Bloodborne", "2015", "FromSoftware", "Cizinec podstoupí transfuzi a vydává se na lov"],
+      ["The Old Hunters", "2015", "FromSoftware", "Noční můra lovců"]
+    ]
+  },
+  "control": {
+    "rows": [
+      ["Control", "2019", "Remedy Entertainment", "Invaze Zvuku, Jesse Fadenová se stává Ředitelkou"],
+      ["The Foundation", "2020", "Remedy Entertainment", "Rozšíření v základech Nejstaršího domu"],
+      ["AWE", "2020", "Remedy Entertainment", "Rozšíření, které otevírá spojení s Alanem Wakem"],
+      ["Alan Wake 2", "2023", "Remedy Entertainment", "Stanice u Cauldron Lake padne"],
+      ["Control Resonant", "2026", "Remedy Entertainment", "Dylan Faden a krize v ulicích Manhattanu"]
+    ]
+  },
+  "cyberpunk-2077": {
+    "heading": "Hra a rozšíření",
+    "rows": [
+      ["Cyberpunk 2077", "2020", "CD Projekt RED", "V, Relikvie a Johnny v lebce; verze 2.0 v roce 2023"],
+      ["Phantom Liberty", "2023", "CD Projekt RED", "Špionážní rozšíření v Dogtownu"]
+    ]
+  },
+  "dark-souls": {
+    "rows": [
+      ["Dark Souls", "2011", "FromSoftware", "Vyvolený nemrtvý rozhodne o ohni"],
+      ["Artorias of the Abyss", "2012", "FromSoftware", "Pád Oolacile a Artoriasova oběť"],
+      ["Dark Souls II", "2014", "FromSoftware", "Drangleic a Nositel prokletí"],
+      ["Scholar of the First Sin", "2015", "FromSoftware", "Rozšířená edice Dark Souls II"],
+      ["Dark Souls III", "2016", "FromSoftware", "Lothric a Páni popela"],
+      ["Ashes of Ariandel", "2016", "FromSoftware", "Rozšíření v malovaném světě"],
+      ["The Ringed City", "2017", "FromSoftware", "Prstencové město na konci času"]
+    ]
+  },
+  "disco-elysium": {
+    "heading": "Hra",
+    "rows": [
+      ["Disco Elysium", "2019", "ZA/UM", "Harry bez paměti vyšetřuje případ Oběšence"],
+      ["Disco Elysium: The Final Cut", "2021", "ZA/UM", "Rozšířené vydání s plným ozvučením"]
+    ]
+  },
+  "dragon-age": {
+    "rows": [
+      ["Dragon Age: Origins", "2009", "BioWare", "Pátá Nákaza ve Fereldenu"],
+      ["Awakening", "2010", "BioWare", "Datadisk k Origins"],
+      ["Dragon Age II", "2011", "BioWare", "Hawke a výbuch katedrály v Kirkwallu"],
+      ["Legacy", "2011", "BioWare", "Rozšíření Dragon Age II"],
+      ["Dragon Age: Inquisition", "2014", "BioWare", "Trhlina na nebesích a Inkvizice"],
+      ["The Descent", "2015", "BioWare", "Rozšíření Inquisition v Hlubokých cestách"],
+      ["Trespasser", "2015", "BioWare", "Epilog Inquisition"],
+      ["Dragon Age: The Veilguard", "2024", "BioWare", "Závoj vydrží"]
+    ]
+  },
+  "elder-scrolls": {
+    "rows": [
+      ["The Elder Scrolls: Arena", "1994", "Bethesda Softworks", "Vězeň osvobodí císaře Uriela Septima VII."],
+      ["The Elder Scrolls II: Daggerfall", "1996", "Bethesda Softworks", "Zátoka Iliac, Numidium a Zázrak míru"],
+      ["The Elder Scrolls III: Morrowind", "2002", "Bethesda Game Studios", "Nerevarine a probuzení Dagotha Ura"],
+      ["Tribunal a Bloodmoon", "2002–2003", "Bethesda Game Studios", "Datadisky k Morrowindu"],
+      ["The Elder Scrolls IV: Oblivion", "2006", "Bethesda Game Studios", "Brány Zapomnění a oběť Martina Septima"],
+      ["Shivering Isles", "2007", "Bethesda Game Studios", "Datadisk k Oblivionu"],
+      ["The Elder Scrolls V: Skyrim", "2011", "Bethesda Game Studios", "Občanská válka a návrat Alduina"],
+      ["Dawnguard a Dragonborn", "2012", "Bethesda Game Studios", "Rozšíření Skyrimu"],
+      ["The Elder Scrolls Online", "2014", "ZeniMax Online Studios", "Bezvládí druhé éry a spiknutí Molaga Bala"]
+    ]
+  },
+  "elden-ring": {
+    "rows": [
+      ["Elden Ring", "2022", "FromSoftware", "Poskvrnění se vracejí opravit Prsten"],
+      ["Shadow of the Erdtree", "2024", "FromSoftware", "Rozšíření v Zemi stínu"],
+      ["Elden Ring Nightreign", "2025", "FromSoftware", "Samostatná kooperativní odbočka"]
+    ]
+  },
+  "hades": {
+    "rows": [
+      ["Hades", "2020", "Supergiant Games", "Zagreus přivede Persefonu zpět"],
+      ["Hades II", "2025", "Supergiant Games", "Melinoë změní časovou linii a osvobodí rodinu; předběžný přístup 2024"]
+    ]
+  },
+  "inscryption": {
+    "heading": "Hra a rozšíření",
+    "rows": [
+      ["Inscryption", "2021", "Daniel Mullins Games", "Luke vykope disketu a začne hrát"],
+      ["Kaycee’s Mod", "2022", "Daniel Mullins Games", "Bezplatné rozšíření"]
+    ]
+  },
+  "mass-effect": {
+    "rows": [
+      ["Mass Effect", "2007", "BioWare", "Shepard, Saren a bitva o Citadelu"],
+      ["Mass Effect 2", "2010", "BioWare", "Kolektoři"],
+      ["Lair of the Shadow Broker", "2010", "BioWare", "Rozšíření Mass Effect 2"],
+      ["Arrival", "2011", "BioWare", "Rozšíření Mass Effect 2"],
+      ["Mass Effect 3", "2012", "BioWare", "Invaze Smrťáků"],
+      ["Extended Cut, From Ashes, Leviathan a Citadel", "2012–2013", "BioWare", "Rozšíření Mass Effect 3"],
+      ["Mass Effect: Andromeda", "2017", "BioWare", "Příchod archy Hyperion"],
+      ["Mass Effect Legendary Edition", "2021", "BioWare", "Remaster trilogie"]
+    ]
+  },
+  "nier-automata": {
+    "rows": [
+      ["Drakengard", "2003", "Cavia", "Konec E: rudý drak nad Tokiem, svět zaplaví Maso"],
+      ["NieR", "2010", "Cavia", "Smrt Stínového pána"],
+      ["NieR: Automata", "2017", "PlatinumGames", "2B, 9S a pád Věže"],
+      ["NieR Replicant ver.1.22474487139...", "2021", "Toylogic", "Nové vydání NieR"]
+    ]
+  },
+  "outer-wilds": {
+    "heading": "Hra a rozšíření",
+    "rows": [
+      ["Outer Wilds", "2019", "Mobius Digital", "Paměťové sochy se spojí s Nováčkem"],
+      ["Echoes of the Eye", "2021", "Mobius Digital", "Rozšíření"]
+    ]
+  },
+  "pentiment": {
+    "heading": "Hra",
+    "rows": [
+      ["Pentiment", "2022", "Obsidian Entertainment", "Tři dějství let 1518, 1525 a 1543"]
+    ]
+  },
+  "pillars-of-eternity": {
+    "rows": [
+      ["Pillars of Eternity", "2015", "Obsidian Entertainment", "Pozorovatel v Dyrwoodu"],
+      ["The White March, Parts I & II", "2015–2016", "Obsidian Entertainment", "Rozšíření v Bílé marši"],
+      ["Pillars of Eternity II: Deadfire", "2018", "Obsidian Entertainment", "Eothas rozbije Kolo"],
+      ["Avowed", "2025", "Obsidian Entertainment", "Žijící země"]
+    ]
+  },
+  "planescape-torment": {
+    "heading": "Hra",
+    "rows": [
+      ["Planescape: Torment", "1999", "Black Isle Studios", "Bezejmenný se probouzí v Márnici"],
+      ["Planescape: Torment: Enhanced Edition", "2017", "Beamdog", "Remaster"]
+    ]
+  },
+  "resident-evil": {
+    "rows": [
+      ["Resident Evil", "1996", "Capcom", "Arklayské sídlo; remake 2002"],
+      ["Resident Evil 2", "1998", "Capcom", "Zničení Raccoon City; remake 2019"],
+      ["Resident Evil 3: Nemesis", "1999", "Capcom", "Zničení Raccoon City; remake 2020"],
+      ["Resident Evil – Code: Veronica", "2000", "Capcom", "Claire na ostrově Rockfort, Alexia a virus T-Veronica"],
+      ["Resident Evil 4", "2005", "Capcom", "Remake 2023"],
+      ["Resident Evil 5", "2009", "Capcom", "Chris a Sheva zastaví Weskerův virus Uroboros"],
+      ["Resident Evil 6", "2012", "Capcom", "Globální útok C-virem"],
+      ["Resident Evil 7: Biohazard", "2017", "Capcom", "Bakerovi"],
+      ["Resident Evil Village", "2021", "Capcom", "Ethanova oběť"],
+      ["Resident Evil Requiem", "2026", "Capcom", "Grace Ashcroftová a návrat do Raccoon City"]
+    ]
+  },
+  "silent-hill": {
+    "rows": [
+      ["Silent Hill", "1999", "Team Silent / Konami", "Harry Mason a Cheryl"],
+      ["Silent Hill 2", "2001", "Team Silent / Konami", "James Sunderland"],
+      ["Silent Hill 3", "2003", "Team Silent / Konami", "Heather Masonová a pomsta Řádu"],
+      ["Silent Hill 4: The Room", "2004", "Team Silent / Konami", "Henry Townshend zamčený v bytě 302"],
+      ["Silent Hill: Origins", "2007", "Climax Studios", "Travis Grady vytáhne popálenou Alessu z hořícího domu"],
+      ["Silent Hill: Homecoming", "2008", "Double Helix Games", "Voják Alex Shepherd se vrací do Shepherd's Glen"],
+      ["Silent Hill: Downpour", "2012", "Vatra Games", "Trestanec Murphy Pendleton po havárii vězeňského autobusu"],
+      ["Silent Hill 2 (remake)", "2024", "Bloober Team", "Nové zpracování druhého dílu"],
+      ["Silent Hill f", "2025", "NeoBards Entertainment", "Hinako v mlze japonského Ebisugaoka"],
+      ["Silent Hill: Townfall", "2026", "Screen Burn Interactive", "Simon Ordell na skotském ostrově St. Amelia"]
+    ]
+  },
+  "soma": {
+    "heading": "Hra",
+    "rows": [
+      ["SOMA", "2015", "Frictional Games", "Simon na podmořské stanici PATHOS-II"]
+    ]
+  },
+  "starcraft": {
+    "rows": [
+      ["StarCraft", "1998", "Blizzard Entertainment", "Královna čepelí"],
+      ["StarCraft: Brood War", "1998", "Blizzard Entertainment", "Válka krve a Královna čepelí vládne sektoru"],
+      ["StarCraft II: Wings of Liberty", "2010", "Blizzard Entertainment", "Raynor a artefakt Xel'Nagů"],
+      ["StarCraft II: Heart of the Swarm", "2013", "Blizzard Entertainment", "Kerriganová přijme moc Prvotních Zergů"],
+      ["StarCraft II: Legacy of the Void", "2015", "Blizzard Entertainment", "Probuzení Amona; epilog Into the Void, Kerriganová se stává Xel'Nagou"],
+      ["Nova Covert Ops", "2016", "Blizzard Entertainment", "Misijní balíčky o agentce Nově"],
+      ["StarCraft: Remastered", "2017", "Blizzard Entertainment", "Remaster původní hry a Brood War"]
+    ]
+  },
+  "tides-of-numenera": {
+    "heading": "Hra",
+    "rows": [
+      ["Torment: Tides of Numenera", "2017", "inXile Entertainment", "Poslední odvržený se probouzí v Sagus Cliffs"]
+    ]
+  },
+  "undertale": {
+    "rows": [
+      ["Undertale", "2015", "Toby Fox", "Frisk padá do Podzemí"],
+      ["Deltarune, kapitoly 1–4", "2018–2025", "Toby Fox", "Souvislost: samostatný příběh se známými postavami v jiném světě"]
+    ]
+  },
+  "warcraft": {
+    "rows": [
+      ["Warcraft: Orcs & Humans", "1994", "Blizzard Entertainment", "Temný portál"],
+      ["Warcraft II: Tides of Darkness", "1995", "Blizzard Entertainment", "Druhá válka"],
+      ["Beyond the Dark Portal", "1996", "Blizzard Entertainment", "Datadisk k Warcraftu II"],
+      ["Warcraft III: Reign of Chaos", "2002", "Blizzard Entertainment", "Arthas a Pohroma"],
+      ["The Frozen Throne", "2003", "Blizzard Entertainment", "Datadisk k Warcraftu III"],
+      ["World of Warcraft", "2004", "Blizzard Entertainment", "Online svět Azerothu"],
+      ["The Burning Crusade", "2007", "Blizzard Entertainment", "Illidan v Outlandu"],
+      ["Wrath of the Lich King", "2008", "Blizzard Entertainment", "Pád Krále lichů"],
+      ["Cataclysm", "2010", "Blizzard Entertainment", "Deathwing roztrhá svět"],
+      ["Mists of Pandaria", "2012", "Blizzard Entertainment", "Datadisk World of Warcraft"],
+      ["Warlords of Draenor", "2014", "Blizzard Entertainment", "Datadisk World of Warcraft"],
+      ["Legion", "2016", "Blizzard Entertainment", "Poslední invaze Plamenné legie"],
+      ["Battle for Azeroth", "2018", "Blizzard Entertainment", "Čtvrtá válka"],
+      ["Shadowlands", "2020", "Blizzard Entertainment", "Rozlomení koruny Krále lichů"],
+      ["Dragonflight", "2022", "Blizzard Entertainment", "Návrat draků"],
+      ["The War Within", "2024", "Blizzard Entertainment", "Khaz Algar a zničení Dalaranu"],
+      ["Midnight", "2026", "Blizzard Entertainment", "Xal'atath a síly Prázdnoty"]
+    ]
+  },
+  "warhammer-40k": {
+    "heading": "Hlavní díla",
+    "header": ["Dílo", "Rok", "Vydavatel", "Obsah"],
+    "rows": [
+      ["Warhammer 40,000: Rogue Trader", "1987", "Games Workshop", "První edice stolní hry"],
+      ["The Horus Heresy", "2006–2019", "Black Library", "54 románů o Velké křížové výpravě a Kacířství"],
+      ["Éra Indomitus", "2017–2026", "Games Workshop", "Kampaně o Velké trhlině, návratu Guillimana a Liona El'Jonsona"],
+      ["The Horus Heresy: Siege of Terra", "2019–2024", "Black Library", "Obléhání Terry"]
+    ]
+  },
+  "xenoblade": {
+    "rows": [
+      ["Xenoblade Chronicles", "2010", "Monolith Soft", "Shulk a meč Monado"],
+      ["Xenoblade Chronicles 2", "2017", "Monolith Soft", "Rex a Moře mraků"],
+      ["Torna – The Golden Country", "2018", "Monolith Soft", "Válka Aegisů před 500 lety"],
+      ["Definitive Edition a Future Connected", "2020", "Monolith Soft", "Epilog prvního dílu"],
+      ["Xenoblade Chronicles 3", "2022", "Monolith Soft", "Čas se znovu rozbíhá"],
+      ["Future Redeemed", "2023", "Monolith Soft", "Závěr Klausovy ságy"]
+    ]
+  }
+}
