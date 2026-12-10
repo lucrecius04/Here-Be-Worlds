@@ -6,8 +6,23 @@
 import raw from '../../data/meta/triad-types.json';
 import type { LocalizedString } from '../schemas/world';
 
-export type TriadType = { id: string; label: LocalizedString; desc: LocalizedString };
-export type WorldTriadTypes = { sin: string; sinAlso?: string; dilemma: string; mystery: string; holder: string };
+export type TriadType = { id: string; label: LocalizedString; desc: LocalizedString; question?: LocalizedString };
+export type WorldTriadTypes = {
+  sin: string;
+  sinAlso?: string;
+  dilemma: string;
+  dilemmaAlso?: string;
+  mystery: string;
+  mysteryAlso?: string;
+  holder: string;
+};
+
+/** Část triády, kterou typ třídí (prvotní hřích, ústřední dilema, hlavní tajemství). */
+export type TriadPart = 'sin' | 'dilemma' | 'mystery';
+
+/** Hraniční typ světa v dané části triády („také: …“). */
+export const alsoOf = (w: WorldTriadTypes | undefined, part: TriadPart): string | undefined =>
+  w ? (part === 'sin' ? w.sinAlso : part === 'dilemma' ? w.dilemmaAlso : w.mysteryAlso) : undefined;
 
 export const SIN_TYPES: TriadType[] = raw.sinTypes;
 export const DILEMMA_TYPES: TriadType[] = raw.dilemmaTypes;
@@ -28,7 +43,9 @@ export function triadTypesOf(worldId: string) {
     sin: SIN.get(w.sin),
     sinAlso: w.sinAlso ? SIN.get(w.sinAlso) : undefined,
     dilemma: DILEMMA.get(w.dilemma),
+    dilemmaAlso: w.dilemmaAlso ? DILEMMA.get(w.dilemmaAlso) : undefined,
     mystery: KIND.get(w.mystery),
+    mysteryAlso: w.mysteryAlso ? KIND.get(w.mysteryAlso) : undefined,
     holder: HOLDER.get(w.holder),
   };
 }

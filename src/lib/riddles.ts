@@ -15,7 +15,7 @@ import { kinshipLevel, kinshipRanking } from './compare';
 import { DEEP_TIME, summarize, formatAgo, formatDuration } from './deep-time';
 import { TRAILS, trailSlug } from './trails';
 import { essayFor } from './trail-pages';
-import { WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_TYPES, GALLERY_PATH } from './triad-types';
+import { WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_TYPES, GALLERY_PATH, alsoOf } from './triad-types';
 import { slugifyChronicleHeading } from './chronicle-toc';
 import { RIDDLE_KINDS, riddleKey, type Accent, type Riddle, type RiddleChoice, type RiddleCounts, type RiddleKind } from './riddle-day';
 
@@ -458,10 +458,10 @@ function triadType(kind: 'sin' | 'dilemma'): Builder {
       if (!type) return [];
       const typesOf = (o: World) => {
         const tt = WORLD_TRIAD_TYPES[o.id];
-        return tt ? [tt[kind], kind === 'sin' ? tt.sinAlso : undefined].filter(Boolean) : [];
+        return tt ? [tt[kind], alsoOf(tt, kind)].filter(Boolean) : [];
       };
       const ok = (o: World) =>
-        Boolean(WORLD_TRIAD_TYPES[o.id]) && !typesOf(o).includes(typeId) && !(kind === 'sin' && own.sinAlso && typesOf(o).includes(own.sinAlso));
+        Boolean(WORLD_TRIAD_TYPES[o.id]) && !typesOf(o).includes(typeId) && !(alsoOf(own, kind) && typesOf(o).includes(alsoOf(own, kind)!));
       const label = (o: World) => types.find((x) => x.id === WORLD_TRIAD_TYPES[o.id]?.[kind])?.label;
       const choices = threeWorlds(w, rand, ok, (o) => ({ note: label(o) }));
       if (!choices) return [];

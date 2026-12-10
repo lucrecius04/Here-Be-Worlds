@@ -19,9 +19,15 @@ describe('roztřídění triád (data/meta/triad-types.json)', () => {
       expect(sin.has(w.sin), `${id} sin`).toBe(true);
       if (w.sinAlso) expect(sin.has(w.sinAlso) && w.sinAlso !== w.sin, `${id} sinAlso`).toBe(true);
       expect(dil.has(w.dilemma), `${id} dilemma`).toBe(true);
+      if (w.dilemmaAlso) expect(dil.has(w.dilemmaAlso) && w.dilemmaAlso !== w.dilemma, `${id} dilemmaAlso`).toBe(true);
       expect(kind.has(w.mystery), `${id} mystery`).toBe(true);
+      if (w.mysteryAlso) expect(kind.has(w.mysteryAlso) && w.mysteryAlso !== w.mystery, `${id} mysteryAlso`).toBe(true);
       expect(holder.has(w.holder), `${id} holder`).toBe(true);
     }
+  });
+
+  it('každý prvotní hřích má otázku', () => {
+    expect(SIN_TYPES.filter((x) => !x.question?.cs || !x.question.cs.endsWith('?'))).toEqual([]);
   });
 
   it('žádný typ nezůstal prázdný', () => {

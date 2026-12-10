@@ -2,32 +2,32 @@ import { useState } from 'react';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
-import {
-  MYSTERY_HOLDERS,
-  MYSTERY_KINDS,
-  WORLD_TRIAD_TYPES,
-  mysteryAnchor,
-} from '../../lib/triad-types';
+import { MYSTERY_HOLDERS, MYSTERY_KINDS, WORLD_TRIAD_TYPES, mysteryAnchor } from '../../lib/triad-types';
 import { hueVars, type TriadWorld } from './shared';
 import { HolderIcon } from './HolderIcon';
+import { TypeGlyph } from './glyphs';
+import { AlsoMain, TypeHead, TypeLink, WorldLink, typeAnchor, useGallery } from './parts';
 import '../../styles/triads.css';
 
 /**
  * Hlavní tajemství (dřív samostatná Mapa neznáma, od 2026-11-25 třetí oddíl Galerie triád):
  * mřížka druh tajemství × kdo drží mezeru a rejstřík tajemství. Filtr archetypu je společný pro celou galerii.
+ * Od 2026-12-10 se znaky druhů, hraničními případy (čárkovaně) a mosty jinam jako u hříchů a dilemat.
  */
-type Props = { base: string; sorted: TriadWorld[]; arch: string | null; title: string };
+type Props = { sorted: TriadWorld[]; arch: string | null; title: string; open: Set<string>; onToggle: (anchor: string) => void };
 
 export { HolderIcon };
 
 export const MYSTERIES_ID = 'hlavni-tajemstvi';
 
-export default function MysterySection({ base, sorted, arch, title }: Props) {
+export default function MysterySection({ sorted, arch, title, open, onToggle }: Props) {
   const locale = useLocale();
+  const { base } = useGallery();
   const [holder, setHolder] = useState<string | null>(null);
   const archDim = (w: TriadWorld) => arch !== null && w.chapterId !== arch;
-  const cell = (kind: string, h: string) =>
-    sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.mystery === kind && WORLD_TRIAD_TYPES[w.id]?.holder === h);
+  const cell = (kind: string, h: string) => sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.mystery === kind && WORLD_TRIAD_TYPES[w.id]?.holder === h);
+  const cellAlso = (kind: string, h: string) =>
+    sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.mysteryAlso === kind && WORLD_TRIAD_TYPES[w.id]?.holder === h);
   const holderLabel = (id: string) => {
     const h = MYSTERY_HOLDERS.find((x) => x.id === id);
     return h ? t(h.label, locale) : id;
@@ -89,21 +89,34 @@ export default function MysterySection({ base, sorted, arch, title }: Props) {
             {MYSTERY_KINDS.map((k) => (
               <tr key={k.id}>
                 <th scope="row" className="un-grid__row">
-                  <span className="un-grid__row-name">{t(k.label, locale)}</span>
+                  <a href={`#${typeAnchor('mystery', k.id)}`}>
+                    <TypeGlyph id={k.id} className="tg-glyph un-grid__glyph" />
+                    <span className="un-grid__row-name">{t(k.label, locale)}</span>
+                  </a>
                   <span className="un-grid__row-q">{t(k.desc, locale)}</span>
                 </th>
                 {MYSTERY_HOLDERS.map((h) => {
                   const list = cell(k.id, h.id);
+                  const also = cellAlso(k.id, h.id);
                   const off = holder !== null && holder !== h.id;
                   return (
-                    <td key={h.id} className={`un-cell${list.length ? '' : ' is-empty'}${off ? ' is-dim' : ''}`}>
-                      {list.length ? (
+                    <td key={h.id} className={`un-cell${list.length || also.length ? '' : ' is-empty'}${off ? ' is-dim' : ''}`}>
+                      {list.length || also.length ? (
                         <ul>
                           {list.map((w) => (
                             <li key={w.id} style={hueVars(w.accent)} className={archDim(w) ? 'is-dim' : undefined}>
                               <a href={`#${mysteryAnchor(w.id)}`} tabIndex={off ? -1 : undefined}>
                                 <span className="tg-dot" aria-hidden="true" />
                                 {t(w.title, locale)}
+                              </a>
+                            </li>
+                          ))}
+                          {also.map((w) => (
+                            <li key={`a-${w.id}`} style={hueVars(w.accent)} className={`is-also${archDim(w) ? ' is-dim' : ''}`}>
+                              <a href={`#${mysteryAnchor(w.id)}`} tabIndex={off ? -1 : undefined}>
+                                <span className="tg-dot" aria-hidden="true" />
+                                {t(w.title, locale)}
+                                <i> {uiT('triads.also', locale)}</i>
                               </a>
                             </li>
                           ))}
@@ -129,23 +142,34 @@ export default function MysterySection({ base, sorted, arch, title }: Props) {
         </p>
         {MYSTERY_KINDS.map((k) => {
           const list = visible.filter((w) => WORLD_TRIAD_TYPES[w.id]?.mystery === k.id);
-          if (!list.length) return null;
+          const alsoHere = visible.filter((w) => WORLD_TRIAD_TYPES[w.id]?.mysteryAlso === k.id);
+          if (!list.length && !alsoHere.length) return null;
+          const anchor = typeAnchor('mystery', k.id);
+          const isOpen = open.has(anchor);
           return (
-            <section key={k.id} className="tg-type" aria-labelledby={`${k.id}-h`}>
-              <div className="tg-type__head">
-                <h3 className="tg-type__name" id={`${k.id}-h`}>
-                  {t(k.label, locale)}
-                </h3>
-                <p className="tg-type__desc">{t(k.desc, locale)}</p>
-              </div>
-              <ol className="tg-list un-list">
-                {list.map((w) => {
-                  const h = WORLD_TRIAD_TYPES[w.id].holder;
+            <section key={k.id} className={`tg-type${isOpen ? ' is-open' : ''}`} id={anchor} aria-labelledby={`${anchor}-h`}>
+              <TypeHead
+                part="mystery"
+                type={k}
+                count={sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.mystery === k.id).length}
+                open={isOpen}
+                onToggle={() => onToggle(anchor)}
+              />
+              <ol className="tg-list un-list" id={`${anchor}-body`}>
+                {[...list, ...alsoHere].map((w) => {
+                  const tt = WORLD_TRIAD_TYPES[w.id];
+                  const isAlso = tt.mystery !== k.id;
+                  const h = tt.holder;
                   const analysis = withBase(base, `/worlds/${w.id}/?view=analysis${w.mysteryAnchor ? `#${w.mysteryAnchor}` : ''}`);
                   return (
-                    <li key={w.id} id={mysteryAnchor(w.id)} className={`tg-entry un-item${archDim(w) ? ' is-dim' : ''}`} style={hueVars(w.accent)}>
+                    <li
+                      key={`${isAlso ? 'a-' : ''}${w.id}`}
+                      id={isAlso ? undefined : mysteryAnchor(w.id)}
+                      className={`tg-entry un-item${isAlso ? ' tg-entry--also' : ''}${archDim(w) ? ' is-dim' : ''}`}
+                      style={hueVars(w.accent)}
+                    >
                       <p className="tg-entry__world">
-                        <a href={withBase(base, `/worlds/${w.id}/`)}>{t(w.title, locale)}</a>
+                        <WorldLink id={w.id}>{t(w.title, locale)}</WorldLink>
                       </p>
                       <p className="un-item__q">{t(w.ultimateMystery, locale)}</p>
                       <p className="un-item__meta">
@@ -157,6 +181,15 @@ export default function MysterySection({ base, sorted, arch, title }: Props) {
                           {uiT('unknown.readings', locale)}
                         </a>
                       </p>
+                      {isAlso ? (
+                        <p className="tg-entry__also">
+                          <AlsoMain part="mystery" main={tt.mystery} />
+                        </p>
+                      ) : tt.mysteryAlso ? (
+                        <p className="tg-entry__also">
+                          {uiT('triads.also', locale)}: <TypeLink part="mystery" id={tt.mysteryAlso} />
+                        </p>
+                      ) : null}
                     </li>
                   );
                 })}

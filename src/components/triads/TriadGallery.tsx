@@ -1,17 +1,27 @@
-import { useEffect, useMemo, useState } from 'react';
-import { t, uiT, worldCountLabel } from '../../lib/i18n';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
-import { DILEMMA_TYPES, SIN_TYPES, WORLD_TRIAD_TYPES, type TriadType } from '../../lib/triad-types';
+import { DILEMMA_TYPES, SIN_TYPES, WORLD_TRIAD_TYPES, alsoOf, type TriadPart, type TriadType } from '../../lib/triad-types';
 import MysterySection, { MYSTERIES_ID } from './MysterySection';
-import { hueVars, type TriadChapter, type TriadWorld } from './shared';
+import PairMap, { PAIRS_ID } from './PairMap';
+import TriadSheet from './TriadSheet';
+import { TypeGlyph } from './glyphs';
+import { AlsoMain, Gallery, TriadFigure, TypeHead, TypeLink as TypeLinkPlain, WorldLink, typeAnchor, type GalleryCtx } from './parts';
+import { hueVars, type GalleryLegend, type TriadChapter, type TriadWorld, type TypeFacts } from './shared';
 import '../../styles/triads.css';
 
 export type { TriadChapter, TriadWorld };
 
-type Props = { base: string; worlds: TriadWorld[]; chapters: TriadChapter[] };
+type Props = {
+  base: string;
+  worlds: TriadWorld[];
+  chapters: TriadChapter[];
+  legends: GalleryLegend[];
+  facts: Record<string, TypeFacts>;
+};
 
-/** Archetypová legenda jako na mapě souřadnic: zvýrazní světy jednoho archetypu, ostatní ztlumí. */
+/** Archetypová legenda jako na mapě souřadnic: zvýrazní světy jednoho archetypu, ostatní ztlumí. Na telefonu výběr. */
 export function ArchetypeFilter({
   chapters,
   value,
@@ -45,13 +55,31 @@ export function ArchetypeFilter({
           {t(c.short ?? c.title, locale)}
         </button>
       ))}
+      <label className="tg-filter__select">
+        <span className="visually-hidden">{label}</span>
+        <select value={value ?? ''} onChange={(e) => onChange(e.target.value || null)}>
+          <option value="">{label}</option>
+          {chapters.map((c) => (
+            <option key={c.id} value={c.id}>
+              {t(c.short ?? c.title, locale)}
+            </option>
+          ))}
+        </select>
+      </label>
     </div>
   );
 }
 
-export default function TriadGallery({ base, worlds, chapters }: Props) {
+const SECTIONS: { id: string; part: Exclude<TriadPart, 'mystery'>; titleKey: string; types: TriadType[]; text: 'originalSin' | 'centralDilemma' }[] = [
+  { id: 'prvotni-hrichy', part: 'sin', titleKey: 'triads.sinsTitle', types: SIN_TYPES, text: 'originalSin' },
+  { id: 'ustredni-dilemata', part: 'dilemma', titleKey: 'triads.dilemmasTitle', types: DILEMMA_TYPES, text: 'centralDilemma' },
+];
+
+export default function TriadGallery({ base, worlds, chapters, legends, facts }: Props) {
   const locale = useLocale();
   const [arch, setArch] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<string | null>(null);
+  const [open, setOpen] = useState<Set<string>>(() => new Set());
   const order = useMemo(() => new Map(chapters.map((c, i) => [c.id, i])), [chapters]);
   const sorted = useMemo(
     () =>
@@ -62,25 +90,68 @@ export default function TriadGallery({ base, worlds, chapters }: Props) {
       ),
     [worlds, order, locale],
   );
-  const chapterName = (id: string) => {
-    const c = chapters.find((x) => x.id === id);
-    return c ? t(c.short ?? c.title, locale) : id;
-  };
 
-  const sections: { id: string; title: string; types: TriadType[]; key: 'sin' | 'dilemma'; text: 'originalSin' | 'centralDilemma' }[] = [
-    { id: 'prvotni-hrichy', title: uiT('triads.sinsTitle', locale), types: SIN_TYPES, key: 'sin', text: 'originalSin' },
-    { id: 'ustredni-dilemata', title: uiT('triads.dilemmasTitle', locale), types: DILEMMA_TYPES, key: 'dilemma', text: 'centralDilemma' },
+  /* list triády světa: adresa ?svet=<id> se dá sdílet */
+  const openWorld = useCallback((id: string) => {
+    setSheet(id);
+    const url = new URL(window.location.href);
+    url.searchParams.set('svet', id);
+    url.hash = '';
+    window.history.replaceState(null, '', url);
+  }, []);
+  const closeSheet = useCallback(() => {
+    setSheet(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('svet');
+    window.history.replaceState(null, '', url);
+  }, []);
+  /* typ: na telefonu rozbalí záznamy (na počítači jsou rozbalené vždy) */
+  const openType = useCallback((anchor: string) => setOpen((prev) => new Set(prev).add(anchor)), []);
+  const toggleType = (anchor: string) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(anchor)) next.delete(anchor);
+      else next.add(anchor);
+      return next;
+    });
+
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('svet');
+    if (id && worlds.some((w) => w.id === id)) setSheet(id);
+    const fromHash = () => {
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      if (!hash) return;
+      // kotva tajemství světa (#t-<svět>) otevře jeho druh tajemství
+      const kind = hash.startsWith('t-') ? WORLD_TRIAD_TYPES[hash.slice(2)]?.mystery : undefined;
+      openType(kind ? typeAnchor('mystery', kind) : hash);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+  }, [worlds, openType]);
+
+  /* list zamkne posun stránky pod sebou */
+  useEffect(() => {
+    if (!sheet) return;
+    document.documentElement.classList.add('tg-sheet-open');
+    return () => document.documentElement.classList.remove('tg-sheet-open');
+  }, [sheet]);
+
+  const jumps = [
+    { id: PAIRS_ID, title: uiT('triads.pairsTitle', locale) },
+    ...SECTIONS.map((s) => ({ id: s.id, title: uiT(s.titleKey, locale) })),
+    { id: MYSTERIES_ID, title: uiT('triads.mysteriesTitle', locale) },
   ];
 
-  const jumps = [...sections.map((s) => ({ id: s.id, title: s.title })), { id: MYSTERIES_ID, title: uiT('triads.mysteriesTitle', locale) }];
-
   // Který oddíl právě čteš: zvýrazní se v lepivém pruhu.
-  const [current, setCurrent] = useState<string>('prvotni-hrichy');
+  const [current, setCurrent] = useState<string>(PAIRS_ID);
   useEffect(() => {
-    const els = ['prvotni-hrichy', 'ustredni-dilemata', MYSTERIES_ID].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const els = [PAIRS_ID, ...SECTIONS.map((s) => s.id), MYSTERIES_ID]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
     const onScroll = () => {
       const line = window.innerHeight * 0.35;
-      let id = els[0]?.id ?? 'prvotni-hrichy';
+      let id = els[0]?.id ?? PAIRS_ID;
       for (const el of els) if (el.getBoundingClientRect().top <= line) id = el.id;
       setCurrent(id);
     };
@@ -89,110 +160,128 @@ export default function TriadGallery({ base, worlds, chapters }: Props) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const membersOf = (key: 'sin' | 'dilemma', typeId: string) => sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.[key] === typeId);
   const dim = (w: TriadWorld) => arch !== null && w.chapterId !== arch;
+  const ctx: GalleryCtx = { base, worlds, chapters, legends, facts, openWorld, openType };
 
   return (
-    <div className="tg-page">
-      <header className="atlas-page__head page-band tg-head">
-        <h1 className="atlas-page__title display">{uiT('triads.title', locale)}</h1>
-        <p className="atlas-page__lead">{uiT('triads.lead', locale)}</p>
-        <p className="tg-head__links">
-          <a href={withBase(base, '/notes/#triada')}>{uiT('triads.method', locale)}</a>
-        </p>
-      </header>
+    <Gallery.Provider value={ctx}>
+      <div className="tg-page">
+        <header className="atlas-page__head page-band tg-head">
+          <div className="tg-head__text">
+            <h1 className="atlas-page__title display">{uiT('triads.title', locale)}</h1>
+            <p className="atlas-page__lead">{uiT('triads.lead', locale)}</p>
+            <p className="tg-head__links">
+              <a href={withBase(base, '/notes/#triada')}>{uiT('triads.method', locale)}</a>
+            </p>
+          </div>
+          <TriadFigure targets={{ sin: 'prvotni-hrichy', dilemma: 'ustredni-dilemata', mystery: MYSTERIES_ID }} />
+        </header>
 
-      <div className="tg-sticky">
-        <nav className="tg-jump" aria-label={uiT('triads.onPage', locale)}>
-          {jumps.map((s) => (
-            <a key={s.id} href={`#${s.id}`} aria-current={current === s.id ? 'location' : undefined}>
-              {s.title}
-            </a>
-          ))}
-        </nav>
-        <ArchetypeFilter chapters={chapters} value={arch} onChange={setArch} label={uiT('triads.filter', locale)} />
-      </div>
+        <div className="tg-sticky">
+          <nav className="tg-jump" aria-label={uiT('triads.onPage', locale)}>
+            {jumps.map((s) => (
+              <a key={s.id} href={`#${s.id}`} aria-current={current === s.id ? 'location' : undefined}>
+                {s.title}
+              </a>
+            ))}
+          </nav>
+          <ArchetypeFilter chapters={chapters} value={arch} onChange={setArch} label={uiT('triads.filter', locale)} />
+        </div>
 
-      {sections.map((s) => (
-        <section key={s.id} className="tg-section" id={s.id} aria-labelledby={`${s.id}-h`}>
-          <h2 className="tg-section__title" id={`${s.id}-h`}>
-            {s.title}
-          </h2>
+        <PairMap sorted={sorted} arch={arch} title={uiT('triads.pairsTitle', locale)} />
 
-          <ol className="tg-overview" aria-label={uiT('triads.overview', locale)}>
-            {s.types.map((type) => {
-              const members = membersOf(s.key, type.id);
-              const lit = members.filter((w) => !dim(w)).length;
-              return (
-                <li key={type.id} className="tg-overview__row">
-                  <a className="tg-overview__name" href={`#${type.id}`}>
-                    {t(type.label, locale)}
-                  </a>
-                  <span className="tg-overview__dots" aria-hidden="true">
-                    {members.map((w) => (
-                      <span key={w.id} className={`tg-dot${dim(w) ? ' is-dim' : ''}`} style={hueVars(w.accent)} title={t(w.title, locale)} />
-                    ))}
-                  </span>
-                  <span className="tg-overview__n">
-                    {arch ? uiT('triads.ofType', locale).replace('{n}', String(lit)).replace('{total}', String(members.length)) : members.length}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
+        {SECTIONS.map((s) => {
+          const membersOf = (typeId: string) => sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.[s.part] === typeId);
+          return (
+            <section key={s.id} className="tg-section" id={s.id} aria-labelledby={`${s.id}-h`}>
+              <h2 className="tg-section__title" id={`${s.id}-h`}>
+                {uiT(s.titleKey, locale)}
+              </h2>
 
-          {s.types.map((type) => {
-            const members = membersOf(s.key, type.id);
-            // „také: …“ – světy, které mají tento typ jako vedlejší (jen u prvotních hříchů)
-            const alsoHere = s.key === 'sin' ? sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.sinAlso === type.id) : [];
-            return (
-              <section key={type.id} className="tg-type" id={type.id} aria-labelledby={`${type.id}-h`}>
-                <div className="tg-type__head">
-                  <p className="tg-type__kicker">{uiT(s.key === 'sin' ? 'card.originalSin' : 'card.centralDilemma', locale)}</p>
-                  <h3 className="tg-type__name" id={`${type.id}-h`}>
-                    {t(type.label, locale)}
-                  </h3>
-                  <p className="tg-type__desc">{t(type.desc, locale)}</p>
-                  <p className="tg-type__count">{worldCountLabel(members.length, locale)}</p>
-                </div>
-                <ul className="tg-list">
-                  {members.map((w) => {
-                    const also = s.key === 'sin' ? WORLD_TRIAD_TYPES[w.id]?.sinAlso : undefined;
-                    const alsoType = also ? SIN_TYPES.find((x) => x.id === also) : undefined;
-                    return (
-                      <li key={w.id} className={`tg-entry${dim(w) ? ' is-dim' : ''}`} style={hueVars(w.accent)}>
-                        <p className="tg-entry__world">
-                          <a href={withBase(base, `/worlds/${w.id}/`)}>{t(w.title, locale)}</a>
-                          <span className="tg-entry__arch">{chapterName(w.chapterId)}</span>
-                        </p>
-                        <p className="tg-entry__text">{t(w[s.text], locale)}</p>
-                        {alsoType ? (
-                          <p className="tg-entry__also">
-                            {uiT('triads.also', locale)}: <a href={`#${alsoType.id}`}>{t(alsoType.label, locale)}</a>
-                          </p>
-                        ) : null}
-                      </li>
-                    );
-                  })}
-                  {alsoHere.map((w) => (
-                    <li key={`also-${w.id}`} className={`tg-entry tg-entry--also${dim(w) ? ' is-dim' : ''}`} style={hueVars(w.accent)}>
-                      <p className="tg-entry__world">
-                        <a href={withBase(base, `/worlds/${w.id}/`)}>{t(w.title, locale)}</a>
-                        <span className="tg-entry__arch">
-                          {uiT('triads.also', locale)} · {chapterName(w.chapterId)}
+              {/* mapa typů: celá typologie na jedné obrazovce (na telefonu ji nahrazují sbalené typy) */}
+              <ol className={`tg-tiles tg-tiles--${s.part}`} aria-label={uiT('triads.typeMap', locale)}>
+                {s.types.map((type) => {
+                  const members = membersOf(type.id);
+                  const lit = members.filter((w) => !dim(w));
+                  return (
+                    <li key={type.id} className="tg-tile">
+                      <a href={`#${type.id}`} onClick={() => openType(type.id)}>
+                        <span className="tg-tile__top">
+                          <TypeGlyph id={type.id} className="tg-glyph tg-tile__glyph" />
+                          <span className="tg-tile__n">
+                            {arch ? uiT('triads.ofType', locale).replace('{n}', String(lit.length)).replace('{total}', String(members.length)) : members.length}
+                          </span>
                         </span>
-                      </p>
-                      <p className="tg-entry__text">{t(w[s.text], locale)}</p>
+                        <span className="tg-tile__name">{t(type.label, locale)}</span>
+                        <span className="tg-tile__q">{t(type.question ?? type.desc, locale)}</span>
+                        <span className="tg-tile__worlds">
+                          {members.map((w, i) => (
+                            <span key={w.id} className={dim(w) ? 'is-dim' : undefined}>
+                              {t(w.title, locale)}
+                              {i < members.length - 1 ? (i === members.length - 2 ? ` ${uiT('triads.and', locale)} ` : ', ') : ''}
+                            </span>
+                          ))}
+                        </span>
+                      </a>
                     </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
-        </section>
-      ))}
+                  );
+                })}
+              </ol>
 
-      <MysterySection base={base} sorted={sorted} arch={arch} title={uiT('triads.mysteriesTitle', locale)} />
-    </div>
+              {s.types.map((type) => {
+                const members = membersOf(type.id);
+                // hraniční případy: svět patří hlavně jinam, ale motiv tohoto typu nese také
+                const alsoHere = sorted.filter((w) => alsoOf(WORLD_TRIAD_TYPES[w.id], s.part) === type.id);
+                const anchor = typeAnchor(s.part, type.id);
+                const isOpen = open.has(anchor);
+                return (
+                  <section
+                    key={type.id}
+                    className={`tg-type${isOpen ? ' is-open' : ''}`}
+                    id={anchor}
+                    aria-labelledby={`${anchor}-h`}
+                  >
+                    <TypeHead part={s.part} type={type} count={members.length} open={isOpen} onToggle={() => toggleType(anchor)} />
+                    <ul className="tg-list" id={`${anchor}-body`}>
+                      {members.map((w) => {
+                        const also = alsoOf(WORLD_TRIAD_TYPES[w.id], s.part);
+                        return (
+                          <li key={w.id} className={`tg-entry${dim(w) ? ' is-dim' : ''}`} style={hueVars(w.accent)}>
+                            <p className="tg-entry__world">
+                              <WorldLink id={w.id}>{t(w.title, locale)}</WorldLink>
+                            </p>
+                            <p className="tg-entry__text">{t(w[s.text], locale)}</p>
+                            {also ? (
+                              <p className="tg-entry__also">
+                                {uiT('triads.also', locale)}: <TypeLinkPlain part={s.part} id={also} />
+                              </p>
+                            ) : null}
+                          </li>
+                        );
+                      })}
+                      {alsoHere.map((w) => (
+                        <li key={`also-${w.id}`} className={`tg-entry tg-entry--also${dim(w) ? ' is-dim' : ''}`} style={hueVars(w.accent)}>
+                          <p className="tg-entry__world">
+                            <WorldLink id={w.id}>{t(w.title, locale)}</WorldLink>
+                          </p>
+                          <p className="tg-entry__text">{t(w[s.text], locale)}</p>
+                          <p className="tg-entry__also">
+                            <AlsoMain part={s.part} main={WORLD_TRIAD_TYPES[w.id][s.part]} />
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                );
+              })}
+            </section>
+          );
+        })}
+
+        <MysterySection sorted={sorted} arch={arch} title={uiT('triads.mysteriesTitle', locale)} open={open} onToggle={toggleType} />
+
+        {sheet ? <TriadSheet id={sheet} onClose={closeSheet} /> : null}
+      </div>
+    </Gallery.Provider>
   );
 }

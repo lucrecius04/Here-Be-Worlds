@@ -2,7 +2,14 @@
 
 Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje `CLAUDE.md`. Tady je jen to, co z něj nevyčteš: rozpracované a odložené věci, nápady čekající na rozhodnutí a tipy k prostředí. Po větším kusu práce soubor aktualizovat, hotové položky mazat.
 
-Naposledy aktualizováno: 2026-12-09.
+Naposledy aktualizováno: 2026-12-10.
+
+## Rozpracováno: Galerie triád (od 2026-12-10)
+
+Rozbor a návrhy A–J v Claude Docs „Galerie triád — rozbor a návrhy“ (https://claude.ai/artifact/R2FGXM9XnVyksah7CPTdBJ). Majitel schválil; **hotovo 2026-12-10:** A mřížka Od viny k otázce, B list triády světa (`?svet=`), C znaky typů a tří vrcholů, D mapa typů s otázkami hříchů, E věty z dat, F mosty (příšery, putování, nejvzdálenější dvojice), G hraniční případy, I telefon (sbalené typy, 5 200 px místo 26 000), J drobnosti (podbarvení cíle, archetyp jen linkou). Popis v `CLAUDE.md` u routy `/galerie-triad/`.
+- **Připomenout majiteli** (jeho pokyn): až bude galerie vyladěná, zeptat se, jestli dát znaky typů i na kartu světa (citlivý `WorldCard.tsx`) a na Srovnání.
+- **Hraniční případy jsou návrh** („uvidíme, jak to bude fungovat“): 9 hříchů (Horizon, BioShock → Moc a zisk; Mass Effect, XCOM, Tides of Numenera, NieR: Automata, Pillars of Eternity → Tvor jako nástroj; Warhammer 40 000 → Lék horší než nemoc; Disco Elysium → Krev v základech), 4 dilemata (Elden Ring, Pillars of Eternity, Cyberpunk 2077, Warcraft → Svoboda, nebo správce), 6 tajemství (Elden Ring, Pathologic, Tides of Numenera → Ztracená událost; Xenoblade, Pillars of Eternity → Za koncem; Disco Elysium → Postava bez tváře). Nové `sinAlso` posunuly 11 dvojic příbuznosti o stupeň výš (BioShock × Half-Life jsou teď Sourozenci, Diablo × Warhammer, Zaklínač × NieR Blízcí příbuzní…); kdyby se majiteli nelíbily, vrátit z dat.
+- **Nehotové z rozboru:** H podtypy Postavy bez tváře a Síly bez jména (prostředník × ztracené já, mlčící stvořitel × cizí řád) jen jako návrh, do dat nešly.
 
 ## Rozpracováno: Putování (od 2026-12-09)
 

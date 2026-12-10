@@ -1,0 +1,259 @@
+import { createContext, useContext, type MouseEvent, type ReactNode } from 'react';
+import { t, uiT, worldCountLabel, type Locale } from '../../lib/i18n';
+import { useLocale } from '../../lib/locale-store';
+import { withBase } from '../../lib/base-url';
+import { joinList } from '../../lib/list-join';
+import {
+  DILEMMA_TYPES,
+  MYSTERY_KINDS,
+  SIN_TYPES,
+  type TriadPart,
+  type TriadType,
+} from '../../lib/triad-types';
+import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
+import { TypeArt, TypeGlyph } from './glyphs';
+import { typeInsights, zPrep, type Insight } from './insight';
+import type { GalleryLegend, TriadChapter, TriadWorld, TypeFacts } from './shared';
+
+/* ---------- společný kontext galerie ---------- */
+export type GalleryCtx = {
+  base: string;
+  worlds: TriadWorld[];
+  chapters: TriadChapter[];
+  legends: GalleryLegend[];
+  facts: Record<string, TypeFacts>;
+  /** otevře list triády světa */
+  openWorld: (id: string) => void;
+  /** otevře typ (na telefonu rozbalí jeho záznamy) */
+  openType: (id: string) => void;
+};
+export const Gallery = createContext<GalleryCtx | null>(null);
+export const useGallery = () => {
+  const ctx = useContext(Gallery);
+  if (!ctx) throw new Error('Galerie triád: chybí kontext');
+  return ctx;
+};
+
+export const TYPES: Record<TriadPart, TriadType[]> = { sin: SIN_TYPES, dilemma: DILEMMA_TYPES, mystery: MYSTERY_KINDS };
+export const PART_LABEL: Record<TriadPart, string> = { sin: 'card.originalSin', dilemma: 'card.centralDilemma', mystery: 'card.ultimateMystery' };
+export const typeOf = (part: TriadPart, id: string | undefined) => (id ? TYPES[part].find((x) => x.id === id) : undefined);
+/** kotva typu v galerii (tajemství mají vlastní předponu, aby se nepletla s kotvami světů) */
+export const typeAnchor = (part: TriadPart, id: string) => (part === 'mystery' ? `druh-${id}` : id);
+
+/** text v překladu s místy pro prvky: „Nejčastěji vede {sin} k dilematu {dilemma}“ */
+export function fill(template: string, parts: Record<string, ReactNode>): ReactNode[] {
+  return template.split(/(\{\w+\})/).map((piece, i) => {
+    const m = /^\{(\w+)\}$/.exec(piece);
+    return m && m[1] in parts ? <span key={i}>{parts[m[1]]}</span> : piece;
+  });
+}
+
+/** odkaz na svět, který otevře list jeho triády (adresa ?svet= se dá sdílet) */
+export function WorldLink({ id, children, className }: { id: string; children: ReactNode; className?: string }) {
+  const { openWorld } = useGallery();
+  return (
+    <a
+      className={className}
+      href={`?svet=${id}`}
+      onClick={(e: MouseEvent) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        openWorld(id);
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
+/** odkaz na typ v galerii */
+export function TypeLink({ part, id, glyph = false }: { part: TriadPart; id: string; glyph?: boolean }) {
+  const locale = useLocale();
+  const { openType } = useGallery();
+  const type = typeOf(part, id);
+  if (!type) return null;
+  const anchor = typeAnchor(part, id);
+  return (
+    <a className="tg-typelink" href={`#${anchor}`} onClick={() => openType(anchor)}>
+      {glyph ? <TypeGlyph id={id} className="tg-glyph tg-glyph--inline" /> : null}
+      {t(type.label, locale)}
+    </a>
+  );
+}
+
+/* ---------- obraz triády v hlavičce: tři vrcholy, vina vede k otázce a otázka k mezeře ---------- */
+export function TriadFigure({ targets }: { targets: Record<TriadPart, string> }) {
+  const locale = useLocale();
+  const P = { sin: [34, 128], dilemma: [206, 128], mystery: [120, 24] } as const;
+  const mid = (a: readonly number[], b: readonly number[]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const chevron = (a: readonly number[], b: readonly number[]) => {
+    const [mx, my] = mid(a, b);
+    const ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+    return <path d="M-4 -4 L2 0 L-4 4" transform={`translate(${mx} ${my}) rotate(${ang.toFixed(1)})`} />;
+  };
+  const label = (part: TriadPart, note: string) => (
+    <a className={`tg-fig__label tg-fig__label--${part}`} href={`#${targets[part]}`}>
+      <span className="tg-fig__name">{uiT(PART_LABEL[part], locale)}</span>
+      <span className="tg-fig__note">{uiT(note, locale)}</span>
+    </a>
+  );
+  return (
+    <figure className="tg-fig" aria-hidden="false">
+      <svg className="tg-fig__svg" viewBox="0 0 240 152" aria-hidden="true">
+        <path className="tg-fig__edge" d={`M${P.sin.join(' ')}L${P.dilemma.join(' ')}L${P.mystery.join(' ')}Z`} />
+        <g className="tg-fig__dir">
+          {chevron(P.sin, P.dilemma)}
+          {chevron(P.dilemma, P.mystery)}
+        </g>
+        {(Object.keys(P) as TriadPart[]).map((part) => (
+          <g key={part} className="tg-fig__vertex" transform={`translate(${P[part][0]} ${P[part][1]})`}>
+            <circle r="15" />
+            <TypeGlyphCenter part={part} />
+          </g>
+        ))}
+      </svg>
+      {label('sin', 'triads.figureSin')}
+      {label('dilemma', 'triads.figureDilemma')}
+      {label('mystery', 'triads.figureMystery')}
+    </figure>
+  );
+}
+
+/* uvnitř vrcholu jeden typický znak části: pro hřích kapka, pro dilema dvojice, pro tajemství záře */
+function TypeGlyphCenter({ part }: { part: TriadPart }) {
+  const id = part === 'sin' ? 'krev-v-zakladech' : part === 'dilemma' ? 'udrzet-nebo-skoncit' : 'sila-bez-jmena';
+  return (
+    <g transform="translate(-10 -10) scale(0.625)" className="tg-fig__glyph">
+      <TypeArt id={id} />
+    </g>
+  );
+}
+
+/* ---------- věty z dat pod typem ---------- */
+function insightText(ins: Insight, locale: Locale, chapters: TriadChapter[], part: TriadPart): ReactNode {
+  if (ins.kind === 'home') {
+    const ch = chapters.find((c) => c.id === ins.chapter);
+    return fill(uiT('triads.insightHome', locale), {
+      arch: ch ? t(ch.title, locale) : ins.chapter,
+      c: String(ins.c),
+      z: locale === 'cs' ? zPrep(ins.n) : 'of',
+      n: String(ins.n),
+    });
+  }
+  if (ins.kind === 'spread' && ins.k >= ins.total) return uiT('triads.insightAll', locale);
+  if (ins.kind === 'spread')
+    return fill(uiT('triads.insightSpread', locale), { k: String(ins.k), z: locale === 'cs' ? zPrep(ins.total) : 'of', total: String(ins.total) });
+  const nums = { c: String(ins.c), z: locale === 'cs' ? zPrep(ins.n) : 'of', n: String(ins.n) };
+  if (ins.kind === 'holder')
+    return fill(uiT(ins.type === 'zamceno-tvurci' ? 'triads.insightLocked' : 'triads.insightWaiting', locale), nums);
+  const key = ins.kind === 'leadsTo' ? 'triads.insightLeadsTo' : 'triads.insightOpenedBy';
+  return fill(uiT(key, locale), { x: <TypeLink part={part === 'sin' ? 'dilemma' : 'sin'} id={ins.type} />, ...nums });
+}
+
+/* ---------- hlava typu: znak, název, otázka, výklad, počet, věty z dat a mosty jinam ---------- */
+export function TypeHead({
+  part,
+  type,
+  count,
+  open,
+  onToggle,
+}: {
+  part: TriadPart;
+  type: TriadType;
+  count: number;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const locale = useLocale();
+  const { base, worlds, chapters, legends, facts } = useGallery();
+  const anchor = typeAnchor(part, type.id);
+  const insights = typeInsights(part, type.id, worlds, chapters.length);
+  const fact = facts[`${part}:${type.id}`];
+  const monsters = legends.filter((l) => l.part === part && l.type === type.id);
+  const titleOf = (id: string) => {
+    const w = worlds.find((x) => x.id === id);
+    return w ? t(w.title, locale) : id;
+  };
+  // hřích nese otázku zvlášť, u dilemat a tajemství je otázkou už výklad
+  const question = type.question ?? (part !== 'sin' ? type.desc : undefined);
+  const desc = part === 'sin' ? type.desc : undefined;
+  return (
+    <div className="tg-type__head">
+      <button
+        type="button"
+        className="tg-type__toggle"
+        aria-expanded={open}
+        aria-controls={`${anchor}-body`}
+        onClick={onToggle}
+      >
+        <span className="visually-hidden">{uiT('triads.toggle', locale)}</span>
+      </button>
+      <TypeGlyph id={type.id} className="tg-glyph tg-glyph--head" />
+      <p className="tg-type__kicker">{uiT(PART_LABEL[part], locale)}</p>
+      <h3 className="tg-type__name" id={`${anchor}-h`}>
+        {t(type.label, locale)}
+      </h3>
+      {question ? <p className="tg-type__q">{t(question, locale)}</p> : null}
+      {desc ? <p className="tg-type__desc">{t(desc, locale)}</p> : null}
+      <p className="tg-type__count">{worldCountLabel(count, locale)}</p>
+      <div className="tg-type__more">
+        {insights.length ? (
+          <ul className="tg-facts">
+            {insights.map((ins, i) => (
+              <li key={i}>{insightText(ins, locale, chapters, part)}</li>
+            ))}
+          </ul>
+        ) : null}
+        {monsters.map((m) => (
+          <a key={m.id} className="tg-monster" href={withBase(base, `/more-svetu/?pohled=prisery&jen=${m.id}`)}>
+            <svg className="tg-monster__glyph" viewBox="-22 -22 44 44" aria-hidden="true">
+              <CreatureGlyph kind={m.creature as Parameters<typeof CreatureGlyph>[0]['kind']} x={0} y={0} size={36} />
+            </svg>
+            <span className="tg-monster__body">
+              <span className="tg-bridge__label">{uiT('triads.monster', locale)}</span>
+              <span className="tg-monster__name">
+                {t(CREATURE_NAMES[m.creature as keyof typeof CREATURE_NAMES] ?? { en: m.creature }, locale)}
+              </span>
+              <span className="tg-monster__epithet">{t(m.epithet, locale)}</span>
+            </span>
+          </a>
+        ))}
+        {fact?.trails.length ? (
+          <div className="tg-bridge">
+            <span className="tg-bridge__label">{uiT('triads.trailsLabel', locale)}</span>
+            <ul className="tg-bridge__trails">
+              {fact.trails.map((tr) => (
+                <li key={tr.slug}>
+                  <a href={withBase(base, `/putovani/${tr.slug}/`)}>{uiT(tr.nameKey, locale)}</a>
+                  <span className="tg-bridge__share">
+                    {fill(uiT('triads.trailShare', locale), {
+                      c: String(tr.shared),
+                      z: locale === 'cs' ? zPrep(tr.size) : 'of',
+                      n: String(tr.size),
+                    })}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        {fact?.far ? (
+          <div className="tg-bridge">
+            <span className="tg-bridge__label">
+              {uiT(part === 'sin' ? 'triads.farSin' : part === 'dilemma' ? 'triads.farDilemma' : 'triads.farMystery', locale)}
+            </span>
+            <a className="tg-bridge__far" href={withBase(base, `/compare/?w=${fact.far.a},${fact.far.b}`)}>
+              {joinList([titleOf(fact.far.a), titleOf(fact.far.b)], locale)} <i>{uiT('triads.farCompare', locale)}</i>
+            </a>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+/** „také, hlavně X“ u světa, který do typu patří jen hraničně */
+export function AlsoMain({ part, main }: { part: TriadPart; main: string }) {
+  const locale = useLocale();
+  return <>{fill(uiT('triads.alsoMain', locale), { x: <TypeLink part={part} id={main} /> })}</>;
+}

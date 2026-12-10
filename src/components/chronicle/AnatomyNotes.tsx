@@ -58,6 +58,11 @@ export function SectionNote({ worldId, n }: { worldId: string; n: number }) {
         <a className="an-note__link" href={href(`${GALLERY_PATH}#${types.dilemma.id}`)}>
           {t(types.dilemma.label, locale)}
         </a>
+        {types.dilemmaAlso ? (
+          <span className="an-note__also">
+            {uiT('narrPage.also', locale)}: {t(types.dilemmaAlso.label, locale)}
+          </span>
+        ) : null}
       </aside>
     );
   }
@@ -83,6 +88,11 @@ export function SectionNote({ worldId, n }: { worldId: string; n: number }) {
         <a className="an-note__link" href={href(`${UNKNOWN_PATH}#${mysteryAnchor(worldId)}`)}>
           {t(types.mystery.label, locale)}
         </a>
+        {types.mysteryAlso ? (
+          <span className="an-note__also">
+            {uiT('narrPage.also', locale)}: {t(types.mysteryAlso.label, locale)}
+          </span>
+        ) : null}
         <span className="an-note__holder">
           <HolderIcon id={types.holder.id} className="an-note__icon" />
           {t(types.holder.label, locale)}
