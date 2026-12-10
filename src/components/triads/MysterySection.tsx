@@ -6,7 +6,7 @@ import { MYSTERY_HOLDERS, MYSTERY_KINDS, WORLD_TRIAD_TYPES, mysteryAnchor, subty
 import { hueVars, type TriadWorld } from './shared';
 import { HolderIcon } from './HolderIcon';
 import { TypeGlyph } from './glyphs';
-import { AlsoBox, AlsoMain, AlsoReach, TypeClose, TypeHead, WorldLink, WorldsLabel, typeAnchor, useGallery } from './parts';
+import { AlsoBox, AlsoMain, AlsoReach, TypeClose, TypeHead, TypeIllustration, WorldLink, WorldsLabel, typeAnchor, useGallery } from './parts';
 import '../../styles/triads.css';
 
 /**
@@ -23,7 +23,8 @@ export const MYSTERIES_ID = 'hlavni-tajemstvi';
 
 export default function MysterySection({ sorted, arch, title, open, onToggle }: Props) {
   const locale = useLocale();
-  const { base } = useGallery();
+  const { base, images, openType } = useGallery();
+  const allArt = MYSTERY_KINDS.every((k) => images[k.id]);
   const [holder, setHolder] = useState<string | null>(null);
   const archDim = (w: TriadWorld) => arch !== null && w.chapterId !== arch;
   const cell = (kind: string, h: string) => sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.mystery === kind && WORLD_TRIAD_TYPES[w.id]?.holder === h);
@@ -80,6 +81,38 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
         {title}
         <span className="tg-section__sub">{uiT('triads.sectionKinds', locale).replace('{n}', String(MYSTERY_KINDS.length))}</span>
       </h2>
+      {/* mapa druhů jako u hříchů a dilemat (od 2026-12-10, s obrázky) */}
+      <ol className={`tg-tiles tg-tiles--mystery${allArt ? ' has-art' : ''}`} aria-label={uiT('triads.typeMap', locale)}>
+        {MYSTERY_KINDS.map((k) => {
+          const members = sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.mystery === k.id);
+          const lit = members.filter((w) => !archDim(w));
+          const anchor = typeAnchor('mystery', k.id);
+          return (
+            <li key={k.id} className="tg-tile">
+              <a href={`#${anchor}`} onClick={() => openType(anchor)}>
+                {allArt ? <TypeIllustration image={images[k.id]} className="tg-art tg-art--tile" /> : null}
+                <span className="tg-tile__top">
+                  <TypeGlyph id={k.id} className="tg-glyph tg-tile__glyph" />
+                  <span className="tg-tile__n">
+                    {arch ? uiT('triads.ofType', locale).replace('{n}', String(lit.length)).replace('{total}', String(members.length)) : members.length}
+                  </span>
+                </span>
+                <span className="tg-tile__name">{t(k.label, locale)}</span>
+                <span className="tg-tile__q">{t(k.desc, locale)}</span>
+                <span className="tg-tile__worlds">
+                  {members.map((w, i) => (
+                    <span key={w.id} className={archDim(w) ? 'is-dim' : undefined}>
+                      {t(w.title, locale)}
+                      {i < members.length - 1 ? (i === members.length - 2 ? ` ${uiT('triads.and', locale)} ` : ', ') : ''}
+                    </span>
+                  ))}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+
       <div className="tg-filter un-holders" role="group" aria-label={uiT('unknown.filter', locale)}>
         <span className="tg-filter__label" aria-hidden="true">
           {uiT('unknown.filter', locale)}
