@@ -454,12 +454,18 @@ export default function AtlasExplorer({
               </button>
             </div>
             <div className={`atlas-extra${moreOpen ? ' is-open' : ''}`} id="atlas-extra">
-              {EXTRA_GROUPS.map((g) => (
-                <fieldset key={g.key} className="atlas-extra__group">
-                  <legend className="atlas-extra__legend">{uiT(g.key, locale)}</legend>
-                  <div className="atlas-extra__fields">{g.filters.map((k) => field(k))}</div>
-                </fieldset>
-              ))}
+              {EXTRA_GROUPS.map((g) => {
+                const on = g.filters.filter((k) => filters[k]).length;
+                return (
+                  <div key={g.key} className={`atlas-extra__group atlas-extra__group--${g.filters.length > 3 ? 'wide' : 'narrow'}`} role="group" aria-labelledby={`atlas-g-${g.filters[0]}`}>
+                    <h3 className="atlas-extra__legend" id={`atlas-g-${g.filters[0]}`}>
+                      {uiT(g.key, locale)}
+                      {on ? <span className="atlas-more__count">{on}</span> : null}
+                    </h3>
+                    <div className="atlas-extra__fields">{g.filters.map((k) => field(k))}</div>
+                  </div>
+                );
+              })}
             </div>
             <div className="atlas-filters__sort">{sortField('atlas-sort-sheet')}</div>
             <div className="atlas-filters__foot">
@@ -644,7 +650,7 @@ function Summary({
           </p>
         ) : null}
       </div>
-      <AtlasProfile list={list} all={all} accentOf={accentOf} locale={locale} />
+      <AtlasProfile list={list} all={all} locale={locale} />
     </aside>
   );
 }

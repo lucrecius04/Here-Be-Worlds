@@ -123,12 +123,12 @@ export function newestFirst<T>(cells: T[], rows: TimelineRowMeta[]): Array<{ cel
  * s jeho popiskem: osa ho nahrazuje. Platí pro celé Přílohy (u Planescape, Bloodborne, Warcraftu… stojí obrázek
  * v úvodu Příloh, u Elder Scrolls ve Slovníčku); jiné grafy (rok vydání a rok děje) zůstávají.
  */
-export function stripTimelineFigures(md: string): string {
+export function stripTimelineFigures(md: string, pattern: RegExp = /\/fig_(casova_)?osa\.png$/): string {
   const lines = md.split('\n');
   const alts = new Set<string>();
   for (let i = 0; i < lines.length; i++) {
     const m = /^\s*!\[([^\]]*)\]\(([^)]*)\)\s*$/.exec(lines[i]);
-    if (m && /\/fig_(casova_)?osa\.png$/.test(m[2].trim())) {
+    if (m && pattern.test(m[2].trim())) {
       alts.add(m[1].trim());
       lines[i] = '';
     }
@@ -136,3 +136,10 @@ export function stripTimelineFigures(md: string): string {
   // popisek pod obrázkem kurzívou (*Graf 2: …*): počet řádků se nemění, aby seděla čísla řádků tabulek
   return lines.map((l) => (alts.has(l.trim().replace(/^\*(.*)\*$/, '$1').trim()) && /^\s*\*.*\*\s*$/.test(l) ? '' : l)).join('\n');
 }
+
+/**
+ * Grafy her ve Faktografii (`fig_hry.png`: rok vydání × rok děje, studia v čase, cesty Pathologicu; 2026-12-10, majitel:
+ * schémata ve Faktografii už nechceme). Hry s rokem děje nese časová osa a řádek Hry u pásu Hlubiny na kartě světa.
+ * V textu kroniky obrázek zůstává, jen se ve Faktografii nekreslí.
+ */
+export const stripAppendixCharts = (md: string) => stripTimelineFigures(md, /\/fig_hry\.png$/);

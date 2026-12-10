@@ -1311,13 +1311,6 @@ html[data-theme='dark'] .atlas-console {
   stroke-linecap: round;
   opacity: 0.8;
 }
-.atlas-catalog .catalog-card.is-featured {
-  box-shadow: inset 0 3px 0 var(--color-gold-ink);
-}
-.atlas-row.is-featured {
-  background: color-mix(in srgb, var(--color-gold-ink) 10%, transparent);
-  box-shadow: inset 3px 0 0 var(--color-gold-ink);
-}
 
 /* 3 · hlavička sloupců rejstříku výrazněji: tónovaný pruh a tučné popisky */
 .atlas-rows__head {
@@ -1345,174 +1338,23 @@ html[data-theme='dark'] .catalog-card__art img,
 html[data-theme='dark'] .catalog-card__art img.has-ink,
 html[data-theme='dark'] .atlas-row__art img {
   filter: brightness(0.82);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-  mask-composite: intersect;
+  /* okraje mlhou do ztracena a zakulacené rohy (třetí vrstva), aby obrys připomínal původní kresbu */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  mask-composite: intersect, intersect;
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
 }
 /* na lehčím moři ve světlém motivu by výplň linek hloubky dělala tmavé skvrny */
 html:not([data-theme='dark']) .atlas-sea__water {
   fill: none;
-}
-
-/* 5 · souřadnice výběru: přihrádky se světy, čísla 1–5, průměr výběru a atlasu */
-.atlas-summary {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.1rem;
-}
-.atlas-summary__facts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.3rem 2rem;
-}
-.atlas-summary__label {
-  width: 100%;
-}
-.atlas-summary__count,
-.atlas-summary__theme {
-  margin: 0;
-}
-.atlas-profile {
-  display: grid;
-  gap: 0.6rem;
-}
-.atlas-profile__key {
-  display: flex;
-  gap: 1.75rem;
-  justify-content: flex-end;
-  font-family: var(--font-label);
-  font-style: italic;
-  font-size: 0.875rem;
-  color: var(--color-ink-muted);
-}
-.atlas-profile__key span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-.atlas-profile__key .atlas-profile__dia {
-  position: static;
-  margin: 0;
-}
-.atlas-profile__row {
-  display: grid;
-  grid-template-columns: 7.5rem 6.5rem minmax(0, 1fr) 6.5rem 5.5rem;
-  gap: 0 0.9rem;
-  align-items: start;
-}
-.atlas-profile__name {
-  padding-top: 0.15rem;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-ink);
-}
-.atlas-profile__pole {
-  padding-top: 0.3rem;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  color: var(--color-ink-muted);
-  text-align: right;
-}
-.atlas-profile__pole--right {
-  text-align: left;
-}
-.atlas-profile__scale {
-  display: grid;
-}
-.atlas-profile__bins {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 3px;
-}
-.atlas-profile__bin {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-end;
-  justify-content: center;
-  gap: 2px;
-  min-height: 1.5rem;
-  padding: 3px;
-  background: color-mix(in srgb, var(--color-paper) 60%, transparent);
-}
-.atlas-profile__sq {
-  --chapter-hue: var(--chapter-hue-light);
-  width: 0.55rem;
-  height: 0.55rem;
-  background: var(--chapter-hue);
-}
-html[data-theme='dark'] .atlas-profile__sq {
-  --chapter-hue: var(--chapter-hue-dark);
-}
-.atlas-profile__nums {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  line-height: 1.5;
-  text-align: center;
-  color: var(--color-ink-muted);
-}
-.atlas-profile__means {
-  position: relative;
-  height: 0.9rem;
-  border-top: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
-}
-.atlas-profile__dia {
-  position: absolute;
-  top: 0;
-  width: 0.62rem;
-  height: 0.62rem;
-  margin: -0.31rem 0 0 -0.31rem;
-  transform: rotate(45deg);
-}
-.atlas-profile__dia.is-pick {
-  background: var(--color-accent);
-}
-.atlas-profile__dia.is-atlas {
-  background: var(--color-band);
-  border: 1.5px solid var(--color-ink);
-}
-.atlas-profile__vals {
-  display: grid;
-  justify-items: start;
-  padding-top: 0.1rem;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  line-height: 1.35;
-}
-.atlas-profile__vals b {
-  font-weight: 600;
-  color: var(--color-accent);
-}
-.atlas-profile__vals span {
-  color: var(--color-ink-muted);
-}
-@media (max-width: 900px) {
-  .atlas-profile__row {
-    grid-template-columns: minmax(0, 1fr) 4rem;
-    row-gap: 0.15rem;
-  }
-  .atlas-profile__name {
-    grid-column: 1 / -1;
-  }
-  .atlas-profile__pole {
-    display: none;
-  }
-  .atlas-profile__scale {
-    grid-column: 1;
-  }
-  .atlas-profile__vals {
-    grid-column: 2;
-    padding-top: 0;
-  }
-  .atlas-profile__key {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-  }
 }
 
 /* telefon: lepivá lišta musí ležet přímo v katalogu (lepí se jen uvnitř rodiče), proto se panel i lišta filtrů
@@ -1540,18 +1382,213 @@ html[data-theme='dark'] .atlas-profile__sq {
   }
 }
 
-.atlas-profile__vals > * {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-.atlas-profile__vals .atlas-profile__dia {
-  position: static;
-  margin: 0;
-  width: 0.5rem;
-  height: 0.5rem;
-}
 html:not([data-theme='dark']) .atlas-sea__others path {
   fill: color-mix(in srgb, var(--as-hue) 5%, transparent);
   stroke-opacity: 0.28;
+}
+
+/* ═════════ Třetí kolo (2026-12-10, majitel) ═════════ */
+
+/* 1 · Další filtry: tři skupiny jako samostatné desky na tónu pásu se silnou linkou nahoře,
+   Charakter světa široká (šest polí ve dvou sloupcích), Jádro příběhu a Čas a putování úzké vedle */
+.atlas-extra.is-open {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.1rem;
+  border-top: 0;
+  padding-top: 0.75rem;
+}
+.atlas-extra__group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  padding: 0.9rem 1.15rem 1.15rem;
+  background: var(--color-band);
+  border-top: 3px solid var(--color-ink);
+}
+.atlas-extra__legend {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  float: none;
+  margin: 0 0 0.35rem;
+  padding: 0 0 0.55rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.atlas-extra__group--wide .atlas-extra__fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.atlas-extra__group--narrow .atlas-extra__fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+.atlas-extra__fields {
+  gap: 0.85rem 1.5rem;
+}
+@media (max-width: 1100px) {
+  .atlas-extra.is-open {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .atlas-extra__group--wide {
+    grid-column: 1 / -1;
+  }
+  .atlas-extra__group--wide .atlas-extra__fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .atlas-extra,
+  .atlas-extra.is-open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atlas-extra__group--wide .atlas-extra__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atlas-extra__group {
+    margin: 0 calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+}
+
+/* 5 · souřadnice výběru: jen stupnice a průměry, malé */
+.atlas-summary {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1rem 2.5rem;
+  align-items: start;
+  padding: 1rem 1.25rem;
+}
+.atlas-summary__facts {
+  display: block;
+}
+.atlas-summary__count {
+  margin-top: 0.15rem;
+  font-size: 1.3rem;
+}
+.atlas-summary__theme {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+}
+.atlas-profile {
+  display: grid;
+  gap: 0.15rem;
+}
+.atlas-profile__key {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+.atlas-profile__key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.atlas-profile__key .atlas-profile__dia {
+  position: static;
+  margin: 0;
+}
+.atlas-profile__row {
+  display: grid;
+  grid-template-columns: 5.75rem minmax(0, 1fr) 5.75rem 3.75rem;
+  gap: 0 0.75rem;
+  align-items: center;
+  min-height: 1.85rem;
+}
+.atlas-profile__pole {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--color-ink-muted);
+  text-align: right;
+}
+.atlas-profile__pole--right {
+  text-align: left;
+}
+.atlas-profile__track {
+  position: relative;
+  height: 1.6rem;
+  margin: 0 0.4rem;
+}
+.atlas-profile__track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.55rem;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-ink) 35%, transparent);
+}
+.atlas-profile__tick {
+  position: absolute;
+  top: 0.55rem;
+  width: 0;
+}
+.atlas-profile__tick::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+.atlas-profile__tick i {
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-style: normal;
+  color: var(--color-ink-muted);
+}
+.atlas-profile__dia {
+  position: absolute;
+  top: 0.55rem;
+  width: 0.72rem;
+  height: 0.72rem;
+  margin: -0.36rem 0 0 -0.36rem;
+  transform: rotate(45deg);
+}
+.atlas-profile__dia.is-pick {
+  z-index: 1;
+  background: var(--color-accent);
+}
+.atlas-profile__dia.is-atlas {
+  background: var(--color-band);
+  border: 1.5px solid var(--color-ink);
+}
+.atlas-profile__vals {
+  display: flex;
+  gap: 0.45rem;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+.atlas-profile__vals b {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.atlas-profile__vals span {
+  color: var(--color-ink-muted);
+}
+@media (max-width: 900px) {
+  .atlas-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .atlas-profile__row {
+    grid-template-columns: 4.2rem minmax(0, 1fr) 4.2rem 3.2rem;
+    gap: 0 0.4rem;
+  }
+  .atlas-profile__pole {
+    font-size: 0.68rem;
+  }
 }

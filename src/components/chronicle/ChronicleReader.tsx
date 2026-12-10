@@ -26,7 +26,7 @@ import {
   renamedPartHeading,
   splitCoverTitle,
 } from '../../lib/chronicle-format';
-import { matchTimeline, stripTimelineFigures, timelineTables, type AxisMark, type TimelineMeta } from '../../lib/timeline-axis';
+import { matchTimeline, stripAppendixCharts, stripTimelineFigures, timelineTables, type AxisMark, type TimelineMeta } from '../../lib/timeline-axis';
 import TimelineAxis from './TimelineAxis';
 import { AppendixContext, IndexBar, IndexTable, SectionWrap } from './AppendixIndex';
 import { SectionNote, SignatureNote, ToolNote, anatomyAssignments, toolLines } from './AnatomyNotes';
@@ -464,8 +464,8 @@ export default function ChronicleReader({
     }
     // s osou: obrázek časové osy v oddílu je navíc (osa ho nahrazuje) a oddíly časové osy jdou od nejmladšího
     // jako řádky osy (Mass Effect: Moderní éra nad Hlubokým časem)
-    let sections = split.sections;
-    let intro = split.intro;
+    let sections = split.sections.map((s) => ({ ...s, md: stripAppendixCharts(s.md) }));
+    let intro = stripAppendixCharts(split.intro);
     if (axes) {
       intro = stripTimelineFigures(intro);
       sections = sections.map((s) => ({ ...s, md: stripTimelineFigures(s.md) }));
