@@ -177,39 +177,52 @@ export function TypeHead({
       >
         <span className="visually-hidden">{uiT('triads.toggle', locale)}</span>
       </button>
-      <TypeGlyph id={type.id} className="tg-glyph tg-glyph--head" />
-      <p className="tg-type__kicker">{uiT(PART_LABEL[part], locale)}</p>
-      <h3 className="tg-type__name" id={`${anchor}-h`}>
-        {t(type.label, locale)}
-      </h3>
-      {question ? <p className="tg-type__q">{t(question, locale)}</p> : null}
-      {desc ? <p className="tg-type__desc">{t(desc, locale)}</p> : null}
-      <p className="tg-type__count">{worldCountLabel(count, locale)}</p>
+      <div className="tg-type__top">
+        <div className="tg-type__id">
+          <TypeGlyph id={type.id} className="tg-glyph tg-glyph--head" />
+          <div className="tg-type__titles">
+            <p className="tg-type__kicker">{uiT(PART_LABEL[part], locale)}</p>
+            <h3 className="tg-type__name" id={`${anchor}-h`}>
+              {t(type.label, locale)}
+            </h3>
+          </div>
+        </div>
+        {question ? <p className="tg-type__q">{t(question, locale)}</p> : null}
+        {desc ? <p className="tg-type__desc">{t(desc, locale)}</p> : null}
+        <p className="tg-type__count">{worldCountLabel(count, locale)}</p>
+      </div>
       <div className="tg-type__more">
         {insights.length ? (
-          <ul className="tg-facts">
-            {insights.map((ins, i) => (
-              <li key={i}>{insightText(ins, locale, chapters, part)}</li>
-            ))}
-          </ul>
+          <section className="tg-sec">
+            <p className="tg-sec__label">{uiT('triads.secData', locale)}</p>
+            <ul className="tg-facts">
+              {insights.map((ins, i) => (
+                <li key={i}>{insightText(ins, locale, chapters, part)}</li>
+              ))}
+            </ul>
+          </section>
         ) : null}
-        {monsters.map((m) => (
-          <a key={m.id} className="tg-monster" href={withBase(base, `/more-svetu/?pohled=prisery&jen=${m.id}`)}>
-            <svg className="tg-monster__glyph" viewBox="-22 -22 44 44" aria-hidden="true">
-              <CreatureGlyph kind={m.creature as Parameters<typeof CreatureGlyph>[0]['kind']} x={0} y={0} size={36} />
-            </svg>
-            <span className="tg-monster__body">
-              <span className="tg-bridge__label">{uiT('triads.monster', locale)}</span>
-              <span className="tg-monster__name">
-                {t(CREATURE_NAMES[m.creature as keyof typeof CREATURE_NAMES] ?? { en: m.creature }, locale)}
-              </span>
-              <span className="tg-monster__epithet">{t(m.epithet, locale)}</span>
-            </span>
-          </a>
-        ))}
+        {monsters.length ? (
+          <section className="tg-sec">
+            <p className="tg-sec__label">{uiT('triads.monster', locale)}</p>
+            {monsters.map((m) => (
+              <a key={m.id} className="tg-monster" href={withBase(base, `/more-svetu/?pohled=prisery&jen=${m.id}`)}>
+                <svg className="tg-monster__glyph" viewBox="-22 -22 44 44" aria-hidden="true">
+                  <CreatureGlyph kind={m.creature as Parameters<typeof CreatureGlyph>[0]['kind']} x={0} y={0} size={36} />
+                </svg>
+                <span className="tg-monster__body">
+                  <span className="tg-monster__name">
+                    {t(CREATURE_NAMES[m.creature as keyof typeof CREATURE_NAMES] ?? { en: m.creature }, locale)}
+                  </span>
+                  <span className="tg-monster__epithet">{t(m.epithet, locale)}</span>
+                </span>
+              </a>
+            ))}
+          </section>
+        ) : null}
         {fact?.trails.length ? (
-          <div className="tg-bridge">
-            <span className="tg-bridge__label">{uiT('triads.trailsLabel', locale)}</span>
+          <section className="tg-sec">
+            <p className="tg-sec__label">{uiT('triads.trailsLabel', locale)}</p>
             <ul className="tg-bridge__trails">
               {fact.trails.map((tr) => (
                 <li key={tr.slug}>
@@ -224,17 +237,17 @@ export function TypeHead({
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
         ) : null}
         {fact?.far ? (
-          <div className="tg-bridge">
-            <span className="tg-bridge__label">
+          <section className="tg-sec">
+            <p className="tg-sec__label">
               {uiT(part === 'sin' ? 'triads.farSin' : part === 'dilemma' ? 'triads.farDilemma' : 'triads.farMystery', locale)}
-            </span>
+            </p>
             <a className="tg-bridge__far" href={withBase(base, `/compare/?w=${fact.far.a},${fact.far.b}`)}>
               {joinList([titleOf(fact.far.a), titleOf(fact.far.b)], locale)} <i>{uiT('triads.farCompare', locale)}</i>
             </a>
-          </div>
+          </section>
         ) : null}
       </div>
     </div>
@@ -247,19 +260,21 @@ export function AlsoMain({ part, main }: { part: TriadPart; main: string }) {
   return <>{fill(uiT('triads.alsoMain', locale), { x: <TypeLink part={part} id={main} /> })}</>;
 }
 
-/** „Sahá i k typu Y“ u světa, který má hraniční typ jinde */
+/** „Společné prvky i s typem Y“ u světa, který má hraniční typ jinde */
 export function AlsoReach({ part, also }: { part: TriadPart; also: string }) {
   const locale = useLocale();
   return <>{fill(uiT('triads.alsoReach', locale), { x: <TypeLink part={part} id={also} /> })}</>;
 }
 
-/** nadpis skupiny hraničních případů na konci typu */
-export function AlsoGroupHead() {
+/** skupina hraničních případů na konci typu: vlastní podbarvený blok s nadpisem a výkladem */
+export function AlsoBox({ children, list = 'ul' }: { children: ReactNode; list?: 'ul' | 'ol' }) {
   const locale = useLocale();
+  const List = list;
   return (
-    <li className="tg-alsohead" aria-hidden="false">
-      <p className="tg-alsohead__title">{uiT('triads.alsoGroup', locale)}</p>
-      <p className="tg-alsohead__note">{uiT('triads.alsoGroupNote', locale)}</p>
-    </li>
+    <div className="tg-alsobox">
+      <p className="tg-alsobox__title">{uiT('triads.alsoGroup', locale)}</p>
+      <p className="tg-alsobox__note">{uiT('triads.alsoGroupNote', locale)}</p>
+      <List className="tg-list tg-alsobox__list">{children}</List>
+    </div>
   );
 }

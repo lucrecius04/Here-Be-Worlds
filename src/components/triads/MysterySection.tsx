@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
@@ -6,7 +6,7 @@ import { MYSTERY_HOLDERS, MYSTERY_KINDS, WORLD_TRIAD_TYPES, mysteryAnchor } from
 import { hueVars, type TriadWorld } from './shared';
 import { HolderIcon } from './HolderIcon';
 import { TypeGlyph } from './glyphs';
-import { AlsoGroupHead, AlsoMain, AlsoReach, TypeHead, WorldLink, typeAnchor, useGallery } from './parts';
+import { AlsoBox, AlsoMain, AlsoReach, TypeHead, WorldLink, typeAnchor, useGallery } from './parts';
 import '../../styles/triads.css';
 
 /**
@@ -33,6 +33,45 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
     return h ? t(h.label, locale) : id;
   };
   const visible = sorted.filter((w) => holder === null || WORLD_TRIAD_TYPES[w.id]?.holder === holder);
+
+  /* záznam tajemství; hraniční případ (svět patří hlavně k jinému druhu) nemá kotvu, ta patří hlavnímu záznamu */
+  const entry = (w: TriadWorld, kind: string) => {
+    const tt = WORLD_TRIAD_TYPES[w.id];
+    const isAlso = tt.mystery !== kind;
+    const h = tt.holder;
+    const analysis = withBase(base, `/worlds/${w.id}/?view=analysis${w.mysteryAnchor ? `#${w.mysteryAnchor}` : ''}`);
+    return (
+      <li
+        key={`${isAlso ? 'a-' : ''}${w.id}`}
+        id={isAlso ? undefined : mysteryAnchor(w.id)}
+        className={`tg-entry un-item${isAlso ? ' tg-entry--also' : ''}${archDim(w) ? ' is-dim' : ''}`}
+        style={hueVars(w.accent)}
+      >
+        <p className="tg-entry__world">
+          <WorldLink id={w.id}>{t(w.title, locale)}</WorldLink>
+        </p>
+        <p className="un-item__q">{t(w.ultimateMystery, locale)}</p>
+        <p className="un-item__meta">
+          <span className="un-item__holder">
+            <HolderIcon id={h} />
+            {holderLabel(h)}
+          </span>
+          <a className="un-item__read" href={analysis}>
+            {uiT('unknown.readings', locale)}
+          </a>
+        </p>
+        {isAlso ? (
+          <p className="tg-entry__also">
+            <AlsoMain part="mystery" main={tt.mystery} />
+          </p>
+        ) : tt.mysteryAlso ? (
+          <p className="tg-entry__also">
+            <AlsoReach part="mystery" also={tt.mysteryAlso} />
+          </p>
+        ) : null}
+      </li>
+    );
+  };
 
   return (
     <section className="tg-section un-section" id={MYSTERIES_ID} aria-labelledby={`${MYSTERIES_ID}-h`}>
@@ -155,47 +194,10 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
                 open={isOpen}
                 onToggle={() => onToggle(anchor)}
               />
-              <ol className="tg-list un-list" id={`${anchor}-body`}>
-                {[...list, ...alsoHere].map((w, i) => {
-                  const tt = WORLD_TRIAD_TYPES[w.id];
-                  const isAlso = tt.mystery !== k.id;
-                  const h = tt.holder;
-                  const analysis = withBase(base, `/worlds/${w.id}/?view=analysis${w.mysteryAnchor ? `#${w.mysteryAnchor}` : ''}`);
-                  return (
-                    <Fragment key={`${isAlso ? 'a-' : ''}${w.id}`}>
-                    {isAlso && i === list.length ? <AlsoGroupHead /> : null}
-                    <li
-                      id={isAlso ? undefined : mysteryAnchor(w.id)}
-                      className={`tg-entry un-item${isAlso ? ' tg-entry--also' : ''}${archDim(w) ? ' is-dim' : ''}`}
-                      style={hueVars(w.accent)}
-                    >
-                      <p className="tg-entry__world">
-                        <WorldLink id={w.id}>{t(w.title, locale)}</WorldLink>
-                      </p>
-                      <p className="un-item__q">{t(w.ultimateMystery, locale)}</p>
-                      <p className="un-item__meta">
-                        <span className="un-item__holder">
-                          <HolderIcon id={h} />
-                          {holderLabel(h)}
-                        </span>
-                        <a className="un-item__read" href={analysis}>
-                          {uiT('unknown.readings', locale)}
-                        </a>
-                      </p>
-                      {isAlso ? (
-                        <p className="tg-entry__also">
-                          <AlsoMain part="mystery" main={tt.mystery} />
-                        </p>
-                      ) : tt.mysteryAlso ? (
-                        <p className="tg-entry__also">
-                          <AlsoReach part="mystery" also={tt.mysteryAlso} />
-                        </p>
-                      ) : null}
-                    </li>
-                    </Fragment>
-                  );
-                })}
-              </ol>
+              <div className="tg-type__body" id={`${anchor}-body`}>
+                <ol className="tg-list un-list">{list.map((w) => entry(w, k.id))}</ol>
+                {alsoHere.length ? <AlsoBox list="ol">{alsoHere.map((w) => entry(w, k.id))}</AlsoBox> : null}
+              </div>
             </section>
           );
         })}

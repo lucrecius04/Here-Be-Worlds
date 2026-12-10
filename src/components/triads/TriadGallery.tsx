@@ -7,7 +7,7 @@ import MysterySection, { MYSTERIES_ID } from './MysterySection';
 import PairMap, { PAIRS_ID } from './PairMap';
 import TriadSheet from './TriadSheet';
 import { TypeGlyph } from './glyphs';
-import { AlsoGroupHead, AlsoMain, AlsoReach, Gallery, TriadFigure, TypeHead, WorldLink, typeAnchor, type GalleryCtx } from './parts';
+import { AlsoBox, AlsoMain, AlsoReach, Gallery, TriadFigure, TypeHead, WorldLink, typeAnchor, type GalleryCtx } from './parts';
 import { hueVars, type GalleryLegend, type TriadChapter, type TriadWorld, type TypeFacts } from './shared';
 import '../../styles/triads.css';
 
@@ -242,7 +242,8 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts }:
                     aria-labelledby={`${anchor}-h`}
                   >
                     <TypeHead part={s.part} type={type} count={members.length} open={isOpen} onToggle={() => toggleType(anchor)} />
-                    <ul className="tg-list" id={`${anchor}-body`}>
+                    <div className="tg-type__body" id={`${anchor}-body`}>
+                    <ul className="tg-list">
                       {members.map((w) => {
                         const also = alsoOf(WORLD_TRIAD_TYPES[w.id], s.part);
                         return (
@@ -259,19 +260,23 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts }:
                           </li>
                         );
                       })}
-                      {alsoHere.length ? <AlsoGroupHead /> : null}
-                      {alsoHere.map((w) => (
-                        <li key={`also-${w.id}`} className={`tg-entry tg-entry--also${dim(w) ? ' is-dim' : ''}`} style={hueVars(w.accent)}>
-                          <p className="tg-entry__world">
-                            <WorldLink id={w.id}>{t(w.title, locale)}</WorldLink>
-                          </p>
-                          <p className="tg-entry__text">{t(w[s.text], locale)}</p>
-                          <p className="tg-entry__also">
-                            <AlsoMain part={s.part} main={WORLD_TRIAD_TYPES[w.id][s.part]} />
-                          </p>
-                        </li>
-                      ))}
                     </ul>
+                    {alsoHere.length ? (
+                      <AlsoBox>
+                        {alsoHere.map((w) => (
+                          <li key={`also-${w.id}`} className={`tg-entry tg-entry--also${dim(w) ? ' is-dim' : ''}`} style={hueVars(w.accent)}>
+                            <p className="tg-entry__world">
+                              <WorldLink id={w.id}>{t(w.title, locale)}</WorldLink>
+                            </p>
+                            <p className="tg-entry__text">{t(w[s.text], locale)}</p>
+                            <p className="tg-entry__also">
+                              <AlsoMain part={s.part} main={WORLD_TRIAD_TYPES[w.id][s.part]} />
+                            </p>
+                          </li>
+                        ))}
+                      </AlsoBox>
+                    ) : null}
+                    </div>
                   </section>
                 );
               })}

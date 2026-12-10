@@ -91,15 +91,15 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
                   <p className={`ts-part__text${part === 'mystery' ? ' is-question' : ''}`}>{t(text, locale)}</p>
                   <p className="ts-part__type">
                     <TypeLink part={part} id={type} glyph />
-                    {also ? (
-                      <span className="ts-part__also">
-                        <AlsoReach part={part} also={also} />
-                      </span>
-                    ) : null}
                     {part === 'mystery' && holder ? (
                       <span className="ts-part__holder">
                         <HolderIcon id={holder.id} />
                         {t(holder.label, locale)}
+                      </span>
+                    ) : null}
+                    {also ? (
+                      <span className="ts-part__also">
+                        <AlsoReach part={part} also={also} />
                       </span>
                     ) : null}
                   </p>
