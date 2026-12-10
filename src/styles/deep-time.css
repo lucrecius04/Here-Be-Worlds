@@ -1722,121 +1722,6 @@ html[data-theme='dark'] .dt-stratum {
   font: 400 0.9375rem/1.4 var(--font-text);
 }
 
-/* E · kolik dějin si zahraješ */
-.dt-share {
-  margin-top: 3.5rem;
-}
-
-.dt-share__key {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0.6rem 0 1rem;
-  font: 400 0.875rem var(--font-label);
-  font-style: italic;
-  color: var(--color-ink-muted);
-}
-
-.dt-share__glyph {
-  display: inline-block;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  border: 1.5px solid var(--color-ink);
-}
-
-.dt-share__glyph.is-played {
-  background: var(--color-ink);
-}
-
-.dt-share__glyph.is-memory {
-  margin-left: 1rem;
-}
-
-.dt-share__chart {
-  margin: 0;
-}
-
-.dt-share__chart svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.dt-share__tick line {
-  stroke: var(--color-line);
-  stroke-width: 1;
-}
-
-.dt-share__tick text {
-  font-family: var(--font-mono);
-  fill: var(--color-ink-muted);
-}
-
-.dt-share__row {
-  cursor: pointer;
-  outline: none;
-  transition: opacity 0.2s ease;
-}
-
-.dt-share__chart svg.has-focus .dt-share__row:not(.is-focus) {
-  opacity: 0.3;
-}
-
-.dt-share__name {
-  font-family: var(--font-sans);
-  fill: var(--color-ink);
-}
-
-.dt-share__row.is-focus .dt-share__name {
-  font-weight: 700;
-}
-
-.dt-share__span {
-  stroke: var(--dt-hue);
-  stroke-width: 2.4;
-  opacity: 0.55;
-}
-
-.dt-share__played {
-  fill: var(--dt-hue);
-}
-
-.dt-share__memory {
-  fill: var(--color-paper);
-  stroke: var(--dt-hue);
-  stroke-width: 1.6;
-}
-
-.dt-share__word {
-  font-family: var(--font-label);
-  font-style: italic;
-  fill: var(--color-ink-muted);
-}
-
-.dt-share__len {
-  font-family: var(--font-mono);
-  fill: var(--color-ink);
-  paint-order: stroke;
-  stroke: var(--color-paper);
-  stroke-width: 4px;
-}
-
-.dt-share__moments {
-  margin: 1rem 0 0;
-  max-width: 48rem;
-  font: 400 0.875rem/1.5 var(--font-sans);
-  color: var(--color-ink);
-}
-
-.dt-share__moments span {
-  font-family: var(--font-label);
-  font-style: italic;
-  color: var(--color-ink-muted);
-}
-
 /* průřez světa: výňatek vraku */
 .dt-ev__excerpt {
   display: block;
@@ -1963,13 +1848,314 @@ html[data-theme='dark'] .dt-stratum {
   stroke: var(--color-ink-muted);
 }
 
-.dt-share__group line {
-  stroke: var(--color-ink-muted);
-  stroke-width: 1;
+/* ---------- Hlubina času, druhé kolo (2026-12-10, majitel) ---------- */
+
+/* zastavený řez: rámeček nad linkou, křížek, všechny události */
+.dt-slicebox {
+  pointer-events: none;
 }
 
-.dt-share__group text {
+.dt-slicebox.is-above {
+  margin-top: 0;
+  transform: translateY(calc(-100% - 0.9rem));
+}
+
+/* když se nad linku nevejde, stojí o kus níž, aby byl vidět pruh pod linkou */
+.dt-slicebox:not(.is-above) {
+  margin-top: 4.5rem;
+}
+
+@media (min-width: 761px) {
+  .dt-share__list.is-grouped .dt-share__scale,
+  .dt-share__list.is-grouped .dt-share__row {
+    grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr) 0;
+  }
+}
+
+.dt-slicebox.is-pinned {
+  pointer-events: auto;
+  padding-right: 2rem;
+}
+
+.dt-slicebox.is-all {
+  max-height: min(70vh, 34rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dt-slicebox__close {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.4rem;
+  appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 1.25rem/1 var(--font-sans);
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.dt-slicebox__close:hover,
+.dt-slicebox__close:focus-visible {
+  color: var(--color-ink);
+}
+
+.dt-slicebox__more.is-button {
+  appearance: none;
+  margin-top: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: italic 400 0.8125rem var(--font-label);
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.dt-slice.is-pinned line {
+  stroke-dasharray: none;
+  stroke-width: 1.4;
+}
+
+/* rejstřík hlubin: záhlaví sloupců */
+.dt-ix__head {
+  display: grid;
+  grid-template-columns: minmax(10rem, 13rem) 15rem minmax(6.5rem, 9rem) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 0 0.25rem 0.4rem 0.85rem;
+  font: italic 400 0.875rem var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.dt-ix__head-strip {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.1rem 0 0.9rem;
+}
+
+/* kolik dějin si zahraješ: sloupce naležato jako na naší časové ose */
+.dt-share {
+  margin-top: 3.5rem;
+}
+
+.dt-share__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin: 0.6rem 0 1rem;
+}
+
+.dt-share__key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font: italic 400 0.875rem var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.dt-share__glyph {
+  display: inline-block;
+  width: 1.4rem;
+  height: 0.5rem;
+  background: var(--color-ink-muted);
+}
+
+.dt-share__k {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 1rem;
+}
+
+.dt-share__glyph.is-layers {
+  opacity: 0.32;
+}
+
+.dt-share__glyph.is-myth {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-ink-muted);
+  background: transparent;
+}
+
+.dt-share__sort {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.dt-share__sort button {
+  appearance: none;
+  min-height: 2.25rem;
+  padding: 0.3rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: 500 0.875rem var(--font-sans);
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.dt-share__sort button:hover,
+.dt-share__sort button[aria-pressed='true'] {
+  color: var(--color-ink);
+}
+
+.dt-share__sort button[aria-pressed='true'] {
+  border-bottom-color: var(--color-ink);
+}
+
+.dt-share__scale,
+.dt-share__row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr) minmax(0, 15rem);
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+}
+
+.dt-share__scale {
+  padding: 0 0 0.25rem 0.85rem;
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.dt-share__scale svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dt-share__scale text {
+  font: 400 10px var(--font-mono);
+  fill: var(--color-ink-muted);
+}
+
+.dt-share__scale text.dt-share__now {
   font-family: var(--font-label);
   font-style: italic;
-  fill: var(--color-ink);
+  font-size: 11px;
+}
+
+.dt-share__group {
+  margin: 0;
+  padding: 1rem 0 0.35rem;
+  font: italic 400 1rem var(--font-label);
+  color: var(--color-ink);
+}
+
+.dt-share__item.is-head:not(:nth-child(2)) .dt-share__group {
+  border-top: 1px solid var(--color-ink-muted);
+  margin-top: 0.4rem;
+}
+
+.dt-share__row {
+  appearance: none;
+  width: 100%;
+  padding: 0.35rem 0.25rem 0.35rem 0.85rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: none;
+  text-align: left;
+  color: var(--color-ink);
+  cursor: pointer;
+  position: relative;
+  transition: opacity 0.2s ease;
+}
+
+.dt-share__row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  bottom: 0.45rem;
+  width: 3px;
+  background: var(--dt-hue);
+}
+
+.dt-share__list.has-focus .dt-share__row:not(.is-focus) {
+  opacity: 0.4;
+}
+
+.dt-share__row.is-focus {
+  background: color-mix(in srgb, var(--dt-hue) 8%, transparent);
+}
+
+.dt-share__name {
+  display: grid;
+  font: 600 0.875rem/1.25 var(--font-sans);
+}
+
+.dt-share__len {
+  font: 400 0.75rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-muted);
+}
+
+.dt-share__word {
+  font: italic 400 0.875rem var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.dt-ix__thread {
+  stroke-width: 1.2;
+}
+
+@media (max-width: 760px) {
+  .dt-ix__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-left: 0.85rem;
+  }
+
+  .dt-ix__head-strip,
+  .dt-ix__head-text {
+    display: none;
+  }
+
+  .dt-share__scale,
+  .dt-share__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+
+  .dt-share__scale > span,
+  .dt-share__word:empty {
+    display: none;
+  }
+
+  .dt-share__name {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .dt-share__len {
+    white-space: nowrap;
+  }
+
+  .dt-share__scale text {
+    font-size: 17px;
+  }
+
+  .dt-share__scale text:not(.is-main):not(.dt-share__now),
+  .dt-share__scale text.is-year {
+    display: none;
+  }
+
+  .dt-share__scale text.dt-share__now {
+    font-size: 18px;
+  }
+
+  .dt-slicebox.is-all {
+    max-height: 60vh;
+  }
 }

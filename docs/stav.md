@@ -181,3 +181,5 @@ Co Moře dnes umí a proč, je v `CLAUDE.md` (řádek `/more-svetu/`), v `docs/m
 ## Hlubina času — přehlednost (2026-12-10)
 
 Rozbor „Hlubina času — rozbor a návrhy“ (Claude Docs, https://claude.ai/artifact/NCTostbpNfTvn7oTdBMbQB); majitel schválil všechny dávky A–F a jsou na webu (popis v CLAUDE.md u `/hlubina-casu/`). Z rozboru odloženo: malý vodorovný pás Hlubiny nahoře v průřezu světa (vedle je sloupec v grafu; podklady `deepBand` pro 43 světů by zvětšily stránku) a jemnější odlišení rysky dílu, praskliny a zlomu (při kontrole se nepletly).
+
+Druhé kolo téhož dne podle majitele (zastavitelný řez, rámeček nad linkou, Kolik dějin jako sloupce naležato se všemi světy, záhlaví Rejstříku, poznámky mizí po 30 s) je na webu, popis v CLAUDE.md.

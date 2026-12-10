@@ -10,19 +10,23 @@ import type { ThemeChapter } from '../../lib/theme-pages';
  * a hloubka slovy. Na telefonu výchozí pohled, na počítači druhá volba vedle grafu.
  */
 
-type Item = DeepTimeWorld & { sum: ReturnType<typeof summarize>; parts: GamePart[]; later: LaterPart[] };
+export type Item = DeepTimeWorld & { sum: ReturnType<typeof summarize>; parts: GamePart[]; later: LaterPart[] };
 
 const hue = (accent: { light: string; dark: string }) =>
   ({ '--dt-hue-l': accent.light, '--dt-hue-d': accent.dark }) as CSSProperties;
 
-const W = 240;
-const H = 18;
-const R = W - 7;
-const X0 = 15;
-const K = (R - X0) / measuredHeight();
-const X = (years: number) => R - depthY(years) * K;
+/** Sloupec světa naležato (přítomnost vpravo), sdílí ho Rejstřík hlubin a Kolik dějin si zahraješ. */
+export function stripScale(W: number) {
+  const R = W - 7;
+  const X0 = 15;
+  const K = (R - X0) / measuredHeight();
+  return { R, X0, X: (years: number) => R - depthY(years) * K };
+}
 
-function Strip({ w }: { w: Item }) {
+export function Strip({ w, width = 240 }: { w: Item; width?: number }) {
+  const W = width;
+  const H = 18;
+  const { R, X0, X } = stripScale(W);
   const cy = H / 2;
   const bh = 8;
   const de = w.sum.deepestEvent;
@@ -34,9 +38,15 @@ function Strip({ w }: { w: Item }) {
   return (
     <svg className="dt-ix__strip" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
       <line className="dt-ix__axis" x1={X0} x2={R} y1={cy} y2={cy} />
-      {w.sum.hasMyth ? <circle className="dt-myth" cx={5} cy={cy} r={3.2} /> : null}
+      {/* mýtický čas: dějiny sahají ještě hlouběji, bez letopočtu (tečkovaná nit ke kroužku) */}
+      {w.sum.hasMyth ? (
+        <>
+          <line className="dt-thread dt-ix__thread" x1={9} x2={Math.max(end - 2, 10)} y1={cy} y2={cy} />
+          <circle className="dt-myth" cx={5} cy={cy} r={3.2} />
+        </>
+      ) : null}
       {solid < R ? <rect className="dt-layer" x={solid} y={cy - bh / 2} width={R - solid} height={bh} /> : null}
-      {range ? <rect x={end} y={cy - bh / 2} width={Math.max(solid - end, 1)} height={bh} fill={`url(#dt-ix-fade-${w.id})`} /> : null}
+      {range ? <rect x={end} y={cy - bh / 2} width={Math.max(solid - end, 1)} height={bh} fill={`url(#dt-ix-fade-${w.id}-${W})`} /> : null}
       {w.sum.played > 0 ? <rect className="dt-played" x={X(w.sum.played)} y={cy - bh / 2} width={R - X(w.sum.played)} height={bh} /> : null}
       {w.parts.map((p, i) =>
         p.ago > 0 ? <line key={i} className="dt-ix__part" x1={X(p.ago)} x2={X(p.ago)} y1={cy - bh / 2 - 2} y2={cy + bh / 2 + 2} /> : null,
@@ -53,7 +63,7 @@ function Strip({ w }: { w: Item }) {
       ) : null}
       <rect className="dt-ix__now" x={R - 3.5} y={cy - 3.5} width={7} height={7} transform={`rotate(45 ${R} ${cy})`} />
       <defs>
-        <linearGradient id={`dt-ix-fade-${w.id}`} x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id={`dt-ix-fade-${w.id}-${W}`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" className="dt-fade-1" />
           <stop offset="1" className="dt-fade-0" />
         </linearGradient>
@@ -84,8 +94,20 @@ export default function DeepIndex({
   noDatesLabel: string;
 }) {
   const chapterOf = new Map(chapters.map((c) => [c.id, c]));
+  const cs = locale === 'cs';
   return (
-    <ol className="dt-ix" aria-label={locale === 'cs' ? 'Rejstřík hlubin' : 'Index of depths'}>
+    <>
+    {/* záhlaví sloupců (2026-12-10, majitel: jinak není jasné, co „60 milionů let“ znamená) */}
+    <div className="dt-ix__head" aria-hidden="true">
+      <span>{cs ? 'Svět' : 'World'}</span>
+      <span className="dt-ix__head-strip">
+        <span>{cs ? '← minulost' : '← past'}</span>
+        <span>{cs ? 'teď' : 'now'}</span>
+      </span>
+      <span>{cs ? 'Paměť světa' : 'Memory of the world'}</span>
+      <span className="dt-ix__head-text">{cs ? 'Nejstarší vzpomínka světa' : "The world's oldest memory"}</span>
+    </div>
+    <ol className="dt-ix" aria-label={cs ? 'Rejstřík hlubin' : 'Index of depths'}>
       {items.map((w, i) => {
         const c = chapterOf.get(w.chapterId);
         const first = i === 0 || items[i - 1].chapterId !== w.chapterId;
@@ -124,5 +146,6 @@ export default function DeepIndex({
         );
       })}
     </ol>
+    </>
   );
 }

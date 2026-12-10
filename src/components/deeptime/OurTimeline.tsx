@@ -146,10 +146,10 @@ export default function OurTimeline({ worlds, now, locale, compact, picked, onPi
 
           {/* minulost a budoucnost */}
           <rect className="dt-ours__past" x={g.gutter} y={g.top - 8} width={center - g.gutter} height={rows.length * g.row + 16} />
-          <text className="dt-ours__side" x={compact ? g.gutter : center - 58} y={compact ? 30 : 15} textAnchor={compact ? 'start' : 'end'} fontSize={g.label}>
+          <text className="dt-ours__side" x={compact ? g.gutter : center - 58} y={compact ? 30 : g.top - 34} textAnchor={compact ? 'start' : 'end'} fontSize={g.label}>
             ← {uiT('deepTime.past', locale)}
           </text>
-          <text className="dt-ours__side" x={compact ? g.width - 12 : center + 58} y={compact ? 30 : 15} textAnchor={compact ? 'end' : 'start'} fontSize={g.label}>
+          <text className="dt-ours__side" x={compact ? g.width - 12 : center + 58} y={compact ? 30 : g.top - 34} textAnchor={compact ? 'end' : 'start'} fontSize={g.label}>
             {uiT('deepTime.future', locale)} →
           </text>
 
@@ -377,8 +377,8 @@ export default function OurTimeline({ worlds, now, locale, compact, picked, onPi
           })()}
 
           {/* dnes */}
-          <line className="dt-ours__today" x1={center} x2={center} y1={compact ? 16 : 21} y2={g.top + rows.length * g.row + 8} />
-          <text className="dt-ours__today-label" x={center} y={compact ? 11 : 15} textAnchor="middle" fontSize={g.label}>
+          <line className="dt-ours__today" x1={center} x2={center} y1={compact ? 16 : g.top - 28} y2={g.top + rows.length * g.row + 8} />
+          <text className="dt-ours__today-label" x={center} y={compact ? 11 : g.top - 34} textAnchor="middle" fontSize={g.label}>
             {uiT('deepTime.today', locale)} · {now}
           </text>
         </svg>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { joinList } from '../../lib/list-join';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -37,7 +37,7 @@ type Props = { base: string; worlds: DeepTimeWorld[]; chapters: ThemeChapter[]; 
 type Sort = 'depth' | 'archetype';
 type View = 'auto' | 'chart' | 'index';
 /** Řez napříč světy: hloubka v jednotkách grafu a strana stupnice, ze které čtenář řez vede. */
-type Slice = { y: number; side: 'l' | 'r' };
+type Slice = { y: number; side: 'l' | 'r'; pinned?: boolean };
 
 const hue = (accent: { light: string; dark: string }) =>
   ({ '--dt-hue-l': accent.light, '--dt-hue-d': accent.dark }) as CSSProperties;
@@ -231,24 +231,41 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
     return out;
   }, [slice, sliceYears, layout.sorted, g]);
   const sliceIds = new Set(sliceHits.map((h) => h.w.id));
-  const sliceAt = (ev: { clientY: number }, side: 'l' | 'r') => {
+  // Řez vede najetí na stupnici; klik (na dotyku klepnutí) ho zastaví, aby šel v klidu prohlédnout (2026-12-10).
+  const sliceAt = (ev: { clientY: number }, side: 'l' | 'r', pinned = false) => {
     const svg = svgRef.current;
     if (!svg) return;
     const r = svg.getBoundingClientRect();
     const y = ((ev.clientY - r.top) * height) / r.height;
     const max = g.top + MEASURED_HEIGHT;
-    setSlice(y < g.top + 1 || y > max ? null : { y, side });
+    setSlice(y < g.top + 1 || y > max ? null : { y, side, pinned });
   };
-  // Na dotyku řez zavře klepnutí mimo stupnici.
+  // Zastavený řez zavře klepnutí mimo stupnici a rámeček, nebo Esc.
   useEffect(() => {
     if (!slice) return;
     const close = (e: PointerEvent) => {
       if (!(e.target as Element).closest('.dt-gutter, .dt-slicebox')) setSlice(null);
     };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSlice(null);
+    };
     document.addEventListener('pointerdown', close);
-    return () => document.removeEventListener('pointerdown', close);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', esc);
+    };
   }, [slice]);
-  const showNotes = !compact && !listView && sort === 'depth' && !focus && !slice;
+  // Poznámky kartografa zmizí po prvním najetí na sloupec, výběru, řezu, nebo samy po 30 s (2026-12-10, majitel).
+  const [notesGone, setNotesGone] = useState(false);
+  useEffect(() => {
+    if (focus || slice) setNotesGone(true);
+  }, [focus, slice]);
+  useEffect(() => {
+    const id = window.setTimeout(() => setNotesGone(true), 30000);
+    return () => window.clearTimeout(id);
+  }, []);
+  const showNotes = !compact && !listView && sort === 'depth' && !notesGone;
 
   // Jméno u dna sloupce (dávka A): pod nejhlubší událostí, svisle jako jméno nahoře; vynechá se, kde by
   // narazilo na mýtické kroužky nebo spodek grafu.
@@ -766,7 +783,7 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
 
             {/* řez napříč: linka přes všechny sloupce a značky událostí v té hloubce */}
             {slice ? (
-              <g className="dt-slice" aria-hidden="true">
+              <g className={`dt-slice${slice.pinned ? ' is-pinned' : ''}`} aria-hidden="true">
                 <line x1={g.gutter - 6} x2={layout.colsEnd} y1={slice.y} y2={slice.y} />
                 {sliceHits.map((h, i) => (
                   <circle key={i} cx={(layout.xs.get(h.w.id) ?? 0) + g.col / 2} cy={h.y} r={compact ? 3.4 : 4.6} />
@@ -783,10 +800,12 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
                   y={g.top}
                   width={side === 'l' ? g.gutter - 8 : g.right - 2}
                   height={MEASURED_HEIGHT}
-                  onPointerMove={(e) => sliceAt(e, side)}
-                  onPointerDown={(e) => sliceAt(e, side)}
+                  onPointerMove={(e) => {
+                    if (e.pointerType === 'mouse' && !slice?.pinned) sliceAt(e, side);
+                  }}
+                  onPointerDown={(e) => sliceAt(e, side, true)}
                   onPointerLeave={(e) => {
-                    if (e.pointerType === 'mouse') setSlice(null);
+                    if (e.pointerType === 'mouse' && !slice?.pinned) setSlice(null);
                   }}
                 />
               ),
@@ -801,9 +820,12 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
           {tip ? <PartTip tip={tip} locale={locale} accent={items.find((w) => w.id === tip.id)?.accent} /> : null}
           {slice ? (
             <SliceBox
+              key={slice.pinned ? `p${Math.round(slice.y)}` : 'live'}
               years={sliceYears}
               hits={sliceHits}
               side={slice.side}
+              pinned={!!slice.pinned}
+              onClose={() => setSlice(null)}
               top={(slice.y / height) * 100}
               edge={((slice.side === 'l' ? g.gutter : layout.width - layout.colsEnd) / layout.width) * 100}
               locale={locale}
@@ -826,11 +848,17 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
   );
 }
 
-/** Řez napříč světy: hloubka a události všech světů, které v ní leží. */
+/**
+ * Řez napříč světy: hloubka a události všech světů, které v ní leží. Rámeček stojí nad linkou řezu, aby bylo
+ * vidět, co leží pod ní (kam čtenář jede dál); když se nad linku nevejde, je pod ní. Zastavený řez má křížek
+ * a rozbalí všechny události.
+ */
 function SliceBox({
   years,
   hits,
   side,
+  pinned,
+  onClose,
   top,
   edge,
   locale,
@@ -838,23 +866,45 @@ function SliceBox({
   years: number | null;
   hits: Array<{ w: DeepTimeWorld; e: DeepEvent; y: number }>;
   side: 'l' | 'r';
+  pinned: boolean;
+  onClose: () => void;
   top: number;
   edge: number;
   locale: Locale;
 }) {
   const MAX = 6;
+  const [all, setAll] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const [above, setAbove] = useState(true);
+  useLayoutEffect(() => {
+    const box = ref.current;
+    const fig = box?.parentElement;
+    if (!box || !fig) return;
+    // nad linkou jen tehdy, když se rámeček vejde nad ni na obrazovce (pod lepivý pruh)
+    const r = fig.getBoundingClientRect();
+    const lineY = r.top + (top / 100) * r.height;
+    const bar = document.querySelector('.dt-sticky')?.getBoundingClientRect().bottom ?? 0;
+    setAbove(lineY - box.offsetHeight - 14 > Math.max(bar, 0));
+  }, [top, hits.length, all]);
   const head = years === null ? uiT('deepTime.sliceBreak', locale) : `${formatDuration(roundYears(years), locale)} ${uiT('deepTime.ago', locale)}`;
+  const shown = all ? hits : hits.slice(0, MAX);
   return (
     <div
-      className={`dt-slicebox dt-slicebox--${side}`}
+      ref={ref}
+      className={`dt-slicebox dt-slicebox--${side}${above ? ' is-above' : ''}${pinned ? ' is-pinned' : ''}${all ? ' is-all' : ''}`}
       style={{ top: `${top}%`, [side === 'l' ? 'left' : 'right']: `calc(${edge}% + 0.5rem)` } as CSSProperties}
       role="status"
     >
       <p className="dt-slicebox__head">{head}</p>
+      {pinned ? (
+        <button type="button" className="dt-slicebox__close" aria-label={uiT('deepTime.sliceClose', locale)} onClick={onClose}>
+          ×
+        </button>
+      ) : null}
       {years !== null && !hits.length ? <p className="dt-slicebox__none">{uiT('deepTime.sliceNone', locale)}</p> : null}
-      {hits.length ? (
+      {shown.length ? (
         <ul>
-          {hits.slice(0, MAX).map((h, i) => (
+          {shown.map((h, i) => (
             <li key={i} style={hue(h.w.accent)}>
               <span className="dt-slicebox__name">{t(h.w.title, locale)}</span>
               <span className="dt-slicebox__text">{h.e.text}</span>
@@ -862,7 +912,15 @@ function SliceBox({
           ))}
         </ul>
       ) : null}
-      {hits.length > MAX ? <p className="dt-slicebox__more">{uiT('deepTime.sliceMore', locale).replace('{n}', String(hits.length - MAX))}</p> : null}
+      {hits.length > MAX && !all ? (
+        pinned ? (
+          <button type="button" className="dt-slicebox__more is-button" onClick={() => setAll(true)}>
+            {uiT('deepTime.sliceMore', locale).replace('{n}', String(hits.length - MAX))}
+          </button>
+        ) : (
+          <p className="dt-slicebox__more">{uiT('deepTime.sliceMore', locale).replace('{n}', String(hits.length - MAX))}</p>
+        )
+      ) : null}
     </div>
   );
 }
