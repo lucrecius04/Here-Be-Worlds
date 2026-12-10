@@ -70,7 +70,7 @@ export default function PairMap({ sorted, arch, title }: { sorted: TriadWorld[];
           <WorldLink id={w.id}>
             <span className="tg-dot" aria-hidden="true" />
             <span>
-              {t(w.title, locale)} <i>{uiT('triads.also', locale)}</i>
+              {t(w.title, locale)} <i>{uiT('triads.borderline', locale)}</i>
             </span>
           </WorldLink>
         </li>
@@ -149,13 +149,22 @@ export default function PairMap({ sorted, arch, title }: { sorted: TriadWorld[];
         </table>
       </div>
 
+      <p className="tp-legend">
+        <span>
+          <span className="tp-legend__dot" aria-hidden="true" /> {uiT('triads.legendMain', locale)}
+        </span>
+        <span>
+          <span className="tp-legend__dot is-also" aria-hidden="true" /> <i>{uiT('triads.borderline', locale)}</i>: {uiT('triads.legendAlso', locale)}
+        </span>
+      </p>
+
       {/* telefon: tahy od nejčastějšího */}
       <ol className="tp-list">
         {[...shared, ...(more ? single : [])].map((p) => (
           <li key={`${p.r}|${p.c}`} className="tp-pair">
             <p className="tp-pair__path">
               <TypeLink part="sin" id={p.r} glyph />
-              <span className="tp-pair__to" aria-hidden="true" />
+              <span className="tp-pair__and">{uiT('triads.and', locale)}</span>
               <TypeLink part="dilemma" id={p.c} glyph />
               <span className="tp-n">{p.cell.main.length}</span>
             </p>

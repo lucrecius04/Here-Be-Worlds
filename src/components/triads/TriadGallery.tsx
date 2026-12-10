@@ -7,7 +7,7 @@ import MysterySection, { MYSTERIES_ID } from './MysterySection';
 import PairMap, { PAIRS_ID } from './PairMap';
 import TriadSheet from './TriadSheet';
 import { TypeGlyph } from './glyphs';
-import { AlsoMain, Gallery, TriadFigure, TypeHead, TypeLink as TypeLinkPlain, WorldLink, typeAnchor, type GalleryCtx } from './parts';
+import { AlsoGroupHead, AlsoMain, AlsoReach, Gallery, TriadFigure, TypeHead, WorldLink, typeAnchor, type GalleryCtx } from './parts';
 import { hueVars, type GalleryLegend, type TriadChapter, type TriadWorld, type TypeFacts } from './shared';
 import '../../styles/triads.css';
 
@@ -253,12 +253,13 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts }:
                             <p className="tg-entry__text">{t(w[s.text], locale)}</p>
                             {also ? (
                               <p className="tg-entry__also">
-                                {uiT('triads.also', locale)}: <TypeLinkPlain part={s.part} id={also} />
+                                <AlsoReach part={s.part} also={also} />
                               </p>
                             ) : null}
                           </li>
                         );
                       })}
+                      {alsoHere.length ? <AlsoGroupHead /> : null}
                       {alsoHere.map((w) => (
                         <li key={`also-${w.id}`} className={`tg-entry tg-entry--also${dim(w) ? ' is-dim' : ''}`} style={hueVars(w.accent)}>
                           <p className="tg-entry__world">

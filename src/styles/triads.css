@@ -301,7 +301,7 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
 
 /* ---------- oddíl ---------- */
 .tg-section {
-  margin-top: 3.5rem;
+  margin-top: 5rem;
   scroll-margin-top: var(--tg-scroll);
 }
 
@@ -310,10 +310,14 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
   padding-top: 1.25rem;
   border-top: 2px solid var(--color-ink);
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-size: clamp(2.3rem, 3.6vw, 3.2rem);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.02em;
+}
+
+.tg-section__title {
+  margin-bottom: 2rem;
 }
 
 /* ---------- Od viny k otázce: mřížka hřích × dilema ---------- */
@@ -547,6 +551,35 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
   opacity: 0.28;
 }
 
+/* legenda pod mřížkou: plný čtvereček = svět, prázdný = hraniční případ */
+.tp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.75rem;
+  margin: 0.9rem 0 0;
+  font: var(--tg-label);
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.tp-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tp-legend__dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--color-ink-muted);
+}
+
+.tp-legend__dot.is-also {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--color-ink-muted);
+}
+
 /* telefon: seznam tahů */
 .tp-list,
 .tp-more {
@@ -647,11 +680,18 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
 .tg-type {
   position: relative;
   display: grid;
-  grid-template-columns: 17rem minmax(0, 1fr);
+  grid-template-columns: 18rem minmax(0, 1fr);
   column-gap: 3rem;
-  padding: 2rem 0 2.25rem;
-  border-top: 1px solid var(--color-ink);
+  padding: 1.5rem 0 2.75rem;
   scroll-margin-top: var(--tg-scroll);
+}
+
+/* hlava typu jako deska spisu: tón pásu, silná tušová linka nahoře (2026-12-10, majitel: oddělit) */
+.tg-type__head {
+  padding: 0.9rem 1.25rem 1.4rem;
+  background: var(--color-band);
+  border-top: 3px solid var(--color-ink);
+  --tg-glyph-bg: var(--color-band);
 }
 
 /* příchod z odkazu: typ se krátce podbarví (jako heslo ve Faktografii) */
@@ -676,19 +716,23 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
   align-self: start;
 }
 
+.tg-list {
+  padding-top: 0;
+}
+
 .tg-type__toggle {
   display: none;
 }
 
 .tg-glyph--head {
-  width: 2.6rem;
-  height: 2.6rem;
-  margin-bottom: 0.7rem;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin: 0 0 0.55rem -0.15rem;
 }
 
 .tg-glyph--head.is-wide {
-  height: 1.9rem;
-  margin-top: 0.35rem;
+  height: 2.3rem;
+  margin: 0.45rem 0 0.95rem -0.1rem;
 }
 
 .tg-type__kicker {
@@ -700,7 +744,7 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
 .tg-type__name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -746,7 +790,7 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
   list-style: none;
   margin: 0;
   padding: 0.85rem 0 0;
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
   display: grid;
   gap: 0.45rem;
   font-family: var(--font-text);
@@ -870,7 +914,7 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
 
 .tg-monster__glyph .sg-fill,
 .tg-monster__glyph .sg-fill.sg-line {
-  fill: var(--color-paper);
+  fill: var(--tg-glyph-bg, var(--color-paper));
 }
 
 .tg-monster__glyph .sg-dash {
@@ -938,6 +982,28 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
 }
 
 .tg-entry__also .tg-typelink {
+  color: var(--color-ink-muted);
+}
+
+/* hraniční případy: vlastní skupina na konci typu s nadpisem, čárkovaná linka a tlumený text */
+.tg-alsohead {
+  grid-column: 1 / -1;
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px dashed color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+.tg-alsohead__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.tg-alsohead__note {
+  margin: 0.15rem 0 0;
+  font: var(--tg-label);
+  font-size: 0.875rem;
   color: var(--color-ink-muted);
 }
 
@@ -1226,16 +1292,18 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
 }
 
 /* ---------- list triády světa ---------- */
-html.tg-sheet-open {
-  overflow: hidden;
-}
+/* posun stránky zamyká list jen na telefonu (viz dole) */
 
 .ts-layer {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: color-mix(in srgb, var(--color-night) 28%, transparent);
-  animation: ts-fade 0.18s ease-out;
+  /* na počítači list nic neblokuje: stránka pod ním se dál posouvá a kliká (majitel 2026-12-10) */
+  pointer-events: none;
+}
+
+.ts-layer > .ts-panel {
+  pointer-events: auto;
 }
 
 @keyframes ts-fade {
@@ -1246,19 +1314,28 @@ html.tg-sheet-open {
 
 .ts-panel {
   position: absolute;
-  top: 0;
+  top: var(--site-header-height, 0);
   right: 0;
   bottom: 0;
   width: min(30rem, 100%);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 2.25rem 2.25rem 2.5rem;
+  padding: 0 2rem 2.5rem;
   background: var(--color-paper);
-  border-left: 1px solid var(--color-line);
-  border-top: 4px solid var(--tg-hue);
+  border-left: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+  box-shadow: -1.5rem 0 2.5rem -2rem color-mix(in srgb, var(--color-night) 45%, transparent);
   outline: none;
   animation: ts-in 0.24s cubic-bezier(0.2, 0.7, 0.2, 1);
   --tg-glyph-bg: var(--color-paper);
+  --tg-vertex: var(--tg-hue);
+}
+
+/* hlava listu na tónu pásu s linkou v barvě archetypu */
+.ts-head {
+  margin: 0 -2rem;
+  padding: 1.6rem 4rem 1.4rem 2rem;
+  background: var(--color-band);
+  border-top: 4px solid var(--tg-hue);
 }
 
 @keyframes ts-in {
@@ -1287,7 +1364,7 @@ html.tg-sheet-open {
 }
 
 .ts-kicker {
-  margin: 0 2.5rem 0.35rem 0;
+  margin: 0 0 0.35rem;
   font: var(--tg-label);
   color: var(--color-ink-muted);
 }
@@ -1303,32 +1380,33 @@ html.tg-sheet-open {
 
 .ts-parts {
   list-style: none;
-  margin: 1.5rem 0 0;
+  margin: 0;
   padding: 0;
 }
 
 .ts-part {
   display: grid;
-  grid-template-columns: 1.9rem minmax(0, 1fr);
-  gap: 0.85rem;
-  padding: 1.1rem 0 1.15rem;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: 1.4rem 0 1.5rem;
+}
+
+.ts-part + .ts-part {
   border-top: 1px solid var(--color-line);
 }
 
-.ts-part:first-child {
-  border-top-color: var(--color-ink);
-}
-
 .ts-part__mark {
-  width: 1.9rem;
-  height: 1.9rem;
-  margin-top: 0.1rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-top: -0.2rem;
 }
 
 .ts-part__kicker {
   margin: 0;
-  font: var(--tg-label);
-  color: var(--color-ink-muted);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .ts-part__text {
@@ -1351,7 +1429,10 @@ html.tg-sheet-open {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.3rem 1rem;
-  margin: 0.55rem 0 0;
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-band);
+  border-left: 3px solid var(--color-ink);
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
@@ -1393,16 +1474,21 @@ html.tg-sheet-open {
 }
 
 .ts-block {
-  padding: 1rem 0 0.25rem;
-  border-top: 1px solid var(--color-line);
+  padding: 1.1rem 0 0.4rem;
+  border-top: 2px solid var(--color-ink);
   display: grid;
-  gap: 0.55rem;
+  gap: 0.6rem;
+}
+
+.ts-block + .ts-block {
+  border-top-width: 1px;
 }
 
 .ts-block__label {
   margin: 0;
-  font: var(--tg-label);
-  color: var(--color-ink-muted);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .ts-worlds {
@@ -1592,21 +1678,14 @@ html.tg-sheet-open {
     border-bottom: 0;
   }
 
-  .tp-pair__to {
-    width: 1.1rem;
-    height: 1px;
-    background: var(--color-ink);
-    position: relative;
+  .tp-pair__and {
+    font: var(--tg-label);
+    font-weight: 400;
+    color: var(--color-ink-muted);
   }
 
-  .tp-pair__to::after {
-    content: '';
-    position: absolute;
-    right: 0;
-    top: -3px;
-    border: 3.5px solid transparent;
-    border-left: 5px solid var(--color-ink);
-    border-right: 0;
+  .tp-legend {
+    margin: 0 0 0.75rem;
   }
 
   .tp-pair .tp-n {
@@ -1659,7 +1738,14 @@ html.tg-sheet-open {
   .tg-type {
     display: block;
     padding: 0.9rem 0 1rem;
-    border-top-color: var(--color-line);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .tg-type__head {
+    padding: 0;
+    background: none;
+    border-top: 0;
+    --tg-glyph-bg: var(--color-paper);
   }
 
   .tg-type__head {
@@ -1758,16 +1844,32 @@ html.tg-sheet-open {
     gap: 1.25rem;
   }
 
-  /* list triády zespodu */
+  /* list triády zespodu: na telefonu překryje stránku a posun pod ním stojí */
+  html.tg-sheet-open {
+    overflow: hidden;
+  }
+
+  .ts-layer {
+    pointer-events: auto;
+    background: color-mix(in srgb, var(--color-night) 30%, transparent);
+    animation: ts-fade 0.18s ease-out;
+  }
+
   .ts-panel {
     top: auto;
     left: 0;
     width: 100%;
     max-height: 88vh;
     max-height: 88dvh;
-    padding: 1.75rem 1.25rem 2rem;
+    padding: 0 1.25rem 2rem;
     border-left: 0;
+    box-shadow: none;
     animation-name: ts-up;
+  }
+
+  .ts-head {
+    margin: 0 -1.25rem;
+    padding: 1.3rem 3.5rem 1.1rem 1.25rem;
   }
 
   @keyframes ts-up {
@@ -1803,4 +1905,8 @@ html.tg-sheet-open {
   .ts-layer {
     display: none;
   }
+}
+
+.ts-close {
+  z-index: 1;
 }

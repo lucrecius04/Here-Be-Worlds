@@ -6,7 +6,7 @@ import { MYSTERY_HOLDERS, WORLD_TRIAD_TYPES, alsoOf, type TriadPart } from '../.
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import { HolderIcon } from './HolderIcon';
 import { TriadGlyph } from './glyphs';
-import { PART_LABEL, TypeLink, WorldLink, useGallery } from './parts';
+import { AlsoReach, PART_LABEL, TypeLink, WorldLink, useGallery } from './parts';
 import { hueVars } from './shared';
 
 /**
@@ -64,7 +64,6 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
         ref={panel}
         className="ts-panel"
         role="dialog"
-        aria-modal="true"
         aria-label={uiT('triads.sheetLabel', locale).replace('{name}', t(world.title, locale))}
         tabIndex={-1}
         style={hueVars(world.accent)}
@@ -73,11 +72,13 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
         <button type="button" className="ts-close" onClick={onClose} aria-label={uiT('triads.sheetClose', locale)}>
           ×
         </button>
-        <p className="ts-kicker">
-          {chapter ? t(chapter.title, locale) : null}
-          {world.profile ? <> · {t(world.profile, locale)}</> : null}
-        </p>
-        <h2 className="ts-title">{t(world.title, locale)}</h2>
+        <div className="ts-head">
+          <p className="ts-kicker">
+            {chapter ? t(chapter.title, locale) : null}
+            {world.profile ? <> · {t(world.profile, locale)}</> : null}
+          </p>
+          <h2 className="ts-title">{t(world.title, locale)}</h2>
+        </div>
 
         <ol className="ts-parts">
           {parts.map(({ part, text, type, anchor }) => {
@@ -86,13 +87,13 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
               <li key={part} className="ts-part">
                 <TriadGlyph part={part} className="tg-triad ts-part__mark" />
                 <div className="ts-part__body">
-                  <p className="ts-part__kicker">{uiT(PART_LABEL[part], locale)}</p>
+                  <h3 className="ts-part__kicker">{uiT(PART_LABEL[part], locale)}</h3>
                   <p className={`ts-part__text${part === 'mystery' ? ' is-question' : ''}`}>{t(text, locale)}</p>
                   <p className="ts-part__type">
                     <TypeLink part={part} id={type} glyph />
                     {also ? (
                       <span className="ts-part__also">
-                        {uiT('triads.also', locale)}: <TypeLink part={part} id={also} />
+                        <AlsoReach part={part} also={also} />
                       </span>
                     ) : null}
                     {part === 'mystery' && holder ? (

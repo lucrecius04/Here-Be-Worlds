@@ -11,7 +11,7 @@ import {
   type TriadType,
 } from '../../lib/triad-types';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
-import { TypeArt, TypeGlyph } from './glyphs';
+import { PartArt, TypeGlyph } from './glyphs';
 import { typeInsights, zPrep, type Insight } from './insight';
 import type { GalleryLegend, TriadChapter, TriadWorld, TypeFacts } from './shared';
 
@@ -85,12 +85,6 @@ export function TypeLink({ part, id, glyph = false }: { part: TriadPart; id: str
 export function TriadFigure({ targets }: { targets: Record<TriadPart, string> }) {
   const locale = useLocale();
   const P = { sin: [34, 128], dilemma: [206, 128], mystery: [120, 24] } as const;
-  const mid = (a: readonly number[], b: readonly number[]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-  const chevron = (a: readonly number[], b: readonly number[]) => {
-    const [mx, my] = mid(a, b);
-    const ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
-    return <path d="M-4 -4 L2 0 L-4 4" transform={`translate(${mx} ${my}) rotate(${ang.toFixed(1)})`} />;
-  };
   const label = (part: TriadPart, note: string) => (
     <a className={`tg-fig__label tg-fig__label--${part}`} href={`#${targets[part]}`}>
       <span className="tg-fig__name">{uiT(PART_LABEL[part], locale)}</span>
@@ -101,10 +95,6 @@ export function TriadFigure({ targets }: { targets: Record<TriadPart, string> })
     <figure className="tg-fig" aria-hidden="false">
       <svg className="tg-fig__svg" viewBox="0 0 240 152" aria-hidden="true">
         <path className="tg-fig__edge" d={`M${P.sin.join(' ')}L${P.dilemma.join(' ')}L${P.mystery.join(' ')}Z`} />
-        <g className="tg-fig__dir">
-          {chevron(P.sin, P.dilemma)}
-          {chevron(P.dilemma, P.mystery)}
-        </g>
         {(Object.keys(P) as TriadPart[]).map((part) => (
           <g key={part} className="tg-fig__vertex" transform={`translate(${P[part][0]} ${P[part][1]})`}>
             <circle r="15" />
@@ -119,12 +109,11 @@ export function TriadFigure({ targets }: { targets: Record<TriadPart, string> })
   );
 }
 
-/* uvnitř vrcholu jeden typický znak části: pro hřích kapka, pro dilema dvojice, pro tajemství záře */
+/* uvnitř vrcholu znak části: zlom, rozcestí, klíčová dírka (jiné než znaky typů) */
 function TypeGlyphCenter({ part }: { part: TriadPart }) {
-  const id = part === 'sin' ? 'krev-v-zakladech' : part === 'dilemma' ? 'udrzet-nebo-skoncit' : 'sila-bez-jmena';
   return (
     <g transform="translate(-10 -10) scale(0.625)" className="tg-fig__glyph">
-      <TypeArt id={id} />
+      <PartArt part={part} />
     </g>
   );
 }
@@ -252,8 +241,25 @@ export function TypeHead({
   );
 }
 
-/** „také, hlavně X“ u světa, který do typu patří jen hraničně */
+/** „Patří hlavně k typu X“ u světa, který do typu patří jen hraničně */
 export function AlsoMain({ part, main }: { part: TriadPart; main: string }) {
   const locale = useLocale();
   return <>{fill(uiT('triads.alsoMain', locale), { x: <TypeLink part={part} id={main} /> })}</>;
+}
+
+/** „Sahá i k typu Y“ u světa, který má hraniční typ jinde */
+export function AlsoReach({ part, also }: { part: TriadPart; also: string }) {
+  const locale = useLocale();
+  return <>{fill(uiT('triads.alsoReach', locale), { x: <TypeLink part={part} id={also} /> })}</>;
+}
+
+/** nadpis skupiny hraničních případů na konci typu */
+export function AlsoGroupHead() {
+  const locale = useLocale();
+  return (
+    <li className="tg-alsohead" aria-hidden="false">
+      <p className="tg-alsohead__title">{uiT('triads.alsoGroup', locale)}</p>
+      <p className="tg-alsohead__note">{uiT('triads.alsoGroupNote', locale)}</p>
+    </li>
+  );
 }

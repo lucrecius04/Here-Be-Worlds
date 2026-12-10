@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
@@ -6,7 +6,7 @@ import { MYSTERY_HOLDERS, MYSTERY_KINDS, WORLD_TRIAD_TYPES, mysteryAnchor } from
 import { hueVars, type TriadWorld } from './shared';
 import { HolderIcon } from './HolderIcon';
 import { TypeGlyph } from './glyphs';
-import { AlsoMain, TypeHead, TypeLink, WorldLink, typeAnchor, useGallery } from './parts';
+import { AlsoGroupHead, AlsoMain, AlsoReach, TypeHead, WorldLink, typeAnchor, useGallery } from './parts';
 import '../../styles/triads.css';
 
 /**
@@ -116,7 +116,7 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
                               <a href={`#${mysteryAnchor(w.id)}`} tabIndex={off ? -1 : undefined}>
                                 <span className="tg-dot" aria-hidden="true" />
                                 {t(w.title, locale)}
-                                <i> {uiT('triads.also', locale)}</i>
+                                <i> {uiT('triads.borderline', locale)}</i>
                               </a>
                             </li>
                           ))}
@@ -156,14 +156,15 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
                 onToggle={() => onToggle(anchor)}
               />
               <ol className="tg-list un-list" id={`${anchor}-body`}>
-                {[...list, ...alsoHere].map((w) => {
+                {[...list, ...alsoHere].map((w, i) => {
                   const tt = WORLD_TRIAD_TYPES[w.id];
                   const isAlso = tt.mystery !== k.id;
                   const h = tt.holder;
                   const analysis = withBase(base, `/worlds/${w.id}/?view=analysis${w.mysteryAnchor ? `#${w.mysteryAnchor}` : ''}`);
                   return (
+                    <Fragment key={`${isAlso ? 'a-' : ''}${w.id}`}>
+                    {isAlso && i === list.length ? <AlsoGroupHead /> : null}
                     <li
-                      key={`${isAlso ? 'a-' : ''}${w.id}`}
                       id={isAlso ? undefined : mysteryAnchor(w.id)}
                       className={`tg-entry un-item${isAlso ? ' tg-entry--also' : ''}${archDim(w) ? ' is-dim' : ''}`}
                       style={hueVars(w.accent)}
@@ -187,10 +188,11 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
                         </p>
                       ) : tt.mysteryAlso ? (
                         <p className="tg-entry__also">
-                          {uiT('triads.also', locale)}: <TypeLink part="mystery" id={tt.mysteryAlso} />
+                          <AlsoReach part="mystery" also={tt.mysteryAlso} />
                         </p>
                       ) : null}
                     </li>
+                    </Fragment>
                   );
                 })}
               </ol>

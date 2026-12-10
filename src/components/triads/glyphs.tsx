@@ -29,6 +29,19 @@ const star = (cx: number, cy: number, r: number) => {
   return `M${pts.join(' L')}Z`;
 };
 
+/** Archimédova spirála od středu ven */
+function spiral(cx: number, cy: number, r: number, turns: number) {
+  const steps = Math.round(turns * 28);
+  const pts: string[] = [];
+  for (let i = 0; i <= steps; i += 1) {
+    const t = i / steps;
+    const a = t * turns * Math.PI * 2;
+    const rr = 1.6 + (r - 1.6) * t;
+    pts.push(`${(cx + rr * Math.cos(a)).toFixed(2)} ${(cy + rr * Math.sin(a)).toFixed(2)}`);
+  }
+  return `M${pts.join(' L')}`;
+}
+
 const ART: Record<string, ReactNode> = {
   /* ---------- prvotní hříchy ---------- */
   // slunce, které nesmí zapadnout: nad obzorem ho drží podpěry
@@ -93,9 +106,9 @@ const ART: Record<string, ReactNode> = {
   // srdce, nebo přístřeší
   'lidskost-nebo-preziti': (
     <>
-      <path d="M8.5 21.5C3.3 17.6 4 11.5 6.9 11.5c1.1 0 1.6 1 1.6 1.8 0-.8.5-1.8 1.6-1.8 2.9 0 3.6 6.1-1.6 10Z" {...S} />
+      <path d="M8.3 22.2C1.6 18 1.8 10.6 5.4 10.6c1.6 0 2.6 1.3 2.9 2.6.3-1.3 1.3-2.6 2.9-2.6 3.6 0 3.8 7.4-2.9 11.6Z" {...S} />
       <Slash />
-      <path d="M18 22 23.5 10 29 22ZM23.5 22v-5" {...S} />
+      <path d="M17.2 22.4 23.8 10 30.4 22.4ZM23.8 22.4v-5.6M15.8 22.4h16" {...S} />
     </>
   ),
   // oko, nebo hvězda pověsti
@@ -162,14 +175,11 @@ const ART: Record<string, ReactNode> = {
       <path d="M6.8 27.5Q16 15.6 25.2 27.5" {...S} />
     </>
   ),
-  // záře kolem prázdného středu
+  // vír: síla, kterou nikdo nepojmenoval, jen ji vidí táhnout
   'sila-bez-jmena': (
     <>
-      <circle cx="16" cy="16" r="4" {...DASH} />
-      <path
-        d="M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4M7.9 7.9l2.8 2.8M21.3 21.3l2.8 2.8M24.1 7.9l-2.8 2.8M10.7 21.3l-2.8 2.8"
-        {...S}
-      />
+      <path d={spiral(16, 16, 11.5, 2.6)} {...S} />
+      <circle cx="16" cy="16" r="1.4" {...INK} />
     </>
   ),
   // časová osa s vypadlou událostí
@@ -208,6 +218,30 @@ export function TypeGlyph({ id, className = 'tg-glyph' }: { id: string; classNam
   );
 }
 
+/* ---------- znaky tří částí triády (vrcholy v hlavičce) ----------
+   Záměrně jiné než znaky typů: zlom (prvotní hřích), rozcestí (ústřední dilema), klíčová dírka (hlavní tajemství). */
+const PART_ART: Record<TriadPart, ReactNode> = {
+  sin: (
+    <>
+      <circle cx="16" cy="16" r="10.5" {...S} />
+      <path d="M14.6 5.6 17.6 11.4 13.4 15.6 18.4 20.2 15.8 26.4" {...S} />
+    </>
+  ),
+  dilemma: (
+    <>
+      <path d="M16 27.5V17.5M16 17.5 8 6M16 17.5 24 6" {...S} />
+      <path d="M5.6 8.6 8 6l.9 3.4M26.4 8.6 24 6l-.9 3.4" {...S} />
+    </>
+  ),
+  mystery: (
+    <>
+      <circle cx="16" cy="11.6" r="5" {...S} />
+      <path d="M13.4 15.9 11.6 26.5h8.8L18.6 15.9" {...S} />
+    </>
+  ),
+};
+export const PartArt = ({ part }: { part: TriadPart }) => <>{PART_ART[part]}</>;
+
 /* ---------- znak tří vrcholů ----------
    hřích vlevo dole, dilema vpravo dole, tajemství nahoře: vina vede k otázce, otázka k mezeře */
 const V = { sin: [6, 26], dilemma: [26, 26], mystery: [16, 6.5] } as const;
@@ -221,8 +255,10 @@ export function TriadGlyph({ part, className = 'tg-triad' }: { part?: TriadPart 
           key={key}
           cx={V[key][0]}
           cy={V[key][1]}
-          r={part === key ? 3.6 : 2.6}
-          {...(part === key ? INK : { ...S, fill: 'var(--tg-glyph-bg, var(--color-paper))' })}
+          r={part === key ? 4.6 : 2.3}
+          {...(part === key
+            ? { fill: 'var(--tg-vertex, currentColor)', stroke: 'var(--tg-glyph-bg, var(--color-paper))', strokeWidth: 1.2 }
+            : { ...S, strokeWidth: 1.3, fill: 'var(--tg-glyph-bg, var(--color-paper))' })}
         />
       ))}
     </svg>
