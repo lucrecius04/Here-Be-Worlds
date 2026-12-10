@@ -177,7 +177,7 @@ export const ui: Record<Locale, UiTree> = {
       pairDilemma: 'Dilema',
       figureSin: 'co se stalo na počátku',
       figureDilemma: 'otázka, kterou svět klade',
-      figureMystery: 'mezera, která zůstane',
+      figureMystery: 'mezera, která zůstává',
       typeMap: 'Typy',
       insightHome: 'Převládá archetyp {arch}: {c} {z} {n}.',
       insightSpread: 'Napříč atlasem: v {k} {z} {total} archetypů.',

@@ -2864,6 +2864,11 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     justify-items: center;
     text-align: center;
   }
+
+  /* víc vzduchu mezi názvem na středu a otázkou pod ním */
+  .tg-type__id + .tg-type__q {
+    margin-top: 1.25rem;
+  }
 }
 
 @media (max-width: 760px) {
