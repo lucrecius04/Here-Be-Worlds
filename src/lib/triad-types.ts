@@ -14,6 +14,8 @@ export type WorldTriadTypes = {
   dilemmaAlso?: string;
   mystery: string;
   mysteryAlso?: string;
+  /** Podtyp druhu tajemství (jen u druhů, které podtypy mají). */
+  mysterySub?: string;
   holder: string;
 };
 
@@ -28,6 +30,10 @@ export const SIN_TYPES: TriadType[] = raw.sinTypes;
 export const DILEMMA_TYPES: TriadType[] = raw.dilemmaTypes;
 export const MYSTERY_KINDS: TriadType[] = raw.mysteryKinds;
 export const MYSTERY_HOLDERS: TriadType[] = raw.mysteryHolders;
+/** Podtypy dvou největších druhů tajemství (2026-12-10): Postava bez tváře a Síla bez jména se dělí na dva. */
+export type MysterySubtype = TriadType & { kind: string };
+export const MYSTERY_SUBTYPES: MysterySubtype[] = raw.mysterySubtypes;
+export const subtypesOf = (kind: string) => MYSTERY_SUBTYPES.filter((x) => x.kind === kind);
 export const WORLD_TRIAD_TYPES: Record<string, WorldTriadTypes> = raw.worlds;
 
 const byId = (list: TriadType[]) => new Map(list.map((x) => [x.id, x]));
@@ -35,6 +41,7 @@ const SIN = byId(SIN_TYPES);
 const DILEMMA = byId(DILEMMA_TYPES);
 const KIND = byId(MYSTERY_KINDS);
 const HOLDER = byId(MYSTERY_HOLDERS);
+const SUB = byId(MYSTERY_SUBTYPES);
 
 export function triadTypesOf(worldId: string) {
   const w = WORLD_TRIAD_TYPES[worldId];
@@ -46,6 +53,7 @@ export function triadTypesOf(worldId: string) {
     dilemmaAlso: w.dilemmaAlso ? DILEMMA.get(w.dilemmaAlso) : undefined,
     mystery: KIND.get(w.mystery),
     mysteryAlso: w.mysteryAlso ? KIND.get(w.mysteryAlso) : undefined,
+    mysterySub: w.mysterySub ? SUB.get(w.mysterySub) : undefined,
     holder: HOLDER.get(w.holder),
   };
 }

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
-import { MYSTERY_HOLDERS, MYSTERY_KINDS, WORLD_TRIAD_TYPES, mysteryAnchor } from '../../lib/triad-types';
+import { MYSTERY_HOLDERS, MYSTERY_KINDS, WORLD_TRIAD_TYPES, mysteryAnchor, subtypesOf } from '../../lib/triad-types';
 import { hueVars, type TriadWorld } from './shared';
 import { HolderIcon } from './HolderIcon';
 import { TypeGlyph } from './glyphs';
@@ -12,6 +12,7 @@ import '../../styles/triads.css';
 /**
  * Hlavní tajemství (dřív samostatná Mapa neznáma, od 2026-11-25 třetí oddíl Galerie triád):
  * mřížka druh tajemství × kdo drží mezeru a rejstřík tajemství. Filtr archetypu je společný pro celou galerii.
+ * Od 2026-12-10 se dvě největší druhy (Postava bez tváře, Síla bez jména) v rejstříku dělí na podtypy.
  * Od 2026-12-10 se znaky druhů, hraničními případy (čárkovaně) a mosty jinam jako u hříchů a dilemat.
  */
 type Props = { sorted: TriadWorld[]; arch: string | null; title: string; open: Set<string>; onToggle: (anchor: string) => void };
@@ -186,6 +187,7 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
           if (!list.length && !alsoHere.length) return null;
           const anchor = typeAnchor('mystery', k.id);
           const isOpen = open.has(anchor);
+          const subs = subtypesOf(k.id);
           return (
             <section key={k.id} className={`tg-type${isOpen ? ' is-open' : ''}`} id={anchor} aria-labelledby={`${anchor}-h`}>
               <TypeHead
@@ -196,8 +198,27 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
                 onToggle={() => onToggle(anchor)}
               />
               <div className="tg-type__body" id={`${anchor}-body`}>
-                <WorldsLabel />
-                <ol className="tg-list un-list">{list.map((w) => entry(w, k.id))}</ol>
+                {subs.length ? (
+                  subs.map((st) => {
+                    const group = list.filter((w) => WORLD_TRIAD_TYPES[w.id]?.mysterySub === st.id);
+                    if (!group.length) return null;
+                    return (
+                      <div key={st.id} className="tg-subgroup" id={`podtyp-${st.id}`}>
+                        <h4 className="tg-subgroup__title">
+                          {t(st.label, locale)}
+                          <span className="tg-subgroup__n">{group.length}</span>
+                        </h4>
+                        <p className="tg-subgroup__desc">{t(st.desc, locale)}</p>
+                        <ol className="tg-list un-list">{group.map((w) => entry(w, k.id))}</ol>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <>
+                    <WorldsLabel />
+                    <ol className="tg-list un-list">{list.map((w) => entry(w, k.id))}</ol>
+                  </>
+                )}
                 {alsoHere.length ? <AlsoBox list="ol">{alsoHere.map((w) => entry(w, k.id))}</AlsoBox> : null}
                 <TypeClose anchor={anchor} onClose={() => onToggle(anchor)} />
               </div>

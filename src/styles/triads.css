@@ -2595,3 +2595,60 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     color: var(--color-ink-muted);
   }
 }
+
+/* Podtypy tajemství (2026-12-10): Postava bez tváře a Síla bez jména se v rejstříku dělí na dva podtypy,
+   každý s nadpisem, počtem a jednou větou; v listu světa podtyp vedle druhu. */
+.tg-subgroup + .tg-subgroup {
+  margin-top: 2.4rem;
+}
+
+.tg-subgroup__title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  padding-top: 0.7rem;
+  border-top: 2px solid var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.tg-subgroup__n {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.tg-subgroup__desc {
+  margin: 0.2rem 0 1.2rem;
+  font: var(--tg-label);
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+.ts-part__sub {
+  font: var(--tg-label);
+  font-size: 0.875rem;
+  color: var(--color-ink);
+}
+
+@media (max-width: 760px) {
+  .tg-type.is-open .tg-subgroup:first-child {
+    margin-top: 1.4rem;
+  }
+
+  .tg-subgroup + .tg-subgroup {
+    margin-top: 1.8rem;
+  }
+
+  .tg-subgroup__title {
+    font-size: 1.125rem;
+  }
+
+  .tg-subgroup__desc {
+    margin-bottom: 0.4rem;
+  }
+}

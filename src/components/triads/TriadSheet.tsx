@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
-import { MYSTERY_HOLDERS, WORLD_TRIAD_TYPES, alsoOf, type TriadPart } from '../../lib/triad-types';
+import { MYSTERY_HOLDERS, MYSTERY_SUBTYPES, WORLD_TRIAD_TYPES, alsoOf, type TriadPart } from '../../lib/triad-types';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import { HolderIcon } from './HolderIcon';
 import { TriadGlyph } from './glyphs';
@@ -37,6 +37,7 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
   const pairOnly = samePair.filter((w) => !sameTriad.includes(w));
   const monsters = legends.filter((l) => l.worlds.includes(id));
   const holder = MYSTERY_HOLDERS.find((h) => h.id === tt.holder);
+  const sub = MYSTERY_SUBTYPES.find((x) => x.id === tt.mysterySub);
   const analysis = (anchor?: string | null) => withBase(base, `/worlds/${id}/?view=analysis${anchor ? `#${anchor}` : ''}`);
 
   const parts: { part: TriadPart; text: typeof world.originalSin; type: string; anchor?: string | null }[] = [
@@ -91,6 +92,7 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
                   <p className={`ts-part__text${part === 'mystery' ? ' is-question' : ''}`}>{t(text, locale)}</p>
                   <p className="ts-part__type">
                     <TypeLink part={part} id={type} glyph />
+                    {part === 'mystery' && sub ? <span className="ts-part__sub">{t(sub.label, locale)}</span> : null}
                     {part === 'mystery' && holder ? (
                       <span className="ts-part__holder">
                         <HolderIcon id={holder.id} />

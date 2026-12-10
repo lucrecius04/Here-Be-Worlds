@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { worlds } from './worlds';
-import { DILEMMA_TYPES, MYSTERY_HOLDERS, MYSTERY_KINDS, SIN_TYPES, WORLD_TRIAD_TYPES } from './triad-types';
+import { DILEMMA_TYPES, MYSTERY_HOLDERS, MYSTERY_KINDS, MYSTERY_SUBTYPES, SIN_TYPES, WORLD_TRIAD_TYPES, subtypesOf } from './triad-types';
 
 describe('roztřídění triád (data/meta/triad-types.json)', () => {
   const published = worlds.filter((w) => !w.draft).map((w) => w.id);
@@ -36,5 +36,17 @@ describe('roztřídění triád (data/meta/triad-types.json)', () => {
     expect(DILEMMA_TYPES.filter((x) => !used('dilemma').has(x.id))).toEqual([]);
     expect(MYSTERY_KINDS.filter((x) => !used('mystery').has(x.id))).toEqual([]);
     expect(MYSTERY_HOLDERS.filter((x) => !used('holder').has(x.id))).toEqual([]);
+  });
+
+  it('podtypy tajemství: svět druhu s podtypy má podtyp téhož druhu, ostatní žádný; žádný podtyp prázdný', () => {
+    const kinds = new Set(MYSTERY_KINDS.map((k) => k.id));
+    for (const st of MYSTERY_SUBTYPES) expect(kinds.has(st.kind), st.id).toBe(true);
+    for (const [id, w] of Object.entries(WORLD_TRIAD_TYPES)) {
+      const subs = subtypesOf(w.mystery);
+      if (subs.length) expect(subs.some((x) => x.id === w.mysterySub), `${id} mysterySub`).toBe(true);
+      else expect(w.mysterySub, `${id} mysterySub navíc`).toBeUndefined();
+    }
+    const used = new Set(Object.values(WORLD_TRIAD_TYPES).map((w) => w.mysterySub));
+    expect(MYSTERY_SUBTYPES.filter((x) => !used.has(x.id))).toEqual([]);
   });
 });
