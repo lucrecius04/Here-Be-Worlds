@@ -114,6 +114,9 @@ export const ui: Record<Locale, UiTree> = {
       compassBand: 'Který svět je tvůj?',
       sinShort: 'Hřích',
       readTrail: 'Číst esej',
+      avgPick: 'průměr výběru',
+      avgAtlas: 'průměr celého atlasu',
+      worldOfDay: 'Svět dne',
       dilemmaShort: 'Dilema',
     },
     home2: {
@@ -1250,6 +1253,9 @@ Berte prosím tento atlas jako skromnou poctu všem scenáristům, designérům 
       compassBand: 'Which world is yours?',
       sinShort: 'Sin',
       readTrail: 'Read the essay',
+      avgPick: 'selection average',
+      avgAtlas: 'whole-atlas average',
+      worldOfDay: 'World of the day',
       dilemmaShort: 'Dilemma',
     },
     home2: {

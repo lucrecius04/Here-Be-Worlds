@@ -23,6 +23,7 @@ type Props = {
   themeLabels: Record<string, LocalizedString>;
   accent?: { light: string; dark: string };
   isNew?: boolean;
+  isFeatured?: boolean;
 };
 
 /** Ikona Srovnat: dva kruhy jako v hlavičce stránky světa. */
@@ -47,11 +48,25 @@ export function NewStar({ locale }: { locale: Locale }) {
   );
 }
 
+/** Svět dne: zlatý maják jako na Moři světů a na titulní straně. */
+export function FeaturedMark({ locale }: { locale: Locale }) {
+  return (
+    <span className="catalog-card__day">
+      <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+        <path className="catalog-card__day-tower" d="M5.6 13 6.2 6h1.6l.6 7Z" />
+        <path className="catalog-card__day-lamp" d="M5.7 3.4h2.6V6H5.7Z" />
+        <path className="catalog-card__day-ray" d="M4.6 4.1 1 2.8M4.6 5.3 1 6.6M9.4 4.1 13 2.8M9.4 5.3 13 6.6" />
+      </svg>
+      {uiT('atlasPage.worldOfDay', locale)}
+    </span>
+  );
+}
+
 /**
  * Karta světa v katalogu (přestavba 2026-12-10): kresba světa nahoře, profil archetypu a vesmír, název, celé jádro,
  * typ prvotního hříchu a ústředního dilematu (odkazy do Galerie triád) a témata (odkazy na stránky témat).
  */
-export default function CatalogWorldCard({ world, facts, locale, base, themeLabels, accent, isNew = false }: Props) {
+export default function CatalogWorldCard({ world, facts, locale, base, themeLabels, accent, isNew = false, isFeatured = false }: Props) {
   const genre = t(world.metadata.genreProfile, locale);
   const universe = world.universe?.[0] ? t(world.universe[0], locale) : '';
   const tag = [genre, universe].filter(Boolean).join(' · ');
@@ -66,7 +81,7 @@ export default function CatalogWorldCard({ world, facts, locale, base, themeLabe
     : undefined;
 
   return (
-    <article className={`catalog-card${image ? ' has-image' : ''}`} style={hueVars}>
+    <article className={`catalog-card${image ? ' has-image' : ''}${isFeatured ? ' is-featured' : ''}`} style={hueVars}>
       <a className="catalog-card__body" href={href}>
         {image ? (
           <span className="catalog-card__art" aria-hidden="true">
@@ -90,6 +105,7 @@ export default function CatalogWorldCard({ world, facts, locale, base, themeLabe
         <span className="catalog-card__meta">
           {tag ? <span className="catalog-card__tag">{tag}</span> : null}
           {isNew ? <NewStar locale={locale} /> : null}
+          {isFeatured ? <FeaturedMark locale={locale} /> : null}
         </span>
         <h3 className="catalog-card__title">{title}</h3>
         <p className="catalog-card__core">{t(world.core, locale)}</p>
@@ -117,6 +133,17 @@ export default function CatalogWorldCard({ world, facts, locale, base, themeLabe
               <dt>{uiT('card.centralDilemma', locale)}</dt>
               <dd>
                 <a href={withBase(base, `${GALLERY_PATH}#${facts.dilemma.id}`)}>{t(facts.dilemma.label, locale)}</a>
+              </dd>
+            </div>
+          ) : null}
+          {facts.memoryLabel || facts.myth ? (
+            <div className="catalog-card__memory">
+              <dt>{uiT('atlasPage.memory', locale)}</dt>
+              <dd>
+                <a href={withBase(base, `/worlds/${world.id}/#hlubina-sveta`)}>
+                  {facts.memoryLabel ? t(facts.memoryLabel, locale) : uiT('atlasPage.mythOnly', locale)}
+                  {facts.memoryLabel && facts.myth ? <span className="catalog-card__myth">{` · ${uiT('atlasPage.mythOnly', locale)}`}</span> : null}
+                </a>
               </dd>
             </div>
           ) : null}

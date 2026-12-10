@@ -18,13 +18,13 @@ import { countWord, t, uiT, worldCountLabel, type Locale } from '../../lib/i18n'
 import CatalogWorldCard from './CatalogWorldCard';
 import AtlasRows from './AtlasRows';
 import AtlasSea, { type SeaWorldInfo } from './AtlasSea';
-import AxisRange from './AxisRange';
+import AtlasProfile from './AtlasProfile';
 import { withBase } from '../../lib/base-url';
 import { themePath } from '../../lib/themes';
 import WorldCompass from './WorldCompass';
 import { TRAILS, trailBySlug } from '../../lib/trails';
 import { latestAdded } from '../../lib/atlas-news';
-import { axisSpread, meanAxes } from '../../lib/chapter-portrait';
+import { featuredWorldIndex } from '../../lib/calendar';
 import type { AtlasIsland, AtlasRegion, AtlasType, AtlasWorld } from '../../lib/atlas-facts';
 import {
   filterDefs,
@@ -126,6 +126,11 @@ export default function AtlasExplorer({
   const [moreOpen, setMoreOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const ready = useRef(false);
+  // Svět dne jako na titulní straně (počítá se v prohlížeči podle dnešního dne, stejné pořadí světů)
+  const [featuredId, setFeaturedId] = useState<string | null>(null);
+  useEffect(() => {
+    if (worlds.length) setFeaturedId(worlds[featuredWorldIndex(worlds.length, new Date())].id);
+  }, [worlds]);
   const tabsRef = useRef<HTMLDivElement>(null);
   const [tabEdges, setTabEdges] = useState('');
 
@@ -354,6 +359,7 @@ export default function AtlasExplorer({
           themeLabels={themeLabels}
           accent={accentOf(world)}
           isNew={newIds.has(world.id)}
+          isFeatured={featuredId === world.id}
         />
       ))}
     </div>
@@ -381,6 +387,7 @@ export default function AtlasExplorer({
         </nav>
       </header>
       <section className="catalog atlas-catalog" id="catalog-results" aria-label={uiT('home.catalog', locale)}>
+        <div className="atlas-console">
         <div className={`atlas-tabs${tabEdges}`} ref={tabsRef} role="group" aria-label={uiT('filter.chapter', locale)}>
           <button type="button" className={`atlas-tab${chapterId ? '' : ' is-on'}`} aria-pressed={!chapterId} onClick={() => setChapterId('')}>
             {uiT('atlasPage.allTab', locale)}
@@ -440,10 +447,10 @@ export default function AtlasExplorer({
             </div>
             {TOP.map((k) => field(k))}
             <div className="atlas-filters__extra-toggle">
-              <button type="button" className="catalog-toolbar__toggle" aria-expanded={moreOpen} aria-controls="atlas-extra" onClick={() => setMoreOpen((o) => !o)}>
-                {uiT('home.moreFilters', locale)}
-                {extraCount ? ` (${extraCount})` : ''}
-                <span aria-hidden="true">{moreOpen ? ' −' : ' +'}</span>
+              <button type="button" className={`atlas-more${moreOpen ? ' is-open' : ''}`} aria-expanded={moreOpen} aria-controls="atlas-extra" onClick={() => setMoreOpen((o) => !o)}>
+                <span className="atlas-more__sign" aria-hidden="true" />
+                <span className="atlas-more__text">{uiT('home.moreFilters', locale)}</span>
+                {extraCount ? <span className="atlas-more__count">{extraCount}</span> : null}
               </button>
             </div>
             <div className={`atlas-extra${moreOpen ? ' is-open' : ''}`} id="atlas-extra">
@@ -503,13 +510,13 @@ export default function AtlasExplorer({
                 <span aria-hidden="true" className="atlas-chip__x">×</span>
               </button>
             ))}
-            {chips.length > 1 ? (
-              <button type="button" className="catalog-status__clear" onClick={clearFilters}>
-                {uiT('atlasPage.clearAll', locale)}
-              </button>
-            ) : null}
+            <button type="button" className="atlas-chips__clear" onClick={clearFilters}>
+              {uiT('atlasPage.clearAll', locale)}
+            </button>
           </div>
         ) : null}
+
+        </div>
 
         {activeChapter ? (
           <p className="atlas-note" style={{ '--chapter-hue-light': activeChapter.accent.light, '--chapter-hue-dark': activeChapter.accent.dark } as CSSProperties}>
@@ -536,7 +543,7 @@ export default function AtlasExplorer({
           </p>
         ) : null}
 
-        {anyFilter && filtered.length >= 2 ? <Summary list={filtered} all={worlds} themeLabels={themeLabels} skipTheme={filters.theme} base={baseUrl} locale={locale} /> : null}
+        {anyFilter && filtered.length >= 2 ? <Summary list={filtered} all={worlds} accentOf={accentOf} themeLabels={themeLabels} skipTheme={filters.theme} base={baseUrl} locale={locale} /> : null}
 
         {filtered.length === 0 ? (
           <div className="catalog-empty">
@@ -572,7 +579,7 @@ export default function AtlasExplorer({
                   {shownView !== 'rejstrik' ? <div className="atlas-results__cards">{renderCards(group.worlds)}</div> : null}
                   {shownView !== 'obrazy' ? (
                     <div className="atlas-results__rows">
-                      <AtlasRows worlds={group.worlds} facts={facts} accentOf={accentOf} newIds={newIds} base={baseUrl} locale={locale} head={gi === 0} />
+                      <AtlasRows worlds={group.worlds} facts={facts} accentOf={accentOf} newIds={newIds} featuredId={featuredId} base={baseUrl} locale={locale} head={gi === 0} />
                     </div>
                   ) : null}
                 </section>
@@ -604,6 +611,7 @@ export default function AtlasExplorer({
 function Summary({
   list,
   all,
+  accentOf,
   themeLabels,
   skipTheme,
   base,
@@ -611,14 +619,13 @@ function Summary({
 }: {
   list: World[];
   all: World[];
+  accentOf: (w: World) => { light: string; dark: string };
   themeLabels: Record<string, LocalizedString>;
   /** Téma, podle kterého se filtruje (to je ve výběru vždy, nejčastějším ho nejmenovat). */
   skipTheme?: string;
   base: string;
   locale: Locale;
 }) {
-  const spread = axisSpread(list);
-  const reference = meanAxes(all) as unknown as Record<string, number>;
   const archetypes = new Set(list.map((w) => w.chapterId)).size;
   const themeCounts = new Map<string, number>();
   for (const w of list) for (const th of w.themes) if (th !== skipTheme) themeCounts.set(th, (themeCounts.get(th) ?? 0) + 1);
@@ -636,9 +643,8 @@ function Summary({
             <a href={withBase(base, themePath(top[0]))}>{t(themeLabels[top[0]], locale)}</a> ({top[1]})
           </p>
         ) : null}
-        <p className="atlas-summary__ref">{uiT('atlasPage.summaryRef', locale)}</p>
       </div>
-      {spread ? <AxisRange spread={spread} locale={locale} reference={reference} /> : null}
+      <AtlasProfile list={list} all={all} accentOf={accentOf} locale={locale} />
     </aside>
   );
 }

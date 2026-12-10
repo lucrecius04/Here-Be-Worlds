@@ -8,20 +8,21 @@ import type { World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import type { AtlasWorld } from '../../lib/atlas-facts';
-import { CompareIcon, NewStar } from './CatalogWorldCard';
+import { CompareIcon, FeaturedMark, NewStar } from './CatalogWorldCard';
 
 type Props = {
   worlds: World[];
   facts: Record<string, AtlasWorld>;
   accentOf: (w: World) => { light: string; dark: string };
   newIds: Set<string>;
+  featuredId?: string | null;
   base: string;
   locale: Locale;
   /** Hlavička sloupců jen nad první skupinou. */
   head?: boolean;
 };
 
-export default function AtlasRows({ worlds, facts, accentOf, newIds, base, locale, head = false }: Props) {
+export default function AtlasRows({ worlds, facts, accentOf, newIds, featuredId, base, locale, head = false }: Props) {
   return (
     <div className="atlas-rows">
       {head ? (
@@ -42,7 +43,7 @@ export default function AtlasRows({ worlds, facts, accentOf, newIds, base, local
           return (
             <li
               key={w.id}
-              className="atlas-row"
+              className={`atlas-row${featuredId === w.id ? ' is-featured' : ''}`}
               style={{ '--chapter-hue-light': accent.light, '--chapter-hue-dark': accent.dark } as CSSProperties}
             >
               <a className="atlas-row__link" href={withBase(base, `/worlds/${w.id}/`)}>
@@ -61,6 +62,7 @@ export default function AtlasRows({ worlds, facts, accentOf, newIds, base, local
                   <span className="atlas-row__dot" aria-hidden="true" />
                   <span className="atlas-row__title">{title}</span>
                   {newIds.has(w.id) ? <NewStar locale={locale} /> : null}
+                  {featuredId === w.id ? <FeaturedMark locale={locale} /> : null}
                 </span>
                 <span className="atlas-row__cell atlas-row__cell--profile">{t(w.metadata.genreProfile, locale)}</span>
                 <span className="atlas-row__cell atlas-row__cell--studio">{f?.studio}</span>
