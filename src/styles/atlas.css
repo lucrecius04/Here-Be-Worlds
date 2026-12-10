@@ -2360,3 +2360,25 @@ html[data-theme='dark'] .atlas-dock__jump {
     margin-left: 0;
   }
 }
+
+/* Dnes v atlasu, zarovnání (2026-12-11, majitel): deska Světa dne a sloupec otázek stejně vysoké. Otázky jsou hustší,
+   takže všech deset se vejde vedle desky a deska nemá uvnitř prázdno. */
+@media (min-width: 1001px) {
+  .atlas-day {
+    align-self: stretch;
+  }
+  .atlas-questions__title {
+    margin-bottom: 0.35rem;
+    padding-top: 0;
+    font-size: 1.4rem;
+  }
+  .atlas-question {
+    padding: 0.4rem 0;
+  }
+  .atlas-question__text {
+    font-size: 1.02rem;
+  }
+  .atlas-questions__latest {
+    margin-top: 0.7rem;
+  }
+}
