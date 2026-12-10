@@ -7,7 +7,7 @@ import MysterySection, { MYSTERIES_ID } from './MysterySection';
 import PairMap, { PAIRS_ID } from './PairMap';
 import TriadSheet from './TriadSheet';
 import { TypeGlyph } from './glyphs';
-import { AlsoBox, AlsoMain, AlsoReach, Gallery, IllustrationTone, TriadFigure, TypeHead, TypeIllustration, WorldLink, typeAnchor, type GalleryCtx } from './parts';
+import { AlsoBox, AlsoMain, AlsoReach, Gallery, IllustrationTone, TriadFigure, TypeHead, TypeClose, TypeIllustration, WorldLink, WorldsLabel, typeAnchor, type GalleryCtx } from './parts';
 import type { TrailImage } from '../../lib/trail-images';
 import { hueVars, type GalleryLegend, type TriadChapter, type TriadWorld, type TypeFacts } from './shared';
 import '../../styles/triads.css';
@@ -199,6 +199,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
             <section key={s.id} className="tg-section" id={s.id} aria-labelledby={`${s.id}-h`}>
               <h2 className="tg-section__title" id={`${s.id}-h`}>
                 {uiT(s.titleKey, locale)}
+                <span className="tg-section__sub">{uiT('triads.sectionTypes', locale).replace('{n}', String(s.types.length))}</span>
               </h2>
 
               {/* mapa typů: celá typologie na jedné obrazovce (na telefonu ji nahrazují sbalené typy) */}
@@ -252,6 +253,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
                   >
                     <TypeHead part={s.part} type={type} count={members.length} open={isOpen} onToggle={() => toggleType(anchor)} />
                     <div className="tg-type__body" id={`${anchor}-body`}>
+                    <WorldsLabel />
                     <ul className="tg-list">
                       {members.map((w) => {
                         const also = alsoOf(WORLD_TRIAD_TYPES[w.id], s.part);
@@ -285,6 +287,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
                         ))}
                       </AlsoBox>
                     ) : null}
+                    <TypeClose anchor={anchor} onClose={() => toggleType(anchor)} />
                     </div>
                   </section>
                 );

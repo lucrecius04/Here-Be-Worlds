@@ -181,6 +181,33 @@ export function IllustrationTone() {
   );
 }
 
+/* ---------- telefon: nadpis seznamu světů a tlačítko Sbalit na konci otevřeného typu ---------- */
+export function WorldsLabel() {
+  const locale = useLocale();
+  return <p className="tg-list__label">{uiT('triads.worldsLabel', locale)}</p>;
+}
+
+export function TypeClose({ anchor, onClose }: { anchor: string; onClose: () => void }) {
+  const locale = useLocale();
+  return (
+    <button
+      type="button"
+      className="tg-type__close"
+      aria-controls={`${anchor}-body`}
+      onClick={() => {
+        onClose();
+        // po sbalení se vrátit k hlavě typu, jinak by čtenář skončil o kus níž v jiném typu
+        requestAnimationFrame(() => {
+          const el = document.getElementById(anchor);
+          if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' });
+        });
+      }}
+    >
+      {uiT('triads.collapse', locale)}
+    </button>
+  );
+}
+
 /* ---------- hlava typu: znak, název, otázka, výklad, počet, věty z dat a mosty jinam ---------- */
 export function TypeHead({
   part,

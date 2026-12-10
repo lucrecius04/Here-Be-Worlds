@@ -2099,3 +2099,185 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     filter: none;
   }
 }
+
+/* ---------- Telefon: rozlišení částí (2026-12-10, majitel: galerie na telefonu splývala) ----------
+   Tři úrovně: kapitola = tónovaný pás přes celou šířku s počtem typů; typ = karta na vlastní ploše se čtverečkem
+   + / −; otevřený typ = ohraničený celek s hlavou na tónu pásu, nadpisem Světy a tlačítkem Sbalit na konci.
+   Na počítači zůstává vše beze změny (počet typů, nadpis Světy i Sbalit jsou schované). */
+.tg-section__sub,
+.tg-list__label,
+.tg-type__close {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .tg-page {
+    --tg-card-bg: color-mix(in srgb, var(--color-tile) 55%, #ffffff);
+    --tg-card-line: color-mix(in srgb, var(--color-ink) 18%, var(--color-paper));
+  }
+
+  html[data-theme='dark'] .tg-page {
+    --tg-card-bg: color-mix(in srgb, var(--color-band) 82%, #4a6190);
+    --tg-card-line: color-mix(in srgb, var(--color-ink) 22%, var(--color-band));
+  }
+
+  /* kapitola: pás přes celou šířku */
+  .tg-section {
+    margin-top: 3rem;
+  }
+
+  .tg-section__title {
+    margin: 0 calc(-1 * var(--gutter)) 1.1rem;
+    padding: 1.35rem var(--gutter) 1.15rem;
+    border-top: 3px solid var(--color-ink);
+    background-color: var(--color-band);
+    background-image: none;
+    font-size: 2.1rem;
+  }
+
+  .tg-section__sub {
+    display: block;
+    margin-top: 0.35rem;
+    font: italic 400 0.9375rem/1.3 var(--font-label);
+    letter-spacing: 0;
+    color: var(--color-ink-muted);
+  }
+
+  /* typ: karta */
+  .tg-type {
+    margin-top: 0.65rem;
+    padding: 0;
+    border: 1px solid var(--tg-card-line);
+    border-top: 1px solid var(--tg-card-line);
+    background: var(--tg-card-bg);
+    --tg-glyph-bg: var(--tg-card-bg);
+  }
+
+  .tg-type__head {
+    margin: 0;
+    padding: 0.85rem 0.9rem 0.9rem;
+    --tg-glyph-bg: var(--tg-card-bg);
+  }
+
+  .tg-type__toggle {
+    inset: 0;
+  }
+
+  .tg-type__name {
+    font-size: 1.2rem;
+  }
+
+  .tg-type__q {
+    margin-left: 3rem;
+  }
+
+  /* počet a čtvereček + / − místo drobné šipky */
+  .tg-type__count {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0;
+  }
+
+  .tg-type__count::after {
+    content: '';
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0;
+    border: 1px solid var(--color-ink);
+    background:
+      linear-gradient(var(--color-ink), var(--color-ink)) center / 0.75rem 1.5px no-repeat,
+      linear-gradient(var(--color-ink), var(--color-ink)) center / 1.5px 0.75rem no-repeat;
+    transform: none;
+    transition: background-color 0.15s ease;
+  }
+
+  .tg-type.is-open .tg-type__count::after {
+    transform: none;
+    background:
+      linear-gradient(var(--color-paper), var(--color-paper)) center / 0.75rem 1.5px no-repeat,
+      var(--color-ink);
+  }
+
+  /* otevřený typ: tušový rám, hlava na tónu pásu, obsah uvnitř karty */
+  .tg-type.is-open {
+    border: 1px solid var(--color-ink);
+    border-top: 3px solid var(--color-ink);
+    background: var(--color-paper);
+    margin-top: 1rem;
+    margin-bottom: 1.6rem;
+    --tg-glyph-bg: var(--color-band);
+  }
+
+  .tg-type.is-open .tg-type__head {
+    padding: 0;
+    --tg-glyph-bg: var(--color-band);
+  }
+
+  .tg-type.is-open .tg-type__top {
+    padding: 0.85rem 0.9rem 1rem;
+    background: var(--color-band);
+    border-bottom: 1px solid var(--tg-card-line);
+  }
+
+  .tg-type.is-open .tg-type__more {
+    margin: 0;
+    padding: 0.2rem 0.9rem 0;
+  }
+
+  .tg-type.is-open .tg-type__body {
+    padding: 0 0.9rem 0.9rem;
+  }
+
+  .tg-list__label {
+    display: block;
+    margin: 1.4rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .tg-type.is-open .tg-list {
+    margin-top: 0.9rem;
+  }
+
+  .tg-type__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    width: 100%;
+    margin: 1.4rem 0 0;
+    padding: 0.7rem 0;
+    border: 1px solid var(--color-ink);
+    background: var(--color-paper);
+    font: 600 0.9375rem var(--font-sans);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .tg-type__close::before {
+    content: '';
+    width: 0.75rem;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .tg-type__close:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .tg-type:not(.is-open) .tg-type__close {
+    display: none;
+  }
+
+  /* Od viny k otázce: tahy zůstávají řádky na papíře, aby se nepletly s kartami typů */
+  .tp-pair {
+    padding: 0.75rem 0 0.85rem;
+  }
+}

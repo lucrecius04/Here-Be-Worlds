@@ -6,7 +6,7 @@ import { MYSTERY_HOLDERS, MYSTERY_KINDS, WORLD_TRIAD_TYPES, mysteryAnchor } from
 import { hueVars, type TriadWorld } from './shared';
 import { HolderIcon } from './HolderIcon';
 import { TypeGlyph } from './glyphs';
-import { AlsoBox, AlsoMain, AlsoReach, TypeHead, WorldLink, typeAnchor, useGallery } from './parts';
+import { AlsoBox, AlsoMain, AlsoReach, TypeClose, TypeHead, WorldLink, WorldsLabel, typeAnchor, useGallery } from './parts';
 import '../../styles/triads.css';
 
 /**
@@ -77,6 +77,7 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
     <section className="tg-section un-section" id={MYSTERIES_ID} aria-labelledby={`${MYSTERIES_ID}-h`}>
       <h2 className="tg-section__title" id={`${MYSTERIES_ID}-h`}>
         {title}
+        <span className="tg-section__sub">{uiT('triads.sectionKinds', locale).replace('{n}', String(MYSTERY_KINDS.length))}</span>
       </h2>
       <div className="tg-filter un-holders" role="group" aria-label={uiT('unknown.filter', locale)}>
         <span className="tg-filter__label" aria-hidden="true">
@@ -195,8 +196,10 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
                 onToggle={() => onToggle(anchor)}
               />
               <div className="tg-type__body" id={`${anchor}-body`}>
+                <WorldsLabel />
                 <ol className="tg-list un-list">{list.map((w) => entry(w, k.id))}</ol>
                 {alsoHere.length ? <AlsoBox list="ol">{alsoHere.map((w) => entry(w, k.id))}</AlsoBox> : null}
+                <TypeClose anchor={anchor} onClose={() => onToggle(anchor)} />
               </div>
             </section>
           );
