@@ -3899,3 +3899,29 @@ html:not([data-theme='dark']) .wc-monster__world i {
 .wd .wd__part::after {
   background: var(--wd-bg, var(--color-paper));
 }
+
+/* „teď“ stojí přesně pod koncem stupnice jako ostatní popisky pod svými ryskami (2026-12-10, majitel);
+   na telefonu zůstává zarovnaný k pravému okraji, aby nepřetekl za displej */
+.wd .wd__scale .wd__scale-now {
+  left: 100%;
+  right: auto;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.wd .wd__scale .wd__scale-now .wd__scale-year {
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .wd .wd__scale .wd__scale-now {
+    left: auto;
+    right: 0;
+    transform: none;
+    text-align: right;
+  }
+
+  .wd .wd__scale .wd__scale-now .wd__scale-year {
+    text-align: right;
+  }
+}

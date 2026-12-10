@@ -218,12 +218,13 @@ export function deepBand(world: World): DeepBand | null {
   const limit = 10 ** limitLog;
   const labelled = full ? [1, 10, 100, 1000, 10000, 1e6, 1e9] : TICKS.map(([y]) => y).filter((y) => y <= limit);
   const presentYear = typeof d.presentYear === 'number' ? d.presentYear : null;
-  const ticks = TICKS.filter(([y]) => labelled.includes(y)).map(([y, label]) => ({
+  /* popisek těsně u „teď“ by se s ním srazil: na počítači pryč pod 5 % šířky pásu, na telefonu pod 14 % (2026-12-10) */
+  const ticks = TICKS.filter(([y]) => labelled.includes(y) && u(y) >= 0.05).map(([y, label]) => ({
     x: u(y),
     label,
     // u našeho letopočtu i rok, dokud je čitelný (do 10 000 let nazpět)
     ...(presentYear !== null && y <= 10000 ? { year: presentYear - y } : {}),
-    phone: full ? y === 100 || y === 10000 : labelled.length <= 3 || Math.round(Math.log10(y)) % 2 === limitLog % 2,
+    phone: u(y) >= 0.14 && (full ? y === 100 || y === 10000 : labelled.length <= 3 || Math.round(Math.log10(y)) % 2 === limitLog % 2),
   }));
   const minor = (full ? [1e5, 1e7, 1e8] : []).map(u);
   // hry kánonu: řádek pod pásem (najetí rozsvítí rysku dílu)
