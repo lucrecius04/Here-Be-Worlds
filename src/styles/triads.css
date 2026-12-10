@@ -2652,3 +2652,268 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     margin-bottom: 0.4rem;
   }
 }
+
+/* ---------- Počítač: tvar a kontrast (2026-12-10, majitel: „na PC je to pořád nehezky, vše je hrozně stejné“) ----------
+   Tři úrovně jako na telefonu, jen v šířce počítače: kapitola = tónovaný pás přes celou šířku okna s velkým nadpisem
+   a počtem typů; typ = deska přes celou šířku obsahu (vlevo viněta, vpravo znak, název, otázka, výklad, počet),
+   pod ní vlevo světy ve dvou sloupcích a vpravo úzký sloupec s větami z dat a mosty jinam. Deska má v tmavém motivu
+   vlastní světlejší plochu, aby se neztrácela v noci. Mapa typů s obrázky: viněta vlevo, text vpravo. */
+.tg-page {
+  --tg-plate: var(--color-band);
+}
+
+html[data-theme='dark'] .tg-page {
+  --tg-plate: color-mix(in srgb, var(--color-band) 82%, #4a6190);
+}
+
+@media (min-width: 761px) {
+  /* kapitola */
+  .tg-section {
+    margin-top: 6rem;
+  }
+
+  .tg-section__title {
+    display: flex;
+    align-items: baseline;
+    gap: 1.1rem;
+    margin: 0 0 2.5rem;
+    padding: 2.1rem 0 2rem;
+    border-top: 3px solid var(--color-ink);
+    background: var(--color-band);
+    box-shadow: 0 0 0 100vmax var(--color-band);
+    clip-path: inset(0 -100vmax);
+    font-size: clamp(2.6rem, 4vw, 3.6rem);
+  }
+
+  /* lepivý pruh zakryje pás kapitoly přes celou šířku okna, ne jen v šířce obsahu */
+  .tg-sticky {
+    box-shadow: 0 0 0 100vmax var(--color-paper);
+    clip-path: inset(0 -100vmax);
+  }
+
+  .tg-section__sub {
+    display: inline;
+    font: italic 400 1.0625rem/1.3 var(--font-label);
+    letter-spacing: 0;
+    color: var(--color-ink-muted);
+  }
+
+  /* typ */
+  .tg-type {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    grid-template-areas:
+      'top top'
+      'body more';
+    column-gap: 3.5rem;
+    margin-top: 4rem;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .tg-type__head {
+    display: contents;
+  }
+
+  .tg-type__top {
+    grid-area: top;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    margin-bottom: 2.25rem;
+    padding: 1.9rem 2.25rem 1.8rem;
+    border-top: 3px solid var(--color-ink);
+    background: var(--tg-plate);
+    --tg-glyph-bg: var(--tg-plate);
+  }
+
+  .tg-type__top.has-art {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: 2.75rem;
+    padding: 1.6rem 2.25rem 1.6rem 1.75rem;
+  }
+
+  .tg-type__top.has-art > .tg-art--head {
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    align-self: center;
+    height: 13rem;
+    margin: 0;
+  }
+
+  .tg-type__top.has-art > :not(.tg-art--head) {
+    grid-column: 2;
+  }
+
+  .tg-type__id {
+    gap: 1.1rem;
+  }
+
+  .tg-glyph--head {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .tg-glyph--head.is-wide {
+    height: 2.5rem;
+  }
+
+  .tg-type__name {
+    font-size: clamp(1.9rem, 2.6vw, 2.4rem);
+    line-height: 1.05;
+  }
+
+  .tg-type__q {
+    max-width: 44rem;
+    margin-top: 0.9rem;
+    font-size: 1.3rem;
+    line-height: 1.35;
+  }
+
+  .tg-type__desc {
+    max-width: 44rem;
+    margin-top: 0.55rem;
+    font-size: 1.0625rem;
+  }
+
+  .tg-type__count {
+    margin-top: 0.9rem;
+  }
+
+  .tg-type__body {
+    grid-area: body;
+    min-width: 0;
+  }
+
+  .tg-type__more {
+    grid-area: more;
+    align-self: start;
+    padding: 0 0 0 1.5rem;
+    border-left: 1px solid var(--color-line);
+    --tg-glyph-bg: var(--color-paper);
+  }
+
+  .tg-type__more .tg-sec:first-child {
+    padding-top: 0.1rem;
+  }
+
+  /* mapa typů s obrázky: viněta vlevo, text vpravo, místo malého obrázku nad prázdným pruhem */
+  .tg-tiles.has-art {
+    gap: 0 2.5rem;
+  }
+
+  .tg-tiles.has-art .tg-tile a {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-content: start;
+    padding: 1.1rem 0 1.6rem;
+    border-top-width: 2px;
+  }
+
+  .tg-tiles.has-art .tg-art--tile {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: start;
+    display: flex;
+    justify-content: center;
+    width: 8.5rem;
+    height: 9rem;
+    margin: 0;
+  }
+
+  .tg-tiles.has-art .tg-tile a > :not(.tg-art--tile) {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1080px) {
+  .tg-type {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'top'
+      'body'
+      'more';
+  }
+
+  .tg-type__more {
+    margin-top: 2rem;
+    padding: 1rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .tg-type__top.has-art {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: 1.75rem;
+  }
+
+  .tg-type__top.has-art > .tg-art--head {
+    height: 10rem;
+  }
+}
+
+/* ústřední dilemata jsou otázky: kurzívou jako hlavní tajemství */
+.tg-entry__text.is-question {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.tg-entry--also .tg-entry__text.is-question {
+  color: var(--color-ink-muted);
+}
+
+/* konec stránky: tichý řádek odkazů dál */
+.tg-end {
+  margin-top: 5rem;
+  padding-top: 1.1rem;
+  border-top: 3px double var(--color-ink);
+}
+
+.tg-end__label {
+  margin: 0 0 0.6rem;
+  font: var(--tg-label);
+  color: var(--color-ink-muted);
+}
+
+.tg-end ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.5rem;
+}
+
+.tg-end a {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 1px dotted color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+.tg-end a:hover,
+.tg-end a:focus-visible {
+  color: var(--color-accent);
+  border-bottom-color: currentColor;
+}
+
+/* telefon: filtr Kdo mezeru drží se na okraji ztrácí, ať je vidět, že pokračuje */
+@media (max-width: 760px) {
+  .un-holders {
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+    padding-right: 2.5rem;
+  }
+
+  .tg-end {
+    margin-top: 3.5rem;
+  }
+
+  .tg-end ul {
+    flex-direction: column;
+  }
+}

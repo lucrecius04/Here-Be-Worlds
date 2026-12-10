@@ -279,7 +279,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
                             <p className="tg-entry__world">
                               <WorldLink id={w.id}>{t(w.title, locale)}</WorldLink>
                             </p>
-                            <p className="tg-entry__text">{t(w[s.text], locale)}</p>
+                            <p className={`tg-entry__text${s.part === 'dilemma' ? ' is-question' : ''}`}>{t(w[s.text], locale)}</p>
                             {also ? (
                               <p className="tg-entry__also">
                                 <AlsoReach part={s.part} also={also} />
@@ -296,7 +296,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
                             <p className="tg-entry__world">
                               <WorldLink id={w.id}>{t(w.title, locale)}</WorldLink>
                             </p>
-                            <p className="tg-entry__text">{t(w[s.text], locale)}</p>
+                            <p className={`tg-entry__text${s.part === 'dilemma' ? ' is-question' : ''}`}>{t(w[s.text], locale)}</p>
                             <p className="tg-entry__also">
                               <AlsoMain part={s.part} main={WORLD_TRIAD_TYPES[w.id][s.part]} />
                             </p>
@@ -314,6 +314,23 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
         })}
 
         <MysterySection sorted={sorted} arch={arch} title={uiT('triads.mysteriesTitle', locale)} open={open} onToggle={toggleType} />
+
+        <nav className="tg-end" aria-labelledby="tg-end-h">
+          <p className="tg-end__label" id="tg-end-h">
+            {uiT('triads.endLabel', locale)}
+          </p>
+          <ul>
+            <li>
+              <a href={withBase(base, '/more-svetu/?pohled=prisery')}>{uiT('triads.endMonsters', locale)}</a>
+            </li>
+            <li>
+              <a href={withBase(base, '/poetika-svetu/')}>{uiT('triads.endPoetics', locale)}</a>
+            </li>
+            <li>
+              <a href={withBase(base, '/notes/#triada')}>{uiT('triads.method', locale)}</a>
+            </li>
+          </ul>
+        </nav>
 
         {sheet ? <TriadSheet id={sheet} onClose={closeSheet} /> : null}
       </div>

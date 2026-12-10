@@ -155,7 +155,10 @@ export default function PairMap({ sorted, arch, title }: { sorted: TriadWorld[];
           <span className="tp-legend__dot" aria-hidden="true" /> {uiT('triads.legendMain', locale)}
         </span>
         <span>
-          <span className="tp-legend__dot is-also" aria-hidden="true" /> <i>{uiT('triads.borderline', locale)}</i>: {uiT('triads.legendAlso', locale)}
+          <span className="tp-legend__dot is-also" aria-hidden="true" />
+          <span>
+            <i>{uiT('triads.borderline', locale)}</i>: {uiT('triads.legendAlso', locale)}
+          </span>
         </span>
       </p>
 
