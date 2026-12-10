@@ -3,6 +3,7 @@ import { t, type Locale } from '../../lib/i18n';
 import { SCALE, agoMid, depthY, formatAgo, formatDuration, isRange, measuredHeight, summarize, type GamePart, type LaterPart } from '../../lib/deep-time';
 import type { DeepTimeWorld } from '../../lib/deep-time-pages';
 import type { ThemeChapter } from '../../lib/theme-pages';
+import { PartH } from './marks';
 
 /**
  * Rejstřík hlubin (2026-12-10, dávka D): textová podoba grafu. Řádek na svět: jméno, sloupec položený
@@ -48,9 +49,7 @@ export function Strip({ w, width = 240 }: { w: Item; width?: number }) {
       {solid < R ? <rect className="dt-layer" x={solid} y={cy - bh / 2} width={R - solid} height={bh} /> : null}
       {range ? <rect x={end} y={cy - bh / 2} width={Math.max(solid - end, 1)} height={bh} fill={`url(#dt-ix-fade-${w.id}-${W})`} /> : null}
       {w.sum.played > 0 ? <rect className="dt-played" x={X(w.sum.played)} y={cy - bh / 2} width={R - X(w.sum.played)} height={bh} /> : null}
-      {w.parts.map((p, i) =>
-        p.ago > 0 ? <line key={i} className="dt-ix__part" x1={X(p.ago)} x2={X(p.ago)} y1={cy - bh / 2 - 2} y2={cy + bh / 2 + 2} /> : null,
-      )}
+      {w.parts.map((p, i) => (p.ago > 0 ? <PartH key={i} x={X(p.ago)} y={cy - bh / 2} band={bh} ear={2} /> : null))}
       {seams.map((x, i) => (
         <rect key={i} className="dt-seam" x={Math.max(x, end) - 1} y={cy - bh / 2 - 2} width={2} height={bh + 4} />
       ))}

@@ -3787,3 +3787,33 @@ html[data-theme='dark'] .cmp-sea__mine text {
   text-transform: none;
   font-size: 0.875rem;
 }
+
+/* Jednotné značky jako v Hlubině času (2026-12-10, `deeptime/marks.tsx`): hraný díl = dva zuby v barvě srovnání
+   z obou stran a uvnitř linka papíru. */
+.cmp-deep__part {
+  left: -6px;
+  right: -6px;
+  height: 6px;
+  background: none;
+}
+
+.cmp-deep__part::before,
+.cmp-deep__part::after {
+  content: '';
+  position: absolute;
+}
+
+.cmp-deep__part::before {
+  inset: 0;
+  background: var(--slot-hue);
+  clip-path: polygon(0 0, 6.5px 50%, calc(100% - 6.5px) 50%, 100% 0, 100% 100%, calc(100% - 6.5px) 50%, 6.5px 50%, 0 100%);
+}
+
+.cmp-deep__part::after {
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: var(--color-paper);
+}

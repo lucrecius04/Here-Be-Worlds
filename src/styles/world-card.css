@@ -3833,3 +3833,69 @@ html:not([data-theme='dark']) .wc-monster__glyph {
 html:not([data-theme='dark']) .wc-monster__world i {
   background: var(--w-light);
 }
+
+/* Jednotné značky jako v Hlubině času (2026-12-10, `deeptime/marks.tsx`): hraný díl = dva zuby v barvě archetypu
+   shora a zdola a uvnitř linka papíru, událost = klínek papíru od horního okraje, fundamentální událost = spára. */
+.wd__part {
+  top: -6px;
+  bottom: -6px;
+  width: 7px;
+  margin-left: -3.5px;
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+}
+
+.wd__part::before,
+.wd__part::after {
+  content: '';
+  position: absolute;
+}
+
+.wd__part::before {
+  inset: 0;
+  background: var(--hue);
+  clip-path: polygon(0 0, 100% 0, 50% 6.5px, 50% calc(100% - 6.5px), 100% 100%, 0 100%, 50% calc(100% - 6.5px), 50% 6.5px);
+}
+
+.wd__part::after {
+  left: 50%;
+  width: 1.5px;
+  margin-left: -0.75px;
+  top: 6px;
+  bottom: 6px;
+  background: var(--color-paper);
+}
+
+.wd__part.is-lit::before,
+.wd__part.is-lit::after {
+  display: none;
+}
+
+.wd__crack {
+  bottom: auto;
+  height: 66%;
+  width: 2.6px;
+  margin-left: -1.3px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.wd__crack.is-played {
+  width: 3px;
+  margin-left: -1.5px;
+}
+
+.wd__crack.is-break {
+  height: auto;
+  width: 1.5px;
+  margin-left: -0.75px;
+  clip-path: none;
+}
+
+.wd .wd__part:not(.is-lit) {
+  background: none;
+}
+
+.wd .wd__part::after {
+  background: var(--wd-bg, var(--color-paper));
+}

@@ -1,7 +1,8 @@
 import { useState, type CSSProperties } from 'react';
 import { t, uiT, type Locale } from '../../lib/i18n';
-import { agoMid, formatDuration, isRange } from '../../lib/deep-time';
+import { agoMid, formatDuration, isRange, shareBucket } from '../../lib/deep-time';
 import type { Item } from './DeepIndex';
+import { PartH } from './marks';
 
 /**
  * Jak velký kus dějin hraješ (dřív Kolik dějin si zahraješ; 2026-12-10, třetí podoba téhož dne podle majitele): **pruhy v pravém poměru**.
@@ -18,23 +19,9 @@ type Sort = 'share' | 'length';
 const hue = (accent: { light: string; dark: string }) =>
   ({ '--dt-hue-l': accent.light, '--dt-hue-d': accent.dark }) as CSSProperties;
 
-const SHARES: Array<[number, string]> = [
-  [1, 'deepTime.shareAll'],
-  [3 / 4, 'deepTime.share34'],
-  [1 / 2, 'deepTime.share12'],
-  [1 / 3, 'deepTime.share13'],
-  [1 / 4, 'deepTime.share14'],
-  [1 / 6, 'deepTime.share16'],
-  [1 / 10, 'deepTime.share110'],
-];
-
-/** Podíl slovy: nejbližší zlomek na logaritmické stupnici, pod 6 % „zlomek“. */
+/** Podíl slovy: nejbližší zlomek, pod 6 % „zlomek“ (`shareBucket` v `deep-time.ts`, sdílí pás Hlubiny na stránce světa). */
 export function shareKey(share: number): string {
-  if (share >= 0.97) return 'deepTime.shareAll';
-  if (share < 0.06) return 'deepTime.shareBit';
-  let best = SHARES[0];
-  for (const s of SHARES) if (Math.abs(Math.log(share / s[0])) < Math.abs(Math.log(share / best[0]))) best = s;
-  return best[1];
+  return `deepTime.share${shareBucket(share)}`;
 }
 
 /** Skupina světa: podíl slovy, jediný okamžik, nebo dějiny jen v mýtu. */
@@ -108,7 +95,7 @@ function RatioBar({ w }: { w: Item }) {
       {!tiny
         ? w.parts.map((p, i) =>
             p.ago > 0 && linX(p.ago, d) > played + 1.5 && linX(p.ago, d) < R - 1.5 ? (
-              <line key={i} className="dt-ix__part" x1={linX(p.ago, d)} x2={linX(p.ago, d)} y1={cy - bh / 2} y2={cy + bh / 2} />
+              <PartH key={i} x={linX(p.ago, d)} y={cy - bh / 2} band={bh} ear={2.5} />
             ) : null,
           )
         : null}

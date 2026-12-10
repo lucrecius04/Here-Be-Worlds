@@ -17,6 +17,7 @@ import {
   gameParts,
   isRange,
   measuredHeight,
+  shareBucket,
   summarize,
 } from './deep-time';
 import { worldWrecks } from './sea-wrecks';
@@ -156,6 +157,8 @@ export type DeepBand = {
   minor: number[];
   memory: LocalizedString | null;
   playedSpan: LocalizedString | null;
+  /** jak velký kus dějin hraješ (přípona klíče `deepTime.shareShort…`), jako na stránce Hlubina času */
+  share: string | null;
 };
 
 export function deepBand(world: World): DeepBand | null {
@@ -251,6 +254,7 @@ export function deepBand(world: World): DeepBand | null {
     games,
     memory: s.deepest > 0 ? both((l) => formatDuration(s.deepest, l)) : null,
     playedSpan: s.played > 0 ? both((l) => formatDuration(s.played, l)) : null,
+    share: s.deepest > 0 ? (s.played > 0 ? shareBucket(Math.min(1, s.played / s.deepest)) : 'Moment') : null,
   };
 }
 /** Podíl mýtického pásma za měřitelnou stupnicí (pro kresbu pásu). */

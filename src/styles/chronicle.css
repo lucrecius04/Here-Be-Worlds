@@ -2909,3 +2909,52 @@ html[data-theme='dark'] .ce__books li {
 .ce__head {
   padding-top: 2.25rem;
 }
+
+/* Jednotné značky jako v Hlubině času (2026-12-10, `deeptime/marks.tsx`): hraný díl = dva zuby v barvě archetypu
+   z obou stran a uvnitř linka papíru, událost = klínek papíru od levého okraje, fundamentální událost = spára. */
+.tl__axis > span.tl__part {
+  width: calc(var(--tl-w) + 12px);
+  height: 6px;
+  background: none;
+}
+
+.tl__part::before,
+.tl__part::after {
+  content: '';
+  position: absolute;
+}
+
+.tl__part::before {
+  inset: 0;
+  background: var(--hue);
+  clip-path: polygon(0 0, 6.5px 50%, calc(100% - 6.5px) 50%, 100% 0, 100% 100%, calc(100% - 6.5px) 50%, 6.5px 50%, 0 100%);
+}
+
+.tl__part::after {
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: var(--color-paper);
+}
+
+.tl__axis > span.tl__crack {
+  width: var(--tl-w);
+  height: 2.4px;
+  box-shadow: none;
+  clip-path: polygon(0 0, 66% 50%, 0 100%);
+}
+
+.tl-glyph--game::after {
+  left: 0.05rem;
+  right: 0.05rem;
+  height: 6px;
+  margin-top: -3px;
+  background: var(--hue);
+  clip-path: polygon(0 0, 30% 50%, 70% 50%, 100% 0, 100% 100%, 70% 50%, 30% 50%, 0 100%);
+}
+
+.tl-glyph--game::before {
+  background: linear-gradient(var(--hue) 0 calc(50% - 0.75px), var(--color-paper) 0 calc(50% + 0.75px), var(--hue) 0);
+}

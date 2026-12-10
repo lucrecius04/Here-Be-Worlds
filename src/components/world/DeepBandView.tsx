@@ -72,6 +72,8 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
     depth ? { label: uiT('card.historicalDepth', locale), value: depth } : null,
     band.memory ? { label: uiT('world.memory', locale), value: t(band.memory, locale) } : null,
     band.playedSpan ? { label: uiT('world.deepPlayedLabel', locale), value: t(band.playedSpan, locale) } : null,
+    // jak velký kus dějin hraješ (2026-12-10, stejně jako oddíl na stránce Hlubina času)
+    band.share ? { label: uiT('world.deepShareLabel', locale), value: uiT(`deepTime.shareShort${band.share}`, locale) } : null,
   ].filter((f): f is { label: string; value: string } => Boolean(f));
   const marks = [band.myth.length ? 'myth' : null, band.cycle ? 'cycle' : null].filter(Boolean) as Array<'myth' | 'cycle'>;
 
@@ -130,9 +132,12 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
             <span key={`est-${i}`} className="wd__estimate" style={{ left: at(m.x), width: span(m.x - m.x2!) }} />
           ))}
         <span className="wd__played" style={{ width: span(Math.max(band.played, 0.006)) }} />
-        {band.parts.map((x) => (
-          <span key={x} className="wd__part" style={{ left: at(x) }} />
-        ))}
+        {/* díl v přítomnosti nese kosočtverec, zuby by ho zakryly (jako v Hlubině času) */}
+        {band.parts
+          .filter((x) => x > 0)
+          .map((x) => (
+            <span key={x} className="wd__part" style={{ left: at(x) }} />
+          ))}
         {band.marks
           // každá událost, na kterou jde najet, má na pásu značku (majitel 2026-12-05: žádný bod bez rysky):
           // fundamentální událost tušový zlom, ostatní prasklina, i uvnitř období her (Elder Scrolls: Tiber Septim před 634 lety);

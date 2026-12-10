@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { SCALE, YARDSTICKS, eventYear, formatYear, isRange, nf, summarize, type GamePart, type LaterPart } from '../../lib/deep-time';
 import type { DeepTimeWorld } from '../../lib/deep-time-pages';
@@ -67,17 +67,30 @@ function tickLabel(year: number, locale: Locale): string {
  * Vlevo minulost, vpravo budoucnost, obojí logaritmicky podle vzdálenosti od dneška;
  * každý svět je vodorovný vrt od nejstarší datované události po svou přítomnost.
  */
-export default function OurTimeline({ worlds, now, locale, compact, picked, onPick, hover, onHover: setHover, chapterOrder }: Props) {
+/** Telefon: šířka grafu v CSS px / šířka kresby (880 / 1000), drží `.dt-ours__scroll svg` v deep-time.css. */
+const PHONE_K = 0.88;
+
+export default function OurTimeline({ worlds, now, locale, compact: phone, picked, onPick, hover, onHover: setHover, chapterOrder }: Props) {
   const [tip, setTip] = useState<TipState | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const figRef = useRef<HTMLElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   // `ear` = přesah rysky dílu nad a pod vrt (jako u vrtů nahoře), `ring` = kroužek pozdějšího dílu.
-  const g = compact
-    ? { width: 390, gutter: 100, top: 54, row: 19, bar: 4, label: 8.5, zone: 6, bottom: 40, ear: 2, ring: 2 }
-    : { width: 1000, gutter: 156, top: 132, row: 24, bar: 6, label: 11, zone: 10, bottom: 22, ear: 3, ring: 3 };
+  // Telefon (2026-12-10, majitel): stejná kresba jako na počítači ve větším písmu, graf je širší než displej
+  // a posouvá se do stran jako hlavní graf; drobná miniatura na šířku displeje se nedala přečíst.
+  const compact = false;
+  const g = phone
+    ? { width: 1000, gutter: 150, top: 170, row: 30, bar: 7, label: 14, zone: 12, bottom: 52, ear: 3, ring: 3 }
+    : { width: 1000, gutter: 156, top: 132, row: 24, bar: 6, label: 11, zone: 10, bottom: 44, ear: 3, ring: 3 };
   const plot = g.width - g.gutter - 12;
   const decade = (plot - 2 * g.zone) / (PAST_UNITS + FUTURE);
   const center = g.gutter + g.zone + PAST_UNITS * decade;
+  // telefon: graf začíná posunutý tak, aby byl vidět dnešek a staletí před ním (hluboká minulost je vlevo)
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!phone || !el) return;
+    el.scrollLeft = Math.max(0, center * PHONE_K - el.clientWidth * 0.84);
+  }, [phone, center]);
   const X = (year: number) => {
     const d = year - now;
     const a = Math.abs(d);
@@ -135,6 +148,17 @@ export default function OurTimeline({ worlds, now, locale, compact, picked, onPi
           setTip(null);
         }}
       >
+        <div className={phone ? 'dt-ours__scroll' : 'dt-ours__plain'} ref={scrollRef}>
+          {/* telefon: jména světů zůstávají vlevo, i když se graf posune do stran */}
+          {phone ? (
+            <div className="dt-ours__names" style={{ width: g.gutter * PHONE_K, height: height * PHONE_K, marginRight: -g.gutter * PHONE_K }} aria-hidden="true">
+              {rows.map((w, i) => (
+                <span key={w.id} className={w.id === focus ? 'is-focus' : undefined} style={{ top: (g.top + i * g.row + g.row / 2) * PHONE_K, ...hue(w.accent) }}>
+                  {t(w.title, locale)}
+                </span>
+              ))}
+            </div>
+          ) : null}
         <svg ref={svgRef} viewBox={`0 0 ${g.width} ${height}`} className={focus ? 'has-focus' : undefined} role="group" aria-label={uiT('deepTime.oursTitle', locale)}>
           <defs>
             {rows.map((w) => (
@@ -164,6 +188,10 @@ export default function OurTimeline({ worlds, now, locale, compact, picked, onPi
                 <text x={tk.x} y={g.top - 14} textAnchor="middle" fontSize={g.label - 1.5}>
                   {tk.label}
                 </text>
+                {/* stupnice i pod posledním řádkem (2026-12-10): u spodních světů je horní stupnice daleko */}
+                <text x={tk.x} y={g.top + rows.length * g.row + 8 + g.label + 2} textAnchor="middle" fontSize={g.label - 1.5}>
+                  {tk.label}
+                </text>
               </g>
             ))}
 
@@ -185,7 +213,7 @@ export default function OurTimeline({ worlds, now, locale, compact, picked, onPi
               );
             }
             // Na počítači nad grafem (2026-12-10): éry našeho světa se čtou dřív než světy.
-            const y = 38 + (i % 3) * 28;
+            const y = phone ? 34 + (i % 3) * 36 : 38 + (i % 3) * 28;
             return (
               <g key={m.key} className={`dt-ours__yard${m.isBreak ? ' is-break' : ''}`}>
                 {m.isBreak ? null : <line x1={x} x2={x} y1={y + g.label + 5} y2={base + 8} />}
@@ -377,7 +405,11 @@ export default function OurTimeline({ worlds, now, locale, compact, picked, onPi
           <text className="dt-ours__today-label" x={center} y={compact ? 11 : g.top - 34} textAnchor="middle" fontSize={g.label}>
             {uiT('deepTime.today', locale)} · {now}
           </text>
+          <text className="dt-ours__today-label" x={center} y={g.top + rows.length * g.row + 8 + g.label + 2} textAnchor="middle" fontSize={g.label - 1.5}>
+            {uiT('deepTime.today', locale)} · {now}
+          </text>
         </svg>
+        </div>
         {tip ? <PartTip tip={tip} locale={locale} accent={rows.find((w) => w.id === tip.id)?.accent} /> : null}
         {compact ? (
           <ol className="dt-ours__yards">

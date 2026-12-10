@@ -277,3 +277,25 @@ export function formatAgo(e: DeepEvent, locale: Loc): string {
   }
   return formatDuration(ago, locale);
 }
+
+/**
+ * Podíl hraní na dějinách světa slovy (2026-12-10, oddíl Jak velký kus dějin hraješ a pás Hlubiny na stránce světa):
+ * nejbližší zlomek, pod 6 % „zlomek“, od 97 % „celé“. Vrací příponu klíče `deepTime.share…`.
+ */
+const SHARE_STEPS: Array<[number, string]> = [
+  [1, 'All'],
+  [3 / 4, '34'],
+  [1 / 2, '12'],
+  [1 / 3, '13'],
+  [1 / 4, '14'],
+  [1 / 6, '16'],
+  [1 / 10, '110'],
+];
+
+export function shareBucket(share: number): string {
+  if (share >= 0.97) return 'All';
+  if (share < 0.06) return 'Bit';
+  let best = SHARE_STEPS[0];
+  for (const st of SHARE_STEPS) if (Math.abs(Math.log(share / st[0])) < Math.abs(Math.log(share / best[0]))) best = st;
+  return best[1];
+}

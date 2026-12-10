@@ -2202,3 +2202,52 @@ polygon.dt-crack {
 #kus-dejin {
   scroll-margin-top: 7rem;
 }
+
+/* Na naší časové ose na telefonu (2026-12-10, majitel): kresba jako na počítači ve větším písmu, širší než displej
+   a posuvná do stran jako hlavní graf; začíná vlevo u jmen světů. */
+.dt-ours__scroll {
+  margin: 0 calc(-1 * var(--gutter, 1rem));
+  padding: 0 var(--gutter, 1rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.dt-ours__chart .dt-ours__scroll svg {
+  width: 880px;
+  max-width: none;
+}
+
+.dt-ours__scroll {
+  display: flex;
+  align-items: flex-start;
+}
+
+.dt-ours__chart .dt-ours__scroll svg {
+  flex: none;
+}
+
+.dt-ours__scroll .dt-ours__name {
+  visibility: hidden;
+}
+
+.dt-ours__names {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  flex: none;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-paper) 86%, transparent);
+}
+
+.dt-ours__names span {
+  position: absolute;
+  right: 0.65rem;
+  transform: translateY(-50%);
+  font: 400 0.77rem/1 var(--font-sans);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.dt-ours__names span.is-focus {
+  font-weight: 600;
+}

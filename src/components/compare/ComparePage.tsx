@@ -657,9 +657,12 @@ function DeepRow({
                 <>
                   <span className="cmp-deep__history" style={{ height: pct(d.deepest) }} />
                   <span className="cmp-deep__played" style={{ height: pct(Math.max(d.played, 0.006)) }} />
-                  {d.parts.map((y) => (
-                    <span key={y} className="cmp-deep__part" style={{ top: pct(y) }} />
-                  ))}
+                  {/* díl v přítomnosti nese hladina (jako v Hlubině času) */}
+                  {d.parts
+                    .filter((y) => y > 0.004)
+                    .map((y) => (
+                      <span key={y} className="cmp-deep__part" style={{ top: pct(y) }} />
+                    ))}
                 </>
               ) : null}
               {d?.myth ? <span className="cmp-deep__myth" /> : null}
