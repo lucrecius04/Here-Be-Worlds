@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { SCALE, YARDSTICKS, eventYear, formatYear, isRange, nf, summarize, type GamePart, type LaterPart } from '../../lib/deep-time';
 import type { DeepTimeWorld } from '../../lib/deep-time-pages';
+import { CrackH, PartH } from './marks';
 import PartTip, { markOf, tipFor, type PartMark, type TipState } from './PartTip';
 
 type Item = DeepTimeWorld & { sum: ReturnType<typeof summarize>; parts: GamePart[]; later: LaterPart[] };
@@ -287,19 +288,14 @@ export default function OurTimeline({ worlds, now, locale, compact, picked, onPi
                 ) : null}
                 {/* praskliny mezi vrstvami (jen před obdobím her) */}
                 {cracks.map((bnd, k) => (
-                  <line key={`c${k}`} className="dt-crack" x1={X(bnd)} x2={X(bnd)} y1={y - hb / 2} y2={y + hb / 2} />
+                  <CrackH key={`c${k}`} x={X(bnd)} y={y - hb / 2} band={hb} />
                 ))}
-                {/* hrané díly: ryska s přesahem, uvnitř tenká linka (stejně jako ve vrtech nahoře) */}
+                {/* hrané díly: zuby z obou stran a uvnitř tenká linka (stejně jako ve sloupcích nahoře) */}
                 {w.parts.map((p, k) => {
+                  if (p.ago <= 0) return null; // přítomnost nese kosočtverec
                   const year = py - p.ago;
                   const ear = g.ear + (tipKeys.includes(`p${k}`) ? 2.5 : 0);
-                  const x0 = Math.min(X(year) - 1.3, X(py) - 2.6);
-                  return (
-                    <g key={`p${k}`} className="dt-part">
-                      <rect x={x0} y={y - hb / 2 - ear} width={2.6} height={hb + 2 * ear} />
-                      {p.ago > 0 ? <line x1={x0 + 1.3} x2={x0 + 1.3} y1={y - hb / 2} y2={y + hb / 2} /> : null}
-                    </g>
-                  );
+                  return <PartH key={`p${k}`} x={Math.min(X(year), X(py) - 2.6)} y={y - hb / 2} band={hb} ear={ear} />;
                 })}
                 {/* pozdější díly: čárkovaně od přítomnosti, plný kroužek = hra */}
                 {later.length ? <line className="dt-later" x1={X(py)} x2={X(later[later.length - 1].year) - g.ring} y1={y} y2={y} /> : null}

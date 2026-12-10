@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { riddlePool, riddleCounts, redact, leaksTitle, chronicleMottos } from './riddles';
+import { riddlePool, riddleCounts, redact, leaksTitle, chronicleMottos, playedShare } from './riddles';
 import { RIDDLE_KINDS, riddleSlot } from './riddle-day';
 import { scheduledWorlds, worlds } from './worlds';
 
@@ -50,6 +50,18 @@ describe('zásobník hádanek', () => {
       const leanRight = others.every((v) => right - v >= 2);
       const leanLeft = others.every((v) => v - right >= 2);
       expect(leanRight || leanLeft, r.key).toBe(true);
+    }
+  });
+
+  it('u podílu dějin má správný svět aspoň trojnásobný odstup od obou dalších', () => {
+    for (const r of pool.share) {
+      const sh = (id: string) => playedShare(byId.get(id)!)!;
+      const right = sh(r.answer);
+      const others = r.choices.filter((c) => c.id !== r.answer).map((c) => sh(c.id));
+      const most = others.every((v) => v * 3 <= right + 1e-9);
+      const least = others.every((v) => v >= right * 3 - 1e-9);
+      expect(most || least, r.key).toBe(true);
+      expect(r.choices.every((c) => c.note?.cs.includes(' z ')), r.key).toBe(true);
     }
   });
 

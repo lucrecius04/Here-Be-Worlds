@@ -1,6 +1,6 @@
 /**
  * Zásobník hádanek dne, skládaný při sestavení z dat atlasu: triády, jádra, mota a podtituly kronik,
- * charakter, témata, hlubina času, souřadnice, příbuznost (jen index z compare.ts), putování
+ * charakter, témata, hlubina času (i podíl hraní na dějinách), souřadnice, příbuznost (jen index z compare.ts), putování
  * a typy z Galerie triád. Každá hádanka má tři možnosti a právě jednu správnou.
  * Výběr hádanky pro den: `riddle-day.ts`. Stránky: `src/pages/hadanky/[key].json.ts`.
  */
@@ -298,6 +298,56 @@ const depth: Builder = (rand) => {
   );
 };
 
+/** Podíl hraní na dějinách světa (období her / paměť světa), stejně jako oddíl Jak velký kus dějin hraješ. */
+export function playedShare(w: World): number | null {
+  const d = DEEP_TIME[w.id];
+  if (!d) return null;
+  const s = summarize(d);
+  if (s.deepest <= 0 || s.played <= 0) return null;
+  return Math.min(1, s.played / s.deepest);
+}
+
+/**
+ * Jak velký kus dějin hraješ (2026-12-10, rozbor Hlubiny času): ve kterém ze tří světů hraješ největší, nebo
+ * nejmenší kus jeho známých dějin. Odstup je aspoň trojnásobný a správný svět má u největšího kusu aspoň pětinu,
+ * u nejmenšího nejvýš desetinu, aby odpověď šla poznat i bez počítání. Po odpovědi u každé volby „948 let z 4 208 let“.
+ */
+const share: Builder = (rand) => {
+  const placed = deepWorlds
+    .map((w) => ({ w, share: playedShare(w) }))
+    .filter((x): x is { w: World; share: number } => x.share !== null);
+  const note = (w: World) => {
+    const s = summarize(DEEP_TIME[w.id]);
+    return {
+      note: {
+        cs: `${formatDuration(s.played, 'cs')} z ${formatDuration(s.deepest, 'cs')}`,
+        en: `${formatDuration(s.played, 'en')} of ${formatDuration(s.deepest, 'en')}`,
+      },
+    };
+  };
+  return (['most', 'least'] as const).flatMap((dir) =>
+    placed
+      .filter((x) => (dir === 'most' ? x.share >= 0.2 : x.share <= 0.1))
+      .flatMap(({ w, share: own }) => {
+        const fits = placed.filter((o) => o.w.id !== w.id && (dir === 'most' ? o.share * 3 <= own : o.share >= Math.max(own * 3, 0.2)));
+        const pool = shuffle(fits, rand);
+        const sib = pool.find((o) => o.w.chapterId === w.chapterId);
+        const rest = pool.filter((o) => o !== sib && o.w.chapterId !== w.chapterId);
+        const wrong = [...(sib ? [sib] : []), ...rest, ...pool].filter((o, i, arr) => arr.indexOf(o) === i).slice(0, 2);
+        if (wrong.length < 2) return [];
+        return [
+          {
+            prompt: L(dir === 'most' ? 'riddle.shareMost' : 'riddle.shareLeast'),
+            choices: shuffle([w, ...wrong.map((o) => o.w)], rand).map((o) => worldChoice(o, note(o))),
+            answer: w.id,
+            about: w.id,
+            more: { label: L('deepTime.shareTitle'), href: '/hlubina-casu/#kus-dejin' },
+          },
+        ];
+      }),
+  );
+};
+
 /** Příbuznost: nejbližší příbuzný světa (stupeň aspoň 4) proti dvěma vzdáleným (stupeň nejvýš 2). */
 const kin: Builder = (rand) =>
   published.flatMap((x) => {
@@ -447,6 +497,7 @@ const BUILDERS: Record<RiddleKind, Builder> = {
   intruder,
   sinType: triadType('sin'),
   dilemmaType: triadType('dilemma'),
+  share,
 };
 
 /** Celý zásobník po druzích; pořadí uvnitř druhu je pevné (stejná data = stejné hádanky). */

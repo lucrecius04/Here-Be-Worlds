@@ -26,6 +26,7 @@ export const RIDDLE_KINDS = [
   'intruder',
   'sinType',
   'dilemmaType',
+  'share',
 ] as const;
 
 export type RiddleKind = (typeof RIDDLE_KINDS)[number];
@@ -76,7 +77,7 @@ export const riddleKey = (kind: RiddleKind, index: number) => `${kind}-${index}`
 /**
  * Pořadí druhů v bloku: druhy jsou napevno ve dvou polovinách (střídavě podle RIDDLE_KINDS) a v každém
  * bloku jde nejdřív promíchaná první polovina, pak promíchaná druhá. Stejný druh se tak vrátí
- * nejdřív po půl bloku (u 17 druhů po 9 dnech) a nejpozději zhruba po půldruhém bloku.
+ * nejdřív po půl bloku (u 18 druhů po 9 dnech) a nejpozději zhruba po půldruhém bloku.
  */
 function kindOrder(kinds: RiddleKind[], block: number): RiddleKind[] {
   const rand = mulberry32(block * 4099 + 13);

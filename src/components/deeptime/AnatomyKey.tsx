@@ -1,3 +1,4 @@
+import { CrackV, PartV } from './marks';
 import { uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 
@@ -118,17 +119,14 @@ function Column({ s, locale }: { s: Shape; locale: Locale }) {
       <circle className="dt-later-end is-game" cx={s.cx} cy={s.ring} r={3.2} />
       {/* dějiny před hrou, událost, fundamentální událost */}
       <rect className="dt-layer" x={x} y={s.playedEnd} width={col} height={s.layersEnd - s.playedEnd} />
-      <line className="dt-crack" x1={x} x2={x + col} y1={s.crack} y2={s.crack} />
+      <CrackV x={x} col={col} y={s.crack} />
       {/* odhad: šrafování a nejhlubší do ztracena */}
       <rect className="dt-layer" x={x} y={s.layersEnd} width={col} height={12} />
       <rect x={x} y={s.layersEnd} width={col} height={12} fill={`url(#dt-key-unsure-${s.width})`} />
       <rect x={x} y={s.layersEnd + 12} width={col} height={s.fadeEnd - s.layersEnd - 12} fill={`url(#dt-key-fade-${s.width})`} />
       {/* období her s ryskou dílu */}
       <rect className="dt-played" x={x} y={s.surface} width={col} height={s.playedEnd - s.surface} />
-      <g className="dt-part">
-        <rect x={x - 3} y={s.part - 1.3} width={col + 6} height={2.6} />
-        <line x1={x} x2={x + col} y1={s.part} y2={s.part} />
-      </g>
+      <PartV x={x} col={col} y={s.part} ear={3} />
       <rect className="dt-seam" x={x - 2} y={s.seam - 1.25} width={col + 4} height={2.5} />
       {/* hladina a přítomnost */}
       <line className="dt-surface" x1={x - 12} x2={x + col + 12} y1={s.surface} y2={s.surface} />

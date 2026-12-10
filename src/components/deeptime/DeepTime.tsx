@@ -28,6 +28,7 @@ import type { DeepTimeWorld } from '../../lib/deep-time-pages';
 import type { ThemeChapter } from '../../lib/theme-pages';
 import OurTimeline from './OurTimeline';
 import PartTip, { markOf, tipFor, type PartMark, type TipState } from './PartTip';
+import { CrackV, PartV } from './marks';
 import AnatomyKey from './AnatomyKey';
 import DeepIndex from './DeepIndex';
 import PlayedShare from './PlayedShare';
@@ -631,19 +632,14 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
                   {w.sum.played > 0 ? <rect className="dt-played" x={0} y={g.top} width={g.col} height={frameEnd - g.top} /> : null}
                   {/* praskliny mezi vrstvami (jen pod obdobím her) */}
                   {cracks.map((b, i) => (
-                    <line key={`c${i}`} className="dt-crack" x1={0} x2={g.col} y1={b} y2={b} />
+                    <CrackV key={`c${i}`} x={0} col={g.col} y={b} />
                   ))}
-                  {/* hrané díly: ryska s přesahem, uvnitř tenká linka */}
+                  {/* hrané díly: zuby z obou stran a uvnitř tenká linka papíru */}
+                  {/* díl v přítomnosti světa nese hladina sama, zuby na ní by jen zahustily linku */}
                   {w.parts.map((p, i) => {
-                    const at = p.ago > 0 ? Y(p.ago) : g.top;
+                    if (p.ago <= 0) return null;
                     const ear = g.ear + (tipKeys.includes(`p${i}`) ? 2.5 : 0);
-                    const y0 = Math.max(g.top, at - 1.3);
-                    return (
-                      <g key={`p${i}`} className="dt-part">
-                        <rect x={-ear} y={y0} width={g.col + 2 * ear} height={2.6} />
-                        {p.ago > 0 ? <line x1={0} x2={g.col} y1={y0 + 1.3} y2={y0 + 1.3} /> : null}
-                      </g>
-                    );
+                    return <PartV key={`p${i}`} x={0} col={g.col} y={Math.max(g.top + 2.6, Y(p.ago))} ear={ear} />;
                   })}
                   {/* zlomy */}
                   {placed
@@ -1038,11 +1034,19 @@ function WorldPanel({
       </div>
       <h3 className="dt-world__sub">{uiT('deepTime.drill', locale)}</h3>
       <ol className="dt-events">{down.map(row)}</ol>
-      <p className="dt-world__more">
-        <a href={withBase(base, `/worlds/${world.id}/?view=appendices${world.anchor ? `#${world.anchor}` : ''}`)}>
-          {uiT('deepTime.full', locale)}
-        </a>
-      </p>
+      <ul className="dt-world__more">
+        <li>
+          <a href={withBase(base, `/worlds/${world.id}/`)}>{uiT('deepTime.toWorld', locale)}</a>
+        </li>
+        <li>
+          <a href={withBase(base, `/worlds/${world.id}/?view=appendices${world.anchor ? `#${world.anchor}` : ''}`)}>
+            {uiT('deepTime.full', locale)}
+          </a>
+        </li>
+        <li>
+          <a href={withBase(base, `/more-svetu/?ostrov=${world.id}`)}>{uiT('deepTime.toSea', locale)}</a>
+        </li>
+      </ul>
     </div>
   );
 }

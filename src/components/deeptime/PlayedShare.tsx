@@ -152,7 +152,7 @@ export default function PlayedShare({
         ? `${cs ? 'paměť' : 'memory'} ${formatDuration(w.sum.deepest, locale)}`
         : `${formatDuration(w.sum.played, locale)} ${cs ? 'z' : 'of'} ${formatDuration(w.sum.deepest, locale)}`;
   return (
-    <section className="dt-share" aria-labelledby="dt-share-h">
+    <section className="dt-share" id="kus-dejin" aria-labelledby="dt-share-h">
       <h2 className="dt-ours__title" id="dt-share-h">
         {uiT('deepTime.shareTitle', locale)}
       </h2>

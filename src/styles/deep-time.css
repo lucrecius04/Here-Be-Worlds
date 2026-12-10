@@ -839,9 +839,12 @@ html[data-theme='dark'] .dt-abyss-1 {
 
 .dt-world__more {
   margin: 1rem 0 0;
-  padding-top: 0.75rem;
+  padding: 0.75rem 0 0;
   border-top: 1px solid var(--color-line);
   font: 500 0.875rem var(--font-sans);
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
 }
 
 .dt-world__more a {
@@ -2173,4 +2176,29 @@ html[data-theme='dark'] .dt-stratum {
 /* Kolik dějin si zahraješ: pruhy v pravém poměru (2026-12-10) */
 .dt-share__k.is-bar {
   color: var(--color-ink);
+}
+
+/* Tři značky sloupce, každá jiným tvarem (2026-12-10, rozbor Hlubiny, bod 5; `marks.tsx`):
+   hraný díl = zuby v barvě archetypu z obou stran + linka papíru, událost = klínek papíru od okraje,
+   fundamentální událost = rovná černá spára (`dt-seam`, beze změny). */
+.dt-part polygon {
+  fill: var(--dt-hue);
+}
+
+.dt-part line {
+  stroke-width: 1.1;
+}
+
+polygon.dt-crack {
+  fill: var(--color-paper);
+  stroke: none;
+}
+
+.dt-key polygon.dt-crack {
+  fill: var(--color-band);
+}
+
+/* odkaz z hádanky dne na oddíl Jak velký kus dějin hraješ (pod lepivým pruhem) */
+#kus-dejin {
+  scroll-margin-top: 7rem;
 }
