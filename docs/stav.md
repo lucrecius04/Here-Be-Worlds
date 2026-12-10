@@ -9,6 +9,13 @@ Naposledy aktualizováno: 2026-12-10.
 - **Kontrola kategorií jiným modelem** (majitel 2026-12-10): než se web přeloží, dát top modelu Gemini k přezkoumání všechny kategorie atlasu a jejich zařazení: Poetika světů (kruhy, způsoby, zařazení nástrojů), Galerie triád (typy hříchů a dilemat, druhy a podtypy tajemství, kdo drží mezeru, hraniční případy), Charakter světa (nálady, dosah, společnost, původ moci, perspektiva, profily archetypů, přesahy), souřadnice, témata, archetypy. Otázka: má každá kategorie opodstatnění, sedí zařazení světů a kde jsou vyložené chyby nebo místa ke korekci. Připravit balíček (definice kategorií + zařazení všech světů + výňatky z kronik jako opora) po částech do 30 000 znaků a zadání; výsledek zkontrolovat proti kronikám, nic nepřebírat bez ověření a změny předložit majiteli.
 - Zvuková kulisa nálad a kompletní angličtina (viz níž) přijdou až po této kontrole.
 
+## Rozpracováno: Atlas (od 2026-12-10)
+
+Rozbor a dávky A–E v Claude Docs „Atlas — rozbor a návrhy“ (https://claude.ai/artifact/NMSqvW9WjBZ5SVN4ZJMCDx). Majitel odpověděl na čtyři otázky a řekl „dej se do práce“; **hotovo 2026-12-10:** A karta (kresba, celé jádro, typ hříchu a dilematu, ikona Srovnat, témata na stránky témat, zlatá hvězda), B řazení, Obrazy · Rejstřík · Na Moři, štítky filtrů, počty u možností, výběr v adrese, nové filtry (hřích, dilema, tajemství, paměť, rok vydání, putování jako filtr), C podoba výběru, teze archetypu, prázdný výsledek s radou, kompas na konci, D telefon (lepivá lišta, list Upřesnit, výchozí Rejstřík, záložky do ztracena), E štítky skupin celým jménem kraje, počet kurzívou. Popis v `CLAUDE.md` u routy `/atlas/`.
+- **Otevřené (majitel):** pruhy souřadnic na kartě „zatím bez, ale nechme to otevřené“ (`CATALOG_AXES` v `CatalogWorldCard.tsx`); pohled Na Moři „zkusme, ale je to otevřené“; řádek Další pohledy v pásu hlavičky „zatím nechat“.
+- Po přidání nebo výměně obrázku světa spustit `python3 scripts/world-thumbs.py` (náhledy pro katalog), test to hlídá.
+- Další oblasti k rozboru podle dřívějšího pořadí: Poetika světů, Témata a stránka archetypu, Mapa souřadnic a Vysvětlivky.
+
 ## Rozpracováno: Galerie triád (od 2026-12-10)
 
 Rozbor a návrhy A–J v Claude Docs „Galerie triád — rozbor a návrhy“ (https://claude.ai/artifact/R2FGXM9XnVyksah7CPTdBJ). Majitel schválil; **hotovo 2026-12-10:** A mřížka Od viny k otázce, B list triády světa (`?svet=`), C znaky typů a tří vrcholů, D mapa typů s otázkami hříchů, E věty z dat, F mosty (příšery, putování, nejvzdálenější dvojice), G hraniční případy, I telefon (sbalené typy, 5 200 px místo 26 000), J drobnosti (podbarvení cíle, archetyp jen linkou). Popis v `CLAUDE.md` u routy `/galerie-triad/`.

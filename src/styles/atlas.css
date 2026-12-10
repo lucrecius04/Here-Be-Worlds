@@ -1,0 +1,1133 @@
+/*
+ * Katalog atlasu (/atlas/), přestavba 2026-12-10 podle rozboru „Atlas — rozbor a návrhy“ (Claude Docs).
+ * Načítá AtlasExplorer.tsx. Starší pravidla katalogu (záložky archetypů, pole, skupiny, karta) zůstávají v home.css;
+ * tady jsou jen nové části a úpravy: karta s kresbou, rejstřík, štítky filtrů, řazení a podoby katalogu,
+ * podoba výběru, Moře, list Upřesnit na telefonu a kompas na konci.
+ */
+
+/* ---------- Lišta: hledání, Téma a Nálada v řádku; Další filtry po skupinách ---------- */
+.atlas-toolbar {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 2rem;
+  align-items: end;
+  margin-bottom: 1.25rem;
+}
+.atlas-bar,
+.atlas-filters {
+  display: contents;
+}
+.atlas-bar__refine,
+.atlas-filters__head,
+.atlas-filters__sort,
+.atlas-filters__foot,
+.atlas-filters__scrim {
+  display: none;
+}
+.atlas-filters__extra-toggle {
+  grid-column: 1 / -1;
+}
+.atlas-extra {
+  grid-column: 1 / -1;
+  display: none;
+  gap: 1.5rem;
+  padding: 1.25rem 0 0.5rem;
+  border-top: 1px solid var(--color-line);
+}
+.atlas-extra.is-open {
+  display: grid;
+}
+.atlas-extra__group {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 0 2rem;
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.atlas-extra__legend {
+  float: left;
+  padding: 1.55rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+.atlas-extra__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 2rem;
+}
+/* zapnutý filtr: linka pole v akcentu */
+.atlas-field.is-set .field-input {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.atlas-toolbar select.field-input option:disabled {
+  color: var(--color-ink-muted);
+}
+
+/* ---------- Počet, řazení a podoba katalogu ---------- */
+.atlas-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin: 0 0 1rem;
+  padding: 0 0 0.6rem;
+  border-bottom: 1px solid var(--color-line);
+  scroll-margin-top: calc(var(--site-header-height) + 1rem);
+}
+.atlas-controls__count {
+  margin: 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 1.0625rem;
+  color: var(--color-ink);
+}
+.atlas-controls__end {
+  display: flex;
+  align-items: end;
+  gap: 1.75rem;
+}
+.atlas-sort {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.atlas-sort .field-label {
+  margin: 0;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+.atlas-sort .field-input {
+  margin: 0;
+  padding: 0.25rem 1.4rem 0.25rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-ink-muted);
+  border-radius: 0;
+  background-color: transparent;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 9px) 55%, calc(100% - 4px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.atlas-sort .field-input option {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.atlas-view {
+  display: flex;
+  gap: 1.1rem;
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--color-line);
+}
+.atlas-view__btn {
+  appearance: none;
+  padding: 0 0 0.15rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+.atlas-view__btn:hover {
+  color: var(--color-ink);
+}
+.atlas-view__btn.is-on {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-ink);
+}
+/* bez volby podtrhne podobu, kterou zvolilo okno (počítač Obrazy, telefon Rejstřík) */
+.atlas-controls:not(:has(.atlas-view__btn.is-on)) .atlas-view__btn--obrazy {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-ink);
+}
+
+/* ---------- Tvůj výběr: zapnuté filtry jako slova s křížkem ---------- */
+.atlas-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.6rem;
+  margin: 0 0 1.25rem;
+}
+.atlas-chips__label {
+  margin-right: 0.25rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+.atlas-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.2rem 0.55rem 0.25rem;
+  border: 0;
+  border-left: 2px solid var(--color-accent);
+  background: var(--color-band);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.atlas-chip__x {
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--color-ink-muted);
+}
+.atlas-chip:hover .atlas-chip__x,
+.atlas-chip:focus-visible .atlas-chip__x {
+  color: var(--color-accent);
+}
+
+/* ---------- Teze archetypu, téma, putování ---------- */
+.atlas-note {
+  max-width: 62ch;
+  margin: 0 0 1.25rem;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+.atlas-note[style] {
+  --chapter-hue: var(--chapter-hue-light);
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--chapter-hue);
+}
+html[data-theme='dark'] .atlas-note[style] {
+  --chapter-hue: var(--chapter-hue-dark);
+}
+.atlas-note__text {
+  font-style: italic;
+}
+.atlas-note__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.atlas-note a {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.atlas-note a:hover,
+.atlas-note a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* ---------- Podoba výběru ---------- */
+.atlas-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 1.25rem 3rem;
+  align-items: center;
+  margin: 0 0 2.25rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--color-band);
+  border-top: 2px solid var(--color-ink);
+}
+.atlas-summary__label {
+  margin: 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+.atlas-summary__count {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+.atlas-summary__theme {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+.atlas-summary__theme a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.atlas-summary__theme a:hover,
+.atlas-summary__theme a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.atlas-summary__ref {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+.atlas-summary .axis-range {
+  --chapter-hue: var(--color-accent);
+  margin: 0;
+}
+
+/* ---------- Prázdný výsledek, který poradí ---------- */
+.catalog-empty p {
+  margin: 0;
+}
+.atlas-rescue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.6rem;
+  margin-top: 0.9rem;
+  font-style: normal;
+}
+.atlas-rescue > span {
+  font-family: var(--font-text);
+  font-size: 1rem;
+  color: var(--color-ink-muted);
+}
+
+/* ---------- Karta s kresbou světa ---------- */
+.atlas-catalog .catalog-card {
+  --chapter-hue: var(--chapter-hue-light);
+  position: relative;
+  padding: 1.5rem 0 1.6rem;
+}
+html[data-theme='dark'] .atlas-catalog .catalog-card {
+  --chapter-hue: var(--chapter-hue-dark);
+}
+/* Karty v řadě sdílejí řádky (subgrid): kresba, štítek, název, jádro, triáda a témata stojí u všech ve stejné výšce.
+   Odkaz na stránku světa je `display: contents`, aby jeho části byly řádky karty. */
+.atlas-catalog .catalog-card {
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.atlas-catalog .catalog-card__body {
+  display: contents;
+}
+.atlas-catalog .catalog-card__body:focus-visible .catalog-card__title {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.catalog-card__art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 12.5rem;
+  margin: 0 0 1rem;
+  pointer-events: none;
+}
+.catalog-card__art img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  -webkit-mask-image: var(--pv-mask);
+  mask-image: var(--pv-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: transform 0.4s ease;
+}
+html:not([data-theme='dark']) .catalog-card__art img {
+  mix-blend-mode: multiply;
+  filter: url(#atlas-image-tone) saturate(0.85);
+}
+html:not([data-theme='dark']) .catalog-card__art img.has-ink {
+  -webkit-mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+}
+html[data-theme='dark'] .catalog-card__art img {
+  filter: brightness(0.9);
+}
+html[data-theme='dark'] .catalog-card__art img.has-ink {
+  -webkit-mask-image: var(--pv-mask-ink);
+  mask-image: var(--pv-mask-ink);
+}
+.catalog-card__body:hover .catalog-card__art img {
+  transform: scale(1.025);
+}
+.atlas-tone {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.atlas-catalog .catalog-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  margin: 0 2.5rem 0.55rem 0;
+}
+.atlas-catalog .catalog-card__new {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-gold-ink);
+}
+.catalog-card__new svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: var(--color-gold-ink);
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--color-gold-ink) 60%, transparent));
+}
+.atlas-catalog .catalog-card__core {
+  display: block;
+  align-self: start;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  margin-top: 0.55rem;
+}
+/* Srovnat: dva kruhy v rohu karty, naplno až při najetí na kartu (na dotyku vidět vždy) */
+.atlas-catalog .catalog-card__compare {
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-ink-muted);
+  opacity: 0.35;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.catalog-card.has-image .catalog-card__compare {
+  top: calc(1.5rem + 12.5rem + 0.6rem);
+}
+.atlas-catalog .catalog-card:hover .catalog-card__compare,
+.atlas-catalog .catalog-card__compare:focus-visible {
+  opacity: 1;
+}
+.atlas-catalog .catalog-card__compare:hover,
+.atlas-catalog .catalog-card__compare:focus-visible {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.catalog-card__compare svg,
+.atlas-row__compare svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+@media (hover: none) {
+  .atlas-catalog .catalog-card__compare {
+    opacity: 0.75;
+  }
+}
+/* typ prvotního hříchu a ústředního dilematu */
+.catalog-card__triad {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  margin: 1rem 0 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--color-line);
+}
+.catalog-card__triad > div {
+  display: grid;
+  grid-template-columns: 7.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.catalog-card__triad dt {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+.catalog-card__triad dd {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.975rem;
+  line-height: 1.35;
+}
+.catalog-card__triad a {
+  color: var(--color-ink);
+  text-decoration: none;
+  background-image: linear-gradient(to right, var(--color-ink-muted) 40%, transparent 0);
+  background-size: 4px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+}
+.catalog-card__triad a:hover,
+.catalog-card__triad a:focus-visible {
+  color: var(--color-accent);
+  background-image: linear-gradient(to right, var(--color-accent) 40%, transparent 0);
+}
+.atlas-catalog .catalog-card__themes {
+  margin-top: 0;
+  padding-top: 0.9rem;
+  align-self: start;
+}
+.atlas-catalog .catalog-card .axis-bars {
+  margin-top: 1rem;
+}
+/* jedna řada bez skupin (jiné řazení než podle archetypu) */
+.catalog-group.is-flat .catalog-grid,
+.catalog-group.is-flat .atlas-rows {
+  border-top: 2px solid var(--color-ink);
+}
+
+/* ---------- Obrazy · Rejstřík: bez volby počítač karty, telefon rejstřík ---------- */
+.atlas-results.is-auto .atlas-results__rows {
+  display: none;
+}
+.atlas-results .atlas-rows__head {
+  display: none;
+}
+.atlas-results.is-rejstrik .atlas-rows__head {
+  display: grid;
+}
+
+/* ---------- Rejstřík ---------- */
+.atlas-rows__head,
+.atlas-row__link {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1.5fr) minmax(0, 1.4fr) 6.5rem 7.5rem;
+  gap: 0 1.5rem;
+  align-items: center;
+}
+.atlas-rows__head {
+  padding: 0.55rem 2.75rem 0.45rem 0.25rem;
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+.atlas-rows {
+  border-top: 3px solid var(--chapter-hue);
+}
+.atlas-rows__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.atlas-row {
+  --chapter-hue: var(--chapter-hue-light);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  border-bottom: 1px solid var(--color-line);
+}
+html[data-theme='dark'] .atlas-row {
+  --chapter-hue: var(--chapter-hue-dark);
+}
+.atlas-row:hover {
+  background: color-mix(in srgb, var(--color-band) 70%, transparent);
+}
+.atlas-row__link {
+  min-height: 3.4rem;
+  padding: 0.35rem 0 0.35rem 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+.atlas-row__cell--world {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.atlas-row__art {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.atlas-row__art img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+html:not([data-theme='dark']) .atlas-row__art img {
+  mix-blend-mode: multiply;
+  filter: url(#atlas-image-tone) saturate(0.85);
+}
+html[data-theme='dark'] .atlas-row__art img {
+  filter: brightness(0.9);
+  -webkit-mask-image: var(--pv-mask-ink);
+  mask-image: var(--pv-mask-ink);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.atlas-row__dot {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--chapter-hue);
+}
+.atlas-row__title {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-ink);
+  transition: color 0.15s ease;
+}
+.atlas-row__link:hover .atlas-row__title,
+.atlas-row__link:focus-visible .atlas-row__title {
+  color: var(--color-accent);
+}
+.atlas-row .catalog-card__new {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  color: var(--color-gold-ink);
+}
+.atlas-row__cell--profile {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.975rem;
+  color: var(--color-ink-muted);
+}
+.atlas-row__cell--studio {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+.atlas-row__cell--years {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+.atlas-row__cell--memory {
+  font-family: var(--font-text);
+  font-size: 0.975rem;
+  color: var(--color-ink);
+}
+.atlas-rows__head .atlas-row__cell {
+  font: inherit;
+  color: inherit;
+}
+.atlas-row__compare {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-ink-muted);
+  opacity: 0.5;
+}
+.atlas-row:hover .atlas-row__compare {
+  opacity: 1;
+}
+.atlas-row__compare:hover,
+.atlas-row__compare:focus-visible {
+  color: var(--color-accent);
+  opacity: 1;
+}
+.atlas-results__rows + .atlas-results__cards,
+.atlas-results__cards + .atlas-results__rows {
+  margin-top: 0;
+}
+
+/* ---------- Na Moři: výběr jako ostrovy (noc v obou motivech) ---------- */
+.atlas-sea {
+  --proud: #67d0dc;
+  margin: 0 0 1rem;
+  padding: 0.75rem 0 1rem;
+  background: var(--color-night);
+  color: var(--color-night-ink);
+}
+.atlas-sea svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.atlas-sea__regions text {
+  font-family: 'Cinzel Decorative', var(--font-display);
+  letter-spacing: 0.2em;
+  text-anchor: middle;
+  fill: var(--as-hue);
+  fill-opacity: 0.28;
+  transition: fill-opacity 0.3s ease;
+}
+.atlas-sea__regions text.is-lit {
+  fill-opacity: 0.6;
+}
+.atlas-sea__others path {
+  fill: color-mix(in srgb, var(--as-hue) 8%, var(--color-night));
+  stroke: var(--as-hue);
+  stroke-opacity: 0.3;
+  stroke-width: calc(0.9px * var(--u));
+}
+.atlas-sea__isle {
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+.atlas-sea__water {
+  fill: var(--color-night);
+  stroke: var(--as-hue);
+  stroke-width: calc(0.65px * var(--u));
+  stroke-opacity: max(0.14, calc(0.6 - 0.045 * var(--k, 0)));
+}
+.atlas-sea__water--myth {
+  stroke-width: calc(1.5px * var(--u));
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 calc(4.4px * var(--u));
+  stroke-opacity: 0.6;
+}
+.atlas-sea__glow {
+  fill: none;
+  stroke: var(--as-hue);
+  stroke-opacity: 0.12;
+  stroke-width: calc(8px * var(--u));
+  stroke-linejoin: round;
+}
+.atlas-sea__land {
+  fill: color-mix(in srgb, var(--as-hue) 20%, #0f182c);
+  stroke: var(--as-hue);
+  stroke-width: calc(1.4px * var(--u));
+  stroke-linejoin: round;
+  transition: fill 0.2s;
+}
+.atlas-sea__isle.is-hover .atlas-sea__land,
+.atlas-sea__isle:focus-visible .atlas-sea__land {
+  fill: color-mix(in srgb, var(--as-hue) 36%, #0f182c);
+}
+.atlas-sea__isle.is-hover .atlas-sea__glow,
+.atlas-sea__isle:focus-visible .atlas-sea__glow {
+  stroke-opacity: 0.32;
+}
+.atlas-sea__isle:focus-visible {
+  outline: none;
+}
+.atlas-sea svg.has-focus .atlas-sea__isle:not(.is-hover) {
+  opacity: 0.55;
+}
+.atlas-sea__names text {
+  font-family: var(--font-display);
+  font-style: italic;
+  fill: var(--color-night-soft);
+  stroke: var(--color-night);
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+}
+.atlas-sea__names text.is-strong {
+  fill: var(--color-night-ink);
+  font-weight: 620;
+}
+.atlas-sea__caption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  min-height: 5.25rem;
+  padding: 0.5rem 1.5rem 0;
+  border-top: 1px solid var(--color-night-line);
+}
+.atlas-sea__card {
+  display: grid;
+  gap: 0.15rem;
+  max-width: 46rem;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--as-hue);
+}
+.atlas-sea__card-tag,
+.atlas-sea__hint {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-night-soft);
+}
+.atlas-sea__hint {
+  align-self: center;
+}
+.atlas-sea__card-title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-night-ink);
+}
+.atlas-sea__card-core {
+  font-family: var(--font-text);
+  font-size: 0.975rem;
+  line-height: 1.4;
+  color: var(--color-night-soft);
+}
+.atlas-sea__go {
+  flex: none;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--mark-glow);
+  text-decoration: none;
+}
+.atlas-sea__go:hover,
+.atlas-sea__go:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Kompas na konci stránky ---------- */
+.atlas-compass {
+  margin: 4.5rem 0 0;
+  padding-top: 0.4rem;
+  border-top: 3px double var(--color-ink);
+}
+.atlas-compass .compass--open {
+  margin-top: 0;
+}
+
+/* ---------- Záložky archetypů na užším displeji: řádek se na okraji, za kterým pokračuje, ztrácí ---------- */
+@media (max-width: 900px) {
+  .atlas-tabs.is-more-right {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+  }
+  .atlas-tabs.is-more-left {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem);
+    mask-image: linear-gradient(to right, transparent, #000 3rem);
+  }
+  .atlas-tabs.is-more-left.is-more-right {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+  .atlas-rows__head,
+  .atlas-row__link {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) 6.25rem 7rem;
+  }
+  .atlas-row__cell--studio {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .atlas-toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .atlas-toolbar .catalog-toolbar__search {
+    grid-column: 1 / -1;
+  }
+  .atlas-extra__group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atlas-extra__legend {
+    float: none;
+    padding: 0 0 0.4rem;
+  }
+  .atlas-extra__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .atlas-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Telefon: hledání a Upřesnit v lepivé liště, filtry jako list zespodu, výchozí rejstřík ---------- */
+@media (max-width: 720px) {
+  .atlas-toolbar {
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .atlas-bar {
+    position: sticky;
+    top: var(--site-header-height);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0.45rem var(--gutter) 0.5rem;
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .atlas-bar .catalog-toolbar__search {
+    flex: 1;
+    min-width: 0;
+  }
+  .atlas-bar .catalog-toolbar__search .field-label {
+    display: none;
+  }
+  .atlas-bar__refine {
+    appearance: none;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.5rem 0.2rem;
+    border: 0;
+    background: none;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .atlas-bar__refine svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+  }
+  .atlas-bar__badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.3rem;
+    background: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-paper);
+  }
+  .atlas-filters {
+    display: none;
+  }
+  .atlas-filters.is-open {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 var(--gutter) 0;
+    background: var(--color-paper);
+    border-top: 3px solid var(--color-ink);
+    animation: atlas-sheet-in 0.25s ease-out;
+  }
+  @keyframes atlas-sheet-in {
+    from {
+      transform: translateY(30%);
+      opacity: 0;
+    }
+  }
+  .atlas-filters__head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0.75rem var(--gutter) 0.6rem;
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-line);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+  .atlas-filters__close {
+    appearance: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-right: -0.6rem;
+    border: 0;
+    background: none;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .atlas-filters__extra-toggle {
+    display: none;
+  }
+  .atlas-extra,
+  .atlas-extra.is-open {
+    display: grid;
+    gap: 1.25rem;
+    padding: 0.75rem 0 0;
+  }
+  .atlas-extra__fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  .atlas-filters__sort {
+    display: block;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .atlas-filters__sort .atlas-sort {
+    justify-content: space-between;
+  }
+  .atlas-filters__foot {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0.5rem calc(-1 * var(--gutter)) 0;
+    padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+    background: var(--color-paper);
+    border-top: 1px solid var(--color-line);
+  }
+  .atlas-filters__show {
+    appearance: none;
+    margin: 0;
+    padding: 0.7rem 1.25rem;
+    border: 0;
+    background: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-paper);
+    cursor: pointer;
+  }
+  .atlas-filters__scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    display: block;
+    border: 0;
+    background: rgb(5 9 20 / 45%);
+  }
+  html.atlas-sheet-open {
+    overflow: hidden;
+  }
+  .atlas-controls {
+    align-items: center;
+  }
+  .atlas-controls__sort {
+    display: none;
+  }
+  .atlas-view {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .atlas-controls:not(:has(.atlas-view__btn.is-on)) .atlas-view__btn--obrazy {
+    color: var(--color-ink-muted);
+    border-bottom-color: transparent;
+  }
+  .atlas-controls:not(:has(.atlas-view__btn.is-on)) .atlas-view__btn--rejstrik {
+    color: var(--color-ink);
+    border-bottom-color: var(--color-ink);
+  }
+  .atlas-results.is-auto .atlas-results__rows {
+    display: block;
+  }
+  .atlas-results.is-auto .atlas-results__cards {
+    display: none;
+  }
+  .atlas-rows__head,
+  .atlas-results.is-rejstrik .atlas-rows__head {
+    display: none;
+  }
+  .atlas-row__link {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+    padding: 0.55rem 0 0.55rem 0.1rem;
+  }
+  .atlas-row__art,
+  .atlas-row__cell--studio,
+  .atlas-row__cell--memory {
+    display: none;
+  }
+  .atlas-row__cell--profile,
+  .atlas-row__cell--years {
+    display: inline;
+    padding-left: 1.3rem;
+  }
+  .atlas-row__link {
+    display: block;
+  }
+  .atlas-row__cell--world {
+    margin-bottom: 0.15rem;
+  }
+  .atlas-row__cell--years {
+    padding-left: 0.5rem;
+  }
+  .atlas-row__cell--years::before {
+    content: '· ';
+    font-family: var(--font-text);
+  }
+  .atlas-row__title {
+    font-size: 1.125rem;
+  }
+  .atlas-row__compare {
+    opacity: 0.7;
+  }
+  .catalog-card__art {
+    height: 11rem;
+  }
+  .catalog-card.has-image .catalog-card__compare {
+    top: calc(1.5rem + 11rem + 0.6rem);
+  }
+  .atlas-sea__caption {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-inline: 1rem;
+  }
+  .atlas-sea__names {
+    display: none;
+  }
+  .atlas-summary {
+    padding: 1rem;
+  }
+  .atlas-compass {
+    margin-top: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-card__art img,
+  .atlas-filters.is-open {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* karta bez kresby nebo bez triády: prázdný řádek nemá výšku */
+.catalog-card__art.is-empty,
+.catalog-card__triad.is-empty,
+.catalog-card__themes.is-empty {
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+/* s pruhy souřadnic (CATALOG_AXES) má karta řádek navíc */
+.atlas-catalog .catalog-card:has(> .axis-bars) {
+  grid-row: span 7;
+}

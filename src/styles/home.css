@@ -627,15 +627,6 @@ html[data-theme='dark'] .atlas-tab {
   padding-bottom: calc(0.5rem - 1px);
 }
 
-/* Řádek pod poli: další filtry, kompas, stezky */
-
-.catalog-toolbar__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1.75rem;
-}
-
 .catalog-toolbar__toggle,
 .catalog-status__clear {
   appearance: none;
@@ -658,74 +649,6 @@ html[data-theme='dark'] .atlas-tab {
   text-underline-offset: 0.18em;
 }
 
-/* Stezky: rozbalený seznam všech stezek, tři sloupce oddělené linkami */
-
-.catalog-trails {
-  scroll-margin-top: calc(var(--site-header-height) + 1rem);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 2.5rem;
-  margin: 0 0 1.5rem;
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
-  padding: 0.5rem 0;
-}
-
-.catalog-trail {
-  appearance: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin: 0;
-  padding: 0.875rem 0 0.875rem 0.875rem;
-  border: 0;
-  border-left: 2px solid transparent;
-  background: none;
-  font: inherit;
-  text-align: left;
-  color: var(--color-ink);
-  cursor: pointer;
-  transition: border-color 0.15s ease;
-}
-
-.catalog-trail__name {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  font-family: var(--font-display);
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.catalog-trail__count {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--color-ink-muted);
-}
-
-.catalog-trail__desc {
-  font-family: var(--font-text);
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  color: var(--color-ink-muted);
-}
-
-.catalog-trail:hover,
-.catalog-trail:focus-visible {
-  border-left-color: var(--color-line);
-}
-
-.catalog-trail:hover .catalog-trail__name,
-.catalog-trail:focus-visible .catalog-trail__name {
-  color: var(--color-accent);
-}
-
-.catalog-trail.is-on {
-  border-left-color: var(--color-accent);
-}
-
 /* Kompas uvnitř atlasu: mezi linkami, bez vlastního přepínače */
 
 .compass--inline {
@@ -737,46 +660,6 @@ html[data-theme='dark'] .atlas-tab {
   padding: 1.5rem 0 1.75rem;
   border-top: 1px solid var(--color-line);
   border-bottom: 1px solid var(--color-line);
-}
-
-/* Počet výsledků */
-
-.catalog-status {
-  margin: 0 0 2.25rem;
-}
-
-.catalog-status__count {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  color: var(--color-ink-muted);
-}
-
-.catalog-status__count strong {
-  font-weight: 600;
-  color: var(--color-ink);
-}
-
-.catalog-status__trail {
-  margin: 0.375rem 0 0;
-  max-width: 60ch;
-  font-family: var(--font-text);
-  font-size: 1.0625rem;
-  font-style: italic;
-  line-height: 1.45;
-  color: var(--color-ink-muted);
-}
-
-.catalog-status__trail span {
-  font-style: normal;
-  font-weight: 600;
-  color: var(--color-ink);
-}
-
-.catalog-status__trail span::after {
-  content: ' —';
-  font-weight: 400;
-  color: var(--color-ink-muted);
 }
 
 .catalog-empty {
@@ -984,10 +867,6 @@ html[data-theme='dark'] .catalog-group {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .catalog-trails {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .catalog-toolbar__search .field-label {
     display: none;
   }
@@ -1021,23 +900,6 @@ html[data-theme='dark'] .catalog-group {
   padding-top: 0;
 }
 
-.catalog-status__theme {
-  margin: 0.375rem 0 0;
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-.catalog-status__theme a {
-  color: var(--color-accent);
-  text-decoration: none;
-}
-
-.catalog-status__theme a:hover,
-.catalog-status__theme a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
 
 
 /* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------

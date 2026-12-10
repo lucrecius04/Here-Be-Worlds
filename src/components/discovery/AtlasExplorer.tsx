@@ -1,37 +1,46 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+/**
+ * Katalog atlasu (/atlas/). Přestavba 2026-12-10 podle rozboru „Atlas — rozbor a návrhy“ (Claude Docs,
+ * https://claude.ai/artifact/NMSqvW9WjBZ5SVN4ZJMCDx), majitel schválil:
+ * - karta s kresbou světa, celým jádrem a typem hříchu a dilematu (CatalogWorldCard, pruhy souřadnic zatím vypnuté),
+ * - tři podoby katalogu Obrazy · Rejstřík · Na Moři (bez volby počítač obrazy, telefon rejstřík),
+ * - řazení, zapnuté filtry jako štítky s křížkem, počty u možností, celý výběr v adrese (atlas-filters.ts),
+ * - nové filtry z dat (prvotní hřích, ústřední dilema, druh tajemství, paměť světa, rok vydání; putování jako filtr),
+ * - podoba výběru (počet, archetypy, souřadnice proti atlasu, nejčastější téma), teze archetypu, prázdný výsledek,
+ *   který poradí, a kompas „Který svět je tvůj?“ jako pás na konci stránky,
+ * - telefon: hledání a Upřesnit v lepivé liště, filtry jako list zespodu.
+ */
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { World } from '../../schemas/world';
 import type { LocalizedString } from '../../schemas/world';
 import { createWorldIndex, searchWorldIds } from '../../lib/search';
 import { useLocale } from '../../lib/locale-store';
-import { t, uiT, worldCountLabel, type Locale } from '../../lib/i18n';
-import {
-  atmosphereOptions,
-  fieldMatchesOption,
-  historicalDepthOptions,
-  protagonistPerspectiveOptions,
-  societalOrderOptions,
-  sourceOfPowerOptions,
-  spatialScopeOptions,
-  type FieldOption,
-} from '../../../data/meta/field-options';
-import { NARR_RINGS, NARR_TECHNIQUES, worldTechniques } from '../../lib/narrative-taxonomy';
+import { countWord, t, uiT, worldCountLabel, type Locale } from '../../lib/i18n';
 import CatalogWorldCard from './CatalogWorldCard';
+import AtlasRows from './AtlasRows';
+import AtlasSea, { type SeaWorldInfo } from './AtlasSea';
+import AxisRange from './AxisRange';
 import { withBase } from '../../lib/base-url';
 import { themePath } from '../../lib/themes';
-
-/** Filtr „Poetika světa“: způsoby ze stránky Poetika světů po šesti kruzích (bez vlastností světa). */
-const narrationOption = (t: (typeof NARR_TECHNIQUES)[number]): FieldOption => ({ en: t.label.en, cs: t.label.cs ?? t.label.en });
-const narrationGroups = NARR_RINGS.map((f) => ({
-  label: f.label,
-  options: NARR_TECHNIQUES.filter((t) => t.family === f.id).map(narrationOption),
-}));
-const narrationOptions: FieldOption[] = narrationGroups.flatMap((g) => g.options);
-const narrationSlugByEn = Object.fromEntries(NARR_TECHNIQUES.map((t) => [t.label.en, t.id]));
 import WorldCompass from './WorldCompass';
-import { TRAILS, trailById, type TrailId } from '../../lib/trails';
+import { TRAILS, trailBySlug } from '../../lib/trails';
 import { latestAdded } from '../../lib/atlas-news';
+import { axisSpread, meanAxes } from '../../lib/chapter-portrait';
+import type { AtlasIsland, AtlasRegion, AtlasType, AtlasWorld } from '../../lib/atlas-facts';
+import {
+  filterDefs,
+  matchesExcept,
+  readParams,
+  writeParams,
+  SORTS,
+  type FilterDef,
+  type FilterKey,
+  type Filters,
+  type SortKey,
+  type ViewKey,
+} from '../../lib/atlas-filters';
+import '../../styles/atlas.css';
 
-/** Krátká jména archetypů jako v rejstříku na titulní straně. */
+/** Krátká jména archetypů pro záložky (jako v rejstříku na titulní straně). */
 const SHORT_NAME: Record<string, string> = {
   fantasy: 'home2.skyFantasy',
   'science-fiction': 'home2.skyScienceFiction',
@@ -45,6 +54,8 @@ const SHORT_NAME: Record<string, string> = {
 export type ChapterInfo = {
   id: string;
   title: LocalizedString;
+  /** Celé jméno kraje jako ve Zmapovaných světech („Historické světy“), jinak title. */
+  short?: LocalizedString;
   thesis: LocalizedString;
   accent: { light: string; dark: string };
   count: number;
@@ -54,154 +65,136 @@ type Props = {
   worlds: World[];
   chapters: ChapterInfo[];
   themeLabels: Record<string, LocalizedString>;
+  facts: Record<string, AtlasWorld>;
+  triadOptions: { sin: AtlasType[]; dilemma: AtlasType[]; mystery: AtlasType[] };
+  sea: { islands: AtlasIsland[]; regions: AtlasRegion[] };
   baseUrl?: string;
   initialChapter?: string;
   initialTheme?: string;
 };
 
+/** Filtry v liště nahoře; ostatní jsou v Dalších filtrech po skupinách. */
+const TOP: FilterKey[] = ['theme', 'atmosphere'];
+const EXTRA_GROUPS: Array<{ key: string; filters: FilterKey[] }> = [
+  { key: 'atlasPage.groupCharacter', filters: ['historicalDepth', 'spatialScope', 'societalOrder', 'sourceOfPower', 'perspective', 'narration'] },
+  { key: 'atlasPage.groupCore', filters: ['sin', 'dilemma', 'mystery'] },
+  { key: 'atlasPage.groupTime', filters: ['memory', 'decade', 'trail'] },
+];
+const EXTRA_KEYS = EXTRA_GROUPS.flatMap((g) => g.filters);
+
+const SORT_KEY: Record<SortKey, string> = {
+  archetyp: 'atlasPage.sortArchetyp',
+  abeceda: 'atlasPage.sortAbeceda',
+  rok: 'atlasPage.sortRok',
+  pamet: 'atlasPage.sortPamet',
+  nove: 'atlasPage.sortNove',
+};
+const VIEW_KEY: Record<ViewKey, string> = {
+  obrazy: 'atlasPage.viewObrazy',
+  rejstrik: 'atlasPage.viewRejstrik',
+  more: 'atlasPage.viewMore',
+};
+
+const optionText = (def: FilterDef, label: LocalizedString, locale: Locale) =>
+  def.key === 'trail' ? uiT(label.cs ?? label.en, locale) : t(label, locale);
+
+const archetypeCount = (n: number, locale: Locale) => countWord(n, ['archetyp', 'archetypy', 'archetypů'], ['archetype', 'archetypes'], locale);
+
 export default function AtlasExplorer({
   worlds,
   chapters,
   themeLabels,
+  facts,
+  triadOptions,
+  sea,
   baseUrl = '',
   initialChapter = '',
   initialTheme = '',
 }: Props) {
   const locale = useLocale();
-  const newIds = useMemo(() => new Set(latestAdded(worlds, 3).map((world) => world.id)), [worlds]);
+  const defs = useMemo(() => filterDefs(themeLabels, triadOptions), [themeLabels, triadOptions]);
+  const defBy = useMemo(() => new Map(defs.map((d) => [d.key, d])), [defs]);
+  const newIds = useMemo(() => new Set(latestAdded(worlds, 2).map((world) => world.id)), [worlds]);
+  const chapterBy = useMemo(() => new Map(chapters.map((c) => [c.id, c])), [chapters]);
+  const accentOf = (w: World) => chapterBy.get(w.chapterId)?.accent ?? { light: '#888', dark: '#aaa' };
+
   const [query, setQuery] = useState('');
   const [chapterId, setChapterId] = useState(initialChapter);
-  const [theme, setTheme] = useState(initialTheme);
-  const [atmosphere, setAtmosphere] = useState('');
-  const [historicalDepth, setHistoricalDepth] = useState('');
-  const [spatialScope, setSpatialScope] = useState('');
-  const [societalOrder, setSocietalOrder] = useState('');
-  const [sourceOfPower, setSourceOfPower] = useState('');
-  const [perspective, setPerspective] = useState('');
-  const [narration, setNarration] = useState('');
+  const [filters, setFilters] = useState<Filters>(initialTheme ? { theme: initialTheme } : {});
+  const [sort, setSort] = useState<SortKey | null>(null);
+  const [view, setView] = useState<ViewKey | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
-  const [compassOpen, setCompassOpen] = useState(false);
-  const [trailsOpen, setTrailsOpen] = useState(false);
-  const [activeTrail, setActiveTrail] = useState<TrailId | null>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const ready = useRef(false);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [tabEdges, setTabEdges] = useState('');
 
-  // Odkazy z titulní strany a z karet světa: /atlas/?theme=… a /atlas/?trail=…
+  // záložky archetypů na užším displeji: řádek se ztrácí na okraji, za kterým pokračuje
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    // Z hledání v hlavičce („Hledat … v atlasu“): dotaz rovnou do pole katalogu.
-    const queryParam = params.get('q');
-    if (queryParam) setQuery(queryParam);
-    const themeParam = params.get('theme');
-    if (themeParam && themeLabels[themeParam]) setTheme(themeParam);
-    const trailParam = params.get('trail');
-    if (trailParam && TRAILS.some((trail) => trail.id === trailParam)) setActiveTrail(trailParam as TrailId);
-    if (params.get('putovani') || params.get('stezky')) {
-      setTrailsOpen(true);
-      requestAnimationFrame(() =>
-        document.getElementById('catalog-results')?.scrollIntoView({ block: 'start' }),
-      );
+    const el = tabsRef.current;
+    if (!el) return;
+    const sync = () => {
+      const left = el.scrollLeft > 4;
+      const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+      setTabEdges(`${left ? ' is-more-left' : ''}${right ? ' is-more-right' : ''}`);
+    };
+    sync();
+    el.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    return () => {
+      el.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+    };
+  }, []);
+
+  // Stav z adresy: ?q=, ?archetyp=, filtry česky (?tema=, ?hrich=, …), ?razeni=, ?pohled=; staré ?theme= a ?trail= platí
+  useEffect(() => {
+    const st = readParams(window.location.search, defs, chapters.map((c) => c.id));
+    setQuery(st.query);
+    if (st.chapter) setChapterId(st.chapter);
+    setFilters(st.filters);
+    setSort(st.sort);
+    setView(st.view);
+    if (EXTRA_KEYS.some((k) => st.filters[k])) setMoreOpen(true);
+    ready.current = true;
+    if (st.query || st.chapter || Object.keys(st.filters).length || st.view) {
+      requestAnimationFrame(() => document.getElementById('catalog-results')?.scrollIntoView({ block: 'start' }));
     }
-    if (themeParam || trailParam || queryParam) {
-      requestAnimationFrame(() =>
-        document.getElementById('catalog-results')?.scrollIntoView({ block: 'start' }),
-      );
-    }
-  }, [themeLabels]);
+  }, [defs, chapters]);
 
-  const extraCount = [historicalDepth, spatialScope, societalOrder, sourceOfPower, perspective, narration].filter(Boolean).length;
-  const extraActive = extraCount > 0;
-  const anyFilter =
-    Boolean(query.trim()) ||
-    Boolean(chapterId || theme || atmosphere) ||
-    extraActive ||
-    Boolean(activeTrail);
-  const extraVisible = moreOpen || extraActive;
+  // výběr do adresy, aby šel poslat a uložit (bez nového záznamu v historii)
+  useEffect(() => {
+    if (!ready.current) return;
+    const next = writeParams({ query, chapter: chapterId, filters, sort, view }, defs);
+    const url = `${window.location.pathname}${next}${window.location.hash}`;
+    if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(null, '', url);
+  }, [query, chapterId, filters, sort, view, defs]);
 
-  const clearFilters = () => {
-    setQuery('');
-    setChapterId('');
-    setTheme('');
-    setAtmosphere('');
-    setHistoricalDepth('');
-    setSpatialScope('');
-    setSocietalOrder('');
-    setSourceOfPower('');
-    setPerspective('');
-    setNarration('');
-    setMoreOpen(false);
-    setActiveTrail(null);
-  };
+  // list zespodu na telefonu: Esc zavře, stránka pod ním se neposouvá
+  useEffect(() => {
+    if (!sheetOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSheetOpen(false);
+    document.addEventListener('keydown', onKey);
+    document.documentElement.classList.add('atlas-sheet-open');
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.documentElement.classList.remove('atlas-sheet-open');
+    };
+  }, [sheetOpen]);
 
-  // Souřadnice a stezky se rozbalují pod sebou; otevřené obě by kompas odsunuly z dohledu.
-  const toggleCompass = () => {
-    const next = !compassOpen;
-    setCompassOpen(next);
-    if (next) setTrailsOpen(false);
-  };
-
-  const toggleTrails = () => {
-    const next = !trailsOpen;
-    setTrailsOpen(next);
-    if (next) setCompassOpen(false);
-  };
-
-  const openTrailsFromLead = () => {
-    setCompassOpen(false);
-    setTrailsOpen(true);
-    requestAnimationFrame(() =>
-      document.getElementById('catalog-trails')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-    );
-  };
-
-  const selectTrail = (id: TrailId | null) => {
-    setActiveTrail(id);
-    if (id) {
-      setTrailsOpen(false);
-      requestAnimationFrame(() => {
-        document.getElementById('catalog-status')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    }
-  };
+  const setFilter = (key: FilterKey, value: string) => setFilters((f) => ({ ...f, [key]: value || undefined }));
 
   const index = useMemo(() => createWorldIndex(worlds), [worlds]);
+  const queryIds = useMemo(() => (query.trim() ? searchWorldIds(index, query) : null), [index, query]);
 
-  const unscoped = useMemo(() => {
-    let ids: Set<string> | null = null;
-    if (query.trim()) {
-      ids = searchWorldIds(index, query);
-    }
-    const trail = trailById(activeTrail);
-    return worlds.filter((w) => {
-      if (ids && !ids.has(w.id)) return false;
-      if (trail && !trail.match(w)) return false;
-      if (theme && !w.themes.includes(theme)) return false;
-      if (atmosphere && !fieldMatchesOption(w.metadata.atmosphere, atmosphere)) return false;
-      if (historicalDepth && !fieldMatchesOption(w.metadata.historicalDepth, historicalDepth)) return false;
-      if (spatialScope && !fieldMatchesOption(w.metadata.spatialScope, spatialScope)) return false;
-      if (societalOrder && !fieldMatchesOption(w.metadata.societalOrder, societalOrder)) return false;
-      if (sourceOfPower && !fieldMatchesOption(w.metadata.sourceOfPower, sourceOfPower)) return false;
-      if (perspective && !fieldMatchesOption(w.metadata.protagonistPerspective, perspective)) return false;
-      if (narration && !worldTechniques(w.id).includes(narrationSlugByEn[narration])) return false;
-      return true;
-    });
-  }, [
-    worlds,
-    index,
-    query,
-    theme,
-    atmosphere,
-    historicalDepth,
-    spatialScope,
-    societalOrder,
-    sourceOfPower,
-    perspective,
-    narration,
-    activeTrail,
-  ]);
+  /** Svět vyhovuje všemu kromě `except` (dotaz, archetyp, nebo jeden filtr). */
+  const passes = (w: World, except?: FilterKey | 'query' | 'chapter') =>
+    (except === 'query' || !queryIds || queryIds.has(w.id)) &&
+    (except === 'chapter' || !chapterId || w.chapterId === chapterId) &&
+    matchesExcept(w, facts[w.id], filters, defs, except as FilterKey);
 
-  const filtered = useMemo(
-    () => (chapterId ? unscoped.filter((w) => w.chapterId === chapterId) : unscoped),
-    [unscoped, chapterId],
-  );
+  const unscoped = useMemo(() => worlds.filter((w) => passes(w, 'chapter')), [worlds, queryIds, filters, defs, facts]);
+  const filtered = useMemo(() => (chapterId ? unscoped.filter((w) => w.chapterId === chapterId) : unscoped), [unscoped, chapterId]);
 
   const countByChapter = useMemo(() => {
     const counts = new Map<string, number>();
@@ -209,362 +202,443 @@ export default function AtlasExplorer({
     return counts;
   }, [unscoped]);
 
-  const grouped = chapters
-    .map((chapter) => ({
-      chapter,
-      worlds: filtered.filter((world) => world.chapterId === chapter.id),
-    }))
-    .filter((group) => group.worlds.length > 0);
+  // počet světů u každé možnosti se všemi ostatními filtry
+  const optionCounts = useMemo(() => {
+    const out = new Map<FilterKey, Map<string, number>>();
+    for (const def of defs) {
+      const pool = worlds.filter((w) => passes(w, def.key));
+      const m = new Map<string, number>();
+      for (const o of def.options) m.set(o.value, pool.filter((w) => def.test(w, facts[w.id], o.value)).length);
+      out.set(def.key, m);
+    }
+    return out;
+  }, [defs, worlds, queryIds, chapterId, filters, facts]);
 
-  const activeTrailDef = trailById(activeTrail);
+  const sortKey: SortKey = sort ?? 'archetyp';
+  const sorted = useMemo(() => {
+    const list = [...filtered];
+    const title = (w: World) => t(w.gameTitle, locale);
+    const byTitle = (a: World, b: World) => title(a).localeCompare(title(b), locale);
+    if (sortKey === 'abeceda') list.sort(byTitle);
+    if (sortKey === 'rok') list.sort((a, b) => (facts[a.id]?.year ?? 9999) - (facts[b.id]?.year ?? 9999) || byTitle(a, b));
+    if (sortKey === 'pamet') {
+      const depth = (w: World) => facts[w.id]?.memory ?? (facts[w.id]?.myth ? -1 : -2);
+      list.sort((a, b) => depth(b) - depth(a) || byTitle(a, b));
+    }
+    if (sortKey === 'nove') list.sort((a, b) => (b.addedAt ?? '').localeCompare(a.addedAt ?? '') || b.number - a.number);
+    return list;
+  }, [filtered, sortKey, facts, locale]);
+
+  const grouped = useMemo(
+    () =>
+      sortKey === 'archetyp'
+        ? chapters.map((chapter) => ({ chapter, worlds: sorted.filter((w) => w.chapterId === chapter.id) })).filter((g) => g.worlds.length > 0)
+        : [{ chapter: null as ChapterInfo | null, worlds: sorted }],
+    [sorted, sortKey, chapters],
+  );
+
+  // štítky zapnutých filtrů
+  type Chip = { id: string; label: string; clear: () => void; count: number };
+  const chips: Chip[] = [];
+  if (query.trim()) chips.push({ id: 'q', label: `„${query.trim()}“`, clear: () => setQuery(''), count: worlds.filter((w) => passes(w, 'query')).length });
+  if (chapterId) {
+    const c = chapterBy.get(chapterId);
+    chips.push({ id: 'chapter', label: c ? t(c.short ?? c.title, locale) : chapterId, clear: () => setChapterId(''), count: unscoped.length });
+  }
+  for (const def of defs) {
+    const v = filters[def.key];
+    if (!v) continue;
+    const o = def.options.find((x) => x.value === v);
+    chips.push({
+      id: def.key,
+      label: `${uiT(def.labelKey, locale)}: ${o ? optionText(def, o.label, locale) : v}`,
+      clear: () => setFilter(def.key, ''),
+      count: worlds.filter((w) => passes(w, def.key)).length,
+    });
+  }
+  const anyFilter = chips.length > 0;
+  const extraCount = EXTRA_KEYS.filter((k) => filters[k]).length;
+  const activeCount = TOP.filter((k) => filters[k]).length + extraCount;
+
+  const clearFilters = () => {
+    setQuery('');
+    setChapterId('');
+    setFilters({});
+  };
+
+  const activeTrail = trailBySlug(filters.trail);
+  const activeChapter = chapterId ? chapterBy.get(chapterId) : undefined;
+
+  // odkaz na Moře světů s výběrem, kde to Moře umí (kraj, proud tématu)
+  const seaHref = withBase(
+    baseUrl,
+    filters.theme && !chapterId ? `/more-svetu/?pohled=proudy&jen=${filters.theme}` : chapterId ? `/more-svetu/?kraj=${chapterId}` : '/more-svetu/',
+  );
+  const seaInfo = useMemo(() => {
+    const out: Record<string, SeaWorldInfo> = {};
+    for (const w of worlds) {
+      const c = chapterBy.get(w.chapterId);
+      out[w.id] = {
+        title: w.gameTitle,
+        tag: [c ? t(c.short ?? c.title, locale) : '', t(w.metadata.genreProfile, locale)].filter(Boolean).join(' · '),
+        core: w.core,
+      };
+    }
+    return out;
+  }, [worlds, chapterBy, locale]);
+  const litIds = useMemo(() => new Set(filtered.map((w) => w.id)), [filtered]);
+
+  const field = (key: FilterKey, idPrefix = 'atlas') => {
+    const def = defBy.get(key)!;
+    const counts = optionCounts.get(key)!;
+    const value = filters[key] ?? '';
+    const opts = def.sort ? [...def.options].sort((a, b) => optionText(def, a.label, locale).localeCompare(optionText(def, b.label, locale), locale)) : def.options;
+    const groups = def.options.some((o) => o.group)
+      ? [...new Map(opts.map((o) => [o.group!.en, o.group!])).values()].map((g) => ({ g, items: opts.filter((o) => o.group!.en === g.en) }))
+      : null;
+    const option = (o: (typeof opts)[number]) => {
+      const n = counts.get(o.value) ?? 0;
+      return (
+        <option key={o.value} value={o.value} disabled={!n && o.value !== value}>
+          {optionText(def, o.label, locale)} ({n})
+        </option>
+      );
+    };
+    return (
+      <div key={key} className={`atlas-field${value ? ' is-set' : ''}`}>
+        <label className="field-label" htmlFor={`${idPrefix}-${def.param}`}>
+          {uiT(def.labelKey, locale)}
+        </label>
+        <select id={`${idPrefix}-${def.param}`} value={value} onChange={(e) => setFilter(key, e.target.value)} className="field-input">
+          <option value="">{uiT(def.allKey, locale)}</option>
+          {groups
+            ? groups.map(({ g, items }) => (
+                <optgroup key={g.en} label={t(g, locale)}>
+                  {items.map(option)}
+                </optgroup>
+              ))
+            : opts.map(option)}
+        </select>
+      </div>
+    );
+  };
+
+  const sortField = (id: string) => (
+    <div className="atlas-sort">
+      <label className="field-label" htmlFor={id}>
+        {uiT('atlasPage.sortLabel', locale)}
+      </label>
+      <select id={id} className="field-input" value={sortKey} onChange={(e) => setSort(e.target.value as SortKey)}>
+        {SORTS.map((s) => (
+          <option key={s} value={s}>
+            {uiT(SORT_KEY[s], locale)}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+
+  // prázdný výsledek: který filtr výběr otevře
+  const rescue = filtered.length === 0 ? chips.filter((c) => c.count > 0).sort((a, b) => b.count - a.count).slice(0, 4) : [];
+
+  const shownView: ViewKey | null = view;
+  const renderCards = (list: World[]) => (
+    <div className="catalog-grid">
+      {list.map((world) => (
+        <CatalogWorldCard
+          key={world.id}
+          world={world}
+          facts={facts[world.id]}
+          locale={locale}
+          base={baseUrl}
+          themeLabels={themeLabels}
+          accent={accentOf(world)}
+          isNew={newIds.has(world.id)}
+        />
+      ))}
+    </div>
+  );
 
   return (
     <>
-    <header className="atlas-page__head page-band">
-      <h1 className="atlas-page__title display">{uiT('atlasPage.title', locale)}</h1>
-      <p className="atlas-page__lead">
-        {uiT('atlasPage.lead', locale)}
-        <button type="button" className="atlas-page__lead-link" aria-expanded={trailsOpen} onClick={openTrailsFromLead}>
-          {uiT('atlasPage.leadTrails', locale).replace('{n}', String(TRAILS.length))}
-        </button>
-        {uiT('atlasPage.leadEnd', locale)}
-      </p>
-      <nav className="atlas-page__more" aria-label={uiT('atlasPage.more', locale)}>
-        <span className="atlas-page__more-label">{uiT('atlasPage.more', locale)}</span>
-        <a href={withBase(baseUrl, '/temata/')}>{uiT('themesPage.title', locale)}</a>
-        <a href={withBase(baseUrl, '/more-svetu/')}>{uiT('nav.sea', locale)}</a>
-        <a href={withBase(baseUrl, '/hlubina-casu/')}>{uiT('deepTime.title', locale)}</a>
-        <a href={withBase(baseUrl, '/galerie-triad/')}>{uiT('triads.title', locale)}</a>
-        <a href={withBase(baseUrl, '/poetika-svetu/')}>{uiT('narrPage.title', locale)}</a>
-        <a href={withBase(baseUrl, '/map/')}>{uiT('nav.map', locale)}</a>
-      </nav>
-    </header>
-    <section className="catalog" id="catalog-results" aria-label={uiT('home.catalog', locale)}>
-      <div className="atlas-tabs" role="group" aria-label={uiT('filter.chapter', locale)}>
-        <button
-          type="button"
-          className={`atlas-tab${chapterId ? '' : ' is-on'}`}
-          aria-pressed={!chapterId}
-          onClick={() => setChapterId('')}
-        >
-          {uiT('atlasPage.allTab', locale)}
-          <span className="atlas-tab__count">{unscoped.length}</span>
-        </button>
-        {chapters.map((c) => {
-          const count = countByChapter.get(c.id) ?? 0;
-          const on = chapterId === c.id;
-          return (
-            <button
-              key={c.id}
-              type="button"
-              className={`atlas-tab${on ? ' is-on' : ''}${count ? '' : ' is-empty'}`}
-              aria-pressed={on}
-              title={t(c.title, locale)}
-              style={
-                {
-                  '--chapter-hue-light': c.accent.light,
-                  '--chapter-hue-dark': c.accent.dark,
-                } as CSSProperties
-              }
-              onClick={() => setChapterId(on ? '' : c.id)}
-            >
-              {uiT(SHORT_NAME[c.id] ?? '', locale) || t(c.title, locale)}
-              <span className="atlas-tab__count">{count}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="catalog-toolbar">
-        <div className="catalog-toolbar__row">
-          <div className="catalog-toolbar__search">
-            <label className="field-label" htmlFor="catalog-search">
-              {uiT('search.label', locale)}
-            </label>
-            <input
-              id="catalog-search"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={uiT('search.placeholder', locale)}
-              aria-label={uiT('search.label', locale)}
-              className="field-input"
-            />
-          </div>
-          <div>
-            <label className="field-label" htmlFor="catalog-theme">
-              {uiT('filter.theme', locale)}
-            </label>
-            <select
-              id="catalog-theme"
-              value={theme}
-              onChange={(e) => setTheme(e.target.value)}
-              className="field-input"
-            >
-              <option value="">{uiT('filter.allThemes', locale)}</option>
-              {Object.entries(themeLabels)
-                .sort((a, b) => t(a[1], locale).localeCompare(t(b[1], locale), locale))
-                .map(([slug, label]) => (
-                  <option key={slug} value={slug}>
-                    {t(label, locale)}
-                  </option>
-                ))}
-            </select>
-          </div>
-          <FieldFilter
-            id="catalog-atmosphere"
-            label={uiT('card.atmosphere', locale)}
-            allLabel={uiT('filter.allAtmospheres', locale)}
-            value={atmosphere}
-            onChange={setAtmosphere}
-            options={atmosphereOptions}
-            locale={locale}
-            sort
-          />
-        </div>
-
-        <div className="catalog-toolbar__links">
-          <button
-            type="button"
-            className="catalog-toolbar__toggle"
-            aria-expanded={extraVisible}
-            onClick={() => setMoreOpen((open) => !open)}
-          >
-            {uiT('home.moreFilters', locale)}
-            {extraCount ? ` (${extraCount})` : ''}
-            <span aria-hidden="true">{extraVisible ? ' −' : ' +'}</span>
+      <header className="atlas-page__head page-band">
+        <h1 className="atlas-page__title display">{uiT('atlasPage.title', locale)}</h1>
+        <p className="atlas-page__lead">
+          {uiT('atlasPage.lead', locale)}
+          <a className="atlas-page__lead-link" href={withBase(baseUrl, '/putovani/')}>
+            {uiT('atlasPage.leadTrails', locale).replace('{n}', String(TRAILS.length))}
+          </a>
+          {uiT('atlasPage.leadEnd', locale)}
+        </p>
+        <nav className="atlas-page__more" aria-label={uiT('atlasPage.more', locale)}>
+          <span className="atlas-page__more-label">{uiT('atlasPage.more', locale)}</span>
+          <a href={withBase(baseUrl, '/temata/')}>{uiT('themesPage.title', locale)}</a>
+          <a href={withBase(baseUrl, '/more-svetu/')}>{uiT('nav.sea', locale)}</a>
+          <a href={withBase(baseUrl, '/hlubina-casu/')}>{uiT('deepTime.title', locale)}</a>
+          <a href={withBase(baseUrl, '/galerie-triad/')}>{uiT('triads.title', locale)}</a>
+          <a href={withBase(baseUrl, '/poetika-svetu/')}>{uiT('narrPage.title', locale)}</a>
+          <a href={withBase(baseUrl, '/map/')}>{uiT('nav.map', locale)}</a>
+        </nav>
+      </header>
+      <section className="catalog atlas-catalog" id="catalog-results" aria-label={uiT('home.catalog', locale)}>
+        <div className={`atlas-tabs${tabEdges}`} ref={tabsRef} role="group" aria-label={uiT('filter.chapter', locale)}>
+          <button type="button" className={`atlas-tab${chapterId ? '' : ' is-on'}`} aria-pressed={!chapterId} onClick={() => setChapterId('')}>
+            {uiT('atlasPage.allTab', locale)}
+            <span className="atlas-tab__count">{unscoped.length}</span>
           </button>
-          <button
-            type="button"
-            className="catalog-toolbar__toggle"
-            aria-expanded={compassOpen}
-            onClick={toggleCompass}
-          >
-            {uiT('home.compassToggle', locale)}
-            <span aria-hidden="true">{compassOpen ? ' −' : ' +'}</span>
-          </button>
-          <button
-            type="button"
-            className="catalog-toolbar__toggle"
-            aria-expanded={trailsOpen}
-            onClick={toggleTrails}
-          >
-            {uiT('trails.toggle', locale)}
-            {activeTrailDef ? `: ${uiT(activeTrailDef.nameKey, locale)}` : ''}
-            <span aria-hidden="true">{trailsOpen ? ' −' : ' +'}</span>
-          </button>
-        </div>
-
-        {extraVisible ? (
-          <div className="catalog-toolbar__extra">
-            <FieldFilter
-              id="catalog-depth"
-              label={uiT('card.historicalDepth', locale)}
-              allLabel={uiT('filter.allHistoricalDepths', locale)}
-              value={historicalDepth}
-              onChange={setHistoricalDepth}
-              options={historicalDepthOptions}
-              locale={locale}
-            />
-            <FieldFilter
-              id="catalog-scope"
-              label={uiT('card.spatialScope', locale)}
-              allLabel={uiT('filter.allSpatialScopes', locale)}
-              value={spatialScope}
-              onChange={setSpatialScope}
-              options={spatialScopeOptions}
-              locale={locale}
-            />
-            <FieldFilter
-              id="catalog-society"
-              label={uiT('card.societalOrder', locale)}
-              allLabel={uiT('filter.allSocietalOrders', locale)}
-              value={societalOrder}
-              onChange={setSocietalOrder}
-              options={societalOrderOptions}
-              locale={locale}
-              sort
-            />
-            <FieldFilter
-              id="catalog-power"
-              label={uiT('card.sourceOfPower', locale)}
-              allLabel={uiT('filter.allSourcesOfPower', locale)}
-              value={sourceOfPower}
-              onChange={setSourceOfPower}
-              options={sourceOfPowerOptions}
-              locale={locale}
-              sort
-            />
-            <FieldFilter
-              id="catalog-perspective"
-              label={uiT('card.protagonistPerspective', locale)}
-              allLabel={uiT('filter.allPerspectives', locale)}
-              value={perspective}
-              onChange={setPerspective}
-              options={protagonistPerspectiveOptions}
-              locale={locale}
-              sort
-            />
-            <FieldFilter
-              id="catalog-narration"
-              label={uiT('card.narrationHeading', locale)}
-              allLabel={uiT('filter.allNarrations', locale)}
-              value={narration}
-              onChange={setNarration}
-              options={narrationOptions}
-              groups={narrationGroups}
-              locale={locale}
-            />
-          </div>
-        ) : null}
-      </div>
-
-      {trailsOpen ? (
-        <div className="catalog-trails" id="catalog-trails" role="group" aria-label={uiT('home.trailsTitle', locale)}>
-          {TRAILS.map((trail) => {
-            const on = activeTrail === trail.id;
+          {chapters.map((c) => {
+            const count = countByChapter.get(c.id) ?? 0;
+            const on = chapterId === c.id;
             return (
               <button
-                key={trail.id}
+                key={c.id}
                 type="button"
-                className={`catalog-trail${on ? ' is-on' : ''}`}
+                className={`atlas-tab${on ? ' is-on' : ''}${count ? '' : ' is-empty'}`}
                 aria-pressed={on}
-                onClick={() => selectTrail(on ? null : trail.id)}
+                title={t(c.title, locale)}
+                style={{ '--chapter-hue-light': c.accent.light, '--chapter-hue-dark': c.accent.dark } as CSSProperties}
+                onClick={() => setChapterId(on ? '' : c.id)}
               >
-                <span className="catalog-trail__name">
-                  {uiT(trail.nameKey, locale)}
-                  <span className="catalog-trail__count">{trail.members.length}</span>
-                </span>
-                <span className="catalog-trail__desc">{uiT(trail.descKey, locale)}</span>
+                {uiT(SHORT_NAME[c.id] ?? '', locale) || t(c.title, locale)}
+                <span className="atlas-tab__count">{count}</span>
               </button>
             );
           })}
         </div>
-      ) : null}
 
-      <WorldCompass worlds={worlds} locale={locale} base={baseUrl} open={compassOpen} />
+        <div className="catalog-toolbar atlas-toolbar">
+          <div className="atlas-bar">
+            <div className="catalog-toolbar__search">
+              <label className="field-label" htmlFor="catalog-search">
+                {uiT('search.label', locale)}
+              </label>
+              <input
+                id="catalog-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={uiT('search.placeholder', locale)}
+                aria-label={uiT('search.label', locale)}
+                className="field-input"
+              />
+            </div>
+            <button type="button" className="atlas-bar__refine" aria-expanded={sheetOpen} aria-controls="atlas-filters" onClick={() => setSheetOpen(true)}>
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="M3 5h14M6 10h8M8.5 15h3" />
+              </svg>
+              {uiT('atlasPage.refine', locale)}
+              {activeCount ? <span className="atlas-bar__badge">{activeCount}</span> : null}
+            </button>
+          </div>
 
-      <div className="catalog-status" id="catalog-status" aria-live="polite">
-        <p className="catalog-status__count">
-          {anyFilter ? `${uiT('atlasPage.found', locale)}: ` : ''}
-          <strong>{worldCountLabel(filtered.length, locale)}</strong>
-          {anyFilter ? (
-            <>
-              {' · '}
-              <button type="button" className="catalog-status__clear" onClick={clearFilters}>
-                {uiT('home.clearFilters', locale)}
+          <div className={`atlas-filters${sheetOpen ? ' is-open' : ''}`} id="atlas-filters" role={sheetOpen ? 'dialog' : undefined} aria-modal={sheetOpen || undefined} aria-label={uiT('atlasPage.refine', locale)}>
+            <div className="atlas-filters__head">
+              <span>{uiT('atlasPage.refine', locale)}</span>
+              <button type="button" className="atlas-filters__close" onClick={() => setSheetOpen(false)} aria-label={uiT('atlasPage.closeSheet', locale)}>
+                ×
               </button>
-            </>
-          ) : null}
-        </p>
-        {theme && themeLabels[theme] ? (
-          <p className="catalog-status__theme">
-            <a href={withBase(baseUrl, themePath(theme))}>
-              {uiT('atlasPage.aboutTheme', locale).replace('{name}', t(themeLabels[theme], locale))}
+            </div>
+            {TOP.map((k) => field(k))}
+            <div className="atlas-filters__extra-toggle">
+              <button type="button" className="catalog-toolbar__toggle" aria-expanded={moreOpen} aria-controls="atlas-extra" onClick={() => setMoreOpen((o) => !o)}>
+                {uiT('home.moreFilters', locale)}
+                {extraCount ? ` (${extraCount})` : ''}
+                <span aria-hidden="true">{moreOpen ? ' −' : ' +'}</span>
+              </button>
+            </div>
+            <div className={`atlas-extra${moreOpen ? ' is-open' : ''}`} id="atlas-extra">
+              {EXTRA_GROUPS.map((g) => (
+                <fieldset key={g.key} className="atlas-extra__group">
+                  <legend className="atlas-extra__legend">{uiT(g.key, locale)}</legend>
+                  <div className="atlas-extra__fields">{g.filters.map((k) => field(k))}</div>
+                </fieldset>
+              ))}
+            </div>
+            <div className="atlas-filters__sort">{sortField('atlas-sort-sheet')}</div>
+            <div className="atlas-filters__foot">
+              {anyFilter ? (
+                <button type="button" className="catalog-status__clear" onClick={clearFilters}>
+                  {uiT('atlasPage.clearAll', locale)}
+                </button>
+              ) : (
+                <span />
+              )}
+              <button type="button" className="atlas-filters__show" onClick={() => setSheetOpen(false)}>
+                {uiT('atlasPage.showResults', locale).replace('{n}', worldCountLabel(filtered.length, locale))}
+              </button>
+            </div>
+          </div>
+          {sheetOpen ? <button type="button" className="atlas-filters__scrim" aria-label={uiT('atlasPage.closeSheet', locale)} onClick={() => setSheetOpen(false)} /> : null}
+        </div>
+
+        <div className="atlas-controls" id="catalog-status">
+          <p className="atlas-controls__count" aria-live="polite">
+            {anyFilter ? `${uiT('atlasPage.found', locale)} ` : ''}
+            {worldCountLabel(filtered.length, locale)}
+          </p>
+          <div className="atlas-controls__end">
+            <div className="atlas-controls__sort">{sortField('atlas-sort')}</div>
+            <div className="atlas-view" role="group" aria-label={uiT('atlasPage.viewLabel', locale)}>
+              {(['obrazy', 'rejstrik', 'more'] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  className={`atlas-view__btn atlas-view__btn--${mode}${shownView === mode ? ' is-on' : ''}`}
+                  aria-pressed={shownView === mode}
+                  onClick={() => setView(shownView === mode ? null : mode)}
+                >
+                  {uiT(VIEW_KEY[mode], locale)}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {chips.length ? (
+          <div className="atlas-chips" role="group" aria-label={uiT('atlasPage.picked', locale)}>
+            <span className="atlas-chips__label">{uiT('atlasPage.picked', locale)}</span>
+            {chips.map((c) => (
+              <button key={c.id} type="button" className="atlas-chip" onClick={c.clear} aria-label={uiT('atlasPage.removeFilter', locale).replace('{name}', c.label)}>
+                {c.label}
+                <span aria-hidden="true" className="atlas-chip__x">×</span>
+              </button>
+            ))}
+            {chips.length > 1 ? (
+              <button type="button" className="catalog-status__clear" onClick={clearFilters}>
+                {uiT('atlasPage.clearAll', locale)}
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+
+        {activeChapter ? (
+          <p className="atlas-note" style={{ '--chapter-hue-light': activeChapter.accent.light, '--chapter-hue-dark': activeChapter.accent.dark } as CSSProperties}>
+            <span className="atlas-note__text">{t(activeChapter.thesis, locale)}</span>{' '}
+            <a href={withBase(baseUrl, `/chapters/${activeChapter.id}/`)}>
+              {uiT('atlasPage.chapterLink', locale).replace('{name}', t(activeChapter.short ?? activeChapter.title, locale))}
             </a>
           </p>
         ) : null}
-        {activeTrailDef ? (
-          <p className="catalog-status__trail">
-            <span>{uiT(activeTrailDef.nameKey, locale)}</span> {uiT(activeTrailDef.descKey, locale)}
+        {filters.theme && themeLabels[filters.theme] ? (
+          <p className="atlas-note">
+            <a href={withBase(baseUrl, themePath(filters.theme))}>
+              {uiT('atlasPage.aboutTheme', locale).replace('{name}', t(themeLabels[filters.theme], locale))}
+            </a>
           </p>
         ) : null}
-      </div>
+        {activeTrail ? (
+          <p className="atlas-note atlas-note--trail">
+            <span className="atlas-note__name">{uiT(activeTrail.nameKey, locale)}</span>{' '}
+            <span className="atlas-note__text">{uiT(activeTrail.descKey, locale)}</span>{' '}
+            <a href={withBase(baseUrl, `/putovani/${filters.trail}/`)}>
+              {uiT('atlasPage.readTrail', locale)} <span aria-hidden="true">→</span>
+            </a>
+          </p>
+        ) : null}
 
-      {grouped.length === 0 ? (
-        <p className="catalog-empty">{uiT('home.noResults', locale)}</p>
-      ) : (
-        grouped.map((group) => (
-          <section
-            className="catalog-group"
-            key={group.chapter.id}
-            style={
-              {
-                '--chapter-hue-light': group.chapter.accent.light,
-                '--chapter-hue-dark': group.chapter.accent.dark,
-              } as CSSProperties
-            }
-          >
-            <h3 className="catalog-group__title">
-              <a className="catalog-group__tab" href={withBase(baseUrl, `/chapters/${group.chapter.id}/`)} title={t(group.chapter.title, locale)}>
-                {uiT(SHORT_NAME[group.chapter.id] ?? '', locale) || t(group.chapter.title, locale)} · {group.worlds.length}
-              </a>
-            </h3>
-            <div className="catalog-grid">
-              {group.worlds.map((world) => (
-                <CatalogWorldCard
-                  key={world.id}
-                  world={world}
-                  locale={locale}
-                  base={baseUrl}
-                  themeLabels={themeLabels}
-                  accent={group.chapter.accent}
-                  isNew={newIds.has(world.id)}
-                />
-              ))}
-            </div>
-          </section>
-        ))
-      )}
-    </section>
+        {anyFilter && filtered.length >= 2 ? <Summary list={filtered} all={worlds} themeLabels={themeLabels} skipTheme={filters.theme} base={baseUrl} locale={locale} /> : null}
+
+        {filtered.length === 0 ? (
+          <div className="catalog-empty">
+            <p>{uiT('home.noResults', locale)}</p>
+            {rescue.length ? (
+              <div className="atlas-rescue">
+                <span>{uiT('atlasPage.emptyHint', locale)}</span>
+                {rescue.map((c) => (
+                  <button key={c.id} type="button" className="atlas-chip" onClick={c.clear}>
+                    {uiT('atlasPage.without', locale).replace('{name}', c.label)} ({worldCountLabel(c.count, locale)})
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ) : shownView === 'more' ? (
+          <AtlasSea islands={sea.islands} regions={sea.regions} lit={litIds} info={seaInfo} base={baseUrl} locale={locale} seaHref={seaHref} />
+        ) : (
+          <div className={`atlas-results is-${shownView ?? 'auto'}`}>
+            {grouped.map((group, gi) => {
+              const hue = group.chapter
+                ? ({ '--chapter-hue-light': group.chapter.accent.light, '--chapter-hue-dark': group.chapter.accent.dark } as CSSProperties)
+                : undefined;
+              return (
+                <section className={`catalog-group${group.chapter ? '' : ' is-flat'}`} key={group.chapter?.id ?? 'all'} style={hue}>
+                  {group.chapter ? (
+                    <h3 className="catalog-group__title">
+                      <a className="catalog-group__tab" href={withBase(baseUrl, `/chapters/${group.chapter.id}/`)} title={t(group.chapter.title, locale)}>
+                        {t(group.chapter.short ?? group.chapter.title, locale)} · {group.worlds.length}
+                      </a>
+                    </h3>
+                  ) : null}
+                  {shownView !== 'rejstrik' ? <div className="atlas-results__cards">{renderCards(group.worlds)}</div> : null}
+                  {shownView !== 'obrazy' ? (
+                    <div className="atlas-results__rows">
+                      <AtlasRows worlds={group.worlds} facts={facts} accentOf={accentOf} newIds={newIds} base={baseUrl} locale={locale} head={gi === 0} />
+                    </div>
+                  ) : null}
+                </section>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* tónová křivka kreseb ve světlém motivu jako u obrázku světa: krémový papír do bílé, po multiply splyne s papírem */}
+      <svg className="atlas-tone" aria-hidden="true" focusable="false">
+        <filter id="atlas-image-tone" colorInterpolationFilters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="gamma" amplitude="1.011" exponent="1" offset="0" />
+            <feFuncG type="gamma" amplitude="1.092" exponent="1" offset="0" />
+            <feFuncB type="gamma" amplitude="1.178" exponent="1" offset="0" />
+          </feComponentTransfer>
+        </filter>
+      </svg>
+
+      <section className="atlas-compass" aria-label={uiT('home2.compassTitle', locale)}>
+        <WorldCompass worlds={worlds} locale={locale} base={baseUrl} alwaysOpen />
+      </section>
     </>
   );
 }
 
-function FieldFilter({
-  id,
-  label,
-  allLabel,
-  value,
-  onChange,
-  options,
+/** Podoba výběru (rozbor Atlasu bod C1): počet, archetypy, souřadnice proti celému atlasu, nejčastější téma. */
+function Summary({
+  list,
+  all,
+  themeLabels,
+  skipTheme,
+  base,
   locale,
-  sort = false,
-  groups,
 }: {
-  id: string;
-  label: string;
-  allLabel: string;
-  value: string;
-  onChange: (value: string) => void;
-  options: FieldOption[];
+  list: World[];
+  all: World[];
+  themeLabels: Record<string, LocalizedString>;
+  /** Téma, podle kterého se filtruje (to je ve výběru vždy, nejčastějším ho nejmenovat). */
+  skipTheme?: string;
+  base: string;
   locale: Locale;
-  sort?: boolean;
-  /** Možnosti ve skupinách (optgroup); pořadí zůstává, jak přišlo. */
-  groups?: Array<{ label: LocalizedString; options: FieldOption[] }>;
 }) {
-  const items = sort
-    ? [...options].sort((a, b) => t(a, locale).localeCompare(t(b, locale), locale))
-    : options;
-
+  const spread = axisSpread(list);
+  const reference = meanAxes(all) as unknown as Record<string, number>;
+  const archetypes = new Set(list.map((w) => w.chapterId)).size;
+  const themeCounts = new Map<string, number>();
+  for (const w of list) for (const th of w.themes) if (th !== skipTheme) themeCounts.set(th, (themeCounts.get(th) ?? 0) + 1);
+  const top = [...themeCounts.entries()].sort((a, b) => b[1] - a[1])[0];
   return (
-    <div>
-      <label className="field-label" htmlFor={id}>
-        {label}
-      </label>
-      <select
-        id={id}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="field-input"
-      >
-        <option value="">{allLabel}</option>
-        {groups
-          ? groups.map((group) => (
-              <optgroup key={group.label.en} label={t(group.label, locale)}>
-                {group.options.map((option) => (
-                  <option key={option.en} value={option.en}>
-                    {t(option, locale)}
-                  </option>
-                ))}
-              </optgroup>
-            ))
-          : items.map((option) => (
-              <option key={option.en} value={option.en}>
-                {t(option, locale)}
-              </option>
-            ))}
-      </select>
-    </div>
+    <aside className="atlas-summary" aria-label={uiT('atlasPage.summaryTitle', locale)}>
+      <div className="atlas-summary__facts">
+        <p className="atlas-summary__label">{uiT('atlasPage.summaryTitle', locale)}</p>
+        <p className="atlas-summary__count">
+          {worldCountLabel(list.length, locale)} · {archetypeCount(archetypes, locale)}
+        </p>
+        {top && top[1] >= 2 && themeLabels[top[0]] ? (
+          <p className="atlas-summary__theme">
+            {uiT('atlasPage.summaryTheme', locale)}:{' '}
+            <a href={withBase(base, themePath(top[0]))}>{t(themeLabels[top[0]], locale)}</a> ({top[1]})
+          </p>
+        ) : null}
+        <p className="atlas-summary__ref">{uiT('atlasPage.summaryRef', locale)}</p>
+      </div>
+      {spread ? <AxisRange spread={spread} locale={locale} reference={reference} /> : null}
+    </aside>
   );
 }
