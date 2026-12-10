@@ -5,7 +5,6 @@ import { withBase } from '../../lib/base-url';
 import { MYSTERY_HOLDERS, MYSTERY_KINDS, WORLD_TRIAD_TYPES, mysteryAnchor, subtypesOf } from '../../lib/triad-types';
 import { hueVars, type TriadWorld } from './shared';
 import { HolderIcon } from './HolderIcon';
-import { TypeGlyph } from './glyphs';
 import { AlsoBox, AlsoMain, AlsoReach, TypeClose, TypeHead, TypeIllustration, WorldLink, WorldsLabel, typeAnchor, useGallery } from './parts';
 import '../../styles/triads.css';
 
@@ -55,7 +54,6 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
         <p className="un-item__q">{t(w.ultimateMystery, locale)}</p>
         <p className="un-item__meta">
           <span className="un-item__holder">
-            <HolderIcon id={h} />
             {holderLabel(h)}
           </span>
           <a className="un-item__read" href={analysis}>
@@ -92,7 +90,6 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
               <a href={`#${anchor}`} onClick={() => openType(anchor)}>
                 {allArt ? <TypeIllustration image={images[k.id]} className="tg-art tg-art--tile" /> : null}
                 <span className="tg-tile__top">
-                  <TypeGlyph id={k.id} className="tg-glyph tg-tile__glyph" />
                   <span className="tg-tile__n">
                     {arch ? uiT('triads.ofType', locale).replace('{n}', String(lit.length)).replace('{total}', String(members.length)) : members.length}
                   </span>
@@ -128,7 +125,6 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
             aria-pressed={holder === h.id}
             onClick={() => setHolder(holder === h.id ? null : h.id)}
           >
-            <HolderIcon id={h.id} />
             {t(h.label, locale)}
           </button>
         ))}
@@ -146,7 +142,6 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
                 return (
                   <th key={h.id} scope="col" className={`un-grid__col${holder && holder !== h.id ? ' is-dim' : ''}`}>
                     <span className="un-grid__col-name">
-                      <HolderIcon id={h.id} />
                       {t(h.label, locale)}
                       <span className="un-grid__n">{n}</span>
                     </span>
@@ -161,7 +156,6 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
               <tr key={k.id}>
                 <th scope="row" className="un-grid__row">
                   <a href={`#${typeAnchor('mystery', k.id)}`}>
-                    <TypeGlyph id={k.id} className="tg-glyph un-grid__glyph" />
                     <span className="un-grid__row-name">{t(k.label, locale)}</span>
                   </a>
                   <span className="un-grid__row-q">{t(k.desc, locale)}</span>
@@ -204,10 +198,7 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
         </table>
       </div>
 
-      <div className="un-register" aria-labelledby="rejstrik-tajemstvi">
-        <h3 className="tg-type__kicker un-register__title" id="rejstrik-tajemstvi">
-          {uiT('unknown.registerTitle', locale)}
-        </h3>
+      <div className="un-register" id="rejstrik-tajemstvi" aria-label={uiT('unknown.registerTitle', locale)}>
         <p className="visually-hidden" aria-live="polite">
           {uiT('unknown.shown', locale).replace('{n}', String(visible.length))}
         </p>

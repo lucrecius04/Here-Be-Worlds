@@ -11,7 +11,7 @@ import {
   type TriadType,
 } from '../../lib/triad-types';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
-import { PartArt, TypeGlyph } from './glyphs';
+import { PartArt } from './glyphs';
 import { typeInsights, zPrep, type Insight } from './insight';
 import type { TrailImage } from '../../lib/trail-images';
 import type { GalleryLegend, TriadChapter, TriadWorld, TypeFacts } from './shared';
@@ -70,7 +70,7 @@ export function WorldLink({ id, children, className }: { id: string; children: R
 }
 
 /** odkaz na typ v galerii */
-export function TypeLink({ part, id, glyph = false }: { part: TriadPart; id: string; glyph?: boolean }) {
+export function TypeLink({ part, id }: { part: TriadPart; id: string }) {
   const locale = useLocale();
   const { openType } = useGallery();
   const type = typeOf(part, id);
@@ -78,7 +78,6 @@ export function TypeLink({ part, id, glyph = false }: { part: TriadPart; id: str
   const anchor = typeAnchor(part, id);
   return (
     <a className="tg-typelink" href={`#${anchor}`} onClick={() => openType(anchor)}>
-      {glyph ? <TypeGlyph id={id} className="tg-glyph tg-glyph--inline" /> : null}
       {t(type.label, locale)}
     </a>
   );
@@ -252,7 +251,6 @@ export function TypeHead({
         <div className={`tg-type__id${image ? ' has-thumb' : ''}`}>
           {/* telefon: v zavřeném typu malá viněta místo znaku */}
           {image ? <TypeIllustration image={image} className="tg-art tg-art--thumb" /> : null}
-          <TypeGlyph id={type.id} className="tg-glyph tg-glyph--head" />
           <div className="tg-type__titles">
             <p className="tg-type__kicker">{uiT(PART_LABEL[part], locale)}</p>
             <h3 className="tg-type__name" id={`${anchor}-h`}>

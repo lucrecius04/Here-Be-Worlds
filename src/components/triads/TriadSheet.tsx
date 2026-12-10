@@ -4,8 +4,6 @@ import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { MYSTERY_HOLDERS, MYSTERY_SUBTYPES, WORLD_TRIAD_TYPES, alsoOf, type TriadPart } from '../../lib/triad-types';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
-import { HolderIcon } from './HolderIcon';
-import { TriadGlyph } from './glyphs';
 import { AlsoReach, PART_LABEL, TypeLink, WorldLink, useGallery } from './parts';
 import { hueVars } from './shared';
 
@@ -86,16 +84,14 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
             const also = alsoOf(tt, part);
             return (
               <li key={part} className="ts-part">
-                <TriadGlyph part={part} className="tg-triad ts-part__mark" />
                 <div className="ts-part__body">
                   <h3 className="ts-part__kicker">{uiT(PART_LABEL[part], locale)}</h3>
                   <p className={`ts-part__text${part === 'mystery' ? ' is-question' : ''}`}>{t(text, locale)}</p>
                   <p className="ts-part__type">
-                    <TypeLink part={part} id={type} glyph />
+                    <TypeLink part={part} id={type} />
                     {part === 'mystery' && sub ? <span className="ts-part__sub">{t(sub.label, locale)}</span> : null}
                     {part === 'mystery' && holder ? (
                       <span className="ts-part__holder">
-                        <HolderIcon id={holder.id} />
                         {t(holder.label, locale)}
                       </span>
                     ) : null}

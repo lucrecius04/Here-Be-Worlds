@@ -2818,3 +2818,30 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     height: 7rem;
   }
 }
+
+/* Bez ikon (2026-12-10, majitel): v galerii zůstaly jen tři znaky částí v obrazu triády v hlavičce;
+   znaky typů, znak tří vrcholů v listu světa a ikony „kdo drží mezeru“ jsou pryč */
+.ts-part {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tg-tile__top {
+  justify-content: flex-end;
+}
+
+.un-grid__row-q {
+  margin-left: 0;
+}
+
+@media (max-width: 760px) {
+  /* otevřený typ bez znaku: název přes celou šířku, otázka bez odsazení */
+  .tg-type.is-open .tg-type__id,
+  .tg-type.is-open .tg-type__id.has-thumb {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tg-type.is-open .tg-type__q,
+  .tg-type.is-open .tg-type__desc {
+    margin-left: 0;
+  }
+}

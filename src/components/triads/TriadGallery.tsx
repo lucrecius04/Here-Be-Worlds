@@ -6,7 +6,6 @@ import { DILEMMA_TYPES, SIN_TYPES, WORLD_TRIAD_TYPES, alsoOf, type TriadPart, ty
 import MysterySection, { MYSTERIES_ID } from './MysterySection';
 import PairMap, { PAIRS_ID } from './PairMap';
 import TriadSheet from './TriadSheet';
-import { TypeGlyph } from './glyphs';
 import { AlsoBox, AlsoMain, AlsoReach, Gallery, IllustrationTone, TriadFigure, TypeHead, TypeClose, TypeIllustration, WorldLink, WorldsLabel, typeAnchor, type GalleryCtx } from './parts';
 import type { TrailImage } from '../../lib/trail-images';
 import { hueVars, type GalleryLegend, type TriadChapter, type TriadWorld, type TypeFacts } from './shared';
@@ -234,7 +233,6 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
                       <a href={`#${type.id}`} onClick={() => openType(type.id)}>
                         {art ? <TypeIllustration image={art} className="tg-art tg-art--tile" /> : null}
                         <span className="tg-tile__top">
-                          <TypeGlyph id={type.id} className="tg-glyph tg-tile__glyph" />
                           <span className="tg-tile__n">
                             {arch ? uiT('triads.ofType', locale).replace('{n}', String(lit.length)).replace('{total}', String(members.length)) : members.length}
                           </span>

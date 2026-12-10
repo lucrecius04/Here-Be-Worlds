@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { t, uiT, worldCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { DILEMMA_TYPES, SIN_TYPES, WORLD_TRIAD_TYPES } from '../../lib/triad-types';
-import { TypeGlyph } from './glyphs';
 import { TypeLink, WorldLink, fill, useGallery } from './parts';
 import { hueVars, type TriadWorld } from './shared';
 
@@ -107,7 +106,6 @@ export default function PairMap({ sorted, arch, title }: { sorted: TriadWorld[];
               {DILEMMA_TYPES.map((d) => (
                 <th key={d.id} scope="col" className={`tp-col${cross?.c === d.id ? ' is-lit' : ''}`}>
                   <a href={`#${d.id}`}>
-                    <TypeGlyph id={d.id} className="tg-glyph tp-col__glyph" />
                     <span className="tp-col__name">{t(d.label, locale)}</span>
                   </a>
                   <span className="tp-n">{colCount(d.id)}</span>
@@ -120,7 +118,6 @@ export default function PairMap({ sorted, arch, title }: { sorted: TriadWorld[];
               <tr key={s.id}>
                 <th scope="row" className={`tp-row${cross?.r === s.id ? ' is-lit' : ''}`}>
                   <a href={`#${s.id}`}>
-                    <TypeGlyph id={s.id} className="tg-glyph tp-row__glyph" />
                     <span className="tp-row__name">{t(s.label, locale)}</span>
                   </a>
                   <span className="tp-n">{rowCount(s.id)}</span>
