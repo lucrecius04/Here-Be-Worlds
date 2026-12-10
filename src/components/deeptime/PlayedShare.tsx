@@ -4,7 +4,7 @@ import { agoMid, formatDuration, isRange } from '../../lib/deep-time';
 import type { Item } from './DeepIndex';
 
 /**
- * Kolik dějin si zahraješ (2026-12-10; třetí podoba téhož dne podle majitele): **pruhy v pravém poměru**.
+ * Jak velký kus dějin hraješ (dřív Kolik dějin si zahraješ; 2026-12-10, třetí podoba téhož dne podle majitele): **pruhy v pravém poměru**.
  * Celý pruh je paměť světa (od nejstarší vzpomínky vlevo po přítomnost vpravo), plná část je čas, který zažiješ
  * ve hrách, v lineárním měřítku, takže čtvrtina je opravdu čtvrtina. To je to, co logaritmický graf nahoře ukázat
  * neumí (tam vypadá čtvrtina Elder Scrolls jako tři čtvrtiny a tři roky Mass Effectu jako viditelný kus).
@@ -38,6 +38,9 @@ export function shareKey(share: number): string {
 }
 
 /** Skupina světa: podíl slovy, jediný okamžik, nebo dějiny jen v mýtu. */
+/** Skupiny podle podílu jsou zaokrouhlené, v nadpisu skupiny proto „přibližně“ (majitel 2026-12-10). */
+const APPROX = new Set(['34', '12', '13', '14', '16', '110'].map((k) => `deepTime.share${k}`));
+
 function groupOf(w: Item): string {
   if (w.sum.deepest <= 0) return 'deepTime.shareMyth';
   if (w.sum.played <= 0) return 'deepTime.shareMoment';
@@ -197,7 +200,7 @@ export default function PlayedShare({
           const head = sort === 'share' && (i === 0 || groupOf(rows[i - 1]) !== g);
           return (
             <div key={w.id} className={`dt-share__item${head ? ' is-head' : ''}`}>
-              {head ? <p className="dt-share__group">{uiT(g, locale)}</p> : null}
+              {head ? <p className="dt-share__group">{uiT(APPROX.has(g) ? `${g}Approx` : g, locale)}</p> : null}
               <button
                 type="button"
                 className={`dt-share__row${focus === w.id ? ' is-focus' : ''}`}
