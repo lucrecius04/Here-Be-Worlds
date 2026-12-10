@@ -249,7 +249,9 @@ export function TypeHead({
       </button>
       <div className={`tg-type__top${image ? ' has-art' : ''}`}>
         {image ? <TypeIllustration image={image} className="tg-art tg-art--head" /> : null}
-        <div className="tg-type__id">
+        <div className={`tg-type__id${image ? ' has-thumb' : ''}`}>
+          {/* telefon: v zavřeném typu malá viněta místo znaku */}
+          {image ? <TypeIllustration image={image} className="tg-art tg-art--thumb" /> : null}
           <TypeGlyph id={type.id} className="tg-glyph tg-glyph--head" />
           <div className="tg-type__titles">
             <p className="tg-type__kicker">{uiT(PART_LABEL[part], locale)}</p>
@@ -265,7 +267,6 @@ export function TypeHead({
       <div className="tg-type__more">
         {insights.length ? (
           <section className="tg-sec">
-            <p className="tg-sec__label">{uiT('triads.secData', locale)}</p>
             <ul className="tg-facts">
               {insights.map((ins, i) => (
                 <li key={i}>{insightText(ins, locale, chapters, part)}</li>

@@ -36,6 +36,7 @@ export function ArchetypeFilter({
   label: string;
 }) {
   const locale = useLocale();
+  const active = value ? chapters.find((c) => c.id === value) : undefined;
   return (
     <div className="tg-filter" role="group" aria-label={label}>
       <span className="tg-filter__label" aria-hidden="true">
@@ -57,10 +58,19 @@ export function ArchetypeFilter({
           {t(c.short ?? c.title, locale)}
         </button>
       ))}
-      <label className="tg-filter__select">
+      {/* telefon: malá ikona vpravo v pruhu (čtverečky archetypů), vybraný archetyp jako jeho tečka a jméno */}
+      <label className={`tg-filter__select${active ? ' is-active' : ''}`} style={active ? hueVars(active.accent) : undefined}>
         <span className="visually-hidden">{label}</span>
+        <span className="tg-filter__icon" aria-hidden="true">
+          {active ? (
+            <span className="tg-dot" />
+          ) : (
+            chapters.slice(0, 4).map((c) => <span key={c.id} className="tg-dot" style={hueVars(c.accent)} />)
+          )}
+        </span>
+        {active ? <span className="tg-filter__current" aria-hidden="true">{t(active.short ?? active.title, locale)}</span> : null}
         <select value={value ?? ''} onChange={(e) => onChange(e.target.value || null)}>
-          <option value="">{label}</option>
+          <option value="">{uiT('triads.allArchetypes', locale)}</option>
           {chapters.map((c) => (
             <option key={c.id} value={c.id}>
               {t(c.short ?? c.title, locale)}
@@ -108,14 +118,21 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
     window.history.replaceState(null, '', url);
   }, []);
   /* typ: na telefonu rozbalí záznamy (na počítači jsou rozbalené vždy) */
-  const openType = useCallback((anchor: string) => setOpen((prev) => new Set(prev).add(anchor)), []);
-  const toggleType = (anchor: string) =>
-    setOpen((prev) => {
-      const next = new Set(prev);
-      if (next.has(anchor)) next.delete(anchor);
-      else next.add(anchor);
-      return next;
+  /* vždy jen jeden otevřený typ (2026-12-10, majitel): otevření dalšího zavře předchozí; když se tím obsah nad ním
+     zkrátí, stránka se vrátí k hlavě nově otevřeného typu */
+  const settleOn = (anchor: string) =>
+    requestAnimationFrame(() => {
+      const el = document.getElementById(anchor);
+      if (!el || !window.matchMedia('(max-width: 760px)').matches) return;
+      const top = el.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ block: 'start' });
     });
+  const openType = useCallback((anchor: string) => setOpen(new Set([anchor])), []);
+  const toggleType = (anchor: string) => {
+    const opening = !open.has(anchor);
+    setOpen(opening ? new Set([anchor]) : new Set());
+    if (opening && open.size) settleOn(anchor);
+  };
 
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('svet');

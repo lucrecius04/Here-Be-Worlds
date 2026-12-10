@@ -6,6 +6,9 @@ import { TypeGlyph } from './glyphs';
 import { TypeLink, WorldLink, fill, useGallery } from './parts';
 import { hueVars, type TriadWorld } from './shared';
 
+/** Telefon: kolik nejčastějších tahů je vidět, než čtenář rozbalí ostatní. */
+const PHONE_TOP = 3;
+
 /**
  * Od viny k otázce (dávka 1 rozboru Galerie triád): mřížka prvotní hřích × ústřední dilema ve stejném jazyce
  * jako Mapa neznáma. V buňce světy, kterým hřích otevřel právě tuto otázku; hraniční případy („také“)
@@ -52,8 +55,6 @@ export default function PairMap({ sorted, arch, title }: { sorted: TriadWorld[];
     return list.sort((a, b) => b.cell.main.length - a.cell.main.length);
   }, [cells]);
   const best = pairs[0] && (!pairs[1] || pairs[1].cell.main.length < pairs[0].cell.main.length) ? pairs[0] : null;
-  const shared = pairs.filter((p) => p.cell.main.length > 1);
-  const single = pairs.filter((p) => p.cell.main.length === 1);
 
   const names = (cell: Cell) => (
     <ul className="tp-names">
@@ -158,23 +159,28 @@ export default function PairMap({ sorted, arch, title }: { sorted: TriadWorld[];
         </span>
       </p>
 
-      {/* telefon: tahy od nejčastějšího */}
+      {/* telefon: tři nejčastější tahy, ostatní pod tlačítkem; vlevo počet světů, vpravo hřích a dilema pod sebou */}
       <ol className="tp-list">
-        {[...shared, ...(more ? single : [])].map((p) => (
+        {(more ? pairs : pairs.slice(0, PHONE_TOP)).map((p) => (
           <li key={`${p.r}|${p.c}`} className="tp-pair">
-            <p className="tp-pair__path">
-              <TypeLink part="sin" id={p.r} glyph />
-              <span className="tp-pair__and">{uiT('triads.and', locale)}</span>
-              <TypeLink part="dilemma" id={p.c} glyph />
-              <span className="tp-n">{p.cell.main.length}</span>
-            </p>
-            {names(p.cell)}
+            <span className="tp-pair__n" aria-label={worldCountLabel(p.cell.main.length, locale)}>
+              {p.cell.main.length}
+            </span>
+            <div className="tp-pair__body">
+              <p className="tp-pair__type">
+                <TypeLink part="sin" id={p.r} glyph />
+              </p>
+              <p className="tp-pair__type">
+                <TypeLink part="dilemma" id={p.c} glyph />
+              </p>
+              {names(p.cell)}
+            </div>
           </li>
         ))}
       </ol>
-      {single.length ? (
+      {pairs.length > PHONE_TOP ? (
         <button type="button" className="tp-more" aria-expanded={more} onClick={() => setMore(!more)}>
-          {more ? uiT('triads.pairsLess', locale) : uiT('triads.pairsMore', locale).replace('{n}', String(single.length))}
+          {more ? uiT('triads.pairsLess', locale) : uiT('triads.pairsMore', locale).replace('{n}', String(pairs.length - PHONE_TOP))}
         </button>
       ) : null}
     </section>
