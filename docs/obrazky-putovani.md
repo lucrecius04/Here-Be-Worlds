@@ -90,6 +90,6 @@ Stejný styl jako putování a obrázky světů, jen forma viněty: jeden obecn�
 - **Ústřední dilemata:** zastřižené živé ploty a nůžky (Svoboda, nebo správce) · dříví z houslí a violoncell (Lidskost, nebo přežití) · sloup s okřídlenou sochou na provazech (Pravda, nebo mýtus) · strom na berlích a mladý stromek (Udržet, nebo nechat skončit) · dům na rozvalinách téhož domu (Zopakuje se to?) · dva semenáčky, jeden v mechanickém květináči (Co je člověk) · obří dlaň s vrabcem (Moc a laskavost) · postava s balvanem, ze kterého roste strom (Vina a změna).
 - **Hlavní tajemství:** prázdný deštník v davu (Postava bez tváře) · kupole na hladině (Síla bez jména) · vodní mlýn se zastaveným kolem (Ztracená událost) · most dokreslený tužkou do mlhy (Za koncem).
 
-Krev v základech má světlou mlhu za kresbou, s maskou `--tight` v noci svítila jako bílý mrak a uřízla sochu; její tmavá maska je z `scripts/ink-mask-strict.py` (drží tmavé tóny a vyplněný tvar kresby). Po novém zpracování obrázku ji znovu spustit.
+Krev v základech má světlou mlhu za kresbou, s maskou `--tight` v noci svítila jako bílý mrak a uřízla sochu; její tmavá maska je souvislá skvrna mlhy ze `scripts/ink-mask-strict.py` (spustit po `ink-masks.py --tight`). Přísnější maska jen podle tmavých tónů se zkoušela a majitel ji zamítl: bez mlhy kolem vypadala hůř.
 
 Tyto rekvizity berou i další obrázky jako použité.

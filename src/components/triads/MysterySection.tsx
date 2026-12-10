@@ -134,16 +134,13 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
         ))}
       </div>
 
-      <p className="tg-type__kicker un-grid__kicker">{uiT('unknown.title', locale)}</p>
       {/* Mřížka: druh tajemství × kdo drží mezeru (na telefonu skrytá, stačí rejstřík) */}
       <div className="un-grid-wrap">
         <table className={`un-grid${holder ? ' has-focus' : ''}`}>
           <caption className="visually-hidden">{uiT('unknown.gridCaption', locale)}</caption>
           <thead>
             <tr>
-              <td className="un-grid__corner">
-                <span>{uiT('unknown.kindHead', locale)}</span>
-              </td>
+              <td className="un-grid__corner" />
               {MYSTERY_HOLDERS.map((h) => {
                 const n = sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.holder === h.id).length;
                 return (
