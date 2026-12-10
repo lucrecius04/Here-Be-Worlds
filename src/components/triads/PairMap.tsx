@@ -168,10 +168,10 @@ export default function PairMap({ sorted, arch, title }: { sorted: TriadWorld[];
             </span>
             <div className="tp-pair__body">
               <p className="tp-pair__type">
-                <TypeLink part="sin" id={p.r} glyph />
+                <span className="tp-pair__label">{uiT('triads.pairSin', locale)}:</span> <TypeLink part="sin" id={p.r} />
               </p>
               <p className="tp-pair__type">
-                <TypeLink part="dilemma" id={p.c} glyph />
+                <span className="tp-pair__label">{uiT('triads.pairDilemma', locale)}:</span> <TypeLink part="dilemma" id={p.c} />
               </p>
               {names(p.cell)}
             </div>

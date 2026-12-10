@@ -2585,3 +2585,13 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     cursor: pointer;
   }
 }
+
+/* Od viny k otázce na telefonu: místo znaků popisek „Hřích:“ a „Dilema:“ (majitel 2026-12-10) */
+@media (max-width: 760px) {
+  .tp-pair__label {
+    display: inline-block;
+    min-width: 3.6rem;
+    font: italic 400 0.9375rem var(--font-label);
+    color: var(--color-ink-muted);
+  }
+}
