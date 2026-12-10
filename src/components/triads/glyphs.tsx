@@ -264,3 +264,25 @@ export function TriadGlyph({ part, className = 'tg-triad' }: { part?: TriadPart 
     </svg>
   );
 }
+
+/* ---------- znak oddílu galerie (2026-12-10, majitel): tři vrcholy jako obraz triády v hlavičce,
+   část, o které oddíl je, větší, barevná a se znakem části ---------- */
+const SV = { sin: [17, 52], dilemma: [67, 52], mystery: [42, 17] } as const;
+export function SectionMark({ part, className = 'tg-secmark' }: { part: TriadPart; className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 84 70" aria-hidden="true" focusable="false">
+      <path className="tg-secmark__edge" d={`M${SV.sin.join(' ')}L${SV.dilemma.join(' ')}L${SV.mystery.join(' ')}Z`} />
+      {(Object.keys(SV) as TriadPart[])
+        .filter((k) => k !== part)
+        .map((k) => (
+          <circle key={k} className="tg-secmark__dot" cx={SV[k][0]} cy={SV[k][1]} r="4.6" />
+        ))}
+      <g transform={`translate(${SV[part][0]} ${SV[part][1]})`}>
+        <circle className="tg-secmark__on" r="16" />
+        <g transform="translate(-12.8 -12.8) scale(0.8)" className="tg-secmark__art">
+          <PartArt part={part} />
+        </g>
+      </g>
+    </svg>
+  );
+}

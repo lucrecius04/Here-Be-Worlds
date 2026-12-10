@@ -2819,10 +2819,58 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
   }
 }
 
-/* Bez ikon (2026-12-10, majitel): v galerii zůstaly jen tři znaky částí v obrazu triády v hlavičce;
-   znaky typů, znak tří vrcholů v listu světa a ikony „kdo drží mezeru“ jsou pryč */
-.ts-part {
-  grid-template-columns: minmax(0, 1fr);
+/* Bez ikon (2026-12-10, majitel): z ikon v galerii zůstaly jen znaky částí triády (obraz v hlavičce,
+   znak oddílu u nadpisu kapitoly) a znak tří vrcholů v listu světa; znaky typů a ikony „kdo drží mezeru“ jsou pryč */
+
+/* znak oddílu u nadpisu kapitoly: část, o které oddíl je, větší a zlatá se znakem části */
+.tg-secmark {
+  flex: none;
+  align-self: center;
+  width: 5.2rem;
+  height: auto;
+  margin-right: 0.2rem;
+  vertical-align: middle;
+  overflow: visible;
+  --tg-glyph-bg: var(--color-band);
+}
+
+.tg-secmark__edge {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.4;
+  opacity: 0.55;
+}
+
+.tg-secmark__dot {
+  fill: var(--color-band);
+  stroke: var(--color-ink);
+  stroke-width: 1.6;
+}
+
+.tg-secmark__on {
+  fill: var(--color-gold-ink);
+  stroke: var(--color-band);
+  stroke-width: 2;
+}
+
+.tg-secmark__art {
+  color: var(--color-band);
+}
+
+@media (min-width: 761px) {
+  /* název typu v kartě vlevo pod vinětou na střed (majitel 2026-12-10) */
+  .tg-type__id {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .tg-secmark {
+    width: 3.6rem;
+    margin-right: 0.1rem;
+  }
 }
 
 .tg-tile__top {

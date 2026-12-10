@@ -5,6 +5,7 @@ import { withBase } from '../../lib/base-url';
 import { MYSTERY_HOLDERS, MYSTERY_SUBTYPES, WORLD_TRIAD_TYPES, alsoOf, type TriadPart } from '../../lib/triad-types';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import { AlsoReach, PART_LABEL, TypeLink, WorldLink, useGallery } from './parts';
+import { TriadGlyph } from './glyphs';
 import { hueVars } from './shared';
 
 /**
@@ -84,6 +85,7 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
             const also = alsoOf(tt, part);
             return (
               <li key={part} className="ts-part">
+                <TriadGlyph part={part} className="tg-triad ts-part__mark" />
                 <div className="ts-part__body">
                   <h3 className="ts-part__kicker">{uiT(PART_LABEL[part], locale)}</h3>
                   <p className={`ts-part__text${part === 'mystery' ? ' is-question' : ''}`}>{t(text, locale)}</p>

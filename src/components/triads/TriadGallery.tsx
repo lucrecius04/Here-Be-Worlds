@@ -6,6 +6,7 @@ import { DILEMMA_TYPES, SIN_TYPES, WORLD_TRIAD_TYPES, alsoOf, type TriadPart, ty
 import MysterySection, { MYSTERIES_ID } from './MysterySection';
 import PairMap, { PAIRS_ID } from './PairMap';
 import TriadSheet from './TriadSheet';
+import { SectionMark } from './glyphs';
 import { AlsoBox, AlsoMain, AlsoReach, Gallery, IllustrationTone, TriadFigure, TypeHead, TypeClose, TypeIllustration, WorldLink, WorldsLabel, typeAnchor, type GalleryCtx } from './parts';
 import type { TrailImage } from '../../lib/trail-images';
 import { hueVars, type GalleryLegend, type TriadChapter, type TriadWorld, type TypeFacts } from './shared';
@@ -214,6 +215,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
           return (
             <section key={s.id} className="tg-section" id={s.id} aria-labelledby={`${s.id}-h`}>
               <h2 className="tg-section__title" id={`${s.id}-h`}>
+                <SectionMark part={s.part} />
                 {uiT(s.titleKey, locale)}
                 <span className="tg-section__sub">{uiT('triads.sectionTypes', locale).replace('{n}', String(s.types.length))}</span>
               </h2>

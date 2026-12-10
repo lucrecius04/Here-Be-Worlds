@@ -5,6 +5,7 @@ import { withBase } from '../../lib/base-url';
 import { MYSTERY_HOLDERS, MYSTERY_KINDS, WORLD_TRIAD_TYPES, mysteryAnchor, subtypesOf } from '../../lib/triad-types';
 import { hueVars, type TriadWorld } from './shared';
 import { HolderIcon } from './HolderIcon';
+import { SectionMark } from './glyphs';
 import { AlsoBox, AlsoMain, AlsoReach, TypeClose, TypeHead, TypeIllustration, WorldLink, WorldsLabel, typeAnchor, useGallery } from './parts';
 import '../../styles/triads.css';
 
@@ -76,6 +77,7 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
   return (
     <section className="tg-section un-section" id={MYSTERIES_ID} aria-labelledby={`${MYSTERIES_ID}-h`}>
       <h2 className="tg-section__title" id={`${MYSTERIES_ID}-h`}>
+        <SectionMark part="mystery" />
         {title}
         <span className="tg-section__sub">{uiT('triads.sectionKinds', locale).replace('{n}', String(MYSTERY_KINDS.length))}</span>
       </h2>
