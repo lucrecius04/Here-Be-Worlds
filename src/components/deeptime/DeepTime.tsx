@@ -875,16 +875,21 @@ function SliceBox({
   const MAX = 6;
   const [all, setAll] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const [above, setAbove] = useState(true);
+  const [above, setAbove] = useState(false);
+  // Pod linkou o kus níž (2026-12-10, majitel: „spíše dolů“), aby byl vidět pruh pod linkou;
+  // nad linku jen tehdy, když by se pod ni na obrazovku nevešel a nad ni ano.
   useLayoutEffect(() => {
     const box = ref.current;
     const fig = box?.parentElement;
     if (!box || !fig) return;
-    // nad linkou jen tehdy, když se rámeček vejde nad ni na obrazovce (pod lepivý pruh)
     const r = fig.getBoundingClientRect();
     const lineY = r.top + (top / 100) * r.height;
     const bar = document.querySelector('.dt-sticky')?.getBoundingClientRect().bottom ?? 0;
-    setAbove(lineY - box.offsetHeight - 14 > Math.max(bar, 0));
+    const h = box.offsetHeight;
+    const gap = parseFloat(getComputedStyle(document.documentElement).fontSize) * 4.5;
+    const fitsBelow = lineY + gap + h < window.innerHeight - 8;
+    const fitsAbove = lineY - h - 14 > Math.max(bar, 0);
+    setAbove(!fitsBelow && fitsAbove);
   }, [top, hits.length, all]);
   const head = years === null ? uiT('deepTime.sliceBreak', locale) : `${formatDuration(roundYears(years), locale)} ${uiT('deepTime.ago', locale)}`;
   const shown = all ? hits : hits.slice(0, MAX);

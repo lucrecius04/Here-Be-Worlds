@@ -27,13 +27,13 @@ const H = 1000;
 const fx = (v: number) => Math.round(v * 10) / 10;
 const hueVars = (a: { light: string; dark: string }) => ({ '--ts-hue-l': a.light, '--ts-hue-d': a.dark }) as CSSProperties;
 
-/** „Vede jím jediná plavba“, „Vedou jím 3 plavby“, „Vede jím 5 plaveb“ */
+/** „Vede zde jediná plavba“, „Vedou zde 3 plavby“, „Vede zde 5 plaveb“ (2026-12-10, majitel) */
 function voyagesCount(n: number, locale: string): string {
   if (locale === 'en') return n === 0 ? 'No voyage passes through' : n === 1 ? 'One voyage passes through' : `${n} voyages pass through`;
-  if (n === 0) return 'Nevede jím žádná plavba';
-  if (n === 1) return 'Vede jím jediná plavba';
-  if (n < 5) return `Vedou jím ${n} plavby`;
-  return `Vede jím ${n} plaveb`;
+  if (n === 0) return 'Nevede zde žádná plavba';
+  if (n === 1) return 'Vede zde jediná plavba';
+  if (n < 5) return `Vedou zde ${n} plavby`;
+  return `Vede zde ${n} plaveb`;
 }
 
 export default function TrailsSea({ base, chart, groups, initial }: Props) {

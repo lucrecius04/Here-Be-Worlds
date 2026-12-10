@@ -1850,7 +1850,7 @@ html[data-theme='dark'] .dt-stratum {
 
 /* ---------- Hlubina času, druhé kolo (2026-12-10, majitel) ---------- */
 
-/* zastavený řez: rámeček nad linkou, křížek, všechny události */
+/* zastavený řez: rámeček pod linkou (nad ní jen když se dole nevejde), křížek, všechny události */
 .dt-slicebox {
   pointer-events: none;
 }
@@ -1878,7 +1878,7 @@ html[data-theme='dark'] .dt-stratum {
 }
 
 .dt-slicebox.is-all {
-  max-height: min(70vh, 34rem);
+  max-height: min(42vh, 21rem);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -2156,6 +2156,6 @@ html[data-theme='dark'] .dt-stratum {
   }
 
   .dt-slicebox.is-all {
-    max-height: 60vh;
+    max-height: 40vh;
   }
 }
