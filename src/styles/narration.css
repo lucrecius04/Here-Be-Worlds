@@ -2968,3 +2968,30 @@ html[data-theme='dark'] .nv-map__ring[data-k='5'] .nv-map__band {
 .nv-tip.is-ring.is-below {
   transform: translate(-50%, 0);
 }
+
+/* ---------- Úprava 2026-12-11 večer, třetí kolo (majitel) ----------
+   Najetí na kruh ho zase zřetelně zvýrazní (stupňované podklady ho přebíjely), v tmavém motivu výraznější obrysy
+   tří tradičních kruhů. */
+html[data-theme='dark'] .nv-map__ring:not(.is-own) .nv-map__band {
+  stroke: color-mix(in srgb, var(--color-night-ink) 34%, transparent);
+}
+
+.nv-map .nv-map__ring:not(.is-own):hover .nv-map__band,
+.nv-map .nv-map__ring:not(.is-own):focus-visible .nv-map__band,
+.nv-map .nv-map__ring:not(.is-own).is-hover .nv-map__band,
+html[data-theme='dark'] .nv-map .nv-map__ring:not(.is-own):hover .nv-map__band,
+html[data-theme='dark'] .nv-map .nv-map__ring:not(.is-own):focus-visible .nv-map__band,
+html[data-theme='dark'] .nv-map .nv-map__ring:not(.is-own).is-hover .nv-map__band {
+  fill: color-mix(in srgb, var(--color-accent) 20%, var(--color-band));
+  stroke: var(--color-accent);
+}
+
+.nv-map .nv-map__ring.is-own:hover .nv-map__band,
+.nv-map .nv-map__ring.is-own:focus-visible .nv-map__band,
+.nv-map .nv-map__ring.is-own.is-hover .nv-map__band,
+html[data-theme='dark'] .nv-map .nv-map__ring.is-own:hover .nv-map__band,
+html[data-theme='dark'] .nv-map .nv-map__ring.is-own:focus-visible .nv-map__band,
+html[data-theme='dark'] .nv-map .nv-map__ring.is-own.is-hover .nv-map__band {
+  fill: color-mix(in srgb, var(--color-night-accent) 26%, var(--color-night));
+  stroke: var(--color-night-accent);
+}
