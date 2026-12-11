@@ -4203,3 +4203,19 @@ html[data-theme='dark'] .nv-compass__list li {
     gap: 1.1rem;
   }
 }
+
+/* Uložit obrázek v listu poetiky světa (C5) */
+.ns-go__save {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.ns-go__save:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

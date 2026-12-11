@@ -6,13 +6,14 @@
  *   public/og/compare.jpg         karta stránky Srovnání (noční, stupnice s kosočtverci v barvách srovnání)
  *   public/og/more-svetu.jpg      karta Moře světů (noční, výřez skutečné mapy ostrovů se zlatou plavbou)
  *   public/og/ostrovy/<id>.jpg    karta ostrova každého světa (noční, výřez Moře kolem ostrova, nejbližší příbuzní)
+ *   public/og/poetika.jpg         karta Poetiky světů (noční, půlkruh šesti kruhů s nástroji v barvách archetypů)
  *   public/og/putovani.jpg        karta rejstříku putování (papír, čtyři kresby jako tabule atlasu)
  *   public/og/putovani/<slug>.jpg karta každého putování: kresba (když je v READY), název, otázka eseje
  *                                 a trasa světů jako na titulní straně; bez kresby čistě typografická
  *
  * Spuštění: `npm run og` (po přidání nebo úpravě světa). Jen vybrané karty:
  * `npm run og -- compare`, `npm run og -- more`, `npm run og -- ostrovy` (karty všech ostrovů), `npm run og -- site`, `npm run og -- <id světa>`,
- * `npm run og -- putovani` (rejstřík a všechna putování) nebo `npm run og -- <slug putování>`.
+ * `npm run og -- poetika`, `npm run og -- putovani` (rejstřík a všechna putování) nebo `npm run og -- <slug putování>`.
  * Po přidání obrázku k putování spusť `npm run og -- <slug putování> putovani`.
  * Potřebuje Playwright s Chromiem: `npx playwright install chromium` (jednou).
  * Písma bere z Google Fonts; bez sítě lze podstrčit vlastní CSS přes HBW_OG_FONT_CSS
@@ -504,6 +505,78 @@ function fitText() {
   }
 }
 
+/**
+ * Karta Poetiky světů (druhé kolo rozboru, C5, 2026-12-11): půlkruh šesti kruhů jako mapa na stránce, tři vnitřní
+ * kruhy papírem, tři z hraní nocí se zlatým okrajem; čtverečky nástrojů v barvě archetypu světa.
+ */
+function poetikaHtml() {
+  const nt = JSON.parse(readFileSync(join(root, 'data/meta/narrative-tools.json'), 'utf8'));
+  const rings = nt.families.filter((f) => !f.outside);
+  const own = rings.findIndex((f) => f.id === 'cin');
+  const order = new Map(chapters.map((c, i) => [c.id, i]));
+  const byId = new Map(worlds.map((w) => [w.id, w]));
+  const tools = Object.entries(nt.assignments).flatMap(([world, list]) => (byId.has(world) ? list.map((a) => ({ world, t: a.t })) : []));
+  const CX = 500, CY = 508, R0 = 92, BAND = 68;
+  const rIn = (k) => R0 + k * BAND;
+  const rOut = (k) => rIn(k) + BAND;
+  const pt = (r, a) => [CX + r * Math.cos(a), CY - r * Math.sin(a)];
+  const arc = (r) => `M ${CX - r} ${CY} A ${r} ${r} 0 0 1 ${CX + r} ${CY}`;
+  const band = (k) => `M ${CX - rOut(k)} ${CY} A ${rOut(k)} ${rOut(k)} 0 0 1 ${CX + rOut(k)} ${CY} L ${CX + rIn(k)} ${CY} A ${rIn(k)} ${rIn(k)} 0 0 0 ${CX - rIn(k)} ${CY} Z`;
+  const fills = ['#F4F2EE', '#EAE6DE', '#E1DCD2', '#1E2848', '#18213D', '#121A33'];
+  let total = 0;
+  const parts = rings.map((ring, k) => {
+    const techs = nt.techniques.filter((x) => x.family === ring.id).map((x) => x.id);
+    const list = techs.flatMap((tid) =>
+      tools
+        .filter((x) => x.t === tid)
+        .sort((a, b) => {
+          const wa = byId.get(a.world), wb = byId.get(b.world);
+          return (order.get(wa.chapterId) ?? 0) - (order.get(wb.chapterId) ?? 0) || cs(wa.gameTitle).localeCompare(cs(wb.gameTitle), 'cs');
+        }),
+    );
+    total += list.length;
+    const r = rOut(k) - 15;
+    const groups = list.reduce((n, x, i) => n + (i > 0 && x.t !== list[i - 1].t ? 1 : 0), 0);
+    let step = 11.5;
+    const gap = 11;
+    const need = (st) => list.length * st + groups * gap;
+    const room = Math.PI * r * 0.94;
+    if (need(step) > room) step = (room - groups * gap) / list.length;
+    let a = Math.PI / 2 + need(step) / 2 / r - step / 2 / r;
+    const squares = list.map((x, i) => {
+      if (i > 0) a -= (step + (x.t !== list[i - 1].t ? gap : 0)) / r;
+      const [px, py] = pt(r, a);
+      const accent = chapters.find((c) => c.id === byId.get(x.world).chapterId)?.accent;
+      const fill = k >= own ? accent?.dark ?? '#9DB0FF' : accent?.light ?? '#57534D';
+      return `<rect x="-4.5" y="-4.5" width="9" height="9" fill="${fill}" transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(90 - (a * 180) / Math.PI).toFixed(1)})"/>`;
+    });
+    const ink = k >= own ? '#ECE8E0' : '#17161A';
+    const label = `<text font-family="'Brygada 1918',Georgia,serif" font-size="19" font-weight="600" fill="${ink}"><textPath href="#og-arc-${k}" startOffset="50%" text-anchor="middle">${esc(cs(ring.label))}<tspan dx="7" font-family="'IBM Plex Mono',monospace" font-size="13" font-weight="400" fill="${k >= own ? '#E5BE7E' : '#57534D'}">${list.length}</tspan></textPath></text>`;
+    return { k, squares: squares.join(''), label };
+  });
+  const svg = `<svg width="640" height="346" viewBox="0 0 1000 540" xmlns="http://www.w3.org/2000/svg">
+<defs>${rings.map((_, k) => `<path id="og-arc-${k}" d="${arc(rIn(k) + 23)}"/>`).join('')}</defs>
+${[...parts].reverse().map((p) => `<path d="${band(p.k)}" fill="${fills[p.k]}" stroke="${p.k >= own ? '#2A3556' : '#CFC9BD'}" stroke-width="1"/>`).join('')}
+<path d="${arc(rOut(rings.length - 1))}" fill="none" stroke="#E5BE7E" stroke-width="2.5"/>
+<path d="${arc(rOut(own - 1))}" fill="none" stroke="#E5BE7E" stroke-width="2"/>
+${parts.map((p) => p.squares + p.label).join('')}
+<path d="M ${CX - R0} ${CY} A ${R0} ${R0} 0 0 1 ${CX + R0} ${CY} Z" fill="#F4F2EE"/>
+<text x="${CX}" y="${CY - 26}" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-style="italic" font-size="22" fill="#57534D">příběh</text>
+<line x1="${CX - rOut(rings.length - 1)}" y1="${CY}" x2="${CX + rOut(rings.length - 1)}" y2="${CY}" stroke="#E5BE7E" stroke-width="2"/>
+</svg>`;
+  const nWorlds = new Set(tools.map((x) => x.world)).size;
+  return `<div class="card" style="background:#0D1324;color:#ECE8E0">
+<div style="position:absolute;left:80px;top:72px;width:470px">
+<div style="display:flex;align-items:center;gap:14px">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', 44)}<span class="word" style="font-size:34px;color:#F4F1EA">Here <em>Be</em> Worlds</span></div>
+<h1 style="margin:58px 0 0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:80px;line-height:.96;letter-spacing:-.025em;color:#F4F1EA">Poetika světů</h1>
+<p style="margin:24px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:26px;line-height:1.42;color:#C9CEDA">Čím herní světy vyprávějí: slovem, obrazem, prostorem i pravidly, až po chvíli, kdy se hra obrátí přímo k tobě.</p>
+</div>
+<div style="position:absolute;right:36px;top:150px">${svg}</div>
+<div style="position:absolute;left:80px;right:80px;bottom:44px">
+<p class="mono" style="margin:0;padding-top:12px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>${total} nástrojů a ${nWorlds} světů v šesti kruzích</span><span>Od slova k hráči</span></p>
+</div></div>`;
+}
+
 async function main() {
   const outDir = join(root, 'public/og');
   mkdirSync(join(outDir, 'worlds'), { recursive: true });
@@ -545,6 +618,10 @@ async function main() {
   for (const w of worlds) {
     if (!want(w.id)) continue;
     await render(worldHtml(w), join(outDir, 'worlds', `${w.id}.jpg`));
+    done++;
+  }
+  if (want('poetika')) {
+    await render(poetikaHtml(), join(outDir, 'poetika.jpg'));
     done++;
   }
   if (want('putovani')) {

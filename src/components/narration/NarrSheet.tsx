@@ -4,6 +4,7 @@ import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { RingGlyph, SignatureGlyph } from './glyphs';
+import { downloadPoeticsCard } from '../../lib/poetics-card';
 import type { NarrPageFamily, NarrPageTechnique, NarrPageTool, NarrPageWorld } from './NarrationPage';
 
 type Props = {
@@ -143,6 +144,32 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
             {uiT('narrPage.sheetWorld', locale)}
           </a>
           <a href={withBase(base, `/worlds/${world.id}/?view=analysis#${world.anchor}`)}>{uiT('narrPage.sheetAnalysis', locale)}</a>
+          <button
+            type="button"
+            className="ns-go__save"
+            onClick={() => {
+              downloadPoeticsCard(
+                {
+                  kicker: uiT('narrPage.cardKicker', locale),
+                  world: t(world.title, locale),
+                  archetype: chapterName,
+                  hue: world.accent.dark,
+                  counts: world.counts,
+                  own: ownFrom,
+                  groups: groups
+                    .filter((g) => g.k !== null)
+                    .map((g) => ({
+                      ring: t(g.family.label, locale),
+                      tools: g.list.map((tool) => ({ title: tool.title, tech: label(techById.get(tool.technique)?.label) })),
+                    })),
+                  url: `${window.location.origin}${withBase(base, `/poetika-svetu/?svet=${world.id}`)}`,
+                },
+                `poetika-${world.id}.png`,
+              );
+            }}
+          >
+            {uiT('narrPage.cardSave', locale)}
+          </button>
         </p>
         </div>
       </div>
