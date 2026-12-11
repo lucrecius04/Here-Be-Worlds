@@ -32,6 +32,7 @@ const hue = (accent: { light: string; dark: string }) =>
 export default function NarrSheet({ base, world, chapterName, tools, rings, outside, ownFrom, techById, similar, onClose, onOpenWorld, onGo }: Props) {
   const locale = useLocale();
   const panel = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -39,7 +40,7 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
     };
     window.addEventListener('keydown', onKey);
     panel.current?.focus({ preventScroll: true });
-    panel.current?.scrollTo({ top: 0 });
+    body.current?.scrollTo({ top: 0 });
     return () => window.removeEventListener('keydown', onKey);
   }, [world.id, onClose]);
 
@@ -75,6 +76,9 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
           </div>
           <SignatureGlyph counts={world.counts} own={ownFrom} className="nv-sig ns-sig" />
         </div>
+
+        {/* hlava listu stojí, posouvají se jen nástroje */}
+        <div className="ns-body" ref={body}>
 
         {groups.map(({ family, k, list }) => (
           <section key={family.id} className={`ns-ring${family.own ? ' is-own' : ''}${k === null ? ' is-outside' : ''}`}>
@@ -137,6 +141,7 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
           </a>
           <a href={withBase(base, `/worlds/${world.id}/?view=analysis#${world.anchor}`)}>{uiT('narrPage.sheetAnalysis', locale)}</a>
         </p>
+        </div>
       </div>
     </div>
   );

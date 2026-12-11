@@ -683,15 +683,6 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
             <p className="nv-day__label" id="nv-day-h">
               {uiT('narrPage.dayLabel', locale)}
             </p>
-            <p className="nv-day__where">
-              <a href={`#${dayTool.ring}`} onClick={(e) => (e.preventDefault(), goTo(dayTool.ring, 'smooth'))}>
-                {ringName(dayTool.ring)}
-              </a>
-              {' · '}
-              <a href={`#${dayTool.technique}`} onClick={(e) => (e.preventDefault(), goTo(dayTool.technique, 'smooth'))}>
-                {techName(dayTool.technique)}
-              </a>
-            </p>
             <p className="nv-day__world">
               <button type="button" onClick={() => openWorld(dayWorld.id)}>
                 {t(dayWorld.title, locale)}
@@ -703,6 +694,25 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               {dayTool.aside ? <span className="nv-tool__aside"> ({dayTool.aside})</span> : null}
             </p>
             <p className="nv-day__lead">{dayTool.lead}</p>
+            {/* kruh = celý oddíl, způsob = typ uvnitř něj: dvě úrovně pod sebou, každá se svým popiskem */}
+            <dl className="nv-day__where">
+              <div>
+                <dt>{uiT('narrPage.dayRing', locale)}</dt>
+                <dd>
+                  <a href={`#${dayTool.ring}`} onClick={(e) => (e.preventDefault(), goTo(dayTool.ring, 'smooth'))}>
+                    {ringName(dayTool.ring)}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>{uiT('narrPage.dayTechnique', locale)}</dt>
+                <dd>
+                  <a href={`#${dayTool.technique}`} onClick={(e) => (e.preventDefault(), goTo(dayTool.technique, 'smooth'))}>
+                    {techName(dayTool.technique)}
+                  </a>
+                </dd>
+              </div>
+            </dl>
             <a className="nv-day__more" href={`#${toolId(dayTool)}`} onClick={(e) => (e.preventDefault(), goTo(toolId(dayTool), 'smooth'))}>
               {uiT('narrPage.dayMore', locale)}
             </a>

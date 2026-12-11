@@ -2576,3 +2576,105 @@ html[data-theme='dark'] .nv-art img.has-ink {
     width: 4.25rem;
   }
 }
+
+/* ---------- Úprava 2026-12-11 odpoledne (majitel) ----------
+   Nástroj dne: kruh a způsob jako dvě úrovně s popiskem pod textem, Celý nástroj jako tlačítko.
+   List poetiky světa: hlava stojí, posouvají se jen nástroje. */
+.nv-day__where {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.95rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-line);
+  font-style: normal;
+}
+
+.nv-day__where > div {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.6rem;
+}
+
+.nv-day__where dt {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+}
+
+.nv-day__where dd {
+  margin: 0;
+}
+
+/* kruh je celý oddíl: patkové písmo nadpisů; způsob je typ uvnitř: textové písmo */
+.nv-day__where > div:first-child a {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.nv-day__where > div:last-child a {
+  font-family: var(--font-text);
+  font-size: 0.98rem;
+}
+
+.nv-day__more {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.05rem;
+  padding: 0.5rem 1.05rem 0.55rem;
+  border: 1px solid var(--color-ink);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nv-day__more:hover,
+.nv-day__more:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  text-decoration: none;
+}
+
+.ns-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.ns-head {
+  flex: none;
+  margin: 0;
+}
+
+.ns-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 2rem 2.5rem;
+}
+
+.ns-close {
+  z-index: 2;
+}
+
+@media (max-width: 720px) {
+  .ns-panel {
+    padding: 0;
+  }
+
+  .ns-head {
+    margin: 0;
+  }
+
+  .ns-body {
+    padding: 0 1.25rem 2rem;
+  }
+}
