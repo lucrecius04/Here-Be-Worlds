@@ -6,7 +6,7 @@
 >
 > Od 2026-11-28 se stránka i celá oblast jmenuje **Poetika světů** (`/poetika-svetu/`); do té doby Jak světy vyprávějí. V textu níž zůstává původní název tam, kde popisuje vývoj metodiky.
 
-**Stav:** verze 0.2 (2026-11-25; názvy „kruh“ a „Zákulisí“ schválené týž den). **Na webu od 2026-11-25** (majitel: „implementuj na web“): stránka `/jak-svety-vypraveji/`, data `data/meta/narrative-tools.json`, filtr atlasu, karta světa, Anatomie herního lore a Teoretické zázemí. Zařazení podle přílohy `docs/metodika-vypraveni-zarazeni.md` beze změny; čtyři vlastnosti světa stojí na stránce v oddílu Mimo kruhy (Svět jako výpověď), režim se ukazuje jen jako značka „vzniká při hraní“. Otevřené otázky z oddílu 14, které zbývají: název „Čin“, hraniční případy, nové způsoby a kandidáti.
+**Stav:** verze 0.2 (2026-11-25; názvy „kruh“ a „Zákulisí“ schválené týž den). **Na webu od 2026-11-25** (majitel: „implementuj na web“): stránka `/jak-svety-vypraveji/`, data `data/meta/narrative-tools.json`, filtr atlasu, karta světa, Anatomie herního lore a Teoretické zázemí. Zařazení podle přílohy `docs/metodika-vypraveni-zarazeni.md` beze změny; čtyři vlastnosti světa stojí na stránce v oddílu Mimo kruhy (Svět jako výpověď), režim se ukazuje jako pomocná značka: od 2026-12-11 „Vzniká až hraním“ u nástroje a v hlavě každého kruhu pruh s počty Vloženo do světa · Inscenováno · Vzniká až hraním (zvýraznit jde i jen jeden režim); druhou osou stránky (mřížkou 6 × 3) dál není. Otevřené otázky z oddílu 14, které zbývají: název „Čin“, hraniční případy, nové způsoby a kandidáti.
 
 Dokument popisuje model, podle kterého atlas třídí nástroje vyprávění, jeho slovník, opory v pramenech a zkoušku na datech. Výtahy z pramenů jsou v `docs/prameny/` (rozcestník `README.md`).
 
