@@ -161,6 +161,42 @@ function placeRing(list: NarrPageTool[], k: number): { tools: Placed[]; ticks: T
   return { tools, ticks };
 }
 
+/**
+ * Hvězdy v nočních kruzích z hraní (2026-12-11, majitel: tři herní kruhy výrazněji): jen po stranách, kam čtverečky
+ * nástrojů nedosáhnou, na pevných pseudonáhodných místech (stejně při sestavení i v prohlížeči).
+ */
+function ringStars(placed: { tools: Placed[] }[], from: number): { x: number; y: number; r: number; o: number }[] {
+  let seed = 20261211;
+  const rnd = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed / 2147483648;
+  };
+  const stars: { x: number; y: number; r: number; o: number }[] = [];
+  placed.forEach((ring, k) => {
+    if (k < from || !ring.tools.length) return;
+    const angles = ring.tools.map(({ x, y }) => Math.atan2(CY - y, x - CX));
+    const hi = Math.max(...angles) + 0.09;
+    const lo = Math.min(...angles) - 0.09;
+    const spans = [
+      [0.035, lo],
+      [hi, Math.PI - 0.035],
+    ];
+    for (const [a0, a1] of spans) {
+      if (a1 <= a0) continue;
+      const mid = rIn(k) + BAND / 2;
+      const count = Math.round(((a1 - a0) * mid) / 26);
+      for (let i = 0; i < count; i++) {
+        const a = a0 + rnd() * (a1 - a0);
+        const r = rIn(k) + 9 + rnd() * (BAND - 18);
+        const [x, y] = pt(r, a);
+        const big = rnd();
+        stars.push({ x: f1(x), y: f1(y), r: big > 0.9 ? 1.7 : big > 0.6 ? 1.15 : 0.75, o: f1(0.35 + rnd() * 0.55) });
+      }
+    }
+  });
+  return stars;
+}
+
 /** Viněta kruhu tuší (jako ilustrace typů v Galerii triád): světlý motiv multiply s tónovou křivkou, tmavý mlhou do ztracena. */
 function RingArt({ image }: { image: TrailImage }) {
   return (
@@ -347,6 +383,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [rings, techniques, orderedTools],
   );
+  const stars = useMemo(() => ringStars(placed, ownFrom), [placed, ownFrom]);
   const [hover, setHover] = useState<NarrPageTool | null>(null);
   const [hoverRing, setHoverRing] = useState<string | null>(null);
   const [tip, setTip] = useState<Tip | null>(null);
@@ -458,7 +495,8 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
         >
           <summary onMouseEnter={() => ensureRing(tool.ring)} onFocus={() => ensureRing(tool.ring)}>
             <span className="nv-tool__world">
-              {t(w.title, locale)}
+              <i className="nv-tool__dot" aria-hidden="true" />
+              <span className="nv-tool__name">{t(w.title, locale)}</span>
               <span className="nv-tool__arch">{chapterName(w.chapterId)}</span>
             </span>
             <span className="nv-tool__title">
@@ -482,6 +520,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
           </summary>
           <div className="nv-tool__body">
             {text ? <p>{text}</p> : <p className="nv-tool__loading">{tool.lead}</p>}
+            {tool.mode === 'E' ? <p className="nv-tool__why">{uiT('narrPage.emergentWhy', locale)}</p> : null}
             <p className="nv-tool__go">
               <button type="button" className="nv-tool__world-link" onClick={() => openWorld(w.id)}>
                 {fill(uiT('narrPage.openSheet', locale), { name: t(w.title, locale) })}
@@ -689,11 +728,13 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               </button>
               <span className="nv-tool__arch">{chapterName(dayWorld.chapterId)}</span>
             </p>
+            {/* název nástroje je sám odkazem na celý nástroj (tlačítko Celý nástroj zvedalo pás, majitel 2026-12-11) */}
             <p className="nv-day__title">
-              {dayTool.title}
+              <a href={`#${toolId(dayTool)}`} onClick={(e) => (e.preventDefault(), goTo(toolId(dayTool), 'smooth'))}>
+                {dayTool.title}
+              </a>
               {dayTool.aside ? <span className="nv-tool__aside"> ({dayTool.aside})</span> : null}
             </p>
-            <p className="nv-day__lead">{dayTool.lead}</p>
             {/* kruh = celý oddíl, způsob = typ uvnitř něj: dvě úrovně pod sebou, každá se svým popiskem */}
             <dl className="nv-day__where">
               <div>
@@ -713,9 +754,6 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                 </dd>
               </div>
             </dl>
-            <a className="nv-day__more" href={`#${toolId(dayTool)}`} onClick={(e) => (e.preventDefault(), goTo(toolId(dayTool), 'smooth'))}>
-              {uiT('narrPage.dayMore', locale)}
-            </a>
           </aside>
         ) : null}
       </header>
@@ -807,7 +845,13 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               );
             })}
 
-            {/* hranice „z hraní“ mezi třetím a čtvrtým kruhem */}
+            {/* noční kruhy z hraní: hvězdy po stranách, zlatý okraj a zlatá hranice „z hraní“ */}
+            <g className="nv-map__stars" aria-hidden="true">
+              {stars.map((st, i) => (
+                <circle key={i} cx={st.x} cy={st.y} r={st.r} opacity={st.o} />
+              ))}
+            </g>
+            <path className="nv-map__rim" d={arcPath(rOut(rings.length - 1))} />
             <path className="nv-map__threshold" d={arcPath(rOut(ownFrom - 1))} />
             <line className="nv-map__base" x1={CX - rOut(rings.length - 1)} y1={CY} x2={CX + rOut(rings.length - 1)} y2={CY} />
 
@@ -816,7 +860,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               ring.ticks.map((tick, i) => (
                 <line
                   key={`${rings[k].id}-t${i}`}
-                  className={`nv-map__tick${hoverRing && hoverRing !== rings[k].id ? ' is-dim' : ''}`}
+                  className={`nv-map__tick${k >= ownFrom ? ' is-own' : ''}${hoverRing && hoverRing !== rings[k].id ? ' is-dim' : ''}`}
                   x1={tick.x1}
                   y1={tick.y1}
                   x2={tick.x2}
@@ -836,7 +880,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                   <a
                     key={toolId(tool)}
                     href={`#${toolId(tool)}`}
-                    className={`nv-map__tool${isHover ? ' is-hover' : ''}${dim ? ' is-dim' : ''}${litWorld && !isHover && litWorld === tool.world ? ' is-kin' : ''}`}
+                    className={`nv-map__tool${k >= ownFrom ? ' is-own' : ''}${isHover ? ' is-hover' : ''}${dim ? ' is-dim' : ''}${litWorld && !isHover && litWorld === tool.world ? ' is-kin' : ''}`}
                     style={hue(w.accent)}
                     onMouseEnter={(e) => {
                       setHover(tool);

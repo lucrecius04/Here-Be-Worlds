@@ -17,6 +17,7 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
   const locale = useLocale();
   const { base, worlds, chapters, legends } = useGallery();
   const panel = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
   const world = worlds.find((w) => w.id === id);
   const tt = WORLD_TRIAD_TYPES[id];
 
@@ -26,6 +27,7 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
     };
     window.addEventListener('keydown', onKey);
     panel.current?.focus({ preventScroll: true });
+    if (body.current) body.current.scrollTop = 0;
     return () => window.removeEventListener('keydown', onKey);
   }, [id, onClose]);
 
@@ -80,75 +82,78 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
           <h2 className="ts-title">{t(world.title, locale)}</h2>
         </div>
 
-        <ol className="ts-parts">
-          {parts.map(({ part, text, type, anchor }) => {
-            const also = alsoOf(tt, part);
-            return (
-              <li key={part} className="ts-part">
-                <TriadGlyph part={part} className="tg-triad ts-part__mark" />
-                <div className="ts-part__body">
-                  <h3 className="ts-part__kicker">{uiT(PART_LABEL[part], locale)}</h3>
-                  <p className={`ts-part__text${part === 'mystery' ? ' is-question' : ''}`}>{t(text, locale)}</p>
-                  <p className="ts-part__type">
-                    <TypeLink part={part} id={type} />
-                    {part === 'mystery' && sub ? <span className="ts-part__sub">{t(sub.label, locale)}</span> : null}
-                    {part === 'mystery' && holder ? (
-                      <span className="ts-part__holder">
-                        {t(holder.label, locale)}
-                      </span>
-                    ) : null}
-                    {also ? (
-                      <span className="ts-part__also">
-                        <AlsoReach part={part} also={also} />
-                      </span>
-                    ) : null}
-                  </p>
-                  <a className="ts-part__read" href={analysis(anchor)}>
-                    {uiT('triads.sheetReadings', locale)}
-                  </a>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        {/* hlava se jménem stojí, posouvá se jen obsah pod ní (majitel 2026-12-11, jako list poetiky světa) */}
+        <div className="ts-body" ref={body}>
+          <ol className="ts-parts">
+            {parts.map(({ part, text, type, anchor }) => {
+              const also = alsoOf(tt, part);
+              return (
+                <li key={part} className="ts-part">
+                  <TriadGlyph part={part} className="tg-triad ts-part__mark" />
+                  <div className="ts-part__body">
+                    <h3 className="ts-part__kicker">{uiT(PART_LABEL[part], locale)}</h3>
+                    <p className={`ts-part__text${part === 'mystery' ? ' is-question' : ''}`}>{t(text, locale)}</p>
+                    <p className="ts-part__type">
+                      <TypeLink part={part} id={type} />
+                      {part === 'mystery' && sub ? <span className="ts-part__sub">{t(sub.label, locale)}</span> : null}
+                      {part === 'mystery' && holder ? (
+                        <span className="ts-part__holder">
+                          {t(holder.label, locale)}
+                        </span>
+                      ) : null}
+                      {also ? (
+                        <span className="ts-part__also">
+                          <AlsoReach part={part} also={also} />
+                        </span>
+                      ) : null}
+                    </p>
+                    <a className="ts-part__read" href={analysis(anchor)}>
+                      {uiT('triads.sheetReadings', locale)}
+                    </a>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
 
-        {sameTriad.length ? (
-          <div className="ts-block">
-            <p className="ts-block__label">{uiT('triads.sheetSameTriad', locale)}</p>
-            {worldList(sameTriad)}
-          </div>
-        ) : null}
-        {pairOnly.length ? (
-          <div className="ts-block">
-            <p className="ts-block__label">{uiT('triads.sheetSamePair', locale)}</p>
-            {worldList(pairOnly)}
-          </div>
-        ) : null}
-        {monsters.length ? (
-          <div className="ts-block">
-            <p className="ts-block__label">{uiT('triads.sheetMonsters', locale)}</p>
-            {monsters.map((m) => (
-              <a key={m.id} className="tg-monster" href={withBase(base, `/more-svetu/?pohled=prisery&jen=${m.id}`)}>
-                <svg className="tg-monster__glyph" viewBox="-22 -22 44 44" aria-hidden="true">
-                  <CreatureGlyph kind={m.creature as Parameters<typeof CreatureGlyph>[0]['kind']} x={0} y={0} size={36} />
-                </svg>
-                <span className="tg-monster__body">
-                  <span className="tg-monster__name">
-                    {t(CREATURE_NAMES[m.creature as keyof typeof CREATURE_NAMES] ?? { en: m.creature }, locale)}
+          {sameTriad.length ? (
+            <div className="ts-block">
+              <p className="ts-block__label">{uiT('triads.sheetSameTriad', locale)}</p>
+              {worldList(sameTriad)}
+            </div>
+          ) : null}
+          {pairOnly.length ? (
+            <div className="ts-block">
+              <p className="ts-block__label">{uiT('triads.sheetSamePair', locale)}</p>
+              {worldList(pairOnly)}
+            </div>
+          ) : null}
+          {monsters.length ? (
+            <div className="ts-block">
+              <p className="ts-block__label">{uiT('triads.sheetMonsters', locale)}</p>
+              {monsters.map((m) => (
+                <a key={m.id} className="tg-monster" href={withBase(base, `/more-svetu/?pohled=prisery&jen=${m.id}`)}>
+                  <svg className="tg-monster__glyph" viewBox="-22 -22 44 44" aria-hidden="true">
+                    <CreatureGlyph kind={m.creature as Parameters<typeof CreatureGlyph>[0]['kind']} x={0} y={0} size={36} />
+                  </svg>
+                  <span className="tg-monster__body">
+                    <span className="tg-monster__name">
+                      {t(CREATURE_NAMES[m.creature as keyof typeof CREATURE_NAMES] ?? { en: m.creature }, locale)}
+                    </span>
+                    <span className="tg-monster__epithet">{t(m.epithet, locale)}</span>
                   </span>
-                  <span className="tg-monster__epithet">{t(m.epithet, locale)}</span>
-                </span>
-              </a>
-            ))}
-          </div>
-        ) : null}
+                </a>
+              ))}
+            </div>
+          ) : null}
 
-        <p className="ts-go">
-          <a className="ts-go__world" href={withBase(base, `/worlds/${id}/`)}>
-            {uiT('triads.sheetWorld', locale)}
-          </a>
-          <a href={withBase(base, `/more-svetu/?ostrov=${id}`)}>{uiT('triads.sheetSea', locale)}</a>
-        </p>
+          <p className="ts-go">
+            <a className="ts-go__world" href={withBase(base, `/worlds/${id}/`)}>
+              {uiT('triads.sheetWorld', locale)}
+            </a>
+            <a href={withBase(base, `/more-svetu/?ostrov=${id}`)}>{uiT('triads.sheetSea', locale)}</a>
+          </p>
+        </div>
       </div>
     </div>
   );

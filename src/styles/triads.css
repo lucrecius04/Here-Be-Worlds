@@ -2920,3 +2920,39 @@ html[data-theme='dark'] .tg-art img.has-ink {
 html[data-theme='dark'] .tg-tile a:hover .tg-art img {
   filter: brightness(0.92);
 }
+
+/* ---------- List triády světa: hlava stojí (majitel 2026-12-11) ----------
+   Jako list poetiky světa: jméno světa zůstane nahoře, posouvá se jen obsah pod ním. */
+.ts-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.ts-head {
+  flex: none;
+  margin: 0;
+}
+
+.ts-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 2rem 2.5rem;
+}
+
+@media (max-width: 720px) {
+  .ts-panel {
+    padding: 0;
+  }
+
+  .ts-head {
+    margin: 0;
+  }
+
+  .ts-body {
+    padding: 0 1.25rem 2rem;
+  }
+}

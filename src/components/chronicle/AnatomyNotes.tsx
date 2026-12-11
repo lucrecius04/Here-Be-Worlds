@@ -1,7 +1,7 @@
 /**
  * Anatomie vyprávění: údaje z dat na okraji (dávka D, bod 20, 2026-12-07). Oddíly rozboru kroniky mají
  * vedle sebe to, co o nich atlas ví jinde: 1 → typ ústředního dilematu, 2 → typ prvotního hříchu,
- * 4 → druh tajemství a kdo drží mezeru, 5 → u každého nástroje jeho kruh, způsob a „Píše ho hraní“.
+ * 4 → druh tajemství a kdo drží mezeru, 5 → u každého nástroje jeho kruh, způsob a „Vzniká až hraním“.
  * Nahoře podpis světa. Na počítači poznámky leží na pravém okraji, na užší obrazovce nad textem oddílu.
  * Texty kroniky se nemění; pořadí nástrojů v oddílu 5 je stejné jako v `narrative-tools.json`.
  */
@@ -103,7 +103,7 @@ export function SectionNote({ worldId, n }: { worldId: string; n: number }) {
   return null;
 }
 
-/** Poznámka u nástroje vyprávění: znak kruhu, kruh, způsob (odkaz na Poetiku světů), „Píše ho hraní“, „také“. */
+/** Poznámka u nástroje vyprávění: znak kruhu, kruh, způsob (odkaz na Poetiku světů), „Vzniká až hraním“, „také“. */
 export function ToolNote({ a }: { a: NarrAssignment }) {
   const locale = useLocale();
   const tech = techniqueOf(a.t);
