@@ -2474,3 +2474,105 @@ html[data-theme='dark'] .nv-tip {
   background: color-mix(in srgb, var(--color-night) 70%, #000);
   border: 1px solid color-mix(in srgb, var(--color-night-ink) 22%, transparent);
 }
+
+/* ---------- Viněty kruhů (2026-12-11, public/kruhy-obrazky/): obraz vlevo v pásu kruhu, znak kruhu menší ----------
+   Stejné zacházení jako ilustrace typů v Galerii triád: světlý motiv multiply s tónovou křivkou a maskou podle tuše,
+   tmavý motiv celá kresba s okraji mlhou do ztracena a zakulacenými rohy. */
+.nv-art-tone {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.nv-art {
+  display: block;
+  pointer-events: none;
+}
+
+.nv-art img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  -webkit-mask-image: var(--pv-mask);
+  mask-image: var(--pv-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+html:not([data-theme='dark']) .nv-art img {
+  mix-blend-mode: multiply;
+}
+
+html:not([data-theme='dark']) .nv-art img.has-ink {
+  -webkit-mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  filter: url(#nv-art-tone) saturate(0.85);
+}
+
+html[data-theme='dark'] .nv-art img,
+html[data-theme='dark'] .nv-art img.has-ink {
+  filter: brightness(0.82);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  mask-composite: intersect, intersect;
+}
+
+.nv-family__head.has-art {
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+}
+
+.nv-family__head.has-art .nv-art {
+  height: 13rem;
+  margin: -0.5rem 0;
+}
+
+.nv-family__head.has-art .nv-glyph {
+  width: 5rem;
+}
+
+@media (max-width: 1100px) {
+  .nv-family__head.has-art .nv-art {
+    height: 10.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .nv-family__head.has-art {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 1rem;
+  }
+
+  .nv-family__head.has-art .nv-art {
+    grid-row: 1;
+  }
+
+  .nv-family__head.has-art .nv-family__aside {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .nv-family__head.has-art {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nv-family__head.has-art .nv-art {
+    height: 12rem;
+    margin: 0 auto;
+  }
+
+  .nv-family__head.has-art .nv-glyph {
+    width: 4.25rem;
+  }
+}

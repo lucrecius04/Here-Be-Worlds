@@ -19,6 +19,14 @@ function versioned(base: string, path: string): string {
 
 /** Id typu → obrázek, jen typy, které soubor mají. */
 export function triadImages(base: string): Record<string, TrailImage> {
+  return folderImages(base, DIR);
+}
+
+/**
+ * Viněty ze složky public/<dir>/: `<id>.jpg` a masky podle tuše v maska/. Sdílí Galerie triád a kruhy
+ * Poetiky světů (public/kruhy-obrazky/, 2026-12-11). Soubory s číslem na konci (`<id>-2.jpg`) jsou záložní.
+ */
+export function folderImages(base: string, DIR: string): Record<string, TrailImage> {
   if (!existsSync(`public/${DIR}`)) return {};
   const out: Record<string, TrailImage> = {};
   for (const file of readdirSync(`public/${DIR}`)) {

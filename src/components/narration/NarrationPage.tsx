@@ -7,6 +7,7 @@ import { withBase } from '../../lib/base-url';
 import { featuredWorldIndex } from '../../lib/calendar';
 import { RingGlyph, SignatureGlyph } from './glyphs';
 import NarrSheet from './NarrSheet';
+import type { TrailImage } from '../../lib/trail-images';
 import '../../styles/narration.css';
 
 export type NarrPageFamily = {
@@ -73,6 +74,8 @@ type Props = {
   samples: Record<string, string>;
   /** Nástroj dne v den sestavení (pořadí v `dayList`); prohlížeč přepočítá dnešek. */
   dayIndex: number;
+  /** Viněty kruhů (id kruhu → obrázek), jen kruhy, které obrázek mají. */
+  ringImages?: Record<string, TrailImage>;
 };
 
 type Sort = 'archetype' | 'alpha' | number;
@@ -158,9 +161,30 @@ function placeRing(list: NarrPageTool[], k: number): { tools: Placed[]; ticks: T
   return { tools, ticks };
 }
 
+/** Viněta kruhu tuší (jako ilustrace typů v Galerii triád): světlý motiv multiply s tónovou křivkou, tmavý mlhou do ztracena. */
+function RingArt({ image }: { image: TrailImage }) {
+  return (
+    <span className="nv-art" aria-hidden="true">
+      <img
+        src={image.src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className={image.ink ? 'has-ink' : undefined}
+        style={
+          {
+            '--pv-mask': `url("${image.mask}")`,
+            ...(image.ink ? { '--pv-mask-ink': `url("${image.ink}")`, '--pv-mask-ink-light': `url("${image.inkLight ?? image.ink}")` } : {}),
+          } as CSSProperties
+        }
+      />
+    </span>
+  );
+}
+
 type Tip = { x: number; y: number; kind: 'tool'; tool: NarrPageTool } | { x: number; y: number; kind: 'ring'; ring: string };
 
-export default function NarrationPage({ base, rings, outside, techniques, tools, worlds, chapters, facts, samples, dayIndex }: Props) {
+export default function NarrationPage({ base, rings, outside, techniques, tools, worlds, chapters, facts, samples, dayIndex, ringImages = {} }: Props) {
   const locale = useLocale();
   const byWorld = useMemo(() => new Map(worlds.map((w) => [w.id, w])), [worlds]);
   const techById = useMemo(() => new Map(techniques.map((x) => [x.id, x])), [techniques]);
@@ -565,7 +589,8 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
     const reach = orderedTools.filter((tool) => tool.also === f.id);
     return (
       <section key={f.id} className={`nv-family${f.own ? ' is-own' : ''}`} id={f.id} aria-labelledby={`${f.id}-h`}>
-        <header className="nv-family__head">
+        <header className={`nv-family__head${ringImages[f.id] ? ' has-art' : ''}`}>
+          {ringImages[f.id] ? <RingArt image={ringImages[f.id]} /> : null}
           <div className="nv-family__lead">
             <p className="nv-family__kin">{`${uiT(`narrPage.ordinal${k + 1}`, locale)} · ${t(f.kin, locale)}`}</p>
             <h2 className="nv-family__name" id={`${f.id}-h`}>
@@ -623,6 +648,15 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
 
   return (
     <div className="nv-page">
+      <svg className="nv-art-tone" focusable="false" aria-hidden="true">
+        <filter id="nv-art-tone" colorInterpolationFilters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="gamma" amplitude="1.011" exponent="1" offset="0" />
+            <feFuncG type="gamma" amplitude="1.092" exponent="1" offset="0" />
+            <feFuncB type="gamma" amplitude="1.178" exponent="1" offset="0" />
+          </feComponentTransfer>
+        </filter>
+      </svg>
       <header className="atlas-page__head page-band nv-head">
         <div className="nv-head__text">
           <h1 className="atlas-page__title display">{uiT('narrPage.title', locale)}</h1>

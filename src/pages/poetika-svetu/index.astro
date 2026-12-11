@@ -4,6 +4,7 @@ import NarrationPage, { dayList } from '../../components/narration/NarrationPage
 import { NARR_FAMILIES, NARR_RINGS, NARR_TECHNIQUES, OWN_FROM, narrWorlds, narrChapters, familyCounts } from '../../lib/narrative-tools';
 import { narrPageTools, narrSamples, narrTechFacts } from '../../lib/narration-pages';
 import { featuredWorldIndex } from '../../lib/calendar';
+import { folderImages } from '../../lib/triad-images';
 import { TRAILS, trailSlug } from '../../lib/trails';
 import { uiT } from '../../lib/i18n';
 
@@ -25,6 +26,9 @@ const techniques = NARR_TECHNIQUES.map(({ sample: _sample, ...tech }) => {
 const worlds = narrWorlds.map((w) => ({ id: w.id, title: w.title, chapterId: w.chapterId, accent: w.accent, anchor: w.anchor, counts: familyCounts(w.id) }));
 
 // Nástroj dne v den sestavení; prohlížeč stejným výpočtem přepočítá dnešek.
+// Viněty kruhů (public/kruhy-obrazky/<kruh>.jpg, 2026-12-11)
+const ringImages = folderImages(base, 'kruhy-obrazky');
+
 const dayIndex = featuredWorldIndex(dayList(narrPageTools, rings.map((r) => r.id)).length);
 ---
 
@@ -44,5 +48,6 @@ const dayIndex = featuredWorldIndex(dayList(narrPageTools, rings.map((r) => r.id
     facts={narrTechFacts}
     samples={narrSamples}
     dayIndex={dayIndex}
+    ringImages={ringImages}
   />
 </BaseLayout>
