@@ -862,6 +862,16 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
             <path className="nv-map__threshold" d={arcPath(rOut(ownFrom - 1))} />
             <line className="nv-map__base" x1={CX - rOut(rings.length - 1)} y1={CY} x2={CX + rOut(rings.length - 1)} y2={CY} />
 
+            {/* najetí na kruh: ostatní kruhy zastře závoj, vybraný zůstane ve svých barvách s obrysem v akcentu
+                (2026-12-11, majitel: stupňované podklady dělaly z podbarvení hádanku, který kruh je označený) */}
+            {hoverRing && ringIndex.has(hoverRing) ? (
+              <path
+                className="nv-map__veil"
+                fillRule="evenodd"
+                d={`${arcPath(rOut(rings.length - 1))} Z ${bandPath(ringIndex.get(hoverRing)!)}`}
+              />
+            ) : null}
+
             {/* rysky mezi způsoby */}
             {placed.map((ring, k) =>
               ring.ticks.map((tick, i) => (
@@ -920,6 +930,10 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                 );
               }),
             )}
+
+            {hoverRing && ringIndex.has(hoverRing) ? (
+              <path className={`nv-map__focus${rings[ringIndex.get(hoverRing)!].own ? ' is-own' : ''}`} d={bandPath(ringIndex.get(hoverRing)!)} />
+            ) : null}
 
             <text className="nv-map__core" x={CX} y={CY - 26} textAnchor="middle">
               {uiT('narrPage.core', locale)}

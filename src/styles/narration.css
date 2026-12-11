@@ -2970,28 +2970,78 @@ html[data-theme='dark'] .nv-map__ring[data-k='5'] .nv-map__band {
 }
 
 /* ---------- Úprava 2026-12-11 večer, třetí kolo (majitel) ----------
-   Najetí na kruh ho zase zřetelně zvýrazní (stupňované podklady ho přebíjely), v tmavém motivu výraznější obrysy
-   tří tradičních kruhů. */
+   V tmavém motivu výraznější obrysy tří tradičních kruhů. Najetí na kruh: ostatní kruhy zastře závoj (`nv-map__veil`),
+   vybraný kruh zůstane ve svých barvách, jemně podbarvený, s obrysem v akcentu přes vše (`nv-map__focus`). */
 html[data-theme='dark'] .nv-map__ring:not(.is-own) .nv-map__band {
   stroke: color-mix(in srgb, var(--color-night-ink) 34%, transparent);
 }
 
 .nv-map .nv-map__ring:not(.is-own):hover .nv-map__band,
-.nv-map .nv-map__ring:not(.is-own):focus-visible .nv-map__band,
 .nv-map .nv-map__ring:not(.is-own).is-hover .nv-map__band,
 html[data-theme='dark'] .nv-map .nv-map__ring:not(.is-own):hover .nv-map__band,
-html[data-theme='dark'] .nv-map .nv-map__ring:not(.is-own):focus-visible .nv-map__band,
 html[data-theme='dark'] .nv-map .nv-map__ring:not(.is-own).is-hover .nv-map__band {
-  fill: color-mix(in srgb, var(--color-accent) 20%, var(--color-band));
-  stroke: var(--color-accent);
+  fill: color-mix(in srgb, var(--color-accent) 12%, var(--color-paper));
 }
 
 .nv-map .nv-map__ring.is-own:hover .nv-map__band,
-.nv-map .nv-map__ring.is-own:focus-visible .nv-map__band,
 .nv-map .nv-map__ring.is-own.is-hover .nv-map__band,
 html[data-theme='dark'] .nv-map .nv-map__ring.is-own:hover .nv-map__band,
-html[data-theme='dark'] .nv-map .nv-map__ring.is-own:focus-visible .nv-map__band,
 html[data-theme='dark'] .nv-map .nv-map__ring.is-own.is-hover .nv-map__band {
-  fill: color-mix(in srgb, var(--color-night-accent) 26%, var(--color-night));
+  fill: color-mix(in srgb, var(--color-night-accent) 12%, var(--color-night));
+}
+
+.nv-map__veil {
+  fill: var(--color-paper);
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.nv-map__focus {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.nv-map__focus.is-own {
   stroke: var(--color-night-accent);
+}
+
+html[data-theme='dark'] .nv-map__focus {
+  stroke: var(--color-accent);
+}
+
+/* tmavý motiv: vybraný kruh světlejší než závoj kolem něj */
+html[data-theme='dark'] .nv-map__veil {
+  opacity: 0.7;
+}
+
+html[data-theme='dark'] .nv-map .nv-map__ring:not(.is-own):hover .nv-map__band,
+html[data-theme='dark'] .nv-map .nv-map__ring:not(.is-own).is-hover .nv-map__band {
+  fill: color-mix(in srgb, var(--color-accent) 24%, var(--color-band));
+}
+
+html[data-theme='dark'] .nv-map .nv-map__ring.is-own:hover .nv-map__band,
+html[data-theme='dark'] .nv-map .nv-map__ring.is-own.is-hover .nv-map__band {
+  fill: color-mix(in srgb, var(--color-accent) 22%, var(--color-night-edge));
+}
+
+/* nadpis mapy Od slova k hráči výrazněji (majitel 2026-12-11) */
+.nv-rings__title {
+  margin: 0 0 1.4rem;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  color: var(--color-ink);
+}
+
+@media (max-width: 720px) {
+  .nv-rings__title {
+    margin-bottom: 1rem;
+    text-align: left;
+  }
 }
