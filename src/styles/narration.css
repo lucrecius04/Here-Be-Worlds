@@ -3092,6 +3092,14 @@ html[data-theme='dark'] .nv-map__veil {
 }
 
 /* přeskočit mapu: vidět jen s fokusem z klávesnice */
+.nv-skip:not(:focus-visible) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
 .nv-skip {
   position: absolute;
   left: 0;
@@ -3103,11 +3111,6 @@ html[data-theme='dark'] .nv-map__veil {
   font-family: var(--font-sans);
   font-size: 0.875rem;
   color: var(--color-ink);
-  transform: translateY(-200%);
-}
-
-.nv-skip:focus-visible {
-  transform: none;
 }
 
 /* vzácný způsob */
@@ -3310,4 +3313,397 @@ html[data-theme='dark'] .nv-map__veil {
 
 html[data-theme='dark'] .nv-siglist li {
   --nv-hue: var(--nv-hue-d, var(--color-ink-muted));
+}
+
+/* ---------- Druhé kolo rozboru, dávka 2 (2026-12-11 večer) ---------- */
+
+/* zvýraznit archetyp a režim: ostatní ustoupí, nic se neskryje */
+.nv-page.has-hl .nv-tool.is-faded,
+.nv-page.has-hl .nv-reach__list li.is-faded,
+.nv-page.has-hl .nv-outside__tool.is-faded,
+.nv-page.has-hl .nv-moments__list li.is-faded,
+.nv-page.has-hl .nv-siglist li.is-faded,
+.nv-page.has-hl .nv-matrix tr.is-faded {
+  opacity: 0.32;
+}
+
+.nv-page.has-hl .nv-map__tool.is-faded rect {
+  opacity: 0.14;
+}
+
+.nv-page.has-hl .nv-tech__squares i.is-faded,
+.nv-page.has-hl .nv-ringlist__squares i.is-faded,
+.nv-page.has-hl .nv-matrix__mark.is-faded {
+  opacity: 0.18;
+}
+
+.nv-arch.is-faded {
+  opacity: 0.4;
+}
+
+.nv-tech__hl {
+  margin-left: 0.6rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+/* ovládání pod mapou */
+.nv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.9rem 2.25rem;
+  margin: 1.1rem 0 0;
+}
+
+.nv-controls__clear {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.nv-controls__clear:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* zvýraznění v lepivém pruhu, klik ho zruší */
+.nv-jump__hl {
+  appearance: none;
+  margin-left: auto;
+  padding: 0.1rem 0.55rem;
+  border: 0;
+  border-left: 3px solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-paper));
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* režim nástrojů v hlavě kruhu: tenký pruh a klíč, klik zvýrazní režim */
+.nv-modes {
+  grid-column: 2;
+  margin-top: 0.85rem;
+}
+
+/* znak kruhu přes tři řádky (popis, počty, režim) */
+.nv-family__aside .nv-glyph {
+  grid-row: 1 / span 3;
+}
+
+.nv-modes__bar {
+  display: flex;
+  gap: 2px;
+  width: min(100%, 17rem);
+  height: 5px;
+}
+
+.nv-modes__bar i {
+  display: block;
+  flex-basis: 0;
+}
+
+.nv-modes__bar .is-V,
+.nv-modes__key.is-V i {
+  background: var(--color-ink);
+}
+
+.nv-modes__bar .is-I,
+.nv-modes__key.is-I i {
+  background: color-mix(in srgb, var(--color-ink) 38%, transparent);
+}
+
+.nv-modes__bar .is-E,
+.nv-modes__key.is-E i {
+  background: var(--color-gold-ink);
+}
+
+.nv-modes__keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.1rem;
+  margin-top: 0.4rem;
+}
+
+.nv-modes__key {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.nv-modes__key i {
+  width: 0.6rem;
+  height: 0.6rem;
+}
+
+.nv-modes__key b {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+
+.nv-modes__key:hover,
+.nv-modes__key[aria-pressed='true'] {
+  color: var(--color-ink);
+}
+
+.nv-modes__key[aria-pressed='true'] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+/* režim u rozbaleného nástroje: tichá značka vlevo v řádku odkazů */
+.nv-tool__mode {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+  cursor: help;
+  border-bottom: 1px dotted color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+/* chvíle, které nikdo nenapsal, v nočním pásu Odtud vypráví hraní */
+.nv-moments {
+  max-width: 72rem;
+  margin: 1.6rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--mark-glow) 40%, transparent);
+}
+
+.nv-moments__title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-night-kicker);
+}
+
+.nv-moments__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.nv-moments__list li {
+  --nv-hue: var(--nv-hue-d, var(--color-night-muted));
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--nv-hue);
+}
+
+.nv-moments__list a {
+  display: grid;
+  gap: 0.15rem;
+  text-decoration: none;
+}
+
+.nv-moments__world {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--nv-hue);
+}
+
+.nv-moments__tool {
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--color-night-ink);
+}
+
+.nv-moments__list a:hover .nv-moments__tool,
+.nv-moments__list a:focus-visible .nv-moments__tool {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .nv-moments__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .nv-moments__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+  }
+
+  .nv-moments__world,
+  .nv-moments__tool {
+    font-size: 0.875rem;
+  }
+}
+
+/* Poetika archetypů */
+.nv-archs {
+  margin-top: 5rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--color-ink);
+  scroll-margin-top: var(--nv-scroll);
+}
+
+.nv-archs__title {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.nv-archs__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.25rem 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nv-arch {
+  --nv-hue: var(--nv-hue-l, var(--color-ink-muted));
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--nv-hue);
+}
+
+html[data-theme='dark'] .nv-arch {
+  --nv-hue: var(--nv-hue-d, var(--color-ink-muted));
+}
+
+.nv-arch.is-active {
+  background: color-mix(in srgb, var(--nv-hue) 9%, transparent);
+  box-shadow: 0 0 0 0.6rem color-mix(in srgb, var(--nv-hue) 9%, transparent);
+}
+
+.nv-arch__name {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.nv-arch__name:hover {
+  color: var(--color-accent);
+}
+
+.nv-share {
+  display: block;
+  width: 100%;
+  max-width: 11rem;
+  margin: 0.85rem 0 0.7rem;
+  overflow: visible;
+}
+
+.nv-share path {
+  fill: none;
+  stroke: var(--nv-hue);
+}
+
+.nv-share path.is-off {
+  stroke: color-mix(in srgb, var(--color-ink) 35%, transparent);
+  stroke-width: 0.8;
+  stroke-dasharray: 1.5 2.5;
+}
+
+.nv-share path:hover {
+  stroke-opacity: 0.75;
+}
+
+.nv-share line {
+  stroke: var(--color-ink);
+  stroke-width: 0.8;
+}
+
+.nv-arch__line {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.nv-arch__hl {
+  appearance: none;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.5rem 0 2px;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.nv-arch__hl:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 1201px) {
+  .nv-archs__list {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+  }
+
+  /* jména na jeden řádek, aby znaky stály v jedné výšce */
+  .nv-arch__name {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .nv-archs {
+    margin-top: 3.5rem;
+  }
+
+  .nv-archs__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+
+  .nv-share {
+    max-width: 7.5rem;
+    margin: 0.6rem 0 0.5rem;
+  }
+
+  .nv-arch__line {
+    font-size: 0.875rem;
+  }
+
+  .nv-controls {
+    justify-content: flex-start;
+    gap: 0.75rem 1.5rem;
+  }
 }

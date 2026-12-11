@@ -8,6 +8,8 @@ import { isMappedWorld } from '../../lib/atlas-news';
 import { axisExtremes, axisSpread } from '../../lib/chapter-portrait';
 import AxisRange from './AxisRange';
 import WorldTeaser, { type WorldTeaserExtra } from './WorldTeaser';
+import { ShareGlyph } from '../narration/glyphs';
+import { topRing, zPrep } from '../../lib/archetype-poetics';
 
 type Props = {
   id: string;
@@ -20,6 +22,8 @@ type Props = {
   /** Světy jiných archetypů, které sem přesahují. */
   overlapping?: Array<{ id: string; title: LocalizedString; chapter: LocalizedString; accent?: { light: string; dark: string } }>;
   themeLabels?: Record<string, LocalizedString>;
+  /** Poetika archetypu: nástroje světů po šesti kruzích (od slova k hráči). */
+  poetics?: { counts: number[]; total: number; own: number; rings: LocalizedString[] };
   base: string;
 };
 
@@ -33,6 +37,7 @@ export default function ChapterPage({
   extras,
   overlapping = [],
   themeLabels,
+  poetics,
   base,
 }: Props) {
   const locale = useLocale();
@@ -100,6 +105,36 @@ export default function ChapterPage({
           ))}
         </div>
       )}
+      {poetics ? (
+        <section className="chapter-poetics" aria-labelledby="chapter-poetics-title">
+          <ShareGlyph
+            counts={poetics.counts}
+            own={poetics.own}
+            className="chapter-poetics__glyph"
+            titles={poetics.rings.map((r, k) => `${t(r, locale)}: ${poetics.counts[k]} ${zPrep(poetics.total, locale)} ${poetics.total}`)}
+          />
+          <div className="chapter-poetics__text">
+            <h2 id="chapter-poetics-title" className="chapter-poetics__label">
+              {uiT('chapterPage.poetics', locale)}
+            </h2>
+            {(() => {
+              const top = topRing(poetics.counts);
+              const own = poetics.counts.slice(poetics.own).reduce((n, x) => n + x, 0);
+              const fill = (key: string, v: Record<string, string>) => uiT(key, locale).replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+              const z = zPrep(poetics.total, locale);
+              return (
+                <p className="chapter-poetics__line">
+                  {fill('narrPage.archTop', { ring: t(poetics.rings[top], locale), c: String(poetics.counts[top]), z, n: String(poetics.total) })}{' '}
+                  {fill('narrPage.archOwn', { c: String(own), z, n: String(poetics.total) })}
+                </p>
+              );
+            })()}
+            <a className="chapter-poetics__go" href={withBase(base, `/poetika-svetu/?archetyp=${id}#od-slova-k-hraci`)}>
+              {uiT('chapterPage.poeticsGo', locale)}
+            </a>
+          </div>
+        </section>
+      ) : null}
       {overlapping.length ? (
         <section className="chapter-overlap" aria-labelledby="chapter-overlap-title">
           <h2 id="chapter-overlap-title" className="chapter-overlap__label">

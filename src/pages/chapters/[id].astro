@@ -5,6 +5,8 @@ import type { WorldTeaserExtra } from '../../components/discovery/WorldTeaser';
 import { chapters, worlds, themeTaxonomy } from '../../lib/worlds';
 import { chronicleStats } from '../../lib/chronicle-toc';
 import { TRAILS } from '../../lib/trails';
+import { NARR_RINGS, OWN_FROM, narrTools, techniqueOf } from '../../lib/narrative-tools';
+import { archetypePoetics } from '../../lib/archetype-poetics';
 
 export function getStaticPaths() {
   return chapters.map((c) => ({ params: { id: c.id } }));
@@ -22,6 +24,12 @@ const overlapping = worlds
     return { id: w.id, title: w.gameTitle, chapter: home ? home.short ?? home.title : { en: w.chapterId }, accent: home?.accent };
   });
 const base = import.meta.env.BASE_URL;
+
+// Poetika archetypu (druhé kolo rozboru Poetiky, C3): nástroje světů archetypu po šesti kruzích.
+const ringOfTool = narrTools.map((x) => ({ world: x.world, ring: techniqueOf(x.technique)?.family ?? '' }));
+const worldChapter = new Map(worlds.map((w) => [w.id, w.chapterId]));
+const poeticsData = archetypePoetics(ringOfTool, (w) => worldChapter.get(w), NARR_RINGS.map((r) => r.id), [id])[0];
+const poetics = poeticsData ? { ...poeticsData, own: OWN_FROM, rings: NARR_RINGS.map((r) => r.label) } : undefined;
 const themeLabels = Object.fromEntries(themeTaxonomy.map((t) => [t.slug, t.label]));
 
 // Doba čtení kroniky a počet putování pro boxy světů: počítá se při sestavení.
@@ -53,6 +61,7 @@ for (const world of list) {
     worlds={list}
     extras={extras}
     overlapping={overlapping}
+    poetics={poetics}
     themeLabels={themeLabels}
     base={base.replace(/\/$/, '')}
   />

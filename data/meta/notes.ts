@@ -257,6 +257,13 @@ export const noteNarrationTerms: NoteField[] = [
     },
   },
   {
+    term: { cs: 'Vloženo do světa a inscenováno', en: 'Placed in the world and staged' },
+    help: {
+      cs: 'Další dvě značky říkají, kdo napsal výsledek nástroje a kdy. Vloženo do světa: autor ho napsal předem a rozmístil ve světě, ty ho najdeš, třeba deník, popisek nebo stopu v prostoru. Inscenováno: autor ho napsal předem a hra ho spustí, když k tomu dojdeš, třeba rozhovor, scénu nebo hudbu. Na stránce Poetika světů je u každého kruhu, kolik jeho nástrojů má který režim.',
+      en: 'Two more marks say who wrote the outcome of a tool and when. Placed in the world: the author wrote it in advance and placed it in the world, and you find it, such as a diary, an item description or a trace in space. Staged: the author wrote it in advance and the game triggers it when you get there, such as a conversation, a scene or music. On the Poetics of worlds page each ring shows how many of its tools have which mode.',
+    },
+  },
+  {
     term: { cs: 'Mimo kruhy', en: 'Outside the rings' },
     help: {
       cs: 'Zákony světa, jeho fyzika a metafyzika. Kronika je vyzdvihla, ale nevyprávějí: jsou tím, co se vypráví. Mezi způsoby na stránce světa ani ve filtru se nepočítají.',
