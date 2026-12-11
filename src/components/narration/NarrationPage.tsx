@@ -877,7 +877,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               ring.ticks.map((tick, i) => (
                 <line
                   key={`${rings[k].id}-t${i}`}
-                  className={`nv-map__tick${k >= ownFrom ? ' is-own' : ''}${hoverRing && hoverRing !== rings[k].id ? ' is-dim' : ''}`}
+                  className={`nv-map__tick${k >= ownFrom ? ' is-own' : ''}${hoverRing && hoverRing !== rings[k].id ? ' is-off' : ''}`}
                   x1={tick.x1}
                   y1={tick.y1}
                   x2={tick.x2}
@@ -892,12 +892,14 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                 const w = byWorld.get(tool.world);
                 if (!w) return null;
                 const isHover = hover === tool;
-                const dim = (hoverRing && hoverRing !== rings[k].id) || (litWorld && litWorld !== tool.world);
+                const dim = litWorld && litWorld !== tool.world;
+                // jiný kruh pod kurzorem: čtverečky jen ustoupí, aby kruhy zůstaly čitelné (majitel 2026-12-11)
+                const off = hoverRing && hoverRing !== rings[k].id;
                 return (
                   <a
                     key={toolId(tool)}
                     href={`#${toolId(tool)}`}
-                    className={`nv-map__tool${k >= ownFrom ? ' is-own' : ''}${isHover ? ' is-hover' : ''}${dim ? ' is-dim' : ''}${litWorld && !isHover && litWorld === tool.world ? ' is-kin' : ''}`}
+                    className={`nv-map__tool${k >= ownFrom ? ' is-own' : ''}${isHover ? ' is-hover' : ''}${dim ? ' is-dim' : ''}${off ? ' is-off' : ''}${litWorld && !isHover && litWorld === tool.world ? ' is-kin' : ''}`}
                     style={hue(w.accent)}
                     onMouseEnter={(e) => {
                       setHover(tool);

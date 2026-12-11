@@ -3045,3 +3045,20 @@ html[data-theme='dark'] .nv-map .nv-map__ring.is-own.is-hover .nv-map__band {
     text-align: left;
   }
 }
+
+/* závoj mírněji (majitel 2026-12-11: názvy a čtverečky ostatních kruhů musí zůstat vidět) */
+.nv-map__veil {
+  opacity: 0.3;
+}
+
+html[data-theme='dark'] .nv-map__veil {
+  opacity: 0.38;
+}
+
+.nv-map__tool.is-off rect {
+  opacity: 0.55;
+}
+
+.nv-map__tick.is-off {
+  opacity: 0.5;
+}
