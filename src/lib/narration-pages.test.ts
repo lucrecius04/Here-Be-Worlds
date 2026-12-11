@@ -18,7 +18,7 @@ describe('Poetika světů: podklady stránky', () => {
 
   it('první věta: celá věta, nejvýš 221 znaků, nekončí na zkratce', () => {
     for (const tool of narrPageTools) {
-      expect(tool.lead.length, toolKey(tool)).toBeLessThanOrEqual(221);
+      expect(tool.lead.length, toolKey(tool)).toBeLessThanOrEqual(281);
       expect(tool.lead, toolKey(tool)).toMatch(/[.!?…“)]$/);
       expect(tool.lead, toolKey(tool)).not.toMatch(/(?:např|tzv|tj)\.$/);
       expect(tool.text === '' || tool.text.startsWith(tool.lead.replace(/…$/, '')), toolKey(tool)).toBe(true);

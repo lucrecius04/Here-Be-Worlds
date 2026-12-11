@@ -129,6 +129,9 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
                     <SignatureGlyph counts={w.counts} own={ownFrom} className="nv-sig" />
                     <span>{t(w.title, locale)}</span>
                   </button>
+                  <a className="ns-similar__cmp" href={withBase(base, `/compare/?w=${world.id},${w.id}#cmp-poetika`)}>
+                    {uiT('narrPage.sheetCompare', locale)}
+                  </a>
                 </li>
               ))}
             </ul>

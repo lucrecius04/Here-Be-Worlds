@@ -204,6 +204,8 @@ function RingArt({ image }: { image: TrailImage }) {
       <img
         src={image.src}
         alt=""
+        width={image.width}
+        height={image.height}
         loading="lazy"
         decoding="async"
         className={image.ink ? 'has-ink' : undefined}
@@ -281,6 +283,16 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
     [base],
   );
   const textOf = (tool: NarrPageTool) => tool.text || texts[toolId(tool)] || '';
+
+  /* ---------- telefon: sbalené bloky (hraniční nástroje, vlastnosti světa) ---------- */
+  const [folds, setFolds] = useState<Set<string>>(new Set());
+  const toggleFold = (id: string) =>
+    setFolds((cur) => {
+      const next = new Set(cur);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
   /* ---------- telefon: vždy jen jeden rozbalený způsob ---------- */
   const [open, setOpen] = useState<string | null>(null);
@@ -371,6 +383,12 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
   const [dayIdx, setDayIdx] = useState(dayIndex);
   useEffect(() => setDayIdx(featuredWorldIndex(days.length)), [days.length]);
   const dayTool = days[dayIdx % Math.max(days.length, 1)];
+  /** Náhodný nástroj: rozbalí a ukáže jiný nástroj než ten dnešní. */
+  const randomTool = () => {
+    const pool = days.filter((x) => x !== dayTool);
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick) goTo(toolId(pick), 'smooth');
+  };
 
   /* ---------- mapa kruhů ---------- */
   const placed = useMemo(
@@ -409,13 +427,22 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
   // Oddíl, který právě čteš: zvýrazní se v lepivém pruhu.
   const jumpIds = useMemo(() => [SPECTRUM_ID, ...rings.map((f) => f.id), outside.id, WORLDS_ID], [rings, outside]);
   const [current, setCurrent] = useState(SPECTRUM_ID);
+  // způsob, který právě čteš (za jménem kruhu v pruhu, rozbor Poetiky, druhé kolo A4)
+  const [currentTech, setCurrentTech] = useState<string | null>(null);
   useEffect(() => {
     const els = jumpIds.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const techEls = [...document.querySelectorAll<HTMLElement>('.nv-family .nv-tech')];
     const onScroll = () => {
       const line = window.innerHeight * 0.3;
       let id = els[0]?.id ?? SPECTRUM_ID;
       for (const el of els) if (el.getBoundingClientRect().top <= line) id = el.id;
       setCurrent(id);
+      let tech: string | null = null;
+      for (const el of techEls) {
+        const r = el.getBoundingClientRect();
+        if (r.top <= line && r.bottom > line * 0.5) tech = el.id;
+      }
+      setCurrentTech(tech);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -571,6 +598,11 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               </span>
               {toolsLabel(list.length, locale)}
             </p>
+            {(() => {
+              // vzácný způsob: jen dva nebo tři světy v atlasu
+              const n = new Set(list.map((x) => x.world)).size;
+              return n <= 3 ? <p className="nv-tech__rare">{uiT(n <= 2 ? 'narrPage.rareTwo' : 'narrPage.rareThree', locale)}</p> : null;
+            })()}
           </div>
           {fact?.insights.length || tech.trail || fact?.far ? (
             <div className="nv-tech__more">
@@ -658,8 +690,13 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
         {famTechniques.map(renderTechnique)}
 
         {reach.length ? (
-          <div className="nv-reach">
-            <p className="nv-reach__title">{uiT('narrPage.alsoRingTitle', locale)}</p>
+          <div className={`nv-reach${folds.has(`reach-${f.id}`) ? ' is-open' : ''}`}>
+            <button type="button" className="nv-fold" aria-expanded={folds.has(`reach-${f.id}`)} onClick={() => toggleFold(`reach-${f.id}`)}>
+              <span className="visually-hidden">{uiT('narrPage.toggle', locale)}</span>
+            </button>
+            <p className="nv-reach__title">
+              {uiT('narrPage.alsoRingTitle', locale)} <span className="nv-reach__n">{reach.length}</span>
+            </p>
             <p className="nv-reach__note">{uiT('narrPage.alsoRingNote', locale)}</p>
             <ul className="nv-reach__list">
               {reach.map((tool) => {
@@ -760,6 +797,12 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                 </dd>
               </div>
             </dl>
+            <button type="button" className="nv-day__random" onClick={randomTool}>
+              <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                <path d="M6 0.6l1.5 3.9 3.9 1.5-3.9 1.5L6 11.4 4.5 7.5 0.6 6l3.9-1.5z" />
+              </svg>
+              {uiT('narrPage.randomTool', locale)}
+            </button>
           </aside>
         ) : null}
       </header>
@@ -790,6 +833,11 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               {uiT('narrPage.worldsJump', locale)}
             </a>
           </span>
+          {currentTech && techById.has(currentTech) && techById.get(currentTech)!.family === current ? (
+            <span className="nv-jump__now" aria-hidden="true">
+              {techName(currentTech)}
+            </span>
+          ) : null}
         </nav>
       </div>
 
@@ -800,6 +848,9 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
         </h2>
 
         <figure className="nv-rings__figure" ref={figure}>
+          <a className="nv-skip" href={`#${rings[0]?.id}`} onClick={(e) => (e.preventDefault(), goTo(rings[0]?.id ?? '', 'auto'))}>
+            {uiT('narrPage.skipMap', locale)}
+          </a>
           <svg
             className={`nv-map${litWorld ? ' has-hover' : ''}${hoverRing ? ' has-ring' : ''}`}
             viewBox={`0 0 ${W} 540`}
@@ -1070,7 +1121,15 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                 const w = byWorld.get(tool.world);
                 if (!w) return null;
                 return (
-                  <li key={toolId(tool)} id={toolId(tool)} className="nv-outside__tool" style={hue(w.accent)}>
+                  <li
+                    key={toolId(tool)}
+                    id={toolId(tool)}
+                    className={`nv-outside__tool${folds.has(toolId(tool)) ? ' is-open' : ''}`}
+                    style={hue(w.accent)}
+                  >
+                    <button type="button" className="nv-fold" aria-expanded={folds.has(toolId(tool))} onClick={() => toggleFold(toolId(tool))}>
+                      <span className="visually-hidden">{uiT('narrPage.toggle', locale)}</span>
+                    </button>
                     <p className="nv-outside__world">
                       <button type="button" onClick={() => openWorld(w.id)}>
                         {t(w.title, locale)}
@@ -1110,6 +1169,29 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
             ))}
           </div>
         </div>
+
+        {/* telefon: místo tabulky světy se znakem podpisu; klepnutí otevře list poetiky světa */}
+        <ul className="nv-siglist">
+          {sortedWorlds.flatMap((w, row) => {
+            const prev = row > 0 ? sortedWorlds[row - 1] : null;
+            const out = [];
+            if (sort === 'archetype' && w.chapterId !== prev?.chapterId)
+              out.push(
+                <li key={`g-${w.chapterId}`} className="nv-siglist__group">
+                  {chapterName(w.chapterId)}
+                </li>,
+              );
+            out.push(
+              <li key={w.id} style={hue(w.accent)}>
+                <button type="button" onClick={() => openWorld(w.id)}>
+                  <SignatureGlyph counts={w.counts} own={ownFrom} />
+                  <span>{t(w.title, locale)}</span>
+                </button>
+              </li>,
+            );
+            return out;
+          })}
+        </ul>
 
         <table className="nv-matrix">
           <colgroup>

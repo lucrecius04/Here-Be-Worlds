@@ -16,8 +16,11 @@ const SENTENCE_END = new RegExp(`[.!?…](?=\\s+[${UPPER}„(])`, 'g');
 /** Zkratky, za kterými věta nekončí, i když po nich stojí velké písmeno („např. Gwyn“). */
 const ABBR = /(?:např|tzv|tj|resp|apod|atd|cca|sv|č|str|r|st|mj|zvl|vč|ad)\.$/i;
 
-/** První věta odstavce (nejvýš kolem 220 znaků, jinak zkrácená na celé slovo s „…“). */
-export function leadSentence(text: string, max = 220): string {
+/**
+ * První věta odstavce. Celá do 280 znaků; delší se utne na konci vedlejší věty (čárka, pomlčka, středník
+ * nebo závorka) a dostane „…“, jen když takové místo není, tak na celém slově (2026-12-11, dřív uprostřed věty po 220 znacích).
+ */
+export function leadSentence(text: string, max = 280): string {
   let end = -1;
   for (const m of text.matchAll(SENTENCE_END)) {
     const upto = text.slice(0, m.index! + 1);
@@ -29,7 +32,9 @@ export function leadSentence(text: string, max = 220): string {
   const first = end > 0 ? text.slice(0, end) : text;
   if (first.length <= max) return first.trim();
   const cut = first.slice(0, max);
-  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:–\s]+$/, '')}…`;
+  const clause = Math.max(cut.lastIndexOf(', '), cut.lastIndexOf(' – '), cut.lastIndexOf('; '), cut.lastIndexOf(' ('));
+  const stop = clause >= 120 ? clause : cut.lastIndexOf(' ');
+  return `${cut.slice(0, stop).replace(/[,;:–(\s]+$/, '')}…`;
 }
 
 const OUTSIDE_FAMILY = NARR_FAMILIES.find((f) => f.outside)?.id ?? '';

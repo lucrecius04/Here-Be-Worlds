@@ -11,6 +11,7 @@ import { noteFields, noteKinshipPillars, noteNarrationTerms } from '../../data/m
 import axesMeta from '../../data/meta/axes.json';
 import { MYSTERY_HOLDERS, MYSTERY_KINDS } from './triad-types';
 import { themePath } from './themes';
+import { NARR_FAMILIES, NARR_TECHNIQUES, narrTools } from './narrative-tools';
 import type { SearchEntry } from './site-search';
 
 const both = (key: string) => ({ cs: uiT(key, 'cs'), en: uiT(key, 'en') });
@@ -82,6 +83,34 @@ export function buildSearchEntries(): SearchEntry[] {
       altHref: trailThemes.has(th.slug) ? `/putovani/?tema=${th.slug}` : undefined,
       count,
       keys: [th.label.en, th.label.cs].filter(Boolean).join(' · '),
+    });
+  }
+
+  // Poetika světů (druhé kolo rozboru, C1): způsoby vedou na svůj oddíl, nástroje přímo na nástroj.
+  const familyLabel = new Map(NARR_FAMILIES.map((f) => [f.id, f.label]));
+  for (const tech of NARR_TECHNIQUES) {
+    entries.push({
+      kind: 'poetics',
+      id: tech.id,
+      title: loc(tech.label)!,
+      sub: loc(familyLabel.get(tech.family)),
+      href: `/poetika-svetu/#${tech.id}`,
+      keys: [tech.label.cs, tech.label.en, 'způsob poetika'].filter(Boolean).join(' · '),
+    });
+  }
+  const techLabel = new Map(NARR_TECHNIQUES.map((t) => [t.id, t.label]));
+  for (const tool of narrTools) {
+    const w = published.find((x) => x.id === tool.world);
+    if (!w) continue;
+    const tech = techLabel.get(tool.technique);
+    entries.push({
+      kind: 'poetics',
+      id: `n-${tool.world}-${tool.index}`,
+      title: { cs: tool.title, en: tool.title },
+      sub: { cs: `${w.gameTitle.cs ?? w.gameTitle.en} · ${tech?.cs ?? tech?.en ?? ''}`, en: `${w.gameTitle.en} · ${tech?.en ?? ''}` },
+      href: `/poetika-svetu/#n-${tool.world}-${tool.index}`,
+      hue: chapterById.get(w.chapterId)?.accent,
+      keys: [tool.title, tool.aside, tech?.cs, tech?.en].filter(Boolean).join(' · '),
     });
   }
 

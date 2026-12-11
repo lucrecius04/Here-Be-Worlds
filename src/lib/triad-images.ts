@@ -17,6 +17,21 @@ function versioned(base: string, path: string): string {
   return `${withBase(base, `/${path}`)}?v=${v}`;
 }
 
+/** Rozměry JPEG z hlavičky (značka SOF), aby obrázek držel místo, než se líně načte. */
+export function jpegSize(file: string): { width: number; height: number } | undefined {
+  const b = readFileSync(file);
+  let i = 2;
+  while (i + 9 < b.length) {
+    if (b[i] !== 0xff) return undefined;
+    const marker = b[i + 1];
+    const len = b.readUInt16BE(i + 2);
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc)
+      return { height: b.readUInt16BE(i + 5), width: b.readUInt16BE(i + 7) };
+    i += 2 + len;
+  }
+  return undefined;
+}
+
 /** Id typu → obrázek, jen typy, které soubor mají. */
 export function triadImages(base: string): Record<string, TrailImage> {
   return folderImages(base, DIR);
@@ -39,6 +54,7 @@ export function folderImages(base: string, DIR: string): Record<string, TrailIma
       ink: existsSync(`public/${ink}`) ? versioned(base, ink) : undefined,
       inkLight: existsSync(`public/${inkLight}`) ? versioned(base, inkLight) : undefined,
       mask: withBase(base, '/putovani-obrazky/maska/freska.png'),
+      ...jpegSize(`public/${DIR}/${file}`),
     };
   }
   return out;

@@ -3062,3 +3062,252 @@ html[data-theme='dark'] .nv-map__veil {
 .nv-map__tick.is-off {
   opacity: 0.5;
 }
+
+/* ---------- Druhé kolo rozboru, dávka 1 (2026-12-11 večer) ---------- */
+
+/* lepivý pruh přes celou šířku okna (po stranách prosvítal noční pás Odtud vypráví hraní) */
+.nv-sticky {
+  box-shadow: 0 0 0 100vmax var(--color-paper);
+  clip-path: inset(0 -100vmax);
+}
+
+/* způsob, který právě čteš, za jménem kruhu v pruhu */
+.nv-jump__now {
+  margin-left: auto;
+  padding-left: 1rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 22rem;
+}
+
+@media (max-width: 1180px) {
+  .nv-jump__now {
+    display: none;
+  }
+}
+
+/* přeskočit mapu: vidět jen s fokusem z klávesnice */
+.nv-skip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  padding: 0.4rem 0.75rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  transform: translateY(-200%);
+}
+
+.nv-skip:focus-visible {
+  transform: none;
+}
+
+/* vzácný způsob */
+.nv-tech__rare {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-gold-ink);
+}
+
+/* Náhodný nástroj pod Nástrojem dne */
+.nv-day__random {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding: 0 0 2px;
+  border: 0;
+  background: none;
+  font: 500 0.875rem/1.2 var(--font-sans);
+  color: var(--color-ink);
+  cursor: pointer;
+  background-image: linear-gradient(to right, var(--color-ink-muted) 40%, transparent 0);
+  background-size: 4px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+}
+
+.nv-day__random svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: var(--color-gold-ink);
+  transition: transform 0.3s;
+}
+
+.nv-day__random:hover,
+.nv-day__random:focus-visible {
+  color: var(--color-accent);
+}
+
+.nv-day__random:hover svg,
+.nv-day__random:focus-visible svg {
+  transform: rotate(45deg) scale(1.15);
+}
+
+/* počet hraničních nástrojů */
+.nv-reach__n {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+/* Srovnat u podobného podpisu v listu světa */
+.ns-similar li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ns-similar__cmp {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.ns-similar__cmp:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* sbalovací bloky jen na telefonu */
+.nv-fold,
+.nv-siglist {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .nv-reach,
+  .nv-outside__tool {
+    position: relative;
+  }
+
+  .nv-fold {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .nv-fold::after {
+    content: '+';
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 50%;
+    font: 400 1.15rem/1.6rem var(--font-sans);
+    text-align: center;
+    color: var(--color-ink);
+  }
+
+  .is-open > .nv-fold::after {
+    content: '−';
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .is-open > .nv-fold {
+    bottom: auto;
+    height: 3.5rem;
+  }
+
+  .nv-reach:not(.is-open) .nv-reach__note,
+  .nv-reach:not(.is-open) .nv-reach__list {
+    display: none;
+  }
+
+  .nv-outside__tool {
+    padding-right: 3rem;
+  }
+
+  .nv-outside__tool:not(.is-open) .nv-outside__text,
+  .nv-outside__tool:not(.is-open) .nv-outside__read {
+    display: none;
+  }
+
+  .nv-outside__tool .nv-outside__world button {
+    position: relative;
+    z-index: 2;
+  }
+
+  .nv-outside__tool .nv-fold::after {
+    top: 0.6rem;
+    right: 0;
+  }
+
+  /* Podpis světů: místo tabulky seznam světů se znakem podpisu ve dvou sloupcích */
+  .nv-matrix {
+    display: none;
+  }
+
+  .nv-siglist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.15rem 1rem;
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+  }
+
+  .nv-siglist__group {
+    grid-column: 1 / -1;
+    margin: 1rem 0 0.25rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .nv-siglist button {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    min-height: 2.6rem;
+    padding: 0.2rem 0 0.2rem 0.5rem;
+    border: 0;
+    border-left: 3px solid var(--nv-hue);
+    background: none;
+    font-family: var(--font-text);
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    text-align: left;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .nv-siglist .nv-sig {
+    flex: none;
+    width: 2.4rem;
+  }
+}
+
+.nv-siglist li {
+  --nv-hue: var(--nv-hue-l, var(--color-ink-muted));
+}
+
+html[data-theme='dark'] .nv-siglist li {
+  --nv-hue: var(--nv-hue-d, var(--color-ink-muted));
+}

@@ -252,7 +252,7 @@ export default function SiteSearch({ base }: Props) {
 
   const subOf = (e: SearchEntry) => {
     if (e.kind === 'theme') return e.count ? worldsCountLabel(e.count, locale) : '';
-    if (e.kind === 'trail' || e.kind === 'world' || e.kind === 'term' || e.kind === 'chapter') return pick(e.sub, locale);
+    if (e.kind === 'trail' || e.kind === 'world' || e.kind === 'term' || e.kind === 'chapter' || e.kind === 'poetics') return pick(e.sub, locale);
     return '';
   };
 

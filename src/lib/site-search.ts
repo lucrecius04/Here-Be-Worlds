@@ -10,7 +10,7 @@ import { czStem } from './cz-stem';
 
 type Pair = { cs: string; en: string };
 
-export type SearchKind = 'world' | 'trail' | 'theme' | 'chapter' | 'term' | 'page';
+export type SearchKind = 'world' | 'trail' | 'theme' | 'poetics' | 'chapter' | 'term' | 'page';
 
 export type SearchEntry = {
   kind: SearchKind;
@@ -31,6 +31,7 @@ export const SEARCH_GROUPS: { kind: SearchKind; limit: number }[] = [
   { kind: 'world', limit: 5 },
   { kind: 'trail', limit: 3 },
   { kind: 'theme', limit: 3 },
+  { kind: 'poetics', limit: 4 },
   { kind: 'chapter', limit: 7 }, // archetypů je jen sedm: ukázat všechny, které sedí
   { kind: 'term', limit: 3 },
   { kind: 'page', limit: 3 },

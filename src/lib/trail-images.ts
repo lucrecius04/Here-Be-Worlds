@@ -9,7 +9,7 @@ import { withBase } from './base-url';
 import { TRAIL_SLUGS, type TrailId } from './trails';
 
 /** dark: volitelná varianta pro tmavý motiv (<soubor>-dark.jpg), když tuš sahá k okraji papíru a krémový lem by v noci prosvítal. */
-export type TrailImage = { src: string; dark?: string; ink?: string; inkLight?: string; mask: string };
+export type TrailImage = { src: string; dark?: string; ink?: string; inkLight?: string; mask: string; width?: number; height?: number };
 
 /** Putování, která už obrázky mají: počet obrázků (první pod citátem, další rovnoměrně textem). */
 export const READY: Record<TrailId, number> = {
