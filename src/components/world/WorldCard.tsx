@@ -270,12 +270,12 @@ export default function WorldCard({
           {narration.length ? (
             <section className="wc-lex" aria-labelledby="wc-narration">
               <h2 id="wc-narration" className="wc-label wc-label--sig">
-                <a href={`${baseUrl}/poetika-svetu/`}>
+                <a href={`${baseUrl}/poetika-svetu/?svet=${world.id}`}>
                   {uiT('card.narrationHeading', locale)}
                 </a>
                 <a
                   className="wc-sig"
-                  href={`${baseUrl}/poetika-svetu/#svety`}
+                  href={`${baseUrl}/poetika-svetu/?svet=${world.id}`}
                   title={uiT('card.signatureGlyph', locale)}
                   aria-label={uiT('card.signatureGlyph', locale)}
                 >

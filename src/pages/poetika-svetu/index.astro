@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import NarrationPage from '../../components/narration/NarrationPage';
-import { NARR_FAMILIES, NARR_RINGS, NARR_TECHNIQUES, OWN_FROM, narrTools, narrWorlds, narrChapters, familyCounts } from '../../lib/narrative-tools';
+import NarrationPage, { dayList } from '../../components/narration/NarrationPage';
+import { NARR_FAMILIES, NARR_RINGS, NARR_TECHNIQUES, OWN_FROM, narrWorlds, narrChapters, familyCounts } from '../../lib/narrative-tools';
+import { narrPageTools, narrSamples, narrTechFacts } from '../../lib/narration-pages';
+import { featuredWorldIndex } from '../../lib/calendar';
 import { TRAILS, trailSlug } from '../../lib/trails';
 import { uiT } from '../../lib/i18n';
 
@@ -12,7 +14,7 @@ const rings = NARR_RINGS.map((f, i) => ({ ...f, own: i >= OWN_FROM }));
 const outsideFamily = NARR_FAMILIES.find((f) => f.outside)!;
 const outside = { ...outsideFamily, own: false };
 
-const techniques = NARR_TECHNIQUES.map((tech) => {
+const techniques = NARR_TECHNIQUES.map(({ sample: _sample, ...tech }) => {
   const trail = tech.trail ? TRAILS.find((x) => x.id === tech.trail) : undefined;
   return {
     ...tech,
@@ -21,11 +23,26 @@ const techniques = NARR_TECHNIQUES.map((tech) => {
 });
 
 const worlds = narrWorlds.map((w) => ({ id: w.id, title: w.title, chapterId: w.chapterId, accent: w.accent, anchor: w.anchor, counts: familyCounts(w.id) }));
+
+// Nástroj dne v den sestavení; prohlížeč stejným výpočtem přepočítá dnešek.
+const dayIndex = featuredWorldIndex(dayList(narrPageTools, rings.map((r) => r.id)).length);
 ---
 
 <BaseLayout
   title="Poetika světů · Here Be Worlds"
   description="Poetika herních světů: vypravěčské nástroje všech světů atlasu v šesti kruzích od slova k hráči: Slovo a stavba, Obraz a zvuk, Prostor a stopy (z tradičních umění) a Čin a pravidla, Zákulisí a Hráč (z hraní)."
 >
-  <NarrationPage client:load base={base} rings={rings} outside={outside} techniques={techniques} tools={narrTools} worlds={worlds} chapters={narrChapters} />
+  <NarrationPage
+    client:load
+    base={base}
+    rings={rings}
+    outside={outside}
+    techniques={techniques}
+    tools={narrPageTools}
+    worlds={worlds}
+    chapters={narrChapters}
+    facts={narrTechFacts}
+    samples={narrSamples}
+    dayIndex={dayIndex}
+  />
 </BaseLayout>

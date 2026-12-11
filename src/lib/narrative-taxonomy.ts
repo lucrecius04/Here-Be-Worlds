@@ -24,6 +24,8 @@ export type NarrTechnique = {
   desc: LocalizedString;
   /** Putování, které se tomuto způsobu věnuje (id z trails.ts). */
   trail?: string;
+  /** Ukázka na stránce Poetika světů: nástroj `svět:pořadí`, který je u způsobu rozbalený (výběr atlasu, 2026-12-11). */
+  sample?: string;
 };
 
 /** Režim: V vložený, I inscenovaný, E vznikající (vzniká při hraní). */

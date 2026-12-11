@@ -17,6 +17,7 @@ import { TRAILS, trailSlug } from './trails';
 import { essayFor } from './trail-pages';
 import { WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_TYPES, GALLERY_PATH, alsoOf } from './triad-types';
 import { slugifyChronicleHeading } from './chronicle-toc';
+import { narrTools, techniqueOf, NARR_FAMILIES } from './narrative-tools';
 import { RIDDLE_KINDS, riddleKey, type Accent, type Riddle, type RiddleChoice, type RiddleCounts, type RiddleKind } from './riddle-day';
 
 type Draft = Omit<Riddle, 'key' | 'kind'>;
@@ -479,6 +480,36 @@ function triadType(kind: 'sin' | 'dilemma'): Builder {
     });
 }
 
+/**
+ * Nástroj vyprávění (Poetika světů, 2026-12-11): název nástroje z kroniky a jeho způsob; hádá se svět.
+ * Jen nástroje v kruzích (vlastnosti světa ne) a jen ty, jejichž název nejmenuje hru. Špatné odpovědi
+ * jsou světy, které tento způsob nemají, aby nástroj nemohl patřit i jim.
+ */
+const tools: Builder = (rand) => {
+  const outside = new Set(NARR_FAMILIES.filter((f) => f.outside).map((f) => f.id));
+  return narrTools.flatMap((tool) => {
+    const w = byId.get(tool.world);
+    const tech = techniqueOf(tool.technique);
+    if (!w || !tech || outside.has(tech.family)) return [];
+    const title = tool.aside ? `${tool.title} (${tool.aside})` : tool.title;
+    if (leaksTitle(title, w)) return [];
+    const hasTech = (o: World) => narrTools.some((x) => x.world === o.id && x.technique === tool.technique);
+    const choices = threeWorlds(w, rand, (o) => !hasTech(o));
+    if (!choices) return [];
+    return [
+      {
+        prompt: L('riddle.tool'),
+        heading: tech.label,
+        quote: both(title),
+        choices,
+        answer: w.id,
+        about: w.id,
+        more: { label: L('riddle.moreTool'), href: `/poetika-svetu/#n-${tool.world}-${tool.index}` },
+      },
+    ];
+  });
+};
+
 const BUILDERS: Record<RiddleKind, Builder> = {
   sin: identify('riddle.sin', (w) => w.triad.originalSin),
   dilemma: identify('riddle.dilemma', (w) => w.triad.centralDilemma),
@@ -498,6 +529,7 @@ const BUILDERS: Record<RiddleKind, Builder> = {
   sinType: triadType('sin'),
   dilemmaType: triadType('dilemma'),
   share,
+  tool: tools,
 };
 
 /** Celý zásobník po druzích; pořadí uvnitř druhu je pevné (stejná data = stejné hádanky). */

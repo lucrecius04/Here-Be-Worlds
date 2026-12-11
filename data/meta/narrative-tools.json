@@ -168,6 +168,7 @@
     {
       "id": "postavy-a-rozhovory",
       "family": "slovo",
+      "sample": "disco-elysium:0",
       "label": {
         "cs": "Postavy a rozhovory",
         "en": "Characters and conversations"
@@ -180,6 +181,7 @@
     {
       "id": "vypravec-a-ramec",
       "family": "slovo",
+      "sample": "pentiment:0",
       "label": {
         "cs": "Vypravěč a rámec",
         "en": "Narrator and frame"
@@ -192,6 +194,7 @@
     {
       "id": "nespolehlive-dejiny",
       "family": "slovo",
+      "sample": "warhammer-40k:0",
       "label": {
         "cs": "Nespolehlivé dějiny",
         "en": "Unreliable histories"
@@ -204,6 +207,7 @@
     {
       "id": "texty-ze-sveta",
       "family": "slovo",
+      "sample": "control:0",
       "label": {
         "cs": "Texty ze světa",
         "en": "Texts from the world"
@@ -216,6 +220,7 @@
     {
       "id": "zrcadleni-a-ozveny",
       "family": "slovo",
+      "sample": "baldurs-gate:0",
       "label": {
         "cs": "Zrcadlení a ozvěny",
         "en": "Mirrors and echoes"
@@ -228,6 +233,7 @@
     {
       "id": "vic-pohledu",
       "family": "slovo",
+      "sample": "pathologic:2",
       "label": {
         "cs": "Víc pohledů",
         "en": "Many viewpoints"
@@ -240,6 +246,7 @@
     {
       "id": "film-a-rezie",
       "family": "obraz-a-zvuk",
+      "sample": "cyberpunk-2077:1",
       "label": {
         "cs": "Film a režie",
         "en": "Film and direction"
@@ -252,6 +259,7 @@
     {
       "id": "hudba-a-ticho",
       "family": "obraz-a-zvuk",
+      "sample": "bloodborne:3",
       "label": {
         "cs": "Hudba a ticho",
         "en": "Music and silence"
@@ -264,6 +272,7 @@
     {
       "id": "vytvarny-jazyk",
       "family": "obraz-a-zvuk",
+      "sample": "elden-ring:0",
       "label": {
         "cs": "Výtvarný jazyk",
         "en": "Visual language"
@@ -276,6 +285,7 @@
     {
       "id": "stopy-v-prostoru",
       "family": "prostor-a-stopy",
+      "sample": "fallout:0",
       "label": {
         "cs": "Stopy v prostoru",
         "en": "Traces in space"
@@ -288,6 +298,7 @@
     {
       "id": "krajina-jako-vyraz",
       "family": "prostor-a-stopy",
+      "sample": "xenoblade:0",
       "label": {
         "cs": "Krajina jako výraz",
         "en": "Landscape as expression"
@@ -300,6 +311,7 @@
     {
       "id": "vrstvy-a-sestup",
       "family": "prostor-a-stopy",
+      "sample": "diablo:0",
       "label": {
         "cs": "Vrstvy a sestup",
         "en": "Strata and descent"
@@ -312,6 +324,7 @@
     {
       "id": "zapisky-a-zaznamy",
       "family": "prostor-a-stopy",
+      "sample": "resident-evil:0",
       "label": {
         "cs": "Zápisky a záznamy",
         "en": "Notes and recordings"
@@ -325,6 +338,7 @@
     {
       "id": "predmety-a-popisky",
       "family": "prostor-a-stopy",
+      "sample": "dark-souls:0",
       "label": {
         "cs": "Předměty a popisky",
         "en": "Objects and their texts"
@@ -337,6 +351,7 @@
     {
       "id": "hlasy-mrtvych",
       "family": "prostor-a-stopy",
+      "sample": "soma:2",
       "label": {
         "cs": "Hlasy mrtvých a svědků",
         "en": "Voices of the dead and of witnesses"
@@ -349,6 +364,7 @@
     {
       "id": "pravidla-ktera-vypravi",
       "family": "cin",
+      "sample": "outer-wilds:0",
       "label": {
         "cs": "Pravidla, která vyprávějí",
         "en": "Rules that tell"
@@ -361,6 +377,7 @@
     {
       "id": "volba-a-nasledky",
       "family": "cin",
+      "sample": "silent-hill:2",
       "label": {
         "cs": "Volba a následky",
         "en": "Choice and consequence"
@@ -373,6 +390,7 @@
     {
       "id": "slovo-jako-cin",
       "family": "cin",
+      "sample": "planescape-torment:2",
       "label": {
         "cs": "Slovo jako čin",
         "en": "Words as deeds"
@@ -385,6 +403,7 @@
     {
       "id": "smrt-a-navrat",
       "family": "zakulisi",
+      "sample": "hades:0",
       "label": {
         "cs": "Smrt a návrat",
         "en": "Death and return"
@@ -398,6 +417,7 @@
     {
       "id": "pamet-hry",
       "family": "zakulisi",
+      "sample": "undertale:0",
       "label": {
         "cs": "Paměť hry",
         "en": "The game's memory"
@@ -410,6 +430,7 @@
     {
       "id": "rozhrani-uvnitr-pribehu",
       "family": "zakulisi",
+      "sample": "nier-automata:1",
       "label": {
         "cs": "Rozhraní uvnitř příběhu",
         "en": "The interface inside the story"
@@ -422,6 +443,7 @@
     {
       "id": "prevracene-konvence",
       "family": "zakulisi",
+      "sample": "mass-effect:4",
       "label": {
         "cs": "Převrácené konvence",
         "en": "Conventions turned over"
@@ -434,6 +456,7 @@
     {
       "id": "hrdina-jako-maska",
       "family": "hrac",
+      "sample": "half-life:0",
       "label": {
         "cs": "Hrdina jako maska",
         "en": "The hero as a mask"
@@ -446,6 +469,7 @@
     {
       "id": "zamena-roli",
       "family": "hrac",
+      "sample": "doom:1",
       "label": {
         "cs": "Záměna rolí",
         "en": "Changing sides"
@@ -458,6 +482,7 @@
     {
       "id": "spoluvina",
       "family": "hrac",
+      "sample": "bioshock:0",
       "label": {
         "cs": "Spoluvina",
         "en": "Complicity"
@@ -470,6 +495,7 @@
     {
       "id": "prunik",
       "family": "hrac",
+      "sample": "inscryption:1",
       "label": {
         "cs": "Průnik",
         "en": "Breach"
@@ -483,6 +509,7 @@
     {
       "id": "cizi-hraci",
       "family": "hrac",
+      "sample": "nier-automata:3",
       "label": {
         "cs": "Cizí hráči",
         "en": "Strangers"

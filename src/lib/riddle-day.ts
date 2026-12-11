@@ -27,6 +27,7 @@ export const RIDDLE_KINDS = [
   'sinType',
   'dilemmaType',
   'share',
+  'tool',
 ] as const;
 
 export type RiddleKind = (typeof RIDDLE_KINDS)[number];
