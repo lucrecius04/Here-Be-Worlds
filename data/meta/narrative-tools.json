@@ -12,8 +12,8 @@
         "en": "Word and structure"
       },
       "kin": {
-        "cs": "z literatury",
-        "en": "from literature"
+        "cs": "Převážně z literatury",
+        "en": "Mostly from literature"
       },
       "question": {
         "cs": "Kdo mluví, co je napsáno a jak je příběh poskládaný?",
@@ -35,8 +35,8 @@
         "en": "Image and sound"
       },
       "kin": {
-        "cs": "z filmu",
-        "en": "from film"
+        "cs": "Převážně z kinematografie",
+        "en": "Mostly from cinema"
       },
       "question": {
         "cs": "Co svět ukáže a jak zní?",
@@ -58,8 +58,8 @@
         "en": "Space and traces"
       },
       "kin": {
-        "cs": "z architektury a archivu",
-        "en": "from architecture and the archive"
+        "cs": "Převážně z architektury a archivu",
+        "en": "Mostly from architecture and the archive"
       },
       "question": {
         "cs": "Co o příběhu prozradí místo, kterým procházíš?",
@@ -81,8 +81,8 @@
         "en": "Action and rules"
       },
       "kin": {
-        "cs": "z hraní",
-        "en": "from play"
+        "cs": "Z hraní",
+        "en": "From play"
       },
       "question": {
         "cs": "Co ti hra dovolí, co ti zakáže a co se stane, když se rozhodneš?",
@@ -104,8 +104,8 @@
         "en": "Backstage"
       },
       "kin": {
-        "cs": "z hraní",
-        "en": "from play"
+        "cs": "Z hraní",
+        "en": "From play"
       },
       "question": {
         "cs": "Co když se příběhem stane smrt, ukládání nebo samo ovládání hry?",
@@ -127,8 +127,8 @@
         "en": "Player"
       },
       "kin": {
-        "cs": "z hraní",
-        "en": "from play"
+        "cs": "Z hraní",
+        "en": "From play"
       },
       "question": {
         "cs": "Co když příběh míří na tebe, ne na hrdinu?",
@@ -150,8 +150,8 @@
         "en": "The world as statement"
       },
       "kin": {
-        "cs": "mimo kruhy",
-        "en": "outside the rings"
+        "cs": "Mimo kruhy",
+        "en": "Outside the rings"
       },
       "outside": true,
       "question": {

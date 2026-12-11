@@ -252,8 +252,8 @@ export const noteNarrationTerms: NoteField[] = [
   {
     term: { cs: 'Vzniká až hraním', en: 'Arises in play' },
     help: {
-      cs: 'Značka u nástroje, jehož výsledek autor předem nenapsal. Většinu nástrojů autor napsal a do hry vložil: zápisek leží na stole, scéna se spustí na svém místě. U nástroje s touto značkou vznikne výsledek až z pravidel a z toho, jak hraješ, takže je při každém hraní jiný: smrt a návrat v Hades, vzkazy cizích hráčů v Death Stranding, ztráty vojáků v XCOM.',
-      en: 'A mark on a tool whose outcome no author wrote in advance. Most tools were written and placed in the game by an author: a note lies on a desk, a scene plays at its spot. With this mark the outcome arises only from the rules and from how you play, so it differs every time: death and return in Hades, strangers\' messages in Death Stranding, fallen soldiers in XCOM.',
+      cs: 'Značka u nástroje, jehož výsledek nikdo předem nenapsal. Vznikne až z pravidel a z toho, jak hraješ, a pokaždé je jiný. Třeba smrt a návrat v Hades, vzkazy cizích hráčů v Death Stranding nebo padlí vojáci v XCOM.',
+      en: 'A mark on a tool whose outcome nobody wrote in advance. It comes from the rules and from how you play, and it is different every time. Think of death and return in Hades, strangers\' messages in Death Stranding or fallen soldiers in XCOM.',
     },
   },
   {

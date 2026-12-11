@@ -2902,3 +2902,69 @@ html[data-theme='dark'] .nv-tool.is-sample {
     font-size: 1.4rem;
   }
 }
+
+/* ---------- Úprava 2026-12-11 večer, druhé kolo (majitel) ----------
+   Mapa: přechod od papíru k noci postupně (kruhy z tradičních umění houstnou do tónu pásu, kruhy z hraní začínají
+   světlejší nocí), v tmavém motivu tři tradiční kruhy o kus světlejší. Popisek u kurzoru jde pod kurzor, když by
+   nahoře zajel pod lepivý pruh. */
+.nv-map__ring[data-k='0'] .nv-map__band {
+  fill: color-mix(in srgb, var(--color-band) 25%, transparent);
+}
+
+.nv-map__ring[data-k='1'] .nv-map__band {
+  fill: color-mix(in srgb, var(--color-band) 55%, transparent);
+}
+
+.nv-map__ring[data-k='2'] .nv-map__band {
+  fill: color-mix(in srgb, var(--color-band) 90%, transparent);
+}
+
+.nv-map__ring[data-k='3'] .nv-map__band {
+  fill: color-mix(in srgb, var(--color-night) 38%, var(--color-night-edge));
+}
+
+.nv-map__ring[data-k='4'] .nv-map__band {
+  fill: color-mix(in srgb, var(--color-night) 60%, var(--color-night-edge));
+}
+
+.nv-map__ring[data-k='5'] .nv-map__band {
+  fill: color-mix(in srgb, var(--color-night) 80%, var(--color-night-edge));
+}
+
+html[data-theme='dark'] .nv-map__ring[data-k='0'] .nv-map__band {
+  fill: color-mix(in srgb, var(--color-band) 88%, var(--color-night-ink) 7%);
+}
+
+html[data-theme='dark'] .nv-map__ring[data-k='1'] .nv-map__band {
+  fill: color-mix(in srgb, var(--color-band) 89%, var(--color-night-ink) 9%);
+}
+
+html[data-theme='dark'] .nv-map__ring[data-k='2'] .nv-map__band {
+  fill: color-mix(in srgb, var(--color-band) 88%, var(--color-night-ink) 12%);
+}
+
+html[data-theme='dark'] .nv-map__ring[data-k='3'] .nv-map__band,
+html[data-theme='dark'] .nv-map__ring[data-k='4'] .nv-map__band,
+html[data-theme='dark'] .nv-map__ring[data-k='5'] .nv-map__band {
+  fill: var(--color-night);
+}
+
+.nv-map__ring:hover .nv-map__band,
+.nv-map__ring:focus-visible .nv-map__band,
+.nv-map__ring.is-hover .nv-map__band {
+  fill: color-mix(in srgb, var(--color-accent) 14%, var(--color-paper));
+}
+
+.nv-map__ring.is-own:hover .nv-map__band,
+.nv-map__ring.is-own:focus-visible .nv-map__band,
+.nv-map__ring.is-own.is-hover .nv-map__band {
+  fill: color-mix(in srgb, var(--color-night-accent) 18%, var(--color-night));
+}
+
+.nv-tip.is-below {
+  transform: translate(-50%, 0.7rem);
+}
+
+.nv-tip.is-ring.is-below {
+  transform: translate(-50%, 0);
+}

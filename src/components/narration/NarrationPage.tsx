@@ -218,7 +218,7 @@ function RingArt({ image }: { image: TrailImage }) {
   );
 }
 
-type Tip = { x: number; y: number; kind: 'tool'; tool: NarrPageTool } | { x: number; y: number; kind: 'ring'; ring: string };
+type Tip = { x: number; y: number; below?: boolean } & ({ kind: 'tool'; tool: NarrPageTool } | { kind: 'ring'; ring: string });
 
 export default function NarrationPage({ base, rings, outside, techniques, tools, worlds, chapters, facts, samples, dayIndex, ringImages = {} }: Props) {
   const locale = useLocale();
@@ -388,14 +388,20 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
   const [hoverRing, setHoverRing] = useState<string | null>(null);
   const [tip, setTip] = useState<Tip | null>(null);
   const figure = useRef<HTMLElement>(null);
+  /* popisek nad kurzorem, jen když se nad ním vejde pod lepivý pruh oddílů; jinak pod kurzor (majitel 2026-12-11) */
+  const roomAbove = (y: number) => y - (document.querySelector('.nv-sticky')?.getBoundingClientRect().bottom ?? 0) > 190;
   const tipAt = (el: Element) => {
     const f = figure.current?.getBoundingClientRect();
     const r = el.getBoundingClientRect();
-    return f ? { x: r.left + r.width / 2 - f.left, y: r.top - f.top } : { x: 0, y: 0 };
+    if (!f) return { x: 0, y: 0 };
+    const below = !roomAbove(r.top);
+    return { x: r.left + r.width / 2 - f.left, y: (below ? r.bottom : r.top) - f.top, below };
   };
   const tipAtPointer = (e: React.MouseEvent) => {
     const f = figure.current?.getBoundingClientRect();
-    return f ? { x: e.clientX - f.left, y: e.clientY - f.top - 14 } : { x: 0, y: 0 };
+    if (!f) return { x: 0, y: 0 };
+    const below = !roomAbove(e.clientY);
+    return { x: e.clientX - f.left, y: e.clientY - f.top + (below ? 18 : -14), below };
   };
   // svět, jehož nástroje svítí: pod kurzorem, jinak vybraný v listu (když není pod kurzorem kruh)
   const litWorld = hover?.world ?? (hoverRing ? null : sheet);
@@ -819,6 +825,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                   key={r.id}
                   href={`#${r.id}`}
                   className={`nv-map__ring${r.own ? ' is-own' : ''}${hoverRing === r.id ? ' is-hover' : ''}`}
+                  data-k={k}
                   onMouseEnter={() => {
                     setHover(null);
                     setHoverRing(r.id);
@@ -935,7 +942,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
 
           {/* popisek u kurzoru: nástroj (svět, název, kruh a způsob) nebo kruh (otázka a způsoby s počty) */}
           {tip ? (
-            <div className={`nv-tip${tip.kind === 'ring' ? ' is-ring' : ''}`} style={{ left: tip.x, top: tip.y }} aria-hidden="true">
+            <div className={`nv-tip${tip.kind === 'ring' ? ' is-ring' : ''}${tip.below ? ' is-below' : ''}`} style={{ left: tip.x, top: tip.y }} aria-hidden="true">
               {tip.kind === 'tool'
                 ? (() => {
                     const w = byWorld.get(tip.tool.world);
