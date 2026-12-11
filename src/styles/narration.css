@@ -4000,3 +4000,206 @@ html[data-theme='dark'] .nv-ix__row {
     padding: 0 0.4rem 1rem;
   }
 }
+
+/* ---------- Druhé kolo rozboru, dávka 4 (2026-12-11 večer) ---------- */
+.nv-tip__tap {
+  margin-top: 0.25rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.8125rem;
+  opacity: 0.85;
+}
+
+/* Kterou poetiku máš rád? (B5): tónovaný pás na konci stránky */
+.nv-compass {
+  margin: 5rem calc(50% - 50vw) 0;
+  padding: 2.5rem calc(50vw - 50%) 3rem;
+  background: var(--color-band);
+}
+
+.nv-compass__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.nv-compass__lead {
+  margin: 0.5rem 0 1.75rem;
+  max-width: 44rem;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.nv-compass__rings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+}
+
+.nv-compass__ring {
+  margin: 0;
+  padding: 0.6rem 0 0;
+  border: 0;
+  border-top: 2px solid var(--color-ink);
+  min-width: 0;
+}
+
+.nv-compass__ring.is-own {
+  border-top-color: var(--color-gold-ink);
+}
+
+.nv-compass__ring legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 0.45rem;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.nv-compass__way {
+  clear: left;
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.18rem 0;
+  font-family: var(--font-text);
+  font-size: 0.9875rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.nv-compass__way input {
+  appearance: none;
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin: 0;
+  border: 1.5px solid var(--color-ink);
+  background: transparent;
+  transform: translateY(0.05rem);
+  cursor: pointer;
+}
+
+.nv-compass__way input:checked {
+  background: var(--color-ink);
+  box-shadow: inset 0 0 0 2px var(--color-band);
+}
+
+.nv-compass__way input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.nv-compass__way.is-on span {
+  font-weight: 600;
+}
+
+.nv-compass__way.is-full {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.nv-compass__out {
+  margin-top: 2rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.nv-compass__hint,
+.nv-compass__label {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-ink-muted);
+}
+
+.nv-compass__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.nv-compass__list li {
+  --nv-hue: var(--nv-hue-l, var(--color-ink-muted));
+  padding-top: 0.6rem;
+  border-top: 3px solid var(--nv-hue);
+}
+
+html[data-theme='dark'] .nv-compass__list li {
+  --nv-hue: var(--nv-hue-d, var(--color-ink-muted));
+}
+
+.nv-compass__arch {
+  margin: 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--nv-hue);
+}
+
+.nv-compass__world {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.nv-compass__world:hover {
+  color: var(--color-accent);
+}
+
+.nv-compass__hits {
+  margin: 0.3rem 0 0.4rem;
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.nv-compass__go {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.nv-compass__go:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .nv-compass__rings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .nv-compass {
+    margin-top: 3.5rem;
+    padding-top: 1.75rem;
+    padding-bottom: 2rem;
+  }
+
+  .nv-compass__rings,
+  .nv-compass__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+}

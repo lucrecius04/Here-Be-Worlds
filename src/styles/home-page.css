@@ -1999,3 +1999,25 @@ html[data-theme='dark'] .hp-journey__img img {
   text-transform: none;
   font-size: 0.9375rem;
 }
+
+/* Hádanka podle podpisu poetiky (druhé kolo rozboru Poetiky, B6, 2026-12-11): šest půlkruhů tuší, bez barvy archetypu */
+.hp-mystery__sig {
+  display: block;
+  width: 7.5rem;
+  margin: 0.5rem 0 0.75rem;
+  overflow: visible;
+}
+
+.hp-mystery__sig path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  stroke-width: 0.6;
+}
+
+.hp-mystery__sig path.is-own-off {
+  stroke-dasharray: 1 1.4;
+}
+
+.hp-mystery__sig path.is-on {
+  stroke: var(--color-ink);
+}

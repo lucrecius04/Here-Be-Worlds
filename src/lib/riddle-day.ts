@@ -28,6 +28,7 @@ export const RIDDLE_KINDS = [
   'dilemmaType',
   'share',
   'tool',
+  'signature',
 ] as const;
 
 export type RiddleKind = (typeof RIDDLE_KINDS)[number];
@@ -59,6 +60,8 @@ export type Riddle = {
   lines?: Array<{ label: LocalizedString; text: LocalizedString }>;
   /** Indicie jako výčet (témata). */
   tags?: LocalizedString[];
+  /** Podpis poetiky: počty nástrojů v šesti kruzích (od slova k hráči), od `own` kruhy z hraní. */
+  signature?: { counts: number[]; own: number };
   /** Světy v zadání (putování, příbuzný), s barvou archetypu; nikdy ne odpověď. */
   worlds?: Array<{ id: string; label: LocalizedString; accent: Accent }>;
   /** Pruh souřadnic tohoto světa bez barvy archetypu (aktéři a souřadnice). */

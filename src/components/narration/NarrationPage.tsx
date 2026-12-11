@@ -8,6 +8,7 @@ import { featuredWorldIndex } from '../../lib/calendar';
 import { RingGlyph, ShareGlyph, SignatureGlyph } from './glyphs';
 import { archetypePoetics, topRing } from '../../lib/archetype-poetics';
 import NarrSheet from './NarrSheet';
+import PoeticsCompass from './PoeticsCompass';
 import type { TrailImage } from '../../lib/trail-images';
 import '../../styles/narration.css';
 
@@ -458,6 +459,38 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
   const [hover, setHover] = useState<NarrPageTool | null>(null);
   const [hoverRing, setHoverRing] = useState<string | null>(null);
   const [tip, setTip] = useState<Tip | null>(null);
+  /* dotyk (tablet s mapou): první klepnutí na čtvereček ukáže popisek, druhé otevře list světa */
+  const lastPointer = useRef('mouse');
+  const armed = useRef<string | null>(null);
+  const [armedTool, setArmedTool] = useState<string | null>(null);
+  /* klávesnice: do mapy se vstoupí jedním tabulátorem, šipky přecházejí mezi čtverečky */
+  const flatPlaced = useMemo(() => placed.flatMap((ring, k) => ring.tools.map((p) => ({ ...p, k }))), [placed]);
+  const [focusIdx, setFocusIdx] = useState(0);
+  const mapRef = useRef<SVGSVGElement>(null);
+  const moveFocus = (i: number) => {
+    const n = flatPlaced.length;
+    const next = ((i % n) + n) % n;
+    setFocusIdx(next);
+    requestAnimationFrame(() => mapRef.current?.querySelectorAll<SVGAElement>('.nv-map__tool')[next]?.focus());
+  };
+  const onMapKey = (e: React.KeyboardEvent, i: number) => {
+    const cur = flatPlaced[i];
+    if (!cur) return;
+    if (e.key === 'ArrowRight') moveFocus(i + 1);
+    else if (e.key === 'ArrowLeft') moveFocus(i - 1);
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      // o kruh výš nebo níž, na čtvereček v podobném místě oblouku
+      const k = cur.k + (e.key === 'ArrowUp' ? 1 : -1);
+      const ring = flatPlaced.map((p, j) => ({ p, j })).filter(({ p }) => p.k === k);
+      if (!ring.length) return;
+      const own = flatPlaced.filter((p) => p.k === cur.k);
+      const frac = own.length > 1 ? own.indexOf(cur) / (own.length - 1) : 0.5;
+      moveFocus(ring[Math.round(frac * (ring.length - 1))].j);
+    } else if (e.key === 'Home') moveFocus(0);
+    else if (e.key === 'End') moveFocus(flatPlaced.length - 1);
+    else return;
+    e.preventDefault();
+  };
   const figure = useRef<HTMLElement>(null);
   /* popisek nad kurzorem, jen když se nad ním vejde pod lepivý pruh oddílů; jinak pod kurzor (majitel 2026-12-11) */
   const roomAbove = (y: number) => y - (document.querySelector('.nv-sticky')?.getBoundingClientRect().bottom ?? 0) > 190;
@@ -1070,6 +1103,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
             {uiT('narrPage.skipMap', locale)}
           </a>
           <svg
+            ref={mapRef}
             className={`nv-map${litWorld ? ' has-hover' : ''}${hoverRing ? ' has-ring' : ''}`}
             viewBox={`0 0 ${W} 540`}
             role="img"
@@ -1160,6 +1194,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               ring.tools.map(({ tool, x, y, rot }) => {
                 const w = byWorld.get(tool.world);
                 if (!w) return null;
+                const idx = flatPlaced.findIndex((p) => p.tool === tool);
                 const isHover = hover === tool;
                 const dim = litWorld && litWorld !== tool.world;
                 // jiný kruh pod kurzorem: čtverečky jen ustoupí, aby kruhy zůstaly čitelné (majitel 2026-12-11)
@@ -1170,6 +1205,11 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                     href={`#${toolId(tool)}`}
                     className={`nv-map__tool${k >= ownFrom ? ' is-own' : ''}${isHover ? ' is-hover' : ''}${dim ? ' is-dim' : ''}${off ? ' is-off' : ''}${litWorld && !isHover && litWorld === tool.world ? ' is-kin' : ''}${fade(tool)}`}
                     style={hue(w.accent)}
+                    tabIndex={idx === focusIdx ? 0 : -1}
+                    onKeyDown={(e) => onMapKey(e, idx)}
+                    onPointerDown={(e) => {
+                      lastPointer.current = e.pointerType;
+                    }}
                     onMouseEnter={(e) => {
                       setHover(tool);
                       setHoverRing(null);
@@ -1181,6 +1221,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                       setTip(null);
                     }}
                     onFocus={(e) => {
+                      setFocusIdx(idx);
                       setHover(tool);
                       setHoverRing(null);
                       setTip({ ...tipAt(e.currentTarget), kind: 'tool', tool });
@@ -1192,6 +1233,17 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
+                      setFocusIdx(idx);
+                      if (lastPointer.current === 'touch' && armed.current !== toolId(tool)) {
+                        armed.current = toolId(tool);
+                        setArmedTool(toolId(tool));
+                        setHover(tool);
+                        setHoverRing(null);
+                        setTip({ ...tipAt(e.currentTarget), kind: 'tool', tool });
+                        return;
+                      }
+                      armed.current = null;
+                      setArmedTool(null);
                       openWorld(tool.world);
                     }}
                     aria-label={`${t(w.title, locale)}: ${tool.title}`}
@@ -1240,6 +1292,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                         <span className="nv-tip__where">
                           {ringName(tip.tool.ring)} · {techName(tip.tool.technique)}
                         </span>
+                        {armedTool === toolId(tip.tool) ? <span className="nv-tip__tap">{uiT('narrPage.tapAgain', locale)}</span> : null}
                       </>
                     ) : null;
                   })()
@@ -1631,6 +1684,17 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
           </tbody>
         </table>
       </section>
+
+      <PoeticsCompass
+        base={base}
+        locale={locale}
+        rings={rings}
+        techniques={techniques}
+        tools={tools}
+        worlds={worlds}
+        chapterName={chapterName}
+        onOpenWorld={openWorld}
+      />
 
       {sheetWorld ? (
         <NarrSheet

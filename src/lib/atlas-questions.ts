@@ -60,4 +60,10 @@ export const ATLAS_QUESTIONS: AtlasQuestion[] = [
     text: { cs: 'Co zbude, když civilizace padne?', en: 'What remains when civilization falls?' },
     filters: { theme: 'civilizational-collapse' },
   },
+  {
+    // Poetika světů (druhé kolo rozboru, C4): způsob Průnik z kruhu Hráč
+    id: 'prunik',
+    text: { cs: 'Kde se hra obrací přímo k tobě?', en: 'Where does the game turn to you directly?' },
+    filters: { narration: 'prunik' },
+  },
 ];

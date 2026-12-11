@@ -17,7 +17,7 @@ import { TRAILS, trailSlug } from './trails';
 import { essayFor } from './trail-pages';
 import { WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_TYPES, GALLERY_PATH, alsoOf } from './triad-types';
 import { slugifyChronicleHeading } from './chronicle-toc';
-import { narrTools, techniqueOf, NARR_FAMILIES } from './narrative-tools';
+import { narrTools, techniqueOf, NARR_FAMILIES, familyCounts, OWN_FROM } from './narrative-tools';
 import { RIDDLE_KINDS, riddleKey, type Accent, type Riddle, type RiddleChoice, type RiddleCounts, type RiddleKind } from './riddle-day';
 
 type Draft = Omit<Riddle, 'key' | 'kind'>;
@@ -510,6 +510,39 @@ const tools: Builder = (rand) => {
   });
 };
 
+/**
+ * Podpis poetiky (druhé kolo rozboru Poetiky, B6, 2026-12-11): šest půlkruhů podpisu světa a jeho způsoby
+ * vyprávění; hádá se svět. Špatné odpovědi nemají stejný podpis ani stejné způsoby.
+ */
+const signature: Builder = (rand) => {
+  const outside = new Set(NARR_FAMILIES.filter((f) => f.outside).map((f) => f.id));
+  const waysOf = (id: string) =>
+    [...new Set(narrTools.filter((x) => x.world === id).map((x) => x.technique))].filter((tid) => {
+      const tech = techniqueOf(tid);
+      return tech && !outside.has(tech.family);
+    });
+  return published.flatMap((w) => {
+    const counts = familyCounts(w.id);
+    const ways = waysOf(w.id);
+    if (ways.length < 2) return [];
+    const key = (id: string) => `${familyCounts(id).join()}|${waysOf(id).sort().join()}`;
+    const mine = key(w.id);
+    const choices = threeWorlds(w, rand, (o) => key(o.id) !== mine && familyCounts(o.id).join() !== counts.join());
+    if (!choices) return [];
+    return [
+      {
+        prompt: L('riddle.signature'),
+        signature: { counts, own: OWN_FROM },
+        tags: ways.map((tid) => techniqueOf(tid)!.label),
+        choices,
+        answer: w.id,
+        about: w.id,
+        more: { label: L('riddle.moreSignature'), href: `/poetika-svetu/?svet=${w.id}` },
+      },
+    ];
+  });
+};
+
 const BUILDERS: Record<RiddleKind, Builder> = {
   sin: identify('riddle.sin', (w) => w.triad.originalSin),
   dilemma: identify('riddle.dilemma', (w) => w.triad.centralDilemma),
@@ -530,6 +563,7 @@ const BUILDERS: Record<RiddleKind, Builder> = {
   dilemmaType: triadType('dilemma'),
   share,
   tool: tools,
+  signature,
 };
 
 /** Celý zásobník po druzích; pořadí uvnitř druhu je pevné (stejná data = stejné hádanky). */

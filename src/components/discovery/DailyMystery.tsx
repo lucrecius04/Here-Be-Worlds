@@ -157,6 +157,21 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
               ))}
             </dl>
           ) : null}
+          {riddle.signature ? (
+            <svg className="hp-mystery__sig" viewBox="0 0 60 30" aria-hidden="true">
+              {riddle.signature.counts.map((n, k) => {
+                const r = 4.5 + k * 4.2;
+                return (
+                  <path
+                    key={k}
+                    className={n > 0 ? 'is-on' : k >= riddle.signature!.own ? 'is-own-off' : undefined}
+                    style={n > 0 ? { strokeWidth: Math.min(1.4 + n * 0.9, 3.6) } : undefined}
+                    d={`M ${30 - r} 27 A ${r} ${r} 0 0 1 ${30 + r} 27`}
+                  />
+                );
+              })}
+            </svg>
+          ) : null}
           {riddle.tags ? (
             <ul className="hp-mystery__tags">
               {riddle.tags.map((tag) => (
