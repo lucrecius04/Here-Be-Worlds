@@ -3707,3 +3707,296 @@ html[data-theme='dark'] .nv-arch {
     gap: 0.75rem 1.5rem;
   }
 }
+
+/* ---------- Druhé kolo rozboru, dávka 3: Obrazy / Rejstřík (2026-12-11 večer) ---------- */
+.nv-view {
+  display: flex;
+  gap: 1.1rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--color-line);
+}
+
+.nv-view__btn {
+  appearance: none;
+  padding: 0 0 0.15rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.nv-view__btn:hover {
+  color: var(--color-ink);
+}
+
+.nv-view__btn.is-on {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-ink);
+}
+
+/* hlavy kruhů v rejstříku nižší */
+.nv-page.is-index .nv-family__head.has-art .nv-art {
+  height: 8.5rem;
+}
+
+.nv-page.is-index .nv-family__head {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+/* způsob v rejstříku */
+.nv-ix {
+  margin-top: 2.75rem;
+  scroll-margin-top: var(--nv-scroll);
+}
+
+.nv-ix__head {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 1.25rem;
+  padding-top: 0.65rem;
+  border-top: 2px solid var(--color-ink);
+}
+
+.nv-ix__toggle {
+  display: none;
+}
+
+.nv-ix__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.nv-ix__count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  margin: 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.nv-ix__count .nv-tech__squares {
+  margin: 0;
+}
+
+.nv-ix__rare {
+  color: var(--color-gold-ink);
+}
+
+.nv-ix__desc {
+  grid-column: 1 / -1;
+  margin: 0.3rem 0 0;
+  max-width: 52rem;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.nv-ix__rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.5rem;
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+}
+
+.nv-ix__row {
+  --nv-hue: var(--nv-hue-l, var(--color-ink-muted));
+  border-top: 1px solid var(--color-line);
+  scroll-margin-top: var(--nv-scroll);
+}
+
+html[data-theme='dark'] .nv-ix__row {
+  --nv-hue: var(--nv-hue-d, var(--color-ink-muted));
+}
+
+/* rozbalený řádek přes obě kolony */
+.nv-ix__row:has(details[open]) {
+  grid-column: 1 / -1;
+  background: color-mix(in srgb, var(--nv-hue) 6%, transparent);
+}
+
+.nv-ix__row summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 1rem;
+  padding: 0.6rem 2rem 0.55rem 0.4rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.nv-ix__row summary::-webkit-details-marker {
+  display: none;
+}
+
+.nv-ix__row summary::after {
+  content: '+';
+  position: absolute;
+  top: 0.5rem;
+  right: 0.35rem;
+  font: 400 1.2rem/1 var(--font-sans);
+  color: var(--color-ink-muted);
+}
+
+.nv-ix__row details[open] > summary::after {
+  content: '−';
+}
+
+.nv-ix__row summary:hover::after,
+.nv-ix__row summary:focus-visible::after {
+  color: var(--color-accent);
+}
+
+.nv-ix__world {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--nv-hue);
+}
+
+.nv-ix__world .nv-tool__dot {
+  align-self: center;
+}
+
+.nv-ix__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+.nv-ix__row summary:hover .nv-ix__title {
+  color: var(--color-accent);
+}
+
+.nv-ix__tags {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.9rem;
+  margin-top: 0.15rem;
+}
+
+.nv-ix__body {
+  padding: 0.1rem 2rem 1rem calc(10.5rem + 1.4rem);
+}
+
+.nv-ix__body p {
+  margin: 0.4rem 0 0;
+  max-width: 50rem;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.nv-ix__body .nv-tool__why {
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 1000px) {
+  .nv-ix__rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .nv-view {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .nv-ix {
+    margin-top: 0.6rem;
+  }
+
+  .nv-ix__head {
+    padding: 0.85rem 3rem 0.85rem 0.9rem;
+    border-top: 0;
+    background: color-mix(in srgb, var(--color-band) 70%, var(--color-paper));
+  }
+
+  .nv-ix.is-open .nv-ix__head {
+    border-top: 3px solid var(--color-ink);
+  }
+
+  .nv-ix__toggle {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .nv-ix__toggle::after {
+    content: '+';
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 50%;
+    font: 400 1.15rem/1.6rem var(--font-sans);
+    text-align: center;
+    color: var(--color-ink);
+  }
+
+  .nv-ix.is-open .nv-ix__toggle::after {
+    content: '−';
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .nv-ix__name {
+    font-size: 1.25rem;
+  }
+
+  .nv-ix__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nv-ix__desc {
+    font-size: 0.9375rem;
+  }
+
+  .nv-ix:not(.is-open) .nv-ix__rows {
+    display: none;
+  }
+
+  .nv-ix__row summary {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.15rem;
+    padding: 0.65rem 2rem 0.6rem 0.2rem;
+  }
+
+  .nv-ix__tags {
+    grid-column: 1;
+  }
+
+  .nv-ix__body {
+    padding: 0 0.4rem 1rem;
+  }
+}

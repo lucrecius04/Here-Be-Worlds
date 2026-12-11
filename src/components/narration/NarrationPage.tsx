@@ -300,6 +300,26 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
       return next;
     });
 
+  /* ---------- podoba stránky: Obrazy, nebo hustý Rejstřík (druhé kolo rozboru, A1); bez volby počítač Obrazy, telefon Rejstřík ---------- */
+  const [view, setViewState] = useState<'obrazy' | 'rejstrik' | null>(null);
+  const [isPhone, setIsPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE_QUERY);
+    const on = () => setIsPhone(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    const v = new URLSearchParams(window.location.search).get('zobrazeni');
+    if (v === 'obrazy' || v === 'rejstrik') setViewState(v);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  const indexView = (view ?? (isPhone ? 'rejstrik' : 'obrazy')) === 'rejstrik';
+  const setView = (v: 'obrazy' | 'rejstrik') => {
+    setViewState(v);
+    const url = new URL(window.location.href);
+    url.searchParams.set('zobrazeni', v);
+    window.history.replaceState(null, '', url);
+  };
+
   /* ---------- telefon: vždy jen jeden rozbalený způsob ---------- */
   const [open, setOpen] = useState<string | null>(null);
   const settleOn = (id: string) =>
@@ -698,6 +718,115 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
     );
   };
 
+  /* ---------- Rejstřík: způsob jako hlavička a nástroje po řádcích ---------- */
+  const renderTechniqueIndex = (tech: NarrPageTechnique) => {
+    const list = orderedTools.filter((tool) => tool.technique === tech.id);
+    const worldsN = new Set(list.map((x) => x.world)).size;
+    const isOpen = open === tech.id;
+    return (
+      <section key={tech.id} className={`nv-ix${isOpen ? ' is-open' : ''}`} id={tech.id} aria-labelledby={`${tech.id}-h`}>
+        <header className="nv-ix__head">
+          <button
+            type="button"
+            className="nv-ix__toggle"
+            aria-expanded={isOpen}
+            aria-controls={`${tech.id}-rows`}
+            onClick={() => toggleTech(tech.id)}
+          >
+            <span className="visually-hidden">{uiT('narrPage.toggle', locale)}</span>
+          </button>
+          <h3 className="nv-ix__name" id={`${tech.id}-h`}>
+            {t(tech.label, locale)}
+          </h3>
+          <p className="nv-ix__count">
+            <span className="nv-tech__squares" aria-hidden="true">
+              {list.map((tool) => {
+                const w = byWorld.get(tool.world);
+                return w ? <i key={toolId(tool)} className={fade(tool) || undefined} style={hue(w.accent)} /> : null;
+              })}
+            </span>
+            {toolsLabel(list.length, locale)}
+            {worldsN <= 3 ? <span className="nv-ix__rare">{uiT(worldsN <= 2 ? 'narrPage.rareTwo' : 'narrPage.rareThree', locale)}</span> : null}
+            {filtering ? <span className="nv-tech__hl">{fill(uiT('narrPage.hlCount', locale), { n: String(list.filter(matches).length) })}</span> : null}
+          </p>
+          <p className="nv-ix__desc">{t(tech.desc, locale)}</p>
+        </header>
+        <ol className="nv-ix__rows" id={`${tech.id}-rows`}>
+          {list.map((tool) => {
+            const w = byWorld.get(tool.world);
+            if (!w) return null;
+            const text = textOf(tool);
+            return (
+              <li key={toolId(tool)} id={toolId(tool)} className={`nv-ix__row${fade(tool)}`} style={hue(w.accent)}>
+                <details
+                  onToggle={(e) => {
+                    if ((e.currentTarget as HTMLDetailsElement).open) ensureRing(tool.ring);
+                  }}
+                >
+                  <summary onMouseEnter={() => ensureRing(tool.ring)} onFocus={() => ensureRing(tool.ring)}>
+                    <span className="nv-ix__world">
+                      <i className="nv-tool__dot" aria-hidden="true" />
+                      {t(w.title, locale)}
+                    </span>
+                    <span className="nv-ix__title">
+                      {tool.title}
+                      {tool.aside ? <span className="nv-tool__aside"> ({tool.aside})</span> : null}
+                    </span>
+                    {tool.mode === 'E' || tool.also ? (
+                      <span className="nv-ix__tags">
+                        {tool.mode === 'E' ? (
+                          <span className="nv-tool__tag nv-tool__tag--emergent" title={uiT('narrPage.emergentTitle', locale)}>
+                            {uiT('narrPage.emergent', locale)}
+                          </span>
+                        ) : null}
+                        {tool.also ? (
+                          <span className="nv-tool__tag">
+                            {uiT('narrPage.also', locale)}: {ringName(tool.also)}
+                          </span>
+                        ) : null}
+                      </span>
+                    ) : null}
+                  </summary>
+                  <div className="nv-ix__body">
+                    {text ? <p>{text}</p> : <p className="nv-tool__loading">{tool.lead}</p>}
+                    {tool.mode === 'E' ? <p className="nv-tool__why">{uiT('narrPage.emergentWhy', locale)}</p> : null}
+                    <p className="nv-tool__go">
+                      {tool.mode === 'V' || tool.mode === 'I' ? (
+                        <span className="nv-tool__mode" title={modeHelp(tool.mode)}>
+                          {modeLabel(tool.mode)}
+                        </span>
+                      ) : null}
+                      <button type="button" className="nv-tool__world-link" onClick={() => openWorld(w.id)}>
+                        {fill(uiT('narrPage.openSheet', locale), { name: t(w.title, locale) })}
+                      </button>
+                      <a href={withBase(base, `/worlds/${w.id}/?view=analysis#${w.anchor}`)}>{uiT('narrPage.readAnalysis', locale)}</a>
+                    </p>
+                  </div>
+                </details>
+              </li>
+            );
+          })}
+        </ol>
+        {isOpen ? (
+          <button
+            type="button"
+            className="nv-tech__close nv-ix__close"
+            aria-controls={`${tech.id}-rows`}
+            onClick={() => {
+              setOpen(null);
+              requestAnimationFrame(() => {
+                const el = document.getElementById(tech.id);
+                if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' });
+              });
+            }}
+          >
+            {uiT('narrPage.collapse', locale)}
+          </button>
+        ) : null}
+      </section>
+    );
+  };
+
   const renderFamily = (f: NarrPageFamily, k: number) => {
     const famTechniques = techniques.filter((x) => x.family === f.id);
     const count = familyTools(f.id).length;
@@ -755,7 +884,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
           </div>
         </header>
 
-        {famTechniques.map(renderTechnique)}
+        {famTechniques.map(indexView ? renderTechniqueIndex : renderTechnique)}
 
         {reach.length ? (
           <div className={`nv-reach${folds.has(`reach-${f.id}`) ? ' is-open' : ''}`}>
@@ -810,7 +939,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
   const sheetWorld = sheet ? byWorld.get(sheet) : undefined;
 
   return (
-    <div className={`nv-page${filtering ? ' has-hl' : ''}`}>
+    <div className={`nv-page${filtering ? ' has-hl' : ''}${indexView ? ' is-index' : ''}`}>
       <svg className="nv-art-tone" focusable="false" aria-hidden="true">
         <filter id="nv-art-tone" colorInterpolationFilters="sRGB">
           <feComponentTransfer>
@@ -1207,6 +1336,19 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               {uiT('narrPage.hlClear', locale)}
             </button>
           ) : null}
+          <div className="nv-view" role="group" aria-label={uiT('narrPage.viewLabel', locale)}>
+            {(['obrazy', 'rejstrik'] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                className={`nv-view__btn${(v === 'rejstrik') === indexView ? ' is-on' : ''}`}
+                aria-pressed={(v === 'rejstrik') === indexView}
+                onClick={() => setView(v)}
+              >
+                {uiT(v === 'obrazy' ? 'narrPage.viewCards' : 'narrPage.viewIndex', locale)}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
