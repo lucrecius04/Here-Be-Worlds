@@ -10,6 +10,7 @@ import { windingPath } from './sky';
 import { TRAILS, trailSlug } from './trails';
 import { publishedEssayFor } from './trail-pages';
 import { trailImages, type TrailImage } from './trail-images';
+import { thumb } from './atlas-facts';
 import { THEMES, meetKind, meetScore, themeMatrix, themeMeetings, themePageSlug, type ThemeDef } from './themes';
 import { kinPublished } from './kin-worlds';
 import { affinityPercent } from './compare';
@@ -40,6 +41,10 @@ export type ThemeWorld = {
   accent: Accent;
   genre: LocalizedString;
   core: LocalizedString;
+  /** náhled kresby světa jako v atlasu (2026-12-12, rozbor Témat T3) */
+  image?: TrailImage;
+  /** první putování s tímto tématem, kterým svět prochází */
+  journey?: { slug: string; nameKey: string };
 };
 export type ThemeLink = { slug: string; page: string; label: LocalizedString };
 
@@ -107,14 +112,20 @@ export const themeChapters: ThemeChapter[] = chapters.map((c) => ({
 
 const link = (th: ThemeDef): ThemeLink => ({ slug: th.slug, page: themePageSlug(th.slug), label: th.label });
 
-const toThemeWorld = (w: World): ThemeWorld => ({
-  id: w.id,
-  title: w.gameTitle,
-  chapterId: w.chapterId,
-  accent: accentOf(w),
-  genre: w.metadata.genreProfile,
-  core: w.core,
-});
+const toThemeWorld = (w: World, slug?: string, base?: string): ThemeWorld => {
+  const trail = slug ? TRAILS.find((tr) => tr.themes.includes(slug) && tr.members.includes(w.id)) : undefined;
+  const image = base !== undefined ? thumb(base, w.id) : null;
+  return {
+    id: w.id,
+    title: w.gameTitle,
+    chapterId: w.chapterId,
+    accent: accentOf(w),
+    genre: w.metadata.genreProfile,
+    core: w.core,
+    ...(image ? { image } : {}),
+    ...(trail ? { journey: { slug: trailSlug(trail.id), nameKey: trail.nameKey } } : {}),
+  };
+};
 
 /** Proud tématu: nejkratší trasa mezi ostrovy s tématem a úsek, podél kterého se píše jméno (nejdelší). */
 function themeCurrent(slug: string, lit: Array<{ id: string; x: number; y: number }>) {
@@ -313,7 +324,7 @@ export function themePageData(slug: string, base: string) {
   const own = published.filter((w) => w.themes.includes(slug)).sort(byArchetype);
   return {
     theme: { ...link(theme), question: theme.question },
-    worlds: own.map(toThemeWorld),
+    worlds: own.map((w) => toThemeWorld(w, slug, base)),
     sea: themeSea(slug, new Set(own.map((w) => w.id))),
     spread: axisSpread(own),
     journeys: journeysFor(slug, base),

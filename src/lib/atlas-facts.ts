@@ -68,8 +68,8 @@ function versioned(base: string, path: string): string {
   return `${withBase(base, `/${path}`)}?v=${v}`;
 }
 
-/** Náhled obrázku světa (scripts/world-thumbs.py): menší kresba a masky podle tuše. */
-function thumb(base: string, id: string): TrailImage | null {
+/** Náhled obrázku světa (scripts/world-thumbs.py): menší kresba a masky podle tuše. Bere ho i stránka tématu. */
+export function thumb(base: string, id: string): TrailImage | null {
   const src = `${THUMBS}/${id}.jpg`;
   if (!existsSync(`public/${src}`)) return null;
   const ink = `${THUMBS}/maska/${id}.png`;

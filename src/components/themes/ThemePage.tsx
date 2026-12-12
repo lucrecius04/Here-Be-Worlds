@@ -182,31 +182,81 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
         </div>
       </section>
 
+      {/* Světy po archetypech, hustěji a s kresbou (2026-12-12, rozbor Témat T3) */}
       <section className="th-section" aria-labelledby="th-worlds">
         <h2 className="th-section__title" id="th-worlds">
           {uiT('themesPage.worlds', locale)}
         </h2>
-        <ul className="th-worlds">
-          {worlds.map((w) => (
-            <li
-              key={w.id}
-              className="th-world"
-              style={hueVars(w.accent)}
-              onMouseEnter={() => setActive(w.id)}
-              onMouseLeave={() => setActive(null)}
-            >
-              <p className="th-world__name">
-                <a href={withBase(base, `/worlds/${w.id}/`)} onFocus={() => setActive(w.id)} onBlur={() => setActive(null)}>
-                  {t(w.title, locale)}
-                </a>
-              </p>
-              <p className="th-world__arch">
-                {chapterShort(w.chapterId)} · {t(w.genre, locale)}
-              </p>
-              <p className="th-world__core">{t(w.core, locale)}</p>
-            </li>
-          ))}
-        </ul>
+        {present.map((c) => {
+          const group = worlds.filter((w) => w.chapterId === c.id);
+          return (
+            <div key={c.id} className="th-group" style={hueVars(c.accent)}>
+              <h3 className="th-group__head">
+                <span className="th-group__name">{t(c.short, locale)}</span>
+                <span className="th-group__n">{fill('themesPage.groupCount', { c: group.length, z: zz(c.total), n: c.total })}</span>
+              </h3>
+              <ul className="th-rows">
+                {group.map((w) => {
+                  const href = withBase(base, `/worlds/${w.id}/`);
+                  return (
+                    <li
+                      key={w.id}
+                      className={`th-row${w.image ? ' has-image' : ''}${active === w.id ? ' is-on' : ''}`}
+                      style={hueVars(w.accent)}
+                      onMouseEnter={() => setActive(w.id)}
+                      onMouseLeave={() => setActive(null)}
+                    >
+                      {w.image ? (
+                        <a className="th-row__art" href={href} tabIndex={-1} aria-hidden="true">
+                          <img
+                            src={w.image.src}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            className={w.image.ink ? 'has-ink' : undefined}
+                            style={
+                              {
+                                '--pv-mask': `url("${w.image.mask}")`,
+                                ...(w.image.ink
+                                  ? { '--pv-mask-ink': `url("${w.image.ink}")`, '--pv-mask-ink-light': `url("${w.image.inkLight ?? w.image.ink}")` }
+                                  : {}),
+                              } as CSSProperties
+                            }
+                          />
+                        </a>
+                      ) : null}
+                      <div className="th-row__body">
+                        <p className="th-row__name">
+                          <a href={href} onFocus={() => setActive(w.id)} onBlur={() => setActive(null)}>
+                            {t(w.title, locale)}
+                          </a>
+                        </p>
+                        <p className="th-row__genre">{t(w.genre, locale)}</p>
+                        <p className="th-row__core">{t(w.core, locale)}</p>
+                        {w.journey ? (
+                          <p className="th-row__journey">
+                            {uiT('themesPage.inJourney', locale)}{' '}
+                            <a href={withBase(base, `/putovani/${w.journey.slug}/`)}>{uiT(w.journey.nameKey, locale)}</a>
+                          </p>
+                        ) : null}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
+        {/* tónová křivka kreseb ve světlém motivu jako v atlasu: krémový papír do bílé, po multiply splyne s papírem */}
+        <svg className="th-tone" aria-hidden="true" focusable="false">
+          <filter id="th-image-tone" colorInterpolationFilters="sRGB">
+            <feComponentTransfer>
+              <feFuncR type="gamma" amplitude="1.011" exponent="1" offset="0" />
+              <feFuncG type="gamma" amplitude="1.092" exponent="1" offset="0" />
+              <feFuncB type="gamma" amplitude="1.178" exponent="1" offset="0" />
+            </feComponentTransfer>
+          </filter>
+        </svg>
       </section>
 
       {journeys.length ? (

@@ -1639,3 +1639,224 @@ html[data-theme='dark'] .th-journey__img img {
     height: 0.7rem;
   }
 }
+
+/* ---------- Dávka D rozboru Témat (2026-12-12): světy po archetypech, hustěji a s kresbou ---------- */
+.th-group,
+.th-row {
+  --th-hue: var(--th-hue-l, var(--color-ink-muted));
+}
+
+html[data-theme='dark'] .th-group,
+html[data-theme='dark'] .th-row {
+  --th-hue: var(--th-hue-d, var(--color-ink-muted));
+}
+
+.th-group + .th-group {
+  margin-top: 2.25rem;
+}
+
+.th-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.25rem;
+  padding: 0.55rem 0 0.5rem;
+  border-top: 3px solid var(--th-hue);
+}
+
+.th-group__name {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.th-group__n {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.th-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3.5rem;
+}
+
+.th-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+  padding: 0.95rem 0 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.th-row.has-image {
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+}
+
+.th-row__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 5.5rem;
+}
+
+.th-row__art img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  -webkit-mask-image: var(--pv-mask);
+  mask-image: var(--pv-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+html:not([data-theme='dark']) .th-row__art img {
+  mix-blend-mode: multiply;
+  filter: url(#th-image-tone) saturate(0.85);
+}
+
+html:not([data-theme='dark']) .th-row__art img.has-ink {
+  -webkit-mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+}
+
+/* tmavý motiv jako v atlasu: okraje mlhou do ztracena se zakulacenými rohy */
+html[data-theme='dark'] .th-row__art img {
+  filter: brightness(0.82);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  mask-composite: intersect, intersect;
+}
+
+.th-row__name {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.th-row__name a {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.th-row.is-on .th-row__name a,
+.th-row__name a:hover,
+.th-row__name a:focus-visible {
+  color: var(--color-accent);
+}
+
+.th-row__genre {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.th-row__core {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.975rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.th-row__journey {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.th-row__journey a {
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 1px dotted color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+.th-row__journey a:hover,
+.th-row__journey a:focus-visible {
+  color: var(--color-accent);
+  border-bottom-color: currentColor;
+}
+
+.th-tone {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+@media (max-width: 900px) {
+  .th-rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .th-row.has-image {
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .th-row__art {
+    height: 4.25rem;
+  }
+
+}
+
+/* světy po archetypech: na širokém displeji tři sloupce, na telefonu těsnější skupiny */
+@media (min-width: 1200px) {
+  .th-rows {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 2.5rem;
+  }
+
+  .th-row.has-image {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .th-row__art {
+    height: 5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .th-group + .th-group {
+    margin-top: 1.4rem;
+  }
+
+  .th-group__head {
+    padding: 0.45rem 0 0.2rem;
+  }
+
+  .th-group__name {
+    font-size: 1.1875rem;
+  }
+
+  .th-row {
+    padding: 0.75rem 0 0.8rem;
+  }
+}
