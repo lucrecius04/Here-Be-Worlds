@@ -23,15 +23,33 @@ type Props = {
   themes: IndexTheme[];
   matrix: number[][];
   together: Array<Pair & { worlds: LocalizedString[] }>;
+  chapters: Array<{ id: string; short: LocalizedString; accent: Accent }>;
   /** Téma dne v den sestavení (pořadí v rejstříku); prohlížeč přepočítá dnešek */
   dayIndex: number;
 };
 
-export default function ThemesIndex({ base, themes, matrix, together, dayIndex }: Props) {
+export default function ThemesIndex({ base, themes, matrix, together, chapters, dayIndex }: Props) {
   const locale = useLocale();
   const [sort, setSort] = useState<'alpha' | 'count'>('alpha');
   // políčko mřížky pod kurzorem (řádek, sloupec; řádek je vždy větší index)
-  const [cell, setCell] = useState<[number, number] | null>(null);
+  const [hoverCell, setCell] = useState<[number, number] | null>(null);
+  // klik na políčko výpis zastaví, dokud čtenář neklikne jinam nebo nestiskne Esc (revize Témat 2026-12-12)
+  const [pinned, setPinned] = useState<[number, number] | null>(null);
+  const cell = hoverCell ?? pinned;
+  const matrixRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!pinned) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setPinned(null);
+    const onDown = (e: PointerEvent) => {
+      if (!matrixRef.current?.contains(e.target as Node)) setPinned(null);
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onDown);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onDown);
+    };
+  }, [pinned]);
   const [dayIdx, setDayIdx] = useState(dayIndex);
   // výška záhlaví sloupců mřížky: o tolik je legenda vpravo odsazená, aby začínala u prvního řádku
   const tableRef = useRef<HTMLTableElement>(null);
@@ -102,7 +120,12 @@ export default function ThemesIndex({ base, themes, matrix, together, dayIndex }
         const [a, b] = cell;
         const list = both(a, b);
         return (
-          <div className="th-pair" style={{ '--tone': `${toneOf(a, b)}%` } as CSSProperties}>
+          <div className={`th-pair${!hoverCell && pinned ? ' is-pinned' : ''}`} style={{ '--tone': `${toneOf(a, b)}%` } as CSSProperties}>
+            {!hoverCell && pinned ? (
+              <button type="button" className="th-pair__close" onClick={() => setPinned(null)} aria-label={uiT('themesPage.unpin', locale)}>
+                ×
+              </button>
+            ) : null}
             <p className="th-pair__names">
               <a href={href(themes[a])}>{t(themes[a].label, locale)}</a>
               <span aria-hidden="true"> × </span>
@@ -190,6 +213,16 @@ export default function ThemesIndex({ base, themes, matrix, together, dayIndex }
           </span>
         </h2>
 
+        {/* klíč barev čtverečků: co která barva znamená (revize Témat 2026-12-12) */}
+        <p className="th-key">
+          {chapters.map((c) => (
+            <span key={c.id} style={hueVars(c.accent)}>
+              <i aria-hidden="true" />
+              {t(c.short, locale)}
+            </span>
+          ))}
+        </p>
+
         <ul className="th-register">
           {ordered.map(({ th }) => (
             <li key={th.slug} className="th-entry">
@@ -225,7 +258,7 @@ export default function ThemesIndex({ base, themes, matrix, together, dayIndex }
         <h2 className="th-section__title th-band" id="th-matrix">
           {uiT('themesPage.matrixTitle', locale)}
         </h2>
-        <div className="th-matrix__layout">
+        <div className="th-matrix__layout" ref={matrixRef}>
           <div className="th-matrix__wrap">
             <table ref={tableRef} className={`th-matrix__table${cell ? ' has-focus' : ''}`} onMouseLeave={() => setCell(null)}>
               <caption className="visually-hidden">{uiT('themesPage.matrixCaption', locale)}</caption>
@@ -250,13 +283,15 @@ export default function ThemesIndex({ base, themes, matrix, together, dayIndex }
                         if (j >= i) return <td key={other.slug} className="th-matrix__void" aria-hidden="true" />;
                         const n = matrix[i][j];
                         const on = cell && cell[0] === i && cell[1] === j;
+                        const isPinned = pinned && pinned[0] === i && pinned[1] === j;
                         const tone = toneOf(i, j);
                         return (
                           <td
                             key={other.slug}
-                            className={`th-matrix__cell${on ? ' is-on' : ''}${n ? '' : ' is-zero'}${tone > 46 ? ' is-deep' : ''}`}
+                            className={`th-matrix__cell${on ? ' is-on' : ''}${isPinned ? ' is-pinned' : ''}${n ? '' : ' is-zero'}${tone > 46 ? ' is-deep' : ''}`}
                             style={n ? ({ '--tone': `${tone}%` } as CSSProperties) : undefined}
                             onMouseEnter={() => setCell([i, j])}
+                            onClick={() => setPinned(isPinned ? null : [i, j])}
                           >
                             {n ? <span aria-hidden="true">{n}</span> : null}
                             <span className="visually-hidden">{pairText(i, j)}</span>

@@ -42,8 +42,6 @@ export type ThemeWorld = {
   core: LocalizedString;
   /** náhled kresby světa jako v atlasu (2026-12-12, rozbor Témat T3) */
   image?: TrailImage;
-  /** první putování s tímto tématem, kterým svět prochází */
-  journey?: { slug: string; nameKey: string };
 };
 export type ThemeLink = { slug: string; page: string; label: LocalizedString };
 
@@ -57,6 +55,9 @@ export type ThemeFacts = {
     label: LocalizedString;
     c: number;
     n: number;
+    /** kolik světů celého atlasu má tentýž typ či způsob a kolik jich atlas má (revize Témat 2026-12-12) */
+    a: number;
+    total: number;
     href: string;
     /** u poetiky název kruhu */
     ring?: LocalizedString;
@@ -122,8 +123,7 @@ export const themeChapters: ThemeChapter[] = chapters.map((c) => ({
 
 const link = (th: ThemeDef): ThemeLink => ({ slug: th.slug, page: themePageSlug(th.slug), label: th.label });
 
-const toThemeWorld = (w: World, slug?: string, base?: string): ThemeWorld => {
-  const trail = slug ? TRAILS.find((tr) => tr.themes.includes(slug) && tr.members.includes(w.id)) : undefined;
+const toThemeWorld = (w: World, base?: string): ThemeWorld => {
   const image = base !== undefined ? thumb(base, w.id) : null;
   return {
     id: w.id,
@@ -133,7 +133,6 @@ const toThemeWorld = (w: World, slug?: string, base?: string): ThemeWorld => {
     genre: w.metadata.genreProfile,
     core: w.core,
     ...(image ? { image } : {}),
-    ...(trail ? { journey: { slug: trailSlug(trail.id), nameKey: trail.nameKey } } : {}),
   };
 };
 
@@ -236,13 +235,13 @@ export const atlasMean = Object.fromEntries(AXIS_KEYS.map((k) => [k, atlasSpread
 const kinById = new Map(kinPublished.map((w) => [w.id, w]));
 
 /** Nadprůměr: kolikrát je hodnota ve světech tématu častější, než by odpovídalo celému atlasu (vyhlazeno +1). */
-function overRepresented(own: World[], valuesOf: (w: World) => string[]): Array<{ id: string; c: number; score: number }> {
+function overRepresented(own: World[], valuesOf: (w: World) => string[]): Array<{ id: string; c: number; a: number; score: number }> {
   const all = new Map<string, number>();
   for (const w of kinPublished) for (const v of new Set(valuesOf(w))) all.set(v, (all.get(v) ?? 0) + 1);
   const mine = new Map<string, number>();
   for (const w of own) for (const v of new Set(valuesOf(w))) mine.set(v, (mine.get(v) ?? 0) + 1);
   return [...mine.entries()]
-    .map(([id, c]) => ({ id, c, score: (c + 1) / ((own.length * (all.get(id) ?? 0)) / kinPublished.length + 1) }))
+    .map(([id, c]) => ({ id, c, a: all.get(id) ?? 0, score: (c + 1) / ((own.length * (all.get(id) ?? 0)) / kinPublished.length + 1) }))
     .sort((a, b) => b.score - a.score || b.c - a.c || a.id.localeCompare(b.id));
 }
 
@@ -263,6 +262,8 @@ export function themeFacts(own: World[]): ThemeFacts {
           label: tech.label,
           c: top.c,
           n,
+          a: top.a,
+          total: kinPublished.length,
           href: `/poetika-svetu/#${top.id}`,
           ...(ring ? { ring: ring.label } : {}),
         });
@@ -275,6 +276,8 @@ export function themeFacts(own: World[]): ThemeFacts {
           label: type.label,
           c: top.c,
           n,
+          a: top.a,
+          total: kinPublished.length,
           href: `/galerie-triad/#${top.id}`,
         });
     }
@@ -339,7 +342,7 @@ export function themePageData(slug: string, base: string) {
   const own = published.filter((w) => w.themes.includes(slug)).sort(byArchetype);
   return {
     theme: { ...link(theme), question: theme.question, intro: theme.intro },
-    worlds: own.map((w) => toThemeWorld(w, slug, base)),
+    worlds: own.map((w) => toThemeWorld(w, base)),
     sea: themeSea(slug, new Set(own.map((w) => w.id))),
     spread: axisSpread(own),
     journeys: journeysFor(slug, base),
@@ -367,6 +370,8 @@ export function themesIndexData() {
       used.map((th) => th.slug),
       published,
     ),
+    // klíč barev archetypů nad rejstříkem (revize Témat 2026-12-12)
+    chapters: themeChapters.filter((c) => c.total > 0).map((c) => ({ id: c.id, short: c.short, accent: c.accent })),
     ...meetPairs(used),
   };
 }

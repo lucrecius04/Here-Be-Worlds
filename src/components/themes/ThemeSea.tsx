@@ -37,6 +37,7 @@ function textWidth(text: string, size: number, font: string, spacing = 0): numbe
 const depthPad = (i: { depth: number; myth: boolean }) => depthReach(i.depth, i.myth) * 0.5;
 const NAME_FONT = "italic 400 {px} 'Brygada 1918', Georgia, serif";
 const REGION_FONT = "400 {px} 'Cinzel Decorative', 'Brygada 1918', serif";
+const LABEL_FONT = "italic 400 {px} 'Source Serif 4', Georgia, serif";
 const hue = (accent: { light: string; dark: string }) => ({ '--th-hue-d': accent.dark }) as CSSProperties;
 
 /** Hladká křivka bodů (Catmull-Rom jako kubické Bézierovy úseky). */
@@ -113,6 +114,31 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
     return smoothD(offsetLine(pts, -13 * u));
   }, [sea.current, sea.labelLeg, u]);
 
+  // kam jméno proudu dosáhne: body podél úseku (překážky pro jména) a zda se vejde celé; nevejde-li se, nekreslí se
+  const labelGeo = useMemo(() => {
+    const boxes: Array<[number, number, number, number]> = [];
+    const leg = sea.current[sea.labelLeg];
+    if (!leg || !mounted) return { boxes, fits: false };
+    const pts = offsetLine(leg[0][0] <= leg[leg.length - 1][0] ? leg : [...leg].reverse(), -13 * u);
+    const ls = 14 * u;
+    const lw = textWidth(theme.name, ls, LABEL_FONT, 0.56 * u);
+    const acc = [0];
+    for (let k = 1; k < pts.length; k += 1) acc.push(acc[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+    const total = acc[acc.length - 1];
+    // s rezervou: vyhlazená křivka je kratší než lomená čára a písmo se v canvasu může měřit užší
+    if (lw > total * 0.92) return { boxes, fits: false };
+    for (let d = total / 2 - lw / 2; d <= total / 2 + lw / 2; d += ls * 0.5) {
+      let k = 1;
+      while (k < acc.length - 1 && acc[k] < d) k += 1;
+      const f = acc[k] === acc[k - 1] ? 0 : (d - acc[k - 1]) / (acc[k] - acc[k - 1]);
+      const x = pts[k - 1][0] + (pts[k][0] - pts[k - 1][0]) * f;
+      const y = pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * f;
+      boxes.push([x - ls * 0.45, y - ls * 0.8, x + ls * 0.45, y + ls * 0.3]);
+    }
+    return { boxes, fits: true };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sea.current, sea.labelLeg, u, theme.name, mounted, fontsReady]);
+
   const one = highlight.size === 1 ? [...highlight][0] : null;
 
   // jména ostrovů s tématem: pod ostrovem, a když se tam srazí s jiným jménem nebo ostrovem, nad ním nebo vedle;
@@ -123,6 +149,8 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
     if (!mounted) return { names: out, boxes };
     const size = 13 * u;
     const pad = 2.5 * u;
+    // jméno proudu je překážka pro jména ostrovů (2026-12-12, revize Témat: u Objevování se křížilo s Outer Wilds)
+    boxes.push(...labelGeo.boxes);
     const overlaps = (b: [number, number, number, number], o: [number, number, number, number]) =>
       b[0] < o[2] + pad && b[2] > o[0] - pad && b[1] < o[3] + pad && b[3] > o[1] - pad;
     const hit = (b: [number, number, number, number]) =>
@@ -163,7 +191,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
       });
     return { names: out, boxes };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mounted, fontsReady, lit, shapes, u, locale, vx, vy, vw, vh]);
+  }, [mounted, fontsReady, lit, shapes, u, locale, vx, vy, vw, vh, labelGeo]);
 
   // jména krajů jen tlumeně a jen tam, kde se vejdou celá a nepřekryjí ostrov s tématem ani jméno ostrova
   const regionsShown = useMemo(() => {
@@ -245,16 +273,6 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
                   ))}
                 </g>
               ))}
-              {labelD ? (
-                <>
-                  <path id={`th-sea-label-${theme.slug}`} d={labelD} fill="none" />
-                  <text className="th-sea__label">
-                    <textPath href={`#th-sea-label-${theme.slug}`} startOffset="50%">
-                      {theme.name}
-                    </textPath>
-                  </text>
-                </>
-              ) : null}
             </g>
 
             {/* ostrovy s tématem: linky hloubky, pobřeží, jméno; odkaz na stránku světa */}
@@ -292,6 +310,20 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
                 </a>
               );
             })}
+            {/* jméno proudu nad ostrovy, aby ho jejich linky hloubky nepřekryly (revize Témat 2026-12-12) */}
+            <g className="th-sea__current th-sea__current--label" aria-hidden="true">
+            {labelD && labelGeo.fits ? (
+              <>
+                <path id={`th-sea-label-${theme.slug}`} d={labelD} fill="none" />
+                <text className="th-sea__label">
+                  <textPath href={`#th-sea-label-${theme.slug}`} startOffset="50%">
+                    {theme.name}
+                  </textPath>
+                </text>
+              </>
+            ) : null}
+            </g>
+
             <g className="th-sea__names" aria-hidden="true">
               {lit.map((i) => {
                 const at = nameAt(i.id);

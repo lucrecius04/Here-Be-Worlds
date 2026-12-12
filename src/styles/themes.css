@@ -2322,25 +2322,8 @@ html[data-theme='dark'] .th-card__art img {
   text-wrap: pretty;
 }
 
-.th-card__journey {
-  margin: auto 0 0;
-  padding-top: 0.7rem;
-  font-family: var(--font-label);
-  font-style: italic;
-  font-size: 0.875rem;
-  color: var(--color-ink-muted);
-}
 
-.th-card__journey a {
-  color: var(--color-ink);
-  text-decoration: none;
-  border-bottom: 1px dotted currentColor;
-}
 
-.th-card__journey a:hover,
-.th-card__journey a:focus-visible {
-  color: var(--color-accent);
-}
 
 @media (max-width: 1200px) {
   .th-cards {
@@ -2379,9 +2362,6 @@ html[data-theme='dark'] .th-card__art img {
     line-height: 1.4;
   }
 
-  .th-card__journey {
-    font-size: 0.8125rem;
-  }
 }
 
 /* ---------- Čtvrté kolo Témat (2026-12-12, majitel): Téma dne v hlavičce rejstříku, legenda a výpis dvojice
@@ -2508,5 +2488,186 @@ html[data-theme='dark'] .th-card__art img {
   .th-matrix > .th-pairs {
     max-width: none;
     margin-top: 0;
+  }
+}
+
+/* ---------- Revize Témat (2026-12-12, majitel: „vše“): klíč barev v rejstříku, zastavený výpis dvojice, archetypy
+   bez světů bledě a jako přepínač zvýraznění karet, světy na telefonu po šesti, Málokdy vedle tabulky ---------- */
+
+/* klíč barev archetypů nad rejstříkem */
+.th-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.35rem;
+  margin: 0 0 1.75rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.th-key span {
+  --th-hue: var(--th-hue-l);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+html[data-theme='dark'] .th-key span {
+  --th-hue: var(--th-hue-d);
+}
+
+.th-key i {
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--th-hue);
+}
+
+/* zastavený výpis dvojice: políčko s tušovým rámem, výpis s křížkem */
+.th-matrix__cell {
+  cursor: pointer;
+}
+
+.th-matrix__cell.is-pinned {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -1px;
+}
+
+.th-pair {
+  position: relative;
+}
+
+.th-pair__close {
+  position: absolute;
+  top: -0.35rem;
+  right: -0.35rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 0;
+  background: none;
+  font: 400 1.35rem/1 var(--font-sans);
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.th-pair__close:hover,
+.th-pair__close:focus-visible {
+  color: var(--color-accent);
+}
+
+.th-pair.is-pinned .th-pair__names {
+  padding-right: 1.6rem;
+}
+
+/* archetypy bez světů jen bledě, obsazené jako přepínač zvýraznění karet */
+.th-data .th-arch__row.is-empty {
+  opacity: 0.38;
+}
+
+.th-data button.th-arch__name {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted color-mix(in srgb, var(--color-ink) 45%, transparent);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.th-data button.th-arch__name:hover,
+.th-data button.th-arch__name:focus-visible,
+.th-data .th-arch__row.is-picked button.th-arch__name {
+  color: var(--color-accent);
+  border-bottom-color: currentColor;
+}
+
+.th-data .th-arch__row.is-picked button.th-arch__name {
+  font-weight: 700;
+}
+
+.th-data .th-arch__row.is-off:not(.is-empty) {
+  opacity: 0.55;
+}
+
+.th-card {
+  transition: opacity 0.25s ease;
+}
+
+.th-card.is-off {
+  opacity: 0.22;
+}
+
+.th-card.is-off:hover,
+.th-card.is-off:focus-within {
+  opacity: 0.7;
+}
+
+/* Víc než jinde: srovnání s celým atlasem drobně pod počtem */
+.th-tile__atlas {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+/* tlačítko Ukázat všech N světů jen na telefonu */
+.th-cards__more {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .th-cards:not(.is-all) .th-card.is-extra {
+    display: none;
+  }
+
+  .th-cards__more {
+    display: inline-flex;
+    margin-top: 1.75rem;
+  }
+}
+
+/* Potkávají se: tabulka vlevo, Málokdy ve stejném světě vpravo */
+.th-meetwrap {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem) minmax(12rem, 18rem);
+  gap: 1.5rem 3.5rem;
+  align-items: start;
+}
+
+.th-meetwrap .th-meetlist {
+  max-width: none;
+}
+
+.th-meetwrap .th-apart {
+  max-width: none;
+  margin: 0;
+  padding-top: 0.15rem;
+}
+
+.th-meetwrap .th-apart__label {
+  margin: 0 0 0.55rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--color-ink);
+  font-size: 0.9375rem;
+}
+
+.th-meetwrap .th-apart ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.th-meetwrap .th-apart li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 900px) {
+  .th-meetwrap {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -56,6 +56,8 @@ function ArtImage({ image }: { image: TrailImage }) {
 
 /** Putování, která se ukážou hned; ostatní pod „Další putování (N)“ (2026-12-12, rozbor Témat T4). */
 const JOURNEYS_FIRST = 3;
+/** Telefon: světy, které se ukážou hned; ostatní pod „Ukázat všech N světů“ (revize Témat 2026-12-12). */
+const WORLDS_FIRST = 6;
 
 export const hueVars = (accent: { light: string; dark: string }) =>
   ({ '--th-hue-l': accent.light, '--th-hue-d': accent.dark }) as CSSProperties;
@@ -66,6 +68,10 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
   const [active, setActive] = useState<string | null>(null);
   const [activeChapter, setActiveChapter] = useState<string | null>(null);
   const [allJourneys, setAllJourneys] = useState(false);
+  // klik na archetyp v Podobě tématu zvýrazní jeho světy v kartách (revize Témat 2026-12-12)
+  const [pickChapter, setPickChapter] = useState<string | null>(null);
+  // telefon: napoprvé jen prvních šest světů
+  const [allWorlds, setAllWorlds] = useState(false);
   const chapterShort = (id: string) => t(chapters.find((c) => c.id === id)?.short ?? { cs: id, en: id }, locale);
   const present = chapters.filter((c) => worlds.some((w) => w.chapterId === c.id));
   const zz = (n: number) => (locale === 'cs' ? zPrep(n) : 'of');
@@ -74,7 +80,11 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
   const worldName = (id: string) => t(worlds.find((w) => w.id === id)?.title ?? { cs: id, en: id }, locale);
   const overKey = { sin: 'themesPage.overSin', dilemma: 'themesPage.overDilemma', poetics: 'themesPage.overPoetics' } as const;
   const lit = new Set(
-    active ? [active] : activeChapter ? worlds.filter((w) => w.chapterId === activeChapter).map((w) => w.id) : [],
+    active
+      ? [active]
+      : activeChapter || pickChapter
+        ? worlds.filter((w) => w.chapterId === (activeChapter ?? pickChapter)).map((w) => w.id)
+        : [],
   );
 
   const stats = [
@@ -121,15 +131,30 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
                   .filter((c) => c.total > 0)
                   .map((c) => {
                     const n = worlds.filter((w) => w.chapterId === c.id).length;
+                    const picked = pickChapter === c.id;
                     return (
                       <li
                         key={c.id}
-                        className={`th-arch__row${n ? '' : ' is-empty'}`}
+                        className={`th-arch__row${n ? '' : ' is-empty'}${picked ? ' is-picked' : ''}${pickChapter && !picked ? ' is-off' : ''}`}
                         style={hueVars(c.accent)}
                         onMouseEnter={() => n && setActiveChapter(c.id)}
                         onMouseLeave={() => setActiveChapter(null)}
                       >
-                        <span className="th-arch__name">{t(c.short, locale)}</span>
+                        {n ? (
+                          <button
+                            type="button"
+                            className="th-arch__name"
+                            aria-pressed={picked}
+                            onClick={() => {
+                              setPickChapter(picked ? null : c.id);
+                              if (!picked) setAllWorlds(true);
+                            }}
+                          >
+                            {t(c.short, locale)}
+                          </button>
+                        ) : (
+                          <span className="th-arch__name">{t(c.short, locale)}</span>
+                        )}
                         <span
                           className="th-arch__cells"
                           role="img"
@@ -179,6 +204,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
                         {fill('themesPage.overCount', { c: o.c, z: zz(o.n), n: o.n })}
                         {o.ring ? ` · ${uiT('themesPage.ringWord', locale)} ${t(o.ring, locale)}` : ''}
                       </span>
+                      <span className="th-tile__atlas">{fill('themesPage.overAtlas', { a: o.a, z: zz(o.total), t: o.total })}</span>
                     </a>
                   </li>
                 ))}
@@ -205,13 +231,13 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
         </h2>
         {/* třetí podoba (2026-12-12, majitel: obrázek o dost větší, světů bývá málo): karty v jedné mřížce v pořadí
             archetypů, nahoře kresba, linka a štítek v barvě archetypu */}
-        <ul className="th-cards">
-          {present.flatMap((c) => worlds.filter((w) => w.chapterId === c.id)).map((w) => {
+        <ul className={`th-cards${allWorlds || worlds.length <= WORLDS_FIRST ? ' is-all' : ''}${pickChapter ? ' has-pick' : ''}`}>
+          {present.flatMap((c) => worlds.filter((w) => w.chapterId === c.id)).map((w, k) => {
             const href = withBase(base, `/worlds/${w.id}/`);
             return (
               <li
                 key={w.id}
-                className={`th-card${w.image ? ' has-image' : ''}${active === w.id ? ' is-on' : ''}`}
+                className={`th-card${w.image ? ' has-image' : ''}${active === w.id ? ' is-on' : ''}${k >= WORLDS_FIRST ? ' is-extra' : ''}${pickChapter && w.chapterId !== pickChapter ? ' is-off' : ''}`}
                 style={hueVars(w.accent)}
                 onMouseEnter={() => setActive(w.id)}
                 onMouseLeave={() => setActive(null)}
@@ -230,16 +256,16 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
                   </a>
                 </p>
                 <p className="th-card__core">{t(w.core, locale)}</p>
-                {w.journey ? (
-                  <p className="th-card__journey">
-                    {uiT('themesPage.inJourney', locale)}{' '}
-                    <a href={withBase(base, `/putovani/${w.journey.slug}/`)}>{uiT(w.journey.nameKey, locale)}</a>
-                  </p>
-                ) : null}
               </li>
             );
           })}
         </ul>
+        {!allWorlds && worlds.length > WORLDS_FIRST ? (
+          <button type="button" className="th-journeys__more th-cards__more" onClick={() => setAllWorlds(true)}>
+            <span className="th-journeys__plus" aria-hidden="true" />
+            {uiT('themesPage.allWorlds', locale).replace('{n}', String(worlds.length))}
+          </button>
+        ) : null}
         {/* tónová křivka kreseb ve světlém motivu jako v atlasu: krémový papír do bílé, po multiply splyne s papírem */}
         <svg className="th-tone" aria-hidden="true" focusable="false">
           <filter id="th-image-tone" colorInterpolationFilters="sRGB">
@@ -320,6 +346,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
           </h2>
           {/* T5, druhá podoba (2026-12-12, majitel): témata, jejichž světy nesou i toto téma; čtverečky = světy toho
               tématu, plné = společné, řazeno podle toho, jak velká část jich je společná */}
+          <div className="th-meetwrap">
           {meet.together.length ? (
             <table className="th-meetlist">
               <thead>
@@ -357,17 +384,20 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
               </tbody>
             </table>
           ) : null}
+          {/* vedle tabulky (revize Témat 2026-12-12: vpravo bylo prázdno) */}
           {meet.apart.length ? (
-            <p className="th-apart">
-              <span className="th-apart__label">{uiT('themesPage.apartLabel', locale)}</span>{' '}
-              {meet.apart.map((m, k) => (
-                <span key={m.slug}>
-                  {k ? (k === meet.apart.length - 1 && locale === 'cs' ? ' a ' : ', ') : ''}
-                  <a href={withBase(base, `${THEMES_PATH}${m.page}/`)}>{t(m.label, locale)}</a>
-                </span>
-              ))}
-            </p>
+            <div className="th-apart">
+              <p className="th-apart__label">{uiT('themesPage.apartLabel', locale).replace(/:$/, '')}</p>
+              <ul>
+                {meet.apart.map((m) => (
+                  <li key={m.slug}>
+                    <a href={withBase(base, `${THEMES_PATH}${m.page}/`)}>{t(m.label, locale)}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : null}
+          </div>
         </section>
       ) : null}
 
