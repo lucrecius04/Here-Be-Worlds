@@ -19,7 +19,8 @@ Rozbor „Témata — rozbor a návrhy“ v Claude Docs (https://claude.ai/artif
 5. Skrytou oblohu na stránkách témat smazat: hotovo v dávce A.
 - **Dávka A hotová (2026-12-12):** jména na Moři v hlavičce bez srážek (canvas měří skutečné písmo, kraje nepřekryjí ostrov s tématem ani jméno; dnes skrytá jen Inscryption u Identity a Elden Ring u Moci, ukážou se při najetí), klepnutí na ostrov na telefonu ukáže jméno, druhé otevře svět, Dál v atlasu s předchozím a dalším tématem, z legendy Proudů na Moři odkaz „O tématu …“, putování menší a napoprvé tři, obloha i `ThemeSky.tsx` smazané. Oprava rozboru: putování na telefonu kresby měla (velké přes celou šířku), teď jsou malé vlevo.
 - **Dávka B hotová (2026-12-12):** rejstřík má v hlavičce Moře se všemi proudy (najetí na téma rozsvítí jeho proud), čtverečky po archetypech se jménem při najetí, na telefonu hustší položky. Věta „Převládá archetyp …“ v rejstříku vynechaná: u 14 z 20 témat by zněla „Napříč atlasem“, patří až do desky Z dat atlasu na stránce tématu.
-- **Dál:** C data (R4, T2, T5), D světy po archetypech (T3), E výklady (T1), kontrola zařazení témat, zadání pro Gemini (věty svět × téma).
+- **Dávka C hotová (2026-12-12):** setkání témat se měří proti náhodě (`meetScore` v `themes.ts`, vyhlazení +2, aby dvě drobná témata nevypadala jako silné setkání), mřížka v rejstříku s plnými a prázdnými kruhy, Drží se spolu a Míjejí se, na stránce tématu deska Podoba tématu (archetypy, souřadnice, víc než jinde v atlasu, nejvzdálenější světy) a nové Potkává se s.
+- **Dál:** D světy po archetypech (T3), E výklady (T1), kontrola zařazení témat, zadání pro Gemini (věty svět × téma).
 
 ## Poetika světů: hotovo (2026-12-12)
 

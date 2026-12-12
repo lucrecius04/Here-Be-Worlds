@@ -1311,3 +1311,331 @@ html[data-theme='dark'] .th-journey__img img {
     display: none;
   }
 }
+
+/* ---------- Dávka C rozboru Témat (2026-12-12): data ---------- */
+
+/* značka setkání: plný kruh v akcentu = častěji než náhodou, prázdný = vzácněji, tečka = jako náhodou */
+.th-meet {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  overflow: visible;
+}
+
+.th-meet.is-more circle {
+  fill: var(--color-accent);
+}
+
+.th-meet.is-less circle {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.3;
+}
+
+.th-meet.is-even circle {
+  fill: var(--color-ink-muted);
+}
+
+/* R4: mřížka a vedle ní Drží se spolu / Míjejí se */
+.th-matrix__layout {
+  display: grid;
+  grid-template-columns: auto minmax(16rem, 1fr);
+  gap: 2.5rem 3.5rem;
+  align-items: start;
+}
+
+.th-matrix__info {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.th-matrix__legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  align-items: center;
+}
+
+.th-matrix__legend > span {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.th-matrix__hatch {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--color-line);
+  background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, var(--color-line) 70%, transparent) 3px 4px);
+}
+
+.th-matrix__table.has-focus .th-matrix__cell:not(.is-on) .th-meet {
+  opacity: 0.35;
+}
+
+.th-pairs {
+  display: grid;
+  gap: 2rem;
+  padding-top: 11.5rem;
+}
+
+.th-pairs .th-sub {
+  margin: 0 0 0.6rem;
+}
+
+.th-pairs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-ink);
+}
+
+.th-pairs li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.th-pairs__names {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.th-pairs__names a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.th-pairs__names a:hover,
+.th-pairs__names a:focus-visible {
+  color: var(--color-accent);
+}
+
+.th-pairs__worlds {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.th-pairs__never {
+  margin: 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 1200px) {
+  .th-matrix__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .th-pairs {
+    padding-top: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 3rem;
+  }
+
+  .th-pairs__never {
+    grid-column: 1 / -1;
+  }
+}
+
+/* T2: Podoba tématu jako deska hned pod hlavičkou */
+.th-data__card {
+  padding: 1.5rem 1.75rem 1.75rem;
+  background: var(--color-band);
+  border-top: 3px solid var(--color-ink);
+}
+
+.th-data .th-arch,
+.th-data .th-range {
+  border-top-color: color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+
+.th-data .th-arch__row {
+  border-bottom-color: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  padding: 0.4rem 0;
+}
+
+.th-data .th-arch__cells i {
+  background: color-mix(in srgb, var(--color-ink) 10%, transparent);
+}
+
+.th-data .th-arch__cells i.is-on {
+  background: var(--th-hue);
+}
+
+.th-data__line {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+.th-data__more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem 4rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+
+.th-data__over dl {
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.th-data__over dl > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.th-data__over dt {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.th-data__over dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  align-items: baseline;
+}
+
+.th-data__over dd a,
+.th-data__bridge {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 1px dotted color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+.th-data__over dd span {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.th-data__bridge i {
+  font-family: var(--font-label);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  color: var(--color-accent);
+}
+
+.th-data__over dd a:hover,
+.th-data__over dd a:focus-visible,
+.th-data__bridge:hover,
+.th-data__bridge:focus-visible {
+  color: var(--color-accent);
+  border-bottom-color: currentColor;
+}
+
+.th-data__far .th-sub {
+  margin: 0 0 0.55rem;
+}
+
+/* T5: Potkává se s, značka setkání místo čtverečků */
+.th-neigh--meet .th-neigh__row {
+  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+}
+
+.th-neigh--meet .th-neigh__n {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+}
+
+.th-apart {
+  max-width: 52rem;
+  margin: 1rem 0 0;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.th-apart__label {
+  font-family: var(--font-label);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+.th-apart a {
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 1px dotted color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+.th-apart a:hover,
+.th-apart a:focus-visible {
+  color: var(--color-accent);
+  border-bottom-color: currentColor;
+}
+
+@media (max-width: 760px) {
+  /* telefon: mřížka zůstává skrytá, ukáže se jen Drží se spolu a Míjejí se */
+  .th-matrix {
+    display: block;
+  }
+
+  .th-matrix__info,
+  .th-matrix__wrap {
+    display: none;
+  }
+
+  .th-pairs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .th-data__card {
+    padding: 1.1rem 1rem 1.25rem;
+    margin: 0 calc(-1 * var(--gutter));
+  }
+
+  .th-data__more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .th-data__over dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+
+  .th-neigh--meet .th-neigh__row {
+    grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+  }
+
+  /* archetypy v desce na jednom řádku: název, čtverečky, počet */
+  .th-data .th-arch__row {
+    grid-template-columns: 6.25rem minmax(0, 1fr) auto;
+    gap: 0.6rem;
+  }
+
+  .th-data .th-arch__cells {
+    grid-column: auto;
+    grid-row: auto;
+    gap: 2px;
+  }
+
+  .th-data .th-arch__cells i {
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+}

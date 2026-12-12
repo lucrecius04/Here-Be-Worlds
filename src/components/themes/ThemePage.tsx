@@ -5,7 +5,9 @@ import { countWord, t, uiT, worldsCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import type { AxisSpread } from '../../lib/chapter-portrait';
-import type { ThemeChapter, ThemeJourney, ThemeLink, ThemeSeaData, ThemeWorld } from '../../lib/theme-pages';
+import type { ThemeChapter, ThemeFacts, ThemeJourney, ThemeLink, ThemeMeetRow, ThemeSeaData, ThemeWorld } from '../../lib/theme-pages';
+import { zPrep } from '../triads/insight';
+import MeetMark from './MeetMark';
 import { THEMES_PATH } from '../../lib/themes';
 import AxisRange from '../discovery/AxisRange';
 import ThemeSea from './ThemeSea';
@@ -22,7 +24,10 @@ type Props = {
   spread: AxisSpread | null;
   atlasMean: Record<string, number>;
   journeys: ThemeJourney[];
-  neighbours: Array<ThemeLink & { shared: number }>;
+  /** deska Podoba tématu: věty z dat (2026-12-12, rozbor Témat T2) */
+  facts: ThemeFacts;
+  /** Potkává se s: nad očekávání a míjení (T5) */
+  meet: { together: ThemeMeetRow[]; apart: ThemeLink[] };
   /** předchozí a další téma v pořadí rejstříku (řádek Dál v atlasu) */
   prev: ThemeLink;
   next: ThemeLink;
@@ -34,7 +39,7 @@ const JOURNEYS_FIRST = 3;
 export const hueVars = (accent: { light: string; dark: string }) =>
   ({ '--th-hue-l': accent.light, '--th-hue-d': accent.dark }) as CSSProperties;
 
-export default function ThemePage({ base, theme, worlds, chapters, sea, spread, atlasMean, journeys, neighbours, prev, next }: Props) {
+export default function ThemePage({ base, theme, worlds, chapters, sea, spread, atlasMean, journeys, facts, meet, prev, next }: Props) {
   const locale = useLocale();
   // Najetí na svět nebo archetyp rozsvítí jeho ostrovy na Moři v hlavičce (dřív hvězdy na obloze).
   const [active, setActive] = useState<string | null>(null);
@@ -42,6 +47,22 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
   const [allJourneys, setAllJourneys] = useState(false);
   const chapterShort = (id: string) => t(chapters.find((c) => c.id === id)?.short ?? { cs: id, en: id }, locale);
   const present = chapters.filter((c) => worlds.some((w) => w.chapterId === c.id));
+  const zz = (n: number) => (locale === 'cs' ? zPrep(n) : 'of');
+  const fill = (key: string, vars: Record<string, string | number>) =>
+    Object.entries(vars).reduce((acc, [k, v]) => acc.replaceAll(`{${k}}`, String(v)), uiT(key, locale));
+  const num = (v: number) => (locale === 'cs' ? String(v).replace('.', ',') : String(v));
+  const worldName = (id: string) => t(worlds.find((w) => w.id === id)?.title ?? { cs: id, en: id }, locale);
+  const archLine = facts.home
+    ? fill('themesPage.factsHome', { arch: chapterShort(facts.home.chapter), c: facts.home.c, z: zz(facts.home.n), n: facts.home.n })
+    : facts.spread
+      ? facts.spread.k === facts.spread.total
+        ? uiT('themesPage.factsAll', locale)
+        : fill('themesPage.factsSpread', { k: facts.spread.k, z: zz(facts.spread.total), total: facts.spread.total })
+      : null;
+  const coordLine = facts.coord
+    ? fill('themesPage.factsCoord', { pole: t(facts.coord.pole, locale), m: num(facts.coord.mean), a: num(facts.coord.atlas) })
+    : null;
+  const overKey = { sin: 'themesPage.overSin', dilemma: 'themesPage.overDilemma', poetics: 'themesPage.overPoetics' } as const;
   const lit = new Set(
     active ? [active] : activeChapter ? worlds.filter((w) => w.chapterId === activeChapter).map((w) => w.id) : [],
   );
@@ -74,7 +95,94 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
         />
       </header>
 
-      <section className="th-section th-section--first" aria-labelledby="th-worlds">
+      {/* Podoba tématu jako deska hned pod hlavičkou: archetypy, souřadnice a věty z dat (2026-12-12, rozbor Témat T2) */}
+      <section className="th-section th-section--first th-shape th-data" aria-labelledby="th-shape">
+        <h2 className="th-section__title" id="th-shape">
+          {uiT('themesPage.shape', locale)}
+        </h2>
+        <div className="th-data__card">
+          <div className="th-shape__grid">
+            <div>
+              <h3 className="th-sub">{uiT('themesPage.archetypes', locale)}</h3>
+              {archLine ? <p className="th-data__line">{archLine}</p> : null}
+              <ul className="th-arch">
+                {chapters
+                  .filter((c) => c.total > 0)
+                  .map((c) => {
+                    const n = worlds.filter((w) => w.chapterId === c.id).length;
+                    return (
+                      <li
+                        key={c.id}
+                        className={`th-arch__row${n ? '' : ' is-empty'}`}
+                        style={hueVars(c.accent)}
+                        onMouseEnter={() => n && setActiveChapter(c.id)}
+                        onMouseLeave={() => setActiveChapter(null)}
+                      >
+                        <span className="th-arch__name">{t(c.short, locale)}</span>
+                        <span
+                          className="th-arch__cells"
+                          role="img"
+                          aria-label={uiT('themesPage.ofArchetype', locale).replace('{n}', String(n)).replace('{total}', String(c.total))}
+                        >
+                          {Array.from({ length: c.total }, (_, k) => (
+                            <i key={k} className={k < n ? 'is-on' : undefined} />
+                          ))}
+                        </span>
+                        <span className="th-arch__n" aria-hidden="true">
+                          {n} / {c.total}
+                        </span>
+                      </li>
+                    );
+                  })}
+              </ul>
+            </div>
+            {spread ? (
+              <div>
+                <h3 className="th-sub">{uiT('themesPage.coordinates', locale)}</h3>
+                {coordLine ? <p className="th-data__line">{coordLine}</p> : null}
+                <div className="th-range">
+                  <AxisRange spread={spread} locale={locale} reference={atlasMean} />
+                </div>
+                <p className="th-legend" aria-hidden="true">
+                  <span className="th-legend__mark" /> {uiT('themesPage.legendTheme', locale)}
+                  <span className="th-legend__ref" /> {uiT('themesPage.legendAtlas', locale)}
+                  <a href={withBase(base, '/notes/#stupnice')}>{uiT('themesPage.coordinatesHelp', locale)}</a>
+                </p>
+              </div>
+            ) : null}
+          </div>
+          {facts.over.length || facts.far ? (
+            <div className="th-data__more">
+              {facts.over.length ? (
+                <div className="th-data__over">
+                  <h3 className="th-sub">{uiT('themesPage.overTitle', locale)}</h3>
+                  <dl>
+                    {facts.over.map((o) => (
+                      <div key={o.part}>
+                        <dt>{uiT(overKey[o.part], locale)}</dt>
+                        <dd>
+                          <a href={withBase(base, o.href)}>{t(o.label, locale)}</a>
+                          <span>{fill('themesPage.overCount', { c: o.c, z: zz(o.n), n: o.n })}</span>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ) : null}
+              {facts.far ? (
+                <div className="th-data__far">
+                  <h3 className="th-sub">{uiT('themesPage.farTitle', locale)}</h3>
+                  <a className="th-data__bridge" href={withBase(base, `/compare/?w=${facts.far.a},${facts.far.b}`)}>
+                    {joinList([worldName(facts.far.a), worldName(facts.far.b)], locale)} <i>{uiT('themesPage.farCompare', locale)}</i>
+                  </a>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="th-section" aria-labelledby="th-worlds">
         <h2 className="th-section__title" id="th-worlds">
           {uiT('themesPage.worlds', locale)}
         </h2>
@@ -99,60 +207,6 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="th-section th-shape" aria-labelledby="th-shape">
-        <h2 className="th-section__title" id="th-shape">
-          {uiT('themesPage.shape', locale)}
-        </h2>
-        <div className="th-shape__grid">
-          <div>
-            <h3 className="th-sub">{uiT('themesPage.archetypes', locale)}</h3>
-            <ul className="th-arch">
-              {chapters
-                .filter((c) => c.total > 0)
-                .map((c) => {
-                  const n = worlds.filter((w) => w.chapterId === c.id).length;
-                  return (
-                    <li
-                      key={c.id}
-                      className={`th-arch__row${n ? '' : ' is-empty'}`}
-                      style={hueVars(c.accent)}
-                      onMouseEnter={() => n && setActiveChapter(c.id)}
-                      onMouseLeave={() => setActiveChapter(null)}
-                    >
-                      <span className="th-arch__name">{t(c.short, locale)}</span>
-                      <span
-                        className="th-arch__cells"
-                        role="img"
-                        aria-label={uiT('themesPage.ofArchetype', locale).replace('{n}', String(n)).replace('{total}', String(c.total))}
-                      >
-                        {Array.from({ length: c.total }, (_, k) => (
-                          <i key={k} className={k < n ? 'is-on' : undefined} />
-                        ))}
-                      </span>
-                      <span className="th-arch__n" aria-hidden="true">
-                        {n} / {c.total}
-                      </span>
-                    </li>
-                  );
-                })}
-            </ul>
-          </div>
-          {spread ? (
-            <div>
-              <h3 className="th-sub">{uiT('themesPage.coordinates', locale)}</h3>
-              <div className="th-range">
-                <AxisRange spread={spread} locale={locale} reference={atlasMean} />
-              </div>
-              <p className="th-legend" aria-hidden="true">
-                <span className="th-legend__mark" /> {uiT('themesPage.legendTheme', locale)}
-                <span className="th-legend__ref" /> {uiT('themesPage.legendAtlas', locale)}
-                <a href={withBase(base, '/notes/#stupnice')}>{uiT('themesPage.coordinatesHelp', locale)}</a>
-              </p>
-            </div>
-          ) : null}
-        </div>
       </section>
 
       {journeys.length ? (
@@ -215,34 +269,38 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
         </section>
       ) : null}
 
-      {neighbours.length ? (
+      {meet.together.length || meet.apart.length ? (
         <section className="th-section" aria-labelledby="th-neighbours">
           <h2 className="th-section__title" id="th-neighbours">
             {uiT('themesPage.neighbours', locale)}
           </h2>
-          <ul className="th-neigh">
-            {neighbours.map((n) => (
-              <li key={n.slug} className="th-neigh__row">
-                <a className="th-neigh__name" href={withBase(base, `${THEMES_PATH}${n.page}/`)}>
-                  {t(n.label, locale)}
-                </a>
-                <span
-                  className="th-neigh__cells"
-                  role="img"
-                  aria-label={uiT('themesPage.sharedOf', locale)
-                    .replace('{n}', String(n.shared))
-                    .replace('{total}', worldsCountLabel(worlds.length, locale))}
-                >
-                  {worlds.map((w, k) => (
-                    <i key={w.id} className={k < n.shared ? 'is-on' : undefined} />
-                  ))}
+          {/* T5: témata, se kterými se potkává víc, než by odpovídalo velikosti obou (2026-12-12) */}
+          {meet.together.length ? (
+            <ul className="th-neigh th-neigh--meet">
+              {meet.together.map((m) => (
+                <li key={m.slug} className="th-neigh__row">
+                  <MeetMark n={m.n} score={m.score} />
+                  <a className="th-neigh__name" href={withBase(base, `${THEMES_PATH}${m.page}/`)}>
+                    {t(m.label, locale)}
+                  </a>
+                  <span className="th-neigh__n">
+                    {countWord(m.n, ['společný svět', 'společné světy', 'společných světů'], ['shared world', 'shared worlds'], locale)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {meet.apart.length ? (
+            <p className="th-apart">
+              <span className="th-apart__label">{uiT('themesPage.apartLabel', locale)}</span>{' '}
+              {meet.apart.map((m, k) => (
+                <span key={m.slug}>
+                  {k ? (k === meet.apart.length - 1 && locale === 'cs' ? ' a ' : ', ') : ''}
+                  <a href={withBase(base, `${THEMES_PATH}${m.page}/`)}>{t(m.label, locale)}</a>
                 </span>
-                <span className="th-neigh__n" aria-hidden="true">
-                  {n.shared} / {worlds.length}
-                </span>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </p>
+          ) : null}
         </section>
       ) : null}
 

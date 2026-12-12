@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import type { LocalizedString } from '../../schemas/world';
-import { t, uiT, worldsCountLabel } from '../../lib/i18n';
+import { countWord, t, uiT, worldsCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
-import { THEMES_PATH } from '../../lib/themes';
+import { THEMES_PATH, meetExpected, meetScore } from '../../lib/themes';
+import MeetMark from './MeetMark';
 import type { ThemeLink, ThemeSeaData, ThemesSeaData } from '../../lib/theme-pages';
 import { hueVars } from './ThemePage';
 import ThemeSea from './ThemeSea';
@@ -16,11 +17,23 @@ type IndexTheme = ThemeLink & {
   journeys: number;
 };
 
-type Props = { base: string; themes: IndexTheme[]; matrix: number[][]; sea: ThemesSeaData };
+type Pair = { a: ThemeLink; b: ThemeLink; n: number };
+type Props = {
+  base: string;
+  themes: IndexTheme[];
+  matrix: number[][];
+  sea: ThemesSeaData;
+  /** počet světů každého tématu (pořadí jako `themes`) a všech světů: z nich se počítá, kolik setkání by bylo náhodou */
+  counts: number[];
+  total: number;
+  together: Array<Pair & { worlds: LocalizedString[] }>;
+  apart: Pair[];
+  never: number;
+};
 
 const NO_HOVER = () => {};
 
-export default function ThemesIndex({ base, themes, matrix, sea }: Props) {
+export default function ThemesIndex({ base, themes, matrix, sea, counts, total, together, apart, never }: Props) {
   const locale = useLocale();
   // téma pod kurzorem: v seznamu i na Moři v hlavičce (2026-12-12, rozbor Témat R2)
   const [active, setActive] = useState<string | null>(null);
@@ -57,10 +70,15 @@ export default function ThemesIndex({ base, themes, matrix, sea }: Props) {
       : list.sort((a, b) => t(a.th.label, locale).localeCompare(t(b.th.label, locale), locale));
   }, [themes, sort, locale]);
 
-  const max = Math.max(1, ...matrix.flat());
   const href = (th: ThemeLink) => withBase(base, `${THEMES_PATH}${th.page}/`);
+  const num = (v: number) => (locale === 'cs' ? String(v).replace('.', ',') : String(v));
+  const shared = (n: number) => countWord(n, ['společný svět', 'společné světy', 'společných světů'], ['shared world', 'shared worlds'], locale);
   const pairLabel = (a: number, b: number) =>
-    `${t(themes[a].label, locale)} × ${t(themes[b].label, locale)} · ${worldsCountLabel(matrix[a][b], locale)}`;
+    uiT('themesPage.meetPair', locale)
+      .replace('{a}', t(themes[a].label, locale))
+      .replace('{b}', t(themes[b].label, locale))
+      .replace('{count}', shared(matrix[a][b]))
+      .replace('{e}', num(Math.round(meetExpected(counts[a], counts[b], total) * 10) / 10));
 
   return (
     <div className="th-page th-index">
@@ -134,9 +152,25 @@ export default function ThemesIndex({ base, themes, matrix, sea }: Props) {
         <h2 className="th-section__title" id="th-matrix">
           {uiT('themesPage.matrixTitle', locale)}
         </h2>
+        {/* R4 (2026-12-12): značka podle toho, jak moc se dvojice potkává častěji nebo vzácněji, než by odpovídalo velikosti obou témat */}
         <p className="th-matrix__info" aria-live="polite">
-          {cell ? pairLabel(cell[0], cell[1]) : uiT('themesPage.matrixHint', locale)}
+          {cell ? (
+            pairLabel(cell[0], cell[1])
+          ) : (
+            <span className="th-matrix__legend">
+              <span>
+                <MeetMark n={3} score={2.5} size={18} /> {uiT('themesPage.meetLegendMore', locale)}
+              </span>
+              <span>
+                <MeetMark n={1} score={0.4} size={18} /> {uiT('themesPage.meetLegendLess', locale)}
+              </span>
+              <span>
+                <i className="th-matrix__hatch" aria-hidden="true" /> {uiT('themesPage.meetLegendNever', locale)}
+              </span>
+            </span>
+          )}
         </p>
+        <div className="th-matrix__layout">
         <div className="th-matrix__wrap">
           <table className={`th-matrix__table${cell ? ' has-focus' : ''}`} onMouseLeave={() => setCell(null)}>
             <caption className="visually-hidden">{uiT('themesPage.matrixCaption', locale)}</caption>
@@ -171,13 +205,7 @@ export default function ThemesIndex({ base, themes, matrix, sea }: Props) {
                         onMouseEnter={() => setCell([i, j])}
                         title={pairLabel(i, j)}
                       >
-                        {n ? (
-                          <span
-                            className="th-matrix__dot"
-                            style={{ width: `${0.3 + 1.25 * Math.sqrt(n / max)}rem`, height: `${0.3 + 1.25 * Math.sqrt(n / max)}rem` }}
-                            aria-hidden="true"
-                          />
-                        ) : null}
+                        {n ? <MeetMark n={n} score={meetScore(n, counts[i], counts[j], total)} size={26} /> : null}
                         <span className="visually-hidden">{pairLabel(i, j)}</span>
                       </td>
                     );
@@ -186,6 +214,47 @@ export default function ThemesIndex({ base, themes, matrix, sea }: Props) {
               )))}
             </tbody>
           </table>
+        </div>
+        <aside className="th-pairs">
+          {together.length ? (
+            <div>
+              <h3 className="th-sub">{uiT('themesPage.togetherTitle', locale)}</h3>
+              <ul>
+                {together.map((p) => (
+                  <li key={`${p.a.slug}-${p.b.slug}`}>
+                    <p className="th-pairs__names">
+                      <a href={href(p.a)}>{t(p.a.label, locale)}</a> × <a href={href(p.b)}>{t(p.b.label, locale)}</a>
+                    </p>
+                    <p className="th-pairs__worlds">
+                      {shared(p.n)}: {p.worlds.map((w) => t(w, locale)).join(', ')}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {apart.length ? (
+            <div>
+              <h3 className="th-sub">{uiT('themesPage.apartTitle', locale)}</h3>
+              <ul>
+                {apart.map((p) => (
+                  <li key={`${p.a.slug}-${p.b.slug}`}>
+                    <p className="th-pairs__names">
+                      <a href={href(p.a)}>{t(p.a.label, locale)}</a> × <a href={href(p.b)}>{t(p.b.label, locale)}</a>
+                    </p>
+                    <p className="th-pairs__worlds">{uiT(p.n ? 'themesPage.apartOne' : 'themesPage.apartNone', locale)}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {never ? (
+            <p className="th-pairs__never">
+              {countWord(never, ['dvojice témat se nepotká', 'dvojice témat se nepotkají', 'dvojic témat se nepotká'], ['pair of themes never meets', 'pairs of themes never meet'], locale)}{' '}
+              {locale === 'cs' ? 'v žádném světě.' : 'in any world.'}
+            </p>
+          ) : null}
+        </aside>
         </div>
       </section>
     </div>

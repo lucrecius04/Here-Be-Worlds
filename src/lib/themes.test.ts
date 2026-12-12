@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { worlds } from './worlds';
-import { THEMES, neighbourThemes, themeBySlugPage, themePageSlug } from './themes';
+import { THEMES, meetKind, meetScore, neighbourThemes, themeBySlugPage, themeMeetings, themePageSlug } from './themes';
 
 describe('stránky témat', () => {
   it('každé téma má jedinečnou českou adresu bez diakritiky', () => {
@@ -28,5 +28,23 @@ describe('stránky témat', () => {
     const [first] = neighbourThemes('gods', published);
     const both = published.filter((w) => w.themes.includes('gods') && w.themes.includes(first.slug)).length;
     expect(first.shared).toBe(both);
+  });
+});
+
+describe('setkání témat (rozbor Témat R4, T5)', () => {
+  const published = worlds.filter((w) => !w.draft);
+  it('skóre je 1, když se témata potkávají přesně jako náhodou, a drží malá témata při zemi', () => {
+    expect(meetScore(2, 10, 10, 50)).toBeCloseTo(1);
+    // dva společné světy dvou malých témat nejsou silnější setkání než pět společných světů velkých
+    expect(meetKind(0, 0.3)).toBe('never');
+    expect(meetKind(3, 2)).toBe('more');
+    expect(meetKind(1, 0.5)).toBe('less');
+    expect(meetScore(2, 2, 2, 43)).toBeLessThan(meetScore(5, 7, 7, 43));
+  });
+  it('setkání sedí na počty společných světů', () => {
+    for (const m of themeMeetings('gods', published)) {
+      const both = published.filter((w) => w.themes.includes('gods') && w.themes.includes(m.slug)).length;
+      expect(m.n, m.slug).toBe(both);
+    }
   });
 });

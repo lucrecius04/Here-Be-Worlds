@@ -46,3 +46,30 @@ export function neighbourThemes(slug: string, worlds: World[]): Array<{ slug: st
 export function themeMatrix(slugs: string[], worlds: World[]): number[][] {
   return slugs.map((a) => slugs.map((b) => (a === b ? 0 : worlds.filter((w) => w.themes.includes(a) && w.themes.includes(b)).length)));
 }
+
+/**
+ * Jak moc se dvě témata potkávají nad očekávání (2026-12-12, rozbor Témat R4 a T5). Prostý počet společných světů
+ * ukazuje jen velikost témat (velká témata se potkávají vždy), proto se porovnává s tím, kolik společných světů by
+ * dvě témata měla náhodou: a · b / N. Skóre (n + 2) / (očekávané + 2) drží malá témata při zemi, aby dva společné
+ * světy dvou drobných témat nevypadaly silněji než pět společných světů dvou větších.
+ */
+export const meetExpected = (a: number, b: number, total: number) => (a * b) / total;
+export const meetScore = (n: number, a: number, b: number, total: number) => (n + 2) / (meetExpected(a, b, total) + 2);
+export type MeetKind = 'more' | 'even' | 'less' | 'never';
+export const meetKind = (n: number, score: number): MeetKind =>
+  n === 0 ? 'never' : score >= 1.15 ? 'more' : score <= 0.85 ? 'less' : 'even';
+/** Velikost značky setkání 0–1: jak daleko je skóre od náhody (dvojnásobek a víc = plná velikost). */
+export const meetSize = (score: number) => Math.min(1, Math.abs(Math.log(score)) / Math.log(2));
+
+export type ThemeMeeting = { slug: string; n: number; expected: number; score: number };
+
+/** Setkání tématu se všemi ostatními tématy (jen témata, která v atlasu nějaký svět má). */
+export function themeMeetings(slug: string, worlds: World[]): ThemeMeeting[] {
+  const size = (s: string) => worlds.filter((w) => w.themes.includes(s)).length;
+  const own = size(slug);
+  return THEMES.filter((th) => th.slug !== slug && size(th.slug) > 0).map((th) => {
+    const other = size(th.slug);
+    const n = worlds.filter((w) => w.themes.includes(slug) && w.themes.includes(th.slug)).length;
+    return { slug: th.slug, n, expected: meetExpected(own, other, worlds.length), score: meetScore(n, own, other, worlds.length) };
+  });
+}
