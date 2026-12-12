@@ -13,7 +13,8 @@ import { kinPublished } from './kin-worlds';
 import { affinityPercent, kinshipLevel, type KinshipLevel } from './compare';
 import { CHARACTER_FIELDS, chapterPageData, type OverItem } from './chapter-pages';
 import { NARR_RINGS, narrTools, techniqueOf } from './narrative-tools';
-import { archetypePoetics } from './archetype-poetics';
+import { archetypePoetics, atlasShares } from './archetype-poetics';
+import { historicalDepthOptions, spatialScopeOptions } from '../../data/meta/field-options';
 import { seaIslandBase } from './sea-geo';
 import { regionLines } from './sea-chart';
 import { atlasMean } from './theme-pages';
@@ -53,7 +54,15 @@ type FieldKey = (typeof COMPARE_FIELDS)[number][0];
 export type CharacterField = {
   field: FieldKey;
   label: string;
-  values: Array<{ label: LocalizedString; total: number; by: Record<string, Array<{ id: string; title: LocalizedString }>> }>;
+  values: Array<{ label: LocalizedString; total: number; by: Record<string, Array<{ id: string; title: LocalizedString }>>; rank: number }>;
+  /** přirozené pořadí pole: hloubka a dosah od nejmenšího, ostatní pole podle abecedy */
+  natural: 'scale' | 'alpha';
+};
+
+/** Pole se škálou (od nejmělčí / nejmenšího), pořadí z filtrů atlasu (`field-options.ts`). */
+const SCALES: Partial<Record<FieldKey, string[]>> = {
+  historicalDepth: historicalDepthOptions.map((o) => o.en),
+  spatialScope: spatialScopeOptions.map((o) => o.en),
 };
 
 export type KinCell = {
@@ -89,9 +98,15 @@ export type ArchSeaData = {
 /** délka paměti slovy v obou jazycích (formatDuration nese data Hlubiny, do prohlížeče nesmí) */
 const dur = (years: number): LocalizedString => ({ cs: formatDuration(years, 'cs'), en: formatDuration(years, 'en') });
 
-function median(values: number[]): number {
+/**
+ * Medián paměti (roky; světy jen s mýtickým časem se nepočítají). Při sudém počtu průměr dvou prostředních
+ * (2026-12-13, majitel: u Hororu vycházel horní z dvojice, 1 000 let, přitom tři ze čtyř světů leží níž).
+ */
+export function median(values: number[]): number {
   const s = values.filter((v) => v > 0).sort((a, b) => a - b);
-  return s.length ? s[Math.floor(s.length / 2)] : 0;
+  if (!s.length) return 0;
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
 
 function cards(): ArchCard[] {
@@ -128,13 +143,23 @@ function characterFields(): CharacterField[] {
     const map = new Map<string, CharacterField['values'][number]>();
     for (const w of published) {
       const v = w.metadata[field];
-      if (!map.has(v.en)) map.set(v.en, { label: { en: v.en, ...(v.cs ? { cs: v.cs } : {}) }, total: 0, by: {} });
+      if (!map.has(v.en)) map.set(v.en, { label: { en: v.en, ...(v.cs ? { cs: v.cs } : {}) }, total: 0, by: {}, rank: 0 });
       const row = map.get(v.en)!;
       row.total += 1;
       (row.by[w.chapterId] ??= []).push({ id: w.id, title: w.gameTitle });
     }
     const values = [...map.values()].sort((a, b) => b.total - a.total || (a.label.cs ?? a.label.en).localeCompare(b.label.cs ?? b.label.en, 'cs'));
-    return { field, label, values };
+    const scale = SCALES[field];
+    const natural = [...values].sort((a, b) => {
+      if (scale) {
+        const ia = scale.indexOf(a.label.en);
+        const ib = scale.indexOf(b.label.en);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || (a.label.cs ?? a.label.en).localeCompare(b.label.cs ?? b.label.en, 'cs');
+      }
+      return (a.label.cs ?? a.label.en).localeCompare(b.label.cs ?? b.label.en, 'cs');
+    });
+    natural.forEach((v, k) => (v.rank = k));
+    return { field, label, values, natural: (scale ? 'scale' : 'alpha') as 'scale' | 'alpha' };
   });
 }
 
@@ -206,6 +231,9 @@ export function archetypesPageData() {
   const atlasMedian = median(all.flatMap((c) => c.memory.map((m) => m.years)));
   return {
     cards: all.map((c) => ({ ...c, medianLabel: dur(c.median) })),
+    /** podíly nástrojů celého atlasu po kruzích: znak poetiky kreslí rozdíl proti nim */
+    poeticsAtlas: atlasShares(all.filter((c) => c.poetics).map((c) => ({ counts: c.poetics! }))),
+    rings: NARR_RINGS.map((r) => r.label),
     atlasMean: atlasMean as Record<AxisKey, number>,
     atlasMedian,
     atlasMedianLabel: dur(atlasMedian),

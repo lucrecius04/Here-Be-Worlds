@@ -941,3 +941,14 @@ html[data-theme='dark'] .ch-over li {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* znak poetiky proti celému atlasu (2026-12-13, majitel: půlkruhy byly u všech archetypů skoro stejné) */
+.ch-poetics__glyph.is-relative path.is-near {
+  stroke: color-mix(in srgb, var(--color-ink) 55%, transparent);
+}
+
+.ch-poetics__glyph.is-relative path.is-under,
+.ch-poetics__glyph.is-relative path.is-off {
+  stroke: color-mix(in srgb, var(--color-ink) 32%, transparent);
+  stroke-dasharray: 1.5 2.5;
+}

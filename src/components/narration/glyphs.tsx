@@ -44,20 +44,44 @@ export function SignatureGlyph({ counts, own, className = 'nv-sig' }: { counts: 
  * Poetika archetypu: šest půlkruhů jako podpis, tloušťka oblouku podle podílu nástrojů archetypu v kruhu
  * (druhé kolo rozboru Poetiky, 2026-12-11). Prázdný kruh jen tečkovaně.
  */
-export function ShareGlyph({ counts, own, titles, className = 'nv-share' }: { counts: number[]; own: number; titles?: string[]; className?: string }) {
+export function ShareGlyph({
+  counts,
+  own,
+  titles,
+  atlas,
+  className = 'nv-share',
+}: {
+  counts: number[];
+  own: number;
+  titles?: string[];
+  /**
+   * Podíly celého atlasu po kruzích (2026-12-13, majitel: půlkruhy vycházely u všech archetypů skoro stejně).
+   * S nimi znak kreslí rozdíl proti atlasu: kruh, kde má archetyp víc nástrojů než atlas, silně a tím silněji,
+   * čím víc; kruh jako v atlasu tence; kruh pod atlasem jen bledě.
+   */
+  atlas?: number[];
+  className?: string;
+}) {
   const cx = 60;
   const cy = 58;
   const total = counts.reduce((n, c) => n + c, 0) || 1;
+  const relative = (share: number, k: number) => {
+    const d = share - (atlas?.[k] ?? 0);
+    if (d >= 0.05) return { cls: ' is-over', width: Math.min(2 + d * 26, 7.4) };
+    if (d <= -0.05) return { cls: ' is-under', width: 1.2 };
+    return { cls: ' is-near', width: 1.6 };
+  };
   return (
-    <svg className={className} viewBox="0 0 120 62" aria-hidden="true">
+    <svg className={`${className}${atlas ? ' is-relative' : ''}`} viewBox="0 0 120 62" aria-hidden="true">
       {counts.map((n, k) => {
         const r = 9 + k * 8.4;
         const share = n / total;
+        const rel = atlas && n > 0 ? relative(share, k) : null;
         return (
           <path
             key={k}
-            className={`${n > 0 ? 'is-on' : 'is-off'}${k >= own ? ' is-own' : ''}`}
-            style={n > 0 ? { strokeWidth: Math.min(1 + share * 13, 7.4) } : undefined}
+            className={`${n > 0 ? 'is-on' : 'is-off'}${k >= own ? ' is-own' : ''}${rel ? rel.cls : ''}`}
+            style={n > 0 ? { strokeWidth: rel ? rel.width : Math.min(1 + share * 13, 7.4) } : undefined}
             d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
           >
             {titles ? <title>{titles[k]}</title> : null}

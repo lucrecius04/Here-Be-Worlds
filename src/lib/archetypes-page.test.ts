@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { archetypesPageData } from './archetypes-page';
+import { median, archetypesPageData } from './archetypes-page';
 import { chapters, worlds } from './worlds';
 
 const data = archetypesPageData();
@@ -30,5 +30,22 @@ describe('stránka Archetypy světů', () => {
   it('přesahy odpovídají světům s druhým archetypem a charakter počítá každý svět jednou', () => {
     expect(data.overlaps.length).toBe(published.filter((w) => w.secondaryChapterId && w.secondaryChapterId !== w.chapterId).length);
     for (const f of data.character) expect(f.values.reduce((n, v) => n + v.total, 0)).toBe(published.length);
+  });
+});
+
+describe('medián a pořadí hodnot (2026-12-13)', () => {
+  it('medián sudého počtu je průměr dvou prostředních, mýtický čas se nepočítá', () => {
+    expect(median([89, 107, 1000, 1000])).toBe(553.5);
+    expect(median([0, 5, 1, 3])).toBe(3);
+    expect(median([0])).toBe(0);
+  });
+
+  it('hloubka a dosah jdou od nejmenšího, ostatní pole abecedně', () => {
+    const d = archetypesPageData('');
+    const order = (f: string) => [...d.character.find((x) => x.field === f)!.values].sort((a, b) => a.rank - b.rank).map((v) => v.label.en);
+    expect(order('historicalDepth')[0]).toBe('Generational');
+    expect(order('spatialScope').at(-1)).toBe('Multiverse and multiple planes');
+    const cs = [...d.character.find((x) => x.field === 'sourceOfPower')!.values].sort((a, b) => a.rank - b.rank).map((v) => v.label.cs ?? v.label.en);
+    expect(cs).toEqual([...cs].sort((a, b) => a.localeCompare(b, 'cs')));
   });
 });

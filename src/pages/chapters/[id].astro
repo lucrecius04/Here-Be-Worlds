@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ChapterPage from '../../components/discovery/ChapterPage';
 import { chapters, worlds } from '../../lib/worlds';
 import { NARR_RINGS, OWN_FROM, narrTools, techniqueOf } from '../../lib/narrative-tools';
-import { archetypePoetics } from '../../lib/archetype-poetics';
+import { archetypePoetics, atlasShares } from '../../lib/archetype-poetics';
 import { atlasMemoryMedian, chapterPageData } from '../../lib/chapter-pages';
 
 export function getStaticPaths() {
@@ -19,8 +19,10 @@ const data = chapterPageData(chapter.id, base);
 // Poetika archetypu (druhé kolo rozboru Poetiky, C3): nástroje světů archetypu po šesti kruzích.
 const ringOfTool = narrTools.map((x) => ({ world: x.world, ring: techniqueOf(x.technique)?.family ?? '' }));
 const worldChapter = new Map(worlds.filter((w) => !w.draft).map((w) => [w.id, w.chapterId]));
-const poeticsData = archetypePoetics(ringOfTool, (w) => worldChapter.get(w), NARR_RINGS.map((r) => r.id), [chapter.id])[0];
-const poetics = poeticsData ? { ...poeticsData, own: OWN_FROM, rings: NARR_RINGS.map((r) => r.label) } : undefined;
+const allPoetics = archetypePoetics(ringOfTool, (w) => worldChapter.get(w), NARR_RINGS.map((r) => r.id), chapters.map((c) => c.id));
+const poeticsData = allPoetics.find((p) => p.id === chapter.id);
+// znak kreslí rozdíl proti celému atlasu (2026-12-13, majitel: půlkruhy byly u všech archetypů skoro stejné)
+const poetics = poeticsData ? { ...poeticsData, own: OWN_FROM, rings: NARR_RINGS.map((r) => r.label), atlas: atlasShares(allPoetics) } : undefined;
 const short = (chapter as { short?: { cs?: string; en: string } }).short ?? chapter.title;
 const label = chapter.title.cs ?? chapter.title.en;
 const names = data.worlds.slice(0, 4).map((w) => w.title.cs ?? w.title.en).join(', ');

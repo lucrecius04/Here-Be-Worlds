@@ -6,7 +6,7 @@ import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { featuredWorldIndex } from '../../lib/calendar';
 import { RingGlyph, ShareGlyph, SignatureGlyph } from './glyphs';
-import { archetypePoetics, topRing } from '../../lib/archetype-poetics';
+import { archetypePoetics, atlasShares, overRings } from '../../lib/archetype-poetics';
 import NarrSheet from './NarrSheet';
 import PoeticsCompass from './PoeticsCompass';
 import type { TrailImage } from '../../lib/trail-images';
@@ -942,6 +942,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
       ),
     [tools, byWorld, rings, chapters],
   );
+  const archAtlas = useMemo(() => atlasShares(archPoetics), [archPoetics]);
 
   /* ---------- mimo kruhy: vlastní pás, čtyři vlastnosti světa rozbalené ---------- */
   const outsideTools = familyTools(outside.id);
@@ -1479,7 +1480,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
           {archPoetics.map((a) => {
             const c = chapters.find((x) => x.id === a.id);
             const accent = worlds.find((w) => w.chapterId === a.id)?.accent;
-            const top = topRing(a.counts);
+            const over = overRings(a.counts, archAtlas);
             const own = a.counts.slice(ownFrom).reduce((n, x) => n + x, 0);
             const titles = rings.map((r, k) => `${t(r.label, locale)}: ${a.counts[k]} ${zPrep(a.total, locale)} ${a.total}`);
             return (
@@ -1491,9 +1492,11 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                 <a className="nv-arch__name" href={withBase(base, `/chapters/${a.id}/`)}>
                   {c ? t(c.short ?? c.title, locale) : a.id}
                 </a>
-                <ShareGlyph counts={a.counts} own={ownFrom} titles={titles} />
+                <ShareGlyph counts={a.counts} own={ownFrom} titles={titles} atlas={archAtlas} />
                 <p className="nv-arch__line">
-                  {fill(uiT('narrPage.archTop', locale), { ring: ringName(rings[top].id), c: String(a.counts[top]), z: zPrep(a.total, locale), n: String(a.total) })}
+                  {over.length
+                    ? fill(uiT('narrPage.archOver', locale), { rings: joinList(over.map((k) => ringName(rings[k].id)), locale) })
+                    : uiT('narrPage.archOverNone', locale)}
                 </p>
                 <p className="nv-arch__line">
                   {fill(uiT('narrPage.archOwn', locale), { c: String(own), z: zPrep(a.total, locale), n: String(a.total) })}

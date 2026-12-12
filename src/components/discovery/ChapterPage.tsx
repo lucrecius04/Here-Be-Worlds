@@ -20,7 +20,7 @@ import ChapterDeep from './ChapterDeep';
 import ThemeSea from '../themes/ThemeSea';
 import { ShareGlyph } from '../narration/glyphs';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
-import { topRing, zPrep } from '../../lib/archetype-poetics';
+import { overRings, zPrep } from '../../lib/archetype-poetics';
 import type { TrailImage } from '../../lib/trail-images';
 import '../../styles/themes.css';
 import '../../styles/deep-time.css';
@@ -35,7 +35,7 @@ type Props = {
   data: ChapterPageData;
   atlasMedian: number;
   /** Poetika archetypu: nástroje světů po šesti kruzích (od slova k hráči). */
-  poetics?: { counts: number[]; total: number; own: number; rings: LocalizedString[] };
+  poetics?: { counts: number[]; total: number; own: number; rings: LocalizedString[]; atlas: number[] };
   base: string;
 };
 
@@ -178,18 +178,21 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
                     <ShareGlyph
                       counts={poetics.counts}
                       own={poetics.own}
+                      atlas={poetics.atlas}
                       className="ch-poetics__glyph"
                       titles={poetics.rings.map((r, k) => `${t(r, locale)}: ${poetics.counts[k]} ${zPrep(poetics.total, locale)} ${poetics.total}`)}
                     />
                     <div>
                       <h3 className="th-sub">{uiT('chapterPage.poetics', locale)}</h3>
                       {(() => {
-                        const top = topRing(poetics.counts);
+                        const over = overRings(poetics.counts, poetics.atlas);
                         const own = poetics.counts.slice(poetics.own).reduce((n, x) => n + x, 0);
                         const z = zPrep(poetics.total, locale);
                         return (
                           <p className="ch-poetics__line">
-                            {fill('narrPage.archTop', { ring: t(poetics.rings[top], locale), c: poetics.counts[top], z, n: poetics.total })}{' '}
+                            {over.length
+                              ? fill('narrPage.archOver', { rings: joinList(over.map((k) => t(poetics.rings[k], locale)), locale) })
+                              : uiT('narrPage.archOverNone', locale)}{' '}
                             {fill('narrPage.archOwn', { c: own, z, n: poetics.total })}
                           </p>
                         );

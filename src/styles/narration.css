@@ -4285,3 +4285,14 @@ html[data-theme='dark'] .nv-compass__list li {
 .nv-tool__tag.nv-tool__also {
   cursor: help;
 }
+
+/* znak poetiky proti celému atlasu (2026-12-13, majitel: půlkruhy byly u všech archetypů skoro stejné) */
+.nv-share.is-relative path.is-near {
+  stroke: color-mix(in srgb, var(--color-ink) 55%, transparent);
+}
+
+.nv-share.is-relative path.is-under,
+.nv-share.is-relative path.is-off {
+  stroke: color-mix(in srgb, var(--color-ink) 32%, transparent);
+  stroke-dasharray: 1.5 2.5;
+}
