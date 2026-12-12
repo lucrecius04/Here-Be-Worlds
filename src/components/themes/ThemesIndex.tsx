@@ -1,9 +1,10 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import type { LocalizedString } from '../../schemas/world';
 import { countWord, t, uiT, worldsCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { THEMES_PATH } from '../../lib/themes';
+import { featuredWorldIndex } from '../../lib/calendar';
 import type { ThemeLink } from '../../lib/theme-pages';
 import { hueVars } from './ThemePage';
 import '../../styles/themes.css';
@@ -11,6 +12,7 @@ import '../../styles/themes.css';
 type Accent = { light: string; dark: string };
 type IndexTheme = ThemeLink & {
   question: LocalizedString;
+  intro?: LocalizedString;
   worlds: Array<{ id: string; title: LocalizedString; accent: Accent; chapterId: string }>;
   journeys: number;
 };
@@ -21,15 +23,18 @@ type Props = {
   themes: IndexTheme[];
   matrix: number[][];
   together: Array<Pair & { worlds: LocalizedString[] }>;
-  apart: Pair[];
-  never: number;
+  /** Téma dne v den sestavení (pořadí v rejstříku); prohlížeč přepočítá dnešek */
+  dayIndex: number;
 };
 
-export default function ThemesIndex({ base, themes, matrix, together, apart, never }: Props) {
+export default function ThemesIndex({ base, themes, matrix, together, dayIndex }: Props) {
   const locale = useLocale();
   const [sort, setSort] = useState<'alpha' | 'count'>('alpha');
   // políčko mřížky pod kurzorem (řádek, sloupec; řádek je vždy větší index)
   const [cell, setCell] = useState<[number, number] | null>(null);
+  const [dayIdx, setDayIdx] = useState(dayIndex);
+  useEffect(() => setDayIdx(featuredWorldIndex(themes.length)), [themes.length]);
+  const day = themes[dayIdx % Math.max(themes.length, 1)];
 
   const ordered = useMemo(() => {
     const list = themes.map((th, i) => ({ th, i }));
@@ -115,7 +120,8 @@ export default function ThemesIndex({ base, themes, matrix, together, apart, nev
 
   return (
     <div className="th-page th-index">
-      {/* hlavička bez Moře (2026-12-12, majitel: mapa tu neseděla): nadpis, úvod a cesta k proudům na Moři */}
+      {/* hlavička bez Moře (2026-12-12, majitel: mapa tu neseděla): vlevo nadpis, úvod a cesta k proudům na Moři,
+          vpravo Téma dne jako Nástroj dne v Poetice světů */}
       <header className="page-band th-head th-head--index">
         <div className="th-head__text">
           <h1 className="doc-title">{uiT('themesPage.title', locale)}</h1>
@@ -126,6 +132,34 @@ export default function ThemesIndex({ base, themes, matrix, together, apart, nev
             </a>
           </p>
         </div>
+        {day ? (
+          <aside className="th-day" aria-labelledby="th-day-h">
+            <p className="th-day__label" id="th-day-h">
+              {uiT('themesPage.dayLabel', locale)}
+            </p>
+            <p className="th-day__name">
+              <a href={href(day)}>{t(day.label, locale)}</a>
+            </p>
+            <p className="th-day__q">{t(day.question, locale)}</p>
+            {day.intro ? <p className="th-day__intro">{t(day.intro, locale)}</p> : null}
+            <p className="th-day__print">
+              {day.worlds.map((w, k) => (
+                <span
+                  key={w.id}
+                  className={`th-dot${k > 0 && day.worlds[k - 1].chapterId !== w.chapterId ? ' is-group' : ''}`}
+                  style={hueVars(w.accent)}
+                  data-name={t(w.title, locale)}
+                  aria-label={t(w.title, locale)}
+                  role="img"
+                />
+              ))}
+              <span className="th-day__count">
+                {worldsCountLabel(day.worlds.length, locale)}
+                {day.journeys ? `, ${uiT('themesPage.journeysCount', locale).replace('{n}', String(day.journeys))}` : ''}
+              </span>
+            </p>
+          </aside>
+        ) : null}
       </header>
 
       <section className="th-section th-register-wrap" aria-labelledby="th-all">
@@ -223,7 +257,9 @@ export default function ThemesIndex({ base, themes, matrix, together, apart, nev
             </table>
           </div>
 
-          <aside className="th-matrix__side" aria-live="polite">
+          {/* vpravo od horního okraje mřížky: legenda, výpis dvojice a Drží se spolu; nic se při posunu nehýbe
+              (2026-12-12, majitel: ukotvit nahoře, Míjejí se pryč) */}
+          <aside className="th-matrix__side">
             <ul className="th-legend">
               <li>
                 <i className="th-matrix__swatch" aria-hidden="true">
@@ -244,50 +280,27 @@ export default function ThemesIndex({ base, themes, matrix, together, apart, nev
                 {uiT('themesPage.apartNone', locale)}
               </li>
             </ul>
-            <div className="th-matrix__detail">{detail ?? <p className="th-pair__idle">{uiT('themesPage.matrixIdle', locale)}</p>}</div>
+            <div className="th-matrix__detail" aria-live="polite">{detail ?? <p className="th-pair__idle">{uiT('themesPage.matrixIdle', locale)}</p>}</div>
+            {together.length ? (
+              <div className="th-pairs">
+                <h3 className="th-sub">{uiT('themesPage.togetherTitle', locale)}</h3>
+                <ul>
+                  {together.map((p) => (
+                    <li key={`${p.a.slug}-${p.b.slug}`} className={isOn(p.a.slug, p.b.slug) ? 'is-on' : undefined} {...pairHover(p.a.slug, p.b.slug)}>
+                      <p className="th-pairs__names">
+                        <a href={href(p.a)}>{t(p.a.label, locale)}</a> × <a href={href(p.b)}>{t(p.b.label, locale)}</a>
+                      </p>
+                      <p className="th-pairs__worlds">
+                        {shared(p.n)}: {p.worlds.map((w) => t(w, locale)).join(', ')}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </aside>
         </div>
 
-        <div className="th-pairs">
-          {together.length ? (
-            <div>
-              <h3 className="th-sub">{uiT('themesPage.togetherTitle', locale)}</h3>
-              <ul>
-                {together.map((p) => (
-                  <li key={`${p.a.slug}-${p.b.slug}`} className={isOn(p.a.slug, p.b.slug) ? 'is-on' : undefined} {...pairHover(p.a.slug, p.b.slug)}>
-                    <p className="th-pairs__names">
-                      <a href={href(p.a)}>{t(p.a.label, locale)}</a> × <a href={href(p.b)}>{t(p.b.label, locale)}</a>
-                    </p>
-                    <p className="th-pairs__worlds">
-                      {shared(p.n)}: {p.worlds.map((w) => t(w, locale)).join(', ')}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-          {apart.length ? (
-            <div>
-              <h3 className="th-sub">{uiT('themesPage.apartTitle', locale)}</h3>
-              <ul>
-                {apart.map((p) => (
-                  <li key={`${p.a.slug}-${p.b.slug}`} className={isOn(p.a.slug, p.b.slug) ? 'is-on' : undefined} {...pairHover(p.a.slug, p.b.slug)}>
-                    <p className="th-pairs__names">
-                      <a href={href(p.a)}>{t(p.a.label, locale)}</a> × <a href={href(p.b)}>{t(p.b.label, locale)}</a>
-                    </p>
-                    <p className="th-pairs__worlds">{uiT(p.n ? 'themesPage.apartOne' : 'themesPage.apartNone', locale)}</p>
-                  </li>
-                ))}
-              </ul>
-              {never ? (
-                <p className="th-pairs__never">
-                  {countWord(never, ['dvojice témat se nepotká', 'dvojice témat se nepotkají', 'dvojic témat se nepotká'], ['pair of themes never meets', 'pairs of themes never meet'], locale)}{' '}
-                  {locale === 'cs' ? 'v žádném světě.' : 'in any world.'}
-                </p>
-              ) : null}
-            </div>
-          ) : null}
-        </div>
       </section>
     </div>
   );

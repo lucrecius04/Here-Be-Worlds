@@ -356,6 +356,7 @@ export function themesIndexData() {
     themes: used.map((th) => ({
       ...link(th),
       question: th.question,
+      intro: th.intro,
       worlds: published
         .filter((w) => w.themes.includes(th.slug))
         .sort(byArchetype)
@@ -370,10 +371,10 @@ export function themesIndexData() {
   };
 }
 
-/** Rejstřík: témata, která se drží spolu (nejvýš pět, aspoň tři společné světy), a ta, která se míjejí. */
+/** Rejstřík: témata, která se drží spolu (nejvýš pět, aspoň tři společné světy). Míjejí se majitel 2026-12-12 zrušil. */
 function meetPairs(used: ThemeDef[]) {
   const size = (s: string) => published.filter((w) => w.themes.includes(s)).length;
-  const pairs: Array<{ a: ThemeLink; b: ThemeLink; n: number; expected: number; score: number; worlds: LocalizedString[] }> = [];
+  const pairs: Array<{ a: ThemeLink; b: ThemeLink; n: number; score: number; worlds: LocalizedString[] }> = [];
   for (let i = 0; i < used.length; i += 1)
     for (let j = i + 1; j < used.length; j += 1) {
       const both = published.filter((w) => w.themes.includes(used[i].slug) && w.themes.includes(used[j].slug)).sort(byArchetype);
@@ -383,7 +384,6 @@ function meetPairs(used: ThemeDef[]) {
         a: link(used[i]),
         b: link(used[j]),
         n: both.length,
-        expected: (a * b) / published.length,
         score: meetScore(both.length, a, b, published.length),
         worlds: both.map((w) => w.gameTitle),
       });
@@ -394,11 +394,5 @@ function meetPairs(used: ThemeDef[]) {
       .sort((x, y) => y.score - x.score || y.n - x.n)
       .slice(0, 5)
       .map(({ a, b, n, worlds }) => ({ a, b, n, worlds })),
-    apart: pairs
-      .filter((p) => p.expected >= 2.5 && p.n <= 1)
-      .sort((x, y) => x.score - y.score)
-      .slice(0, 3)
-      .map(({ a, b, n }) => ({ a, b, n })),
-    never: pairs.filter((p) => p.n === 0).length,
   };
 }
