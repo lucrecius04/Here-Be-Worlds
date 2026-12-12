@@ -22,7 +22,8 @@ Rozbor „Témata — rozbor a návrhy“ v Claude Docs (https://claude.ai/artif
 - **Dávka C hotová (2026-12-12):** setkání témat se měří proti náhodě (`meetScore` v `themes.ts`, vyhlazení +2, aby dvě drobná témata nevypadala jako silné setkání), mřížka v rejstříku s plnými a prázdnými kruhy, Drží se spolu a Míjejí se, na stránce tématu deska Podoba tématu (archetypy, souřadnice, víc než jinde v atlasu, nejvzdálenější světy) a nové Potkává se s.
 - **Dávka D hotová (2026-12-12):** světy po archetypech s kresbou, celým jádrem a putováním. Stránka je tím na počítači delší (Identita 3 964 → 5 147 px, telefon 7 509 → 8 328 px), protože přibyly kresby a skupiny; jádro se nezkracuje.
 - **Dávka E hotová (2026-12-12):** výklad ke každému z 20 témat (`intro` v `theme-taxonomy.json`, česky i anglicky), pod otázkou v hlavičce stránky tématu. Čeká na přečtení majitelem, texty jsou i v dokumentu rozboru.
-- **Dál:** kontrola zařazení témat podle kronik (návrh i s dopadem na příbuznost), zadání pro Gemini (věty svět × téma, asi 200).
+- **Kontrola zařazení témat (2026-12-12):** návrh v dokumentu rozboru (oddíl Kontrola zařazení témat): devět silně doložených přidání (Fallout Válka, NieR Kolaps civilizace, StarCraft Pomsta a Bohové, Assassin's Creed Pomsta a Bohové, Metro Vina a vykoupení, Dishonored Konspirace, Death Stranding Láska a vztahy) a sedm ke zvážení, nic k odebrání. Dopad silných: 45 z 903 dvojic o stupeň výš, Sourozenců dál 22. **Nezapsáno, čeká na majitele.** Po zápisu: test kalibrace hranic v `compare.test.ts`, `npm run og -- ostrovy` (příbuzní na kartách ostrovů), zkontrolovat Hádanku dne a Moře (Pomsta a Objevování dostanou proud).
+- **Dál:** zadání pro Gemini (věta ke každé dvojici svět × téma, asi 200) až po rozhodnutí o zařazení.
 
 ## Poetika světů: hotovo (2026-12-12)
 
