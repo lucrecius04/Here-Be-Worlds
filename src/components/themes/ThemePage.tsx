@@ -71,18 +71,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
   const zz = (n: number) => (locale === 'cs' ? zPrep(n) : 'of');
   const fill = (key: string, vars: Record<string, string | number>) =>
     Object.entries(vars).reduce((acc, [k, v]) => acc.replaceAll(`{${k}}`, String(v)), uiT(key, locale));
-  const num = (v: number) => (locale === 'cs' ? String(v).replace('.', ',') : String(v));
   const worldName = (id: string) => t(worlds.find((w) => w.id === id)?.title ?? { cs: id, en: id }, locale);
-  const archLine = facts.home
-    ? fill('themesPage.factsHome', { arch: chapterShort(facts.home.chapter), c: facts.home.c, z: zz(facts.home.n), n: facts.home.n })
-    : facts.spread
-      ? facts.spread.k === facts.spread.total
-        ? uiT('themesPage.factsAll', locale)
-        : fill('themesPage.factsSpread', { k: facts.spread.k, z: zz(facts.spread.total), total: facts.spread.total })
-      : null;
-  const coordLine = facts.coord
-    ? fill('themesPage.factsCoord', { pole: t(facts.coord.pole, locale), m: num(facts.coord.mean), a: num(facts.coord.atlas) })
-    : null;
   const overKey = { sin: 'themesPage.overSin', dilemma: 'themesPage.overDilemma', poetics: 'themesPage.overPoetics' } as const;
   const lit = new Set(
     active ? [active] : activeChapter ? worlds.filter((w) => w.chapterId === activeChapter).map((w) => w.id) : [],
@@ -127,7 +116,6 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
           <div className="th-shape__grid">
             <div>
               <h3 className="th-sub">{uiT('themesPage.archetypes', locale)}</h3>
-              {archLine ? <p className="th-data__line">{archLine}</p> : null}
               <ul className="th-arch">
                 {chapters
                   .filter((c) => c.total > 0)
@@ -167,7 +155,6 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
                     {uiT('themesPage.coordinatesHelp', locale)}
                   </a>
                 </h3>
-                {coordLine ? <p className="th-data__line">{coordLine}</p> : null}
                 <AtlasProfile
                   locale={locale}
                   pickLabel={uiT('themesPage.avgTheme', locale)}
@@ -186,9 +173,6 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
                 {facts.over.map((o) => (
                   <li key={o.part}>
                     <a className="th-tile" href={withBase(base, o.href)}>
-                      <span className="th-tile__art" aria-hidden="true">
-                        {o.image ? <ArtImage image={o.image} /> : null}
-                      </span>
                       <span className="th-tile__label">{uiT(overKey[o.part], locale)}</span>
                       <span className="th-tile__name">{t(o.label, locale)}</span>
                       <span className="th-tile__count">
@@ -201,11 +185,6 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
                 {facts.far ? (
                   <li className="th-tiles__far">
                     <a className="th-tile th-tile--far" href={withBase(base, `/compare/?w=${facts.far.a},${facts.far.b}`)}>
-                      <span className="th-tile__art th-tile__art--pair" aria-hidden="true">
-                        {facts.far.imageA ? <ArtImage image={facts.far.imageA} /> : null}
-                        <i>×</i>
-                        {facts.far.imageB ? <ArtImage image={facts.far.imageB} /> : null}
-                      </span>
                       <span className="th-tile__label">{uiT('themesPage.farTitle', locale)}</span>
                       <span className="th-tile__name">{joinList([worldName(facts.far.a), worldName(facts.far.b)], locale)}</span>
                       <span className="th-tile__count th-tile__go">{uiT('themesPage.farCompare', locale)}</span>
@@ -224,66 +203,43 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
           {uiT('themesPage.worlds', locale)}
           <span className="th-band__sub">{worldsCountLabel(worlds.length, locale)}</span>
         </h2>
-        {present.map((c) => {
-          const group = worlds.filter((w) => w.chapterId === c.id);
-          return (
-            <div key={c.id} className="th-group" style={hueVars(c.accent)}>
-              <h3 className="th-group__head">
-                <span className="th-group__name">{t(c.short, locale)}</span>
-                <span className="th-group__n">{fill('themesPage.groupCount', { c: group.length, z: zz(c.total), n: c.total })}</span>
-              </h3>
-              <ul className="th-rows">
-                {group.map((w) => {
-                  const href = withBase(base, `/worlds/${w.id}/`);
-                  return (
-                    <li
-                      key={w.id}
-                      className={`th-row${w.image ? ' has-image' : ''}${active === w.id ? ' is-on' : ''}`}
-                      style={hueVars(w.accent)}
-                      onMouseEnter={() => setActive(w.id)}
-                      onMouseLeave={() => setActive(null)}
-                    >
-                      {w.image ? (
-                        <a className="th-row__art" href={href} tabIndex={-1} aria-hidden="true">
-                          <img
-                            src={w.image.src}
-                            alt=""
-                            loading="lazy"
-                            decoding="async"
-                            className={w.image.ink ? 'has-ink' : undefined}
-                            style={
-                              {
-                                '--pv-mask': `url("${w.image.mask}")`,
-                                ...(w.image.ink
-                                  ? { '--pv-mask-ink': `url("${w.image.ink}")`, '--pv-mask-ink-light': `url("${w.image.inkLight ?? w.image.ink}")` }
-                                  : {}),
-                              } as CSSProperties
-                            }
-                          />
-                        </a>
-                      ) : null}
-                      <div className="th-row__body">
-                        <p className="th-row__name">
-                          <a href={href} onFocus={() => setActive(w.id)} onBlur={() => setActive(null)}>
-                            {t(w.title, locale)}
-                          </a>
-                        </p>
-                        <p className="th-row__genre">{t(w.genre, locale)}</p>
-                        <p className="th-row__core">{t(w.core, locale)}</p>
-                        {w.journey ? (
-                          <p className="th-row__journey">
-                            {uiT('themesPage.inJourney', locale)}{' '}
-                            <a href={withBase(base, `/putovani/${w.journey.slug}/`)}>{uiT(w.journey.nameKey, locale)}</a>
-                          </p>
-                        ) : null}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          );
-        })}
+        {/* třetí podoba (2026-12-12, majitel: obrázek o dost větší, světů bývá málo): karty v jedné mřížce v pořadí
+            archetypů, nahoře kresba, linka a štítek v barvě archetypu */}
+        <ul className="th-cards">
+          {present.flatMap((c) => worlds.filter((w) => w.chapterId === c.id)).map((w) => {
+            const href = withBase(base, `/worlds/${w.id}/`);
+            return (
+              <li
+                key={w.id}
+                className={`th-card${w.image ? ' has-image' : ''}${active === w.id ? ' is-on' : ''}`}
+                style={hueVars(w.accent)}
+                onMouseEnter={() => setActive(w.id)}
+                onMouseLeave={() => setActive(null)}
+              >
+                {w.image ? (
+                  <a className="th-card__art" href={href} tabIndex={-1} aria-hidden="true">
+                    <ArtImage image={w.image} />
+                  </a>
+                ) : null}
+                <p className="th-card__arch">
+                  {chapterShort(w.chapterId)} · {t(w.genre, locale)}
+                </p>
+                <p className="th-card__name">
+                  <a href={href} onFocus={() => setActive(w.id)} onBlur={() => setActive(null)}>
+                    {t(w.title, locale)}
+                  </a>
+                </p>
+                <p className="th-card__core">{t(w.core, locale)}</p>
+                {w.journey ? (
+                  <p className="th-card__journey">
+                    {uiT('themesPage.inJourney', locale)}{' '}
+                    <a href={withBase(base, `/putovani/${w.journey.slug}/`)}>{uiT(w.journey.nameKey, locale)}</a>
+                  </p>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
         {/* tónová křivka kreseb ve světlém motivu jako v atlasu: krémový papír do bílé, po multiply splyne s papírem */}
         <svg className="th-tone" aria-hidden="true" focusable="false">
           <filter id="th-image-tone" colorInterpolationFilters="sRGB">
