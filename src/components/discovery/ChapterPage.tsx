@@ -114,7 +114,9 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
     <article className="th-page ch-page" data-chapter={id} style={pageVars}>
       <header className="page-band th-head ch-head">
         <div className="th-head__text">
-          <p className="doc-kicker">{uiT('chapterPage.kicker', locale)}</p>
+          <p className="doc-kicker">
+            <a href={withBase(base, '/archetypy/')}>{uiT('chapterPage.kicker', locale)}</a>
+          </p>
           <h1 className="doc-title">{t(title, locale)}</h1>
           <p className="th-head__question">{thesisText}</p>
           {leadText && leadText !== thesisText ? <p className="th-head__intro">{leadText}</p> : null}
@@ -587,6 +589,9 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
           </li>
           <li>
             <a href={withBase(base, `/hlubina-casu/?archetyp=${id}`)}>{uiT('chapterPage.inDeep', locale)}</a>
+          </li>
+          <li>
+            <a href={withBase(base, '/archetypy/')}>{uiT('archetypesPage.allArchetypes', locale)}</a>
           </li>
         </ul>
         <p className="th-end__steps">

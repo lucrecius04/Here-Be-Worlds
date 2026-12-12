@@ -502,9 +502,14 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             <h2 id="hp-index-title" className="hp-h2">
               {uiT('home2.index', locale)}
             </h2>
-            <a className="hp-link" href={withBase(base, '/atlas/')}>
-              {uiT('home2.indexAll', locale)}
-            </a>
+            <span className="hp-index__links">
+              <a className="hp-link" href={withBase(base, '/archetypy/')}>
+                {uiT('home2.indexCompare', locale)}
+              </a>
+              <a className="hp-link" href={withBase(base, '/atlas/')}>
+                {uiT('home2.indexAll', locale)}
+              </a>
+            </span>
           </div>
           <div className="hp-index__grid">
             {chapters.map((chapter) => {

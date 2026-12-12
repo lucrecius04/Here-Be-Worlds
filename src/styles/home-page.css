@@ -2021,3 +2021,10 @@ html[data-theme='dark'] .hp-journey__img img {
 .hp-mystery__sig path.is-on {
   stroke: var(--color-ink);
 }
+
+/* Zmapované světy: dva tiché odkazy vedle nadpisu (2026-12-13, stránka Archetypy světů) */
+.hp-index__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+}

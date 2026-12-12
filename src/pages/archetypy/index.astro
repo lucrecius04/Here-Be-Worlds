@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchetypesIndex from '../../components/discovery/ArchetypesIndex';
+import { archetypesPageData } from '../../lib/archetypes-page';
+import { OWN_FROM } from '../../lib/narrative-tools';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const data = archetypesPageData();
+---
+
+<BaseLayout
+  title="Archetypy světů · Here Be Worlds"
+  description={`Sedm archetypů, do kterých atlas řadí ${data.worlds} herních světů, vedle sebe: kam se který kloní, jak hluboko sahá jeho paměť a jak blízko má k ostatním.`}
+  ogImage="/og/archetypy.jpg"
+>
+  <ArchetypesIndex client:load base={base} data={data} ownFrom={OWN_FROM} />
+</BaseLayout>

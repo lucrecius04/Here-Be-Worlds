@@ -28,6 +28,10 @@ describe('karty pro sdílení (public/og)', () => {
     expect(missing).toEqual([]);
   });
 
+  it('rozcestník Archetypy světů má kartu – po přepočtu mapy spusť `npm run og -- archetypy-index`', () => {
+    expect(existsSync(join(process.cwd(), 'public/og/archetypy.jpg'))).toBe(true);
+  });
+
   it('každé putování a rejstřík putování mají kartu – po přidání putování nebo obrázku spusť `npm run og -- putovani`', () => {
     const missing = ALL_TRAILS.map((t) => TRAIL_SLUGS[t.id]).filter(
       (slug) => !existsSync(join(process.cwd(), 'public/og/putovani', `${slug}.jpg`)),

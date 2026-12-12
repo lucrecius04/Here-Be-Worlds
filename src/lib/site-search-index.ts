@@ -167,6 +167,7 @@ export function buildSearchEntries(): SearchEntry[] {
   page('compare', both('compare.title'), '/compare/', 'srovnání compare porovnat příbuznost');
   page('sea', both('nav.sea'), '/more-svetu/', 'moře světů sea of worlds mapa ostrovy islands plavba voyage lodní deník počasí moc tajemství vody kompas proudy');
   page('map', both('nav.map'), '/map/', 'mapa souřadnic coordinate map');
+  page('archetypes', both('archetypesPage.title'), '/archetypy/', 'archetypy archetypes srovnání archetypů kraje fantasy sci-fi horor dystopie postapokalypsa');
   page('themes', both('themesPage.title'), '/temata/', 'témata themes otázky');
   page('deep-time', both('deepTime.title'), '/hlubina-casu/', 'hlubina času deep time časová osa timeline dějiny stáří světa');
   page('triads', both('triads.title'), '/galerie-triad/', 'galerie triád triáda prvotní hřích hříchy ústřední dilema dilemata od viny k otázce tah original sin dilemma from guilt to question');

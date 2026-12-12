@@ -13,7 +13,7 @@
  *                                 a trasa světů jako na titulní straně; bez kresby čistě typografická
  *
  * Spuštění: `npm run og` (po přidání nebo úpravě světa). Jen vybrané karty:
- * `npm run og -- compare`, `npm run og -- more`, `npm run og -- ostrovy` (karty všech ostrovů), `npm run og -- archetypy`, `npm run og -- site`, `npm run og -- <id světa>`,
+ * `npm run og -- archetypy-index` (rozcestník Archetypy světů, public/og/archetypy.jpg), `npm run og -- compare`, `npm run og -- more`, `npm run og -- ostrovy` (karty všech ostrovů), `npm run og -- archetypy`, `npm run og -- site`, `npm run og -- <id světa>`,
  * `npm run og -- poetika`, `npm run og -- putovani` (rejstřík a všechna putování) nebo `npm run og -- <slug putování>`.
  * Po přidání obrázku k putování spusť `npm run og -- <slug putování> putovani`.
  * Potřebuje Playwright s Chromiem: `npx playwright install chromium` (jednou).
@@ -453,6 +453,80 @@ function archetypeHtml(ch) {
 </div>`;
 }
 
+/** Rozcestník Archetypy světů (/archetypy/, 2026-12-13): celé Moře světů, ostrovy v barvách archetypů a sedm krajů. */
+function archetypesIndexHtml() {
+  const chart = JSON.parse(readFileSync(join(root, 'data/meta/sea-chart.json'), 'utf8'));
+  const pos = chart.worlds;
+  const kin = new Map(kinWorlds.map((k) => [k.id, k]));
+  const isl = worlds
+    .filter((x) => pos[x.id])
+    .map((x) => {
+      const [px, py] = pos[x.id];
+      const scope = x.metadata.spatialScope.en;
+      return { id: x.id, x: px, y: py, r: seaLib.islandRadius(scope), arch: seaLib.isArchipelago(scope), chapterId: x.chapterId, depth: seaLib.depthLines(kin.get(x.id)?.kin?.memory ?? null), myth: Boolean(kin.get(x.id)?.kin?.myth) };
+    });
+  const shapes = new Map(isl.map((i) => [i.id, seaLib.islandShape(i.id, i.x, i.y, i.r, i.arch, { depth: i.depth, myth: i.myth })]));
+  const PW = 1200;
+  const PH = 630;
+  const xs = isl.map((i) => i.x);
+  const ys = isl.map((i) => i.y);
+  const gx0 = Math.min(...xs) - 70;
+  const gx1 = Math.max(...xs) + 70;
+  const gy0 = Math.min(...ys) - 60;
+  const gy1 = Math.max(...ys) + 60;
+  const BOX = { x: 600, y: 30, w: 580, h: 500 };
+  const k = Math.min(BOX.w / (gx1 - gx0), BOX.h / (gy1 - gy0));
+  const cx = (gx0 + gx1) / 2;
+  const cy = (gy0 + gy1) / 2;
+  const left = cx - (BOX.x + BOX.w / 2) / k;
+  const top = cy - (BOX.y + BOX.h / 2) / k;
+  const vb = `${left.toFixed(1)} ${top.toFixed(1)} ${(PW / k).toFixed(1)} ${(PH / k).toFixed(1)}`;
+  const u = 1 / k;
+  const NIGHT = '#0D1324';
+  const hue = (id) => chapters.find((c) => c.id === id)?.accent?.dark ?? '#9DB0FF';
+  const seas = [...isl]
+    .sort((a, b) => b.depth - a.depth)
+    .map((i) => {
+      const sh = shapes.get(i.id);
+      const lines = sh.depths
+        .map((d, n) => `<path d="${d}" fill="${NIGHT}" stroke="${hue(i.chapterId)}" stroke-opacity="${Math.max(0.08, 0.4 - 0.04 * n).toFixed(2)}" stroke-width="${(1 * u).toFixed(2)}"/>`)
+        .reverse()
+        .join('');
+      return lines;
+    })
+    .join('');
+  const land = isl
+    .map((i) => `<path d="${shapes.get(i.id).coast}" fill="color-mix(in srgb, ${hue(i.chapterId)} 28%, ${NIGHT})" stroke="${hue(i.chapterId)}" stroke-width="${(1.6 * u).toFixed(2)}" stroke-linejoin="round"/>`)
+    .join('');
+  const rs = 17 * u;
+  const regions = chapters
+    .filter((c) => chart.regions[c.id])
+    .map((c) => {
+      const [rx, ry] = chart.regions[c.id];
+      const lines = seaLib.regionLines(cs(c.short ?? c.title));
+      return `<text text-anchor="middle" font-family="'Cinzel Decorative', 'Brygada 1918', serif" font-size="${rs.toFixed(1)}" letter-spacing="${(rs * 0.16).toFixed(1)}" fill="${hue(c.id)}" stroke="${NIGHT}" stroke-width="${(5 * u).toFixed(1)}" paint-order="stroke">${lines
+        .map((l, n) => `<tspan x="${rx}" y="${(ry - ((lines.length - 1) * rs * 1.25) / 2 + rs * 0.36 + n * rs * 1.25).toFixed(1)}">${esc(l)}</tspan>`)
+        .join('')}</text>`;
+    })
+    .join('');
+  const [rx, ry] = chart.rose ?? [1480, 160];
+  const rays = Array.from({ length: 16 }, (_, n) => {
+    const a = (n / 16) * Math.PI * 2;
+    return `<line x1="${rx}" y1="${ry}" x2="${rx + Math.cos(a) * 3000}" y2="${ry + Math.sin(a) * 3000}" stroke="#1F2943" stroke-width="${(1 * u).toFixed(2)}"/>`;
+  }).join('');
+  const map = `<svg width="${PW}" height="${PH}" viewBox="${vb}" style="position:absolute;right:0;top:0">${rays}${seas}${land}${regions}</svg>`;
+  const fade = `<div style="position:absolute;inset:0;background:linear-gradient(to right, ${NIGHT} 0, ${NIGHT} 40%, rgba(13,19,36,.82) 46%, rgba(13,19,36,0) 56%),linear-gradient(to top, ${NIGHT} 0, ${NIGHT} 11%, rgba(13,19,36,0) 22%)"></div>`;
+  const n = worlds.length;
+  return `<div class="card" style="background:${NIGHT};color:#ECE8E0">${map}${fade}
+<div style="position:absolute;left:80px;top:64px;display:flex;align-items:center;gap:16px">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', 46)}<span class="word" style="font-size:34px;color:#F4F1EA">Here <em>Be</em> Worlds</span></div>
+<div style="position:absolute;left:80px;top:196px;width:520px">
+<h1 style="margin:0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:84px;line-height:.98;letter-spacing:-.025em;color:#F4F1EA">Archetypy světů</h1>
+<p style="margin:26px 0 0;font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-size:26px;line-height:1.4;color:#C9CEDA">Sedm archetypů vedle sebe: kam se který kloní, jak hluboko sahá jeho paměť a jak blízko má k ostatním.</p>
+</div>
+<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>${chapters.length} archetypů a ${n} světů</span><span>Atlas herních světů</span></p>
+</div>`;
+}
+
 /* --- putování ------------------------------------------------------------- */
 
 const IMG_DIR = join(root, 'public/putovani-obrazky');
@@ -701,6 +775,10 @@ async function main() {
   for (const w of worlds) {
     if (!charted[w.id] || (!want('ostrovy') && !want(w.id))) continue;
     await render(islandHtml(w), join(outDir, 'ostrovy', `${w.id}.jpg`));
+    done++;
+  }
+  if (want('archetypy-index')) {
+    await render(archetypesIndexHtml(), join(outDir, 'archetypy.jpg'));
     done++;
   }
   mkdirSync(join(outDir, 'archetypy'), { recursive: true });
