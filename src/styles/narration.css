@@ -3059,26 +3059,6 @@ html[data-theme='dark'] .nv-map__veil {
   clip-path: inset(0 -100vmax);
 }
 
-/* způsob, který právě čteš, za jménem kruhu v pruhu */
-.nv-jump__now {
-  margin-left: auto;
-  padding-left: 1rem;
-  font-family: var(--font-label);
-  font-style: italic;
-  font-size: 0.9375rem;
-  color: var(--color-ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 22rem;
-}
-
-@media (max-width: 1180px) {
-  .nv-jump__now {
-    display: none;
-  }
-}
-
 /* přeskočit mapu: vidět jen s fokusem z klávesnice */
 .nv-skip:not(:focus-visible) {
   clip-path: inset(50%);

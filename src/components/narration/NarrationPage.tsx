@@ -522,22 +522,13 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
   // Oddíl, který právě čteš: zvýrazní se v lepivém pruhu.
   const jumpIds = useMemo(() => [SPECTRUM_ID, ...rings.map((f) => f.id), outside.id, ARCH_ID, WORLDS_ID], [rings, outside]);
   const [current, setCurrent] = useState(SPECTRUM_ID);
-  // způsob, který právě čteš (za jménem kruhu v pruhu, rozbor Poetiky, druhé kolo A4)
-  const [currentTech, setCurrentTech] = useState<string | null>(null);
   useEffect(() => {
     const els = jumpIds.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const techEls = [...document.querySelectorAll<HTMLElement>('.nv-family .nv-tech')];
     const onScroll = () => {
       const line = window.innerHeight * 0.3;
       let id = els[0]?.id ?? SPECTRUM_ID;
       for (const el of els) if (el.getBoundingClientRect().top <= line) id = el.id;
       setCurrent(id);
-      let tech: string | null = null;
-      for (const el of techEls) {
-        const r = el.getBoundingClientRect();
-        if (r.top <= line && r.bottom > line * 0.5) tech = el.id;
-      }
-      setCurrentTech(tech);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -1072,10 +1063,6 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               {joinList([hlArch ? chapterName(hlArch) : null, hlMode ? modeLabel(hlMode) : null].filter(Boolean) as string[], locale)}
               <span aria-hidden="true"> ×</span>
             </button>
-          ) : currentTech && techById.has(currentTech) && techById.get(currentTech)!.family === current ? (
-            <span className="nv-jump__now" aria-hidden="true">
-              {techName(currentTech)}
-            </span>
           ) : null}
         </nav>
       </div>
