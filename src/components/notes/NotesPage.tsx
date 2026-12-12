@@ -184,7 +184,7 @@ export default function NotesPage({ base, rings }: Props) {
         </div>
         <dl className="notes-list">
           {noteNarrationTerms.map((term) => (
-            <div className="notes-list__row" key={term.term.cs}>
+            <div className="notes-list__row" key={term.term.cs} id={term.id}>
               <dt className="notes-list__term">{t(term.term, locale)}</dt>
               <dd className="notes-list__body">
                 <p className="notes-list__help">{t(term.help, locale)}</p>

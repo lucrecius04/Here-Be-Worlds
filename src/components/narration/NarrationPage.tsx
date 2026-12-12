@@ -910,6 +910,9 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                         </button>
                       ) : null,
                     )}
+                    <a className="nv-modes__what" href={withBase(base, '/notes/#rezim')}>
+                      {uiT('narrPage.modesWhat', locale)}
+                    </a>
                   </span>
                 </div>
               );
@@ -1384,11 +1387,17 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               ))}
             </select>
           </label>
-          {filtering ? (
-            <button type="button" className="nv-controls__clear" onClick={() => setHighlight(null, null)}>
-              {uiT('narrPage.hlClear', locale)}
-            </button>
-          ) : null}
+          <button
+            type="button"
+            className="nv-controls__clear"
+            onClick={() => setHighlight(null, null)}
+            hidden={!filtering}
+          >
+            {uiT('narrPage.hlClear', locale)}
+          </button>
+        </div>
+        {/* podoba stránky na vlastním řádku pod filtrem, aby neposkakovala */}
+        <div className="nv-controls nv-controls--view">
           <div className="nv-view" role="group" aria-label={uiT('narrPage.viewLabel', locale)}>
             {(['obrazy', 'rejstrik'] as const).map((v) => (
               <button

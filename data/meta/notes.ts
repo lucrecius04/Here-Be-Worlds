@@ -257,10 +257,11 @@ export const noteNarrationTerms: NoteField[] = [
     },
   },
   {
-    term: { cs: 'Vloženo do světa a inscenováno', en: 'Placed in the world and staged' },
+    id: 'rezim',
+    term: { cs: 'Leží ve světě a Předvede ho hra', en: 'Lies in the world and The game shows it' },
     help: {
-      cs: 'Další dvě značky říkají, kdo napsal výsledek nástroje a kdy. Vloženo do světa: autor ho napsal předem a rozmístil ve světě, ty ho najdeš, třeba deník, popisek nebo stopu v prostoru. Inscenováno: autor ho napsal předem a hra ho spustí, když k tomu dojdeš, třeba rozhovor, scénu nebo hudbu. Na stránce Poetika světů je u každého kruhu, kolik jeho nástrojů má který režim.',
-      en: 'Two more marks say who wrote the outcome of a tool and when. Placed in the world: the author wrote it in advance and placed it in the world, and you find it, such as a diary, an item description or a trace in space. Staged: the author wrote it in advance and the game triggers it when you get there, such as a conversation, a scene or music. On the Poetics of worlds page each ring shows how many of its tools have which mode.',
+      cs: 'Dvě další značky říkají, kdo rozhoduje, kdy se s nástrojem setkáš. Leží ve světě: autor ho napsal předem a nechal ležet ve světě, třeba jako deník, popisek předmětu nebo stopu v krajině, a jestli a kdy na něj narazíš, je na tobě. Předvede ho hra: autor ho napsal předem a hra ti ho předvede sama, třeba jako rozhovor, scénu nebo hudbu, a kdy to bude, určuje hra. Na stránce Poetika světů je u každého kruhu, kolik jeho nástrojů má kterou značku.',
+      en: 'Two more marks say who decides when you meet a tool. Lies in the world: the author wrote it in advance and left it lying in the world, such as a diary, an item description or a trace in the landscape, and whether and when you come across it is up to you. The game shows it: the author wrote it in advance and the game shows it to you itself, such as a conversation, a scene or music, and the game decides when. On the Poetics of worlds page each ring shows how many of its tools carry which mark.',
     },
   },
   {
