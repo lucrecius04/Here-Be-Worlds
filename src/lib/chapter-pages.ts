@@ -61,13 +61,15 @@ export type ChapterWorld = ThemeWorld & {
   years: string;
 };
 
+/**
+ * Řádek Charakteru světů (druhé kolo 2026-12-12, majitel: všechno na jednom řádku, po kliknutí rozepsané):
+ * všechny hodnoty pole od nejčastější, každá se svými světy; `lead` = nejčastější hodnota, má-li aspoň dva světy.
+ */
 export type CharacterRow = {
   field: FieldKey;
   label: string;
-  /** hodnoty se dvěma a více světy (nejvýš tři), od nejčastější */
-  values: Array<{ label: LocalizedString; worlds: string[]; lead: boolean }>;
-  /** ostatní hodnoty (každou má jediný svět) */
-  rest: Array<{ label: LocalizedString; world: string }>;
+  groups: Array<{ label: LocalizedString; worlds: string[] }>;
+  lead: boolean;
 };
 
 export type OverItem = {
@@ -226,14 +228,7 @@ function characterRows(own: World[]): CharacterRow[] {
       groups.get(key)!.worlds.push(w.id);
     }
     const sorted = [...groups.values()].sort((a, b) => b.worlds.length - a.worlds.length || (a.label.cs ?? a.label.en).localeCompare(b.label.cs ?? b.label.en, 'cs'));
-    const values = sorted.filter((g) => g.worlds.length >= 2).slice(0, 3);
-    const rest = sorted.filter((g) => !values.includes(g)).flatMap((g) => g.worlds.map((id) => ({ label: g.label, world: id })));
-    return {
-      field,
-      label,
-      values: values.map((g, k) => ({ ...g, lead: k === 0 && g.worlds.length * 2 >= own.length })),
-      rest,
-    };
+    return { field, label, groups: sorted, lead: (sorted[0]?.worlds.length ?? 0) >= 2 };
   });
 }
 

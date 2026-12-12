@@ -192,7 +192,12 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
           </div>
           {facts.over.length || facts.far ? (
             <div className="th-data__more">
-              {facts.over.length ? <h3 className="th-sub">{uiT('themesPage.overTitle', locale)}</h3> : null}
+              {facts.over.length ? (
+                <>
+                  <h3 className="th-sub">{uiT('themesPage.overTitle', locale)}</h3>
+                  <p className="ch-note">{uiT('themesPage.overNote', locale)}</p>
+                </>
+              ) : null}
               <ul className="th-tiles">
                 {facts.over.map((o) => (
                   <li key={o.part}>

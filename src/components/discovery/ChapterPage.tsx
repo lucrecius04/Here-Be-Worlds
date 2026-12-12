@@ -44,6 +44,8 @@ const hueVars = (accent: { light: string; dark: string }) => ({ '--th-hue-l': ac
 /** Telefon: světy, které se ukážou hned; ostatní pod „Ukázat všech N světů“ (jako na stránce tématu). */
 const WORLDS_FIRST = 6;
 const JOURNEYS_FIRST = 3;
+/** Přesahy: kolik světů se ukáže hned, aby sloupec neutekl dolů (Sci-fi jich má dvanáct). */
+const OVER_FIRST = 6;
 
 /** Pól souřadnice ve 3. pádě pro „blíž k …“ (jen čeština; angličtina bere pól, jak je). */
 const POLE_DATIVE: Record<string, string> = {
@@ -82,6 +84,8 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
   const [active, setActive] = useState<string | null>(null);
   const [allWorlds, setAllWorlds] = useState(false);
   const [allJourneys, setAllJourneys] = useState(false);
+  const [openChar, setOpenChar] = useState<Set<string>>(() => new Set());
+  const [openOver, setOpenOver] = useState<Set<string>>(() => new Set());
   const zz = (n: number) => (locale === 'cs' ? zPrep(n, 'cs') : 'of');
   const fill = (key: string, vars: Record<string, string | number>) =>
     Object.entries(vars).reduce((acc, [k, v]) => acc.replaceAll(`{${k}}`, String(v)), uiT(key, locale));
@@ -198,56 +202,67 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
             ) : null}
             <div>
               <h3 className="th-sub">{uiT('chapterPage.character', locale)}</h3>
-              <dl className="ch-char">
+              {/* druhé kolo (2026-12-12, majitel): každé pole na jednom řádku, klik ho rozepíše se všemi hodnotami */}
+              <ul className="ch-char">
                 {data.character.map((row) => {
-                  const shown = row.values.length ? row.values : [];
-                  const singles = row.values.length ? [] : row.rest;
-                  const rest = row.values.length ? row.rest : [];
+                  const isOpen = openChar.has(row.field);
+                  const lead = row.groups[0];
                   return (
-                    <div
-                      key={row.field}
-                      className="ch-char__row"
-                      title={joinList(
-                        [...row.values.map((v) => `${t(v.label, locale)} (${v.worlds.length})`), ...row.rest.map((r) => `${t(r.label, locale)} (1)`)],
-                        locale,
-                      )}
-                    >
-                      <dt>{uiT(row.label, locale)}</dt>
-                      <dd>
-                        {shown.map((v) => (
-                          <span
-                            key={v.label.en}
-                            className={`ch-val${v.lead ? ' is-lead' : ''}`}
-                            title={joinList(v.worlds.map(nameOf), locale)}
-                          >
-                            <span className="ch-val__name">{t(v.label, locale)}</span>
-                            <span className="ch-val__cells" aria-label={`${v.worlds.length}`}>
-                              {v.worlds.map((w) => (
+                    <li key={row.field} className={`ch-char__row${isOpen ? ' is-open' : ''}`}>
+                      <button
+                        type="button"
+                        className="ch-char__head"
+                        aria-expanded={isOpen}
+                        onClick={() =>
+                          setOpenChar((prev) => {
+                            const next = new Set(prev);
+                            if (next.has(row.field)) next.delete(row.field);
+                            else next.add(row.field);
+                            return next;
+                          })
+                        }
+                      >
+                        <span className="ch-char__label">{uiT(row.label, locale)}</span>
+                        <span className={`ch-char__lead${row.lead ? '' : ' is-each'}`}>
+                          {row.lead ? t(lead.label, locale) : uiT('chapterPage.everyOwn', locale)}
+                          {row.lead ? <span className="ch-char__n">{fill('chapterPage.leadCount', { c: lead.worlds.length, z: zz(data.worlds.length), n: data.worlds.length })}</span> : null}
+                        </span>
+                        <span className="ch-char__bar" aria-hidden="true">
+                          {row.groups.map((g, k) => (
+                            <span key={g.label.en} className={`ch-char__group${k === 0 && row.lead ? ' is-lead' : ''}`} data-k={k % 2}>
+                              {g.worlds.map((w) => (
                                 <i key={w} />
                               ))}
                             </span>
-                          </span>
-                        ))}
-                        {singles.length ? (
-                          <span className="ch-val ch-val--each" title={joinList(singles.map((s) => `${nameOf(s.world)}: ${t(s.label, locale)}`), locale)}>
-                            <span className="ch-val__name">{uiT('chapterPage.everyOwn', locale)}</span>
-                          </span>
-                        ) : null}
-                        {rest.length ? (
-                          <span className="ch-val ch-val--rest" title={joinList(rest.map((s) => `${t(s.label, locale)} (${nameOf(s.world)})`), locale)}>
-                            {fill('chapterPage.characterRest', { n: rest.length })}
-                          </span>
-                        ) : null}
-                      </dd>
-                    </div>
+                          ))}
+                        </span>
+                        <span className="ch-char__toggle" aria-hidden="true" />
+                      </button>
+                      {isOpen ? (
+                        <ul className="ch-char__list">
+                          {row.groups.map((g, k) => (
+                            <li key={g.label.en} className={k === 0 && row.lead ? 'is-lead' : undefined}>
+                              <span className="ch-char__value">{t(g.label, locale)}</span>
+                              <span className="ch-char__cells" aria-hidden="true">
+                                {g.worlds.map((w) => (
+                                  <i key={w} />
+                                ))}
+                              </span>
+                              <span className="ch-char__worlds">{joinList(g.worlds.map(nameOf), locale)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </li>
                   );
                 })}
-              </dl>
+              </ul>
             </div>
           </div>
-          {data.over.length || kin.near || kin.far ? (
+          {data.over.length ? (
             <div className="th-data__more">
-              <h3 className="th-sub">{uiT('themesPage.overTitle', locale)}</h3>
+              <h3 className="th-sub">{uiT('chapterPage.overTitle', locale)}</h3>
+              <p className="ch-note">{uiT('chapterPage.overNote', locale)}</p>
               <ul className="th-tiles ch-tiles">
                 {data.over.map((o) => (
                   <li key={`${o.part}-${o.id}`}>
@@ -262,21 +277,6 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
                     </a>
                   </li>
                 ))}
-                {[
-                  ['near', kin.near],
-                  ['far', kin.far],
-                ].map(([key, pair]) =>
-                  pair && typeof pair === 'object' ? (
-                    <li key={key as string} className="th-tiles__far">
-                      <a className="th-tile th-tile--far" href={withBase(base, `/compare/?w=${pair.a},${pair.b}`)}>
-                        <span className="th-tile__label">{uiT(key === 'near' ? 'chapterPage.nearTitle' : 'chapterPage.farTitle', locale)}</span>
-                        <span className="th-tile__name">{joinList([nameOf(pair.a), nameOf(pair.b)], locale)}</span>
-                        <span className="th-tile__count">{levelWord(pair.level)}</span>
-                        <span className="th-tile__atlas th-tile__go">{uiT('themesPage.farCompare', locale)}</span>
-                      </a>
-                    </li>
-                  ) : null,
-                )}
               </ul>
             </div>
           ) : null}
@@ -288,28 +288,38 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
         <section className="th-section" aria-labelledby="ch-memory">
           <h2 className="th-section__title th-band" id="ch-memory">
             {uiT('chapterPage.memory', locale)}
-            <a className="th-band__sub ch-band__go" href={withBase(base, `/hlubina-casu/?archetyp=${id}`)}>
-              {uiT('chapterPage.memoryGo', locale)}
+            <a className="ch-band__go" href={withBase(base, `/hlubina-casu/?archetyp=${id}`)}>
+              {uiT('chapterPage.inDeep', locale)}
             </a>
           </h2>
           <ChapterDeep worlds={data.deep} accent={accent} atlasMedian={atlasMedian} base={base} locale={locale} />
         </section>
       ) : null}
 
-      {/* Doma a venku: kam vedou nejbližší příbuzní, sousední archetypy, přesahy (majitel: úplně jednoduše) */}
+      {/* Příbuzní a sousedé (do 2026-12-12 večer Doma a venku; majitel: bez slova doma, pevné tři sloupce,
+          u každého sloupce jedna věta, podle čeho se počítá) */}
       <section className="th-section" aria-labelledby="ch-kin">
         <h2 className="th-section__title th-band" id="ch-kin">
           {uiT('chapterPage.kin', locale)}
+          <a className="ch-band__go" href={withBase(base, '/notes/#pribuznost')}>
+            {uiT('chapterPage.kinHelp', locale)}
+          </a>
         </h2>
         <div className="ch-kin">
-          <div className="ch-kin__rows">
-            <h3 className="th-sub">
-              {uiT('chapterPage.kinRows', locale)}
-              <span className="ch-kin__home">{fill('chapterPage.kinHome', { c: kin.home, z: zz(kin.slots), n: kin.slots })}</span>
-            </h3>
-            <ul>
+          <div className="ch-kin__col">
+            <h3 className="th-sub">{uiT('chapterPage.kinRows', locale)}</h3>
+            <p className="ch-note">{uiT('chapterPage.kinRowsNote', locale)}</p>
+            <p className="ch-kin__key">
+              <span>
+                <i className="is-home" aria-hidden="true" /> {uiT('chapterPage.kinSame', locale)} <b>{kin.home}</b>
+              </span>
+              <span>
+                <i aria-hidden="true" /> {uiT('chapterPage.kinOther', locale)} <b>{kin.slots - kin.home}</b>
+              </span>
+            </p>
+            <ul className="ch-kin__rows">
               {kin.rows.map((r) => (
-                <li key={r.id} title={fill('chapterPage.kinTitle', { w: t(r.title, locale), list: joinList(r.rel.map((d) => t(d.title, locale)), locale) })}>
+                <li key={r.id}>
                   <a href={withBase(base, `/worlds/${r.id}/`)}>{t(r.title, locale)}</a>
                   <span className="ch-kin__dots">
                     {r.rel.map((d) => (
@@ -327,8 +337,9 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
               ))}
             </ul>
           </div>
-          <div className="ch-kin__side">
+          <div className="ch-kin__col">
             <h3 className="th-sub">{uiT('chapterPage.neighbours', locale)}</h3>
+            <p className="ch-note">{uiT('chapterPage.neighboursNote', locale)}</p>
             <ol className="ch-nb">
               {kin.neighbours.map((n) => (
                 <li key={n.id} style={hueVars(n.accent)}>
@@ -336,43 +347,67 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
                     {t(n.short, locale)}
                   </a>
                   <a className="ch-nb__bridge" href={withBase(base, `/compare/?w=${n.bridge.a.id},${n.bridge.b.id}`)}>
-                    {fill('chapterPage.bridge', { a: t(n.bridge.a.title, locale), b: t(n.bridge.b.title, locale) })}
+                    {joinList([t(n.bridge.a.title, locale), t(n.bridge.b.title, locale)], locale)}
                   </a>
                 </li>
               ))}
             </ol>
-            {kin.overlapIn.length || kin.overlapOut.length ? (
-              <div className="ch-over">
-                {kin.overlapIn.length ? (
-                  <div>
-                    <h3 className="th-sub">{uiT('chapterPage.overlapsHere', locale)}</h3>
+          </div>
+          <div className="ch-kin__col">
+            <h3 className="th-sub">{uiT('chapterPage.overlaps', locale)}</h3>
+            <p className="ch-note">{uiT('chapterPage.overlapsNote', locale)}</p>
+            {[
+              ['in', 'chapterPage.overlapsHere', kin.overlapIn],
+              ['out', 'chapterPage.overlapsOut', kin.overlapOut],
+            ].map(([key, label, list]) => {
+              const items = list as Array<{ id: string; title: LocalizedString; short: LocalizedString; accent: { light: string; dark: string } }>;
+              const all = openOver.has(key as string);
+              return (
+                <div key={key as string} className="ch-over">
+                  <p className="ch-over__label">
+                    {uiT(label as string, locale)} <span>{items.length}</span>
+                  </p>
+                  {items.length ? (
                     <ul>
-                      {kin.overlapIn.map((x) => (
+                      {(all ? items : items.slice(0, OVER_FIRST)).map((x) => (
                         <li key={x.id} style={hueVars(x.accent)}>
                           <a href={withBase(base, `/worlds/${x.id}/`)}>{t(x.title, locale)}</a>
                           <span>{t(x.short, locale)}</span>
                         </li>
                       ))}
                     </ul>
-                  </div>
-                ) : null}
-                {kin.overlapOut.length ? (
-                  <div>
-                    <h3 className="th-sub">{uiT('chapterPage.overlapsOut', locale)}</h3>
-                    <ul>
-                      {kin.overlapOut.map((x) => (
-                        <li key={x.id} style={hueVars(x.accent)}>
-                          <a href={withBase(base, `/worlds/${x.id}/`)}>{t(x.title, locale)}</a>
-                          <span>{t(x.short, locale)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-              </div>
-            ) : null}
+                  ) : (
+                    <p className="ch-over__none">{uiT('chapterPage.overlapsNone', locale)}</p>
+                  )}
+                  {!all && items.length > OVER_FIRST ? (
+                    <button type="button" className="ch-over__more" onClick={() => setOpenOver((p) => new Set(p).add(key as string))}>
+                      {fill('chapterPage.characterRest', { n: items.length - OVER_FIRST })}
+                    </button>
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
         </div>
+        {kin.near || kin.far ? (
+          <ul className="th-tiles ch-pairs">
+            {[
+              ['near', kin.near],
+              ['far', kin.far],
+            ].map(([key, pair]) =>
+              pair && typeof pair === 'object' ? (
+                <li key={key as string}>
+                  <a className="th-tile th-tile--far" href={withBase(base, `/compare/?w=${pair.a},${pair.b}`)}>
+                    <span className="th-tile__label">{uiT(key === 'near' ? 'chapterPage.nearTitle' : 'chapterPage.farTitle', locale)}</span>
+                    <span className="th-tile__name">{joinList([nameOf(pair.a), nameOf(pair.b)], locale)}</span>
+                    <span className="th-tile__count">{levelWord(pair.level)}</span>
+                    <span className="th-tile__atlas th-tile__go">{uiT('themesPage.farCompare', locale)}</span>
+                  </a>
+                </li>
+              ) : null,
+            )}
+          </ul>
+        ) : null}
       </section>
 
       {/* Světy: karty jako na stránce tématu, s ústředním dilematem a odchylkou od archetypu */}

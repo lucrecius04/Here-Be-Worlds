@@ -11,7 +11,7 @@ Naposledy aktualizováno: 2026-12-12.
 
 ## Stránka archetypu: hotovo (2026-12-12)
 
-Rozbor „Stránka archetypu — rozbor a návrhy“ v Claude Docs (https://claude.ai/artifact/5QYtV35RfKfjUvbG2TKzAV), odpovědi majitele v dokumentu: karty s dilematem bez kroniky, odchylka od archetypu od dvou stupňů, Doma a venku úplně jednoduše, paměť jako graf Hlubiny, úvodní odstavec `lead` zatím nechat (případně promazat), karta pro sdílení ano. Všech pět dávek A–E je na webu (popis v CLAUDE.md u `/chapters/[id]/`). Otevřené: telefon Fantasy má asi 9 100 px jako dřív (obsahu je víc; rozbor sliboval polovinu, šlo by ještě zkrátit sbalením Sousedních archetypů a putování), práh odchylky 1,5 stupně, kdyby majitel chtěl řádek u víc světů.
+Rozbor „Stránka archetypu — rozbor a návrhy“ v Claude Docs (https://claude.ai/artifact/5QYtV35RfKfjUvbG2TKzAV), odpovědi majitele v dokumentu: karty s dilematem bez kroniky, odchylka od archetypu od dvou stupňů, Doma a venku úplně jednoduše, paměť jako graf Hlubiny, úvodní odstavec `lead` zatím nechat (případně promazat), karta pro sdílení ano. Všech pět dávek A–E je na webu (popis v CLAUDE.md u `/chapters/[id]/`). Druhé kolo týž večer (nadpisy, rozbalovací Charakter světů, Typické pro archetyp, Příbuzní a sousedé ve třech sloupcích s vysvětlením). **Čeká na majitele: obrázek Xenoblade** (na webu varianta 1 ořech, varianta 2 strom s převrácenou korunou; majitel si pamatuje, že hlasoval jinak, v záznamech volba není). Otevřené: telefon Fantasy má asi 9 400 px jako dřív (obsahu je víc; rozbor sliboval polovinu, šlo by ještě zkrátit sbalením Sousedních archetypů a putování), práh odchylky 1,5 stupně, kdyby majitel chtěl řádek u víc světů.
 
 ## Rozpracováno: Témata (od 2026-12-12)
 
