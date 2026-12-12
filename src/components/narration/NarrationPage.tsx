@@ -641,11 +641,6 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
             {text ? <p>{text}</p> : <p className="nv-tool__loading">{tool.lead}</p>}
             {tool.mode === 'E' ? <p className="nv-tool__why">{uiT('narrPage.emergentWhy', locale)}</p> : null}
             <p className="nv-tool__go">
-              {tool.mode === 'V' || tool.mode === 'I' ? (
-                <span className="nv-tool__mode" title={modeHelp(tool.mode)}>
-                  {modeLabel(tool.mode)}
-                </span>
-              ) : null}
               <button type="button" className="nv-tool__world-link" onClick={() => openWorld(w.id)}>
                 {fill(uiT('narrPage.openSheet', locale), { name: t(w.title, locale) })}
               </button>
@@ -824,11 +819,6 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                     {text ? <p>{text}</p> : <p className="nv-tool__loading">{tool.lead}</p>}
                     {tool.mode === 'E' ? <p className="nv-tool__why">{uiT('narrPage.emergentWhy', locale)}</p> : null}
                     <p className="nv-tool__go">
-                      {tool.mode === 'V' || tool.mode === 'I' ? (
-                        <span className="nv-tool__mode" title={modeHelp(tool.mode)}>
-                          {modeLabel(tool.mode)}
-                        </span>
-                      ) : null}
                       <button type="button" className="nv-tool__world-link" onClick={() => openWorld(w.id)}>
                         {fill(uiT('narrPage.openSheet', locale), { name: t(w.title, locale) })}
                       </button>
