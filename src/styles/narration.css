@@ -4300,3 +4300,8 @@ html[data-theme='dark'] .nv-compass__list li {
 .nv-controls .nv-pick.is-active {
   padding-bottom: 0.25rem;
 }
+
+/* „také: …“ u hraničního nástroje: výklad v popisku při najetí (2026-12-12, majitel) */
+.nv-tool__tag.nv-tool__also {
+  cursor: help;
+}

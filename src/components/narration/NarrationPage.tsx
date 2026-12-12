@@ -359,6 +359,8 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
   const fade = (tool: NarrPageTool) => (filtering && !matches(tool) ? ' is-faded' : '');
   const modeLabel = (m: Mode) => uiT(`narrPage.mode${m}`, locale);
   const modeHelp = (m: Mode) => uiT(m === 'E' ? 'narrPage.emergentTitle' : `narrPage.mode${m}Help`, locale);
+  const alsoHelp = (home: string, other: string) =>
+    fill(uiT('narrPage.alsoHelp', locale), { home: ringName(home), other: ringName(other) });
   const modeTag = (m?: string) =>
     m === 'V' || m === 'I' || m === 'E' ? (
       <span className={`nv-tool__tag nv-tool__mode is-${m}`} title={modeHelp(m)}>
@@ -632,7 +634,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
             <span className="nv-tool__tags">
               {modeTag(tool.mode)}
               {tool.also ? (
-                <span className="nv-tool__tag">
+                <span className="nv-tool__tag nv-tool__also" title={alsoHelp(tool.ring, tool.also)}>
                   {uiT('narrPage.also', locale)}: {ringName(tool.also)}
                 </span>
               ) : null}
@@ -803,7 +805,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                     <span className="nv-ix__tags">
                       {modeTag(tool.mode)}
                       {tool.also ? (
-                        <span className="nv-tool__tag">
+                        <span className="nv-tool__tag nv-tool__also" title={alsoHelp(tool.ring, tool.also)}>
                           {uiT('narrPage.also', locale)}: {ringName(tool.also)}
                         </span>
                       ) : null}
