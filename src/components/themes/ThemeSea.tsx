@@ -22,6 +22,12 @@ type Props = {
   theme: { slug: string; name: string };
   highlight: Set<string>;
   onHover: (id: string | null) => void;
+  /** rejstřík témat: proudy všech témat tlumeně pod proudem vybraného tématu (2026-12-12, rozbor Témat R2) */
+  traces?: Array<{ slug: string; href: string; name: string; legs: Array<Array<[number, number]>> }>;
+  activeTrace?: string | null;
+  onTrace?: (slug: string | null) => void;
+  /** odkaz pod mapou; bez něj „Proud na Moři světů“ tohoto tématu */
+  go?: { href: string; label: string };
 };
 
 const fx = (v: number) => Math.round(v * 10) / 10;
@@ -69,7 +75,7 @@ function offsetLine(pts: Array<[number, number]>, off: number): Array<[number, n
   });
 }
 
-export default function ThemeSea({ sea, base, locale, label, theme, highlight, onHover }: Props) {
+export default function ThemeSea({ sea, base, locale, label, theme, highlight, onHover, traces, activeTrace, onTrace, go }: Props) {
   const [vx, vy, vw, vh] = sea.view;
   // jednotky mapy na pixel při běžné šířce (~700 px): drží tloušťky a písmo stejně velké u blízkého i celého výřezu
   const u = vw / 700;
@@ -187,7 +193,11 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
   }, [mounted, names, sea.regions, lit, locale, u, vx, vy, vw, vh]);
   const nameAt = (id: string) => names.names.get(id);
 
-  const seaHref = withBase(base, `/more-svetu/?pohled=proudy&jen=${theme.slug}`);
+  const seaHref = go?.href ?? withBase(base, `/more-svetu/?pohled=proudy&jen=${theme.slug}`);
+  const traceD = useMemo(
+    () => (traces ?? []).map((tr) => ({ ...tr, d: tr.legs.map((leg) => smoothD(leg)).join('') })),
+    [traces],
+  );
 
   return (
     <figure className="th-sky th-sea" style={{ '--u': u } as CSSProperties}>
@@ -231,6 +241,27 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
                   <path key={i.id} d={shapes.get(i.id)!.coast} style={hue(i.accent)} />
                 ))}
             </g>
+
+            {/* rejstřík: proudy všech témat tlumeně, najetí rozsvítí téma i v seznamu, klik otevře jeho stránku */}
+            {traceD.length ? (
+              <g className={`th-sea__traces${activeTrace ? ' has-active' : ''}`}>
+                {traceD.map((tr) => (
+                  <a
+                    key={tr.slug}
+                    href={tr.href}
+                    className={`th-sea__trace${activeTrace === tr.slug ? ' is-on' : ''}`}
+                    onMouseEnter={() => onTrace?.(tr.slug)}
+                    onMouseLeave={() => onTrace?.(null)}
+                    onFocus={() => onTrace?.(tr.slug)}
+                    onBlur={() => onTrace?.(null)}
+                  >
+                    <title>{tr.name}</title>
+                    <path className="th-sea__trace-hit" d={tr.d} />
+                    <path className="th-sea__trace-line" d={tr.d} />
+                  </a>
+                ))}
+              </g>
+            ) : null}
 
             {/* proud tématu */}
             <g className="th-sea__current" aria-hidden="true">
@@ -314,7 +345,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
       </svg>
       <p className="th-sea__go">
         <a href={seaHref}>
-          {locale === 'cs' ? 'Proud na Moři světů' : 'This current on the Sea of Worlds'} <span aria-hidden="true">→</span>
+          {go?.label ?? (locale === 'cs' ? 'Proud na Moři světů' : 'This current on the Sea of Worlds')} <span aria-hidden="true">→</span>
         </a>
       </p>
     </figure>

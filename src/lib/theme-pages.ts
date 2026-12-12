@@ -96,8 +96,44 @@ const toThemeWorld = (w: World): ThemeWorld => ({
   core: w.core,
 });
 
+/** Proud tématu: nejkratší trasa mezi ostrovy s tématem a úsek, podél kterého se píše jméno (nejdelší). */
+function themeCurrent(slug: string, lit: Array<{ id: string; x: number; y: number }>) {
+  const order = windingPath(lit.map((i) => [i.x, i.y] as [number, number])).map((k) => lit[k].id);
+  const current = currentLegs(slug, order);
+  let labelLeg = -1;
+  let best = 0;
+  current.forEach((leg, k) => {
+    const d = Math.hypot(leg[leg.length - 1][0] - leg[0][0], leg[leg.length - 1][1] - leg[0][1]);
+    if (d > best) {
+      best = d;
+      labelLeg = k;
+    }
+  });
+  return { current, labelLeg };
+}
+
 /** Poměr stran výřezu: stejný prostor, jaký měla obloha. */
 const SEA_ASPECT = 1.72;
+/** Kraje (archetypy) pro výřez Moře; `lit` = kraj má aspoň jeden ostrov s tématem. */
+function seaRegions(litIds: Set<string>): ThemeSeaData['regions'] {
+  return chapters
+    .map((c) => {
+      const pos = (chart.regions as Record<string, [number, number]>)[c.id];
+      if (!pos) return null;
+      const short = (c as { short?: { cs?: string; en?: string } }).short;
+      return {
+        id: c.id,
+        x: pos[0],
+        y: pos[1],
+        cs: regionLines(short?.cs ?? c.title.cs ?? c.title.en),
+        en: regionLines(short?.en ?? c.title.en),
+        accent: c.accent,
+        lit: published.some((p) => litIds.has(p.id) && p.chapterId === c.id),
+      };
+    })
+    .filter((r): r is NonNullable<typeof r> => Boolean(r));
+}
+
 function themeSea(slug: string, ids: Set<string>): ThemeSeaData {
   const islands = seaIslandBase.map((b) => {
     const w = published.find((x) => x.id === b.id)!;
@@ -123,33 +159,8 @@ function themeSea(slug: string, ids: Set<string>): ThemeSeaData {
   x0 = Math.min(Math.max(0, cx - w / 2), CHART_W - w);
   y0 = Math.min(Math.max(0, cy - h / 2), CHART_H - h);
   if (h > CHART_H) y0 = (CHART_H - h) / 2;
-  const order = windingPath(lit.map((i) => [i.x, i.y] as [number, number])).map((k) => lit[k].id);
-  const current = currentLegs(slug, order);
-  let labelLeg = -1;
-  let best = 0;
-  current.forEach((leg, k) => {
-    const d = Math.hypot(leg[leg.length - 1][0] - leg[0][0], leg[leg.length - 1][1] - leg[0][1]);
-    if (d > best) {
-      best = d;
-      labelLeg = k;
-    }
-  });
-  const regions = chapters
-    .map((c) => {
-      const pos = (chart.regions as Record<string, [number, number]>)[c.id];
-      if (!pos) return null;
-      const short = (c as { short?: { cs?: string; en?: string } }).short;
-      return {
-        id: c.id,
-        x: pos[0],
-        y: pos[1],
-        cs: regionLines(short?.cs ?? c.title.cs ?? c.title.en),
-        en: regionLines(short?.en ?? c.title.en),
-        accent: c.accent,
-        lit: lit.some((i) => published.find((p) => p.id === i.id)?.chapterId === c.id),
-      };
-    })
-    .filter((r): r is NonNullable<typeof r> => Boolean(r));
+  const { current, labelLeg } = themeCurrent(slug, lit);
+  const regions = seaRegions(new Set(lit.map((i) => i.id)));
   const r1 = (v: number) => Math.round(v);
   return { view: [r1(x0), r1(y0), r1(w), r1(h)], islands, current, labelLeg, regions };
 }
@@ -223,5 +234,37 @@ export function themesIndexData() {
       used.map((th) => th.slug),
       published,
     ),
+    sea: themesSea(used.map((th) => th.slug)),
   };
+}
+
+/**
+ * Moře světů se všemi proudy v hlavičce rejstříku (2026-12-12, rozbor Témat R2): celé moře, ostrovy jen obrysem,
+ * proud každého tématu. Body proudů jsou proředěné a zaokrouhlené, aby stránka nenesla zbytečná čísla.
+ */
+export type ThemesSeaData = {
+  view: [number, number, number, number];
+  islands: ThemeSeaData['islands'];
+  regions: ThemeSeaData['regions'];
+  currents: Record<string, { current: Array<Array<[number, number]>>; labelLeg: number; ids: string[] }>;
+};
+function themesSea(slugs: string[]): ThemesSeaData {
+  const islands = seaIslandBase.map((b) => {
+    const w = published.find((x) => x.id === b.id)!;
+    return { ...b, accent: accentOf(w), title: w.gameTitle, lit: false };
+  });
+  const thin = (leg: Array<[number, number]>) =>
+    leg.filter((_, k) => k === 0 || k === leg.length - 1 || k % 3 === 0).map(([x, y]) => [Math.round(x), Math.round(y)] as [number, number]);
+  const currents: ThemesSeaData['currents'] = {};
+  for (const slug of slugs) {
+    const lit = islands.filter((i) => published.find((p) => p.id === i.id)?.themes.includes(slug));
+    const { current, labelLeg } = themeCurrent(slug, lit);
+    currents[slug] = { current: current.map(thin), labelLeg, ids: lit.map((i) => i.id) };
+  }
+  const reach = (i: (typeof islands)[number]) => (i.arch ? i.r * 1.32 : i.r) + depthReach(i.depth, i.myth) + 10;
+  const x0 = Math.max(0, Math.min(...islands.map((i) => i.x - reach(i))) - 20);
+  const x1 = Math.min(CHART_W, Math.max(...islands.map((i) => i.x + reach(i))) + 20);
+  const y0 = Math.max(0, Math.min(...islands.map((i) => i.y - reach(i))) - 20);
+  const y1 = Math.min(CHART_H, Math.max(...islands.map((i) => i.y + reach(i))) + 30);
+  return { view: [Math.round(x0), Math.round(y0), Math.round(x1 - x0), Math.round(y1 - y0)], islands, regions: seaRegions(new Set()), currents };
 }

@@ -4,8 +4,9 @@ import { t, uiT, worldsCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { THEMES_PATH } from '../../lib/themes';
-import type { ThemeLink } from '../../lib/theme-pages';
+import type { ThemeLink, ThemeSeaData, ThemesSeaData } from '../../lib/theme-pages';
 import { hueVars } from './ThemePage';
+import ThemeSea from './ThemeSea';
 import '../../styles/themes.css';
 
 type Accent = { light: string; dark: string };
@@ -15,10 +16,37 @@ type IndexTheme = ThemeLink & {
   journeys: number;
 };
 
-type Props = { base: string; themes: IndexTheme[]; matrix: number[][] };
+type Props = { base: string; themes: IndexTheme[]; matrix: number[][]; sea: ThemesSeaData };
 
-export default function ThemesIndex({ base, themes, matrix }: Props) {
+const NO_HOVER = () => {};
+
+export default function ThemesIndex({ base, themes, matrix, sea }: Props) {
   const locale = useLocale();
+  // téma pod kurzorem: v seznamu i na Moři v hlavičce (2026-12-12, rozbor Témat R2)
+  const [active, setActive] = useState<string | null>(null);
+  const activeTheme = active ? themes.find((th) => th.slug === active) ?? null : null;
+  const traces = useMemo(
+    () =>
+      themes.map((th) => ({
+        slug: th.slug,
+        href: withBase(base, `${THEMES_PATH}${th.page}/`),
+        name: t(th.label, locale),
+        legs: sea.currents[th.slug]?.current ?? [],
+      })),
+    [themes, sea, base, locale],
+  );
+  const view: ThemeSeaData = useMemo(() => {
+    const cur = active ? sea.currents[active] : null;
+    const ids = new Set(cur?.ids ?? []);
+    return {
+      view: sea.view,
+      islands: sea.islands.map((i) => (ids.has(i.id) ? { ...i, lit: true } : i)),
+      current: cur?.current ?? [],
+      labelLeg: cur?.labelLeg ?? -1,
+      regions: sea.regions,
+    };
+  }, [sea, active]);
+  const empty = useMemo(() => new Set<string>(), []);
   const [sort, setSort] = useState<'alpha' | 'count'>('alpha');
   const [cell, setCell] = useState<[number, number] | null>(null);
 
@@ -36,9 +64,24 @@ export default function ThemesIndex({ base, themes, matrix }: Props) {
 
   return (
     <div className="th-page th-index">
-      <header className="atlas-page__head page-band">
-        <h1 className="atlas-page__title display">{uiT('themesPage.title', locale)}</h1>
-        <p className="atlas-page__lead">{uiT('themesPage.lead', locale)}</p>
+      <header className="page-band th-head th-head--index">
+        <div className="th-head__text">
+          <h1 className="doc-title">{uiT('themesPage.title', locale)}</h1>
+          <p className="th-head__lead">{uiT('themesPage.lead', locale)}</p>
+        </div>
+        <ThemeSea
+          sea={view}
+          base={base}
+          locale={locale}
+          label={uiT('themesPage.seaAll', locale)}
+          theme={{ slug: activeTheme?.slug ?? 'vse', name: activeTheme ? t(activeTheme.label, locale) : '' }}
+          highlight={empty}
+          onHover={NO_HOVER}
+          traces={traces}
+          activeTrace={active}
+          onTrace={setActive}
+          go={{ href: withBase(base, '/more-svetu/?pohled=proudy'), label: uiT('themesPage.seaGo', locale) }}
+        />
       </header>
 
       <div className="th-sort" role="group" aria-label={uiT('themesPage.sort', locale)}>
@@ -54,14 +97,29 @@ export default function ThemesIndex({ base, themes, matrix }: Props) {
 
       <ul className="th-register">
         {ordered.map(({ th }) => (
-          <li key={th.slug} className="th-entry">
+          <li
+            key={th.slug}
+            className={`th-entry${active === th.slug ? ' is-on' : ''}`}
+            onMouseEnter={() => setActive(th.slug)}
+            onMouseLeave={() => setActive(null)}
+            onFocus={() => setActive(th.slug)}
+            onBlur={() => setActive(null)}
+          >
             <h2 className="th-entry__name">
               <a href={href(th)}>{t(th.label, locale)}</a>
             </h2>
             <p className="th-entry__q">{t(th.question, locale)}</p>
-            <p className="th-entry__print" aria-hidden="true">
-              {th.worlds.map((w) => (
-                <span key={w.id} className="th-dot" style={hueVars(w.accent)} title={t(w.title, locale)} />
+            {/* čtverečky světů po archetypech s mezerou mezi skupinami, jméno světa při najetí (2026-12-12, rozbor Témat R3) */}
+            <p className="th-entry__print">
+              {th.worlds.map((w, k) => (
+                <span
+                  key={w.id}
+                  className={`th-dot${k > 0 && th.worlds[k - 1].chapterId !== w.chapterId ? ' is-group' : ''}`}
+                  style={hueVars(w.accent)}
+                  data-name={t(w.title, locale)}
+                  aria-label={t(w.title, locale)}
+                  role="img"
+                />
               ))}
             </p>
             <p className="th-entry__meta">

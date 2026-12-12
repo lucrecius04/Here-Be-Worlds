@@ -1165,3 +1165,149 @@ html[data-theme='dark'] .th-journey__img img {
     flex-direction: column;
   }
 }
+
+/* ---------- Dávka B rozboru Témat (2026-12-12): rejstřík ---------- */
+
+/* R2: hlavička rejstříku s Mořem a proudy všech témat */
+.th-head--index {
+  margin-bottom: 2.5rem;
+}
+
+.th-head__lead {
+  margin: 0;
+  max-width: 30ch;
+  font-family: var(--font-text);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  text-wrap: pretty;
+}
+
+.th-sea__current {
+  pointer-events: none;
+}
+
+.th-sea__trace-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: calc(16px * var(--u));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: stroke;
+}
+
+.th-sea__trace-line {
+  fill: none;
+  stroke: var(--proud);
+  stroke-opacity: 0.16;
+  stroke-width: calc(1.1px * var(--u));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: stroke-opacity 0.25s ease;
+}
+
+.th-sea__traces.has-active .th-sea__trace-line {
+  stroke-opacity: 0.07;
+}
+
+.th-sea__traces .th-sea__trace.is-on .th-sea__trace-line {
+  stroke-opacity: 0;
+}
+
+.th-sea__trace:focus-visible {
+  outline: none;
+}
+
+.th-sea__trace:focus-visible .th-sea__trace-line {
+  stroke-opacity: 0.9;
+  stroke-width: calc(2px * var(--u));
+}
+
+/* R3: položka rejstříku, čtverečky po archetypech, najetí rozsvítí téma i na Moři */
+.th-entry {
+  position: relative;
+}
+
+.th-entry.is-on .th-entry__name a {
+  color: var(--color-accent);
+}
+
+.th-entry__print {
+  gap: 3px;
+}
+
+.th-dot {
+  position: relative;
+}
+
+.th-dot.is-group {
+  margin-left: 0.4rem;
+}
+
+.th-dot::after {
+  content: attr(data-name);
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: calc(100% + 0.4rem);
+  transform: translateX(-50%);
+  padding: 0.25rem 0.5rem;
+  background: var(--color-night);
+  border: 1px solid color-mix(in srgb, var(--color-night-ink) 22%, transparent);
+  color: var(--color-night-ink);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.th-dot:hover::after {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .th-head--index .th-sky {
+    display: none;
+  }
+
+  .th-head--index {
+    margin-bottom: 1.75rem;
+  }
+}
+
+/* R5: telefon, položky hustěji */
+@media (max-width: 760px) {
+  .th-register {
+    gap: 1.35rem;
+  }
+
+  .th-entry {
+    padding-top: 0.75rem;
+  }
+
+  .th-entry__name {
+    font-size: 1.3125rem;
+  }
+
+  .th-entry__q {
+    font-size: 1rem;
+  }
+
+  .th-entry__print {
+    margin-top: 0.6rem;
+  }
+
+  .th-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+  }
+
+  .th-dot::after {
+    display: none;
+  }
+}
