@@ -203,7 +203,10 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
             <div>
               <h3 className="th-sub">{uiT('chapterPage.character', locale)}</h3>
               {/* druhé kolo (2026-12-12, majitel): každé pole na jednom řádku, klik ho rozepíše se všemi hodnotami */}
-              <ul className="ch-char">
+              <ul
+                className="ch-char"
+                style={{ '--ch-bar-w': `calc(${data.worlds.length} * (0.55rem + 2px) + ${Math.max(...data.character.map((r) => r.groups.length))} * 5px)` } as CSSProperties}
+              >
                 {data.character.map((row) => {
                   const isOpen = openChar.has(row.field);
                   const lead = row.groups[0];
