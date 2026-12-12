@@ -1,126 +1,289 @@
-/*
- * Stránka archetypu (finální styl „noční atlas“, 2026-11).
- * Papír webu, záložka a silná linka v barvě archetypu, název ve Fraunces.
- */
+/* Stránka archetypu (/chapters/<id>/). Načítá ji BaseLayout; starou podobu (hero, panel profilu, WorldTeaser,
+   AxisRange) nahradila přestavba 2026-12-12. */
 
-.chapter-page {
-  --chapter-hue: var(--chapter-hue-light);
-  --hue: var(--chapter-hue);
+/* ==========================================================================================================
+   Stránka archetypu, přestavba 2026-12-12 (rozbor „Stránka archetypu — rozbor a návrhy“ v Claude Docs).
+   Jazyk oddílů je stránky tématu (themes.css: th-head, th-data, th-band, th-cards, th-journeys, th-end);
+   tady jen to, co má stránka archetypu navíc. Barva archetypu: --ap-pick (průměr v souřadnicích),
+   --ch-hue (čtverečky charakteru, paměť světů).
+   ========================================================================================================== */
+.ch-page {
+  --ap-pick: var(--chapter-hue-light);
+  --ch-hue: var(--chapter-hue-light);
 }
 
-html[data-theme='dark'] .chapter-page {
-  --chapter-hue: var(--chapter-hue-dark);
+html[data-theme='dark'] .ch-page {
+  --ap-pick: var(--chapter-hue-dark);
+  --ch-hue: var(--chapter-hue-dark);
 }
 
-.chapter-hero__top {
+/* hlavička: kraj na Moři; jméno domovského kraje větší a jasnější, ostrovy s přesahem čárkovaně */
+.th-sea__regions text.is-home {
+  fill-opacity: 0.82;
+}
+
+.th-sea__overland {
+  fill: color-mix(in srgb, var(--th-hue-d) 10%, var(--color-night));
+  stroke: var(--th-hue-d);
+  stroke-opacity: 0.8;
+  stroke-width: calc(1.1px * var(--u));
+  stroke-dasharray: calc(3px * var(--u)) calc(2.4px * var(--u));
+  transition: fill 0.2s;
+}
+
+.th-sea__isle--over.is-hover .th-sea__overland,
+.th-sea__isle--over:focus-visible .th-sea__overland {
+  fill: color-mix(in srgb, var(--th-hue-d) 26%, var(--color-night));
+}
+
+/* Podoba archetypu: vlevo souřadnice a poetika, vpravo charakter světů */
+.ch-shape__grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+
+.ch-poetics {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+
+.ch-poetics__glyph {
+  width: 100%;
+  height: auto;
+  color: var(--ch-hue);
+}
+
+.ch-poetics .th-sub {
+  margin-bottom: 0.35rem;
+}
+
+.ch-poetics__line {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.ch-poetics__go {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font: 500 0.8125rem var(--font-sans);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.ch-poetics__go:hover,
+.ch-poetics__go:focus-visible {
+  text-decoration: underline;
+}
+
+.ch-char {
+  margin: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+
+.ch-char__row {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+}
+
+.ch-char__row dt {
+  padding-top: 0.1rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.ch-char__row dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1.1rem;
+}
+
+.ch-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 400 0.9375rem/1.3 var(--font-sans);
+  cursor: default;
+}
+
+.ch-val.is-lead .ch-val__name {
+  font-weight: 650;
+}
+
+.ch-val__cells {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.ch-val__cells i {
+  width: 0.62rem;
+  height: 0.62rem;
+  background: var(--ch-hue);
+}
+
+.ch-val--rest,
+.ch-val--each .ch-val__name {
+  font-family: var(--font-label);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+.ch-tiles {
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+}
+
+/* odkaz u nadpisu pásu (Paměť světů → Hlubina času) */
+.ch-band__go {
+  margin-left: auto;
+  font: 500 0.9375rem var(--font-sans);
+  font-style: normal;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.ch-band__go:hover,
+.ch-band__go:focus-visible {
+  text-decoration: underline;
+}
+
+/* Paměť světů: sloupce Hlubiny naležato */
+.ch-deep {
+  max-width: 64rem;
+}
+
+.ch-deep__row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) 9.5rem;
+  gap: 0 1.25rem;
+  align-items: center;
+}
+
+.ch-deep__row--head {
+  margin-bottom: 0.15rem;
+}
+
+.ch-deep__strip {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ch-deep__name {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ch-deep__name:hover,
+.ch-deep__name:focus-visible {
+  color: var(--color-accent);
+}
+
+.ch-deep__len {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+.ch-deep__tick {
+  stroke: var(--color-ink-muted);
+  stroke-width: 1;
+}
+
+.ch-deep__ticklabel {
+  font: 400 8.5px var(--font-mono);
+  text-anchor: middle;
+  fill: var(--color-ink-muted);
+}
+
+.ch-deep__ticklabel.is-now {
+  text-anchor: end;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 9.5px;
+  fill: var(--color-ink);
+}
+
+.ch-deep__median {
+  stroke: var(--color-ink-muted);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.ch-deep__medlabel {
+  font: italic 400 8.5px var(--font-label);
+  text-anchor: end;
+  fill: var(--color-ink-muted);
+}
+
+.ch-deep .dt-ix__break rect {
+  fill: var(--color-paper);
+}
+
+/* Doma a venku */
+.ch-kin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 2.5rem 4.5rem;
+  align-items: start;
+}
+
+.ch-kin .th-sub {
   display: flex;
   align-items: baseline;
-  gap: 1.25rem;
-  margin-bottom: 0.75rem;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.chapter-hero__kicker {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-
-
-.chapter-hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(17rem, 0.75fr);
-  gap: 2rem 3.5rem;
-  align-items: start;
-  padding-top: 1.5rem;
-  border-top: 4px solid var(--hue);
-}
-
-.chapter-hero__title {
-  margin: 0;
-  min-width: 0;
-  line-height: 0.98;
-}
-
-.chapter-hero__name {
-  font-size: clamp(2.75rem, 6vw, 5rem);
-  letter-spacing: -0.025em;
-}
-
-.chapter-hero__thesis {
-  margin: 1rem 0 0;
-  max-width: 32ch;
-  font-family: var(--font-display);
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+.ch-kin__home {
+  font-family: var(--font-label);
   font-style: italic;
-  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9375rem;
+  color: var(--color-ink);
 }
 
-.chapter-hero__lead {
-  margin: 1rem 0 0;
-  max-width: 40rem;
-  font-family: var(--font-text);
-  font-size: 1.1875rem;
-  line-height: 1.55;
-  color: var(--color-ink-muted);
-}
-
-.chapter-hero__count {
-  margin: 1.25rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-.chapter-portrait {
-  --color-accent: var(--hue);
-  padding: 1.125rem 1.25rem 1.25rem;
-  background: var(--color-tile);
-  box-shadow: var(--shadow-lift);
-}
-
-.chapter-portrait__kicker {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-.chapter-portrait__extremes {
+.ch-kin__rows ul,
+.ch-nb,
+.ch-over ul {
   list-style: none;
-  margin: 0.875rem 0 0;
-  padding: 0.75rem 0 0;
+  margin: 0;
+  padding: 0;
+}
+
+.ch-kin__rows ul {
   border-top: 1px solid var(--color-line);
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
 }
 
-.chapter-portrait__extremes li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  line-height: 1.35;
+.ch-kin__rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid var(--color-line);
 }
 
-.chapter-portrait__extremes span {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-.chapter-portrait__extremes a {
+.ch-kin__rows li > a {
   font-family: var(--font-display);
   font-size: 1.0625rem;
   font-weight: 600;
@@ -128,420 +291,451 @@ html[data-theme='dark'] .chapter-page {
   text-decoration: none;
 }
 
-.chapter-portrait__extremes a:hover,
-.chapter-portrait__extremes a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-}
-
-.chapter-page .world-grid,
-.chapter-page .catalog-empty {
-  padding-top: 3rem;
-}
-
-.chapter-page .world-teaser {
-  border-radius: 0;
-  border-top: 4px solid var(--chapter-hue);
-  background: var(--color-tile);
-}
-
-.chapter-page .world-teaser:hover {
-  border-color: var(--color-ink-muted);
-  border-top-color: var(--chapter-hue);
-}
-
-/* Bohatší box světa (2026-11-22): kronika, údaje charakteru, témata, odkazy dole. */
-.chapter-page .world-teaser {
-  padding: 1rem 1.25rem 1.1rem;
-}
-
-.chapter-page .world-teaser__top {
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-}
-
-.world-teaser__chronicle {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--chapter-hue);
-}
-
-.chapter-page .world-teaser__body {
-  flex: 1;
-  margin-top: 0.45rem;
-}
-
-.chapter-page .world-teaser__title {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-}
-
-.chapter-page .world-teaser__core {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.05rem;
-  margin-top: 0.6rem;
-  -webkit-line-clamp: unset;
-  display: block;
-}
-
-.world-teaser__label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-.world-teaser__dilemma {
-  margin-top: 0.9rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--color-line);
-}
-
-.world-teaser__dilemma p {
-  margin: 0.3rem 0 0;
-  font-family: var(--font-text);
-  font-size: 0.9375rem;
-  line-height: 1.45;
-}
-
-.world-teaser__facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem 1rem;
-  margin: 0.9rem 0 0;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--color-line);
-}
-
-.world-teaser__facts dd {
-  margin: 0.2rem 0 0;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  line-height: 1.35;
-}
-
-.world-teaser__themes {
-  margin: 0.85rem 0 0;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: var(--color-ink-muted);
-}
-
-.world-teaser__foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.5rem;
-  margin-top: 0.9rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--color-line);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-}
-
-.world-teaser__foot a {
+.ch-kin__rows li > a:hover,
+.ch-kin__rows li > a:focus-visible {
   color: var(--color-accent);
-  text-decoration: none;
 }
 
-.world-teaser__foot a:hover,
-.world-teaser__foot a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
+.ch-kin__dots {
+  display: inline-flex;
+  gap: 0.45rem;
 }
 
-@media (max-width: 900px) {
-  .chapter-hero__grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Profil archetypu: kosočtverec průměru a pás rozpětí světů na stupnici 1–5. */
-.axis-range {
-  display: grid;
-  gap: 0.7rem;
-}
-
-.axis-range__row {
-  display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr) 6rem;
-  gap: 0.75rem;
-  align-items: center;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  line-height: 1.2;
-  color: var(--color-ink-muted);
-}
-
-.axis-range__pole--right {
-  text-align: right;
-}
-
-.axis-range__pole.is-lean {
-  color: var(--color-ink);
-  font-weight: 600;
-}
-
-.axis-range__track {
+.ch-kin__dots a {
+  --th-hue: var(--th-hue-l, var(--color-ink-muted));
   position: relative;
-  height: 14px;
-  margin: 0 7px;
-}
-
-.axis-range__track::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: var(--color-line);
-}
-
-.axis-range__tick {
-  position: absolute;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  margin: -2px 0 0 -2px;
+  width: 0.95rem;
+  height: 0.95rem;
   border-radius: 50%;
-  background: var(--color-bar);
+  background: var(--th-hue);
+  /* příbuzný z jiného archetypu: tušový prstenec kolem tečky */
+  box-shadow: 0 0 0 1.5px var(--color-paper), 0 0 0 3px var(--color-ink);
 }
 
-.axis-range__band {
+html[data-theme='dark'] .ch-kin__dots a {
+  --th-hue: var(--th-hue-d, var(--color-ink-muted));
+}
+
+.ch-kin__dots a.is-home {
+  box-shadow: none;
+}
+
+.ch-kin__dots a::after {
+  content: attr(data-name);
   position: absolute;
-  top: 50%;
-  height: 6px;
-  margin-top: -3px;
-  background: color-mix(in srgb, var(--chapter-hue) 30%, transparent);
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  padding: 0.2rem 0.5rem;
+  background: var(--color-night);
+  color: var(--color-night-ink);
+  font: italic 400 0.82rem var(--font-label);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 3;
 }
 
-.axis-range__mark {
-  position: absolute;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  margin: -4.5px 0 0 -4.5px;
-  background: var(--chapter-hue);
-  transform: rotate(45deg);
+.ch-kin__dots a:hover::after,
+.ch-kin__dots a:focus-visible::after {
+  opacity: 1;
 }
 
-@media (max-width: 560px) {
-  .axis-range__row {
-    grid-template-columns: 5.25rem minmax(0, 1fr) 5.25rem;
-    gap: 0.5rem;
-  }
-}
-
-/* Srovnávací kosočtverec (např. průměr atlasu na stránce tématu). */
-.axis-range__ref {
-  position: absolute;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  margin: -4.5px 0 0 -4.5px;
-  border: 1.5px solid var(--color-ink-muted);
-  transform: rotate(45deg);
-}
-
-/* ---------- Přesahují sem: světy jiných archetypů s přesahem do tohoto ---------- */
-
-.chapter-overlap {
-  display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
-  gap: 0.75rem 2rem;
-  margin-top: 3rem;
-  padding-top: 1.25rem;
+.ch-nb {
   border-top: 1px solid var(--color-line);
+  counter-reset: nb;
 }
 
-.chapter-overlap__label {
-  margin: 0;
-  padding-top: 0.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.ch-nb li {
+  --th-hue: var(--th-hue-l, var(--color-ink-muted));
+  display: grid;
+  grid-template-columns: 1.4rem 10rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-line);
+  counter-increment: nb;
+}
+
+html[data-theme='dark'] .ch-nb li {
+  --th-hue: var(--th-hue-d, var(--color-ink-muted));
+}
+
+.ch-nb li::before {
+  content: counter(nb);
+  font: 400 0.8125rem var(--font-mono);
   color: var(--color-ink-muted);
 }
 
-.chapter-overlap__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 2rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chapter-overlap__list li {
-  --hue: var(--hue-l, var(--color-line));
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  padding-left: 0.75rem;
-  border-left: 3px solid var(--hue);
-}
-
-html[data-theme='dark'] .chapter-overlap__list li {
-  --hue: var(--hue-d, var(--color-line));
-}
-
-.chapter-overlap__list a {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.25;
+.ch-nb__name {
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--th-hue);
+  font: 500 0.9375rem var(--font-sans);
   color: var(--color-ink);
   text-decoration: none;
 }
 
-.chapter-overlap__list a:hover,
-.chapter-overlap__list a:focus-visible {
+.ch-nb__bridge {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+.ch-nb__name:hover,
+.ch-nb__name:focus-visible,
+.ch-nb__bridge:hover,
+.ch-nb__bridge:focus-visible {
   color: var(--color-accent);
 }
 
-.chapter-overlap__list span {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.ch-over {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.5rem 2.5rem;
+  margin-top: 2rem;
+}
+
+.ch-over li {
+  --th-hue: var(--th-hue-l, var(--color-ink-muted));
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.35rem 0 0.35rem 0.6rem;
+  border-left: 3px solid var(--th-hue);
+  margin-bottom: 0.35rem;
+}
+
+html[data-theme='dark'] .ch-over li {
+  --th-hue: var(--th-hue-d, var(--color-ink-muted));
+}
+
+.ch-over a {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.ch-over a:hover,
+.ch-over a:focus-visible {
+  color: var(--color-accent);
+}
+
+.ch-over span {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
   color: var(--color-ink-muted);
 }
 
-@media (max-width: 720px) {
-  .chapter-overlap {
-    grid-template-columns: 1fr;
-    margin-top: 2.25rem;
-  }
-}
-
-
-/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
-   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
-.chapter-hero__kicker,
-.chapter-portrait__kicker,
-.chapter-portrait__extremes span,
-.world-teaser__chronicle,
-.world-teaser__label,
-.chapter-overlap__label,
-.chapter-overlap__list span {
-  font-family: var(--font-label);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.chapter-hero__kicker,
-.chapter-portrait__kicker,
-.world-teaser__chronicle,
-.chapter-overlap__label,
-.chapter-overlap__list span {
-  font-size: 0.9075rem;
-}
-
-.chapter-portrait__extremes span,
-.world-teaser__label {
-  font-size: 0.825rem;
-}
-
-.chapter-hero__count {
-  text-transform: none;
-  letter-spacing: 0.02em;
-}
-
-/* ---------- Vlastní hlas, úklid (2026-12-08): poslední slova v mono a verzálkách převedena na kurzívu textového písma ---------- */
-.chapter-hero__count {
-  font-family: var(--font-label);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-  font-size: 1rem;
-}
-
-/* ---------- Poetika archetypu (druhé kolo rozboru Poetiky, C3, 2026-12-11) ---------- */
-.chapter-poetics {
-  display: flex;
-  align-items: center;
-  gap: 1.75rem;
-  margin-top: 3rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-line);
-}
-
-.chapter-poetics__glyph {
-  flex: none;
-  width: 10rem;
-  overflow: visible;
-}
-
-.chapter-poetics__glyph path {
-  fill: none;
-  stroke: var(--chapter-hue-light);
-}
-
-html[data-theme='dark'] .chapter-poetics__glyph path {
-  stroke: var(--chapter-hue-dark);
-}
-
-.chapter-poetics__glyph path.is-off {
-  stroke: color-mix(in srgb, var(--color-ink) 35%, transparent);
-  stroke-width: 0.8;
-  stroke-dasharray: 1.5 2.5;
-}
-
-.chapter-poetics__glyph line {
-  stroke: var(--color-ink);
-  stroke-width: 0.8;
-}
-
-.chapter-poetics__label {
-  margin: 0;
+/* Světy: skupiny podle profilu archetypu, ústřední dilema a odchylka od archetypu */
+.ch-cards__group {
+  grid-column: 1 / -1;
+  margin-bottom: -1.5rem;
   font-family: var(--font-display);
   font-size: 1.375rem;
   font-weight: 600;
 }
 
-.chapter-poetics__line {
-  margin: 0.35rem 0 0.5rem;
-  max-width: 40rem;
-  font-family: var(--font-text);
-  font-size: 1rem;
-  line-height: 1.5;
+.ch-cards__group:not(:first-child) {
+  margin-top: 1rem;
+}
+
+.ch-cards__group span {
+  margin-left: 0.5rem;
+  font: italic 400 0.9375rem var(--font-label);
   color: var(--color-ink-muted);
 }
 
-.chapter-poetics__go {
-  font-family: var(--font-sans);
+.ch-card__field {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-text);
   font-size: 0.9375rem;
-  color: var(--color-accent);
+  line-height: 1.45;
+}
+
+.ch-card__label {
+  display: block;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+.ch-card__apart {
+  color: var(--th-hue);
+}
+
+/* Příšery z Moře světů */
+.ch-legends {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1.5rem 2.5rem;
+}
+
+.ch-legend {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding-top: 0.85rem;
+  border-top: 2px solid var(--color-ink);
+  color: var(--color-ink);
   text-decoration: none;
 }
 
-.chapter-poetics__go:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.ch-legend__glyph {
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--color-ink);
 }
 
-@media (max-width: 720px) {
-  .chapter-poetics {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+.ch-legend__body {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.ch-legend__name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.ch-legend:hover .ch-legend__name,
+.ch-legend:focus-visible .ch-legend__name {
+  color: var(--color-accent);
+}
+
+.ch-legend__epithet {
+  font-family: var(--font-label);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+.ch-legend__motif {
+  font: 400 0.875rem var(--font-sans);
+}
+
+.ch-legend__worlds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  margin-top: 0.3rem;
+}
+
+.ch-legend__worlds span {
+  --th-hue: var(--th-hue-l, var(--color-ink-muted));
+  padding-left: 0.45rem;
+  border-left: 3px solid var(--th-hue);
+  font: 400 0.875rem var(--font-sans);
+  color: var(--color-ink-muted);
+}
+
+.ch-legend__worlds span.is-own {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+html[data-theme='dark'] .ch-legend__worlds span {
+  --th-hue: var(--th-hue-d, var(--color-ink-muted));
+}
+
+@media (max-width: 1000px) {
+  .ch-kin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .ch-shape__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .chapter-poetics__glyph {
-    width: 8rem;
+  .ch-char__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ch-deep__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1rem 0.75rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .ch-deep__row .ch-deep__strip {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .ch-deep__row--head span {
+    display: none;
+  }
+
+  .ch-deep__ticklabel {
+    font-size: 13px;
+  }
+
+  .ch-deep__ticklabel:not(.is-now):nth-of-type(even) {
+    display: none;
+  }
+
+  .ch-nb li {
+    grid-template-columns: 1.2rem minmax(0, 1fr);
+  }
+
+  .ch-nb__bridge {
+    grid-column: 2;
+  }
+
+  .ch-cards__group {
+    margin-bottom: -0.75rem;
+  }
+
+  .ch-cards:not(.is-all) .ch-cards__group.is-extra {
+    display: none;
+  }
+
+  .ch-band__go {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}
+
+/* sloupce Hlubiny a kresby: barva archetypu a styly značek, které tu jinak chybí */
+.ch-deep {
+  --dt-hue: var(--chapter-hue-light);
+}
+
+html[data-theme='dark'] .ch-deep {
+  --dt-hue: var(--chapter-hue-dark);
+}
+
+.ch-poetics__glyph {
+  overflow: visible;
+}
+
+.ch-poetics__glyph path {
+  fill: none;
+  stroke: var(--ch-hue);
+}
+
+.ch-poetics__glyph path.is-off {
+  stroke: color-mix(in srgb, var(--color-ink) 35%, transparent);
+  stroke-width: 0.8;
+  stroke-dasharray: 1.5 2.5;
+}
+
+.ch-poetics__glyph line {
+  stroke: var(--color-ink);
+  stroke-width: 0.8;
+}
+
+.ch-legend__glyph .sg-line,
+.ch-legend__glyph .sg-hair {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ch-legend__glyph .sg-line {
+  stroke-width: 1.5;
+}
+
+.ch-legend__glyph .sg-hair {
+  stroke-width: 1;
+  stroke-opacity: 0.7;
+}
+
+.ch-legend__glyph .sg-fill,
+.ch-legend__glyph .sg-fill.sg-line {
+  fill: var(--color-paper);
+}
+
+.ch-legend__glyph .sg-dash {
+  stroke-dasharray: 2.2 1.8;
+}
+
+.ch-legend__glyph .sg-ink,
+.ch-legend__glyph .sg-hue {
+  fill: var(--color-ink);
+}
+
+/* telefon: kratší stránka (dlaždice a přesahy ve dvou sloupcích, karty hustěji) */
+@media (max-width: 760px) {
+  .ch-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+
+  .ch-tiles .th-tile__name {
+    font-size: 1.0625rem;
+  }
+
+  .ch-over {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+
+  .ch-over li {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .ch-card__field {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .ch-poetics {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+}
+
+@media (max-width: 760px) {
+  /* charakter: na telefonu jen nejčastější hodnota každého pole (ostatní v popisku řádku) */
+  .ch-char__row dd .ch-val:not(:first-child) {
+    display: none;
+  }
+
+  .ch-char__row {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    padding: 0.4rem 0;
+  }
+
+  /* nejbližší příbuzní jako mřížka: dva světy na řádek, jméno nad tečkami */
+  .ch-kin__rows ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+
+  .ch-kin__rows li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .ch-kin__rows li > a {
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ch-legend__epithet {
+    display: none;
+  }
+
+  .ch-legends {
+    gap: 1rem;
   }
 }

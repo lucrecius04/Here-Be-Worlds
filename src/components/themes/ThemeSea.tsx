@@ -22,6 +22,14 @@ type Props = {
   theme: { slug: string; name: string };
   highlight: Set<string>;
   onHover: (id: string | null) => void;
+  /**
+   * Stránka archetypu (2026-12-12): kraj na Moři bez proudu. `region` = kraj, jehož jméno se píše vždy a větší,
+   * `overlap` = ostrovy jiných archetypů s přesahem sem (čárkovaný obrys v barvě jejich archetypu, jméno při najetí),
+   * `go` = odkaz pod mapou místo Proudu na Moři.
+   */
+  region?: string;
+  overlap?: Set<string>;
+  go?: { href: string; label: string };
 };
 
 const fx = (v: number) => Math.round(v * 10) / 10;
@@ -70,7 +78,7 @@ function offsetLine(pts: Array<[number, number]>, off: number): Array<[number, n
   });
 }
 
-export default function ThemeSea({ sea, base, locale, label, theme, highlight, onHover }: Props) {
+export default function ThemeSea({ sea, base, locale, label, theme, highlight, onHover, region, overlap, go }: Props) {
   const [vx, vy, vw, vh] = sea.view;
   // jednotky mapy na pixel při běžné šířce (~700 px): drží tloušťky a písmo stejně velké u blízkého i celého výřezu
   const u = vw / 700;
@@ -97,6 +105,18 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
     [inView, mounted],
   );
   const lit = useMemo(() => inView.filter((i) => i.lit), [inView]);
+  const over = useMemo(() => inView.filter((i) => !i.lit && overlap?.has(i.id)), [inView, overlap]);
+  /** jméno domovského kraje (stránka archetypu): větší, vždy vidět, překážka pro jména ostrovů */
+  const home = useMemo(() => {
+    const r = region ? sea.regions.find((x) => x.id === region) : undefined;
+    if (!r || !mounted) return null;
+    const lines = locale === 'cs' ? r.cs : r.en;
+    const size = Math.min(34, 21 * u);
+    const w = Math.max(...lines.map((l) => textWidth(l, size, REGION_FONT, size * 0.2)));
+    const top = r.y - ((lines.length - 1) * size * 1.25) / 2 - size * 0.64;
+    return { r, lines, size, box: [r.x - w / 2, top, r.x + w / 2, top + size * 1.25 * lines.length] as [number, number, number, number] };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [region, sea.regions, mounted, fontsReady, locale, u]);
 
   const strands = useMemo(
     () =>
@@ -151,6 +171,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
     const pad = 2.5 * u;
     // jméno proudu je překážka pro jména ostrovů (2026-12-12, revize Témat: u Objevování se křížilo s Outer Wilds)
     boxes.push(...labelGeo.boxes);
+    if (home) boxes.push(home.box);
     const overlaps = (b: [number, number, number, number], o: [number, number, number, number]) =>
       b[0] < o[2] + pad && b[2] > o[0] - pad && b[1] < o[3] + pad && b[3] > o[1] - pad;
     const hit = (b: [number, number, number, number]) =>
@@ -189,15 +210,21 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
         const at = pick ?? tries[0];
         out.set(i.id, { x: fx(at.x), y: fx(at.y), anchor: at.anchor, hidden: !pick });
       });
+    // ostrovy s přesahem: jméno pod ostrovem jen při najetí
+    over.forEach((i) => {
+      const foot = shapes.get(i.id)!.foot;
+      out.set(i.id, { x: fx(i.x), y: fx(foot + size * 1.15), anchor: 'middle', hidden: true });
+    });
     return { names: out, boxes };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mounted, fontsReady, lit, shapes, u, locale, vx, vy, vw, vh, labelGeo]);
+  }, [mounted, fontsReady, lit, over, shapes, u, locale, vx, vy, vw, vh, labelGeo, home]);
 
   // jména krajů jen tlumeně a jen tam, kde se vejdou celá a nepřekryjí ostrov s tématem ani jméno ostrova
   const regionsShown = useMemo(() => {
     if (!mounted) return [];
     const placed = names.boxes;
     return sea.regions.filter((r) => {
+      if (r.id === region) return false;
       const lines = locale === 'cs' ? r.cs : r.en;
       const size = Math.min(25, 15 * u);
       const w = Math.max(...lines.map((l) => textWidth(l, size, REGION_FONT, size * 0.2)));
@@ -205,6 +232,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
       const b: [number, number, number, number] = [r.x - w / 2, top, r.x + w / 2, top + size * 1.25 * lines.length];
       if (b[0] < vx + 6 || b[2] > vx + vw - 6 || b[1] < vy || b[3] > vy + vh) return false;
       if (placed.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false;
+      if (home && b[0] < home.box[2] && b[2] > home.box[0] && b[1] < home.box[3] && b[3] > home.box[1]) return false;
       return !lit.some((i) => {
         const rr = i.r * (i.arch ? 1.3 : 1) + depthPad(i);
         const cx = Math.max(b[0], Math.min(i.x, b[2]));
@@ -212,10 +240,10 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
         return Math.hypot(cx - i.x, cy - i.y) < rr;
       });
     });
-  }, [mounted, names, sea.regions, lit, locale, u, vx, vy, vw, vh]);
+  }, [mounted, names, sea.regions, lit, locale, u, vx, vy, vw, vh, home, region]);
   const nameAt = (id: string) => names.names.get(id);
 
-  const seaHref = withBase(base, `/more-svetu/?pohled=proudy&jen=${theme.slug}`);
+  const seaHref = go ? go.href : withBase(base, `/more-svetu/?pohled=proudy&jen=${theme.slug}`);
 
   return (
     <figure className="th-sky th-sea" style={{ '--u': u } as CSSProperties}>
@@ -249,12 +277,38 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
                     </text>
                   );
                 })}
+              {home ? (
+                <text className="is-home" style={{ ...hue(home.r.accent), fontSize: `${home.size}px` }} x={home.r.x} y={home.r.y - ((home.lines.length - 1) * home.size * 1.25) / 2 + home.size * 0.36}>
+                  {home.lines.map((l, k) => (
+                    <tspan key={k} x={home.r.x} dy={k === 0 ? 0 : home.size * 1.25}>
+                      {l}
+                    </tspan>
+                  ))}
+                </text>
+              ) : null}
             </g>
+
+            {/* ostrovy jiných archetypů s přesahem sem: čárkovaný obrys v barvě jejich archetypu, odkaz na svět */}
+            {over.map((i) => (
+              <a
+                key={i.id}
+                href={withBase(base, `/worlds/${i.id}/`)}
+                className={`th-sea__isle th-sea__isle--over${highlight.has(i.id) ? ' is-hover' : ''}`}
+                style={hue(i.accent)}
+                onMouseEnter={() => onHover(i.id)}
+                onMouseLeave={() => onHover(null)}
+                onFocus={() => onHover(i.id)}
+                onBlur={() => onHover(null)}
+              >
+                <title>{t(i.title, locale)}</title>
+                <path d={shapes.get(i.id)!.coast} className="th-sea__overland" />
+              </a>
+            ))}
 
             {/* ostatní ostrovy: jen obrys */}
             <g className="th-sea__others" aria-hidden="true">
               {inView
-                .filter((i) => !i.lit)
+                .filter((i) => !i.lit && !overlap?.has(i.id))
                 .map((i) => (
                   <path key={i.id} d={shapes.get(i.id)!.coast} style={hue(i.accent)} />
                 ))}
@@ -325,7 +379,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
             </g>
 
             <g className="th-sea__names" aria-hidden="true">
-              {lit.map((i) => {
+              {[...lit, ...over].map((i) => {
                 const at = nameAt(i.id);
                 const shown = one === i.id || tapped === i.id;
                 return (
@@ -346,7 +400,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
       </svg>
       <p className="th-sea__go">
         <a href={seaHref}>
-          {locale === 'cs' ? 'Proud na Moři světů' : 'This current on the Sea of Worlds'} <span aria-hidden="true">→</span>
+          {go ? go.label : locale === 'cs' ? 'Proud na Moři světů' : 'This current on the Sea of Worlds'} <span aria-hidden="true">→</span>
         </a>
       </p>
     </figure>

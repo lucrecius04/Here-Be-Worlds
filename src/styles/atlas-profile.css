@@ -116,3 +116,61 @@
     font-size: 0.68rem;
   }
 }
+
+/* Stránka archetypu (2026-12-12): průměr v barvě archetypu (--ap-pick), pás rozpětí světů s krajními světy
+   v popisku konců a pól, ke kterému se archetyp od atlasu kloní, tučně. */
+.atlas-profile__dia.is-pick {
+  background: var(--ap-pick, var(--color-accent));
+}
+.atlas-profile__vals b {
+  color: var(--ap-pick, var(--color-accent));
+}
+.atlas-profile__range {
+  position: absolute;
+  top: calc(0.55rem - 3px);
+  height: 6px;
+  background: color-mix(in srgb, var(--ap-pick, var(--color-accent)) 26%, transparent);
+}
+.atlas-profile__end {
+  position: absolute;
+  top: calc(0.55rem - 7px);
+  width: 9px;
+  height: 14px;
+  margin-left: -4.5px;
+  z-index: 2;
+  cursor: help;
+}
+.atlas-profile__end::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  width: 1.5px;
+  height: 10px;
+  background: var(--ap-pick, var(--color-accent));
+}
+.atlas-profile__end::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--color-night);
+  color: var(--color-night-ink);
+  font: italic 400 0.82rem var(--font-label);
+  white-space: normal;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.atlas-profile__end:hover::after {
+  opacity: 1;
+}
+.atlas-profile__pole.is-lean {
+  color: var(--color-ink);
+  font-weight: 650;
+}

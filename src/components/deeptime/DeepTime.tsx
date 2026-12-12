@@ -138,6 +138,8 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
   const [sort, setSort] = useState<Sort>('depth');
   // Na telefonu: jen jeden archetyp, aby byly vrty širší a se jmény.
   const [only, setOnly] = useState<string | null>(null);
+  // ?archetyp=<id> (odkaz ze stránky archetypu, 2026-12-12): řazení podle archetypu a jeho sloupce zvýrazněné
+  const [arch, setArch] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [view, setView] = useState<View>('auto');
@@ -150,7 +152,13 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('svet');
     if (id && worlds.some((w) => w.id === id)) setPicked(id);
-  }, [worlds]);
+    const a = new URLSearchParams(window.location.search).get('archetyp');
+    if (a && chapters.some((c) => c.id === a)) {
+      setArch(a);
+      setSort('archetype');
+      setOnly(a);
+    }
+  }, [worlds, chapters]);
   // Na užším displeji je průřez pod grafem: po výběru světa na něj sjeď.
   useEffect(() => {
     if (!picked || !window.matchMedia('(max-width: 1100px)').matches) return;
@@ -402,6 +410,20 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
             {uiT('deepTime.clearPick', locale)}
           </button>
         ) : null}
+        {arch && !picked ? (
+          <button
+            type="button"
+            className="dt-clear"
+            onClick={() => {
+              setArch(null);
+              const url = new URL(window.location.href);
+              url.searchParams.delete('archetyp');
+              window.history.replaceState(null, '', url);
+            }}
+          >
+            {uiT('deepTime.clearArch', locale).replace('{x}', t(chapters.find((c) => c.id === arch)?.short ?? { en: arch }, locale))}
+          </button>
+        ) : null}
         </div>
       </div>
       {compact && sort === 'archetype' && !listView ? (
@@ -448,7 +470,7 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
           <svg
             ref={svgRef}
             viewBox={`0 0 ${layout.width} ${height}`}
-            className={slice ? 'has-slice' : focus ? 'has-focus' : undefined}
+            className={slice ? 'has-slice' : focus ? 'has-focus' : arch ? 'has-arch' : undefined}
             role="group"
             aria-label={uiT('deepTime.chartLabel', locale)}
           >
@@ -583,7 +605,7 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
               return (
                 <g
                   key={w.id}
-                  className={`dt-core${isFocus ? ' is-focus' : ''}${picked === w.id ? ' is-picked' : ''}${sliceIds.has(w.id) ? ' is-hit' : ''}`}
+                  className={`dt-core${isFocus ? ' is-focus' : ''}${picked === w.id ? ' is-picked' : ''}${sliceIds.has(w.id) ? ' is-hit' : ''}${arch === w.chapterId ? ' is-arch' : ''}`}
                   style={{ ...hue(w.accent), transform: `translate(${x}px, 0)` }}
                   role="button"
                   tabIndex={0}

@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { scheduledWorlds, worlds } from './worlds';
+import { chapters, scheduledWorlds, worlds } from './worlds';
 import { ALL_TRAILS, TRAIL_SLUGS } from './trails';
 import chart from '../../data/meta/sea-chart.json';
 
@@ -20,6 +20,11 @@ describe('karty pro sdílení (public/og)', () => {
     const missing = shown
       .map((w) => w.id)
       .filter((id) => !existsSync(join(process.cwd(), 'public/og/worlds', `${id}.jpg`)));
+    expect(missing).toEqual([]);
+  });
+
+  it('každý archetyp má kartu – po změně teze nebo přepočtu mapy spusť `npm run og -- archetypy`', () => {
+    const missing = chapters.map((c) => c.id).filter((id) => !existsSync(join(process.cwd(), 'public/og/archetypy', `${id}.jpg`)));
     expect(missing).toEqual([]);
   });
 

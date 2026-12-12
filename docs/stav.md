@@ -2,12 +2,16 @@
 
 Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje `CLAUDE.md`. Tady je jen to, co z něj nevyčteš: rozpracované a odložené věci, nápady čekající na rozhodnutí a tipy k prostředí. Po větším kusu práce soubor aktualizovat, hotové položky mazat.
 
-Naposledy aktualizováno: 2026-12-10.
+Naposledy aktualizováno: 2026-12-12.
 
 ## Na úplný konec, před překladem do angličtiny
 
 - **Kontrola kategorií jiným modelem** (majitel 2026-12-10): než se web přeloží, dát top modelu Gemini k přezkoumání všechny kategorie atlasu a jejich zařazení: Poetika světů (kruhy, způsoby, zařazení nástrojů), Galerie triád (typy hříchů a dilemat, druhy a podtypy tajemství, kdo drží mezeru, hraniční případy), Charakter světa (nálady, dosah, společnost, původ moci, perspektiva, profily archetypů, přesahy), souřadnice, témata, archetypy. Otázka: má každá kategorie opodstatnění, sedí zařazení světů a kde jsou vyložené chyby nebo místa ke korekci. Připravit balíček (definice kategorií + zařazení všech světů + výňatky z kronik jako opora) po částech do 30 000 znaků a zadání; výsledek zkontrolovat proti kronikám, nic nepřebírat bez ověření a změny předložit majiteli.
 - Zvuková kulisa nálad a kompletní angličtina (viz níž) přijdou až po této kontrole.
+
+## Stránka archetypu: hotovo (2026-12-12)
+
+Rozbor „Stránka archetypu — rozbor a návrhy“ v Claude Docs (https://claude.ai/artifact/5QYtV35RfKfjUvbG2TKzAV), odpovědi majitele v dokumentu: karty s dilematem bez kroniky, odchylka od archetypu od dvou stupňů, Doma a venku úplně jednoduše, paměť jako graf Hlubiny, úvodní odstavec `lead` zatím nechat (případně promazat), karta pro sdílení ano. Všech pět dávek A–E je na webu (popis v CLAUDE.md u `/chapters/[id]/`). Otevřené: telefon Fantasy má asi 9 100 px jako dřív (obsahu je víc; rozbor sliboval polovinu, šlo by ještě zkrátit sbalením Sousedních archetypů a putování), práh odchylky 1,5 stupně, kdyby majitel chtěl řádek u víc světů.
 
 ## Rozpracováno: Témata (od 2026-12-12)
 
@@ -46,7 +50,7 @@ Rozbor a dávky A–E v Claude Docs „Atlas — rozbor a návrhy“ (https://cl
 - **Shrnutí stavu (2026-12-11):** Claude Docs „Atlas — shrnutí stavu a co dál“ (https://claude.ai/artifact/5Dgdywf8DeL4fdP1NAwegn): sedm slabých míst, sedm nápadů a dávky A–E (rytmus, orientace, karta a Rejstřík, vstupy otázkou, váha stránky). Čeká na majitele.
 - **Otevřené (majitel):** pruhy souřadnic na kartě „zatím bez, ale nechme to otevřené“ (`CATALOG_AXES` v `CatalogWorldCard.tsx`); pohled Na Moři „zkusme, ale je to otevřené“; řádek Další pohledy v pásu hlavičky „zatím nechat“.
 - Po přidání nebo výměně obrázku světa spustit `python3 scripts/world-thumbs.py` (náhledy pro katalog), test to hlídá.
-- Další oblasti k rozboru podle dřívějšího pořadí: Témata a stránka archetypu, Mapa souřadnic a Vysvětlivky (Poetika hotová 2026-12-12).
+- Další oblasti k rozboru podle dřívějšího pořadí: Mapa souřadnic (rozhodnout roli vedle Podoby výběru a pohledů Moře), Vysvětlivky, titulní strana jako celek, O atlasu a Kontakt (Poetika, Témata a stránka archetypu hotové 2026-12-12).
 
 ## Rozpracováno: Galerie triád (od 2026-12-10)
 

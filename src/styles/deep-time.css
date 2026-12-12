@@ -2276,3 +2276,8 @@ polygon.dt-crack {
 .dt-ours .dt-ours__lead {
   margin-top: 1.25rem;
 }
+
+/* ?archetyp=<id> ze stránky archetypu (2026-12-12): sloupce archetypu zvýrazněné, ostatní ustoupí */
+.dt-chart svg.has-arch .dt-core:not(.is-arch) {
+  opacity: 0.26;
+}

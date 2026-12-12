@@ -1,12 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ChapterPage from '../../components/discovery/ChapterPage';
-import type { WorldTeaserExtra } from '../../components/discovery/WorldTeaser';
-import { chapters, worlds, themeTaxonomy } from '../../lib/worlds';
-import { chronicleStats } from '../../lib/chronicle-toc';
-import { TRAILS } from '../../lib/trails';
+import { chapters, worlds } from '../../lib/worlds';
 import { NARR_RINGS, OWN_FROM, narrTools, techniqueOf } from '../../lib/narrative-tools';
 import { archetypePoetics } from '../../lib/archetype-poetics';
+import { atlasMemoryMedian, chapterPageData } from '../../lib/chapter-pages';
 
 export function getStaticPaths() {
   return chapters.map((c) => ({ params: { id: c.id } }));
@@ -15,54 +13,35 @@ export function getStaticPaths() {
 const { id } = Astro.params;
 const chapter = chapters.find((c) => c.id === id);
 if (!chapter) throw new Error(`Unknown chapter: ${id}`);
-const list = worlds.filter((w) => w.chapterId === id && !w.draft);
-/* Světy, které do tohoto archetypu přesahují (`secondaryChapterId`): odkaz „přesah“ ze spisu vede sem. */
-const overlapping = worlds
-  .filter((w) => w.secondaryChapterId === id && !w.draft)
-  .map((w) => {
-    const home = chapters.find((c) => c.id === w.chapterId);
-    return { id: w.id, title: w.gameTitle, chapter: home ? home.short ?? home.title : { en: w.chapterId }, accent: home?.accent };
-  });
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const data = chapterPageData(chapter.id, base);
 
 // Poetika archetypu (druhé kolo rozboru Poetiky, C3): nástroje světů archetypu po šesti kruzích.
 const ringOfTool = narrTools.map((x) => ({ world: x.world, ring: techniqueOf(x.technique)?.family ?? '' }));
-const worldChapter = new Map(worlds.map((w) => [w.id, w.chapterId]));
-const poeticsData = archetypePoetics(ringOfTool, (w) => worldChapter.get(w), NARR_RINGS.map((r) => r.id), [id])[0];
+const worldChapter = new Map(worlds.filter((w) => !w.draft).map((w) => [w.id, w.chapterId]));
+const poeticsData = archetypePoetics(ringOfTool, (w) => worldChapter.get(w), NARR_RINGS.map((r) => r.id), [chapter.id])[0];
 const poetics = poeticsData ? { ...poeticsData, own: OWN_FROM, rings: NARR_RINGS.map((r) => r.label) } : undefined;
-const themeLabels = Object.fromEntries(themeTaxonomy.map((t) => [t.slug, t.label]));
-
-// Doba čtení kroniky a počet putování pro boxy světů: počítá se při sestavení.
-const CHRONICLES = import.meta.glob('../../../content/chronicles/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>;
-
-const extras: Record<string, WorldTeaserExtra> = {};
-for (const world of list) {
-  const raw = CHRONICLES[`../../../content/chronicles/${world.chronicleSlug}.md`] ?? '';
-  const stats = chronicleStats(raw.replace(/^---\r?\n[\s\S]*?\r?\n---\s*/, ''));
-  extras[world.id] = {
-    minutes: stats.minutes,
-    journeys: TRAILS.filter((trail) => trail.members.includes(world.id)).length,
-  };
-}
+const short = (chapter as { short?: { cs?: string; en: string } }).short ?? chapter.title;
+const label = chapter.title.cs ?? chapter.title.en;
+const names = data.worlds.slice(0, 4).map((w) => w.title.cs ?? w.title.en).join(', ');
 ---
 
-<BaseLayout title={`${chapter.title.cs ?? chapter.title.en} — Here Be Worlds`}>
+<BaseLayout
+  title={`${label} · Archetyp · Here Be Worlds`}
+  description={`${chapter.thesis.cs ?? chapter.thesis.en} ${label} v atlasu herních světů: ${names}${data.worlds.length > 4 ? ' a další' : ''}.`}
+  ogImage={`/og/archetypy/${chapter.id}.jpg`}
+>
   <ChapterPage
     client:load
     id={chapter.id}
     title={chapter.title}
+    short={short}
     thesis={chapter.thesis}
     lead={chapter.lead}
     accent={chapter.accent}
-    worlds={list}
-    extras={extras}
-    overlapping={overlapping}
+    data={data}
+    atlasMedian={atlasMemoryMedian}
     poetics={poetics}
-    themeLabels={themeLabels}
-    base={base.replace(/\/$/, '')}
+    base={base}
   />
 </BaseLayout>

@@ -12,7 +12,6 @@ import AtlasProfile from '../discovery/AtlasProfile';
 import { AXIS_KEYS } from '../../lib/axes';
 import type { TrailImage } from '../../lib/trail-images';
 import ThemeSea from './ThemeSea';
-import '../../styles/chapter.css';
 import '../../styles/themes.css';
 
 type Props = {

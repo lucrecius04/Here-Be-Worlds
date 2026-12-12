@@ -34,12 +34,20 @@ export default function AtlasProfile({
   means,
   pickLabel,
   locale,
+  ranges,
+  lean,
 }: {
   list?: World[];
   all?: World[];
   means?: { pick: Means; atlas: Means };
   pickLabel?: string;
   locale: Locale;
+  /**
+   * Stránka archetypu (2026-12-12): pás rozpětí od nejnižšího po nejvyšší svět výběru, krajní světy v popisku
+   * konců (při najetí); pól, ke kterému se výběr od atlasu kloní aspoň o půl stupně, tučně.
+   */
+  ranges?: Record<(typeof AXIS_KEYS)[number], { min: number; max: number; lo: string; hi: string }>;
+  lean?: boolean;
 }) {
   const pickName = pickLabel ?? uiT('atlasPage.avgPick', locale);
   const fmt = (v: number) => v.toLocaleString(locale === 'cs' ? 'cs-CZ' : 'en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -57,19 +65,28 @@ export default function AtlasProfile({
         const meta = axesMeta.axes.find((a) => a.id === key) ?? axesMeta.axes[0];
         const m = means ? means.pick[key] : mean(list ?? [], key);
         const a = means ? means.atlas[key] : mean(all ?? [], key);
+        const rg = ranges?.[key];
+        const tilt = lean && Math.abs(m - a) >= 0.5 ? (m < a ? 'left' : 'right') : null;
         return (
           <div key={key} className="atlas-profile__row" title={uiT(NAME_KEY[key], locale)}>
-            <span className="atlas-profile__pole">{axisPoleLabel(meta, 'left', locale)}</span>
+            <span className={`atlas-profile__pole${tilt === 'left' ? ' is-lean' : ''}`}>{axisPoleLabel(meta, 'left', locale)}</span>
             <span className="atlas-profile__track" aria-hidden="true">
               {[1, 2, 3, 4, 5].map((v) => (
                 <span key={v} className="atlas-profile__tick" style={{ left: pos(v) }}>
                   <i>{v}</i>
                 </span>
               ))}
+              {rg && rg.max > rg.min ? (
+                <>
+                  <i className="atlas-profile__range" style={{ left: pos(rg.min), width: `${((rg.max - rg.min) / 4) * 100}%` }} />
+                  <i className="atlas-profile__end" style={{ left: pos(rg.min) }} data-name={rg.lo} />
+                  <i className="atlas-profile__end" style={{ left: pos(rg.max) }} data-name={rg.hi} />
+                </>
+              ) : null}
               <i className="atlas-profile__dia is-atlas" style={{ left: pos(a) }} />
               <i className="atlas-profile__dia is-pick" style={{ left: pos(m) }} />
             </span>
-            <span className="atlas-profile__pole atlas-profile__pole--right">{axisPoleLabel(meta, 'right', locale)}</span>
+            <span className={`atlas-profile__pole atlas-profile__pole--right${tilt === 'right' ? ' is-lean' : ''}`}>{axisPoleLabel(meta, 'right', locale)}</span>
             <span className="atlas-profile__vals">
               <b title={pickName}>{fmt(m)}</b>
               <span title={uiT('atlasPage.avgAtlas', locale)}>{fmt(a)}</span>

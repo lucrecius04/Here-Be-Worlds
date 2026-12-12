@@ -1,0 +1,141 @@
+/**
+ * Paměť kraje na stránce archetypu (2026-12-12, rozbor stránky archetypu, N2 bod 4): sloupce Hlubiny času všech
+ * světů archetypu položené naležato, od nejhlubšího po nejmělčí, na společné stupnici. Přítomnost vpravo jako
+ * v Rejstříku hlubin a na stránce světa; stejné značky (bledé dějiny, období her s ryskami dílů, tušové zlomy,
+ * šrafovaný odhad do ztracena, mýtický čas jako kroužek na tečkované niti). Stupnice končí na řádu nad nejhlubším
+ * světem kraje, aby se dystopie s pamětí kolem sta let nemačkaly u hladiny; zlom 100 000 let – milion se kreslí
+ * jen u krajů, které sahají hlouběji. Čárkovaná linka = medián paměti celého atlasu.
+ */
+import type { CSSProperties } from 'react';
+import type { LocalizedString } from '../../schemas/world';
+import { t, type Locale } from '../../lib/i18n';
+import { withBase } from '../../lib/base-url';
+import { SCALE, agoMid, depthY, formatDuration, gameParts, isRange, summarize, type DeepWorld } from '../../lib/deep-time';
+import { PartH } from '../deeptime/marks';
+
+type Props = {
+  worlds: Array<{ id: string; title: LocalizedString; deep: DeepWorld }>;
+  accent: { light: string; dark: string };
+  /** medián paměti světa v celém atlasu (roky) */
+  atlasMedian: number;
+  base: string;
+  locale: Locale;
+};
+
+const W = 640;
+const H = 24;
+const R = W - 9;
+const X0 = 18;
+const BAND = 10;
+
+function scaleTop(deepest: number) {
+  return 10 ** Math.max(1, Math.ceil(Math.log10(Math.max(deepest, 2)) - 1e-9));
+}
+
+function tickLabel(years: number, locale: Locale): string {
+  const cs = locale === 'cs';
+  if (years === 1) return cs ? '1 rok' : '1 year';
+  if (years < 1e6) return `${years.toLocaleString(cs ? 'cs-CZ' : 'en-GB')}${years === 10 ? (cs ? ' let' : ' years') : ''}`;
+  if (years < 1e9) return cs ? `${years / 1e6} mil.` : `${years / 1e6} m`;
+  return cs ? `${years / 1e9} mld. let` : `${years / 1e9} bn years`;
+}
+
+export default function ChapterDeep({ worlds, accent, atlasMedian, base, locale }: Props) {
+  const items = worlds
+    .map((w) => ({ ...w, sum: summarize(w.deep), parts: gameParts(w.deep) }))
+    .sort((a, b) => b.sum.deepestMid - a.sum.deepestMid || Number(b.sum.hasMyth) - Number(a.sum.hasMyth));
+  const deepest = Math.max(...items.map((w) => Math.max(w.sum.deepest, w.sum.deepestMid)), 1);
+  const top = scaleTop(deepest);
+  const span = depthY(top);
+  const X = (years: number) => R - (depthY(Math.min(years, top)) / span) * (R - X0);
+  const brk = top > 10 ** SCALE.abyssLog ? [X(10 ** SCALE.abyssLog), X(10 ** SCALE.detailLog)] : null;
+  const ticks: number[] = [];
+  for (let y = 1; y <= top; y *= 10) {
+    if (y > 10 ** SCALE.abyssLog && y !== top && Math.log10(y) % 3 !== 0) continue;
+    ticks.push(y);
+  }
+  const median = atlasMedian <= top ? X(atlasMedian) : null;
+  const hue = { '--dt-hue-l': accent.light, '--dt-hue-d': accent.dark } as CSSProperties;
+
+  const guides = (
+    <>
+      {brk ? (
+        <g className="dt-ix__break">
+          <rect x={brk[0]} y={0} width={brk[1] - brk[0]} height={H} />
+          <line x1={brk[0]} x2={brk[0]} y1={0} y2={H} />
+          <line x1={brk[1]} x2={brk[1]} y1={0} y2={H} />
+        </g>
+      ) : null}
+      {median !== null ? <line className="ch-deep__median" x1={median} x2={median} y1={0} y2={H} /> : null}
+    </>
+  );
+
+  return (
+    <div className="ch-deep" style={hue}>
+      <div className="ch-deep__row ch-deep__row--head" aria-hidden="true">
+        <span />
+        <svg className="ch-deep__strip" viewBox={`0 0 ${W} ${H}`}>
+          {guides}
+          {ticks.map((y) => (
+            <g key={y}>
+              <line className="ch-deep__tick" x1={X(y)} x2={X(y)} y1={H - 6} y2={H} />
+              <text className="ch-deep__ticklabel" x={X(y)} y={H - 9}>
+                {tickLabel(y, locale)}
+              </text>
+            </g>
+          ))}
+          <text className="ch-deep__ticklabel is-now" x={R} y={H - 9}>
+            {locale === 'cs' ? 'teď' : 'now'}
+          </text>
+          {median !== null ? (
+            <text className="ch-deep__medlabel" x={median - 4} y={7}>
+              {locale === 'cs' ? 'medián atlasu' : 'atlas median'}
+            </text>
+          ) : null}
+        </svg>
+        <span />
+      </div>
+      {items.map((w) => {
+        const cy = H / 2;
+        const de = w.sum.deepestEvent;
+        const range = de && isRange(de.ago) ? de.ago : null;
+        const end = w.sum.deepest > 0 ? X(w.sum.deepest) : R;
+        const solid = range ? X(range[0]) : end;
+        const seams = w.deep.events.filter((e) => e.kind === 'catastrophe' && (agoMid(e.ago) ?? 0) > 0).map((e) => X(agoMid(e.ago)!));
+        const words = w.sum.deepest > 0 ? formatDuration(w.sum.deepest, locale) : locale === 'cs' ? 'jen mýtický čas' : 'only mythic time';
+        return (
+          <div key={w.id} className="ch-deep__row">
+            <a className="ch-deep__name" href={withBase(base, `/hlubina-casu/?svet=${w.id}`)}>
+              {t(w.title, locale)}
+            </a>
+            <svg className="ch-deep__strip" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${t(w.title, locale)}: ${words}`}>
+              {guides}
+              <line className="dt-ix__axis" x1={X0} x2={R} y1={cy} y2={cy} />
+              {w.sum.hasMyth ? (
+                <>
+                  <line className="dt-thread dt-ix__thread" x1={10} x2={Math.max(end - 2, 11)} y1={cy} y2={cy} />
+                  <circle className="dt-myth" cx={6} cy={cy} r={3.6} />
+                </>
+              ) : null}
+              {solid < R ? <rect className="dt-layer" x={solid} y={cy - BAND / 2} width={R - solid} height={BAND} /> : null}
+              {range ? <rect x={end} y={cy - BAND / 2} width={Math.max(solid - end, 1)} height={BAND} fill={`url(#ch-deep-fade-${w.id})`} /> : null}
+              {w.sum.played > 0 ? <rect className="dt-played" x={X(w.sum.played)} y={cy - BAND / 2} width={R - X(w.sum.played)} height={BAND} /> : null}
+              {w.parts.map((p, i) => (p.ago > 0 ? <PartH key={i} x={X(p.ago)} y={cy - BAND / 2} band={BAND} ear={2.4} /> : null))}
+              {seams.map((x, i) => (
+                <rect key={i} className="dt-seam" x={Math.max(x, end) - 1} y={cy - BAND / 2 - 2} width={2} height={BAND + 4} />
+              ))}
+              <rect className="dt-ix__now" x={R - 4} y={cy - 4} width={8} height={8} transform={`rotate(45 ${R} ${cy})`} />
+              <defs>
+                <linearGradient id={`ch-deep-fade-${w.id}`} x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" className="dt-fade-1" />
+                  <stop offset="1" className="dt-fade-0" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span className="ch-deep__len">{words}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}

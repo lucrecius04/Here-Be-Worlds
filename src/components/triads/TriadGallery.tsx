@@ -137,6 +137,9 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('svet');
     if (id && worlds.some((w) => w.id === id)) setSheet(id);
+    // ?archetyp=<id> zvýrazní archetyp (odkaz ze stránky archetypu, 2026-12-12)
+    const a = new URLSearchParams(window.location.search).get('archetyp');
+    if (a && chapters.some((c) => c.id === a)) setArch(a);
     const fromHash = () => {
       const hash = decodeURIComponent(window.location.hash.slice(1));
       if (!hash) return;
@@ -147,7 +150,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
     fromHash();
     window.addEventListener('hashchange', fromHash);
     return () => window.removeEventListener('hashchange', fromHash);
-  }, [worlds, openType]);
+  }, [worlds, openType, chapters]);
 
   /* list zamkne posun stránky pod sebou */
   useEffect(() => {
@@ -206,7 +209,18 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
               </a>
             ))}
           </nav>
-          <ArchetypeFilter chapters={chapters} value={arch} onChange={setArch} label={uiT('triads.filter', locale)} />
+          <ArchetypeFilter
+            chapters={chapters}
+            value={arch}
+            onChange={(v) => {
+              setArch(v);
+              const url = new URL(window.location.href);
+              if (v) url.searchParams.set('archetyp', v);
+              else url.searchParams.delete('archetyp');
+              window.history.replaceState(null, '', url);
+            }}
+            label={uiT('triads.filter', locale)}
+          />
         </div>
 
 
