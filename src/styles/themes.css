@@ -1661,6 +1661,13 @@ html[data-theme='dark'] .th-journey__img img {
   color: var(--color-accent);
 }
 
+.th-tile__ring {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
 .th-tile__count {
   margin-top: 0.25rem;
   font-family: var(--font-label);

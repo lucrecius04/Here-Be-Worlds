@@ -526,7 +526,7 @@ html[data-theme='dark'] .ch-deep {
 }
 
 .ch-char__bar {
-  gap: 5px;
+  gap: 7px;
   justify-self: end;
 }
 
@@ -539,11 +539,7 @@ html[data-theme='dark'] .ch-deep {
 .ch-char__cells i {
   width: 0.55rem;
   height: 0.55rem;
-  background: color-mix(in srgb, var(--ch-hue) 45%, transparent);
-}
-
-.ch-char__group[data-k='1'] i {
-  background: color-mix(in srgb, var(--ch-hue) 25%, transparent);
+  background: color-mix(in srgb, var(--ch-hue) 32%, transparent);
 }
 
 .ch-char__group.is-lead i,
@@ -637,26 +633,31 @@ html[data-theme='dark'] .ch-deep {
 }
 
 .ch-kin__key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.1rem;
-  margin: 0 0 0.6rem;
+  list-style: none;
+  display: grid;
+  gap: 0.3rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
   font-family: var(--font-label);
   font-style: italic;
   font-size: 0.875rem;
   color: var(--color-ink-muted);
 }
 
-.ch-kin__key span {
-  display: inline-flex;
+/* tečka · číslo · popisek; číslo zarovnané vpravo ve vlastní koloně,
+   takže patří jen k řádku, na kterém stojí */
+.ch-kin__key li {
+  display: grid;
+  grid-template-columns: 0.7rem 1.6rem auto;
   align-items: center;
-  gap: 0.4rem;
+  column-gap: 0.5rem;
 }
 
 .ch-kin__key b {
   font: 600 0.8125rem var(--font-mono);
   font-style: normal;
   color: var(--color-ink);
+  text-align: right;
 }
 
 .ch-kin__key i {

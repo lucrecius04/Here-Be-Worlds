@@ -204,9 +204,9 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
                     <a className="th-tile" href={withBase(base, o.href)}>
                       <span className="th-tile__label">{uiT(overKey[o.part], locale)}</span>
                       <span className="th-tile__name">{t(o.label, locale)}</span>
+                      {o.ring ? <span className="th-tile__ring">{uiT('themesPage.ringWord', locale)} {t(o.ring, locale)}</span> : null}
                       <span className="th-tile__count">
                         {fill('themesPage.overCount', { c: o.c, z: zz(o.n), n: o.n })}
-                        {o.ring ? ` · ${uiT('themesPage.ringWord', locale)} ${t(o.ring, locale)}` : ''}
                       </span>
                       <span className="th-tile__atlas">{fill('themesPage.overAtlas', { a: o.a, z: zz(o.total), t: o.total })}</span>
                     </a>

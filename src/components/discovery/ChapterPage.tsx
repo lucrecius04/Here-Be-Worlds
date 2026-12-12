@@ -229,7 +229,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
                         </span>
                         <span className="ch-char__bar" aria-hidden="true">
                           {row.groups.map((g, k) => (
-                            <span key={g.label.en} className={`ch-char__group${k === 0 && row.lead ? ' is-lead' : ''}`} data-k={k % 2}>
+                            <span key={g.label.en} className={`ch-char__group${k === 0 && row.lead ? ' is-lead' : ''}`}>
                               {g.worlds.map((w) => (
                                 <i key={w} />
                               ))}
@@ -269,9 +269,9 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
                     <a className="th-tile" href={withBase(base, o.href)}>
                       <span className="th-tile__label">{uiT(overKey[o.part], locale)}</span>
                       <span className="th-tile__name">{t(o.label, locale)}</span>
+                      {o.ring ? <span className="th-tile__ring">{uiT('themesPage.ringWord', locale)} {t(o.ring, locale)}</span> : null}
                       <span className="th-tile__count">
-                        {fill('themesPage.overCount', { c: o.c, z: zz(o.n), n: o.n })}
-                        {o.ring ? ` · ${uiT('themesPage.ringWord', locale)} ${t(o.ring, locale)}` : ''}
+                        {fill('chapterPage.overCountArch', { c: o.c, z: zz(o.n), n: o.n, w: uiT(`chapterPage.worldsOf.${id}`, locale) })}
                       </span>
                       <span className="th-tile__atlas">{fill('themesPage.overAtlas', { a: o.a, z: zz(o.total), t: o.total })}</span>
                     </a>
@@ -309,14 +309,18 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
           <div className="ch-kin__col">
             <h3 className="th-sub">{uiT('chapterPage.kinRows', locale)}</h3>
             <p className="ch-note">{uiT('chapterPage.kinRowsNote', locale)}</p>
-            <p className="ch-kin__key">
-              <span>
-                <i className="is-home" aria-hidden="true" /> {uiT('chapterPage.kinSame', locale)} <b>{kin.home}</b>
-              </span>
-              <span>
-                <i aria-hidden="true" /> {uiT('chapterPage.kinOther', locale)} <b>{kin.slots - kin.home}</b>
-              </span>
-            </p>
+            <ul className="ch-kin__key">
+              <li>
+                <i className="is-home" aria-hidden="true" />
+                <b>{kin.home}</b>
+                <span>{uiT('chapterPage.kinSame', locale)}</span>
+              </li>
+              <li>
+                <i aria-hidden="true" />
+                <b>{kin.slots - kin.home}</b>
+                <span>{uiT('chapterPage.kinOther', locale)}</span>
+              </li>
+            </ul>
             <ul className="ch-kin__rows">
               {kin.rows.map((r) => (
                 <li key={r.id}>
