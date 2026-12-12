@@ -2881,18 +2881,6 @@ html[data-theme='dark'] .nv-tool.is-sample {
   background: color-mix(in srgb, var(--nv-hue) 9%, var(--color-paper));
 }
 
-/* režim nástroje: co znamená, přímo u nástroje (od 2026-12-12 u všech tří hodnot) */
-.nv-tool__body p.nv-tool__why {
-  margin-top: 0.8rem;
-  padding-left: 0.85rem;
-  border-left: 2px solid var(--color-ink);
-  font-family: var(--font-label);
-  font-style: italic;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--color-ink-muted);
-}
-
 @media (max-width: 720px) {
   .nv-tool.is-sample {
     padding: 0 1rem 1rem;
@@ -3929,16 +3917,6 @@ html[data-theme='dark'] .nv-ix__row {
   font-family: var(--font-text);
   font-size: 1rem;
   line-height: 1.6;
-}
-
-.nv-ix__body p.nv-tool__why {
-  padding-left: 0.85rem;
-  border-left: 2px solid var(--color-ink);
-  font-family: var(--font-label);
-  font-style: italic;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--color-ink-muted);
 }
 
 @media (max-width: 1000px) {
