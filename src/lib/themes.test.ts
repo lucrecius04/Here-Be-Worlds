@@ -18,6 +18,14 @@ describe('stránky témat', () => {
     }
   });
 
+  it('každé téma má otázku a výklad česky i anglicky', () => {
+    for (const th of THEMES) {
+      expect(th.question.cs, th.slug).toBeTruthy();
+      expect(th.intro?.cs, th.slug).toBeTruthy();
+      expect(th.intro?.en, th.slug).toBeTruthy();
+    }
+  });
+
   it('témata světů existují v taxonomii', () => {
     const known = new Set(THEMES.map((th) => th.slug));
     for (const w of worlds) for (const th of w.themes) expect(known.has(th), `${w.id}: ${th}`).toBe(true);

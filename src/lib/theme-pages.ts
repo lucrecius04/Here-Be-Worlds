@@ -323,7 +323,7 @@ export function themePageData(slug: string, base: string) {
   const theme = THEMES.find((th) => th.slug === slug)!;
   const own = published.filter((w) => w.themes.includes(slug)).sort(byArchetype);
   return {
-    theme: { ...link(theme), question: theme.question },
+    theme: { ...link(theme), question: theme.question, intro: theme.intro },
     worlds: own.map((w) => toThemeWorld(w, slug, base)),
     sea: themeSea(slug, new Set(own.map((w) => w.id))),
     spread: axisSpread(own),

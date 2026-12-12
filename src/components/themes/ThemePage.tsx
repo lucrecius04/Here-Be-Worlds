@@ -16,7 +16,8 @@ import '../../styles/themes.css';
 
 type Props = {
   base: string;
-  theme: ThemeLink & { question: LocalizedString };
+  /** `intro` = výklad tématu pod otázkou (2026-12-12, rozbor Témat T1; autorský text, majitel může upravit) */
+  theme: ThemeLink & { question: LocalizedString; intro?: LocalizedString };
   worlds: ThemeWorld[];
   chapters: ThemeChapter[];
   /** výřez Moře světů s proudem tématu (od 2026-12-09; oblohu majitel 2026-12-12 zrušil) */
@@ -82,6 +83,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
           </p>
           <h1 className="doc-title">{t(theme.label, locale)}</h1>
           <p className="th-head__question">{t(theme.question, locale)}</p>
+          {theme.intro ? <p className="th-head__intro">{t(theme.intro, locale)}</p> : null}
           <p className="th-head__stats">{joinList(stats as string[], locale)}</p>
         </div>
         <ThemeSea

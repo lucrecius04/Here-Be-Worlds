@@ -1860,3 +1860,20 @@ html[data-theme='dark'] .th-row__art img {
     padding: 0.75rem 0 0.8rem;
   }
 }
+
+/* ---------- Dávka E rozboru Témat (2026-12-12): výklad tématu pod otázkou ---------- */
+.th-head__intro {
+  margin: 1rem 0 0;
+  max-width: 34rem;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+  .th-head__intro {
+    font-size: 1rem;
+  }
+}

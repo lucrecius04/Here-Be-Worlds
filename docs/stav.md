@@ -21,7 +21,8 @@ Rozbor „Témata — rozbor a návrhy“ v Claude Docs (https://claude.ai/artif
 - **Dávka B hotová (2026-12-12):** rejstřík má v hlavičce Moře se všemi proudy (najetí na téma rozsvítí jeho proud), čtverečky po archetypech se jménem při najetí, na telefonu hustší položky. Věta „Převládá archetyp …“ v rejstříku vynechaná: u 14 z 20 témat by zněla „Napříč atlasem“, patří až do desky Z dat atlasu na stránce tématu.
 - **Dávka C hotová (2026-12-12):** setkání témat se měří proti náhodě (`meetScore` v `themes.ts`, vyhlazení +2, aby dvě drobná témata nevypadala jako silné setkání), mřížka v rejstříku s plnými a prázdnými kruhy, Drží se spolu a Míjejí se, na stránce tématu deska Podoba tématu (archetypy, souřadnice, víc než jinde v atlasu, nejvzdálenější světy) a nové Potkává se s.
 - **Dávka D hotová (2026-12-12):** světy po archetypech s kresbou, celým jádrem a putováním. Stránka je tím na počítači delší (Identita 3 964 → 5 147 px, telefon 7 509 → 8 328 px), protože přibyly kresby a skupiny; jádro se nezkracuje.
-- **Dál:** E výklady (T1), kontrola zařazení témat, zadání pro Gemini (věty svět × téma).
+- **Dávka E hotová (2026-12-12):** výklad ke každému z 20 témat (`intro` v `theme-taxonomy.json`, česky i anglicky), pod otázkou v hlavičce stránky tématu. Čeká na přečtení majitelem, texty jsou i v dokumentu rozboru.
+- **Dál:** kontrola zařazení témat podle kronik (návrh i s dopadem na příbuznost), zadání pro Gemini (věty svět × téma, asi 200).
 
 ## Poetika světů: hotovo (2026-12-12)
 
