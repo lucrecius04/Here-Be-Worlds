@@ -359,6 +359,13 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
   const fade = (tool: NarrPageTool) => (filtering && !matches(tool) ? ' is-faded' : '');
   const modeLabel = (m: Mode) => uiT(`narrPage.mode${m}`, locale);
   const modeHelp = (m: Mode) => uiT(m === 'E' ? 'narrPage.emergentTitle' : `narrPage.mode${m}Help`, locale);
+  const modeTag = (m?: string) =>
+    m === 'V' || m === 'I' || m === 'E' ? (
+      <span className={`nv-tool__tag nv-tool__mode is-${m}`} title={modeHelp(m)}>
+        <i aria-hidden="true" />
+        {modeLabel(m)}
+      </span>
+    ) : null;
 
   /* ---------- list poetiky světa: ?svet=<id> ---------- */
   const [sheet, setSheet] = useState<string | null>(null);
@@ -622,24 +629,18 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               {tool.title}
               {tool.aside ? <span className="nv-tool__aside"> ({tool.aside})</span> : null}
             </span>
-            {tool.also || tool.mode === 'E' ? (
-              <span className="nv-tool__tags">
-                {tool.mode === 'E' ? (
-                  <span className="nv-tool__tag nv-tool__tag--emergent" title={uiT('narrPage.emergentTitle', locale)}>
-                    {uiT('narrPage.emergent', locale)}
-                  </span>
-                ) : null}
-                {tool.also ? (
-                  <span className="nv-tool__tag">
-                    {uiT('narrPage.also', locale)}: {ringName(tool.also)}
-                  </span>
-                ) : null}
-              </span>
-            ) : null}
+            <span className="nv-tool__tags">
+              {modeTag(tool.mode)}
+              {tool.also ? (
+                <span className="nv-tool__tag">
+                  {uiT('narrPage.also', locale)}: {ringName(tool.also)}
+                </span>
+              ) : null}
+            </span>
           </summary>
           <div className="nv-tool__body">
             {text ? <p>{text}</p> : <p className="nv-tool__loading">{tool.lead}</p>}
-            {tool.mode === 'E' ? <p className="nv-tool__why">{uiT('narrPage.emergentWhy', locale)}</p> : null}
+            {tool.mode ? <p className="nv-tool__why">{modeHelp(tool.mode as Mode)}</p> : null}
             <p className="nv-tool__go">
               <button type="button" className="nv-tool__world-link" onClick={() => openWorld(w.id)}>
                 {fill(uiT('narrPage.openSheet', locale), { name: t(w.title, locale) })}
@@ -800,24 +801,18 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                       {tool.title}
                       {tool.aside ? <span className="nv-tool__aside"> ({tool.aside})</span> : null}
                     </span>
-                    {tool.mode === 'E' || tool.also ? (
-                      <span className="nv-ix__tags">
-                        {tool.mode === 'E' ? (
-                          <span className="nv-tool__tag nv-tool__tag--emergent" title={uiT('narrPage.emergentTitle', locale)}>
-                            {uiT('narrPage.emergent', locale)}
-                          </span>
-                        ) : null}
-                        {tool.also ? (
-                          <span className="nv-tool__tag">
-                            {uiT('narrPage.also', locale)}: {ringName(tool.also)}
-                          </span>
-                        ) : null}
-                      </span>
-                    ) : null}
+                    <span className="nv-ix__tags">
+                      {modeTag(tool.mode)}
+                      {tool.also ? (
+                        <span className="nv-tool__tag">
+                          {uiT('narrPage.also', locale)}: {ringName(tool.also)}
+                        </span>
+                      ) : null}
+                    </span>
                   </summary>
                   <div className="nv-ix__body">
                     {text ? <p>{text}</p> : <p className="nv-tool__loading">{tool.lead}</p>}
-                    {tool.mode === 'E' ? <p className="nv-tool__why">{uiT('narrPage.emergentWhy', locale)}</p> : null}
+                    {tool.mode ? <p className="nv-tool__why">{modeHelp(tool.mode as Mode)}</p> : null}
                     <p className="nv-tool__go">
                       <button type="button" className="nv-tool__world-link" onClick={() => openWorld(w.id)}>
                         {fill(uiT('narrPage.openSheet', locale), { name: t(w.title, locale) })}

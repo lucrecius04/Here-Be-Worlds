@@ -2881,7 +2881,7 @@ html[data-theme='dark'] .nv-tool.is-sample {
   background: color-mix(in srgb, var(--nv-hue) 9%, var(--color-paper));
 }
 
-/* „Vzniká až hraním“: co to znamená, přímo u nástroje */
+/* režim nástroje: co znamená, přímo u nástroje (od 2026-12-12 u všech tří hodnot) */
 .nv-tool__body p.nv-tool__why {
   margin-top: 0.8rem;
   padding-left: 0.85rem;
@@ -3474,14 +3474,37 @@ html[data-theme='dark'] .nv-siglist li {
   text-decoration-thickness: 2px;
 }
 
-/* režim u rozbaleného nástroje: tichá značka vlevo v řádku odkazů */
-.nv-tool__mode {
-  font-family: var(--font-label);
-  font-style: italic;
-  font-size: 0.875rem;
+/* režim u každého nástroje (2026-12-12, majitel: varianta 2): všechny tři hodnoty stejnou značkou,
+   čtvereček v barvě jako klíč v hlavě kruhu, aby bylo vidět, že je to jedno dělení */
+.nv-tool__tag.nv-tool__mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   color: var(--color-ink-muted);
   cursor: help;
-  border-bottom: 1px dotted color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+.nv-tool__mode i {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.nv-tool__mode.is-V i {
+  background: var(--color-ink);
+}
+
+.nv-tool__mode.is-I i {
+  background: color-mix(in srgb, var(--color-ink) 38%, transparent);
+}
+
+.nv-tool__mode.is-E i {
+  background: var(--color-gold-ink);
+}
+
+.nv-ix__tags:empty,
+.nv-tool__tags:empty {
+  display: none;
 }
 
 /* chvíle, které nikdo nenapsal, v nočním pásu Odtud vypráví hraní */
@@ -3908,8 +3931,14 @@ html[data-theme='dark'] .nv-ix__row {
   line-height: 1.6;
 }
 
-.nv-ix__body .nv-tool__why {
-  font-size: 0.9375rem;
+.nv-ix__body p.nv-tool__why {
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--color-ink);
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
 }
 
 @media (max-width: 1000px) {
