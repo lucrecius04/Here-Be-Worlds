@@ -11,11 +11,12 @@ import { TRAILS, trailSlug } from './trails';
 import { publishedEssayFor } from './trail-pages';
 import { trailImages, type TrailImage } from './trail-images';
 import { thumb } from './atlas-facts';
-import { THEMES, meetKind, meetScore, themeMatrix, themeMeetings, themePageSlug, type ThemeDef } from './themes';
+import { THEMES, meetScore, themeMatrix, themeMeetings, themePageSlug, type ThemeDef } from './themes';
 import { kinPublished } from './kin-worlds';
 import { affinityPercent } from './compare';
 import { SIN_TYPES, DILEMMA_TYPES } from './triad-types';
-import { techniqueOf } from './narrative-taxonomy';
+import { NARR_FAMILIES, techniqueOf } from './narrative-taxonomy';
+import { folderImages, triadImages } from './triad-images';
 import axesData from '../../data/meta/axes.json';
 import { seaIslandBase, currentLegs } from './sea-geo';
 import { depthReach, regionLines, CHART_W, CHART_H } from './sea-chart';
@@ -56,12 +57,29 @@ export type ThemeFacts = {
   /** souřadnice, ve které se téma nejvíc liší od celého atlasu (od 0,4 stupně) */
   coord: { axis: string; pole: LocalizedString; mean: number; atlas: number } | null;
   /** víc než jinde v atlasu: typ hříchu, dilematu a způsob poetiky (skóre nadprůměru od 1,5 a aspoň tři světy) */
-  over: Array<{ part: 'sin' | 'dilemma' | 'poetics'; id: string; label: LocalizedString; c: number; n: number; href: string }>;
-  /** stejné téma, nejvzdálenější světy (od tří světů) */
-  far: { a: string; b: string } | null;
+  over: Array<{
+    part: 'sin' | 'dilemma' | 'poetics';
+    id: string;
+    label: LocalizedString;
+    c: number;
+    n: number;
+    href: string;
+    /** viněta typu triády, u poetiky viněta kruhu, do kterého způsob patří (2026-12-12) */
+    image?: TrailImage;
+    /** u poetiky název kruhu */
+    ring?: LocalizedString;
+  }>;
+  /** stejné téma, nejvzdálenější světy (od tří světů), s náhledy kreseb */
+  far: { a: string; b: string; imageA?: TrailImage; imageB?: TrailImage } | null;
 };
-/** Potkává se s (T5): témata, se kterými se téma potkává víc, než by odpovídalo velikosti obou, a se kterými se míjí. */
-export type ThemeMeetRow = ThemeLink & { n: number; score: number };
+/**
+ * Potkávají se (T5, druhá podoba 2026-12-12, majitel: kroužky nad očekávání mátly): témata seřazená podle toho, jak velká
+ * část jejich světů nese i toto téma; u každého jeho světy jako čtverečky, plné = společné.
+ */
+export type ThemeMeetRow = ThemeLink & {
+  n: number;
+  worlds: Array<{ id: string; title: LocalizedString; accent: Accent; shared: boolean }>;
+};
 export type ThemeJourney = {
   id: string;
   slug: string;
@@ -224,6 +242,9 @@ export const atlasMean = Object.fromEntries(AXIS_KEYS.map((k) => [k, atlasSpread
 >;
 
 const kinById = new Map(kinPublished.map((w) => [w.id, w]));
+const artCache = new Map<string, Record<string, TrailImage>>();
+const triadArt = (base: string) => artCache.get(`t${base}`) ?? (artCache.set(`t${base}`, triadImages(base)), artCache.get(`t${base}`)!);
+const ringArt = (base: string) => artCache.get(`r${base}`) ?? (artCache.set(`r${base}`, folderImages(base, 'kruhy-obrazky')), artCache.get(`r${base}`)!);
 const AXES = axesData.axes as Array<{ id: string; left: LocalizedString; right: LocalizedString }>;
 
 /** Nadprůměr: kolikrát je hodnota ve světech tématu častější, než by odpovídalo celému atlasu (vyhlazeno +1). */
@@ -237,7 +258,7 @@ function overRepresented(own: World[], valuesOf: (w: World) => string[]): Array<
     .sort((a, b) => b.score - a.score || b.c - a.c || a.id.localeCompare(b.id));
 }
 
-export function themeFacts(own: World[]): ThemeFacts {
+export function themeFacts(own: World[], base = ''): ThemeFacts {
   const n = own.length;
   const byChapter = new Map<string, number>();
   for (const w of own) byChapter.set(w.chapterId, (byChapter.get(w.chapterId) ?? 0) + 1);
@@ -268,10 +289,30 @@ export function themeFacts(own: World[]): ThemeFacts {
     if (!top) return;
     if (part === 'poetics') {
       const tech = techniqueOf(top.id);
-      if (tech) over.push({ part, id: top.id, label: tech.label, c: top.c, n, href: `/poetika-svetu/#${top.id}` });
+      const ring = tech ? NARR_FAMILIES.find((f) => f.id === tech.family) : undefined;
+      if (tech)
+        over.push({
+          part,
+          id: top.id,
+          label: tech.label,
+          c: top.c,
+          n,
+          href: `/poetika-svetu/#${top.id}`,
+          ...(ring ? { ring: ring.label } : {}),
+          ...(ring && ringArt(base)[ring.id] ? { image: ringArt(base)[ring.id] } : {}),
+        });
     } else {
       const type = (part === 'sin' ? SIN_TYPES : DILEMMA_TYPES).find((x) => x.id === top.id);
-      if (type) over.push({ part, id: top.id, label: type.label, c: top.c, n, href: `/galerie-triad/#${top.id}` });
+      if (type)
+        over.push({
+          part,
+          id: top.id,
+          label: type.label,
+          c: top.c,
+          n,
+          href: `/galerie-triad/#${top.id}`,
+          ...(triadArt(base)[top.id] ? { image: triadArt(base)[top.id] } : {}),
+        });
     }
   };
   pick('sin', (w) => (w.kin ? [w.kin.sin] : []));
@@ -289,20 +330,35 @@ export function themeFacts(own: World[]): ThemeFacts {
           far = { a: kinOwn[i].id, b: kinOwn[j].id };
         }
       }
+    if (far) {
+      const imageA = thumb(base, far.a);
+      const imageB = thumb(base, far.b);
+      far = { ...far, ...(imageA ? { imageA } : {}), ...(imageB ? { imageB } : {}) };
+    }
   }
   return { home, spread, coord, over, far };
 }
 
-/** Potkává se s: nejvýš šest témat nad očekávání (aspoň dva společné světy) a témata, se kterými se téma míjí. */
+/**
+ * Potkávají se: nejvýš šest témat, která sdílejí aspoň dva světy, seřazená podle toho, jak velká část jejich světů nese
+ * i toto téma (3 z 3 před 5 z 12); pod nimi témata, se kterými se téma míjí (skóre setkání proti náhodě nejvýš 0,6).
+ */
 function themeMeet(slug: string): { together: ThemeMeetRow[]; apart: ThemeLink[] } {
   const meetings = themeMeetings(slug, published);
-  const row = (m: (typeof meetings)[number]): ThemeMeetRow => ({ ...link(THEMES.find((th) => th.slug === m.slug)!), n: m.n, score: m.score });
+  const worldsOf = (s: string) => published.filter((w) => w.themes.includes(s)).sort(byArchetype);
   return {
     together: meetings
-      .filter((m) => m.n >= 2 && meetKind(m.n, m.score) === 'more')
-      .sort((a, b) => b.score - a.score || b.n - a.n)
+      .filter((m) => m.n >= 2)
+      .map((m) => ({ m, list: worldsOf(m.slug) }))
+      .sort((x, y) => y.m.n / y.list.length - x.m.n / x.list.length || y.m.n - x.m.n)
       .slice(0, 6)
-      .map(row),
+      .map(({ m, list }) => ({
+        ...link(THEMES.find((th) => th.slug === m.slug)!),
+        n: m.n,
+        worlds: list
+          .map((w) => ({ id: w.id, title: w.gameTitle, accent: accentOf(w), shared: w.themes.includes(slug) }))
+          .sort((a, b) => Number(b.shared) - Number(a.shared)),
+      })),
     apart: meetings
       .filter((m) => m.expected >= 1.5 && m.score <= 0.6)
       .sort((a, b) => a.score - b.score)
@@ -329,7 +385,7 @@ export function themePageData(slug: string, base: string) {
     spread: axisSpread(own),
     journeys: journeysFor(slug, base),
     ...prevNext(slug),
-    facts: themeFacts(own),
+    facts: themeFacts(own, base),
     meet: themeMeet(slug),
   };
 }
@@ -352,8 +408,6 @@ export function themesIndexData() {
       published,
     ),
     sea: themesSea(used.map((th) => th.slug)),
-    counts: used.map((th) => published.filter((w) => w.themes.includes(th.slug)).length),
-    total: published.length,
     ...meetPairs(used),
   };
 }

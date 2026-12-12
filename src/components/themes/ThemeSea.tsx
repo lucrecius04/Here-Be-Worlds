@@ -7,7 +7,7 @@
  * je napsané jméno tématu. Výřez se přizpůsobí: téma ve třech sousedních ostrovech ukáže zblízka, téma po celém
  * moři celou mapu. Pobřeží se počítá až v prohlížeči (`islandShape` ze semínka id), stránka nese jen čísla.
  */
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { t, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import { depthReach, islandShape, type IslandShape } from '../../lib/sea-chart';
@@ -28,6 +28,10 @@ type Props = {
   onTrace?: (slug: string | null) => void;
   /** odkaz pod mapou; bez něj „Proud na Moři světů“ tohoto tématu */
   go?: { href: string; label: string };
+  /** rejstřík témat (2026-12-12): klik na kterýkoli ostrov otevře nabídku jeho témat (vykreslí ji volající jako `overlay`) */
+  onIsland?: (id: string | null) => void;
+  picked?: string | null;
+  overlay?: ReactNode;
 };
 
 const fx = (v: number) => Math.round(v * 10) / 10;
@@ -75,7 +79,8 @@ function offsetLine(pts: Array<[number, number]>, off: number): Array<[number, n
   });
 }
 
-export default function ThemeSea({ sea, base, locale, label, theme, highlight, onHover, traces, activeTrace, onTrace, go }: Props) {
+export default function ThemeSea({ sea, base, locale, label, theme, highlight, onHover, traces, activeTrace, onTrace, go, onIsland, picked, overlay }: Props) {
+  const [hoverIsle, setHoverIsle] = useState<string | null>(null);
   const [vx, vy, vw, vh] = sea.view;
   // jednotky mapy na pixel při běžné šířce (~700 px): drží tloušťky a písmo stejně velké u blízkého i celého výřezu
   const u = vw / 700;
@@ -201,6 +206,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
 
   return (
     <figure className="th-sky th-sea" style={{ '--u': u } as CSSProperties}>
+      <div className="th-sea__stage">
       <svg
         viewBox={`${vx} ${vy} ${vw} ${vh}`}
         role="group"
@@ -340,9 +346,59 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
                 );
               })}
             </g>
+            {/* rejstřík: každý ostrov je tlačítko; najetí ukáže jméno, klik otevře nabídku témat ostrova */}
+            {onIsland ? (
+              <g className="th-sea__hits">
+                {inView.map((i) => (
+                  <circle
+                    key={i.id}
+                    cx={i.x}
+                    cy={i.y}
+                    r={i.r * (i.arch ? 1.35 : 1.1) + 6 * u}
+                    className={picked === i.id ? 'is-picked' : undefined}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={t(i.title, locale)}
+                    onMouseEnter={() => setHoverIsle(i.id)}
+                    onMouseLeave={() => setHoverIsle(null)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onIsland(picked === i.id ? null : i.id);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onIsland(picked === i.id ? null : i.id);
+                      }
+                    }}
+                  />
+                ))}
+                {(() => {
+                  const id = hoverIsle ?? picked;
+                  const i = id ? inView.find((x) => x.id === id) : null;
+                  if (!i || (i.lit && !(picked === i.id))) return null;
+                  const sh = shapes.get(i.id);
+                  return (
+                    <>
+                      {sh ? <path d={sh.coast} className="th-sea__pickcoast" style={hue(i.accent)} /> : null}
+                      <text
+                        x={i.x}
+                        y={(sh?.foot ?? i.y + i.r) + 15 * u}
+                        className="th-sea__hovername"
+                        style={{ fontSize: `${14 * u}px`, strokeWidth: `${4 * u}px` }}
+                      >
+                        {t(i.title, locale)}
+                      </text>
+                    </>
+                  );
+                })()}
+              </g>
+            ) : null}
           </>
         ) : null}
       </svg>
+      {overlay}
+      </div>
       <p className="th-sea__go">
         <a href={seaHref}>
           {go?.label ?? (locale === 'cs' ? 'Proud na Moři světů' : 'This current on the Sea of Worlds')} <span aria-hidden="true">→</span>

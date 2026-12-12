@@ -8,6 +8,7 @@ import { uiT, type Locale } from '../../lib/i18n';
 import { AXIS_KEYS } from '../../lib/axes';
 import axesMeta from '../../../data/meta/axes.json';
 import { axisPoleLabel } from './MiniAxes';
+import '../../styles/atlas-profile.css';
 
 const NAME_KEY: Record<(typeof AXIS_KEYS)[number], string> = {
   hopeDespair: 'map.nameHopeDespair',
@@ -21,21 +22,32 @@ const mean = (list: World[], key: (typeof AXIS_KEYS)[number]) => list.reduce((s,
 /** Poloha hodnoty na stupnici 1–5. */
 const pos = (v: number) => `${((v - 1) / 4) * 100}%`;
 
+type Means = Record<(typeof AXIS_KEYS)[number], number>;
+
+/**
+ * Buď seznamy světů (atlas: výběr a celý atlas), nebo hotové průměry (stránka tématu, 2026-12-12: podklad skládá
+ * stránka při sestavení, do prohlížeče nejdou světy). `pickLabel` přejmenuje plný kosočtverec (průměr tématu).
+ */
 export default function AtlasProfile({
   list,
   all,
+  means,
+  pickLabel,
   locale,
 }: {
-  list: World[];
-  all: World[];
+  list?: World[];
+  all?: World[];
+  means?: { pick: Means; atlas: Means };
+  pickLabel?: string;
   locale: Locale;
 }) {
+  const pickName = pickLabel ?? uiT('atlasPage.avgPick', locale);
   const fmt = (v: number) => v.toLocaleString(locale === 'cs' ? 'cs-CZ' : 'en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return (
     <div className="atlas-profile" role="group" aria-label={uiT('card.profileWorld', locale)}>
       <div className="atlas-profile__key" aria-hidden="true">
         <span>
-          <i className="atlas-profile__dia is-pick" /> {uiT('atlasPage.avgPick', locale)}
+          <i className="atlas-profile__dia is-pick" /> {pickName}
         </span>
         <span>
           <i className="atlas-profile__dia is-atlas" /> {uiT('atlasPage.avgAtlas', locale)}
@@ -43,8 +55,8 @@ export default function AtlasProfile({
       </div>
       {AXIS_KEYS.map((key) => {
         const meta = axesMeta.axes.find((a) => a.id === key) ?? axesMeta.axes[0];
-        const m = mean(list, key);
-        const a = mean(all, key);
+        const m = means ? means.pick[key] : mean(list ?? [], key);
+        const a = means ? means.atlas[key] : mean(all ?? [], key);
         return (
           <div key={key} className="atlas-profile__row" title={uiT(NAME_KEY[key], locale)}>
             <span className="atlas-profile__pole">{axisPoleLabel(meta, 'left', locale)}</span>
@@ -59,7 +71,7 @@ export default function AtlasProfile({
             </span>
             <span className="atlas-profile__pole atlas-profile__pole--right">{axisPoleLabel(meta, 'right', locale)}</span>
             <span className="atlas-profile__vals">
-              <b title={uiT('atlasPage.avgPick', locale)}>{fmt(m)}</b>
+              <b title={pickName}>{fmt(m)}</b>
               <span title={uiT('atlasPage.avgAtlas', locale)}>{fmt(a)}</span>
             </span>
           </div>

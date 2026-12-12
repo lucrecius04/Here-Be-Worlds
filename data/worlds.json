@@ -3298,7 +3298,9 @@
         "power-and-dominion",
         "guilt-and-redemption",
         "cyclical-history",
-        "love-and-relationships"
+        "love-and-relationships",
+        "revenge",
+        "gods"
       ],
       "narration": [
         "cinematics",
@@ -4189,7 +4191,8 @@
         "identity-and-existence",
         "friendship-and-fellowship",
         "cyclical-history",
-        "death-and-immortality"
+        "death-and-immortality",
+        "love-and-relationships"
       ],
       "narration": [
         "cinematics",
@@ -4413,7 +4416,8 @@
         "power-and-dominion",
         "survival",
         "humor-irony-exaggeration",
-        "politics-and-intrigue"
+        "politics-and-intrigue",
+        "war"
       ],
       "narration": [
         "environmental",
@@ -4855,7 +4859,8 @@
         "power-and-dominion",
         "civilizational-collapse",
         "politics-and-intrigue",
-        "friendship-and-fellowship"
+        "friendship-and-fellowship",
+        "guilt-and-redemption"
       ],
       "narration": [
         "environmental",
@@ -5077,7 +5082,8 @@
         "war",
         "cyclical-history",
         "love-and-relationships",
-        "death-and-immortality"
+        "death-and-immortality",
+        "civilizational-collapse"
       ],
       "narration": [
         "multiple-playthroughs",
@@ -6177,7 +6183,9 @@
         "free-will-and-fate",
         "conspiracy",
         "power-and-dominion",
-        "uncovering-the-past"
+        "uncovering-the-past",
+        "revenge",
+        "gods"
       ],
       "narration": [
         "cinematics",
@@ -7507,7 +7515,8 @@
         "revenge",
         "politics-and-intrigue",
         "guilt-and-redemption",
-        "gods"
+        "gods",
+        "conspiracy"
       ],
       "narration": [
         "environmental",
