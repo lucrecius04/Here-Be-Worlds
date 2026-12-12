@@ -205,7 +205,7 @@ type Region = {
   count: number;
 };
 
-type Theme = { slug: string; label: LocalizedString; count: number };
+type Theme = { slug: string; label: LocalizedString; count: number; /** adresa stránky tématu (`/temata/<page>/`) */ page?: string };
 
 type Props = {
   base: string;
@@ -3965,6 +3965,13 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                   ))}
                 </select>
               </label>
+              {/* z Moře zpět na stránku tématu (2026-12-12, rozbor Témat T8) */}
+              {currentTheme?.page ? (
+                <a className="sc-key__theme" href={withBase(base, `/temata/${currentTheme.page}/`)}>
+                  {locale === 'cs' ? 'O tématu ' : 'About '}
+                  {t(currentTheme.label, locale)}
+                </a>
+              ) : null}
             </>
           ) : null}
         </LensKey>

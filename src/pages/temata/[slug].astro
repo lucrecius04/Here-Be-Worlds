@@ -29,11 +29,12 @@ const names = data.worlds.slice(0, 4).map((w) => w.title.cs ?? w.title.en).join(
     theme={data.theme}
     worlds={data.worlds}
     chapters={themeChapters}
-    sky={data.sky}
     sea={data.sea}
     spread={data.spread}
     atlasMean={atlasMean}
     journeys={data.journeys}
     neighbours={data.neighbours}
+    prev={data.prev}
+    next={data.next}
   />
 </BaseLayout>

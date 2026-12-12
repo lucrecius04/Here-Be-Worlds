@@ -16,6 +16,7 @@ import legendData from '../../../data/meta/sea-legends.json';
 import { liteVoyage, seaIntro, seaVoyages } from '../../lib/sea-voyages';
 import { climateOf, landmarkOf, orderOf, fogSpan, level, REEF_COUNT, COMPASS_DEVIATION } from '../../lib/sea-signs';
 import themeTaxonomy from '../../../data/meta/theme-taxonomy.json';
+import { themePageSlug } from '../../lib/themes';
 import { MYSTERY_HOLDERS, MYSTERY_KINDS, WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_TYPES } from '../../lib/triad-types';
 import { formatDuration } from '../../lib/deep-time';
 import chart from '../../../data/meta/sea-chart.json';
@@ -109,7 +110,7 @@ for (const i of islands) {
 
 /* Proudy: témata, která sdílí aspoň tři ostrovy (s menším počtem by proud byl jen spojnicí). */
 const themes = (themeTaxonomy.themes as Array<{ slug: string; label: { cs?: string; en: string } }>)
-  .map((th) => ({ slug: th.slug, label: th.label, count: islands.filter((i) => i.themes.includes(th.slug)).length }))
+  .map((th) => ({ slug: th.slug, label: th.label, page: themePageSlug(th.slug), count: islands.filter((i) => i.themes.includes(th.slug)).length }))
   .filter((th) => th.count >= 3);
 
 const regions = chapters

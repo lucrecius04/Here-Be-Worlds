@@ -1,6 +1,6 @@
 /**
  * Obloha atlasu: rozmístění hvězd světů v souhvězdích archetypů a nejkratší linky mezi nimi.
- * Používá ji titulní strana (HomeIntro) a stránky témat (ThemeSky); poloha hvězd je pevná,
+ * Používá ji titulní strana (HomeIntro, skrytá obloha pro ?obloha); poloha hvězd je pevná,
  * takže je svět na obou místech na stejném místě oblohy.
  */
 import type { World } from '../schemas/world';

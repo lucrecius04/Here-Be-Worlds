@@ -1,12 +1,12 @@
 /**
  * Podklady stránek témat, skládané při sestavení (/temata/ a /temata/<slug>/).
- * Obloha se počítá tady (buildSky), aby stránka nevozila celý katalog.
+ * Výřez Moře světů se počítá tady, aby stránka nevozila celý katalog (skrytou oblohu majitel 2026-12-12 zrušil).
  */
 import type { LocalizedString, World } from '../schemas/world';
 import { worlds, chapters } from './worlds';
 import { AXIS_KEYS } from './axes';
 import { axisSpread, type AxisSpread } from './chapter-portrait';
-import { buildSky, windingPath } from './sky';
+import { windingPath } from './sky';
 import { TRAILS, trailSlug } from './trails';
 import { publishedEssayFor } from './trail-pages';
 import { trailImages, type TrailImage } from './trail-images';
@@ -46,13 +46,6 @@ export type ThemeJourney = {
   minutes: number | null;
   members: Array<{ id: string; title: LocalizedString; accent: Accent }>;
   image?: TrailImage;
-};
-export type ThemeSkyData = {
-  height: number;
-  stars: Array<{ id: string; x: number; y: number; size: number; accent: Accent; title: LocalizedString; lit: boolean }>;
-  lines: Array<{ x1: number; y1: number; x2: number; y2: number }>;
-  route: Array<[number, number]>;
-  groups: Array<{ id: string; x: number; y: number; label: LocalizedString; accent: Accent; lit: boolean }>;
 };
 
 /** Výřez Moře světů v hlavičce stránky tématu (od 2026-12-09 místo oblohy): ostrovy s tématem a jejich proud. */
@@ -102,30 +95,6 @@ const toThemeWorld = (w: World): ThemeWorld => ({
   genre: w.metadata.genreProfile,
   core: w.core,
 });
-
-/** Celá obloha z titulní strany, světy tématu rozsvícené a spojené nejkratší trasou. */
-const fullSky = buildSky(published, chapters);
-function themeSky(ids: Set<string>): ThemeSkyData {
-  const stars = fullSky.stars.map((s) => {
-    const w = published.find((x) => x.id === s.id)!;
-    return { id: s.id, x: s.x, y: s.y, size: s.size, accent: accentOf(w), title: w.gameTitle, lit: ids.has(s.id) };
-  });
-  const lit = stars.filter((s) => s.lit).map((s) => [s.x, s.y] as [number, number]);
-  return {
-    height: fullSky.height,
-    stars,
-    lines: fullSky.lines.map(({ x1, y1, x2, y2 }) => ({ x1, y1, x2, y2 })),
-    route: windingPath(lit).map((k) => lit[k]),
-    groups: fullSky.groups.map((g) => ({
-      id: g.chapterId,
-      x: g.x,
-      y: g.y,
-      label: SHORT[g.chapterId] ?? { cs: g.chapterId, en: g.chapterId },
-      accent: chapterOf(g.chapterId)?.accent ?? { light: '#57534d', dark: '#c9ceda' },
-      lit: published.some((w) => w.chapterId === g.chapterId && ids.has(w.id)),
-    })),
-  };
-}
 
 /** Poměr stran výřezu: stejný prostor, jaký měla obloha. */
 const SEA_ASPECT = 1.72;
@@ -212,16 +181,25 @@ export const atlasMean = Object.fromEntries(AXIS_KEYS.map((k) => [k, atlasSpread
   number
 >;
 
+/** Předchozí a další téma v pořadí rejstříku (podle abecedy, jen témata se světy), na konci stránky. */
+function prevNext(slug: string): { prev: ThemeLink; next: ThemeLink } {
+  const used = THEMES.filter((th) => published.some((w) => w.themes.includes(th.slug))).sort((a, b) =>
+    (a.label.cs ?? a.label.en).localeCompare(b.label.cs ?? b.label.en, 'cs'),
+  );
+  const k = used.findIndex((th) => th.slug === slug);
+  return { prev: link(used[(k - 1 + used.length) % used.length]), next: link(used[(k + 1) % used.length]) };
+}
+
 export function themePageData(slug: string, base: string) {
   const theme = THEMES.find((th) => th.slug === slug)!;
   const own = published.filter((w) => w.themes.includes(slug)).sort(byArchetype);
   return {
     theme: { ...link(theme), question: theme.question },
     worlds: own.map(toThemeWorld),
-    sky: themeSky(new Set(own.map((w) => w.id))),
     sea: themeSea(slug, new Set(own.map((w) => w.id))),
     spread: axisSpread(own),
     journeys: journeysFor(slug, base),
+    ...prevNext(slug),
     neighbours: neighbourThemes(slug, published)
       .slice(0, 6)
       .map((n) => ({ ...link(THEMES.find((th) => th.slug === n.slug)!), shared: n.shared })),

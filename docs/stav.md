@@ -11,7 +11,14 @@ Naposledy aktualizováno: 2026-12-10.
 
 ## Rozpracováno: Témata (od 2026-12-12)
 
-Rozbor „Témata — rozbor a návrhy“ v Claude Docs (https://claude.ai/artifact/DtxTzh4c9UM64JNJhJpi6M): obsah (chybí výklad tématu, u světa není vidět, jak si otázku klade, data neřečená, mřížka ukazuje velikost místo vztahu, chybí mosty na Galerii, Poetiku, Srovnání, chudá témata Objevování 2 a Pomsta 3, Bohové a Víra se kryjí v 9 z 16), grafika (prázdná hlavička rejstříku, 20 stejných položek, 21 stejných karet, odděly bez rytmu, srážky jmen na Moři, ostrovy na telefonu nereagují na klepnutí), návrhy R1–R5 a T1–T8, dávky A–E a pět otázek. Čeká na odpovědi majitele.
+Rozbor „Témata — rozbor a návrhy“ v Claude Docs (https://claude.ai/artifact/DtxTzh4c9UM64JNJhJpi6M): obsah, grafika, návrhy R1–R5 a T1–T8, dávky A–E. **Odpovědi majitele (2026-12-12):**
+1. Okruhy témat (R1) ne: „nemáme už těch metodik, dělení charakteristik strašně moc?“ Dvacet témat se vejde na obrazovku, další třídění by bylo jen další slovník. R1 vypuštěno, řazení zůstává abeceda / počet světů.
+2. Výklad ke každému tématu (T1) ano: „elegantní příjemnou češtinou, nic těžkopádného“. Napíše Claude, majitel schválí.
+3. Věty jak si svět otázku klade (asi 200 vět) ano, může je napsat Gemini, Claude zkontroluje proti kronikám.
+4. Zařazení témat projít „čistě podle skutečnosti“: počet světů v tématu nehraje roli, nic nepřidávat jen kvůli počtu. Pozor: změna témat světa mění index příbuznosti (pilíř Témata 22 bodů), změny předložit majiteli i s dopadem na stupně.
+5. Skrytou oblohu na stránkách témat smazat: hotovo v dávce A.
+- **Dávka A hotová (2026-12-12):** jména na Moři v hlavičce bez srážek (canvas měří skutečné písmo, kraje nepřekryjí ostrov s tématem ani jméno; dnes skrytá jen Inscryption u Identity a Elden Ring u Moci, ukážou se při najetí), klepnutí na ostrov na telefonu ukáže jméno, druhé otevře svět, Dál v atlasu s předchozím a dalším tématem, z legendy Proudů na Moři odkaz „O tématu …“, putování menší a napoprvé tři, obloha i `ThemeSky.tsx` smazané. Oprava rozboru: putování na telefonu kresby měla (velké přes celou šířku), teď jsou malé vlevo.
+- **Dál:** B rejstřík bez okruhů (R3 položka, R2 Moře se všemi proudy, R5 telefon), C data (R4, T2, T5), D světy po archetypech (T3), E výklady (T1), kontrola zařazení témat, zadání pro Gemini (věty svět × téma).
 
 ## Poetika světů: hotovo (2026-12-12)
 

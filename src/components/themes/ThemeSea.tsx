@@ -7,10 +7,10 @@
  * je napsané jméno tématu. Výřez se přizpůsobí: téma ve třech sousedních ostrovech ukáže zblízka, téma po celém
  * moři celou mapu. Pobřeží se počítá až v prohlížeči (`islandShape` ze semínka id), stránka nese jen čísla.
  */
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { t, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
-import { islandShape, type IslandShape } from '../../lib/sea-chart';
+import { depthReach, islandShape, type IslandShape } from '../../lib/sea-chart';
 import type { ThemeSeaData } from '../../lib/theme-pages';
 
 type Props = {
@@ -25,6 +25,18 @@ type Props = {
 };
 
 const fx = (v: number) => Math.round(v * 10) / 10;
+
+/** Skutečná šířka textu v jednotkách mapy (canvas měří stejným písmem jako SVG), odhad jen bez canvasu. */
+let measureCtx: CanvasRenderingContext2D | null | undefined;
+function textWidth(text: string, size: number, font: string, spacing = 0): number {
+  if (measureCtx === undefined) measureCtx = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null;
+  if (!measureCtx) return text.length * size * 0.55 + text.length * spacing;
+  measureCtx.font = font.replace('{px}', '100px');
+  return (measureCtx.measureText(text).width / 100) * size + text.length * spacing;
+}
+const depthPad = (i: { depth: number; myth: boolean }) => depthReach(i.depth, i.myth) * 0.5;
+const NAME_FONT = "italic 400 {px} 'Brygada 1918', Georgia, serif";
+const REGION_FONT = "400 {px} 'Cinzel Decorative', 'Brygada 1918', serif";
 const hue = (accent: { light: string; dark: string }) => ({ '--th-hue-d': accent.dark }) as CSSProperties;
 
 /** Hladká křivka bodů (Catmull-Rom jako kubické Bézierovy úseky). */
@@ -62,7 +74,15 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
   // jednotky mapy na pixel při běžné šířce (~700 px): drží tloušťky a písmo stejně velké u blízkého i celého výřezu
   const u = vw / 700;
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // po načtení písem se jména rozmístí znovu podle skutečné šířky
+  const [fontsReady, setFontsReady] = useState(0);
+  useEffect(() => {
+    setMounted(true);
+    document.fonts?.ready.then(() => setFontsReady((n) => n + 1));
+  }, []);
+  // telefon: první klepnutí na ostrov ukáže jméno, druhé otevře svět (2026-12-12, rozbor Témat)
+  const [tapped, setTapped] = useState<string | null>(null);
+  const touchRef = useRef(false);
 
   const inView = useMemo(
     () => sea.islands.filter((i) => i.x + i.r * 1.4 > vx && i.x - i.r * 1.4 < vx + vw && i.y + i.r * 1.4 > vy && i.y - i.r * 1.4 < vy + vh),
@@ -95,15 +115,20 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
 
   const one = highlight.size === 1 ? [...highlight][0] : null;
 
-  // jména ostrovů s tématem: pod ostrovem, a když se tam srazí s jiným jménem nebo ostrovem, nad ním nebo vedle
+  // jména ostrovů s tématem: pod ostrovem, a když se tam srazí s jiným jménem nebo ostrovem, nad ním nebo vedle;
+  // kde se jméno nevejde nikam, zůstane skryté a ukáže se při najetí (2026-12-12, rozbor Témat T6: dřív se jména překrývala)
   const names = useMemo(() => {
-    const out = new Map<string, { x: number; y: number; anchor: 'middle' | 'start' | 'end' }>();
-    if (!mounted) return out;
-    const size = 13 * u;
+    const out = new Map<string, { x: number; y: number; anchor: 'middle' | 'start' | 'end'; hidden: boolean }>();
     const boxes: Array<[number, number, number, number]> = [];
+    if (!mounted) return { names: out, boxes };
+    const size = 13 * u;
+    const pad = 2.5 * u;
+    const overlaps = (b: [number, number, number, number], o: [number, number, number, number]) =>
+      b[0] < o[2] + pad && b[2] > o[0] - pad && b[1] < o[3] + pad && b[3] > o[1] - pad;
     const hit = (b: [number, number, number, number]) =>
-      boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) ||
-      inView.some((i) => {
+      boxes.some((o) => overlaps(b, o)) ||
+      // tlumené obrysy ostatních ostrovů jméno smí přejít (má lem barvy noci), ostrovy s tématem ne
+      lit.some((i) => {
         const rr = i.r * (i.arch ? 1.3 : 1);
         const cx = Math.max(b[0], Math.min(i.x, b[2]));
         const cy = Math.max(b[1], Math.min(i.y, b[3]));
@@ -114,7 +139,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
       .sort((a, b) => b.r - a.r)
       .forEach((i) => {
         const text = t(i.title, locale);
-        const w = text.length * size * 0.5;
+        const w = textWidth(text, size, NAME_FONT);
         const foot = shapes.get(i.id)!.foot;
         const top = i.y - i.r * (i.arch ? 1.32 : 1.04);
         const rr = i.r * (i.arch ? 1.3 : 1);
@@ -124,30 +149,65 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
           { x: i.x + rr + 5 * u, y: i.y + size * 0.35, anchor: 'start', b: [i.x + rr + 5 * u, i.y - size * 0.7, i.x + rr + 5 * u + w, i.y + size * 0.5] },
           { x: i.x - rr - 5 * u, y: i.y + size * 0.35, anchor: 'end', b: [i.x - rr - 5 * u - w, i.y - size * 0.7, i.x - rr - 5 * u, i.y + size * 0.5] },
           { x: i.x, y: foot + size * 2.1, anchor: 'middle', b: [i.x - w / 2, foot + size * 1.1, i.x + w / 2, foot + size * 2.35] },
+          { x: i.x, y: top - size * 1.4, anchor: 'middle', b: [i.x - w / 2, top - size * 2.4, i.x + w / 2, top - size * 1.1] },
+          // šikmo pod a nad ostrovem
+          { x: i.x + rr * 0.6, y: foot + size * 1.0, anchor: 'start', b: [i.x + rr * 0.6, foot, i.x + rr * 0.6 + w, foot + size * 1.25] },
+          { x: i.x - rr * 0.6, y: foot + size * 1.0, anchor: 'end', b: [i.x - rr * 0.6 - w, foot, i.x - rr * 0.6, foot + size * 1.25] },
+          { x: i.x + rr * 0.6, y: top - size * 0.2, anchor: 'start', b: [i.x + rr * 0.6, top - size * 1.2, i.x + rr * 0.6 + w, top + size * 0.05] },
+          { x: i.x - rr * 0.6, y: top - size * 0.2, anchor: 'end', b: [i.x - rr * 0.6 - w, top - size * 1.2, i.x - rr * 0.6, top + size * 0.05] },
         ];
-        const pick = tries.find((o) => !hit(o.b)) ?? tries[0];
-        boxes.push(pick.b);
-        out.set(i.id, { x: fx(pick.x), y: fx(pick.y), anchor: pick.anchor });
+        const pick = tries.find((o) => !hit(o.b));
+        if (pick) boxes.push(pick.b);
+        const at = pick ?? tries[0];
+        out.set(i.id, { x: fx(at.x), y: fx(at.y), anchor: at.anchor, hidden: !pick });
       });
-    return out;
-  }, [mounted, lit, inView, shapes, u, locale, vx, vy, vw, vh]);
+    return { names: out, boxes };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted, fontsReady, lit, shapes, u, locale, vx, vy, vw, vh]);
+
+  // jména krajů jen tlumeně a jen tam, kde se vejdou celá a nepřekryjí ostrov s tématem ani jméno ostrova
+  const regionsShown = useMemo(() => {
+    if (!mounted) return [];
+    const placed = names.boxes;
+    return sea.regions.filter((r) => {
+      const lines = locale === 'cs' ? r.cs : r.en;
+      const size = Math.min(25, 15 * u);
+      const w = Math.max(...lines.map((l) => textWidth(l, size, REGION_FONT, size * 0.2)));
+      const top = r.y - ((lines.length - 1) * size * 1.25) / 2 - size * 0.64;
+      const b: [number, number, number, number] = [r.x - w / 2, top, r.x + w / 2, top + size * 1.25 * lines.length];
+      if (b[0] < vx + 6 || b[2] > vx + vw - 6 || b[1] < vy || b[3] > vy + vh) return false;
+      if (placed.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false;
+      return !lit.some((i) => {
+        const rr = i.r * (i.arch ? 1.3 : 1) + depthPad(i);
+        const cx = Math.max(b[0], Math.min(i.x, b[2]));
+        const cy = Math.max(b[1], Math.min(i.y, b[3]));
+        return Math.hypot(cx - i.x, cy - i.y) < rr;
+      });
+    });
+  }, [mounted, names, sea.regions, lit, locale, u, vx, vy, vw, vh]);
+  const nameAt = (id: string) => names.names.get(id);
+
   const seaHref = withBase(base, `/more-svetu/?pohled=proudy&jen=${theme.slug}`);
 
   return (
     <figure className="th-sky th-sea" style={{ '--u': u } as CSSProperties}>
-      <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} role="group" aria-label={label} className={highlight.size ? 'has-focus' : undefined}>
+      <svg
+        viewBox={`${vx} ${vy} ${vw} ${vh}`}
+        role="group"
+        aria-label={label}
+        className={highlight.size ? 'has-focus' : undefined}
+        onClick={(e) => {
+          if (tapped && !(e.target as Element).closest('.th-sea__isle')) {
+            setTapped(null);
+            onHover(null);
+          }
+        }}
+      >
         {mounted ? (
           <>
             {/* kraje jen tlumeně, pro orientaci */}
             <g className="th-sea__regions" aria-hidden="true">
-              {sea.regions
-                .filter((r) => {
-                  // jen kraje, jejichž jméno se do výřezu vejde celé
-                  const lines = locale === 'cs' ? r.cs : r.en;
-                  const size = Math.min(25, 15 * u);
-                  const half = (Math.max(...lines.map((l) => l.length)) * size * 0.9) / 2;
-                  return r.x - half > vx + 6 && r.x + half < vx + vw - 6 && r.y - size > vy && r.y + size * lines.length < vy + vh;
-                })
+              {regionsShown
                 .map((r) => {
                   const lines = locale === 'cs' ? r.cs : r.en;
                   const size = Math.min(25, 15 * u);
@@ -206,8 +266,19 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
                   href={withBase(base, `/worlds/${i.id}/`)}
                   className={`th-sea__isle${highlight.has(i.id) ? ' is-hover' : ''}`}
                   style={hue(i.accent)}
+                  onPointerDown={(e) => {
+                    touchRef.current = e.pointerType !== 'mouse';
+                  }}
+                  onClick={(e) => {
+                    if (!touchRef.current || tapped === i.id) return;
+                    e.preventDefault();
+                    setTapped(i.id);
+                    onHover(i.id);
+                  }}
                   onMouseEnter={() => onHover(i.id)}
-                  onMouseLeave={() => onHover(null)}
+                  onMouseLeave={() => {
+                    if (!touchRef.current) onHover(null);
+                  }}
                   onFocus={() => onHover(i.id)}
                   onBlur={() => onHover(null)}
                 >
@@ -222,17 +293,21 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
               );
             })}
             <g className="th-sea__names" aria-hidden="true">
-              {lit.map((i) => (
-                <text
-                  key={i.id}
-                  x={names.get(i.id)?.x ?? i.x}
-                  y={names.get(i.id)?.y ?? i.y}
-                  className={`${one === i.id ? 'is-strong' : ''}`}
-                  style={{ fontSize: `${13 * u}px`, strokeWidth: `${3.6 * u}px`, textAnchor: names.get(i.id)?.anchor ?? 'middle' }}
-                >
-                  {t(i.title, locale)}
-                </text>
-              ))}
+              {lit.map((i) => {
+                const at = nameAt(i.id);
+                const shown = one === i.id || tapped === i.id;
+                return (
+                  <text
+                    key={i.id}
+                    x={at?.x ?? i.x}
+                    y={at?.y ?? i.y}
+                    className={[shown ? 'is-strong' : '', at?.hidden ? 'is-hidden' : ''].filter(Boolean).join(' ') || undefined}
+                    style={{ fontSize: `${13 * u}px`, strokeWidth: `${3.6 * u}px`, textAnchor: at?.anchor ?? 'middle' }}
+                  >
+                    {t(i.title, locale)}
+                  </text>
+                );
+              })}
             </g>
           </>
         ) : null}
