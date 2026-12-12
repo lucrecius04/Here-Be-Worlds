@@ -2480,14 +2480,16 @@ html[data-theme='dark'] .th-card__art img {
   min-height: 13.5rem;
 }
 
-.th-matrix__side .th-pairs {
+/* Drží se spolu zase pod mřížkou (2026-12-12, majitel) */
+.th-matrix > .th-pairs {
   display: block;
-  margin-top: 2.25rem;
+  max-width: calc(50% - 1.75rem);
+  margin-top: 3rem;
 }
 
 @media (max-width: 1080px) {
-  .th-matrix__side .th-pairs {
-    margin-top: 2rem;
+  .th-matrix__side {
+    padding-top: 0 !important;
   }
 }
 
@@ -2503,7 +2505,8 @@ html[data-theme='dark'] .th-card__art img {
     display: none;
   }
 
-  .th-matrix__side .th-pairs {
+  .th-matrix > .th-pairs {
+    max-width: none;
     margin-top: 0;
   }
 }

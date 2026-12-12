@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { LocalizedString } from '../../schemas/world';
 import { countWord, t, uiT, worldsCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -33,6 +33,19 @@ export default function ThemesIndex({ base, themes, matrix, together, dayIndex }
   // políčko mřížky pod kurzorem (řádek, sloupec; řádek je vždy větší index)
   const [cell, setCell] = useState<[number, number] | null>(null);
   const [dayIdx, setDayIdx] = useState(dayIndex);
+  // výška záhlaví sloupců mřížky: o tolik je legenda vpravo odsazená, aby začínala u prvního řádku
+  const tableRef = useRef<HTMLTableElement>(null);
+  const [headH, setHeadH] = useState(0);
+  useEffect(() => {
+    const head = tableRef.current?.tHead;
+    if (!head) return;
+    const measure = () => setHeadH(head.offsetHeight);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(head);
+    document.fonts?.ready.then(measure);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => setDayIdx(featuredWorldIndex(themes.length)), [themes.length]);
   const day = themes[dayIdx % Math.max(themes.length, 1)];
 
@@ -214,7 +227,7 @@ export default function ThemesIndex({ base, themes, matrix, together, dayIndex }
         </h2>
         <div className="th-matrix__layout">
           <div className="th-matrix__wrap">
-            <table className={`th-matrix__table${cell ? ' has-focus' : ''}`} onMouseLeave={() => setCell(null)}>
+            <table ref={tableRef} className={`th-matrix__table${cell ? ' has-focus' : ''}`} onMouseLeave={() => setCell(null)}>
               <caption className="visually-hidden">{uiT('themesPage.matrixCaption', locale)}</caption>
               <thead>
                 <tr>
@@ -257,9 +270,9 @@ export default function ThemesIndex({ base, themes, matrix, together, dayIndex }
             </table>
           </div>
 
-          {/* vpravo od horního okraje mřížky: legenda, výpis dvojice a Drží se spolu; nic se při posunu nehýbe
-              (2026-12-12, majitel: ukotvit nahoře, Míjejí se pryč) */}
-          <aside className="th-matrix__side">
+          {/* vpravo legenda a výpis dvojice, začínají v úrovni prvního řádku mřížky a při posunu se nehýbou
+              (2026-12-12, majitel); odsazení = výška záhlaví sloupců, měří se po vykreslení */}
+          <aside className="th-matrix__side" style={headH ? { paddingTop: `${headH}px` } : undefined}>
             <ul className="th-legend">
               <li>
                 <i className="th-matrix__swatch" aria-hidden="true">
@@ -281,25 +294,25 @@ export default function ThemesIndex({ base, themes, matrix, together, dayIndex }
               </li>
             </ul>
             <div className="th-matrix__detail" aria-live="polite">{detail ?? <p className="th-pair__idle">{uiT('themesPage.matrixIdle', locale)}</p>}</div>
-            {together.length ? (
-              <div className="th-pairs">
-                <h3 className="th-sub">{uiT('themesPage.togetherTitle', locale)}</h3>
-                <ul>
-                  {together.map((p) => (
-                    <li key={`${p.a.slug}-${p.b.slug}`} className={isOn(p.a.slug, p.b.slug) ? 'is-on' : undefined} {...pairHover(p.a.slug, p.b.slug)}>
-                      <p className="th-pairs__names">
-                        <a href={href(p.a)}>{t(p.a.label, locale)}</a> × <a href={href(p.b)}>{t(p.b.label, locale)}</a>
-                      </p>
-                      <p className="th-pairs__worlds">
-                        {shared(p.n)}: {p.worlds.map((w) => t(w, locale)).join(', ')}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
           </aside>
         </div>
+        {together.length ? (
+          <div className="th-pairs">
+            <h3 className="th-sub">{uiT('themesPage.togetherTitle', locale)}</h3>
+            <ul>
+              {together.map((p) => (
+                <li key={`${p.a.slug}-${p.b.slug}`} className={isOn(p.a.slug, p.b.slug) ? 'is-on' : undefined} {...pairHover(p.a.slug, p.b.slug)}>
+                  <p className="th-pairs__names">
+                    <a href={href(p.a)}>{t(p.a.label, locale)}</a> × <a href={href(p.b)}>{t(p.b.label, locale)}</a>
+                  </p>
+                  <p className="th-pairs__worlds">
+                    {shared(p.n)}: {p.worlds.map((w) => t(w, locale)).join(', ')}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
 
       </section>
     </div>
