@@ -640,7 +640,6 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
           </summary>
           <div className="nv-tool__body">
             {text ? <p>{text}</p> : <p className="nv-tool__loading">{tool.lead}</p>}
-            {tool.mode ? <p className="nv-tool__why">{modeHelp(tool.mode as Mode)}</p> : null}
             <p className="nv-tool__go">
               <button type="button" className="nv-tool__world-link" onClick={() => openWorld(w.id)}>
                 {fill(uiT('narrPage.openSheet', locale), { name: t(w.title, locale) })}
@@ -812,7 +811,6 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                   </summary>
                   <div className="nv-ix__body">
                     {text ? <p>{text}</p> : <p className="nv-tool__loading">{tool.lead}</p>}
-                    {tool.mode ? <p className="nv-tool__why">{modeHelp(tool.mode as Mode)}</p> : null}
                     <p className="nv-tool__go">
                       <button type="button" className="nv-tool__world-link" onClick={() => openWorld(w.id)}>
                         {fill(uiT('narrPage.openSheet', locale), { name: t(w.title, locale) })}
