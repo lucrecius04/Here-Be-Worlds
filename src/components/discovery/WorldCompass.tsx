@@ -115,6 +115,12 @@ export default function WorldCompass({ worlds, locale, base, alwaysOpen = false,
                   {uiT('home.compassCompare', locale)}
                 </a>
               ) : null}
+              <a
+                className="compass__compare compass__tomap"
+                href={withBase(base, `/map/?ty=${AXIS_KEYS.map((key) => values[key]).join('')}#cm-ty`)}
+              >
+                {uiT('home.compassToMap', locale)}
+              </a>
             </div>
           </div>
         </div>

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CoordinateMap from '../../components/discovery/CoordinateMap';
-import { chapters, themeTaxonomy, worlds } from '../../lib/worlds';
+import { chapters, worlds } from '../../lib/worlds';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const published = worlds.filter((world) => !world.draft);
@@ -11,9 +11,8 @@ const chapterLite = chapters.map((chapter) => ({
   short: 'short' in chapter ? chapter.short : undefined,
   accent: chapter.accent,
 }));
-const themeLabels = Object.fromEntries(themeTaxonomy.map((theme) => [theme.slug, theme.label]));
 ---
 
-<BaseLayout title="Mapa souřadnic — Here Be Worlds">
-  <CoordinateMap client:load worlds={published} chapters={chapterLite} themeLabels={themeLabels} base={base} />
+<BaseLayout title="Mapa souřadnic — Here Be Worlds" description="Kde leží světy atlasu na pěti souřadnicích, kde ležíš ty a které souřadnice jdou spolu.">
+  <CoordinateMap client:load worlds={published} chapters={chapterLite} base={base} />
 </BaseLayout>

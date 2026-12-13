@@ -937,3 +937,8 @@ html[data-theme='dark'] .catalog-group {
 .catalog-card__sep {
   opacity: 1;
 }
+
+/* Mapa souřadnic (2026-12-13): kompas vede na Tvůj profil na mapě */
+.compass__tomap {
+  margin-top: 0.4rem;
+}

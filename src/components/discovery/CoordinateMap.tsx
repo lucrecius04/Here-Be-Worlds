@@ -3,20 +3,37 @@ import type { LocalizedString, World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
+import { joinList } from '../../lib/list-join';
 import { AXIS_KEYS, type AxisKey } from '../../lib/axes';
 import { SLOT_COLORS } from '../../lib/compare';
+import { partialImprintNeighbors } from '../../lib/imprint';
+import {
+  EMPTY_YOU,
+  axisPairs,
+  byStrength,
+  coordinateGlance,
+  pairPoles,
+  youFromParam,
+  youToParam,
+  type AxisPair,
+  type YouProfile,
+} from '../../lib/coordinate-map';
 import axesMeta from '../../../data/meta/axes.json';
+import AxisBars from './AxisBars';
+import { axisPoleLabel } from './MiniAxes';
 
 /**
- * Mapa souřadnic (přestavba 2026-11-22, podle návrhů C a A schválených majitelem).
+ * Mapa souřadnic (přestavba 2026-12-13 podle rozboru „Mapa souřadnic — rozbor a návrhy“ v Claude Docs,
+ * majitel odpověděl na všech devět otázek).
  *
- * 1. Pět pásů: každá souřadnice je pás s pěti sloupci (hodnoty 1–5), světy jako čtverečky v barvě
- *    archetypu, každý sloupec je samostatná přihrádka. Kosočtverec = průměr atlasu (s vybraným archetypem
- *    i jeho průměr). Dvě pevná místa Svět 1 / Svět 2 (barvy srovnání): klik na čtvereček zaplní první
- *    volné, plná obě → vymění Svět 2; v polích nahoře jde každé místo změnit zvlášť. Čtverečky vybraných
- *    světů spojí linka: profil napříč pásy. Vybrané světy se archetypem nikdy neztlumí.
- * 2. Korelace souřadnic: mřížka 5 × 5 pro zvolenou dvojici, pod ní Deset map (všechny dvojice).
- * Vpravo panel vybraných světů přes obě části. Příbuznost se tu nepočítá (je ve Srovnání).
+ * 0. Souřadnice v kostce: čtyři zjištění z dat (každý svět jinak, na kraji atlasu, prázdné póly, nejsilnější souvislost).
+ * 1. Pět souřadnic: pás s přihrádkami 1–5 na souřadnici, otázka souřadnice z axes.json, světy na pólech jménem,
+ *    tichý průměr; Svět 1 / Svět 2 (barvy srovnání) a profilová linka; čísla pod pásy nastavují Tvůj profil (zlatá linka);
+ *    přepínač Nitě všech světů (svazek profilů, jen počítač).
+ * 2. Tvůj profil: nejbližší svět, druhý a protinožec (kompas, imprint.ts; vzdálenost jen přes nastavené souřadnice).
+ * 3. Souvislosti: trojúhelník deseti malých map se slovem síly, velká mřížka vybrané dvojice se čtverečky.
+ * 4. Profily všech světů: rejstřík otisků, záhlaví řadí.
+ * Vpravo panel vybraných světů. Příbuznost se tu nepočítá (je ve Srovnání).
  */
 
 type ChapterLite = {
@@ -28,7 +45,6 @@ type ChapterLite = {
 type Props = {
   worlds: World[];
   chapters: ChapterLite[];
-  themeLabels: Record<string, LocalizedString>;
   base: string;
 };
 
@@ -44,43 +60,61 @@ const axisName = (key: AxisKey, locale: Locale) => uiT(NAME_KEY[key], locale);
 const pole = (key: AxisKey, side: 'left' | 'right', locale: Locale) => t(meta(key)[side], locale);
 const val = (w: World, key: AxisKey) => w.axes[key].value;
 const fmt = (n: number, locale: Locale) => n.toFixed(1).replace('.', locale === 'cs' ? ',' : '.');
+const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
 
 const average = (list: World[], key: AxisKey) => list.reduce((s, w) => s + val(w, key), 0) / Math.max(1, list.length);
 /** Poloha hodnoty 1–5 v procentech šířky pěti stejných sloupců. */
 const pct = (v: number) => ((v - 0.5) / 5) * 100;
+/** Světy na pólu jménem: nejvýš tři a „a další N“. */
+const POLE_NAMES = 3;
+/** Telefon: v rejstříku profilů napoprvé tolik světů. */
+const PHONE_ROWS = 12;
 
 type Pt = { x: number; y: number };
 
-export default function CoordinateMap({ worlds, chapters, themeLabels, base }: Props) {
+export default function CoordinateMap({ worlds, chapters, base }: Props) {
   const locale = useLocale();
   const [slots, setSlots] = useState<(string | null)[]>([null, null]);
   const [hover, setHover] = useState<string | null>(null);
-  const [focus, setFocus] = useState('');
-  const [xi, setXi] = useState(0);
-  const [yi, setYi] = useState(3);
-  const [openCell, setOpenCell] = useState<[number, number] | null>(null);
-  const [lines, setLines] = useState<Record<string, Pt[]>>({});
   const [tip, setTip] = useState<{ id: string; x: number; y: number } | null>(null);
+  const [focus, setFocus] = useState('');
+  const [pairKey, setPairKey] = useState<[number, number] | null>(null);
+  const [cell, setCell] = useState<{ x: number; y: number; pinned: boolean } | null>(null);
+  const [you, setYou] = useState<YouProfile>(EMPTY_YOU);
+  const [threads, setThreads] = useState(false);
+  const [sort, setSort] = useState<{ key: AxisKey; dir: 1 | -1 } | null>(null);
+  const [allRows, setAllRows] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [lines, setLines] = useState<Record<string, Pt[]>>({});
   const stripsRef = useRef<HTMLDivElement>(null);
   const ready = useRef(false);
 
   const byId = useMemo(() => Object.fromEntries(worlds.map((w) => [w.id, w])), [worlds]);
   const chapterById = useMemo(() => Object.fromEntries(chapters.map((c) => [c.id, c])), [chapters]);
   const order = useMemo(() => Object.fromEntries(chapters.map((c, i) => [c.id, i])), [chapters]);
-  const ax = AXIS_KEYS[xi];
-  const ay = AXIS_KEYS[yi];
+  const name = (w: World) => t(w.gameTitle, locale);
   const focusChapter = focus ? chapterById[focus] : undefined;
-  const focusWorlds = focus ? worlds.filter((w) => w.chapterId === focus) : [];
+  const focusWorlds = useMemo(() => (focus ? worlds.filter((w) => w.chapterId === focus) : []), [focus, worlds]);
 
-  /* Stav v adrese: ?svet=a,b&x=…&y=… (spis světa odkazuje na /map/?svet=<id>). */
+  const pairs = useMemo(() => axisPairs(worlds), [worlds]);
+  const ranked = useMemo(() => byStrength(pairs), [pairs]);
+  const glance = useMemo(() => coordinateGlance(worlds), [worlds]);
+  const pair: AxisPair = useMemo(() => {
+    if (pairKey) return pairs.find((p) => (p.i === pairKey[0] && p.j === pairKey[1]) || (p.i === pairKey[1] && p.j === pairKey[0])) ?? ranked[0];
+    return ranked[0];
+  }, [pairKey, pairs, ranked]);
+  const ax = AXIS_KEYS[pair.i];
+  const ay = AXIS_KEYS[pair.j];
+
+  /* Stav v adrese: ?svet=a,b&x=…&y=…&ty=3x4x2 (spis světa odkazuje na /map/?svet=<id>, kompas na ?ty=). */
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const ids = (p.get('svet') ?? '').split(',').slice(0, 2).map((id) => (byId[id] ? id : null));
     if (ids.some(Boolean)) setSlots([ids[0] ?? null, ids[1] ?? null]);
     const ix = AXIS_KEYS.indexOf(p.get('x') as AxisKey);
     const iy = AXIS_KEYS.indexOf(p.get('y') as AxisKey);
-    if (ix >= 0) setXi(ix);
-    if (iy >= 0 && iy !== ix) setYi(iy);
+    if (ix >= 0 && iy >= 0 && ix !== iy) setPairKey([Math.min(ix, iy), Math.max(ix, iy)]);
+    setYou(youFromParam(p.get('ty')));
     ready.current = true;
   }, [byId]);
   useEffect(() => {
@@ -88,12 +122,21 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
     const p = new URLSearchParams(window.location.search);
     if (slots.some(Boolean)) p.set('svet', slots.map((x) => x ?? '').join(','));
     else p.delete('svet');
-    p.set('x', ax);
-    p.set('y', ay);
-    window.history.replaceState(null, '', `${window.location.pathname}?${p.toString()}`);
-  }, [slots, ax, ay]);
+    if (pairKey) {
+      p.set('x', ax);
+      p.set('y', ay);
+    } else {
+      p.delete('x');
+      p.delete('y');
+    }
+    const ty = youToParam(you);
+    if (ty) p.set('ty', ty);
+    else p.delete('ty');
+    const q = p.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${q ? `?${q}` : ''}${window.location.hash}`);
+  }, [slots, pairKey, ax, ay, you]);
 
-  useEffect(() => setOpenCell(null), [xi, yi]);
+  useEffect(() => setCell(null), [pair]);
 
   /* Klik na svět: vybraný zruší, jinak zaplní první volné místo; plná obě → vymění Svět 2. */
   const togglePick = (id: string) =>
@@ -103,8 +146,7 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
       if (!cur[1]) return [cur[0], id];
       return [cur[0], id];
     });
-  const setSlot = (slot: number, id: string | null) =>
-    setSlots((cur) => cur.map((x, i) => (i === slot ? id : x === id ? null : x)));
+  const setSlot = (slot: number, id: string | null) => setSlots((cur) => cur.map((x, i) => (i === slot ? id : x === id ? null : x)));
   const clearAll = () => {
     setSlots([null, null]);
     setFocus('');
@@ -122,38 +164,44 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
     return { ...hueVars(w.chapterId), ...(slot >= 0 ? { '--slot': SLOT_COLORS[slot] } : {}) } as CSSProperties;
   };
   const who = focusChapter ? t(focusChapter.short ?? focusChapter.title, locale) : uiT('map.atlasWho', locale);
+  const isDim = (w: World) => slotOf(w.id) < 0 && Boolean(focus) && w.chapterId !== focus;
 
   const sorted = useMemo(
-    () =>
-      [...worlds].sort(
-        (a, b) => order[a.chapterId] - order[b.chapterId] || t(a.gameTitle, locale).localeCompare(t(b.gameTitle, locale), locale),
-      ),
+    () => [...worlds].sort((a, b) => order[a.chapterId] - order[b.chapterId] || name(a).localeCompare(name(b), locale)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [worlds, order, locale],
   );
 
-  /* Linky profilů: středy čtverečků vybraných světů (a světa pod kurzorem), změřené po vykreslení. */
-  const lineIds = useMemo(() => [...picks, ...(hover && !picks.includes(hover) ? [hover] : [])], [picks, hover]);
+  const setYouAt = (i: number, v: number) => setYou((cur) => cur.map((x, k) => (k === i ? (x === v ? null : v) : x)));
+  const youSet = you.some((v) => v != null);
+  const youHits = useMemo(() => partialImprintNeighbors(you, worlds), [you, worlds]);
+
+  /* ---------- linky profilů: středy čtverečků, změřené po vykreslení ---------- */
+  const lineIds = useMemo(() => {
+    const ids = [...picks, ...(hover && !picks.includes(hover) ? [hover] : [])];
+    return threads ? [...new Set([...sorted.map((w) => w.id), ...ids])] : ids;
+  }, [picks, hover, threads, sorted]);
   useLayoutEffect(() => {
     const wrap = stripsRef.current;
     if (!wrap) return;
     const measure = () => {
       const box = wrap.getBoundingClientRect();
+      const centre = (el: Element | null) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+      };
       const next: Record<string, Pt[]> = {};
-      for (const id of lineIds) {
-        next[id] = AXIS_KEYS.map((key) => {
-          const el = wrap.querySelector<HTMLElement>(`[data-dot="${key}:${id}"]`);
-          if (!el) return null;
-          const r = el.getBoundingClientRect();
-          return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
-        }).filter(Boolean) as Pt[];
-      }
+      for (const id of lineIds)
+        next[id] = AXIS_KEYS.map((key) => centre(wrap.querySelector(`[data-dot="${key}:${id}"]`))).filter(Boolean) as Pt[];
+      next['@you'] = AXIS_KEYS.map((key) => centre(wrap.querySelector(`[data-you="${key}"]`))).filter(Boolean) as Pt[];
       setLines(next);
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(wrap);
     return () => ro.disconnect();
-  }, [lineIds, focus, locale]);
+  }, [lineIds, focus, locale, you]);
 
   const onDotEnter = (id: string, el: HTMLElement) => {
     setHover(id);
@@ -168,31 +216,44 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
     setTip(null);
   };
 
-  /* ---------- křížová mapa ---------- */
+  /* ---------- souvislosti ---------- */
   const cells = useMemo(() => {
     const out: World[][][] = [0, 1, 2, 3, 4].map(() => [0, 1, 2, 3, 4].map(() => []));
     for (const w of sorted) out[val(w, ax) - 1][val(w, ay) - 1].push(w);
     return out;
   }, [sorted, ax, ay]);
+  const sentence = (p: AxisPair) => {
+    const [pa, pb] = pairPoles(p);
+    return fill(uiT('map.pairSentence', locale), { a: pole(AXIS_KEYS[p.i], pa, locale), b: pole(AXIS_KEYS[p.j], pb, locale) });
+  };
+  const choosePair = (p: AxisPair) => setPairKey([p.i, p.j]);
 
-  const pairs = useMemo(() => {
-    const out: Array<{ i: number; j: number; counts: number[][] }> = [];
-    for (let i = 0; i < 5; i++)
-      for (let j = i + 1; j < 5; j++) {
-        const counts = [0, 1, 2, 3, 4].map(() => [0, 0, 0, 0, 0]);
-        for (const w of worlds) counts[val(w, AXIS_KEYS[i]) - 1][val(w, AXIS_KEYS[j]) - 1]++;
-        out.push({ i, j, counts });
-      }
-    return out;
-  }, [worlds]);
+  /* ---------- profily všech světů ---------- */
+  const rows = useMemo(() => {
+    if (!sort) return sorted;
+    return [...sorted].sort((a, b) => sort.dir * (val(b, sort.key) - val(a, sort.key)) || name(a).localeCompare(name(b), locale));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sorted, sort, locale]);
+  const cycleSort = (key: AxisKey) =>
+    setSort((cur) => (!cur || cur.key !== key ? { key, dir: 1 } : cur.dir === 1 ? { key, dir: -1 } : null));
 
-  const setAxis = (which: 'x' | 'y', i: number) => {
-    if (which === 'x') {
-      if (i === yi) setYi(xi);
-      setXi(i);
-    } else {
-      if (i === xi) setXi(yi);
-      setYi(i);
+  const pickedSlots = slots
+    .map((id, slot) => (id && byId[id] ? { w: byId[id], slot } : null))
+    .filter((x): x is { w: World; slot: number } => Boolean(x));
+  const worldOptions = [...worlds].sort((a, b) => name(a).localeCompare(name(b), locale));
+  const active = picks.length > 0 || Boolean(hover);
+  const randomPick = () => {
+    const pool = worlds.filter((w) => !picks.includes(w.id));
+    const w = pool[Math.floor(Math.random() * pool.length)];
+    if (w) togglePick(w.id);
+  };
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      /* schránka nedostupná: odkaz je v adrese */
     }
   };
 
@@ -215,40 +276,133 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
     </div>
   );
 
-  const gridWorld = (w: World) => {
+  const worldChip = (w: World) => {
     const slot = slotOf(w.id);
     return (
       <button
         key={w.id}
         type="button"
-        className={['cm-gw', slot >= 0 ? 'is-pick' : '', slot < 0 && focus && w.chapterId !== focus ? 'is-dim' : ''].filter(Boolean).join(' ')}
+        className={['cm-gw', slot >= 0 ? 'is-pick' : '', isDim(w) ? 'is-dim' : ''].filter(Boolean).join(' ')}
         style={worldVars(w)}
         aria-pressed={slot >= 0}
-        title={t(w.gameTitle, locale)}
         onClick={() => togglePick(w.id)}
       >
         <i aria-hidden="true" />
-        <span>{t(w.gameTitle, locale)}</span>
+        <span>{name(w)}</span>
       </button>
     );
   };
 
-  const pickedSlots = slots
-    .map((id, slot) => (id && byId[id] ? { w: byId[id], slot } : null))
-    .filter((x): x is { w: World; slot: number } => Boolean(x));
-  const worldOptions = [...worlds].sort((a, b) => t(a.gameTitle, locale).localeCompare(t(b.gameTitle, locale), locale));
-  const active = picks.length > 0 || Boolean(hover);
+  /* světy na pólu jménem */
+  const poleWorlds = (key: AxisKey, v: number) => {
+    const list = sorted.filter((w) => val(w, key) === v);
+    if (!list.length) return <em>{uiT('map.poleNone', locale)}</em>;
+    const shown = list.slice(0, POLE_NAMES);
+    const chips = shown.map((w, i) => (
+      <span key={w.id}>
+        <button type="button" className={`cm-pw${slotOf(w.id) >= 0 ? ' is-pick' : ''}`} style={worldVars(w)} onClick={() => togglePick(w.id)}>
+          {name(w)}
+        </button>
+        {i < shown.length - 2 ? ', ' : i === shown.length - 2 ? (list.length > POLE_NAMES ? ', ' : locale === 'cs' ? ' a ' : ' and ') : ''}
+      </span>
+    ));
+    return (
+      <>
+        {list.length === 1 ? (
+          <>
+            {uiT('map.poleOnly', locale).split('{w}')[0]}
+            {chips}
+          </>
+        ) : (
+          chips
+        )}
+        {list.length > POLE_NAMES ? ` ${fill(uiT('map.poleMore', locale), { n: list.length - POLE_NAMES })}` : null}
+      </>
+    );
+  };
+
+  const miniMap = (p: AxisPair, cls = 'cm-mini') => {
+    const max = Math.max(...p.counts.flat());
+    return (
+      <svg className={cls} viewBox="0 0 50 50" aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5].map((k) => (
+          <g key={k}>
+            <line x1={k * 10} y1={0} x2={k * 10} y2={50} />
+            <line x1={0} y1={k * 10} x2={50} y2={k * 10} />
+          </g>
+        ))}
+        {p.counts.flatMap((col, x) =>
+          col.map((n, y) => (n ? <circle key={`${x}${y}`} cx={x * 10 + 5} cy={(4 - y) * 10 + 5} r={1.3 + 3.3 * Math.sqrt(n / max)} /> : null)),
+        )}
+      </svg>
+    );
+  };
+
+  const edgeNames = joinList(glance.edge.map((id) => (byId[id] ? name(byId[id]) : id)), locale);
+  const centreNames = joinList(glance.centre.map((id) => (byId[id] ? name(byId[id]) : id)), locale);
+  const emptyNames = joinList(glance.emptyPoles.map(({ key, side }) => pole(key, side, locale)), locale);
+  const cellList = cell ? cells[cell.x][cell.y] : [];
 
   return (
     <article className="cm">
       <header className="atlas-page__head page-band cm-head">
         <h1 className="atlas-page__title display">{uiT('map.title', locale)}</h1>
-        <p className="atlas-page__lead">{uiT('map.leadStrips', locale)}</p>
+        <p className="atlas-page__lead">{fill(uiT('map.leadAll', locale), { n: worlds.length })}</p>
       </header>
 
+      {/* ---------- 0. Souřadnice v kostce ---------- */}
+      <section className="ch-glance cm-glance" aria-label={uiT('map.glance', locale)}>
+        <ul>
+          <li>
+            <a href="#cm-profily">
+              <span className="ch-glance__label">{uiT('map.glanceProfiles', locale)}</span>
+              <span className="ch-glance__value">
+                {glance.profiles === glance.worlds
+                  ? fill(uiT('map.glanceProfilesValue', locale), { w: glance.worlds, p: glance.profiles })
+                  : fill(uiT('map.glanceProfilesSome', locale), { p: glance.profiles })}
+              </span>
+              <span className="ch-glance__note">
+                {uiT(glance.profiles === glance.worlds ? 'map.glanceProfilesNote' : 'map.glanceProfilesSomeNote', locale)}
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#cm-souradnice">
+              <span className="ch-glance__label">{uiT('map.glanceEdge', locale)}</span>
+              <span className="ch-glance__value">{edgeNames}</span>
+              <span className="ch-glance__note">{fill(uiT('map.glanceEdgeNote', locale), { c: centreNames })}</span>
+            </a>
+          </li>
+          {glance.emptyPoles.length ? (
+            <li>
+              <a href="#cm-souradnice">
+                <span className="ch-glance__label">{uiT('map.glanceEmpty', locale)}</span>
+                <span className="ch-glance__value">{emptyNames}</span>
+                <span className="ch-glance__note">{uiT('map.glanceEmptyNote', locale)}</span>
+              </a>
+            </li>
+          ) : null}
+          {glance.strongest ? (
+            <li>
+              <a href="#cm-souvislosti" onClick={() => glance.strongest && choosePair(glance.strongest)}>
+                <span className="ch-glance__label">{uiT('map.glanceLink', locale)}</span>
+                <span className="ch-glance__value">
+                  {joinList([axisName(AXIS_KEYS[glance.strongest.i], locale), axisName(AXIS_KEYS[glance.strongest.j], locale)], locale)}
+                </span>
+                <span className="ch-glance__note">{sentence(glance.strongest)}</span>
+              </a>
+            </li>
+          ) : null}
+        </ul>
+      </section>
+
       <div className="cm-layout">
-        {/* ---------- 1. Pět pásů ---------- */}
-        <section className="cm-bands" aria-label={uiT('map.title', locale)}>
+        {/* ---------- 1. Pět souřadnic ---------- */}
+        <h2 className="cm-band cm-band--first" id="cm-souradnice-title">
+          {uiT('map.bandAxes', locale)}
+        </h2>
+        <div className="cm-top">
+        <section className="cm-bands" id="cm-souradnice" aria-labelledby="cm-souradnice-title">
           <div className="cm-tools">
             {legend}
             <div className="cm-picks">
@@ -262,12 +416,37 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
                     <option value="">{uiT('map.pickPlaceholder', locale)}</option>
                     {worldOptions.map((w) => (
                       <option key={w.id} value={w.id} disabled={slots[1 - slot] === w.id}>
-                        {t(w.gameTitle, locale)}
+                        {name(w)}
                       </option>
                     ))}
                   </select>
                 </label>
               ))}
+              <div className="cm-field cm-youfield">
+                <span>
+                  <i aria-hidden="true" />
+                  {uiT('map.you', locale)}
+                </span>
+                {youSet ? (
+                  <a className="cm-plate" href="#cm-ty" aria-label={uiT('map.bandYou', locale)}>
+                    {you.map((v, i) => (
+                      <b key={AXIS_KEYS[i]} title={axisName(AXIS_KEYS[i], locale)}>
+                        {v ?? ''}
+                      </b>
+                    ))}
+                  </a>
+                ) : (
+                  <em className="cm-youfield__hint">{uiT('map.youEmpty', locale)}</em>
+                )}
+              </div>
+              <button type="button" className="cm-thread-toggle" aria-pressed={threads} onClick={() => setThreads((x) => !x)}>
+                <svg viewBox="0 0 22 14" aria-hidden="true">
+                  <path d="M1 2 C7 2 8 12 14 12 S20 4 21 4" />
+                  <path d="M1 7 C7 7 9 3 14 3 S19 10 21 10" />
+                  <path d="M1 12 C6 12 9 7 14 7 S19 2 21 2" />
+                </svg>
+                {uiT('map.threads', locale)}
+              </button>
               {picks.length || focus ? (
                 <button type="button" className="cm-link cm-clear" onClick={clearAll}>
                   {uiT('map.clearAll', locale)}
@@ -276,19 +455,25 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
             </div>
           </div>
 
-          <div className={`cm-strips${active ? ' has-active' : ''}${focus ? ' has-focus' : ''}`} ref={stripsRef}>
-            {AXIS_KEYS.map((key) => {
+          <div
+            className={`cm-strips${active ? ' has-active' : ''}${focus ? ' has-focus' : ''}${threads ? ' has-threads' : ''}`}
+            ref={stripsRef}
+          >
+            {AXIS_KEYS.map((key, ki) => {
               const atlasAvg = average(worlds, key);
               const focusAvg = focus ? average(focusWorlds, key) : null;
+              const focusMin = focus ? Math.min(...focusWorlds.map((w) => val(w, key))) : 0;
+              const focusMax = focus ? Math.max(...focusWorlds.map((w) => val(w, key))) : 0;
               return (
                 <section className="cm-strip" key={key}>
                   <header className="cm-strip__head">
-                    <h2>{axisName(key, locale)}</h2>
+                    <h3>{axisName(key, locale)}</h3>
+                    <p className="cm-strip__q">{t(meta(key).help, locale)}</p>
                   </header>
                   <div className="cm-strip__plot">
                     <div className="cm-cols">
                       {[1, 2, 3, 4, 5].map((v) => (
-                        <div className="cm-col" key={v}>
+                        <div className={`cm-col${you[ki] === v ? ' is-you' : ''}`} key={v}>
                           {sorted
                             .filter((w) => val(w, key) === v)
                             .map((w) => {
@@ -298,17 +483,12 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
                                   key={w.id}
                                   type="button"
                                   data-dot={`${key}:${w.id}`}
-                                  className={[
-                                    'cm-dot',
-                                    slot >= 0 ? 'is-pick' : '',
-                                    w.id === hover ? 'is-hover' : '',
-                                    slot < 0 && focus && w.chapterId !== focus ? 'is-dim' : '',
-                                  ]
+                                  className={['cm-dot', slot >= 0 ? 'is-pick' : '', w.id === hover ? 'is-hover' : '', isDim(w) ? 'is-dim' : '']
                                     .filter(Boolean)
                                     .join(' ')}
                                   style={worldVars(w)}
                                   aria-pressed={slot >= 0}
-                                  aria-label={`${t(w.gameTitle, locale)}: ${axisName(key, locale)} ${v}`}
+                                  aria-label={`${name(w)}: ${axisName(key, locale)} ${v}`}
                                   onMouseEnter={(e) => onDotEnter(w.id, e.currentTarget)}
                                   onMouseLeave={onDotLeave}
                                   onFocus={(e) => onDotEnter(w.id, e.currentTarget)}
@@ -319,6 +499,13 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
                             })}
                         </div>
                       ))}
+                      {focusAvg != null ? (
+                        <span
+                          className="cm-range"
+                          style={{ left: `${pct(focusMin)}%`, width: `${pct(focusMax) - pct(focusMin)}%`, ...hueVars(focus) }}
+                          aria-hidden="true"
+                        />
+                      ) : null}
                       <span
                         className={`cm-avg${focusAvg != null ? ' is-ghost' : ''}`}
                         style={{ left: `${pct(atlasAvg)}%` }}
@@ -338,21 +525,36 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
                         </span>
                       ) : null}
                     </div>
-                    <div className="cm-scale" aria-hidden="true">
+                    <div className="cm-scale">
                       {[1, 2, 3, 4, 5].map((v) => (
                         <span key={v}>
-                          {v}
+                          <button
+                            type="button"
+                            className="cm-num"
+                            aria-pressed={you[ki] === v}
+                            data-you={you[ki] === v ? key : undefined}
+                            title={fill(uiT('map.youNumber', locale), { axis: axisName(key, locale), v })}
+                            onClick={() => setYouAt(ki, v)}
+                          >
+                            {v}
+                          </button>
                           {pickedSlots
                             .filter(({ w }) => val(w, key) === v)
                             .map(({ w, slot }) => (
-                              <i key={w.id} style={{ background: SLOT_COLORS[slot] }} />
+                              <i key={w.id} style={{ background: SLOT_COLORS[slot] }} aria-hidden="true" />
                             ))}
                         </span>
                       ))}
                     </div>
-                    <div className="cm-poles" aria-hidden="true">
-                      <span>← {pole(key, 'left', locale)}</span>
-                      <span>{pole(key, 'right', locale)} →</span>
+                    <div className="cm-poles">
+                      <span>
+                        <span className="cm-poles__name">← {pole(key, 'left', locale)}</span>
+                        <span className="cm-poles__worlds">{poleWorlds(key, 1)}</span>
+                      </span>
+                      <span>
+                        <span className="cm-poles__name">{pole(key, 'right', locale)} →</span>
+                        <span className="cm-poles__worlds">{poleWorlds(key, 5)}</span>
+                      </span>
                     </div>
                   </div>
                 </section>
@@ -365,26 +567,30 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
                 const w = byId[id];
                 if (!pts || pts.length < 2 || !w) return null;
                 const slot = slotOf(id);
+                const kind = slot >= 0 ? 'is-pick' : id === hover ? 'is-hover' : 'is-thread';
                 return (
                   <polyline
                     key={id}
-                    className={slot >= 0 ? 'is-pick' : 'is-hover'}
-                    style={slot >= 0 ? ({ stroke: SLOT_COLORS[slot] } as CSSProperties) : undefined}
+                    className={`${kind}${kind === 'is-thread' && focus ? (w.chapterId === focus ? ' is-lit' : ' is-off') : ''}`}
+                    style={slot >= 0 ? ({ stroke: SLOT_COLORS[slot] } as CSSProperties) : kind === 'is-thread' ? hueVars(w.chapterId) : undefined}
                     points={pts.map((p) => `${p.x},${p.y}`).join(' ')}
                   />
                 );
               })}
+              {lines['@you'] && lines['@you'].length >= 2 ? (
+                <polyline className="is-you" points={lines['@you'].map((p) => `${p.x},${p.y}`).join(' ')} />
+              ) : null}
             </svg>
             {tip && byId[tip.id] ? (
               <span className="cm-tip" style={{ left: tip.x, top: tip.y }} aria-hidden="true">
-                {t(byId[tip.id].gameTitle, locale)}
+                {name(byId[tip.id])}
               </span>
             ) : null}
           </div>
         </section>
 
         {/* ---------- panel vybraných světů ---------- */}
-        <aside className="cm-side" aria-live="polite">
+        <aside className={`cm-side${pickedSlots.length ? ' has-picks' : ''}`} aria-live="polite">
           {pickedSlots.length ? (
             <>
               {pickedSlots.map(({ w, slot }) => {
@@ -392,20 +598,17 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
                   ['card.atmosphere', t(w.metadata.atmosphere, locale)],
                   ['card.spatialScope', t(w.metadata.spatialScope, locale)],
                   ['card.societalOrder', t(w.metadata.societalOrder, locale)],
-                  ['card.themesHeading', w.themes.map((s) => (themeLabels[s] ? t(themeLabels[s], locale) : s)).join(', ')],
                 ];
                 return (
-                  <div
-                    className="cm-card"
-                    key={w.id}
-                    style={{ ...hueVars(w.chapterId), '--slot': SLOT_COLORS[slot] } as CSSProperties}
-                  >
+                  <div className="cm-card" key={w.id} style={{ ...hueVars(w.chapterId), '--slot': SLOT_COLORS[slot] } as CSSProperties}>
                     <p className="cm-kicker cm-kicker--hue">
-                      {[t(chapterById[w.chapterId]?.title ?? { en: '' }, locale), t(w.metadata.genreProfile, locale)]
-                        .filter(Boolean)
-                        .join(' · ')}
+                      {t(chapterById[w.chapterId]?.title ?? { en: '' }, locale)}
+                      {t(w.metadata.genreProfile, locale) ? ` · ${t(w.metadata.genreProfile, locale)}` : ''}
                     </p>
-                    <h2 className="cm-card__title">{t(w.gameTitle, locale)}</h2>
+                    <h2 className="cm-card__title">{name(w)}</h2>
+                    <div className="cm-card__bars" style={hueVars(w.chapterId)}>
+                      <AxisBars world={w} locale={locale} compact />
+                    </div>
                     <dl className="cm-card__facts">
                       {facts
                         .filter(([, v]) => v)
@@ -437,6 +640,12 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
             <div className="cm-how">
               <p className="cm-kicker">{uiT('map.pickTitle', locale)}</p>
               <p className="cm-how__hint">{uiT('map.pickHint', locale)}</p>
+              <button type="button" className="cm-random" onClick={randomPick}>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M8 1.5l1.6 4.3 4.6.2-3.6 2.9 1.2 4.4L8 10.8l-3.8 2.5 1.2-4.4L1.8 6l4.6-.2z" />
+                </svg>
+                {uiT('map.random', locale)}
+              </button>
               <p className="cm-kicker">{uiT('map.readTitle', locale)}</p>
               <ul className="cm-read">
                 <li>
@@ -452,136 +661,335 @@ export default function CoordinateMap({ worlds, chapters, themeLabels, base }: P
             </div>
           )}
         </aside>
+        </div>
 
-        {/* ---------- 2. Korelace souřadnic ---------- */}
-        <section className="cm-cross" aria-labelledby="cm-cross-title">
-          <header className="cm-cross__head">
-            <p className="cm-kicker">{uiT('map.crossKicker', locale)}</p>
-            <h2 id="cm-cross-title">{uiT('map.crossTitle', locale)}</h2>
-          </header>
-
-          <div className="cm-cross__controls">
-            {(['x', 'y'] as const).map((which) => (
-              <label key={which} className="cm-field">
-                <span>{uiT(which === 'x' ? 'map.axisX' : 'map.axisY', locale)}</span>
-                <select value={which === 'x' ? xi : yi} onChange={(e) => setAxis(which, Number(e.target.value))}>
-                  {AXIS_KEYS.map((k, i) => (
-                    <option key={k} value={i}>
-                      {axisName(k, locale)} · {pole(k, 'left', locale)} ↔ {pole(k, 'right', locale)}
-                    </option>
-                  ))}
-                </select>
-              </label>
+        {/* telefon: vybrané světy v listu zespodu */}
+        {pickedSlots.length ? (
+          <div className="cm-sheet" role="region" aria-label={uiT('map.pickTitle', locale)}>
+            {pickedSlots.map(({ w, slot }) => (
+              <div className="cm-sheet__row" key={w.id} style={{ '--slot': SLOT_COLORS[slot] } as CSSProperties}>
+                <i aria-hidden="true" />
+                <strong>{name(w)}</strong>
+                <a href={withBase(base, `/worlds/${w.id}/`)}>{uiT('home.openDossier', locale)}</a>
+                <button type="button" aria-label={uiT('map.unpick', locale)} onClick={() => togglePick(w.id)}>
+                  ×
+                </button>
+              </div>
             ))}
-            <button type="button" className="cm-link cm-swap" onClick={() => setAxis('x', yi)}>
-              {uiT('map.swap', locale)}
-            </button>
-            {picks.length || focus ? (
-              <button type="button" className="cm-link cm-swap" onClick={clearAll}>
-                {uiT('map.clearAll', locale)}
-              </button>
+            {pickedSlots.length === 2 ? (
+              <a className="cm-sheet__compare" href={withBase(base, `/compare/?w=${picks.join(',')}`)}>
+                {uiT('map.compareTwo', locale)}
+              </a>
             ) : null}
           </div>
-          {legend}
+        ) : null}
 
-          <div className="cm-map">
-            <div className="cm-yaxis" aria-hidden="true">
-              <span>{pole(ay, 'left', locale)} ←</span>
-              <b>{axisName(ay, locale)}</b>
-              <span>→ {pole(ay, 'right', locale)}</span>
-            </div>
-            <div className="cm-grid" role="grid" aria-label={`${axisName(ax, locale)} × ${axisName(ay, locale)}`}>
-              {[4, 3, 2, 1, 0].map((y) => (
-                <div className="cm-row" role="row" key={y}>
-                  <span className="cm-tick">{y + 1}</span>
-                  {[0, 1, 2, 3, 4].map((x) => {
-                    const list = cells[x][y];
-                    const open = openCell?.[0] === x && openCell?.[1] === y;
-                    return (
-                      <div
-                        role="gridcell"
-                        key={x}
-                        className={`cm-cell${list.length ? '' : ' is-empty'}${open ? ' is-open' : ''}`}
-                        onClick={() => list.length && setOpenCell(open ? null : [x, y])}
-                      >
-                        {list.length ? (
-                          <>
-                            <span className="cm-cell__n">{list.length}</span>
-                            <div className="cm-cell__list">{list.map(gridWorld)}</div>
-                          </>
-                        ) : (
-                          <em>{uiT('map.incognita', locale)}</em>
-                        )}
+        {/* ---------- 2. Tvůj profil ---------- */}
+        <section className="cm-you" id="cm-ty" aria-labelledby="cm-ty-title">
+          <h2 className="cm-band" id="cm-ty-title">
+            {uiT('map.bandYou', locale)}
+          </h2>
+          {youSet ? (
+            <>
+              <div className="cm-you__hits">
+                {[...youHits.nearest, ...(youHits.antipode ? [youHits.antipode] : [])].map((hit, i) => {
+                  const w = hit.world;
+                  const label = i === 0 ? 'home.compassNearest' : i === 1 ? 'home.compassSecond' : 'home.compassAntipode';
+                  return (
+                    <div className={`cm-hit${i === 2 ? ' is-far' : ''}`} key={w.id} style={hueVars(w.chapterId)}>
+                      <p className="cm-kicker">{uiT(label, locale)}</p>
+                      <a className="cm-hit__name" href={withBase(base, `/worlds/${w.id}/`)}>
+                        {name(w)}
+                      </a>
+                      <p className="cm-kicker cm-kicker--hue">{t(chapterById[w.chapterId]?.title ?? { en: '' }, locale)}</p>
+                      <div className="cm-hit__bars">
+                        <AxisBars world={w} locale={locale} compact />
                       </div>
+                      <button type="button" className="cm-link" onClick={() => slotOf(w.id) < 0 && togglePick(w.id)}>
+                        {uiT('map.youShow', locale)}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+              <p className="cm-you__actions">
+                {youHits.nearest[0] && youHits.antipode ? (
+                  <a href={withBase(base, `/compare/?w=${youHits.nearest[0].world.id},${youHits.antipode.world.id}`)}>
+                    {uiT('home.compassCompare', locale)}
+                  </a>
+                ) : null}
+                <button type="button" className="cm-link" onClick={copyLink}>
+                  {uiT(copied ? 'map.youCopied' : 'map.youShare', locale)}
+                </button>
+                <button type="button" className="cm-link" onClick={() => setYou(EMPTY_YOU)}>
+                  {uiT('map.youClear', locale)}
+                </button>
+              </p>
+            </>
+          ) : (
+            <p className="cm-you__intro">
+              {uiT('map.youIntro', locale)} <a href="#cm-souradnice">{uiT('map.youBack', locale)}</a>
+            </p>
+          )}
+        </section>
+
+        {/* ---------- 3. Souvislosti ---------- */}
+        <section className="cm-links" id="cm-souvislosti" aria-labelledby="cm-souvislosti-title">
+          <h2 className="cm-band" id="cm-souvislosti-title">
+            {uiT('map.bandLinks', locale)}
+          </h2>
+          <div className="cm-links__body">
+            {/* trojúhelník deseti map (počítač) */}
+            <div className="cm-tri" role="group" aria-label={uiT('map.bandLinks', locale)}>
+              <span className="cm-tri__corner" />
+              {AXIS_KEYS.slice(0, 4).map((key) => (
+                <span key={key} className="cm-tri__col">
+                  {axisName(key, locale)}
+                </span>
+              ))}
+              {AXIS_KEYS.slice(1).map((rowKey, r) => (
+                <div className="cm-tri__row" key={rowKey}>
+                  <span className="cm-tri__label">{axisName(rowKey, locale)}</span>
+                  {AXIS_KEYS.slice(0, 4).map((colKey, c) => {
+                    if (c > r) return <span key={colKey} className="cm-tri__void" />;
+                    const p = pairs.find((x) => x.i === c && x.j === r + 1);
+                    if (!p) return <span key={colKey} />;
+                    const on = p === pair;
+                    return (
+                      <button
+                        key={colKey}
+                        type="button"
+                        className={`cm-tri__cell is-${p.strength}`}
+                        aria-pressed={on}
+                        aria-label={`${axisName(colKey, locale)} × ${axisName(rowKey, locale)}: ${uiT(`map.${p.strength}`, locale)}`}
+                        onClick={() => choosePair(p)}
+                      >
+                        {miniMap(p)}
+                        <span>{uiT(`map.${p.strength}`, locale)}</span>
+                      </button>
                     );
                   })}
                 </div>
               ))}
-              <div className="cm-row cm-row--ticks" aria-hidden="true">
-                <span className="cm-tick" />
-                {[1, 2, 3, 4, 5].map((v) => (
-                  <span key={v} className="cm-tick">
-                    {v}
-                  </span>
-                ))}
-              </div>
-              <div className="cm-xaxis" aria-hidden="true">
-                <span>← {pole(ax, 'left', locale)}</span>
-                <b>{axisName(ax, locale)}</b>
-                <span>{pole(ax, 'right', locale)} →</span>
-              </div>
             </div>
-            {openCell ? (
-              <div className="cm-cellopen">
-                <p className="cm-kicker">
-                  {axisName(ax, locale)} {openCell[0] + 1} · {axisName(ay, locale)} {openCell[1] + 1}
-                </p>
-                <div>{cells[openCell[0]][openCell[1]].map(gridWorld)}</div>
-              </div>
-            ) : null}
-          </div>
 
-          <div className="cm-pairs">
-            <div className="cm-pairs__head">
-              <h3>{uiT('map.pairsTitle', locale)}</h3>
+            {/* řada map od nejsilnější souvislosti (telefon) */}
+            <div className="cm-maprow" role="group" aria-label={uiT('map.bandLinks', locale)}>
+              {ranked.map((p) => (
+                <button
+                  key={`${p.i}${p.j}`}
+                  type="button"
+                  className={`cm-maprow__item is-${p.strength}`}
+                  aria-pressed={p === pair}
+                  onClick={() => choosePair(p)}
+                >
+                  {miniMap(p)}
+                  <b>
+                    {axisName(AXIS_KEYS[p.i], locale)} × {axisName(AXIS_KEYS[p.j], locale)}
+                  </b>
+                  <span>{uiT(`map.${p.strength}`, locale)}</span>
+                </button>
+              ))}
             </div>
-            <div className="cm-pairs__grid">
-              {pairs.map(({ i, j, counts }) => {
-                const on = (xi === i && yi === j) || (xi === j && yi === i);
-                const max = Math.max(...counts.flat());
-                return (
-                  <button
-                    key={`${i}${j}`}
-                    type="button"
-                    className="cm-pair"
-                    aria-pressed={on}
-                    onClick={() => {
-                      setXi(i);
-                      setYi(j);
-                    }}
-                  >
-                    <svg viewBox="0 0 50 50" aria-hidden="true">
-                      {[0, 1, 2, 3, 4, 5].map((k) => (
-                        <g key={k}>
-                          <line x1={k * 10} y1={0} x2={k * 10} y2={50} />
-                          <line x1={0} y1={k * 10} x2={50} y2={k * 10} />
-                        </g>
-                      ))}
-                      {counts.flatMap((col, x) =>
-                        col.map((n, y) =>
-                          n ? <circle key={`${x}${y}`} cx={x * 10 + 5} cy={(4 - y) * 10 + 5} r={1.2 + 3.4 * Math.sqrt(n / max)} /> : null,
-                        ),
-                      )}
-                    </svg>
-                    <span className="cm-pair__name">
-                      {axisName(AXIS_KEYS[i], locale)} × {axisName(AXIS_KEYS[j], locale)}
-                    </span>
-                  </button>
-                );
-              })}
+
+            {/* velká mřížka vybrané dvojice */}
+            <div className="cm-big">
+              <p className="cm-big__title">
+                <b>
+                  {axisName(ax, locale)} × {axisName(ay, locale)}
+                </b>
+                <span>{uiT(`map.${pair.strength}`, locale)}</span>
+              </p>
+              <div className="cm-map">
+                <div className="cm-yaxis" aria-hidden="true">
+                  <span>{pole(ay, 'left', locale)} ←</span>
+                  <b>{axisName(ay, locale)}</b>
+                  <span>→ {pole(ay, 'right', locale)}</span>
+                </div>
+                <div className="cm-grid" role="grid" aria-label={`${axisName(ax, locale)} × ${axisName(ay, locale)}`}>
+                  {[4, 3, 2, 1, 0].map((y) => (
+                    <div className="cm-row" role="row" key={y}>
+                      <span className="cm-tick">{y + 1}</span>
+                      {[0, 1, 2, 3, 4].map((x) => {
+                        const list = cells[x][y];
+                        const open = cell?.x === x && cell?.y === y;
+                        const mine = you[pair.i] === x + 1 && you[pair.j] === y + 1;
+                        return (
+                          <div
+                            role="gridcell"
+                            key={x}
+                            className={`cm-cell${list.length ? '' : ' is-empty'}${open ? ' is-open' : ''}${open && cell?.pinned ? ' is-pinned' : ''}`}
+                            onMouseEnter={() => list.length && setCell((cur) => (cur?.pinned ? cur : { x, y, pinned: false }))}
+                            onMouseLeave={() => setCell((cur) => (cur?.pinned ? cur : null))}
+                            onClick={() =>
+                              list.length && setCell((cur) => (cur?.pinned && cur.x === x && cur.y === y ? null : { x, y, pinned: true }))
+                            }
+                          >
+                            {list.length ? <span className="cm-cell__n">{list.length}</span> : null}
+                            <div className="cm-cell__list">
+                              {list.map((w) => {
+                                const slot = slotOf(w.id);
+                                return (
+                                  <button
+                                    key={w.id}
+                                    type="button"
+                                    className={['cm-sq', slot >= 0 ? 'is-pick' : '', isDim(w) ? 'is-dim' : ''].filter(Boolean).join(' ')}
+                                    style={worldVars(w)}
+                                    title={name(w)}
+                                    aria-label={name(w)}
+                                    aria-pressed={slot >= 0}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      togglePick(w.id);
+                                    }}
+                                  />
+                                );
+                              })}
+                              {mine ? <i className="cm-cell__you" title={uiT('map.you', locale)} aria-label={uiT('map.you', locale)} /> : null}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ))}
+                  <div className="cm-row cm-row--ticks" aria-hidden="true">
+                    <span className="cm-tick" />
+                    {[1, 2, 3, 4, 5].map((v) => (
+                      <span key={v} className="cm-tick">
+                        {v}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="cm-xaxis" aria-hidden="true">
+                    <span>← {pole(ax, 'left', locale)}</span>
+                    <b>{axisName(ax, locale)}</b>
+                    <span>{pole(ax, 'right', locale)} →</span>
+                  </div>
+                </div>
+              </div>
+              <div className="cm-cellout" aria-live="polite">
+                {cell && cellList.length ? (
+                  <>
+                    <p className="cm-kicker">
+                      {fill(uiT('map.cell', locale), { a: axisName(ax, locale), x: cell.x + 1, b: axisName(ay, locale), y: cell.y + 1 })}
+                      {cell.pinned ? (
+                        <button type="button" className="cm-cellout__close" aria-label={uiT('map.close', locale)} onClick={() => setCell(null)}>
+                          ×
+                        </button>
+                      ) : null}
+                    </p>
+                    <div className="cm-cellout__list">{cellList.map(worldChip)}</div>
+                  </>
+                ) : pair.strength === 'strong' ? (
+                  <p className="cm-note">{sentence(pair)}</p>
+                ) : null}
+              </div>
             </div>
           </div>
         </section>
+
+        {/* ---------- 4. Profily všech světů ---------- */}
+        <section className="cm-prof" id="cm-profily" aria-labelledby="cm-profily-title">
+          <h2 className="cm-band" id="cm-profily-title">
+            {uiT('map.bandProfiles', locale)}
+            {sort ? (
+              <span className="cm-band__tools">
+                <button type="button" onClick={() => setSort(null)}>
+                  {uiT('map.profilesByArchetype', locale)}
+                </button>
+              </span>
+            ) : null}
+          </h2>
+          <div className={`cm-prof__table${allRows ? ' is-all' : ''}`} role="table" aria-label={uiT('map.bandProfiles', locale)}>
+            <div className="cm-prof__head" role="row">
+              <span role="columnheader">{uiT('map.profilesWorld', locale)}</span>
+              {AXIS_KEYS.map((key) => (
+                <span role="columnheader" key={key}>
+                  <button
+                    type="button"
+                    aria-pressed={sort?.key === key}
+                    title={fill(uiT('map.profilesSortBy', locale), { axis: axisName(key, locale) })}
+                    onClick={() => cycleSort(key)}
+                  >
+                    {axisName(key, locale)}
+                    <i aria-hidden="true">{sort?.key === key ? (sort.dir === 1 ? '↓' : '↑') : ''}</i>
+                  </button>
+                  <small>
+                    {axisPoleLabel(meta(key), 'left', locale)} – {axisPoleLabel(meta(key), 'right', locale)}
+                  </small>
+                </span>
+              ))}
+            </div>
+            {youSet ? (
+              <div role="row" className="cm-prof__row is-you">
+                <span role="cell" className="cm-prof__name">
+                  <i aria-hidden="true" />
+                  {uiT('map.bandYou', locale)}
+                </span>
+                {AXIS_KEYS.map((key, ki) => (
+                  <span role="cell" key={key} className="cm-prof__bar" title={`${axisName(key, locale)} ${you[ki] ?? ''}`}>
+                    {[1, 2, 3, 4, 5].map((k) => (
+                      <i key={k} className={k === you[ki] ? 'is-on' : undefined} />
+                    ))}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+            {rows.map((w, idx) => {
+              const prev = rows[idx - 1];
+              const group = !sort && (!prev || prev.chapterId !== w.chapterId);
+              const slot = slotOf(w.id);
+              const c = chapterById[w.chapterId];
+              return (
+                <div key={w.id} className="cm-prof__frag" role="presentation" data-late={idx >= PHONE_ROWS || undefined}>
+                  {group && c ? (
+                    <div className="cm-prof__group" role="row" style={hueVars(w.chapterId)}>
+                      <span role="cell">
+                        {t(c.title, locale)} <small>{worlds.filter((x) => x.chapterId === c.id).length}</small>
+                      </span>
+                    </div>
+                  ) : null}
+                  <div
+                    role="row"
+                    className={['cm-prof__row', slot >= 0 ? 'is-pick' : '', isDim(w) ? 'is-dim' : ''].filter(Boolean).join(' ')}
+                    style={worldVars(w)}
+                  >
+                    <span role="cell" className="cm-prof__name">
+                      <button type="button" aria-pressed={slot >= 0} onClick={() => togglePick(w.id)}>
+                        <i aria-hidden="true" />
+                        {name(w)}
+                      </button>
+                    </span>
+                    {AXIS_KEYS.map((key) => {
+                      const v = val(w, key);
+                      return (
+                        <span role="cell" key={key} className="cm-prof__bar" aria-label={`${axisName(key, locale)} ${v}`} title={`${axisName(key, locale)} ${v}`}>
+                          {[1, 2, 3, 4, 5].map((k) => (
+                            <i key={k} className={k === v ? 'is-on' : undefined} />
+                          ))}
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          {!allRows && rows.length > PHONE_ROWS ? (
+            <button type="button" className="cm-prof__more" onClick={() => setAllRows(true)}>
+              <span aria-hidden="true">+</span>
+              {fill(uiT('map.profilesMore', locale), { n: rows.length })}
+            </button>
+          ) : null}
+        </section>
+
+        <nav className="cm-end" aria-label={uiT('map.endTitle', locale)}>
+          <span className="cm-end__label">{uiT('map.endTitle', locale)}</span>
+          <a href={withBase(base, '/archetypy/')}>{uiT('map.endArchetypes', locale)}</a>
+          <a href={withBase(base, '/compare/')}>{uiT('map.endCompare', locale)}</a>
+          <a href={withBase(base, '/more-svetu/?pohled=pocasi')}>{uiT('map.endSea', locale)}</a>
+          <a href={withBase(base, '/notes/#stupnice')}>{uiT('map.endNotes', locale)}</a>
+        </nav>
       </div>
     </article>
   );

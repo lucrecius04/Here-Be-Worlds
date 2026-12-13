@@ -70,3 +70,28 @@ export function imprintNeighbors(
   const antipode = [...ranked].reverse().find((hit) => !skip.has(hit.world.id)) ?? null;
   return { nearest, antipode };
 }
+
+/**
+ * Mapa souřadnic (2026-12-13): kompas s neúplným profilem. Čtenář nastavuje souřadnice po jedné,
+ * vzdálenost se počítá jen přes ty, které už nastavil (stejná vzdálenost pěti os, jen bez chybějících).
+ */
+export function partialImprintNeighbors(
+  profile: ReadonlyArray<number | null>,
+  worlds: World[],
+): { nearest: ImprintHit[]; antipode: ImprintHit | null } {
+  const keys = AXIS_KEYS.filter((_, i) => profile[i] != null);
+  if (!keys.length) return { nearest: [], antipode: null };
+  const mine = keys.map((key) => (clampAxis(profile[AXIS_KEYS.indexOf(key)] as number) - 1) / 4);
+  const max = Math.sqrt(keys.length);
+  const ranked = worlds
+    .filter((world) => !world.draft)
+    .map((world) => {
+      const dist = euclidean(mine, keys.map((key) => (world.axes[key].value - 1) / 4));
+      return { world, dist, percent: Math.round((1 - dist / max) * 100) };
+    })
+    .sort((a, b) => a.dist - b.dist || a.world.id.localeCompare(b.world.id));
+  const nearest = ranked.slice(0, 2);
+  const skip = new Set(nearest.map((hit) => hit.world.id));
+  const antipode = [...ranked].reverse().find((hit) => !skip.has(hit.world.id)) ?? null;
+  return { nearest, antipode };
+}

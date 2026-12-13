@@ -50,7 +50,8 @@ Rozbor a dávky A–E v Claude Docs „Atlas — rozbor a návrhy“ (https://cl
 - **Shrnutí stavu (2026-12-11):** Claude Docs „Atlas — shrnutí stavu a co dál“ (https://claude.ai/artifact/5Dgdywf8DeL4fdP1NAwegn): sedm slabých míst, sedm nápadů a dávky A–E (rytmus, orientace, karta a Rejstřík, vstupy otázkou, váha stránky). Čeká na majitele.
 - **Otevřené (majitel):** pruhy souřadnic na kartě „zatím bez, ale nechme to otevřené“ (`CATALOG_AXES` v `CatalogWorldCard.tsx`); pohled Na Moři „zkusme, ale je to otevřené“; řádek Další pohledy v pásu hlavičky „zatím nechat“.
 - Po přidání nebo výměně obrázku světa spustit `python3 scripts/world-thumbs.py` (náhledy pro katalog), test to hlídá.
-- Další oblasti k rozboru podle dřívějšího pořadí: Mapa souřadnic (rozhodnout roli vedle Podoby výběru a pohledů Moře), Vysvětlivky, titulní strana jako celek, O atlasu a Kontakt (Poetika, Témata a stránka archetypu hotové 2026-12-12).
+- **Mapa souřadnic přestavěná 2026-12-13** podle rozboru „Mapa souřadnic — rozbor a návrhy“ (Claude Docs, https://claude.ai/artifact/DBsmVz2whRGsaxp7KWN3fZ): v kostce, otázky souřadnic, póly jménem, Tvůj profil v pásech, Souvislosti (trojúhelník map a velká mřížka), Profily všech světů, Nitě všech světů. Otevřené: název (Souřadnice světů ve hře), komentáře k hodnotám vyplnit v revizi s Gemini, otázky u souřadnic majitel případně smaže. Stránka je delší než dřív (počítač 3 642 → 5 388 px, telefon 4 923 → 5 883 px), protože přibyly dva oddíly.
+- Další oblasti k rozboru: Vysvětlivky, titulní strana jako celek, O atlasu a Kontakt (Poetika, Témata, stránka archetypu a Mapa souřadnic hotové).
 
 ## Rozpracováno: Galerie triád (od 2026-12-10)
 
