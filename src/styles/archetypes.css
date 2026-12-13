@@ -1496,3 +1496,12 @@ html[data-theme='dark'] .ar-page * {
 .ar-mem__now {
   stroke: color-mix(in srgb, var(--color-ink) 70%, transparent);
 }
+
+/* karty archetypů: Poetika a Typické hned pod čtverečky světů, ne dole (2026-12-13, majitel) */
+.ar-card__foot {
+  margin-top: 0;
+}
+
+.ar-mem__hover b {
+  font-weight: 700;
+}

@@ -41,7 +41,7 @@ describe('medián a pořadí hodnot (2026-12-13)', () => {
   });
 
   it('hloubka a dosah jdou od nejmenšího, ostatní pole abecedně', () => {
-    const d = archetypesPageData('');
+    const d = archetypesPageData();
     const order = (f: string) => [...d.character.find((x) => x.field === f)!.values].sort((a, b) => a.rank - b.rank).map((v) => v.label.en);
     expect(order('historicalDepth')[0]).toBe('Generational');
     expect(order('spatialScope').at(-1)).toBe('Multiverse and multiple planes');

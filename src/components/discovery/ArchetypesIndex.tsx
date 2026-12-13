@@ -133,8 +133,11 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
   }, [cards, fieldData]);
 
   // ---------- Paměť světů: logaritmická stupnice od několika dní po miliardu let
-  const LO = -2;
+  // pod rok se stupnice nesmí rozjet o dva řády (dny, měsíce): úsek od roku do teď je stlačený odmocninou
+  // jako hladina v Hlubině času, zabírá jen 0,6 řádu (2026-12-13, majitel: „proč je ten 1 rok do teď tak široký?“)
+  const LO = -0.6;
   const HI = 9;
+  const unit = (years: number) => (years >= 1 ? Math.log10(years) : LO * (1 - Math.sqrt(Math.max(years, 0))));
   // šířka stupnice v pixelech (měří se), aby kosočtverce a kroužky zůstaly nezdeformované i na telefonu
   const memRef = useRef<HTMLSpanElement>(null);
   const [memW, setMemW] = useState(1000);
@@ -147,7 +150,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
   }, []);
   const mythPad = memW < 500 ? 40 : 64;
   // hloubka vlevo, přítomnost vpravo jako pás Hlubiny na stránce světa (2026-12-13, majitel); mýtický čas za levým okrajem
-  const mx = (years: number) => mythPad + ((HI - Math.log10(Math.max(years, 0.01))) / (HI - LO)) * (memW - mythPad - 18);
+  const mx = (years: number) => mythPad + ((HI - unit(years)) / (HI - LO)) * (memW - mythPad - 18);
   const ticks = [1, 10, 100, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9];
   const tickLabel = (v: number) =>
     v === 1
@@ -608,7 +611,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
             <span />
             <span ref={memRef} className="ar-mem__measure">
             <svg viewBox={`0 0 ${memW} 30`}>
-              {ticks.filter((v, k) => memW >= 560 || k % 2 === 0).map((v) => (
+              {ticks.filter((v, k) => (memW >= 560 || k % 2 === 0) && (memW >= 560 || v !== 1)).map((v) => (
                 <text key={v} x={mx(v)} y={20}>
                   {tickLabel(v)}
                 </text>
@@ -687,12 +690,12 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
               ) : null}
               </span>
               <span className="ar-mem__hover" aria-live="polite">
-                {named.length
-                  ? joinList(
-                      named.map((m) => `${t(m.title, locale)} ${m.years > 0 ? t(m.label, locale) : uiT('archetypesPage.memoryMyth', locale)}`),
-                      locale,
-                    )
-                  : ''}
+                {named.map((m, k) => (
+                  <Fragment key={m.id}>
+                    {k ? (k === named.length - 1 ? (locale === 'cs' ? ' a ' : ' and ') : ', ') : null}
+                    {t(m.title, locale)} <b>{m.years > 0 ? t(m.label, locale) : uiT('archetypesPage.memoryMyth', locale)}</b>
+                  </Fragment>
+                ))}
               </span>
             </div>
             );
