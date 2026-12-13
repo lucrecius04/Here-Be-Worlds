@@ -6,7 +6,7 @@ import { withBase } from '../../lib/base-url';
 import { joinList } from '../../lib/list-join';
 import { AXIS_KEYS, type AxisKey } from '../../lib/axes';
 import { SLOT_COLORS } from '../../lib/compare';
-import { partialImprintNeighbors } from '../../lib/imprint';
+import { partialImprintNeighbors, partialImprintRanking } from '../../lib/imprint';
 import {
   EMPTY_YOU,
   axisPairs,
@@ -34,6 +34,10 @@ import { axisPoleLabel } from './MiniAxes';
  * 3. Souvislosti: trojúhelník deseti malých map se slovem síly, velká mřížka vybrané dvojice se čtverečky.
  * 4. Profily všech světů: rejstřík otisků, záhlaví řadí.
  * Vpravo panel vybraných světů. Příbuznost se tu nepočítá (je ve Srovnání).
+ *
+ * Dotažení (2026-12-13, druhé kolo rozboru, odpovědi majitele): volič „Kde leží tvůj svět?“ v pásu hlavičky
+ * i v oddílu Tvůj profil (sdílí stav s čísly pod pásy), profilová linka se přeruší u nenastavené souřadnice,
+ * výpis přihrádky (najetí, klik ho zastaví), řazení Nejblíž tobě, klikací Souřadnice v kostce.
  */
 
 type ChapterLite = {
@@ -67,6 +71,9 @@ const average = (list: World[], key: AxisKey) => list.reduce((s, w) => s + val(w
 const pct = (v: number) => ((v - 0.5) / 5) * 100;
 /** Telefon: v rejstříku profilů napoprvé tolik světů. */
 const PHONE_ROWS = 12;
+/** Počet světů slovy: 1 svět, 2–4 světy, 5 světů. */
+const worldCount = (n: number, locale: Locale) =>
+  fill(uiT(n === 1 ? 'map.count1' : n >= 2 && n <= 4 ? 'map.count2' : 'map.count5', locale), { n });
 
 type Pt = { x: number; y: number };
 
@@ -80,7 +87,10 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
   const [cell, setCell] = useState<{ x: number; y: number; pinned: boolean } | null>(null);
   const [you, setYou] = useState<YouProfile>(EMPTY_YOU);
   const [threads, setThreads] = useState(false);
-  const [sort, setSort] = useState<{ key: AxisKey; dir: 1 | -1 } | null>(null);
+  const [sort, setSort] = useState<{ key: AxisKey | 'you'; dir: 1 | -1 } | null>(null);
+  const [bin, setBin] = useState<{ key: AxisKey; v: number; pinned: boolean } | null>(null);
+  const [mark, setMark] = useState<string[]>([]);
+  const [youPts, setYouPts] = useState<(Pt | null)[]>([]);
   const [allRows, setAllRows] = useState(false);
   const [copied, setCopied] = useState(false);
   const [lines, setLines] = useState<Record<string, Pt[]>>({});
@@ -147,6 +157,8 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
   const setSlot = (slot: number, id: string | null) => setSlots((cur) => cur.map((x, i) => (i === slot ? id : x === id ? null : x)));
   const clearAll = () => {
     setSlots([null, null]);
+    setMark([]);
+    setBin(null);
     setFocus('');
     setHover(null);
     setTip(null);
@@ -173,12 +185,65 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
   const setYouAt = (i: number, v: number) => setYou((cur) => cur.map((x, k) => (k === i ? (x === v ? null : v) : x)));
   const youSet = you.some((v) => v != null);
   const youHits = useMemo(() => partialImprintNeighbors(you, worlds), [you, worlds]);
+  const youRank = useMemo(() => partialImprintRanking(you, worlds), [you, worlds]);
+  useEffect(() => {
+    if (!youSet) setSort((cur) => (cur?.key === 'you' ? null : cur));
+  }, [youSet]);
+
+  /* výpis přihrádky: zastavený zavře Esc nebo klik mimo pásy */
+  useEffect(() => {
+    if (!bin?.pinned) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setBin(null);
+    const onDown = (e: PointerEvent) => {
+      const el = e.target as Element | null;
+      if (!el?.closest('.cm-col, .cm-binlist')) setBin(null);
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onDown);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onDown);
+    };
+  }, [bin?.pinned]);
+  const onBinEnter = (key: AxisKey, v: number) => setBin((cur) => (cur?.pinned ? cur : { key, v, pinned: false }));
+  const onBinClick = (key: AxisKey, v: number) =>
+    setBin((cur) => (cur?.pinned && cur.key === key && cur.v === v ? null : { key, v, pinned: true }));
+  const onPlotLeave = () => setBin((cur) => (cur?.pinned ? cur : null));
+
+  /* Volič profilu: řádek na souřadnici, póly a pět políček 1–5 (sdílí stav s čísly pod pásy). */
+  const youPicker = (where: 'head' | 'section') => (
+    <div className={`cm-pick cm-pick--${where}`} role="group" aria-label={uiT('map.youAsk', locale)}>
+      {AXIS_KEYS.map((key, ki) => (
+        <div className="cm-pick__row" key={key}>
+          <span className="cm-pick__name" title={t(meta(key).help, locale)}>
+            {axisName(key, locale)}
+          </span>
+          <span className="cm-pick__pole">{axisPoleLabel(meta(key), 'left', locale)}</span>
+          <span className="cm-pick__cells">
+            {[1, 2, 3, 4, 5].map((v) => (
+              <button
+                key={v}
+                type="button"
+                className="cm-pick__cell"
+                aria-pressed={you[ki] === v}
+                aria-label={fill(uiT('map.youNumber', locale), { axis: axisName(key, locale), v })}
+                onClick={() => setYouAt(ki, v)}
+              >
+                {v}
+              </button>
+            ))}
+          </span>
+          <span className="cm-pick__pole is-right">{axisPoleLabel(meta(key), 'right', locale)}</span>
+        </div>
+      ))}
+    </div>
+  );
 
   /* ---------- linky profilů: středy čtverečků, změřené po vykreslení ---------- */
   const lineIds = useMemo(() => {
-    const ids = [...picks, ...(hover && !picks.includes(hover) ? [hover] : [])];
+    const ids = [...new Set([...picks, ...mark, ...(hover ? [hover] : [])])];
     return threads ? [...new Set([...sorted.map((w) => w.id), ...ids])] : ids;
-  }, [picks, hover, threads, sorted]);
+  }, [picks, mark, hover, threads, sorted]);
   useLayoutEffect(() => {
     const wrap = stripsRef.current;
     if (!wrap) return;
@@ -192,8 +257,9 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
       const next: Record<string, Pt[]> = {};
       for (const id of lineIds)
         next[id] = AXIS_KEYS.map((key) => centre(wrap.querySelector(`[data-dot="${key}:${id}"]`))).filter(Boolean) as Pt[];
-      next['@you'] = AXIS_KEYS.map((key) => centre(wrap.querySelector(`[data-you="${key}"]`))).filter(Boolean) as Pt[];
       setLines(next);
+      /* Tvůj profil: bod jen u nastavené souřadnice, jinak mezera (linka se tam přeruší) */
+      setYouPts(AXIS_KEYS.map((key) => centre(wrap.querySelector(`[data-you="${key}"]`))));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -229,9 +295,14 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
   /* ---------- profily všech světů ---------- */
   const rows = useMemo(() => {
     if (!sort) return sorted;
-    return [...sorted].sort((a, b) => sort.dir * (val(b, sort.key) - val(a, sort.key)) || name(a).localeCompare(name(b), locale));
+    if (sort.key === 'you') {
+      const at = Object.fromEntries(youRank.map((h, i) => [h.world.id, i]));
+      return [...sorted].sort((a, b) => (at[a.id] ?? 99) - (at[b.id] ?? 99));
+    }
+    const key = sort.key;
+    return [...sorted].sort((a, b) => sort.dir * (val(b, key) - val(a, key)) || name(a).localeCompare(name(b), locale));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sorted, sort, locale]);
+  }, [sorted, sort, locale, youRank]);
   const cycleSort = (key: AxisKey) =>
     setSort((cur) => (!cur || cur.key !== key ? { key, dir: 1 } : cur.dir === 1 ? { key, dir: -1 } : null));
 
@@ -239,7 +310,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
     .map((id, slot) => (id && byId[id] ? { w: byId[id], slot } : null))
     .filter((x): x is { w: World; slot: number } => Boolean(x));
   const worldOptions = [...worlds].sort((a, b) => name(a).localeCompare(name(b), locale));
-  const active = picks.length > 0 || Boolean(hover);
+  const active = picks.length > 0 || Boolean(hover) || mark.length > 0;
   const randomPick = () => {
     const pool = worlds.filter((w) => !picks.includes(w.id));
     const w = pool[Math.floor(Math.random() * pool.length)];
@@ -312,13 +383,40 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
   const edgeNames = joinList(glance.edge.map((id) => (byId[id] ? name(byId[id]) : id)), locale);
   const centreNames = joinList(glance.centre.map((id) => (byId[id] ? name(byId[id]) : id)), locale);
   const emptyNames = joinList(glance.emptyPoles.map(({ key, side }) => pole(key, side, locale)), locale);
+  /* „Hodnotu 1 v Poznatelnosti ani v Morálce nemá žádný svět.“ (po hodnotách) */
+  const emptySentence = [1, 5]
+    .map((v) => {
+      const keys = glance.emptyPoles.filter((p) => (p.side === 'left' ? 1 : 5) === v).map((p) => uiT(`map.inAxis_${p.key}`, locale));
+      return keys.length ? fill(uiT('map.glanceEmptySentence', locale), { v, where: keys.join(uiT('map.nor', locale)) }) : '';
+    })
+    .filter(Boolean)
+    .join(' ');
+  const firstEmpty = glance.emptyPoles[0]?.key;
+  const binWorlds = bin ? sorted.filter((w) => val(w, bin.key) === bin.v) : [];
   const cellList = cell ? cells[cell.x][cell.y] : [];
 
   return (
     <article className="cm">
       <header className="atlas-page__head page-band cm-head">
-        <h1 className="atlas-page__title display">{uiT('map.title', locale)}</h1>
-        <p className="atlas-page__lead">{fill(uiT('map.leadAll', locale), { n: worlds.length })}</p>
+        <div className="cm-head__text">
+          <h1 className="atlas-page__title display">{uiT('map.title', locale)}</h1>
+          <p className="atlas-page__lead">{fill(uiT('map.leadAll', locale), { n: worlds.length })}</p>
+        </div>
+        {/* volič Tvého profilu přímo v hlavičce (majitel 2026-12-13: „Kde leží tvůj svět?“, zkusit obě místa) */}
+        <div className="cm-ask">
+          <h2 className="cm-ask__title">{uiT('map.youAsk', locale)}</h2>
+          {youPicker('head')}
+          <p className="cm-ask__foot">
+            {youSet && youHits.nearest[0] ? (
+              <>
+                {uiT('home.compassNearest', locale)}:{' '}
+                <a href="#cm-ty">{name(youHits.nearest[0].world)}</a>
+              </>
+            ) : (
+              uiT('map.youAskLead', locale)
+            )}
+          </p>
+        </div>
       </header>
 
       {/* ---------- 0. Souřadnice v kostce ---------- */}
@@ -338,7 +436,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
             </a>
           </li>
           <li>
-            <a href="#cm-souradnice">
+            <a href="#cm-souradnice" onClick={() => setMark(glance.edge)}>
               <span className="ch-glance__label">{uiT('map.glanceEdge', locale)}</span>
               <span className="ch-glance__value">{edgeNames}</span>
               <span className="ch-glance__note">{fill(uiT('map.glanceEdgeNote', locale), { c: centreNames })}</span>
@@ -346,10 +444,10 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
           </li>
           {glance.emptyPoles.length ? (
             <li>
-              <a href="#cm-souradnice">
+              <a href={`#cm-s-${firstEmpty}`}>
                 <span className="ch-glance__label">{uiT('map.glanceEmpty', locale)}</span>
                 <span className="ch-glance__value">{emptyNames}</span>
-                <span className="ch-glance__note">{uiT('map.glanceEmptyNote', locale)}</span>
+                <span className="ch-glance__note">{emptySentence}</span>
               </a>
             </li>
           ) : null}
@@ -418,7 +516,15 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                 </svg>
                 {uiT('map.threads', locale)}
               </button>
-              {picks.length || focus ? (
+              {!picks.length ? (
+                <button type="button" className="cm-random cm-random--tools" onClick={randomPick}>
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 1.5l1.6 4.3 4.6.2-3.6 2.9 1.2 4.4L8 10.8l-3.8 2.5 1.2-4.4L1.8 6l4.6-.2z" />
+                  </svg>
+                  {uiT('map.random', locale)}
+                </button>
+              ) : null}
+              {picks.length || focus || mark.length ? (
                 <button type="button" className="cm-link cm-clear" onClick={clearAll}>
                   {uiT('map.clearAll', locale)}
                 </button>
@@ -436,15 +542,27 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
               const focusMin = focus ? Math.min(...focusWorlds.map((w) => val(w, key))) : 0;
               const focusMax = focus ? Math.max(...focusWorlds.map((w) => val(w, key))) : 0;
               return (
-                <section className="cm-strip" key={key}>
+                <section className="cm-strip" key={key} id={`cm-s-${key}`}>
                   <header className="cm-strip__head">
                     <h3>{axisName(key, locale)}</h3>
                     <p className="cm-strip__q">{t(meta(key).help, locale)}</p>
                   </header>
-                  <div className="cm-strip__plot">
+                  <div className="cm-strip__plot" onMouseLeave={onPlotLeave}>
                     <div className="cm-cols">
-                      {[1, 2, 3, 4, 5].map((v) => (
-                        <div className={`cm-col${you[ki] === v ? ' is-you' : ''}`} key={v}>
+                      {[1, 2, 3, 4, 5].map((v) => {
+                        const n = sorted.filter((w) => val(w, key) === v).length;
+                        const open = bin?.key === key && bin.v === v;
+                        return (
+                        <div
+                          className={['cm-col', you[ki] === v ? 'is-you' : '', n ? '' : 'is-empty', open ? 'is-open' : '', open && bin?.pinned ? 'is-pinned' : '']
+                            .filter(Boolean)
+                            .join(' ')}
+                          key={v}
+                          onMouseEnter={() => onBinEnter(key, v)}
+                          onClick={(e) => {
+                            if (!(e.target as Element).closest('.cm-dot')) onBinClick(key, v);
+                          }}
+                        >
                           {sorted
                             .filter((w) => val(w, key) === v)
                             .map((w) => {
@@ -454,7 +572,13 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                                   key={w.id}
                                   type="button"
                                   data-dot={`${key}:${w.id}`}
-                                  className={['cm-dot', slot >= 0 ? 'is-pick' : '', w.id === hover ? 'is-hover' : '', isDim(w) ? 'is-dim' : '']
+                                  className={[
+                                    'cm-dot',
+                                    slot >= 0 ? 'is-pick' : '',
+                                    w.id === hover ? 'is-hover' : '',
+                                    mark.includes(w.id) ? 'is-mark' : '',
+                                    isDim(w) ? 'is-dim' : '',
+                                  ]
                                     .filter(Boolean)
                                     .join(' ')}
                                   style={worldVars(w)}
@@ -469,7 +593,8 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                               );
                             })}
                         </div>
-                      ))}
+                        );
+                      })}
                       {focusAvg != null ? (
                         <span
                           className="cm-range"
@@ -504,7 +629,8 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                             className="cm-num"
                             aria-pressed={you[ki] === v}
                             data-you={you[ki] === v ? key : undefined}
-                            title={fill(uiT('map.youNumber', locale), { axis: axisName(key, locale), v })}
+                            aria-label={fill(uiT('map.youNumber', locale), { axis: axisName(key, locale), v })}
+                            data-tip={fill(uiT(you[ki] === v ? 'map.youTipOff' : 'map.youTip', locale), { axis: axisName(key, locale), v })}
                             onClick={() => setYouAt(ki, v)}
                           >
                             {v}
@@ -521,6 +647,42 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                       <span>← {pole(key, 'left', locale)}</span>
                       <span>{pole(key, 'right', locale)} →</span>
                     </div>
+                    {bin && bin.key === key ? (
+                      <div
+                        className={`cm-binlist${bin.pinned ? ' is-pinned' : ''}`}
+                        style={bin.v <= 3 ? { left: `${(bin.v - 1) * 20}%` } : { right: `${(5 - bin.v) * 20}%` }}
+                        role="region"
+                        aria-label={`${axisName(key, locale)} ${bin.v}`}
+                      >
+                        <p className="cm-binlist__head">
+                          <strong>
+                            {axisName(key, locale)} <span className="cm-binlist__v">{bin.v}</span>
+                          </strong>
+                          <em>{binWorlds.length ? worldCount(binWorlds.length, locale) : uiT('map.binEmpty', locale)}</em>
+                          {bin.pinned ? (
+                            <button type="button" className="cm-binlist__x" aria-label={uiT('map.close', locale)} onClick={() => setBin(null)}>
+                              ×
+                            </button>
+                          ) : null}
+                        </p>
+                        {binWorlds.length ? (
+                          <ul>
+                            {binWorlds.map((w) => (
+                              <li key={w.id} style={worldVars(w)}>
+                                <button
+                                  type="button"
+                                  className={[slotOf(w.id) >= 0 ? 'is-pick' : '', w.id === hover ? 'is-hover' : ''].filter(Boolean).join(' ')}
+                                  aria-pressed={slotOf(w.id) >= 0}
+                                  onClick={() => togglePick(w.id)}
+                                >
+                                  {name(w)}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </div>
+                    ) : null}
                   </div>
                 </section>
               );
@@ -532,7 +694,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                 const w = byId[id];
                 if (!pts || pts.length < 2 || !w) return null;
                 const slot = slotOf(id);
-                const kind = slot >= 0 ? 'is-pick' : id === hover ? 'is-hover' : 'is-thread';
+                const kind = slot >= 0 ? 'is-pick' : id === hover ? 'is-hover' : mark.includes(id) ? 'is-mark' : 'is-thread';
                 return (
                   <polyline
                     key={id}
@@ -542,9 +704,10 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                   />
                 );
               })}
-              {lines['@you'] && lines['@you'].length >= 2 ? (
-                <polyline className="is-you" points={lines['@you'].map((p) => `${p.x},${p.y}`).join(' ')} />
-              ) : null}
+              {youPts.map((p, i) => {
+                const q = youPts[i + 1];
+                return p && q ? <line key={i} className="is-you" x1={p.x} y1={p.y} x2={q.x} y2={q.y} /> : null;
+              })}
             </svg>
             {tip && byId[tip.id] ? (
               <span className="cm-tip" style={{ left: tip.x, top: tip.y }} aria-hidden="true">
@@ -654,8 +817,10 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
           <h2 className="cm-band" id="cm-ty-title">
             {uiT('map.bandYou', locale)}
           </h2>
+          <div className={`cm-you__grid${youSet ? ' is-set' : ''}`}>
+          {youPicker('section')}
           {youSet ? (
-            <>
+            <div className="cm-you__res">
               <div className="cm-you__hits">
                 {[...youHits.nearest, ...(youHits.antipode ? [youHits.antipode] : [])].map((hit, i) => {
                   const w = hit.world;
@@ -690,12 +855,11 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                   {uiT('map.youClear', locale)}
                 </button>
               </p>
-            </>
+            </div>
           ) : (
-            <p className="cm-you__intro">
-              {uiT('map.youIntro', locale)} <a href="#cm-souradnice">{uiT('map.youBack', locale)}</a>
-            </p>
+            <p className="cm-you__intro">{uiT('map.youIntro', locale)}</p>
           )}
+          </div>
         </section>
 
         {/* ---------- 3. Souvislosti ---------- */}
@@ -857,11 +1021,18 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
         <section className="cm-prof" id="cm-profily" aria-labelledby="cm-profily-title">
           <h2 className="cm-band" id="cm-profily-title">
             {uiT('map.bandProfiles', locale)}
-            {sort ? (
+            {sort || youSet ? (
               <span className="cm-band__tools">
-                <button type="button" onClick={() => setSort(null)}>
-                  {uiT('map.profilesSortArchetype', locale)}
-                </button>
+                {youSet ? (
+                  <button type="button" aria-pressed={sort?.key === 'you'} onClick={() => setSort(sort?.key === 'you' ? null : { key: 'you', dir: 1 })}>
+                    {uiT('map.profilesSortYou', locale)}
+                  </button>
+                ) : null}
+                {sort ? (
+                  <button type="button" onClick={() => setSort(null)}>
+                    {uiT('map.profilesSortArchetype', locale)}
+                  </button>
+                ) : null}
               </span>
             ) : null}
           </h2>
