@@ -18,11 +18,10 @@ type Props = {
   onActive: (id: string | null) => void;
 };
 
-const VIEW: [number, number, number, number] = [0, 0, 1600, 1000];
 const hue = (accent: { light: string; dark: string }) => ({ '--th-hue-d': accent.dark }) as CSSProperties;
 
 export default function ArchSea({ sea, base, locale, active, onActive }: Props) {
-  const [vx, vy, vw, vh] = VIEW;
+  const [vx, vy, vw, vh] = sea.view;
   const u = vw / 700;
   const [mounted, setMounted] = useState(false);
   const [hoverIsle, setHoverIsle] = useState<string | null>(null);
@@ -35,7 +34,7 @@ export default function ArchSea({ sea, base, locale, active, onActive }: Props) 
     [sea.islands, mounted],
   );
   const isle = hoverIsle ? sea.islands.find((i) => i.id === hoverIsle) : null;
-  const regionSize = 30;
+  const regionSize = sea.regionSize;
 
   return (
     <figure className="th-sky th-sea ar-sea" style={{ '--u': u } as CSSProperties}>

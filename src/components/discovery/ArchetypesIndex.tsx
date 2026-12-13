@@ -6,7 +6,7 @@
  * Paměť světů (každý svět ryskou na jedné stupnici) a Příbuznost a přesahy (mřížka 7 × 7 s tečkami přesahů).
  * Jazyk oddílů sdílí se stránkami tématu a archetypu (třídy `th-*`), vlastní styly `ar-*` v archetypes.css.
  */
-import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
@@ -51,6 +51,100 @@ function AxisCell({ mean, min, max, atlas }: { mean: number; min: number; max: n
   );
 }
 
+/**
+ * Přesahy jako oblouky mezi archetypy (2026-12-13, majitel: oblouky místo teček v mřížce). Archetypy stojí na
+ * kruhu v pořadí atlasu, oblouk vede od hlavního archetypu světa k jeho přesahu, tloušťka = počet světů, barva =
+ * hlavní archetyp, šipka u přesahu. Najetí na oblouk ukáže ve výpisu vedle dvojici archetypů.
+ */
+function OverlapArcs({
+  nodes,
+  flows,
+  on,
+  onHover,
+  onPick,
+  label,
+}: {
+  nodes: Array<{ id: string; name: string; accent: { light: string; dark: string } }>;
+  flows: Array<{ from: string; to: string; n: number; names: string }>;
+  on: { a: string; b: string } | null;
+  onHover: (f: { from: string; to: string } | null) => void;
+  onPick: (f: { from: string; to: string }) => void;
+  label: string;
+}) {
+  const cx = 190;
+  const cy = 165;
+  const R = 112;
+  const pos = new Map(
+    nodes.map((n, k) => {
+      const a = -Math.PI / 2 + (k * 2 * Math.PI) / nodes.length;
+      return [n.id, { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a), a }];
+    }),
+  );
+  const touches = (f: { from: string; to: string }) => on && ((f.from === on.a && f.to === on.b) || (f.from === on.b && f.to === on.a));
+  return (
+    <svg className={`ar-arcs${on ? ' has-focus' : ''}`} viewBox="-50 0 480 330" role="img" aria-label={label}>
+      {flows.map((f) => {
+        const A = pos.get(f.from)!;
+        const B = pos.get(f.to)!;
+        const mx = (A.x + B.x) / 2;
+        const my = (A.y + B.y) / 2;
+        // řídicí bod: ke středu kruhu a kousek do strany podle směru, aby se protisměrné oblouky nepřekryly
+        const dx = B.x - A.x;
+        const dy = B.y - A.y;
+        const len = Math.hypot(dx, dy) || 1;
+        // oblouk se vyklene vždy doprava po směru cesty: protisměrné přesahy dostanou dva oddělené oblouky
+        // a krátké oblouky mezi sousedy nevedou středem kruhu
+        const bend = 0.22 * len;
+        const qx = mx + (-dy / len) * bend;
+        const qy = my + (dx / len) * bend;
+        // konec oblouku před uzlem, šipka podle tečny
+        const tx = B.x - qx;
+        const ty = B.y - qy;
+        const tl = Math.hypot(tx, ty) || 1;
+        const ex = B.x - (tx / tl) * 12;
+        const ey = B.y - (ty / tl) * 12;
+        const ux = tx / tl;
+        const uy = ty / tl;
+        const w = 1.4 + f.n * 1.3;
+        const head = 5 + f.n;
+        const hue = nodes.find((n) => n.id === f.from)!.accent;
+        return (
+          <g
+            key={`${f.from}-${f.to}`}
+            className={`ar-arcs__flow${touches(f) ? ' is-on' : ''}`}
+            style={{ '--ar-hue-l': hue.light, '--ar-hue-d': hue.dark } as CSSProperties}
+            onMouseEnter={() => onHover(f)}
+            onMouseLeave={() => onHover(null)}
+            onClick={() => onPick(f)}
+          >
+            <title>{f.names}</title>
+            <path className="ar-arcs__hit" d={`M${A.x} ${A.y} Q${qx} ${qy} ${ex} ${ey}`} />
+            <path className="ar-arcs__line" d={`M${A.x} ${A.y} Q${qx} ${qy} ${ex - ux * head * 0.6} ${ey - uy * head * 0.6}`} style={{ strokeWidth: w }} />
+            <path
+              className="ar-arcs__head"
+              d={`M${ex} ${ey} L${ex - ux * head - uy * head * 0.6} ${ey - uy * head + ux * head * 0.6} L${ex - ux * head + uy * head * 0.6} ${ey - uy * head - ux * head * 0.6} Z`}
+            />
+          </g>
+        );
+      })}
+      {nodes.map((n) => {
+        const p = pos.get(n.id)!;
+        const c = Math.cos(p.a);
+        const s = Math.sin(p.a);
+        const anchor = c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle';
+        return (
+          <g key={n.id} className="ar-arcs__node" style={{ '--ar-hue-l': n.accent.light, '--ar-hue-d': n.accent.dark } as CSSProperties}>
+            <circle cx={p.x} cy={p.y} r={7} />
+            <text x={p.x + c * 16} y={p.y + s * 16 + (s > 0.5 ? 10 : s < -0.5 ? -4 : 4)} textAnchor={anchor}>
+              {n.name}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 /** Čísla 1 a 5 na koncích stupnice (pata souřadnic). */
 function AxisEnds() {
   const x = (v: number) => 8 + ((v - 1) / 4) * 104;
@@ -90,9 +184,11 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
   const levelWord = (level: number) => uiT(`compare.kinLevel${level}`, locale);
 
   const [active, setActive] = useState<string | null>(null);
+  const [openCards, setOpenCards] = useState<Set<string>>(() => new Set());
 
   // ---------- Souřadnice: řazení podle sloupce (klik znovu vrátí pořadí atlasu)
   const [sortAxis, setSortAxis] = useState<AxisKey | null>(null);
+  const [phoneAxis, setPhoneAxis] = useState<AxisKey>(AXIS_KEYS[0]);
   const axisRows = useMemo(() => {
     const list = cards.filter((c) => c.spread);
     return sortAxis ? [...list].sort((a, b) => b.spread![sortAxis].mean - a.spread![sortAxis].mean) : list;
@@ -108,6 +204,18 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
   // ---------- Charakter světů: vybrané pole (hodnoty × archetypy)
   const [field, setField] = useState(data.character.find((f) => f.field === 'societalOrder')?.field ?? data.character[0].field);
   const fieldRaw = data.character.find((f) => f.field === field)!;
+  const group = fieldRaw.group;
+  /** naposled zvolené pole v každé skupině, aby se přepnutí skupiny vrátilo tam, kde čtenář byl */
+  const lastField = useRef<Record<string, string>>({});
+  const pickGroup = (g: 'character' | 'core' | 'themes') => {
+    lastField.current[group] = field;
+    setField((lastField.current[g] as typeof field) ?? data.character.find((f) => f.group === g)!.field);
+  };
+  const groupHelp: Record<string, [string, string]> = {
+    character: ['/notes/#charakter', 'archetypesPage.characterHelp'],
+    core: ['/notes/#triada', 'archetypesPage.coreHelp'],
+    themes: ['/temata/', 'archetypesPage.themesHelp'],
+  };
   /** pořadí hodnot: přirozené (hloubka a dosah od nejmenšího, ostatní pole abecedně) nebo podle počtu světů */
   const [charSort, setCharSort] = useState<'natural' | 'count'>('natural');
   const fieldData = useMemo(
@@ -212,23 +320,40 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
   const hi = Math.max(...allAvg);
   const tone = (v: number) => Math.round(6 + ((v - lo) / (hi - lo || 1)) * 64);
   const overIn = (a: string, b: string) => data.overlaps.filter((o) => o.from === a && o.to === b);
+  /** krátké jméno do mřížky a k obloukům: „Historické“ místo „Historické světy“ */
+  const nameOf = (id: string) => shortOf(id).replace(/ (světy|worlds)$/, '');
+  const flows = useMemo(() => {
+    const m = new Map<string, { from: string; to: string; n: number; names: string[] }>();
+    for (const o of data.overlaps) {
+      const k = `${o.from}|${o.to}`;
+      if (!m.has(k)) m.set(k, { from: o.from, to: o.to, n: 0, names: [] });
+      const f = m.get(k)!;
+      f.n += 1;
+      f.names.push(t(o.title, locale));
+    }
+    return [...m.values()].sort((a, b) => a.n - b.n).map((f) => ({ ...f, names: joinList(f.names, locale) }));
+  }, [data.overlaps, locale]);
 
-  const detail = cell ? (
+  // bez najetí výpis ukáže nejbližší dvojici různých archetypů (2026-12-13, rozbor stránky: prázdný sloupec)
+  const defaultCell = cellOf.get(`${data.glance.nearest[0]}|${data.glance.nearest[1]}`)!;
+  const shown = cell ?? defaultCell;
+  const detail = (
     <div className={`ar-kin__pair${!hoverCell && pinned ? ' is-pinned' : ''}`}>
       {!hoverCell && pinned ? (
         <button type="button" className="th-pair__close" onClick={() => setPinned(null)} aria-label={uiT('archetypesPage.kinUnpin', locale)}>
           ×
         </button>
       ) : null}
+      {!cell ? <p className="ar-kin__default">{uiT('archetypesPage.glanceNearest', locale)}</p> : null}
       <p className="ar-kin__names">
-        <a href={withBase(base, `/chapters/${cell.a}/`)} style={hueVars(byId.get(cell.a)!.accent)}>
-          {shortOf(cell.a)}
+        <a href={withBase(base, `/chapters/${shown.a}/`)} style={hueVars(byId.get(shown.a)!.accent)}>
+          {shortOf(shown.a)}
         </a>
-        {cell.a !== cell.b ? (
+        {shown.a !== shown.b ? (
           <>
             {' × '}
-            <a href={withBase(base, `/chapters/${cell.b}/`)} style={hueVars(byId.get(cell.b)!.accent)}>
-              {shortOf(cell.b)}
+            <a href={withBase(base, `/chapters/${shown.b}/`)} style={hueVars(byId.get(shown.b)!.accent)}>
+              {shortOf(shown.b)}
             </a>
           </>
         ) : (
@@ -240,8 +365,8 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
         <dd>
           <ul className="ar-kin__levels">
             {[5, 4, 3, 2, 1].map((lv) => {
-              const n = cell.levels[lv] ?? 0;
-              const all = cell.levels.reduce((x, y) => x + y, 0) || 1;
+              const n = shown.levels[lv] ?? 0;
+              const all = shown.levels.reduce((x, y) => x + y, 0) || 1;
               // všech pět stupňů, i s nulou (2026-12-13, majitel)
               return (
                 <li key={lv} className={n ? undefined : 'is-zero'} style={{ '--tone': `${[0, 8, 22, 38, 54, 70][lv]}%`, '--share': `${(n / all) * 100}%` } as CSSProperties}>
@@ -253,21 +378,21 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
             })}
           </ul>
         </dd>
-        {cell.best ? (
+        {shown.best ? (
           <>
             <dt>{uiT('archetypesPage.kinBest', locale)}</dt>
             <dd>
-              <a href={withBase(base, `/compare/?w=${cell.best.a.id},${cell.best.b.id}`)}>
-                {joinList([t(cell.best.a.title, locale), t(cell.best.b.title, locale)], locale)}
+              <a href={withBase(base, `/compare/?w=${shown.best.a.id},${shown.best.b.id}`)}>
+                {joinList([t(shown.best.a.title, locale), t(shown.best.b.title, locale)], locale)}
               </a>
-              <span className="ar-kin__level">{levelWord(cell.best.level)}</span>
+              <span className="ar-kin__level">{levelWord(shown.best.level)}</span>
             </dd>
           </>
         ) : null}
-        {cell.a !== cell.b
+        {shown.a !== shown.b
           ? [
-              [cell.a, cell.b],
-              [cell.b, cell.a],
+              [shown.a, shown.b],
+              [shown.b, shown.a],
             ].map(([a, b]) => {
               const list = overIn(a, b);
               return list.length ? (
@@ -286,12 +411,10 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
             })
           : null}
       </dl>
-      {cell.a !== cell.b && !overIn(cell.a, cell.b).length && !overIn(cell.b, cell.a).length ? (
+      {shown.a !== shown.b && !overIn(shown.a, shown.b).length && !overIn(shown.b, shown.a).length ? (
         <p className="ar-kin__none">{uiT('archetypesPage.kinNoOverlap', locale)}</p>
       ) : null}
     </div>
-  ) : (
-    <p className="th-pair__idle">{uiT('archetypesPage.kinIdle', locale)}</p>
   );
 
   const total = data.worlds;
@@ -303,20 +426,100 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
           <h1 className="doc-title">{uiT('archetypesPage.title', locale)}</h1>
           <p className="th-head__question">{uiT('archetypesPage.intro', locale)}</p>
           <p className="th-head__stats">{fill('archetypesPage.stats', { w: total, c: cards.length, o: data.overlaps.length })}</p>
+          {/* telefon: místo mapy řádek sedmi archetypů v jejich barvách */}
+          <p className="ar-head__regions">
+            {cards.map((c) => (
+              <a key={c.id} href={withBase(base, `/chapters/${c.id}/`)} style={hueVars(c.accent)}>
+                {shortOf(c.id)}
+              </a>
+            ))}
+          </p>
         </div>
         <ArchSea sea={data.sea} base={base} locale={locale} active={active} onActive={setActive} />
       </header>
+
+      {/* Archetypy v kostce: hlavní zjištění stránky z jejích dat (2026-12-13, majitel: ano) */}
+      <section className="ar-glance" aria-label={uiT('archetypesPage.glance', locale)}>
+        <ul>
+          {(() => {
+            const g = data.glance;
+            const pair = (a: string, b: string) => (
+              <>
+                <span className="ar-glance__name" style={hueVars(byId.get(a)!.accent)}>{shortOf(a)}</span>
+                <span className="ar-glance__and">{locale === 'cs' ? ' a ' : ' and '}</span>
+                <span className="ar-glance__name" style={hueVars(byId.get(b)!.accent)}>{shortOf(b)}</span>
+              </>
+            );
+            const one = (a: string) => <span className="ar-glance__name" style={hueVars(byId.get(a)!.accent)}>{shortOf(a)}</span>;
+            const items: Array<{ key: string; href: string; label: string; value: ReactNode; note?: ReactNode }> = [
+              { key: 'near', href: '#ar-kin', label: uiT('archetypesPage.glanceNearest', locale), value: pair(...g.nearest) },
+              { key: 'far', href: '#ar-kin', label: uiT('archetypesPage.glanceFarthest', locale), value: pair(...g.farthest) },
+              {
+                key: 'coh',
+                href: '#ar-kin',
+                label: uiT('archetypesPage.glanceCoherent', locale),
+                value: one(g.coherent),
+                note: g.looseCloser
+                  ? fill('archetypesPage.glanceLooseCloser', { a: shortOf(g.loose), b: shortOf(g.looseCloser) })
+                  : fill('archetypesPage.glanceLoose', { a: shortOf(g.loose) }),
+              },
+              {
+                key: 'mem',
+                href: '#ar-mem',
+                label: uiT('archetypesPage.glanceMemory', locale),
+                value: (
+                  <>
+                    {one(g.deepest.id)} <span className="ar-glance__num">{t(g.deepest.label, locale)}</span>
+                  </>
+                ),
+                note: fill('archetypesPage.glanceShallow', { a: shortOf(g.shallowest.id), d: t(g.shallowest.label, locale) }),
+              },
+              ...(g.overlap
+                ? [
+                    {
+                      key: 'ov',
+                      href: '#ar-kin',
+                      label: uiT('archetypesPage.glanceOverlap', locale),
+                      value: (
+                        <>
+                          {one(g.overlap.from)}
+                          <span className="ar-glance__and" aria-hidden="true">
+                            {' → '}
+                          </span>
+                          {one(g.overlap.to)}
+                        </>
+                      ),
+                      note: fill('archetypesPage.glanceOverlapNote', { n: g.overlap.n }),
+                    },
+                  ]
+                : []),
+            ];
+            return items.map((it) => (
+              <li key={it.key}>
+                <a href={it.href}>
+                  <span className="ar-glance__label">{it.label}</span>
+                  <span className="ar-glance__value">{it.value}</span>
+                  {it.note ? <span className="ar-glance__note">{it.note}</span> : null}
+                </a>
+              </li>
+            ));
+          })()}
+        </ul>
+      </section>
 
       {/* Sedm archetypů: rozcestník */}
       <section className="th-section th-section--first ar-cards-wrap" aria-labelledby="ar-all">
         <h2 className="th-section__title th-band" id="ar-all">
           {uiT('archetypesPage.all', locale)}
+          <a className="ar-band__go" href={withBase(base, '/notes/#charakter')}>
+            {uiT('archetypesPage.allHelp', locale)}
+          </a>
         </h2>
         <ul className="ar-cards">
           {cards.map((c) => (
             <li
               key={c.id}
-              className={`ar-card${active === c.id ? ' is-on' : ''}`}
+              className={`ar-card${active === c.id ? ' is-on' : ''}${openCards.has(c.id) ? ' is-open' : ''}`}
               style={hueVars(c.accent)}
               onMouseEnter={() => setActive(c.id)}
               onMouseLeave={() => setActive(null)}
@@ -333,6 +536,23 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                 </span>
                 <span className="ar-card__n">{fill('archetypesPage.worlds', { n: c.worlds.length })}</span>
               </p>
+              {/* telefon: poetika a typické až po klepnutí (2026-12-13, majitel: úsporné karty) */}
+              <button
+                type="button"
+                className="ar-card__more"
+                aria-expanded={openCards.has(c.id)}
+                onClick={() =>
+                  setOpenCards((s) => {
+                    const n = new Set(s);
+                    if (n.has(c.id)) n.delete(c.id);
+                    else n.add(c.id);
+                    return n;
+                  })
+                }
+              >
+                <span className="ar-card__plus" aria-hidden="true" />
+                {uiT(openCards.has(c.id) ? 'archetypesPage.cardLess' : 'archetypesPage.cardMore', locale)}
+              </button>
               <div className="ar-card__foot">
                 {c.poetics ? (
                   <a className="ar-card__poetics" href={withBase(base, `/poetika-svetu/?archetyp=${c.id}#od-slova-k-hraci`)} aria-label={uiT('chapterPage.poeticsGo', locale)}>
@@ -472,7 +692,15 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
         </div>
         {/* telefon: souřadnice pod sebou, v každé sedm archetypů (rozbor, Rozcestník) */}
         <div className="ar-axes-phone">
-          {AXIS_KEYS.map((k) => {
+          {/* telefon: souřadnice jako záložky (2026-12-13, majitel), jedna souřadnice se sedmi archetypy */}
+          <div className="ar-axes-phone__tabs" role="tablist" aria-label={uiT('archetypesPage.axes', locale)}>
+            {AXIS_KEYS.map((k) => (
+              <button key={k} type="button" role="tab" aria-selected={phoneAxis === k} className={phoneAxis === k ? 'is-on' : undefined} onClick={() => setPhoneAxis(k)}>
+                {uiT(AXIS_NAME[k], locale)}
+              </button>
+            ))}
+          </div>
+          {AXIS_KEYS.filter((k) => k === phoneAxis).map((k) => {
             const m = axisMeta(k);
             return (
               <div key={k} className="ar-axes-phone__block">
@@ -514,19 +742,27 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
       <section className="th-section ar-char-wrap" aria-labelledby="ar-char">
         <h2 className="th-section__title th-band" id="ar-char">
           {uiT('archetypesPage.character', locale)}
-          <a className="ar-band__go" href={withBase(base, '/notes/#charakter')}>
-            {uiT('archetypesPage.characterHelp', locale)}
+          <a className="ar-band__go" href={withBase(base, groupHelp[group][0])}>
+            {uiT(groupHelp[group][1], locale)}
           </a>
         </h2>
         <div className="ar-char__bar">
-          <span className="ar-char__barlabel">{uiT('archetypesPage.characterField', locale)}</span>
+          <div className="ar-char__groups" role="group" aria-label={uiT('archetypesPage.character', locale)}>
+            {(['character', 'core', 'themes'] as const).map((g) => (
+              <button key={g} type="button" aria-pressed={group === g} className={group === g ? 'is-on' : undefined} onClick={() => group !== g && pickGroup(g)}>
+                {uiT(`archetypesPage.group_${g}`, locale)}
+              </button>
+            ))}
+          </div>
+          {group !== 'themes' ? (
           <div className="ar-char__tabs" role="tablist" aria-label={uiT('archetypesPage.characterField', locale)}>
-            {data.character.map((f) => (
+            {data.character.filter((f) => f.group === group).map((f) => (
               <button key={f.field} type="button" role="tab" aria-selected={f.field === field} className={f.field === field ? 'is-on' : undefined} onClick={() => setField(f.field)}>
                 {uiT(f.label, locale)}
               </button>
             ))}
           </div>
+          ) : null}
           <p className="ar-char__sort">
             <span className="ar-char__sortlabel">{uiT('archetypesPage.characterSort', locale)}</span>
             {(['natural', 'count'] as const).map((s) => (
@@ -550,7 +786,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
           {fieldData.values.map((v) => (
             <div key={v.label.en} className="ar-char__row" role="row">
               <span role="rowheader" className="ar-char__value">
-                {t(v.label, locale)}
+                {v.href ? <a href={withBase(base, v.href)}>{t(v.label, locale)}</a> : t(v.label, locale)}
                 <span className="ar-char__total">{v.total}</span>
               </span>
               {cards.map((c) => {
@@ -582,9 +818,14 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
       <section className="th-section ar-mem-wrap" aria-labelledby="ar-mem">
         <h2 className="th-section__title th-band" id="ar-mem">
           {uiT('archetypesPage.memory', locale)}
-          <a className="ar-band__go" href={withBase(base, '/hlubina-casu/')}>
-            {uiT('archetypesPage.memoryGo', locale)}
-          </a>
+          <span className="ar-band__links">
+            <a className="ar-band__go" href={withBase(base, '/notes/#hlubina')}>
+              {uiT('archetypesPage.memoryHelp', locale)}
+            </a>
+            <a className="ar-band__go" href={withBase(base, '/hlubina-casu/')}>
+              {uiT('archetypesPage.memoryGo', locale)}
+            </a>
+          </span>
         </h2>
         <p className="ar-key">
           <span>
@@ -662,16 +903,16 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                   m.years > 0 ? (
                     <a key={m.id} href={withBase(base, `/worlds/${m.id}/`)} onFocus={() => setMemHover({ row: c.id, ids: [m.id] })} onBlur={() => setMemHover(null)}>
                       <title>{`${t(m.title, locale)}: ${t(m.label, locale)}`}</title>
-                      <line className={`ar-mem__world${near.includes(m.id) ? ' is-on' : ''}`} x1={mx(m.years)} x2={mx(m.years)} y1={12} y2={32} />
+                      <line className={`ar-mem__world${near.includes(m.id) ? ' is-on' : ''}`} x1={mx(m.years)} x2={mx(m.years)} y1={6} y2={28} />
                     </a>
                   ) : (
                     <a key={m.id} href={withBase(base, `/worlds/${m.id}/`)} onFocus={() => setMemHover({ row: c.id, ids: [m.id] })} onBlur={() => setMemHover(null)}>
                       <title>{`${t(m.title, locale)}: ${uiT('archetypesPage.memoryMyth', locale)}`}</title>
-                      <circle className={`ar-mem__myth${near.includes(m.id) ? ' is-on' : ''}`} cx={mythPad / 2 - 2} cy={22} r={5.5} />
+                      <circle className={`ar-mem__myth${near.includes(m.id) ? ' is-on' : ''}`} cx={mythPad / 2 - 2} cy={17} r={5.5} />
                     </a>
                   ),
                 )}
-                {c.median > 0 ? <path className="ar-mem__median-mark" d={`M${mx(c.median)} 12l9 10l-9 10l-9 -10z`} /> : null}
+                {c.median > 0 ? <path className="ar-mem__median-mark" d={`M${mx(c.median)} 30l6 6l-6 6l-6 -6z`} /> : null}
               </svg>
               {picked ? (
                 <span className="ar-mem__pick" style={{ left: `${Math.min(Math.max(picked.x, 90), memW - 90)}px` }} role="dialog" aria-label={shortOf(c.id)}>
@@ -717,18 +958,17 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
               <span role="columnheader" />
               {cards.map((c) => (
                 <span key={c.id} role="columnheader" className={`ar-kin__col${cell && (cell.b === c.id || cell.a === c.id) ? ' is-on' : ''}`} style={hueVars(c.accent)}>
-                  <span className="ar-kin__colname">{shortOf(c.id)}</span>
+                  <span className="ar-kin__colname">{nameOf(c.id)}</span>
                 </span>
               ))}
             </div>
             {cards.map((r) => (
               <div key={r.id} className="ar-kin__row" role="row">
                 <span role="rowheader" className={`ar-kin__rowname${cell && (cell.a === r.id || cell.b === r.id) ? ' is-on' : ''}`} style={hueVars(r.accent)}>
-                  {shortOf(r.id)}
+                  {nameOf(r.id)}
                 </span>
                 {cards.map((c) => {
                   const k = cellOf.get(`${r.id}|${c.id}`)!;
-                  const dots = overIn(r.id, c.id);
                   const on = cell && cell.a === r.id && cell.b === c.id;
                   const isPinned = pinned && pinned.a === r.id && pinned.b === c.id;
                   return (
@@ -743,13 +983,6 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                         onClick={() => setPinned((p) => (p && p.a === k.a && p.b === k.b ? null : k))}
                         aria-label={r.id === c.id ? `${shortOf(r.id)}: ${uiT('archetypesPage.kinWithin', locale)}` : `${shortOf(r.id)} × ${shortOf(c.id)}`}
                       >
-                        {dots.length ? (
-                          <span className="ar-kin__dots" aria-hidden="true">
-                            {dots.map((o) => (
-                              <i key={o.id} />
-                            ))}
-                          </span>
-                        ) : null}
                       </button>
                     </span>
                   );
@@ -768,11 +1001,18 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                 </span>
                 <span>{uiT('archetypesPage.kinNear', locale)}</span>
               </p>
-              <p className="ar-kin__keyline">
-                <i className="ar-kin__keydot" aria-hidden="true" />
-                {uiT('archetypesPage.kinDot', locale)}
-              </p>
-              <p className="ar-kin__keynote">{uiT('archetypesPage.kinDotRow', locale)}</p>
+            </div>
+            <div className="ar-kin__arcs">
+              <p className="ar-kin__arcstitle">{uiT('archetypesPage.overlaps', locale)}</p>
+              <OverlapArcs
+                nodes={cards.map((c) => ({ id: c.id, name: nameOf(c.id), accent: c.accent }))}
+                flows={flows}
+                on={cell ? { a: cell.a, b: cell.b } : null}
+                onHover={(f) => setHoverCell(f ? cellOf.get(`${f.from}|${f.to}`)! : null)}
+                onPick={(f) => setPinned(cellOf.get(`${f.from}|${f.to}`)!)}
+                label={uiT('archetypesPage.overlaps', locale)}
+              />
+              <p className="ar-kin__keynote">{uiT('archetypesPage.overlapsKey', locale)}</p>
             </div>
             <div className="ar-kin__detail" aria-live="polite">
               {detail}

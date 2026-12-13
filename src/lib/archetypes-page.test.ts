@@ -29,7 +29,11 @@ describe('stránka Archetypy světů', () => {
 
   it('přesahy odpovídají světům s druhým archetypem a charakter počítá každý svět jednou', () => {
     expect(data.overlaps.length).toBe(published.filter((w) => w.secondaryChapterId && w.secondaryChapterId !== w.chapterId).length);
-    for (const f of data.character) expect(f.values.reduce((n, v) => n + v.total, 0)).toBe(published.length);
+    // charakter a jádro příběhu: každý svět právě jednou; témata má svět víc, tam aspoň jednou
+    for (const f of data.character.filter((f) => f.group !== 'themes')) expect(f.values.reduce((n, v) => n + v.total, 0)).toBe(published.length);
+    const themes = data.character.find((f) => f.group === 'themes')!;
+    expect(themes.values.reduce((n, v) => n + v.total, 0)).toBe(published.reduce((n, w) => n + w.themes.length, 0));
+    expect(data.glance.nearest[0]).not.toBe(data.glance.nearest[1]);
   });
 });
 
