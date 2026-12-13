@@ -2586,3 +2586,19 @@ html[data-theme='dark'] .cm {
   text-decoration: underline dotted;
   text-underline-offset: 0.25em;
 }
+
+/* Kotvy (2026-12-13, majitel: skok končil pod hlavičkou webu a konzolí): cíl se zastaví kousek pod lepivými lištami */
+.cm [id] {
+  scroll-margin-top: calc(var(--site-header-height, 61px) + 1rem);
+}
+
+.cm .cm-strip[id] {
+  scroll-margin-top: calc(var(--site-header-height, 61px) + 8.5rem);
+}
+
+@media (max-width: 720px) {
+  .cm [id],
+  .cm .cm-strip[id] {
+    scroll-margin-top: 1rem;
+  }
+}

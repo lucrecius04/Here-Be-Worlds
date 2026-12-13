@@ -212,7 +212,7 @@ Protože zadáváš jen souřadnice, kompas příbuznost nepočítá. Archetyp, 
 Because you only enter coordinates, the compass does not calculate kinship. Archetype, world character and themes play no part in it, so its result can differ from the degrees of kinship in the comparison.`,
 };
 
-/** Hlubina času: jak číst sloupce a naši časovou osu (stránka /hlubina-casu/). */
+/** Hlubina času: jak rozumět sloupcům a naši časovou osu (stránka /hlubina-casu/). */
 /* Poetika světů (2026-11-27, na pokyn majitele; do 2026-11-28 Jak světy vyprávějí): výklad pojmů stránky /poetika-svetu/;
    texty šesti kruhů bere stránka Vysvětlivek z data/meta/narrative-tools.json. */
 export const noteNarrationIntro: LocalizedString = {

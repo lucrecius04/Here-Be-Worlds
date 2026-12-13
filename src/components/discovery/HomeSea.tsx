@@ -9,7 +9,7 @@
  * Živé je jen to, co nese údaj: loď pluje po Putování dne a v každém přístavu rozsvítí jméno ostrova,
  * maják svítí na Svět dne, bóje plave u nově zmapovaných světů. Najetí na ostrov ukáže kartu a linky ke třem
  * nejbližším příbuzným (příbuznost počítá jen `compare.ts`, sem jde hotové pořadí). Tři poznámky kartografa
- * vysvětlí, jak mapu číst; při prvním najetí na ostrov ustoupí.
+ * vysvětlí, jak mapě rozumět; při prvním najetí na ostrov ustoupí.
  *
  * Obloha (`buildSky`) zůstává v kódu skrytá, ukáže ji `?obloha` (HomeIntro).
  */
@@ -795,7 +795,7 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
             </g>
           ) : null}
 
-          {/* poznámky kartografa: jak mapu číst */}
+          {/* poznámky kartografa: jak mapě rozumět */}
           <g className="hs-notes" aria-hidden="true">
             {notes.map((n) => (
               <g key={n.key} className={`hs-note hs-note--${n.key}`}>

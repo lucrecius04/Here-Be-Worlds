@@ -3011,7 +3011,7 @@ html[data-theme='dark'] .wc-image .world-image__dark {
   padding-top: var(--wc-gap);
 }
 
-/* Na Mapě souřadnic · Jak číst tento atlas u Profilu světa */
+/* Na Mapě souřadnic · Jak tomuto atlasu rozumět u Profilu světa */
 .wc-axes__links {
   display: flex;
   flex-wrap: wrap;

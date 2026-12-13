@@ -436,7 +436,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
             </a>
           </li>
           <li>
-            <a href="#cm-souradnice" onClick={() => setMark(glance.edge)}>
+            <a href="#cm-souradnice-title" onClick={() => setMark(glance.edge)}>
               <span className="ch-glance__label">{uiT('map.glanceEdge', locale)}</span>
               <span className="ch-glance__value">{edgeNames}</span>
               <span className="ch-glance__note">{fill(uiT('map.glanceEdgeNote', locale), { c: centreNames })}</span>

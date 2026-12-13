@@ -1109,7 +1109,7 @@
   }
 }
 
-/* s otevřenou nápovědou Jak mapu číst je řádek s ovládáním zbytečný (a pletl se legendě) */
+/* s otevřenou nápovědou Jak mapě rozumět je řádek s ovládáním zbytečný (a pletl se legendě) */
 .sc-frame:has(> .sc-legend) .sc-hint {
   display: none;
 }
@@ -1444,7 +1444,7 @@
   border-bottom-color: var(--sc-ink);
 }
 
-/* ---------- velká nápověda Jak mapu číst: pás vlevo přes celou výšku jako lodní deník, mapa ustoupí vedle
+/* ---------- velká nápověda Jak mapě rozumět: pás vlevo přes celou výšku jako lodní deník, mapa ustoupí vedle
    (2026-12-04, majitel; šířka jako deník, `padLeftRef` v SeaChart.tsx) ---------- */
 .sc-legend {
   position: absolute;
@@ -5369,7 +5369,7 @@ html.sc-locked body {
   border-top: 2px solid var(--sc-ink);
 }
 
-/* v legendě Ostrovů a ve velké nápovědě: řádek s růžicí nad odkazem Jak mapu číst */
+/* v legendě Ostrovů a ve velké nápovědě: řádek s růžicí nad odkazem Jak mapě rozumět */
 .sc-key__guide {
   display: flex;
   align-items: center;

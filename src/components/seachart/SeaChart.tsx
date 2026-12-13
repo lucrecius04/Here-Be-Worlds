@@ -1279,7 +1279,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   /* lodní deník zakrývá levou část rámu: při plavbě smí mapa ustoupit doprava a oddálit se víc,
      aby se celá trasa vešla vedle deníku (plavby ve scénách vedou i na okraj mapy) */
   const padLeftRef = useRef(0);
-  /* stejně ustoupí velké nápovědě Jak mapu číst: pás vlevo přes celou výšku jako deník (2026-12-04, majitel);
+  /* stejně ustoupí velké nápovědě Jak mapě rozumět: pás vlevo přes celou výšku jako deník (2026-12-04, majitel);
      při plavbě leží nápověda vpravo a místo vlevo patří deníku */
   padLeftRef.current = (voyage || legend) && !narrow ? (short ? 336 : 432) : 0;
   /* Karta ostrova zakrývá pravou část rámu (2026-12-02, majitel: jako deník při plavbě, jen vpravo): při
@@ -3950,7 +3950,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                 aria-expanded={legend}
                 aria-controls="sc-legend"
               >
-                {locale === 'cs' ? 'Jak mapu číst' : 'How to read the chart'}
+                {locale === 'cs' ? 'Jak mapě rozumět' : 'Understanding the chart'}
               </button>
             </>
           ) : lens === 'proudy' ? (
@@ -4225,7 +4225,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         {legend ? (
           <div className="sc-legend" id="sc-legend">
             <p className="sc-legend__head">
-              {locale === 'cs' ? 'Jak mapu číst' : 'How to read the chart'}
+              {locale === 'cs' ? 'Jak mapě rozumět' : 'Understanding the chart'}
               <button type="button" onClick={() => setLegend(false)} aria-label={locale === 'cs' ? 'Zavřít legendu' : 'Close the legend'}>
                 ×
               </button>
