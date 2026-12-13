@@ -2,7 +2,7 @@
 
 Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje `CLAUDE.md`. Tady je jen to, co z něj nevyčteš: rozpracované a odložené věci, nápady čekající na rozhodnutí a tipy k prostředí. Po větším kusu práce soubor aktualizovat, hotové položky mazat.
 
-Naposledy aktualizováno: 2026-12-13.
+Naposledy aktualizováno: 2026-12-14.
 
 ## Na úplný konec, před překladem do angličtiny
 
@@ -12,6 +12,12 @@ Naposledy aktualizováno: 2026-12-13.
 ## Stránka archetypu: hotovo (2026-12-12)
 
 Rozbor „Stránka archetypu — rozbor a návrhy“ v Claude Docs (https://claude.ai/artifact/5QYtV35RfKfjUvbG2TKzAV), odpovědi majitele v dokumentu: karty s dilematem bez kroniky, odchylka od archetypu od dvou stupňů, Doma a venku úplně jednoduše, paměť jako graf Hlubiny, úvodní odstavec `lead` zatím nechat (případně promazat), karta pro sdílení ano. Všech pět dávek A–E je na webu (popis v CLAUDE.md u `/chapters/[id]/`). Druhé kolo týž večer (nadpisy, rozbalovací Charakter světů, Typické pro archetyp, Příbuzní a sousedé ve třech sloupcích s vysvětlením). Třetí kolo v noci (čtverečky Charakteru dvěma tóny, dlaždice „6 ze 7 světů science fiction / V celém atlasu …“, klíč příbuzných pod sebou, věta u Přesahů; kraj jen na Moři světů). Xenoblade: majitel vybral strom s převrácenou korunou (2026-12-12). **Stránka Archetypy světů** `/archetypy/` je na webu (2026-12-13, rozbor „Srovnání archetypů — rozbor a návrh stránky“ v Claude Docs, https://claude.ai/artifact/XH87S2FiCjVgDBcyTcJPE5, odpovědi majitele; popis v CLAUDE.md). Otevřené: Moře v hlavičce majitel chtěl jen zkusit (rozhodnutí po prohlédnutí), model Charakteru světů (záložky polí, hodnoty × archetypy) může vyměnit, tečky přesahů v mřížce „zatím“. Třetí kolo připomínek týž den (znak poetiky proti atlasu i na stránce archetypu a v Poetice světů, pata souřadnic, řazení Charakteru, paměť hloubkou vlevo, oprava mediánu, příbuznost bez ztlumení a s nulami). Otevřené: majitel zvažoval i průměr vedle mediánu paměti; navrženo nechat jen medián, případně přidat geometrický průměr (průměr na logaritmické stupnici). Druhé kolo rozboru stránky archetypu /chapters/<id>/ (2026-12-13, Claude Docs „Stránka archetypu — druhé kolo rozboru“): dávky A–D hotové. Otevřené: úvodní odstavec v hlavičce rozhodnout po revizi kategorií s Gemini; telefon Fantasy 8 306 px (odhad v rozboru 5 700 se nenaplnil, nejvíc zabírá Podoba archetypu 1 440 px a putování 960 px). Páté kolo /archetypy/ (2026-12-13, rozbor „Archetypy světů — rozbor a cesta k dokonalosti“ v Claude Docs): v kostce, jádro příběhu a témata v Charakteru, oblouky přesahů, telefon se záložkami souřadnic a úspornými kartami; zamítnuté body v CLAUDE.md. Otevřené: umístění jmen krajů v hlavičce zkontrolovat okem majitele (počítá se automaticky). Otevřené: telefon Fantasy má asi 9 400 px jako dřív (obsahu je víc; rozbor sliboval polovinu, šlo by ještě zkrátit sbalením Sousedních archetypů a putování), práh odchylky 1,5 stupně, kdyby majitel chtěl řádek u víc světů.
+
+## Rozpracováno: poslední čtyři stránky a celá stavba webu (od 2026-12-14)
+
+Majitel: „hlavní kolečko máme hotové, zbývá Kontakt, Teoretické zázemí, O projektu a Vysvětlivky“, každá jiný žánr; po nich zamyslet se nad strukturou celého webu. Pořadí: Vysvětlivky → O atlasu → Teoretické zázemí → Kontakt → celá stavba.
+- **Vysvětlivky hotové (2026-12-14):** rozbor „Vysvětlivky — rozbor a návrhy“ v Claude Docs (https://claude.ai/artifact/W3VNPVoXGDhfm1qVVBzFC8), majitel schválil všechny dávky (popis v CLAUDE.md u `/notes/`). Otevřené: texty polí Charakteru napsal atlas („pak je dyžtak upravíme“); text o kánonu zůstává na konci beze změny (majitel nevěděl kam, atlas posoudil, že jako závěrečná výhrada patří na konec); odkazy „Co je …?“ na ostatních stránkách vedou dál na oddíly, šlo by je postupně přesměrovat přímo na hesla (třeba stupeň příbuznosti ve Srovnání na `#sourozenci`).
+- Dál: O atlasu.
 
 ## Rozpracováno: Témata (od 2026-12-12)
 

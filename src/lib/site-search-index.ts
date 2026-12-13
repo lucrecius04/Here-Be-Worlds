@@ -7,8 +7,7 @@ import { worlds, chapters, themeTaxonomy } from './worlds';
 import { TRAILS, trailSlug } from './trails';
 import { publishedEssayFor } from './trail-pages';
 import { uiT } from './i18n';
-import { noteFields, noteKinshipPillars, noteNarrationTerms } from '../../data/meta/notes';
-import axesMeta from '../../data/meta/axes.json';
+import { noteIndex } from './notes-index';
 import { MYSTERY_HOLDERS, MYSTERY_KINDS } from './triad-types';
 import { themePath } from './themes';
 import { NARR_FAMILIES, NARR_TECHNIQUES, narrTools } from './narrative-tools';
@@ -140,24 +139,15 @@ export function buildSearchEntries(): SearchEntry[] {
   const notes = both('notes.title');
   const term = (id: string, title: { cs: string; en: string }, anchor: string, keys = '') =>
     entries.push({ kind: 'term', id, title, sub: notes, href: `/notes/#${anchor}`, keys });
-  noteFields.forEach((f, i) => term(`field-${i}`, loc(f.term)!, 'charakter'));
+  // každé heslo vede přímo na svou kotvu (2026-12-14)
+  for (const e of noteIndex()) term(`note-${e.id}`, loc(e.term)!, e.id);
   term('coordinates', both('home.axesTitle'), 'stupnice', 'souřadnice coordinates profil světa world profile');
-  for (const axis of axesMeta.axes) {
-    const key = `map.name${axis.id.charAt(0).toUpperCase()}${axis.id.slice(1)}`;
-    const poles = [axis.left.cs, axis.left.en, axis.right.cs, axis.right.en].filter(Boolean).join(' · ');
-    term(`axis-${axis.id}`, both(key), 'stupnice', poles);
-  }
-  term('original-sin', both('card.originalSin'), 'triada', 'triáda triad');
-  term('central-dilemma', both('card.centralDilemma'), 'triada', 'triáda triad');
-  term('ultimate-mystery', both('card.ultimateMystery'), 'triada', 'triáda triad');
-  // Druhy tajemství a kdo drží mezeru (typy hříchů a dilemat vedou do Galerie triád přes stránku).
+  term('triad', both('notes.triadTitle'), 'triada', 'triáda triad jádro příběhu');
+  // Druhy tajemství a kdo drží mezeru vedou do Galerie triád, kde je jejich výklad.
   for (const x of [...MYSTERY_KINDS, ...MYSTERY_HOLDERS])
-    term(`triad-${x.id}`, loc(x.label)!, 'triada', 'tajemství mystery mezera gap mapa neznáma');
+    entries.push({ kind: 'term', id: `triad-${x.id}`, title: loc(x.label)!, sub: both('triads.title'), href: '/galerie-triad/#hlavni-tajemstvi', keys: 'tajemství mystery mezera gap' });
   term('narration', both('notes.narrationTitle'), 'poetika', 'poetika poetics vyprávění narration storytelling kruhy rings šest kruhů nástroje tools způsoby techniques');
-  noteNarrationTerms.forEach((n, i) => term(`narration-${i}`, loc(n.term)!, 'poetika', 'poetika poetics vyprávění narration kruhy rings'));
-  term('kinship', both('notes.kinshipTitle'), 'pribuznost', 'příbuznost kinship index sourozenci blízcí příbuzní spříznění vzdálení cizí');
-  noteKinshipPillars.forEach((p, i) => term(`pillar-${i}`, loc(p.term)!, 'pribuznost', 'pilíř pillar příbuznost'));
-  term('compass', both('notes.compassTitle'), 'kompas', 'kompas compass ladění otisk');
+  term('kinship', both('notes.kinshipTitle'), 'pribuznost', 'příbuznost kinship index pilíře pillars');
   term('canon', both('notes.canonTitle'), 'kanon', 'kánon canon výklad');
 
   const page = (id: string, title: { cs: string; en: string }, href: string, keys = '') =>

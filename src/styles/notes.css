@@ -1,13 +1,159 @@
-/* Vysvětlivky: rejstříkový seznam pojmů (štítek vlevo, výklad vpravo), oddíly dělené linkami. */
-/* Obsah oddílů: lepí se pod hlavičku, ať jde mezi oddíly přepínat i hluboko na stránce. */
+/* Vysvětlivky (/notes/) jako legenda atlasu (2026-12-14, rozbor „Vysvětlivky — rozbor a návrhy“):
+   heslo Brygadou jako ve Faktografii, výklad textovým písmem, vpravo značka tak, jak ji čtenář potká na webu.
+   Hlavička s rejstříkem A–Z, lepivý obsah oddílů, každé heslo má vlastní kotvu a po příchodu se krátce podbarví. */
+
+.notes-page {
+  --notes-term: 15rem;
+  --notes-mark: 7.5rem;
+  --notes-gap: 2.75rem;
+  /* barvy značek: dvě barvy archetypů a sedm barev archetypů (nastavuje stránka) */
+  --nm-a: var(--nm-a-l);
+  --nm-b: var(--nm-b-l);
+  --nm-c0: var(--nm-c0-l);
+  --nm-c1: var(--nm-c1-l);
+  --nm-c2: var(--nm-c2-l);
+  --nm-c3: var(--nm-c3-l);
+  --nm-c4: var(--nm-c4-l);
+  --nm-c5: var(--nm-c5-l);
+  --nm-c6: var(--nm-c6-l);
+}
+
+html[data-theme='dark'] .notes-page {
+  --nm-a: var(--nm-a-d);
+  --nm-b: var(--nm-b-d);
+  --nm-c0: var(--nm-c0-d);
+  --nm-c1: var(--nm-c1-d);
+  --nm-c2: var(--nm-c2-d);
+  --nm-c3: var(--nm-c3-d);
+  --nm-c4: var(--nm-c4-d);
+  --nm-c5: var(--nm-c5-d);
+  --nm-c6: var(--nm-c6-d);
+}
+
+/* ---------- hlavička: úvod vlevo, rejstřík A–Z vpravo ---------- */
+.notes-head {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  gap: 1.5rem 4rem;
+  align-items: start;
+}
+
+.notes-head .doc-lead {
+  max-width: 30rem;
+}
+
+.notes-head__essay {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+
+.notes-head__essay a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.notes-head__essay a:hover,
+.notes-head__essay a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.notes-az {
+  padding-top: 0.35rem;
+}
+
+.notes-az__title {
+  display: none;
+}
+
+.notes-az__label {
+  margin: 0 0 0.55rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--color-ink);
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+.notes-az__list {
+  columns: 3;
+  column-gap: 1.75rem;
+}
+
+.notes-az__group {
+  break-inside: avoid;
+  margin: 0 0 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.notes-az__group b {
+  display: inline-block;
+  min-width: 1.35rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.notes-az__group a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.notes-az__group a:hover,
+.notes-az__group a:focus-visible {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+/* plus v kroužku jako jinde na webu (otočí se v minus) */
+.notes-plus {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.notes-plus::before,
+.notes-plus::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.5rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+}
+
+.notes-plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+[aria-expanded='true'] > .notes-plus::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+/* ---------- obsah oddílů: lepí se pod hlavičku ---------- */
 .notes-toc {
   position: sticky;
   top: var(--site-header-height);
   z-index: 20;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.15rem 1.75rem;
-  margin: -1rem calc(-1 * var(--gutter)) 3.5rem;
+  gap: 0.15rem 1.6rem;
+  margin: -1rem calc(-1 * var(--gutter)) 3rem;
   padding: 0.35rem var(--gutter);
   background: var(--color-paper);
   border-bottom: 1px solid var(--color-line);
@@ -34,106 +180,315 @@
   border-bottom-color: var(--color-ink);
 }
 
+/* ---------- oddíl ---------- */
 .notes-section {
-  margin-bottom: 4rem;
-  scroll-margin-top: calc(var(--site-header-height) + 4.5rem);
+  margin-bottom: 4.5rem;
+  scroll-margin-top: calc(var(--site-header-height) + 3.75rem);
 }
 
-/* Na telefonu jeden řádek, který se dá posouvat do strany. */
-@media (max-width: 760px) {
-  .notes-toc {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .notes-toc::-webkit-scrollbar {
-    display: none;
-  }
-
-  .notes-toc a {
-    flex: none;
-  }
+.notes-section__title {
+  margin-bottom: 0.4rem;
 }
 
+/* úvod oddílu stojí ve sloupci výkladů: stránka má jednu levou hranu textu */
+.notes-section__intro,
+.notes-canon {
+  max-width: 40rem;
+  margin: 0 0 1.5rem calc(var(--notes-term) + var(--notes-gap));
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.notes-canon {
+  color: var(--color-ink);
+}
+
+.notes-canon p {
+  margin: 0 0 1rem;
+}
+
+.notes-section__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  margin: 1rem 0 0 calc(var(--notes-term) + var(--notes-gap));
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.notes-section__foot a,
+.notes-row__links a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.notes-section__foot a:hover,
+.notes-section__foot a:focus-visible,
+.notes-row__links a:hover,
+.notes-row__links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+/* mezinadpis skupiny: skutečný nadpis se silnou linkou, ne stejná kurzíva jako hesla */
+.notes-sub {
+  margin: 2.5rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 2px solid var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+/* ---------- hesla: název | výklad | značka ---------- */
 .notes-list {
   margin: 0;
   border-top: 1px solid var(--color-line);
 }
 
-.notes-list__row {
-  scroll-margin-top: calc(var(--site-header-height) + 4.5rem);
+.notes-sub + .notes-list {
+  margin-top: 0.6rem;
+}
+
+.notes-row {
+  scroll-margin-top: calc(var(--site-header-height) + 4rem);
   display: grid;
-  grid-template-columns: minmax(10rem, 16rem) minmax(0, 46rem);
-  gap: 0.5rem 3rem;
-  padding: 1.125rem 0;
+  grid-template-columns: var(--notes-term) minmax(0, 40rem) var(--notes-mark);
+  gap: 0.4rem var(--notes-gap);
+  padding: 0.9rem 0;
   border-bottom: 1px solid var(--color-line);
 }
 
-.notes-list__term {
-  padding-top: 0.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-  text-transform: uppercase;
+/* heslo, na které vede odkaz, se po příchodu krátce podbarví (jako heslo ve Faktografii) */
+.notes-row:target {
+  animation: notes-target 2.6s ease-out 1;
+}
+
+@keyframes notes-target {
+  0%,
+  35% {
+    background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    box-shadow: -0.75rem 0 0 color-mix(in srgb, var(--color-accent) 14%, transparent), 0.75rem 0 0 color-mix(in srgb, var(--color-accent) 14%, transparent);
+  }
+  100% {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+.notes-row__term {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--color-ink);
 }
 
-.notes-list__body {
-  margin: 0;
-}
-
-.notes-list__help {
-  margin: 0;
-  font-family: var(--font-text);
-  font-size: 1.125rem;
-  line-height: 1.55;
-}
-
-.notes-list__values {
-  margin: 0.5rem 0 0;
-  font-family: var(--font-sans);
+.notes-row__sub {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--font-label);
+  font-style: italic;
   font-size: 0.875rem;
-  line-height: 1.6;
+  font-weight: 400;
   color: var(--color-ink-muted);
 }
 
-.notes-list__more {
+.notes-row__body {
+  margin: 0;
+}
+
+.notes-row__help {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.notes-row__text,
+.notes-row__question {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.notes-row__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
   margin: 0.5rem 0 0;
   font-family: var(--font-sans);
   font-size: 0.875rem;
   font-weight: 500;
 }
 
-.notes-list__more a {
-  color: var(--color-accent);
+/* sloupec značek: vlasová linka vlevo jako okraj legendy, značka nahoře na střed */
+.notes-row__mark {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--color-line);
+}
+
+/* ---------- hodnoty polí: odkazy do atlasu s počtem světů ---------- */
+.notes-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 0 1.5rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+
+.notes-values li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  padding: 0.28rem 0;
+  border-bottom: 1px dotted var(--color-line);
+}
+
+.notes-values a {
+  color: var(--color-ink);
   text-decoration: none;
 }
 
-.notes-list__more a:hover,
-.notes-list__more a:focus-visible {
+.notes-values a:hover,
+.notes-values a:focus-visible {
+  color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 0.16em;
 }
 
-/* Legenda stupnice 1–5 jako pruh os: pět dílků, svítí jeden. */
+.notes-values__gloss {
+  grid-column: 1;
+  grid-row: 2;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+.notes-values__count {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+/* archetypy s čtverečkem v barvě archetypu */
+.notes-values li.has-hue {
+  --v-hue: var(--v-hue-l);
+}
+
+html[data-theme='dark'] .notes-values li.has-hue {
+  --v-hue: var(--v-hue-d);
+}
+
+.notes-values li.has-hue a::before {
+  content: '';
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.45rem;
+  background: var(--v-hue);
+}
+
+.notes-values--archetypes,
+.notes-values--societalOrder,
+.notes-values--sourceOfPower,
+.notes-values--perspective {
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+.notes-values__more {
+  display: none;
+}
+
+/* ---------- typy triády: název a příklad, výklad je v Galerii triád ---------- */
+.notes-types__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0 2rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.notes-types__list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.notes-types__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.notes-types__name:hover,
+.notes-types__name:focus-visible {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.notes-types__ex {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.notes-types__foot {
+  margin-top: 1rem;
+}
+
+.notes-holder-icon {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--color-ink);
+}
+
+/* ---------- stupnice 1–5 jako pruh souřadnic ---------- */
 .notes-scale {
   display: grid;
-  gap: 0.5rem;
-  margin: 1.75rem 0 0;
-  padding-left: calc(min(16rem, 30%) + 3rem);
+  gap: 0.45rem;
+  margin: 1.5rem 0 0 calc(var(--notes-term) + var(--notes-gap));
 }
 
 .notes-scale__row {
   display: grid;
-  grid-template-columns: 7rem 1.25rem minmax(0, 1fr);
+  grid-template-columns: 6.5rem 1.25rem minmax(0, 1fr);
   gap: 0.875rem;
   align-items: center;
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.95rem;
   color: var(--color-ink-muted);
 }
 
@@ -149,108 +504,485 @@
 }
 
 .notes-scale__cells i.is-on {
-  background: var(--color-accent);
+  background: var(--color-ink);
 }
 
 .notes-scale__value {
   font-family: var(--font-mono);
+  font-style: normal;
   font-size: 0.8125rem;
   color: var(--color-ink);
   text-align: center;
 }
 
-@media (max-width: 760px) {
-  .notes-list__row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.375rem;
+/* ---------- značky ---------- */
+.nm {
+  display: block;
+  width: 6rem;
+  height: auto;
+  overflow: visible;
+  color: var(--color-ink);
+}
+
+.nm--glyph {
+  width: 2.6rem;
+}
+
+.nm--glyph circle,
+.nm--glyph path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nm .nm-chip {
+  stroke: none;
+}
+
+.nm .nm-axis {
+  stroke: var(--color-ink-muted);
+  stroke-width: 1;
+}
+
+.nm .nm-band {
+  fill: color-mix(in srgb, var(--nm-a) 28%, transparent);
+}
+
+.nm .nm-solid {
+  fill: var(--nm-a);
+}
+
+.nm .nm-hollow {
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+  stroke-width: 1.2;
+}
+
+.nm .nm-cell {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 0.8;
+}
+
+.nm .nm-cell--bar {
+  fill: var(--color-bar);
+  stroke: none;
+}
+
+.nm .nm-cell--bar.is-on {
+  fill: var(--color-ink);
+}
+
+.nm .nm-you {
+  fill: var(--color-paper);
+  stroke: var(--color-gold-ink);
+  stroke-width: 1.6;
+}
+
+.nm .nm-you-line {
+  fill: none;
+  stroke: var(--color-gold-ink);
+  stroke-width: 1.3;
+  stroke-dasharray: 2 2;
+}
+
+/* Hlubina: bledé dějiny, sytá barva období her, rysky, klínek, spára */
+.nm .nm-pale {
+  fill: color-mix(in srgb, var(--nm-a) 26%, var(--color-paper));
+}
+
+.nm .nm-full {
+  fill: var(--nm-a);
+}
+
+.nm .nm-part polygon {
+  fill: var(--nm-a);
+}
+
+.nm .nm-paper {
+  stroke: var(--color-paper);
+  stroke-width: 1.2;
+}
+
+.nm .nm-crack,
+.nm .nm-crackh {
+  fill: var(--color-paper);
+}
+
+.nm .nm-seam {
+  stroke: var(--color-ink);
+  stroke-width: 2.4;
+}
+
+.nm .nm-surface,
+.nm .nm-now {
+  stroke: var(--color-ink);
+  stroke-width: 1.4;
+}
+
+.nm .nm-later {
+  fill: none;
+  stroke: var(--nm-a);
+  stroke-width: 1.4;
+  stroke-dasharray: 2.4 1.8;
+}
+
+.nm .nm-later-ring {
+  fill: var(--color-paper);
+  stroke: var(--nm-a);
+  stroke-width: 1.4;
+}
+
+.nm .nm-later-ring--full {
+  fill: var(--nm-a);
+}
+
+.nm .nm-hatch {
+  stroke: var(--nm-a);
+  stroke-width: 1;
+}
+
+.nm .nm-thread {
+  stroke: var(--nm-a);
+  stroke-width: 1;
+  stroke-dasharray: 1.2 2;
+}
+
+.nm .nm-myth {
+  fill: var(--color-paper);
+  stroke: var(--nm-a);
+  stroke-width: 1.3;
+}
+
+.nm .nm-cycle {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nm .nm-num {
+  font-family: var(--font-mono);
+  font-size: 6.5px;
+  fill: var(--color-ink-muted);
+}
+
+.nm .nm-break {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.1;
+}
+
+/* Poetika: znak kruhu a podpis (barvy jako na stránce Poetika světů) */
+.nm--ring path,
+.nm--ring line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-ink) 32%, transparent);
+  stroke-width: 1.2;
+}
+
+.nm--ring path.is-own-start {
+  stroke-dasharray: none;
+}
+
+.nm--ring path.is-active {
+  stroke: var(--color-ink);
+  stroke-width: 3.4;
+}
+
+.nm--sig {
+  width: 5rem;
+}
+
+.nm--sig path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  stroke-width: 1;
+}
+
+.nm--sig path.is-on {
+  stroke: var(--nm-a);
+}
+
+.nm--sig path.is-own-off {
+  stroke-dasharray: 1 1.6;
+}
+
+.nm .nm-emergent {
+  stroke: var(--color-gold-ink);
+  stroke-width: 2;
+}
+
+.nm .nm-mode--V {
+  fill: var(--color-ink);
+}
+
+.nm .nm-mode--I {
+  fill: color-mix(in srgb, var(--color-ink) 38%, transparent);
+}
+
+.nm .nm-mode--E {
+  fill: var(--color-gold-ink);
+}
+
+/* Příbuznost: vlákna a znak dvou kruhů */
+.nm .nm-thr {
+  stroke: var(--color-ink-muted);
+  stroke-width: 1.2;
+}
+
+.nm .nm-thread-thick {
+  stroke-width: 2.2;
+}
+
+.nm .nm-thread-dash {
+  stroke-dasharray: 4 2.4;
+}
+
+.nm .nm-thread-dot {
+  stroke-dasharray: 1 2.4;
+}
+
+.nm .nm-end--a,
+.nm .nm-kin--a {
+  fill: color-mix(in srgb, var(--nm-a) 30%, transparent);
+  stroke: var(--nm-a);
+  stroke-width: 1.4;
+}
+
+.nm .nm-end--b,
+.nm .nm-kin--b {
+  fill: color-mix(in srgb, var(--nm-b) 30%, transparent);
+  stroke: var(--nm-b);
+  stroke-width: 1.4;
+}
+
+.nm .nm-gold {
+  stroke: var(--color-gold-ink);
+  stroke-width: 1;
+}
+
+/* Moře: ostrovy, linky hloubky, kraj, plavba, proud */
+.nm .nm-land {
+  fill: color-mix(in srgb, var(--nm-c0) 22%, var(--color-paper));
+  stroke: var(--color-ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.nm .nm-land--soft {
+  stroke: var(--color-ink-muted);
+}
+
+.nm .nm-depth {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  stroke-width: 0.8;
+}
+
+.nm .nm-myth-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  stroke-width: 0.9;
+  stroke-dasharray: 1 2.2;
+}
+
+.nm .nm-region {
+  font-family: 'Cinzel Decorative', var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  fill: var(--nm-c0);
+}
+
+.nm .nm-route {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 1.6;
+}
+
+.nm .nm-stop {
+  stroke: var(--color-paper);
+  stroke-width: 1.4;
+}
+
+.nm .nm-voyage {
+  fill: none;
+  stroke: var(--color-gold-ink);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 3;
+  stroke-linecap: round;
+}
+
+.nm .nm-anchor circle,
+.nm .nm-anchor path {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.nm .nm-current {
+  fill: none;
+  stroke: color-mix(in srgb, var(--nm-a) 70%, transparent);
+  stroke-width: 1.4;
+  stroke-dasharray: 9 4;
+  stroke-linecap: round;
+}
+
+/* rytiny z Moře světů (vrak, příšera) */
+.nm-sg .sg-line,
+.nm-sg .sg-hair {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.nm-sg .sg-line {
+  stroke-width: 1.3;
+}
+
+.nm-sg .sg-hair {
+  stroke-width: 0.9;
+  stroke-opacity: 0.7;
+}
+
+.nm-sg .sg-fill,
+.nm-sg .sg-fill.sg-line {
+  fill: var(--color-paper);
+}
+
+.nm-sg .sg-dash {
+  stroke-dasharray: 2.2 1.8;
+}
+
+.nm-sg .sg-ink,
+.nm-sg .sg-hue {
+  fill: var(--color-ink);
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1100px) {
+  .notes-page {
+    --notes-term: 12rem;
+    --notes-gap: 2rem;
   }
 
-  .notes-scale {
-    padding-left: 0;
+  .notes-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- telefon ---------- */
+@media (max-width: 760px) {
+  .notes-page {
+    --notes-term: 0rem;
+    --notes-gap: 0rem;
+  }
+
+  .notes-toc {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+
+  .notes-toc::-webkit-scrollbar {
+    display: none;
+  }
+
+  .notes-toc a {
+    flex: none;
   }
 
   .notes-section {
     margin-bottom: 3rem;
   }
-}
 
-.notes-section__intro {
-  margin-bottom: 1.5rem;
-}
+  .notes-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 1rem;
+  }
 
-.notes-section__sub {
-  margin: 2rem 0 0.625rem;
-}
+  .notes-row__term {
+    grid-column: 1;
+    grid-row: 1;
+  }
 
-.notes-section__foot {
-  margin-top: 1rem;
-}
+  .notes-row__body {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 
-/* Stupeň příbuznosti: pět kosočtverců jako ve srovnání. */
-.notes-list__term--kin {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
+  .notes-row__mark {
+    grid-column: 2;
+    grid-row: 1;
+    padding-left: 0;
+    border-left: 0;
+  }
 
-.notes-kin {
-  display: inline-flex;
-  gap: 4px;
-  flex: none;
-}
+  .nm {
+    width: 4.25rem;
+  }
 
-.notes-kin i {
-  width: 7px;
-  height: 7px;
-  transform: rotate(45deg);
-  border: 1px solid var(--color-ink-muted);
-}
+  .nm--glyph {
+    width: 2rem;
+  }
 
-.notes-kin i.is-on {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-}
+  .notes-values.is-clamped li:nth-child(n + 7) {
+    display: none;
+  }
 
-.notes-list__poles {
-  display: block;
-  margin-top: 0.25rem;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--color-ink-muted);
-}
+  .notes-values__more {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+    padding: 0.2rem 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    cursor: pointer;
+  }
 
-/* Triáda: typy z Galerie triád a Mapy neznáma */
-.notes-section__intro--after {
-  margin: 2.5rem 0 0;
-}
+  .notes-az {
+    padding-top: 0;
+  }
 
-.notes-list__term--icon {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding-top: 0.125rem;
-}
+  .notes-az__title {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.25rem 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
 
-.notes-holder-icon {
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--color-ink);
-}
+  .notes-az__label {
+    display: none;
+  }
 
+  .notes-az:not(.is-open) .notes-az__list {
+    display: none;
+  }
 
-/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
-   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
-.notes-list__term {
-  font-family: var(--font-label);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.notes-list__term {
-  font-size: 0.99rem;
+  .notes-az__list {
+    margin-top: 0.6rem;
+    columns: 1;
+  }
 }

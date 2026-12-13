@@ -23,7 +23,7 @@ describe('hledání v hlavičce', () => {
 
   it('najde téma, pojem i stránku', () => {
     expect(top('bohove', 'theme')).toBe('gods');
-    expect(top('prvotni hrich', 'term')).toBe('original-sin');
+    expect(top('prvotni hrich', 'term')).toBe('note-prvotni-hrich');
     expect(top('mapa', 'page')).toBe('map');
   });
 
