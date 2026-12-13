@@ -191,7 +191,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
                         return (
                           <p className="ch-poetics__line">
                             {over.length
-                              ? fill('narrPage.archOver', { rings: joinList(over.map((k) => t(poetics.rings[k], locale)), locale) })
+                              ? fill(over.length > 1 ? 'narrPage.archOverMany' : 'narrPage.archOver', { rings: joinList(over.map((k) => t(poetics.rings[k], locale)), locale) })
                               : uiT('narrPage.archOverNone', locale)}{' '}
                             {fill('narrPage.archOwn', { c: own, z, n: poetics.total })}
                           </p>

@@ -1495,7 +1495,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                 <ShareGlyph counts={a.counts} own={ownFrom} titles={titles} atlas={archAtlas} />
                 <p className="nv-arch__line">
                   {over.length
-                    ? fill(uiT('narrPage.archOver', locale), { rings: joinList(over.map((k) => ringName(rings[k].id)), locale) })
+                    ? fill(uiT(over.length > 1 ? 'narrPage.archOverMany' : 'narrPage.archOver', locale), { rings: joinList(over.map((k) => ringName(rings[k].id)), locale) })
                     : uiT('narrPage.archOverNone', locale)}
                 </p>
                 <p className="nv-arch__line">

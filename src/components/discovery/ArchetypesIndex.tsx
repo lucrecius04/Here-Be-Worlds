@@ -51,19 +51,28 @@ function AxisCell({ mean, min, max, atlas }: { mean: number; min: number; max: n
   );
 }
 
-/** Pata stupnice: čísla 1 a 5 na koncích a průměr atlasu číslem na svém místě (2026-12-13, majitel). */
-function AxisFoot({ atlas, label }: { atlas: number; label: string }) {
+/** Čísla 1 a 5 na koncích stupnice (pata souřadnic). */
+function AxisEnds() {
   const x = (v: number) => 8 + ((v - 1) / 4) * 104;
   return (
-    <svg className="ar-axis ar-axis--foot" viewBox="0 0 120 24" aria-hidden="true">
-      <text x={x(1)} y={9} className="ar-axis__end">
+    <svg className="ar-axis ar-axis--ends" viewBox="0 0 120 12" aria-hidden="true">
+      <text x={x(1)} y={9}>
         1
       </text>
-      <text x={x(5)} y={9} className="ar-axis__end">
+      <text x={x(5)} y={9}>
         5
       </text>
-      <line className="ar-axis__atlas" x1={x(atlas)} x2={x(atlas)} y1={0} y2={11} />
-      <text x={x(atlas)} y={22} className="ar-axis__atlasnum">
+    </svg>
+  );
+}
+
+/** Průměr atlasu číslem na svém místě, na samostatném řádku pod čísly stupnice. */
+function AxisAtlas({ atlas, label }: { atlas: number; label: string }) {
+  const x = (v: number) => 8 + ((v - 1) / 4) * 104;
+  return (
+    <svg className="ar-axis ar-axis--atlas" viewBox="0 0 120 18" aria-label={label}>
+      <line className="ar-axis__atlas" x1={x(atlas)} x2={x(atlas)} y1={0} y2={5} />
+      <text x={x(atlas)} y={15}>
         {label}
       </text>
     </svg>
@@ -148,7 +157,33 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
         : v >= 1e6
           ? `${v / 1e6} ${locale === 'cs' ? 'mil.' : 'm'}`
           : v.toLocaleString(locale === 'cs' ? 'cs-CZ' : 'en-GB');
-  const [hoverWorld, setHoverWorld] = useState<string | null>(null);
+  // najetí na řádek paměti: světy u kurzoru (husté shluky, např. Fantasy kolem 3 000 let, se jinak nedaly trefit);
+  // klik na jeden svět ho otevře, na shluk ukáže výběr (2026-12-13, majitel)
+  const [memHover, setMemHover] = useState<{ row: string; ids: string[] } | null>(null);
+  const [memPick, setMemPick] = useState<{ row: string; ids: string[]; x: number } | null>(null);
+  const memNear = (list: ArchetypesPageData['cards'][number]['memory'], x: number) => {
+    const xs = list.map((m) => ({ id: m.id, x: m.years > 0 ? mx(m.years) : mythPad / 2 - 2 }));
+    const hits = xs.filter((p) => Math.abs(p.x - x) <= 7);
+    if (hits.length) return hits.map((p) => p.id);
+    const best = xs.reduce<{ id: string; d: number } | null>((b, p) => {
+      const d = Math.abs(p.x - x);
+      return d <= 14 && (!b || d < b.d) ? { id: p.id, d } : b;
+    }, null);
+    return best ? [best.id] : [];
+  };
+  useEffect(() => {
+    if (!memPick) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMemPick(null);
+    const onDown = (e: PointerEvent) => {
+      if (!(e.target as Element).closest?.('.ar-mem__pick, .ar-mem__track svg')) setMemPick(null);
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onDown);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onDown);
+    };
+  }, [memPick]);
 
   // ---------- Příbuznost: mřížka 7 × 7, výpis vedle; klik políčko zastaví (jako mřížka témat)
   const cellOf = useMemo(() => new Map(data.kin.map((c) => [`${c.a}|${c.b}`, c])), [data.kin]);
@@ -310,26 +345,34 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                 <div className="ar-card__facts">
                 {c.poetics ? (
                   <p className="ar-card__typical">
-                    <span className="ar-card__label">{uiT('archetypesPage.poetics', locale)}</span>
                     {(() => {
                       const over = overRings(c.poetics, data.poeticsAtlas);
-                      return over.length
-                        ? fill('archetypesPage.poeticsOver', { rings: joinList(over.map((k) => t(data.rings[k], locale)), locale) })
-                        : uiT('archetypesPage.poeticsNone', locale);
+                      if (!over.length) return <span className="ar-card__plain">{uiT('archetypesPage.poeticsNone', locale)}</span>;
+                      return (
+                        <>
+                          <span className="ar-card__label">{uiT(over.length > 1 ? 'archetypesPage.poeticsOverMany' : 'archetypesPage.poeticsOver', locale)}</span>
+                          {joinList(over.map((k) => t(data.rings[k], locale)), locale)}
+                        </>
+                      );
                     })()}
                   </p>
                 ) : null}
-                {c.typical.length ? (
-                  <p className="ar-card__typical">
-                    <span className="ar-card__label">{uiT('archetypesPage.typical', locale)}</span>
-                    {c.typical.map((o, k) => (
-                      <Fragment key={o.href}>
-                        {k ? <span aria-hidden="true">, </span> : null}
-                        <a href={withBase(base, o.href)}>{t(o.label, locale)}</a>
-                      </Fragment>
-                    ))}
-                  </p>
-                ) : null}
+                {/* Typické po druzích: Typické téma, Typické dilema… (2026-12-13, majitel) */}
+                {(['theme', 'sin', 'dilemma', 'mystery', 'poetics'] as const).map((part) => {
+                  const items = c.typical.filter((o) => o.part === part);
+                  if (!items.length) return null;
+                  return (
+                    <p key={part} className="ar-card__typical">
+                      <span className="ar-card__label">{uiT(`archetypesPage.typical_${part}${items.length > 1 ? 's' : ''}`, locale)}</span>
+                      {items.map((o, k) => (
+                        <Fragment key={o.href}>
+                          {k ? <span aria-hidden="true">, </span> : null}
+                          <a href={withBase(base, o.href)}>{t(o.label, locale)}</a>
+                        </Fragment>
+                      ))}
+                    </p>
+                  );
+                })}
                 </div>
               </div>
             </li>
@@ -404,13 +447,22 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
               })}
             </div>
           ))}
-          <div className="ar-axes__row ar-axes__foot" role="row">
-            <span role="rowheader" className="ar-axes__name ar-axes__footname">
+          {/* pata: čísla stupnice pod sebou s archetypy, pod nimi zvlášť průměr atlasu (2026-12-13, majitel) */}
+          <div className="ar-axes__row ar-axes__foot" role="row" aria-hidden="true">
+            <span />
+            {AXIS_KEYS.map((k) => (
+              <span key={k} className="ar-axes__cell">
+                <AxisEnds />
+              </span>
+            ))}
+          </div>
+          <div className="ar-axes__row ar-axes__atlasrow" role="row">
+            <span role="rowheader" className="ar-axes__footname">
               {uiT('archetypesPage.axesAtlasRow', locale)}
             </span>
             {AXIS_KEYS.map((k) => (
               <span key={k} role="cell" className="ar-axes__cell">
-                <AxisFoot atlas={data.atlasMean[k]} label={nf(data.atlasMean[k])} />
+                <AxisAtlas atlas={data.atlasMean[k]} label={nf(data.atlasMean[k])} />
               </span>
             ))}
           </div>
@@ -441,10 +493,13 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                       </p>
                     );
                   })}
-                <p className="ar-axes-phone__row ar-axes-phone__foot">
-                  <span>{uiT('archetypesPage.axesAtlasRow', locale)}</span>
-                  <AxisFoot atlas={data.atlasMean[k]} label={nf(data.atlasMean[k])} />
+                <p className="ar-axes-phone__row ar-axes-phone__foot" aria-hidden="true">
                   <span />
+                  <AxisEnds />
+                </p>
+                <p className="ar-axes-phone__row ar-axes-phone__atlas">
+                  <span>{uiT('archetypesPage.axesAtlasRow', locale)}</span>
+                  <AxisAtlas atlas={data.atlasMean[k]} label={nf(data.atlasMean[k])} />
                 </p>
               </div>
             );
@@ -456,8 +511,12 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
       <section className="th-section ar-char-wrap" aria-labelledby="ar-char">
         <h2 className="th-section__title th-band" id="ar-char">
           {uiT('archetypesPage.character', locale)}
+          <a className="ar-band__go" href={withBase(base, '/notes/#charakter')}>
+            {uiT('archetypesPage.characterHelp', locale)}
+          </a>
         </h2>
         <div className="ar-char__bar">
+          <span className="ar-char__barlabel">{uiT('archetypesPage.characterField', locale)}</span>
           <div className="ar-char__tabs" role="tablist" aria-label={uiT('archetypesPage.characterField', locale)}>
             {data.character.map((f) => (
               <button key={f.field} type="button" role="tab" aria-selected={f.field === field} className={f.field === field ? 'is-on' : undefined} onClick={() => setField(f.field)}>
@@ -554,47 +613,90 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                   {tickLabel(v)}
                 </text>
               ))}
+              <text x={memW - 18} y={20} className="ar-mem__now-label">
+                {uiT('archetypesPage.memoryNow', locale)}
+              </text>
               <text x={4} y={20} className="ar-mem__myth-label">
                 {uiT('archetypesPage.memoryMythShort', locale)}
               </text>
             </svg>
             </span>
           </div>
-          {cards.map((c) => (
+          {cards.map((c) => {
+            const near = memHover && memHover.row === c.id ? memHover.ids : [];
+            const picked = memPick && memPick.row === c.id ? memPick : null;
+            const named = c.memory.filter((m) => near.includes(m.id));
+            return (
             <div key={c.id} className={`ar-mem__row${active === c.id ? ' is-on' : ''}`} style={hueVars(c.accent)} onMouseEnter={() => setActive(c.id)} onMouseLeave={() => setActive(null)}>
               <span className="ar-mem__name">
                 <a href={withBase(base, `/hlubina-casu/?archetyp=${c.id}`)}>{shortOf(c.id)}</a>
                 <span className="ar-mem__median">{t(c.medianLabel, locale)}</span>
               </span>
-              <svg viewBox={`0 0 ${memW} 44`} role="img" aria-label={fill('archetypesPage.memoryMedianOf', { x: shortOf(c.id), d: t(c.medianLabel, locale) })}>
+              <span className="ar-mem__track">
+              <svg
+                viewBox={`0 0 ${memW} 44`}
+                role="img"
+                aria-label={fill('archetypesPage.memoryMedianOf', { x: shortOf(c.id), d: t(c.medianLabel, locale) })}
+                className={near.length ? 'is-pointing' : undefined}
+                onMouseMove={(e) => {
+                  const ids = memNear(c.memory, e.clientX - e.currentTarget.getBoundingClientRect().left);
+                  setMemHover(ids.length ? { row: c.id, ids } : null);
+                }}
+                onMouseLeave={() => setMemHover(null)}
+                onClick={(e) => {
+                  const x = e.clientX - e.currentTarget.getBoundingClientRect().left;
+                  const ids = memNear(c.memory, x);
+                  if (ids.length === 1) window.location.href = withBase(base, `/worlds/${ids[0]}/`);
+                  else if (ids.length > 1) setMemPick({ row: c.id, ids, x });
+                }}
+              >
                 {ticks.map((v) => (
                   <line key={v} className="ar-mem__grid" x1={mx(v)} x2={mx(v)} y1={0} y2={44} />
                 ))}
+                <line className="ar-mem__now" x1={memW - 18} x2={memW - 18} y1={4} y2={40} />
                 <line className="ar-mem__atlas" x1={mx(data.atlasMedian)} x2={mx(data.atlasMedian)} y1={0} y2={44} />
                 {c.memory.map((m) =>
                   m.years > 0 ? (
-                    <a key={m.id} href={withBase(base, `/worlds/${m.id}/`)} onMouseEnter={() => setHoverWorld(m.id)} onMouseLeave={() => setHoverWorld(null)}>
+                    <a key={m.id} href={withBase(base, `/worlds/${m.id}/`)} onFocus={() => setMemHover({ row: c.id, ids: [m.id] })} onBlur={() => setMemHover(null)}>
                       <title>{`${t(m.title, locale)}: ${t(m.label, locale)}`}</title>
-                      <rect className="ar-mem__hit" x={mx(m.years) - 8} y={0} width={16} height={44} />
-                      <line className={`ar-mem__world${hoverWorld === m.id ? ' is-on' : ''}`} x1={mx(m.years)} x2={mx(m.years)} y1={12} y2={32} />
+                      <line className={`ar-mem__world${near.includes(m.id) ? ' is-on' : ''}`} x1={mx(m.years)} x2={mx(m.years)} y1={12} y2={32} />
                     </a>
                   ) : (
-                    <a key={m.id} href={withBase(base, `/worlds/${m.id}/`)}>
+                    <a key={m.id} href={withBase(base, `/worlds/${m.id}/`)} onFocus={() => setMemHover({ row: c.id, ids: [m.id] })} onBlur={() => setMemHover(null)}>
                       <title>{`${t(m.title, locale)}: ${uiT('archetypesPage.memoryMyth', locale)}`}</title>
-                      <circle className="ar-mem__myth" cx={mythPad / 2 - 2} cy={22} r={5.5} />
+                      <circle className={`ar-mem__myth${near.includes(m.id) ? ' is-on' : ''}`} cx={mythPad / 2 - 2} cy={22} r={5.5} />
                     </a>
                   ),
                 )}
                 {c.median > 0 ? <path className="ar-mem__median-mark" d={`M${mx(c.median)} 12l9 10l-9 10l-9 -10z`} /> : null}
               </svg>
+              {picked ? (
+                <span className="ar-mem__pick" style={{ left: `${Math.min(Math.max(picked.x, 90), memW - 90)}px` }} role="dialog" aria-label={shortOf(c.id)}>
+                  <button type="button" className="ar-mem__pickclose" onClick={() => setMemPick(null)} aria-label={uiT('archetypesPage.kinUnpin', locale)}>
+                    ×
+                  </button>
+                  {c.memory
+                    .filter((m) => picked.ids.includes(m.id))
+                    .map((m) => (
+                      <a key={m.id} href={withBase(base, `/worlds/${m.id}/`)}>
+                        <span>{t(m.title, locale)}</span>
+                        <span className="ar-mem__pickyears">{m.years > 0 ? t(m.label, locale) : uiT('archetypesPage.memoryMyth', locale)}</span>
+                      </a>
+                    ))}
+                </span>
+              ) : null}
+              </span>
               <span className="ar-mem__hover" aria-live="polite">
-                {(() => {
-                  const m = c.memory.find((x) => x.id === hoverWorld);
-                  return m ? `${t(m.title, locale)}: ${t(m.label, locale)}` : '';
-                })()}
+                {named.length
+                  ? joinList(
+                      named.map((m) => `${t(m.title, locale)} ${m.years > 0 ? t(m.label, locale) : uiT('archetypesPage.memoryMyth', locale)}`),
+                      locale,
+                    )
+                  : ''}
               </span>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

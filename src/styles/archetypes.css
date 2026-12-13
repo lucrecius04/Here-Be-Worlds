@@ -1213,37 +1213,6 @@ html[data-theme='dark'] .ar-page * {
   margin: 0 auto;
 }
 
-/* pata: čísla 1 a 5 a průměr atlasu */
-.ar-axes__foot {
-  border-bottom: 0;
-  border-top: 2px solid var(--color-ink);
-  margin-top: -1px;
-  padding: 0.15rem 0 0.25rem;
-}
-
-.ar-axes__footname {
-  font-family: var(--font-label);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 0.9375rem;
-  color: var(--color-ink-muted);
-}
-
-.ar-axis--foot {
-  overflow: visible;
-}
-
-.ar-axis--foot text {
-  font: 400 8px var(--font-mono);
-  font-variant-numeric: lining-nums tabular-nums;
-  text-anchor: middle;
-  fill: var(--color-ink-muted);
-}
-
-.ar-axis--foot .ar-axis__atlasnum {
-  fill: var(--color-ink);
-}
-
 /* řazení hodnot charakteru */
 .ar-char__bar {
   display: flex;
@@ -1323,4 +1292,207 @@ html[data-theme='dark'] .ar-page * {
   .ar-axes-phone__foot > span:last-child {
     display: none;
   }
+}
+
+/* ---------- Čtvrté kolo připomínek (2026-12-13, majitel) ---------- */
+.ar-card__plain {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+/* pata souřadnic: čísla 1 a 5 pod stupnicí, pod nimi zvlášť řádek Průměr atlasu */
+.ar-axes__foot {
+  border-bottom: 0;
+  border-top: 2px solid var(--color-ink);
+  margin-top: -1px;
+  padding-top: 0.2rem;
+}
+
+.ar-axes__atlasrow {
+  align-items: end;
+  border-bottom: 0;
+  padding: 0.1rem 0 0.4rem;
+}
+
+.ar-axes__footname {
+  padding-left: calc(0.6rem + 3px);
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1;
+  color: var(--color-ink-muted);
+}
+
+.ar-axis--ends,
+.ar-axis--atlas {
+  overflow: visible;
+}
+
+.ar-axis--ends text {
+  font: 400 7.5px var(--font-mono);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-anchor: middle;
+  fill: var(--color-ink-muted);
+}
+
+.ar-axis--atlas text {
+  font: italic 600 10px var(--font-display);
+  font-variant-numeric: lining-nums;
+  text-anchor: middle;
+  fill: var(--color-ink);
+}
+
+/* charakter: volba pole a řazení na vlastní ploše, tabulka pod ní */
+.ar-char__bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.6rem 1.5rem;
+  margin: 0 0 2.25rem;
+  padding: 0.85rem 1.1rem 0.9rem;
+  background: color-mix(in srgb, var(--color-band) 70%, var(--color-paper));
+  border-top: 2px solid var(--color-ink);
+}
+
+.ar-char__barlabel {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+/* paměť: přítomnost na pravém konci, výběr ve shluku */
+.ar-mem__track {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.ar-mem__track svg {
+  cursor: default;
+}
+
+.ar-mem__track svg.is-pointing {
+  cursor: pointer;
+}
+
+.ar-mem__track svg a {
+  pointer-events: none;
+}
+
+.ar-mem__now {
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.ar-mem__scale .ar-mem__now-label {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 13px;
+  fill: var(--color-ink);
+}
+
+.ar-mem__myth.is-on {
+  stroke-width: 3;
+}
+
+.ar-mem__pick {
+  position: absolute;
+  top: calc(100% - 0.35rem);
+  z-index: 5;
+  transform: translateX(-50%);
+  display: grid;
+  min-width: 13rem;
+  padding: 0.55rem 0.75rem 0.6rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink);
+  border-top: 3px solid var(--ar-hue);
+}
+
+.ar-mem__pick a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 1.4rem 0.3rem 0;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.ar-mem__pick a:last-child {
+  border-bottom: 0;
+}
+
+.ar-mem__pick a:hover,
+.ar-mem__pick a:focus-visible {
+  color: var(--color-accent);
+}
+
+.ar-mem__pickyears {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.ar-mem__pickclose {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.35rem;
+  padding: 0 0.2rem;
+  border: 0;
+  background: none;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .ar-char__bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .ar-axes-phone__foot {
+    border-top: 1px solid var(--color-ink);
+    border-bottom: 0;
+    padding: 0.15rem 0 0;
+  }
+
+  .ar-axes-phone__atlas {
+    align-items: end;
+    border-bottom: 0;
+    padding-top: 0;
+  }
+
+  .ar-axes-phone__atlas > span:first-child {
+    padding-left: calc(0.5rem + 3px);
+    font-family: var(--font-label);
+    font-style: italic;
+    font-size: 0.8125rem;
+    color: var(--color-ink-muted);
+  }
+}
+
+@media (min-width: 901px) {
+  .ar-char__bar {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .ar-char__sort {
+    grid-column: 2;
+    padding-top: 0.55rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+  }
+}
+
+.ar-mem__now {
+  stroke: color-mix(in srgb, var(--color-ink) 70%, transparent);
 }
