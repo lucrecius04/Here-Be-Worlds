@@ -72,7 +72,7 @@ Pokud však Corvo zvolí cestu milosrdenství a Nízkého chaosu, odhalí hra ir
 
 Jakmile je však Burrows svržen a Corvo se po oslavě v hospodě uloží ke spánku, udeří druhá zrada: vůdci Věrných (Havelock, Pendleton a Martin) dostanou strach, že až Emily vyroste, nechá je popravit za spoluúčast na převratu, a zatouží vládnout sami jako noví regenti. Otráví proto Corvovo pití! Věrný převozník Samuel však polomrtvého Corva místo do hrobu naloží do člunu a pustí ho po řece. Corvo se probere v Zatopené čtvrti v doupěti císařovnina vraha Dauda, v závěrečném střetu Dauda porazí (a podle oficiálního kánonu mu daruje život a nechá ho odejít), načež se vrátí na ostrovní maják Kingsparrow, zúčtuje se zrádnými Věrnými a zachrání malou Emily. Mor je s pomocí Sokolova a Piera vyléčen a na trůn usedá mladá císařovna Emily Kaldwinová se svým otcem Corvem po boku.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Nejpozoruhodnějším předmětem v rukou Corva je Srdce (The Heart) – mechanicky upravené, stále bijící lidské srdce, které mu v úvodu daruje Cizinec a které slouží k hledání run. Když Corvo Srdce v dlani zmáčkne a namíří s ním na jakéhokoliv člověka na ulici nebo na prázdný kout místnosti, ozve se v jeho hlavě tichý, melancholický ženský hlas, který odhalí nejhlubší tajemství daného člověka (např. že strážný dole u brány v noci pláče pro mrtvého bratra, nebo že šlechtična tráví své sluhy). Tento hlas nepatří Cizinci: Srdce v sobě nese duši zavražděné císařovny Jessamine Kaldwinové. Corvo tak celou cestu za záchranou dcery nosí v levé ruce doslova bijící srdce své zavražděné lásky.
 
@@ -153,7 +153,7 @@ Billie Lurk stojí s obnaženým nožem před bezbranným bohem a má před sebo
 
 Ať už však Cizinec zemře, nebo odejde jako smrtelník, následek pro samotný svět je drtivý a nečekaný: Prázdnota tím nezanikla – pouze přišla o svého jediného správce a filtr. Dosud to byl právě Cizinec, kdo rozhodoval o tom, komu propůjčí kapku magie; nyní, když je trůn v Prázdnotě prázdný, začíná syrová, nekontrolovaná energie Prázdnoty trhat stěny našeho světa napřímo a prosakovat do náhodných lidí i míst po celé planetě…
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Nejodvážnějším kánonickým propojením v moderní tvorbě studia Arkane bylo oficiální potvrzení z roku 2022, že jejich oceňovaná časová akce Deathloop (2021) se odehrává v tomtéž vesmíru jako sága Dishonored – jen přibližně o sto let v budoucnosti po událostech Death of the Outsider! Ostrov Blackreef v Deathloopu, kde uvízli zabijáci Colt a Julianna v nekonečné čtyřiadvacetihodinové časové smyčce, je odlehlým severním ostrovem s tyvijskou rybářskou vesnicí, na němž kdysi experimentovala tyvijská armáda. Nadpřirozené schopnosti (Slabs a Trinkets), kterými postavy v Deathloopu disponují (přičemž schopnost Shift je přesnou kopií Corvova Blinku a Nexus kopií Emilyina Domina), už neuděluje žádný Cizinec – vznikají z divoké, neřízené časoprostorové anomálie, která tryská ze země přesně proto, že Billie Lurk před sto lety odstranila Cizince a nechala Prázdnotu bez pána, a v poslední scéně hry postavy vytáhnou z trezoru dvě autentické starožitné pistole na velrybí olej přímo z Dunwallu.
 
@@ -284,11 +284,11 @@ Sága obsahuje dva zásadní zvraty – jeden politický v prvním díle a jeden
 
 Největší mezerou v kánonu je otázka pravdivosti původu čarodějnice Delilah (zda skutečně byla nemanželskou dcerou císaře Euhorna a sestrou Jessamine), tajemství divokého kontinentu Pandyssia a stav světa po odstranění Cizince. Existují dva hlavní výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Je Delilah skutečnou Kaldwinovou, nebo lhářkou:** Delilah v Dishonored 2 vezme hráče do své vzpomínky v Prázdnotě a ukáže mu své dětství v paláci, kde malá Jessamine rozbila vázu a svedla to na ni. V celé hře však neexistuje jediný nezávislý historický důkaz (ani v tajných denících samotného císaře či Sokolova), který by její příbuzenství potvrzoval; naopak zmáčknutí Srdce (duše Jessamine) naznačuje pochybnosti. Část teoretiků proto tvrdí, že Delilah trpěla bludnou poruchou: své královské dětství si ve své nenávisti k bohatým prostě vysnila a v Prázdnotě tuto lež zhmotnila tak silně, až jí sama uvěřila.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Důsledky světa bez Cizince (Propojení s Deathloop):** Vysvobozením Cizince na konci Death of the Outsider nezmizela magie ze světa, ale zmizel její arbitr. Prázdnota se stala divokým přírodním živlem, který začíná samovolně pronikat do fyzického světa v podobě časoprostorových trhlin – což přímo vysvětluje zrození časové smyčky na ostrově Blackreef ve hře Deathloop o sto let později.
 

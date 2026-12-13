@@ -329,19 +329,19 @@ Největší záměrnou mezerou v mytologii Svatyně je skutečná povaha svobodn
 
 **Existuje ve Svatyni vůbec svobodná vůle?** Archanděl osudu Itherael nedokáže číst budoucnost lidí ve svém Svitku osudu, protože lidé nejsou čistým produktem Anua. Nabízejí se dva výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Optimistický (Tyraelův):** Lidstvo jako jediné ve vesmíru disponuje skutečnou svobodnou vůlí a může si v každém okamžiku vybrat mezi světlem a temnotou.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Deterministický (Lilithin a Malthaelův):** Lidé jsou jen genetickým kolbištěm dvou nesmiřitelných esencí a bez vnější kontroly nevyhnutelně sklouznou buď k sebezničujícímu chaosu, nebo k tyranii.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Kam zmizel Nephalem z Diabla III?** Na konci Reaper of Souls Tyrael s hrůzou přemýšlí, co se stane, až neporazitelný Nephalem propadne zkáze. V Diablu IV (o 50 let později) však po tomto polobohu není ani vidu, ani slechu a nový hrdina (Wanderer) je opět jen zranitelný smrtelník. Komunita i lore pracují se třemi teoriemi: buď moc Nephalem šla ruku v ruce jen s jednou konkrétní generací po výbuchu hory Arreat, nebo se Nephalem uchýlil do ústraní, případně jeho existenci střeží v utajení nekromanti.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Kdo je skutečně Trag'Oul?** Tajemný kosterní drak z hvězd, kterého uctívá Rathma a nekromanti jako strážce Rovnováhy (The Balance), nepatří ani k Anuovi, ani k Tathametovi. Zůstává otevřené, zda jde o vedlejší produkt stvoření Svatyně, nebo o důkaz, že mimo Věčný konflikt existují ve vesmíru ještě mnohem starší kosmické entity.
 

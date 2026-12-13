@@ -352,15 +352,15 @@ Hráč i postavy celá desetiletí žili v domnění, že Gordon Freeman je nena
 
 Největší vypravěčskou mezerou, která drží fanoušky v napětí už od roku 1998, je pravá podstata, původ a motivace G-Mana a jeho záhadných „zaměstnavatelů“ (Employers). Kánon úmyslně neposkytuje žádnou přímou odpověď na to, kdo tato bytost je, proč vystupuje v podobě úředníka s kufříkem a o co přesně v konfliktu mezi lidstvem a impériem Combine usiluje. Kolem této mezery se vyvinuly tři hlavní výkladové proudy:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie interdimenzionálních žoldnéřů a makléřů:** Nejrozšířenější výklad opírající se o doslovné G-Manovy dialogy tvrdí, že G-Man je vyslancem koalice vysoce vyspělých civilizací, které se obávají expanze Combine, ale nechtějí s impériem vstoupit do přímé války. Místo toho využívají lokální druhy (jako je lidstvo) k vedení zástupných opotřebovávacích válek a G-Man funguje jako krizový manažer, který na šachovnici rozmisťuje klíčové figury (Freemana, Shepharda, Alyx) podle aktuální poptávky.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie vylíhnutého Shu'ulathoi (vycházející z textů BreenGrub):** Podle této teorie, opřené o mimoherní zápisky scenáristy Marca Laidlawa, mají Combine Advisors (Shu'ulathoi) schopnost v dospělém, metamorfovaném stádiu nabývat jakékoli podoby a psychicky manipulovat realitou. G-Man by tak mohl být dospělým, svobodným jedincem rasy Shu'ulathoi, který unikl zotročení ze strany Combine a ze stínů vede odboj za osvobození svého zotročeného druhu v larválním stádiu.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Meta-narativní výklad (G-Man jako ztělesnění tvůrců hry):** Z literárně-teoretického hlediska bývá G-Man vykládán jako diegetický zástupce samotných vývojářů ze studia Valve. Je to bytost, která doslova vkládá hráče (Freemana) do připravené úrovně, pozoruje ho z míst, kam se hráč nemůže dostat, určuje pravidla průchodu a v okamžiku, kdy hra skončí, ukládá hlavního hrdinu do černé prázdnoty „stáze“ (tedy do vypnutého stavu na pevném disku), dokud nebude vyvinuto další pokračování.
 

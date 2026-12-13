@@ -62,7 +62,7 @@ Jakmile je planeta v troskách a miliony nevinných lidí umírají v tlamách Z
 
 Nadvědomí však Sarah Kerriganovou nezabilo. V její výjimečné psionické mysli našlo přesně tu zbraň, kterou hledalo. Odvezlo ji v kukle na lávovou planetu Char a proměnilo ji v zergsko-lidského hybrida s kostěnými křídly: v Královnu čepelí (Queen of Blades) – bytost zbavenou veškerých lidských zábran, která měla po nevyhnutelné smrti Nadvědomí převzít vládu nad Rojem.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Nejhlubším paradoxem postavy Nadvědomí, který zpětně odhalil druhý díl, je to, že stvoření Královny čepelí nebylo aktem čisté zloby, ale zoufalým pokusem o rebelii zevnitř otroctví. Nadvědomí bylo od počátku svázáno neodolatelným genetickým příkazem padlého boha Amona vyhladit Protosse a následně nechat zničit i samotné Zergy. Samo se příkazu nemohlo vzepřít. Když však v mysli unesené Sarah Kerriganové objevilo svobodnou lidskou vůli kombinovanou s obří psionickou mocí, přetvořilo ji v Královnu čepelí proto, aby po jeho smrti získali Zergové nového vládce, na kterého se Amonovo mentální pouto nevztahovalo – a dalo tak svému druhu i celému vesmíru jedinou šanci přežít.
 
@@ -133,19 +133,19 @@ Kerriganová se rozloučí s Jimem Raynorem, přijme do sebe poslední esenci um
 
 O dva roky později sedí stárnoucí Jim Raynor znovu sám u téhož dřevěného pultu v baru na planetě Mar Sara a dívá se na sklenici whiskey. Dveře baru se otevřou a v záři světla v nich stojí silueta ženy s lidskou tváří a zrzavými vlasy. Raynor se usměje, položí svůj šerifský odznak na stůl a odejde z baru. Od té chvíle ho už nikdo nikdy nespatřil.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Poslední scéna v baru na Mar Saře je záměrně ponechána bez doslovného vysvětlení a dala vzniknout třem výkladům komunity:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Doslovný návrat:** Kerriganová po naplnění svého poslání pomocí schopnosti měnit podobu (vlastní rase Xel'Naga) odložila své božské světlo a vrátila se v lidské podobě dožít po boku muže, kterého milovala.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Povznesení (Nanebevzetí):** Kerriganová zůstala kosmickou bohyní a přišla pro stárnoucího Jima, aby ho vzala s sebou do vyšších sfér bytí mimo smrtelný svět.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Halucinace unaveného muže:** Jim Raynor se z války a ztráty Sarah nikdy nevzpamatoval; v prázdném baru pije k smrti (nebo sahá po zbrani) a příchod lidské Sarah v jeho staré zbroji je jen milosrdným přeludem jeho umírající mysli.
 
@@ -258,11 +258,11 @@ Sága obsahuje dva klíčové zvraty (jeden v prvním a jeden ve druhém díle).
 
 Největší mezerou celého univerza je závěrečná scéna v baru na Mar Saře (osud Jima Raynora a povaha návratu Sarah Kerriganové) a otázka, co se stalo s hlavními silami Spojené pozemské direktivy (UED) na samotné Zemi. Zatímco výklady baru na Mar Saře (doslovný návrat lidské Kerriganové vs. nanebevzetí vs. Raynorova pijácká halucinace před smrtí) autoři nikdy nerozsekli, kolem Země existují v komunitě dvě teorie:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Hrozba skutečné invaze ze Země:** Flotila admirála DuGallea zničená v Brood War byla podle dobových dokumentů jen malým průzkumným expedičním sborem, který si drtivou většinu zbraní vyrobil až na místě v sektoru Koprulu. Samotná Země s vyspělou technologií tak v tichosti čeká jako potenciální hlavní nepřítel pro budoucí pokračování.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie konečného míru:** Po událostech v Prázdnotě a novém rozkvětu mrtvých světů pod dohledem božské Kerriganové se sektor Koprulu technologicky i spojenectvím tří ras dostal na takovou úroveň, že si vzdálená Země již na přímou konfrontaci netroufne.
 

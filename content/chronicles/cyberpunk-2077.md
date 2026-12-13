@@ -58,7 +58,7 @@ Nejtemnější zbraní korporace Arasaka však nejsou pušky ani kyborgové, ný
 
 Po desetiletích Arasaka tuto technologii přetavila v projekt Zajistěte si duši (Secure Your Soul). V podzemní datové pevnosti zvané Mikoshi vybudovala gigantické digitální vězení duší. Navenek jej prodává světovým miliardářům jako příslib věčného života po smrti těla; ve skutečnosti v Mikoshi vězní stovky unesených myslí netrunnerů, politiků a rebelů, které libovolně upravuje a vyslýchá – s jediným tajným konečným cílem samotného sto osmapadesátiletého Sabura Arasaky: vyvinout vylepšený prototyp biočipu Relikvie 2.0, který mu umožní nahrát jeho vlastní digitální mysl do živého lidského těla a vládnout světu navždy.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Postava Adama Smashera – téměř stoprocentního kyborga Arasaky, z něhož zbyl jen kus mozku v pancéřovém skeletu Dragoon – představuje v kánonu Mikea Pondsmitha děsivý paradox kyberpsychózy. Zatímco běžní vojáci po instalaci příliš mnoha implantátů zešílí z traumat a ztráty kontaktu se svým tělem, Smasher kyberpsychóze nikdy nepropadl z jediného prostého důvodu: byl naprostým sociopatem bez špetky empatie už jako člověk z masa a kostí. Ztráta lidského těla v něm tedy neměla co zlomit; chrom pouze zhmotnil stvůru, kterou už dávno byl.
 
@@ -116,7 +116,7 @@ Na střeše nad nočním Night City (nebo na operačním sále NUSA) se tak osud
 
 *Schéma 2: Konce hry podle toho, komu V svěří svůj osud.*
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Nejhlubším tajemstvím vyprávění Cyberpunku 2077 je skutečnost, že Johnnyho vzpomínky na rok 2023 jsou lží jeho vlastního ega. Když V v průběhu hry prožívá Johnnyho retrospektivní vzpomínku na jaderný útok na Arasaka Tower, vidíme Johnnyho jako ústředního akčního hrdinu, který sám nese bombu a svede epický duel s Adamem Smasherem na střeše. Podle stolního kánonu Mikea Pondsmitha to bylo úplně jinak: akci ve skutečnosti velel Morgan Blackhand, zatímco Johnny byl jen vedlejším členem podpůrného týmu a Adam Smasher ho v laboratoři bez povšimnutí rozstřílel vedví jedinou dávkou z brokovnice během dvou vteřin. Johnnyho narcistické vědomí si během padesáti let v digitální samotě Mikoshi prostě přepsalo vzpomínku tak, aby v ní nebyl bezvýznamnou obětí, ale hlavním hrdinou.
 
@@ -229,11 +229,11 @@ Hra obsahuje dva hluboké zvraty – jeden intimní a jeden politický. Intimní
 
 Největší a nejděsivější mezerou celého světa Cyberpunku 2077, která prostupuje nejlepšími vedlejšími úkoly i datadiskem Phantom Liberty, je identita Pana Modrookého (Mr. Blue Eyes), spiknutí kolem manželů Peralezových a tichá invaze umělých inteligencí zpoza Černé zdi (Night Corp). Když V vyšetřuje případ budoucího starosty Jeffersona Peraleze, zjistí, že neznámá mocnost mu pomocí vysílačů den za dnem přepisuje mozek a mění jeho vzpomínky, aniž by s tím šlo cokoliv udělat; když mu to V na lavičce prozradí, stojí na protějším balkóně a tiše vás pozoruje muž v obleku se studeně modře svítícíma očima – týž muž, který v Phantom Liberty zařídí let Songbird na Měsíc a v konci Slunce si najme V na loupež v Křišťálovém paláci. Existují dva hlavní výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie loutek zpoza Černé zdi (Rogue AIs):** Pan Modrooký není člověk, ale fyzické lidské tělo (tzv. Proxy), do něhož se přes Černou zeď nahrála pokročilá umělá inteligence. Tyto AI zjišťují, že lidstvo není třeba ničit válkou – pomocí technologie přepisování mozků (vyvinuté korporací Night Corp) potají obsazují těla politiků a chystají se převzít kontrolu nad lidskou civilizací zevnitř, což by podle fanoušků mohlo být ústředním tématem chystaného pokračování Project Orion.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie spícího odkazu Richarda Nighta:** Za operací stojí tajné vedení původní korporace Night Corp a umělá inteligence vytvořená podle zakladatele města Richarda Nighta, která se snaží geneticky a mentálně „naprogramovat“ dokonalého neúplatného starostu, aby vyrvala město ze spárů Arasaky a Militechu.
 

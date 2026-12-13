@@ -58,7 +58,7 @@ Zatímco Ferelden slaví vítězství, druhá kapitola (Dragon Age II) sleduje j
 
 Tragickým symbolem tohoto tlaku je Hawkeův přítel a společník Anders – zběhlý mág a léčitel chudých, který ve své duši nechal splynout ducha Spravedlnosti. Pod tíhou neustálého týrání a lobotomií mágů v kirkwallské Šibenici se v Andersovi duch Spravedlnosti promění v démona Pomsty. V zoufalém přesvědčení, že mírový kompromis už není možný, odpálí Anders magickou bombu, která vyhodí do povětří místní katedrálu Oltáře i s ušlechtilou nejvyšší matkou Elthinou. Tento teroristický čin zničí jakoukoliv šanci na smír: po celém Thedasu se Kruhy mágů vzbouří a kontinent upadá do plošné občanské války mezi mágy a Templáři.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Tragédie města Kirkwall v druhém díle nebyla způsobena jen lidskou krutostí, ale samotnou architekturou města. Jak odhalují skryté kodexy, dávní tevinterští magistři vybudovali Kirkwall jako obří rituální obětiště: půdorys ulic, kanálů a věží přesně kopíruje obří magické runy, v nichž byly během staletí zavražděny statisíce otroků. Tím se Závoj nad celým městem ztenčil na tloušťku papíru – Kirkwall tak celou dobu fungoval jako neviditelný zesilovač šílenství, který v obyvatelích (od Meredith přes Anderse až po vraha měnícího Hawkeovu matku v sešitou mrtvolu) neúprosně probouzel to nejhorší.
 
@@ -242,11 +242,11 @@ Hlavním zastřešujícím zvratem celé ságy je odhalení Solase jako Strachov
 
 Největší záměrnou mezerou celého univerza, kterou podle slov Davida Gaidera studio přísahalo nikdy definitivně nepotvrdit ani nevyvrátit, je existence samotného Stvořitele (The Maker) a povaha neznámých Vykonavatelů (Executors) za mořem. Přestože čtvrtý díl vysvětlil původ elfských bohů, Titánů, draků i Nákazy, otázka prvotního Boha zůstává otevřená. Existují dva hlavní výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Ateisticko-historický výklad:** Stvořitel nikdy neexistoval. Lidské kmeny si po stvoření Závoje Solasem vyložily náhlé oddělení Úniku a vznik Černého města jako čin jediného neviditelného boha a z prorokyně Andraste (která mohla být mocnou mágyní nebo schránkou Mythal) vytvořily náboženský kult.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Deistický výklad:** Stvořitel skutečně stvořil prvotní duchy (z nichž povstali Solas a Evanuris, kteří nebyli původně z masa a kostí, ale duchy z Úniku, již si teprve později ukovali těla po vzoru trpaslíků) a po prvotním aktu stvoření svět opustil. Současně v tajném epilogu The Veilguard vystupují ze stínů tajemní Vykonavatelé ze zámořského kontinentu, kteří naznačují, že z pozadí po věky postrkovali jak Loghaina, tak Bartranda či Coryphea.
 

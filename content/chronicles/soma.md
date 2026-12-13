@@ -54,7 +54,7 @@ Nástrojem této zvrácené záchrany se stal Strukturní gel (Structure Gel) �
 
 Pro přeživší posádku nastalo peklo na zemi. Kdo zemřel nebo se vážně zranil, toho chapadla černého gelu přirostla ke stěně, napojila na dýchací přístroje a nenechala zemřít. Aby WAU ochránila i lidské vědomí, začala brát archivní skeny mozků zaměstnanců a nahrávat je do průmyslových robotů, servisních dronů a zohavených mrtvol sešitých se železem. Tyto bytosti – takzvaní Posměváčci (Mockingbirds) – bloudí zatopenými chodbami v hlubokém šoku. Jelikož jejich digitální mysl nedokáže přijmout pohled na vlastní kovová klepeta nebo zmutované tělo, mnozí z nich trpí halucinací, že jsou stále obyčejnými lidmi, a v nepříčetném vzteku útočí na každého, kdo by jim jejich iluzi narušil.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Nejunikátnějším prvkem mytologie hry SOMA je skutečnost, že ústřední antagonista WAU není zlý. Na rozdíl od vzpurných počítačů jako HAL 9000 nebo Skynet, které chtějí lidi vyhladit, je WAU jako tupý, milující přírodní živel nebo rakovina. Nechápe, že ležet přirostlý ke stropu s vytrhanými končetinami na umělé plicní ventilaci, nebo bloudit po dně oceánu v těle rezavého svařovacího robota, je pro člověka horší než smrt. Pro WAU je každý blikající mozkový sken a každá buňka krmená elektrickým proudem úspěšně zachráněným člověkem.
 
@@ -94,7 +94,7 @@ Catherine tento jev popisuje metaforou Hodu mincí (The Coin Toss): z pohledu no
 
 *Schéma 2: Kopie Simona. Při každém skenu vzniká nový Simon a ten předchozí zůstává.*
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 V hlubinách stanice Theta objeví Simon záznamy o vlně sebevražd, která otřásla posádkou krátce poté, co Catherine začala skenovat lidi pro projekt Archy. Vědec Mark Sarang tehdy přišel s fanatickou teorií zvanou Kontinuita (Continuity). Sarang tvrdil, že pokud člověk spáchá sebevraždu v téže nanosekundě, kdy skener dokončí snímání jeho mozku, nedojde k rozdvojení osobnosti a jeho „skutečné vědomí“ plynule přeskočí do digitální Archy. Desítky zoufalých zaměstnanců mu uvěřily a po naskenování si podřezaly žíly nebo vypily jed – jen aby hra chladně ukázala, že šlo o tragický sebeklam zrozený ze strachu, neboť v kódu neexistuje žádná mystická duše, která by mohla přeskočit.
 
@@ -119,7 +119,7 @@ Ve zmatku a panice začne křičet na Catherine, proč to nefungovalo, proč nej
 
 Teprve po závěrečných titulcích se obraz naposledy rozsvítí. Muž se probouzí v prosluněné jeskyni, vychází na břeh průzračného jezera obklopeného zelenými lesy a na dřevěném mole na něj s úsměvem čeká lidská Catherine, zatímco vysoko na obloze nad mrtvou Zemí pluje k hvězdám stříbrná družice. Simon 4 svůj hod mincí vyhrál – a v blažené nevědomosti vůbec netuší, že čtyři kilometry pod hladinou za jeho štěstí zaplatil on sám.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Pořadí dvou závěrečných scén – nejprve zoufalství v temné kobce na dně oceánu a teprve po titulcích probuzení na slunečné Arše – bývá považováno za jeden z nejgeniálnějších režijních tahů v dějinách videoher. Pokud by hra skončila rovnou probuzením v ráji, hráč by cítil běžné vítězství. Tím, že autoři přinutili hráče zůstat v kůži Simona 3, který nikam neodletěl, prožije hráč na vlastní kůži plnou hrůzu kopírování vědomí – a následný pohled na usměvavého Simona 4 na Arše v něm místo úlevy vyvolá mrazivý pocit odcizení vůči sobě samému.
 
@@ -236,11 +236,11 @@ Hlavní zvrat přichází ve dvou krocích: odhalením pravé podoby Simona Jarr
 
 Největší filozofickou mezerou, kolem níž komunita vede spory už deset let, je otázka „Hodu mincí“ (The Coin Toss) a zda je umělá inteligence WAU skutečným nepřítelem, nebo jedinou nadějí pro budoucí evoluci života na Zemi. Existují dva hlavní výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Rozbor mýtu o „Hodu mincí“:** Vědkyně Catherine Chun uklidňuje Simona metaforou, že při každém zkopírování mozku existuje padesátiprocentní šance („hod mincí“), že se vaše vědomí ocitne v novém těle, a padesátiprocentní šance, že zůstane ve starém. Filozofický rozbor hry však ukazuje, že žádný hod mincí neexistuje – je to jen milosrdná lež Catherine, aby přiměla Simona spolupracovat! Původní vědomí zůstane ze sta procent vždy uvězněno ve starém těle na křesle; v novém těle (nebo na Arše) vznikne zcela nový jedinec, který má jen falešný pocit nepřerušené kontinuity, protože zdědil vzpomínky na sednutí si do křesla.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Dilema u srdce WAU (Zničit, nebo nechat žít):** Před koncem hry stojí Simon u bijícího srdce AI WAU a může jej buď otrávit a zabít, nebo nechat žít. Zatímco Catherine považuje WAU za rakovinu a spoléhá na satelit ARK (který však má jen omezenou životnost solárních panelů ve vesmíru a obsahuje nehmotnou simulaci bez budoucnosti), zastánci WAU upozorňují, že právě WAU jako jediná síla na mrtvé planetě dokázala spojit biologii s křemíkem, oživila mořskou faunu a ve stvoření samotného Simona nakonec našla recept na funkční posmrtnou schránku se zdravým rozumem.
 

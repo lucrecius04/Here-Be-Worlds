@@ -330,23 +330,23 @@ Sága staví v obou svých érách (původní BioWare duologie i třetí díl od
 
 V kánonu Baldur's Gate zůstávají tři výrazná bílá místa, která nabízejí protichůdné čtení celého světa:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Kdo je ve skutečnosti Withers (Kostlivec v táboře)?** V Baldur's Gate 3 najde družina v prastaré kryptě mluvícího nemrtvého písaře Witherse, který oživuje padlé hrdiny za symbolický poplatek, pohrdá Mrtvou trojicí a jehož přítomnost na seznamu hostů nedokážou vysvětlit ani bohové. Ačkoliv to hra nikdy neřekne nahlas (v souborech hry a v nápovědách pro duchovní je to však téměř potvrzeno), drtivá většina výkladů se shoduje, že Withers je samotný Jergal – prastarý bůh smrti, který kdysi předal svou moc Baneovi, Myrkulovi a Bhaalovi, a nyní musí na příkaz nejvyššího boha Ao osobně dohlédnout na to, aby jeho tři neschopní nástupci nerozbili rovnováhu vesmíru.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Má Císař (Balduran) ještě duši, nebo je to jen dokonalý manipulátor?** Ústřední interpretační spor BG3. Když se Balduran proměnil v Mozkožrouta, přestal být z teologického hlediska člověkem (Illithidé nemají apoštolskou duši). Existují dva zcela odlišné výklady jeho chování:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Humanistický výklad:** Císař si uchoval zlomky Balduranovy osobnosti, skutečně mu záleží na přežití města i na hráči a lže jen proto, že by mu nikdo nevěřil, kdyby od počátku ukázal chapadla.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Parazitický výklad (potvrzený při konfrontaci):** Pokud hráč Císaře odmítne a zatlačí na něj, Císař okamžitě shodí přátelskou masku, ukáže hráči, jak mentálně zotročil svou bývalou „přítelkyni“ vévodkyni Stelmane (způsobil jí mrtvici), a chladně prohlásí, že hráč je jen jeho loutka. Podle tohoto čtení zemřel skutečný Balduran před staletími a Císař je jen parazit, který nosí jeho vzpomínky jako kabát.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Proč bohové mlčí o osudu bezduchých?** Celá zápletka BG3 stojí na tom, že proměna smrtelníka v Mozkožrouta zničí jeho duši. Withers však v epilogu (a při některých koncích) naznačuje, že i po proměně v Illithida zůstává v bytosti jiskra, kterou bohové nevidí – což zpochybňuje samotnou vševědoucnost faerûnského panteonu.
 

@@ -62,7 +62,7 @@ Geralt z Rivie, spojený s Ciri dvojnásobným Zákonem překvapení a s osudovo
 
 Idyla na ostrově však netrvala dlouho. Skrz předivo světů vtrhl na ostrov Eredin se svým Divokým honem a Yennefer unesl jako návnadu pro Ciri. Geralt se pustil do pronásledování přízračných jezdců, s pomocí zaklínače Letha ze školy Zmije vystopoval Hon u Oběšencova stromu v Nilfgaardu a učinil s králem Honu zoufalý obchod: nabídl Eredinovi vlastní duši za propuštění Yennefer. Eredin souhlasil – Geralt tak jezdil v řadách přízračných jezdců Divokého honu, dokud ho z jeho otroctví na poslední chvíli nevytrhla Ciri a neshodila ho s vymazanou pamětí do lesů u Kaer Morhen, přesně v úvodní vteřině první hry.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Nejgeniálnějším vypravěčským můstkem, kterým CD Projekt RED v prvních dvou hrách propojil knihy s novým příběhem, bylo vysvětlení podoby Divokého honu. Pro prosté vesničany v Temerii je Divoký hon nadpřirozeným průvodem kostlivých přízraků na nebi, který přináší válku a krade lidi. Teprve jak se Geraltovi vrací paměť, zjišťuje čtenář, že jde o čistou astrofyziku a magickou projekci: Eredin a jeho Rudí jezdci jsou elfové z masa a kostí v ocelových zbrojích ve tvaru koster z jiného světa; jelikož bez Ciriiny krve nedokážou mezi světy cestovat fyzicky ve velkém počtu, vysílají do našeho světa pouze své nehmotné astrální projekce (přízraky), dokud nenajdou slabé místo mezi sférami.
 
@@ -125,7 +125,7 @@ Tečku za Geraltovou ságou (alespoň do ohlášeného třetího rozšíření) 
 
 Po boku svého starého knižního přítele, vzkříšeného vyššího upíra a chirurga Emiela Regise, čelí Geralt noci Dlouhých tesáků, kdy Dettlaff vypustí na město Beauclair armádu upírů. Rozuzlení ukazuje, že ani v pohádkové zemi neexistují šťastné konce pro všechny: podle Geraltových kroků skončí tragédie buď smrtí obou znesvářených sester uprostřed soudu a truchlící zemí, anebo Geralt po zabití zběsilého Dettlaffa nechá přítele Regise odejít do vyhnanství z vlastního upířího rodu. Když pak prach opadne, usadí se stárnoucí Geralt na své zrekonstruované vinici Corvo Bianco (po boku Yennefer, Triss, nebo na návštěvě s Ciri), v rozhovoru s Regisem u ohně prohlásí, že po všem tom lopotění si konečně zaslouží trochu odpočinku – a s tichým, vědoucím úsměvem se podívá přímo přes čtvrtou stěnu do očí hráče.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Postava Gauntera O'Dimma (G.O.D.) z datadisku Srdce z kamene bývá vykládána jako nejděsivější entita celého světa Zaklínače – mnohem nebezpečnější než Eredin, Vilgefortz či vyšší upíři. Zatímco ostatní monstra se řídí biologickými zákony Konjunkce sfér, O'Dimm stojí zcela mimo přírodu; inspirován postavou Waltera O'Dima (Muže v černém) z románů Stephena Kinga a polskou legendou o panu Twardowském, zosobňuje čistý sadismus osudu. Je přitom příznačné, že ho Geralt nemůže porazit stříbrným mečem, ale pouze tím, že ho porazí v jeho vlastní hře a uhodne odpověď na jeho hádanku – neboť i ztělesněné Zlo je vázáno pravidly smluv, které samo uzavírá.
 
@@ -258,15 +258,15 @@ Herní trilogie obsahuje dva brilantní zvraty (jeden uzavřený v prvním díle
 
 Největší mezerou v kánonu je skutečná podstata Bílé zimy (knihy vs. hry), osud Ciri po vstupu do věže Tor Gvalch'ca a záhada toho, jak mohla Ciri před Zaklínačem IV přežít Zkoušku trav. Existují tři hlavní výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Co se skutečně stalo ve věži s Bílou zimou:** V knihách Andrzeje Sapkowského je Bílá zima čistě astrofyzikální jev – postupná změna sklonu zemské osy, která nastane za tři tisíce let a kterou nelze „zastavit mečem“. Ve třetí hře však Ciri vstoupí do věže a mrazivou entitu zastaví. Část vykladačů tvrdí, že Ciri ve věži nezaútočila na mráz mečem, ale použila svou Starší krev jako kosmický ventil a přesměrovala dimenzionální průchod Bílé zimy mimo světy lidí a elfů (případně tím část své božské moci Starší krve spálila a obětovala).
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Mrtvá Ciri ve „špatném konci“:** Pokud byl Geralt špatným otcem, Ciri se z věže nevrátí a zlomený Geralt zůstane v bažině obklopen monstry, což naznačuje jeho smrt. Po vydání O víně a krvi (odehrávajícího se o tři roky později) a oznámení Zaklínače IV však bylo potvrzeno, že kanonickým koncem je přežití Ciri a její cesta zaklínačky – přičemž i v takzvaném „špatném konci“ si pozorní hráči všimli v koutě Geraltovy chaty na gobelínu obrazu odlétající vlaštovky (Zireael), což naznačuje, že Ciri ve věži nezemřela ani tehdy, jen se k chladnému a majetnickému Geraltovi odmítla vrátit.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Záhada Ciriiny Zkoušky trav:** V kánonu platilo, že Zkoušku trav nepřežila žádná dívka, že tajemství výroby mutagenů bylo ztraceno a že krev Lary Dorren v Ciriiných žilách reaguje na elixíry výbušně. Odhalení plně zmutované Ciri v Zaklínači IV proto vede k teorii, že po obětování své moci ve věži podstoupila Ciri mutaci v nově objevené severní škole Rysa (nebo pomocí vylepšené laboratorní aparatury profesora Moreaua z Toussaintu), aby nahradila ztracenou magii Starší krve zaklínačskými smysly.
 

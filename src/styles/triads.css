@@ -2956,3 +2956,10 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     padding: 0 1.25rem 2rem;
   }
 }
+
+/* Kotvy na telefonu (2026-12-13): lepivý pruh je tu nízký a hlavička webu odjede, cíl se zastaví těsně pod pruhem */
+@media (max-width: 720px) {
+  .tg-page {
+    --tg-scroll: 4.25rem;
+  }
+}

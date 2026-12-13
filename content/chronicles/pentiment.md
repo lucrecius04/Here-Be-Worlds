@@ -56,7 +56,7 @@ Během několika málo dnů, které mu arcijáhen vyměří, odhaluje Andreas te
 
 Zásadní zlom spočívá v tom, že čas je neúprosný. Každé vyzpovídání svědka, každé prohledání hrobu či společný oběd s rodinou ukrajuje hodiny z denního rozvrhu. Andreas nemá dost času na to, aby prozkoumal všechny stopy – a když před arcijáhnem v závěrečném slyšení označí toho, o kom si myslí, že je vinný, dopadne katův meč. Hra přitom Andreasovi ani hráči nikdy nepotvrdí, zda označil skutečného vraha; jisté je pouze to, že kvůli malířovým slovům skončila jedna lidská hlava v koši a zbytek vesnice na tento rozsudek nikdy nezapomene.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Postava skutečného vraha v prvním i druhém dějství je v kánonu hry záměrně ponechána v kvantové neurčitosti, kterou potvrdil sám Josh Sawyer. Všichni podezřelí měli motiv, příležitost i vražednou zbraň, protože neznámý manipulátor v pozadí situaci naaranžoval tak, aby se v kapitulní síni sešli v tutéž chvíli. Kdo z nich skutečně zasadil smrtící ránu, se hráč nikdy nedozví – hra tím záměrně bere hráči uspokojení z „detektivního vítězství“ a nutí ho žít s pochybností, zda na popraviště neposlal nevinného člověka jen proto, že mu byl méně sympatický.
 
@@ -196,15 +196,15 @@ Hra obsahuje dva klíčové zvraty. První je strukturální zvrat na konci I. d
 
 Největší mezerou, o níž hráči vedou nekonečné spory, je identita skutečného fyzického vraha barona Lorenze (1518) a dřevorubce Otta (1525). Otec Thomas sice stál za návnadnými dopisy, ale nůž ani lano nedržel. Existují tři hlavní výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie proměnlivé pravdy:** Skutečným vrahem se v daném průchodu stává paradoxně ten, koho hráč neoznačí (neboť hra záměrně nechává u každého podezřelého nezpochybnitelný motiv a příležitost, takže vina visí ve vzduchu bez ohledu na popravu).
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie nejpravděpodobnějších pachatelů:** Na základě forenzních detailů (znalost anatomie u rány na baronově hlavě, znalost lan konstrukce, která Otta rozdrtila) část komunity usuzuje, že barona zabil kameník Lucky (nebo převor Ferenc) a Ottu mlynář Lenhardt.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie kolektivní viny:** Vrahem bylo celé městečko; v dusném prostředí feudálního útlaku a znásilňování byla smrt obou mužů nevyhnutelným vyústěním, na němž nesou podíl všichni přítomní.
 

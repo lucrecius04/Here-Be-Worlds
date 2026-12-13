@@ -72,7 +72,7 @@ Než stačí Arťom na věži laserový zaměřovač strhnout, dopadne na Botani
 
 *Schéma 2: Temní očima lidí a ve skutečnosti*
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Alternativní („Osvícený“) konec prvního dílu představuje jednu z nejjemnějších morálních mechanik v dějinách stříleček. Hra nikdy neřekne hráči, že nějaký bodový systém morálky existuje. Pokud však hráč během celé hry pozorně poslouchá cizí rozhovory na stanicích, hraje na kytaru, odmítne vzít peníze za záchranu dítěte, nekupuje si drogy, prozkoumává odlehlá těla mrtvých poutníků a naslouchá Chánovi, odemkne se mu na vrcholu Ostankinské věže v poslední sekundě možnost rozstřelit naváděcí přístroj pistolí a Temné ušetřit. Hra totiž nehodnotí, kolik vojáků jste zastřelili – hodnotí vaši ochotu naslouchat a rozumět druhému, což je přesně ta vlastnost, která lidstvu chyběla při setkání s Temnými.
 
@@ -99,7 +99,7 @@ Když pak Korbutovy armády s obrněným vlakem vtrhnou přímo na nástupiště
 
 Jestliže však Arťom během své pouti prokázal lidskost (ušetřil po porážce jak zrádného Pavla Morozova, tak velitele Lesnického, a ukázal malému Temnému, že lidé stojí za záchranu), stane se v poslední vteřině zázrak (kanonický konec Vykoupení): na zkrvavenou ruku Arťoma sahajícího po spoušti dopadne malá černá dlaň dítěte. Z tajné zapečetěné komory v bunkru D6 totiž malý Temný probudil desítky svých spících soukmenovců, kteří přežili bombardování věže v hibernaci! Probuzení Temní se proženou bunkrem jako černý vichr, spálí mysli Korbutových vojáků na popel, zachrání Arťomovi i Mlynářovi život a malý Temný se na odchodu naposledy otočí se slibem: „Teď už musíme jít, ale jednoho dne se vrátíme.“
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Postava mystického průvodce Chána dostala svůj hluboký tragický původ až v roce 2024 ve hře pro virtuální realitu Metro Awakening, jejíž scénář napsal přímo Dmitrij Gluchovskij. Ukazuje se, že v roce 2028 nebyl Chán žádným osvíceným mudrcem, ale racionálním, vědecky uvažujícím lékařem jménem Serdar, který v tunelu zoufale hledal léky pro svou psychicky nemocnou manželku Janu (trpící halucinacemi o jejich mrtvém synkovi). Když však Jana a celá jejich stanice zahynula a Serdar sestoupil do duchovního podsvětí tunelů, aby zachránil duše mrtvých před přízračným Požíračem, nechal svou bývalou identitu lékaře zemřít a přijal úděl nesmrtelného převozníka mezi světem živých a mrtvých pod jménem Chán.
 
@@ -300,15 +300,15 @@ Sága obsahuje dva ikonické zvraty – jeden filozofický (na konci Metra 2033)
 
 Největší mezerou v kánonu je rozpor mezi drsným koncem románu Metro 2035 a nadějným koncem hry Metro Exodus, stejně jako otázka povahy duchovních jevů v tunelech a tiché přítomnosti Temných v Novosibirsku. Existují tři hlavní výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Rozkol mezi knihou a hrou (Proč v knize nikdo nechtěl odejít):** V románu Metro 2035 přijde Arťom po zničení rušičky k obyvatelům metra a křičí na ně pravdu, že venku žije svět a mohou odejít z podzemí na svobodu – jenže zmanipulovaní lidé v metru mu odmítnou uvěřit, začnou ho bít jako zrádce, raději zůstanou ve svých známých špinavých klecích a Arťom s Annou odjíždějí pryč ze stanice sami v ojetém autě jako vyvrhelové. Hra Metro Exodus tuto hluboce pesimistickou tezi zmírnila: Arťom zde odjíždí s celou posádkou přátel ve vlaku Aurora a na konci u Bajkalu plánuje návrat pro osvobození lidí z metra.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Stín Temného v Novosibirsku (Halucinace, nebo Strážný anděl):** Během poslední mise Metro Exodus v zamořeném Novosibirsku může pozorný hráč na několika místech (na střeše budovy, na potrubí v tunelu a v halucinaci) přímo zahlédnout postavu Temného, který na umírajícího Arťoma tiše shlíží a ukazuje mu cestu k léku pro Annu, aniž by na něj hra jakkoliv upozornila v dialozích. Podle jednoho výkladu jde o halucinaci mozku umírajícího na radiaci; podle převažujícího kánonického výkladu však Temní ze svého nového domova na Sibiři Arťoma poznali, drželi nad ním ochrannou ruku a dovedli ho v blouznění k záchraně přesně tak, jak mu malý Temný v roce 2034 slíbil.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Metafyzika tunelů (Fyzika vs. Očistec):** Série nikdy racionálně nevysvětlí jevy, kterým čelí Arťom s Chánem (stíny mrtvých lidí vypálené do betonu, které vás zabijí dotykem, Řeka osudu, telefonní budka na Volze, v níž zvoní hlas mrtvé matky). Svět Metra záměrně funguje na pomezí tvrdé postapokalypsy a slovanského magického realismu, kde radiace probořila stěnu mezi hmotou a lidským svědomím.
 

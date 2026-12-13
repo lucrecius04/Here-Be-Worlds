@@ -58,7 +58,7 @@ Doktor William Birkin totiž v obří podzemní laboratoři NEST pod Raccoon Cit
 
 Virus ze stok vypily krysy a zanesly jej do městské vodárny. Během několika dnů se celé Raccoon City proměnilo v hořící peklo, kde mrtví v ulicích požírali živé. Do této zkázy přijel 29. září nic netušící policejní nováček Leon S. Kennedy a studentka Claire Redfieldová (hledající bratra Chrise), zatímco v troskách města bojovala o život Jill Valentineová, kterou v patách pronásledoval obří inteligentní mutant Nemesis s raketometem, naprogramovaný Umbrellou k likvidaci všech přeživších svědků ze S.T.A.R.S.Leon s pomocí tajemné špionky v červených šatech Ady Wongové a Claire se podařilo zachránit Birkinovu malou dcerku Sherry, zničit zmutovaného Birkina i podzemní laboratoř NEST a uniknout podzemním vlakem. Samotné město však nebylo možné zachránit. Za úsvitu 1. října 1998 přijal americký prezident rady vládní komise a nařídil operaci Bacillus Terminate: na Raccoon City dopadla experimentální termobarická střela, která stotisícové město i se všemi důkazy vymazala z mapy světa.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Postava Lisy Trevorové z remaku prvního dílu představuje nejtragičtější svorník celé staré éry. Lisa byla čtrnáctiletá dcera architekta Spencerova sídla, kterou vědci Umbrelly unesli v roce 1967 a po celých jedenatřicet let do jejího živého těla vstřikovali každý nově vyvinutý virus a parazita. Její zohavené, v okovech chodící tělo, které si přes obličej navléklo uřezané tváře mrtvých výzkumnic v domnění, že jde o její ztracenou matku, nedokázalo zemřít: teprve v jejím těle vznikl jedinečný kmen viru, z něhož William Birkin vyvinul G-virus. Bez třicetiletého mučení jediné nevinné dívky ve sklepě by G-virus nikdy nevznikl.
 
@@ -238,11 +238,11 @@ V moderní éře je pak mistrovským zvratem odhalení na konci Resident Evil Vi
 
 Největší mezerou v kánonu je skutečná identita, původ a cíle Ady Wongové, osud přeneseného vědomí Alex Weskerové v těle malé Natalie a pozadí zločineckého syndikátu The Connections. Existují dva hlavní výklady a teoretické okruhy:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Záhada Ady Wongové:** Přestože je Ada v sérii už od roku 1998, nikdo dodnes nezná její skutečné jméno ani minulost (dokonce i jméno Ada Wong je falešné). Pokaždé předstírá práci pro jinou organizaci (Weskera, Simmonse, neznámou Agenturu), ale v rozhodující vteřině vždy zradí své zaměstnavatele (např. na konci remaku RE 4 odmítne odevzdat Weskerovi vzorek Jantaru, když zjistí, že chce vyhladit miliardy lidí) a zachrání Leona. Část teoretiků ji proto považuje za tajnou agentku nezávislé mocnosti (nebo původní dědičku zakladatelského rodu), která zevnitř boří bioteroristické kartely.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Spící hrozba Alex Weskerové:** V odbočce Revelations 2 (2015) se Albertově „sestře“ Alex Weskerové podařilo to, v čem všichni ostatní selhali: nahrála kopii svého vědomí do mozku osiřelé holčičky Natalie Kordové, kterou adoptoval Barry Burton. V závěrečné scéně se malá Natalia usmívá nad kafkovskou knihou s probuzenou myslí šílené Weskerové – tato časovaná bomba v kánonu dodnes tiká a čeká na své odpálení.
 

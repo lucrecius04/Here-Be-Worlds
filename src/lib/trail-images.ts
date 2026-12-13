@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { withBase } from './base-url';
 import { TRAIL_SLUGS, type TrailId } from './trails';
+import { jpegSize } from './triad-images';
 
 /** dark: volitelná varianta pro tmavý motiv (<soubor>-dark.jpg), když tuš sahá k okraji papíru a krémový lem by v noci prosvítal. */
 export type TrailImage = { src: string; dark?: string; ink?: string; inkLight?: string; mask: string; width?: number; height?: number };
@@ -48,7 +49,10 @@ function image(base: string, file: string): TrailImage {
   const ink = `${DIR}/maska/${file.replace(/\.jpg$/, '.png')}`;
   const inkLight = ink.replace(/\.png$/, '-light.png');
   const dark = `${DIR}/${file.replace(/\.jpg$/, '-dark.jpg')}`;
+  /* rozměry drží místo líně načteného obrázku: skok na kapitolu eseje pak nesjede o výšku obrázku (2026-12-13) */
+  const size = jpegSize(`public/${DIR}/${file}`);
   return {
+    ...size,
     src: versioned(base, `${DIR}/${file}`),
     dark: existsSync(`public/${dark}`) ? versioned(base, dark) : undefined,
     ink: existsSync(`public/${ink}`) ? versioned(base, ink) : undefined,

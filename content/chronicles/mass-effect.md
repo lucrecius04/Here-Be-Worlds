@@ -350,15 +350,15 @@ Trilogie staví na dvou vrstvách odhalení, které zpětně boří základy toh
 
 Vesmír Mass Effectu obsahuje tři obří interpretační mezery, o kterých komunita dodnes vášnivě diskutuje:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie indoktrinace (Indoctrination Theory):** Nejslavnější fanouškovská interpretace herní historie. Protože je závěr Mass Effectu 3 od momentu, kdy Sheparda zasáhne paprsek Harbingera, plný snových nelogičností (bezedné propasti na Citadele, chlapec ze snů jako Katalyzátor, nekonečná munice, převrácené barvy voleb – modrá pro volbu Záhadného muže, červená pro volbu admirála Andersona), vznikl výklad, že celých posledních 20 minut hry se odehrává jen v Shepardově hlavě. Smrťáci se ho na zemi v Londýně pokoušejí indoktrinovat: volby Kontrola a Syntéza znamenají podlehnutí klamu Smrťáků, a teprve volba Zničení znamená, že Shepard mentálnímu útoku odolal (proto se pouze v tomto konci probere v troskách na Zemi). Tvůrci teorii později odmítli jako nezamýšlenou, ale do struktury vyprávění zapadá až mrazivě přesně.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Záhada Temné energie (Původní opuštěný koncept):** V Mass Effectu 2 (mise s naverbováním Tali na planetě Haestrom) je výrazně naznačeno, že hvězda Dholen umírá stovky milionů let předčasně kvůli hromadění temné energie způsobenému používáním efektu hmotnosti. Původní hlavní scenárista Drew Karpyshyn zamýšlel, že skutečným důvodem Sklizní je fakt, že používání biotiky a nadsvětelných letů trhá samotný časoprostor a urychluje zánik vesmíru (Velkou trhlinu). Smrťáci tak měli v původní vizi hledat rasu, která jim pomůže zastavit entropii vesmíru. Ve třetím díle však zůstala tato linka zcela opuštěná.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Kdo je „Dobrodinec“ (The Benefactor) v Andromedě?** V Mass Effect: Andromeda zůstává zcela otevřené, kdo byl tajemným bilionářem, jenž před rokem 2185 věděl o příchodu Smrťáků, zafinancoval stavbu arch a nechal zavraždit zakladatelku iniciativy Jien Garsonovou, aby pravdu utajil.
 

@@ -41,11 +41,11 @@ type Props = {
   /** Stránka stezky bez schválené eseje: bez doby čtení. */
   pending?: boolean;
   /** Obrázek stezky (zatím jen náhled): široký pás pod hlavičkou, nebo na začátku textu. */
-  hero?: { src: string; alt: string; dark?: string; ink?: string; inkLight?: string; mask?: string };
+  hero?: { src: string; alt: string; dark?: string; ink?: string; inkLight?: string; mask?: string; width?: number; height?: number };
   /** Druhý obrázek stezky (náhled): uprostřed textu, před nadpisem nejblíž polovině. */
-  hero2?: { src: string; alt: string; dark?: string; ink?: string; inkLight?: string; mask?: string };
+  hero2?: { src: string; alt: string; dark?: string; ink?: string; inkLight?: string; mask?: string; width?: number; height?: number };
   /** Další obrázky stezky (po prvním): rozložené rovnoměrně textem, každý před nadpisem ##. Má přednost před hero2. */
-  heroMore?: { src: string; alt: string; dark?: string; ink?: string; inkLight?: string; mask?: string }[];
+  heroMore?: { src: string; alt: string; dark?: string; ink?: string; inkLight?: string; mask?: string; width?: number; height?: number }[];
   /** Skutečná stránka (ne náhled): obrázky jen pod citátem a uprostřed, s maskami. */
   heroLive?: boolean;
   /** Marginálie: světy a prameny, které esej zmiňuje (dávka A, 2026-12-09). */
@@ -245,10 +245,12 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
               ),
               a: ({ href = '', children }) => {
                 const internal = href.startsWith('/');
+                /* odkaz v rámci stránky (#kotva) zůstává ve stejném okně (dřív se otevíral v nové záložce) */
+                const local = href.startsWith('#');
                 return (
                   <a
                     href={internal ? withBase(base, href) : href}
-                    {...(internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                    {...(internal || local ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                   >
                     {children}
                   </a>
@@ -325,7 +327,7 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
 
       {hero && !heroLive ? (
         <figure className="essay-hero essay-hero--band">
-          <img data-preview-img src={hero.src} alt={hero.alt} decoding="async" />
+          <img data-preview-img src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} decoding="async" />
         </figure>
       ) : null}
 
@@ -337,7 +339,7 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
         <div className="essay-prose" lang="cs" ref={proseRef}>
           {hero && !heroLive ? (
             <figure className="essay-hero essay-hero--inline">
-              <img data-preview-img src={hero.src} alt={hero.alt} decoding="async" />
+              <img data-preview-img src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} decoding="async" />
             </figure>
           ) : null}
           {hero && quoteSplit ? (
@@ -346,7 +348,7 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
                 {quoteSplit[0]}
               </ReactMarkdown>
               <figure className={`essay-hero essay-hero--quote${heroLive ? ' essay-hero--live' : ''}`}>
-                <img data-preview-img src={hero.src} alt={hero.alt} decoding="async" {...heroImgProps(hero)} />
+                <img data-preview-img src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} decoding="async" {...heroImgProps(hero)} />
               </figure>
               <ReactMarkdown remarkPlugins={mainPlugins} components={mdComponents}>
                 {quoteSplit[1]}
@@ -358,6 +360,8 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
                       data-preview-img2
                       src={extras[k].src}
                       alt={extras[k].alt}
+                      width={extras[k].width}
+                      height={extras[k].height}
                       decoding="async"
                       loading="lazy"
                       {...heroImgProps(extras[k], extras[k].dark ? 'is-light-only' : undefined)}
@@ -367,6 +371,8 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
                         className="is-dark-only"
                         src={extras[k].dark}
                         alt={extras[k].alt}
+                        width={extras[k].width}
+                        height={extras[k].height}
                         decoding="async"
                         loading="lazy"
                         style={{ '--pv-mask': `url("${extras[k].mask}")` } as CSSProperties}

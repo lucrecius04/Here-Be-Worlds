@@ -74,7 +74,7 @@ Byla to lež. Přístroj Bestii nezabil – místo toho otevřel bránu přímo 
 
 *Schéma 2: Tři pády z pýchy. Stejný vzorec v každé epoše*
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Postava Dámy Dially, stárnoucí polobláznivé „Královny drahokamů“ ve Vysoké bráně, která vyhnance oslovuje „Malý švábe“ (Not-a-cockroach), je tragickým klíčem k celému Kataklyzmatu. Malachai do jejího těla voperoval desítky drahokamů jako do živé baterie, která měla při obětování v Přístroji vytržení dodat dostatek energie k plnému ovládnutí Bestie. Protože však Dialla v rozhodující sekundě dostala strach ze smrti a Malachaiovi se vytrhla, rituál proběhl jen napůl: místo aby Malachai nad Bestií získal čistou božskou kontrolu, zůstal trčet napůl strávený v jejím břiše jako parazit a nekontrolovaný výboj zničil impérium. Svět tak paradoxně zničilo a zároveň před Malachaiovým božstvím zachránilo to, že jedna zamilovaná žena v poslední vteřině odmítla zemřít pro muže, který ji jen zneužíval.
 
@@ -132,7 +132,7 @@ O několik měsíců později se z prázdnoty zpět do skutečného světa vyno�
 
 *Schéma 3: Příběhové oblouky Atlasu světů podle rozšíření*
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Příběhová linka Dobyvatelů Atlasu (z rozšíření Conquerors of the Atlas) je v kánonu Path of Exile přímou a nesmírně ostrou metanarativní obžalobou samotného hráče akčních RPG. Pětice Dobyvatelů (Baran, Veritania, Drox, Al-Hezmin a Sirus) nepředstavuje náhodné NPC postavy – ve fikčním světě jde o vyhnance, které Zana najala, aby udělali přesně totéž, co hráči v předchozích letech dělali v lince se Starším! Zana tyto „bývalé hráče“ v slzách sleduje a s hrůzou zjišťuje, že ten, kdo tisíckrát po sobě otevírá mapy a vraždí statisíce obyvatel snových světů jen proto, aby mu z nich vypadl o procento lepší meč nebo bota, se nevyhnutelně odlidští a promění v psychopata. Když Zana v denících píše: „Stále se vraceli do map, znovu a znovu. Proč prostě nemohli odejít?“, mluví přímo k člověku sedícímu u monitoru.
 
@@ -272,15 +272,15 @@ Sága obsahuje dva mistrovské zvraty – jeden v příběhové kampani a jeden 
 
 Největší mezerou celého univerza je identita prastarého Chaosu (Trialmasterův pán), původ tajemné Kalandry, kam odešla Zana a co představuje stvoření zvané Hlas (The Maven) a jeho „Rodiče“ v kosmu. Existují tři hlavní výklady a teoretické směry:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Hierarchie kosmických predátorů (Jsme jen mraveniště):** Bytosti, které hráči s obrovským vypětím v Atlasu porážejí – jako Starší, Sežehující exarcha či Požírač světů –, nejsou nejvyššími bohy vesmíru. Jak odhalují texty kolem postavy Maven, samotná Maven je v měřítku kosmu jen malým „batoletem“, které si hraje s našimi světy jako s chrastítkem, zatímco Exarcha a Požírač jsou jen řadoví pěšáci mnohem strašnějších kosmických entit (The Tangle, The Cleansing Fire, The Decay), které k Wraeclastu teprve pomalu otáčejí zrak.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Kdo je Chaos a proč zpochybňuje Čas:** V ligách Ultimatum a v lore Vaalů vystupuje prvotní entita Chaos (slouží jí Trialmaster a uctívali ji Vaalové před Atziri), která nenávidí jak staré bohy, tak osud a tvrdí, že jedinou spravedlností ve vesmíru je neustálé zkoušení a riziko ztráty všeho. Část teoretiků usuzuje, že právě Chaos a bytost Hinekora (Matka smrti u Karui, která vidí všechny časové linie) jsou starší než samotní bohové a představují původní zákony vesmíru před vznikem lidí.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Zanina příprava na válku proti hráči:** Poté, co Zana na konci linky se Sirusem v slzách odešla do neznáma, protože pochopila, že samotný Mapový přístroj a „hráč“ jsou pro svět největší hrozbou, očekává komunita v plném vyvrcholení Path of Exile 2 její návrat – tentokrát však ne jako spojenkyně, ale jako té, která se pokusí zastavit samotného Vyhnance.
 

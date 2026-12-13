@@ -60,7 +60,7 @@ Když přímý útok selhal, změnil Sargeras se svým pobočníkem Kil'jaedenem
 
 Gul'dan sjednotil orčí klany do krvelačné Hordy a nabídl náčelníkům v čele s Grommashem Hellscreamem pohár se zelenou krví démona Mannorotha. Vypitím krve se z hrdých šamanů stali zelení, démonickou zuřivostí zaslepení otroci Legie, kteří vyvraždili Draeneie, spálili vlastní planetu na vyprahlou poušť a za pomoci čaroděje Medivha (do jehož těla se při narození ukryl duch samotného Sargerase) otevřeli Temný portál do světa lidí.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Postava Illidana Stormrage představuje nejvýraznější archetyp nepochopeného antihrdiny v dějinách série. Po deset tisíc let jej jeho bratr Malfurion, jeho milovaná Tyrande i celý svět vnímali jako sobeckého zrádce bažícího po moci, který neváhal vstřebat démonickou energii lebky Gul'dana a proměnit se napůl v démona. Ve skutečnosti však Illidan vedl po celou dobu osamělou, fanatickou válku proti Plamenné legii, pro kterou obětoval svou pověst, svou svobodu i lásku Tyrande, protože pochopil, že čisté ruce Malfurionových druidů vesmír před Sargerasem nikdy nezachrání.
 
@@ -131,7 +131,7 @@ Po návratu dračích aspektů a rozkvětu nového Stromu světa Amirdrassilu (D
 
 V první části ságy (The War Within, 2024) zničila Xal'atath létající město mágů Dalaran, zdánlivě pohltila arcimága Khadgara a zavedla hrdiny v čele s hraničářkou Allerií Windrunner (sestrou Sylvanas) a traumatizovaným Anduinem Wrynnem do podzemní říše Khaz Algar, kde manipulovala pavoučí rasou Nerubianů, aby do svého artefaktu – Temného srdce – vysála sílu Staré krve i éterických pánů. V navazující druhé kapitole (Midnight, 2026) pak Xal'atath v čele nekonečných armád Prázdnoty vytáhla přímo na starobylou elfskou vlast Quel'Thalas s cílem uhasit posvátnou Sluneční studnu (Sunwell) a uvrhnout celý svět do věčné tmy, což konečně přimělo všechny elfské národy od Nočních přes Krvavé až po Prázdnotou poznamenané elfy sjednotit se v jediné linii – před závěrečným střetem s návratem samotných Titánů v kapitolě The Last Titan.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Nejhlubším obratem v současné mytologii Warcraftu je přehodnocení samotných Titánů a Světla. Po dvacet let byli Titáni vnímáni jako jednoznačně dobří „stvořitelé“ a Světlo jako čisté dobro. Nově odkryté kroniky z podzemí Khaz Algaru a Dračích ostrovů však podle oblíbeného výkladu fanoušků naznačují, že Titáni mohli být chladní kosmičtí kolonizátoři: při příchodu na Azeroth cenzurovali dějiny, nutili svobodným drakům svou arkánovou magii Řádu a ze strachu z toho, že by se Duše světa Azeroth mohla vyvinout ve svobodnou bytost mimo jejich kontrolu, uzavřeli jádro planety do gigantického mechanického vězení (Manifold), které ji tisíciletí násilně krmí arkánovou energií. Stejně tak Světlo se v rukou fanatiků ukazuje jako slepá totalita, která netoleruje žádné pochybnosti a násilím mění myslící bytosti v krystalické sochy.
 
@@ -255,11 +255,11 @@ Nejsilnějším a dodnes nepřekonaným zvratem celé ságy je proměna prince A
 
 Největší současnou mezerou celého univerza, kolem níž je vystavěna probíhající The Worldsoul Saga (2024–2030), je pravá podstata spící Duše světa Azeroth, skutečný záměr Titánů a důvod, proč Sargeras na konci Legionu vrazil meč právě do Silithu. Existují dva hlavní výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie spiknutí Titánů (Azeroth není Titán):** Spící bytost v jádru planety není ze své přirozenosti Titánem Řádu, ale prvotní kosmickou bytostí („První z Prvních“), která v sobě spojuje všech šest sil včetně Světla, Prázdnoty a Života. Panteon Titánů v čele s Aman'Thulem po příchodu na planetu tuto bytost násilně uvěznil do mechanického krunýře (Manifold) a tisíce let do ní pumpoval arkánovou magii, aby jí „vymyl mozek“ a přinutil ji narodit se jako poslušného Titána Řádu.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie Sargerasova posledního varování:** Když Sargeras před svým vtažením do vězení vrazil svůj meč do planety, nemířil náhodně do pouště – bodl přesně do podzemního řídicího centra Titánů (nebo do krystalu Beledar či těla prastarého parazita), přičemž meč buď sloužil jako hromosvod k narušení titánského vězení, nebo jako zoufalý pokus zabít probouzející se Duši světa dřív, než ji na konci Midnight pohltí Xal'atath.
 

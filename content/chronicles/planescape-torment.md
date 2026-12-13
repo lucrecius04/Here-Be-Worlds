@@ -73,7 +73,7 @@ Jak Bezejmenný prochází špinavými uličkami Úlu (The Hive) a sestupuje do 
 
 Cesta k pravdě vede přes vrakoviště jeho vlastních minulých životů. Bezejmenný zjišťuje, že jeho dřívější vtělení nebyla hrdiny, ale často chladnými, vypočítavými monstry. Jedna z jeho nejtemnějších inkarnací, v kronikách označovaná jako Praktický (The Practical Incarnation), disponovala geniálním intelektem a naprostou absencí svědomí. Aby odhalila původ svého stavu, neváhala zmanipulovat své společníky, postavit smrtící hrobku plnou pastí pro vlastní stíny a chladnokrevně obětovat kohokoliv – včetně ženy jménem Deionarra, kterou donutila zemřít v Pevnosti lítosti, jen aby mu jako neklidný duch mohla v budoucnu předat zprávy ze záhrobí.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Postava Praktické inkarnace bývá vnímána jako brilantní dekonstrukce samotného hráče RPG her. Tento předchůdce Bezejmenného totiž jednal přesně tak, jak se chová běžný hráč snažící se optimalizovat průchod hrou: lhal každému, aby získal maximální odměnu, bral své společníky jen jako užitečné nástroje do boje a svět kolem sebe vnímal jako skládačku, kterou je třeba pokořit bez ohledu na morální následky. Současný Bezejmenný tak v podstatě uklízí spoušť po svém vlastním bezohledném „hráčském“ já.
 
@@ -92,7 +92,7 @@ Když se Bezejmenný probojuje do Ravelina bludiště, odhalí kořen celé své
 
 Ravel mu vyhověla a provedla temný rituál, při němž z jeho hrudi doslova vyrvala jeho smrtelnost a oddělila ji od těla. Aby si však ověřila, že rituál funguje, okamžitě muže zabila. Když se poprvé probudil k věčnému životu, stalo se to, s čím ani jeden z nich nepočítal: šok z první smrti mu vymazal paměť. Muž zapomněl své jméno i samotný zločin, který chtěl napravit, a vydal se na tisíciletou pouť slepého bloudění, během níž spáchal nespočet dalších krutostí. Ravel, která se do tohoto zlomeného, nezlomného tvora svým pokřiveným způsobem zamilovala, mu při jejich setkání položí jedinou otázku, na níž spočívá celý jeho osud: Co dokáže změnit povahu člověka?
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Samotný původní zločin První inkarnace není ve hře nikdy explicitně pojmenován, což dalo vzniknout řadě kánonických teorií. Nejčastěji se na základě útržků vzpomínek v katakombách a rozhovorů s věštci usuzuje, že Bezejmenný nebyl prostým vrahem, ale vojevůdcem nebo zrádcem, jehož lež či zbabělost způsobila zkázu celého národa či města a uvrhla statisíce duší do Války krve, čímž na dlouhá staletí vychýlila kosmickou rovnováhu ve prospěch zla.
 
@@ -115,7 +115,7 @@ Dalším zrcadlem hrdinovy minulosti je Fall-from-Grace, sukuba z propasti Abyss
 
 *Schéma 3: Druzi jako odpovědi na otázku, co dokáže změnit povahu člověka.*
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Vztah mezi Bezejmenným a jeho společníky převrací naruby tradiční klišé o družině hrdinů. Zatímco v běžných příbězích vůdce své přátele inspiruje a pozvedá, Bezejmenný je pro své druhy chodící katastrofou. Dak'konovo otroctví, Ignusovo šílenství, Morteova věčná lež i Deionarřina smrt – to vše jsou přímé důsledky toho, jak s nimi Bezejmenný zacházel v předchozích životech. Jeho vykoupení nespočívá v poražení nepřítele, ale v tom, zda dokáže rozbít řetězy, které těmto bytostem sám ukoval.
 
@@ -138,7 +138,7 @@ Následně předstoupí před samotného Transcendentního, obří přízračnou
 
 V ten samý okamžik je však starý dluh splacen. Podlaha pevnosti puká a otvírá se brána do Nižších sfér. Muž, který po tisíce let unikal spravedlnosti, beze slova přijímá svůj ortel, naposledy se rozloučí se svými přáteli a klesá do dýmajících plamenů Války krve. Na zkrvaveném bojišti mezi hordami démonů pomalu zvedá ze země těžkou válečnou palici a vykročí vstříc nekonečné bitvě – konečně připraven nést následky toho, kým byl.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Odpověď na ústřední otázku hry – Co dokáže změnit povahu člověka? – odhaluje Bezejmenný v rozhovoru s Ravel i s Transcendentním: změnit člověka dokáže cokoliv, čemu sám uvěří, že má takovou moc, a především upřímná lítost. Závěrečný sestup do Války krve proto není porážkou ani tragickým koncem, ale vrcholným triumfem svobodné vůle. Tím, že Bezejmenný přijal trest, před kterým jeho první já zbaběle uteklo, dokázal změnit svou vlastní povahu z muže prchajícího před vinou na muže, který jí čelí zpříma.
 
@@ -264,15 +264,15 @@ Hlavní zvrat přichází v závěrečné třetině hry (od rozhovoru s Ravel v 
 
 Největší záměrnou mezerou v kánonu, kterou Chris Avellone odmítl kdykoliv dopovědět, je konkrétní podoba původního zločinu První inkarnace a pravé jméno Bezejmenného, které hrdina na konci hry zjistí z Bronzové koule, ale hráč ho nikdy neuslyší. Existují tři hlavní výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Zrada ve Válce krve (Kosmický zločin):** První inkarnace byl vysoce postavený vojevůdce nebo mág, který z pýchy či zbabělosti prodal celé město či sféru démonům nebo ďáblům, čímž zvrátil rovnováhu Války krve a uvrhl miliony duší do věčného utrpení.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Obyčejný lidský hřích přefouknutý svědomím:** První inkarnace byl nesmírně přísný věřící či zákonodárce, který spáchal v měřítku vesmíru drobnou zradu na blízkém člověku, avšak jeho vlastní neúprosné svědomí (v kombinaci se zákonem Vnějších sfér, kde víra přímo určuje trest) jej přesvědčilo, že jeho hřích je neodpustitelný.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Metanarativní výklad pravého jména:** Důvod, proč se pravé jméno z Bronzové koule nikdy nezobrazí na obrazovce, spočívá v tom, že tím jménem je jméno samotného hráče – v okamžiku přijetí plné odpovědnosti za všechny minulé průchody a činy splývá Bezejmenný s člověkem u klávesnice.
 

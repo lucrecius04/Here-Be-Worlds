@@ -29,7 +29,7 @@ export function renamedPartHeading(text: string): 'appendices' | 'analysis' | nu
 export function classifyChronicleHeading(text: string): ChronicleHeadingKind {
   const bare = cleanHeading(text);
   if (parseBookLabel(bare) || parseBookLabel(text)) return 'book';
-  if (/^jak se to vykládá$/i.test(bare)) return 'interpret';
+  if (/^(jak se to vykládá|jaké jsou interpretace\??)$/i.test(bare)) return 'interpret';
   if (/^zdroje a literatura$/i.test(bare)) return 'sources';
   if (PART_HEADING.test(bare)) return 'part';
   if (/^\d+\.\s/.test(bare)) return 'numbered';

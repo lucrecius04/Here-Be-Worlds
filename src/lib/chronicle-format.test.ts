@@ -12,6 +12,7 @@ describe('classifyChronicleHeading', () => {
     expect(classifyChronicleHeading('ČÁST PRVNÍ · KAPITOLA DRUHÁ')).toBe('book');
     expect(classifyChronicleHeading('KNIHA PRVNÍ')).toBe('book');
     expect(classifyChronicleHeading('JAK SE TO VYKLÁDÁ')).toBe('interpret');
+    expect(classifyChronicleHeading('Jaké jsou interpretace?')).toBe('interpret');
     expect(classifyChronicleHeading('1. Ústřední otázka světa')).toBe('numbered');
     expect(classifyChronicleHeading('Úvodem')).toBe('part');
     expect(classifyChronicleHeading('Přílohy')).toBe('part');

@@ -56,7 +56,7 @@ Jeho metoda však měla nečekaný vedlejší účinek, který tvoří přímý 
 
 Narušování přirozeného řádu Proudů však probudilo strážce. Z hlubin meziprostoru povstal Žal (The Sorrow) – prastará, nehmotná bytost připomínající obří levitující torzo s vlajícími chapadly a tváří plnou bolesti, stvořená obyvateli jednoho z dávných světů, který Proudy zničily, aby zabránila dalšímu zneužívání Proudů. Žal má jediný cíl: vymazat z existence Měnícího se boha i všechny jeho Odvržené jako nebezpečnou anomálii. Po staletí tak Měnící se bůh prchá před Žalem a bez skrupulí používá své vlastní nově zrozené Odvržené jako živé štíty a návnady, aby získal čas na útěk.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Dvojice Bezejmenný (Planescape) a Měnící se bůh (Numenera) představuje dokonalé zrcadlové obrácení téhož archetypu. V původním Tormentu jste hráli za muže, který o svou smrtelnost přišel, při každé smrti ztratil paměť a v tomtéž zjizveném těle po sobě zanechával duchovní spoušť předchozích osobností. V Numeneře se tato rovnice štěpí: Měnící se bůh si svou paměť po celé věky pamatuje, ale za sebou odhazuje živá fyzická těla. Hráč zde tedy nehraje za samotného prvotního hříšníka, ale za jednu z jeho „odhozených jizev“, která si musí vybojovat právo nebýt jen součástkou v otcově stroji.
 
@@ -111,19 +111,19 @@ PředPřed začátkem hry dokončil Měnící se bůh na orbitální stanici př
 
 Závěr se větví do několika zásadních osudů. Hráč může v labyrintu své mysli definitivně pohltit Přízrak Měnícího se boha, přijmout plnou odpovědnost za jeho dávné zločiny a pomocí stroje Rezonance uhasit vlnění Proudů. Může se rozhodnout obětovat vlastní život a nechat duše všech přežívajících Odvržených splynout do těla oživené dcery Měnícího se boha (nebo do sebe či do První odvržené), čímž sice všechny Odvržené vymaže ze světa jako samostatné bytosti, ale naplní dávný slib a zachrání svět před Žalem. Nebo může Žal přesvědčit či zničit, odmítnout splynutí v Rezonanci a vybojovat pro sebe i své sourozence právo dožít své nedokonalé, konečné životy jako svobodní lidé.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Souvislost mezi Planescape: Torment (1999) a Torment: Tides of Numenera (2017) není pokrevní (kvůli autorským právům společnosti Wizards of the Coast na značku Dungeons & Dragons se hra nemohla odehrávat v Sigilu), ale strukturální a filozofická. Obě hry sdílejí totožnou kostru, kterou ale promýšlejí z opačného konce:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Otázka:** Co dokáže změnit povahu člověka? (hledání vnitřní proměny a lítosti) oproti Jakou váhu má jeden život? (hledání smyslu vlastní existence tváří v tvář nekonečnému času a lhostejnému stvořiteli).
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Pronásledovatel:** Transcendentní posílal Stíny, aby Bezejmennému zabránil zjistit pravdu a znovu zemřít; Žal pronásleduje Odvržené proto, že jejich samotný zrod porušuje zákony vesmíru.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Vnitřní svět:** Namísto Pevnosti lítosti na konci světa nese hrdina Numenery svou pevnost přímo ve vlastní lebce (Labyrint v Klidu), kde vede dialog se svým vlastním minulým já. A v obou hrách se dokonce mihne tajemná bytost jménem Adahn – v Planescape šlo o fiktivního muže, kterého Bezejmenný zhmotnil pouhou lží, že ho zná; v Numeneře nosil toto jméno sám Měnící se bůh v době, kdy obýval tělo Posledního odvrženého – tiché pomrknutí přes propast dimenzí.
 
@@ -230,11 +230,11 @@ Hlavní zvrat přichází v závěrečné třetině hry v labyrintu vlastního v
 
 Největší mezerou v kánonu Devátého světa (navrženého Montem Cookem) je samotná propast miliardy let mezi naší současností a Devátým světem, podstata osmi předchozích zaniklých civilizací a pravá povaha Žalu (The Sorrow). Hra záměrně nikdy neodhalí, které z předchozích osmi civilizací na Zemi byly lidské, které mimozemské či strojové a proč všechny zanikly. Kolem ústředního konfliktu pak existují dva hlavní výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Žal jako přírodní imunitní systém vesmíru:** Žal není zlý démon ani pomstychtivý bůh. Je to prastarý bio-technologický konstrukt z předchozího věku (pravděpodobně stvořený k ochraně Proudů (The Tides) před zneužitím), který funguje jako bílá krvinka: Měnící se bůh svým odmítáním smrti a trháním Proudů vytvořil v předivu reality hnisající ránu a Žal pouze plní svůj program – snaží se ránu vyčistit vymazáním anomálie.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie První odvržené (Skutečný viník):** V hlubokých vrstvách labyrintu mysli vychází najevo, že vůbec prvním tělem, které Měnící se bůh sestrojil, bylo tělo pro oživení jeho mrtvé dcery; když však rituál selhal a v těle dcery se probudila cizí, chladná inteligence (První odvržená / The First Castoff), byla to právě ona, kdo z pozadí zmanipuloval dějiny Devátého světa, vyvolal Nekonečnou válku a nasměroval vás k pádu z oblohy, aby konečně ukončila šílenství svého „otce“.
 

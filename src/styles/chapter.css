@@ -1693,3 +1693,14 @@ html[data-theme='dark'] .ch-row__art img {
     border-left: 0;
   }
 }
+
+/* Kotvy v rámci stránky (2026-12-13): cíl se zastaví pod lepivou hlavičkou webu, ne pod ní */
+:where(main [id^='ch-']) {
+  scroll-margin-top: calc(var(--site-header-height, 61px) + 1rem);
+}
+
+@media (max-width: 720px) {
+  :where(main [id^='ch-']) {
+    scroll-margin-top: 1rem;
+  }
+}

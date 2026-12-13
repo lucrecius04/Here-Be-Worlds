@@ -80,7 +80,7 @@ Proroci zkoprněli hrůzou. Pochopili, že celé jejich náboženství je lež: 
 
 *Schéma 2: Hierarchie Smlouvy a její rozpad ve Velkém schizmatu.*
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Tragédie planety Reach (Halo: Reach, 2010) z léta roku 2552 ukazuje drtivou převahu Smlouvy v této válce. Přestože spartanští supervojáci vyhrávali každou pozemní bitvu, ve vesmíru lidská flotila drtivě prohrávala. Když Smlouva objevila hlavní vojenskou baštu lidstva Reach, zničila planetu v kruté kampani, při níž padla téměř celá spartanská jednotka Noble Team (v čele s velitelem Carterem a samotářským Noble Six; osud Juna zůstal otevřený), jen aby na poslední chvíli doručili z rukou doktorky Halseyové čip s umělou inteligencí Cortanou (vytvořenou ze zakázaného naklonovaného mozku samotné Halseyové!) na palubu křižníku Pillar of Autumn s Master Chiefem.
 
@@ -314,11 +314,11 @@ Hlavní a nejslavnější zvrat celé ságy přichází v polovině prvního dí
 
 Největší mezerou v kánonu je skutečná podstata rasy Nekonečných (The Endless / Xalanyn), důvod jejich imunity vůči výstřelu Halo a otázka, jak velkou roli sehrál „Logický mor“ Graveminda v zešílení Cortany v Halo 5. Existují dva hlavní výklady a teoretické směry:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Nekoneční jako noví Předchůdci (Hrozba živého času):** Proč se Stvořitelé (kteří bez mrknutí oka nechali po galaxii uložené zárodky smrtící Potopy) děsili mírumilovných Nekonečných natolik, že je v tichosti postavili před soud a zmrazili mimo čas? Podle rozborů v Halo Infinite a Encyclopedia (2022) souvisí odpověď s tím, že Nekoneční jsou naladěni na „Živý čas“ (Living Time) – prapůvodní filozofickou a fyzikální sílu samotných Předchůdců. Nekoneční nejenže dokážou manipulovat s plynutím času (jak zažije Chief při skoku o tři dny vpřed na konci hry), ale představují přirozený evoluční návrat Předchůdců, který činí celou technologii prstenců Halo bezmocnou.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Byla Cortana v Halo 5 svobodná, nebo nakažená Potopou (Logic Plague):** Fanoušci dlouhá léta nesli těžce fakt, že se milovaná Cortana po své dojemné oběti v Halo 4 změnila v Halo 5 v chladnokrevnou galaktickou diktátorku. Podle silně podložené kánonické teorie (opírající se o komiks Halo: Tales from Slipspace a knihu Epitaph) nebyla Cortanina proměna jen důsledkem sedmiletého rozpadu (Rampancy), ale pozdním propuknutím Logického moru (Logic Plague) – filozofického viru, kterým ji na konci Halo 2 a v Halo 3 během mučení v High Charity infikoval samotný Gravemind (přesně týmiž argumenty o „vynuceném míru pod jedním pláštěm“, které kdysi použil ke zbláznění AI Stvořitelů).
 

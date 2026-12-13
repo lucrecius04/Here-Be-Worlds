@@ -35,7 +35,7 @@ Skupina duchů na Lorkhanův návrh přistoupila a začala budovat sféru smrtel
 
 Duchové, kteří v Mundu zůstali a obětovali svou moc, aby svět udrželi pohromadě, se stali známými jako Aedra („naši předkové“), z nichž nejvýznamnější osmička je v Císařství uctívána jako Osm Božstev (Eight Divines). Naopak ti duchové, kteří se na Lorkhanově projektu od počátku odmítli podílet a ponechali si svou plnou moc v okolních dimenzích Zapomnění (Oblivion), se nazývají Daedra („ne-naši předkové“). Šestnáct nejmocnějších z nich, Daedrické princezny a princové jako Pán zkázy Mehrunes Dagon, bohyně soumraku Azura či šílený Sheogorath, vnímá smrtelný svět jako své hřiště a neúnavně zasahuje do osudů lidí i elfů. Samotného Lorkhana zbylí bohové na počátku věků za jeho lest odsoudili, vyrvali mu z hrudi božské Srdce a vystřelili je přes celý kontinent – tam, kde dopadlo do moře, vyrostla sopka Rudá hora.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Nejhlubším tajemstvím kosmologie Aurbisu je koncept zvaný CHIM (v překladu z jazyka prastarých duchů přibližně „královská výsost“), který do mytologie série vnesl scenárista Michael Kirkbride. Podle esoterických textů je celý vesmír pouhým snem spícího Božstva (Godhead). Bytost, která tuto skutečnost prohlédne, obvykle propadne tzv. nulovému součtu (Zero-Sum) – uvědomí si, že neexistuje, a tiše se vypaří z reality. Pokud však disponuje naprosto nezlomným egem a sebeláskou, dokáže prohlásit „Já přesto jsem“ a dosáhne stavu CHIM: probudí se uvnitř cizího snu jako lucidní snílek a získá moc přepisovat realitu pouhou vůlí, jak to dokázali bůh Vivec a císař Tiber Septim.
 
@@ -77,7 +77,7 @@ Počátek jejich božství je však vykoupen krví. V Prvním věku uzavřel vel
 
 V roce 427 Třetího věku však přísaha dochází naplnění. V kráteru Rudé hory mezitím nabral sílu Dagoth Ur, čtvrtý svědek dávné zrady, kterého moc Srdce pokřivila v šíleného poloboha. Dagoth Ur odřízl Tribunál od zdroje jejich síly, takže živoucí bohové pomalu slábnou, a začal z hory šířit smrtící sněť (Corprus) a psychické sny, aby vyhnal císařské okupanty a ovládl Tamriel. V té chvíli připlouvá na ostrov na příkaz císaře Uriela Septima VII. bezejmenný vězeň. Postupně sjednocuje znesvářené velké rody i kočovné kmeny a naplňuje proroctví Nerevarina – reinkarnace zavražděného Nerevara. V závěrečném sestupu do lávového jícnu Rudé hory Nerevarine udeří Kagrenacovými nástroji přímo do Lorkhanova Srdce, zničí pouta, která jej držela na světě, zahubí Dagotha Ura a zároveň jednou provždy připraví falešné bohy Tribunálu o jejich nesmrtelnost.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Jedním z nejzajímavějších prvků Morrowindu je zásadní nejednoznačnost toho, zda je hlavní hrdina skutečným vtělením dávného vojevůdce, nebo jen schopným agentem císařské rozvědky (Blades), který se do role spasitele umně vpasoval. V Jeskyni vtělených (Cavern of the Incarnate) se Nerevarine setkává s duchy desítek předchozích neúspěšných kandidátů. Hra tím naznačuje, že člověk se v tomto světě nerodí jako vyvolený: stává se jím teprve tehdy, když svými činy projde všemi zkouškami a donutí samotný osud, aby mu uvěřil.
 
@@ -115,7 +115,7 @@ Právě v okamžiku, kdy má být Ulfrik spolu s náhodným vězněm popraven v 
 
 Vězeň z Helgenu brzy zjišťuje, že v jeho těle koluje dar předávaný samotnými bohy: je to Drakorozený (Dovahkiin), smrtelník s duší draka. Jako jediný dokáže zabitému drakovi vysát samotnou duši, čímž mu znemožní další vzkříšení, a bez desetiletí odříkání ovládá Thu'um (Hlas) – schopnost křičet slova v dračím jazyce, v němž je každý souboj v podstatě vyostřenou filozofickou debatou přetvářející realitu. Za pomoci moudrého draka Paarthurnaxe na vrcholu nejvyšší hory světa a za užití Svitku se Drakorozený naučí smrtící Křik, pronásleduje Alduina až do posmrtné síně Nordů v Sovngarde a po boku duší dávných hrdinů Požírače světů srazí k zemi, čímž odloží konec světa na neurčito.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Nejdivočejším prvkem mytologie série je koncept zvaný Dračí zlom (Dragon Break), který poprvé vysvětlil šestici protichůdných konců hry Daggerfall. Protože bůh Akatosh je samotným ztělesněním lineárního času, může silný magický otřes – například aktivace mosazného boha Numidia – způsobit, že se „drak rozbije“. Čas v takovou chvíli ztratí přímý směr a rozpadne se do několika paralelních větví. Když se čas opět zacelí do jednoho proudu, ukáže se, že všechny protichůdné události se staly zároveň: království válku vyhrálo i prohrálo a drak žije i zemřel v téže chvíli.
 
@@ -256,15 +256,15 @@ Nejsilnější zvraty ságy nespočívají v jednom odhalení, ale v dekonstrukc
 
 Největší mezerou v kánonu jsou dvě záhady: náhlé zmizení celé rasy trpaslíků (Dwemerů) v roce 1E 700 (kterou Todd Howard zakázal scenáristům kdykoliv v budoucích hrách definitivně vyřešit) a podstata stavu CHIM a Božské hlavy (Godhead). Existují tři hlavní výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Zmizení Dwemerů (Kagrenacův pokus):** Když vrchní architekt Kagrenac v bitvě u Rudé hory udeřil svými nástroji do Srdce Lorkhanova, všichni Dwemeři na celé planetě se v jediné vteřině vypařili. Podle převažující teorie (podpořené výzkumem Arniela Ganea ve Skyrimu) se Dwemeři nevymazali, ale celá jejich rasa byla okamžitě vtažena a natavena do zlaté kůže jimi postaveného umělého kovového boha Numidia, aby mu sloužila jako kolektivní duše.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Metanarativní výklad stavu CHIM:** Podle esoterických textů Michaela Kirkbridea (36 lekcí Vivecových) je celý vesmír Elder Scrolls pouze snem spící kosmické bytosti (Božské hlavy). Kdo si uvnitř snu uvědomí, že neexistuje a je jen snem, ten se buď z hrůzy okamžitě vypaří z reality (Zero-Sum), anebo v sobě najde tak obrovskou míru sebelásky a pýchy, že si navzdory této pravdě prosadí vlastní existenci – čímž dosáhne stavu CHIM (osvícení, které měli Vivec a Tiber Septim) a získá moc přepisovat svět jako lucidní spáč. Část komunity přitom vykládá CHIM jako uvědomění si postavy, že se nachází ve videohře a má přístup k vývojářské konzoli a modifikacím (Creation Kit).
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Kdo zabil Nerevara (Dračí zlom u Rudé hory):** Protože u Rudé hory došlo k rozbití času (Dragon Break), platí paradoxně všechny protichůdné výpovědi najednou: Tribunál Nerevara chladnokrevně zavraždil, a zároveň Nerevar zemřel na zranění po boji s Dumacem.
 

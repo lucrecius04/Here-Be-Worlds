@@ -60,7 +60,7 @@ Celý Projekt YoRHa byl navíc od počátku navržen k sebezničení. Ve vnitřn
 
 *Schéma 2: Velká lež. Kdo komu věří a kdo co ví.*
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Hra si v každém detailu pohrává s učením existencialismu a přímými odkazy na světové filozofy. Vůdci i významní jedinci z řad Strojů nesou jména myslitelů, jejichž teorie přímo ztělesňují v praxi: mírumilovný Pascal (Blaise Pascal), obří Goliáš Engels (Friedrich Engels), operní zpěvačka posedlá krásou Simone (Simone de Beauvoir) či pouštní sektář Kierkegaard (Søren Kierkegaard). Zatímco androidi žijí v náboženské lži o esenci předcházející existenci (byli stvořeni lidmi pro jasný účel), stroje i opuštění androidi musí čelit čisté sartrovské prázdnotě: existují bez účelu a svůj smysl si musí bolestně vymyslet sami.
 
@@ -102,7 +102,7 @@ Na vrcholu Věže se v závěrečném duelu střetávají A2 (nesoucí v sobě v
 
 *Schéma 3: Stavba pěti hlavních konců.*
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Srdcervoucí linka dvojčat Devoly a Popoly, která v táboře odboje obětují své životy, aby udržela otevřené dveře do Věže pro 9S, odhaluje zvrácenou povahu viny ve světě androidů. Ačkoliv se tyto dvě zrzavé dívky nedopustily ničeho zlého, všichni ostatní androidi na Zemi jimi pohrdají a šikanují je za to, že před osmi tisíci lety dva zcela jiné modely téže řady selhaly při Projektu Gestalt a způsobily vyhynutí lidstva. Tvůrci jim do mozků uměle naprogramovali permanentní pocit viny za hřích, který nespáchaly, aby měly potřebu se pro ostatní donekonečna obětovat.
 
@@ -233,11 +233,11 @@ Hra obsahuje kaskádu tří drtivých zvratů rozložených do průchodů B a C.
 
 Největší mezerou v kánonu je existence neviditelné kletby (proč se 2B a 9S zacyklili ve vraždění), původ Červených dívek (N2) a osud hrdinů po Konci E. Zatímco doprovodné divadelní hry a novely Jóka Taroa (Farewell) potvrdily, že se 2B a 9S po Konci E podařilo v opravených tělech znovu probudit se zachovanými vzpomínkami, v samotném jádru mytologie existují dva klíčové výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Paradox podobnosti (Proč jsou Androidi a Stroje totéž):** Hra v průchodu C nenápadně odhalí, že Černé skříňky v hrudích androidů YoRHa jsou vyrobeny z jader nepřátelských Strojů, zatímco vědomí samotných Strojů (N2) se zformovalo přečtením starých lidských serverů o Projektu Gestalt. Obě armády jsou tedy biologicky i duchovně identické „děti mrtvých bohů“, které po tisíce let vedou nesmyslnou zástupnou válku za vymřelé rodiče (lidstvo a mimozemšťany) a v marné snaze najít smysl existence parodují lidské chování (souložení naprázdno, chov robotických dětí, zakládání sebevražedných sekt).
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Kdo jsou „Bohové“, proti nimž povstanou Podové v Konci E:** V závěrečné bitvě Konce E nebojují mluvící roboti Pod 042 a Pod 153 proti Strojům, ale proti samotným vývojářům hry v závěrečných titulcích (Square Enix, PlatinumGames, Yoko Taro). Tím hra uzavírá, že krutým „bohem“, o jehož zabití snila 2B v první větě hry, byl samotný autor scénáře Jóko Taro, který postavy odsoudil k nekonečnému utrpení, a jediný, kdo může tento tragický scénář roztrhat, je hráč.
 

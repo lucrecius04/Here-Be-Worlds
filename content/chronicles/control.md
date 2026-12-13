@@ -56,7 +56,7 @@ Projektor však nebyl hračkou, ale nejmocnějším Předmětem moci, jaký kdy 
 
 Zvídavost však brzy přerostla v katastrofu. Branami však do světa prošly i „zlé věci“, jak to Jesse později popíše. A když všichni dospělí obyvatelé městečka Ordinary v jediném okamžiku beze stopy zmizeli z povrchu země, obklíčily město jednotky FBC vedené tehdejším ředitelem Zachariahem Trenchem a vedoucím výzkumu Casperem Darlingem. Jesse na poslední chvíli spálila v ohni všechny diapozitivy kromě jediného a utekla. Agentům FBC se však podařilo zmocnit jak samotného diaprojektoru, tak malého Dylana, kterého pod označením Kandidát P6 odvezli do tajných laboratoří v Nejstarším domě a celou událost v Ordinary před světem zametli pod koberec jako průmyslovou havárii.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Postava údržbáře Ahtiho, který se volně prochází nejstřeženějšími sektory Nejstaršího domu bez jakýchkoliv bezpečnostních karet, čte myšlenky Jesse a rozdává jí úkoly na uklízení nadpřirozeného nepořádku, není člověkem. V rámci celé mytologie Remedy jde o starobylé finské božstvo vod a moří (Ahto z eposu Kalevala) nebo prastarou paranormální entitu připoutanou přímo k základům Nejstaršího domu. Zatímco Rada v Astrální sféře se tváří jako všemocní páni budovy, mnozí fanoušci tiše podezírají, že skutečným správcem a „domovníkem“ naší reality je právě Ahti – jenž se později objeví i v městečku Watery v Alan Wake 2.
 
@@ -104,7 +104,7 @@ Teprve v této nejhlubší duševní pasti si Jesse uvědomí zásadní pravdu: 
 
 Jesse v závěrečné bitvě očistí kotvy Astrální sféry, vyrve Dylana ze spárů Zvuku a diaprojektor z Ordinary vypne. Brána do Sklíčka-36 je uzavřena. Dylan upadá do hlubokého kómatu (v němž zůstane uvězněn v kleci pod dohledem sestry), zatímco Zvuk odříznutý od posil zůstává zamčený uvnitř neprodyšně uzavřeného Nejstaršího domu. Jesse Fadenová přijímá svou novou roli a s úsměvem v hlavě vyráží vyčistit zbytek svého nového domova.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Nejhlubším tajemstvím světa Control je napojení na širší Remedy Connected Universe a postavu spisovatele Alana Wakea, které naplno odhaluje rozšíření AWE a následná hra Alan Wake 2 (2023). V opuštěném sektoru Vyšetřování narazí Jesse na psané stránky Wakeova rukopisu, v nichž Alan Wake uvězněný v Temném místě (Dark Place) popisuje události v Nejstarším domě, a sám přiznává, že Zvuk do příběhu vepsal, aby měla Jesse nepřítele, kterého překoná; část fanoušků mu připisuje i děsivou dadaistickou mantru, kterou odříkávají oběti Zvuku. Alan Wake totiž nemůže tvořit z ničeho; aby mohl napsat únikovou cestu ze svého vězení, musel využít reálně existující prvky světa (Jesse, FBC, hrozbu Zvuku) a postrčit je k sobě tak, aby v budoucnu vznikla organizace a hrdinka schopná čelit nadpřirozeným krizím.
 
@@ -235,15 +235,15 @@ Hlavní zvrat přichází v deváté kapitole zničením bytosti Hedron a uvězn
 
 Největší mezerou v příběhu je otázka, nakolik jsou Jesse Fadenová a její bratr Dylan skutečně dvěma různými lidmi a nakolik jde o jednu rozštěpenou bytost, případně do jaké míry celý její příchod napsal Alan Wake. Část fanoušků hledá v dialozích a záznamech znepokojivé stopy, pevnou oporu však hra pro tyto spekulace nedává. Existují tři hlavní výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie rozštěpené bytosti (Synchronicita):** Původně v městečku Ordinary existovalo jen jedno dítě – Jesse Dylan Faden (oboupohlavní křestní jméno). Během kontaktu s diaprojektorem nebo zásahem Polaris došlo k rozštěpení jedné bytosti do dvou paralelních sourozenců: ženské poloviny představující svobodu a harmonii (Jesse/Polaris) a mužské poloviny představující uvěznění a hněv (Dylan/Zvuk).
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Teorie Alana Wakea jako stvořitele:** Spisovatel Alan Wake v Temném místě potřeboval hrdinu, který by zachránil FBC a pomohl mu v budoucnu uniknout. Pomocí psacího stroje proto přepsal realitu v Ordinary, „vymyslel“ nebo upravil osud Jesse a Dylana a nasměroval ji v přesný čas do Nejstaršího domu.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Doslovný kánonický výklad:** Jesse a Dylan jsou skuteční biologičtí sourozenci a odkazy na jediné jméno jsou pouze projevem toho, jak se v Dylanově mysli po nakažení Zvukem slévají paralelní dimenze z mnohovesmíru (o nichž otevřeně mluví ve svých snech o panu Doorovi).
 

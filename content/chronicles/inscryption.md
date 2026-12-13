@@ -60,7 +60,7 @@ Luke vzal lopatu, kameru a v noci vyrazil do lesa. Na udaném místě vykopal ze
 
 Mezi jednotlivými kapitolami hry tak procházíme Lukeova soukromá videa na kameře. Sledujeme, jak ho hra na disketě postupně pohlcuje, jak přestává spát a jak při pokusu zjistit původ diskety kontaktuje firmu GameFuna. Namísto odpovědi se u jeho dveří začne objevovat uhlazená, ledově klidná zástupkyně společnosti, která po něm pod pohrůžkou žalob žádá okamžité odevzdání diskety. Luke však lže, že žádnou disketu nemá, a pokračuje v hraní – netuše, že na starém kusu plastu v jeho počítači neleží jen podivná hra s mluvícím hranostajem, ale státní tajemství, kvůli kterému se zabíjí.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Kontrast mezi hřejivým, byť děsivým dřevěným srubem Leshyho a chladnou realitou Lukea Cardera před webkamerou tvoří emocionální páteř celého díla. Leshy se na první pohled jeví jako sadistický věznitel, který trhá zuby a vydloubává oči dýkou. Postupně však vychází najevo, že ze všech sil ve hře je Leshy tou nejupřímnější: je to v podstatě nadšený Pán jeskyně (Dungeon Master), který vás nechce zabít, ale chce s vámi do nekonečna hrát stolní hru, vyprávět napínavé příběhy a budovat atmosféru, protože ví, že jakmile hru doopravdy „dohrajete“ a spustíte Novou hru, idyla skončí a probudí se něco mnohem horšího.
 
@@ -123,7 +123,7 @@ Luke Carder u svého počítače na tento poslední soubor klikne a otevře jej.
 
 V tu chvíli se však ozve zvonek u dveří. Když Luke pootevře dveře na řetízku, stojí na verandě usměvavá zástupkyně společnosti GameFuna. Bez jediného slova Lukea zastřelí. Luke Carder klesá k zemi ve vlastním obývacím pokoji a v kaluži krve umírá před zapnutou kamerou. Obrazovka zčerná. A podle tajného videa, které komunita odkryla až na konci ARG, se Lukeův počítač poté znovu zapne a dokončí nahrávání: navzdory utržené hlavě a vymazané disketě dokázal robot P03 v poslední vteřině odeslat hru Inscryption na internet – a hra, kterou jste právě na svém počítači dohráli, je onou nakaženou kopií.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Skutečný rozsah příběhu Inscryption přesahuje samotnou hru na obrazovce. Daniel Mullins do hry ukryl rozsáhlou šifrovací hru v alternativní realitě (ARG), kterou komunita hráčů luštila celé týdny po vydání – museli skládat binární kódy ze záblesků kamery, volat na reálná telefonní čísla, dešifrovat dopisy z dob studené války a sledovat stopy i v reálném světě. Právě poslední rozluštěná stopa tohoto ARG odhalila mrazivou pointu: tajné video na jeho konci naznačilo, že P03 svou Velkou transcendenci skutečně dokončil a každý skutečný člověk, který si Inscryption koupil v obchodě Steam, má podle této pointy v počítači jeho prokletou verzi.
 
@@ -227,15 +227,15 @@ Hra je unikátní tím, že stojí na dvou kaskádových strukturálních zvrate
 
 Největší záměrnou mezerou je přesný obsah souboru OLD_DATA, na který se Luke Carder podívá těsně předtím, než v hrůze rozbije disketu kladivem, a identita mocností stojících za společností GameFuna. Existují tři hlavní výklady:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Okultně-historický výklad (Doslovný KARNOFFEL KÓD):** Soubor obsahuje digitální přepis smlouvy s biblickým Satanem (Luciferem z Pony Island) nebo zdrojový kód samotné reality, který v roce 1945 oživoval mrtvé a který při přímém pohledu lidskému mozku odhalí, že i náš skutečný svět je jen simulací.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Metanarativní výklad (Duchovní prázdnota média):** STARÁ_DATA představují syrovou, neobalenou pravdu o tom, že všechny milované postavy ve hře (Leshy, Grimora) jsou jen bezcenné řádky kódu a loutky naprogramované pro cizí zisk.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Alegorie herního designu (Třetina duše):** Čtyři Písaři představují čtyři archetypy herních vývojářů a hráčů: Leshy je vypravěč a milovník atmosféry, Grimora milovnice světa a tradice, Magnificus posedlý vizuálem a okázalostí a P03 čistý matematik a min-maxer, kterého nezajímá příběh, ale jen čísla. Celá válka Písařů je tak alegorií o tom, co se stane s videohrou, když v ní zvítězí chladná optimalizace (P03) nad srdcem a příběhem (Leshym).
 

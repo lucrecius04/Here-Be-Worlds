@@ -1953,3 +1953,14 @@ html[data-theme='dark'] .ar-kin__swatches i {
     max-width: none;
   }
 }
+
+/* Kotvy v rámci stránky (2026-12-13): cíl se zastaví pod lepivou hlavičkou webu, ne pod ní */
+:where(main [id^='ar-']) {
+  scroll-margin-top: calc(var(--site-header-height, 61px) + 1rem);
+}
+
+@media (max-width: 720px) {
+  :where(main [id^='ar-']) {
+    scroll-margin-top: 1rem;
+  }
+}

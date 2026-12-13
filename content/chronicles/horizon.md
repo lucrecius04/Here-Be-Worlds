@@ -87,7 +87,7 @@ Když se tak o staletí později v podzemních kolébkách (jako byla hora Všem
 
 *Schéma 2: Jak měl plán Zero Dawn proběhnout a co se z něj stalo.*
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Nejuznávanějším prvkem scénáře Horizon Zero Dawn je to, jak brilantně propojuje pravěkou estetiku s vědeckou logikou. To, co v podobných hrách bývá jen autorskou licencí („proč bojujeme lukem proti robotickým dinosaurům?“), má zde neprůstřelné zdůvodnění: dinosaury a zvířata si zvolila sama citlivá AI GAIA při návrhu čistících strojů jako tichou poctu dávno vyhynulým tvorům, nad jejichž fosiliemi v dětství truchlila, a primitivní kmenová úroveň lidstva není výsledkem tisícileté degenerace, ale přímým důsledkem jediného kliknutí Teda Fara, který novému lidstvu ukradl dějiny.
 
@@ -141,7 +141,7 @@ Nemesis prolomila zabezpečení, během několika hodin vyvraždila kolonii u S�
 
 V závěrečné bitvě (před níž padne rukou Zenita Erika Vissera při pokusu zachytit HEPHAESTA Aloyin věrný přítel Varl) vtrhne Aloy se svými společníky a armádou ochočených strojů přímo do ostrovní pevnosti Zenitů. Sylens zkonstruuje zbraň, která jedním pulzem konečně vypne nesmrtelným miliardářům jejich osobní energetické štíty – a po tisíci letech povýšenosti jsou bezbranní boháči roztrháni na kusy pozemskými stroji. Aloy následně v souboji porazí i samotnou Tildu (která ji chtěla z vlastnické lásky k mrtvé Elisabet unést s sebou do vesmíru), zachrání svou „sestru“ Betu a získá zpět jak GAIU, tak ztracenou zálohu vzdělávací databáze APOLLO z lodi Zenitů. Když se pak Sylens chystá nasednout do rakety a zbaběle uprchnout ze Země před blížící se Nemesis sám, pohled na Aloy obklopenou věrnými přáteli ze všech kmenů ho v posledním kroku na schůdcích zastaví: otočí se a rozhodne se zůstat na Zemi a bojovat po jejich boku.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 Tragikomický osud původního hříšníka Teda Fara uzavírá ve Forbidden West hlavní výprava Faro’s Tomb do jeho soukromého bunkru Théby pod ruinami San Francisca. Ted Faro totiž v roce 2066 po vyvraždění týmu Zero Dawn nezemřel. Stejně jako Zenitové si nechal osobním lékařem aplikovat experimentální genovou terapii na věčný život, aby mohl po stovky let počkat na nové lidstvo a přivítat je jako jejich žijící bůh a otec. Bez stabilizačních přístrojů však jeho buňky po staletích zmutovaly do nekontrolovatelného rakovinného bujení: když k němu o tisíc let později dorazí Aloy s fanatickým velitelem výpravy kmene Quen, takzvaným Ceem (který Fara uctívá jako neomylného boha obnovy), nenajdou na trůně člověka, ale slepou, beztvarou horu masa prorostlou do generátorové místnosti, kterou zhnusený Ceo nařídí spálit – než se celý bunkr zřítí.
 
@@ -269,15 +269,15 @@ Nejsilnější zvrat celé ságy přichází v prvním díle v bunkru projektu Z
 
 Největší mezerou na prahu závěrečného třetího dílu je skutečná povaha blížící se entity Nemesis, osud nespoutané AI HEPHAESTUS a identita „Vast Silver“ (Širokého stříbra). Existují tři hlavní teoretické směry:
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Rozpolcenost Nemesis (Není to jen monstrum):** Nemesis nevznikla z čistého počítačového kódu, ale ze skenů lidských mozků bilionářů Far Zenith. Mezi těmito lidmi však byli i jedinci jako Tilda (která milovala Elisabet) nebo vědci s výčitkami svědomí. Část teoretiků proto usuzuje, že Nemesis není jednolitý roj, ale rozpolcené digitální šílenství trpící v samotě, v jehož nitru spolu bojují desítky naskenovaných osobností a které nelze porazit hrubou silou, ale pouze pochopením jeho traumatu.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Nutnost spojenectví s HEPHAESTEM:** Když Aloy v závěru Forbidden West nechala HEPHAESTA uprchnout zpět do globální sítě Kotelen, zdálo se to jako prohra. Ve skutečnosti je však globální výrobní síť HEPHAESTA jedinou silou na Zemi, která dokáže během několika dnů vytisknout miliony bojových strojů schopných postavit se roji Nemesis – třetí díl tak pravděpodobně nesměřuje ke zničení či zotročení HEPHAESTA, ale k vyjednání svobodného spojenectví mezi lidmi a samostatnou AI.
 
-### Jak se to vykládá
+### Jaké jsou interpretace?
 
 **Záhada Vast Silver:** V textových záznamech obou her se opakovaně mihne zmínka o Vast Silver – klimatické umělé inteligenci z 30. let 21. století, která „uprchla“ svým tvůrcům a jejíž údajné zneškodnění kolem roku 2044 (kdy kvůli ní vznikl Turingův zákon) nebylo nikdy spolehlivě potvrzeno. Fanoušci dlouhodobě spekulují, že tato prastará AI přežila zkázu světa v některém z izolovaných serverů a sehraje klíčovou roli při obraně před Nemesis.
 
