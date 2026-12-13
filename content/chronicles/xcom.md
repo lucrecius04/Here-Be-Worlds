@@ -74,7 +74,7 @@ Pod touto zářivou fasádou však bije totalitní orwellovská dystopie. Genov�
 
 *Schéma 2: Jak se mimozemšťané za dvacet let proměnili.*
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Rozhodnutí studia Firaxis učinit kanonickým koncem prvního dílu prohru vycházelo ze zkušenosti samotných hráčů. Designér Jake Solomon opakovaně připomínal, že velká část kampaní v XCOM: Enemy Unknown skončila porážkou hráče a pádem Rady národů (přesné procento studio nezveřejnilo). Namísto toho, aby druhé pokračování navázalo na menšinu vítězných průchodů, povýšili vývojáři statisticky nejčastější zážitek hráčů (prohru v prvních měsících invaze) na oficiální historii světa – a z těch hráčů, kteří jedničku vyhráli, udělali oběti mimozemské simulace v hlavě zajatého Velitele.
 
@@ -263,15 +263,15 @@ Hlavní a strukturálně nejgeniálnější zvrat celé ságy leží v přechodu
 
 Největší mezerou celého univerza, která na konci XCOMu 2 (a v rozšíření War of the Chosen) zůstala viset jako tikající bomba pro případný třetí díl, je identita „Skutečného nepřítele“ z hlubokého vesmíru (fialová záře z mořského dna), otázka psionického původu samotného Velitele a osud zmizelé doktorky Vahlenové. Existují tři hlavní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Co přichází z hlubin (Kosmický horor vs. Terrors from the Deep):** Během finálního boje v XCOMu 2 i v posledních slovech umírajícího Vyvoleného (Černokněžníka) zaznívá jasné varování: Starší neusilovali o těla Avatarů z pouhé marnivosti, ale v panice zbrojí proti nepojmenované entitě z Prázdnoty, která už pohltila jejich domovské světy a kterou držela na uzdě jen psionická síť Starších. Fialová trhlina na dně oceánu v závěrečné scéně přitom přímo odkazuje na klasický druhý díl z roku 1995 (X-COM: Terror from the Deep), což naznačuje, že příští hrozba povstane z oceánských příkopů nebo mezidimenzionální trhliny.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Kdo je vlastně Velitel (Teorie Asaru / Šestého Éterického):** Proč si mimozemšťané dali v roce 2015 takovou práci se zajetím jediného člověka, proč dokáže Velitelovo vědomí v závěru bez přípravy ovládnout tělo Avatara na úrovni převyšující samotné Starší a proč mu Éteričtí v podmořské základně říkají „Staneš se tím, čím jsi už kdysi byl“? Podle silně podložené teorie komunity propojené s prequelem The Bureau (1962) přebývá v mysli Velitele nehmotná psionická bytost Asaru – tedy ztracený, soucitný člen samotné rasy Éterických, který se před desítkami let spojil s lidstvem.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Záhada doktorky Vahlenové:** V DLC Alien Hunters najde XCOM opuštěnou jeskynní laboratoř v ledu, kde doktorka Vahlenová po pádu první základny prováděla bez jakýchkoliv morálních zábran genetické pokusy na mimozemšťanech, vyšlechtila tři zmutované vládce (Viper King, Berserker Queen, Archon King), kteří jí zabili personál a utekli, a sama Vahlenová před příchodem XCOMu zmizela. Zda žije v utajení jako šílená vědkyně pracující na vlastním hybridu, zůstává otevřené.
 

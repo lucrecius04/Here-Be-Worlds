@@ -58,7 +58,7 @@ Obyvatelé propadli hněvu, žalu a panickému strachu ze smrti. Sestrojili obř
 
 Zlomení z toho, že zničili svůj domov pro věc, které se nyní děsí, se pak Obyvatelé rozhodli utéct před realitou. Sestrojili si dokonalou virtuální simulaci svého ztraceného zeleného domova, posadili se v kruhu kolem zelených plamenů ve věžích své lodi a s lucernami obsahujícími jejich vědomí usnuli. Jejich fyzická těla v reálném světě během statisíců let dávno zemřela, ale jejich mysli dodnes bloudí v nekonečné, bezesné noci uvnitř simulace a zuřivě sfoukávají plamen každému vetřelci, který by jim chtěl připomenout pravdu.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Civilizace Obyvatel z rozšíření Echoes of the Eye představuje přesný filozofický protipól ke všem ostatním rasám ve hře. Zatímco Nomaiové a Krbané ztělesňují neukojitelnou vědeckou zvídavost a ochotu přijmout i bolestnou pravdu, Obyvatelé Cizince ztělesňují strach z neznáma a konzervativní popírání reality. Jejich virtuální svět je dokonalou metaforou nostalgie, která se zvrhla v peklo: v touze po nesmrtelnosti a návratu do idealizované minulosti se dobrovolně uvěznili v temném lese, kde se už stovky tisíc let nic nového nestalo.
 
@@ -104,7 +104,7 @@ Přirozená supernova zdejšího slunce před dvaadvaceti minutami teprve poprv�
 
 Sluneční soustavu nelze zachránit. Krbané, přátelé u táboráků i všechny planety musí zemřít. Jediné, co může astronaut udělat, je dokončit pouť, kterou před věky započali Obyvatelé a pro kterou položili život Nomaiové.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Postava Solanum – jediné žijící Nomaiky v celé hře, kterou lze potkat na tajemném Kvantovém měsíci – ztělesňuje kvantovou podstatu celého příběhu. Solanum se na tento měsíc, jenž mění polohu vždy, když se na něj nikdo nedívá, vydala na pouť dospělosti právě v okamžiku, kdy soustavu zabila Duchovní hmota z komety. Jelikož má Kvantový měsíc šest poloh, podle obvyklého výkladu komunity na pěti z nich leží její mrtvola, ale v šesté poloze (na oběžné dráze samotného Oka vesmíru) zůstává Solanum navždy živá, uvězněná v kvantové superpozici mezi životem a smrtí, a čeká na poutníka, který jejímu čekání dá smysl.
 
@@ -229,11 +229,11 @@ Hlavní zvrat přichází na Sluneční stanici. První dvě třetiny hry žije 
 
 Největší mezerou je samotná podstata Oka vesmíru a povaha jeho „volání“. Hra nikdy nevysvětlí, zda má Oko vlastní vědomí či záměr, nebo zda jde o čistě slepý kvantový mechanismus vesmírné reprodukce. Existují dva hlavní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Metafyzicko-teologický výklad:** Oko je umírající bůh či osamělá kosmická bytost, která si uvědomuje svůj blížící se konec a zoufale volá do tmy o pomoc jakéhokoliv pozorovatele, aby nemusela zemřít sama a mohla se skrze cizí vzpomínky znovuzrodit.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Čistě fyzikální (kodaňský) výklad:** Oko je jen makroskopický kvantový stav neurčitosti. Celý nový vesmír existuje v superpozici nekonečna možností a podle zákonů kvantové mechaniky potřebuje pouze libovolného vědomého pozorovatele, aby jeho vlnová funkce zkolabovala do jednoho konkrétního Velkého třesku.
 

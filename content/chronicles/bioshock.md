@@ -79,7 +79,7 @@ Aby Ryan dokázal, že na rozdíl od Jacka zemře jako svobodný člověk podle 
 
 Okamžitě po Ryanově smrti odhazuje Atlas masku, přiznává, že je ve skutečnosti Frank Fontaine, a přebírá kontrolu nad městem. Teprve s pomocí doktorky Tenenbaumové a Malých sestřiček dokáže Jack ze své mysli vymazat mentální otroctví, navlékne na sebe zbroj Velkého taťky a v závěrečném boji proměněného Fontainea s pomocí jehel samotných děvčat ubodá k smrti – aby se v nejlepším konci vrátil s vyléčenými dívkami na povrch a dožil jako milující otec rodiny, kterou nikdy předtím neměl.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Fráze „Byl bys tak laskav?“ funguje ve hře na dvou rovinách současně. V rovině příběhu jde o tragédii geneticky naprogramovaného vraha, ale v rovině metanarativu jde o geniální satiru na samotného hráče videoher. Hráč strávil deset hodin tím, že bez přemýšlení plnil úkoly zobrazené na obrazovce, šel tam, kam ukazovala šipka, a mačkal tlačítka jen proto, že mu to přátelský hlas v rádiu uložil jako „quest“. Ken Levine tím hráči nastavil zrcadlo: ukázal mu, že v lineární hře je samotný hráč úplně stejným otrokem designéra jako Jack otrokem Fontainea.
 
@@ -125,7 +125,7 @@ Aby Elizabeth zastavila Comstockovo šílenství ve všech myslitelných vesmír
 
 *Schéma 2: Bookerova řeka. Jedno rozhodnutí, dvě větve a jediný konec.*
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Definitivní oblouk celé trilogie uzavírá dvoudílné rozšíření BioShock Infinite: Burial at Sea (2013–2014). Jediná přeživší verze Elizabeth se zde vydává do podmořského Rapture na Silvestra roku 1958, aby potrestala poslední zbývající verzi Comstocka, který se tam pod falešným jménem Booker DeWitt ukrýval po smrti další Anny. Po jeho smrti se však Elizabeth vrátí do Rapture ještě jednou – tentokrát již jako smrtelná žena bez svých schopností –, aby zachránila malou dívku Sally. Aby toho dosáhla, nechá se zajmout Frankem Fontainem (Atlasem) a těsně předtím, než jí Fontaine rozbije hlavu hasákem, mu prozradí tajné spouštěcí heslo k ovládnutí Jacka: „Byl bys tak laskav?“ Ve svých posledních vteřinách života totiž Elizabeth ve své mysli uviděla budoucnost: věděla, že jedině tehdy, pokud dá Atlasovi do ruky tuto zbraň, přiletí v roce 1960 do Rapture Jack, zabije Fontainea a zachrání Sally i všechny ostatní Malé sestřičky. Oběť v oblacích tak přímo zažehla vykoupení na dně oceánu.
 
@@ -244,11 +244,11 @@ Sága obsahuje dva z nejslavnějších zvratů v dějinách videoher. V prvním 
 
 Největší mezerou v kánonu je mechanismus „konstant a proměnných“ v mnohovesmíru a paradox zániku Comstocka po utopení Bookera v závěru Infinite (a v rozšíření Burial at Sea). Když Elizabeth na konci Infinite utopí Bookera DeWitta v řece těsně před přijetím křtu, aby se Comstock v žádné realitě nikdy nenarodil, zmizí před očima jedna verze Elizabeth po druhé, až obrazovka zčerná těsně před zmizením té poslední. Přesto se v DLC Burial at Sea ještě jeden zbylý Comstock skrývá v Rapture. Existují dva hlavní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Kvantová superpozice Elizabeth (Konec dědečkova paradoxu):** Poslední Elizabeth u řeky nezmizela proto, že se stala kvantovou bytostí existující mimo čas a prostor (podobně jako sourozenci Luteceovi). Tím pádem však po utopení všech Comstocků uvízla v paradoxu: když v Burial at Sea zabijí posledního uprchlého Comstocka v Rapture, ztratí Elizabeth své božské schopnosti a nechá se v Rapture dobrovolně zabít, protože jen její oběť spustí řetězec událostí, který přivede do Rapture Jacka a zachrání Malé sestřičky.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Deterministická marnost (Rozbitý kruh se neuzavřel):** Podle pesimistického čtení kánonu Kena Levinea nelze hřích v mnohovesmíru nikdy zcela vymazat – zničení Columbie a utopení Comstocka pouze přesunulo těžiště tragédie pod hladinu oceánu do Rapture. Svobodná vůle jednotlivých aktérů (Bookera, Jacka) nezmění velký osud měst, může zachránit jen jedinou duši (Elizabeth nebo Malé sestřičky).
 

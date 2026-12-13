@@ -31,7 +31,7 @@ Nejčastější chybou amatérského worldbuildingu je soustředit se jen na prv
 
 > **Jak to souvisí s atlasem**
 >
-> Čtyři roviny odpovídají záložkám na stránce každého světa. **Kronika** vypráví fabuli, dějiny světa od počátku. **Faktografie** ji uspořádá do časové osy, frakcí a míst. **Anatomie vyprávění** rozebírá syžet a interakci, tedy jak hra pravdu dávkuje. A rámečky **Jaké jsou interpretace?** v kronikách jsou mapou výkladů tam, kde dílo mlčí.
+> Čtyři roviny odpovídají záložkám na stránce každého světa. **Kronika** vypráví fabuli, dějiny světa od počátku. **Faktografie** ji uspořádá do časové osy, frakcí a míst. **Anatomie vyprávění** rozebírá syžet a interakci, tedy jak hra pravdu dávkuje. A rámečky **Možné výklady** v kronikách jsou mapou výkladů tam, kde dílo mlčí.
 
 ## Sedm pilířů
 
@@ -193,7 +193,7 @@ Nedořečenost je nástroj, ne náhoda. Wolfgang Iser ji v estetice recepce naz�
 
 > **Na stránce světa**
 >
-> Řízenou mezeru najdete na stránce světa jako **Hlavní tajemství**, třetí pole triády. Kolik ze skutečné podstaty světa může hráč odhalit, ukazuje osa [Poznání ↔ Záhada](/notes/#stupnice). Ke každé velké mezeře patří v kronice rámeček **Jaké jsou interpretace?**.
+> Řízenou mezeru najdete na stránce světa jako **Hlavní tajemství**, třetí pole triády. Kolik ze skutečné podstaty světa může hráč odhalit, ukazuje osa [Poznání ↔ Záhada](/notes/#stupnice). Ke každé velké mezeře patří v kronice rámeček **Možné výklady**.
 
 ### Dobrá mezera, špatná mezera
 

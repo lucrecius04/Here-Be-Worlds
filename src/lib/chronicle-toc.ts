@@ -48,7 +48,7 @@ export function parseBookLabel(line: string): string | null {
 
 function isChapterTitle(text: string): boolean {
   if (/^\d+\.\s/.test(text)) return false;
-  if (/^(jak se to vykládá|jaké jsou interpretace\??)$/i.test(text)) return false;
+  if (/^(jak se to vykládá|jaké jsou interpretace\??|možné výklady)$/i.test(text)) return false;
   if (/^úvodem$/i.test(text)) return false;
   if (/^(epilog|přílohy|rozbor vyprávění)(?:\s|$)/i.test(text)) return false;
   return true;

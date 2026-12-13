@@ -328,15 +328,15 @@ Tvůrci z Games Workshopu záměrně udržují v základech světa několik obř
 
 **Konec vteřinu před půlnocí – Co se stane, až Zlatý trůn selže?** Přístroje Zlatého trůnu po deseti tisících letech selhávají a nikdo je už neumí opravit. Existují tři protichůdné výklady toho, co nastane v okamžiku, kdy Císařovo tělo definitivně zemře:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Teorie Hvězdného dítěte / Věčného (Perpetual):** Protože je Císař tzv. Perpetual (nesmrtelná bytost, která se po smrti vždy zregeneruje), smrt jeho schránky na trůnu mu konečně umožní se plně uzdravit a znovu povstat v plné síle.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Zrození Temného krále (Dark King):** Knihy ze závěru Obléhání Terry (The End and the Death) odhalily, že pokud Císař nasaje příliš mnoho moci z Warpu, nezrodí se spasitel, ale pátý Bůh Chaosu – Temný král, bůh absolutní zkázy, který při svém zrození pohltí lidstvo stejně, jako Slaanesh pohltil Eldary.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Kolaps Zlatého trůnu a pád Terry:** Podle nejpesimističtějšího výkladu Císařova smrt zhasne Astronomican, ukončí nadsvětelné lety a otevře rozbitou bránu do Pavučiny pod palácem, takže démoni pohltí Terru dřív, než se kterákoli z nadějí stihne naplnit.
 

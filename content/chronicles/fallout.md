@@ -361,11 +361,11 @@ Největším narativním zvratem celé franšízy není odhalení konkrétního 
 
 Sága Falloutu v sobě nese několik zásadních narativních neznámých, nad nimiž fanoušci a autoři debatují:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Kdo stiskl spoušť jako první? (Kdo odpálil první bombu?):** Přestože moderní kánon silně naznačuje vinu Vault-Tecu a Enklávy, hra záměrně nikdy zcela jednoznačně neukazuje na jediného viníka (zda první vystřelila Čína, USA, nebo automatické systémy obrany). Tato mezera posiluje hlavní poselství celé ságy: v okamžiku, kdy dopadnou bomby, už na otázce „kdo začal první“ vůbec nezáleží.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Skutečný původ Nového moru a vzniku FEV:** Okolnosti úniku smrtícího New Plague a vývoje viru FEV na základně Mariposa před rokem 2077 mají v jednotlivých dílech drobné kontradikce. Různé terminály a záznamy si odporují v tom, nakolik byl únik viru přirozenou katastrofou a nakolik záměrným biologickým testem armády, což dává prostor teoriím o tom, že americká vláda vedla skrytou válku proti vlastním občanům ještě před dopadem bomb.
 

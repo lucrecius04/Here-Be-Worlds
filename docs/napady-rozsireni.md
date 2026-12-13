@@ -15,7 +15,7 @@ Analýza z 2026-11-24 (Claude na žádost majitele): co by na webu mohlo přibý
 ## 1. Nové způsoby zkoumání (data existují)
 
 - **Hlubina času.** Všechny světy na jedné logaritmické časové ose: linka od nejstarší události časové osy po přítomnost hry, značky katastrof a zlomů věků (cyklický rytmus zániku). Podklady: Časové osy v Přílohách kronik, `metadata.historicalDepth`. Střední práce (časové osy převést na jednotný formát).
-- **Mapa neznáma.** Velká nezodpovězená tajemství všech světů (Rozbor vyprávění, oddíl 4 Nosná mezera, a `triad.ultimateMystery`): věta, odkaz do kroniky na „Jaké jsou interpretace?“, štítek typu tajemství (původ světa, povaha boha, co po konci…). Navazuje na terra incognita z mapy souřadnic. Malá práce.
+- **Mapa neznáma.** Velká nezodpovězená tajemství všech světů (Rozbor vyprávění, oddíl 4 Nosná mezera, a `triad.ultimateMystery`): věta, odkaz do kroniky na „Možné výklady“, štítek typu tajemství (původ světa, povaha boha, co po konci…). Navazuje na terra incognita z mapy souřadnic. Malá práce.
 - **Galerie triád.** Všechny prvotní hříchy vedle sebe, pak dilemata a tajemství, ručně seskupené do typů (pýcha tvůrců, útěk před smrtí, zrada, nevědomost, obchod s mocí…). Malá až střední práce.
 - **Stránky témat.** 20 témat jako stránky po vzoru archetypu: světy, putování, průměr a rozpětí souřadnic, sousední témata. Malá práce, pomůže i vyhledávačům.
 - **Cesta mezi dvěma světy.** Nejkratší řetěz přes nejbližší příbuzné (index jen z `compare.ts`, bez procent), u každého kroku co mají světy společného. Hravé, sdílitelné. Malá práce.

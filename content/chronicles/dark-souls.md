@@ -70,7 +70,7 @@ Gwyn, Pán slunečního svitu, se s tím nesmířil. Ze strachu ze tmy se rozhod
 
 Ani to nestačilo. Čarodějnice z Izalithu se pokusila stvořit ze své duše náhradní První plamen, ale rituál se vymkl kontrole a zrodil Plamen chaosu, zvrhlý oheň, který z ní i jejího města udělal líheň démonů. Gwyn pak rozdělil svou duši mezi věrné, rozloučil se se svými dětmi a sám sestoupil do Pece prvního plamene (Kiln of the First Flame), kde se stal palivem. Oheň tím prodloužil. Sám vyhořel v bezduchou schránku, prvního Pána popela (Lord of Cinder), a uvěznil svět v nekonečném cyklu umělého prodlužování.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Nejrozšířenější výklad jde dál: Temné znamení není náhodná nemoc, ale pečeť, kterou na lidskou temnotu uvalil sám Gwyn, aby jí oheň mohl živit. To by byl onen „první hřích“, který rozbil přirozený koloběh světa. A legenda o Vyvoleném nemrtvém, který má svět zachránit, by pak byla vykonstruovaná lež. Gwynův syn Gwyndolin a prastarý had Frampt ji podle tohoto čtení šířili, aby přilákali nejsilnější lidi. Ti měli zabít staré Pány, posbírat jejich duše a nakonec se sami upálit v peci. Pouť pak neslouží spáse lidstva, ale udržení systému, který ho zotročuje. Hra to nikde neříká přímo, ale had Kaathe to hráči tvrdí do očí.
 
@@ -138,7 +138,7 @@ V závěrečné peci se mu postaví Duše popela (Soul of Cinder), přízrak slo
 
 *Schéma 3: Tři hry a tři hrdinové v cyklu ohně.*
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Skutečným epilogem celé ságy je rozšíření The Ringed City. Hrdina se dostane na samý konec času, kde se všechna města a věky rozemlely na nekonečnou poušť šedého popela. Svět se v touze po věčném ohni paradoxně vrátil do šedé nehybnosti Věku prastarých. Posledními bytostmi na konci vesmíru nejsou bohové ani králové, ale dva bezvýznamní „nikdo“: Nezažehnutý a rytíř-otrok Gael. Ten celé věky putoval světem a pohltil poslední úlomky Temné duše, aby je donesl malé Malířce. Když ho hráč zabije a jeho krev jí přinese, použije ji dívka jako barvu k namalování nového světa, „chladného, temného a velmi laskavého“. Místa bez ohně i bez kletby. Mnozí v tom vidí jediné skutečné vykoupení z cyklu.
 
@@ -251,11 +251,11 @@ Hlavní zvrat přichází v prvním díle ve dvou fázích: rozbitím sluneční
 
 Největší mezerou v kánonu je skutečná podoba Věku tmy (Age of Dark), pravdivost tvrzení obou Prvotních hadů (Frampta a Kaatheho) a identita zapomenutého Nenápadného trpaslíka (Furtive Pygmy). Hra nikdy neukáže, zda je Věk tmy skutečně spravedlivým věkem svobodného lidstva, jak tvrdí Kaathe, nebo děsivou propastí monster, jak tvrdí Frampt (ostatně všude, kde se ve hře Propast provalila – v Oolacile či Novém Londu –, přinesla šílenství a zkázu). Existují dva hlavní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Gnosticko-humanistický výklad:** Propast (Abyss) se stala divokou a ničivou pouze proto, že ji Gwyn po tisíce let násilně potlačoval a dusil ohnivou pečetí (podobně jako přehrada, která po protržení zničí údolí). Skutečný Věk tmy – nebo ještě lépe Uzurpace ohně a nový svět namalovaný krví Temné duše na konci Dark Souls III – je jediným vysvobozením lidstva z božského otroctví.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Buddisticko-cyklický výklad (Mijazakiho skepse):** Jak ukazuje Dark Souls II a III, v konečném důsledku nezáleží na tom, zda hráč na konci oheň zapálí, nebo ho nechá zhasnout. Svět je uvězněn v nekonečném koloběhu (Samsáře): po každém ohni přijde tma a v naprosté tmě jednoho dne opět přeskočí jiskřička, takže každé království (Lordran, Drangleic, Lothric) je jen další vrstvou popela na témže ohništi.
 

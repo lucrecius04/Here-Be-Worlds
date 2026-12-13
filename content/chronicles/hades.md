@@ -58,7 +58,7 @@ Hádes a Persefona se do sebe v podzemí navzdory okolnostem hluboce zamilovali.
 
 Krátce po jejím odchodu se však stal zázrak: bohyně Noc (Nyx), pohnutá žalem svého pána, použila svou prastarou tvořivou moc a vdechla mrtvému nemluvněti zpět jiskru života. Hádes však ze strachu, že by návrat Persefony nebo odhalení živého syna přitáhlo pozornost Olympu a rozpoutalo rodinnou válku, nařídil všem v Domě přísahat mlčenlivost, Persefonu nechal žít v domnění, že její syn zemřel, a vůči samotnému Zagreovi si vybudoval neproniknutelnou hradbu chladu.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Barevná odlišnost Zagreových očí (heterochromie) i jeho hořící chodidla přímo odrážejí jeho dvojí, protichůdný původ. Pravé, krvavě rudé oko a plameny pod nohama zdědil po svém otci Hádovi a podsvětní krvi; levé, jasně zelené oko naopak zdědil po své matce Persefoně, dceři bohyně jara a vegetace. Právě proto, že je Zagreus synem Smrti i Života současně, je v mytologii hry (navazující na orfické mýty o Zagreovi) vnímán jako bůh krve a znovuzrození – bytost, v jejíž hrudi tepe živá červená krev místo božského zlatého ichoru, což ho však paradoxně pevně poutá k podsvětí.
 
@@ -123,7 +123,7 @@ Když se Chronos probere na kolenou, svírá si hlavu v slzách. Ví, že tento 
 
 Namísto návratu k pohodlnému životu princezny v paláci se však Melinoë rozhodne zůstat se svou učitelkou Hekaté na Rozcestí. Protože hrozba časových trhlin a dozvuků Chronovy války ve světě nadále přetrvává, přijímá Melinoë spolu s napraveným Chronem novou roli strážkyně nočních stezek: každou noc vyráží z Rozcestí opravovat předivo reality, aby bohové i konečně svobodní smrtelníci mohli klidně spát.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Nejhlubší spojnicí mezi Hades I a Hades II je proměna vztahu bohů k obyčejným lidem (smrtelníkům). V prvním díle jsou lidé jen bezejmennou šedou masou ve frontách u Hádova stolu, o jejichž utrpení se bohové vůbec nezajímají. Ve druhém díle se toto přezírání stává ústředním tématem: vedlejší postavy jako přadlena Arachné (kterou Athéna z malicherné pýchy proměnila v pavouka), zapomnětlivý stín Dora (ve skutečnosti Pandora, žena Titána Epiméthea) a především Titán Prométheus odhalují krutou aroganci Olympu. Prométheus přitom nebojuje po boku Chrona z nenávisti k Melinoë; protože vidí budoucnost, ví, že tato válka skončí oslabením bohů a počátkem soumraku jejich nadvlády, což konečně předá osud světa do rukou samotných lidí.
 
@@ -229,11 +229,11 @@ V prvním díle přichází hlavní zvrat v okamžiku, kdy Zagreus poprvé poraz
 
 Největší mezerou celého univerza je skutečný úmysl tří Moir (Sudiček) a budoucí soumrak bohů (Věk člověka), o němž ve druhém díle mluví Chronos a Prométheus. Sudičky se v prvním díle nikdy neukážou a ve druhém jsou po většinu hry nezvěstné, aby po závěru oznámily, že začíná nová éra, v níž už nebudou splétat osudy smrtelníků. Existují dva hlavní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Výklad osvobození lidstva (Gnostický soumrak Olympu):** Všechny události obou her – od Zagreovy vzpoury přes Chronovu válku až po Prométheův boj – byly Moirami tiše naplánovány k tomu, aby vyčerpaly a polidštily kruté olympské bohy. Tím, že se bohové naučili pochybovat a soucítit, začíná konec starověkého věku mýtů a nástup historického věku svobodného člověka.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Výklad uzavřené rodinné terapie:** Velké kosmické dějiny a osud lidstva jsou jen kulisou; Moiry ve skutečnosti zasáhly proto, že nesmrtelní bohové ustrnuli ve strnulých archetypech, a jediným způsobem, jak je přimět k osobnostnímu růstu, bylo vystavit je ztrátě domova a smrtelnému strachu o vlastní děti.
 

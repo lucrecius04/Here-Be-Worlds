@@ -39,7 +39,7 @@ Když se však rozezní táhlý, ohlušující zvuk náletové sirény, slupka M
 
 *Schéma 1: Tři vrstvy světa Silent Hill a kruhy kánonu.*
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Původ samotné moci nad jezerem Toluca předchází příchod bělochů i vznik kultu. Domorodé kmeny uctívaly tuto oblast jako „Místo tichých duchů“ a věřily, že hranice mezi světem živých, mrtvých a snů je zde tenká jako papír. Samotná síla města přitom původně nebyla zlá ani démonická; fungovala jako neutrální duchovní zesilovač. Teprve když kolonisté půdu prosytili krví z masakrů, epidemií, vězeňských poprav a fanatických rituálů, zvrhla se tato prastará moc v temný projektor, který z lidských myslí zhmotňuje výhradně strach, bolest a vinu.
 
@@ -77,7 +77,7 @@ O sedmnáct let později pokračuje tento osud v příběhu dívky jménem Heath
 
 *Schéma 2: Alessa, Cheryl a Heather. Jedna duše ve třech podobách.*
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Postava sestry Lisy Garland z prvního dílu představuje jeden z nejtragičtějších příkladů toho, jak funguje Jiný svět. Lisa, kterou v reálném světě sekta zotročila pomocí drogy Bílá Claudia a nutila ji v podzemí ošetřovat Alessino hnijící tělo bez kůže, byla již dávno mrtvá. Bytost, s níž se Harry v nemocnici setkává, není duch v tradičním smyslu, ale živoucí vzpomínka vytvořená Alessinou vděčností – teprve když si tento přelud uvědomí, že je pouhou manifestací mrtvé ženy, začne mu z tváře řinout krev a stáhne s sebou do propasti i svého trýznitele doktora Kaufmanna.
 
@@ -115,7 +115,7 @@ James není v mlze sám; město si v téže době povolalo i další hříšník
 
 Tato díra nevede na svobodu, ale do pokřivených snových světů sériového vraha Waltera Sullivana. Walter, opuštěný svými rodiči jako nemluvně přímo v bytě 302, byl vychován v sirotčinci Řádu v lesích u Silent Hillu. Sekta chlapci vymyla mozek zvráceným učením: namluvila mu, že samotný byt 302 je jeho skutečnou, živoucí „matkou“ a že ji může probudit a znovu se do ní navrátit pouze tehdy, pokud provede rituál jednadvaceti svátostí (21 Sacraments) – tedy dvacet jedna brutálních vražd, během nichž svým obětem vyřezává do těl čísla a rve srdce. Přestože Walter spáchal ve vězení sebevraždu, jeho duch pokračuje v díle ze záhrobí, dokud mu Henry za pomoci své sousedky Eileen Galvin nepřekazí poslední oběť a v nitru zhmotněného lůna pod bytem jeho blud definitivně nezlomí.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Vztah mezi architektem noční můry a její obětí v Silent Hill 4 odhaluje děsivý mechanismus učení Řádu. Walter Sullivan není klasickým psychopatem; v hloubi jeho snového světa přebývá vedle dospělého vraha i malý, vyděšený chlapec Walter, který jen zoufale hledá matčino objetí. Sekta využila nejzákladnější dětské trauma z opuštění a kanálovala ho do rituální magie, čímž z lidského stesku vybudovala kapesní dimenzi, která pohlcuje nevinné nájemníky.
 
@@ -242,15 +242,15 @@ Hlavní zvrat celé série přichází v pokoji 312 hotelu Lakeview v Silent Hil
 
 Největší mezerou v kánonu (zejména kolem Silent Hillu 2) je otázka skutečného osudu Jamese Sunderlanda (který konec je kanonický), teorie časové smyčky a povaha reality samotného města. Autoři z Team Silent vždy odmítali určit jediný „správný“ konec druhého dílu. Existují tři hlavní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Spor o konec „Voda“ (In Water) vs. „Odchod“ (Leave):** Polovina komunity i vývojářů (včetně designéra Masahira Itóa) považuje za nejlogičtější vyústění konec In Water, v němž James neunese pravdu a sjede autem do jezera Toluca, protože do města od počátku přijel spáchat sebevraždu (což podporuje i fakt, že v Silent Hillu 4 jeho otec Frank Sunderland zmíní, že jeho syn a snacha v Silent Hillu beze stopy zmizeli). Druhá polovina hájí konec Leave jako jediné završení Maryina posledního přání v dopise („Chci, abys žil dál“).
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Teorie nekonečné očistcové smyčky (podporovaná stopami v Remaku 2024):** Mrtvá těla, která James v průběhu hry nachází po městě s poznámkami pro sebe sama, mají na sobě přesně jeho vlastní oblečení; v remaku z roku 2024 pak lze najít zašifrované Polaroidové fotografie s nápisem „Jsi tu už dvě desetiletí“. Podle tohoto výkladu je James v mlze uvězněn v nekonečném sisyfovském kruhu (vznikajícím zejména při konci Maria) a prochází svým trestem stále dokola, dokud skutečně nepřijme pravdu.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Povaha města (Dimenze vs. Halucinace):** Dodnes se vedou spory, zda poutníci z reálného světa fyzicky mizí do jiné dimenze Mlžného světa, anebo zda fyzicky chodí po běžném, obydleném či opuštěném městečku a jejich mozek pod vlivem duchovního pole jezera halucinuje monstra a propasti.
 

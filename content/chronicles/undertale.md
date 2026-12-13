@@ -58,7 +58,7 @@ Když vesničané spatřili na návsi příšeru držící mrtvé lidské dítě
 
 V jediné noci přišli král Asgore a královna Toriel o obě své děti. Zlomený Asgore v návalu hněvu a bolesti vyhlásil válku lidstvu: přísahal svému lidu, že každý další člověk, který spadne do Podzemí, bude zabit, a až král nasbírá sedm duší v skleněných nádobách, stane se bohem, zničí Bariéru a vyhladí lidi z povrchu země. Znechucená královna Toriel, která poznala, že její muž jen zbaběle prodlužuje utrpení a v hloubi duše vůbec zabíjet nechce, ho opustila a zabarikádovala se na samém začátku Podzemí v Ruinách, aby chránila příchozí děti před svým manželem. Během následujících let spadlo do Podzemí dalších šest lidí – a ani jeden z nich Podzemí živý neopustil. Všech šest duší skončilo ve skleněných válcích u trůnu. Chyběla už jen sedmá.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Experimenty královské vědkyně Alphys v Pravé laboratoři (True Lab) vysvětlují, jak ze zesnulého prince Asriela vznikl krutý kvítek Flowey. Alphys dostala od krále Asgora za úkol zkoumat šest zajatých lidských duší, aby našla způsob, jak prolomit Bariéru bez dalšího zabíjení. Z duší extrahovala čistou látku Odhodlání (Determination) a vstříkla ji do těl umírajících monster (která se však kvůli absenci pevné hmoty roztavila do nesmrtelných, trpících beztvarých Slitků – Amalgamates) a současně i do prvního zlatého květu ze zahrady, na němž spočinul prach mrtvého prince Asriela. Květ obživl se všemi Asrielovými vzpomínkami a získal moc díky Odhodlání manipulovat s časem (ukládat a nahrávat pozici). Protože však neměl ani lidskou, ani monstří duši, postrádal jakoukoliv schopnost cítit lásku či soucit – a po stovkách časových smyček, v nichž vyzkoušel naprosto vše od pomáhání až po vraždění, se z čiré nudy a prázdnoty proměnil v sadistického pozorovatele.
 
@@ -131,7 +131,7 @@ Chara klidným hlasem promluví přímo k vám, ke skutečnému hráči za monit
 
 Bez ohledu na to, co odpovíte, Chara jedním drtivým sekem rozsekne samotné okno programu a vymaže celý svět Undertale z existence. Při dalším spuštění hry je na obrazovce jen černá tma a kvílení větru. Pokud chcete svět obnovit a hrát znovu, musíte Charovi v temnotě formálně prodat svou vlastní Duši – a tato skvrna zůstane v systémových souborech hry navždy: i když poté odehrajete dokonalou Pacifistickou cestu, v úplně posledním záběru se Frisk v posteli otočí do kamery s rudě svítícíma očima Chary a přes fotografii všech vašich přátel se objeví červené křížky. Hra nikdy nezapomene, co jste udělali.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Nejrozšířenější (byť hrou přímo nepotvrzená) teorie komunity, známá jako Narrachara (Chara jako vypravěč), zásadně mění pohled na postavu prvního dítěte. Chara totiž nepromlouvá k hráči jen na konci Genocidní cesty; jeho hlasem jsou psány veškeré bílé popisné texty v celé hře („Navzdory všemu jsi to pořád ty“, vtipné komentáře k kaktusům i špagetám). Chara je jako duch připoutáno k Friskovi na všech cestách: pokud hrajete jako pacifista, roste spolu s vámi v laskavého, vtipného průvodce a pomáhá vám zachránit svého bratra Asriela; teprve když ho hráč nakrmí dvaceti úrovněmi násilí (LV 20), promění se v bezcitného démona. Zlo v Undertale tak nepochází z mrtvého dítěte, ale čistě z prstů hráče na klávesnici.
 
@@ -237,15 +237,15 @@ Hra obsahuje hned tři propojené zvraty, které rozbíjejí očekávání hrá�
 
 Největší a nejslavnější mezerou celého univerza Tobyho Foxe je postava doktora W. D. Gastera, původ kostlivců Sanse a Papyra a vztah mezi Hráčem, Friskem a Charou. Gaster se ve hře objeví pouze při náhodně vygenerovaném skrytém čísle v kódu (Fun Value), přesto jeho stopy vedou až do souběžného Deltarune. Existují tři hlavní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Gaster jako všudypřítomný pozorovatel v kódu:** Gaster po pádu do Jádra nezemřel, ale rozplynul se do samotného zdrojového kódu hry a operačního systému. Sans (jehož zbraně se v souborech jmenují Gaster Blasters) a Papyrus jsou jeho bývalí asistenti nebo synové (pojmenovaní podle fontů Comic Sans a Papyrus, stejně jako on podle Wingdings), kteří se do Sněžína přemístili z jiného časoprostoru (pravděpodobně ze světa Deltarune).
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Spor o morálku Chary (Obránci vs. Žalobci):** Polovina komunity vnímá Charu jako od narození narušeného manipulátora, který zneužil Asriela ke svému plánu na vyvraždění lidské vesnice; druhá polovina upozorňuje, že šlo o týrané dítě, které uteklo na horu Ebott spáchat sebevraždu, obětovalo vlastní život v bolestech z otravy pro svobodu monster a k násilí v Genocidě ho dohnal až samotný hráč.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Trojjedinost řízení (Hráč vs. Postava):** Hra nenápadně odděluje Friska (který má vlastní osobnost a po rozbití Bariéry žije svobodně) od Hráče – nehmotné vyšší entity, která s pomocí červené Duše loutkově vodí postavu prostorem, což se následně stalo hlavním tématem Deltarune.
 

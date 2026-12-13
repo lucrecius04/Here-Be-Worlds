@@ -45,7 +45,7 @@ V určenou hodinu roku 4606 se však nebe zatáhlo černými mraky, kontinent za
 
 Jeho náhlá, nepochopitelná smrt (jejíž příčinu dodnes nezná ani jeden bůh ani smrtelník) zlomila páteř samotného osudu. Od té vteřiny přestala ve světě fungovat všechna proroctví. Započal současný Věk ztracených znamení (Age of Lost Omens): opuštěné království Cheliax ze strachu z chaosu uzavřelo pakt s Peklem a proměnilo se v ďábla uctívající impérium; v sousedním Galtu propukla krvavá revoluce, kde si revolucionáři dodnes setínají hlavy na magických gilotinách Konečných čepelích, jež uvězní duši popraveného v oceli; a na mrazivém severu v zemi Sarkoris praskla hranice mezi světy a do Golarionu vtrhla samotná Propast.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Nejuznávanějším prvkem panteonu Golarionu je právě zkouška Hvězdného kamene (Test of the Starstone) v katedrále uprostřed města Absalom. Většina fantasy světů má panteon uzavřený od stvoření světa. Na Golarionu však leží uprostřed nejbohatšího města světa otevřená propast s meteoritem: kterýkoliv smrtelník na planetě může teoreticky přijít, přeskočit propast, přežít v labyrintu zkoušky ušité na míru jeho největším slabinám, dotknout se kamene a vyjít ven jako nový plnohodnotný bůh. Za tisíce let to dokázali jen čtyři lidé: Aroden, bohyně cti Iomedae (jeho bývalá paladinka), vrah a bůh tajemství Norgorber a věčně opilý žoldnéř Cayden Cailean, který do chrámu vlezl v totálním alkoholovém okně kvůli hospodské sázce, nepamatuje si, jak zkoušku prošel, a ráno se probudil jako bůh svobody, piva a statečnosti.
 
@@ -292,15 +292,15 @@ Hlavní a nejpůsobivější zvrat celé ságy přichází ve čtvrté a páté 
 
 Největší mezerou celého univerza Pathfinder (kterou vydavatelství Paizo přísahalo nikdy v žádné příručce ani hře neprozradit) je kdo nebo co zabilo boha lidstva Arodena v roce 4606 A. R. a proč, doplněná v hrách o otázku, nakolik je Velitel skutečně totožný s původním dítětem Areelu Vorlesh. Existují tři hlavní teoretické okruhy:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Záhada smrti Arodena:** Podle nejrozšířenějších teorií se Aroden buď dobrovolně obětoval v tajném boji mimo čas, aby zastavil probuzení Rovaguga či návrat nemrtvého tyrana Tar-Baphona, anebo si po přečtení budoucnosti uvědomil, že pokud zůstane živým bohem a patronem lidstva, lidé se na něj budou věčně spoléhat jako na chůvu a nikdy nedospějí ke svobodné vůli – a proto spáchal božskou sebevraždu, aby lidem rozbil okovy proroctví.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Paradox Velitelovy identity (Jsem její dítě, nebo cizinec s přišitou záplatou?):** Hra v závěrečných dialozích s Areelu záměrně nechává na hráči a na nasbíraných stopách, jak si svůj původ vyloží. Pokud hráč během hry nejednal podle povahy původního dítěte, musí si Areelu přiznat krutou pravdu, že se jí vzkříšení nepovedlo – že v těle Velitele vyrostl úplně cizí člověk, jemuž kus duše jejího dítěte posloužil jen jako roznětka. Pokud však hráč v tajném konci zopakoval přesné kroky a moudrost jejího dítěte, uvěří i samotná Areelu, že se jí syn či dcera skutečně vrátili z mrtvých.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Tajemství vypravěče (Kdo byl Vypravěč a proč mu vzali paměť):** Závěrečné složení poznámek starého slepého Vypravěče odhalí, že tento zdánlivě vedlejší stařec byl před deseti tisíci lety prvním architektem, který se pokusil spojit sféry vesmíru do jedné a oddělit Golarion od zbytku kosmu, aby planetu uchránil před Pádem Země – což přímo zrcadlí čin samotné Areelu Vorlesh.
 

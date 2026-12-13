@@ -56,7 +56,7 @@ Zhruba rok po výbuchu však na Dyrwood dopadl tzv. Waidwenův odkaz (Waidwen’
 
 Země propadla hysterii, pogromům a strachu. Lidé v panice hledali viníka u animancerů, kteří se snažili tragédii vyléčit tím, že do prázdných dětí vkládali duše zvířat, často s katastrofálními následky. Nad každou vesnicí v Dyrwoodu vyrostly stromy oběšenců, na jejichž větvích visí těla šarlatánů, vědců i rodičů, kteří neunesli pohled do prázdných očí svých potomků.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Morální genialita Pillars of Eternity spočívá v tom, jak pracuje s vědou uprostřed náboženské paniky. Animanceři v hlavním městě Defiance Bay nejsou vykresleni jako nevinní mučedníci osvícenství; mnozí z nich provádějí v podzemních ústavech nelidské vivisekce na živých vězních a připomínají rané psychiatry devatenáctého století. Přesto jsou jedinou skupinou, která problém skutečně řeší racionálně. Hráč tak nestojí před volbou mezi dobrem a zlem, ale mezi nebezpečným, bezohledným pokrokem a slepým náboženským zpátečnictvím, které ze strachu pálí laboratoře i nemocnice.
 
@@ -100,7 +100,7 @@ Zatímco Pozorovatel proplouvá mezi ostrovy, vyjednává s frakcemi a sleduje s
 
 *Schéma 2: Čtyři mocnosti v Mrtvém ohni a jejich cíle.*
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Souostroví Mrtvého ohně představuje jednu z nejkomplexnějších studií kolonialismu v dějinách RPG her. Na rozdíl od běžných příběhů, kde jsou domorodci zobrazeni jako bezchybné oběti v harmonii s přírodou a kolonizátoři jako jednoznační padouši, odmítá Deadfire jednoduché soudy. Královna Huany udržuje krutý kastovní řád, v němž se nejchudší kasta Roparu živí hnijícími odpadky v propasti, zatímco imperiální Rauatai sice domorodou kulturu bezcitně válcuje a páchá politické vraždy, ale jako jediné přináší ostrovům fungující zemědělství a konec hladomoru. Každá aliance, kterou hráč uzavře, s sebou nese hořkou pachuť zrady.
 
@@ -121,7 +121,7 @@ Eothas nepřišel do Ukaiza bojovat ani vládnout. Přišel toto gigantické sou
 
 Když Eothas svou kamennou pěstí rozdrtí soukolí v Ukaizu, mechanická reinkarnace se v celém světě zastaví. Od této chvíle mají smrtelníci jen několik generací času – dokud se nevyčerpají zásoby volných duší v Zásvětí –, aby odložili své války, spojili krále i animancery, odhalili pravdu o bozích a společnými silami vynalezli způsob, jak opravit koloběh života sami pro sebe, tentokrát jako rovnocenní partneři bez pánů na nebesích. Pozorovatel nemůže Eothase zastavit silou; může s ním jen naposledy promluvit a ovlivnit, jaký vzkaz či jaký dar zanechá rozpadající se bůh smrtelníkům i svým zděšeným sourozencům na nebesích, než se obří socha z adry rozpadne na prach.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Postava Eothase v Deadfire převrací tradiční archetyp herního záporáka. Eothas je bytost naplněná hlubokou, otcovskou láskou k lidstvu, která si plně uvědomuje, že při svém pochodu na Ukaizo zašlápla tisíce nevinných životů a že zničením Kola může klidně způsobit naprosté vyhynutí všech myslících ras, pokud lidé v nadcházející zkoušce selžou. Jeho čin je vrcholným projevem drsné, gnostické víry v člověka: Eothas je jediný z bohů, který smrtelníkům věří natolik, že je ochoten spáchat sebevraždu a vystavit svět hrozbě apokalypsy, jen aby lidem dal šanci na skutečnou svobodu.
 
@@ -257,11 +257,11 @@ Hlavní zvrat přichází v závěru prvního dílu v podzemním komplexu Sun in
 
 Největší mezerou po radikálním konci druhého dílu (Deadfire, kde bůh světla Eothas v těle obří sochy rozmlátí na kusy samotné Kolo reinkarnací v Ukaizo) a událostech v Živoucích zemích (Avowed) je otázka, co vlastně leželo ve světě před zásahem Engwithanů, jak bude fungovat svět bez Kola a zda měli Engwithané se svým cynismem pravdu. Existují dva hlavní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Teorie původního přirozeného koloběhu (Gnostické osvobození):** Engwithané Kolo reinkarnace nevynalezli – pouze kolem přirozeného proudu duší ve světě postavili „přehradu a turbíny“ v podobě svých strojů v Ukaizo, aby z procházejících duší mohli umělí bohové odčerpávat energii pro své přežití (přičemž tento odběr duše pomalu drolil a oslaboval). Rozbitím Kola na konci Deadfire tak bůh Eothas neodsoudil lidstvo k vyhynutí za jednu generaci, ale donutil smrtelníky a bohy ke spolupráci na obnově původního, svobodného oběhu duší.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Hobbesovský výklad (Nutnost užitečné lži):** Opírá se o argumenty samotného Thaose a bohyně Woedicy. Podle tohoto pohledu jsou smrtelné rasy bez vnějšího mýtu a autority odsouzeny k nekonečným náboženským a koloniálním válkám; zničení Kola Eothasem je tak šíleným hazardem, který z lásky k pravdě uvrhne miliardy živých bytostí do duchovní entropie.
 

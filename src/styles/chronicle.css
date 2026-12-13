@@ -2828,7 +2828,7 @@ html[data-theme='dark'] .ce__books li {
 }
 
 /* ---------- Vlastní hlas, třetí úklid (2026-12-09): zbytky verzálek v kronice ----------
-   Štítek knihy („Kniha první“), „Jaké jsou interpretace?“ v Anatomii vyprávění a záhlaví tabulek v textu kroniky
+   Štítek knihy („Kniha první“), „Možné výklady“ v Anatomii vyprávění a záhlaví tabulek v textu kroniky
    byly ještě prostrkané verzálky. Teď kurzíva textového písma jako ostatní popisky. */
 .chronicle-book-label,
 .chronicle-prose p.chronicle-book-label,

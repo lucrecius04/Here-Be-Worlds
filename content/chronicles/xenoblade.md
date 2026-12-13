@@ -60,7 +60,7 @@ Příběh sleduje mladého potápěče Rexe, který v potopeném vraku prastaré
 
 V patách jim však jdou jak Malos, tak záhadný šermíř Jin, velitel teroristické skupiny Torna. Jin přitom není obyčejný padouch, ale jedna z nejtragičtějších postav celé ságy: je to tzv. Lidožrout (Flesh Eater), Čepel, která snědla srdce své milované lidské Řidičky Lory po její vraždě lidskou armádou, jen aby po její smrti nemusel zapomenout na její tvář. Zatímco běžné Čepele o paměť přicházejí a žijí v blažené nevědomosti, Jin si pamatuje pět set let lidské krutosti, zrady a válek – a ve svém zármutku se rozhodl vyhladit celé lidstvo spolu se samotným Architektem. Rex naproti tomu svou dětskou nezlomností postupně přesvědčí Pyru i Mythru, že na světě stále stojí za to žít, porazí zlomeného Jina v čestném souboji a otevře bránu do Elysia.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Mechanismus Čepelí a Jádrových krystalů v Alrestu není magií, ale geniálním biologickým pozorovacím systémem, který navrhl Architekt. Čepele se totiž vyvíjejí v kruhu: z Jádrového krystalu se narodí Čepel, ta doprovází člověka, zaznamenává do svého krystalu jeho činy, myšlenky i morálku a po smrti člověka tato data odešle do centrálních procesorů (Pyry, Mythry a Malose). Po stovkách takových cyklů se samotný Jádrový krystal promění v nového obřího Titána, z jehož těla se rodí nový život. Čepele tak slouží jako evoluční čidla Architekta, která testují, zda se nové lidstvo poučilo ze své sebedestrukce.
 
@@ -114,7 +114,7 @@ V nekonečném koloběhu klonování se totiž Noah a Mio v předchozích život
 
 Současný Noah s Mio však v závěrečném střetu uvnitř Originu svodům věčnosti odolají, přijmou své stíny N a M zpět do svých duší a za pomoci osvobozených královen Melie a Niy zničí samotného Zeda – zhmotněný strach lidstva ze zítřka. S porážkou Moebia se zmrazený čas konečně rozběhne. Aby Origin mohl oba světy bezpečně přetvořit, musí se Aionios rozplynout a oba původní světy se od sebe opět oddělí; Noah z Kevesu a Mio z Agnu si vymění své flétny a v slzách se rozběhnou každý ke svému vzdalujícímu se světu s tichým slibem, že se k sobě jednoho dne znovu najdou cestu.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Definitivní tečku za celým patnáctiletým cyklem napsal v dubnu 2023 datadisk Xenoblade Chronicles 3: Future Redeemed. Tento příběh spojil dohromady stárnoucí hrdiny předchozích her – jednorukého Shulka a jednookého Rexe – s novou generací v čele s Matthewem (pravnukem Noaha a Mio) v boji proti počítači Alpha (původnímu Alvisovi/Ontosovi), který chtěl vymazat staré lidstvo a odnést do budoucnosti jen nové duše. V samotném závěru Future Redeemed sledujeme z vesmíru, jak se oddělené planety Bionisu a Alrestu po restartu Originu konečně bezpečně slijí do jediné znovuzrozené Země – a k této nové planetě z hlubokého vesmíru v posledním záběru přilétá drobný modrý bod světla, který naznačuje přímé propojení se širším vesmírem Xenosagy a budoucností série.
 
@@ -230,11 +230,11 @@ Hlavním zastřešujícím zvratem celé ságy je zrcadlové odhalení v závěr
 
 Největší záměrnou mezerou celého univerza Tecuji Takahašiho je skutečný původ artefaktu Conduit (Zohar), identita Trinitačního procesoru a spojení se širší ságou Xeno (Xenogears a Xenosaga), završené záhadným modrým světlem na konci datadisku Future Redeemed. Existují dva dominantní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Sjednocený Xeno-mnohovesmír (Návrat KOS-MOS):** Křížový monolit Conduit není lidským vynálezem, ale prastarou kosmickou bránou k vyšší dimenzi (Upper Domain / U-DO ze série Xenosaga). Když na úplně posledním záběru celého uzavření ságy (Future Redeemed) padá k nově spojené a obnovené planetě Zemi z hlubokého vesmíru modrý světelný bod (přesně kopírující závěr Xenosagy Episode III, kde k Zemi plula schránka androidky KOS-MOS a Chaosu), naznačuje podle zastánců této teorie, že celá trilogie Xenoblade mohla být ve skutečnosti prequelem či paralelní větví k vesmírné opeře Xenosaga a planeta, kterou Shulk, Rex a Noah zachránili, může být bájný Lost Jerusalem.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Osud ztraceného jádra Ontos (Alvis / Alpha):** Ze tří jader biopočítače Trinity Processor (Pneuma/Pyra, Logos/Malos, Ontos) plnilo jádro Ontos roli nestranného arbitra bez emocí. Zatímco v prvním díle vystupovalo jako osvícený rádce Alvis, v Future Redeemed se proměnilo v chladného boha Alpha, který chtěl vymazat staré generace ve prospěch nových. Jeho konečné splynutí s duší Matthewa otevírá otázku, zda se božská správa světa navždy rozpustila v lidské svobodné vůli.
 

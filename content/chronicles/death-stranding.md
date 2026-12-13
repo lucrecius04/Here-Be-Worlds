@@ -109,7 +109,7 @@ Sam nebyl obyčejným kurýrem. On sám byl původním Potomkem a biologickým s
 
 V závěrečné scéně prvního dílu pak Sam dostane poslední rozkaz: jeho vlastní malá svěřenkyně Lou (BB-28) v kapsli vyhasla a podle zákona ji musí odnést do spalovny a zpopelnit. Sam před pecí spalovny nedokáže dítě vložit do ohně. Poruší všechny zákony UCA, odpojí si komunikační pouta, otevře žlutou kapsli, vezme zdánlivě mrtvou holčičku do holých dlaní a v dešti ji zoufale třese a zahřívá vlastním tělem. Duše dítěte se z Pláže vrátí: malá Lou otevře oči, zakašle, chytí Sama malou ručkou za prst a oba vykročí z krematoria ven pod oblohu, kde poprvé po desetiletích přestal padat Časodéšť a objevila se normální duha.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Nejgeniálnějším trikem scénáře prvního dílu je manipulace s perspektivou kamery ve vzpomínkách na Cliffa Ungera. Pokaždé, když Sam v soukromém pokoji připojí kabel ke kapsli BB-28, kamera vklouzne dovnitř žluté nádoby a hráč se z pohledu první osoby dívá skrz oranžovou tekutinu na tvář Madsa Mikkelsena, který na sklo ťuká prstem a zpívá ukolébavku BB’s Theme. Hráč automaticky předpokládá, že se dívá očima dítěte, které má Sam právě připnuté na břiše. Teprve na konci zjistíme, že připojení kabelu k jakékoliv kapsli ve skutečnosti spouštělo v Samově mozku posttraumatický flashback na jeho vlastní dětství před třiceti lety.
 
@@ -273,11 +273,11 @@ Oba díly ságy přinášejí zrcadlový zvrat týkající se pravé identity d�
 
 Největší mezerou v kánonu je otázka konečného osudu lidstva tváří v tvář Ameliině odloženému Šestému vymírání, podstata paralelního světa, odkud přišla Tomorrow, a smysl provokativního motta druhého dílu „Měli jsme se spojit?“. Existují dva hlavní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Dvojsečnost propojení (Kritika internetu a AI v DS2):** Zatímco první díl z roku 2019 vyzníval jako jednoznačná oslava spojování lidí a stavění mostů proti izolacionismu, druhý díl z roku 2025 tuto tezi radikálně problematizuje. Ukazuje totiž, že jakmile Sam propojil Ameriku chirální sítí, korporace a umělá inteligence APAS 4000 tuto síť okamžitě zneužily k tomu, aby lidi zbavily nutnosti vycházet ven, zautomatizovaly lidskou práci a pokusily se lidstvo ze strachu udržet zavřené v bunkrech pod svou správou. Kodžima tím klade otázku naší současnosti: spojil nás internet doopravdy jako lidi, anebo nás uzavřel do algoritmické bubliny, ze které nás zachrání jen skutečný, fyzický lidský dotyk (symbolizovaný odpojením sítě)?
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Záhada věčného odkladu Vyhynutí:** Amelie na konci prvního dílu přiznává, že Šesté vymírání nedokáže zrušit navždy – dokáže jen oddělit svou Pláž a koupit lidstvu tisíce let času. Skutečnost, že v závěru druhého dílu přebírá kurýrní poslání dospělá Tomorrow (bytost zrozená ze samotného Navrátilce Sama a vychovaná přímo v matérii záhrobí), vede teoretiky k výkladu, že právě Lou/Tomorrow představuje nový evoluční krok lidstva (Homo Ludens), který dokáže existovat v obou světech současně a přežije i konec současného vesmíru.
 

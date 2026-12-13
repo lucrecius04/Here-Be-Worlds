@@ -54,7 +54,7 @@ Aby Léčivá církev utajila, že zdrojem epidemie je její vlastní svatá kre
 
 V té době se navíc sama církev v zoufalství rozštěpila na dvě tajné zvrhlé frakce bojující o různý výklad evoluce. Elitní Chór (The Choir) se vrátil k Willemově myšlence Vhledu: v Horní katedrální čtvrti prováděl pokusy na sirotcích ze sirotčince a pomocí kosmické krve je v krutých experimentech měnil v modré, slizké mimozemské tvory (Celestial Emissaries), aby skrze ně komunikoval s nebesy. Konkurenční Škola Mensis (School of Mensis) pod vedením šíleného učence Micolashe se naopak opevnila ve skryté vesnici Yahar'gul: její členové si na hlavy nasadili železné klece místo antén, hromadně unášeli obyvatele města, z jejich rozemletých těl stavěli obří znovuzrozené zrůdy a v šíleném rituálu se pokusili stáhnout z nebes samotného Velikého.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Nejkrutějším rysem Moru bestií je úměra mezi vírou a zrůdností. Běžní občané v ulicích se mění jen v menší, vlkům podobné stvůry. Nejstrašnější, gigantická monstra v celé hře – jako Klerická bestie, otec Gascoigne, vikářka Amelia či posvátný meč Ludwig – jsou bez výjimky vysoce postavení duchovní a elitní lovci samotné Léčivé církve. Protože tito lidé přijímali nejčistší božskou krev a zároveň v sobě pomocí železné církevní morálky nejurputněji potlačovali své vlastní zvířecí pudy, v okamžiku, kdy jejich vůle konečně praskla, vymrštila se jejich potlačená temnota s mnohonásobnou silou a proměnila je v nejděsivější netvory v městě.
 
@@ -100,7 +100,7 @@ V době rozkvětu akademie Byrgenwerth totiž do této tiché osady přitáhla v
 
 Zděšená tímto vlastním zvěrstvem zahodila Lady Maria svůj milovaný meč do studny a zemřela v křesle Astrální hodinové věže (její vědomí pak v noční můře střeží vstup do osady, aby už nikdo zvenčí toto hanebné tajemství neodhalil). Za toto zvěrstvo však na vrahy i na všechny budoucí lovce dopadla strašlivá kletba, z níž vzešla Lovcova noční můra jako věčné vězení pro lovce opilé krví; neunikl jí ani samotný Gehrman (podle jehož milované Marie vznikla v osamění porculánová Panna). Teprve když náš Lovec v noční můře porazí plačící stín Sirotka Kos a uvolní černý přízrak jeho duše zpět do oceánu, kletba Rybářské osady konečně utichne.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Podle oblíbeného výkladu fanoušků není porculánová Panna v Lovcově snu obyčejným automatem, ale zhmotněním Gehrmanovy osamělosti a viny. Gehrman v mládí tajně a neopětovaně miloval svou žačku Lady Marii; zatímco Maria obdivovala jeho bojové umění, o jeho posedlosti neměla tušení. Když po masakru v Rybářské osadě Maria spáchala sebevraždu, vyrobil si zoufalý Gehrman dřevěnou pannu v životní velikosti s Mariinou tváří a šaty. Když byl však uvržen do zajetí Lovcova snu a Panna před ním obživla s pokornou, submisivní povahou, která vůbec neodpovídala hrdé a divoké Marii, začal jí Gehrman opovrhovat – a chladně ji nabízí mladému Lovci k „libovolnému užití“, pokud by se mu zachtělo.
 
@@ -239,11 +239,11 @@ Hlavní zvrat přichází v polovině hry zabitím pavouka Rom na Měsíčním j
 
 Největší mezerou v příběhu je skutečná motivace Měsíčního přízraku (Flory) a důvod, proč si samotný hráč na začátku hry napsal lísteček „Hledej bledou krev“. Hra nikdy přímo neřekne, proč chce Měsíční přízrak zabít dítě Merga. Existují dva dominantní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Teorie dravé rivality (Eliminace konkurence):** Měsíční přízrak je parazitický nebo teritoriální Veliký, který žije z Krvavých ozvěn sbíraných lovci a nesnese ve své sférické doméně zrození jiného Velikého (Merga zplozeného bohem Oedonem). Lovec je tedy jen nevědomým nájemným vrahem kojenců ve válce nebeských predátorů.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Teorie soucitných bohů (Ukončení utrpení):** Opírá se o opakovanou kanonickou větu v popisech hry: „Velicí jsou ve své podstatě soucitní, a když jsou voláni, odpovídají.“ Podle tohoto výkladu bylo mrtvě narozené vědomí Merga zneužíváno Školou Mensis v kruté kleci, která trhala realitu a působila agónii jak Mergovi, tak jeho matce Yharnam. Měsíční přízrak proto vyslal Lovce ne ze zloby, ale jako akt milosrdenství, aby zvrhlý lidský rituál ukončil a nechal božské dítě konečně v klidu zemřít (za což se duch královny Yharnam po souboji Lovci uctivě ukloní).
 

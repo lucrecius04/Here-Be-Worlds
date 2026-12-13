@@ -77,7 +77,7 @@ Do této zjizvené země přichází ve stopách matky polobůh Miquella Laskav�
 
 Když však Poskvrněný vystoupá za Miquellou k Božské bráně, zjistí, že chlapcova představa soucitu je děsivou totalitou. Miquella totiž disponuje mocí okouzlit mysl jakékoliv bytosti a zbavit ji svobodné vůle. Jako svého zaslíbeného chotě a pána si zvolil svého nevlastního bratra Radahna – nechal jeho duši po smrti v Caelidu vložit do zohaveného těla zabitého Mohga a znovuzrodil ho v plné síle. Miquellův Věk soucitu je světem věčného míru, v němž se už nikdo nebude bít jen proto, že bůh všem lidem vymyje mozek a přinutí je se milovat. Poskvrněný proto v bráně srazí k zemi nově zrozeného boha Miquellu i jeho chotě Radahna – a nedovolí, aby nová tyranie nahradila tu starou.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Postava Miquelly Laskavého představuje v pojetí Hidetaky Mijazakiho a George R. R. Martina nejděsivější možnou variaci na mesiáše. Miquella nemá žádné sobecké ani kruté úmysly; upřímně trpí pohledem na bolest utiskovaných ras a chce uzdravit svět. Tragédie spočívá v tom, že když na cestě k božské dokonalosti odhodil svou lidskou lásku (Trinu) a strach, zbyla z něj jen chladná mašina na dobro. Jak sama Trina hráče prosí, Miquellu je třeba zastavit – božství je klec, která z laskavého dítěte udělá netvora.
 
@@ -121,7 +121,7 @@ Existují však ještě dvě radikální cesty, které starý systém zcela opou
 
 A konečně nejtemnější cesta čeká na toho, kdo sestoupil až na samé dno stok pod Leyndellem a nechal své tělo popálit Třemi prsty (Three Fingers), vyslanci Vnějšího boha Sběsilého plamene (Frenzied Flame). Tento bůh šílenství a nihilismu tvrdí, že samotný okamžik, kdy se na počátku vesmíru oddělil život z prvotní Jednoty, byl tragickou chybou, protože s individuálním životem přišlo na svět utrpení, hlad, války a žal. Jediným lékem na bolest existence je spálit celý svět žlutým ohněm chaosu a roztavit všechny duše i hmotu zpět do jediné nerozlišené polévky – zatímco nad hořícími troskami světa kráčí přeživší Melina s otevřeným fialovým okem připravená přinést novému Pánu šílenství jeho Předurčenou smrt.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Nejhlubší odhalení o povaze celého vesmíru přinesla vedlejší linka hraběte Ymira a souboj s Matkou prstů Metyr v rozšíření Shadow of the Erdtree. Po tisíce let věřili učenci, kněží i polobohové v Mezizemí, že Dva prsty tlumočí přímé příkazy nebeské Vyšší vůle. Hra však naznačuje, že Metyr – prvotní dcera Vyšší vůle, z jejíhož těla se rodí všechny Dva prsty – je zlomená a „poškozená“ (jak o ní říká hrabě Ymir) a její „anténa“ pro komunikaci s vesmírem je rozbitá. Podle oblíbeného výkladu fanoušků Vyšší vůle opustila Mezizemí už dávno, možná ještě před vznikem Zlatého řádu a korunovací Mariky. Opuštěná, zlomená Metyr čekala tisíce let na signál od svého stvořitele, který nikdy nepřišel – a tak si všechna přikázání, výběr kandidátů i dogmata Zlatého řádu zoufale vymýšlela z hlavy sama. Celá teokracie Mezizemí tak stála na rozbitém telefonu opuštěného dítěte.
 
@@ -236,11 +236,11 @@ Hra obsahuje dva zásadní zvraty (v základní hře a v DLC). V základní hře
 
 Největší záměrnou mezerou je identita a minulost Meliny a Přeludné královny (Gloam-Eyed Queen), stejně jako přesná podoba „zrady a svádění“, jíž se Marika dopustila u Božské brány. Existují dva dominantní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Melina jako třetí sourozenec a dědička Smrti:** Popisy z Shadow of the Erdtree potvrdily, že Messmer měl mladší sestru, která stejně jako on viděla vize ohně. Pokud se hráč stane Pánem Sběsilého plamene (a Melina se předtím neobětovala), ukáže dodatečná závěrečná scéna Melinu s otevřeným dosud zavřeným levým okem – které má přesně onu fialovou („soumračnou“) barvu Přeludné královny, dávné Maričiny rivalky poražené Malikethem. Část teoretiků proto usuzuje, že Marika po porážce Přeludné královny zapečetila její moc přímo do své vlastní nejmladší dcery Meliny jako poslední pojistku pro případ, že bude třeba Strom světa spálit.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Maričina dvojakost v Noci černých nožů:** Dodnes se vedou spory, zda se Marika na vraždě svého milovaného syna Godwyna tajně podílela spolu s Ranni (protože nájemné vražedkyně Černých nožů byly rovněž z Maričina vlastního rodu Numenů), anebo zda šlo o Ranninu vzpouru, která Mariku psychicky zlomila.
 

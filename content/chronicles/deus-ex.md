@@ -315,19 +315,19 @@ Sága pracuje se dvěma zásadními narativními obraty, které zpětně mění 
 
 Vzhledem k tomu, že Eidos Montreal po vydání Mankind Divided (2016) nedokončil plánovanou prequelovou trilogii, zůstává v srdci ságy několik fascinujících mezer:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Teorie klona Adama Jensena (Kdo leží v trezoru VersaLife?):** Největší záhada moderních dílů. V Mankind Divided zjistí Adam Jensen, že v jeho těle jsou tajné vojenské augmentace, o kterých netušil, a že po vytažení z ledového oceánu u Panchaei strávil dlouhé měsíce v bezvědomí v utajeném zařízení Iluminátů. Pokud se hráč v Praze vloupá do přísně střeženého bankovního trezoru korporace VersaLife, najde v kryoboxu bezvládné tělo muže s tváří Adama Jensena. Existují dva výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Teorie náhradníka:** Původní Adam Jensen z Human Revolution v troskách Panchaei skutečně zemřel. Hráč v celém Mankind Divided hraje za jeho naklonovaného dvojníka s implantovanými vzpomínkami, kterého vysadili Ilumináti (v čele s Janusovým kolektivem a psychiatry z TF29 jako Delara Auzenne) jako trojského koně.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Teorie neúspěšného prototypu:** Tělo v trezoru je raný neúspěšný pokus o klonování Jensena, z něhož Page a VersaLife získávali genetický materiál pro budoucí projekt klonů JC a Paula Dentonových.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Kdo je ve skutečnosti „Janus“?** Tajemný vůdce hackerského kolektivu Juggernaut, který mluví přes zkreslený hlasový syntezátor a pomáhá Jensenovi bojovat proti Iluminátům, zůstává neodhalen. Výklady kolísají od toho, že jde o jednoho ze dvou zbývajících členů pětice Iluminátů (např. Volkarda Randeho), který hraje dvojí hru, až po teorii, že Janus je spontánně probuzená předchůdkyně umělé inteligence Daedalus.
 

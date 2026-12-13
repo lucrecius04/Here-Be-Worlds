@@ -39,7 +39,7 @@ Uprostřed této války si Isu příliš pozdě všimli tiché hrozby na obloze.
 
 Když sluneční bouře kolem roku 75 000 př. n. l. udeřila, spálila civilizaci Isu v prach. Přežilo méně než deset tisíc lidí a nepatrná hrstka Isu. Když pak poslední Isu postupně vymřeli, uchovali si negramotní lidé vzpomínku na své dávné pány s nadlidskými zbraněmi v podobě mýtů a náboženství: z vědců Isu z frakce v Edenu se v lidské paměti stali řečtí a římští bohové (Jupiter, Minerva, Juno), ze severské frakce v Asgardu bohové Vikingů (Ódin, Loki, Týr) a z dalších egyptští bozi jako Usir a Eset. Jejich zapomenuté technologie však zůstaly pohřbeny v zemi a čekaly, kdo je vykope.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Nejgeniálnějším prvkem panteonu Isu je mechanismus sedmé metody záchrany, který plně odhalily díly Valhalla a Mirage. Zatímco vědkyně Minerva se s koncem smířila a zanechala v chrámech jen holografická varování pro budoucnost, bezohledný vládce severských Isu Ódin (Havi) a zrádný Loki spolu se skupinou svých věrných použili zakázaný stroj Yggdrasil. Tento stroj nahrál jejich kompletní vědomí a genetický kód do lidského genofondu jako spící virus. Tisíce let po katastrofě se tak tito Isu rodí v běžných lidských tělech jako tzv. reinkarnace (podobně jako Mudrcové, v nichž se znovu rodí Junonin manžel Aita): zpočátku žijí jako obyčejní lidé, ale v dospělosti se v jejich hlavě začnou probouzet vzpomínky původního boha, které se začnou prát s jejich lidskou duší o kontrolu nad tělem.
 
@@ -116,7 +116,7 @@ Jakmile však Layla vstoupila do stroje, upustila v reálném světě Hůl na po
 
 *Schéma 3: Jak se Loki dostal do přítomnosti.*
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Setkání Layly a Desmonda (Čtenáře) v digitální síti Yggdrasilu na konci Valhally představuje jeden z nejzajímavějších filozofických bodů série. Oba duchové tam zkoumají záznamy možných budoucností a zjišťují, že v každé časové linii, kde se v roce 2012 sluneční bouře nezastavila, sice miliardy lidí zemřely, ale přeživší lidstvo se sjednotilo v míru; naopak v naší zachráněné linii míří svět nevyhnutelně k zániku. Layla tehdy navrhne zkoumat nové větve minulosti pod otázkou „Co kdyby?“ – což naznačuje, že samotný přístroj Animus se v nejnovějších hrách mění z pouhého „přehrávače mrtvé minulosti“ na kvantový simulátor schopný počítat a přepisovat uzlové body samotné reality.
 
@@ -251,11 +251,11 @@ Sága obsahuje dva ikonické zvraty, které definovaly její dvě éry. V původ
 
 Největší současnou mezerou celého univerza je skutečný konečný plán vzkříšeného Basima/Lokiho v moderním světě, hledání jeho ztracených dětí (Fenrira) a výpočty Desmonda s Laylou v síti Yggdrasilu. Současně zůstává otevřená pravá povaha bytosti Eva. Existují dva hlavní výklady a teoretické směry:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Teorie přepsání časové osy (Uzel v Yggdrasilu):** Když Desmond (Čtenář) a Layla na konci Valhally prohlásí, že v naší zachráněné realitě se svět stejně řítí do záhuby, a začnou v simulacích Yggdrasilu počítat „Co by se stalo, kdyby Desmond v roce 2012 štít nezapnul?“, naznačují podle teoretiků přípravu na budoucí měkký restart či spojení časových linií skrze kvantové výpočty Isu.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Basim jako třetí strana konfliktu:** Ačkoliv Basim momentálně spolupracuje se současnými Asasíny (a v Mirage vidíme, že jeho lidská část skutečně ctila Krédo), jeho prapůvodní motivací boha Lokiho je pomsta za zotročení jeho netvorných dětí (Fenrira, Jörmungandra a Hel) a nalezení své manželky Aletheie. Komunita se přitom pře, zda byly Lokiho „děti“ v době Isu genetickými mutanty, umělými inteligencemi, anebo hybridy lidstva a Isu, které chce nyní Basim v 21. století znovu naklonovat.
 

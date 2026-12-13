@@ -57,7 +57,7 @@ Když hráč zadá jméno na úvodní obrazovce, v našem výkladu nevytváří 
 >
 > V závěrečné bitvě Pacifistické cesty pohltí Flowey šest lidských duší i duše všech monster a promění se v božského Asriela Dreemurra, Boha hyper-smrti. Na něj nelze útočit a jeho rány nelze přežít, ale dětská duše silou Odhodlání odmítne zaniknout. Místo boje se rozsvítí tlačítko ZACHRÁNIT (SAVE). Dítě sáhne do Asrielovy hrudi, připomene ztraceným duším přátel, kým jsou, a nakonec vysloví poslední jméno k záchraně: Asriel. Oslovení prolomí zaslepenost, v níž si Asriel do Friska promítal mrtvou Charu; zůstane malý, plačící kozlík a vzápětí roztříští Bariéru.
 
-Vedle záchranného jména zná Podzemí i jméno vytržené ze skutečnosti. Bývalý královský vědec W. D. Gaster postavil Jádro, spadl do svého výtvoru a byl vymazán z existence a roztříštěn napříč časem. Mluví jen písmem Wingdings a objeví se pouze při náhodném skrytém čísle v kódu (*Fun Value*). Podle fanouškovského výkladu z oddílu *Jaké jsou interpretace?* se Gaster rozplynul do zdrojového kódu hry a operačního systému a bratři Sans a Papyrus nesou jména podle písem Comic Sans a Papyrus stejně jako on podle Wingdings.
+Vedle záchranného jména zná Podzemí i jméno vytržené ze skutečnosti. Bývalý královský vědec W. D. Gaster postavil Jádro, spadl do svého výtvoru a byl vymazán z existence a roztříštěn napříč časem. Mluví jen písmem Wingdings a objeví se pouze při náhodném skrytém čísle v kódu (*Fun Value*). Podle fanouškovského výkladu z oddílu *Možné výklady* se Gaster rozplynul do zdrojového kódu hry a operačního systému a bratři Sans a Papyrus nesou jména podle písem Comic Sans a Papyrus stejně jako on podle Wingdings.
 
 ### Dragon Age: bůh pod maskou a svět beze jmen
 
@@ -91,7 +91,7 @@ Nejsilnější střet o pojmenování se ale odehrává kolem jedné bytosti a d
 >
 > Po většinu hry věří Jesse i hráč, že Polaris je jen vysílání z mnohostěnu Hedron. Když však útok Zvuku komoru zničí a Hedron zhasne, zaplaví Jesse rudá vlna a uvězní ji v šedivé kancelářské halucinaci, kde jako nejistá poslíčková ztrácí paměť. Právě tam pochopí, že Polaris už dávno vyrostla přímo v ní: úřední Hedron zemřel, ale soukromé jméno Polaris přetrvalo jako její vlastní vůle. Nad sourozenci zůstává otevřená mezera: výklad *Synchronicita* uvažuje, zda v Ordinary původně nebylo jediné dítě s oboupohlavním jménem Jesse Dylan Faden, rozštěpené při kontaktu s projektorem na dvě poloviny.
 
-Vedle kódu předvádí Control i nejtemnější podobu magie slova: řeč jako nákazu. Agresivní rezonanční entita Zvuk (The Hiss) mění agenty FBC v lidské ampliony, kteří levitují pod stropy a v transu dokola odříkávají nesmyslnou dadaistickou mantru („Jsi červ skrz čas. Hromová píseň tě pokřiví…“). Podle výkladu z oddílu *Jaké jsou interpretace?* a rozšíření *AWE* Zvuk do příběhu vepsal spisovatel Alan Wake z Temného místa a část fanoušků mu připisuje i mantru. Kde Úřad krotí svět číslem a cenzurou, tam ho Zvuk rozkládá slovem šířícím se jako virus.
+Vedle kódu předvádí Control i nejtemnější podobu magie slova: řeč jako nákazu. Agresivní rezonanční entita Zvuk (The Hiss) mění agenty FBC v lidské ampliony, kteří levitují pod stropy a v transu dokola odříkávají nesmyslnou dadaistickou mantru („Jsi červ skrz čas. Hromová píseň tě pokřiví…“). Podle výkladu z oddílu *Možné výklady* a rozšíření *AWE* Zvuk do příběhu vepsal spisovatel Alan Wake z Temného místa a část fanoušků mu připisuje i mantru. Kde Úřad krotí svět číslem a cenzurou, tam ho Zvuk rozkládá slovem šířícím se jako virus.
 
 ### Tides of Numenera: cizí tvář bez vlastního jména
 

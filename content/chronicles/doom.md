@@ -56,7 +56,7 @@ Stroj do mariňákova těla vpálil božskou jiskru. Z obyčejného smrtelníka 
 
 V následující éře Temného věku (DOOM: The Dark Ages, 2025) vedl nově zrozený Slayer válku proti Peklu jako nejvyšší superzbraň v rukou Maykrů a Strážců. Vyzbrojen štítem s motorovou pilou, drtičem lebek (zbraní meloucí lebky nepřátel na střelivo), na hřbetě kybernetického draka a v kokpitu obřího mecha Atlan drtil démonické armády vedené pekelným princem Ahzrakem. Maykrové se však nespoutané síly Slayera natolik báli, že ho mezi bitvami drželi v zajetí na své orbitální stanici a do boje ho vypouštěli jako zbraň na vodítku.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Nejuznávanějším tahem moderních tvůrců z id Software (který plně odhalil DOOM Eternal) bylo rozhodnutí nerozdělit starý a nový kánon rebootem, ale spojit je v jediného muže. Dlouho se spekulovalo, zda je mytický Doom Slayer z roku 2016 zcela novou postavou, nebo původním Doomguyem z roku 1993. Když se v retrospektivní scéně v DOOM Eternal objevil zkrvavený cizinec v klasické hranaté přilbě z devadesátých let, blouznící o „trhání a drcení“ a „obřích vnitřnostech“, a v jeho pevnosti se našel obraz s králíčkem a kniha Můj nejlepší přítel Daisy, zapadla skládačka do sebe: paralelní vesmíry v DOOMu spojuje jediné společné Peklo – a tentýž muž, který v roce 1993 čistil pixelové chodby na Phobosu, se přes Peklo propadl do jiného vesmíru a stal se bohem války.
 
@@ -254,11 +254,11 @@ Mytologie moderního DOOMu stojí na třech velkých zvratech. Prvním je potvrz
 
 Největší mezerou po skončení The Ancient Gods a vydání prequelu The Dark Ages (2025) je existence „Vyšší sféry“ nad samotným Davothem (Záhadný hlas po smrti Khan Maykr) a kosmické dimenze představené v The Dark Ages. Když v DOOM Eternal zemře Khan Maykr, otřese se obloha Urdaku a neznámý, burácivý hlas v kódu hry vykřikne: „NE!“ Po jedné aktualizaci byl v titulcích tento hlas označen jako „Temný pán“, pozdější aktualizace však vrátila původní „Záhadný hlas“ (Mysterious Voice) a režisér Hugo Martin potvrdil, že nejde o Davotha. Existují dva hlavní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Teorie Prvotního panteonu nad Davothem:** Davoth sice stvořil náš vesmír (Jekkad, Urdak, Zemi), ale sám povstal v prázdnotě z ještě vyšší, nepojmenované kosmické vrstvy bytí (na níž odkazují i chapadlovití lovecraftovští bohové z Kosmické říše, které do kánonu přinesl DOOM: The Dark Ages). Smrtí Davotha a Maykrů tak Slayer nevymazal hrozby, ale naopak odstranil správce našeho vesmíru a otevřel dveře mnohem starším entitám z vnější prázdnoty.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Teorie cyklického zrcadla (Slayer jako nový Davoth):** Protože v kánonu platí, že „Prvotní bytost (Primeval) může zabít pouze jiná Prvotní bytost“, a protože po Davothově smrti převzal veškerou jeho podstatu Slayer, stal se spící Slayer v sarkofágu novým Stvořitelem a potenciálním novým Temným pánem, jehož probuzení v budoucnu odstartuje nový cyklus stvoření.
 

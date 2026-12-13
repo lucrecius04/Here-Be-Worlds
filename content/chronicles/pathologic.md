@@ -255,15 +255,15 @@ Stěžejní zvrat celé série přichází v okamžiku, kdy léčitelé odhalí 
 
 Ústřední vypravěčskou mezerou, kterou autoři záměrně nikdy nezacelí, je neexistence objektivní reality a skutečné příčiny událostí prvního dne – především smrti Šimona Kaina a podstaty samotného moru. Hra neposkytuje žádný nadřazený „boží pohled“, který by rozsoudil tři neslučitelné žánry svých protagonistů. Vzniká tak prostor pro tři hlavní výkladové linie.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Mytologicko-ekologický výklad:** Bere doslova perspektivu Haruspexe: země Bodcho je skutečné, živoucí božstvo a příběh pojednává o zániku archaického magického světa pod tíhou průmyslové moderny.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Psychologicko-alegorický výklad:** Vnímá celé Město na Gorchonu jako metaforu jediného umírajícího organismu nebo rozštěpené lidské mysli, v níž Bakalář představuje chladné Ego (rozum), Haruspex pudové Id (tělo a krev) a Řeholnice přísné Superego (svědomí a vinu).
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Metanarativní výklad (výrazně posílený v Pathologic 3):** Čte rozpory ve vyprávění jako důsledek umělosti světa: události nedávají jednoznačný smysl proto, že se odehrávají současně v horečnaté mysli vyslýchaného Daniila Dankovského, na prknech divadla krutosti a v dětské fantazii, kde se pravidla mění podle okamžité nálady tvůrců.
 

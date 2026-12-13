@@ -39,7 +39,7 @@ Aby lidstvo v takto nestabilním vesmíru našlo směr, upíná se k postavám z
 
 *Schéma 1: Sedm isol v Šedi. Rozmístění je pouze schematické, nejde o mapu.*
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Podle nejrozšířenějších výkladů kánonu a textů tvůrce světa Roberta Kurvitze není Šeď přírodním jevem, ale přímým důsledkem lidského vědomí. Každá myšlenka, každá zapsaná vzpomínka a každá prožitá lítost vyčerpává z přítomnosti kus skutečnosti a mění ji v nehmotný informační šum. Šeď se rozrůstá úměrně tomu, jak civilizace produkuje více dějin, nostalgie a neschopnosti odpoutat se od minulosti; svět Elysia tak doslova požírá jeho vlastní neschopnost zapomínat.
 
@@ -96,7 +96,7 @@ Obraz, který o sobě Harry během prvních hodin skládá, je děsivý. Do Mart
 
 Přesto se pod slupkou naprosté trosky skrývá znepokojivý rozpor. Jak Harry postupně komunikuje se svou domovskou stanicí i s místními, zjišťuje, že není ledajakým zkrachovalým policistou. Je dvojnásobným yefreitorem (čestná hodnost za zásluhy, při níž důstojník odmítne povýšení, aby mohl zůstat v ulicích), legendárním vyšetřovatelem známým jako „lidský otvírák na konzervy“, který dokáže vyřešit neřešitelné případy díky podivné, téměř jasnovidecké empatii a nezlomné výdrži. Za osmnáct let služby vyřešil přes dvě stě případů a zabil přitom jen tři lidi. Je to muž, kterého jeho kolegové z 41. okrsku v čele s jeho parťákem Jeanem Vicquemarem střídavě obdivují, litují a nenávidí za to, jak neúprosně ničí sebe i všechny kolem.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Fanoušci i literární teoretici často zkoumají, čím si Harry vlastně vydělával před vstupem do RCM, kdy v mládí působil jako učitel tělocviku. Tato zdánlivě banální profese vysvětluje jak jeho nečekanou fyzickou odolnost navzdory pokročilému věku a zuboženému tělu, tak jeho sklon k povzbuzování mladých lidí a specifický mentorský tón, který občas probleskne v jeho rozhovorech. Tělocvikář v něm představuje poslední relikt doby, kdy měl jeho život pevný řád, píšťalku na krku a jasná pravidla hry.
 
@@ -115,7 +115,7 @@ Před šesti lety byl Harry jiným mužem, ale už tehdy v něm hlodala temnota 
 
 Zatímco Dora šla dál, Harry zůstal uvězněn v okamžiku jejího odchodu. Šest let předstíral, že funguje, bral na sebe ty nejhorší případy v okrsku, aby přehlušil ticho ve svém bytě, a každou noc jí opilý volal na meziměstskou linku přes Šeď, jen aby slyšel její hlas. V jeho zmučené mysli přestala být Dora skutečnou ženou z masa a kostí a splynula s mytickou postavou Dolores Dei – stala se nedosažitelnou bohyní, symbolem všeho dobrého, co vlastní vinou ztratil a zradil. Příjezd do Martinaise, místa s vyhlídkou na nekonečný oceán, byl jen poslední zastávkou na cestě, na jejímž konci chtěl konečně přestat cítit.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Otázka, proč Harry ztratil paměť tak totálním způsobem, že zapomněl i základní fakta o geografii světa, vede k teorii o přímém zásahu Šedi. V kostele v Martinaise se totiž nachází drobná, dvoumilimetrová trhlina v realitě – zárodek nové Šedi přímo uprostřed města. Mnozí vykladači se domnívají, že Harryho extrémní psychické zhroucení v kombinaci s blízkostí této anomálie způsobilo, že jeho mysl působila jako anténa: Šeď z něj doslova vysála osobní historii, stejně jako to dělá cestovatelům mezi isolami.
 
@@ -159,7 +159,7 @@ Těsně po zatčení starého muže se z rákosí vynoří zázrak: Insulinská 
 
 Po návratu na pevninu čeká na Harryho jeho stará jednotka ze 41. okrsku v čele s Jeanem Vicquemarem. Závěr příběhu se větví podle toho, jak Harry v Martinaise jednal: pokud pil, bral drogy a propadl zoufalství, jeho kolegové nad ním definitivně zlomí hůl a nechají ho napospas osudu. Pokud však případ vyřešil, udržel se na nohou a získal si respekt Kima Kitsuragiho, Jean ho vezme zpět do služby – a k týmu se často natrvalo připojí i sám Kim, zatímco v pozadí se už stahují mračna nadcházejícího povstání v celém Revacholu.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 Setkání s Insulinskou strašilkou bývá vykládáno jako klíčový filozofický bod celé hry. V příběhu, kde je naprosto vše – od stávky přes vraždu až po Harryho zlomené srdce – svázáno řetězem příčin, dějinných křivd a racionální skepse, představuje obří hmyz čistou milost a nemožný zázrak. Strašilka Harrymu v tichém dialogu sděluje, že lidské vědomí je prokletím, které si lidé vymysleli sami, ale zároveň mu dává naději: pokud může v šedivém rákosí za benzínkou existovat nepopsatelná krása, pak ani Harryho život není předem prohranou rovnicí.
 
@@ -195,7 +195,7 @@ Přesto Disco Elysium není nihilistickým dílem. Jeho ústředním poselstvím
 
 Když v opuštěném kostele skupina mladých hudebníků hrajících styl anodic dance music naváže kontakt s podivínskou programátorkou a s pomocí samotných detektivů rozezní dřevěnou klenbu kolem trhliny v realitě ohlušující hudbou, odehrává se v malém měřítku totéž, o čem vypráví celá kronika. Tváří v tvář nekonečné nicotě, v promrzlém městě bez budoucnosti, spolu lidé mluví, tančí a řeší vraždu muže, na kterém nikomu nezáleželo. Právě v této každodenní solidaritě mezi dvěma unavenými policisty a v tichém slibu, že na jaře se možná zvedne nová bouře, spočívá odpověď na otázku, zda se člověk i město mohou ještě někdy zvednout ze země.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 V závěru hry a v promluvách Harryho vnitřního vnímání města (označovaného jako zachvění neboli Shivers) se opakovaně objevuje proroctví o tom, co čeká Revachol v následujících desetiletích. Podle tohoto kánonu, který vychází i z knihy Posvátný a hrozný vzduch (Sacred and Terrible Air) od Roberta Kurvitze, se městem už desítky let šíří legenda o Návratu (the Return), převratu, který má přijít „brzy“ a přinést komunismus, krále, nezávislost, nebo peníze – podle toho, koho se ptáte. O jednadvacet let později, 3. října ’72, však podle jednoho z proroctví město stihne definitivní zkáza v podobě jaderného úderu, což činí každou vteřinu soucitu v Martinaise ještě vzácnější.
 
@@ -322,11 +322,11 @@ Hra obsahuje dva propojené zvraty v posledním dějství: odhalení Dezertéra 
 
 Největší mezerou v kánonu je skutečná podstata Šedi (The Pale), dvoumilimetrové trhliny v kostele v Martinaise a Harryho nadpřirozeně přesných vhledů. Hra nikdy explicitně nepotvrdí, zda je Harry „jen“ geniální policista s poškozeným mozkem, nebo bytost napojená na samotnou entropii světa. Existují dva hlavní výklady:
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Metafyzicko-apokalyptický výklad (Harry jako strakapoud Šedi):** Šeď je zhmotněná lidská paměť a minulost, která požírá přítomnost. Protože Harry v blízkosti trhliny v kostele provedl radikální akt – vymazal ze své hlavy veškerou osobní minulost –, stal se v rovnováze světa anomálií. Jeho vnitřní hlasy (zejména Shivers a Inland Empire), které mu přesně popisují, co se děje na opačném konci města nebo co se stane v budoucnu (včetně budoucího jaderného zničení Revacholu), nejsou bludy opilce, ale přímým příjmem informací ze Šedi.
 
-### Jaké jsou interpretace?
+### Možné výklady
 
 **Čistě psychologický (materialistický) výklad:** Veškeré hlasy v Harryho hlavě jsou jen brilantně dramatizovaným podvědomím muže s osmnáctiletou policejní praxí v ulicích Revacholu. Harry město a lidskou povahu zná tak důvěrně, že jeho mozek dokáže z nepatrných detailů podvědomě dedukovat pravdu, kterou si však kvůli traumatu dokáže přiznat jen tehdy, když k němu promluví jako „cizí hlas“ nebo mluvící kravata.
 
