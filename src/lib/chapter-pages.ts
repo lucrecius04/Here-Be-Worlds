@@ -15,7 +15,9 @@ import { publishedEssayFor } from './trail-pages';
 import { trailImages } from './trail-images';
 import { thumb } from './atlas-facts';
 import { THEMES, themePageSlug } from './themes';
-import { DILEMMA_TYPES, MYSTERY_KINDS, SIN_TYPES } from './triad-types';
+import { DILEMMA_TYPES, GALLERY_PATH, MYSTERY_KINDS, SIN_TYPES, WORLD_TRIAD_TYPES } from './triad-types';
+import { kinCells, kinTone, median } from './archetype-kin';
+import { formatDuration } from './deep-time';
 import { NARR_FAMILIES, techniqueOf } from './narrative-taxonomy';
 import { DEEP_TIME } from './deep-time';
 import { seaIslandBase } from './sea-geo';
@@ -36,6 +38,9 @@ const shortOf = (chapterId: string): LocalizedString => {
   return c?.short ?? c?.title ?? { en: chapterId };
 };
 const titleCs = (w: World) => w.gameTitle.cs ?? w.gameTitle.en;
+/** průměrné stupně příbuznosti mezi archetypy (stejná čísla jako mřížka na Archetypech světů) */
+const ARCH_CELLS = kinCells();
+const dur = (years: number): LocalizedString => ({ cs: formatDuration(years, 'cs'), en: formatDuration(years, 'en') });
 
 /** Pole charakteru v pořadí karty světa, profil archetypu na konci. */
 export const CHARACTER_FIELDS = [
@@ -66,10 +71,27 @@ export type ChapterWorld = ThemeWorld & {
  * všechny hodnoty pole od nejčastější, každá se svými světy; `lead` = nejčastější hodnota, má-li aspoň dva světy.
  */
 export type CharacterRow = {
-  field: FieldKey;
+  field: FieldKey | 'sin' | 'dilemma' | 'mystery' | `theme:${string}`;
+  /** skupina záložek (2026-12-13, druhé kolo rozboru: jako na Archetypech světů) */
+  group: 'character' | 'core' | 'themes';
   label: string;
-  groups: Array<{ label: LocalizedString; worlds: string[] }>;
+  /** u témat název tématu místo klíče i18n */
+  name?: LocalizedString;
+  href?: string;
+  groups: Array<{ label: LocalizedString; worlds: string[]; href?: string }>;
   lead: boolean;
+  /** téma: řádek ukazuje podíl světů archetypu s tématem (plné čtverečky) proti ostatním (světlé) */
+  share?: boolean;
+};
+
+/** Archetyp v kostce: pět údajů pod hlavičkou (2026-12-13, druhé kolo rozboru, majitel: ano). */
+export type ChapterGlance = {
+  neighbour: { id: string; short: LocalizedString; accent: Accent; pair: [LocalizedString, LocalizedString] } | null;
+  /** pořadí sourodosti mezi sedmi archetypy (1 = nejsourodější) a archetyp, ke kterému má blíž než sám k sobě */
+  cohesion: { rank: number; of: number; closer: LocalizedString | null };
+  memory: { label: LocalizedString; atlas: LocalizedString } | null;
+  home: { c: number; n: number };
+  overlap: { in: number; out: number };
 };
 
 export type OverItem = {
@@ -91,7 +113,7 @@ export type ChapterKin = {
   home: number;
   slots: number;
   /** ostatní archetypy od nejbližšího (průměrný stupeň mezi jejich světy) a nejbližší most mezi nimi */
-  neighbours: Array<{ id: string; short: LocalizedString; accent: Accent; bridge: { a: KinDot; b: KinDot; level: KinshipLevel } }>;
+  neighbours: Array<{ id: string; short: LocalizedString; accent: Accent; bridge: { a: KinDot; b: KinDot; level: KinshipLevel }; tone: number }>;
   /** světy jiných archetypů s přesahem sem a světy kraje s přesahem jinam */
   overlapIn: Array<{ id: string; title: LocalizedString; chapterId: string; short: LocalizedString; accent: Accent }>;
   overlapOut: Array<{ id: string; title: LocalizedString; to: string; short: LocalizedString; accent: Accent }>;
@@ -228,20 +250,71 @@ function characterRows(own: World[]): CharacterRow[] {
       groups.get(key)!.worlds.push(w.id);
     }
     const sorted = [...groups.values()].sort((a, b) => b.worlds.length - a.worlds.length || (a.label.cs ?? a.label.en).localeCompare(b.label.cs ?? b.label.en, 'cs'));
-    return { field, label, groups: sorted, lead: (sorted[0]?.worlds.length ?? 0) >= 2 };
+    return { field, group: 'character' as const, label, groups: sorted, lead: (sorted[0]?.worlds.length ?? 0) >= 2 };
   });
+}
+
+/** Jádro příběhu: typ prvotního hříchu, ústředního dilematu a druh tajemství z Galerie triád (jen hlavní typ). */
+function coreRows(own: World[]): CharacterRow[] {
+  const parts = [
+    ['sin', 'card.originalSin', SIN_TYPES, (x: string) => x],
+    ['dilemma', 'card.centralDilemma', DILEMMA_TYPES, (x: string) => x],
+    ['mystery', 'card.ultimateMystery', MYSTERY_KINDS, (x: string) => `druh-${x}`],
+  ] as const;
+  return parts.map(([field, label, types, anchor]) => {
+    const groups = new Map<string, { label: LocalizedString; worlds: string[]; href: string }>();
+    for (const w of own) {
+      const key = WORLD_TRIAD_TYPES[w.id]?.[field];
+      const type = key ? (types as ReadonlyArray<{ id: string; label: LocalizedString }>).find((x) => x.id === key) : undefined;
+      if (!key || !type) continue;
+      if (!groups.has(key)) groups.set(key, { label: type.label, worlds: [], href: `${GALLERY_PATH}#${anchor(key)}` });
+      groups.get(key)!.worlds.push(w.id);
+    }
+    const sorted = [...groups.values()].sort((a, b) => b.worlds.length - a.worlds.length || (a.label.cs ?? a.label.en).localeCompare(b.label.cs ?? b.label.en, 'cs'));
+    return { field, group: 'core' as const, label, groups: sorted, lead: (sorted[0]?.worlds.length ?? 0) >= 2 };
+  });
+}
+
+/** Témata: řádek na téma, které má aspoň jeden svět archetypu, od nejčastějšího; podíl světů s tématem. */
+function themeRows(own: World[]): CharacterRow[] {
+  return THEMES.map((th) => ({ th, with: own.filter((w) => w.themes.includes(th.slug)).map((w) => w.id) }))
+    .filter((x) => x.with.length)
+    .sort((a, b) => b.with.length - a.with.length || (a.th.label.cs ?? a.th.label.en).localeCompare(b.th.label.cs ?? b.th.label.en, 'cs'))
+    .map(({ th, with: hit }) => ({
+      field: `theme:${th.slug}` as const,
+      group: 'themes' as const,
+      label: 'card.themesHeading',
+      name: th.label as LocalizedString,
+      href: `/temata/${themePageSlug(th.slug)}/`,
+      groups: [
+        { label: th.label as LocalizedString, worlds: hit },
+        { label: { cs: 'bez tématu', en: 'without the theme' }, worlds: own.filter((w) => !hit.includes(w.id)).map((w) => w.id) },
+      ],
+      lead: true,
+      share: true,
+    }));
 }
 
 const dot = (w: World, level: KinshipLevel): KinDot => ({ id: w.id, title: w.gameTitle, chapterId: w.chapterId, accent: accentOf(w.chapterId), level });
 
 function chapterKin(id: string, own: World[]): ChapterKin {
   const kinOwn = own.map((w) => kinById.get(w.id)!).filter(Boolean);
-  const rows = kinOwn.map((w) => ({
-    id: w.id,
-    title: w.gameTitle,
-    rel: kinshipRanking(w, kinPublished).map((r) => dot(r.world, r.level)),
-  }));
+  // nejdřív světy s příbuzným z jiného archetypu (2026-12-13, rozbor V5: ty jsou zajímavé), jinak abecedně
+  const rows = kinOwn
+    .map((w) => ({
+      id: w.id,
+      title: w.gameTitle,
+      rel: kinshipRanking(w, kinPublished).map((r) => dot(r.world, r.level)),
+    }))
+    .sort(
+      (a, b) =>
+        b.rel.filter((d) => d.chapterId !== id).length - a.rel.filter((d) => d.chapterId !== id).length ||
+        (a.title.cs ?? a.title.en).localeCompare(b.title.cs ?? b.title.en, 'cs'),
+    );
   const home = rows.reduce((s, r) => s + r.rel.filter((d) => d.chapterId === id).length, 0);
+  // tón u sousedních archetypů stejný jako políčko mřížky na Archetypech světů (2026-12-13, rozbor O4)
+  const cells = ARCH_CELLS;
+  const tone = kinTone(cells);
   const neighbours = chapters
     .filter((c) => c.id !== id)
     .map((c) => {
@@ -257,15 +330,16 @@ function chapterKin(id: string, own: World[]): ChapterKin {
           k += 1;
           if (!best || level > best.level || (level === best.level && p > best.p)) best = { a, b, level, p };
         }
-      return { c, avg: k ? sum / k : 0, best };
+      return { c, avg: k ? sum / k : 0, best, cell: cells.find((x) => x.a === id && x.b === c.id)?.avg ?? 0 };
     })
     .filter((x) => x.best)
     .sort((x, y) => y.avg - x.avg)
-    .map(({ c, best }) => ({
+    .map(({ c, best, cell }) => ({
       id: c.id,
       short: shortOf(c.id),
       accent: c.accent,
       bridge: { a: dot(best!.a, best!.level), b: dot(best!.b, best!.level), level: best!.level },
+      tone: tone(cell),
     }));
   const overlapIn = published
     .filter((w) => w.secondaryChapterId === id)
@@ -361,6 +435,24 @@ function sortWorlds(own: World[]): { list: World[]; groups: boolean } {
   return { groups: false, list: [...own].sort((a, b) => year(a) - year(b) || titleCs(a).localeCompare(titleCs(b), 'cs')) };
 }
 
+function chapterGlance(id: string, kin: ChapterKin, own: World[]): ChapterGlance {
+  const diag = ARCH_CELLS.filter((c) => c.a === c.b).sort((x, y) => y.avg - x.avg);
+  const self = diag.find((c) => c.a === id);
+  const closer = self
+    ? ARCH_CELLS.filter((c) => c.a === id && c.b !== id && c.avg > self.avg).sort((x, y) => y.avg - x.avg)[0]
+    : undefined;
+  const memories = own.map((w) => kinById.get(w.id)?.kin?.memory ?? 0);
+  const m = median(memories);
+  const nb = kin.neighbours[0];
+  return {
+    neighbour: nb ? { id: nb.id, short: nb.short, accent: nb.accent, pair: [nb.bridge.a.title, nb.bridge.b.title] } : null,
+    cohesion: { rank: diag.findIndex((c) => c.a === id) + 1, of: diag.length, closer: closer ? shortOf(closer.b) : null },
+    memory: m > 0 ? { label: dur(m), atlas: dur(atlasMemoryMedian) } : null,
+    home: { c: kin.home, n: kin.slots },
+    overlap: { in: kin.overlapIn.length, out: kin.overlapOut.length },
+  };
+}
+
 export function chapterPageData(id: string, base: string) {
   const own = published.filter((w) => w.chapterId === id);
   const ownIds = new Set(own.map((w) => w.id));
@@ -403,6 +495,7 @@ export function chapterPageData(id: string, base: string) {
       ) as Record<AxisKey, { lo: LocalizedString[]; hi: LocalizedString[] }>)
     : null;
   const k = chapters.findIndex((c) => c.id === id);
+  const kin = chapterKin(id, own);
   const link = (c: (typeof chapters)[number]): ChapterLink => ({ id: c.id, title: c.title, short: shortOf(c.id) });
   return {
     worlds: worldsOut,
@@ -411,9 +504,12 @@ export function chapterPageData(id: string, base: string) {
     spread: spread as AxisSpread | null,
     atlasMean,
     ends,
-    character: characterRows(own),
+    character: [...characterRows(own), ...coreRows(own), ...themeRows(own)],
     over: overItems(own.map((w) => kinById.get(w.id)!).filter(Boolean)),
-    kin: chapterKin(id, own),
+    kin,
+    glance: chapterGlance(id, kin, own),
+    /** medián paměti světů archetypu (roky), čárkovaně vedle mediánu atlasu v Paměti světů */
+    memoryMedian: median(own.map((w) => kinById.get(w.id)?.kin?.memory ?? 0)),
     deep: own
       .filter((w) => DEEP_TIME[w.id])
       .map((w) => ({ id: w.id, title: w.gameTitle, deep: DEEP_TIME[w.id] })),
@@ -427,10 +523,4 @@ export function chapterPageData(id: string, base: string) {
 export type ChapterPageData = ReturnType<typeof chapterPageData>;
 
 /** Medián paměti světa v celém atlasu (roky; světy jen s mýtickým časem se nepočítají). */
-export const atlasMemoryMedian: number = (() => {
-  const list = kinPublished
-    .map((w) => w.kin?.memory ?? 0)
-    .filter((m) => m > 0)
-    .sort((a, b) => a - b);
-  return list.length ? list[Math.floor(list.length / 2)] : 0;
-})();
+export const atlasMemoryMedian: number = median(kinPublished.map((w) => w.kin?.memory ?? 0));

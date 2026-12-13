@@ -174,3 +174,105 @@
   color: var(--color-ink);
   font-weight: 650;
 }
+
+/* Stránka archetypu, druhé kolo rozboru (2026-12-13, V3 a dávka D): název souřadnice na střed nad stupnicí,
+   čísla 1 a 5 jen jednou v patě; na telefonu souřadnice jako záložky. */
+.atlas-profile__tabs {
+  display: none;
+}
+
+.atlas-profile.is-named .atlas-profile__row {
+  grid-template-rows: auto auto;
+  min-height: 0;
+  margin-top: 0.15rem;
+}
+
+.atlas-profile.is-named .atlas-profile__name {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  margin-bottom: -0.15rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.atlas-profile.is-named .atlas-profile__row > :not(.atlas-profile__name) {
+  grid-row: 2;
+}
+
+.atlas-profile.is-named .atlas-profile__track {
+  height: 1.2rem;
+}
+
+.atlas-profile.is-named .atlas-profile__row:not(.atlas-profile__foot) .atlas-profile__tick i {
+  display: none;
+}
+
+.atlas-profile.is-named .atlas-profile__foot {
+  grid-template-rows: auto;
+  margin-top: 0;
+  padding-top: 0.35rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+
+.atlas-profile.is-named .atlas-profile__foot > * {
+  grid-row: 1;
+}
+
+.atlas-profile.is-named .atlas-profile__foot .atlas-profile__track {
+  height: 1rem;
+}
+
+.atlas-profile.is-named .atlas-profile__foot .atlas-profile__track::before {
+  display: none;
+}
+
+.atlas-profile.is-named .atlas-profile__foot .atlas-profile__tick {
+  top: 0;
+}
+
+.atlas-profile.is-named .atlas-profile__foot .atlas-profile__tick::before {
+  display: none;
+}
+
+.atlas-profile.is-named .atlas-profile__foot .atlas-profile__tick i {
+  top: 0;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 760px) {
+  .atlas-profile.is-named .atlas-profile__tabs {
+    display: flex;
+    gap: 0.35rem 1rem;
+    overflow-x: auto;
+    margin: 0.25rem 0 0.4rem;
+    padding-bottom: 0.3rem;
+    scrollbar-width: none;
+  }
+
+  .atlas-profile__tabs button {
+    flex: none;
+    padding: 0.2rem 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    font: 500 0.9375rem var(--font-sans);
+    color: var(--color-ink-muted);
+  }
+
+  .atlas-profile__tabs button.is-on {
+    color: var(--color-ink);
+    font-weight: 600;
+    border-bottom-color: var(--color-accent);
+  }
+
+  .atlas-profile.is-named .atlas-profile__row:not(.is-tab):not(.atlas-profile__foot) {
+    display: none;
+  }
+
+  .atlas-profile.is-named .atlas-profile__name {
+    display: none;
+  }
+}

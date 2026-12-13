@@ -3,6 +3,7 @@
  * jen osy a průměry). Řádek na souřadnici: póly, stupnice 1–5 s čísly, plný kosočtverec průměru výběru a prázdný
  * průměru celého atlasu, vpravo oba průměry číslem.
  */
+import { useState } from 'react';
 import type { World } from '../../schemas/world';
 import { uiT, type Locale } from '../../lib/i18n';
 import { AXIS_KEYS } from '../../lib/axes';
@@ -36,6 +37,7 @@ export default function AtlasProfile({
   locale,
   ranges,
   lean,
+  named,
 }: {
   list?: World[];
   all?: World[];
@@ -48,11 +50,26 @@ export default function AtlasProfile({
    */
   ranges?: Record<(typeof AXIS_KEYS)[number], { min: number; max: number; lo: string; hi: string }>;
   lean?: boolean;
+  /**
+   * Stránka archetypu (2026-12-13, druhé kolo rozboru V3 a dávka D): název souřadnice na střed nad stupnicí, čísla
+   * 1 a 5 jen jednou v patě; na telefonu souřadnice jako záložky, vidět je vždy jedna.
+   */
+  named?: boolean;
 }) {
+  const [tab, setTab] = useState<(typeof AXIS_KEYS)[number]>(AXIS_KEYS[0]);
   const pickName = pickLabel ?? uiT('atlasPage.avgPick', locale);
   const fmt = (v: number) => v.toLocaleString(locale === 'cs' ? 'cs-CZ' : 'en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return (
-    <div className="atlas-profile" role="group" aria-label={uiT('card.profileWorld', locale)}>
+    <div className={`atlas-profile${named ? ' is-named' : ''}`} role="group" aria-label={uiT('card.profileWorld', locale)}>
+      {named ? (
+        <div className="atlas-profile__tabs" role="tablist" aria-label={uiT('themesPage.coordinates', locale)}>
+          {AXIS_KEYS.map((k) => (
+            <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'is-on' : undefined} onClick={() => setTab(k)}>
+              {uiT(NAME_KEY[k], locale)}
+            </button>
+          ))}
+        </div>
+      ) : null}
       <div className="atlas-profile__key" aria-hidden="true">
         <span>
           <i className="atlas-profile__dia is-pick" /> {pickName}
@@ -68,7 +85,8 @@ export default function AtlasProfile({
         const rg = ranges?.[key];
         const tilt = lean && Math.abs(m - a) >= 0.5 ? (m < a ? 'left' : 'right') : null;
         return (
-          <div key={key} className="atlas-profile__row" title={uiT(NAME_KEY[key], locale)}>
+          <div key={key} className={`atlas-profile__row${named && tab === key ? ' is-tab' : ''}`} title={named ? undefined : uiT(NAME_KEY[key], locale)}>
+            {named ? <span className="atlas-profile__name">{uiT(NAME_KEY[key], locale)}</span> : null}
             <span className={`atlas-profile__pole${tilt === 'left' ? ' is-lean' : ''}`}>{axisPoleLabel(meta, 'left', locale)}</span>
             <span className="atlas-profile__track" aria-hidden="true">
               {[1, 2, 3, 4, 5].map((v) => (
@@ -94,6 +112,21 @@ export default function AtlasProfile({
           </div>
         );
       })}
+      {named ? (
+        <div className="atlas-profile__row atlas-profile__foot" aria-hidden="true">
+          <span />
+          <span className="atlas-profile__track">
+            <span className="atlas-profile__tick" style={{ left: pos(1) }}>
+              <i>1</i>
+            </span>
+            <span className="atlas-profile__tick" style={{ left: pos(5) }}>
+              <i>5</i>
+            </span>
+          </span>
+          <span />
+          <span />
+        </div>
+      ) : null}
     </div>
   );
 }

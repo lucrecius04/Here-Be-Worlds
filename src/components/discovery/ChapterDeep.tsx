@@ -18,6 +18,8 @@ type Props = {
   accent: { light: string; dark: string };
   /** medián paměti světa v celém atlasu (roky) */
   atlasMedian: number;
+  /** medián paměti světů archetypu (2026-12-13, druhé kolo rozboru O3), plnou linkou v barvě archetypu */
+  ownMedian?: number;
   base: string;
   locale: Locale;
 };
@@ -40,7 +42,7 @@ function tickLabel(years: number, locale: Locale): string {
   return cs ? `${years / 1e9} mld. let` : `${years / 1e9} bn years`;
 }
 
-export default function ChapterDeep({ worlds, accent, atlasMedian, base, locale }: Props) {
+export default function ChapterDeep({ worlds, accent, atlasMedian, ownMedian, base, locale }: Props) {
   const items = worlds
     .map((w) => ({ ...w, sum: summarize(w.deep), parts: gameParts(w.deep) }))
     .sort((a, b) => b.sum.deepestMid - a.sum.deepestMid || Number(b.sum.hasMyth) - Number(a.sum.hasMyth));
@@ -55,6 +57,9 @@ export default function ChapterDeep({ worlds, accent, atlasMedian, base, locale 
     ticks.push(y);
   }
   const median = atlasMedian <= top ? X(atlasMedian) : null;
+  const own = ownMedian && ownMedian > 0 && ownMedian <= top ? X(ownMedian) : null;
+  // popisky obou mediánů od sebe: hlubší (vlevo) končí u své linky, mělčí začíná za ní
+  const ownLeft = own !== null && median !== null ? own <= median : false;
   const hue = { '--dt-hue-l': accent.light, '--dt-hue-d': accent.dark } as CSSProperties;
 
   const guides = (
@@ -67,6 +72,7 @@ export default function ChapterDeep({ worlds, accent, atlasMedian, base, locale 
         </g>
       ) : null}
       {median !== null ? <line className="ch-deep__median" x1={median} x2={median} y1={0} y2={H} /> : null}
+      {own !== null ? <line className="ch-deep__own" x1={own} x2={own} y1={0} y2={H} /> : null}
     </>
   );
 
@@ -88,8 +94,13 @@ export default function ChapterDeep({ worlds, accent, atlasMedian, base, locale 
             {locale === 'cs' ? 'teď' : 'now'}
           </text>
           {median !== null ? (
-            <text className="ch-deep__medlabel" x={median - 4} y={7}>
+            <text className="ch-deep__medlabel" x={ownLeft ? median + 4 : median - 4} style={{ textAnchor: ownLeft ? 'start' : 'end' }} y={7}>
               {locale === 'cs' ? 'medián atlasu' : 'atlas median'}
+            </text>
+          ) : null}
+          {own !== null ? (
+            <text className="ch-deep__medlabel is-own" x={ownLeft ? own - 4 : own + 4} style={{ textAnchor: ownLeft ? 'end' : 'start' }} y={7}>
+              {locale === 'cs' ? 'medián archetypu' : 'archetype median'}
             </text>
           ) : null}
         </svg>
@@ -136,6 +147,22 @@ export default function ChapterDeep({ worlds, accent, atlasMedian, base, locale 
           </div>
         );
       })}
+      {own !== null || median !== null ? (
+        <p className="ch-deep__key">
+          {own !== null ? (
+            <span>
+              <i className="is-own" aria-hidden="true" />
+              {locale === 'cs' ? 'medián archetypu' : 'archetype median'}
+            </span>
+          ) : null}
+          {median !== null ? (
+            <span>
+              <i aria-hidden="true" />
+              {locale === 'cs' ? 'medián atlasu' : 'atlas median'}
+            </span>
+          ) : null}
+        </p>
+      ) : null}
     </div>
   );
 }
