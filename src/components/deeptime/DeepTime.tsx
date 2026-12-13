@@ -116,7 +116,7 @@ function useTouch() {
 
 /** Nejhlubší umístěná událost slovy (u odhadu „řádově tisíce let“). */
 function deepLabel(sum: ReturnType<typeof summarize>, locale: Locale) {
-  return sum.deepestEvent ? formatAgo(sum.deepestEvent, locale) : formatDuration(sum.deepest, locale);
+  return sum.deepestEvent ? formatAgo(sum.deepestEvent, locale, true) : formatDuration(sum.deepest, locale);
 }
 
 /** Ikona cyklických dějin: stejný tvar jako v grafu (kruh se šipkou). */
@@ -194,8 +194,8 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
   const layout = useMemo(() => {
     const sorted = [...shown].sort((a, b) =>
       sort === 'depth'
-        ? b.sum.deepestMid - a.sum.deepestMid || Number(b.sum.hasMyth) - Number(a.sum.hasMyth) || a.number - b.number
-        : (chapterOrder.get(a.chapterId) ?? 0) - (chapterOrder.get(b.chapterId) ?? 0) || b.sum.deepestMid - a.sum.deepestMid,
+        ? b.sum.deepest - a.sum.deepest || b.sum.deepestMid - a.sum.deepestMid || Number(b.sum.hasMyth) - Number(a.sum.hasMyth) || a.number - b.number
+        : (chapterOrder.get(a.chapterId) ?? 0) - (chapterOrder.get(b.chapterId) ?? 0) || b.sum.deepest - a.sum.deepest || b.sum.deepestMid - a.sum.deepestMid,
     );
     const xs = new Map<string, number>();
     const groups: Array<{ id: string; x1: number; x2: number }> = [];

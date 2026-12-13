@@ -317,7 +317,9 @@ html[data-theme='dark'] .dt-abyss-1 {
 
 .dt-fade-1 {
   stop-color: var(--dt-hue);
-  stop-opacity: 0;
+  /* 2026-12-13 (majitel): odhad už se neztrácí do ztracena, sloupec viditelně sahá k horní mezi odhadu,
+     podle které se světy řadí a která je paměť světa; slabší tón dál říká, že jde o odhad */
+  stop-opacity: 0.13;
 }
 
 .dt-unsure-line {

@@ -267,7 +267,8 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
           onClick={() => setFocus(focus === c.id ? '' : c.id)}
         >
           <i aria-hidden="true" />
-          {t(c.title, locale)}
+          {/* krátké jméno archetypu (Historické světy), ať se legenda vejde na jeden řádek (majitel 2026-12-13: konzole nižší) */}
+          {t(c.short ?? c.title, locale)}
           <small>{worlds.filter((w) => w.chapterId === c.id).length}</small>
         </button>
       ))}
@@ -735,6 +736,16 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                   })}
                 </div>
               ))}
+              {/* klíč síly souvislosti v prázdném rohu trojúhelníku: pořadí od silné po žádnou (majitel 2026-12-13: nebylo jasné, co je víc) */}
+              <div className="cm-tri__key" aria-hidden="true">
+                <span className="cm-tri__keytitle">{uiT('map.strengthKey', locale)}</span>
+                {(['strong', 'moderate', 'weak', 'none'] as const).map((k) => (
+                  <span key={k} className={`cm-tri__keyrow is-${k}`}>
+                    <i />
+                    {uiT(`map.${k}`, locale)}
+                  </span>
+                ))}
+              </div>
             </div>
 
             {/* řada map od nejsilnější souvislosti (telefon) */}

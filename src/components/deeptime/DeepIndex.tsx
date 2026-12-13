@@ -112,7 +112,7 @@ export default function DeepIndex({
         const first = i === 0 || items[i - 1].chapterId !== w.chapterId;
         const de = w.sum.deepestEvent ?? w.deep.events.find((e) => e.ago === 'myth') ?? null;
         const depth = w.sum.deepestEvent
-          ? formatAgo(w.sum.deepestEvent, locale)
+          ? formatAgo(w.sum.deepestEvent, locale, true)
           : w.sum.deepest > 0
             ? formatDuration(w.sum.deepest, locale)
             : w.sum.hasMyth

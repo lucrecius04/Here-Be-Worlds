@@ -3,7 +3,7 @@
  * Smí do prohlížeče (žádná data, jen výpočty nad světy, které stránka dostane).
  *
  * Nezakládá žádnou podobnost světů: souvislost dvou souřadnic je Pearsonova korelace hodnot 1–5 napříč světy
- * a čtenáři se ukazuje jen slovem (výrazná, mírná, slabá, žádná), nikdy číslem.
+ * a čtenáři se ukazuje jen slovem (silná, střední, slabá, žádná; do 2026-12-13 výrazná a mírná, majitel: nebylo jasné, co je víc), nikdy číslem.
  */
 import type { World } from '../schemas/world';
 import { AXIS_KEYS, type AxisKey } from './axes';

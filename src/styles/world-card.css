@@ -1836,7 +1836,7 @@ html[data-theme='dark'] .wc-monster__world i {
 }
 
 .wd__history.is-fading {
-  mask-image: linear-gradient(270deg, #000 var(--fade), transparent);
+  mask-image: linear-gradient(270deg, #000 var(--fade), rgb(0 0 0 / 0.4));
 }
 
 .wd__estimate {

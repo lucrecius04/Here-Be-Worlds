@@ -251,7 +251,7 @@ const MAGNITUDE: Array<[number, number, { cs: string; en: string }]> = [
 ];
 
 /** Hloubka události slovy (bez „před“): číslo, odhad, mýtus nebo „bez data“. */
-export function formatAgo(e: DeepEvent, locale: Loc): string {
+export function formatAgo(e: DeepEvent, locale: Loc, exact = false): string {
   if (e.after !== undefined) {
     const a = e.after;
     if (Array.isArray(a)) {
@@ -264,7 +264,9 @@ export function formatAgo(e: DeepEvent, locale: Loc): string {
   if (ago === 'myth') return locale === 'cs' ? 'mýtický čas' : 'mythic time';
   if (ago === null || ago === undefined) return locale === 'cs' ? 'bez data' : 'undated';
   if (Array.isArray(ago)) {
-    const m = MAGNITUDE.find(([lo, hi]) => lo === ago[0] && hi === ago[1]);
+    // `exact`: rozpětí čísly i tam, kde jinak stačí řád slovy („100–10 milionů let“ místo „desítky milionů let“),
+    // aby číslo sedělo na řazení a na pruh, který sahá k horní mezi (majitel 2026-12-13)
+    const m = exact ? undefined : MAGNITUDE.find(([lo, hi]) => lo === ago[0] && hi === ago[1]);
     if (m) return m[2][locale];
     // Od staršího k mladšímu: „450–66 milionů let“, „851–53 let“.
     const [lo, hi] = ago;
