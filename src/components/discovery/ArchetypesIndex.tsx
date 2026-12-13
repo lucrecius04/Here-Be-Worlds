@@ -912,7 +912,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                     </a>
                   ),
                 )}
-                {c.median > 0 ? <path className="ar-mem__median-mark" d={`M${mx(c.median)} 30l6 6l-6 6l-6 -6z`} /> : null}
+                {c.median > 0 ? <path className="ar-mem__median-mark" d={`M${mx(c.median)} 28l8 8l-8 8l-8 -8z`} /> : null}
               </svg>
               {picked ? (
                 <span className="ar-mem__pick" style={{ left: `${Math.min(Math.max(picked.x, 90), memW - 90)}px` }} role="dialog" aria-label={shortOf(c.id)}>
@@ -969,6 +969,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                 </span>
                 {cards.map((c) => {
                   const k = cellOf.get(`${r.id}|${c.id}`)!;
+                  const dots = overIn(r.id, c.id);
                   const on = cell && cell.a === r.id && cell.b === c.id;
                   const isPinned = pinned && pinned.a === r.id && pinned.b === c.id;
                   return (
@@ -983,6 +984,14 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                         onClick={() => setPinned((p) => (p && p.a === k.a && p.b === k.b ? null : k))}
                         aria-label={r.id === c.id ? `${shortOf(r.id)}: ${uiT('archetypesPage.kinWithin', locale)}` : `${shortOf(r.id)} × ${shortOf(c.id)}`}
                       >
+                        {/* tečky přesahů vráceny 2026-12-13 (majitel): řádek = hlavní archetyp, sloupec = přesah */}
+                        {dots.length ? (
+                          <span className="ar-kin__dots" aria-hidden="true">
+                            {dots.map((o) => (
+                              <i key={o.id} />
+                            ))}
+                          </span>
+                        ) : null}
                       </button>
                     </span>
                   );
@@ -1001,6 +1010,11 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                 </span>
                 <span>{uiT('archetypesPage.kinNear', locale)}</span>
               </p>
+              <p className="ar-kin__keyline">
+                <i className="ar-kin__keydot" aria-hidden="true" />
+                {uiT('archetypesPage.kinDot', locale)}
+              </p>
+              <p className="ar-kin__keynote">{uiT('archetypesPage.kinDotRow', locale)}</p>
             </div>
             <div className="ar-kin__arcs">
               <p className="ar-kin__arcstitle">{uiT('archetypesPage.overlaps', locale)}</p>
