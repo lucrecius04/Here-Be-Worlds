@@ -93,6 +93,8 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
   const [allKin, setAllKin] = useState(false);
   const [allNb, setAllNb] = useState(false);
   const [openOverlaps, setOpenOverlaps] = useState(false);
+  // tvar podle čísla: 0 · 1 · 2–4 · 5 a víc (přesahy v pásu v kostce, 2026-12-13)
+  const pl = (n: number) => (n === 0 ? 0 : n === 1 ? 1 : n < 5 ? 2 : 5);
   const zz = (n: number) => (locale === 'cs' ? zPrep(n, 'cs') : 'of');
   const fill = (key: string, vars: Record<string, string | number>) =>
     Object.entries(vars).reduce((acc, [k, v]) => acc.replaceAll(`{${k}}`, String(v)), uiT(key, locale));
@@ -227,8 +229,11 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
           <li>
             <a href="#ch-overlaps">
               <span className="ch-glance__label">{uiT('chapterPage.overlaps', locale)}</span>
-              <span className="ch-glance__value">{fill('chapterPage.glanceOverlap', { i: data.glance.overlap.in, o: data.glance.overlap.out })}</span>
-              <span className="ch-glance__note">{uiT('chapterPage.glanceOverlapNote', locale)}</span>
+              <span className="ch-glance__value">{fill(`chapterPage.overIn${pl(data.glance.overlap.in)}`, { n: data.glance.overlap.in })}</span>
+              <span className="ch-glance__note">
+                {data.glance.overlap.in ? `${uiT('chapterPage.overInNote', locale)} ` : ''}
+                {fill(`chapterPage.overOut${pl(data.glance.overlap.out)}`, { n: data.glance.overlap.out })}
+              </span>
             </a>
           </li>
         </ul>
@@ -526,7 +531,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
             <h3 className="th-sub">
               <button type="button" className="ch-fold" aria-expanded={openOverlaps} onClick={() => setOpenOverlaps((v) => !v)}>
                 {uiT('chapterPage.overlaps', locale)}
-                <span className="ch-fold__n">{fill('chapterPage.glanceOverlap', { i: kin.overlapIn.length, o: kin.overlapOut.length })}</span>
+                <span className="ch-fold__n">{kin.overlapIn.length + kin.overlapOut.length}</span>
                 <span className="ch-fold__plus" aria-hidden="true" />
               </button>
               <span className="ch-fold__title">{uiT('chapterPage.overlaps', locale)}</span>
@@ -612,13 +617,10 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
             ];
           })}
         </ul>
-        <ul className={`th-cards ch-cards${allWorlds || data.worlds.length <= WORLDS_FIRST ? ' is-all' : ''}${data.groups ? ' has-groups' : ''}`}>
-          {data.worlds.map((w, k) => {
+        {(() => {
+          const card = (w: (typeof data.worlds)[number], k: number) => {
             const href = withBase(base, `/worlds/${w.id}/`);
-            // skupiny po profilu jdou za sebou v jedné mřížce, štítek stojí nad první kartou skupiny (rozbor V2)
-            const groupStart = data.groups && (k === 0 || data.worlds[k - 1].genre.en !== w.genre.en);
-            const groupSize = data.worlds.filter((x) => x.genre.en === w.genre.en).length;
-            return [
+            return (
               <li
                 key={w.id}
                 className={`th-card${w.image ? ' has-image' : ''}${active === w.id ? ' is-on' : ''}${k >= WORLDS_FIRST ? ' is-extra' : ''}`}
@@ -626,17 +628,6 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
                 onMouseEnter={() => setActive(w.id)}
                 onMouseLeave={() => setActive(null)}
               >
-                {data.groups ? (
-                  <p className={`ch-card__group${groupStart ? '' : ' is-blank'}`} aria-hidden={groupStart ? undefined : true}>
-                    {groupStart ? (
-                      <>
-                        {t(w.genre, locale)} <span>{groupSize}</span>
-                      </>
-                    ) : (
-                      ' '
-                    )}
-                  </p>
-                ) : null}
                 {w.image ? (
                   <a className="th-card__art" href={href} tabIndex={-1} aria-hidden="true">
                     <ArtImage image={w.image} />
@@ -659,10 +650,32 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
                     {joinList(w.apart.map((a) => fill('chapterPage.apartPole', { p: poleOf(a.axis, a.side) })), locale)}
                   </p>
                 ) : null}
-              </li>,
-            ];
-          })}
-        </ul>
+              </li>
+            );
+          };
+          const all = allWorlds || data.worlds.length <= WORLDS_FIRST;
+          if (!data.groups)
+            return <ul className={`th-cards ch-cards${all ? ' is-all' : ''}`}>{data.worlds.map(card)}</ul>;
+          // skupiny po profilu archetypu (2026-12-13, majitel: v Obrazech oddělit): každá vlastní blok s nadpisem a linkou
+          const groups: Array<{ genre: LocalizedString; first: number; items: Array<[(typeof data.worlds)[number], number]> }> = [];
+          data.worlds.forEach((w, k) => {
+            const last = groups[groups.length - 1];
+            if (last && last.genre.en === w.genre.en) last.items.push([w, k]);
+            else groups.push({ genre: w.genre, first: k, items: [[w, k]] });
+          });
+          return (
+            <div className={`ch-cgroups${all ? ' is-all' : ''}`}>
+              {groups.map((g) => (
+                <section key={g.genre.en} className={`ch-cgroup${g.first >= WORLDS_FIRST ? ' is-extra' : ''}`}>
+                  <h3 className="ch-cgroup__head">
+                    {t(g.genre, locale)} <span>{g.items.length}</span>
+                  </h3>
+                  <ul className={`th-cards ch-cards${all ? ' is-all' : ''}`}>{g.items.map(([w, k]) => card(w, k))}</ul>
+                </section>
+              ))}
+            </div>
+          );
+        })()}
         {!allWorlds && data.worlds.length > WORLDS_FIRST ? (
           <button type="button" className="th-journeys__more th-cards__more" onClick={() => setAllWorlds(true)}>
             <span className="th-journeys__plus" aria-hidden="true" />

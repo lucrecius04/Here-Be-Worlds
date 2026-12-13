@@ -45,7 +45,8 @@ function tickLabel(years: number, locale: Locale): string {
 export default function ChapterDeep({ worlds, accent, atlasMedian, ownMedian, base, locale }: Props) {
   const items = worlds
     .map((w) => ({ ...w, sum: summarize(w.deep), parts: gameParts(w.deep) }))
-    .sort((a, b) => b.sum.deepestMid - a.sum.deepestMid || Number(b.sum.hasMyth) - Number(a.sum.hasMyth));
+    // řadí se podle hloubky, kterou řádek ukazuje číslem (u odhadu horní mez), ne podle středu odhadu (majitel 2026-12-13: Halo 100 milionů let stálo pod Warhammerem se 60 miliony)
+    .sort((a, b) => b.sum.deepest - a.sum.deepest || b.sum.deepestMid - a.sum.deepestMid || Number(b.sum.hasMyth) - Number(a.sum.hasMyth));
   const deepest = Math.max(...items.map((w) => Math.max(w.sum.deepest, w.sum.deepestMid)), 1);
   const top = scaleTop(deepest);
   const span = depthY(top);
@@ -58,34 +59,44 @@ export default function ChapterDeep({ worlds, accent, atlasMedian, ownMedian, ba
   }
   const median = atlasMedian <= top ? X(atlasMedian) : null;
   const own = ownMedian && ownMedian > 0 && ownMedian <= top ? X(ownMedian) : null;
-  // popisky obou mediánů od sebe: hlubší (vlevo) končí u své linky, mělčí začíná za ní
-  const ownLeft = own !== null && median !== null ? own <= median : false;
   const hue = { '--dt-hue-l': accent.light, '--dt-hue-d': accent.dark } as CSSProperties;
 
-  const guides = (
+  // klikatá linka zlomu stupnice jako v Hlubině času, ať se neplete s mediány (majitel 2026-12-13: čtyři svislé čáry)
+  const zig = (x: number) => {
+    let d = `M${x} 0`;
+    for (let y = 3, k = 1; y <= H; y += 3, k++) d += ` L${x + (k % 2 ? 1.6 : -1.6)} ${y}`;
+    return d;
+  };
+  const medians = (
     <>
-      {brk ? (
-        <g className="dt-ix__break">
-          <rect x={brk[0]} y={0} width={brk[1] - brk[0]} height={H} />
-          <line x1={brk[0]} x2={brk[0]} y1={0} y2={H} />
-          <line x1={brk[1]} x2={brk[1]} y1={0} y2={H} />
-        </g>
-      ) : null}
       {median !== null ? <line className="ch-deep__median" x1={median} x2={median} y1={0} y2={H} /> : null}
       {own !== null ? <line className="ch-deep__own" x1={own} x2={own} y1={0} y2={H} /> : null}
     </>
   );
+  const breakMark = brk ? (
+    <g className="dt-ix__break ch-deep__break">
+      <rect x={brk[0]} y={0} width={brk[1] - brk[0]} height={H} />
+      <path d={zig(brk[0])} />
+      <path d={zig(brk[1])} />
+    </g>
+  ) : null;
 
   return (
     <div className="ch-deep" style={hue}>
       <div className="ch-deep__row ch-deep__row--head" aria-hidden="true">
         <span />
         <svg className="ch-deep__strip" viewBox={`0 0 ${W} ${H}`}>
-          {guides}
+          {medians}
+          {breakMark}
           {ticks.map((y) => (
             <g key={y}>
               <line className="ch-deep__tick" x1={X(y)} x2={X(y)} y1={H - 6} y2={H} />
-              <text className="ch-deep__ticklabel" x={X(y)} y={H - 9}>
+              <text
+                className="ch-deep__ticklabel"
+                x={brk && y === 10 ** SCALE.abyssLog ? X(y) - 4 : brk && y === 10 ** SCALE.detailLog ? X(y) + 4 : X(y)}
+                style={brk && y === 10 ** SCALE.abyssLog ? { textAnchor: 'end' } : brk && y === 10 ** SCALE.detailLog ? { textAnchor: 'start' } : undefined}
+                y={H - 9}
+              >
                 {tickLabel(y, locale)}
               </text>
             </g>
@@ -93,16 +104,6 @@ export default function ChapterDeep({ worlds, accent, atlasMedian, ownMedian, ba
           <text className="ch-deep__ticklabel is-now" x={R} y={H - 9}>
             {locale === 'cs' ? 'teď' : 'now'}
           </text>
-          {median !== null ? (
-            <text className="ch-deep__medlabel" x={ownLeft ? median + 4 : median - 4} style={{ textAnchor: ownLeft ? 'start' : 'end' }} y={7}>
-              {locale === 'cs' ? 'medián atlasu' : 'atlas median'}
-            </text>
-          ) : null}
-          {own !== null ? (
-            <text className="ch-deep__medlabel is-own" x={ownLeft ? own - 4 : own + 4} style={{ textAnchor: ownLeft ? 'end' : 'start' }} y={7}>
-              {locale === 'cs' ? 'medián archetypu' : 'archetype median'}
-            </text>
-          ) : null}
         </svg>
         <span />
       </div>
@@ -120,7 +121,7 @@ export default function ChapterDeep({ worlds, accent, atlasMedian, ownMedian, ba
               {t(w.title, locale)}
             </a>
             <svg className="ch-deep__strip" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${t(w.title, locale)}: ${words}`}>
-              {guides}
+              {medians}
               <line className="dt-ix__axis" x1={X0} x2={R} y1={cy} y2={cy} />
               {w.sum.hasMyth ? (
                 <>
@@ -135,6 +136,7 @@ export default function ChapterDeep({ worlds, accent, atlasMedian, ownMedian, ba
               {seams.map((x, i) => (
                 <rect key={i} className="dt-seam" x={Math.max(x, end) - 1} y={cy - BAND / 2 - 2} width={2} height={BAND + 4} />
               ))}
+              {breakMark}
               <rect className="dt-ix__now" x={R - 4} y={cy - 4} width={8} height={8} transform={`rotate(45 ${R} ${cy})`} />
               <defs>
                 <linearGradient id={`ch-deep-fade-${w.id}`} x1="0" y1="0" x2="1" y2="0">
@@ -147,18 +149,26 @@ export default function ChapterDeep({ worlds, accent, atlasMedian, ownMedian, ba
           </div>
         );
       })}
-      {own !== null || median !== null ? (
+      {own !== null || median !== null || brk ? (
         <p className="ch-deep__key">
-          {own !== null ? (
+          {own !== null && ownMedian ? (
             <span>
               <i className="is-own" aria-hidden="true" />
-              {locale === 'cs' ? 'medián archetypu' : 'archetype median'}
+              {locale === 'cs' ? 'medián archetypu' : 'archetype median'}: <b>{formatDuration(ownMedian, locale)}</b>
             </span>
           ) : null}
           {median !== null ? (
             <span>
               <i aria-hidden="true" />
-              {locale === 'cs' ? 'medián atlasu' : 'atlas median'}
+              {locale === 'cs' ? 'medián atlasu' : 'atlas median'}: <b>{formatDuration(atlasMedian, locale)}</b>
+            </span>
+          ) : null}
+          {brk ? (
+            <span>
+              <svg className="ch-deep__zig" viewBox="0 0 8 16" aria-hidden="true">
+                <path d="M2 0 L5 3 L2 6 L5 9 L2 12 L5 15" />
+              </svg>
+              {locale === 'cs' ? 'zlom stupnice: úsek od 100 000 let do milionu je vynechaný' : 'scale break: 100,000 years to a million left out'}
             </span>
           ) : null}
         </p>

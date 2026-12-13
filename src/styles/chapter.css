@@ -1236,6 +1236,7 @@ html[data-theme='dark'] .ch-nb__key i {
 }
 
 .ch-worlds.is-index .ch-cards,
+.ch-worlds.is-index .ch-cgroups,
 .ch-worlds.is-index .th-cards__more {
   display: none;
 }
@@ -1484,6 +1485,7 @@ html[data-theme='dark'] .ch-row__art img {
   }
 
   .ch-worlds.is-auto .ch-cards,
+  .ch-worlds.is-auto .ch-cgroups,
   .ch-worlds.is-auto .th-cards__more {
     display: none;
   }
@@ -1566,4 +1568,61 @@ html[data-theme='dark'] .ch-row__art img {
   .ch-char.is-themes .ch-char__label {
     grid-column: auto;
   }
+}
+
+/* 2026-12-13 (majitel) · Světy v Obrazech: skupiny podle profilu jako oddělené bloky s nadpisem a linkou */
+.ch-cgroup + .ch-cgroup {
+  margin-top: 3.5rem;
+}
+
+.ch-cgroup__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0.7rem 0 0.65rem;
+  border-top: 3px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
+  font: 600 1.45rem/1.15 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.ch-cgroup__head span {
+  font: italic 400 0.9375rem var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.ch-cgroups:not(.is-all) .ch-cgroup.is-extra {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .ch-cgroup + .ch-cgroup {
+    margin-top: 2.25rem;
+  }
+
+  .ch-cgroup__head {
+    font-size: 1.2rem;
+  }
+}
+
+/* Paměť světů: zlom stupnice klikatou linkou, mediány s hodnotou v klíči */
+.ch-deep__break path {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 0.9;
+}
+
+.ch-deep__key b {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.ch-deep__zig {
+  width: 0.5rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.1;
 }
