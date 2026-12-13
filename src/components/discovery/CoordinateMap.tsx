@@ -491,23 +491,6 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                   </select>
                 </label>
               ))}
-              <div className="cm-field cm-youfield">
-                <span>
-                  <i aria-hidden="true" />
-                  {uiT('map.you', locale)}
-                </span>
-                {youSet ? (
-                  <a className="cm-plate" href="#cm-ty" aria-label={uiT('map.bandYou', locale)}>
-                    {you.map((v, i) => (
-                      <b key={AXIS_KEYS[i]} title={axisName(AXIS_KEYS[i], locale)}>
-                        {v ?? ''}
-                      </b>
-                    ))}
-                  </a>
-                ) : (
-                  <em className="cm-youfield__hint">{uiT('map.youEmpty', locale)}</em>
-                )}
-              </div>
               <button type="button" className="cm-thread-toggle" aria-pressed={threads} onClick={() => setThreads((x) => !x)}>
                 <svg viewBox="0 0 22 14" aria-hidden="true">
                   <path d="M1 2 C7 2 8 12 14 12 S20 4 21 4" />
@@ -624,17 +607,10 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                     <div className="cm-scale">
                       {[1, 2, 3, 4, 5].map((v) => (
                         <span key={v}>
-                          <button
-                            type="button"
-                            className="cm-num"
-                            aria-pressed={you[ki] === v}
-                            data-you={you[ki] === v ? key : undefined}
-                            aria-label={fill(uiT('map.youNumber', locale), { axis: axisName(key, locale), v })}
-                            data-tip={fill(uiT(you[ki] === v ? 'map.youTipOff' : 'map.youTip', locale), { axis: axisName(key, locale), v })}
-                            onClick={() => setYouAt(ki, v)}
-                          >
+                          {/* čísla jen ukazují stupnici; Tvůj profil se nastavuje ve voliči (majitel 2026-12-13), linka profilu je spojuje dál */}
+                          <span className={`cm-num${you[ki] === v ? ' is-you' : ''}`} data-you={you[ki] === v ? key : undefined}>
                             {v}
-                          </button>
+                          </span>
                           {pickedSlots
                             .filter(({ w }) => val(w, key) === v)
                             .map(({ w, slot }) => (
@@ -1021,20 +997,21 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
         <section className="cm-prof" id="cm-profily" aria-labelledby="cm-profily-title">
           <h2 className="cm-band" id="cm-profily-title">
             {uiT('map.bandProfiles', locale)}
-            {sort || youSet ? (
-              <span className="cm-band__tools">
-                {youSet ? (
-                  <button type="button" aria-pressed={sort?.key === 'you'} onClick={() => setSort(sort?.key === 'you' ? null : { key: 'you', dir: 1 })}>
-                    {uiT('map.profilesSortYou', locale)}
-                  </button>
-                ) : null}
-                {sort ? (
-                  <button type="button" onClick={() => setSort(null)}>
-                    {uiT('map.profilesSortArchetype', locale)}
-                  </button>
-                ) : null}
-              </span>
-            ) : null}
+            <span className="cm-band__tools">
+              {youSet ? (
+                <button type="button" aria-pressed={sort?.key === 'you'} onClick={() => setSort({ key: 'you', dir: 1 })}>
+                  {uiT('map.profilesSortYou', locale)}
+                </button>
+              ) : (
+                /* bez profilu vede na volič v oddílu Tvůj profil */
+                <a href="#cm-ty" title={uiT('map.profilesSortYouHint', locale)}>
+                  {uiT('map.profilesSortYou', locale)}
+                </a>
+              )}
+              <button type="button" aria-pressed={!sort} onClick={() => setSort(null)}>
+                {uiT('map.profilesSortArchetype', locale)}
+              </button>
+            </span>
           </h2>
           <div className={`cm-prof__table${allRows ? ' is-all' : ''}`} role="table" aria-label={uiT('map.bandProfiles', locale)}>
             <div className="cm-prof__head" role="row">

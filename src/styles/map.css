@@ -2313,33 +2313,6 @@ html[data-theme='dark'] .cm {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* ---------- čísla pod pásy čitelná jako volby ---------- */
-.cm-num {
-  position: relative;
-}
-
-@media (hover: hover) {
-  .cm-num:hover {
-    border-color: var(--mark-glow);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark-glow) 40%, transparent);
-  }
-
-  .cm-num[data-tip]:hover::after {
-    content: attr(data-tip);
-    position: absolute;
-    bottom: calc(100% + 7px);
-    left: 50%;
-    z-index: 9;
-    transform: translateX(-50%);
-    padding: 0.2rem 0.5rem;
-    white-space: nowrap;
-    pointer-events: none;
-    background: var(--color-ink);
-    color: var(--color-paper);
-    font: 600 0.8125rem var(--font-sans);
-  }
-}
-
 /* ---------- pásy o kus nižší ---------- */
 .cm-strip {
   padding: 1.35rem 0 1.15rem;
@@ -2584,4 +2557,32 @@ html[data-theme='dark'] .cm {
   text-decoration-color: var(--mark-glow);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.3em;
+}
+
+/* Čísla pod pásy už nejsou volby (majitel 2026-12-13): jen stupnice, zlatý kroužek u Tvého profilu */
+.cm-scale .cm-num {
+  display: inline-grid;
+  place-items: center;
+  border-color: transparent;
+  cursor: default;
+}
+
+.cm-num:hover {
+  border-color: transparent;
+  color: var(--color-ink-muted);
+}
+
+.cm-num.is-you {
+  border-color: var(--mark-glow);
+  background: var(--mark-glow);
+  color: var(--color-night);
+  font-weight: 700;
+}
+
+/* Profily všech světů: Nejblíž tobě a Řadit podle archetypu vždy obě */
+.cm-band__tools a {
+  font: 500 0.9375rem var(--font-sans);
+  color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+  text-decoration: underline dotted;
+  text-underline-offset: 0.25em;
 }
