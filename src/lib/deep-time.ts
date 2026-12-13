@@ -264,18 +264,18 @@ export function formatAgo(e: DeepEvent, locale: Loc, exact = false): string {
   if (ago === 'myth') return locale === 'cs' ? 'mýtický čas' : 'mythic time';
   if (ago === null || ago === undefined) return locale === 'cs' ? 'bez data' : 'undated';
   if (Array.isArray(ago)) {
-    // `exact`: rozpětí čísly i tam, kde jinak stačí řád slovy („100–10 milionů let“ místo „desítky milionů let“),
+    // `exact`: rozpětí čísly i tam, kde jinak stačí řád slovy („10–100 milionů let“ místo „desítky milionů let“),
     // aby číslo sedělo na řazení a na pruh, který sahá k horní mezi (majitel 2026-12-13)
     const m = exact ? undefined : MAGNITUDE.find(([lo, hi]) => lo === ago[0] && hi === ago[1]);
     if (m) return m[2][locale];
-    // Od staršího k mladšímu: „450–66 milionů let“, „851–53 let“.
+    // Od menšího čísla k většímu (majitel 2026-12-13: „1–10 milionů let“, ne „10–1 milion let“): „66–450 milionů let“, „53–851 let“.
     const [lo, hi] = ago;
     if (hi >= 1e6) {
       const unit = lo >= 1e9 ? 1e9 : lo >= 1e6 ? 1e6 : 0;
-      if (!unit || (hi >= 1e9) !== (lo >= 1e9)) return `${formatDuration(hi, locale)} – ${formatDuration(lo, locale)}`;
-      return `${nf(Number((hi / unit).toPrecision(2)), locale, 1)}–${formatDuration(lo, locale)}`;
+      if (!unit || (hi >= 1e9) !== (lo >= 1e9)) return `${formatDuration(lo, locale)} – ${formatDuration(hi, locale)}`;
+      return `${nf(Number((lo / unit).toPrecision(2)), locale, 1)}–${formatDuration(hi, locale)}`;
     }
-    return `${nf(hi, locale)}–${formatDuration(lo, locale)}`;
+    return `${nf(lo, locale)}–${formatDuration(hi, locale)}`;
   }
   return formatDuration(ago, locale);
 }
