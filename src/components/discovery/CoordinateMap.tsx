@@ -65,8 +65,6 @@ const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{
 const average = (list: World[], key: AxisKey) => list.reduce((s, w) => s + val(w, key), 0) / Math.max(1, list.length);
 /** Poloha hodnoty 1–5 v procentech šířky pěti stejných sloupců. */
 const pct = (v: number) => ((v - 0.5) / 5) * 100;
-/** Světy na pólu jménem: nejvýš tři a „a další N“. */
-const POLE_NAMES = 3;
 /** Telefon: v rejstříku profilů napoprvé tolik světů. */
 const PHONE_ROWS = 12;
 
@@ -290,34 +288,6 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
         <i aria-hidden="true" />
         <span>{name(w)}</span>
       </button>
-    );
-  };
-
-  /* světy na pólu jménem */
-  const poleWorlds = (key: AxisKey, v: number) => {
-    const list = sorted.filter((w) => val(w, key) === v);
-    if (!list.length) return <em>{uiT('map.poleNone', locale)}</em>;
-    const shown = list.slice(0, POLE_NAMES);
-    const chips = shown.map((w, i) => (
-      <span key={w.id}>
-        <button type="button" className={`cm-pw${slotOf(w.id) >= 0 ? ' is-pick' : ''}`} style={worldVars(w)} onClick={() => togglePick(w.id)}>
-          {name(w)}
-        </button>
-        {i < shown.length - 2 ? ', ' : i === shown.length - 2 ? (list.length > POLE_NAMES ? ', ' : locale === 'cs' ? ' a ' : ' and ') : ''}
-      </span>
-    ));
-    return (
-      <>
-        {list.length === 1 ? (
-          <>
-            {uiT('map.poleOnly', locale).split('{w}')[0]}
-            {chips}
-          </>
-        ) : (
-          chips
-        )}
-        {list.length > POLE_NAMES ? ` ${fill(uiT('map.poleMore', locale), { n: list.length - POLE_NAMES })}` : null}
-      </>
     );
   };
 
@@ -547,14 +517,8 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                       ))}
                     </div>
                     <div className="cm-poles">
-                      <span>
-                        <span className="cm-poles__name">← {pole(key, 'left', locale)}</span>
-                        <span className="cm-poles__worlds">{poleWorlds(key, 1)}</span>
-                      </span>
-                      <span>
-                        <span className="cm-poles__name">{pole(key, 'right', locale)} →</span>
-                        <span className="cm-poles__worlds">{poleWorlds(key, 5)}</span>
-                      </span>
+                      <span>← {pole(key, 'left', locale)}</span>
+                      <span>{pole(key, 'right', locale)} →</span>
                     </div>
                   </div>
                 </section>
@@ -895,7 +859,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
             {sort ? (
               <span className="cm-band__tools">
                 <button type="button" onClick={() => setSort(null)}>
-                  {uiT('map.profilesByArchetype', locale)}
+                  {uiT('map.profilesSortArchetype', locale)}
                 </button>
               </span>
             ) : null}
