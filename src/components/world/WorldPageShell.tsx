@@ -27,6 +27,7 @@ import { axisPoleLabel } from '../discovery/MiniAxes';
 import axesMeta from '../../../data/meta/axes.json';
 import { touchRecent } from '../../lib/reader-desk';
 import { BAR_HIDES_QUERY, useMediaQuery, usePageFlow } from '../../lib/page-flow';
+import { Finis } from '../i18n/ShipMark';
 
 type ViewMode = 'card' | 'chronicle' | 'appendices' | 'analysis' | 'journeys';
 
@@ -563,6 +564,8 @@ export default function WorldPageShell({
             scrollToId={hashTarget}
             glossary={glossary}
             ending={
+              <>
+              <Finis />
               <ChronicleEnd
                 base={base}
                 worldId={world.id}
@@ -573,6 +576,7 @@ export default function WorldPageShell({
                 selfAccent={chapterAccent}
                 onOpen={(view) => openView(view)}
               />
+              </>
             }
           />
         ) : mode === 'appendices' ? (

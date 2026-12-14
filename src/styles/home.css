@@ -319,10 +319,7 @@ html[data-theme='dark'] .home-realm__emblem {
   font-size: 0.6875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.compass__badge--far {
+  /* všechny tři štítky jedním tónem (2026-12-15, majitel: modré vypadaly jako odkazy, nejvzdálenější svět černě) */
   color: var(--color-ink-muted);
 }
 

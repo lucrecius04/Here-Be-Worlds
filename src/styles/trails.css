@@ -1640,3 +1640,22 @@ html[data-theme='dark'] button.tsea__trail {
   padding-top: 0;
   border-top: 0;
 }
+
+/* Putování dne s lodí ze znaku (2026-12-15, majitel) */
+.trails-daily__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.trails-daily__kicker .ship-mark--kicker {
+  width: 2.1rem;
+  height: 2.1rem;
+  color: var(--color-ink);
+}
+
+.trails-daily__sea .ship-mark,
+.trails-row__sea .ship-mark {
+  width: 1.35em;
+  height: 1.35em;
+}

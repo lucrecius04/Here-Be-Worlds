@@ -14,6 +14,7 @@ import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { depthReach, islandShape, type IslandShape } from '../../lib/sea-chart';
 import type { VoyagesChart } from '../../lib/trail-end';
+import { ShipMark } from '../i18n/ShipMark';
 
 type Props = {
   base: string;
@@ -301,7 +302,8 @@ export default function TrailsSea({ base, chart, groups, initial }: Props) {
                   {uiT('trailsPage.seaEssay', locale)}
                 </a>
                 <a className="tsea__go" href={sailHref(route.slug)}>
-                  {uiT('trailsPage.sailTitle', locale)} <span aria-hidden="true">→</span>
+                  <ShipMark />
+                  {uiT('trailsPage.sailTitle', locale)}
                 </a>
               </span>
             </>

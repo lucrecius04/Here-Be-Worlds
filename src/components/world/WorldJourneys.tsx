@@ -3,6 +3,7 @@ import type { LocalizedString } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
+import { ShipMark } from '../i18n/ShipMark';
 
 export type WorldJourney = {
   id: string;
@@ -87,7 +88,8 @@ export default function WorldJourneys({ worldId, journeys, base }: Props) {
                 </a>
                 {/* dávka F, bod 22: druhý tichý odkaz na plavbu po Moři světů (všech 22 putování má scénář) */}
                 <a className="wj-item__sea" href={withBase(base, `/more-svetu/?plavba=${journey.slug}`)}>
-                  {uiT('trails.sailOnSea', locale)} <span aria-hidden="true">→</span>
+                  <ShipMark />
+                  {uiT('trails.sailOnSea', locale)}
                 </a>
               </p>
               </div>

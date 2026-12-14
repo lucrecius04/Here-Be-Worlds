@@ -12,6 +12,7 @@ import { EssayNoteRef, EssayNoteSheet, useNotesFit } from './EssayNotes';
 import { newNotesState, remarkEssayNotes } from '../../lib/remark-essay-notes';
 import type { EssayNote, TrailNeighbour, TrailShelfBook, TrailVoyageChart } from '../../lib/trail-end';
 import '../../styles/essay.css';
+import { Finis, ShipMark } from '../i18n/ShipMark';
 
 export type EssayWorldLink = { id: string; titles: string[]; accent?: { light: string; dark: string } };
 
@@ -314,7 +315,8 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
             {/* plavba po Moři vedle doby čtení (2026-12-03, majitel) */}
             {trail?.sea ? (
               <a className="essay__sea" href={withBase(base, trail.sea)}>
-                {uiT('trails.sailOnSea', locale)} <span aria-hidden="true">→</span>
+                <ShipMark />
+{uiT('trails.sailOnSea', locale)}
               </a>
             ) : null}
           </p>
@@ -390,6 +392,8 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
               {mainMd}
             </ReactMarkdown>
           )}
+          {/* koncová značka za dlouhým textem (2026-12-15, majitel) */}
+          {!pending ? <Finis /> : null}
           {end && trail?.sea && !pending ? (
             <EssayEnd base={base} name={end.name} neighbours={end.neighbours} shelf={end.shelf} voyage={end.voyage} seaHref={trail.sea} />
           ) : null}
@@ -397,7 +401,8 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
             // druhý a poslední odkaz na Moře: po dočtení eseje (2026-12-03, majitel: odkazů málo a na hlavních místech)
             <p className="essay__sea-end">
               <a href={withBase(base, trail.sea)}>
-                {uiT('trails.sailOnSea', locale)} <span aria-hidden="true">→</span>
+                <ShipMark />
+{uiT('trails.sailOnSea', locale)}
               </a>
             </p>
           ) : null}

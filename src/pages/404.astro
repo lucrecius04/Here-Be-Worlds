@@ -4,6 +4,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AtlasOnward from '../components/i18n/AtlasOnward';
 import { withBase } from '../lib/base-url';
+import { ShipMark } from '../components/i18n/ShipMark';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -11,6 +12,14 @@ const base = import.meta.env.BASE_URL;
 <BaseLayout title="Tady mapa končí — Here Be Worlds" description="Tahle stránka na mapě atlasu není." noindex>
   <article class="doc nf">
     <header class="doc-head page-band is-night nf-head">
+      <!-- loď ze znaku u okraje mapy: dál už mapa nesahá (2026-12-15, majitel) -->
+      <div class="nf-sea" aria-hidden="true">
+        <ShipMark className="nf-ship" />
+        <svg class="nf-edge" viewBox="0 0 240 40" preserveAspectRatio="none">
+          <path d="M0 22 Q15 14 30 22 T60 22 T90 22 T120 22 T150 22 T180 22 T210 22 T240 22" />
+          <path d="M20 32 Q35 26 50 32 T80 32 T110 32 T140 32 T170 32 T200 32" />
+        </svg>
+      </div>
       <p class="doc-kicker">Chyba 404</p>
       <h1 class="doc-title">Tady mapa končí</h1>
       <p class="doc-lead">
@@ -35,6 +44,54 @@ const base = import.meta.env.BASE_URL;
 </BaseLayout>
 
 <style>
+  .nf-head {
+    position: relative;
+  }
+
+  .nf-sea {
+    position: absolute;
+    right: 0;
+    bottom: 1.5rem;
+    width: 15rem;
+    pointer-events: none;
+  }
+
+  .nf-sea :global(.nf-ship) {
+    display: block;
+    width: 7.5rem;
+    height: 7.5rem;
+    margin: 0 auto -1.6rem;
+    fill: var(--color-night-ink, #ece8e0);
+  }
+
+  .nf-sea :global(.nf-ship .ship-mark__wave) {
+    fill: var(--mark-glow);
+  }
+
+  .nf-edge {
+    display: block;
+    width: 100%;
+    height: 2.5rem;
+    fill: none;
+    stroke: var(--mark-glow);
+    stroke-width: 1;
+    opacity: 0.45;
+  }
+
+  @media (max-width: 720px) {
+    .nf-sea {
+      position: static;
+      width: 10rem;
+      margin: 0 0 1rem;
+    }
+
+    .nf-sea :global(.nf-ship) {
+      width: 5rem;
+      height: 5rem;
+      margin: 0 0 -1rem 1.5rem;
+    }
+  }
+
   .nf-help {
     max-width: 44rem;
     margin: 0;

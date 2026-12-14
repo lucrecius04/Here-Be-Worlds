@@ -1613,3 +1613,71 @@ body:has(.world-card--page) .site-main {
   border-color: var(--color-night-kicker);
   color: #fff;
 }
+
+/* ---------- Loď ze znaku bez kruhu (2026-12-15, majitel): plavby, Putování dne, finis, 404 ---------- */
+.ship-mark {
+  display: inline-block;
+  width: 1.45em;
+  height: 1.45em;
+  margin-right: 0.3em;
+  vertical-align: -0.38em;
+  fill: currentColor;
+  color: var(--color-ink);
+  flex: none;
+}
+
+.is-night .ship-mark,
+.site-header .ship-mark {
+  color: var(--color-night-ink, #ece8e0);
+}
+
+.ship-mark__wave {
+  fill: var(--color-gold-ink);
+}
+
+.is-night .ship-mark__wave,
+.site-header .ship-mark__wave {
+  fill: var(--mark-glow);
+}
+
+/* u odkazů na plavbu stojí loď místo šipky; šipka z dřívějška se neukazuje */
+a > .ship-mark {
+  transition: transform 0.25s ease;
+}
+
+a:hover > .ship-mark,
+a:focus-visible > .ship-mark {
+  transform: translateX(-3px);
+}
+
+/* finis: koncová značka za dlouhým textem jako v knize */
+.finis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  margin: 3.5rem auto 3rem;
+  max-width: 20rem;
+  color: var(--color-ink);
+}
+
+.finis::before,
+.finis::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.finis .ship-mark {
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: 0;
+  vertical-align: 0;
+}
+
+@media print {
+  .finis {
+    margin: 2rem auto;
+  }
+}

@@ -15,6 +15,7 @@ import { buildSky, windingPath } from '../../lib/sky';
 import HomeSea, { type HomeSeaData } from './HomeSea';
 import { FEATHER, HULL, WAVE, BOAT_TRANSFORM, WAVE_TRANSFORM, SAIL_VIEWBOX } from '../../lib/brand-mark';
 import type { TrailImage } from '../../lib/trail-images';
+import { ShipMark } from '../i18n/ShipMark';
 
 export type ChapterCardData = {
   id: string;
@@ -426,6 +427,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                     <span className="hp-journey__meta">{uiT('home2.journeyEssay', locale).replace('{m}', String(featuredTrail.info.minutes))}</span>
                   ) : null}
                   <a className="hp-journey__sea" href={withBase(base, `/more-svetu/?plavba=${trailSlug(featuredTrail.trail.id)}`)}>
+                    <ShipMark />
                     {uiT('trails.sailOnSea', locale)}
                   </a>
                 </p>
@@ -454,6 +456,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                       ) : null}
                       {/* plavba po putování: dřív „Další plavby“ pod mapou */}
                       <a className="hp-journey-small__sea" href={withBase(base, `/more-svetu/?plavba=${trailSlug(trail.id)}`)}>
+                        <ShipMark />
                         {uiT('home2.sailShort', locale)}
                       </a>
                     </span>
@@ -555,12 +558,14 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             <p className="hp-chapter__sub">
               {uiT('home2.indexSub', locale).replace('{n}', String(worlds.length))}
             </p>
-            <span className="hp-chapter__links">
-              <a href={withBase(base, '/archetypy/')}>{uiT('home2.indexCompare', locale)}</a>
-              <a href={withBase(base, '/atlas/')}>{uiT('home2.indexAll', locale)}</a>
-            </span>
+
           </div>
           <Shelf chapters={chapters} worlds={worlds} facts={facts} locale={locale} base={base} />
+          {/* odkazy dál pod poličkou, ne v nočním pásu (2026-12-15, majitel) */}
+          <p className="hp-shelf__more">
+            <a href={withBase(base, '/archetypy/')}>{uiT('home2.indexCompare', locale)}</a>
+            <a href={withBase(base, '/atlas/')}>{uiT('home2.indexAll', locale)}</a>
+          </p>
         </section>
 
         {/* ---------- Který svět je tvůj? ---------- */}

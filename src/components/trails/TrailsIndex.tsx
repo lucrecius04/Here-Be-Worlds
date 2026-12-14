@@ -7,6 +7,7 @@ import { dailyTrails } from '../../lib/trails';
 import TrailsSea from './TrailsSea';
 import type { VoyagesChart } from '../../lib/trail-end';
 import '../../styles/trails.css';
+import { ShipMark } from '../i18n/ShipMark';
 
 export type TrailsIndexWorld = {
   id: string;
@@ -251,7 +252,8 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
       {/* Putování dne: stejná trojice jako na titulní straně, vstup do rejstříku (dávka B, 2026-12-09) */}
       {dailyItems.length ? (
         <section className="trails-daily" aria-labelledby="putovani-dne">
-          <p id="putovani-dne" className="trails-daily__label">
+          <p id="putovani-dne" className="trails-daily__label trails-daily__kicker">
+            <ShipMark className="ship-mark--kicker" />
             {uiT('trailsPage.daily', locale)}
           </p>
           <div className="trails-daily__grid">
@@ -271,7 +273,8 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
                     <span className="trails-daily__min">{uiT('trailsPage.essay', locale).replace('{n}', String(dailyItems[0].essayMinutes))}</span>
                   ) : null}
                   <a className="trails-daily__sea" href={sea(dailyItems[0])}>
-                    {uiT('trailsPage.sailTitle', locale)} <span aria-hidden="true">→</span>
+                    <ShipMark />
+                    {uiT('trailsPage.sailTitle', locale)}
                   </a>
                 </p>
               </div>
@@ -395,6 +398,7 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
                             <span className="trails-row__essay is-pending">{uiT('trailsPage.essayPending', locale)}</span>
                           )}
                           <a className="trails-row__sea" href={sea(tr)} title={uiT('trailsPage.sailTitle', locale)}>
+                            <ShipMark />
                             {uiT('trailsPage.sail', locale)}
                           </a>
                         </p>

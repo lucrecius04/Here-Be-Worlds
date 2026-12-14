@@ -12,6 +12,7 @@ import { withBase } from '../../lib/base-url';
 import { joinList } from '../../lib/list-join';
 import { depthReach, islandShape, type IslandShape } from '../../lib/sea-chart';
 import type { TrailNeighbour, TrailShelfBook, TrailVoyageChart } from '../../lib/trail-end';
+import { ShipMark } from '../i18n/ShipMark';
 
 type Props = {
   base: string;
@@ -219,7 +220,8 @@ export default function EssayEnd({ base, name, neighbours, shelf, voyage, seaHre
           <span className="ee__night-text">
             <span className="ee__night-label">{uiT('essay.endSeaLabel', locale)}</span>
             <span className="ee__night-name">
-              {uiT('trails.sailOnSea', locale)} <span aria-hidden="true">→</span>
+              <ShipMark />
+              {uiT('trails.sailOnSea', locale)}
             </span>
             <span className="ee__night-desc">{uiT(voyage.stops.length <= 4 ? 'essay.endSeaDescFew' : 'essay.endSeaDesc', locale).replace('{n}', String(voyage.stops.length))}</span>
           </span>
