@@ -13,6 +13,10 @@ Hotové dávky A (hlavní navigace, Prozkoumat, hlavička na telefonu, Zpět nah
 - **Staré náhledy** (`/putovani/navrh-obrazku/`, `/navrh-hvezdne-mapy/`, `/putovani/navrh/<slug>/`) jsou `noindex`; smazat, až je majitel nebude potřebovat.
 - **robots.txt** začne platit až s vlastní doménou; do té doby mapu webu ohlásit přímo v Google Search Console (patří k registraci webu níž).
 
+## Titulní strana (rozbor 2026-12-14, Claude Docs „Titulní strana — rozbor a návrhy“, https://claude.ai/artifact/8e223ZujGVTeBsoPJZK9MA)
+
+Dávky podle odpovědí majitele hotové (2026-12-14). Otevřené: **úvodní text** vedle nadpisu („Průvodce herním lore…“) přepsat spolu s Gemini (majitel: „na to se pak ještě podíváme s Gemini“). Co se chystá ukazuje jen RSS, dokud je `upcoming.json` prázdné a žádný svět nečeká na odkrytí.
+
 ## Na úplný konec, před překladem do angličtiny
 
 - **Kontrola kategorií jiným modelem** (majitel 2026-12-10): než se web přeloží, dát top modelu Gemini k přezkoumání všechny kategorie atlasu a jejich zařazení: Poetika světů (kruhy, způsoby, zařazení nástrojů), Galerie triád (typy hříchů a dilemat, druhy a podtypy tajemství, kdo drží mezeru, hraniční případy), Charakter světa (nálady, dosah, společnost, původ moci, perspektiva, profily archetypů, přesahy), souřadnice, témata, archetypy. Otázka: má každá kategorie opodstatnění, sedí zařazení světů a kde jsou vyložené chyby nebo místa ke korekci. Připravit balíček (definice kategorií + zařazení všech světů + výňatky z kronik jako opora) po částech do 30 000 znaků a zadání; výsledek zkontrolovat proti kronikám, nic nepřebírat bez ověření a změny předložit majiteli.

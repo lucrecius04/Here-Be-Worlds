@@ -12,6 +12,8 @@ import { seaVoyages } from '../lib/sea-voyages';
 import { seaPositions as positions, seaKinWorlds as kinPub, seaGeo, seaPlan as plan, seaIslandBase } from '../lib/sea-geo';
 import { scheduledWorlds } from '../lib/worlds';
 import chart from '../../data/meta/sea-chart.json';
+import upcoming from '../../data/meta/upcoming.json';
+import { atlasWorlds } from '../lib/atlas-facts';
 
 const base = import.meta.env.BASE_URL;
 
@@ -49,6 +51,16 @@ const journeys = TRAILS.map((trail) => {
   };
 });
 const atlasUrl = `${base.replace(/\/$/, '')}/atlas/`;
+
+/* Dnes v atlasu a polička světů (rozbor titulní strany 2026-12-14): kresby, typy triády a nejbližší příbuzní
+   jako v atlasu (atlas-facts.ts); Právě mapujeme = kronika, kterou píšeme, a den dalšího odkrytí. */
+const facts = Object.fromEntries(
+  Object.entries(atlasWorlds(base, published)).map(([id, f]) => [
+    id,
+    { image: f.image, sin: f.sin, dilemma: f.dilemma, kin: f.kin },
+  ]),
+);
+const charting = { writing: upcoming.next || null, reveal: scheduledWorlds[0]?.publishAt ?? null };
 
 /* Moře světů na titulní straně (2026-12-08, majitel: jeden jazyk, svět je všude ostrov; obloha zůstává v kódu
    skrytá, ukáže ji ?obloha). Polohy, pobřeží, linky hloubky a trasy plaveb jsou stejné jako na Moři světů:
@@ -150,5 +162,5 @@ const seaHero = {
       if (/[?&](theme|trail)=/.test(q)) location.replace(atlasUrl + q + location.hash);
     })();
   </script>
-  <HomeIntro client:load chapters={chapterCards} worlds={published} journeys={journeys} riddleCounts={riddleCounts()} essayImage={anatomyImage(base)} sea={seaHero} base={base.replace(/\/$/, '')} />
+  <HomeIntro client:load chapters={chapterCards} worlds={published} journeys={journeys} riddleCounts={riddleCounts()} essayImage={anatomyImage(base)} sea={seaHero} facts={facts} charting={charting} base={base.replace(/\/$/, '')} />
 </BaseLayout>

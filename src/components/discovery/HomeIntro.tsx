@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { useLocale } from '../../lib/locale-store';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
@@ -6,7 +6,6 @@ import type { LocalizedString, World } from '../../schemas/world';
 import { dayNumber, featuredWorldIndex } from '../../lib/calendar';
 import { TRAILS, dailyTrails, trailSlug } from '../../lib/trails';
 import { latestAdded, mostRecentAdded } from '../../lib/atlas-news';
-import AxisBars from './AxisBars';
 import DailyMystery from './DailyMystery';
 import type { RiddleCounts } from '../../lib/riddle-day';
 import ReaderDesk from './ReaderDesk';
@@ -14,6 +13,8 @@ import WorldCompass from './WorldCompass';
 import { EXPLORE_VIEWS, ViewGlyph } from '../i18n/site-nav';
 import { buildSky, windingPath } from '../../lib/sky';
 import HomeSea, { type HomeSeaData } from './HomeSea';
+import { FEATHER, HULL, WAVE, BOAT_TRANSFORM, WAVE_TRANSFORM, SAIL_VIEWBOX } from '../../lib/brand-mark';
+import type { TrailImage } from '../../lib/trail-images';
 
 export type ChapterCardData = {
   id: string;
@@ -33,6 +34,14 @@ export type JourneyInfo = {
   image?: { src: string; ink?: string; inkLight?: string; mask: string };
 };
 
+/** Co titulní strana potřebuje o světě navíc (atlas-facts.ts): kresba, typy triády, nejbližší příbuzní. */
+export type HomeWorldFacts = {
+  image: TrailImage | null;
+  sin: { id: string; label: LocalizedString } | null;
+  dilemma: { id: string; label: LocalizedString } | null;
+  kin: string[];
+};
+
 type Props = {
   chapters: ChapterCardData[];
   worlds: World[];
@@ -43,6 +52,10 @@ type Props = {
   essayImage?: { src: string; ink?: string; inkLight?: string; mask: string };
   /** Moře světů v nočním pásu (od 2026-12-08 místo oblohy). */
   sea?: HomeSeaData;
+  /** Kresby, typy triády a příbuzní pro Dnes v atlasu a poličku světů. */
+  facts?: Record<string, HomeWorldFacts>;
+  /** Právě mapujeme: kronika, kterou píšeme (upcoming.json), a den dalšího odkrytí. */
+  charting?: { writing: string | null; reveal: string | null };
   base: string;
 };
 
@@ -77,7 +90,7 @@ function routeVars(
 }
 
 
-export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, sea, base }: Props) {
+export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, sea, facts = {}, charting, base }: Props) {
   const locale = useLocale();
   const [today, setToday] = useState<Date | null>(null);
   const [litGroup, setLitGroup] = useState<string | null>(null);
@@ -169,7 +182,11 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           <div className="hp-hero__side">
             <p className="hp-hero__lead">{uiT('home2.lead', locale)}</p>
             <p className="hp-hero__actions">
-              <a className="hp-btn hp-btn--tab" href={withBase(base, '/putovani/')}>
+              {/* jedno zlaté tlačítko, jeden cíl: dnešní putování (rozbor titulní strany 2026-12-14) */}
+              <a
+                className="hp-btn hp-btn--tab"
+                href={withBase(base, featuredTrail ? `/putovani/${trailSlug(featuredTrail.trail.id)}/` : '/putovani/')}
+              >
                 {uiT('home2.heroJourneys', locale)}
               </a>
             </p>
@@ -309,48 +326,13 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               dailyVoyage={today ? featuredTrail?.trail.id : undefined}
               shownVoyage={route}
             />
+            {/* pod mapou jen cesta na Moře; loď a dnešní putování přebírá pás Putování dne pod nocí */}
             <div className="hp-wrap">
-              <div className="hp-sea__caption">
-                <div className="hp-sea__voyages">
-                  {featuredTrail && today ? (
-                    <p className="hp-sea__daily">
-                      {/* loď na mapě pluje po Putování dne */}
-                      <i className="hp-sea__wake" aria-hidden="true" />
-                      {locale === 'cs' ? 'Loď dnes pluje po putování' : 'Today the ship sails'}{' '}
-                      <a href={withBase(base, `/more-svetu/?plavba=${trailSlug(featuredTrail.trail.id)}`)}>
-                        {locale === 'en' ? '“' : '„'}
-                        {uiT(featuredTrail.trail.nameKey, locale)}
-                        {locale === 'en' ? '”' : '“'}
-                      </a>
-                    </p>
-                  ) : null}
-                  {skyRoutes.length ? (
-                    <p className="hp-sea__more">
-                      {locale === 'cs' ? 'Další plavby' : 'More voyages'}:{' '}
-                      {skyRoutes.map((trail, i) => (
-                        <span key={trail.id}>
-                          {i > 0 ? (i === skyRoutes.length - 1 ? (locale === 'en' ? ' and ' : ' a ') : ', ') : ''}
-                          <a
-                            href={withBase(base, `/more-svetu/?plavba=${trailSlug(trail.id)}`)}
-                            className={route === trail.id ? 'is-on' : undefined}
-                            onMouseEnter={() => setRoute(trail.id)}
-                            onMouseLeave={() => setRoute(null)}
-                            onFocus={() => setRoute(trail.id)}
-                            onBlur={() => setRoute(null)}
-                          >
-                            {locale === 'en' ? '“' : '„'}
-                            {uiT(trail.nameKey, locale)}
-                            {locale === 'en' ? '”' : '“'}
-                          </a>
-                        </span>
-                      ))}
-                    </p>
-                  ) : null}
-                </div>
+              <p className="hp-sea__caption hp-sea__caption--go">
                 <a className="hp-sea__go" href={withBase(base, '/more-svetu/')}>
                   {locale === 'cs' ? 'Prozkoumat Moře světů' : 'Explore the Sea of Worlds'} <span aria-hidden="true">→</span>
                 </a>
-              </div>
+              </p>
             </div>
           </>
         ) : null}
@@ -360,14 +342,18 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
         {featuredTrail ? (
           <section className="hp-journeys" aria-labelledby="hp-journeys-title">
             <div className="hp-journeys__head">
-              <p className="hp-kicker">{uiT('trails.daily', locale)}</p>
+              {/* loď z Moře nad námi pluje právě po tomhle putování: pás na mapu navazuje (rozbor titulní strany 2026-12-14) */}
+              <p className="hp-kicker hp-journeys__kicker">
+                <ShipGlyph />
+                <span>{uiT('trails.daily', locale)}</span>
+                <span className="hp-journeys__ship">{uiT('home2.dailyShip', locale)}</span>
+              </p>
               <a className="hp-link" href={withBase(base, '/putovani/')}>
                 {uiT('trails.all', locale).replace('{n}', String(TRAILS.length))}
               </a>
             </div>
             <div className="hp-journeys__grid">
               <article className={`hp-journey${featuredTrail.info?.image ? ' has-image' : ''}`}>
-                {/* nadpis přes celou šířku hlavního putování, pod ním vlevo text a vpravo kresba (2026-12-02, majitel) */}
                 <h2 id="hp-journeys-title" className="hp-journey__title">
                   <a href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}>{uiT(featuredTrail.trail.nameKey, locale)}</a>
                 </h2>
@@ -393,17 +379,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                       alt=""
                       decoding="async"
                       className={featuredTrail.info.image.ink ? 'has-ink' : undefined}
-                      style={
-                        {
-                          '--pv-mask': `url("${featuredTrail.info.image.mask}")`,
-                          ...(featuredTrail.info.image.ink
-                            ? {
-                                '--pv-mask-ink': `url("${featuredTrail.info.image.ink}")`,
-                                '--pv-mask-ink-light': `url("${featuredTrail.info.image.inkLight ?? featuredTrail.info.image.ink}")`,
-                              }
-                            : {}),
-                        } as CSSProperties
-                      }
+                      style={inkStyle(featuredTrail.info.image)}
                     />
                     {/* Tónová křivka pro světlý motiv: krémový papír do bílé (po multiply splyne s pásem),
                         střední tóny mlhy o něco tmavší, aby kresba nepůsobila přesvíceně. */}
@@ -429,9 +405,10 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                     </li>
                   ))}
                 </ol>
+                {/* zlatý štítek je jen v úvodu; tady tichá cesta do eseje a na Moře */}
                 <p className="hp-journey__go">
-                  <a className="hp-btn hp-btn--tab" href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}>
-                    {uiT('home2.journeyGo', locale)} →
+                  <a className="hp-journey__read" href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}>
+                    {uiT('home2.readEssay', locale)} <span aria-hidden="true">→</span>
                   </a>
                   {featuredTrail.info?.minutes ? (
                     <span className="hp-journey__meta">{uiT('home2.journeyEssay', locale).replace('{m}', String(featuredTrail.info.minutes))}</span>
@@ -444,8 +421,10 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               <div className="hp-journeys__more">
                 <p className="hp-kicker">{uiT('home2.moreJourneys', locale)}</p>
                 {otherTrails.map(({ trail, info, members }) => (
-                  <a key={trail.id} className="hp-journey-small" href={withBase(base, `/putovani/${trailSlug(trail.id)}/`)}>
-                    <span className="hp-journey-small__title">{uiT(trail.nameKey, locale)}</span>
+                  <article key={trail.id} className="hp-journey-small">
+                    <a className="hp-journey-small__title" href={withBase(base, `/putovani/${trailSlug(trail.id)}/`)}>
+                      {uiT(trail.nameKey, locale)}
+                    </a>
                     <span className="hp-journey-small__question">{tagline(info, trail.descKey)}</span>
                     <span className="hp-route hp-route--small" aria-hidden="true">
                       {members.map((w) => (
@@ -455,140 +434,64 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                         </span>
                       ))}
                     </span>
-                    {info?.minutes ? (
-                      <span className="hp-journey__meta hp-journey-small__meta">
-                        {uiT('home2.journeyEssay', locale).replace('{m}', String(info.minutes))}
-                      </span>
-                    ) : null}
-                  </a>
+                    <span className="hp-journey-small__foot">
+                      {info?.minutes ? (
+                        <span className="hp-journey__meta hp-journey-small__meta">
+                          {uiT('home2.journeyEssay', locale).replace('{m}', String(info.minutes))}
+                        </span>
+                      ) : null}
+                      {/* plavba po putování: dřív „Další plavby“ pod mapou */}
+                      <a className="hp-journey-small__sea" href={withBase(base, `/more-svetu/?plavba=${trailSlug(trail.id)}`)}>
+                        {uiT('home2.sailShort', locale)} <span aria-hidden="true">→</span>
+                      </a>
+                    </span>
+                  </article>
                 ))}
               </div>
             </div>
           </section>
         ) : null}
 
-        <ReaderDesk locale={locale} base={base} />
-
-        <section className="hp-today" aria-label={uiT('home.featured', locale)}>
-          {featured ? (
-            <article className="hp-featured" style={hueVars(featuredChapter?.accent)}>
-              <p className="hp-featured__meta">
-                <span>{uiT('home.featured', locale)}</span>
-                <span className="hp-featured__arch">
-                  {[featuredChapter ? t(featuredChapter.title, locale) : '', t(featured.metadata.genreProfile, locale)]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </span>
-              </p>
-              <h2 className="hp-featured__title">
-                <a href={withBase(base, `/worlds/${featured.id}/`)}>{t(featured.gameTitle, locale)}</a>
-              </h2>
-              <p className="hp-featured__core">{t(featured.core, locale)}</p>
-              <AxisBars world={featured} locale={locale} />
-              <p className="hp-featured__links">
-                <a href={withBase(base, `/worlds/${featured.id}/`)}>{uiT('world.viewCard', locale)}</a>
-                <a href={withBase(base, `/worlds/${featured.id}/?view=chronicle`)}>{uiT('home.readChronicle', locale)}</a>
-              </p>
-            </article>
-          ) : (
-            <div className="hp-featured hp-featured--placeholder" aria-hidden="true" />
-          )}
-          <div className="hp-riddle">
-            {today ? <DailyMystery catalog={worlds} counts={riddleCounts} locale={locale} base={base} today={today} /> : null}
-          </div>
-        </section>
-
-        <section className="hp-index" aria-labelledby="hp-index-title">
-          <div className="hp-section-head">
-            <h2 id="hp-index-title" className="hp-h2">
-              {uiT('home2.index', locale)}
-            </h2>
-            <span className="hp-index__links">
-              <a className="hp-link" href={withBase(base, '/archetypy/')}>
-                {uiT('home2.indexCompare', locale)}
-              </a>
-              <a className="hp-link" href={withBase(base, '/atlas/')}>
-                {uiT('home2.indexAll', locale)}
-              </a>
-            </span>
-          </div>
-          <div className="hp-index__grid">
-            {chapters.map((chapter) => {
-              // podle abecedy jako pod Mořem světů (2026-12-04, majitel)
-              const items = worlds
-                .filter((w) => w.chapterId === chapter.id)
-                .sort((a, b) => t(a.gameTitle, locale).localeCompare(t(b.gameTitle, locale), 'cs'));
-              if (!items.length) return null;
-              return (
-                <div key={chapter.id} id={`rejstrik-${chapter.id}`} className="hp-index__col" style={hueVars(chapter.accent)}>
-                  <a className="hp-tab" href={withBase(base, `/chapters/${chapter.id}/`)} title={t(chapter.title, locale)}>
-                    {/* celé jméno archetypu jako kraje na Moři světů (2026-12-04, majitel) */}
-                    {t(chapter.short ?? chapter.title, locale)} · {items.length}
-                  </a>
-                  <div className="hp-index__body">
-                    <ul className="hp-index__list">
-                      {items.map((w) => (
-                        <li key={w.id}>
-                          <a href={withBase(base, `/worlds/${w.id}/`)}>
-                            <span>{t(w.gameTitle, locale)}</span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <WorldCompass worlds={worlds} locale={locale} base={base} alwaysOpen />
-
-        {/* Plánek atlasu (dávka C rozboru „Stavba celého webu“, 2026-12-14; dřív Tři cesty):
-            co atlas obsahuje a jak je postavený, ve třech sloupcích jako rejstřík. */}
+        {/* Plánek atlasu (rozbor titulní strany 2026-12-14): hned pod Putováním dne, kde ho nováček potřebuje,
+            zhuštěný na jeden řádek tří vstupů. */}
         <section className="hp-plan" aria-labelledby="hp-plan-h">
-          <div className="hp-plan__head">
-            <h2 className="hp-plan__title" id="hp-plan-h">
-              {uiT('home2.planTitle', locale)}
-            </h2>
-            <p className="hp-plan__lead">{uiT('home2.planLead', locale)}</p>
+          <h2 className="hp-plan__title" id="hp-plan-h">
+            {uiT('home2.planTitle', locale)}
+          </h2>
+          <div className="hp-plan__col">
+            <p className="hp-plan__label">{uiT('home2.planWorldsLabel', locale)}</p>
+            <a className="hp-plan__main" href={withBase(base, '/atlas/')}>
+              {uiT('nav.atlas', locale)} <span className="hp-way__arrow" aria-hidden="true">→</span>
+            </a>
+            <p className="hp-plan__text">
+              {uiT('home2.planWorlds', locale).replace('{n}', String(worlds.filter((w) => !w.draft).length))}
+            </p>
+            <a className="hp-plan__sub" href={withBase(base, '/compare/')}>
+              {uiT('nav.compare', locale)}
+            </a>
           </div>
-          <div className="hp-plan__cols">
-            <div className="hp-plan__col">
-              <p className="hp-plan__label">{uiT('home2.planWorldsLabel', locale)}</p>
-              <a className="hp-plan__main" href={withBase(base, '/atlas/')}>
-                {uiT('nav.atlas', locale)} <span className="hp-way__arrow" aria-hidden="true">→</span>
-              </a>
-              <p className="hp-plan__text">
-                {uiT('home2.planWorlds', locale).replace('{n}', String(worlds.filter((w) => !w.draft).length))}
-              </p>
-              <a className="hp-plan__sub" href={withBase(base, '/compare/')}>
-                {uiT('nav.compare', locale)}
-              </a>
-            </div>
-            <div className="hp-plan__col">
-              <p className="hp-plan__label">{uiT('home2.planReadLabel', locale)}</p>
-              <a className="hp-plan__main" href={withBase(base, '/putovani/')}>
-                {uiT('nav.trails', locale)} <span className="hp-way__arrow" aria-hidden="true">→</span>
-              </a>
-              <p className="hp-plan__text">{uiT('home2.planRead', locale).replace('{n}', String(TRAILS.length))}</p>
-              <a className="hp-plan__sub" href={withBase(base, '/more-svetu/')}>
-                {uiT('nav.sea', locale)}
-              </a>
-            </div>
-            <div className="hp-plan__col">
-              <p className="hp-plan__label">{uiT('home2.planViewsLabel', locale)}</p>
-              <ul className="hp-plan__views">
-                {EXPLORE_VIEWS.map((view) => (
-                  <li key={view.id}>
-                    <a href={withBase(base, view.to)}>
-                      <ViewGlyph id={view.id} />
-                      {uiT(view.title, locale)}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="hp-plan__col">
+            <p className="hp-plan__label">{uiT('home2.planReadLabel', locale)}</p>
+            <a className="hp-plan__main" href={withBase(base, '/putovani/')}>
+              {uiT('nav.trails', locale)} <span className="hp-way__arrow" aria-hidden="true">→</span>
+            </a>
+            <p className="hp-plan__text">{uiT('home2.planRead', locale).replace('{n}', String(TRAILS.length))}</p>
+            <a className="hp-plan__sub" href={withBase(base, '/more-svetu/')}>
+              {uiT('nav.sea', locale)}
+            </a>
+          </div>
+          <div className="hp-plan__col">
+            <p className="hp-plan__label">{uiT('home2.planViewsLabel', locale)}</p>
+            <ul className="hp-plan__views">
+              {EXPLORE_VIEWS.map((view) => (
+                <li key={view.id}>
+                  <a href={withBase(base, view.to)}>
+                    <ViewGlyph id={view.id} />
+                    {uiT(view.title, locale)}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <p className="hp-plan__foot">
             {uiT('home2.planFoot', locale)}{' '}
@@ -596,6 +499,74 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             {uiT('home2.planFootAnd', locale)}{' '}
             <a href={withBase(base, '/notes/')}>{uiT('footer.method', locale)}</a>.
           </p>
+        </section>
+
+        <ReaderDesk locale={locale} base={base} />
+
+        {/* ---------- Dnes v atlasu: noční kapitola, Svět dne s kresbou, hádanka, co je nového ---------- */}
+        <section className="hp-today-sec" aria-labelledby="hp-today-title">
+          <div className="hp-chapter is-night">
+            <h2 className="hp-chapter__title" id="hp-today-title">
+              {uiT('home2.todayTitle', locale)}
+            </h2>
+            <p className="hp-chapter__sub">{uiT('home2.todaySub', locale)}</p>
+          </div>
+          <div className="hp-today">
+            {featured ? (
+              <FeaturedDesk
+                world={featured}
+                facts={facts[featured.id]}
+                chapter={featuredChapter}
+                titleOf={(id) => {
+                  const w = byId.get(id);
+                  return w ? t(w.gameTitle, locale) : id;
+                }}
+                locale={locale}
+                base={base}
+              />
+            ) : (
+              <div className="hp-day hp-day--placeholder" aria-hidden="true" />
+            )}
+            <div className="hp-riddle">
+              {today ? <DailyMystery catalog={worlds} counts={riddleCounts} locale={locale} base={base} today={today} /> : null}
+            </div>
+          </div>
+          <NewsRow
+            latest={latestAdded(worlds, 2)}
+            facts={facts}
+            chapterById={chapterById}
+            charting={charting}
+            locale={locale}
+            base={base}
+          />
+        </section>
+
+        {/* ---------- Zmapované světy: polička kreseb po archetypech ---------- */}
+        <section className="hp-index" aria-labelledby="hp-index-title">
+          <div className="hp-chapter is-night">
+            <h2 className="hp-chapter__title" id="hp-index-title">
+              {uiT('home2.index', locale)}
+            </h2>
+            <p className="hp-chapter__sub">
+              {uiT('home2.indexSub', locale).replace('{n}', String(worlds.length))}
+            </p>
+            <span className="hp-chapter__links">
+              <a href={withBase(base, '/archetypy/')}>{uiT('home2.indexCompare', locale)}</a>
+              <a href={withBase(base, '/atlas/')}>{uiT('home2.indexAll', locale)}</a>
+            </span>
+          </div>
+          <Shelf chapters={chapters} worlds={worlds} facts={facts} locale={locale} base={base} />
+        </section>
+
+        {/* ---------- Který svět je tvůj? ---------- */}
+        <section className="hp-compass" aria-labelledby="hp-compass-title">
+          <div className="hp-chapter is-night">
+            <h2 className="hp-chapter__title" id="hp-compass-title">
+              {uiT('home2.compassTitle', locale)}
+            </h2>
+            <p className="hp-chapter__sub">{uiT('home.compassLead', locale)}</p>
+          </div>
+          <WorldCompass worlds={worlds} locale={locale} base={base} alwaysOpen bare />
         </section>
 
         <section className="hp-essay-row" aria-label={uiT('essay.title', locale)}>
@@ -633,6 +604,284 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           ) : null}
         </section>
       </div>
+    </div>
+  );
+}
+
+const GALLERY_PATH = '/galerie-triad/';
+
+/** Maska kresby podle tuše jako v atlasu a u putování. */
+function inkStyle(image: { mask: string; ink?: string; inkLight?: string }): CSSProperties {
+  return {
+    '--pv-mask': `url("${image.mask}")`,
+    ...(image.ink
+      ? { '--pv-mask-ink': `url("${image.ink}")`, '--pv-mask-ink-light': `url("${image.inkLight ?? image.ink}")` }
+      : {}),
+  } as CSSProperties;
+}
+
+/** Loď ze znaku atlasu: tatáž, která na Moři pluje po Putování dne. */
+function ShipGlyph() {
+  return (
+    <svg className="hp-ship" viewBox={SAIL_VIEWBOX} aria-hidden="true" focusable="false">
+      <g transform={BOAT_TRANSFORM}>
+        <path d={FEATHER} fillRule="evenodd" />
+        <path d={HULL} fillRule="evenodd" />
+        <g transform={WAVE_TRANSFORM}>
+          <path className="hp-ship__wave" d={WAVE} fillRule="evenodd" />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+/** Tónová křivka kreseb světů ve světlém motivu (papír do bílé, po multiply splyne s podkladem). */
+function WorldTone() {
+  return (
+    <svg className="hp-tone" aria-hidden="true" focusable="false">
+      <filter id="hp-world-tone" colorInterpolationFilters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="gamma" amplitude="1.011" exponent="1" offset="0" />
+          <feFuncG type="gamma" amplitude="1.092" exponent="1" offset="0" />
+          <feFuncB type="gamma" amplitude="1.178" exponent="1" offset="0" />
+        </feComponentTransfer>
+      </filter>
+    </svg>
+  );
+}
+
+function WorldArt({ image, href, className }: { image: TrailImage; href: string; className: string }) {
+  return (
+    <a className={className} href={href} tabIndex={-1} aria-hidden="true">
+      <img src={image.src} alt="" loading="lazy" decoding="async" className={image.ink ? 'has-ink' : undefined} style={inkStyle(image)} />
+    </a>
+  );
+}
+
+/** Výčet odkazů česky („A, B a C“). */
+function joinNodes(parts: ReactNode[], locale: Locale) {
+  const and = locale === 'en' ? ' and ' : ' a ';
+  return parts.map((p, i) => (
+    <span key={i}>
+      {i > 0 ? (i === parts.length - 1 ? and : ', ') : null}
+      {p}
+    </span>
+  ));
+}
+
+/** Svět dne jako deska s kresbou (stejná skladba jako v atlasu). */
+function FeaturedDesk({
+  world,
+  facts,
+  chapter,
+  titleOf,
+  locale,
+  base,
+}: {
+  world: World;
+  facts?: HomeWorldFacts;
+  chapter?: ChapterCardData;
+  titleOf: (id: string) => string;
+  locale: Locale;
+  base: string;
+}) {
+  const href = withBase(base, `/worlds/${world.id}/`);
+  return (
+    <article className={`hp-day${facts?.image ? ' has-image' : ''}`} style={hueVars(chapter?.accent)}>
+      <WorldTone />
+      {facts?.image ? <WorldArt image={facts.image} href={href} className="hp-day__art" /> : null}
+      <div className="hp-day__text">
+        <p className="hp-day__label">
+          <span className="hp-day__kicker">{uiT('home.featured', locale)}</span>
+          <span className="hp-day__tag">
+            {[chapter ? t(chapter.short ?? chapter.title, locale) : '', t(world.metadata.genreProfile, locale)].filter(Boolean).join(' · ')}
+          </span>
+        </p>
+        <h3 className="hp-day__title">
+          <a href={href}>{t(world.gameTitle, locale)}</a>
+        </h3>
+        <p className="hp-day__core">{t(world.core, locale)}</p>
+        <dl className="hp-day__facts">
+          {facts?.sin ? (
+            <div>
+              <dt>{uiT('card.originalSin', locale)}</dt>
+              <dd>
+                <a href={withBase(base, `${GALLERY_PATH}#${facts.sin.id}`)}>{t(facts.sin.label, locale)}</a>
+              </dd>
+            </div>
+          ) : null}
+          {facts?.dilemma ? (
+            <div>
+              <dt>{uiT('card.centralDilemma', locale)}</dt>
+              <dd>
+                <a href={withBase(base, `${GALLERY_PATH}#${facts.dilemma.id}`)}>{t(facts.dilemma.label, locale)}</a>
+              </dd>
+            </div>
+          ) : null}
+          {facts?.kin.length ? (
+            <div>
+              <dt>{uiT('atlasPage.kin', locale)}</dt>
+              <dd>
+                {joinNodes(
+                  facts.kin.map((id) => (
+                    <a key={id} href={withBase(base, `/worlds/${id}/`)}>
+                      {titleOf(id)}
+                    </a>
+                  )),
+                  locale,
+                )}
+              </dd>
+            </div>
+          ) : null}
+        </dl>
+        <p className="hp-day__go">
+          <a className="hp-day__explore" href={href}>
+            {uiT('atlasPage.exploreWorld', locale)} <span aria-hidden="true">→</span>
+          </a>
+          <a href={withBase(base, `/worlds/${world.id}/?view=chronicle`)}>{uiT('home.readChronicle', locale)}</a>
+        </p>
+      </div>
+    </article>
+  );
+}
+
+/** Pod Světem dne: naposledy zmapované světy a co se chystá (postupné odkrývání je důvod se vracet). */
+function NewsRow({
+  latest,
+  facts,
+  chapterById,
+  charting,
+  locale,
+  base,
+}: {
+  latest: World[];
+  facts: Record<string, HomeWorldFacts>;
+  chapterById: Record<string, ChapterCardData & { index: number }>;
+  charting?: { writing: string | null; reveal: string | null };
+  locale: Locale;
+  base: string;
+}) {
+  const date = (iso?: string) =>
+    iso ? new Date(`${iso}T12:00:00`).toLocaleDateString(locale === 'en' ? 'en-GB' : 'cs-CZ', { day: 'numeric', month: 'long' }) : '';
+  if (!latest.length && !charting?.writing && !charting?.reveal) return null;
+  return (
+    <div className="hp-news">
+      {latest.length ? (
+        <div className="hp-news__new">
+          <p className="hp-news__label">
+            <i className="hp-news__star" aria-hidden="true" />
+            {uiT('home2.newWorld', locale)}
+          </p>
+          <ul className="hp-news__list">
+            {latest.map((w) => {
+              const f = facts[w.id];
+              const ch = chapterById[w.chapterId];
+              const href = withBase(base, `/worlds/${w.id}/`);
+              return (
+                <li key={w.id} style={hueVars(ch?.accent)}>
+                  {f?.image ? <WorldArt image={f.image} href={href} className="hp-news__art" /> : null}
+                  <span className="hp-news__text">
+                    <a className="hp-news__name" href={href}>
+                      {t(w.gameTitle, locale)}
+                    </a>
+                    <span className="hp-news__meta">
+                      {[ch ? t(ch.short ?? ch.title, locale) : '', date(w.addedAt)].filter(Boolean).join(' · ')}
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : null}
+      <div className="hp-news__next">
+        {charting?.writing || charting?.reveal ? (
+          <p className="hp-news__label">{uiT('home2.charting', locale)}</p>
+        ) : null}
+        {charting?.writing ? (
+          <p className="hp-news__line">
+            {uiT('about.nextWriting', locale)} <strong>{charting.writing}</strong>.
+          </p>
+        ) : null}
+        {charting?.reveal ? (
+          <p className="hp-news__line">{uiT('about.nextReveal', locale).replace('{date}', date(charting.reveal))}</p>
+        ) : null}
+        <a className="hp-news__rss" href={withBase(base, '/rss.xml')} type="application/rss+xml">
+          {uiT('about.rss', locale)}
+        </a>
+      </div>
+    </div>
+  );
+}
+
+/** Zmapované světy jako polička: archetyp na řádek, světy jako malé kresby; najetí ukáže jádro vlevo. */
+function Shelf({
+  chapters,
+  worlds,
+  facts,
+  locale,
+  base,
+}: {
+  chapters: ChapterCardData[];
+  worlds: World[];
+  facts: Record<string, HomeWorldFacts>;
+  locale: Locale;
+  base: string;
+}) {
+  const [hover, setHover] = useState<string | null>(null);
+  return (
+    <div className="hp-shelf">
+      {chapters.map((chapter) => {
+        const items = worlds
+          .filter((w) => w.chapterId === chapter.id)
+          .sort((a, b) => t(a.gameTitle, locale).localeCompare(t(b.gameTitle, locale), 'cs'));
+        if (!items.length) return null;
+        const lit = items.find((w) => w.id === hover);
+        return (
+          <div key={chapter.id} id={`rejstrik-${chapter.id}`} className="hp-shelf__row" style={hueVars(chapter.accent)}>
+            <div className="hp-shelf__head">
+              <a className="hp-shelf__name" href={withBase(base, `/chapters/${chapter.id}/`)}>
+                {t(chapter.short ?? chapter.title, locale)}
+              </a>
+              <span className="hp-shelf__count">{items.length}</span>
+              <p className={`hp-shelf__core${lit ? ' is-on' : ''}`} aria-hidden="true">
+                {lit ? (
+                  <>
+                    <span className="hp-shelf__core-name">{t(lit.gameTitle, locale)}</span>
+                    {t(lit.core, locale)}
+                  </>
+                ) : (
+                  t(chapter.thesis, locale)
+                )}
+              </p>
+            </div>
+            <ul className="hp-shelf__items">
+              {items.map((w) => {
+                const f = facts[w.id];
+                const href = withBase(base, `/worlds/${w.id}/`);
+                return (
+                  <li
+                    key={w.id}
+                    onMouseEnter={() => setHover(w.id)}
+                    onMouseLeave={() => setHover((cur) => (cur === w.id ? null : cur))}
+                    onFocus={() => setHover(w.id)}
+                    onBlur={() => setHover((cur) => (cur === w.id ? null : cur))}
+                  >
+                    <a className="hp-shelf__item" href={href} title={t(w.core, locale)}>
+                      <span className="hp-shelf__art" aria-hidden="true">
+                        {f?.image ? (
+                          <img src={f.image.src} alt="" loading="lazy" decoding="async" className={f.image.ink ? 'has-ink' : undefined} style={inkStyle(f.image)} />
+                        ) : null}
+                      </span>
+                      <span className="hp-shelf__title">{t(w.gameTitle, locale).replace(/(\d) (\d{3})/g, "$1\u00a0$2")}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
     </div>
   );
 }

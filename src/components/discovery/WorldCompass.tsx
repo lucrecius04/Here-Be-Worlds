@@ -3,7 +3,7 @@ import type { World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import { AXIS_KEYS } from '../../lib/axes';
-import { DEFAULT_IMPRINT, imprintNeighbors, type AxisValues } from '../../lib/imprint';
+import { partialImprintNeighbors } from '../../lib/imprint';
 import axesMeta from '../../../data/meta/axes.json';
 import { axisPoleLabel as poleLabel } from './MiniAxes';
 
@@ -15,17 +15,23 @@ type Props = {
   alwaysOpen?: boolean;
   /** Otevírání řízené zvenčí (atlas má přepínač v řádku pod filtry). */
   open?: boolean;
+  /** Bez vlastního nadpisu a úvodu (titulní strana je má v noční kapitole). */
+  bare?: boolean;
 };
 
-export default function WorldCompass({ worlds, locale, base, alwaysOpen = false, open: openProp }: Props) {
+/* Kompas začíná bez výsledku a má stejný volič jako Mapa souřadnic (rozbor titulní strany 2026-12-14):
+   pět řádků s póly a políčky 1–5; výsledek naskočí po první volbě a počítá jen s nastavenými souřadnicemi. */
+
+export default function WorldCompass({ worlds, locale, base, alwaysOpen = false, open: openProp, bare = false }: Props) {
   const [toggled, setOpen] = useState(false);
   const controlled = openProp !== undefined;
   const open = alwaysOpen || (controlled ? openProp : toggled);
-  const [values, setValues] = useState<AxisValues>(DEFAULT_IMPRINT);
+  const [values, setValues] = useState<Array<number | null>>(() => AXIS_KEYS.map(() => null));
   const catalog = useMemo(() => worlds.filter((world) => !world.draft), [worlds]);
+  const isSet = values.some((v) => v !== null);
   const { nearest, antipode } = useMemo(
-    () => imprintNeighbors(values, catalog),
-    [values, catalog],
+    () => (isSet ? partialImprintNeighbors(values, catalog) : { nearest: [], antipode: null }),
+    [values, catalog, isSet],
   );
   const compareHref =
     nearest[0] && antipode
@@ -50,41 +56,47 @@ export default function WorldCompass({ worlds, locale, base, alwaysOpen = false,
         <div className="compass__panel">
           <div className="compass__grid">
             <div className="compass__input">
-            <h2 className={alwaysOpen ? 'hp-h2' : 'home-section-title'}>
-              {uiT(alwaysOpen ? 'home2.compassTitle' : 'home.compassTitle', locale)}
-            </h2>
-            <p className="compass__lead">{uiT('home.compassLead', locale)}</p>
-            <div className="axis-bars compass__axes" role="group" aria-label={uiT('card.axesAria', locale)}>
-              {axesMeta.axes.map((axis) => {
+            {bare ? null : (
+              <>
+                <h2 className={alwaysOpen ? 'hp-h2' : 'home-section-title'}>
+                  {uiT(alwaysOpen ? 'home2.compassTitle' : 'home.compassTitle', locale)}
+                </h2>
+                <p className="compass__lead">{uiT('home.compassLead', locale)}</p>
+              </>
+            )}
+            <div className="cm-pick compass__pick" role="group" aria-label={uiT('card.axesAria', locale)}>
+              {axesMeta.axes.map((axis, ki) => {
                 const key = axis.id as (typeof AXIS_KEYS)[number];
-                const value = values[key];
-                const left = poleLabel(axis, 'left', locale);
-                const right = poleLabel(axis, 'right', locale);
-                const lean = value < 3 ? 'left' : value > 3 ? 'right' : null;
                 return (
-                  <div key={axis.id} className="axis-bars__row" title={t(axis.help, locale)}>
-                    <span className={`axis-bars__pole${lean === 'left' ? ' is-lean' : ''}`}>{left}</span>
-                    <span className="axis-bars__cells compass__cells">
+                  <div key={axis.id} className="cm-pick__row">
+                    <span className="cm-pick__name" title={t(axis.help, locale)}>
+                      {uiT(`map.name${key.charAt(0).toUpperCase()}${key.slice(1)}`, locale)}
+                    </span>
+                    <span className="cm-pick__pole">{poleLabel(axis, 'left', locale)}</span>
+                    <span className="cm-pick__cells">
                       {[1, 2, 3, 4, 5].map((tick) => (
                         <button
                           key={tick}
                           type="button"
-                          className={`compass__cell${tick === value ? ' is-on' : ''}`}
+                          className="cm-pick__cell"
                           aria-label={`${t(axis.left, locale)} ↔ ${t(axis.right, locale)}: ${tick} / 5`}
-                          aria-pressed={tick === value}
-                          onClick={() => setValues((current) => ({ ...current, [key]: tick }))}
-                        />
+                          aria-pressed={values[ki] === tick}
+                          onClick={() =>
+                            setValues((current) => current.map((v, i) => (i === ki ? (v === tick ? null : tick) : v)))
+                          }
+                        >
+                          {tick}
+                        </button>
                       ))}
                     </span>
-                    <span className={`axis-bars__pole axis-bars__pole--right${lean === 'right' ? ' is-lean' : ''}`}>
-                      {right}
-                    </span>
+                    <span className="cm-pick__pole is-right">{poleLabel(axis, 'right', locale)}</span>
                   </div>
                 );
               })}
             </div>
             </div>
-            <div className="compass__results">
+            <div className={`compass__results${isSet ? '' : ' is-empty'}`}>
+              {isSet ? null : <p className="compass__empty">{uiT('home.compassEmpty', locale)}</p>}
               {nearest.map((hit, index) => (
                 <a
                   key={hit.world.id}
@@ -115,12 +127,14 @@ export default function WorldCompass({ worlds, locale, base, alwaysOpen = false,
                   {uiT('home.compassCompare', locale)}
                 </a>
               ) : null}
-              <a
-                className="compass__compare compass__tomap"
-                href={withBase(base, `/map/?ty=${AXIS_KEYS.map((key) => values[key]).join('')}#cm-ty`)}
-              >
-                {uiT('home.compassToMap', locale)}
-              </a>
+              {isSet ? (
+                <a
+                  className="compass__compare compass__tomap"
+                  href={withBase(base, `/map/?ty=${values.map((v) => v ?? 'x').join('')}#cm-ty`)}
+                >
+                  {uiT('home.compassToMap', locale)}
+                </a>
+              ) : null}
             </div>
           </div>
         </div>

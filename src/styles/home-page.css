@@ -2240,3 +2240,811 @@ html[data-theme='dark'] .hp-journey__img img {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ==========================================================================
+   Titulní strana, rozbor 2026-12-14 (Claude Docs „Titulní strana — rozbor a návrhy“, majitel na vše ano):
+   jedno zlaté tlačítko, most z Moře do Putování dne, plánek hned pod ním, noční kapitoly Dnes v atlasu,
+   Zmapované světy a Který svět je tvůj?, Svět dne s kresbou, polička kreseb, kompas bez hotového výsledku.
+   ========================================================================== */
+
+/* pod Mořem jen cesta na mapu */
+.hp-sea__caption--go {
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0.85rem 0 1.4rem;
+}
+
+/* most: loď z Moře nad námi pluje právě po Putování dne */
+.hp-journeys__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.7rem;
+}
+
+.hp-ship {
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: none;
+  fill: var(--color-ink);
+}
+
+.hp-ship__wave {
+  fill: var(--color-gold-ink);
+}
+
+.hp-journeys__ship {
+  font: italic 400 0.9375rem/1.35 var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.hp-journeys__kicker > span:first-of-type {
+  font-family: var(--font-label);
+  font-style: italic;
+  color: var(--color-ink);
+}
+
+/* tichá cesta do eseje místo druhého zlatého štítku */
+.hp-journey__read {
+  font: 600 1.125rem/1.3 var(--font-display);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.hp-journey__read span {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.hp-journey__read:hover span,
+.hp-journey__read:focus-visible span {
+  transform: translateX(3px);
+}
+
+.hp-journey__meta {
+  font: italic 400 0.9375rem/1.3 var(--font-label);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* další putování: název je odkaz, dole doba čtení a plavba */
+.hp-journey-small__title {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.hp-journey-small__title:hover,
+.hp-journey-small__title:focus-visible {
+  color: var(--color-accent);
+}
+
+.hp-journey-small__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.1rem;
+  margin-top: 0.2rem;
+}
+
+.hp-journey-small__foot .hp-journey-small__meta {
+  margin: 0;
+}
+
+.hp-journey-small__sea {
+  font: 600 0.875rem/1.3 var(--font-sans);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.hp-journey-small__sea span {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.hp-journey-small__sea:hover span,
+.hp-journey-small__sea:focus-visible span {
+  transform: translateX(3px);
+}
+
+/* plánek atlasu: jeden řádek, nadpis vlevo a tři vstupy */
+.hp-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.25fr);
+  gap: 1.5rem 0;
+  margin-top: 3.5rem;
+  padding-top: 1.4rem;
+}
+
+.hp-plan__title {
+  align-self: start;
+  padding-right: 2rem;
+  font-size: clamp(1.45rem, 1.9vw, 1.8rem);
+}
+
+.hp-plan .hp-plan__col {
+  padding: 0 2rem;
+  border-left: 1px solid var(--color-line);
+}
+
+.hp-plan .hp-plan__col:last-of-type {
+  padding-right: 0;
+}
+
+.hp-plan__foot {
+  grid-column: 1 / -1;
+}
+
+/* ---------- noční kapitola titulní strany ---------- */
+.hp-chapter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+  margin: 5rem 0 2.25rem;
+  padding: 1.6rem 0 1.5rem;
+  background: var(--color-band);
+  box-shadow: 0 0 0 100vmax var(--color-band);
+  clip-path: inset(0 -100vmax);
+}
+
+@media screen {
+  .hp-chapter.is-night {
+    background: var(--night-band);
+    box-shadow: 0 0 0 100vmax var(--night-band);
+  }
+}
+
+.hp-chapter__title {
+  margin: 0;
+  font: 600 clamp(2rem, 3.2vw, 2.85rem)/1.05 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.hp-chapter__sub {
+  margin: 0;
+  font: italic 400 1.0625rem/1.35 var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.hp-chapter__links {
+  display: flex;
+  gap: 0.5rem 1.5rem;
+  margin-left: auto;
+}
+
+.hp-chapter__links a {
+  font: 600 0.9375rem/1.3 var(--font-sans);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.hp-chapter__links a:hover,
+.hp-chapter__links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hp-body > .reader-desk + .hp-today-sec .hp-chapter,
+.hp-plan + .hp-today-sec .hp-chapter {
+  margin-top: 4rem;
+}
+
+.hp-index,
+.hp-compass {
+  padding-top: 0;
+}
+
+/* ---------- Dnes v atlasu: deska Světa dne a hádanka ve stejné výšce ---------- */
+.hp-tone {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.hp-today {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: stretch;
+  padding-top: 0;
+}
+
+.hp-day,
+.hp-today .hp-riddle {
+  padding: 1.5rem 1.75rem 1.6rem;
+  background: color-mix(in srgb, var(--color-tile) 55%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 16%, var(--color-paper));
+  border-top: 3px solid var(--color-gold-ink);
+}
+
+html[data-theme='dark'] .hp-day,
+html[data-theme='dark'] .hp-today .hp-riddle {
+  background: color-mix(in srgb, var(--color-band) 82%, #4a6190);
+  border-color: color-mix(in srgb, var(--color-ink) 22%, var(--color-band));
+  border-top-color: var(--color-gold-ink);
+}
+
+.hp-today .hp-riddle {
+  flex: none;
+  border-top-color: var(--color-ink);
+}
+
+.hp-day {
+  --hue: var(--hue-l);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 1.75rem;
+  align-items: center;
+  position: relative;
+}
+
+html[data-theme='dark'] .hp-day {
+  --hue: var(--hue-d);
+}
+
+.hp-day:not(.has-image) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hp-day--placeholder {
+  min-height: 22rem;
+}
+
+.hp-day__art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 17rem;
+}
+
+.hp-day__art img,
+.hp-news__art img,
+.hp-shelf__art img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  -webkit-mask-image: var(--pv-mask);
+  mask-image: var(--pv-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+.hp-day__art:hover img {
+  transform: scale(1.025);
+}
+
+html:not([data-theme='dark']) :is(.hp-day__art, .hp-news__art, .hp-shelf__art) img {
+  mix-blend-mode: multiply;
+  filter: url(#hp-world-tone) saturate(0.85);
+}
+
+html:not([data-theme='dark']) :is(.hp-day__art, .hp-news__art, .hp-shelf__art) img.has-ink {
+  -webkit-mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+  mask-image: var(--pv-mask-ink-light, var(--pv-mask-ink));
+}
+
+html[data-theme='dark'] :is(.hp-day__art, .hp-news__art, .hp-shelf__art) img {
+  filter: brightness(0.82);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  mask-composite: intersect, intersect;
+}
+
+.hp-day__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+  margin: 0 0 0.6rem;
+}
+
+.hp-day__kicker {
+  font: italic 400 0.9375rem/1.3 var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.hp-day__tag {
+  font: italic 400 0.9375rem/1.3 var(--font-label);
+  color: var(--hue);
+}
+
+.hp-day__title {
+  margin: 0 0 0.6rem;
+  font: 600 clamp(2.2rem, 3.4vw, 3rem)/1.02 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.hp-day__title a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.hp-day__title a:hover,
+.hp-day__title a:focus-visible {
+  color: var(--color-accent);
+}
+
+.hp-day__core {
+  margin: 0 0 1.1rem;
+  font: italic 400 1.25rem/1.45 var(--font-display);
+  text-wrap: pretty;
+}
+
+.hp-day__facts {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0 0 1.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.hp-day__facts > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0 0.9rem;
+  align-items: baseline;
+}
+
+.hp-day__facts dt {
+  font: italic 400 0.9375rem/1.35 var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.hp-day__facts dd {
+  margin: 0;
+  font: 400 1rem/1.4 var(--font-text);
+}
+
+.hp-day__facts a,
+.hp-news__line a {
+  color: var(--color-ink);
+  text-decoration: none;
+  background-image: linear-gradient(to right, var(--color-ink-muted) 40%, transparent 0);
+  background-size: 4px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  padding-bottom: 1px;
+}
+
+.hp-day__facts a:hover,
+.hp-day__facts a:focus-visible {
+  color: var(--color-accent);
+  background-image: linear-gradient(to right, var(--color-accent) 40%, transparent 0);
+}
+
+.hp-day__go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  font: 600 1rem/1.3 var(--font-sans);
+}
+
+.hp-day__go a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.hp-day__explore span {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.hp-day__explore:hover span,
+.hp-day__explore:focus-visible span {
+  transform: translateX(3px);
+}
+
+/* co je nového: dva naposledy zmapované světy a co se chystá */
+.hp-news {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 1rem 2rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.hp-news__label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  font: italic 400 1rem/1.3 var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.hp-news__star {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--mark-glow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark-glow) 30%, transparent);
+}
+
+.hp-news__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hp-news__list li {
+  --hue: var(--hue-l);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+html[data-theme='dark'] .hp-news__list li {
+  --hue: var(--hue-d);
+}
+
+.hp-news__art {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.5rem;
+  height: 4.75rem;
+}
+
+.hp-news__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.hp-news__name {
+  font: 600 1.375rem/1.15 var(--font-display);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.hp-news__name:hover,
+.hp-news__name:focus-visible {
+  color: var(--color-accent);
+}
+
+.hp-news__meta {
+  font: italic 400 0.9375rem/1.3 var(--font-label);
+  color: var(--hue);
+}
+
+.hp-news__line {
+  margin: 0 0 0.5rem;
+  font: 400 1.0625rem/1.45 var(--font-text);
+}
+
+.hp-news__rss {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font: 600 0.9375rem/1.3 var(--font-sans);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.hp-news__next {
+  align-self: end;
+}
+
+.hp-news__rss:hover,
+.hp-news__rss:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Zmapované světy: polička kreseb ---------- */
+.hp-shelf {
+  display: grid;
+  gap: 0;
+}
+
+.hp-shelf__row {
+  --hue: var(--hue-l);
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: 1rem 2rem;
+  padding: 1.25rem 0 1.35rem;
+  border-top: 1px solid var(--color-line);
+}
+
+html[data-theme='dark'] .hp-shelf__row {
+  --hue: var(--hue-d);
+}
+
+.hp-shelf__row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.hp-shelf__head {
+  position: relative;
+  padding-top: 0.6rem;
+  border-top: 3px solid var(--hue);
+}
+
+.hp-shelf__name {
+  font: 600 1.375rem/1.15 var(--font-display);
+  color: var(--hue);
+  text-decoration: none;
+}
+
+.hp-shelf__name:hover,
+.hp-shelf__name:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hp-shelf__count {
+  margin-left: 0.5rem;
+  font: 400 0.875rem var(--font-mono);
+  color: var(--color-ink-muted);
+}
+
+.hp-shelf__core {
+  margin: 0.55rem 0 0;
+  font: italic 400 0.9375rem/1.45 var(--font-label);
+  color: var(--color-ink-muted);
+  text-wrap: pretty;
+}
+
+.hp-shelf__core.is-on {
+  color: var(--color-ink);
+}
+
+.hp-shelf__core-name {
+  display: block;
+  margin-bottom: 0.15rem;
+  font: 600 1rem/1.25 var(--font-display);
+  font-style: normal;
+  color: var(--color-ink);
+}
+
+.hp-shelf__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr));
+  gap: 1.1rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hp-shelf__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.hp-shelf__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 5.6rem;
+}
+
+.hp-shelf__item:hover .hp-shelf__art img,
+.hp-shelf__item:focus-visible .hp-shelf__art img {
+  transform: scale(1.06);
+}
+
+.hp-shelf__title {
+  max-width: 100%;
+  font: 500 0.875rem/1.25 var(--font-sans);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.hp-shelf__item:hover .hp-shelf__title,
+.hp-shelf__item:focus-visible .hp-shelf__title {
+  color: var(--color-accent);
+}
+
+/* ---------- Který svět je tvůj?: kompas pod noční kapitolou ---------- */
+.hp-compass .compass--open {
+  margin: 0;
+}
+
+.compass__pick {
+  max-width: 32rem;
+  padding: 1rem 1.2rem 1.1rem;
+  background: color-mix(in srgb, var(--color-tile) 55%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 16%, var(--color-paper));
+  border-top: 3px solid var(--mark-glow);
+}
+
+html[data-theme='dark'] .compass__pick {
+  background: color-mix(in srgb, var(--color-band) 82%, #4a6190);
+  border-color: color-mix(in srgb, var(--color-ink) 22%, var(--color-band));
+}
+
+.compass__results.is-empty {
+  border-top: 0;
+}
+
+.compass__empty {
+  margin: 0;
+  max-width: 28rem;
+  padding-top: 0.5rem;
+  font: italic 400 1.125rem/1.5 var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1100px) {
+  .hp-plan {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hp-plan__title {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+
+  .hp-plan .hp-plan__col {
+    grid-column: auto;
+    padding: 0 1.5rem;
+    border-top: 0;
+    border-left: 1px solid var(--color-line);
+  }
+
+  .hp-plan .hp-plan__col:first-of-type {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .hp-plan .hp-plan__views {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hp-today,
+  .hp-news {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hp-shelf__row {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}
+
+/* ---------- telefon ---------- */
+@media (max-width: 720px) {
+  .hp-journeys__ship {
+    flex-basis: 100%;
+    font-size: 0.875rem;
+  }
+
+  /* další putování jen názvem a otázkou */
+  .hp-journeys__more .hp-route--small,
+  .hp-journeys__more .hp-journey-small__meta {
+    display: none;
+  }
+
+  .hp-plan {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 2.5rem;
+  }
+
+  .hp-plan__title {
+    margin-bottom: 0.75rem;
+  }
+
+  .hp-plan .hp-plan__col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0 1rem;
+    padding: 0.85rem 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .hp-plan .hp-plan__col .hp-plan__label,
+  .hp-plan .hp-plan__col .hp-plan__text {
+    display: none;
+  }
+
+  .hp-plan .hp-plan__col .hp-plan__views {
+    grid-column: 1 / -1;
+  }
+
+  .hp-plan .hp-plan__col:last-of-type .hp-plan__label {
+    display: block;
+    grid-column: 1 / -1;
+  }
+
+  .hp-chapter {
+    margin: 3.5rem 0 1.5rem;
+    padding: 1.2rem 0 1.1rem;
+  }
+
+  .hp-chapter__links {
+    margin-left: 0;
+  }
+
+  .hp-day,
+  .hp-today .hp-riddle {
+    padding: 1.1rem 1.1rem 1.2rem;
+  }
+
+  .hp-day {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .hp-day__art {
+    height: 12rem;
+  }
+
+  .hp-day__facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hp-news__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* polička: archetyp nad řadou kreseb posuvnou do strany */
+  .hp-shelf__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+    padding: 1rem 0;
+  }
+
+  .hp-shelf__core {
+    display: none;
+  }
+
+  .hp-shelf__items {
+    display: flex;
+    gap: 0.75rem;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 0.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .hp-shelf__items::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hp-shelf__items li {
+    flex: none;
+    width: 6.25rem;
+    scroll-snap-align: start;
+  }
+
+  .hp-shelf__art {
+    height: 5rem;
+  }
+
+  .compass__pick {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-day__art img,
+  .hp-shelf__art img {
+    transition: none;
+  }
+}
