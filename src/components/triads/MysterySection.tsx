@@ -76,7 +76,7 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
 
   return (
     <section className="tg-section un-section" id={MYSTERIES_ID} aria-labelledby={`${MYSTERIES_ID}-h`}>
-      <h2 className="tg-section__title" id={`${MYSTERIES_ID}-h`}>
+      <h2 className="tg-section__title is-night" id={`${MYSTERIES_ID}-h`}>
         <SectionMark part="mystery" />
         {title}
         <span className="tg-section__sub">{uiT('triads.sectionKinds', locale).replace('{n}', String(MYSTERY_KINDS.length))}</span>

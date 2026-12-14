@@ -885,3 +885,47 @@ body:has(.world-card--page) .site-main {
   text-transform: none;
   font-size: 0.875rem;
 }
+
+/* ---------- Noční titulní list a noční kapitoly (2026-12-14, majitel) ----------
+   Pravidlo: noc = stavba stránky (titulní list nahoře, kapitoly), šedá = ovládání a desky, papír = obsah.
+   Třída .is-night přepne uvnitř barvy na noční; titulní list .page-band.is-night má noční plochu
+   až pod hlavičku webu. Ve světlém motivu je noc stejná jako hlavička webu, v tmavém o stupeň
+   světlejší než stránka (majitel: tmavší než stránka bylo moc tmavé). Jen na obrazovce, tisk zůstává papír a tuš.
+   Zatím Galerie triád, Hlubina času a Teoretické zázemí. */
+:root {
+  --night-band: var(--color-night);
+}
+
+[data-theme='dark'] {
+  --night-band: #1a2442;
+}
+
+@media screen {
+  .is-night {
+    --color-ink: var(--color-night-ink);
+    --color-ink-muted: #a3aabb;
+    --color-line: color-mix(in srgb, var(--color-night-ink) 16%, var(--night-band));
+    --color-accent: var(--color-night-accent);
+    --color-accent-soft: #45629e;
+    --color-paper: color-mix(in srgb, var(--color-night-ink) 6%, var(--night-band));
+    --color-tile: var(--color-paper);
+    --color-band: color-mix(in srgb, var(--color-night-ink) 9%, var(--night-band));
+    --color-chip: var(--color-band);
+    --color-chip-line: color-mix(in srgb, var(--color-night-ink) 22%, var(--night-band));
+    --color-bar: var(--color-line);
+    --color-desk: var(--night-band);
+    --color-gold-ink: var(--color-night-kicker);
+    --notes-rail: var(--color-band);
+    --notes-rail-on: color-mix(in srgb, var(--color-night-ink) 14%, var(--night-band));
+    color: var(--color-ink);
+  }
+
+  .is-night [style*='--hue-l'] {
+    --hue: var(--hue-d);
+  }
+
+  .page-band.is-night::before {
+    background: var(--night-band);
+    box-shadow: 0 0 0 100vmax var(--night-band);
+  }
+}

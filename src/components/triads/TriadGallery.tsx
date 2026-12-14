@@ -190,7 +190,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
     <Gallery.Provider value={ctx}>
       <div className="tg-page">
         <IllustrationTone />
-        <header className="atlas-page__head page-band tg-head">
+        <header className="atlas-page__head page-band tg-head is-night">
           <div className="tg-head__text">
             <h1 className="atlas-page__title display">{uiT('triads.title', locale)}</h1>
             <p className="atlas-page__lead">{uiT('triads.lead', locale)}</p>
@@ -228,7 +228,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
           const membersOf = (typeId: string) => sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.[s.part] === typeId);
           return (
             <section key={s.id} className="tg-section" id={s.id} aria-labelledby={`${s.id}-h`}>
-              <h2 className="tg-section__title" id={`${s.id}-h`}>
+              <h2 className="tg-section__title is-night" id={`${s.id}-h`}>
                 <SectionMark part={s.part} />
                 {uiT(s.titleKey, locale)}
                 <span className="tg-section__sub">{uiT('triads.sectionTypes', locale).replace('{n}', String(s.types.length))}</span>

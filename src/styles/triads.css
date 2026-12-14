@@ -2963,3 +2963,20 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     --tg-scroll: 4.25rem;
   }
 }
+
+/* ---------- Noční kapitoly (2026-12-14, majitel): nadpis kapitoly jako noční proužek, viz .is-night v layout.css ---------- */
+@media screen {
+  .tg-section__title.is-night {
+    border-top: 0;
+    background-color: var(--night-band);
+    box-shadow: 0 0 0 100vmax var(--night-band);
+    clip-path: inset(0 -100vmax);
+  }
+}
+
+@media screen and (min-width: 761px) {
+  .tg-section__title.is-night {
+    padding: 1.35rem 0 1.25rem;
+    font-size: clamp(2.2rem, 3.2vw, 2.9rem);
+  }
+}

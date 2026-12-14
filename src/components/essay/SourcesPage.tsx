@@ -244,7 +244,7 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
 
   return (
     <article className="doc notes-page sources-page">
-      <header className="doc-head page-band notes-head src-head">
+      <header className="doc-head page-band notes-head src-head is-night">
         <div className="notes-head__main">
           {kicker ? <p className="doc-kicker">{kicker}</p> : null}
           <h1 className="doc-title">{title}</h1>
@@ -331,7 +331,7 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
 
       {areas.map((a) => (
         <section key={a.id} className="notes-section src-section" id={a.id}>
-          <header className="notes-band src-chapter">
+          <header className="notes-band src-chapter is-night">
             <div className="notes-band__text">
               <h2 className="notes-band__title">{a.title}</h2>
               <p className="notes-band__intro">{a.lead}</p>
@@ -351,7 +351,7 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
 
       {matrix.rows.length ? (
         <section className="notes-section src-section src-matrix-sec" id="v-putovanich">
-          <header className="notes-band">
+          <header className="notes-band is-night">
             <div className="notes-band__text">
               <h2 className="notes-band__title">{tr('matrixTitle')}</h2>
               <p className="notes-band__intro">{tr('matrixIntro')}</p>
@@ -406,7 +406,7 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
       ) : null}
 
       <section className="notes-section src-section src-end" id="zdroje">
-        <header className="notes-band">
+        <header className="notes-band is-night">
           <div className="notes-band__text">
             <h2 className="notes-band__title">{tr('tocBiblio')}</h2>
             <p className="notes-band__intro">{tr('biblioIntro')}</p>

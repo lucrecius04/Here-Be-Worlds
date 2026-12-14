@@ -136,7 +136,7 @@ export default function OurTimeline({ worlds, now, locale, compact: phone, picke
 
   return (
     <section className="dt-ours" aria-labelledby="dt-ours-h">
-      <h2 className="dt-ours__title" id="dt-ours-h">
+      <h2 className="dt-ours__title is-night" id="dt-ours-h">
         {uiT('deepTime.oursTitle', locale)}
       </h2>
       <p className="dt-ours__lead">{uiT('deepTime.oursLead', locale)}</p>

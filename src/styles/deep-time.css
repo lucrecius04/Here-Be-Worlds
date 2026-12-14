@@ -2283,3 +2283,16 @@ polygon.dt-crack {
 .dt-chart svg.has-arch .dt-core:not(.is-arch) {
   opacity: 0.26;
 }
+
+/* Noční kapitoly (2026-12-14, majitel): nadpisy oddílů jako noční proužek, viz .is-night v layout.css */
+@media screen {
+  .dt-ours__title.is-night {
+    padding: 1.25rem 0 1.15rem;
+    background: var(--night-band);
+    box-shadow: 0 0 0 100vmax var(--night-band);
+  }
+
+  .dt-ours__title.is-night::before {
+    display: none;
+  }
+}

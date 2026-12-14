@@ -347,7 +347,7 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
 
   return (
     <div className="dt-page">
-      <header className="atlas-page__head page-band dt-head">
+      <header className="atlas-page__head page-band dt-head is-night">
         <h1 className="atlas-page__title display">{uiT('deepTime.title', locale)}</h1>
         <p className="atlas-page__lead">{uiT('deepTime.lead', locale)}</p>
       </header>

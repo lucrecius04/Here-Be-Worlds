@@ -80,7 +80,7 @@ export default function PairMap({ sorted, arch, title }: { sorted: TriadWorld[];
 
   return (
     <section className="tg-section tp-section" id={PAIRS_ID} aria-labelledby={`${PAIRS_ID}-h`}>
-      <h2 className="tg-section__title" id={`${PAIRS_ID}-h`}>
+      <h2 className="tg-section__title is-night" id={`${PAIRS_ID}-h`}>
         {title}
       </h2>
       {best ? (
