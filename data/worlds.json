@@ -124,8 +124,8 @@
           "en": "Fascination",
           "cs": "Fascinace",
           "sub": {
-            "en": "secondary: Tension",
-            "cs": "vedlejší: Napětí"
+            "en": "secondary: Tension, Warmth",
+            "cs": "vedlejší: Napětí, Vřelost"
           }
         },
         "spatialScope": {
@@ -360,8 +360,8 @@
           "en": "Melancholy",
           "cs": "Melancholie",
           "sub": {
-            "en": "secondary: Despair",
-            "cs": "vedlejší: Zoufalství"
+            "en": "secondary: Despair, Sublimity",
+            "cs": "vedlejší: Zoufalství, Vznešenost"
           }
         },
         "spatialScope": {
@@ -590,8 +590,8 @@
           "en": "Oppression",
           "cs": "Tísnivost",
           "sub": {
-            "en": "secondary: Despair",
-            "cs": "vedlejší: Zoufalství"
+            "en": "secondary: Despair, Fear",
+            "cs": "vedlejší: Zoufalství, Strach"
           }
         },
         "spatialScope": {
@@ -818,8 +818,8 @@
           "en": "Fascination",
           "cs": "Fascinace",
           "sub": {
-            "en": "secondary: Tension",
-            "cs": "vedlejší: Napětí"
+            "en": "secondary: Tension, Warmth",
+            "cs": "vedlejší: Napětí, Vřelost"
           }
         },
         "spatialScope": {
@@ -1039,8 +1039,8 @@
           "en": "Wonder",
           "cs": "Úžas",
           "sub": {
-            "en": "secondary: Melancholy",
-            "cs": "vedlejší: Melancholie"
+            "en": "secondary: Melancholy, Sublimity",
+            "cs": "vedlejší: Melancholie, Vznešenost"
           }
         },
         "spatialScope": {
@@ -1259,8 +1259,8 @@
           "en": "Wonder",
           "cs": "Úžas",
           "sub": {
-            "en": "secondary: Fascination",
-            "cs": "vedlejší: Fascinace"
+            "en": "secondary: Fascination, Dreamlike",
+            "cs": "vedlejší: Fascinace, Snovost"
           }
         },
         "spatialScope": {
@@ -1479,8 +1479,8 @@
           "en": "Defiance",
           "cs": "Vzdor",
           "sub": {
-            "en": "secondary: Hope",
-            "cs": "vedlejší: Naděje"
+            "en": "secondary: Hope, Humor",
+            "cs": "vedlejší: Naděje, Humor"
           }
         },
         "spatialScope": {
@@ -2140,8 +2140,8 @@
           "en": "Wonder",
           "cs": "Úžas",
           "sub": {
-            "en": "secondary: Defiance",
-            "cs": "vedlejší: Vzdor"
+            "en": "secondary: Defiance, Sublimity",
+            "cs": "vedlejší: Vzdor, Vznešenost"
           }
         },
         "spatialScope": {
@@ -2580,8 +2580,8 @@
           "en": "Defiance",
           "cs": "Vzdor",
           "sub": {
-            "en": "secondary: Grotesque",
-            "cs": "vedlejší: Grotesknost"
+            "en": "secondary: Grotesque, Humor",
+            "cs": "vedlejší: Grotesknost, Humor"
           }
         },
         "spatialScope": {
@@ -2801,8 +2801,8 @@
           "en": "Wonder",
           "cs": "Úžas",
           "sub": {
-            "en": "secondary: Defiance",
-            "cs": "vedlejší: Vzdor"
+            "en": "secondary: Defiance, Sublimity",
+            "cs": "vedlejší: Vzdor, Vznešenost"
           }
         },
         "spatialScope": {
@@ -3024,8 +3024,8 @@
           "en": "Wonder",
           "cs": "Úžas",
           "sub": {
-            "en": "secondary: Tension",
-            "cs": "vedlejší: Napětí"
+            "en": "secondary: Tension, Warmth",
+            "cs": "vedlejší: Napětí, Vřelost"
           }
         },
         "spatialScope": {
@@ -3467,8 +3467,8 @@
           "en": "Grotesque",
           "cs": "Grotesknost",
           "sub": {
-            "en": "secondary: Despair",
-            "cs": "vedlejší: Zoufalství"
+            "en": "secondary: Despair, Decadence",
+            "cs": "vedlejší: Zoufalství, Dekadence"
           }
         },
         "spatialScope": {
@@ -3914,8 +3914,8 @@
           "en": "Wonder",
           "cs": "Úžas",
           "sub": {
-            "en": "secondary: Melancholy",
-            "cs": "vedlejší: Melancholie"
+            "en": "secondary: Melancholy, Hope",
+            "cs": "vedlejší: Melancholie, Naděje"
           }
         },
         "spatialScope": {
@@ -4136,8 +4136,8 @@
           "en": "Melancholy",
           "cs": "Melancholie",
           "sub": {
-            "en": "secondary: Hope",
-            "cs": "vedlejší: Naděje"
+            "en": "secondary: Hope, Alienation",
+            "cs": "vedlejší: Naděje, Odcizení"
           }
         },
         "spatialScope": {
@@ -4362,8 +4362,8 @@
           "en": "Nostalgia",
           "cs": "Nostalgie",
           "sub": {
-            "en": "secondary: Cynicism",
-            "cs": "vedlejší: Cynismus"
+            "en": "secondary: Cynicism, Irony",
+            "cs": "vedlejší: Cynismus, Ironie"
           }
         },
         "spatialScope": {
@@ -4585,8 +4585,8 @@
           "en": "Wonder",
           "cs": "Úžas",
           "sub": {
-            "en": "secondary: Hope",
-            "cs": "vedlejší: Naděje"
+            "en": "secondary: Hope, Melancholy",
+            "cs": "vedlejší: Naděje, Melancholie"
           }
         },
         "spatialScope": {
@@ -4805,8 +4805,8 @@
           "en": "Oppression",
           "cs": "Tísnivost",
           "sub": {
-            "en": "secondary: Hope",
-            "cs": "vedlejší: Naděje"
+            "en": "secondary: Hope, Fear",
+            "cs": "vedlejší: Naděje, Strach"
           }
         },
         "spatialScope": {
@@ -5027,8 +5027,8 @@
           "en": "Melancholy",
           "cs": "Melancholie",
           "sub": {
-            "en": "secondary: Hope",
-            "cs": "vedlejší: Naděje"
+            "en": "secondary: Hope, Absurdity",
+            "cs": "vedlejší: Naděje, Absurdita"
           }
         },
         "spatialScope": {
@@ -5250,8 +5250,8 @@
           "en": "Fear",
           "cs": "Strach",
           "sub": {
-            "en": "secondary: Grotesque",
-            "cs": "vedlejší: Grotesknost"
+            "en": "secondary: Grotesque, Dreamlike",
+            "cs": "vedlejší: Grotesknost, Snovost"
           }
         },
         "spatialScope": {
@@ -5470,8 +5470,8 @@
           "en": "Tension",
           "cs": "Napětí",
           "sub": {
-            "en": "secondary: Fear",
-            "cs": "vedlejší: Strach"
+            "en": "secondary: Fear, Grotesque",
+            "cs": "vedlejší: Strach, Grotesknost"
           }
         },
         "spatialScope": {
@@ -5910,8 +5910,8 @@
           "en": "Oppression",
           "cs": "Tísnivost",
           "sub": {
-            "en": "secondary: Melancholy",
-            "cs": "vedlejší: Melancholie"
+            "en": "secondary: Melancholy, Alienation",
+            "cs": "vedlejší: Melancholie, Odcizení"
           }
         },
         "spatialScope": {
@@ -6351,8 +6351,8 @@
           "en": "Melancholy",
           "cs": "Melancholie",
           "sub": {
-            "en": "secondary: Cynicism",
-            "cs": "vedlejší: Cynismus"
+            "en": "secondary: Cynicism, Humor",
+            "cs": "vedlejší: Cynismus, Humor"
           }
         },
         "spatialScope": {
@@ -6796,8 +6796,8 @@
           "en": "Oppression",
           "cs": "Tísnivost",
           "sub": {
-            "en": "secondary: Fascination",
-            "cs": "vedlejší: Fascinace"
+            "en": "secondary: Fascination, Decadence",
+            "cs": "vedlejší: Fascinace, Dekadence"
           }
         },
         "spatialScope": {
@@ -7018,8 +7018,8 @@
           "en": "Cynicism",
           "cs": "Cynismus",
           "sub": {
-            "en": "secondary: Melancholy",
-            "cs": "vedlejší: Melancholie"
+            "en": "secondary: Melancholy, Decadence",
+            "cs": "vedlejší: Melancholie, Dekadence"
           }
         },
         "spatialScope": {
@@ -7902,8 +7902,8 @@
           "en": "Dreamlike",
           "cs": "Snovost",
           "sub": {
-            "en": "secondary: Oppression",
-            "cs": "vedlejší: Tísnivost"
+            "en": "secondary: Oppression, Absurdity",
+            "cs": "vedlejší: Tísnivost, Absurdita"
           }
         },
         "spatialScope": {
@@ -8565,8 +8565,8 @@
           "en": "Despair",
           "cs": "Zoufalství",
           "sub": {
-            "en": "secondary: Dreamlike",
-            "cs": "vedlejší: Snovost"
+            "en": "secondary: Dreamlike, Oppression",
+            "cs": "vedlejší: Snovost, Tísnivost"
           }
         },
         "spatialScope": {
@@ -9007,8 +9007,8 @@
           "en": "Fascination",
           "cs": "Fascinace",
           "sub": {
-            "en": "secondary: Melancholy",
-            "cs": "vedlejší: Melancholie"
+            "en": "secondary: Melancholy, Wonder",
+            "cs": "vedlejší: Melancholie, Úžas"
           }
         },
         "spatialScope": {
@@ -9228,8 +9228,8 @@
           "en": "Hope",
           "cs": "Naděje",
           "sub": {
-            "en": "secondary: Melancholy",
-            "cs": "vedlejší: Melancholie"
+            "en": "secondary: Melancholy, Humor",
+            "cs": "vedlejší: Melancholie, Humor"
           }
         },
         "spatialScope": {
