@@ -2,60 +2,6 @@
    Pás hlavičky se znakem, čísla atlasu jako odkazy, autorský text ve čtecím sloupci a kapitoly jako tónované pásy
    přes celou šířku (stejný jazyk jako stránky témat a archetypů). Popisky kurzívou, mono jen u čísel. */
 
-/* ---------- pás hlavičky se znakem ---------- */
-.doc-head.about-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
-  align-items: center;
-  gap: 1.5rem 3rem;
-  max-width: none;
-}
-
-.about-head__mark {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 1.1rem;
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-/* znak stojí vždy na noci (jediná noční plocha nahoře) */
-.about-head__disc {
-  display: grid;
-  place-items: center;
-  width: 6.5rem;
-  height: 6.5rem;
-  background: var(--color-night);
-}
-
-.about-head__ship {
-  display: block;
-}
-
-.about-head__motto {
-  font: italic 400 1.0625rem/1.45 var(--font-label);
-  color: var(--color-ink);
-}
-
-.about-head__motto em {
-  font-style: normal;
-}
-
-.about-head__go {
-  display: block;
-  margin-top: 0.45rem;
-  font: 500 0.9375rem var(--font-sans);
-  font-style: normal;
-  color: var(--color-accent);
-}
-
-.about-head__mark:hover .about-head__go,
-.about-head__mark:focus-visible .about-head__go {
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-}
-
 /* ---------- čísla atlasu jako odkazy ---------- */
 .about-nums {
   display: grid;
@@ -134,9 +80,20 @@
 .about-page__signoff {
   margin-top: 2rem;
   font-family: var(--font-display);
-  font-style: italic;
+  font-weight: 500;
   font-size: 1.25rem;
   color: var(--color-ink);
+}
+
+/* jméno atlasu stejně jako v hlavičce webu: Brygada 700, „Be“ kurzívou 500 */
+.about-wordmark {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.about-wordmark em {
+  font-style: italic;
+  font-weight: 500;
 }
 
 /* ---------- kapitoly: tónovaný pás přes celou šířku se silnou linkou ---------- */
@@ -269,12 +226,92 @@
 }
 
 .about-sea {
-  padding: 1.25rem 1.5rem 1rem;
+  --about-frame: color-mix(in srgb, var(--mark-glow, #e5be7e) 42%, transparent);
+  position: relative;
+  padding: 2.6rem 2.8rem 1.9rem;
   background: var(--color-night);
 }
 
+/* ve světlém motivu světlejší noc s měsíčním svitem (jako Na Moři v atlasu, o kus jemnější) */
+html:not([data-theme='dark']) .about-sea {
+  background: radial-gradient(ellipse 64% 66% at 50% 48%, #2f4673, #21345a 56%, #1a2a4a 100%);
+}
+
 html[data-theme='dark'] .about-sea {
-  box-shadow: inset 0 0 0 1px var(--color-line);
+  background: radial-gradient(ellipse 62% 64% at 50% 48%, rgba(26, 42, 74, 0.9), var(--color-night) 100%);
+}
+
+/* rám staré mapy jako na Moři světů: vnější linka, pásek se střídavými dílky a vnitřní vlasová linka */
+.about-sea__frame {
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid var(--about-frame);
+  pointer-events: none;
+}
+
+.about-sea__frame::after {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  border: 1px solid color-mix(in srgb, var(--mark-glow, #e5be7e) 22%, transparent);
+}
+
+.about-sea__frame i {
+  position: absolute;
+  border: 1px solid var(--about-frame);
+}
+
+.about-sea__frame i:nth-child(1),
+.about-sea__frame i:nth-child(2) {
+  left: 3px;
+  right: 3px;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--about-frame) 0 28px, transparent 28px 56px);
+}
+
+.about-sea__frame i:nth-child(1) {
+  top: 3px;
+}
+
+.about-sea__frame i:nth-child(2) {
+  bottom: 3px;
+}
+
+.about-sea__frame i:nth-child(3),
+.about-sea__frame i:nth-child(4) {
+  top: 3px;
+  bottom: 3px;
+  width: 5px;
+  background: repeating-linear-gradient(180deg, var(--about-frame) 0 28px, transparent 28px 56px);
+}
+
+.about-sea__frame i:nth-child(3) {
+  left: 3px;
+}
+
+.about-sea__frame i:nth-child(4) {
+  right: 3px;
+}
+
+/* růžice v rohu: malá hvězda, jen náznak */
+.about-sea__frame b {
+  position: absolute;
+  right: 26px;
+  top: 26px;
+  width: 30px;
+  height: 30px;
+  background: color-mix(in srgb, var(--mark-glow, #e5be7e) 70%, transparent);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  opacity: 0.8;
+}
+
+/* na světlejší noci voda kolem ostrovů jen lehce prohloubí moře (plná noc dělala tmavé díry) */
+html:not([data-theme='dark']) .about-sea .th-sea__water {
+  fill: rgb(10 16 34 / 0.14);
+}
+
+html:not([data-theme='dark']) .about-sea .th-sea__land {
+  fill: color-mix(in srgb, var(--th-hue-d) 22%, #1f3053);
 }
 
 .about-sea .ar-sea {
@@ -399,29 +436,68 @@ html[data-theme='dark'] .about-sea {
   color: var(--color-ink);
 }
 
-/* ---------- Proč Here Be Worlds: velký znak vedle textu ---------- */
-.about-why__grid {
+/* ---------- Proč Here Be Worlds: noční pás přes celou šířku, znak na noci bez rámečku ---------- */
+.about-why {
   display: grid;
-  grid-template-columns: 13rem minmax(0, 40rem);
-  gap: 2rem 3rem;
+  grid-template-columns: 12rem minmax(0, 40rem);
+  gap: 1.5rem 3rem;
   align-items: start;
+  margin-top: 5rem;
+  padding: 2.75rem 0 3rem;
+  border-top: 3px solid var(--color-night-kicker);
+  color: var(--color-night-ink);
+  background: var(--color-night);
+  box-shadow: 0 0 0 100vmax var(--color-night);
+  clip-path: inset(0 -100vmax);
+}
+
+html[data-theme='dark'] .about-why {
+  background: color-mix(in srgb, var(--color-night) 70%, #000);
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--color-night) 70%, #000);
 }
 
 .about-why__mark {
   display: grid;
   place-items: center;
-  aspect-ratio: 1;
-  background: var(--color-night);
+  padding-top: 0.4rem;
 }
 
 .about-why__ship {
   display: block;
-  width: 72%;
+  width: 100%;
+  max-width: 10.5rem;
   height: auto;
 }
 
-.about-why__text p:first-child {
-  margin-top: 0;
+.about-why__title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-night-kicker);
+}
+
+.about-why__text p {
+  margin: 0 0 1rem;
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-night-soft);
+}
+
+.about-why__text p:last-child {
+  margin-bottom: 0;
+}
+
+.about-why__text em {
+  color: var(--color-night-ink);
+}
+
+/* Co se chystá hned pod nočním pásem */
+.about-why + .about-chapter {
+  margin-top: 3.5rem;
 }
 
 /* ---------- Co se chystá ---------- */
@@ -541,19 +617,6 @@ html[data-theme='dark'] .about-sea {
 }
 
 @media (max-width: 760px) {
-  .doc-head.about-head {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .about-head__disc {
-    width: 4.5rem;
-    height: 4.5rem;
-  }
-
-  .about-head__disc .about-head__ship {
-    width: 2.9rem;
-    height: 2.9rem;
-  }
 
   .about-nums {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -633,12 +696,26 @@ html[data-theme='dark'] .about-sea {
     gap: 0.75rem;
   }
 
-  .about-why__grid {
+  .about-why {
     grid-template-columns: minmax(0, 1fr);
+    margin-top: 3.25rem;
+    padding: 1.75rem 0 2.25rem;
   }
 
   .about-why__mark {
-    width: 7rem;
+    justify-content: start;
+  }
+
+  .about-why__ship {
+    max-width: 6rem;
+  }
+
+  .about-why__title {
+    font-size: 1.85rem;
+  }
+
+  .about-why__text p {
+    font-size: 1.0625rem;
   }
 
   .about-news__list li {

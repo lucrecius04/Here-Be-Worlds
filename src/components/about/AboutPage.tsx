@@ -1,8 +1,8 @@
 /**
  * O atlasu (přestavba 2026-12-14 podle rozboru „O atlasu — rozbor a návrhy“ v Claude Docs, odpovědi majitele):
  * autorský text (od 2026-12-14 tyká jako zbytek webu) jako srdce stránky a kolem něj kapitoly Jak atlas vzniká,
- * Co v atlasu najdeš, Čím atlas nechce být, Proč Here Be Worlds a Co se chystá. V pásu hlavičky znak atlasu,
- * pod ním čísla atlasu jako odkazy. Kapitoly mají stejný jazyk jako ostatní stránky (tónovaný pás přes celou šířku).
+ * Co v atlasu najdeš, Čím atlas nechce být, Proč Here Be Worlds (noční pás se znakem) a Co se chystá. Pod hlavičkou
+ * čísla atlasu jako odkazy. Kapitoly mají stejný jazyk jako ostatní stránky (tónovaný pás přes celou šířku).
  */
 import { useState, type ReactNode } from 'react';
 import { uiT } from '../../lib/i18n';
@@ -137,15 +137,6 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
           <h1 className="doc-title">{tr('about.title')}</h1>
           <p className="doc-lead">{tr('about.lead')}</p>
         </div>
-        <a className="about-head__mark" href="#proc-here-be-worlds">
-          <span className="about-head__disc">
-            <BrandMark size={44} className="about-head__ship" />
-          </span>
-          <span className="about-head__motto">
-            {withEm(tr('about.mark'))}
-            <span className="about-head__go">{tr('about.markGo')}</span>
-          </span>
-        </a>
       </header>
 
       <ul className="about-nums" aria-label={tr('about.statsLabel')}>
@@ -163,7 +154,20 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
         {body.map((para) => (
           <p key={para.slice(0, 48)}>{para}</p>
         ))}
-        <p className="about-page__signoff">{tr('about.signoff')}</p>
+        <p className="about-page__signoff">
+          {tr('about.signoffTpl')
+            .split('{name}')
+            .flatMap((part, i) =>
+              i === 0
+                ? [part]
+                : [
+                    <span className="about-wordmark" key={i}>
+                      Here <em>Be</em> Worlds
+                    </span>,
+                    part,
+                  ],
+            )}
+        </p>
       </div>
 
       <section className="about-chapter" id="jak-atlas-vznika" aria-labelledby="about-how">
@@ -203,6 +207,13 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
         <p className="about-chapter__lead">{tr('about.findLead')}</p>
         <div className="about-find">
           <div className="about-sea">
+            <span className="about-sea__frame" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+              <b />
+            </span>
             <ArchSea sea={sea} base={base.replace(/\/$/, '')} locale={locale} active={activeArch} onActive={setActiveArch} />
             <p className="about-sea__note">{tr('about.findSea')}</p>
           </div>
@@ -242,15 +253,15 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
         </dl>
       </section>
 
-      <section className="about-chapter about-why" id="proc-here-be-worlds" aria-labelledby="about-why">
-        <h2 className="about-band" id="about-why">
-          {tr('about.whyTitle')}
-        </h2>
-        <div className="about-why__grid">
-          <div className="about-why__mark" aria-hidden="true">
-            <BrandMark size={96} className="about-why__ship" />
-          </div>
-          <div className="doc-prose about-why__text">
+      <section className="about-why" id="proc-here-be-worlds" aria-labelledby="about-why">
+        <div className="about-why__mark" aria-hidden="true">
+          <BrandMark size={84} className="about-why__ship" />
+        </div>
+        <div className="about-why__body">
+          <h2 className="about-why__title" id="about-why">
+            {tr('about.whyTitle')}
+          </h2>
+          <div className="about-why__text">
             <p>{withEm(tr('about.why1'))}</p>
             <p>{withEm(tr('about.why2'))}</p>
             <p>{withEm(tr('about.why3'))}</p>
@@ -306,7 +317,7 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
         <a href={href('/notes/')}>{tr('notes.title')}</a>
         <a href={href('/anatomie-herniho-lore/')}>{tr('footer.essay')}</a>
         <a href={href('/teoreticke-zazemi/')}>{tr('footer.theory')}</a>
-        <a href={href('/rss.xml')}>{tr('footer.rss')}</a>
+        <a href={href('/putovani/')}>{tr('about.goJourneys')}</a>
         <a href={href('/contact/')}>{tr('contact.title')}</a>
       </nav>
     </article>
