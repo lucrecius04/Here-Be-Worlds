@@ -18,10 +18,11 @@
   --color-desk: #f4f2ee;
   --color-right: #2f7d52;
   --color-wrong: #b5452f;
-  --color-night: #0d1324;
+  /* noc ve světlém motivu o stupeň světlejší než v tmavém (majitel 2026-12-14): hlavička, patička a noční pásy */
+  --color-night: #161f36;
   --color-night-ink: #ece8e0;
   --color-night-muted: #8e97ad;
-  --color-night-line: #1c2540;
+  --color-night-line: #252f4b;
   --color-night-soft: #c9ceda;
   --color-night-kicker: #e5be7e;
   /* zlatý štítek na papíře (Podoba, Povaha na Srovnání); ve tmavém motivu zlato noci */
