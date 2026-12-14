@@ -4,6 +4,15 @@ Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje
 
 Naposledy aktualizováno: 2026-12-14.
 
+## Stavba webu (rozbor 2026-12-14, Claude Docs „Stavba celého webu — rozbor a návrhy“, https://claude.ai/artifact/HixqC5FqDE4WNyAjz2j6U8)
+
+Hotové dávky A (hlavní navigace, Prozkoumat, hlavička na telefonu, Zpět nahoru), B (přístupnost), C (Dál v atlasu, plánek na titulní straně) a D (404, sitemap, canonical, titulky, lehčí hlavička a patička). Zbývá:
+- **Při překladu do angličtiny:** rozdělit `i18n.ts` po jazycích (dnes 47 kB s oběma jazyky na každé stránce), anglická verze na vlastních adresách `/en/…` se správným `lang` a `hreflang`, sjednotit adresy do češtiny (`/svety/`, `/srovnani/`, `/archetypy/<id>/`…) se starými přesměrovanými (majitel: až později).
+- **Moře světů lehčí:** HTML má 1,8 MB (337 kB po kompresi); pobřeží by se dalo počítat až v prohlížeči jako na titulní straně. Před prací přečíst `docs/mapa-pohledy-a-grafika.md`.
+- **Drobné cíle pro prst** v hustých mřížkách (tečky na Mapě souřadnic, Archetypech, v Poetice a atlasu) axe dál hlásí; vedle nich je vždy seznam nebo list, takže jde o vědomou výjimku. Pokud se bude chtít úplná čistota, zvětšit dotykovou plochu kolem teček.
+- **Staré náhledy** (`/putovani/navrh-obrazku/`, `/navrh-hvezdne-mapy/`, `/putovani/navrh/<slug>/`) jsou `noindex`; smazat, až je majitel nebude potřebovat.
+- **robots.txt** začne platit až s vlastní doménou; do té doby mapu webu ohlásit přímo v Google Search Console (patří k registraci webu níž).
+
 ## Na úplný konec, před překladem do angličtiny
 
 - **Kontrola kategorií jiným modelem** (majitel 2026-12-10): než se web přeloží, dát top modelu Gemini k přezkoumání všechny kategorie atlasu a jejich zařazení: Poetika světů (kruhy, způsoby, zařazení nástrojů), Galerie triád (typy hříchů a dilemat, druhy a podtypy tajemství, kdo drží mezeru, hraniční případy), Charakter světa (nálady, dosah, společnost, původ moci, perspektiva, profily archetypů, přesahy), souřadnice, témata, archetypy. Otázka: má každá kategorie opodstatnění, sedí zařazení světů a kde jsou vyložené chyby nebo místa ke korekci. Připravit balíček (definice kategorií + zařazení všech světů + výňatky z kronik jako opora) po částech do 30 000 znaků a zadání; výsledek zkontrolovat proti kronikám, nic nepřebírat bez ověření a změny předložit majiteli.

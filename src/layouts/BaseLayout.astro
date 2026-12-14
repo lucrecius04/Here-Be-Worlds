@@ -13,11 +13,11 @@ import '../styles/print.css';
 import SiteHeader from '../components/i18n/SiteHeader';
 import SiteFooter from '../components/i18n/SiteFooter';
 import LocaleBridge from '../components/i18n/LocaleBridge';
-import { worlds } from '../lib/worlds';
+import { chapters, worlds } from '../lib/worlds';
 import { engravingManifest } from '../lib/trail-images';
 
 const {
-  title = 'Here Be Worlds',
+  title: rawTitle = 'Here Be Worlds',
   description = 'Here Be Worlds – atlas herních vesmírů a jejich lore. Kroniky, časové osy, mapy a srovnání herních světů.',
   jsonLd,
   noindex = false,
@@ -28,6 +28,8 @@ import { withBase } from '../lib/base-url';
 import { uiT } from '../lib/i18n';
 
 const base = import.meta.env.BASE_URL;
+// Jeden oddělovač názvu webu v titulku (2026-12-14): „Stránka — Here Be Worlds“.
+const title = rawTitle.replace(/ · Here Be Worlds$/, ' — Here Be Worlds');
 // Karty pro sdílení (public/og/, generuje `npm run og`) potřebují absolutní adresu.
 const ogImageUrl = new URL(withBase(base, ogImage), Astro.site ?? Astro.url).href;
 // Adresa stránky pro og:url (Facebook a Messenger podle ní párují náhled se stránkou).
@@ -45,7 +47,7 @@ const published = worlds
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : null}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
     <meta property="og:site_name" content="Here Be Worlds" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -119,7 +121,7 @@ const published = worlds
     <main class="site-main" id="obsah" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter client:load base={base} />
+    <SiteFooter client:load base={base} count={published.length} chapters={chapters.map((c) => ({ id: c.id, title: c.title }))} />
     <button type="button" class="to-top" hidden data-cs={uiT('nav.toTop', 'cs')} data-en={uiT('nav.toTop', 'en')} aria-label={uiT('nav.toTop', 'cs')}>
       <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </button>

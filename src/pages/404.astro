@@ -1,0 +1,52 @@
+---
+/* Stránka 404 (dávka D rozboru „Stavba celého webu“, 2026-12-14): GitHub Pages ji ukáže na každé
+   adrese, která na webu není. Noční titulní list, krátká věta a cesty zpátky do atlasu. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AtlasOnward from '../components/i18n/AtlasOnward';
+import { withBase } from '../lib/base-url';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Tady mapa končí — Here Be Worlds" description="Tahle stránka na mapě atlasu není." noindex>
+  <article class="doc nf">
+    <header class="doc-head page-band is-night nf-head">
+      <p class="doc-kicker">Chyba 404</p>
+      <h1 class="doc-title">Tady mapa končí</h1>
+      <p class="doc-lead">
+        Stránka, kterou hledáš, na mapě atlasu není. Možná se přestěhovala, nebo je v adrese překlep.
+      </p>
+    </header>
+    <p class="nf-help">
+      Zkus <a href={withBase(base, '/atlas/')}>atlas světů</a>, nebo hledání: lupa nahoře v hlavičce, nebo klávesa
+      <kbd>/</kbd>. Na <a href={withBase(base, '/')}>titulní straně</a> začíná všechno znovu.
+    </p>
+  </article>
+  <AtlasOnward
+    client:load
+    base={base}
+    current=""
+    links={[
+      { to: '/atlas/', cs: 'Atlas světů', en: 'Atlas of worlds', journey: true },
+      { to: '/more-svetu/', cs: 'Moře světů', en: 'Sea of Worlds', journey: true },
+      { to: '/', cs: 'Titulní strana', en: 'Home' },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  .nf-help {
+    max-width: 44rem;
+    margin: 0;
+    font-family: var(--font-text);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--color-ink-muted);
+  }
+
+  .nf-help kbd {
+    padding: 0.05rem 0.35rem;
+    border: 1px solid var(--color-line);
+    font: 0.875rem var(--font-mono);
+  }
+</style>

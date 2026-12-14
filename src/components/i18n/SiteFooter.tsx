@@ -1,20 +1,20 @@
 import { t, uiCount, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
-import { chapters, worlds } from '../../lib/worlds';
+import type { LocalizedString } from '../../schemas/world';
 import BrandMark, { Wordmark } from './BrandMark';
 import { EXPLORE_VIEWS } from './site-nav';
 
-const PUBLISHED_COUNT = worlds.filter((world) => !world.draft).length;
-
-type Props = { base: string };
+/* Počet světů a jména archetypů posílá BaseLayout při sestavení, aby patička na každé stránce
+   nestahovala celý katalog světů (2026-12-14). */
+type Props = { base: string; count: number; chapters: { id: string; title: LocalizedString }[] };
 
 const FOOTER_CHAPTER_COLUMNS = [
   ['fantasy', 'science-fiction', 'post-apocalypse', 'horror'],
   ['historical', 'dystopia', 'metaphysical'],
 ] as const;
 
-export default function SiteFooter({ base }: Props) {
+export default function SiteFooter({ base, count, chapters }: Props) {
   const locale = useLocale();
 
   return (
@@ -26,7 +26,7 @@ export default function SiteFooter({ base }: Props) {
             <Wordmark />
           </a>
           <p className="site-footer__tagline">{uiT('footer.tagline', locale)}</p>
-          <p className="site-footer__meta">{uiCount('home.kicker', PUBLISHED_COUNT, locale)}</p>
+          <p className="site-footer__meta">{uiCount('home.kicker', count, locale)}</p>
         </div>
         <nav className="site-footer__col" aria-label={uiT('footer.explore', locale)}>
           <h2 className="site-footer__heading">{uiT('footer.explore', locale)}</h2>

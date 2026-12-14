@@ -79,16 +79,4 @@ export function resolveRelatedWorlds(
   });
 }
 
-export function buildSearchText(world: World): string {
-  const parts = [
-    world.gameTitle.en,
-    world.gameTitle.cs,
-    world.chronicleTitle.en,
-    ...(world.universe ?? []).flatMap((name) => [name.en, name.cs]),
-    world.core.en,
-    world.core.cs,
-    ...world.themes,
-    ...world.signatureBullets?.map((b) => b.en) ?? [],
-  ];
-  return parts.filter(Boolean).join(' ');
-}
+export { buildSearchText } from './world-search-text';

@@ -1,6 +1,6 @@
 import MiniSearch from 'minisearch';
 import type { World } from '../schemas/world';
-import { buildSearchText } from './worlds';
+import { buildSearchText } from './world-search-text';
 import { STEM_MARK, czStem } from './cz-stem';
 
 export type SearchDocument = {
