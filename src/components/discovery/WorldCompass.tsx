@@ -41,7 +41,7 @@ export default function WorldCompass({ worlds, locale, base, alwaysOpen = false,
   if (controlled && !open) return null;
 
   return (
-    <section className={`compass${alwaysOpen ? ' compass--open' : ''}${controlled ? ' compass--inline' : ''}`} aria-label={uiT('home.compassTitle', locale)}>
+    <section className={`compass${alwaysOpen ? ' compass--open' : ''}${controlled ? ' compass--inline' : ''}${bare ? ' compass--bare' : ''}`} aria-label={uiT('home.compassTitle', locale)}>
       {alwaysOpen || controlled ? null : (
         <button
           type="button"
@@ -95,47 +95,89 @@ export default function WorldCompass({ worlds, locale, base, alwaysOpen = false,
               })}
             </div>
             </div>
+            {bare ? (
+              /* Titulní strana (2026-12-15, majitel: pod kompasem bylo moc volného místa): tři pevná místa vedle voliče,
+                 prázdná čekají na první souřadnici, takže se nic nepřeskládá. */
+              <div className={`compass__results compass__slots${isSet ? '' : ' is-empty'}`} aria-live="polite">
+                {isSet ? null : <p className="compass__empty">{uiT('home.compassEmpty', locale)}</p>}
+                {(['home.compassNearest', 'home.compassSecond', 'home.compassAntipode'] as const).map((label, i) => {
+                  const hit = i < 2 ? nearest[i] : antipode;
+                  return hit ? (
+                    <a
+                      key={label}
+                      className={`compass__card${i === 2 ? ' compass__card--far' : ''}`}
+                      href={withBase(base, `/worlds/${hit.world.id}/`)}
+                    >
+                      <span className={`compass__badge${i === 2 ? ' compass__badge--far' : ''}`}>{uiT(label, locale)}</span>
+                      <strong className="compass__name">{t(hit.world.gameTitle, locale).replace(/(\d) (\d{3})/g, '$1\u00a0$2')}</strong>
+                      <span className="compass__core">{t(hit.world.core, locale)}</span>
+                    </a>
+                  ) : (
+                    <div key={label} className="compass__card is-ghost" aria-hidden="true">
+                      <span className="compass__badge">{uiT(label, locale)}</span>
+                      <span className="compass__ghost" />
+                    </div>
+                  );
+                })}
+                {isSet ? (
+                  <p className="compass__links">
+                    {compareHref ? (
+                      <a className="compass__compare" href={compareHref}>
+                        {uiT('home.compassCompare', locale)}
+                      </a>
+                    ) : null}
+                    <a
+                      className="compass__compare compass__tomap"
+                      href={withBase(base, `/map/?ty=${values.map((v) => v ?? 'x').join('')}#cm-ty`)}
+                    >
+                      {uiT('home.compassToMap', locale)}
+                    </a>
+                  </p>
+                ) : null}
+              </div>
+            ) : (
             <div className={`compass__results${isSet ? '' : ' is-empty'}`}>
-              {isSet ? null : <p className="compass__empty">{uiT('home.compassEmpty', locale)}</p>}
-              {nearest.map((hit, index) => (
-                <a
-                  key={hit.world.id}
-                  className="compass__card"
-                  href={withBase(base, `/worlds/${hit.world.id}/`)}
-                >
-                  <span className="compass__badge">
-                    {uiT(index === 0 ? 'home.compassNearest' : 'home.compassSecond', locale)}
-                  </span>
-                  <strong className="compass__name">{t(hit.world.gameTitle, locale)}</strong>
-                  <span className="compass__core">{t(hit.world.core, locale)}</span>
-                </a>
-              ))}
-              {antipode ? (
-                <a
-                  className="compass__card compass__card--far"
-                  href={withBase(base, `/worlds/${antipode.world.id}/`)}
-                >
-                  <span className="compass__badge compass__badge--far">
-                    {uiT('home.compassAntipode', locale)}
-                  </span>
-                  <strong className="compass__name">{t(antipode.world.gameTitle, locale)}</strong>
-                  <span className="compass__core">{t(antipode.world.core, locale)}</span>
-                </a>
-              ) : null}
-              {compareHref ? (
-                <a className="compass__compare" href={compareHref}>
-                  {uiT('home.compassCompare', locale)}
-                </a>
-              ) : null}
-              {isSet ? (
-                <a
-                  className="compass__compare compass__tomap"
-                  href={withBase(base, `/map/?ty=${values.map((v) => v ?? 'x').join('')}#cm-ty`)}
-                >
-                  {uiT('home.compassToMap', locale)}
-                </a>
-              ) : null}
-            </div>
+                {isSet ? null : <p className="compass__empty">{uiT('home.compassEmpty', locale)}</p>}
+                {nearest.map((hit, index) => (
+                  <a
+                    key={hit.world.id}
+                    className="compass__card"
+                    href={withBase(base, `/worlds/${hit.world.id}/`)}
+                  >
+                    <span className="compass__badge">
+                      {uiT(index === 0 ? 'home.compassNearest' : 'home.compassSecond', locale)}
+                    </span>
+                    <strong className="compass__name">{t(hit.world.gameTitle, locale).replace(/(\d) (\d{3})/g, '$1\u00a0$2')}</strong>
+                    <span className="compass__core">{t(hit.world.core, locale)}</span>
+                  </a>
+                ))}
+                {antipode ? (
+                  <a
+                    className="compass__card compass__card--far"
+                    href={withBase(base, `/worlds/${antipode.world.id}/`)}
+                  >
+                    <span className="compass__badge compass__badge--far">
+                      {uiT('home.compassAntipode', locale)}
+                    </span>
+                    <strong className="compass__name">{t(antipode.world.gameTitle, locale)}</strong>
+                    <span className="compass__core">{t(antipode.world.core, locale)}</span>
+                  </a>
+                ) : null}
+                {compareHref ? (
+                  <a className="compass__compare" href={compareHref}>
+                    {uiT('home.compassCompare', locale)}
+                  </a>
+                ) : null}
+                {isSet ? (
+                  <a
+                    className="compass__compare compass__tomap"
+                    href={withBase(base, `/map/?ty=${values.map((v) => v ?? 'x').join('')}#cm-ty`)}
+                  >
+                    {uiT('home.compassToMap', locale)}
+                  </a>
+                ) : null}
+              </div>
+            )}
           </div>
         </div>
       ) : null}

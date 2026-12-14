@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useLocale } from '../../lib/locale-store';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
@@ -56,6 +56,8 @@ type Props = {
   facts?: Record<string, HomeWorldFacts>;
   /** Právě mapujeme: kronika, kterou píšeme (upcoming.json), a den dalšího odkrytí. */
   charting?: { writing: string | null; reveal: string | null };
+  /** Tři poslední novinky atlasu (světy, putování, eseje). */
+  news?: HomeNewsItem[];
   base: string;
 };
 
@@ -90,7 +92,7 @@ function routeVars(
 }
 
 
-export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, sea, facts = {}, charting, base }: Props) {
+export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, sea, facts = {}, charting, news, base }: Props) {
   const locale = useLocale();
   const [today, setToday] = useState<Date | null>(null);
   const [litGroup, setLitGroup] = useState<string | null>(null);
@@ -189,6 +191,13 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               >
                 {uiT('home2.heroJourneys', locale)}
               </a>
+              {/* kam zlatý štítek vede, aby to nebyla střelba naslepo (2026-12-15, majitel) */}
+              {featuredTrail ? (
+                <span className="hp-hero__today">
+                  {uiT('home2.heroToday', locale)}{' '}
+                  <a href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}>{uiT(featuredTrail.trail.nameKey, locale)}</a>
+                </span>
+              ) : null}
             </p>
             <p className="hp-hero__quiet">
               <a className="hp-hero__atlas" href={withBase(base, '/atlas/')}>
@@ -199,6 +208,9 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                 <span className="hp-hero__random-star" aria-hidden="true" />
                 <span className="hp-hero__random-label">{uiT('home2.random', locale)}</span>
               </button>
+              <a className="hp-hero__atlas" href={withBase(base, '/about/')}>
+                {uiT('footer.aboutProject', locale)}
+              </a>
             </p>
           </div>
         </div>
@@ -400,7 +412,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                     <li key={w.id} style={routeVars(chapterById[w.chapterId]?.accent, chapterById[all[i + 1]?.chapterId]?.accent)}>
                       <a href={withBase(base, `/worlds/${w.id}/`)}>
                         <i aria-hidden="true" />
-                        <span>{t(w.gameTitle, locale)}</span>
+                        <span>{t(w.gameTitle, locale).replace(/(\d) (\d{3})/g, '$1\u00a0$2')}</span>
                       </a>
                     </li>
                   ))}
@@ -430,7 +442,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                       {members.map((w) => (
                         <span key={w.id} style={hueVars(chapterById[w.chapterId]?.accent)}>
                           <i />
-                          {t(w.gameTitle, locale)}
+                          {t(w.gameTitle, locale).replace(/(\d) (\d{3})/g, '$1\u00a0$2')}
                         </span>
                       ))}
                     </span>
@@ -531,14 +543,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               {today ? <DailyMystery catalog={worlds} counts={riddleCounts} locale={locale} base={base} today={today} /> : null}
             </div>
           </div>
-          <NewsRow
-            latest={latestAdded(worlds, 2)}
-            facts={facts}
-            chapterById={chapterById}
-            charting={charting}
-            locale={locale}
-            base={base}
-          />
+          <NewsRow news={news ?? []} charting={charting} locale={locale} base={base} />
         </section>
 
         {/* ---------- Zmapované světy: polička kreseb po archetypech ---------- */}
@@ -745,76 +750,76 @@ function FeaturedDesk({
   );
 }
 
-/** Pod Světem dne: naposledy zmapované světy a co se chystá (postupné odkrývání je důvod se vracet). */
+export type HomeNewsItem = {
+  kind: 'world' | 'journey' | 'essay';
+  title: string;
+  path: string;
+  date: string;
+  /** archetyp u světa */
+  label?: { en: string; cs?: string };
+  accent?: ChapterCardData['accent'];
+  image?: TrailImage | null;
+};
+
+/** Pod Světem dne: tři poslední novinky atlasu (světy, putování, eseje) oddělené svislými linkami;
+    co se chystá a RSS v řádku nad nimi (2026-12-15, majitel). */
 function NewsRow({
-  latest,
-  facts,
-  chapterById,
+  news,
   charting,
   locale,
   base,
 }: {
-  latest: World[];
-  facts: Record<string, HomeWorldFacts>;
-  chapterById: Record<string, ChapterCardData & { index: number }>;
+  news: HomeNewsItem[];
   charting?: { writing: string | null; reveal: string | null };
   locale: Locale;
   base: string;
 }) {
   const date = (iso?: string) =>
     iso ? new Date(`${iso}T12:00:00`).toLocaleDateString(locale === 'en' ? 'en-GB' : 'cs-CZ', { day: 'numeric', month: 'long' }) : '';
-  if (!latest.length && !charting?.writing && !charting?.reveal) return null;
+  if (!news.length) return null;
+  const kindLabel = (item: HomeNewsItem) =>
+    item.kind === 'world' ? (item.label ? t(item.label, locale) : '') : uiT(item.kind === 'journey' ? 'home2.newsJourney' : 'home2.newsEssay', locale);
   return (
     <div className="hp-news">
-      {latest.length ? (
-        <div className="hp-news__new">
-          <p className="hp-news__label">
-            <i className="hp-news__star" aria-hidden="true" />
-            {uiT('home2.newWorld', locale)}
-          </p>
-          <ul className="hp-news__list">
-            {latest.map((w) => {
-              const f = facts[w.id];
-              const ch = chapterById[w.chapterId];
-              const href = withBase(base, `/worlds/${w.id}/`);
-              return (
-                <li key={w.id} style={hueVars(ch?.accent)}>
-                  {f?.image ? <WorldArt image={f.image} href={href} className="hp-news__art" /> : null}
-                  <span className="hp-news__text">
-                    <a className="hp-news__name" href={href}>
-                      {t(w.gameTitle, locale)}
-                    </a>
-                    <span className="hp-news__meta">
-                      {[ch ? t(ch.short ?? ch.title, locale) : '', date(w.addedAt)].filter(Boolean).join(' · ')}
-                    </span>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ) : null}
-      <div className="hp-news__next">
-        {charting?.writing || charting?.reveal ? (
-          <p className="hp-news__label">{uiT('home2.charting', locale)}</p>
-        ) : null}
-        {charting?.writing ? (
-          <p className="hp-news__line">
-            {uiT('about.nextWriting', locale)} <strong>{charting.writing}</strong>.
-          </p>
-        ) : null}
-        {charting?.reveal ? (
-          <p className="hp-news__line">{uiT('about.nextReveal', locale).replace('{date}', date(charting.reveal))}</p>
-        ) : null}
-        <a className="hp-news__rss" href={withBase(base, '/rss.xml')} type="application/rss+xml">
-          {uiT('about.rss', locale)}
-        </a>
+      <div className="hp-news__head">
+        <p className="hp-news__label">
+          <i className="hp-news__star" aria-hidden="true" />
+          {uiT('home2.newsTitle', locale)}
+        </p>
+        <p className="hp-news__next">
+          {charting?.writing ? (
+            <span>
+              {uiT('about.nextWriting', locale)} <strong>{charting.writing}</strong>.
+            </span>
+          ) : null}
+          {charting?.reveal ? <span>{uiT('about.nextReveal', locale).replace('{date}', date(charting.reveal))}</span> : null}
+          <a className="hp-news__rss" href={withBase(base, '/rss.xml')} type="application/rss+xml">
+            {uiT('about.rss', locale)}
+          </a>
+        </p>
       </div>
+      <ul className="hp-news__list">
+        {news.map((item) => {
+          const href = withBase(base, item.path);
+          return (
+            <li key={item.path} style={hueVars(item.accent)} className={item.accent ? undefined : 'is-plain'}>
+              {item.image ? <WorldArt image={item.image} href={href} className="hp-news__art" /> : null}
+              <span className="hp-news__text">
+                <span className="hp-news__meta">{[kindLabel(item), date(item.date)].filter(Boolean).join(' · ')}</span>
+                <a className="hp-news__name" href={href}>
+                  {item.title}
+                </a>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
 
-/** Zmapované světy jako polička: archetyp na řádek, světy jako malé kresby; najetí ukáže jádro vlevo. */
+/** Zmapované světy jako polička: archetyp nad řadou kreseb; najetí ukáže jádro ve lístku nad kresbou,
+    takže se nic nepřeskládá (2026-12-15, majitel: text pod archetypem poskakoval). */
 function Shelf({
   chapters,
   worlds,
@@ -828,52 +833,56 @@ function Shelf({
   locale: Locale;
   base: string;
 }) {
-  const [hover, setHover] = useState<string | null>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [tip, setTip] = useState<{ id: string; x: number; y: number; below: boolean } | null>(null);
+  const show = (id: string, el: HTMLElement) => {
+    const box = boxRef.current;
+    if (!box) return;
+    const r = el.getBoundingClientRect();
+    const b = box.getBoundingClientRect();
+    const half = 160;
+    const x = Math.min(Math.max(r.left + r.width / 2 - b.left, half), b.width - half);
+    // lístek nad kresbou; když by nahoře zajel pod hlavičku webu, pod jménem
+    const below = r.top < 260;
+    setTip({ id, x, y: below ? r.bottom - b.top + 6 : r.top - b.top - 8, below });
+  };
+  const tipWorld = tip ? worlds.find((w) => w.id === tip.id) : undefined;
+  const tipChapter = tipWorld ? chapters.find((c) => c.id === tipWorld.chapterId) : undefined;
   return (
-    <div className="hp-shelf">
+    <div className="hp-shelf" ref={boxRef} onMouseLeave={() => setTip(null)}>
       {chapters.map((chapter) => {
         const items = worlds
           .filter((w) => w.chapterId === chapter.id)
           .sort((a, b) => t(a.gameTitle, locale).localeCompare(t(b.gameTitle, locale), 'cs'));
         if (!items.length) return null;
-        const lit = items.find((w) => w.id === hover);
         return (
           <div key={chapter.id} id={`rejstrik-${chapter.id}`} className="hp-shelf__row" style={hueVars(chapter.accent)}>
-            <div className="hp-shelf__head">
+            <p className="hp-shelf__head">
               <a className="hp-shelf__name" href={withBase(base, `/chapters/${chapter.id}/`)}>
                 {t(chapter.short ?? chapter.title, locale)}
               </a>
               <span className="hp-shelf__count">{items.length}</span>
-              <p className={`hp-shelf__core${lit ? ' is-on' : ''}`} aria-hidden="true">
-                {lit ? (
-                  <>
-                    <span className="hp-shelf__core-name">{t(lit.gameTitle, locale)}</span>
-                    {t(lit.core, locale)}
-                  </>
-                ) : (
-                  t(chapter.thesis, locale)
-                )}
-              </p>
-            </div>
+              <span className="hp-shelf__core">{t(chapter.thesis, locale)}</span>
+            </p>
             <ul className="hp-shelf__items">
               {items.map((w) => {
                 const f = facts[w.id];
                 const href = withBase(base, `/worlds/${w.id}/`);
                 return (
-                  <li
-                    key={w.id}
-                    onMouseEnter={() => setHover(w.id)}
-                    onMouseLeave={() => setHover((cur) => (cur === w.id ? null : cur))}
-                    onFocus={() => setHover(w.id)}
-                    onBlur={() => setHover((cur) => (cur === w.id ? null : cur))}
-                  >
-                    <a className="hp-shelf__item" href={href} title={t(w.core, locale)}>
+                  <li key={w.id}>
+                    <a
+                      className={`hp-shelf__item${tip?.id === w.id ? ' is-lit' : ''}`}
+                      href={href}
+                      onMouseEnter={(e) => show(w.id, e.currentTarget)}
+                      onFocus={(e) => show(w.id, e.currentTarget)}
+                      onBlur={() => setTip((cur) => (cur?.id === w.id ? null : cur))}
+                    >
                       <span className="hp-shelf__art" aria-hidden="true">
                         {f?.image ? (
                           <img src={f.image.src} alt="" loading="lazy" decoding="async" className={f.image.ink ? 'has-ink' : undefined} style={inkStyle(f.image)} />
                         ) : null}
                       </span>
-                      <span className="hp-shelf__title">{t(w.gameTitle, locale).replace(/(\d) (\d{3})/g, "$1\u00a0$2")}</span>
+                      <span className="hp-shelf__title">{t(w.gameTitle, locale).replace(/(\d) (\d{3})/g, '$1\u00a0$2')}</span>
                     </a>
                   </li>
                 );
@@ -882,6 +891,21 @@ function Shelf({
           </div>
         );
       })}
+      {tip && tipWorld ? (
+        <div
+          className={`hp-shelf__tip is-night${tip.below ? ' is-below' : ''}`}
+          style={{ left: tip.x, top: tip.y, ...hueVars(tipChapter?.accent) }}
+          aria-hidden="true"
+        >
+          <span className="hp-shelf__tip-kicker">
+            {[tipChapter ? t(tipChapter.short ?? tipChapter.title, locale) : '', tipWorld.metadata.genreProfile ? t(tipWorld.metadata.genreProfile, locale) : '']
+              .filter(Boolean)
+              .join(' · ')}
+          </span>
+          <strong className="hp-shelf__tip-name">{t(tipWorld.gameTitle, locale)}</strong>
+          <span className="hp-shelf__tip-core">{t(tipWorld.core, locale)}</span>
+        </div>
+      ) : null}
     </div>
   );
 }

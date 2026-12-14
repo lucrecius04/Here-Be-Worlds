@@ -14,6 +14,7 @@ import { scheduledWorlds } from '../lib/worlds';
 import chart from '../../data/meta/sea-chart.json';
 import upcoming from '../../data/meta/upcoming.json';
 import { atlasWorlds } from '../lib/atlas-facts';
+import { feedItems } from '../lib/feed';
 
 const base = import.meta.env.BASE_URL;
 
@@ -61,6 +62,34 @@ const facts = Object.fromEntries(
   ]),
 );
 const charting = { writing: upcoming.next || null, reveal: scheduledWorlds[0]?.publishAt ?? null };
+
+/* Nově v atlasu (2026-12-15, majitel): tři poslední novinky z kanálu RSS, nejen světy; u stejného dne
+   světy podle čísla od nejnovějšího jako bóje Nově zmapováno na Moři. */
+const worldNumber = new Map(published.map((w) => [w.id, w.number]));
+const kindOrder = { world: 0, journey: 1, essay: 2 } as const;
+const news = feedItems()
+  .sort(
+    (a, b) =>
+      b.date.localeCompare(a.date) ||
+      kindOrder[a.kind] - kindOrder[b.kind] ||
+      (worldNumber.get(b.guid.slice(6)) ?? 0) - (worldNumber.get(a.guid.slice(6)) ?? 0),
+  )
+  .slice(0, 3)
+  .map((item) => {
+    const id = item.guid.split(':')[1];
+    const world = item.kind === 'world' ? published.find((w) => w.id === id) : undefined;
+    const chapter = world ? chapterCards.find((c) => c.id === world.chapterId) : undefined;
+    const trail = item.kind === 'journey' ? TRAILS.find((tr) => tr.id === id) : undefined;
+    return {
+      kind: item.kind,
+      title: item.title,
+      path: item.path,
+      date: item.date,
+      label: chapter ? (chapter.short ?? chapter.title) : undefined,
+      accent: chapter?.accent,
+      image: world ? facts[world.id]?.image ?? null : trail ? trailImages(base, trail.id)[0] ?? null : id === 'anatomie-herniho-lore' ? anatomyImage(base) : null,
+    };
+  });
 
 /* Moře světů na titulní straně (2026-12-08, majitel: jeden jazyk, svět je všude ostrov; obloha zůstává v kódu
    skrytá, ukáže ji ?obloha). Polohy, pobřeží, linky hloubky a trasy plaveb jsou stejné jako na Moři světů:
@@ -162,5 +191,5 @@ const seaHero = {
       if (/[?&](theme|trail)=/.test(q)) location.replace(atlasUrl + q + location.hash);
     })();
   </script>
-  <HomeIntro client:load chapters={chapterCards} worlds={published} journeys={journeys} riddleCounts={riddleCounts()} essayImage={anatomyImage(base)} sea={seaHero} facts={facts} charting={charting} base={base.replace(/\/$/, '')} />
+  <HomeIntro client:load chapters={chapterCards} worlds={published} journeys={journeys} riddleCounts={riddleCounts()} essayImage={anatomyImage(base)} sea={seaHero} facts={facts} charting={charting} news={news} base={base.replace(/\/$/, '')} />
 </BaseLayout>

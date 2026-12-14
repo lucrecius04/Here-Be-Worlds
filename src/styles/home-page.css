@@ -2263,8 +2263,8 @@ html[data-theme='dark'] .hp-journey__img img {
 }
 
 .hp-ship {
-  width: 1.7rem;
-  height: 1.7rem;
+  width: 2.5rem;
+  height: 2.5rem;
   flex: none;
   fill: var(--color-ink);
 }
@@ -2305,6 +2305,57 @@ html[data-theme='dark'] .hp-journey__img img {
   font: italic 400 0.9375rem/1.3 var(--font-label);
   letter-spacing: 0;
   text-transform: none;
+}
+
+.hp-journeys__head {
+  align-items: center;
+}
+
+/* méně prázdna pod pásem (2026-12-15, majitel): výzvy hlavního putování sednou na spodek sloupce
+   Další putování, Proplout vpravo stranou od doby čtení */
+.hp-journeys {
+  padding-bottom: 3.25rem;
+}
+
+.hp-journey {
+  display: flex;
+  flex-direction: column;
+}
+
+.hp-journey .hp-journey__go {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.hp-journey__go .hp-journey__sea {
+  margin-left: auto;
+}
+
+.hp-journey-small {
+  padding-bottom: 1.35rem;
+  margin-bottom: 1.35rem;
+}
+
+/* pod zlatým štítkem, kam vede */
+.hp-hero__today {
+  display: block;
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+  margin-top: 0.7rem;
+  font: italic 400 1rem/1.4 var(--font-label);
+  color: rgb(236 232 224 / 0.72);
+}
+
+.hp-hero__today a {
+  color: #f1ece2;
+  text-decoration: none;
+  border-bottom: 1px solid rgb(236 232 224 / 0.35);
+}
+
+.hp-hero__today a:hover,
+.hp-hero__today a:focus-visible {
+  color: #fff;
+  border-bottom-color: var(--mark-glow);
 }
 
 /* další putování: název je odkaz, dole doba čtení a plavba */
@@ -2351,7 +2402,7 @@ html[data-theme='dark'] .hp-journey__img img {
   display: grid;
   grid-template-columns: minmax(0, 0.75fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.25fr);
   gap: 1.5rem 0;
-  margin-top: 3.5rem;
+  margin-top: 2.75rem;
   padding-top: 1.4rem;
 }
 
@@ -2645,23 +2696,30 @@ html[data-theme='dark'] :is(.hp-day__art, .hp-news__art, .hp-shelf__art) img {
   transform: translateX(3px);
 }
 
-/* co je nového: dva naposledy zmapované světy a co se chystá */
+/* Nově v atlasu (2026-12-15, majitel): tři novinky jakéhokoli druhu, větší kresby, svislé linky mezi nimi;
+   co se chystá a RSS v řádku nadpisu, takže vpravo nezůstává prázdný zub. */
 .hp-news {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  gap: 1rem 2rem;
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
+  margin-top: 2rem;
+  padding-top: 1.1rem;
   border-top: 1px solid var(--color-line);
+}
+
+.hp-news__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1.1rem;
 }
 
 .hp-news__label {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin: 0 0 0.75rem;
-  font: italic 400 1rem/1.3 var(--font-label);
-  color: var(--color-ink-muted);
+  margin: 0;
+  font: italic 400 1.0625rem/1.3 var(--font-label);
+  color: var(--color-ink);
 }
 
 .hp-news__star {
@@ -2672,24 +2730,64 @@ html[data-theme='dark'] :is(.hp-day__art, .hp-news__art, .hp-shelf__art) img {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark-glow) 30%, transparent);
 }
 
+.hp-news__next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  font: italic 400 0.9375rem/1.4 var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.hp-news__next strong {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.hp-news__rss {
+  font: 600 0.9375rem/1.3 var(--font-sans);
+  font-style: normal;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.hp-news__rss:hover,
+.hp-news__rss:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .hp-news__list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .hp-news__list li {
-  --hue: var(--hue-l);
+  --hue: var(--hue-l, var(--color-ink-muted));
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.1rem;
+  min-width: 0;
+  padding: 0 1.75rem;
+  border-left: 1px solid var(--color-line);
+}
+
+.hp-news__list li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.hp-news__list li:last-child {
+  padding-right: 0;
 }
 
 html[data-theme='dark'] .hp-news__list li {
-  --hue: var(--hue-d);
+  --hue: var(--hue-d, var(--color-ink-muted));
 }
 
 .hp-news__art {
@@ -2697,21 +2795,22 @@ html[data-theme='dark'] .hp-news__list li {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 5.5rem;
-  height: 4.75rem;
+  width: 10rem;
+  height: 7.5rem;
 }
 
 .hp-news__text {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.25rem;
   min-width: 0;
 }
 
 .hp-news__name {
-  font: 600 1.375rem/1.15 var(--font-display);
+  font: 600 1.4375rem/1.15 var(--font-display);
   color: var(--color-ink);
   text-decoration: none;
+  text-wrap: balance;
 }
 
 .hp-news__name:hover,
@@ -2724,41 +2823,15 @@ html[data-theme='dark'] .hp-news__list li {
   color: var(--hue);
 }
 
-.hp-news__line {
-  margin: 0 0 0.5rem;
-  font: 400 1.0625rem/1.45 var(--font-text);
-}
-
-.hp-news__rss {
-  display: inline-block;
-  margin-top: 0.25rem;
-  font: 600 0.9375rem/1.3 var(--font-sans);
-  color: var(--color-accent);
-  text-decoration: none;
-}
-
-.hp-news__next {
-  align-self: end;
-}
-
-.hp-news__rss:hover,
-.hp-news__rss:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-/* ---------- Zmapované světy: polička kreseb ---------- */
+/* ---------- Zmapované světy: polička kreseb (2026-12-15: archetyp nad řadou, větší kresby, jádro v lístku) ---------- */
 .hp-shelf {
-  display: grid;
-  gap: 0;
+  position: relative;
+  min-width: 0;
 }
 
 .hp-shelf__row {
   --hue: var(--hue-l);
-  display: grid;
-  grid-template-columns: 13.5rem minmax(0, 1fr);
-  gap: 1rem 2rem;
-  padding: 1.25rem 0 1.35rem;
+  padding: 1.35rem 0 1.5rem;
   border-top: 1px solid var(--color-line);
 }
 
@@ -2768,17 +2841,22 @@ html[data-theme='dark'] .hp-shelf__row {
 
 .hp-shelf__row:first-child {
   border-top: 0;
-  padding-top: 0;
+  padding-top: 0.25rem;
 }
 
 .hp-shelf__head {
-  position: relative;
-  padding-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  margin: 0 0 1rem;
+  padding-top: 0.55rem;
   border-top: 3px solid var(--hue);
+  max-width: max-content;
 }
 
 .hp-shelf__name {
-  font: 600 1.375rem/1.15 var(--font-display);
+  font: 600 1.4375rem/1.15 var(--font-display);
   color: var(--hue);
   text-decoration: none;
 }
@@ -2790,34 +2868,20 @@ html[data-theme='dark'] .hp-shelf__row {
 }
 
 .hp-shelf__count {
-  margin-left: 0.5rem;
   font: 400 0.875rem var(--font-mono);
   color: var(--color-ink-muted);
 }
 
 .hp-shelf__core {
-  margin: 0.55rem 0 0;
-  font: italic 400 0.9375rem/1.45 var(--font-label);
+  margin-left: 0.9rem;
+  font: italic 400 1rem/1.4 var(--font-label);
   color: var(--color-ink-muted);
-  text-wrap: pretty;
-}
-
-.hp-shelf__core.is-on {
-  color: var(--color-ink);
-}
-
-.hp-shelf__core-name {
-  display: block;
-  margin-bottom: 0.15rem;
-  font: 600 1rem/1.25 var(--font-display);
-  font-style: normal;
-  color: var(--color-ink);
 }
 
 .hp-shelf__items {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr));
-  gap: 1.1rem 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
+  gap: 1.4rem 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2827,7 +2891,7 @@ html[data-theme='dark'] .hp-shelf__row {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.45rem;
   color: var(--color-ink);
   text-decoration: none;
 }
@@ -2837,29 +2901,73 @@ html[data-theme='dark'] .hp-shelf__row {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 5.6rem;
+  height: 8rem;
 }
 
 .hp-shelf__item:hover .hp-shelf__art img,
-.hp-shelf__item:focus-visible .hp-shelf__art img {
-  transform: scale(1.06);
+.hp-shelf__item:focus-visible .hp-shelf__art img,
+.hp-shelf__item.is-lit .hp-shelf__art img {
+  transform: scale(1.05);
 }
 
 .hp-shelf__title {
   max-width: 100%;
-  font: 500 0.875rem/1.25 var(--font-sans);
+  font: 500 0.9375rem/1.25 var(--font-sans);
   text-align: center;
   overflow-wrap: anywhere;
 }
 
 .hp-shelf__item:hover .hp-shelf__title,
-.hp-shelf__item:focus-visible .hp-shelf__title {
+.hp-shelf__item:focus-visible .hp-shelf__title,
+.hp-shelf__item.is-lit .hp-shelf__title {
   color: var(--color-accent);
 }
 
-/* ---------- Který svět je tvůj?: kompas pod noční kapitolou ---------- */
+/* lístek s jádrem: leží nad stránkou, nic neodsouvá */
+.hp-shelf__tip {
+  position: absolute;
+  z-index: 5;
+  width: 20rem;
+  padding: 0.85rem 1.05rem 0.95rem;
+  background: var(--night-band, #161f36);
+  border-top: 3px solid var(--hue-d, var(--mark-glow));
+  color: #ece8e0;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  box-shadow: 0 10px 28px rgb(13 19 36 / 0.28);
+}
+
+.hp-shelf__tip.is-below {
+  transform: translate(-50%, 0);
+}
+
+.hp-shelf__tip-kicker {
+  display: block;
+  font: italic 400 0.875rem/1.3 var(--font-label);
+  color: var(--hue-d, #c9c4ba);
+}
+
+.hp-shelf__tip-name {
+  display: block;
+  margin: 0.15rem 0 0.3rem;
+  font: 600 1.25rem/1.15 var(--font-display);
+}
+
+.hp-shelf__tip-core {
+  display: block;
+  font: italic 400 1rem/1.42 var(--font-display);
+  color: #d9d4ca;
+}
+
+/* ---------- Který svět je tvůj?: volič vlevo, tři pevná místa vpravo (2026-12-15) ---------- */
 .hp-compass .compass--open {
   margin: 0;
+}
+
+.compass--bare .compass__grid {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  align-items: stretch;
 }
 
 .compass__pick {
@@ -2875,16 +2983,67 @@ html[data-theme='dark'] .compass__pick {
   border-color: color-mix(in srgb, var(--color-ink) 22%, var(--color-band));
 }
 
-.compass__results.is-empty {
+.compass--bare .compass__slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto;
   border-top: 0;
 }
 
-.compass__empty {
-  margin: 0;
-  max-width: 28rem;
-  padding-top: 0.5rem;
-  font: italic 400 1.125rem/1.5 var(--font-label);
+.compass--bare .compass__empty {
+  grid-column: 1 / -1;
+  margin: 0 0 0.9rem;
+  max-width: none;
+  padding: 0;
+  font: italic 400 1.0625rem/1.45 var(--font-label);
   color: var(--color-ink-muted);
+}
+
+.compass--bare .compass__slots:not(.is-empty) .compass__card {
+  grid-row: 1 / 3;
+}
+
+.compass--bare .compass__card {
+  padding: 0.85rem 1.5rem 0.9rem;
+  border-bottom: 0;
+  border-left: 1px solid var(--color-line);
+  border-top: 3px solid var(--color-line);
+}
+
+.compass--bare .compass__card:first-of-type {
+  border-left: 0;
+}
+
+.compass--bare .compass__card:not(.is-ghost):first-of-type {
+  border-top-color: var(--color-accent);
+}
+
+.compass--bare .compass__card .compass__core {
+  -webkit-line-clamp: 4;
+}
+
+.compass--bare .compass__card.is-ghost {
+  border-top-style: dotted;
+}
+
+.compass__ghost {
+  display: block;
+  margin-top: 0.6rem;
+  height: 1.375rem;
+  background: repeating-linear-gradient(-45deg, var(--color-line) 0 1px, transparent 1px 7px);
+  opacity: 0.8;
+}
+
+.compass--bare .compass__links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin: 0.75rem 0 0;
+}
+
+.compass--bare .compass__links .compass__compare {
+  margin: 0;
 }
 
 /* ---------- tablet ---------- */
@@ -2914,13 +3073,27 @@ html[data-theme='dark'] .compass__pick {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hp-today,
-  .hp-news {
+  .hp-today {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hp-shelf__row {
-    grid-template-columns: 10rem minmax(0, 1fr);
+  .hp-news__art {
+    width: 6rem;
+    height: 5.5rem;
+  }
+
+  .hp-news__list li {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 1.1rem;
+  }
+
+  .compass--bare .compass__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compass__pick {
+    max-width: none;
   }
 }
 
@@ -3002,14 +3175,51 @@ html[data-theme='dark'] .compass__pick {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .hp-news__list li,
+  .hp-news__list li:first-child {
+    flex-direction: row;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .hp-news__list li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .hp-news__art {
+    width: 6.5rem;
+    height: 5.75rem;
+  }
+
   /* polička: archetyp nad řadou kreseb posuvnou do strany */
   .hp-shelf__row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.6rem;
     padding: 1rem 0;
   }
 
-  .hp-shelf__core {
+  .hp-shelf__core,
+  .hp-shelf__tip {
+    display: none;
+  }
+
+  /* kompas: tři místa pod voličem pod sebou */
+  .compass--bare .compass__slots {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .compass--bare .compass__slots:not(.is-empty) .compass__card {
+    grid-row: auto;
+  }
+
+  .compass--bare .compass__card {
+    padding: 0.75rem 0;
+    border-left: 0;
+  }
+
+  .compass--bare .compass__slots.is-empty .compass__card {
     display: none;
   }
 
@@ -3029,12 +3239,12 @@ html[data-theme='dark'] .compass__pick {
 
   .hp-shelf__items li {
     flex: none;
-    width: 6.25rem;
+    width: 7.5rem;
     scroll-snap-align: start;
   }
 
   .hp-shelf__art {
-    height: 5rem;
+    height: 6.5rem;
   }
 
   .compass__pick {
