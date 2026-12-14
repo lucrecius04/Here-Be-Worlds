@@ -4296,3 +4296,31 @@ html[data-theme='dark'] .nv-compass__list li {
   stroke: color-mix(in srgb, var(--color-ink) 32%, transparent);
   stroke-dasharray: 1.5 2.5;
 }
+
+/* ---------- Noční kapitoly Poetika archetypů a Podpis světů (2026-12-14, majitel) ----------
+   Nadpis oddílu jako noční pás přes celou šířku okna, stejně jako kapitoly ostatních stránek.
+   Jen na obrazovce, v tisku zůstává tušová linka. */
+@media screen {
+  .nv-archs:has(> .is-night),
+  .nv-worlds:has(> .is-night) {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .nv-archs__title.is-night,
+  .nv-worlds__head.is-night {
+    margin-bottom: 2.25rem;
+    padding: 1.6rem 0 1.5rem;
+    background: var(--night-band);
+    box-shadow: 0 0 0 100vmax var(--night-band);
+    clip-path: inset(0 -100vmax);
+  }
+}
+
+@media screen and (max-width: 720px) {
+  .nv-archs__title.is-night,
+  .nv-worlds__head.is-night {
+    margin-bottom: 1.5rem;
+    padding: 1.2rem 0 1.1rem;
+  }
+}

@@ -387,9 +387,9 @@
     visibility: hidden;
   }
 
-  /* verdikt na papíře: silná tušová linka, znak a stupeň, žádná noc */
-  .cmp-kin__verdict.is-night,
-  .cmp-kin__verdict.is-night.is-pair {
+  /* verdikt na papíře: silná tušová linka, znak a stupeň, bez podbarvení */
+  .cmp-kin__verdict.is-meet,
+  .cmp-kin__verdict.is-meet.is-pair {
     --color-ink: #111;
     --color-ink-muted: #55524c;
     --color-line: #c9c4ba;

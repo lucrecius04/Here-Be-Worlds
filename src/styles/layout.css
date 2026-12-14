@@ -891,7 +891,7 @@ body:has(.world-card--page) .site-main {
    Třída .is-night přepne uvnitř barvy na noční; titulní list .page-band.is-night má noční plochu
    až pod hlavičku webu. Ve světlém motivu je noc stejná jako hlavička webu, v tmavém o stupeň
    světlejší než stránka (majitel: tmavší než stránka bylo moc tmavé). Jen na obrazovce, tisk zůstává papír a tuš.
-   Zatím Galerie triád, Hlubina času a Teoretické zázemí. */
+   Platí na všech stránkách s pásem hlavičky kromě stránky světa. */
 :root {
   --night-band: var(--color-night);
 }
@@ -901,8 +901,7 @@ body:has(.world-card--page) .site-main {
 }
 
 @media screen {
-  /* verdikt Srovnání má vlastní noční třídu se stejným jménem a vlastními barvami */
-  .is-night:not(.cmp-kin__verdict) {
+  .is-night {
     --color-ink: var(--color-night-ink);
     --color-ink-muted: #a3aabb;
     --color-line: color-mix(in srgb, var(--color-night-ink) 16%, var(--night-band));
@@ -921,7 +920,7 @@ body:has(.world-card--page) .site-main {
     color: var(--color-ink);
   }
 
-  .is-night:not(.cmp-kin__verdict) [style*='--hue-l'] {
+  .is-night [style*='--hue-l'] {
     --hue: var(--hue-d);
   }
 

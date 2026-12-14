@@ -1473,7 +1473,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
 
       {/* ---------- Poetika archetypů (druhé kolo rozboru, B1) ---------- */}
       <section className="nv-archs" id={ARCH_ID} aria-labelledby={`${ARCH_ID}-h`}>
-        <h2 className="nv-archs__title" id={`${ARCH_ID}-h`}>
+        <h2 className="nv-archs__title is-night" id={`${ARCH_ID}-h`}>
           {uiT('narrPage.archsTitle', locale)}
         </h2>
         <ul className="nv-archs__list">
@@ -1520,7 +1520,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
 
       {/* ---------- Podpis světů ---------- */}
       <section className="nv-worlds" id={WORLDS_ID} aria-labelledby={`${WORLDS_ID}-h`}>
-        <div className="nv-worlds__head">
+        <div className="nv-worlds__head is-night">
           <h2 className="nv-worlds__title" id={`${WORLDS_ID}-h`}>
             {uiT('narrPage.worldsTitle', locale)}
           </h2>

@@ -2921,90 +2921,71 @@ html[data-theme='dark'] .cmp-sea__mine text {
   }
 }
 
-/* --- Dávka A (2026-12-04, druhé kolo): pás příbuznosti jako noc, Pojí je · Dělí je, drobnosti ---------------
-   Pás verdiktu je nejdůležitější místo stránky: v obou motivech noční obloha (jako noční pás titulní strany),
-   z boků do ní prosvítají barvy obou světů, kruhy znaku na ní září. Uvnitř pásu se přepnou barvy na noční,
-   takže dvojice u tří světů, nápověda i pruh stupně fungují beze změny. */
-.cmp-kin__verdict.is-night {
-  --color-ink: var(--color-night-ink);
-  --color-ink-muted: var(--color-night-muted);
-  --color-line: color-mix(in srgb, var(--color-night-ink) 20%, transparent);
-  --color-accent: var(--color-night-accent);
-  --color-band: color-mix(in srgb, var(--color-night-ink) 9%, var(--color-night));
-  --cmp-panel-bg: var(--color-night);
-  padding-top: 2rem;
-  padding-bottom: 2.1rem;
-  border-top: 0;
-  color: var(--color-ink);
+/* --- Verdikt jako setkání dvou světů (2026-12-14, majitel: hlavička Srovnání je teď noční, verdikt jinak) ---
+   Pás verdiktu leží na papíře panelu: nahoře dvojitá linka jako rám staré mapy (silná tuš + tenká),
+   dole tenká linka. Podklad navazuje na spisy nad ním: barva prvního světa zleva, druhého zprava,
+   uprostřed se potkají za znakem. Znak je větší, kruhy plné barvy, stupeň velkou Brygadou. */
+.cmp-kin__verdict.is-meet {
+  --meet-a: color-mix(in srgb, var(--emb-a) 15%, var(--cmp-panel-bg));
+  --meet-b: color-mix(in srgb, var(--emb-b) 15%, var(--cmp-panel-bg));
+  padding-top: 2.4rem;
+  padding-bottom: 2.3rem;
+  border-top: 3px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
   background:
-    radial-gradient(circle at 4% 88%, rgba(236, 232, 224, 0.55) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 18% 78%, rgba(236, 232, 224, 0.35) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 27% 9%, rgba(236, 232, 224, 0.4) 0 0.8px, transparent 1.4px),
-    radial-gradient(circle at 46% 86%, rgba(236, 232, 224, 0.3) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 63% 18%, rgba(236, 232, 224, 0.45) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 74% 70%, rgba(236, 232, 224, 0.35) 0 0.8px, transparent 1.4px),
-    radial-gradient(circle at 86% 30%, rgba(229, 190, 126, 0.6) 0 1.1px, transparent 1.8px),
-    radial-gradient(circle at 94% 82%, rgba(236, 232, 224, 0.4) 0 1px, transparent 1.6px),
-    var(--color-night);
+    linear-gradient(var(--color-ink), var(--color-ink)) 0 5px / 100% 1px no-repeat,
+    var(--cmp-panel-bg);
 }
 
-.cmp-kin__verdict.is-night.is-pair {
+html[data-theme='dark'] .cmp-kin__verdict.is-meet {
+  --meet-a: color-mix(in srgb, var(--emb-a) 24%, var(--cmp-panel-bg));
+  --meet-b: color-mix(in srgb, var(--emb-b) 24%, var(--cmp-panel-bg));
+}
+
+.cmp-kin__verdict.is-meet.is-pair {
   background:
-    radial-gradient(circle at 4% 88%, rgba(236, 232, 224, 0.55) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 18% 78%, rgba(236, 232, 224, 0.35) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 27% 9%, rgba(236, 232, 224, 0.4) 0 0.8px, transparent 1.4px),
-    radial-gradient(circle at 46% 86%, rgba(236, 232, 224, 0.3) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 63% 18%, rgba(236, 232, 224, 0.45) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 74% 70%, rgba(236, 232, 224, 0.35) 0 0.8px, transparent 1.4px),
-    radial-gradient(circle at 86% 30%, rgba(229, 190, 126, 0.6) 0 1.1px, transparent 1.8px),
-    radial-gradient(circle at 94% 82%, rgba(236, 232, 224, 0.4) 0 1px, transparent 1.6px),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--emb-a) 22%, transparent),
-      transparent 38%,
-      transparent 62%,
-      color-mix(in srgb, var(--emb-b) 22%, transparent)
-    ),
-    var(--color-night);
+    linear-gradient(var(--color-ink), var(--color-ink)) 0 5px / 100% 1px no-repeat,
+    radial-gradient(ellipse 22rem 9rem at calc(var(--cmp-label-w) + var(--cmp-panel-pad) + 8rem) 50%, color-mix(in srgb, var(--meet-a) 50%, var(--meet-b)), transparent 70%),
+    linear-gradient(90deg, var(--meet-a), var(--meet-b));
 }
 
-.cmp-kin__verdict.is-night .cmp-kin__kicker {
-  color: var(--color-night-kicker);
+.cmp-kin__verdict.is-meet .cmp-kin__kicker {
+  color: var(--color-gold-ink);
 }
 
-.cmp-kin__verdict.is-night .cmp-emblem--lg {
-  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--color-night-ink) 22%, transparent));
+.cmp-kin__verdict.is-meet .cmp-emblem--lg {
+  width: 12rem;
 }
 
-.cmp-kin__verdict.is-night .cmp-emblem circle {
-  mix-blend-mode: screen;
-  stroke-width: 2.4;
+.cmp-kin__verdict.is-meet .cmp-emblem--lg circle {
+  stroke-width: 2.6;
 }
 
-.cmp-kin__verdict.is-night .cmp-emblem__a {
-  fill: color-mix(in srgb, var(--emb-a) 42%, transparent);
+.cmp-kin__verdict.is-meet .cmp-emblem--lg .cmp-emblem__a {
+  fill: color-mix(in srgb, var(--emb-a) 40%, transparent);
 }
 
-.cmp-kin__verdict.is-night .cmp-emblem__b {
-  fill: color-mix(in srgb, var(--emb-b) 42%, transparent);
+.cmp-kin__verdict.is-meet .cmp-emblem--lg .cmp-emblem__b {
+  fill: color-mix(in srgb, var(--emb-b) 40%, transparent);
 }
 
-.cmp-kin__verdict.is-night .cmp-verdict__grade {
-  font-size: clamp(2.4rem, 4.8vw, 3.6rem);
+.cmp-kin__verdict.is-meet .cmp-verdict {
+  gap: 2.5rem;
 }
 
-.cmp-kin__verdict.is-night .cmp-pair:not(.is-on) .cmp-emblem {
-  opacity: 0.7;
+.cmp-kin__verdict.is-meet .cmp-verdict__grade {
+  font-size: clamp(2.6rem, 5vw, 3.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-/* dvojice u tří světů: na noci vybraná dvojice zlatou linkou vlevo */
-.cmp-kin__verdict.is-night .cmp-pair.is-on {
-  border-left-color: var(--color-night-kicker);
-  background: color-mix(in srgb, var(--color-night-ink) 10%, var(--color-night));
+/* dvojice u tří světů: vybraná dvojice zlatou linkou vlevo */
+.cmp-kin__verdict.is-meet .cmp-pair.is-on {
+  border-left-color: var(--color-gold-ink);
 }
 
-.cmp-kin__verdict.is-night .cmp-pair.is-on::after {
-  color: var(--color-night-kicker);
+.cmp-kin__verdict.is-meet .cmp-pair.is-on::after {
+  color: var(--color-gold-ink);
 }
 
 /* Pojí je · Dělí je */
@@ -3137,9 +3118,21 @@ html[data-theme='dark'] .cmp-sea__mine text {
     display: none;
   }
 
-  .cmp-kin__verdict.is-night {
-    padding-top: 1.4rem;
-    padding-bottom: 1.5rem;
+  .cmp-kin__verdict.is-meet {
+    padding-top: 1.6rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .cmp-kin__verdict.is-meet .cmp-emblem--lg {
+    width: 6rem;
+  }
+
+  .cmp-kin__verdict.is-meet .cmp-verdict {
+    gap: 1.1rem;
+  }
+
+  .cmp-kin__verdict.is-meet .cmp-verdict__grade {
+    font-size: clamp(2rem, 9vw, 2.5rem);
   }
 
   .cmp-verdict__bonds {
