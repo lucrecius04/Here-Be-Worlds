@@ -4335,3 +4335,28 @@ html[data-theme='dark'] .nv-compass__list li {
   min-width: 0;
   max-width: 100%;
 }
+
+/* List poetiky světa: hlava jako noční titulní list (2026-12-14, majitel) */
+@media screen {
+  .ns-head.is-night {
+    --nv-hue: var(--nv-hue-d, var(--color-night-kicker));
+    background: var(--night-band);
+    border-top-color: var(--nv-hue);
+  }
+
+  .ns-head.is-night .nv-sig path {
+    stroke: color-mix(in srgb, var(--color-night-ink) 22%, transparent);
+  }
+
+  .ns-head.is-night .nv-sig path.is-on {
+    stroke: var(--nv-hue);
+  }
+
+  .ns-close {
+    color: var(--color-night-soft);
+  }
+
+  .ns-close:hover {
+    color: #fff;
+  }
+}

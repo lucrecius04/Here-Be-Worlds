@@ -1005,7 +1005,7 @@ function WorldPanel({
   };
   return (
     <div className="dt-world" style={hue(world.accent)}>
-      <div className="dt-world__top">
+      <div className="dt-world__top is-night">
       <div className="dt-world__head">
         <p className="dt-panel__kicker">{chapter ? t(chapter.short, locale) : ''}</p>
         {pinned ? (

@@ -2980,3 +2980,20 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     font-size: clamp(2.2rem, 3.2vw, 2.9rem);
   }
 }
+
+/* List triády světa: hlava jako noční titulní list (2026-12-14, jako list poetiky a průřez v Hlubině) */
+@media screen {
+  .ts-head.is-night {
+    --tg-hue: var(--tg-hue-d, var(--color-night-kicker));
+    background: var(--night-band);
+    border-top-color: var(--tg-hue);
+  }
+
+  .ts-close {
+    color: var(--color-night-soft);
+  }
+
+  .ts-close:hover {
+    color: #fff;
+  }
+}

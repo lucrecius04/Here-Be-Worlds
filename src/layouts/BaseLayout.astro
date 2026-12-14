@@ -121,20 +121,19 @@ const published = worlds
     <main class="site-main" id="obsah" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter client:load base={base} count={published.length} chapters={chapters.map((c) => ({ id: c.id, title: c.title }))} />
+    <SiteFooter client:load base={base} count={published.length} chapters={chapters.map((c) => ({ id: c.id, title: c.title, short: c.short }))} />
     <button type="button" class="to-top" hidden data-cs={uiT('nav.toTop', 'cs')} data-en={uiT('nav.toTop', 'en')} aria-label={uiT('nav.toTop', 'cs')}>
       <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </button>
     <script is:inline>
-      /* Zpět nahoru (2026-12-14): jen na dlouhých stránkách (aspoň čtyři obrazovky) a až po
-         půldruhé obrazovce posunu. */
+      /* Zpět nahoru (2026-12-14): na stránkách delších než dvě a půl obrazovky, po první obrazovce posunu. */
       (function () {
         var btn = document.querySelector('.to-top');
         if (!btn) return;
         var on = false;
         function check() {
           var h = window.innerHeight;
-          var next = document.documentElement.scrollHeight > h * 4 && window.scrollY > h * 1.5;
+          var next = document.documentElement.scrollHeight > h * 2.5 && window.scrollY > h;
           if (next === on) return;
           on = next;
           if (on) {

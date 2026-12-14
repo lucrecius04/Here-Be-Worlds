@@ -74,7 +74,7 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
         <button type="button" className="ts-close" onClick={onClose} aria-label={uiT('triads.sheetClose', locale)}>
           ×
         </button>
-        <div className="ts-head">
+        <div className="ts-head is-night">
           <p className="ts-kicker">
             {chapter ? t(chapter.title, locale) : null}
             {world.profile ? <> · {t(world.profile, locale)}</> : null}

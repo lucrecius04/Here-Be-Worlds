@@ -2296,3 +2296,26 @@ polygon.dt-crack {
     display: none;
   }
 }
+
+/* Průřez světa (2026-12-14, majitel): hlava jako noční titulní list a panel nad pásy kapitol
+   (noční pásy Jak velký kus dějin hraješ a Na naší časové ose ho dřív překrývaly). */
+.dt-panel {
+  position: sticky;
+  z-index: 6;
+  background: var(--color-paper);
+}
+
+@media screen {
+  .dt-world__top.is-night {
+    --dt-hue: var(--dt-hue-d, var(--color-night-kicker));
+    background: var(--night-band);
+  }
+
+  .dt-world__top.is-night .dt-panel__kicker {
+    color: var(--dt-hue);
+  }
+
+  .dt-world__top.is-night .dt-world__close {
+    color: var(--color-night-soft);
+  }
+}

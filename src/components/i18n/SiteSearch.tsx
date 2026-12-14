@@ -278,7 +278,7 @@ export default function SiteSearch({ base }: Props) {
   const panel = open ? (
     <div className="ss" style={{ '--ss-top': `${top}px` } as CSSProperties}>
       <div className="ss__backdrop" onClick={close} aria-hidden="true" />
-      <div className="ss__panel" role="dialog" aria-modal="true" aria-label={uiT('siteSearch.label', locale)}>
+      <div className="ss__panel is-night" role="dialog" aria-modal="true" aria-label={uiT('siteSearch.label', locale)}>
         <div className="ss__inner">
           <div className="ss__field">
             <SearchIcon className="ss__icon" />
@@ -298,8 +298,9 @@ export default function SiteSearch({ base }: Props) {
               onKeyDown={onInputKey}
             />
             <button type="button" className="ss__close" onClick={close}>
-              <span className="ss__close-key">Esc</span>
+              <span className="ss__close-x" aria-hidden="true">×</span>
               <span className="ss__close-word">{uiT('siteSearch.close', locale)}</span>
+              <kbd className="ss__close-key" aria-hidden="true">Esc</kbd>
             </button>
           </div>
 

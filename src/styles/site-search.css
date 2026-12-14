@@ -530,3 +530,89 @@ html[data-theme='dark'] .ss__panel {
 .ss-text__where {
   font-size: 0.9075rem;
 }
+
+/* Panel hledání jako noc hlavičky (2026-12-14, majitel): stejná noc jako panel Prozkoumat,
+   zlatá linka pod polem; barvy uvnitř přepíná .is-night (layout.css). */
+@media screen {
+  .ss__panel.is-night,
+  html[data-theme='dark'] .ss__panel.is-night {
+    background: var(--night-band);
+    border-top: 1px solid var(--color-night-line);
+    border-bottom: 1px solid var(--color-night-edge);
+  }
+
+  .ss__panel.is-night .ss__field {
+    border-bottom-color: var(--color-night-kicker);
+  }
+
+  .ss__panel.is-night .ss__icon {
+    color: var(--color-night-kicker);
+  }
+
+  .ss__panel.is-night .ss-item__dot {
+    --hue: var(--hue-d);
+  }
+}
+
+/* Zavřít v duchu atlasu: křížek, slovo kurzívou textového písma a klávesa Esc jako drobná klávesa */
+.ss__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0 0.3rem 0.5rem;
+  border: 0;
+  background: none;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.ss__close-x {
+  font: 300 1.6rem/1 var(--font-sans);
+  font-style: normal;
+  margin-top: -0.1rem;
+}
+
+.ss__close-word {
+  display: inline;
+}
+
+.ss__close-key {
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--color-line);
+  font: 0.6875rem var(--font-mono);
+  font-style: normal;
+  color: var(--color-ink-muted);
+}
+
+.ss__close:hover,
+.ss__close:focus-visible {
+  color: var(--color-ink);
+}
+
+.ss__close:hover .ss__close-x,
+.ss__close:focus-visible .ss__close-x {
+  color: var(--color-night-kicker);
+}
+
+.ss__hint {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 720px), (max-height: 540px) and (pointer: coarse) {
+  .ss__close {
+    color: var(--color-ink);
+  }
+
+  .ss__close-key {
+    display: none;
+  }
+}

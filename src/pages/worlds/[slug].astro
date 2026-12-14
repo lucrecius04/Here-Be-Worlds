@@ -57,7 +57,7 @@ const chronicleRelatives = related.flatMap((r) => {
   const accent = chapters.find((c) => c.id === w.chapterId)?.accent ?? { light: 'currentColor', dark: 'currentColor' };
   return [{ id: w.id, title: w.gameTitle, chronicle: w.chronicleTitle, level: r.level as number, accent }];
 }).slice(0, 3);
-const chapterAccents = Object.fromEntries(chapters.map((c) => [c.id, { ...c.accent, title: c.title }]));
+const chapterAccents = Object.fromEntries(chapters.map((c) => [c.id, { ...c.accent, title: c.title, short: c.short }]));
 
 // Putování, kterými svět prochází (záložka Putování): trasa světů v barvách archetypů.
 const accentOf = (id: string) => chapters.find((c) => c.id === id)?.accent ?? { light: 'currentColor', dark: 'currentColor' };

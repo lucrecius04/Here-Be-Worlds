@@ -596,6 +596,7 @@ export const ui: Record<Locale, UiTree> = {
     footer: {
       tagline: 'Atlas herních vesmírů',
       explore: 'Prozkoumat',
+      paths: 'Cesty atlasem',
       chapters: 'Archetypy',
       about: 'O atlasu',
       aboutProject: 'O atlasu',
@@ -2241,6 +2242,7 @@ Ber prosím tento atlas jako skromnou poctu všem scenáristům, designérům a 
     footer: {
       tagline: 'An atlas of game universes',
       explore: 'Explore',
+      paths: 'Ways through the atlas',
       chapters: 'Archetypes',
       about: 'About',
       aboutProject: 'About the atlas',

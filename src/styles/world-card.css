@@ -4239,3 +4239,13 @@ html[data-theme='dark'] .world-card--page {
     right: 1rem;
   }
 }
+
+/* Příbuzenstvo: archetyp · profil archetypu v barvě archetypu (2026-12-14, majitel) */
+.related-worlds__genre {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hue);
+}

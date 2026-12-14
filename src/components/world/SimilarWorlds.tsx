@@ -6,7 +6,7 @@ import { withBase } from '../../lib/base-url';
 import type { KinDot, SeaView } from '../../lib/world-visuals';
 import { KinPair, KinRow, KinSea } from './KinVisuals';
 
-export type ChapterAccentMap = Record<string, { light: string; dark: string; title?: LocalizedString }>;
+export type ChapterAccentMap = Record<string, { light: string; dark: string; title?: LocalizedString; short?: LocalizedString }>;
 
 /** Pouto dvojice: čeho se týká (pilíř nebo přesnější úvod) a co světy sdílejí či v čem se rozcházejí. */
 type Tie = { label: LocalizedString; text: LocalizedString };
@@ -73,7 +73,11 @@ export default function SimilarWorlds({ items, sourceId, base = '', chapterAccen
           const inner = (
             <>
               <span className="related-worlds__meta">
-                <span>{accent?.title ? t(accent.title, locale) : ''}</span>
+                {/* archetyp · profil archetypu v barvě archetypu (2026-12-14, majitel) */}
+                <span className="related-worlds__genre">
+                  {accent ? t(accent.short ?? accent.title ?? { en: '' }, locale) : ''}
+                  {item.genreProfile ? <> · {t(item.genreProfile, locale)}</> : null}
+                </span>
                 {item.level ? (
                   <span className="related-worlds__kin">
                     <KinPair level={item.level} a={selfAccent} b={accent} />

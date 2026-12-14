@@ -1532,3 +1532,84 @@ body:has(.world-card--page) .site-main {
     display: none;
   }
 }
+
+/* Patička v pěti sloupcích (2026-12-14, majitel): znak, Cesty atlasem, Prozkoumat, Archetypy pod sebou, O atlasu */
+.site-footer__inner {
+  grid-template-columns: minmax(11rem, 15rem) repeat(4, auto);
+  column-gap: 2.5rem;
+}
+
+@media (max-width: 1000px) {
+  .site-footer__inner {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+    margin-bottom: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 1.5rem;
+  }
+}
+
+/* Jsi tady, zřetelněji (2026-12-14, majitel ho nenašel): místo podtržení zlatý proužek u spodního
+   okraje hlavičky pod položkou, jako záložka. Na telefonu v menu zůstává podtržení. */
+@media (min-width: 721px) {
+  .site-header .site-nav > a,
+  .site-nav__explore {
+    position: relative;
+  }
+
+  .site-header .site-nav > a.is-current,
+  .site-nav__explore.is-current {
+    text-decoration-line: none;
+  }
+
+  .site-header .site-nav > a.is-current::after,
+  .site-nav__explore.is-current::after {
+    content: '';
+    position: absolute;
+    left: -0.15rem;
+    right: -0.15rem;
+    bottom: calc((100% - var(--site-header-height)) / 2);
+    height: 3px;
+    background: var(--color-night-kicker);
+  }
+}
+
+@media (max-width: 720px), (max-height: 540px) and (pointer: coarse) {
+  .site-header .site-nav > a.is-current::after,
+  .site-nav__explore.is-current::after {
+    display: none;
+  }
+
+  .site-menu .site-nav > a.is-current {
+    text-decoration-line: underline;
+  }
+}
+
+/* Zpět nahoru zřetelněji (2026-12-14, majitel ho nenašel): noční kruh se zlatou šipkou jako hlavička webu */
+.to-top {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--color-night-edge);
+  background: var(--color-night);
+  color: var(--color-night-kicker);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-paper) 70%, transparent);
+}
+
+.to-top svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.to-top:hover {
+  border-color: var(--color-night-kicker);
+  color: #fff;
+}

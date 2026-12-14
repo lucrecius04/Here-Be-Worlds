@@ -7,12 +7,7 @@ import { EXPLORE_VIEWS } from './site-nav';
 
 /* Počet světů a jména archetypů posílá BaseLayout při sestavení, aby patička na každé stránce
    nestahovala celý katalog světů (2026-12-14). */
-type Props = { base: string; count: number; chapters: { id: string; title: LocalizedString }[] };
-
-const FOOTER_CHAPTER_COLUMNS = [
-  ['fantasy', 'science-fiction', 'post-apocalypse', 'horror'],
-  ['historical', 'dystopia', 'metaphysical'],
-] as const;
+type Props = { base: string; count: number; chapters: { id: string; title: LocalizedString; short?: LocalizedString }[] };
 
 export default function SiteFooter({ base, count, chapters }: Props) {
   const locale = useLocale();
@@ -28,8 +23,10 @@ export default function SiteFooter({ base, count, chapters }: Props) {
           <p className="site-footer__tagline">{uiT('footer.tagline', locale)}</p>
           <p className="site-footer__meta">{uiCount('home.kicker', count, locale)}</p>
         </div>
-        <nav className="site-footer__col" aria-label={uiT('footer.explore', locale)}>
-          <h2 className="site-footer__heading">{uiT('footer.explore', locale)}</h2>
+        {/* Patička od obecného ke konkrétnímu (2026-12-14, majitel): cesty atlasem jako v hlavičce,
+            šest pohledů z nabídky Prozkoumat, sedm archetypů pod sebou, o atlasu. */}
+        <nav className="site-footer__col" aria-label={uiT('footer.paths', locale)}>
+          <h2 className="site-footer__heading">{uiT('footer.paths', locale)}</h2>
           <a className="site-footer__link" href={withBase(base, '/atlas/')}>
             {uiT('nav.atlas', locale)}
           </a>
@@ -42,30 +39,21 @@ export default function SiteFooter({ base, count, chapters }: Props) {
           <a className="site-footer__link" href={withBase(base, '/compare/')}>
             {uiT('nav.compare', locale)}
           </a>
+        </nav>
+        <nav className="site-footer__col" aria-label={uiT('footer.explore', locale)}>
+          <h2 className="site-footer__heading">{uiT('footer.explore', locale)}</h2>
           {EXPLORE_VIEWS.map((view) => (
             <a key={view.id} className="site-footer__link" href={withBase(base, view.to)}>
               {uiT(view.title, locale)}
             </a>
           ))}
         </nav>
-        <nav className="site-footer__col site-footer__col--chapters" aria-label={uiT('footer.chapters', locale)}>
+        <nav className="site-footer__col" aria-label={uiT('footer.chapters', locale)}>
           <h2 className="site-footer__heading">{uiT('footer.chapters', locale)}</h2>
-          {FOOTER_CHAPTER_COLUMNS.map((ids) => (
-            <div className="site-footer__chapter-col" key={ids.join('-')}>
-              {ids.map((id) => {
-                const chapter = chapters.find((item) => item.id === id);
-                if (!chapter) return null;
-                return (
-                  <a
-                    key={chapter.id}
-                    className="site-footer__link"
-                    href={withBase(base, `/chapters/${chapter.id}/`)}
-                  >
-                    {t(chapter.title, locale)}
-                  </a>
-                );
-              })}
-            </div>
+          {chapters.map((chapter) => (
+            <a key={chapter.id} className="site-footer__link" href={withBase(base, `/chapters/${chapter.id}/`)}>
+              {t(chapter.short ?? chapter.title, locale)}
+            </a>
           ))}
         </nav>
         <nav className="site-footer__col" aria-label={uiT('footer.about', locale)}>

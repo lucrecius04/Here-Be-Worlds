@@ -70,7 +70,7 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
         <button type="button" className="ns-close" onClick={onClose} aria-label={uiT('narrPage.sheetClose', locale)}>
           ×
         </button>
-        <div className="ns-head">
+        <div className="ns-head is-night">
           <div className="ns-head__text">
             <p className="ns-kicker">{chapterName}</p>
             <h2 className="ns-title">{t(world.title, locale)}</h2>
