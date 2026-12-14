@@ -62,3 +62,7 @@ Návrhy jsou na plátně Design v Claude „Here Be Worlds — logo a značka“
 | Vnořené soustředné oblouky z rohu | ikona Wi-Fi |
 | Pootevřený kotouč (vyjmutý dílek) | koláčový graf, Pac-Man |
 | Posun (rozříznutý kotouč) | vedl ke schodům, z něj vznikl finální znak |
+
+## 2026-12-14: vyhlazené zářezy v brku
+
+Obě štěrbiny v brku (horní i dolní) měly z obkreslení schůdky a malé zuby, ve velkém znaku byly vidět (majitel: „máme na znaku nahoře zuby“). Hrany štěrbin jsou teď jedna hladká křivka (`FEATHER` v `src/lib/brand-mark.ts`), tvar a šířka štěrbin zůstaly. Obnoveny favicony a karty site a o-atlasu; ostatní karty mají znak malý, zuby na nich vidět nebyly, obnoví se při příští generaci.
