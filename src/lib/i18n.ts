@@ -35,6 +35,7 @@ export const ui: Record<Locale, UiTree> = {
       descPoetics: 'Čím světy vyprávějí, od slova až k hráči.',
       descMap: 'Kde světy leží na pěti souřadnicích.',
       toTop: 'Zpět nahoru',
+      skip: 'Přeskočit na obsah',
     },
     siteSearch: {
       open: 'Hledat',
@@ -1669,6 +1670,7 @@ Ber prosím tento atlas jako skromnou poctu všem scenáristům, designérům a 
       descPoetics: 'What the worlds tell their stories with, from the word to the player.',
       descMap: 'Where the worlds lie on five coordinates.',
       toTop: 'Back to top',
+      skip: 'Skip to content',
     },
     siteSearch: {
       open: 'Search',

@@ -161,9 +161,9 @@ export default function NotesPage({ base, rings, values, typeGroups, index, hues
           ) : null}
         </dd>
         {term.mark ? (
-          <div className="notes-row__mark">
+          <dd className="notes-row__mark" aria-hidden="true">
             <NoteMark id={term.mark} />
-          </div>
+          </dd>
         ) : null}
       </div>
     );
@@ -315,9 +315,9 @@ export default function NotesPage({ base, rings, values, typeGroups, index, hues
                           <p className="notes-row__help">{t(ring.desc, locale)}</p>
                           <p className="notes-row__question">{t(ring.question, locale)}</p>
                         </dd>
-                        <div className="notes-row__mark">
+                        <dd className="notes-row__mark" aria-hidden="true">
                           <RingGlyph active={k} own={OWN_FROM} className="nm nm--ring" />
-                        </div>
+                        </dd>
                       </div>
                     ))}
                   </dl>
@@ -334,9 +334,9 @@ export default function NotesPage({ base, rings, values, typeGroups, index, hues
                         <dd className="notes-row__body">
                           <p className="notes-row__help">{t(help, locale)}</p>
                         </dd>
-                        <div className="notes-row__mark">
+                        <dd className="notes-row__mark" aria-hidden="true">
                           <KinMark level={level} />
-                        </div>
+                        </dd>
                       </div>
                     ))}
                   </dl>

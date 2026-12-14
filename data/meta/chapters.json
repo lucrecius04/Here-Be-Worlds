@@ -4,7 +4,7 @@
       "id": "fantasy",
       "order": 1,
       "title": { "en": "Fantasy", "cs": "Fantasy" },
-      "accent": { "light": "#966300", "dark": "#F0C04E" },
+      "accent": { "light": "#865800", "dark": "#F0C04E" },
       "thesis": {
         "en": "Worlds of magic, gods, and myth—from exalted realms to ashen ruins.",
         "cs": "Světy magie, bohů a mýtů – od vznešených říší po popelavé ruiny."

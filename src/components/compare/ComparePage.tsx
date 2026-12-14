@@ -403,7 +403,7 @@ function Threads({
                         role="button"
                         tabIndex={0}
                         aria-expanded={false}
-                        aria-label={evidence.rest?.join(' · ')}
+                        aria-label={`+${evidence.more}${evidence.rest?.length ? `: ${evidence.rest.join(', ')}` : ''}`}
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
@@ -782,7 +782,7 @@ function SeaExcerpt({
   const lines: Array<{ a: FilledSlot; b: FilledSlot }> = [];
   for (let i = 0; i < chosen.length; i += 1) for (let j = i + 1; j < chosen.length; j += 1) lines.push({ a: chosen[i], b: chosen[j] });
   return (
-    <svg className="cmp-sea" viewBox={`${view.x0} ${view.y0} ${view.w} ${view.h}`} role="img" aria-label={uiT('compare.seaTitle', locale)}>
+    <svg className="cmp-sea" viewBox={`${view.x0} ${view.y0} ${view.w} ${view.h}`} role="group" aria-label={uiT('compare.seaTitle', locale)}>
       <rect className="cmp-sea__water" x={view.x0} y={view.y0} width={view.w} height={view.h} />
       {view.shapes
         .filter((s) => !slotOf.has(s.id))

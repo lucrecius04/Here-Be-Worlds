@@ -454,7 +454,7 @@ function TriadCards({ worlds, base }: { worlds: TrailWorldInfo[]; base: string }
       <table>
         <thead>
           <tr>
-            <th scope="col" />
+            <th scope="col"><span className="visually-hidden">{locale === 'cs' ? 'Svět' : 'World'}</span></th>
             <th scope="col">{uiT('card.originalSin', locale)}</th>
             <th scope="col">{uiT('card.centralDilemma', locale)}</th>
             <th scope="col">{uiT('card.ultimateMystery', locale)}</th>

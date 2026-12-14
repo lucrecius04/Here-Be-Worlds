@@ -113,9 +113,10 @@ const published = worlds
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#obsah" data-en={uiT('nav.skip', 'en')}>{uiT('nav.skip', 'cs')}</a>
     <SiteHeader client:load base={base} path={Astro.url.pathname} />
     <LocaleBridge client:load />
-    <main class="site-main">
+    <main class="site-main" id="obsah" tabindex="-1">
       <slot />
     </main>
     <SiteFooter client:load base={base} />

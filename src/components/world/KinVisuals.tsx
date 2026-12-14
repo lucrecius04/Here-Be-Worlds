@@ -62,7 +62,7 @@ function SeaSvg({ sea, selfId, base, className }: { sea: SeaView; selfId: string
     [sea],
   );
   return (
-      <svg className={className} viewBox={`${x} ${y} ${w} ${h}`} role="img" aria-label={uiT('world.islandOnSea', locale)}>
+      <svg className={className} viewBox={`${x} ${y} ${w} ${h}`} role="group" aria-label={uiT('world.islandOnSea', locale)}>
         <rect className="kin-sea__water" x={x} y={y} width={w} height={h} />
         {sea.islands
           .filter((i) => i.rank === null)

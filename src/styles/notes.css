@@ -332,6 +332,7 @@ html[data-theme='dark'] .notes-page {
 
 /* sloupec značek: vlasová linka vlevo jako okraj legendy, značka nahoře na střed */
 .notes-row__mark {
+  margin: 0;
   display: flex;
   justify-content: center;
   align-items: flex-start;

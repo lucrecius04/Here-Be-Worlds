@@ -1359,3 +1359,95 @@ body:has(.world-card--page) .site-main {
     display: none !important;
   }
 }
+
+/* ---------- Přístupnost pro celý web (dávka B rozboru „Stavba celého webu“, 2026-12-14) ---------- */
+
+/* Přeskočit na obsah: první prvek stránky, vidět jen při ovládání klávesnicí. */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 600 0.9375rem var(--font-sans);
+  text-decoration: none;
+  border: 2px solid var(--color-accent);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-main:focus {
+  outline: none;
+}
+
+/* Jeden prstenec zaměření pro celý web; prvky s vlastním znamením si ho přepíšou. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+:where(.site-header, .site-footer, .is-night) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--color-night-kicker);
+}
+
+/* Odkaz v souvislém textu je poznat i bez barvy: tečkovaná linka (plná při najetí). Bez vlastní
+   třídy a s nulovou váhou, takže stránky s vlastním stylem odkazů zůstávají beze změny. */
+:where(.site-main) :where(p, li, dd, td, blockquote) > a:where(:not([class])) {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+:where(.site-main) :where(p, li, dd, td, blockquote) > a:where(:not([class])):hover {
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
+}
+
+/* Patička: odkazy vyšší, aby se daly trefit prstem (WCAG 2.5.8). */
+.site-footer__link {
+  padding-block: 0.2rem;
+}
+
+.site-footer__col,
+.site-footer__chapter-col {
+  gap: 0;
+}
+
+/* Nejmenší telefony a zvětšení na 400 %: hlavička se vejde do 320 px. */
+@media (max-width: 374px) {
+  .site-header {
+    gap: 0.25rem;
+  }
+
+  .site-header__name {
+    font-size: 1.02rem;
+  }
+
+  svg.site-header__mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .site-header__brand {
+    gap: 0.4rem;
+  }
+
+  .site-header .theme-switch__btn {
+    padding: 0.45rem;
+  }
+
+  .site-header__menu-btn {
+    margin-right: -0.25rem;
+  }
+}
+
+.skip-link:focus-visible {
+  outline: none;
+}

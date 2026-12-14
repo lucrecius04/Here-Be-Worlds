@@ -3870,3 +3870,15 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
     padding: 1.05rem 0 1rem;
   }
 }
+
+/* 320 px: pětidílný pruh verdiktu se smí zalomit pod větu (2026-12-14) */
+.cmp-verdict__text {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 374px) {
+  .cmp-ticks i {
+    width: 0.9rem;
+  }
+}

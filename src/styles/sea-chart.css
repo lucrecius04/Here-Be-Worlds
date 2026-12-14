@@ -3344,7 +3344,7 @@ html.sc-locked body {
 }
 
 .sc-key__name {
-  color: var(--sc-gold);
+  color: var(--color-gold-ink);
 }
 
 .sc-key.is-hint {

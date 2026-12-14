@@ -556,6 +556,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
               <div className="ar-card__foot">
                 {c.poetics ? (
                   <a className="ar-card__poetics" href={withBase(base, `/poetika-svetu/?archetyp=${c.id}#od-slova-k-hraci`)} aria-label={uiT('chapterPage.poeticsGo', locale)}>
+                    <span aria-hidden="true">
                     <ShareGlyph
                       counts={c.poetics}
                       own={ownFrom}
@@ -563,6 +564,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                       className="ar-card__glyph"
                       titles={data.rings.map((r, k) => `${t(r, locale)}: ${c.poetics![k]}`)}
                     />
+                    </span>
                   </a>
                 ) : null}
                 <div className="ar-card__facts">
@@ -629,7 +631,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
         </p>
         <div className="ar-axes" role="table">
           <div className="ar-axes__row ar-axes__head" role="row">
-            <span role="columnheader" />
+            <span role="columnheader"><span className="visually-hidden">{locale === 'cs' ? 'Archetyp' : 'Archetype'}</span></span>
             {AXIS_KEYS.map((k) => {
               const m = axisMeta(k);
               const name = uiT(AXIS_NAME[k], locale);
@@ -774,7 +776,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
         </div>
         <div className="ar-char" role="table" aria-label={uiT(fieldData.label, locale)} style={{ '--ar-cols': cards.length } as CSSProperties}>
           <div className="ar-char__row ar-char__head" role="row">
-            <span role="columnheader" />
+            <span role="columnheader"><span className="visually-hidden">{locale === 'cs' ? 'Archetyp' : 'Archetype'}</span></span>
             {cards.map((c) => (
               <span key={c.id} role="columnheader" className="ar-char__arch" style={hueVars(c.accent)}>
                 <a href={withBase(base, `/chapters/${c.id}/`)} title={shortOf(c.id)}>
@@ -879,7 +881,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
               <span className="ar-mem__track">
               <svg
                 viewBox={`0 0 ${memW} 44`}
-                role="img"
+                role="group"
                 aria-label={fill('archetypesPage.memoryMedianOf', { x: shortOf(c.id), d: t(c.medianLabel, locale) })}
                 className={near.length ? 'is-pointing' : undefined}
                 onMouseMove={(e) => {
@@ -955,7 +957,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
         <div className="ar-kin" ref={kinRef}>
           <div className="ar-kin__grid" role="table" style={{ '--ar-cols': cards.length } as CSSProperties} onMouseLeave={() => setHoverCell(null)}>
             <div className="ar-kin__row" role="row">
-              <span role="columnheader" />
+              <span role="columnheader"><span className="visually-hidden">{locale === 'cs' ? 'Archetyp' : 'Archetype'}</span></span>
               {cards.map((c) => (
                 <span key={c.id} role="columnheader" className={`ar-kin__col${cell && (cell.b === c.id || cell.a === c.id) ? ' is-on' : ''}`} style={hueVars(c.accent)}>
                   <span className="ar-kin__colname">{nameOf(c.id)}</span>

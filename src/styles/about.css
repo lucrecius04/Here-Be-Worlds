@@ -129,7 +129,10 @@
 .about-next a,
 .about-end a {
   color: var(--color-accent);
-  text-decoration: none;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
 }
 
 .about-step__text a:hover,

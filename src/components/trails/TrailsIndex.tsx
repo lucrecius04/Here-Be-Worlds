@@ -510,16 +510,16 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
               <tr onMouseEnter={() => setHoverWorld('')}>
                 <td />
                 {crossTrails.map(({ tr, start }) => (
-                  <th
+                  <td
                     key={tr.id}
-                    scope="col"
+                    aria-hidden="true"
                     className={`trails-cross__trail trails-cross__trail--foot${hoverTrail === tr.id ? ' is-hover' : ''}${start ? ' is-group-start' : ''}`}
                     onMouseEnter={() => setHoverTrail(tr.id)}
                   >
                     <a href={withBase(base, `/putovani/${tr.slug}/`)} tabIndex={-1} aria-hidden="true">
                       <span>{uiT(tr.nameKey, locale)}</span>
                     </a>
-                  </th>
+                  </td>
                 ))}
                 <td />
               </tr>

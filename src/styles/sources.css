@@ -102,14 +102,17 @@
 .src-row__text a,
 .src-biblio a {
   color: var(--color-accent);
-  text-decoration: none;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
 }
 
 .src-intro a:hover,
 .src-row__text a:hover,
 .src-biblio a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
 }
 
 .src-method {
@@ -490,6 +493,10 @@
 
 .src-matrix__groups th:first-child {
   border-left: 0;
+}
+
+.src-matrix__groups td:last-child {
+  border-left: 1px solid var(--color-ink);
 }
 
 .src-matrix .is-first {

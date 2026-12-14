@@ -1082,7 +1082,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
             ref={mapRef}
             className={`nv-map${litWorld ? ' has-hover' : ''}${hoverRing ? ' has-ring' : ''}`}
             viewBox={`0 0 ${W} 540`}
-            role="img"
+            role="group"
             aria-label={uiT('narrPage.ringsAria', locale)}
             onMouseLeave={() => {
               setHover(null);
@@ -1116,7 +1116,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                   }}
                   onBlur={() => setHoverRing((cur) => (cur === r.id ? null : cur))}
                   onClick={(e) => (e.preventDefault(), goTo(r.id, 'smooth'))}
-                  aria-label={`${t(r.label, locale)}: ${toolsLabel(familyTools(r.id).length, locale)}`}
+                  aria-label={`${t(r.label, locale)} ${toolsLabel(familyTools(r.id).length, locale)}`}
                 >
                   <path className="nv-map__band" d={bandPath(k)} />
                   <text className="nv-map__label">
@@ -1391,7 +1391,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
       {rings.map((f, k) => (
         <div key={f.id} className="nv-ring-wrap">
           {k === ownFrom ? (
-            <div className="nv-threshold" role="separator">
+            <div className="nv-threshold">
               <p className="nv-threshold__title">{uiT('narrPage.threshold', locale)}</p>
               <p className="nv-threshold__sub">{uiT('narrPage.thresholdSub', locale)}</p>
               {moments.length ? (

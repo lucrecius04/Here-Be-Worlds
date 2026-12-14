@@ -900,7 +900,10 @@ html.hs-intro .hs-beam {
 
 .hp-sea__voyages a {
   color: var(--color-night-ink);
-  text-decoration: none;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
 }
 
 .hp-sea__voyages a:hover,

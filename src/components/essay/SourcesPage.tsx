@@ -368,16 +368,16 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
             <table>
               <thead>
                 <tr className="src-matrix__groups">
-                  <th />
+                  <td />
                   {matrix.cols.map((c) => (
                     <th key={c.id} colSpan={c.trails.length} scope="colgroup">
                       {c.label}
                     </th>
                   ))}
-                  <th />
+                  <td />
                 </tr>
                 <tr>
-                  <th className="src-matrix__corner" />
+                  <th className="src-matrix__corner" scope="col"><span className="visually-hidden">{locale === 'cs' ? 'Pramen' : 'Source'}</span></th>
                   {matrix.cols.map((c) =>
                     c.trails.map((t, i) => (
                       <th key={t.slug} className={`src-matrix__trail${i === 0 ? ' is-first' : ''}`} scope="col">
@@ -387,7 +387,7 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
                       </th>
                     )),
                   )}
-                  <th className="src-matrix__n" />
+                  <th className="src-matrix__n" scope="col"><span className="visually-hidden">{locale === 'cs' ? 'Počet putování' : 'Number of journeys'}</span></th>
                 </tr>
               </thead>
               <tbody>

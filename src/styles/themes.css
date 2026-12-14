@@ -2567,8 +2567,13 @@ html[data-theme='dark'] .th-key span {
 }
 
 /* archetypy bez světů jen bledě, obsazené jako přepínač zvýraznění karet */
-.th-data .th-arch__row.is-empty {
+.th-data .th-arch__row.is-empty > :not(.th-arch__name):not(.th-arch__n) {
   opacity: 0.38;
+}
+
+.th-data .th-arch__row.is-empty .th-arch__name,
+.th-data .th-arch__row.is-empty .th-arch__n {
+  font-style: italic;
 }
 
 .th-data button.th-arch__name {
@@ -2677,4 +2682,9 @@ html[data-theme='dark'] .th-key span {
   .th-meetwrap {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Tmavý motiv: nejsytější políčka mřížky jen do 48 %, aby číslo mělo kontrast 4,5 (2026-12-14) */
+html[data-theme='dark'] .th-matrix__cell {
+  background: color-mix(in srgb, var(--color-accent) calc(var(--tone, 0%) * 0.75), transparent);
 }

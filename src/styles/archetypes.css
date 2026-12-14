@@ -1262,7 +1262,8 @@ html[data-theme='dark'] .ar-page * {
 /* příbuznost: stupeň bez dvojic jen s nulou */
 .ar-kin__levels li.is-zero .ar-kin__lvname,
 .ar-kin__levels li.is-zero .ar-kin__lvn {
-  color: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  color: var(--color-ink-muted);
+  font-style: italic;
 }
 
 .ar-kin__levels li.is-zero .ar-kin__lvbar {

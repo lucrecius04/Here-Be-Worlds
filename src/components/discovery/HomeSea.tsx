@@ -746,7 +746,7 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
                   href={`#rejstrik-${r.id}`}
                   className={`hs-region${litRegion === r.id ? ' is-lit' : ''}${litRegion && litRegion !== r.id ? ' is-dim' : ''}${activeIsland ? ' is-quiet' : ''}`}
                   style={hue(ch?.accent)}
-                  aria-label={ch ? t(ch.title, locale) : r.id}
+                  aria-label={lines.join(' ')}
                   onPointerEnter={() => !touchRef.current && setLitRegion(r.id)}
                   onPointerLeave={() => setLitRegion(null)}
                   onFocus={() => setLitRegion(r.id)}

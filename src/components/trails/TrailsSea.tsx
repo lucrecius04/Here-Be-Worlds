@@ -177,7 +177,7 @@ export default function TrailsSea({ base, chart, groups, initial }: Props) {
       </h2>
       <figure className="tsea__map">
         <div className="tsea__stage">
-          <svg viewBox={view.join(' ')} role="img" aria-label={uiT('trailsPage.seaAria', locale)} style={{ '--u': u } as CSSProperties}>
+          <svg viewBox={view.join(' ')} role="group" aria-label={uiT('trailsPage.seaAria', locale)} style={{ '--u': u } as CSSProperties}>
             {mounted ? (
               <>
                 <g className="tsea__wakes" aria-hidden="true">

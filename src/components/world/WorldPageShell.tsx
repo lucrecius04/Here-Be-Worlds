@@ -465,7 +465,7 @@ export default function WorldPageShell({
                     {tab.shortKey ? (
                       <>
                         <span className="wp-tab__label wp-tab__label--long">{uiT(tab.labelKey, locale)}</span>
-                        <span className="wp-tab__label wp-tab__label--short" aria-hidden="true">
+                        <span className="wp-tab__label wp-tab__label--short">
                           {uiT(tab.shortKey, locale)}
                         </span>
                       </>

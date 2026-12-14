@@ -21,7 +21,7 @@ export default function SiteFooter({ base }: Props) {
     <footer className="site-footer" id="footer">
       <div className="site-footer__inner">
         <div className="site-footer__brand">
-          <a href={withBase(base, '/')} className="site-footer__name" aria-label={uiT('siteName', locale)}>
+          <a href={withBase(base, '/')} className="site-footer__name">
             <BrandMark size={24} className="brand-mark site-footer__mark" />
             <Wordmark />
           </a>

@@ -103,7 +103,7 @@ export default function ThemesIndex({ base, themes, matrix, together, chapters, 
     const head = `${t(themes[a].label, locale)} × ${t(themes[b].label, locale)}: `;
     return list.length ? `${head}${shared(list.length)} (${list.map((w) => t(w.title, locale)).join(', ')})` : `${head}${uiT('themesPage.apartNone', locale)}`;
   };
-  const toneOf = (a: number, b: number) => (matrix[a][b] ? Math.round(10 + 62 * (overlap(a, b) / maxOverlap)) : 0);
+  const toneOf = (a: number, b: number) => (matrix[a][b] ? Math.round(10 + 54 * (overlap(a, b) / maxOverlap)) : 0);
   const isOn = (a: string, b: string) => {
     if (!cell) return false;
     const [i, j] = cellOf(a, b);
@@ -288,7 +288,7 @@ export default function ThemesIndex({ base, themes, matrix, together, chapters, 
                         return (
                           <td
                             key={other.slug}
-                            className={`th-matrix__cell${on ? ' is-on' : ''}${isPinned ? ' is-pinned' : ''}${n ? '' : ' is-zero'}${tone > 46 ? ' is-deep' : ''}`}
+                            className={`th-matrix__cell${on ? ' is-on' : ''}${isPinned ? ' is-pinned' : ''}${n ? '' : ' is-zero'}`}
                             style={n ? ({ '--tone': `${tone}%` } as CSSProperties) : undefined}
                             onMouseEnter={() => setCell([i, j])}
                             onClick={() => setPinned(isPinned ? null : [i, j])}
@@ -317,7 +317,7 @@ export default function ThemesIndex({ base, themes, matrix, together, chapters, 
               </li>
               <li>
                 <span className="th-legend__ramp" aria-hidden="true">
-                  {[14, 30, 48, 72].map((v) => (
+                  {[14, 28, 44, 64].map((v) => (
                     <i key={v} style={{ '--tone': `${v}%` } as CSSProperties} />
                   ))}
                 </span>

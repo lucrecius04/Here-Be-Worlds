@@ -4324,3 +4324,14 @@ html[data-theme='dark'] .nv-compass__list li {
     padding: 1.2rem 0 1.1rem;
   }
 }
+
+/* 320 px (malý telefon, zvětšení na 400 %): výběr se zúží, nic nepřetéká (2026-12-14) */
+.nv-pick {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.nv-pick select {
+  min-width: 0;
+  max-width: 100%;
+}

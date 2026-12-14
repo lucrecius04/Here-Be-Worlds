@@ -26,7 +26,7 @@
   --color-night-soft: #c9ceda;
   --color-night-kicker: #e5be7e;
   /* zlatý štítek na papíře (Podoba, Povaha na Srovnání); ve tmavém motivu zlato noci */
-  --color-gold-ink: #8b6a2b;
+  --color-gold-ink: #7a5d25; /* 2026-12-14 o odstín tmavší (dřív #8b6a2b): kontrast 4,7 i na tónu pásu */
   --color-night-button: #f4f1ea;
   /* akcent na noci (odkazy na nočních plochách i ve světlém režimu) = akcent tmavého motivu */
   --color-night-accent: #8fb8ff;
