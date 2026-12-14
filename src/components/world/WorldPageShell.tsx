@@ -114,12 +114,6 @@ export default function WorldPageShell({
   const barHides = useMediaQuery(BAR_HIDES_QUERY);
   const mastheadRef = useRef<HTMLDivElement>(null);
   const [floating, setFloating] = useState(false);
-  /* ZKOUŠKA (2026-12-14, větev zkouska-svet): ?navrh=a noční kapitoly, ?navrh=b kapitoly v barvě archetypu */
-  const [trial, setTrial] = useState<'' | 'a' | 'b'>('');
-  useEffect(() => {
-    const v = new URLSearchParams(window.location.search).get('navrh');
-    if (v === 'a' || v === 'b') setTrial(v);
-  }, []);
   const [hidden, setHidden] = useState(false);
   const [animated, setAnimated] = useState(false);
   const [spacer, setSpacer] = useState(0);
@@ -427,14 +421,14 @@ export default function WorldPageShell({
 
   return (
     <article
-      className={`world-card world-card--page${floating ? ' is-compact' : ''}${pageFlow ? ' is-page-flow' : ''}${trial ? ` wp-trial wp-trial--${trial}` : ''}`}
+      className={`world-card world-card--page${floating ? ' is-compact' : ''}${pageFlow ? ' is-page-flow' : ''}`}
       data-chapter={world.chapterId}
       data-view={mode}
       style={chapterVars}
     >
       <div
         ref={mastheadRef}
-        className={`world-page__masthead${trial ? ' is-night' : ''}${floating ? ' is-floating' : ''}${floating && hidden ? ' is-hidden' : ''}${floating && animated ? ' is-animated' : ''}`}
+        className={`world-page__masthead is-night${floating ? ' is-floating' : ''}${floating && hidden ? ' is-hidden' : ''}${floating && animated ? ' is-animated' : ''}`}
       >
         <div className="world-page__wrap">
           <WorldPageMasthead
@@ -519,7 +513,7 @@ export default function WorldPageShell({
                 setMode('analysis');
               }}
             />
-            <div className="wc-chapter" aria-hidden={!trial}>
+            <div className="wc-chapter">
               <h2 className="wc-chapter__title">{uiT('card.actLinks', locale)}</h2>
             </div>
             {invite && world.chronicleTitle ? (

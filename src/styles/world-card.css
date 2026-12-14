@@ -3947,48 +3947,50 @@ html[data-theme='dark'] .wc-image img.has-ink {
 }
 
 /* ======================================================================================================
-   ZKOUŠKA (2026-12-14, větev zkouska-svet, majitel: oddíly stránky světa „nejsou nijak zajímavě oddělené“).
-   ?navrh=a: titulní list a kapitoly v noci · ?navrh=b: titulní list v noci, kapitoly v tmavé barvě archetypu.
-   Obě: triáda a Hlubina na zvednuté desce, příšera jako noční proužek, výřez Moře v Příbuzenstvu na noci,
-   nadpisy bloků Brygadou se znakem tuší. Bez parametru se stránka nemění.
+   Hloubka stránky světa (2026-12-14, majitel: oddíly „nejsou nijak zajímavě oddělené“; ze zkoušky A noc /
+   B barva archetypu vybral B). Titulní list noční jako na ostatních stránkách, dějství Svět a Souvislosti
+   otevírá kapitola v tmavé barvě archetypu (každý svět má vlastní tón), triáda, Hlubina a pozvánka do kroniky
+   na zvednuté desce, příšera jako noční proužek, výřez Moře v Příbuzenstvu na noci, nadpisy bloků Brygadou
+   se zlatým znakem tuší. Jen na obrazovce; v tisku kapitoly a nadpis triády nejsou (list A4 na jednu stranu).
    ====================================================================================================== */
-.wc-chapter,
-.wc-triad__title {
-  display: none;
+@media print {
+  .wc-chapter,
+  .wc-triad__title {
+    display: none;
+  }
 }
 
-.wp-trial {
+.world-card--page {
   --wp-tab-ink: var(--color-paper);
-  --wp-ch: var(--night-band);
   --wp-desk: color-mix(in srgb, var(--color-tile) 55%, #ffffff);
   --wp-desk-line: color-mix(in srgb, var(--color-ink) 16%, var(--color-paper));
 }
 
-html[data-theme='dark'] .wp-trial {
+html[data-theme='dark'] .world-card--page {
   --wp-desk: color-mix(in srgb, var(--color-band) 82%, #4a6190);
   --wp-desk-line: color-mix(in srgb, var(--color-ink) 22%, var(--color-band));
 }
 
-.wp-trial--b {
+.world-card--page {
   --wp-ch: color-mix(in srgb, var(--hue) 58%, #0d1324);
 }
 
-html[data-theme='dark'] .wp-trial--b {
+html[data-theme='dark'] .world-card--page {
   --wp-ch: color-mix(in srgb, var(--hue) 40%, #0d1324);
 }
 
 @media screen {
   /* titulní list */
-  .wp-trial .world-page__masthead {
+  .world-card--page .world-page__masthead {
     background: var(--night-band);
   }
 
-  .wp-trial .wp-head__tab {
+  .world-card--page .wp-head__tab {
     color: var(--wp-tab-ink);
   }
 
   /* kapitoly Svět a Souvislosti */
-  .wp-trial .wc-chapter {
+  .world-card--page .wc-chapter {
     display: block;
     position: relative;
     margin: var(--wc-act-gap) 0 2.75rem;
@@ -3999,14 +4001,14 @@ html[data-theme='dark'] .wp-trial--b {
     color: var(--color-night-ink);
   }
 
-  .wp-trial .world-page__pane-scroll > .wc-chapter {
+  .world-card--page .world-page__pane-scroll > .wc-chapter {
     box-sizing: border-box;
     max-width: calc(var(--content-max) + 2 * var(--gutter));
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
 
-  .wp-trial .wc-chapter__title {
+  .world-card--page .wc-chapter__title {
     margin: 0;
     font-family: var(--font-display);
     font-size: clamp(2rem, 3.4vw, 2.75rem);
@@ -4016,7 +4018,7 @@ html[data-theme='dark'] .wp-trial--b {
     color: var(--color-night-ink);
   }
 
-  .wp-trial .wc-chapter__title::after {
+  .world-card--page .wc-chapter__title::after {
     content: '';
     display: block;
     width: 3.5rem;
@@ -4024,8 +4026,8 @@ html[data-theme='dark'] .wp-trial--b {
     border-top: 2px solid var(--color-night-kicker);
   }
 
-  .wp-trial .wc-act--world,
-  .wp-trial .world-page__pane-scroll > .wc-invite {
+  .world-card--page .wc-act--world,
+  .world-card--page .world-page__pane-scroll > .wc-invite {
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
@@ -4033,7 +4035,7 @@ html[data-theme='dark'] .wp-trial--b {
   }
 
   /* triáda na zvednuté desce */
-  .wp-trial .wc-act--essence > .wc-triad {
+  .world-card--page .wc-act--essence > .wc-triad {
     margin-top: calc(var(--wc-gap) + 0.5rem);
     padding: 1.35rem 1.75rem 0.4rem;
     border: 1px solid var(--wp-desk-line);
@@ -4041,23 +4043,23 @@ html[data-theme='dark'] .wp-trial--b {
     background: var(--wp-desk);
   }
 
-  .wp-trial .wc-triad__title {
+  .world-card--page .wc-triad__title {
     display: flex;
     grid-column: 1 / -1;
   }
 
-  .wp-trial .wc-triad__help {
+  .world-card--page .wc-triad__help {
     top: 1.75rem;
     right: 1.75rem;
     bottom: auto;
   }
 
-  .wp-trial .wc-triad__cell {
+  .world-card--page .wc-triad__cell {
     padding-top: 0.9rem;
   }
 
   /* příšera jako noční proužek v obou motivech */
-  html .wp-trial .wc-monster {
+  html .world-card--page .wc-monster {
     --color-ink: var(--color-night-ink);
     --color-ink-muted: var(--color-night-muted);
     --color-band: var(--color-night);
@@ -4066,26 +4068,26 @@ html[data-theme='dark'] .wp-trial--b {
     color: var(--color-night-ink);
   }
 
-  html .wp-trial .wc-monster .wc-label {
+  html .world-card--page .wc-monster .wc-label {
     color: var(--color-night-kicker);
   }
 
-  html .wp-trial .wc-monster__glyph .sg-line,
-  html .wp-trial .wc-monster__glyph .sg-hair {
+  html .world-card--page .wc-monster__glyph .sg-line,
+  html .world-card--page .wc-monster__glyph .sg-hair {
     stroke: var(--color-night-kicker);
   }
 
-  html .wp-trial .wc-monster__glyph .sg-ink,
-  html .wp-trial .wc-monster__glyph .sg-hue {
+  html .world-card--page .wc-monster__glyph .sg-ink,
+  html .world-card--page .wc-monster__glyph .sg-hue {
     fill: var(--color-night-kicker);
   }
 
-  html .wp-trial .wc-monster__world i {
+  html .world-card--page .wc-monster__world i {
     background: var(--w-dark);
   }
 
   /* Hlubina světa na zvednuté desce */
-  .wp-trial .wc-act--world > .wd {
+  .world-card--page .wc-act--world > .wd {
     padding: 1.35rem 1.75rem 1.5rem;
     border: 1px solid var(--wp-desk-line);
     border-top: 3px solid var(--hue);
@@ -4093,7 +4095,7 @@ html[data-theme='dark'] .wp-trial--b {
   }
 
   /* pozvánka do kroniky na zvednuté desce se zlatou linkou */
-  .wp-trial .world-page__pane-scroll > .wc-invite {
+  .world-card--page .world-page__pane-scroll > .wc-invite {
     box-sizing: border-box;
     padding: 1.6rem 2rem 1.75rem;
     border: 1px solid var(--wp-desk-line);
@@ -4102,7 +4104,7 @@ html[data-theme='dark'] .wp-trial--b {
   }
 
   /* výřez Moře v Příbuzenstvu na noci */
-  .wp-trial .kin-sea svg {
+  .world-card--page .kin-sea svg {
     --color-ink: var(--color-night-ink);
     --color-ink-muted: var(--color-night-muted);
     --color-accent: var(--color-night-accent);
@@ -4110,43 +4112,43 @@ html[data-theme='dark'] .wp-trial--b {
     --color-band: var(--color-night);
   }
 
-  .wp-trial .kin-sea__other path {
+  .world-card--page .kin-sea__other path {
     fill: color-mix(in srgb, var(--h) 22%, var(--color-night));
     stroke: color-mix(in srgb, var(--h) 70%, var(--color-night));
   }
 
-  .wp-trial .kin-sea svg {
+  .world-card--page .kin-sea svg {
     border-color: transparent;
   }
 
-  .wp-trial .kin-sea__water {
+  .world-card--page .kin-sea__water {
     fill: var(--color-night);
   }
 
-  .wp-trial .kin-sea__other,
-  .wp-trial .kin-sea__kin,
-  .wp-trial .kin-sea__self {
+  .world-card--page .kin-sea__other,
+  .world-card--page .kin-sea__kin,
+  .world-card--page .kin-sea__self {
     --h: var(--hue-d);
   }
 
-  .wp-trial .kin-sea__kin text,
-  .wp-trial .kin-sea__self text {
+  .world-card--page .kin-sea__kin text,
+  .world-card--page .kin-sea__self text {
     stroke: var(--color-night);
   }
 
-  .wp-trial .kin-sea__self path {
+  .world-card--page .kin-sea__self path {
     stroke: var(--color-night-kicker);
   }
 
 
   /* nadpisy bloků Brygadou se znakem tuší */
-  .wp-trial .wc-axes__head .wc-label,
-  .wp-trial .wc-triad__title,
-  .wp-trial .wc-act--world > .wc-signature .wc-label,
-  .wp-trial .wc-act--world .wd__kicker,
-  .wp-trial .wc-lex .wc-label,
-  .wp-trial .wc-journeys .wc-h2,
-  .wp-trial .related-worlds .wc-h2 {
+  .world-card--page .wc-axes__head .wc-label,
+  .world-card--page .wc-triad__title,
+  .world-card--page .wc-act--world > .wc-signature .wc-label,
+  .world-card--page .wc-act--world .wd__kicker,
+  .world-card--page .wc-lex .wc-label,
+  .world-card--page .wc-journeys .wc-h2,
+  .world-card--page .related-worlds .wc-h2 {
     display: flex;
     align-items: center;
     gap: 0.6rem;
@@ -4162,22 +4164,22 @@ html[data-theme='dark'] .wp-trial--b {
     color: var(--color-ink);
   }
 
-  .wp-trial .wc-journeys .wc-h2,
-  .wp-trial .related-worlds .wc-h2 {
+  .world-card--page .wc-journeys .wc-h2,
+  .world-card--page .related-worlds .wc-h2 {
     font-size: clamp(1.75rem, 2.6vw, 2.125rem);
   }
 
-  .wp-trial .wc-act--world > .wc-signature .wc-label {
+  .world-card--page .wc-act--world > .wc-signature .wc-label {
     padding-top: 1rem;
   }
 
-  .wp-trial .wc-axes__head .wc-label::before,
-  .wp-trial .wc-triad__title::before,
-  .wp-trial .wc-act--world > .wc-signature .wc-label::before,
-  .wp-trial .wc-act--world .wd__kicker::before,
-  .wp-trial .wc-lex .wc-label:not(.wc-label--sig)::before,
-  .wp-trial .wc-journeys .wc-h2::before,
-  .wp-trial .related-worlds .wc-h2::before {
+  .world-card--page .wc-axes__head .wc-label::before,
+  .world-card--page .wc-triad__title::before,
+  .world-card--page .wc-act--world > .wc-signature .wc-label::before,
+  .world-card--page .wc-act--world .wd__kicker::before,
+  .world-card--page .wc-lex .wc-label:not(.wc-label--sig)::before,
+  .world-card--page .wc-journeys .wc-h2::before,
+  .world-card--page .related-worlds .wc-h2::before {
     content: '';
     flex: none;
     width: 1.5rem;
@@ -4187,53 +4189,53 @@ html[data-theme='dark'] .wp-trial--b {
     mask: var(--wp-icon) center / contain no-repeat;
   }
 
-  .wp-trial .wc-axes__head .wc-label {
+  .world-card--page .wc-axes__head .wc-label {
     --wp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M8.5 8.2 12.3 12l-3.8 3.8L4.7 12z'/%3E%3Cpath d='M15.5 8.2 19.3 12l-3.8 3.8L11.7 12z'/%3E%3C/svg%3E");
   }
 
-  .wp-trial .wc-triad__title {
+  .world-card--page .wc-triad__title {
     --wp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M12 3.5 21 19.5H3z'/%3E%3Ccircle cx='12' cy='14' r='1.6'/%3E%3C/svg%3E");
   }
 
-  .wp-trial .wc-act--world > .wc-signature .wc-label {
+  .world-card--page .wc-act--world > .wc-signature .wc-label {
     --wp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cline x1='3' y1='12' x2='16' y2='12'/%3E%3Cline x1='3' y1='18' x2='19' y2='18'/%3E%3Cline x1='9' y1='3.5' x2='9' y2='20.5'/%3E%3C/svg%3E");
   }
 
-  .wp-trial .wc-act--world .wd__kicker {
+  .world-card--page .wc-act--world .wd__kicker {
     --wp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cline x1='3' y1='4' x2='21' y2='4'/%3E%3Crect x='9' y='4' width='6' height='17'/%3E%3Cline x1='9' y1='10' x2='15' y2='10'/%3E%3Cline x1='9' y1='15' x2='15' y2='15'/%3E%3C/svg%3E");
   }
 
-  .wp-trial .wc-lex .wc-label {
+  .world-card--page .wc-lex .wc-label {
     font-size: 1.3rem;
     --wp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3 7c3-2 6 2 9 0s6-2 9 0'/%3E%3Cpath d='M3 12c3-2 6 2 9 0s6-2 9 0'/%3E%3Cpath d='M3 17c3-2 6 2 9 0s6-2 9 0'/%3E%3C/svg%3E");
   }
 
-  .wp-trial .wc-lex:last-child .wc-label {
+  .world-card--page .wc-lex:last-child .wc-label {
     --wp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='16' cy='8' r='3'/%3E%3Cpath d='M2.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6'/%3E%3Cpath d='M10.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6'/%3E%3C/svg%3E");
   }
 
-  .wp-trial .wc-journeys .wc-h2 {
+  .world-card--page .wc-journeys .wc-h2 {
     --wp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M4 18 9 9l6 6 5-9'/%3E%3Ccircle cx='4' cy='18' r='1.7'/%3E%3Ccircle cx='9' cy='9' r='1.7'/%3E%3Ccircle cx='15' cy='15' r='1.7'/%3E%3Ccircle cx='20' cy='6' r='1.7'/%3E%3C/svg%3E");
   }
 
-  .wp-trial .related-worlds .wc-h2 {
+  .world-card--page .related-worlds .wc-h2 {
     --wp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle cx='9' cy='12' r='6'/%3E%3Ccircle cx='15' cy='12' r='6'/%3E%3C/svg%3E");
   }
 }
 
 @media screen and (max-width: 720px) {
-  .wp-trial .wc-chapter {
+  .world-card--page .wc-chapter {
     margin-bottom: 1.75rem;
     padding: 1.15rem 0 1.05rem;
   }
 
-  .wp-trial .wc-act--essence > .wc-triad,
-  .wp-trial .wc-act--world > .wd,
-  .wp-trial .world-page__pane-scroll > .wc-invite {
+  .world-card--page .wc-act--essence > .wc-triad,
+  .world-card--page .wc-act--world > .wd,
+  .world-card--page .world-page__pane-scroll > .wc-invite {
     padding-inline: 1rem;
   }
 
-  .wp-trial .wc-triad__help {
+  .world-card--page .wc-triad__help {
     right: 1rem;
   }
 }
