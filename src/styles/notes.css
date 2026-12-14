@@ -1349,3 +1349,12 @@ html[data-theme='dark'] .notes-section--kanon {
   fill: var(--nm-b);
   stroke: var(--nm-b);
 }
+
+/* Nadpisy oddílů nejvýš na dva řádky (2026-12-14, majitel: Profil světa: pět souřadnic byl na třech) */
+@media (min-width: 761px) {
+  .notes-band__title {
+    margin-right: calc(-0.75 * var(--notes-gap));
+    font-size: clamp(1.6rem, 1.95vw, 1.95rem);
+    text-wrap: balance;
+  }
+}
