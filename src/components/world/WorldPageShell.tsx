@@ -585,6 +585,7 @@ export default function WorldPageShell({
               mentionSource={mentionSource}
               onMention={(entryId) => openView('chronicle', mentionId(entryId))}
               variant="appendices"
+              worldId={world.id}
               showToc={false}
               showCover={false}
               scrollToId={hashTarget}

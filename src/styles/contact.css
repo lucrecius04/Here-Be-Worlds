@@ -178,3 +178,302 @@
 .contact-topics legend {
   font-size: 0.9075rem;
 }
+
+/* ═════════ Rozbor Kontaktu (2026-12-14, majitel): noční titulní list, formulář na desce, rady k tématům, povinná pole, potvrzení ═════════ */
+.contact-page {
+  --contact-desk: color-mix(in srgb, var(--color-band) 62%, var(--color-paper));
+  --contact-field: color-mix(in srgb, var(--color-paper) 45%, #fff);
+}
+
+html[data-theme='dark'] .contact-page {
+  --contact-desk: color-mix(in srgb, var(--color-band) 82%, #4a6190);
+  --contact-field: var(--color-paper);
+}
+
+.contact-head {
+  max-width: none;
+}
+
+.contact-head .doc-lead {
+  max-width: 44rem;
+}
+
+.contact-body {
+  display: grid;
+  grid-template-columns: minmax(0, 44rem) minmax(15rem, 20rem);
+  gap: 3rem 3.5rem;
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+/* deska formuláře: ovládání na vlastní ploše */
+.contact-desk {
+  padding: 1.75rem 2rem 2rem;
+  border-top: 3px solid var(--color-ink);
+  background: var(--contact-desk);
+}
+
+.contact-form {
+  max-width: none;
+}
+
+.contact-field input,
+.contact-field textarea {
+  background: var(--contact-field);
+}
+
+.contact-field__label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.contact-field__req {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+}
+
+.contact-field.is-invalid input,
+.contact-field.is-invalid textarea {
+  border-color: var(--color-wrong);
+  box-shadow: inset 0 0 0 1px var(--color-wrong);
+}
+
+.contact-field__error,
+.contact-form__fail {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-wrong);
+}
+
+.contact-topic span {
+  background: var(--contact-field);
+}
+
+/* Týká se světa (odkaz z kroniky a Faktografie) */
+.contact-world {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin: -0.25rem 0 0;
+  padding: 0.6rem 0.85rem;
+  border-left: 3px solid var(--color-ink);
+  background: var(--contact-field);
+}
+
+.contact-world__label {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+}
+
+.contact-world__name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.contact-world__place {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+.contact-world__remove {
+  appearance: none;
+  margin-left: auto;
+  padding: 0 0.3rem;
+  border: 0;
+  background: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.contact-world__remove:hover,
+.contact-world__remove:focus-visible {
+  color: var(--color-ink);
+}
+
+.contact-form__submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.contact-form__privacy {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+}
+
+/* potvrzení */
+.contact-sent {
+  padding: 0.5rem 0 0.25rem;
+}
+
+.contact-sent__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink);
+  outline: none;
+}
+
+.contact-sent__title::before {
+  content: '';
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin-bottom: 1rem;
+  background: var(--color-gold-ink);
+}
+
+.contact-sent__text {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.contact-sent__again {
+  appearance: none;
+  padding: 0.25rem 0;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.contact-sent__again:hover,
+.contact-sent__again:focus-visible {
+  border-bottom-style: solid;
+}
+
+/* Než napíšeš */
+.contact-side {
+  padding: 0.15rem 0 0 1.75rem;
+  border-left: 1px solid var(--color-line);
+}
+
+.contact-side__title {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.contact-tips {
+  margin: 0;
+}
+
+.contact-tip {
+  padding: 0.7rem 0 0.75rem 0.9rem;
+  border-top: 1px solid var(--color-line);
+  border-left: 3px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.contact-tip.is-on {
+  border-left-color: var(--color-ink);
+}
+
+.contact-tip dt {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.contact-tip dd {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.contact-tip.is-on dd {
+  color: var(--color-ink);
+}
+
+.contact-tip dd a {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+}
+
+.contact-tip dd a:hover,
+.contact-tip dd a:focus-visible {
+  border-bottom-style: solid;
+}
+
+@media (max-width: 960px) {
+  .contact-body {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 44rem;
+  }
+
+  .contact-side {
+    padding: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .contact-body {
+    margin-top: 1.5rem;
+    gap: 2.25rem;
+  }
+
+  .contact-desk {
+    margin: 0 calc(-1 * var(--frame-pad-x, var(--gutter)));
+    padding: 1.4rem var(--frame-pad-x, var(--gutter)) 1.6rem;
+  }
+
+  .contact-field textarea {
+    min-height: 0;
+    height: 12rem;
+  }
+
+  .contact-form__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-form__submit {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .contact-form__privacy {
+    flex: none;
+  }
+}
+
+/* chybová hláška pod polem: ne jako popisek pole */
+.contact-field > .contact-field__error {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.875rem;
+  color: var(--color-wrong);
+}

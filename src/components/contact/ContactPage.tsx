@@ -1,85 +1,250 @@
-import type { FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { withBase } from '../../lib/base-url';
 import { uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import '../../styles/contact.css';
 
-type Props = { base: string };
+type Topic = 'fact' | 'world' | 'collab' | 'other';
+type Props = { base: string; worldNames: Record<string, { cs: string; en: string }> };
 
-const TOPICS = ['contact.topicFact', 'contact.topicWorld', 'contact.topicCollab', 'contact.topicOther'] as const;
+const TOPICS: { id: Topic; label: string; ph: string; tip: string; slug: string }[] = [
+  { id: 'fact', label: 'contact.topicFact', ph: 'contact.phFact', tip: 'contact.tipFact', slug: 'oprava' },
+  { id: 'world', label: 'contact.topicWorld', ph: 'contact.phWorld', tip: 'contact.tipWorld', slug: 'svet' },
+  { id: 'collab', label: 'contact.topicCollab', ph: 'contact.phCollab', tip: 'contact.tipCollab', slug: 'spoluprace' },
+  { id: 'other', label: 'contact.topicOther', ph: 'contact.messagePlaceholder', tip: 'contact.tipOther', slug: 'jine' },
+];
 
-/** Set when ready. Empty string keeps submit from opening a fake mailbox. */
-const CONTACT_EMAIL = '';
+/**
+ * Odesílání (zapojí se až na konci, po angličtině; docs/stav.md): adresa služby pro formuláře (Web3Forms, Formspree)
+ * a její klíč. Dokud je adresa prázdná, formulář nic neposílá a jen ukáže potvrzení (majitel 2026-12-14:
+ * „plně funkční to bude, až to půjde ven“).
+ */
+const CONTACT_ENDPOINT = '';
+const CONTACT_KEY = '';
 
-export default function ContactPage(_props: Props) {
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type Errors = { email?: string; message?: string };
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+export default function ContactPage({ base, worldNames }: Props) {
   const locale = useLocale();
+  const tr = (k: string) => uiT(`contact.${k}`, locale);
+  const [topic, setTopic] = useState<Topic>('fact');
+  const [world, setWorld] = useState<string>('');
+  const [place, setPlace] = useState<string>('');
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<Status>('idle');
+  const [sentTo, setSentTo] = useState('');
+  const formRef = useRef<HTMLFormElement>(null);
+  const sentRef = useRef<HTMLHeadingElement>(null);
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  // odkaz z kroniky nebo Faktografie: ?tema=oprava&svet=<id>&misto=kronika|faktografie
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    const t = TOPICS.find((x) => x.slug === q.get('tema'));
+    if (t) setTopic(t.id);
+    const w = q.get('svet') ?? '';
+    if (worldNames[w]) setWorld(w);
+    const m = q.get('misto');
+    if (m === 'kronika' || m === 'faktografie') setPlace(m);
+  }, [worldNames]);
+
+  useEffect(() => {
+    if (status === 'sent') sentRef.current?.focus();
+  }, [status]);
+
+  const current = TOPICS.find((x) => x.id === topic)!;
+  const worldName = world ? worldNames[world]?.[locale] ?? worldNames[world]?.cs : '';
+  const placeLabel = place === 'kronika' ? tr('placeChronicle') : place === 'faktografie' ? tr('placeAppendices') : '';
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!CONTACT_EMAIL) return;
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get('name') ?? '').trim();
-    const from = String(data.get('email') ?? '').trim();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const email = String(data.get('email') ?? '').trim();
     const message = String(data.get('message') ?? '').trim();
-    const topic = String(data.get('topic') ?? '').trim();
-    const subject = encodeURIComponent(
-      [uiT('contact.mailSubject', locale), topic].filter(Boolean).join(' · '),
-    );
-    const body = encodeURIComponent([name && from ? `${name} <${from}>` : name || from, '', message].join('\n'));
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    const next: Errors = {};
+    if (!email) next.email = tr('errEmail');
+    else if (!EMAIL_RE.test(email)) next.email = tr('errEmailBad');
+    if (!message) next.message = tr('errMessage');
+    setErrors(next);
+    if (next.email || next.message) {
+      form.querySelector<HTMLElement>(next.email ? '[name="email"]' : '[name="message"]')?.focus();
+      return;
+    }
+    data.set('topic', uiT(current.label, 'cs'));
+    if (worldName) data.set('world', placeLabel ? `${worldName} (${placeLabel})` : worldName);
+    data.set('subject', [uiT('contact.mailSubject', 'cs'), uiT(current.label, 'cs'), worldName].filter(Boolean).join(' · '));
+    if (CONTACT_ENDPOINT) {
+      if (CONTACT_KEY) data.set('access_key', CONTACT_KEY);
+      setStatus('sending');
+      try {
+        const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+      } catch {
+        setStatus('error');
+        return;
+      }
+    }
+    setSentTo(email);
+    setStatus('sent');
+    form.reset();
   };
+
+  const again = () => {
+    setStatus('idle');
+    setErrors({});
+    setWorld('');
+    setPlace('');
+  };
+
+  const label = (text: string, required?: boolean) => (
+    <span className="contact-field__label">
+      {text}
+      {required ? <em className="contact-field__req">{tr('required')}</em> : null}
+    </span>
+  );
 
   return (
     <article className="doc contact-page">
-      <header className="doc-head">
+      <header className="doc-head page-band is-night contact-head">
         <p className="doc-kicker">{uiT('footer.contact', locale)}</p>
-        <h1 className="doc-title">{uiT('contact.title', locale)}</h1>
-        <p className="doc-lead">{uiT('contact.lead', locale)}</p>
+        <h1 className="doc-title">{tr('title')}</h1>
+        <p className="doc-lead">{tr('lead')}</p>
       </header>
-      <form className="contact-form" onSubmit={onSubmit}>
-        <div className="contact-form__row">
-          <label className="contact-field">
-            <span>{uiT('contact.name', locale)}</span>
-            <input
-              type="text"
-              name="name"
-              autoComplete="name"
-              placeholder={uiT('contact.namePlaceholder', locale)}
-            />
-          </label>
-          <label className="contact-field">
-            <span>{uiT('contact.email', locale)}</span>
-            <input
-              type="email"
-              name="email"
-              autoComplete="email"
-              placeholder={uiT('contact.emailPlaceholder', locale)}
-            />
-          </label>
+
+      <div className="contact-body">
+        <div className="contact-desk">
+          {status === 'sent' ? (
+            <div className="contact-sent" role="status">
+              <h2 ref={sentRef} tabIndex={-1} className="contact-sent__title">
+                {tr('sentTitle')}
+              </h2>
+              <p className="contact-sent__text">{tr('sentText').replace('{email}', sentTo)}</p>
+              <button type="button" className="contact-sent__again" onClick={again}>
+                {tr('sentAgain')}
+              </button>
+            </div>
+          ) : (
+            <form ref={formRef} className="contact-form" onSubmit={onSubmit} noValidate>
+              <div className="contact-form__row">
+                <label className="contact-field">
+                  {label(tr('name'))}
+                  <input type="text" name="name" autoComplete="name" placeholder={tr('namePlaceholder')} />
+                </label>
+                <label className={`contact-field${errors.email ? ' is-invalid' : ''}`}>
+                  {label(tr('email'), true)}
+                  <input
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    required
+                    aria-invalid={errors.email ? true : undefined}
+                    aria-describedby={errors.email ? 'contact-err-email' : undefined}
+                    placeholder={tr('emailPlaceholder')}
+                    onInput={() => errors.email && setErrors((e) => ({ ...e, email: undefined }))}
+                  />
+                  {errors.email ? (
+                    <span className="contact-field__error" id="contact-err-email">
+                      {errors.email}
+                    </span>
+                  ) : null}
+                </label>
+              </div>
+
+              <fieldset className="contact-topics">
+                <legend>{tr('topic')}</legend>
+                {TOPICS.map((x) => (
+                  <label key={x.id} className="contact-topic">
+                    <input
+                      type="radio"
+                      name="topicChoice"
+                      value={x.id}
+                      checked={topic === x.id}
+                      onChange={() => setTopic(x.id)}
+                    />
+                    <span>{uiT(x.label, locale)}</span>
+                  </label>
+                ))}
+              </fieldset>
+
+              {worldName ? (
+                <p className="contact-world">
+                  <span className="contact-world__label">{tr('world')}</span>
+                  <span className="contact-world__name">
+                    {worldName}
+                    {placeLabel ? <span className="contact-world__place">, {placeLabel}</span> : null}
+                  </span>
+                  <button
+                    type="button"
+                    className="contact-world__remove"
+                    aria-label={tr('worldRemove')}
+                    onClick={() => {
+                      setWorld('');
+                      setPlace('');
+                    }}
+                  >
+                    ×
+                  </button>
+                </p>
+              ) : null}
+
+              <label className={`contact-field contact-field--message${errors.message ? ' is-invalid' : ''}`}>
+                {label(tr('message'), true)}
+                <textarea
+                  name="message"
+                  rows={10}
+                  required
+                  aria-invalid={errors.message ? true : undefined}
+                  aria-describedby={errors.message ? 'contact-err-message' : undefined}
+                  placeholder={uiT(current.ph, locale)}
+                  onInput={() => errors.message && setErrors((e) => ({ ...e, message: undefined }))}
+                />
+                {errors.message ? (
+                  <span className="contact-field__error" id="contact-err-message">
+                    {errors.message}
+                  </span>
+                ) : null}
+              </label>
+
+              <div className="contact-form__foot">
+                <button className="contact-form__submit" type="submit" disabled={status === 'sending'}>
+                  {status === 'sending' ? tr('sending') : tr('submit')}
+                </button>
+                <p className="contact-form__privacy">{tr('privacy')}</p>
+              </div>
+              {status === 'error' ? (
+                <p className="contact-form__fail" role="alert">
+                  {tr('errSend')}
+                </p>
+              ) : null}
+            </form>
+          )}
         </div>
-        <fieldset className="contact-topics">
-          <legend>{uiT('contact.topic', locale)}</legend>
-          {TOPICS.map((key, index) => (
-            <label key={key} className="contact-topic">
-              <input type="radio" name="topic" value={uiT(key, locale)} defaultChecked={index === 0} />
-              <span>{uiT(key, locale)}</span>
-            </label>
-          ))}
-        </fieldset>
-        <label className="contact-field contact-field--message">
-          <span>{uiT('contact.message', locale)}</span>
-          <textarea
-            name="message"
-            rows={12}
-            placeholder={uiT('contact.messagePlaceholder', locale)}
-          />
-        </label>
-        <div className="contact-form__foot">
-          <button className="contact-form__submit" type="submit">
-            {uiT('contact.submit', locale)}
-          </button>
-          <p className="contact-form__privacy">{uiT('contact.privacy', locale)}</p>
-        </div>
-      </form>
+
+        <aside className="contact-side" aria-labelledby="contact-tips">
+          <h2 className="contact-side__title" id="contact-tips">
+            {tr('tipsTitle')}
+          </h2>
+          <dl className="contact-tips">
+            {TOPICS.map((x) => (
+              <div key={x.id} className={`contact-tip${x.id === topic ? ' is-on' : ''}`}>
+                <dt>{uiT(x.label, locale)}</dt>
+                <dd>
+                  {uiT(x.tip, locale)}
+                  {x.id === 'world' ? (
+                    <>
+                      {' '}
+                      <a href={withBase(base, '/about/#jak-atlas-vznika')}>{tr('tipWorldLink')}</a>.
+                    </>
+                  ) : null}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      </div>
     </article>
   );
 }

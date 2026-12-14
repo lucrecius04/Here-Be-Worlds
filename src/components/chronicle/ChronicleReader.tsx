@@ -724,6 +724,19 @@ export default function ChronicleReader({
           ) : null}
         </article>
         {ending}
+        {worldId && (variant === 'narrative' || variant === 'appendices') ? (
+          <p className="chronicle-report">
+            {uiT('world.reportError', locale)}{' '}
+            <a
+              href={withBase(
+                import.meta.env.BASE_URL,
+                `/contact/?tema=oprava&svet=${worldId}&misto=${variant === 'narrative' ? 'kronika' : 'faktografie'}`,
+              )}
+            >
+              {uiT('world.reportErrorLink', locale)}
+            </a>
+          </p>
+        ) : null}
       </div>
       {glossOpen && gloss?.entries.get(glossOpen) ? (
         <GlossSheet entry={gloss.entries.get(glossOpen)!} onClose={() => setGlossOpen(null)} />
