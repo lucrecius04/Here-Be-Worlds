@@ -1,0 +1,783 @@
+/* Teoretické zázemí jako rejstřík pramenů (2026-12-14). Stojí na stylech Vysvětlivek (notes.css):
+   hlavička s rejstříkem, lepivý obsah, oblast jako kapitola, heslo na liště. Tady jen to, čím se heslo pramene liší:
+   vlevo autor, obor a dílo, uprostřed pojem, pojmy, co tvrdí a výklad, vpravo V atlasu a výhrada. */
+
+.sources-page {
+  --notes-term: 12.5rem;
+  --notes-mark: 15rem;
+}
+
+.src-row dd {
+  margin: 0;
+}
+
+/* ---------- hlavička ---------- */
+.src-nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 1.4rem 0 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+.src-nums b {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.src-az__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.src-az__tabs {
+  display: inline-flex;
+  gap: 1rem;
+  font-style: normal;
+}
+
+.src-az__tabs button {
+  appearance: none;
+  padding: 0 0 0.1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.src-az__tabs button[aria-pressed='true'] {
+  border-bottom-color: var(--color-ink);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.src-az__tabs button:hover,
+.src-az__tabs button:focus-visible {
+  color: var(--color-accent);
+}
+
+.notes-az__list.is-terms {
+  max-height: 22rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* ---------- úvod a metoda ---------- */
+.src-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+  gap: 2rem 3.5rem;
+  align-items: start;
+  margin: 0 0 3.5rem;
+  scroll-margin-top: calc(var(--site-header-height) + 3.5rem);
+}
+
+.src-intro__text p {
+  margin: 0 0 1rem;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.src-intro__text p:last-child {
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+.src-intro a,
+.src-row__text a,
+.src-biblio a,
+.src-wish a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.src-intro a:hover,
+.src-row__text a:hover,
+.src-biblio a:hover,
+.src-wish a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.src-method {
+  padding: 1rem 1.25rem 1.1rem;
+  border-top: 3px solid var(--color-ink);
+  background: var(--notes-rail);
+}
+
+.src-method__title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.src-method p {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-text);
+  font-size: 0.975rem;
+  line-height: 1.55;
+}
+
+.src-method p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- devět oblastí ---------- */
+.src-areas {
+  margin: 0 0 4.5rem;
+}
+
+.src-areas__title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.src-areas__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 3px solid var(--color-ink);
+  background: var(--color-line);
+}
+
+.src-area {
+  padding: 0.95rem 1.1rem 1.1rem;
+  background: var(--color-paper);
+}
+
+.src-area__name {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.src-area__name:hover,
+.src-area__name:focus-visible {
+  color: var(--color-accent);
+}
+
+.src-area__count {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.src-area__q {
+  margin: 0.3rem 0 0.6rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.975rem;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
+.src-area__who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+}
+
+.src-area__who a {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+}
+
+.src-area__who a:hover,
+.src-area__who a:focus-visible {
+  border-bottom-style: solid;
+}
+
+/* ---------- heslo pramene ---------- */
+.src-row {
+  grid-template-rows: auto 1fr;
+  row-gap: 0;
+  scroll-margin-top: calc(var(--site-header-height) + 3.5rem);
+}
+
+.src-row__term {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.src-row__lead {
+  grid-column: 2;
+  grid-row: 1;
+  padding-bottom: 0 !important;
+}
+
+.src-row__text {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  padding: 0.2rem 0 1.4rem;
+}
+
+.src-row__side {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  padding: 1.05rem 0 1.2rem 1.25rem;
+  border-left: 1px solid var(--color-line);
+}
+
+.src-row__work {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--color-ink-muted);
+}
+
+.src-row__work em {
+  color: var(--color-ink);
+}
+
+.src-row__year {
+  margin-left: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.src-row.is-model .src-row__term {
+  border-left-color: var(--color-gold-ink);
+}
+
+.src-row__concept {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.src-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.7rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.src-terms li {
+  padding: 0 0.05rem;
+  border-bottom: 1px solid var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.src-claim {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.src-claim.is-more {
+  font-size: 1rem;
+  color: color-mix(in srgb, var(--color-ink) 85%, var(--color-paper));
+}
+
+.src-claim__work {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.src-row__text p {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.66;
+}
+
+.src-row__text p:first-child {
+  margin-top: 0.15rem;
+}
+
+.src-row__text ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* rozklik: na počítači je výklad vidět vždy, tlačítko jen na telefonu */
+.src-row__toggle {
+  display: none;
+  margin: 0;
+}
+
+/* V atlasu na rozklik */
+.src-uses__head {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.src-uses__label,
+.src-caveat__label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+}
+
+.src-uses__sum {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-accent);
+}
+
+.src-uses__sum .notes-plus {
+  margin-top: 0.08rem;
+}
+
+.src-uses__head:hover .src-uses__sum {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.src-uses__list {
+  margin: 0.55rem 0 0;
+  padding: 0 0 0 1.55rem;
+  list-style: none;
+  font-family: var(--font-text);
+  font-size: 0.925rem;
+  line-height: 1.35;
+}
+
+.src-uses__list li {
+  margin: 0 0 0.35rem;
+}
+
+.src-uses__list li.is-page {
+  font-style: italic;
+}
+
+.src-uses__list a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.src-uses__list a:hover,
+.src-uses__list a:focus-visible {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.src-caveat {
+  margin-top: 1.25rem;
+  padding: 0.65rem 0.8rem 0.75rem;
+  border-top: 2px solid var(--color-ink);
+  background: var(--notes-rail);
+}
+
+.src-caveat p {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* ---------- prameny v putováních ---------- */
+.src-matrix {
+  overflow-x: auto;
+}
+
+.src-matrix table {
+  border-collapse: collapse;
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+}
+
+.src-matrix th,
+.src-matrix td {
+  padding: 0;
+}
+
+.src-matrix__trail {
+  vertical-align: bottom;
+  height: 13.5rem;
+  width: 1.75rem;
+}
+
+.src-matrix__trail a {
+  display: block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  max-height: 13rem;
+  padding: 0.3rem 0;
+  margin: 0 auto;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+.src-matrix__trail a:hover,
+.src-matrix__trail a:focus-visible {
+  color: var(--color-accent);
+}
+
+.src-matrix__groups th {
+  padding: 0 0 0.35rem 0.4rem;
+  border-left: 1px solid var(--color-ink);
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: left;
+  vertical-align: bottom;
+  color: var(--color-ink-muted);
+}
+
+.src-matrix__groups th:first-child {
+  border-left: 0;
+}
+
+.src-matrix .is-first {
+  border-left: 1px solid var(--color-ink);
+}
+
+.src-matrix tbody th {
+  padding: 0 1rem 0 0;
+  text-align: left;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.src-matrix tbody th a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.src-matrix tbody th a:hover {
+  color: var(--color-accent);
+}
+
+.src-matrix tbody tr {
+  border-top: 1px solid var(--color-line);
+}
+
+.src-matrix tbody tr:hover {
+  background: var(--notes-rail);
+}
+
+.src-matrix tbody td {
+  height: 1.7rem;
+  text-align: center;
+}
+
+.src-dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--color-ink);
+  vertical-align: middle;
+}
+
+.src-matrix__n {
+  padding-left: 1rem !important;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+  text-align: right !important;
+}
+
+/* ---------- literatura ---------- */
+.src-biblio {
+  max-width: 48rem;
+  margin-left: calc(var(--notes-term) + var(--notes-gap));
+}
+
+.src-biblio p {
+  margin: 1.6rem 0 0.4rem;
+  padding-top: 0.45rem;
+  border-top: 2px solid var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.src-biblio p:first-child {
+  margin-top: 0;
+}
+
+.src-biblio ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.src-biblio li {
+  padding: 0.35rem 0 0.35rem 1.25rem;
+  text-indent: -1.25rem;
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.src-wish {
+  max-width: 48rem;
+  margin: 2.5rem 0 0 calc(var(--notes-term) + var(--notes-gap));
+  padding: 0.9rem 1.2rem 1rem;
+  border-top: 2px solid var(--color-ink);
+  background: var(--notes-rail);
+}
+
+.src-wish__title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.src-wish p,
+.src-wish li {
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.src-wish p {
+  margin: 0 0 0.4rem;
+}
+
+.src-wish ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+/* ---------- užší počítač ---------- */
+@media (max-width: 1100px) {
+  .sources-page {
+    --notes-mark: 11rem;
+  }
+
+  .src-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .src-areas__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- telefon: heslo sbalené na pojmy, co tvrdí a V atlasu; výklad po klepnutí ---------- */
+@media (max-width: 760px) {
+  .src-nums {
+    gap: 0.6rem 1.25rem;
+  }
+
+  .src-nums b {
+    font-size: 1.2rem;
+  }
+
+  .src-areas__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .src-row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .src-row__term,
+  .src-row__lead,
+  .src-row__side,
+  .src-row__text {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+
+  .src-row__term {
+    padding-top: 0.55rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .src-row__term .notes-row__sub {
+    display: inline;
+    margin: 0 0 0 0.5rem;
+  }
+
+  .src-row__work {
+    margin-top: 0.15rem;
+    font-size: 0.85rem;
+  }
+
+  /* sbalené heslo: pojem, co tvrdí a V atlasu; pojmy a výklad po klepnutí */
+  .src-row:not(.is-open) .src-terms {
+    display: none;
+  }
+
+  .src-az:not(.is-open) .src-az__label {
+    display: none;
+  }
+
+  .src-az.is-open .src-az__label {
+    display: flex;
+    margin-top: 0.6rem;
+  }
+
+  .src-row__lead {
+    padding-top: 0.75rem !important;
+  }
+
+  .src-row__concept {
+    font-size: 1.2rem;
+  }
+
+  .src-claim {
+    font-size: 1.05rem;
+  }
+
+  .src-claim.is-more {
+    display: none;
+  }
+
+  .src-row.is-open .src-claim.is-more {
+    display: block;
+  }
+
+  .src-row__side {
+    order: 3;
+    padding: 0 0 0.9rem;
+    border-left: 0;
+  }
+
+  .src-row__lead {
+    order: 2;
+  }
+
+  .src-row__text {
+    order: 4;
+    display: none;
+    padding-top: 0;
+  }
+
+  .src-row.is-open .src-row__text {
+    display: block;
+  }
+
+  .src-row__toggle {
+    display: block;
+    order: 5;
+    grid-column: 1 !important;
+    padding-bottom: 0.8rem;
+  }
+
+  .src-more {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0.15rem 0 0.2rem;
+    padding: 0.25rem 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  .src-uses__label {
+    display: inline;
+    margin-right: 0.5rem;
+  }
+
+  .src-caveat {
+    margin-top: 0.8rem;
+  }
+
+  .src-matrix-sec {
+    display: none;
+  }
+
+  .src-biblio,
+  .src-wish {
+    margin-left: 0;
+  }
+}
+
+/* ---------- tisk: hesla celá, bez ovládání a mřížky ---------- */
+@media print {
+  .sources-page .notes-toc,
+  .sources-page .src-az,
+  .sources-page .src-row__toggle,
+  .sources-page .src-matrix-sec,
+  .sources-page .src-areas {
+    display: none !important;
+  }
+
+  .sources-page .src-row__text,
+  .sources-page .src-terms,
+  .sources-page .src-claim.is-more {
+    display: block !important;
+  }
+
+  .sources-page .src-terms {
+    display: flex !important;
+  }
+}

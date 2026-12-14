@@ -1,0 +1,393 @@
+/**
+ * Teoretické zázemí jako rejstřík pramenů (2026-12-14, rozbor „Teoretické zázemí — rozbor a návrhy“, odpovědi majitele:
+ * zkusit rejstřík, V atlasu na rozklik, telefon co nejkratší). Jazyk stránky sdílí s Vysvětlivkami (`notes.css`):
+ * hlavička s rejstříkem A–Z, lepivý obsah, oblast jako kapitola, heslo na liště. Vlastní styly `sources.css`.
+ */
+import { useEffect, useMemo, useState } from 'react';
+import ReactMarkdown, { type Components } from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { uiT } from '../../lib/i18n';
+import { useLocale } from '../../lib/locale-store';
+import { withBase } from '../../lib/base-url';
+import { newNotesState, remarkEssayNotes } from '../../lib/remark-essay-notes';
+import type { EssayNote } from '../../lib/trail-end';
+import type { IndexLetter, SourceArea, SourceEntry } from '../../lib/sources-page';
+import { EssayNoteRef } from './EssayNotes';
+import '../../styles/essay.css';
+import '../../styles/notes.css';
+import '../../styles/sources.css';
+
+type Matrix = {
+  cols: { id: string; label: string; trails: { slug: string; title: string }[] }[];
+  rows: { id: string; label: string; slugs: string[] }[];
+};
+
+type Props = {
+  base: string;
+  title: string;
+  kicker?: string;
+  areas: SourceArea[];
+  intro: string;
+  method: string;
+  more: string;
+  biblio: string;
+  authors: IndexLetter[];
+  terms: IndexLetter[];
+  nums: { entries: number; areas: number; terms: number; trails: number };
+  matrix: Matrix;
+  notes: EssayNote[];
+};
+
+export default function SourcesPage({ base, title, kicker, areas, intro, method, more, biblio, authors, terms, nums, matrix, notes }: Props) {
+  const locale = useLocale();
+  const tr = (k: string) => uiT(`sources.${k}`, locale);
+  const [azMode, setAzMode] = useState<'authors' | 'terms'>('authors');
+  const [azOpen, setAzOpen] = useState(false);
+  const [open, setOpen] = useState<Set<string>>(() => new Set());
+  const [uses, setUses] = useState<Set<string>>(() => new Set());
+  const [current, setCurrent] = useState('');
+
+  const toggle = (set: Set<string>, id: string) => {
+    const next = new Set(set);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    return next;
+  };
+
+  // příchod z odkazu (marginálie eseje, rejstřík): na telefonu se heslo rozbalí
+  useEffect(() => {
+    const onHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (id) setOpen((s) => new Set(s).add(id));
+    };
+    onHash();
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  // obsah: zvýrazní oblast, kterou čteš
+  const tocIds = useMemo(() => ['uvodem', ...areas.map((a) => a.id), 'v-putovanich', 'zdroje'], [areas]);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      const line = window.innerHeight * 0.3;
+      let cur = '';
+      for (const id of tocIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) cur = id;
+      }
+      setCurrent(cur);
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [tocIds]);
+
+  /* světy v textu jako odkazy: první zmínka napříč celou stránkou */
+  const notesState = newNotesState();
+  const plugins = notes.length ? [remarkGfm, remarkEssayNotes(notes, notesState)] : [remarkGfm];
+  const noteByKey = useMemo(() => new Map(notes.map((n) => [n.key, n])), [notes]);
+  const md: Components = {
+    span: ({ node, children, ...rest }) => {
+      const props = rest as { className?: string; 'data-key'?: string };
+      const note = String(props.className ?? '').includes('en-ref') ? noteByKey.get(props['data-key'] ?? '') : undefined;
+      if (note) return <EssayNoteRef note={note} base={base} onOpen={() => {}}>{children}</EssayNoteRef>;
+      return <span className={props.className}>{children}</span>;
+    },
+    a: ({ href = '', children }) => {
+      const internal = href.startsWith('/');
+      const local = href.startsWith('#');
+      return (
+        <a href={internal ? withBase(base, href) : href} {...(internal || local ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+          {children}
+        </a>
+      );
+    },
+  };
+  const Md = ({ text }: { text: string }) => (
+    <ReactMarkdown remarkPlugins={plugins} components={md}>
+      {text}
+    </ReactMarkdown>
+  );
+
+  const az = azMode === 'authors' ? authors : terms;
+  const SHORT: Record<string, string> = {
+    'Hrůza, posvátno a podivné': 'Hrůza',
+    'Mýtus, oběť a čas': 'Mýtus',
+    'Paměť a nostalgie': 'Paměť',
+    'Osoba a identita': 'Identita',
+    'Moc a dohled': 'Moc',
+    'Z dílny tvůrců': 'Tvůrci',
+  };
+  const shortArea = (t: string) => SHORT[t] ?? t;
+
+  const usesLabel = (e: SourceEntry) => {
+    const parts: string[] = [];
+    if (e.trails.length) parts.push(`${e.trails.length} ${tr('journeys')}`);
+    for (const p of e.pages) parts.push(p.label);
+    return parts.length === 2 ? `${parts[0]} ${tr('and')} ${parts[1]}` : parts.join(', ');
+  };
+
+  const Entry = ({ e }: { e: SourceEntry }) => {
+    const isOpen = open.has(e.id);
+    const usesOpen = uses.has(e.id);
+    const first = e.works[0];
+    const hasUses = e.trails.length + e.pages.length > 0;
+    return (
+      <div className={`notes-row src-row${isOpen ? ' is-open' : ''}${e.model ? ' is-model' : ''}`} id={e.id}>
+        <dt className="notes-row__term src-row__term">
+          {e.who}
+          <span className="notes-row__sub">{e.field}</span>
+          {first?.title && e.who !== 'Herní vyprávění' ? (
+            <span className="src-row__work">
+              <em>{first.title.replace(/^„|“$/g, '')}</em>
+              {first.year ? <span className="src-row__year">{first.year}</span> : null}
+            </span>
+          ) : null}
+        </dt>
+        <dd className="notes-row__body src-row__lead">
+          {e.concept ? <p className="src-row__concept">{e.concept[0].toUpperCase() + e.concept.slice(1)}</p> : null}
+          {e.works.length ? (
+            <>
+              <ul className="src-terms" aria-label={tr('terms')}>
+                {e.works.flatMap((w) => w.terms).map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              {e.works.map((w, i) => (
+                <p key={i} className={`src-claim${i ? ' is-more' : ''}`}>
+                  {e.works.length > 1 && w.title ? <span className="src-claim__work">{w.title.replace(/^„|“$/g, '')}{w.year ? `, ${w.year}` : ''}</span> : null}
+                  {w.claim}
+                </p>
+              ))}
+            </>
+          ) : null}
+        </dd>
+        <dd className="src-row__text">
+          <Md text={e.body} />
+        </dd>
+        <dd className="src-row__toggle">
+            <button type="button" className="src-more" aria-expanded={isOpen} onClick={() => setOpen((s) => toggle(s, e.id))}>
+              <span className="notes-plus" aria-hidden="true" />
+              {isOpen ? tr('collapse') : tr('readAll')}
+            </button>
+        </dd>
+        <dd className="src-row__side">
+          {hasUses ? (
+            <div className={`src-uses${usesOpen ? ' is-open' : ''}`}>
+              <button type="button" className="src-uses__head" aria-expanded={usesOpen} onClick={() => setUses((s) => toggle(s, e.id))}>
+                <span className="src-uses__label">{tr('inAtlas')}</span>
+                <span className="src-uses__sum">
+                  <span className="notes-plus" aria-hidden="true" />
+                  {usesLabel(e)}
+                </span>
+              </button>
+              {usesOpen ? (
+                <ul className="src-uses__list">
+                  {e.trails.map((t) => (
+                    <li key={t.slug}>
+                      <a href={withBase(base, `/putovani/${t.slug}/`)}>{t.title}</a>
+                    </li>
+                  ))}
+                  {e.pages.map((p) => (
+                    <li key={p.href} className="is-page">
+                      <a href={withBase(base, p.href)}>{p.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          ) : null}
+          {e.caveat ? (
+            <div className="src-caveat">
+              <span className="src-caveat__label">{tr('caveat')}</span>
+              <p>{e.caveat}</p>
+            </div>
+          ) : null}
+        </dd>
+      </div>
+    );
+  };
+
+  return (
+    <article className="doc notes-page sources-page">
+      <header className="doc-head page-band notes-head src-head">
+        <div className="notes-head__main">
+          {kicker ? <p className="doc-kicker">{kicker}</p> : null}
+          <h1 className="doc-title">{title}</h1>
+          <p className="doc-lead">{tr('lead')}</p>
+          <p className="src-nums">
+            <span><b>{nums.entries}</b>{tr('numEntries')}</span>
+            <span><b>{nums.areas}</b>{tr('numAreas')}</span>
+            <span><b>{nums.terms}</b>{tr('numTerms')}</span>
+            <span><b>{nums.trails}</b>{tr('numTrails')}</span>
+          </p>
+        </div>
+        <div className={`notes-az src-az${azOpen ? ' is-open' : ''}`}>
+          <button type="button" className="notes-az__title" aria-expanded={azOpen} onClick={() => setAzOpen((v) => !v)}>
+            <span className="notes-plus" aria-hidden="true" />
+            {tr('azTitle')}
+          </button>
+          <div className="notes-az__label src-az__label">
+            <span>{tr('azLabel')}</span>
+            <span className="src-az__tabs" role="group">
+              <button type="button" aria-pressed={azMode === 'authors'} onClick={() => setAzMode('authors')}>{tr('azAuthors')}</button>
+              <button type="button" aria-pressed={azMode === 'terms'} onClick={() => setAzMode('terms')}>{tr('azTerms')}</button>
+            </span>
+          </div>
+          <div className={`notes-az__list${azMode === 'terms' ? ' is-terms' : ''}`}>
+            {az.map((g) => (
+              <p key={g.letter} className="notes-az__group">
+                <b>{g.letter}</b>
+                {g.items.map((item, k) => (
+                  <span key={`${item.label}-${item.id}`}>
+                    <a href={`#${item.id}`}>{item.label}</a>
+                    {k < g.items.length - 1 ? ', ' : ''}
+                  </span>
+                ))}
+              </p>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      <nav className="notes-toc" aria-label={uiT('essay.toc', locale)}>
+        <a href="#uvodem" aria-current={current === 'uvodem' ? 'location' : undefined}>{tr('tocIntro')}</a>
+        {areas.map((a) => (
+          <a key={a.id} href={`#${a.id}`} aria-current={current === a.id ? 'location' : undefined}>
+            {shortArea(a.title)}
+          </a>
+        ))}
+        <a href="#zdroje" aria-current={current === 'zdroje' ? 'location' : undefined}>{tr('tocBiblio')}</a>
+      </nav>
+
+      <section className="src-intro" id="uvodem">
+        <div className="src-intro__text">
+          <Md text={intro} />
+        </div>
+        <aside className="src-method">
+          <h2 className="src-method__title">{tr('method')}</h2>
+          <Md text={method} />
+        </aside>
+      </section>
+
+      <section className="src-areas" aria-label={tr('areasTitle')}>
+        <h2 className="src-areas__title">{tr('areasTitle')}</h2>
+        <ul className="src-areas__grid">
+          {areas.map((a) => (
+            <li key={a.id} className="src-area">
+              <a className="src-area__name" href={`#${a.id}`}>
+                {a.title}
+                <span className="src-area__count">{a.entries.length}</span>
+              </a>
+              <p className="src-area__q">{a.question}</p>
+              <p className="src-area__who">
+                {a.entries.map((e) => (
+                  <a key={e.id} href={`#${e.id}`}>
+                    {e.model ? tr('model') : e.who === 'Drobnější prameny k mýtu' ? tr('minorMyth') : e.who === 'Vizní dokument Planescape' ? 'Planescape' : e.who}
+                  </a>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {areas.map((a) => (
+        <section key={a.id} className="notes-section src-section" id={a.id}>
+          <header className="notes-band">
+            <div className="notes-band__text">
+              <h2 className="notes-band__title">{a.title}</h2>
+              <p className="notes-band__intro">{a.lead}</p>
+            </div>
+          </header>
+          <dl className="notes-list src-list">
+            {a.entries.map((e) => (
+              <Entry key={e.id} e={e} />
+            ))}
+          </dl>
+        </section>
+      ))}
+
+      {matrix.rows.length ? (
+        <section className="notes-section src-section src-matrix-sec" id="v-putovanich">
+          <header className="notes-band">
+            <div className="notes-band__text">
+              <h2 className="notes-band__title">{tr('matrixTitle')}</h2>
+              <p className="notes-band__intro">{tr('matrixIntro')}</p>
+            </div>
+          </header>
+          <div className="src-matrix">
+            <table>
+              <thead>
+                <tr className="src-matrix__groups">
+                  <th />
+                  {matrix.cols.map((c) => (
+                    <th key={c.id} colSpan={c.trails.length} scope="colgroup">
+                      {c.label}
+                    </th>
+                  ))}
+                  <th />
+                </tr>
+                <tr>
+                  <th className="src-matrix__corner" />
+                  {matrix.cols.map((c) =>
+                    c.trails.map((t, i) => (
+                      <th key={t.slug} className={`src-matrix__trail${i === 0 ? ' is-first' : ''}`} scope="col">
+                        <a href={withBase(base, `/putovani/${t.slug}/`)} title={c.label}>
+                          <span>{t.title}</span>
+                        </a>
+                      </th>
+                    )),
+                  )}
+                  <th className="src-matrix__n" />
+                </tr>
+              </thead>
+              <tbody>
+                {matrix.rows.map((r) => (
+                  <tr key={r.id}>
+                    <th scope="row">
+                      <a href={`#${r.id}`}>{r.label}</a>
+                    </th>
+                    {matrix.cols.map((c) =>
+                      c.trails.map((t, i) => (
+                        <td key={t.slug} className={i === 0 ? 'is-first' : undefined}>
+                          {r.slugs.includes(t.slug) ? <span className="src-dot" title={`${r.label} · ${t.title}`} /> : null}
+                        </td>
+                      )),
+                    )}
+                    <td className="src-matrix__n">{r.slugs.length}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="notes-section src-section src-end" id="zdroje">
+        <header className="notes-band">
+          <div className="notes-band__text">
+            <h2 className="notes-band__title">{tr('tocBiblio')}</h2>
+            <p className="notes-band__intro">{tr('biblioIntro')}</p>
+          </div>
+        </header>
+        <div className="src-biblio">
+          <Md text={biblio} />
+        </div>
+        <div className="src-wish">
+          <h3 className="src-wish__title">{tr('more')}</h3>
+          <Md text={more} />
+        </div>
+      </section>
+    </article>
+  );
+}
+

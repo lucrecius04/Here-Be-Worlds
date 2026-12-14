@@ -13,7 +13,7 @@
  *                                 a trasa světů jako na titulní straně; bez kresby čistě typografická
  *
  * Spuštění: `npm run og` (po přidání nebo úpravě světa). Jen vybrané karty:
- * `npm run og -- o-atlasu` (stránka O atlasu, public/og/o-atlasu.jpg), `npm run og -- archetypy-index` (rozcestník Archetypy světů, public/og/archetypy.jpg), `npm run og -- compare`, `npm run og -- more`, `npm run og -- ostrovy` (karty všech ostrovů), `npm run og -- archetypy`, `npm run og -- site`, `npm run og -- <id světa>`,
+ * `npm run og -- o-atlasu` (stránka O atlasu, public/og/o-atlasu.jpg), `npm run og -- teoreticke-zazemi` (public/og/teoreticke-zazemi.jpg), `npm run og -- archetypy-index` (rozcestník Archetypy světů, public/og/archetypy.jpg), `npm run og -- compare`, `npm run og -- more`, `npm run og -- ostrovy` (karty všech ostrovů), `npm run og -- archetypy`, `npm run og -- site`, `npm run og -- <id světa>`,
  * `npm run og -- poetika`, `npm run og -- putovani` (rejstřík a všechna putování) nebo `npm run og -- <slug putování>`.
  * Po přidání obrázku k putování spusť `npm run og -- <slug putování> putovani`.
  * Potřebuje Playwright s Chromiem: `npx playwright install chromium` (jednou).
@@ -110,6 +110,28 @@ function aboutHtml() {
 <p class="mono" style="margin:28px 0 0;font-size:24px;line-height:1.4;color:#E5BE7E;max-width:560px">Kde staré mapy psaly zde jsou draci, píšeme zde jsou světy.</p>
 </div>
 <p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>${count} ${word}, kroniky a putování</span><span>Atlas herních světů</span></p>
+</div>`;
+}
+
+/** Teoretické zázemí (2026-12-14): papír, vlevo nadpis a otázka stránky, vpravo tabule devíti oblastí. */
+function theoryHtml() {
+  const src = JSON.parse(readFileSync(join(root, 'data/meta/sources.json'), 'utf8'));
+  const areas = Object.keys(src.areas);
+  const n = Object.keys(src.entries).length;
+  const cells = areas
+    .map((a) => `<div style="padding:14px 16px 16px;background:#F4F2EE;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:23px;line-height:1.15;color:#17161A">${esc(a)}</div>`)
+    .join('');
+  return `<div class="card" style="background:#F4F2EE;color:#17161A;padding:56px 80px 48px;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:14px">${badge('#E5BE7E', 46)}<span class="word" style="font-size:26px">Here <em>Be</em> Worlds</span></div>
+<div style="display:flex;gap:56px;margin-top:56px;align-items:flex-start">
+<div style="flex:1">
+<p style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-size:24px;color:#57534D">Prameny atlasu</p>
+<h1 style="margin:10px 0 0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:84px;line-height:.98;letter-spacing:-.02em">Teoretické zázemí</h1>
+<p style="margin:22px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:28px;line-height:1.35;color:#3C3A36">Na jakých knihách a myšlenkách stojí metoda atlasu.</p>
+</div>
+<div style="width:470px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#D6D1C8;border-top:4px solid #17161A">${cells}</div>
+</div>
+<p class="mono" style="margin:auto 0 0;padding-top:14px;border-top:1px solid #D6D1C8;display:flex;justify-content:space-between;font-size:19px;color:#57534D"><span>${n} hesel v devíti oblastech</span><span>Atlas herních světů</span></p>
 </div>`;
 }
 
@@ -780,6 +802,10 @@ async function main() {
   }
   if (want('o-atlasu')) {
     await render(aboutHtml(), join(outDir, 'o-atlasu.jpg'));
+    done++;
+  }
+  if (want('teoreticke-zazemi')) {
+    await render(theoryHtml(), join(outDir, 'teoreticke-zazemi.jpg'));
     done++;
   }
   if (want('compare')) {

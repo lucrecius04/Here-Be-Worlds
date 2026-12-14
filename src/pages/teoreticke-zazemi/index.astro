@@ -1,40 +1,46 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import EssayPage from '../../components/essay/EssayPage';
-import raw from '../../../content/essays/teoreticke-zazemi.md?raw';
-import { worlds } from '../../lib/worlds';
+import SourcesPage from '../../components/essay/SourcesPage';
 import { notesFor } from '../../lib/trail-end';
+import {
+  meta,
+  sourceAreas,
+  sourceEntries,
+  sourceIntro,
+  sourceMethod,
+  sourceMore,
+  sourceBiblio,
+  authorIndex,
+  termIndex,
+  termCount,
+  usedTrailCount,
+  sourceMatrix,
+} from '../../lib/sources-page';
 
 const base = import.meta.env.BASE_URL;
-
-const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\s*/);
-const meta = (key: string) =>
-  fm ? new RegExp(`^${key}:\\s*(.+?)\\s*$`, 'm').exec(fm[1])?.[1]?.trim() : undefined;
-const markdown = fm ? raw.slice(fm[0].length).trim() : raw.trim();
-
-// Světy jen jako odkazy v textu, bez poznámek na okraji (2026-12-10, majitel).
-const notes = notesFor(markdown, { sources: false, inlineWorlds: true });
-
 const title = meta('title') ?? 'Teoretické zázemí';
 
-// Odkazy na světy v tabulkách se objeví samy, jakmile je svět publikovaný.
-const worldLinks = worlds
-  .filter((w) => !w.draft && !w.id.startsWith('vzorek-'))
-  .map((w) => ({
-    id: w.id,
-    titles: [w.gameTitle.cs, w.gameTitle.en].filter(Boolean) as string[],
-  }));
+// Rejstřík pramenů (2026-12-14): text z content/essays/teoreticke-zazemi.md, údaje k heslům z data/meta/sources.json.
+// Světy jen jako odkazy v textu, bez poznámek na okraji (2026-12-10, majitel).
+const allText = [sourceIntro, ...sourceEntries.map((e) => e.body)].join('\n\n');
+const notes = notesFor(allText, { sources: false, inlineWorlds: true });
 ---
 
-<BaseLayout title={`${title} — Here Be Worlds`} description={meta('description')}>
-  <EssayPage
+<BaseLayout title={`${title} — Here Be Worlds`} description={meta('description')} ogImage="/og/teoreticke-zazemi.jpg">
+  <SourcesPage
     client:load
     base={base}
-    markdown={markdown}
     title={title}
     kicker={meta('kicker')}
-    tagline={meta('tagline')}
-    worlds={worldLinks}
+    areas={sourceAreas}
+    intro={sourceIntro}
+    method={sourceMethod}
+    more={sourceMore}
+    biblio={sourceBiblio}
+    authors={authorIndex}
+    terms={termIndex}
+    nums={{ entries: sourceEntries.length, areas: sourceAreas.length, terms: termCount, trails: usedTrailCount }}
+    matrix={sourceMatrix()}
     notes={notes}
   />
 </BaseLayout>

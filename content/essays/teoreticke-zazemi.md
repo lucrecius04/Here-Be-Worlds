@@ -10,61 +10,9 @@ description: Odborné prameny atlasu Here Be Worlds – teorie fikčních svět�
 
 Atlas Here Be Worlds čte herní světy jako literatura čte romány: ptá se, co je drží pohromadě, proč některé žijí desítky let a jiné zůstanou kulisou. Metodu, kterou k tomu používáme, popisuje esej [Anatomie herního lore](/anatomie-herniho-lore/). Tahle stránka ukazuje, o co se opírá.
 
-Pojmy, se kterými pracujeme, nejsou naše. Přicházejí z osmi oblastí: z teorie fikčních světů, z kritiky fantastiky, z herních studií, z myšlení o hrůze a posvátnu, z dějin náboženství a mýtu, z výzkumu paměti, z filozofie osobní identity a z dějin moci a dohledu. Ke každé knize uvádíme, co v ní je a k čemu ji v atlasu potřebujeme. Na konci jsou knihy, které by sem ještě patřily, a úplný seznam literatury.
+Pojmy, se kterými pracujeme, nejsou naše. Přicházejí z devíti oblastí: z teorie fikčních světů, z kritiky fantastiky, z herních studií, z myšlení o hrůze a posvátnu, z dějin náboženství a mýtu, z výzkumu paměti, z filozofie osobní identity, z dějin moci a dohledu a z dílny samotných tvůrců. Ke každé knize uvádíme, co v ní je a k čemu ji v atlasu potřebujeme. Na konci jsou knihy, které by sem ještě patřily, a úplný seznam literatury.
 
-## Pojmy v kostce
-
-| Pojem | Zdroj | Co tvrdí |
-|---|---|---|
-| Subtvorba, druhotný svět a druhotná víra, eukatastrofa | J. R. R. Tolkien, *O pohádkách* (1939) | Autor tvoří druhotný svět, jehož události jsou pravdivé podle vlastních zákonů. Konzistence je důležitější než realismus. |
-| Kognitivní odcizení, novum | Darko Suvin, *Metamorphoses of Science Fiction* (1979) | Sci-fi ukáže známý svět cizíma očima a novinka, která ovládne celé vyprávění, musí obstát před rozumem. |
-| Fabule a syžet | Ruský formalismus (Šklovskij, Tomaševskij) | Události v chronologickém pořadí a pořadí, v němž se je dozvídáme. |
-| Ergodická literatura, aporie a epifanie | Espen Aarseth, *Cybertext* (1997) | Text, jímž je třeba se netriviálně „prokousat“: slepé uličky a naplánovaná odhalení. Pravda je odměnou za úsilí. |
-| Ponoření, jednání, proměna, procedurální autorství | Janet H. Murrayová, *Hamlet on the Holodeck* (1997) | Digitální médium je procedurální, participativní, prostorové a encyklopedické. Aktivita ještě není jednání a autor tvoří pravidla a morální fyziku světa. |
-| Zapojení, alterbiografie, tažený příběh, začlenění | Gordon Calleja, *In-Game* (2011) | Hráč se do světa „neponoří“, ale přisvojí si ho do vědomí a zároveň je do něj začleněn přes avatara. Vedle napsaného příběhu vzniká příběh hraním. |
-| Narativní architektura | Henry Jenkins (2004) | Herní svět jako „paměťový palác“ se čtyřmi typy prostorového vyprávění. |
-| Transmediální vyprávění, kolektivní inteligence, přidané porozumění | Henry Jenkins, *Convergence Culture* (2006) | Velký svět se rozkládá napříč médii tak, že každé přidává vlastní vrstvu. Celek už nepojme jednotlivec, ale komunita fanoušků. |
-| Prostorové vyprávění | Harvey Smith a Matthias Worch, GDC 2010 | Vyprávění podávané a vyhledávané. Anonymní detail je promarněná příležitost. |
-| Procedurální rétorika | Ian Bogost, *Persuasive Games* (2007) | Hry přesvědčují samotnými pravidly, nejen obrazem a slovem. |
-| Ludonarativní nesoulad | Clint Hocking (2007) | Když mechanika slibuje něco jiného než příběh, hráč se cítí zesměšněný. |
-| Pravidla a fikce | Jesper Juul, *Half-Real* (2005) | Hra spojuje skutečná pravidla s fiktivním světem, který může být i nesoudržný. |
-| Umění selhání, spoluvina | Jesper Juul, *The Art of Failure* (2013) | Hry nás posílají selhat a mírnější tresty udělaly ze smrti vyprávěcí materiál. Jen hra umí, aby se hráč dodatečně dozvěděl, k čemu se propůjčil. |
-| Herní čin, činy stroje a hráče | Alexander R. Galloway, *Gaming* (2006) | Videohry jsou činy stroje i hráče, uvnitř fikce i mimo ni. Smrt a uložení jsou činy stroje, které hra může převléct do fikce. |
-| Simulace jako třetí mód, rétorická a ontologická metalepse | Marie-Laure Ryanová, *Avatars of Story* (2006) | Hra je stroj na příběhy: vedle vyprávění slovy a předvádění vypráví simulací. Fikce může sáhnout až k hráči. |
-| Herní svět jako rozhraní, povýšení informace | Kristine Jørgensenová, *Gameworld Interfaces* (2013) | Herní svět podává informace o systému a herní údaj se dá povýšit na fikční. Oslovení hráče je ve hrách běžná konvence, ne zlom. |
-| Herní vypravěči, princip shovívavosti | Jan-Noël Thon, *Transmedial Narratology* (2016) | Příběhový svět hry vzniká ze souhry vyprávění a simulace. Hráči sami poznají, co do světa nepatří. |
-| Šest kruhů vyprávění, zfikčnění, průnik | model atlasu podle Juula, Gallowaye a Ryanové | Nástroj patří do kruhu podle toho, co jeho pointa potřebuje ze hry: text, obraz, místo, pravidla, herní konvence, nebo hráče samého. |
-| Prázdná místa, implicitní čtenář, archetyp jako prázdná forma | Wolfgang Iser, *Der implizite Leser* (1972) | Text vynechá, na čem záleží, a čtenář to podle jeho pokynů doplní představou. Archetyp známe jen z realizací, vždy se dá vyprávět jinak. |
-| První zákon magie | Brandon Sanderson (2007) | Magie smí řešit zápletku jen tehdy, když jí čtenář rozumí. |
-| Imaginární světy | Mark J. P. Wolf, *Building Imaginary Worlds* (2012) | Svět není jen pozadí příběhu. Často přesahuje jeden příběh, médium i autora. |
-| Přetékání, shlukování, virtuální hmatatelnost | Mark J. P. Wolf (ed.), *Revisiting Imaginary Worlds* (2017) | Velký svět má víc údajů, než pojme paměť, ale dá se číst, protože se skládá do celků. Ve hrách mu váhu dodává i to, že se věcí dá „dotknout“ (Kevin Schut). |
-| Fantastično jako váhání, podivné a zázračné | Tzvetan Todorov, *Úvod do fantastické literatury* (1970) | Fantastično trvá, dokud čtenář váhá mezi přirozeným a nadpřirozeným výkladem. Jakmile rozhodne, dílo přejde do podivného, nebo do zázračného. |
-| Spoutání, porucha, řídnutí, rozpoznání, uzdravení, polder | John Clute, *The Encyclopedia of Fantasy* (1997) | Svět ztrácí sílu, kterou kdysi měl, a zdravá země se mění v parodii sebe sama. Šťastný konec bývá obnovou toho, co se ztratilo dávno před začátkem příběhu. |
-| Mysterium tremendum et fascinans | Rudolf Otto, *Posvátno* (1917) | Posvátno děsí a zároveň přitahuje. Je „zcela jiné“, nepatří do řádu světa a rozumem se nedá uchopit. |
-| Autentizace, mezera, fikční encyklopedie | Lubomír Doležel, *Heterocosmica* (1998) | Fikční svět je možný svět, který text uvede do existence. Fakty jsou jen to, co svět autoritativně potvrdí; je neúplný a jeho vědění se liší od encyklopedie skutečného světa. |
-| Ponoření a interaktivita, přecentrování | Marie-Laure Ryanová, *Narrative as Virtual Reality* (2001) | Fikce nás pohltí, když svět získá přítomnost samostatné skutečnosti. Interaktivita dělá z textu hru; obojí se těžko slučuje. |
-| Podivné a tísnivé | Mark Fisher, *The Weird and the Eerie* (2016) | Podivné je přítomnost něčeho, co nepatří. Tísnivé je něco tam, kde by nemělo být nic, nebo nic tam, kde by mělo být něco, a otázka, kdo tu jednal. |
-| Tísnivě povědomé (das Unheimliche), dvojník, oživlá loutka | Sigmund Freud, „Das Unheimliche“ (1919) | Děsí to, co bylo kdysi důvěrně známé a vrací se. Ve fikci záleží na pravidlech světa: pohádka tísnivá není, příběh, který předstírá všední skutečnost a pak ji prolomí, ano. |
-| Kosmický strach, podivná povídka | H. P. Lovecraft, „Supernatural Horror in Literature“ (1927) | Nejstarší strach je strach z neznámého. Pravá podivná povídka se nepozná podle zápletky, ale podle atmosféry: dotyku s neznámými silami a náznaku, že přírodní zákony selhaly. |
-| Vznešená a zkrocená monstrozita | Jaroslav Švelch, *Player vs. Monster* (2023) | Herní monstra jsou simulovaná a navržená, aby prohrála. Co se dá spočítat a porazit, ztrácí tajemství. |
-| Obětní beránek, zakládající vražda | René Girard, *Obětní beránek* (1982) | Mýty vyprávějí o kolektivním násilí z pohledu pronásledovatelů. Oběť je napřed vinná krizí, po smrti uctívaná jako zachránce, a z toho dvojího přenosu vzniká posvátno. |
-| Práh (liminalita), communitas | Victor Turner, *Průběh rituálu* (1969) | Kdo prochází přechodem, stojí mimo kategorie: bez jména, majetku a postavení. Na prahu vzniká pouto rovných, které struktura potřebuje i obává se ho. |
-| Absurdno, revolta, Sisyfos | Albert Camus, *Mýtus o Sisyfovi* (1942) | Absurdno vzniká ze střetu lidské touhy po smyslu s mlčením světa. Neutíkat před ním do naděje, ale žít s ním vědomě: Sisyfa si musíme představit šťastného. |
-| Magie slova, symbolické formy | Ernst Cassirer, *Jazyk a mýtus* (1925) | Pro mýtické myšlení jméno nic nezastupuje, ale je podstatou věci: kdo zná jméno, má moc; kdo ho ztratí, ztrácí sebe; vyslovené jméno přivolává, zamlčené chrání. |
-| Portálová, ponořená, vpádová a prahová fantasy | Farah Mendlesohn, *Rhetorics of Fantasy* (2008) | Fantasy se liší tím, jak do příběhu vstupuje fantastično a kde přitom stojí čtenář: přichází zvenčí, je doma, svět je přepaden, nebo zázrak stojí na prahu. |
-| Meč a magie, výpravná fantasy, divadelní fantasy, Fantasyland™ | Farah Mendlesohn, Edward James, *A Short History of Fantasy* (2009) | Dějiny fantasy jako rozhovor autorů: jak se z Tolkiena, Howarda, Moorcocka, pulpových časopisů a D&D zrodily vzorce i klišé herních světů. |
-| Věčný návrat, hrůza z dějin | Mircea Eliade, *Mýtus o věčném návratu* (1949) | Tradiční člověk považuje za skutečné jen to, co opakuje vzor z počátku času. Opakováním ruší dějiny a kolektivní paměť z událostí dělá mýty. |
-| Komunikativní a kulturní paměť, plovoucí propast, kanonizace | Jan Assmann, *Kultura a paměť* (1992) | Živou paměť svědků (asi 80–100 let) dělí od zakládajících mýtů mezera. Kanonizace uzavře tradici, oddělí pravověrnost od hereze a vyžádá si vykladače. |
-| Funkční a úložná paměť, místa traumatu | Aleida Assmannová, *Cultural Memory and Western Civilization* (1999) | Kultura si pamatuje dvojím způsobem: výběrovou pamětí, která vytváří identitu, a archivem toho, co se už nepoužívá. Místo traumatu nese příběh, který nejde vyprávět. |
-| Topoanalýza, vertikála sklep–půda, intimní nezměrnost | Gaston Bachelard, *Poetika prostoru* (1957) | Obývaný prostor přesahuje geometrii: dům je obraz duše a v jeho buňkách je stlačený čas. Půda patří jasnosti, sklep iracionální hlubině. |
-| Obnovující a reflektující nostalgie | Svetlana Boym, *The Future of Nostalgia* (2001) | Obnovující nostalgie chce ztracený domov znovu postavit a považuje se za pravdu. Reflektující prodlévá u ruin, patiny a touhy samotné a pravdu zpochybňuje. |
-| Nečistota jako věc na nepatřičném místě, anomálie, okraje | Mary Douglasová, *Čistota a nebezpečí* (1966) | Nečisté je to, co porušuje třídění světa. Anomálie a prahy jsou v kultuře zdrojem nebezpečí i moci. |
-| Umělecká hrůza, nečistota, zápletka přesahovače | Noël Carroll, *The Philosophy of Horror* (1990) | Monstrum hororu je ohrožující a nečisté, protože se nevejde do kategorií. Hrůzu snášíme jako cenu za poznání nemožného. |
-| Replika, větvení, vztah R, prázdná otázka, kvazivzpomínka | Derek Parfit, *Reasons and Persons* (1984) | Osoba není nic navíc vedle mozku, těla a propojených prožitků. Kopie může být přesně jako já, a přesto jiná osoba; záleží ale na psychické propojenosti a návaznosti, ne na totožnosti. |
-| Disciplína, Panoptikon, moc normy, zkouška a spis, moc-vědění | Michel Foucault, *Dohlížet a trestat* (1975) | Moderní moc netrestá okázale, ale pozoruje, třídí, měří a zapisuje. Kdo ví, že může být kdykoli viděn, hlídá se sám. |
-| Totální instituce, umrtvování já, systém privilegií, podzemní život | Erving Goffman, *Asylums* (1961) | Ústav, kde se spí, pracuje i odpočívá pod jednou autoritou, bere nováčkovi opory starého já a staví nové z drobných odměn. Člověk si přesto drží odstup ve skrýších a puklinách. |
-
-K tomu klasické pojmy, které esej používá: Aristotelova peripetie a anagnórize z *Poetiky*, Eliotův objektivní korelativ (1919) a Bachtinova polyfonie z knihy o Dostojevském (1929).
+K tomu klasické pojmy, které esej Anatomie herního lore používá: fabule a syžet ruských formalistů (Šklovskij, Tomaševskij), tedy události v pořadí, v jakém se staly, a v pořadí, v jakém se je dozvídáme; Aristotelova peripetie a anagnórize z *Poetiky*, Eliotův objektivní korelativ (1919) a Bachtinova polyfonie z knihy o Dostojevském (1929).
 
 ## Fikční světy
 
@@ -84,6 +32,7 @@ Kniha *Building Imaginary Worlds* je nejbližším teoretickým příbuzným na�
 
 
 Na monografii navazuje antologie *Revisiting Imaginary Worlds* (2017), kterou Wolf sestavil z devatenácti studií různých autorů. Sám v ní popisuje souhru **přetékání** a **shlukování**. Velký svět nabízí víc údajů, než pojme pracovní paměť, takže pocit, že ho známe celý, nikdy nenastane. Čitelný zůstává proto, že údaje skládáme do celků: třináct trpaslíků si nepamatujeme jménem, ale jako Thorinovu družinu. Kdo svět staví, může shlukování usnadnit, ale může ho i záměrně ztížit, a tím udržet uzavřený svět naživu a lákat čtenáře k návratům. Kevin Schut v téže knize popisuje **virtuální hmatatelnost** herních světů: věci v nich mají pevnost, protože do nich narážíme a zkoumáme je. Hra tím ale ztrácí část slovní nejednoznačnosti a tajemství; Schut uvádí Silent Hill jako hru, která tajemství chrání tím, že svět zahalí mlhou. Erica Hurwitz Andrusová ukazuje, že náboženství dodá světu hloubku, jen když má rituály, instituce a jazyk, ne jen nauku. Edward Castronova se ptá, proč jsou bohové ve hrách všudypřítomní i v sekulární době. A William Proctor s Matthewem Freemanem na zrušení rozšířeného univerza Star Wars ukazují, jak se kánon velkých franšíz láme mezi správou studia a pamětí fanoušků.
+
 ### Doležel: fikční svět jako možný svět
 
 Lubomír Doležel, český literární teoretik působící v Torontu, v knize *Heterocosmica* (1998) odmítá představu, že fikce napodobuje skutečnost. Fikční svět je podle něj **možný svět**, který text uvede do existence, a má vlastní zákony. Proto podle Doležela není důvod mít jednu teorii pro realistický román a druhou pro fantasy. Pro atlas je to důležitá opora: herní světy nejsou méně literární jen proto, že jsou fantastické.
@@ -340,7 +289,7 @@ Spisovatel Brandon Sanderson (2007): magie smí řešit zápletku jen tehdy, kdy
 
 Teorie je pro nás nástroj, ne dogma. Knihy, o které se opírá většina výkladu, jsme přečetli a sepsali si z nich výtahy: pojmy, příklady a to, co z nich plyne pro herní světy. Kde pramen známe jen zčásti nebo z druhé ruky (Iserova pozdější kniha *Der Akt des Lesens*), opíráme se o encyklopedická hesla a výklady, které uvádíme ve zdrojích.
 
-Několik autorů má známé slabiny a v textech na ně upozorňujeme. René Girard vidí ve všem jedinou teorii obětního beránka, a proto ho používáme jako ostrý nástroj vedle ostatních, ne jako klíč ke všemu. Mircea Eliade zobecňuje „archaického člověka“ napříč kulturami a jeho závěr o víře je teologický, takže ho uvádíme jako jeho stanovisko. Darko Suvin soudí fantasy, horor a vesmírnou operu jako únik a regresi; jeho rozlišení přebíráme, jeho hodnocení ne. Farah Mendlesohn sama varuje, že její kategorie nejsou pravidla, a teorie, která tvrdí, že platí na všechno, podle ní nestojí za nic. To platí i pro náš atlas.
+Několik autorů má známé slabiny; výhradu najdeš přímo u jejich hesla. Farah Mendlesohn sama varuje, že její kategorie nejsou pravidla, a teorie, která tvrdí, že platí na všechno, podle ní nestojí za nic. To platí i pro náš atlas.
 
 ## Co by sem ještě patřilo
 
@@ -350,100 +299,79 @@ Knihy, které by metodu dál prohloubily a ke kterým se chceme dostat:
 
 ## Zdroje
 
-**Teorie fantastiky a literatury**
+**Knihy a studie**
 
-- [The Encyclopedia of Science Fiction: Novum (Darko Suvin)](https://sf-encyclopedia.com/entry/novum)
-- [Literariness: Wolfgang Iser as a Reader-Response Critic](https://literariness.org/2016/11/08/wolfgang-iser-as-a-reader-response-critic-a-brief-note/)
-- [Mark J. P. Wolf: Building Imaginary Worlds (Routledge)](https://www.routledge.com/Building-Imaginary-Worlds-The-Theory-and-History-of-Subcreation/Wolf/p/book/9780415631198)
-- Mark J. P. Wolf (ed.): *Revisiting Imaginary Worlds: A Subcreation Studies Anthology*, Routledge 2017.
-- Tzvetan Todorov: *Úvod do fantastické literatury* (Introduction à la littérature fantastique, 1970), přel. Vladimír a Jiří Fialovi, Karolinum 2010; anglicky *The Fantastic*, 1973.
-- [John Clute: Thinning (The Encyclopedia of Fantasy)](http://sf-encyclopedia.uk/fe.php?nm=thinning)
-
-**Dějiny náboženství**
-
-- Rudolf Otto: *Posvátno. Iracionalita v ideji božství a její poměr k racionalitě* (Das Heilige, 1917), Vyšehrad 1998.
-
-**Herní studia**
-
-- [Henry Jenkins: Game Design as Narrative Architecture](https://web.mit.edu/~21fms/People/henry3/games&narrative.html)
-- Henry Jenkins: *Convergence Culture: Where Old and New Media Collide*, New York University Press 2006.
-- [Jesper Juul: Half-Real](https://www.jesperjuul.net/ludologist/2005/11/28/half-real-the-book-is-here/)
-- [Rhizomes: recenze knihy Iana Bogosta Persuasive Games](https://rhizomes.net/issue19/reviews/zhang.html)
-- [Clint Hocking: Ludonarrative Dissonance in Bioshock](https://clicknothing.com/2007/10/07/ludonarrative-d)
-
-**Řemeslo a historie tvorby**
-
-- [Nieman Storyboard: Harvey Smith on environmental storytelling](https://niemanstoryboard.org/2011/01/14/harvey-smith-on-environmental-storytelling-and-embedding-narrative/)
-- [Brandon Sanderson: Sanderson's First Law](https://brandonsanderson.com/sandersons-first-law/)
-- [Jimmy Maher, The Digital Antiquarian: Planescape: Torment](https://www.filfre.net/?p=6776)
-- [Tom Jubert: vizní dokument Planescape: Torment (1997)](https://tom-jubert.blogspot.com/2010/05/planescape-torment-vision-statement1.html?m=0)
-
-**Knihy**
-
-- Mark J. P. Wolf: *Building Imaginary Worlds: The Theory and History of Subcreation*, Routledge 2012.
-- Jesper Juul: *Half-Real: Video Games between Real Rules and Fictional Worlds*, MIT Press 2005.
-- Ian Bogost: *Persuasive Games: The Expressive Power of Videogames*, MIT Press 2007.
-- Jesper Juul: *The Art of Failure: An Essay on the Pain of Playing Video Games*, MIT Press 2013 (čteno v německém překladu *Die Kunst des Scheiterns*).
-- Alexander R. Galloway: *Gaming: Essays on Algorithmic Culture*, University of Minnesota Press 2006.
-- Marie-Laure Ryan: *Avatars of Story*, University of Minnesota Press 2006.
-- Kristine Jørgensen: *Gameworld Interfaces*, MIT Press 2013.
-- Jan-Noël Thon: *Transmedial Narratology and Contemporary Media Culture*, University of Nebraska Press 2016.
-- Sebastian Domsch: *Storyplaying: Agency and Narrative in Video Games*, De Gruyter 2013.
-- Katie Salen, Eric Zimmerman: *Rules of Play: Game Design Fundamentals*, MIT Press 2003.
+- Espen Aarseth: *Cybertext: Perspectives on Ergodic Literature*, Johns Hopkins University Press 1997.
 - Espen Aarseth: „A Narrative Theory of Games“, in: *Proceedings of the International Conference on the Foundations of Digital Games (FDG '12)*, ACM 2012, s. 129–133.
-- Clara Fernández-Vara: „Game Spaces Speak Volumes: Indexical Storytelling“, in: *Proceedings of DiGRA 2011: Think Design Play*, Hilversum 2011.
-- Don Carson: „Environmental Storytelling: Creating Immersive 3D Worlds Using Lessons Learned from the Theme Park Industry“, *Gamasutra*, 1. 3. 2000.
-- John Clute, John Grant (eds.): *The Encyclopedia of Fantasy*, Orbit 1997 (online na sf-encyclopedia.com).
-- Rudolf Otto: *The Idea of the Holy*, přel. John W. Harvey, Oxford University Press 1923.
-- Lubomír Doležel: *Heterocosmica: Fiction and Possible Worlds*, Johns Hopkins University Press 1998; česky *Heterocosmica. Fikce a možné světy*, Karolinum 2003.
-- Marie-Laure Ryan: *Narrative as Virtual Reality: Immersion and Interactivity in Literature and Electronic Media*, Johns Hopkins University Press 2001.
-- Mark Fisher: *The Weird and the Eerie*, Repeater Books 2016.
-- Jaroslav Švelch: *Player vs. Monster: The Making and Breaking of Video Game Monstrosity*, MIT Press 2023.
-- René Girard: *Obětní beránek* (Le Bouc émissaire, 1982), Nakladatelství Lidové noviny 1997; anglicky *The Scapegoat*, Johns Hopkins University Press 1986.
-- Victor Turner: *Průběh rituálu* (The Ritual Process: Structure and Anti-Structure, 1969), přel. Lucie Kučerová, Computer Press 2004.
-- Farah Mendlesohn: *Rhetorics of Fantasy*, Wesleyan University Press 2008.
-- Farah Mendlesohn, Edward James: *A Short History of Fantasy*, Middlesex University Press 2009; revidované a rozšířené vydání Libri Publishing 2012.
-- Mircea Eliade: *Mýtus o věčném návratu (Archetypy a opakování)* (Le Mythe de l'éternel retour, 1949), Praha 1993; anglicky *The Myth of the Eternal Return*, Princeton University Press 1954.
 - Jan Assmann: *Kultura a paměť: Písmo, vzpomínka a politická identita v rozvinutých kulturách starověku* (Das kulturelle Gedächtnis, 1992), přel. Martin Pokorný, Prostor 2001.
 - Aleida Assmann: *Cultural Memory and Western Civilization: Functions, Media, Archives* (Erinnerungsräume, 1999), Cambridge University Press 2011.
 - Gaston Bachelard: *Poetika prostoru* (La Poétique de l'espace, 1957), přel. Josef Hrdlička, Malvern 2009; anglicky *The Poetics of Space*, Penguin Classics 2014.
+- Ian Bogost: *Persuasive Games: The Expressive Power of Videogames*, MIT Press 2007.
 - Svetlana Boym: *The Future of Nostalgia*, Basic Books 2001.
-- Mary Douglas: *Purity and Danger* (1966); česky *Čistota a nebezpečí: Analýza konceptu znečištění a tabu*, přel. Marta Mills Fialová a Michaela Konopíková, Malvern 2014.
-- Noël Carroll: *The Philosophy of Horror, or Paradoxes of the Heart*, Routledge 1990.
-- Derek Parfit: *Reasons and Persons*, Oxford University Press 1984 (s opravami 1987).
-- Michel Foucault: *Dohlížet a trestat. Kniha o zrodu vězení* (Surveiller et punir, 1975), přel. Čestmír Pelikán, Dauphin 2000; anglicky *Discipline and Punish*, přel. Alan Sheridan, Vintage 1995.
-- Erving Goffman: *Asylums. Essays on the Social Situation of Mental Patients and Other Inmates*, Anchor Books 1961; italsky *Asylums. Le istituzioni totali*, přel. Franca Basaglia, Einaudi 1968 (vyd. 2003).
-- Sigmund Freud: „Das Unheimliche“, *Imago* 5, 1919; anglicky „The Uncanny“, in: *The Uncanny*, přel. David McLintock, Penguin Classics 2003.
-- H. P. Lovecraft: „Supernatural Horror in Literature“ (1927, přepracováno 1933–1935), elektronický text Project Gutenberg of Australia 2006.
+- Gordon Calleja: *In-Game: From Immersion to Incorporation*, MIT Press 2011.
 - Albert Camus: *Mýtus o Sisyfovi* (Le Mythe de Sisyphe, 1942), přel. Dagmar Steinová, Nakladatelství Svoboda 1995; anglicky *The Myth of Sisyphus and Other Essays*, přel. Justin O'Brien, Knopf 1955.
+- Noël Carroll: *The Philosophy of Horror, or Paradoxes of the Heart*, Routledge 1990.
+- Don Carson: „Environmental Storytelling: Creating Immersive 3D Worlds Using Lessons Learned from the Theme Park Industry“, *Gamasutra*, 1. 3. 2000.
 - Ernst Cassirer: *Sprache und Mythos. Ein Beitrag zum Problem der Götternamen* (Studien der Bibliothek Warburg VI, Teubner 1925); anglicky *Language and Myth*, přel. Susanne K. Langerová, Harper 1946, Dover 1953.
-
-**Fikční světy a fantastika (doplněk)**
-
-- J. R. R. Tolkien: „O pohádkách“ (On Fairy-Stories, 1939/1947), in: *Netvoři a kritikové a jiné eseje*, přel. Jan Čermák, Argo 2006.
-- Darko Suvin: *Metamorphoses of Science Fiction: On the Poetics and History of a Literary Genre*, Yale University Press 1979.
+- John Clute, John Grant (eds.): *The Encyclopedia of Fantasy*, Orbit 1997 (online na sf-encyclopedia.com).
+- Lubomír Doležel: *Heterocosmica: Fiction and Possible Worlds*, Johns Hopkins University Press 1998; česky *Heterocosmica. Fikce a možné světy*, Karolinum 2003.
+- Sebastian Domsch: *Storyplaying: Agency and Narrative in Video Games*, De Gruyter 2013.
+- Mary Douglas: *Purity and Danger* (1966); česky *Čistota a nebezpečí: Analýza konceptu znečištění a tabu*, přel. Marta Mills Fialová a Michaela Konopíková, Malvern 2014.
+- Mircea Eliade: *Mýtus o věčném návratu (Archetypy a opakování)* (Le Mythe de l'éternel retour, 1949), Praha 1993; anglicky *The Myth of the Eternal Return*, Princeton University Press 1954.
+- Mircea Eliade: *Pojednání o dějinách náboženství* (Traité d'histoire des religions, 1949).
+- *Enuma eliš*; *Rgvéda* X, 90.
+- Clara Fernández-Vara: „Game Spaces Speak Volumes: Indexical Storytelling“, in: *Proceedings of DiGRA 2011: Think Design Play*, Hilversum 2011.
+- Mark Fisher: *The Weird and the Eerie*, Repeater Books 2016.
+- Michel Foucault: *Dohlížet a trestat. Kniha o zrodu vězení* (Surveiller et punir, 1975), přel. Čestmír Pelikán, Dauphin 2000; anglicky *Discipline and Punish*, přel. Alan Sheridan, Vintage 1995.
+- Sigmund Freud: „Das Unheimliche“, *Imago* 5, 1919; anglicky „The Uncanny“, in: *The Uncanny*, přel. David McLintock, Penguin Classics 2003.
+- Alexander R. Galloway: *Gaming: Essays on Algorithmic Culture*, University of Minnesota Press 2006.
+- René Girard: *Obětní beránek* (Le Bouc émissaire, 1982), Nakladatelství Lidové noviny 1997; anglicky *The Scapegoat*, Johns Hopkins University Press 1986.
+- Erving Goffman: *Asylums. Essays on the Social Situation of Mental Patients and Other Inmates*, Anchor Books 1961; italsky *Asylums. Le istituzioni totali*, přel. Franca Basaglia, Einaudi 1968 (vyd. 2003).
 - Wolfgang Iser: *Der implizite Leser. Kommunikationsformen des Romans von Bunyan bis Beckett*, Wilhelm Fink 1972; anglicky *The Implied Reader*, Johns Hopkins University Press 1974.
 - Wolfgang Iser: *Der Akt des Lesens*, 1976 (známe z druhé ruky).
-
-**Mýtus a filozofie**
-
-- Snorri Sturluson: *Edda* (Gylfaginning).
-- *Enuma eliš*; *Rgvéda* X, 90.
-- [Michael Witzel: Ymir in India, China—and Beyond (Center for Hellenic Studies, Harvard)](https://chs.harvard.edu/chapter/michael-witzel-ymir-in-india-china-and-beyond/)
-- Mircea Eliade: *Pojednání o dějinách náboženství* (Traité d'histoire des religions, 1949).
-- Friedrich Nietzsche: *Radostná věda* (Die fröhliche Wissenschaft, 1882), aforismy 108 a 125.
-
-**Herní studia (doplněk)**
-
-- Espen Aarseth: *Cybertext: Perspectives on Ergodic Literature*, Johns Hopkins University Press 1997.
+- Henry Jenkins: *Convergence Culture: Where Old and New Media Collide*, New York University Press 2006.
+- Kristine Jørgensen: *Gameworld Interfaces*, MIT Press 2013.
+- Jesper Juul: *Half-Real: Video Games between Real Rules and Fictional Worlds*, MIT Press 2005.
+- Jesper Juul: *The Art of Failure: An Essay on the Pain of Playing Video Games*, MIT Press 2013 (čteno v německém překladu *Die Kunst des Scheiterns*).
+- H. P. Lovecraft: „Supernatural Horror in Literature“ (1927, přepracováno 1933–1935), elektronický text Project Gutenberg of Australia 2006.
+- Farah Mendlesohn: *Rhetorics of Fantasy*, Wesleyan University Press 2008.
+- Farah Mendlesohn, Edward James: *A Short History of Fantasy*, Middlesex University Press 2009; revidované a rozšířené vydání Libri Publishing 2012.
 - Janet H. Murray: *Hamlet on the Holodeck: The Future of Narrative in Cyberspace*, The Free Press 1997; aktualizované vydání Free Press 2016 a MIT Press 2017.
-- Gordon Calleja: *In-Game: From Immersion to Incorporation*, MIT Press 2011.
+- Friedrich Nietzsche: *Radostná věda* (Die fröhliche Wissenschaft, 1882), aforismy 108 a 125.
+- Rudolf Otto: *Posvátno. Iracionalita v ideji božství a její poměr k racionalitě* (Das Heilige, 1917), Vyšehrad 1998.
+- Rudolf Otto: *The Idea of the Holy*, přel. John W. Harvey, Oxford University Press 1923.
+- Derek Parfit: *Reasons and Persons*, Oxford University Press 1984 (s opravami 1987).
+- Marie-Laure Ryan: *Narrative as Virtual Reality: Immersion and Interactivity in Literature and Electronic Media*, Johns Hopkins University Press 2001.
+- Marie-Laure Ryan: *Avatars of Story*, University of Minnesota Press 2006.
+- Katie Salen, Eric Zimmerman: *Rules of Play: Game Design Fundamentals*, MIT Press 2003.
+- Snorri Sturluson: *Edda* (Gylfaginning).
+- Darko Suvin: *Metamorphoses of Science Fiction: On the Poetics and History of a Literary Genre*, Yale University Press 1979.
+- Jaroslav Švelch: *Player vs. Monster: The Making and Breaking of Video Game Monstrosity*, MIT Press 2023.
+- Jan-Noël Thon: *Transmedial Narratology and Contemporary Media Culture*, University of Nebraska Press 2016.
+- Tzvetan Todorov: *Úvod do fantastické literatury* (Introduction à la littérature fantastique, 1970), přel. Vladimír a Jiří Fialovi, Karolinum 2010; anglicky *The Fantastic*, 1973.
+- J. R. R. Tolkien: „O pohádkách“ (On Fairy-Stories, 1939/1947), in: *Netvoři a kritikové a jiné eseje*, přel. Jan Čermák, Argo 2006.
+- Victor Turner: *Průběh rituálu* (The Ritual Process: Structure and Anti-Structure, 1969), přel. Lucie Kučerová, Computer Press 2004.
+- Mark J. P. Wolf: *Building Imaginary Worlds: The Theory and History of Subcreation*, Routledge 2012.
+- Mark J. P. Wolf (ed.): *Revisiting Imaginary Worlds: A Subcreation Studies Anthology*, Routledge 2017.
 
-**Řemeslo (doplněk)**
+**Na webu**
 
+- [Brandon Sanderson: Sanderson's First Law](https://brandonsanderson.com/sandersons-first-law/)
+- [Clint Hocking: Ludonarrative Dissonance in Bioshock](https://clicknothing.com/2007/10/07/ludonarrative-d)
+- [Henry Jenkins: Game Design as Narrative Architecture](https://web.mit.edu/~21fms/People/henry3/games&narrative.html)
+- [Jesper Juul: Half-Real](https://www.jesperjuul.net/ludologist/2005/11/28/half-real-the-book-is-here/)
+- [Jimmy Maher, The Digital Antiquarian: Planescape: Torment](https://www.filfre.net/?p=6776)
+- [John Clute: Thinning (The Encyclopedia of Fantasy)](http://sf-encyclopedia.uk/fe.php?nm=thinning)
 - [Last Rites Product Review Pack, verze 1.5 (vizní dokument Planescape: Torment)](https://forums.beamdog.com/uploads/editor/mm/efprvuhbglab.pdf)
+- [Literariness: Wolfgang Iser as a Reader-Response Critic](https://literariness.org/2016/11/08/wolfgang-iser-as-a-reader-response-critic-a-brief-note/)
+- [Mark J. P. Wolf: Building Imaginary Worlds (Routledge)](https://www.routledge.com/Building-Imaginary-Worlds-The-Theory-and-History-of-Subcreation/Wolf/p/book/9780415631198)
+- [Michael Witzel: Ymir in India, China—and Beyond (Center for Hellenic Studies, Harvard)](https://chs.harvard.edu/chapter/michael-witzel-ymir-in-india-china-and-beyond/)
+- [Nieman Storyboard: Harvey Smith on environmental storytelling](https://niemanstoryboard.org/2011/01/14/harvey-smith-on-environmental-storytelling-and-embedding-narrative/)
+- [Rhizomes: recenze knihy Iana Bogosta Persuasive Games](https://rhizomes.net/issue19/reviews/zhang.html)
+- [The Encyclopedia of Science Fiction: Novum (Darko Suvin)](https://sf-encyclopedia.com/entry/novum)
+- [Tom Jubert: vizní dokument Planescape: Torment (1997)](https://tom-jubert.blogspot.com/2010/05/planescape-torment-vision-statement1.html?m=0)
 
-**Eseje atlasu**
+**Texty atlasu**
 
 - [Anatomie herního lore](/anatomie-herniho-lore/), esej o metodě atlasu.
 - [Na mrtvole boha](/putovani/na-mrtvole-boha/), esej k putování.

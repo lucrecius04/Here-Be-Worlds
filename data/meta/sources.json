@@ -1,0 +1,669 @@
+{
+ "areas": {
+  "Fikční světy": "Jak mluvit o světě, který neexistuje?",
+  "Fantastika": "Odkud do světa vstupuje zázrak?",
+  "Herní studia": "Co umí vyprávět jen hra?",
+  "Hrůza, posvátno a podivné": "Proč nás přitahuje to, co děsí?",
+  "Mýtus, oběť a čas": "Co si herní mýty berou z těch starých?",
+  "Paměť a nostalgie": "Co si svět pamatuje a po čem se mu stýská?",
+  "Osoba a identita": "Je kopie ještě tatáž bytost?",
+  "Moc a dohled": "Kdy se z útočiště stává vězení?",
+  "Z dílny tvůrců": "Co o stavbě světa říkají ti, kdo je staví?"
+ },
+ "entries": {
+  "Tolkien: druhotný svět": {
+   "field": "spisovatel a filolog",
+   "works": [
+    {
+     "title": "O pohádkách",
+     "year": 1939,
+     "terms": [
+      "subtvorba",
+      "druhotný svět",
+      "druhotná víra",
+      "eukatastrofa"
+     ],
+     "claim": "Autor tvoří druhotný svět, jehož události jsou pravdivé podle vlastních zákonů. Konzistence je důležitější než realismus."
+    }
+   ]
+  },
+  "Suvin: kognitivní odcizení a novum": {
+   "field": "teoretik science fiction",
+   "works": [
+    {
+     "title": "Metamorphoses of Science Fiction",
+     "year": 1979,
+     "terms": [
+      "kognitivní odcizení",
+      "novum"
+     ],
+     "claim": "Sci-fi ukáže známý svět cizíma očima a novinka, která ovládne celé vyprávění, musí obstát před rozumem."
+    }
+   ],
+   "caveat": "Darko Suvin soudí fantasy, horor a vesmírnou operu jako únik a regresi; jeho rozlišení přebíráme, jeho hodnocení ne."
+  },
+  "Wolf: vynalézavost, úplnost, soudržnost": {
+   "field": "badatel o médiích a imaginárních světech",
+   "works": [
+    {
+     "title": "Building Imaginary Worlds",
+     "year": 2012,
+     "terms": [
+      "imaginární světy"
+     ],
+     "claim": "Svět není jen pozadí příběhu. Často přesahuje jeden příběh, médium i autora."
+    },
+    {
+     "title": "Revisiting Imaginary Worlds",
+     "year": 2017,
+     "terms": [
+      "přetékání",
+      "shlukování",
+      "virtuální hmatatelnost"
+     ],
+     "claim": "Velký svět má víc údajů, než pojme paměť, ale dá se číst, protože se skládá do celků. Ve hrách mu váhu dodává i to, že se věcí dá „dotknout“ (Kevin Schut)."
+    }
+   ]
+  },
+  "Doležel: fikční svět jako možný svět": {
+   "field": "literární teoretik",
+   "works": [
+    {
+     "title": "Heterocosmica",
+     "year": 1998,
+     "terms": [
+      "autentizace",
+      "mezera",
+      "fikční encyklopedie"
+     ],
+     "claim": "Fikční svět je možný svět, který text uvede do existence. Fakty jsou jen to, co svět autoritativně potvrdí; je neúplný a jeho vědění se liší od encyklopedie skutečného světa."
+    }
+   ]
+  },
+  "Ryanová: ponoření a interaktivita": {
+   "field": "narratoložka",
+   "works": [
+    {
+     "title": "Narrative as Virtual Reality",
+     "year": 2001,
+     "terms": [
+      "ponoření",
+      "interaktivita",
+      "přecentrování"
+     ],
+     "claim": "Fikce nás pohltí, když svět získá přítomnost samostatné skutečnosti. Interaktivita dělá z textu hru; obojí se těžko slučuje."
+    }
+   ]
+  },
+  "Iser: prázdná místa": {
+   "field": "literární teoretik",
+   "works": [
+    {
+     "title": "Der implizite Leser",
+     "year": 1972,
+     "terms": [
+      "prázdná místa",
+      "implicitní čtenář",
+      "archetyp jako prázdná forma"
+     ],
+     "claim": "Text vynechá, na čem záleží, a čtenář to podle jeho pokynů doplní představou. Archetyp známe jen z realizací, vždy se dá vyprávět jinak."
+    }
+   ]
+  },
+  "Todorov: fantastično jako váhání": {
+   "field": "literární teoretik",
+   "works": [
+    {
+     "title": "Úvod do fantastické literatury",
+     "year": 1970,
+     "terms": [
+      "fantastično jako váhání",
+      "podivné",
+      "zázračné"
+     ],
+     "claim": "Fantastično trvá, dokud čtenář váhá mezi přirozeným a nadpřirozeným výkladem. Jakmile rozhodne, dílo přejde do podivného, nebo do zázračného."
+    }
+   ]
+  },
+  "Clute: řídnutí a uzdravení": {
+   "field": "kritik a encyklopedista fantastiky",
+   "works": [
+    {
+     "title": "The Encyclopedia of Fantasy",
+     "year": 1997,
+     "terms": [
+      "spoutání",
+      "porucha",
+      "řídnutí",
+      "rozpoznání",
+      "uzdravení",
+      "polder"
+     ],
+     "claim": "Svět ztrácí sílu, kterou kdysi měl, a zdravá země se mění v parodii sebe sama. Šťastný konec bývá obnovou toho, co se ztratilo dávno před začátkem příběhu."
+    }
+   ]
+  },
+  "Mendlesohn: kudy do světa vstupuje fantastično": {
+   "field": "historička a kritička fantastiky",
+   "works": [
+    {
+     "title": "Rhetorics of Fantasy",
+     "year": 2008,
+     "terms": [
+      "portálová fantasy",
+      "ponořená fantasy",
+      "vpádová fantasy",
+      "prahová fantasy"
+     ],
+     "claim": "Fantasy se liší tím, jak do příběhu vstupuje fantastično a kde přitom stojí čtenář: přichází zvenčí, je doma, svět je přepaden, nebo zázrak stojí na prahu."
+    }
+   ]
+  },
+  "Mendlesohn a James: dějiny fantasy a Fantasyland": {
+   "field": "historici fantastiky",
+   "works": [
+    {
+     "title": "A Short History of Fantasy",
+     "year": 2009,
+     "terms": [
+      "meč a magie",
+      "výpravná fantasy",
+      "divadelní fantasy",
+      "Fantasyland™"
+     ],
+     "claim": "Dějiny fantasy jako rozhovor autorů: jak se z Tolkiena, Howarda, Moorcocka, pulpových časopisů a D&D zrodily vzorce i klišé herních světů."
+    }
+   ]
+  },
+  "Jenkins: narativní architektura a transmediální vyprávění": {
+   "field": "mediální teoretik",
+   "works": [
+    {
+     "title": "Game Design as Narrative Architecture",
+     "year": 2004,
+     "terms": [
+      "narativní architektura"
+     ],
+     "claim": "Herní svět jako „paměťový palác“ se čtyřmi typy prostorového vyprávění."
+    },
+    {
+     "title": "Convergence Culture",
+     "year": 2006,
+     "terms": [
+      "transmediální vyprávění",
+      "kolektivní inteligence",
+      "přidané porozumění"
+     ],
+     "claim": "Velký svět se rozkládá napříč médii tak, že každé přidává vlastní vrstvu. Celek už nepojme jednotlivec, ale komunita fanoušků."
+    }
+   ]
+  },
+  "Aarseth: ergodický text": {
+   "field": "herní badatel",
+   "works": [
+    {
+     "title": "Cybertext",
+     "year": 1997,
+     "terms": [
+      "ergodická literatura",
+      "aporie",
+      "epifanie"
+     ],
+     "claim": "Text, jímž je třeba se netriviálně „prokousat“: slepé uličky a naplánovaná odhalení. Pravda je odměnou za úsilí."
+    }
+   ]
+  },
+  "Murrayová: ponoření, jednání a procedurální autorství": {
+   "field": "teoretička digitálních médií",
+   "works": [
+    {
+     "title": "Hamlet on the Holodeck",
+     "year": 1997,
+     "terms": [
+      "ponoření",
+      "jednání",
+      "proměna",
+      "procedurální autorství"
+     ],
+     "claim": "Digitální médium je procedurální, participativní, prostorové a encyklopedické. Aktivita ještě není jednání a autor tvoří pravidla a morální fyziku světa."
+    }
+   ]
+  },
+  "Calleja: zapojení a začlenění": {
+   "field": "herní badatel",
+   "works": [
+    {
+     "title": "In-Game",
+     "year": 2011,
+     "terms": [
+      "zapojení",
+      "alterbiografie",
+      "tažený příběh",
+      "začlenění"
+     ],
+     "claim": "Hráč se do světa „neponoří“, ale přisvojí si ho do vědomí a zároveň je do něj začleněn přes avatara. Vedle napsaného příběhu vzniká příběh hraním."
+    }
+   ]
+  },
+  "Juul: test převyprávění": {
+   "field": "herní badatel",
+   "works": [
+    {
+     "title": "Half-Real",
+     "year": 2005,
+     "terms": [
+      "pravidla a fikce"
+     ],
+     "claim": "Hra spojuje skutečná pravidla s fiktivním světem, který může být i nesoudržný."
+    }
+   ]
+  },
+  "Bogost: co hra nedovolí": {
+   "field": "herní badatel a designér",
+   "works": [
+    {
+     "title": "Persuasive Games",
+     "year": 2007,
+     "terms": [
+      "procedurální rétorika"
+     ],
+     "claim": "Hry přesvědčují samotnými pravidly, nejen obrazem a slovem."
+    }
+   ]
+  },
+  "Hocking: ludonarativní nesoulad": {
+   "field": "herní designér",
+   "works": [
+    {
+     "title": "Ludonarrative Dissonance in Bioshock",
+     "year": 2007,
+     "terms": [
+      "ludonarativní nesoulad"
+     ],
+     "claim": "Když mechanika slibuje něco jiného než příběh, hráč se cítí zesměšněný."
+    }
+   ]
+  },
+  "Herní vyprávění: šest kruhů": {
+   "field": "model atlasu",
+   "works": [
+    {
+     "title": "model atlasu",
+     "year": null,
+     "terms": [
+      "šest kruhů vyprávění",
+      "zfikčnění",
+      "průnik"
+     ],
+     "claim": "Nástroj patří do kruhu podle toho, co jeho pointa potřebuje ze hry: text, obraz, místo, pravidla, herní konvence, nebo hráče samého."
+    },
+    {
+     "title": "The Art of Failure",
+     "year": 2013,
+     "terms": [
+      "umění selhání",
+      "spoluvina"
+     ],
+     "claim": "Hry nás posílají selhat a mírnější tresty udělaly ze smrti vyprávěcí materiál. Jen hra umí, aby se hráč dodatečně dozvěděl, k čemu se propůjčil."
+    },
+    {
+     "title": "Gaming",
+     "year": 2006,
+     "terms": [
+      "herní čin",
+      "činy stroje a hráče"
+     ],
+     "claim": "Videohry jsou činy stroje i hráče, uvnitř fikce i mimo ni. Smrt a uložení jsou činy stroje, které hra může převléct do fikce."
+    },
+    {
+     "title": "Avatars of Story",
+     "year": 2006,
+     "terms": [
+      "simulace jako třetí mód",
+      "rétorická a ontologická metalepse"
+     ],
+     "claim": "Hra je stroj na příběhy: vedle vyprávění slovy a předvádění vypráví simulací. Fikce může sáhnout až k hráči."
+    },
+    {
+     "title": "Gameworld Interfaces",
+     "year": 2013,
+     "terms": [
+      "herní svět jako rozhraní",
+      "povýšení informace"
+     ],
+     "claim": "Herní svět podává informace o systému a herní údaj se dá povýšit na fikční. Oslovení hráče je ve hrách běžná konvence, ne zlom."
+    },
+    {
+     "title": "Transmedial Narratology",
+     "year": 2016,
+     "terms": [
+      "herní vypravěči",
+      "princip shovívavosti"
+     ],
+     "claim": "Příběhový svět hry vzniká ze souhry vyprávění a simulace. Hráči sami poznají, co do světa nepatří."
+    }
+   ],
+   "pages": [
+    {
+     "label": "Poetika světů",
+     "href": "/poetika-svetu/"
+    }
+   ]
+  },
+  "Švelch: netvor, který má prohrát": {
+   "field": "herní badatel",
+   "works": [
+    {
+     "title": "Player vs. Monster",
+     "year": 2023,
+     "terms": [
+      "vznešená monstrozita",
+      "zkrocená monstrozita"
+     ],
+     "claim": "Herní monstra jsou simulovaná a navržená, aby prohrála. Co se dá spočítat a porazit, ztrácí tajemství."
+    }
+   ]
+  },
+  "Otto: hrůza a přitažlivost posvátna": {
+   "field": "teolog a religionista",
+   "works": [
+    {
+     "title": "Posvátno",
+     "year": 1917,
+     "terms": [
+      "mysterium tremendum et fascinans"
+     ],
+     "claim": "Posvátno děsí a zároveň přitahuje. Je „zcela jiné“, nepatří do řádu světa a rozumem se nedá uchopit."
+    }
+   ]
+  },
+  "Douglasová: čistota, anomálie a okraje": {
+   "field": "antropoložka",
+   "works": [
+    {
+     "title": "Čistota a nebezpečí",
+     "year": 1966,
+     "terms": [
+      "nečistota jako věc na nepatřičném místě",
+      "anomálie",
+      "okraje"
+     ],
+     "claim": "Nečisté je to, co porušuje třídění světa. Anomálie a prahy jsou v kultuře zdrojem nebezpečí i moci."
+    }
+   ]
+  },
+  "Carroll: monstrum a zvědavost": {
+   "field": "filozof umění",
+   "works": [
+    {
+     "title": "The Philosophy of Horror",
+     "year": 1990,
+     "terms": [
+      "umělecká hrůza",
+      "nečistota",
+      "zápletka přesahovače"
+     ],
+     "claim": "Monstrum hororu je ohrožující a nečisté, protože se nevejde do kategorií. Hrůzu snášíme jako cenu za poznání nemožného."
+    }
+   ]
+  },
+  "Freud: tísnivě povědomé": {
+   "field": "psychoanalytik",
+   "works": [
+    {
+     "title": "„Das Unheimliche“",
+     "year": 1919,
+     "terms": [
+      "tísnivě povědomé (das Unheimliche)",
+      "dvojník",
+      "oživlá loutka"
+     ],
+     "claim": "Děsí to, co bylo kdysi důvěrně známé a vrací se. Ve fikci záleží na pravidlech světa: pohádka tísnivá není, příběh, který předstírá všední skutečnost a pak ji prolomí, ano."
+    }
+   ]
+  },
+  "Lovecraft: kosmický strach": {
+   "field": "spisovatel",
+   "works": [
+    {
+     "title": "„Supernatural Horror in Literature“",
+     "year": 1927,
+     "terms": [
+      "kosmický strach",
+      "podivná povídka"
+     ],
+     "claim": "Nejstarší strach je strach z neznámého. Pravá podivná povídka se nepozná podle zápletky, ale podle atmosféry: dotyku s neznámými silami a náznaku, že přírodní zákony selhaly."
+    }
+   ]
+  },
+  "Fisher: podivné a tísnivé": {
+   "field": "kulturní kritik",
+   "works": [
+    {
+     "title": "The Weird and the Eerie",
+     "year": 2016,
+     "terms": [
+      "podivné",
+      "tísnivé"
+     ],
+     "claim": "Podivné je přítomnost něčeho, co nepatří. Tísnivé je něco tam, kde by nemělo být nic, nebo nic tam, kde by mělo být něco, a otázka, kdo tu jednal."
+    }
+   ]
+  },
+  "Eliade: věčný návrat": {
+   "field": "religionista",
+   "works": [
+    {
+     "title": "Mýtus o věčném návratu",
+     "year": 1949,
+     "terms": [
+      "věčný návrat",
+      "hrůza z dějin"
+     ],
+     "claim": "Tradiční člověk považuje za skutečné jen to, co opakuje vzor z počátku času. Opakováním ruší dějiny a kolektivní paměť z událostí dělá mýty."
+    }
+   ],
+   "caveat": "Mircea Eliade zobecňuje „archaického člověka“ napříč kulturami a jeho závěr o víře je teologický, takže ho uvádíme jako jeho stanovisko."
+  },
+  "Girard: zakládající vražda": {
+   "field": "literární vědec a antropolog",
+   "works": [
+    {
+     "title": "Obětní beránek",
+     "year": 1982,
+     "terms": [
+      "obětní beránek",
+      "zakládající vražda"
+     ],
+     "claim": "Mýty vyprávějí o kolektivním násilí z pohledu pronásledovatelů. Oběť je napřed vinná krizí, po smrti uctívaná jako zachránce, a z toho dvojího přenosu vzniká posvátno."
+    }
+   ],
+   "caveat": "René Girard vidí ve všem jedinou teorii obětního beránka, a proto ho používáme jako ostrý nástroj vedle ostatních, ne jako klíč ke všemu."
+  },
+  "Turner: práh a communitas": {
+   "field": "antropolog",
+   "works": [
+    {
+     "title": "Průběh rituálu",
+     "year": 1969,
+     "terms": [
+      "práh (liminalita)",
+      "communitas"
+     ],
+     "claim": "Kdo prochází přechodem, stojí mimo kategorie: bez jména, majetku a postavení. Na prahu vzniká pouto rovných, které struktura potřebuje i obává se ho."
+    }
+   ]
+  },
+  "Camus: absurdno a šťastný Sisyfos": {
+   "field": "spisovatel a filozof",
+   "works": [
+    {
+     "title": "Mýtus o Sisyfovi",
+     "year": 1942,
+     "terms": [
+      "absurdno",
+      "revolta",
+      "Sisyfos"
+     ],
+     "claim": "Absurdno vzniká ze střetu lidské touhy po smyslu s mlčením světa. Neutíkat před ním do naděje, ale žít s ním vědomě: Sisyfa si musíme představit šťastného."
+    }
+   ]
+  },
+  "Cassirer: jméno, které je věcí": {
+   "field": "filozof",
+   "works": [
+    {
+     "title": "Jazyk a mýtus",
+     "year": 1925,
+     "terms": [
+      "magie slova",
+      "symbolické formy"
+     ],
+     "claim": "Pro mýtické myšlení jméno nic nezastupuje, ale je podstatou věci: kdo zná jméno, má moc; kdo ho ztratí, ztrácí sebe; vyslovené jméno přivolává, zamlčené chrání."
+    }
+   ]
+  },
+  "Drobnější prameny k mýtu": {
+   "field": "mýty a jejich badatelé"
+  },
+  "Jan Assmann: kulturní paměť, plovoucí propast a kánon": {
+   "field": "egyptolog",
+   "works": [
+    {
+     "title": "Kultura a paměť",
+     "year": 1992,
+     "terms": [
+      "komunikativní paměť",
+      "kulturní paměť",
+      "plovoucí propast",
+      "kanonizace"
+     ],
+     "claim": "Živou paměť svědků (asi 80–100 let) dělí od zakládajících mýtů mezera. Kanonizace uzavře tradici, oddělí pravověrnost od hereze a vyžádá si vykladače."
+    }
+   ]
+  },
+  "Aleida Assmannová: funkční a úložná paměť": {
+   "field": "teoretička kulturní paměti",
+   "works": [
+    {
+     "title": "Cultural Memory and Western Civilization",
+     "year": 1999,
+     "terms": [
+      "funkční paměť",
+      "úložná paměť",
+      "místa traumatu"
+     ],
+     "claim": "Kultura si pamatuje dvojím způsobem: výběrovou pamětí, která vytváří identitu, a archivem toho, co se už nepoužívá. Místo traumatu nese příběh, který nejde vyprávět."
+    }
+   ]
+  },
+  "Bachelard: dům, sklep a paměť prostoru": {
+   "field": "filozof",
+   "works": [
+    {
+     "title": "Poetika prostoru",
+     "year": 1957,
+     "terms": [
+      "topoanalýza",
+      "vertikála sklep–půda",
+      "intimní nezměrnost"
+     ],
+     "claim": "Obývaný prostor přesahuje geometrii: dům je obraz duše a v jeho buňkách je stlačený čas. Půda patří jasnosti, sklep iracionální hlubině."
+    }
+   ]
+  },
+  "Boym: obnovující a reflektující nostalgie": {
+   "field": "literární vědkyně",
+   "works": [
+    {
+     "title": "The Future of Nostalgia",
+     "year": 2001,
+     "terms": [
+      "obnovující nostalgie",
+      "reflektující nostalgie"
+     ],
+     "claim": "Obnovující nostalgie chce ztracený domov znovu postavit a považuje se za pravdu. Reflektující prodlévá u ruin, patiny a touhy samotné a pravdu zpochybňuje."
+    }
+   ]
+  },
+  "Parfit: kopie, větvení a na čem záleží": {
+   "field": "filozof",
+   "works": [
+    {
+     "title": "Reasons and Persons",
+     "year": 1984,
+     "terms": [
+      "replika",
+      "větvení",
+      "vztah R",
+      "prázdná otázka",
+      "kvazivzpomínka"
+     ],
+     "claim": "Osoba není nic navíc vedle mozku, těla a propojených prožitků. Kopie může být přesně jako já, a přesto jiná osoba; záleží ale na psychické propojenosti a návaznosti, ne na totožnosti."
+    }
+   ]
+  },
+  "Foucault: dohled, disciplína a Panoptikon": {
+   "field": "filozof a historik",
+   "works": [
+    {
+     "title": "Dohlížet a trestat",
+     "year": 1975,
+     "terms": [
+      "disciplína",
+      "Panoptikon",
+      "moc normy",
+      "zkouška a spis",
+      "moc-vědění"
+     ],
+     "claim": "Moderní moc netrestá okázale, ale pozoruje, třídí, měří a zapisuje. Kdo ví, že může být kdykoli viděn, hlídá se sám."
+    }
+   ]
+  },
+  "Goffman: totální instituce": {
+   "field": "sociolog",
+   "works": [
+    {
+     "title": "Asylums",
+     "year": 1961,
+     "terms": [
+      "totální instituce",
+      "umrtvování já",
+      "systém privilegií",
+      "podzemní život"
+     ],
+     "claim": "Ústav, kde se spí, pracuje i odpočívá pod jednou autoritou, bere nováčkovi opory starého já a staví nové z drobných odměn. Člověk si přesto drží odstup ve skrýších a puklinách."
+    }
+   ]
+  },
+  "Vizní dokument Planescape: Torment": {
+   "field": "dokument studia Black Isle"
+  },
+  "Smith a Worch: prostorové vyprávění": {
+   "field": "herní designéři",
+   "works": [
+    {
+     "title": "přednáška na GDC",
+     "year": 2010,
+     "terms": [
+      "prostorové vyprávění"
+     ],
+     "claim": "Vyprávění podávané a vyhledávané. Anonymní detail je promarněná příležitost."
+    }
+   ]
+  },
+  "Sanderson: první zákon magie": {
+   "field": "spisovatel",
+   "works": [
+    {
+     "title": "Sanderson's First Law",
+     "year": 2007,
+     "terms": [
+      "první zákon magie"
+     ],
+     "claim": "Magie smí řešit zápletku jen tehdy, když jí čtenář rozumí."
+    }
+   ]
+  }
+ }
+}

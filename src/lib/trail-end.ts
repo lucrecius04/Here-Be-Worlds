@@ -174,7 +174,7 @@ function firstSentence(text: string, max = 150): string {
 }
 
 /** Tvary jmen autorů, jak je eseje skloňují. Hledá se přesně, aby Wolf nenašel Wolfganga a Ryanová Andrewa Ryana. */
-const SOURCE_FORMS: Record<string, string[]> = {
+export const SOURCE_FORMS: Record<string, string[]> = {
   Tolkien: ['Tolkien', 'Tolkiena', 'Tolkienovi', 'Tolkienova', 'Tolkienovo', 'Tolkienův'],
   Suvin: ['Suvin', 'Suvina', 'Suvinovi', 'Suvinovy', 'Suvinovu', 'Suvinův', 'Suvinova'],
   Wolf: ['Wolf', 'Wolfa', 'Wolfovu', 'Wolfův'],
