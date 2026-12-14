@@ -75,7 +75,7 @@ const BASE_CSS = `
 *{box-sizing:border-box}body{margin:0;font-variation-settings:'SOFT' 0,'WONK' 0}
 .card{position:relative;width:1200px;height:630px;overflow:hidden}
 .word{font-family:'Brygada 1918',Georgia,serif;font-weight:700;letter-spacing:-0.015em}
-.word em{font-style:italic;font-weight:500}
+.word em{font-style:normal;font-weight:400}
 /* Vlastní hlas (2026-12-08): popisky kurzívou textového písma jako na webu, ne mono verzálky */
 .mono{font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
 `;

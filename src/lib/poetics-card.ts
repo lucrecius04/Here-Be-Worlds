@@ -40,7 +40,7 @@ export function poeticsCardSvg(data: PoeticsCardData): string {
     parts.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${GOLD}" fill-opacity="0.7"/>`);
 
   parts.push(`<svg x="56" y="40" width="44" height="44" viewBox="${SAIL_VIEWBOX}">${markSvg({ light: '#F4F1EA', glow: GOLD, shade: '#AEB3BE', gap: NIGHT })}</svg>`);
-  parts.push(`<text x="110" y="70" font-family="${DISPLAY}" font-size="23" font-weight="700" fill="${INK}">Here <tspan font-style="italic" font-weight="500">Be</tspan> Worlds</text>`);
+  parts.push(`<text x="110" y="70" font-family="${DISPLAY}" font-size="23" font-weight="700" fill="${INK}">Here <tspan font-weight="400">Be</tspan> Worlds</text>`);
   parts.push(`<text x="${W - 56}" y="68" text-anchor="end" font-family="${TEXT}" font-style="italic" font-size="20" fill="${GOLD}">${esc(data.kicker)}</text>`);
 
   /* vlevo: archetyp, jméno a podpis */

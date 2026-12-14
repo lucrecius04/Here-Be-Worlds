@@ -50,7 +50,7 @@ export default function BrandMark({ size = 30, className = 'brand-mark' }: Props
   );
 }
 
-/** Nápis „Here Be Worlds“ s kurzívou na „Be“ (název se nepřekládá). */
+/** Nápis „Here Be Worlds“: Brygada 700, „Be“ rovně slabším řezem 400 (název se nepřekládá). */
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={className}>

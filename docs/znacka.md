@@ -66,3 +66,7 @@ Návrhy jsou na plátně Design v Claude „Here Be Worlds — logo a značka“
 ## 2026-12-14: vyhlazené zářezy v brku
 
 Obě štěrbiny v brku (horní i dolní) měly z obkreslení schůdky a malé zuby, ve velkém znaku byly vidět (majitel: „máme na znaku nahoře zuby“). Hrany štěrbin jsou teď jedna hladká křivka (`FEATHER` v `src/lib/brand-mark.ts`), tvar a šířka štěrbin zůstaly. Obnoveny favicony a karty site a o-atlasu; ostatní karty mají znak malý, zuby na nich vidět nebyly, obnoví se při příští generaci.
+
+## 2026-12-14: nápis bez kurzívy
+
+Majitel vybral ze čtyř podob (A kurzíva 500, C rovně 400, D rovně zlatě, E rovně menší) podobu **C**: „Here“ a „Worlds“ Brygada 700, „Be“ rovně řezem 400. Kurzíva na jednom slově patkového nápisu je znak webů od AI a náklon už nese plachta ve znaku vedle. Platí v hlavičce, patičce, podpisu na O atlasu, kartách pro sdílení (`og-images.mjs`, všechny obnoveny) a v obrázcích z dat (karta světa, Srovnání, Poetika).

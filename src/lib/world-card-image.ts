@@ -172,7 +172,7 @@ export function worldCardSvg(data: WorldCardData): string {
     `<svg x="${left - 4}" y="${H - footH + 11}" width="36" height="36" viewBox="${SAIL_VIEWBOX}">${markSvg({ light: '#F4F1EA', glow: GOLD, shade: '#AEB3BE', gap: NIGHT })}</svg>`,
   );
   parts.push(
-    `<text x="${left + 42}" y="${H - footH / 2 + 7}" font-family="${DISPLAY}" font-size="20" font-weight="700" fill="${NIGHT_INK}">Here <tspan font-style="italic" font-weight="500">Be</tspan> Worlds</text>`,
+    `<text x="${left + 42}" y="${H - footH / 2 + 7}" font-family="${DISPLAY}" font-size="20" font-weight="700" fill="${NIGHT_INK}">Here <tspan font-weight="400">Be</tspan> Worlds</text>`,
   );
   parts.push(
     `<text x="${W - left}" y="${H - footH / 2 + 4}" text-anchor="end" font-family="${MONO}" font-size="12" letter-spacing="0.6" fill="${NIGHT_MUTED}">${esc(data.url)}</text>`,
