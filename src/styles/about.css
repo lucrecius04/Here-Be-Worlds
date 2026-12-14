@@ -456,6 +456,17 @@ html[data-theme='dark'] .about-why {
   box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--color-night) 70%, #000);
 }
 
+/* ve světlém motivu světlejší noc s měsíčním svitem jako Moře v oddílu Co v atlasu najdeš */
+html:not([data-theme='dark']) .about-why {
+  background: radial-gradient(ellipse 46% 74% at 50% 46%, #2f4673, #21345a 58%, #1a2a4a 100%);
+  box-shadow: 0 0 0 100vmax #1a2a4a;
+}
+
+/* mezery ve znaku se kreslí barvou noci; na světlejší noci by tvořily tmavý obrys, proto barva středu pásu */
+html:not([data-theme='dark']) .about-why__ship {
+  --color-night: #24385f;
+}
+
 .about-why__mark {
   display: grid;
   place-items: center;
