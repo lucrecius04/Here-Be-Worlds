@@ -29,7 +29,6 @@ type Props = {
   areas: SourceArea[];
   intro: string;
   method: string;
-  more: string;
   biblio: string;
   authors: IndexLetter[];
   terms: IndexLetter[];
@@ -38,12 +37,13 @@ type Props = {
   notes: EssayNote[];
 };
 
-export default function SourcesPage({ base, title, kicker, areas, intro, method, more, biblio, authors, terms, nums, matrix, notes }: Props) {
+export default function SourcesPage({ base, title, kicker, areas, intro, method, biblio, authors, terms, nums, matrix, notes }: Props) {
   const locale = useLocale();
   const tr = (k: string) => uiT(`sources.${k}`, locale);
   const [azMode, setAzMode] = useState<'authors' | 'terms'>('authors');
   const [azOpen, setAzOpen] = useState(false);
-  const [open, setOpen] = useState<Set<string>>(() => new Set());
+  // na telefonu je otevřené vždy jen jedno heslo (2026-12-14, majitel: ať se stránka nenatahuje)
+  const [open, setOpen] = useState('');
   const [uses, setUses] = useState<Set<string>>(() => new Set());
   const [current, setCurrent] = useState('');
 
@@ -54,11 +54,24 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
     return next;
   };
 
+  /** Po otevření nebo sbalení hesla drží stránku na jeho začátku (zavřené heslo nad ním by ji jinak posunulo). */
+  const settleOn = (id: string) =>
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (!el || !window.matchMedia('(max-width: 760px)').matches) return;
+      const top = el.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ block: 'start' });
+    });
+  const toggleEntry = (id: string) => {
+    setOpen((cur) => (cur === id ? '' : id));
+    settleOn(id);
+  };
+
   // příchod z odkazu (marginálie eseje, rejstřík): na telefonu se heslo rozbalí
   useEffect(() => {
     const onHash = () => {
       const id = decodeURIComponent(location.hash.slice(1));
-      if (id) setOpen((s) => new Set(s).add(id));
+      if (id) setOpen(id);
     };
     onHash();
     window.addEventListener('hashchange', onHash);
@@ -136,7 +149,7 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
   };
 
   const Entry = ({ e }: { e: SourceEntry }) => {
-    const isOpen = open.has(e.id);
+    const isOpen = open === e.id;
     const usesOpen = uses.has(e.id);
     const first = e.works[0];
     const hasUses = e.trails.length + e.pages.length > 0;
@@ -175,7 +188,7 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
           <Md text={e.body} />
         </dd>
         <dd className="src-row__toggle">
-            <button type="button" className="src-more" aria-expanded={isOpen} onClick={() => setOpen((s) => toggle(s, e.id))}>
+            <button type="button" className="src-more" aria-expanded={isOpen} onClick={() => toggleEntry(e.id)}>
               <span className="notes-plus" aria-hidden="true" />
               {isOpen ? tr('collapse') : tr('readAll')}
             </button>
@@ -401,10 +414,6 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
         </header>
         <div className="src-biblio">
           <Md text={biblio} />
-        </div>
-        <div className="src-wish">
-          <h3 className="src-wish__title">{tr('more')}</h3>
-          <Md text={more} />
         </div>
       </section>
     </article>

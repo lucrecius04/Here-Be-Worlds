@@ -1377,7 +1377,6 @@ export const ui: Record<Locale, UiTree> = {
       matrixTitle: 'Prameny v putováních',
       matrixIntro: 'O které prameny se opírají eseje putování. Tečka znamená, že esej autora jmenuje.',
       biblioIntro: 'Knihy a studie podle příjmení autora, pod nimi texty na webu.',
-      more: 'Co by sem ještě patřilo',
     },
     trailsPage: {
       title: 'Putování světy',
@@ -2970,7 +2969,6 @@ Ber prosím tento atlas jako skromnou poctu všem scenáristům, designérům a 
       matrixTitle: 'Sources in the journeys',
       matrixIntro: 'Which sources the journey essays lean on. A dot means the essay names the author.',
       biblioIntro: 'Books and studies by author, then texts on the web.',
-      more: 'What else belongs here',
     },
     trailsPage: {
       title: 'Journeys across worlds',

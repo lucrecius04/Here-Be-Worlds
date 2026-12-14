@@ -291,12 +291,6 @@ Teorie je pro nás nástroj, ne dogma. Knihy, o které se opírá většina výk
 
 Několik autorů má známé slabiny; výhradu najdeš přímo u jejich hesla. Farah Mendlesohn sama varuje, že její kategorie nejsou pravidla, a teorie, která tvrdí, že platí na všechno, podle ní nestojí za nic. To platí i pro náš atlas.
 
-## Co by sem ještě patřilo
-
-Knihy, které by metodu dál prohloubily a ke kterým se chceme dostat:
-
-- **Dočíst:** Ryanová, *Narrative as Virtual Reality* (kapitoly o interaktivitě); Iserova kniha *Der Akt des Lesens* (1976), kterou známe z druhé ruky; historická část Suvinovy knihy (od antických utopií po Wellse).
-
 ## Zdroje
 
 **Knihy a studie**

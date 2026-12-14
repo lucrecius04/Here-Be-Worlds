@@ -74,7 +74,7 @@ const essays = TRAILS.map((tr) => {
 }).filter((e): e is NonNullable<typeof e> => Boolean(e));
 const anatomy = withoutSources(anatomyRaw);
 
-const AREA_SKIP = new Set(['Úvodem', 'Jak s prameny pracujeme', 'Co by sem ještě patřilo', 'Zdroje']);
+const AREA_SKIP = new Set(['Úvodem', 'Jak s prameny pracujeme', 'Zdroje']);
 
 export const sourceAreas: SourceArea[] = sections
   .filter((s) => !AREA_SKIP.has(s.title))
@@ -117,7 +117,6 @@ export const sourceEntries = sourceAreas.flatMap((a) => a.entries);
 /** Úvod, metoda, co dočíst a literatura (beze změny z textu). */
 export const sourceIntro = section('Úvodem');
 export const sourceMethod = section('Jak s prameny pracujeme');
-export const sourceMore = section('Co by sem ještě patřilo');
 /** Literatura: jméno autora před dvojtečkou tučně, aby se seznam dal projíždět očima. */
 export const sourceBiblio = section('Zdroje').replace(/^- (?!\[|\*)([^:\n*„]{3,80}?):/gm, '- **$1**:');
 

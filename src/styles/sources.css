@@ -100,16 +100,14 @@
 
 .src-intro a,
 .src-row__text a,
-.src-biblio a,
-.src-wish a {
+.src-biblio a {
   color: var(--color-accent);
   text-decoration: none;
 }
 
 .src-intro a:hover,
 .src-row__text a:hover,
-.src-biblio a:hover,
-.src-wish a:hover {
+.src-biblio a:hover {
   text-decoration: underline;
   text-underline-offset: 0.16em;
 }
@@ -577,37 +575,6 @@
   line-height: 1.5;
 }
 
-.src-wish {
-  max-width: 48rem;
-  margin: 2.5rem 0 0 calc(var(--notes-term) + var(--notes-gap));
-  padding: 0.9rem 1.2rem 1rem;
-  border-top: 2px solid var(--color-ink);
-  background: var(--notes-rail);
-}
-
-.src-wish__title {
-  margin: 0 0 0.4rem;
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-.src-wish p,
-.src-wish li {
-  font-family: var(--font-text);
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.src-wish p {
-  margin: 0 0 0.4rem;
-}
-
-.src-wish ul {
-  margin: 0;
-  padding-left: 1.1rem;
-}
-
 /* ---------- užší počítač ---------- */
 @media (max-width: 1100px) {
   .sources-page {
@@ -755,8 +722,7 @@
     display: none;
   }
 
-  .src-biblio,
-  .src-wish {
+  .src-biblio {
     margin-left: 0;
   }
 }
@@ -900,8 +866,7 @@
 /* odkazy v textu: akcent s jemnou linkou, plná při najetí */
 .src-row__text a,
 .src-intro a,
-.src-method a,
-.src-wish a {
+.src-method a {
   color: var(--color-accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -912,8 +877,7 @@
 
 .src-row__text a:hover,
 .src-intro a:hover,
-.src-method a:hover,
-.src-wish a:hover {
+.src-method a:hover {
   text-decoration-color: currentColor;
 }
 
@@ -1090,4 +1054,53 @@ html[data-theme='dark'] .src-uses__thumbs img,
 html[data-theme='dark'] .src-trail img {
   -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 40%, transparent 100%);
   mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 40%, transparent 100%);
+}
+
+/* ---------- Telefon: heslo jako karta (2026-12-14, majitel: nebylo poznat, kde heslo začíná a končí) ----------
+   Každé heslo má vlastní plochu s tušovou linkou nahoře a rámem, mezi hesly je vzduch.
+   Rozklik „Číst celé heslo“ je pata karty, oddělená linkou. Otevřené je vždy jen jedno heslo. */
+@media (max-width: 760px) {
+  .sources-page {
+    --src-card: color-mix(in srgb, var(--color-paper) 55%, #fff);
+  }
+
+  html[data-theme='dark'] .sources-page {
+    --src-card: color-mix(in srgb, var(--color-paper) 90%, #8fa3d1);
+  }
+
+  .sources-page .src-row {
+    margin: 0 0 1.5rem;
+    border: 1px solid var(--color-line);
+    border-top: 3px solid var(--color-ink);
+    background: var(--src-card);
+  }
+
+  .sources-page .src-row:last-child {
+    margin-bottom: 0.5rem;
+  }
+
+  .sources-page .src-row__term {
+    border-left: 0;
+  }
+
+  .sources-page .src-row__lead,
+  .sources-page .src-row__side,
+  .sources-page .src-row__text {
+    padding-left: var(--notes-inset) !important;
+    padding-right: var(--notes-inset) !important;
+  }
+
+  .sources-page .src-row__text {
+    padding-bottom: 0.4rem;
+  }
+
+  .sources-page .src-row__toggle {
+    padding: 0.35rem var(--notes-inset) 0.4rem !important;
+    border-top: 1px solid var(--color-line);
+    background: var(--notes-rail);
+  }
+
+  .sources-page .src-row.is-open .src-row__toggle {
+    border-top-color: var(--color-ink);
+  }
 }
