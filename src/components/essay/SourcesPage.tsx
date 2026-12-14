@@ -331,7 +331,7 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
 
       {areas.map((a) => (
         <section key={a.id} className="notes-section src-section" id={a.id}>
-          <header className="notes-band">
+          <header className="notes-band src-chapter">
             <div className="notes-band__text">
               <h2 className="notes-band__title">{a.title}</h2>
               <p className="notes-band__intro">{a.lead}</p>

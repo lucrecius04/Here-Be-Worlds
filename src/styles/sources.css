@@ -1056,22 +1056,57 @@ html[data-theme='dark'] .src-trail img {
   mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 40%, transparent 100%);
 }
 
-/* ---------- Telefon: heslo jako karta (2026-12-14, majitel: nebylo poznat, kde heslo začíná a končí) ----------
-   Každé heslo má vlastní plochu s tušovou linkou nahoře a rámem, mezi hesly je vzduch.
-   Rozklik „Číst celé heslo“ je pata karty, oddělená linkou. Otevřené je vždy jen jedno heslo. */
+/* ---------- Telefon: kapitoly a hesla (2026-12-14, majitel) ----------
+   Kapitola (oblast) je noční pás přes celou šířku, heslo světlá plocha přes celou šířku displeje
+   (text tak má stejnou šíři jako bez karet). Heslo začíná tušovou linkou a lištou autora a končí
+   patou „Číst celé heslo“; mezi hesly je papír. Otevřené je vždy jen jedno heslo. */
 @media (max-width: 760px) {
   .sources-page {
-    --src-card: color-mix(in srgb, var(--color-paper) 55%, #fff);
+    --src-card: color-mix(in srgb, var(--color-paper) 50%, #fff);
+    --src-bleed: var(--frame-pad-x, var(--gutter));
   }
 
   html[data-theme='dark'] .sources-page {
     --src-card: color-mix(in srgb, var(--color-paper) 90%, #8fa3d1);
   }
 
+  /* kapitola: noc, nadpis krémově, znak a počet zlatě */
+  .sources-page .notes-band.src-chapter {
+    margin: 1.25rem 0 1.25rem;
+    padding: 1.6rem 0 1.5rem;
+    border-top: 0;
+    background: var(--color-night);
+    box-shadow: 0 0 0 100vmax var(--color-night);
+    --color-gold-ink: var(--color-night-kicker);
+  }
+
+  .sources-page .src-chapter .notes-band__title {
+    color: var(--color-night-ink);
+    font-size: 1.85rem;
+  }
+
+  .sources-page .src-chapter .notes-band__intro {
+    color: var(--color-night-soft);
+  }
+
+  .sources-page .src-chapter .src-mark {
+    color: var(--color-night-ink);
+  }
+
+  .sources-page .src-chapter .src-band__count {
+    color: var(--color-night-kicker);
+  }
+
+  .sources-page .src-list {
+    border-top: 0;
+  }
+
+  /* heslo: plocha přes celou šířku displeje */
   .sources-page .src-row {
-    margin: 0 0 1.5rem;
-    border: 1px solid var(--color-line);
+    margin: 0 calc(-1 * var(--src-bleed)) 1.75rem;
+    border: 0;
     border-top: 3px solid var(--color-ink);
+    border-bottom: 1px solid var(--color-line);
     background: var(--src-card);
   }
 
@@ -1081,13 +1116,15 @@ html[data-theme='dark'] .src-trail img {
 
   .sources-page .src-row__term {
     border-left: 0;
+    padding-left: var(--src-bleed) !important;
+    padding-right: var(--src-bleed) !important;
   }
 
   .sources-page .src-row__lead,
   .sources-page .src-row__side,
   .sources-page .src-row__text {
-    padding-left: var(--notes-inset) !important;
-    padding-right: var(--notes-inset) !important;
+    padding-left: var(--src-bleed) !important;
+    padding-right: var(--src-bleed) !important;
   }
 
   .sources-page .src-row__text {
@@ -1095,7 +1132,7 @@ html[data-theme='dark'] .src-trail img {
   }
 
   .sources-page .src-row__toggle {
-    padding: 0.35rem var(--notes-inset) 0.4rem !important;
+    padding: 0.35rem var(--src-bleed) 0.4rem !important;
     border-top: 1px solid var(--color-line);
     background: var(--notes-rail);
   }
