@@ -218,7 +218,6 @@ Rozbor a 24 návrhů v Claude Docs „Detail světa — rozbor a návrhy“ (htt
   - stáhnout hlavičku spisu na telefonu otočeném na šířku;
   - kratší popisek záložky „Anatomie vyprávění“ na telefonu;
   - malá mapa souřadnic vedle Příbuzenstva.
-- **Kontaktní formulář** zatím nic neodesílá (`CONTACT_EMAIL` prázdné). Plán je Web3Forms nebo Formspree s klíčem majitele.
 - **Obrázky k putováním:** jediné místo na webu s obrázky, styl se teprve bude ladit.
 - **Postupné odkrývání světů:** viz `docs/odkryvani.md`.
 - **Další putování a knihy:** další vlna zatím nemá plán. Kandidáti, pokrytí světů a knihy jsou v `docs/putovani-plan.md`.
