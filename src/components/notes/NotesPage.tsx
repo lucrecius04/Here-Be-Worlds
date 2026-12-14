@@ -171,7 +171,7 @@ export default function NotesPage({ base, rings, values, typeGroups, index, hues
 
   return (
     <article className="doc notes-page" style={hueVars}>
-      <header className="doc-head page-band notes-head">
+      <header className="doc-head page-band notes-head is-night">
         <div className="notes-head__main">
           <p className="doc-kicker">{uiT('notes.kicker', locale)}</p>
           <h1 className="doc-title">{uiT('notes.title', locale)}</h1>
@@ -213,7 +213,7 @@ export default function NotesPage({ base, rings, values, typeGroups, index, hues
       {NOTE_SECTIONS.map((section) => (
         <section className={`notes-section notes-section--${section.id}`} id={section.id} key={section.id}>
           {/* nadpis oddílu jako kapitola: tónovaný pás přes celou šířku se znakem oddílu */}
-          <header className="notes-band">
+          <header className={`notes-band${section.id === 'kanon' ? '' : ' is-night'}`}>
             <div className="notes-band__text">
               <h2 className="notes-band__title">{t(section.title, locale)}</h2>
               {section.intro ? <p className="notes-band__intro">{t(section.intro, locale)}</p> : null}

@@ -3292,7 +3292,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
 
   return (
     <div className="sc-page">
-      <header className="atlas-page__head page-band sc-head">
+      <header className="atlas-page__head page-band sc-head is-night">
         <h1 className="atlas-page__title display">{locale === 'cs' ? 'Moře světů' : 'Sea of Worlds'}</h1>
         <p className="atlas-page__lead">
           {locale === 'cs'

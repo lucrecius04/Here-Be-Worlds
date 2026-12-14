@@ -421,7 +421,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
 
   return (
     <article className={`th-page ar-page${active ? ' has-active' : ''}`}>
-      <header className="page-band th-head ar-head">
+      <header className="page-band th-head ar-head is-night">
         <div className="th-head__text">
           <h1 className="doc-title">{uiT('archetypesPage.title', locale)}</h1>
           <p className="th-head__question">{uiT('archetypesPage.intro', locale)}</p>
@@ -509,7 +509,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
 
       {/* Sedm archetypů: rozcestník */}
       <section className="th-section th-section--first ar-cards-wrap" aria-labelledby="ar-all">
-        <h2 className="th-section__title th-band" id="ar-all">
+        <h2 className="th-section__title th-band is-night" id="ar-all">
           {uiT('archetypesPage.all', locale)}
           <a className="ar-band__go" href={withBase(base, '/notes/#charakter')}>
             {uiT('archetypesPage.allHelp', locale)}
@@ -605,7 +605,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
 
       {/* Souřadnice: archetyp na řádku, pět stupnic */}
       <section className="th-section ar-axes-wrap" aria-labelledby="ar-axes">
-        <h2 className="th-section__title th-band" id="ar-axes">
+        <h2 className="th-section__title th-band is-night" id="ar-axes">
           {uiT('archetypesPage.axes', locale)}
           <a className="ar-band__go" href={withBase(base, '/notes/#stupnice')}>
             {uiT('themesPage.coordinatesHelp', locale)}
@@ -740,7 +740,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
 
       {/* Charakter světů: vybrané pole, hodnoty × archetypy */}
       <section className="th-section ar-char-wrap" aria-labelledby="ar-char">
-        <h2 className="th-section__title th-band" id="ar-char">
+        <h2 className="th-section__title th-band is-night" id="ar-char">
           {uiT('archetypesPage.character', locale)}
           <a className="ar-band__go" href={withBase(base, groupHelp[group][0])}>
             {uiT(groupHelp[group][1], locale)}
@@ -816,7 +816,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
 
       {/* Paměť světů: každý svět ryskou na jedné logaritmické stupnici */}
       <section className="th-section ar-mem-wrap" aria-labelledby="ar-mem">
-        <h2 className="th-section__title th-band" id="ar-mem">
+        <h2 className="th-section__title th-band is-night" id="ar-mem">
           {uiT('archetypesPage.memory', locale)}
           <span className="ar-band__links">
             <a className="ar-band__go" href={withBase(base, '/notes/#hlubina')}>
@@ -946,7 +946,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
 
       {/* Příbuznost a přesahy: mřížka 7 × 7 */}
       <section className="th-section ar-kin-wrap" aria-labelledby="ar-kin">
-        <h2 className="th-section__title th-band" id="ar-kin">
+        <h2 className="th-section__title th-band is-night" id="ar-kin">
           {uiT('archetypesPage.kin', locale)}
           <a className="ar-band__go" href={withBase(base, '/notes/#pribuznost')}>
             {uiT('archetypesPage.kinHelp', locale)}

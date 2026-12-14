@@ -158,7 +158,7 @@ export default function ThemesIndex({ base, themes, matrix, together, chapters, 
     <div className="th-page th-index">
       {/* hlavička bez Moře (2026-12-12, majitel: mapa tu neseděla): vlevo nadpis, úvod a cesta k proudům na Moři,
           vpravo Téma dne jako Nástroj dne v Poetice světů */}
-      <header className="page-band th-head th-head--index">
+      <header className="page-band th-head th-head--index is-night">
         <div className="th-head__text">
           <h1 className="doc-title">{uiT('themesPage.title', locale)}</h1>
           <p className="th-head__lead">{uiT('themesPage.lead', locale)}</p>
@@ -199,7 +199,7 @@ export default function ThemesIndex({ base, themes, matrix, together, chapters, 
       </header>
 
       <section className="th-section th-register-wrap" aria-labelledby="th-all">
-        <h2 className="th-section__title th-band" id="th-all">
+        <h2 className="th-section__title th-band is-night" id="th-all">
           {uiT('themesPage.allTitle', locale).replace('{n}', String(themes.length))}
           <span className="th-band__tools" role="group" aria-label={uiT('themesPage.sort', locale)}>
             <span className="th-sort__label" aria-hidden="true">
@@ -255,7 +255,7 @@ export default function ThemesIndex({ base, themes, matrix, together, chapters, 
       {/* Kde se témata potkávají, třetí podoba (2026-12-12, majitel: nápověda stále vidět, výpis dvojice vedle mřížky,
           přeskládat): vlevo mřížka, vpravo legenda a pod ní dvojice pod kurzorem; pod tím Drží se spolu a Míjejí se */}
       <section className="th-section th-matrix" aria-labelledby="th-matrix">
-        <h2 className="th-section__title th-band" id="th-matrix">
+        <h2 className="th-section__title th-band is-night" id="th-matrix">
           {uiT('themesPage.matrixTitle', locale)}
         </h2>
         <div className="th-matrix__layout" ref={matrixRef}>

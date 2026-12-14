@@ -298,7 +298,7 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
 
   return (
     <article className="essay">
-      <div className="essay__top page-band">
+      <div className="essay__top page-band is-night">
       <header className="essay__head">
         {kicker ? (
           <p className="essay__kicker">

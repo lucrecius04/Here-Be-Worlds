@@ -962,7 +962,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
           </feComponentTransfer>
         </filter>
       </svg>
-      <header className="atlas-page__head page-band nv-head">
+      <header className="atlas-page__head page-band nv-head is-night">
         <div className="nv-head__text">
           <h1 className="atlas-page__title display">{uiT('narrPage.title', locale)}</h1>
           <p className="atlas-page__lead">{uiT('narrPage.lead', locale)}</p>

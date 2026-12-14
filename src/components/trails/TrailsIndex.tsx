@@ -243,7 +243,7 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
 
   return (
     <div className="trails-page">
-      <header className="atlas-page__head page-band">
+      <header className="atlas-page__head page-band is-night">
         <h1 className="atlas-page__title display">{uiT('trailsPage.title', locale)}</h1>
         <p className="atlas-page__lead">{uiT('trailsPage.lead', locale)}</p>
       </header>
@@ -350,7 +350,7 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
           return (
             <section key={sec.id} className={`trails-group${anyOn ? '' : ' is-empty'}`} aria-labelledby={sec.key ? `okruh-${sec.id}` : undefined}>
               {sec.key ? (
-                <header className="trails-group__head">
+                <header className="trails-group__head is-night">
                   <h2 id={`okruh-${sec.id}`} className="trails-group__title display">
                     {uiT(`trailsPage.group${sec.key[0].toUpperCase()}${sec.key.slice(1)}`, locale)}
                   </h2>

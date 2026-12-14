@@ -155,7 +155,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
 
   return (
     <article className="th-page ch-page" data-chapter={id} style={pageVars}>
-      <header className="page-band th-head ch-head">
+      <header className="page-band th-head ch-head is-night">
         <div className="th-head__text">
           <p className="doc-kicker">
             <a href={withBase(base, '/archetypy/')}>{uiT('chapterPage.kicker', locale)}</a>
@@ -430,7 +430,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
       {/* Paměť světů: sloupce Hlubiny času naležato, od nejhlubšího */}
       {data.deep.length ? (
         <section className="th-section" aria-labelledby="ch-memory">
-          <h2 className="th-section__title th-band" id="ch-memory">
+          <h2 className="th-section__title th-band is-night" id="ch-memory">
             {uiT('chapterPage.memory', locale)}
             <span className="ch-band__links">
               <a className="ch-band__go" href={withBase(base, '/notes/#hlubina')}>
@@ -448,7 +448,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
       {/* Příbuzní a sousedé (do 2026-12-12 večer Doma a venku; majitel: bez slova doma, pevné tři sloupce,
           u každého sloupce jedna věta, podle čeho se počítá) */}
       <section className="th-section" aria-labelledby="ch-kin">
-        <h2 className="th-section__title th-band" id="ch-kin">
+        <h2 className="th-section__title th-band is-night" id="ch-kin">
           {uiT('chapterPage.kin', locale)}
           <a className="ch-band__go" href={withBase(base, '/notes/#pribuznost')}>
             {uiT('chapterPage.kinHelp', locale)}
@@ -574,7 +574,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
 
       {/* Světy: karty jako na stránce tématu, s ústředním dilematem a odchylkou od archetypu */}
       <section className="th-section" aria-labelledby="ch-worlds">
-        <h2 className="th-section__title th-band" id="ch-worlds">
+        <h2 className="th-section__title th-band is-night" id="ch-worlds">
           {uiT('chapterPage.worlds', locale)}
           <span className="th-band__sub">{worldsCountLabel(data.worlds.length, locale)}</span>
           {/* druhé kolo rozboru (2026-12-13, V1): Obrazy a Rejstřík jako v atlasu; bez volby počítač obrazy, telefon rejstřík */}
@@ -696,7 +696,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
 
       {data.journeys.length ? (
         <section className="th-section" aria-labelledby="ch-journeys">
-          <h2 className="th-section__title th-band" id="ch-journeys">
+          <h2 className="th-section__title th-band is-night" id="ch-journeys">
             {uiT('chapterPage.journeys', locale)}
             <span className="th-band__sub">{uiT('themesPage.journeysCount', locale).replace('{n}', String(data.journeys.length))}</span>
           </h2>
@@ -742,7 +742,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
 
       {data.legends.length ? (
         <section className="th-section" aria-labelledby="ch-legends">
-          <h2 className="th-section__title th-band" id="ch-legends">
+          <h2 className="th-section__title th-band is-night" id="ch-legends">
             {uiT('chapterPage.legends', locale)}
           </h2>
           <ul className="ch-legends">

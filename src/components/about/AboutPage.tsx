@@ -132,7 +132,7 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
 
   return (
     <article className="doc about-page">
-      <header className="doc-head page-band about-head">
+      <header className="doc-head page-band about-head is-night">
         <div className="about-head__text">
           <h1 className="doc-title">{tr('about.title')}</h1>
           <p className="doc-lead">{tr('about.lead')}</p>
@@ -171,7 +171,7 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
       </div>
 
       <section className="about-chapter" id="jak-atlas-vznika" aria-labelledby="about-how">
-        <h2 className="about-band" id="about-how">
+        <h2 className="about-band is-night" id="about-how">
           {tr('about.howTitle')}
         </h2>
         <p className="about-chapter__lead">{tr('about.howLead')}</p>
@@ -201,7 +201,7 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
       </section>
 
       <section className="about-chapter" id="co-v-atlasu-najdes" aria-labelledby="about-find">
-        <h2 className="about-band" id="about-find">
+        <h2 className="about-band is-night" id="about-find">
           {tr('about.findTitle')}
         </h2>
         <p className="about-chapter__lead">{tr('about.findLead')}</p>
@@ -237,7 +237,7 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
       </section>
 
       <section className="about-chapter" id="cim-atlas-nechce-byt" aria-labelledby="about-not">
-        <h2 className="about-band" id="about-not">
+        <h2 className="about-band is-night" id="about-not">
           {tr('about.notTitle')}
         </h2>
         <dl className="about-not">
@@ -271,7 +271,7 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
       </section>
 
       <section className="about-chapter" id="co-se-chysta" aria-labelledby="about-next">
-        <h2 className="about-band" id="about-next">
+        <h2 className="about-band is-night" id="about-next">
           {tr('about.nextTitle')}
         </h2>
         <div className="about-next">

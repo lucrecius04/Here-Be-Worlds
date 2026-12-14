@@ -397,7 +397,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
 
   return (
     <article className="cm">
-      <header className="atlas-page__head page-band cm-head">
+      <header className="atlas-page__head page-band cm-head is-night">
         <div className="cm-head__text">
           <h1 className="atlas-page__title display">{uiT('map.title', locale)}</h1>
           <p className="atlas-page__lead">{fill(uiT('map.leadAll', locale), { n: worlds.length })}</p>
@@ -467,7 +467,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
 
       <div className="cm-layout">
         {/* ---------- 1. Pět souřadnic ---------- */}
-        <h2 className="cm-band cm-band--first" id="cm-souradnice-title">
+        <h2 className="cm-band cm-band--first is-night" id="cm-souradnice-title">
           {uiT('map.bandAxes', locale)}
         </h2>
         <div className="cm-top">
@@ -790,7 +790,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
 
         {/* ---------- 2. Tvůj profil ---------- */}
         <section className="cm-you" id="cm-ty" aria-labelledby="cm-ty-title">
-          <h2 className="cm-band" id="cm-ty-title">
+          <h2 className="cm-band is-night" id="cm-ty-title">
             {uiT('map.bandYou', locale)}
           </h2>
           <div className={`cm-you__grid${youSet ? ' is-set' : ''}`}>
@@ -840,7 +840,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
 
         {/* ---------- 3. Souvislosti ---------- */}
         <section className="cm-links" id="cm-souvislosti" aria-labelledby="cm-souvislosti-title">
-          <h2 className="cm-band" id="cm-souvislosti-title">
+          <h2 className="cm-band is-night" id="cm-souvislosti-title">
             {uiT('map.bandLinks', locale)}
           </h2>
           <div className="cm-links__body">
@@ -995,7 +995,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
 
         {/* ---------- 4. Profily všech světů ---------- */}
         <section className="cm-prof" id="cm-profily" aria-labelledby="cm-profily-title">
-          <h2 className="cm-band" id="cm-profily-title">
+          <h2 className="cm-band is-night" id="cm-profily-title">
             {uiT('map.bandProfiles', locale)}
             <span className="cm-band__tools">
               {youSet ? (

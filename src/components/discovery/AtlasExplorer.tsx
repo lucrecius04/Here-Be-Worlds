@@ -453,7 +453,7 @@ export default function AtlasExplorer({
 
   return (
     <>
-      <header className="atlas-page__head page-band has-imprint">
+      <header className="atlas-page__head page-band has-imprint is-night">
         <h1 className="atlas-page__title display">{uiT('atlasPage.title', locale)}</h1>
         <p className="atlas-page__lead">
           {uiT('atlasPage.lead', locale)}
@@ -685,7 +685,7 @@ export default function AtlasExplorer({
               return (
                 <section className={`catalog-group${group.chapter ? '' : ' is-flat'}`} key={group.chapter?.id ?? 'all'} style={hue}>
                   {group.chapter ? (
-                    <header className="atlas-chapter" id={`atlas-g-${group.chapter.id}`} data-chapter={group.chapter.id}>
+                    <header className="atlas-chapter is-night" id={`atlas-g-${group.chapter.id}`} data-chapter={group.chapter.id}>
                       <h2 className="atlas-chapter__name">
                         <a href={withBase(baseUrl, `/chapters/${group.chapter.id}/`)} title={uiT('atlasPage.chapterLink', locale).replace('{name}', t(group.chapter.title, locale))}>
                           {t(group.chapter.short ?? group.chapter.title, locale)}

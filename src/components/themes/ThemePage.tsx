@@ -94,7 +94,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
 
   return (
     <article className="th-page">
-      <header className="page-band th-head">
+      <header className="page-band th-head is-night">
         <div className="th-head__text">
           <p className="doc-kicker">
             <a href={withBase(base, THEMES_PATH)}>{uiT('themesPage.kicker', locale)}</a>
@@ -229,7 +229,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
 
       {/* Světy po archetypech, hustěji a s kresbou (2026-12-12, rozbor Témat T3) */}
       <section className="th-section" aria-labelledby="th-worlds">
-        <h2 className="th-section__title th-band" id="th-worlds">
+        <h2 className="th-section__title th-band is-night" id="th-worlds">
           {uiT('themesPage.worlds', locale)}
           <span className="th-band__sub">{worldsCountLabel(worlds.length, locale)}</span>
         </h2>
@@ -284,7 +284,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
 
       {journeys.length ? (
         <section className="th-section" aria-labelledby="th-journeys">
-          <h2 className="th-section__title th-band" id="th-journeys">
+          <h2 className="th-section__title th-band is-night" id="th-journeys">
             {uiT('themesPage.journeys', locale)}
             <span className="th-band__sub">{uiT('themesPage.journeysCount', locale).replace('{n}', String(journeys.length))}</span>
           </h2>
@@ -345,7 +345,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
 
       {meet.together.length || meet.apart.length ? (
         <section className="th-section" aria-labelledby="th-neighbours">
-          <h2 className="th-section__title th-band" id="th-neighbours">
+          <h2 className="th-section__title th-band is-night" id="th-neighbours">
             {uiT('themesPage.neighbours', locale)}
           </h2>
           {/* T5, druhá podoba (2026-12-12, majitel): témata, jejichž světy nesou i toto téma; čtverečky = světy toho

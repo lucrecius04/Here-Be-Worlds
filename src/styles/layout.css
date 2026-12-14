@@ -901,7 +901,8 @@ body:has(.world-card--page) .site-main {
 }
 
 @media screen {
-  .is-night {
+  /* verdikt Srovnání má vlastní noční třídu se stejným jménem a vlastními barvami */
+  .is-night:not(.cmp-kin__verdict) {
     --color-ink: var(--color-night-ink);
     --color-ink-muted: #a3aabb;
     --color-line: color-mix(in srgb, var(--color-night-ink) 16%, var(--night-band));
@@ -920,12 +921,60 @@ body:has(.world-card--page) .site-main {
     color: var(--color-ink);
   }
 
-  .is-night [style*='--hue-l'] {
+  .is-night:not(.cmp-kin__verdict) [style*='--hue-l'] {
     --hue: var(--hue-d);
   }
 
   .page-band.is-night::before {
     background: var(--night-band);
     box-shadow: 0 0 0 100vmax var(--night-band);
+  }
+}
+
+/* noční kapitoly na dalších stránkách (2026-12-14, majitel: „implementujeme všude“): pás kapitoly je noc
+   místo tónu pásu; tušová linka nahoře odpadá, linka v barvě archetypu v atlasu zůstává v noční podobě */
+@media screen {
+  .th-band.is-night,
+  .cm-band.is-night,
+  .about-band.is-night,
+  .notes-page .notes-band.is-night,
+  .atlas-chapter.is-night {
+    border-top-color: transparent;
+    background: var(--night-band);
+    box-shadow: 0 0 0 100vmax var(--night-band);
+  }
+
+  .th-band.is-night,
+  .cm-band.is-night,
+  .about-band.is-night,
+  .notes-page .notes-band.is-night {
+    border-top-width: 0;
+  }
+
+  .atlas-chapter.is-night {
+    --chapter-hue: var(--chapter-hue-dark);
+    border-top-color: var(--chapter-hue-dark);
+  }
+
+  .notes-page .notes-band.is-night .notes-band__intro {
+    color: var(--color-night-soft);
+  }
+
+  .trails-group__head.is-night {
+    border-left-color: var(--color-night-kicker);
+    background: var(--night-band);
+  }
+}
+
+/* rejstřík témat: noční hlavička a hned pod ní noční kapitola Všech 20 témat, mezi nimi papír */
+@media screen {
+  .th-head--index.is-night {
+    margin-bottom: 3.25rem;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  .th-head--index.is-night {
+    margin-bottom: 2rem;
   }
 }
