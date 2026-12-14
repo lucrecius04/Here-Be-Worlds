@@ -13,7 +13,7 @@
  *                                 a trasa světů jako na titulní straně; bez kresby čistě typografická
  *
  * Spuštění: `npm run og` (po přidání nebo úpravě světa). Jen vybrané karty:
- * `npm run og -- archetypy-index` (rozcestník Archetypy světů, public/og/archetypy.jpg), `npm run og -- compare`, `npm run og -- more`, `npm run og -- ostrovy` (karty všech ostrovů), `npm run og -- archetypy`, `npm run og -- site`, `npm run og -- <id světa>`,
+ * `npm run og -- o-atlasu` (stránka O atlasu, public/og/o-atlasu.jpg), `npm run og -- archetypy-index` (rozcestník Archetypy světů, public/og/archetypy.jpg), `npm run og -- compare`, `npm run og -- more`, `npm run og -- ostrovy` (karty všech ostrovů), `npm run og -- archetypy`, `npm run og -- site`, `npm run og -- <id světa>`,
  * `npm run og -- poetika`, `npm run og -- putovani` (rejstřík a všechna putování) nebo `npm run og -- <slug putování>`.
  * Po přidání obrázku k putování spusť `npm run og -- <slug putování> putovani`.
  * Potřebuje Playwright s Chromiem: `npx playwright install chromium` (jednou).
@@ -95,6 +95,22 @@ function siteHtml() {
 <div style="height:9px;border-right:1px solid #3A4562;background-image:linear-gradient(to right,#3A4562 1px,transparent 1px),linear-gradient(to right,#26304A 1px,transparent 1px);background-size:10% 9px,2% 4px;background-position:0 100%,0 100%;background-repeat:repeat-x"></div>
 <p class="mono" style="margin:0;padding-top:12px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>${count} ${word}</span><span>Kroniky, faktografie a anatomie vyprávění</span></p>
 </div></div>`;
+}
+
+/** O atlasu (2026-12-14): noc, vlevo nadpis a otázka stránky, vpravo velký znak lodi, která pluje do minulosti. */
+function aboutHtml() {
+  const count = worlds.length;
+  const word = count === 1 ? 'svět' : count >= 2 && count <= 4 ? 'světy' : 'světů';
+  return `<div class="card" style="background:#0D1324;color:#ECE8E0">
+<div style="position:absolute;right:96px;top:92px;opacity:.96">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', 270)}</div>
+<div style="position:absolute;left:80px;top:84px;width:640px">
+<div style="display:flex;align-items:center;gap:16px">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', 40)}<span class="word" style="font-size:32px;color:#F4F1EA">Here <em>Be</em> Worlds</span></div>
+<h1 style="margin:56px 0 0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:96px;line-height:.95;letter-spacing:-.025em;color:#F4F1EA">O atlasu</h1>
+<p style="margin:24px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:32px;line-height:1.3;color:#C9CEDA;max-width:560px">Proč mapujeme místa, která neexistují</p>
+<p class="mono" style="margin:28px 0 0;font-size:24px;line-height:1.4;color:#E5BE7E;max-width:560px">Kde staré mapy psaly zde jsou draci, píšeme zde jsou světy.</p>
+</div>
+<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>${count} ${word}, kroniky a putování</span><span>Atlas herních světů</span></p>
+</div>`;
 }
 
 function worldHtml(w) {
@@ -760,6 +776,10 @@ async function main() {
   let done = 0;
   if (want('site')) {
     await render(siteHtml(), join(outDir, 'site.jpg'));
+    done++;
+  }
+  if (want('o-atlasu')) {
+    await render(aboutHtml(), join(outDir, 'o-atlasu.jpg'));
     done++;
   }
   if (want('compare')) {

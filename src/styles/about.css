@@ -1,10 +1,134 @@
-/* O projektu: text vlevo v čtecí šíři, vpravo úzký sloupec s poznámkou a cestami dál. */
-.about-page__grid {
+/* O atlasu (přestavba 2026-12-14, rozbor „O atlasu — rozbor a návrhy“ v Claude Docs).
+   Pás hlavičky se znakem, čísla atlasu jako odkazy, autorský text ve čtecím sloupci a kapitoly jako tónované pásy
+   přes celou šířku (stejný jazyk jako stránky témat a archetypů). Popisky kurzívou, mono jen u čísel. */
+
+/* ---------- pás hlavičky se znakem ---------- */
+.doc-head.about-head {
   display: grid;
-  grid-template-columns: minmax(0, 40rem) minmax(14rem, 19rem);
-  justify-content: space-between;
-  gap: 2.5rem 4rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  align-items: center;
+  gap: 1.5rem 3rem;
+  max-width: none;
+}
+
+.about-head__mark {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.1rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+/* znak stojí vždy na noci (jediná noční plocha nahoře) */
+.about-head__disc {
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  background: var(--color-night);
+}
+
+.about-head__ship {
+  display: block;
+}
+
+.about-head__motto {
+  font: italic 400 1.0625rem/1.45 var(--font-label);
+  color: var(--color-ink);
+}
+
+.about-head__motto em {
+  font-style: normal;
+}
+
+.about-head__go {
+  display: block;
+  margin-top: 0.45rem;
+  font: 500 0.9375rem var(--font-sans);
+  font-style: normal;
+  color: var(--color-accent);
+}
+
+.about-head__mark:hover .about-head__go,
+.about-head__mark:focus-visible .about-head__go {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+/* ---------- čísla atlasu jako odkazy ---------- */
+.about-nums {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0 0 3.5rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.about-nums li {
+  border-left: 1px solid var(--color-line);
+}
+
+.about-nums li:first-child {
+  border-left: 0;
+}
+
+.about-num {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  height: 100%;
+  padding: 1.2rem 1.25rem 1.25rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.about-nums li:first-child .about-num {
+  padding-left: 0;
+}
+
+.about-num__value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+}
+
+.about-num__range {
+  font-size: clamp(1.15rem, 1.55vw, 1.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.about-num__to {
+  font: italic 400 0.95rem var(--font-label);
+  letter-spacing: 0;
+  color: var(--color-ink-muted);
+}
+
+.about-num__label {
+  font: italic 400 0.9375rem/1.3 var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.about-num:hover .about-num__label,
+.about-num:focus-visible .about-num__label {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+/* ---------- autorský text ---------- */
+.about-prose {
+  max-width: 40rem;
 }
 
 .about-page__signoff {
@@ -15,156 +139,514 @@
   color: var(--color-ink);
 }
 
-.about-page__side {
-  position: sticky;
-  top: calc(var(--site-header-height) + 2rem);
+/* ---------- kapitoly: tónovaný pás přes celou šířku se silnou linkou ---------- */
+.about-chapter {
+  margin-top: 5rem;
 }
 
-.about-page__note {
-  margin: 0;
-  color: var(--color-ink-muted);
-}
-
-.about-page__note a {
-  color: var(--color-accent);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.about-page__note a:hover,
-.about-page__note a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-}
-
-@media (max-width: 900px) {
-  .about-page__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .about-page__side {
-    position: static;
-  }
-}
-
-/* Atlas v číslech: řada čísel pod hlavičkou, sloupce dělené svislými linkami jako Tři cesty. */
-.about-stats {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: -0.5rem 0 3.5rem;
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
-}
-
-.about-stats__item {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 0.375rem;
-  padding: 1.25rem 1.5rem;
-  border-left: 1px solid var(--color-line);
-}
-
-.about-stats__item:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.about-stats dt {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-.about-stats dd {
-  margin: 0;
+.about-band {
+  margin: 0 0 1.75rem;
+  padding: 1.6rem 0 1.5rem;
+  border-top: 3px solid var(--color-ink);
+  background: var(--color-band);
+  box-shadow: 0 0 0 100vmax var(--color-band);
+  clip-path: inset(0 -100vmax);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2rem, 3.6vw, 3rem);
-  line-height: 1;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.05;
   letter-spacing: -0.02em;
 }
 
-.about-page__section {
-  margin-top: 3.5rem;
-}
-
-.about-not {
-  margin: 0;
-  border-top: 1px solid var(--color-line);
-}
-
-.about-not__row {
-  padding: 0.875rem 0;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.about-not dt {
-  font-family: var(--font-display);
-  font-weight: 600;
+.about-chapter__lead {
+  max-width: 44rem;
+  margin: 0 0 2rem;
+  font-family: var(--font-text);
   font-size: 1.125rem;
-  line-height: 1.3;
-}
-
-.about-not dd {
-  margin: 0.25rem 0 0;
-  font-size: 1.0625rem;
   line-height: 1.55;
   color: var(--color-ink-muted);
 }
 
-.about-page__next {
-  margin: 0.75rem 0 0;
-}
-
-.about-page__next .doc-kicker {
-  display: inline;
-  margin-right: 0.5rem;
-}
-
-.about-page__next a {
+.about-step__text a,
+.about-note a,
+.about-next a,
+.about-end a {
   color: var(--color-accent);
   text-decoration: none;
 }
 
-.about-page__next a:hover,
-.about-page__next a:focus-visible {
+.about-step__text a:hover,
+.about-step__text a:focus-visible,
+.about-note a:hover,
+.about-note a:focus-visible,
+.about-next a:hover,
+.about-next a:focus-visible,
+.about-end a:hover,
+.about-end a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.16em;
 }
 
-@media (max-width: 760px) {
-  .about-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* ---------- Jak atlas vzniká: pět kroků v řadě ---------- */
+.about-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.about-step {
+  position: relative;
+  padding: 0 1.4rem 0 0;
+}
+
+.about-step + .about-step {
+  padding-left: 1.4rem;
+  border-left: 1px solid var(--color-line);
+}
+
+.about-step__num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+/* linka kroků: od čísla k dalšímu kroku */
+.about-step__num::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin: 0.55rem 0 0.9rem;
+  background: var(--color-ink);
+}
+
+.about-step__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+
+.about-step__text {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+/* poznámka o AI na vlastní ploše, plným textovým písmem */
+.about-note {
+  max-width: 48rem;
+  margin: 2.75rem 0 0;
+  padding: 1.4rem 1.75rem 1.5rem;
+  border-top: 2px solid var(--color-ink);
+  background: var(--color-band);
+}
+
+.about-note__title {
+  margin: 0 0 0.6rem;
+  font: italic 400 1.0625rem var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.about-note p {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* ---------- Co v atlasu najdeš: Moře přes celou šířku, pod ním tři vrstvy ve sloupcích ---------- */
+.about-find {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.about-sea {
+  padding: 1.25rem 1.5rem 1rem;
+  background: var(--color-night);
+}
+
+html[data-theme='dark'] .about-sea {
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.about-sea .ar-sea {
+  max-width: 46rem;
+  margin: 0 auto !important;
+}
+
+.about-sea .th-sky.th-sea {
+  margin: 0;
+  padding: 0;
+}
+
+.about-sea .th-sea__go {
+  margin: 0.35rem 0 0;
+  text-align: right;
+}
+
+.about-sea .th-sea__go a {
+  color: var(--color-night-accent, #8fb8ff);
+  font: 500 0.9375rem var(--font-sans);
+}
+
+.about-sea__note {
+  max-width: 46rem;
+  margin: 0.5rem auto 0;
+  font: italic 400 0.9375rem/1.45 var(--font-label);
+  color: var(--color-night-ink, #c9ceda);
+}
+
+.about-layers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.75rem 2.5rem;
+}
+
+.about-layer {
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--color-ink);
+}
+
+.about-layer__title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.about-layer__lead {
+  margin: 0 0 0.6rem;
+  font: italic 400 1rem/1.45 var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.about-layer__links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-layer--views .about-layer__links {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.about-layer__links li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.about-layer__links a {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.about-layer__links a:hover,
+.about-layer__links a:focus-visible {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.about-layer__note {
+  font: italic 400 0.9rem/1.35 var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+/* ---------- Čím atlas nechce být: pět dlaždic ---------- */
+.about-not {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.about-not__item {
+  padding: 1.1rem 1.15rem 1.25rem;
+  border-top: 2px solid var(--color-ink);
+  background: var(--color-band);
+}
+
+.about-not dt {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+
+.about-not dd {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.9875rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+/* ---------- Proč Here Be Worlds: velký znak vedle textu ---------- */
+.about-why__grid {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 40rem);
+  gap: 2rem 3rem;
+  align-items: start;
+}
+
+.about-why__mark {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--color-night);
+}
+
+.about-why__ship {
+  display: block;
+  width: 72%;
+  height: auto;
+}
+
+.about-why__text p:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Co se chystá ---------- */
+.about-next {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 48rem;
+}
+
+.about-next__soon p {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+}
+
+.about-news__title {
+  margin: 0 0 0.6rem;
+  font: italic 400 1.0625rem var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.about-news__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.about-news__list li {
+  display: grid;
+  grid-template-columns: 10rem 9rem minmax(0, 1fr);
+  gap: 0.25rem 1.25rem;
+  align-items: baseline;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.about-news__date {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.about-news__kind {
+  font: italic 400 0.9375rem var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.about-news__list a {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.about-news__rss {
+  margin: 0.9rem 0 0;
+  font: 500 0.9375rem var(--font-sans);
+}
+
+/* ---------- Dál v atlasu ---------- */
+.about-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.6rem;
+  margin-top: 4.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-line);
+  font: 500 1rem var(--font-sans);
+}
+
+.about-end__label {
+  font: italic 400 1rem var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+/* ---------- menší obrazovky ---------- */
+@media (max-width: 1100px) {
+  .about-nums {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .about-stats__item,
-  .about-stats__item:first-child {
-    padding: 1rem 0;
+  .about-nums li:nth-child(4) {
     border-left: 0;
   }
 
-  .about-stats__item {
+  .about-nums li:nth-child(4) .about-num {
+    padding-left: 0;
+  }
+
+  .about-nums li:nth-child(-n + 3) {
     border-bottom: 1px solid var(--color-line);
   }
 
-  .about-stats__item:nth-last-child(-n + 1) {
-    border-bottom: 0;
+  .about-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  .about-step:nth-child(4) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .about-not {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-layers {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .about-layer--views {
+    grid-column: 1 / -1;
+    order: -1;
   }
 }
 
+@media (max-width: 760px) {
+  .doc-head.about-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-/* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
-   Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
-.about-stats dt {
-  font-family: var(--font-label);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-}
+  .about-head__disc {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
 
-.about-stats dt {
-  font-size: 0.9075rem;
+  .about-head__disc .about-head__ship {
+    width: 2.9rem;
+    height: 2.9rem;
+  }
+
+  .about-nums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 2.5rem;
+  }
+
+  .about-nums li,
+  .about-nums li:nth-child(4) {
+    border-left: 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .about-nums li:nth-child(even) {
+    border-left: 1px solid var(--color-line);
+  }
+
+  .about-nums li:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .about-num,
+  .about-nums li:first-child .about-num,
+  .about-nums li:nth-child(4) .about-num {
+    padding: 0.95rem 0.9rem 1rem 0;
+  }
+
+  .about-nums li:nth-child(even) .about-num {
+    padding-left: 0.9rem;
+  }
+
+  .about-chapter {
+    margin-top: 3.25rem;
+  }
+
+  .about-band {
+    padding: 1.1rem 0 1rem;
+    margin-bottom: 1.1rem;
+    font-size: 1.85rem;
+  }
+
+  .about-chapter__lead {
+    font-size: 1.0625rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .about-steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.4rem;
+  }
+
+  .about-step,
+  .about-step + .about-step,
+  .about-step:nth-child(4) {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .about-note {
+    padding: 1.1rem 1rem 1.2rem;
+  }
+
+  .about-sea {
+    display: none;
+  }
+
+  .about-layers,
+  .about-layer--views .about-layer__links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-layer--views {
+    order: 0;
+  }
+
+  .about-not {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .about-why__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-why__mark {
+    width: 7rem;
+  }
+
+  .about-news__list li {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.2rem 0.9rem;
+  }
+
+  .about-news__list a {
+    grid-column: 1 / -1;
+  }
 }

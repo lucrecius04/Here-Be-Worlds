@@ -1,21 +1,51 @@
-import { t, uiT } from '../../lib/i18n';
-import type { LocalizedString } from '../../schemas/world';
+/**
+ * O atlasu (přestavba 2026-12-14 podle rozboru „O atlasu — rozbor a návrhy“ v Claude Docs, odpovědi majitele):
+ * autorský text (od 2026-12-14 tyká jako zbytek webu) jako srdce stránky a kolem něj kapitoly Jak atlas vzniká,
+ * Co v atlasu najdeš, Čím atlas nechce být, Proč Here Be Worlds a Co se chystá. V pásu hlavičky znak atlasu,
+ * pod ním čísla atlasu jako odkazy. Kapitoly mají stejný jazyk jako ostatní stránky (tónovaný pás přes celou šířku).
+ */
+import { useState, type ReactNode } from 'react';
+import { uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
+import BrandMark from '../i18n/BrandMark';
+import ArchSea from '../discovery/ArchSea';
+import type { ArchSeaData } from '../../lib/archetypes-page';
+import '../../styles/themes.css';
+import '../../styles/archetypes.css';
 import '../../styles/about.css';
 
-type Stats = { worlds: number; archetypes: number; chapters: number; hours: number; themes: number };
+type Stats = {
+  worlds: number;
+  journeys: number;
+  themes: number;
+  tools: number;
+  monsters: number;
+  chapters: number;
+  memory: { cs: [string, string]; en: [string, string] };
+};
+
+type News = { kind: 'world' | 'journey' | 'essay'; title: string; path: string; date: string };
 
 type Props = {
   base: string;
   stats: Stats;
-  latest: { id: string; title: LocalizedString } | null;
+  news: News[];
+  sea: ArchSeaData;
   next: string;
   /** Den, kdy se odkryje další svět (postupné odkrývání), jméno zůstává tajné. */
   nextReveal?: string | null;
 };
 
 const NOT_ITEMS = ['about.notReviews', 'about.notGuide', 'about.notNews', 'about.notOfficial', 'about.notSpoilers'] as const;
+const STEPS = [1, 2, 3, 4, 5] as const;
+
+/** Text s <em>…</em> (věty o jménu atlasu) jako React; jiné značky nepouští. */
+function withEm(text: string): ReactNode[] {
+  return text.split(/(<em>.*?<\/em>)/).map((part, i) =>
+    part.startsWith('<em>') ? <em key={i}>{part.slice(4, -5)}</em> : part,
+  );
+}
 
 /** Název webu v textu kurzívou. */
 function withSiteName(text: string) {
@@ -31,112 +61,254 @@ function paragraphs(text: string): string[] {
     .filter(Boolean);
 }
 
-/** O projektu: autorský text vlevo (beze změny), vpravo poznámka o AI a cesty dál po atlasu. */
-export default function AboutPage({ base, stats, latest, next, nextReveal = null }: Props) {
+export default function AboutPage({ base, stats, news, sea, next, nextReveal = null }: Props) {
   const locale = useLocale();
-  const body = paragraphs(uiT('about.body', locale));
-  const note = uiT('about.note', locale).trim();
-  const noteLink = uiT('about.noteLink', locale).trim();
+  const [activeArch, setActiveArch] = useState<string | null>(null);
+  const tr = (key: string) => uiT(key, locale);
+  const href = (path: string) => withBase(base, path);
+  const nf = (n: number) => n.toLocaleString(locale === 'cs' ? 'cs-CZ' : 'en-GB');
+  const date = (iso: string) =>
+    new Intl.DateTimeFormat(locale === 'cs' ? 'cs' : 'en-GB', { day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(`${iso}T12:00:00`));
+
+  const body = paragraphs(tr('about.body'));
+  const [memFrom, memTo] = stats.memory[locale];
+
+  const numbers: Array<{ value: ReactNode; label: string; to: string }> = [
+    { value: nf(stats.worlds), label: tr('about.statWorlds'), to: '/atlas/' },
+    { value: nf(stats.journeys), label: tr('about.statJourneys'), to: '/putovani/' },
+    { value: nf(stats.themes), label: tr('about.statThemes'), to: '/temata/' },
+    { value: nf(stats.tools), label: tr('about.statTools'), to: '/poetika-svetu/' },
+    { value: nf(stats.monsters), label: tr('about.statMonsters'), to: '/more-svetu/?pohled=prisery' },
+    {
+      value: (
+        <>
+          <span className="about-num__range">{memFrom}</span>
+          <span className="about-num__to">{tr('about.statMemoryTo')}</span>
+          <span className="about-num__range">{memTo}</span>
+        </>
+      ),
+      label: tr('about.statMemory'),
+      to: '/hlubina-casu/',
+    },
+  ];
+
+  const layers: Array<{ id: string; title: string; lead: string; links: Array<[string, string, string]> }> = [
+    {
+      id: 'worlds',
+      title: tr('about.layerWorlds'),
+      lead: tr('about.layerWorldsLead'),
+      links: [
+        ['/atlas/', 'about.goAtlas', 'about.goAtlasNote'],
+        ['/archetypy/', 'about.goArchetypes', 'about.goArchetypesNote'],
+        ['/compare/', 'about.goCompare', 'about.goCompareNote'],
+      ],
+    },
+    {
+      id: 'views',
+      title: tr('about.layerViews'),
+      lead: tr('about.layerViewsLead'),
+      links: [
+        ['/more-svetu/', 'about.goSea', 'about.goSeaNote'],
+        ['/hlubina-casu/', 'about.goDeep', 'about.goDeepNote'],
+        ['/poetika-svetu/', 'about.goPoetics', 'about.goPoeticsNote'],
+        ['/galerie-triad/', 'about.goTriads', 'about.goTriadsNote'],
+        ['/map/', 'about.goMap', 'about.goMapNote'],
+        ['/temata/', 'about.goThemes', 'about.goThemesNote'],
+      ],
+    },
+    {
+      id: 'reading',
+      title: tr('about.layerReading'),
+      lead: tr('about.layerReadingLead'),
+      links: [
+        ['/putovani/', 'about.goJourneys', 'about.goJourneysNote'],
+        ['/anatomie-herniho-lore/', 'about.goAnatomy', 'about.goAnatomyNote'],
+        ['/teoreticke-zazemi/', 'about.goTheory', 'about.goTheoryNote'],
+      ],
+    },
+  ];
+
+  const newsKind = { world: 'about.newsWorld', journey: 'about.newsJourney', essay: 'about.newsEssay' } as const;
 
   return (
     <article className="doc about-page">
-      <header className="doc-head page-band">
-        <h1 className="doc-title">{uiT('about.title', locale)}</h1>
-        <p className="doc-lead">{uiT('about.lead', locale)}</p>
-      </header>
-      <dl className="about-stats">
-        {(
-          [
-            ['about.statWorlds', stats.worlds],
-            ['about.statArchetypes', stats.archetypes],
-            ['about.statChapters', stats.chapters],
-            ['about.statHours', stats.hours],
-            ['about.statThemes', stats.themes],
-          ] as const
-        ).map(([key, value]) => (
-          <div className="about-stats__item" key={key}>
-            <dt>{uiT(key, locale)}</dt>
-            <dd>{value.toLocaleString(locale === 'cs' ? 'cs-CZ' : 'en-GB')}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="about-page__grid">
-        <div className="doc-prose about-page__body">
-          {body.map((para) => (
-            <p key={para.slice(0, 48)}>{para}</p>
-          ))}
-          <p className="about-page__signoff">{uiT('about.signoff', locale)}</p>
-
-          <section className="about-page__section">
-            <h2 className="doc-h2">{uiT('about.notTitle', locale)}</h2>
-            <dl className="about-not">
-              {NOT_ITEMS.map((key) => {
-                const [term, text] = uiT(key, locale).split('|');
-                return (
-                  <div className="about-not__row" key={key}>
-                    <dt>{term}</dt>
-                    <dd>{text}</dd>
-                  </div>
-                );
-              })}
-            </dl>
-          </section>
-
-          <section className="about-page__section">
-            <h2 className="doc-h2">{uiT('about.nextTitle', locale)}</h2>
-            {next ? (
-              <p className="about-page__next">
-                {uiT('about.nextWriting', locale)} <em>{next}</em>
-              </p>
-            ) : null}
-            {nextReveal ? (
-              <p className="about-page__next">
-                {uiT('about.nextReveal', locale).replace(
-                  '{date}',
-                  new Intl.DateTimeFormat(locale === 'cs' ? 'cs' : 'en-GB', { day: 'numeric', month: 'long' }).format(new Date(`${nextReveal}T12:00:00`)),
-                )}{' '}
-                <a href={withBase(base, '/more-svetu/')}>{uiT('about.nextRevealSea', locale)}</a>
-              </p>
-            ) : null}
-            {latest ? (
-              <p className="about-page__next">
-                <span className="doc-kicker">{uiT('home2.latest', locale)}</span>{' '}
-                <a href={withBase(base, `/worlds/${latest.id}/`)}>{t(latest.title, locale)}</a>
-              </p>
-            ) : null}
-          </section>
+      <header className="doc-head page-band about-head">
+        <div className="about-head__text">
+          <h1 className="doc-title">{tr('about.title')}</h1>
+          <p className="doc-lead">{tr('about.lead')}</p>
         </div>
-        <aside className="doc-side about-page__side">
-          {note ? (
-            <section className="doc-side__block">
-              <h2 className="doc-kicker">{uiT('about.noteTitle', locale)}</h2>
-              <p className="about-page__note">
-                {withSiteName(note)} <a href={withBase(base, '/contact/')}>{noteLink}</a>
-              </p>
-            </section>
-          ) : null}
-          <section className="doc-side__block">
-            <h2 className="doc-kicker">{uiT('about.more', locale)}</h2>
-            <ul className="doc-links">
-              <li>
-                <a href={withBase(base, '/notes/')}>
-                  {uiT('notes.title', locale)}
-                </a>
-              </li>
-              <li>
-                <a href={withBase(base, '/anatomie-herniho-lore/')}>
-                  {uiT('footer.essay', locale)}
-                </a>
-              </li>
-              <li>
-                <a href={withBase(base, '/contact/')}>
-                  {uiT('contact.title', locale)}
-                </a>
-              </li>
-            </ul>
-          </section>
-        </aside>
+        <a className="about-head__mark" href="#proc-here-be-worlds">
+          <span className="about-head__disc">
+            <BrandMark size={44} className="about-head__ship" />
+          </span>
+          <span className="about-head__motto">
+            {withEm(tr('about.mark'))}
+            <span className="about-head__go">{tr('about.markGo')}</span>
+          </span>
+        </a>
+      </header>
+
+      <ul className="about-nums" aria-label={tr('about.statsLabel')}>
+        {numbers.map((n) => (
+          <li key={n.to}>
+            <a className="about-num" href={href(n.to)}>
+              <span className="about-num__value">{n.value}</span>
+              <span className="about-num__label">{n.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div className="doc-prose about-prose">
+        {body.map((para) => (
+          <p key={para.slice(0, 48)}>{para}</p>
+        ))}
+        <p className="about-page__signoff">{tr('about.signoff')}</p>
       </div>
+
+      <section className="about-chapter" id="jak-atlas-vznika" aria-labelledby="about-how">
+        <h2 className="about-band" id="about-how">
+          {tr('about.howTitle')}
+        </h2>
+        <p className="about-chapter__lead">{tr('about.howLead')}</p>
+        <ol className="about-steps">
+          {STEPS.map((n) => (
+            <li key={n} className="about-step">
+              <span className="about-step__num">{n}</span>
+              <h3 className="about-step__title">{tr(`about.how${n}Title`)}</h3>
+              <p className="about-step__text">
+                {tr(`about.how${n}`)}
+                {n === 4 ? (
+                  <>
+                    {' '}
+                    <a href={href('/teoreticke-zazemi/')}>{tr('about.how4Link')}</a>
+                  </>
+                ) : null}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <aside className="about-note">
+          <h3 className="about-note__title">{tr('about.noteTitle')}</h3>
+          <p>
+            {withSiteName(tr('about.note').trim())} <a href={href('/contact/')}>{tr('about.noteLink').trim()}</a>
+          </p>
+        </aside>
+      </section>
+
+      <section className="about-chapter" id="co-v-atlasu-najdes" aria-labelledby="about-find">
+        <h2 className="about-band" id="about-find">
+          {tr('about.findTitle')}
+        </h2>
+        <p className="about-chapter__lead">{tr('about.findLead')}</p>
+        <div className="about-find">
+          <div className="about-sea">
+            <ArchSea sea={sea} base={base.replace(/\/$/, '')} locale={locale} active={activeArch} onActive={setActiveArch} />
+            <p className="about-sea__note">{tr('about.findSea')}</p>
+          </div>
+          <div className="about-layers">
+            {layers.map((layer) => (
+              <section key={layer.id} className={`about-layer about-layer--${layer.id}`}>
+                <h3 className="about-layer__title">{layer.title}</h3>
+                <p className="about-layer__lead">{layer.lead}</p>
+                <ul className="about-layer__links">
+                  {layer.links.map(([to, name, note]) => (
+                    <li key={to}>
+                      <a href={href(to)}>{tr(name)}</a>
+                      <span className="about-layer__note">{tr(note)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="about-chapter" id="cim-atlas-nechce-byt" aria-labelledby="about-not">
+        <h2 className="about-band" id="about-not">
+          {tr('about.notTitle')}
+        </h2>
+        <dl className="about-not">
+          {NOT_ITEMS.map((key) => {
+            const [term, text] = tr(key).split('|');
+            return (
+              <div className="about-not__item" key={key}>
+                <dt>{term}</dt>
+                <dd>{text}</dd>
+              </div>
+            );
+          })}
+        </dl>
+      </section>
+
+      <section className="about-chapter about-why" id="proc-here-be-worlds" aria-labelledby="about-why">
+        <h2 className="about-band" id="about-why">
+          {tr('about.whyTitle')}
+        </h2>
+        <div className="about-why__grid">
+          <div className="about-why__mark" aria-hidden="true">
+            <BrandMark size={96} className="about-why__ship" />
+          </div>
+          <div className="doc-prose about-why__text">
+            <p>{withEm(tr('about.why1'))}</p>
+            <p>{withEm(tr('about.why2'))}</p>
+            <p>{withEm(tr('about.why3'))}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-chapter" id="co-se-chysta" aria-labelledby="about-next">
+        <h2 className="about-band" id="about-next">
+          {tr('about.nextTitle')}
+        </h2>
+        <div className="about-next">
+          {next || nextReveal ? (
+            <div className="about-next__soon">
+              {next ? (
+                <p>
+                  {tr('about.nextWriting')} <em>{next}</em>
+                </p>
+              ) : null}
+              {nextReveal ? (
+                <p>
+                  {tr('about.nextReveal').replace(
+                    '{date}',
+                    new Intl.DateTimeFormat(locale === 'cs' ? 'cs' : 'en-GB', { day: 'numeric', month: 'long' }).format(new Date(`${nextReveal}T12:00:00`)),
+                  )}{' '}
+                  <a href={href('/more-svetu/')}>{tr('about.nextRevealSea')}</a>
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+          {news.length ? (
+            <div className="about-news">
+              <h3 className="about-news__title">{tr('about.newsTitle')}</h3>
+              <ul className="about-news__list">
+                {news.map((item) => (
+                  <li key={item.path}>
+                    <span className="about-news__date">{date(item.date)}</span>
+                    <span className="about-news__kind">{tr(newsKind[item.kind])}</span>
+                    <a href={href(item.path)}>{item.title}</a>
+                  </li>
+                ))}
+              </ul>
+              <p className="about-news__rss">
+                <a href={href('/rss.xml')}>{tr('about.rss')}</a>
+              </p>
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      <nav className="about-end" aria-label={tr('about.more')}>
+        <span className="about-end__label">{tr('about.more')}</span>
+        <a href={href('/notes/')}>{tr('notes.title')}</a>
+        <a href={href('/anatomie-herniho-lore/')}>{tr('footer.essay')}</a>
+        <a href={href('/teoreticke-zazemi/')}>{tr('footer.theory')}</a>
+        <a href={href('/rss.xml')}>{tr('footer.rss')}</a>
+        <a href={href('/contact/')}>{tr('contact.title')}</a>
+      </nav>
     </article>
   );
 }
