@@ -781,3 +781,313 @@
     display: flex !important;
   }
 }
+
+/* ═════════ Druhé kolo vzhledu (2026-12-14, majitel: celá jména, hezčí odkazy, nadpisy a prokliky do putování) ═════════ */
+
+/* znaky oblastí */
+.src-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--color-ink);
+}
+
+.src-band__mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.src-band__mark .src-mark {
+  width: 6.5rem;
+}
+
+.src-band__count {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+/* tabule oblastí: znak, název, počet; celá dlaždice ožije pod kurzorem */
+.src-area {
+  transition: background-color 0.15s ease;
+}
+
+.src-area:hover {
+  background: var(--notes-rail);
+}
+
+.src-area__name {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.src-area__mark .src-mark {
+  width: 3.4rem;
+}
+
+.src-area__title {
+  line-height: 1.15;
+}
+
+.src-area__q,
+.src-area__who {
+  padding-left: calc(3.4rem + 0.75rem);
+}
+
+.src-area__who a {
+  color: var(--color-ink);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.src-area__who a:hover,
+.src-area__who a:focus-visible {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* lišta hesla: celé jméno Brygadou */
+.src-row__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--color-ink);
+}
+
+.src-row__term .notes-row__sub {
+  margin-top: 0.35rem;
+}
+
+/* pojem jako nadpis hesla */
+.src-row__concept {
+  margin: 0 0 0.6rem;
+  font-size: 1.55rem;
+  letter-spacing: -0.01em;
+}
+
+/* hlavní pojmy: tichá slova s jemnou linkou */
+.src-terms li {
+  border-bottom-color: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  font-style: italic;
+  color: var(--color-ink);
+}
+
+/* co tvrdí: teze se zlatou linkou vlevo, kurzívou jako jádro světa */
+.src-claim {
+  padding-left: 0.95rem;
+  border-left: 2px solid var(--color-gold-ink);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+
+.src-claim.is-more {
+  border-left-color: color-mix(in srgb, var(--color-gold-ink) 45%, transparent);
+}
+
+.src-claim__work {
+  font-style: normal;
+}
+
+/* odkazy v textu: akcent s jemnou linkou, plná při najetí */
+.src-row__text a,
+.src-intro a,
+.src-method a,
+.src-wish a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.src-row__text a:hover,
+.src-intro a:hover,
+.src-method a:hover,
+.src-wish a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* V atlasu: náhledy kreseb putování, rozklik na řádky s kresbou */
+.src-uses__label {
+  margin-bottom: 0.45rem;
+}
+
+.src-uses__thumbs {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 0.45rem;
+}
+
+.src-uses__thumbs img,
+.src-trail img {
+  display: block;
+  width: 3.6rem;
+  height: 2.5rem;
+  object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%);
+}
+
+html:not([data-theme='dark']) .src-uses__thumbs img,
+html:not([data-theme='dark']) .src-trail img {
+  mix-blend-mode: multiply;
+  filter: saturate(0.85);
+}
+
+html[data-theme='dark'] .src-uses__thumbs img,
+html[data-theme='dark'] .src-trail img {
+  filter: brightness(0.82);
+}
+
+.src-uses__head:hover .src-uses__thumbs img {
+  filter: none;
+}
+
+.src-uses__list {
+  margin: 0.2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.src-uses__list li {
+  margin: 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.src-trail {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.35rem 0.4rem 0.35rem 0;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.src-trail:hover,
+.src-trail:focus-visible {
+  background: var(--notes-rail);
+}
+
+.src-trail__blank {
+  width: 3.6rem;
+  height: 2.5rem;
+}
+
+.src-trail__name {
+  font-family: var(--font-display);
+  font-size: 0.975rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.src-trail:hover .src-trail__name {
+  color: var(--color-accent);
+}
+
+.src-trail.is-page {
+  display: block;
+  padding: 0.45rem 0;
+}
+
+.src-trail.is-page .src-trail__name {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* literatura: jména autorů tučně */
+.src-biblio li strong {
+  font-weight: 600;
+}
+
+/* prameny v putováních: řádek pod kurzorem a tečka se zlatým středem */
+.src-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  box-shadow: 0 0 0 2px var(--color-paper);
+}
+
+.src-matrix tbody tr:hover .src-dot {
+  background: var(--color-accent);
+}
+
+@media (max-width: 760px) {
+  .src-band__mark .src-mark {
+    width: 4.25rem;
+  }
+
+  .src-band__count {
+    font-size: 0.8rem;
+  }
+
+  .src-row__term .notes-row__sub {
+    margin-top: 0;
+  }
+
+  .src-row__name {
+    display: inline;
+    font-size: 1.15rem;
+  }
+
+  .src-row__concept {
+    font-size: 1.3rem;
+  }
+
+  .src-claim {
+    font-size: 1.05rem;
+  }
+
+  .src-uses {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.6rem;
+  }
+
+  .src-uses__label {
+    margin: 0;
+  }
+
+  .src-uses__head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .src-uses__thumbs {
+    margin: 0;
+  }
+
+  .src-uses__thumbs img:nth-child(n + 3) {
+    display: none;
+  }
+
+  .src-uses__list {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .src-row:not(.is-open) .src-claim__work {
+    display: none;
+  }
+}
+
+html[data-theme='dark'] .src-uses__thumbs img,
+html[data-theme='dark'] .src-trail img {
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 40%, transparent 100%);
+}

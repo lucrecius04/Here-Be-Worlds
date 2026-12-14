@@ -3,7 +3,7 @@
  * zkusit rejstřík, V atlasu na rozklik, telefon co nejkratší). Jazyk stránky sdílí s Vysvětlivkami (`notes.css`):
  * hlavička s rejstříkem A–Z, lepivý obsah, oblast jako kapitola, heslo na liště. Vlastní styly `sources.css`.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type JSX } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { uiT } from '../../lib/i18n';
@@ -140,10 +140,11 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
     const usesOpen = uses.has(e.id);
     const first = e.works[0];
     const hasUses = e.trails.length + e.pages.length > 0;
+    const thumbs = e.trails.filter((t) => t.image).slice(0, 3);
     return (
       <div className={`notes-row src-row${isOpen ? ' is-open' : ''}${e.model ? ' is-model' : ''}`} id={e.id}>
         <dt className="notes-row__term src-row__term">
-          {e.who}
+          <span className="src-row__name">{e.name}</span>
           <span className="notes-row__sub">{e.field}</span>
           {first?.title && e.who !== 'Herní vyprávění' ? (
             <span className="src-row__work">
@@ -182,8 +183,15 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
         <dd className="src-row__side">
           {hasUses ? (
             <div className={`src-uses${usesOpen ? ' is-open' : ''}`}>
+              <span className="src-uses__label">{tr('inAtlas')}</span>
               <button type="button" className="src-uses__head" aria-expanded={usesOpen} onClick={() => setUses((s) => toggle(s, e.id))}>
-                <span className="src-uses__label">{tr('inAtlas')}</span>
+                {thumbs.length && !usesOpen ? (
+                  <span className="src-uses__thumbs" aria-hidden="true">
+                    {thumbs.map((t) => (
+                      <img key={t.slug} src={t.image} alt="" loading="lazy" decoding="async" />
+                    ))}
+                  </span>
+                ) : null}
                 <span className="src-uses__sum">
                   <span className="notes-plus" aria-hidden="true" />
                   {usesLabel(e)}
@@ -193,12 +201,17 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
                 <ul className="src-uses__list">
                   {e.trails.map((t) => (
                     <li key={t.slug}>
-                      <a href={withBase(base, `/putovani/${t.slug}/`)}>{t.title}</a>
+                      <a className="src-trail" href={withBase(base, `/putovani/${t.slug}/`)}>
+                        {t.image ? <img src={t.image} alt="" loading="lazy" decoding="async" /> : <span className="src-trail__blank" aria-hidden="true" />}
+                        <span className="src-trail__name">{t.title}</span>
+                      </a>
                     </li>
                   ))}
                   {e.pages.map((p) => (
                     <li key={p.href} className="is-page">
-                      <a href={withBase(base, p.href)}>{p.label}</a>
+                      <a className="src-trail is-page" href={withBase(base, p.href)}>
+                        <span className="src-trail__name">{p.label}</span>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -284,7 +297,10 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
           {areas.map((a) => (
             <li key={a.id} className="src-area">
               <a className="src-area__name" href={`#${a.id}`}>
-                {a.title}
+                <span className="src-area__mark" aria-hidden="true">
+                  <AreaMark id={a.id} />
+                </span>
+                <span className="src-area__title">{a.title}</span>
                 <span className="src-area__count">{a.entries.length}</span>
               </a>
               <p className="src-area__q">{a.question}</p>
@@ -306,6 +322,10 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
             <div className="notes-band__text">
               <h2 className="notes-band__title">{a.title}</h2>
               <p className="notes-band__intro">{a.lead}</p>
+            </div>
+            <div className="notes-band__mark src-band__mark">
+              <AreaMark id={a.id} />
+              <span className="src-band__count">{a.entries.length} {tr(a.entries.length === 1 ? 'entries1' : a.entries.length < 5 ? 'entries2' : 'entries5')}</span>
             </div>
           </header>
           <dl className="notes-list src-list">
@@ -391,3 +411,42 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
   );
 }
 
+/** Znak oblasti tuší (2026-12-14): tvar, ne barva; zlato nese jeden prvek. */
+function AreaMark({ id }: { id: string }) {
+  const ink = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  const gold = { fill: 'none', stroke: 'var(--color-gold-ink)', strokeWidth: 1.8, strokeLinecap: 'round' as const };
+  let art: JSX.Element;
+  switch (id) {
+    case 'fikcni-svety': // svět a možný svět
+      art = (<><circle cx="48" cy="36" r="22" {...ink} /><circle cx="72" cy="36" r="22" {...ink} strokeDasharray="3 4" /><path d="M60 18v36" {...gold} /></>);
+      break;
+    case 'fantastika': // práh, kterým vstupuje zázrak
+      art = (<><path d="M38 62V32a22 22 0 0 1 44 0v30" {...ink} /><path d="M28 62h64" {...ink} /><path d="M60 26l2.6 6.4 6.4 2.6-6.4 2.6L60 44l-2.6-6.4-6.4-2.6 6.4-2.6z" fill="var(--color-gold-ink)" /></>);
+      break;
+    case 'herni-studia': // kruhy od slova k hráči
+      art = (<>{[10, 18, 26, 34].map((r) => <path key={r} d={`M${60 - r} 60a${r} ${r} 0 0 1 ${2 * r} 0`} {...ink} />)}<path d="M18 60a42 42 0 0 1 84 0" {...gold} /><path d="M14 60h92" {...ink} /></>);
+      break;
+    case 'hruza-posvatno-a-podivne': // oko, které se dívá zpět
+      art = (<><path d="M24 36c10-14 26-20 36-20s26 6 36 20c-10 14-26 20-36 20s-26-6-36-20z" {...ink} /><circle cx="60" cy="36" r="9" {...ink} /><circle cx="60" cy="36" r="3.4" fill="var(--color-gold-ink)" /></>);
+      break;
+    case 'mytus-obet-a-cas': // věčný návrat
+      art = (<><path d="M84 36a24 24 0 1 1-8.2-18" {...ink} /><path d="M76 10l1.2 8.6-8.4 1.4" {...ink} /><circle cx="60" cy="36" r="4" fill="var(--color-gold-ink)" /></>);
+      break;
+    case 'pamet-a-nostalgie': // vrstvy paměti
+      art = (<>{[22, 32, 42, 52].map((y, i) => <path key={y} d={`M${28 + i * 6} ${y}h${64 - i * 12}`} {...ink} />)}<path d="M54 60h12" {...gold} /></>);
+      break;
+    case 'osoba-a-identita': // kopie: dvě stejné postavy
+      art = (<><circle cx="46" cy="24" r="7" {...ink} /><path d="M34 58c0-12 5-20 12-20s12 8 12 20" {...ink} /><circle cx="74" cy="24" r="7" {...ink} strokeDasharray="3 3" /><path d="M62 58c0-12 5-20 12-20s12 8 12 20" {...ink} strokeDasharray="3 3" /><path d="M60 14v48" {...gold} /></>);
+      break;
+    case 'moc-a-dohled': // panoptikon: věž uprostřed kruhu cel
+      art = (<><circle cx="60" cy="36" r="26" {...ink} />{Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return <path key={i} d={`M${60 + Math.cos(a) * 18} ${36 + Math.sin(a) * 18}L${60 + Math.cos(a) * 26} ${36 + Math.sin(a) * 26}`} {...ink} />; })}<circle cx="60" cy="36" r="6" fill="var(--color-gold-ink)" /></>);
+      break;
+    default: // z dílny tvůrců: brk
+      art = (<><path d="M40 62c8-12 22-30 44-46-4 18-18 34-36 40" {...ink} /><path d="M40 62l10-14" {...ink} /><path d="M30 64h22" {...gold} /></>);
+  }
+  return (
+    <svg className="src-mark" viewBox="0 0 120 72" aria-hidden="true" focusable="false">
+      {art}
+    </svg>
+  );
+}

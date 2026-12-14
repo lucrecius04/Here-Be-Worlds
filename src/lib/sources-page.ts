@@ -11,18 +11,21 @@ import { slugifyChronicleHeading } from './chronicle-toc';
 import { SOURCE_FORMS } from './trail-end';
 import { trailEssays } from './trail-pages';
 import { TRAILS, TRAIL_GROUPS, trailSlug } from './trails';
+import { trailImages } from './trail-images';
 import { uiT } from './i18n';
 
 type Work = { title: string; year: number | null; terms: string[]; claim: string };
-type EntryData = { field: string; works?: Work[]; caveat?: string; pages?: { label: string; href: string }[] };
+type EntryData = { name: string; field: string; works?: Work[]; caveat?: string; pages?: { label: string; href: string }[] };
 const DATA = data as { areas: Record<string, string>; entries: Record<string, EntryData> };
 
-export type SourceUse = { slug: string; title: string };
+export type SourceUse = { slug: string; title: string; image?: string };
 export type SourceEntry = {
   id: string;
   heading: string;
   /** jméno (část nadpisu před dvojtečkou) */
   who: string;
+  /** celé jméno autora (lišta hesla) */
+  name: string;
   /** pojem (část nadpisu za dvojtečkou) */
   concept: string;
   field: string;
@@ -66,7 +69,8 @@ const withoutSources = (text: string) => text.split(/^## Zdroje/m)[0];
 
 const essays = TRAILS.map((tr) => {
   const e = trailEssays.find((x) => x.trailId === tr.id && x.approved);
-  return e ? { trailId: tr.id, slug: trailSlug(tr.id), title: e.title, text: withoutSources(e.markdown) } : null;
+  const image = trailImages(import.meta.env.BASE_URL ?? '/', tr.id)[0]?.src;
+  return e ? { trailId: tr.id, slug: trailSlug(tr.id), title: e.title, image, text: withoutSources(e.markdown) } : null;
 }).filter((e): e is NonNullable<typeof e> => Boolean(e));
 const anatomy = withoutSources(anatomyRaw);
 
@@ -87,13 +91,14 @@ export const sourceAreas: SourceArea[] = sections
       const d = DATA.entries[heading];
       if (!d) throw new Error(`sources.json: chybí heslo „${heading}“`);
       const forms = [...(SOURCE_FORMS[who] ?? []), ...(EXTRA_FORMS[who] ?? [])];
-      const trails = essays.filter((e) => mentions(e.text, forms)).map((e) => ({ slug: e.slug, title: e.title }));
+      const trails = essays.filter((e) => mentions(e.text, forms)).map((e) => ({ slug: e.slug, title: e.title, image: e.image }));
       const pages = [...(d.pages ?? [])];
       if (mentions(anatomy, forms)) pages.push({ label: 'Anatomie herního lore', href: '/anatomie-herniho-lore/' });
       return {
         id: slugifyChronicleHeading(heading),
         heading,
         who,
+        name: d.name,
         concept,
         field: d.field,
         works: d.works ?? [],
@@ -113,7 +118,8 @@ export const sourceEntries = sourceAreas.flatMap((a) => a.entries);
 export const sourceIntro = section('Úvodem');
 export const sourceMethod = section('Jak s prameny pracujeme');
 export const sourceMore = section('Co by sem ještě patřilo');
-export const sourceBiblio = section('Zdroje');
+/** Literatura: jméno autora před dvojtečkou tučně, aby se seznam dal projíždět očima. */
+export const sourceBiblio = section('Zdroje').replace(/^- (?!\[|\*)([^:\n*„]{3,80}?):/gm, '- **$1**:');
 
 /** Rejstřík autorů A–Z: příjmení (u dvojic první), odkaz na heslo. */
 const SORT = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();

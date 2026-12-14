@@ -1351,6 +1351,9 @@ export const ui: Record<Locale, UiTree> = {
     sources: {
       lead: 'Na jakých knihách a myšlenkách stojí metoda Here Be Worlds a kde je v atlasu potkáš.',
       numEntries: 'hesel',
+      entries1: 'heslo',
+      entries2: 'hesla',
+      entries5: 'hesel',
       numAreas: 'oblastí',
       numTerms: 'pojmů',
       numTrails: 'putování z nich čerpá',
@@ -2941,6 +2944,9 @@ Ber prosím tento atlas jako skromnou poctu všem scenáristům, designérům a 
     sources: {
       lead: 'The books and ideas behind the Here Be Worlds method, and where you meet them in the atlas.',
       numEntries: 'entries',
+      entries1: 'entry',
+      entries2: 'entries',
+      entries5: 'entries',
       numAreas: 'fields',
       numTerms: 'terms',
       numTrails: 'journeys draw on them',

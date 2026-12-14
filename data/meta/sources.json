@@ -12,6 +12,7 @@
  },
  "entries": {
   "Tolkien: druhotný svět": {
+   "name": "J. R. R. Tolkien",
    "field": "spisovatel a filolog",
    "works": [
     {
@@ -28,6 +29,7 @@
    ]
   },
   "Suvin: kognitivní odcizení a novum": {
+   "name": "Darko Suvin",
    "field": "teoretik science fiction",
    "works": [
     {
@@ -43,6 +45,7 @@
    "caveat": "Darko Suvin soudí fantasy, horor a vesmírnou operu jako únik a regresi; jeho rozlišení přebíráme, jeho hodnocení ne."
   },
   "Wolf: vynalézavost, úplnost, soudržnost": {
+   "name": "Mark J. P. Wolf",
    "field": "badatel o médiích a imaginárních světech",
    "works": [
     {
@@ -66,6 +69,7 @@
    ]
   },
   "Doležel: fikční svět jako možný svět": {
+   "name": "Lubomír Doležel",
    "field": "literární teoretik",
    "works": [
     {
@@ -81,7 +85,8 @@
    ]
   },
   "Ryanová: ponoření a interaktivita": {
-   "field": "narratoložka",
+   "name": "Marie-Laure Ryanová",
+   "field": "literární teoretička",
    "works": [
     {
      "title": "Narrative as Virtual Reality",
@@ -96,6 +101,7 @@
    ]
   },
   "Iser: prázdná místa": {
+   "name": "Wolfgang Iser",
    "field": "literární teoretik",
    "works": [
     {
@@ -111,6 +117,7 @@
    ]
   },
   "Todorov: fantastično jako váhání": {
+   "name": "Tzvetan Todorov",
    "field": "literární teoretik",
    "works": [
     {
@@ -126,6 +133,7 @@
    ]
   },
   "Clute: řídnutí a uzdravení": {
+   "name": "John Clute",
    "field": "kritik a encyklopedista fantastiky",
    "works": [
     {
@@ -144,6 +152,7 @@
    ]
   },
   "Mendlesohn: kudy do světa vstupuje fantastično": {
+   "name": "Farah Mendlesohn",
    "field": "historička a kritička fantastiky",
    "works": [
     {
@@ -160,7 +169,8 @@
    ]
   },
   "Mendlesohn a James: dějiny fantasy a Fantasyland": {
-   "field": "historici fantastiky",
+   "name": "Farah Mendlesohn a Edward James",
+   "field": "historici fantasy",
    "works": [
     {
      "title": "A Short History of Fantasy",
@@ -176,6 +186,7 @@
    ]
   },
   "Jenkins: narativní architektura a transmediální vyprávění": {
+   "name": "Henry Jenkins",
    "field": "mediální teoretik",
    "works": [
     {
@@ -199,7 +210,8 @@
    ]
   },
   "Aarseth: ergodický text": {
-   "field": "herní badatel",
+   "name": "Espen Aarseth",
+   "field": "herní teoretik",
    "works": [
     {
      "title": "Cybertext",
@@ -214,6 +226,7 @@
    ]
   },
   "Murrayová: ponoření, jednání a procedurální autorství": {
+   "name": "Janet H. Murrayová",
    "field": "teoretička digitálních médií",
    "works": [
     {
@@ -230,7 +243,8 @@
    ]
   },
   "Calleja: zapojení a začlenění": {
-   "field": "herní badatel",
+   "name": "Gordon Calleja",
+   "field": "herní teoretik",
    "works": [
     {
      "title": "In-Game",
@@ -246,6 +260,7 @@
    ]
   },
   "Juul: test převyprávění": {
+   "name": "Jesper Juul",
    "field": "herní badatel",
    "works": [
     {
@@ -259,6 +274,7 @@
    ]
   },
   "Bogost: co hra nedovolí": {
+   "name": "Ian Bogost",
    "field": "herní badatel a designér",
    "works": [
     {
@@ -272,6 +288,7 @@
    ]
   },
   "Hocking: ludonarativní nesoulad": {
+   "name": "Clint Hocking",
    "field": "herní designér",
    "works": [
     {
@@ -285,6 +302,7 @@
    ]
   },
   "Herní vyprávění: šest kruhů": {
+   "name": "Šest kruhů vyprávění",
    "field": "model atlasu",
    "works": [
     {
@@ -351,6 +369,7 @@
    ]
   },
   "Švelch: netvor, který má prohrát": {
+   "name": "Jaroslav Švelch",
    "field": "herní badatel",
    "works": [
     {
@@ -365,6 +384,7 @@
    ]
   },
   "Otto: hrůza a přitažlivost posvátna": {
+   "name": "Rudolf Otto",
    "field": "teolog a religionista",
    "works": [
     {
@@ -378,6 +398,7 @@
    ]
   },
   "Douglasová: čistota, anomálie a okraje": {
+   "name": "Mary Douglasová",
    "field": "antropoložka",
    "works": [
     {
@@ -393,6 +414,7 @@
    ]
   },
   "Carroll: monstrum a zvědavost": {
+   "name": "Noël Carroll",
    "field": "filozof umění",
    "works": [
     {
@@ -408,6 +430,7 @@
    ]
   },
   "Freud: tísnivě povědomé": {
+   "name": "Sigmund Freud",
    "field": "psychoanalytik",
    "works": [
     {
@@ -423,6 +446,7 @@
    ]
   },
   "Lovecraft: kosmický strach": {
+   "name": "H. P. Lovecraft",
    "field": "spisovatel",
    "works": [
     {
@@ -437,7 +461,8 @@
    ]
   },
   "Fisher: podivné a tísnivé": {
-   "field": "kulturní kritik",
+   "name": "Mark Fisher",
+   "field": "kulturní teoretik",
    "works": [
     {
      "title": "The Weird and the Eerie",
@@ -451,6 +476,7 @@
    ]
   },
   "Eliade: věčný návrat": {
+   "name": "Mircea Eliade",
    "field": "religionista",
    "works": [
     {
@@ -466,6 +492,7 @@
    "caveat": "Mircea Eliade zobecňuje „archaického člověka“ napříč kulturami a jeho závěr o víře je teologický, takže ho uvádíme jako jeho stanovisko."
   },
   "Girard: zakládající vražda": {
+   "name": "René Girard",
    "field": "literární vědec a antropolog",
    "works": [
     {
@@ -481,6 +508,7 @@
    "caveat": "René Girard vidí ve všem jedinou teorii obětního beránka, a proto ho používáme jako ostrý nástroj vedle ostatních, ne jako klíč ke všemu."
   },
   "Turner: práh a communitas": {
+   "name": "Victor Turner",
    "field": "antropolog",
    "works": [
     {
@@ -495,6 +523,7 @@
    ]
   },
   "Camus: absurdno a šťastný Sisyfos": {
+   "name": "Albert Camus",
    "field": "spisovatel a filozof",
    "works": [
     {
@@ -510,6 +539,7 @@
    ]
   },
   "Cassirer: jméno, které je věcí": {
+   "name": "Ernst Cassirer",
    "field": "filozof",
    "works": [
     {
@@ -524,9 +554,11 @@
    ]
   },
   "Drobnější prameny k mýtu": {
-   "field": "mýty a jejich badatelé"
+   "name": "Drobnější prameny k mýtu",
+   "field": "mýty o stvoření a jejich badatelé"
   },
   "Jan Assmann: kulturní paměť, plovoucí propast a kánon": {
+   "name": "Jan Assmann",
    "field": "egyptolog",
    "works": [
     {
@@ -543,7 +575,8 @@
    ]
   },
   "Aleida Assmannová: funkční a úložná paměť": {
-   "field": "teoretička kulturní paměti",
+   "name": "Aleida Assmannová",
+   "field": "literární vědkyně",
    "works": [
     {
      "title": "Cultural Memory and Western Civilization",
@@ -558,6 +591,7 @@
    ]
   },
   "Bachelard: dům, sklep a paměť prostoru": {
+   "name": "Gaston Bachelard",
    "field": "filozof",
    "works": [
     {
@@ -573,6 +607,7 @@
    ]
   },
   "Boym: obnovující a reflektující nostalgie": {
+   "name": "Svetlana Boym",
    "field": "literární vědkyně",
    "works": [
     {
@@ -587,6 +622,7 @@
    ]
   },
   "Parfit: kopie, větvení a na čem záleží": {
+   "name": "Derek Parfit",
    "field": "filozof",
    "works": [
     {
@@ -604,6 +640,7 @@
    ]
   },
   "Foucault: dohled, disciplína a Panoptikon": {
+   "name": "Michel Foucault",
    "field": "filozof a historik",
    "works": [
     {
@@ -621,6 +658,7 @@
    ]
   },
   "Goffman: totální instituce": {
+   "name": "Erving Goffman",
    "field": "sociolog",
    "works": [
     {
@@ -637,9 +675,11 @@
    ]
   },
   "Vizní dokument Planescape: Torment": {
-   "field": "dokument studia Black Isle"
+   "name": "Planescape: Torment",
+   "field": "vizní dokument studia Black Isle"
   },
   "Smith a Worch: prostorové vyprávění": {
+   "name": "Harvey Smith a Matthias Worch",
    "field": "herní designéři",
    "works": [
     {
@@ -653,6 +693,7 @@
    ]
   },
   "Sanderson: první zákon magie": {
+   "name": "Brandon Sanderson",
    "field": "spisovatel",
    "works": [
     {
