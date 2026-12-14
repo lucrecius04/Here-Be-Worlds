@@ -25,6 +25,7 @@ const {
   ogImageAlt = 'Here Be Worlds – mapy světů, kam se nedá doletět',
 } = Astro.props;
 import { withBase } from '../lib/base-url';
+import { uiT } from '../lib/i18n';
 
 const base = import.meta.env.BASE_URL;
 // Karty pro sdílení (public/og/, generuje `npm run og`) potřebují absolutní adresu.
@@ -112,12 +113,42 @@ const published = worlds
     </script>
   </head>
   <body>
-    <SiteHeader client:load base={base} />
+    <SiteHeader client:load base={base} path={Astro.url.pathname} />
     <LocaleBridge client:load />
     <main class="site-main">
       <slot />
     </main>
     <SiteFooter client:load base={base} />
+    <button type="button" class="to-top" hidden data-cs={uiT('nav.toTop', 'cs')} data-en={uiT('nav.toTop', 'en')} aria-label={uiT('nav.toTop', 'cs')}>
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+    <script is:inline>
+      /* Zpět nahoru (2026-12-14): jen na dlouhých stránkách (aspoň čtyři obrazovky) a až po
+         půldruhé obrazovce posunu. */
+      (function () {
+        var btn = document.querySelector('.to-top');
+        if (!btn) return;
+        var on = false;
+        function check() {
+          var h = window.innerHeight;
+          var next = document.documentElement.scrollHeight > h * 4 && window.scrollY > h * 1.5;
+          if (next === on) return;
+          on = next;
+          if (on) {
+            var en = (document.documentElement.lang || '').indexOf('en') === 0;
+            btn.setAttribute('aria-label', btn.getAttribute(en ? 'data-en' : 'data-cs'));
+          }
+          btn.hidden = !on;
+        }
+        window.addEventListener('scroll', check, { passive: true });
+        window.addEventListener('resize', check);
+        btn.addEventListener('click', function () {
+          var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+        });
+        check();
+      })();
+    </script>
     {Object.keys(engravings).length ? (
       <script type="application/json" id="hbw-rytina" set:html={JSON.stringify(engravings)} />
     ) : null}

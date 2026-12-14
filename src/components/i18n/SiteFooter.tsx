@@ -3,6 +3,7 @@ import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { chapters, worlds } from '../../lib/worlds';
 import BrandMark, { Wordmark } from './BrandMark';
+import { EXPLORE_VIEWS } from './site-nav';
 
 const PUBLISHED_COUNT = worlds.filter((world) => !world.draft).length;
 
@@ -35,30 +36,17 @@ export default function SiteFooter({ base }: Props) {
           <a className="site-footer__link" href={withBase(base, '/putovani/')}>
             {uiT('nav.trails', locale)}
           </a>
-          <a className="site-footer__link" href={withBase(base, '/compare/')}>
-            {uiT('nav.compare', locale)}
-          </a>
           <a className="site-footer__link" href={withBase(base, '/more-svetu/')}>
             {uiT('nav.sea', locale)}
           </a>
-          <a className="site-footer__link" href={withBase(base, '/map/')}>
-            {uiT('nav.map', locale)}
+          <a className="site-footer__link" href={withBase(base, '/compare/')}>
+            {uiT('nav.compare', locale)}
           </a>
-          <a className="site-footer__link" href={withBase(base, '/archetypy/')}>
-            {uiT('archetypesPage.title', locale)}
-          </a>
-          <a className="site-footer__link" href={withBase(base, '/temata/')}>
-            {uiT('footer.themes', locale)}
-          </a>
-          <a className="site-footer__link" href={withBase(base, '/hlubina-casu/')}>
-            {uiT('footer.deepTime', locale)}
-          </a>
-          <a className="site-footer__link" href={withBase(base, '/galerie-triad/')}>
-            {uiT('triads.title', locale)}
-          </a>
-          <a className="site-footer__link" href={withBase(base, '/poetika-svetu/')}>
-            {uiT('narrPage.title', locale)}
-          </a>
+          {EXPLORE_VIEWS.map((view) => (
+            <a key={view.id} className="site-footer__link" href={withBase(base, view.to)}>
+              {uiT(view.title, locale)}
+            </a>
+          ))}
         </nav>
         <nav className="site-footer__col site-footer__col--chapters" aria-label={uiT('footer.chapters', locale)}>
           <h2 className="site-footer__heading">{uiT('footer.chapters', locale)}</h2>

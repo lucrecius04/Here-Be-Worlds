@@ -166,7 +166,8 @@ export default function AtlasExplorer({
     const sync = () => {
       raf = 0;
       const el = consoleRef.current;
-      const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-header-height')) * 16 || 60;
+      const raw = getComputedStyle(document.documentElement).getPropertyValue('--site-header-height').trim();
+      const head = (raw.endsWith('px') ? parseFloat(raw) : parseFloat(raw) * 16) || 60;
       if (!el) return;
       const box = el.getBoundingClientRect();
       const results = resultsRef.current?.getBoundingClientRect();
