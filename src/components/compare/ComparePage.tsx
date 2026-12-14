@@ -238,7 +238,7 @@ function Section({
   const [ref, seen] = useInView<HTMLElement>();
   return (
     <section ref={ref} id={id} className={`cmp-section cmp-reveal${seen ? ' is-in' : ''} ${className}`} aria-label={title}>
-      <div className="cmp-section__head">
+      <div className="cmp-section__head is-night">
         <h2 className="cmp-section__title display">
           {icon ? <SectionIcon kind={icon} /> : null}
           {title}
@@ -1391,7 +1391,7 @@ export default function ComparePage({
           {ready ? (
             <section className="cmp-kin" style={gridStyle} aria-label={uiT('compare.kinship', locale)}>
               {/* shrnutí na první pohled: znak (překryv kruhů), stupeň slovy a věta o podobě a povaze */}
-              <div className={`cmp-grid cmp-kin__verdict is-meet${selected.length === 2 ? ' is-pair' : ''}`} style={{ '--emb-a': hues[0], '--emb-b': hues[1] } as CSSProperties}>
+              <div className={`cmp-grid cmp-kin__verdict is-meet is-night${selected.length === 2 ? ' is-pair' : ''}`} style={{ '--emb-a': hues[0], '--emb-b': hues[1], '--emb-c': hues[2] ?? hues[1] } as CSSProperties}>
                 <div className="cmp-grid__label cmp-kin__side">
                   <h2 className="cmp-kin__kicker">{uiT('compare.kinship', locale)}</h2>
                   <MethodHint locale={locale} />

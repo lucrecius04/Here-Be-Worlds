@@ -2926,31 +2926,44 @@ html[data-theme='dark'] .cmp-sea__mine text {
    dole tenká linka. Podklad navazuje na spisy nad ním: barva prvního světa zleva, druhého zprava,
    uprostřed se potkají za znakem. Znak je větší, kruhy plné barvy, stupeň velkou Brygadou. */
 .cmp-kin__verdict.is-meet {
-  --meet-a: color-mix(in srgb, var(--emb-a) 15%, var(--cmp-panel-bg));
-  --meet-b: color-mix(in srgb, var(--emb-b) 15%, var(--cmp-panel-bg));
+  --meet-a: color-mix(in srgb, var(--emb-a) 58%, #0d1324);
+  --meet-b: color-mix(in srgb, var(--emb-b) 58%, #0d1324);
+  --meet-c: color-mix(in srgb, var(--emb-c) 58%, #0d1324);
+  --cmp-panel-bg: color-mix(in srgb, #0d1324 52%, transparent);
   padding-top: 2.4rem;
   padding-bottom: 2.3rem;
-  border-top: 3px solid var(--color-ink);
-  border-bottom: 1px solid var(--color-ink);
+  border-top: 3px solid var(--color-night);
+  border-bottom: 1px solid var(--color-night);
   background:
-    linear-gradient(var(--color-ink), var(--color-ink)) 0 5px / 100% 1px no-repeat,
-    var(--cmp-panel-bg);
+    linear-gradient(var(--color-night-kicker), var(--color-night-kicker)) 0 5px / 100% 1px no-repeat,
+    linear-gradient(90deg, var(--meet-a), var(--meet-b) 50%, var(--meet-c));
 }
 
 html[data-theme='dark'] .cmp-kin__verdict.is-meet {
-  --meet-a: color-mix(in srgb, var(--emb-a) 24%, var(--cmp-panel-bg));
-  --meet-b: color-mix(in srgb, var(--emb-b) 24%, var(--cmp-panel-bg));
+  --meet-a: color-mix(in srgb, var(--emb-a) 50%, #0d1324);
+  --meet-b: color-mix(in srgb, var(--emb-b) 50%, #0d1324);
+  --meet-c: color-mix(in srgb, var(--emb-c) 50%, #0d1324);
+  border-top-color: #0d1324;
+  border-bottom-color: #0d1324;
 }
 
 .cmp-kin__verdict.is-meet.is-pair {
   background:
-    linear-gradient(var(--color-ink), var(--color-ink)) 0 5px / 100% 1px no-repeat,
+    linear-gradient(var(--color-night-kicker), var(--color-night-kicker)) 0 5px / 100% 1px no-repeat,
     radial-gradient(ellipse 22rem 9rem at calc(var(--cmp-label-w) + var(--cmp-panel-pad) + 8rem) 50%, color-mix(in srgb, var(--meet-a) 50%, var(--meet-b)), transparent 70%),
     linear-gradient(90deg, var(--meet-a), var(--meet-b));
 }
 
+.cmp-kin__verdict.is-meet .cmp-emblem--lg {
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--color-night-ink) 20%, transparent));
+}
+
+.cmp-kin__verdict.is-meet .cmp-emblem circle {
+  mix-blend-mode: screen;
+}
+
 .cmp-kin__verdict.is-meet .cmp-kin__kicker {
-  color: var(--color-gold-ink);
+  color: var(--color-night-kicker);
 }
 
 .cmp-kin__verdict.is-meet .cmp-emblem--lg {
@@ -2962,11 +2975,13 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
 }
 
 .cmp-kin__verdict.is-meet .cmp-emblem--lg .cmp-emblem__a {
-  fill: color-mix(in srgb, var(--emb-a) 40%, transparent);
+  fill: color-mix(in srgb, var(--emb-a) 50%, transparent);
+  stroke: color-mix(in srgb, var(--emb-a) 70%, #fff);
 }
 
 .cmp-kin__verdict.is-meet .cmp-emblem--lg .cmp-emblem__b {
-  fill: color-mix(in srgb, var(--emb-b) 40%, transparent);
+  fill: color-mix(in srgb, var(--emb-b) 50%, transparent);
+  stroke: color-mix(in srgb, var(--emb-b) 70%, #fff);
 }
 
 .cmp-kin__verdict.is-meet .cmp-verdict {
@@ -3809,4 +3824,49 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
   height: 1.5px;
   margin-top: -0.75px;
   background: var(--color-paper);
+}
+
+/* --- Noční kapitoly podrobností (2026-12-14 večer, majitel: „spodek jsi zapomněl“) ---
+   Nadpis každého oddílu je noční pás přes celou šířku jako kapitoly na ostatních stránkách;
+   předěl Srovnání podrobně se skoky je ovládání, proto tónovaný pás. Jen na obrazovce. */
+@media screen {
+  .cmp-section__head.is-night,
+  .cmp-details + .cmp-section > .cmp-section__head.is-night {
+    margin-bottom: 1.75rem;
+    padding: 1.35rem 0 1.25rem;
+    border-top: 0;
+    background: var(--night-band);
+    box-shadow: 0 0 0 100vmax var(--night-band);
+    clip-path: inset(0 -100vmax);
+  }
+
+  .cmp-section__head.is-night .cmp-section__title {
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  }
+
+  .cmp-section__head.is-night .cmp-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    stroke: var(--color-night-kicker);
+  }
+
+  .cmp-details {
+    padding: 0.95rem 0;
+    border-top: 0;
+    background: var(--color-band);
+    box-shadow: 0 0 0 100vmax var(--color-band);
+    clip-path: inset(0 -100vmax);
+  }
+
+  .cmp-details + .cmp-section {
+    margin-top: 0;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  .cmp-section__head.is-night,
+  .cmp-details + .cmp-section > .cmp-section__head.is-night {
+    margin-bottom: 1.25rem;
+    padding: 1.05rem 0 1rem;
+  }
 }
