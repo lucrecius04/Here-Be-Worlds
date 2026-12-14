@@ -986,3 +986,366 @@ html[data-theme='dark'] .notes-values li.has-hue {
     columns: 1;
   }
 }
+
+/* ═════════ Druhé kolo vzhledu (2026-12-14, majitel: „oddělit sloupec s hesly, hezčí nadpisy celků,
+   ať to není jednolitý zmet textu“) ═════════
+   Oddíl = kapitola: tónovaný pás přes celou šířku se silnou linkou, nadpis vlevo ve sloupci hesel, úvod ve sloupci
+   výkladů, vpravo znak oddílu. Hesla mají vlastní sloupec na tónované ploše (rejstříková lišta), který se při najetí
+   a po příchodu z odkazu označí linkou vlevo. Kánon na konci jako noční pás, který přejde do patičky. */
+.notes-page {
+  --notes-rail: color-mix(in srgb, var(--color-band) 55%, var(--color-paper));
+  --notes-rail-on: var(--color-band);
+  --notes-inset: 1.1rem;
+}
+
+html[data-theme='dark'] .notes-page {
+  --notes-rail: color-mix(in srgb, var(--color-band) 70%, var(--color-paper));
+  --notes-rail-on: color-mix(in srgb, var(--color-band) 80%, #4a6190);
+}
+
+.notes-section {
+  margin-bottom: 0;
+  scroll-margin-top: calc(var(--site-header-height) + 3rem);
+}
+
+.notes-section + .notes-section {
+  margin-top: 5rem;
+}
+
+.notes-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 2.5rem;
+  margin: 0 0 1.5rem;
+  padding: 1.6rem 0 1.5rem;
+  border-top: 3px solid var(--color-ink);
+  background: var(--color-band);
+  box-shadow: 0 0 0 100vmax var(--color-band);
+  clip-path: inset(0 -100vmax);
+}
+
+.notes-band__text {
+  display: grid;
+  grid-template-columns: var(--notes-term) minmax(0, 40rem);
+  column-gap: var(--notes-gap);
+  align-items: baseline;
+}
+
+.notes-band__title {
+  grid-column: 1;
+  margin: 0;
+  padding-left: calc(var(--notes-inset) + 3px);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.4vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.notes-band__intro {
+  grid-column: 2;
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.notes-band__mark {
+  display: flex;
+  justify-content: center;
+  width: var(--notes-mark);
+}
+
+.nm--section {
+  width: 7.5rem;
+}
+
+.nm--section.nm--sig {
+  width: 6.5rem;
+}
+
+/* hesla: název na vlastní tónované liště, výklad na papíře */
+.notes-row {
+  padding: 0;
+}
+
+.notes-row__term {
+  align-self: stretch;
+  padding: 0.95rem var(--notes-inset) 1rem;
+  border-left: 3px solid transparent;
+  background: var(--notes-rail);
+  font-size: 1.2rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.notes-row__body {
+  padding: 0.95rem 0 1rem;
+}
+
+.notes-row__mark {
+  padding: 1.1rem 0 1rem 1.25rem;
+}
+
+.notes-row:hover .notes-row__term {
+  border-left-color: var(--color-ink);
+  background: var(--notes-rail-on);
+}
+
+.notes-row:target {
+  animation: none;
+}
+
+.notes-row:target .notes-row__term {
+  border-left-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 16%, var(--notes-rail-on));
+}
+
+.notes-row:target .notes-row__body {
+  animation: notes-target-body 2.6s ease-out 1;
+}
+
+@keyframes notes-target-body {
+  0%,
+  35% {
+    background: color-mix(in srgb, var(--color-accent) 9%, transparent);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+/* mezinadpis skupiny na liště hesel */
+.notes-sub {
+  margin: 2.75rem 0 0;
+  padding: 0.55rem calc(var(--notes-inset) + 3px) 0.5rem;
+  border-top: 2px solid var(--color-ink);
+  background: var(--notes-rail-on);
+  font-size: 1.2rem;
+}
+
+.notes-sub + .notes-list {
+  margin-top: 0;
+}
+
+.notes-block:first-child > .notes-sub,
+.notes-band + .notes-block > .notes-sub {
+  margin-top: 0;
+}
+
+/* úvod textu kánonu a odkazy pod oddílem drží sloupec výkladů */
+.notes-section__foot {
+  margin-top: 1.1rem;
+}
+
+/* typy triády jako dlaždice na liště */
+.notes-types__list {
+  gap: 0.6rem 0.75rem;
+  margin-top: 0.75rem;
+  border-top: 0;
+}
+
+.notes-types__list li {
+  padding: 0.7rem 0.9rem 0.75rem;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: var(--notes-rail);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.notes-types__list li:hover {
+  border-left-color: var(--color-ink);
+  background: var(--notes-rail-on);
+}
+
+/* stupnice 1–5 na vlastní desce */
+.notes-scale {
+  justify-self: start;
+  width: fit-content;
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.25rem 0.95rem;
+  border-top: 2px solid var(--color-ink);
+  background: var(--notes-rail);
+}
+
+/* hodnoty: tečkovaná linka mezi hodnotou a počtem jako v rejstříku knihy */
+.notes-values li {
+  border-bottom-style: solid;
+}
+
+/* Kánon: noční pás až do patičky (v obou motivech noc) */
+.notes-section--kanon {
+  display: grid;
+  grid-template-columns: var(--notes-term) minmax(0, 40rem);
+  column-gap: var(--notes-gap);
+  align-items: start;
+  margin-bottom: calc(-1 * var(--frame-pad-bottom, 4rem));
+  padding: 1.75rem 0 4rem;
+  border-top: 3px solid var(--color-night-kicker);
+  color: var(--color-night-ink);
+  background: var(--color-night);
+  box-shadow: 0 0 0 100vmax var(--color-night);
+  clip-path: inset(0 -100vmax);
+}
+
+html[data-theme='dark'] .notes-section--kanon {
+  background: color-mix(in srgb, var(--color-night) 70%, #000);
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--color-night) 70%, #000);
+}
+
+.notes-section--kanon .notes-band {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
+}
+
+.notes-section--kanon .notes-band__title {
+  color: var(--color-night-kicker);
+}
+
+.notes-section--kanon .notes-band__mark {
+  display: none;
+}
+
+.notes-section--kanon .notes-band__text {
+  display: block;
+}
+
+.notes-section--kanon .notes-canon {
+  margin: 0.35rem 0 0;
+  max-width: 40rem;
+  color: var(--color-night-soft);
+}
+
+.notes-section--kanon .notes-canon p:first-child::first-line {
+  color: var(--color-night-ink);
+}
+
+/* telefon: lišta hesla nahoře přes celou šířku řádku, značka na ní vpravo */
+@media (max-width: 760px) {
+  .notes-section + .notes-section {
+    margin-top: 3rem;
+  }
+
+  .notes-band {
+    gap: 0.75rem 1rem;
+    padding: 1.1rem 0 1.05rem;
+  }
+
+  .notes-band__text {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+
+  .notes-band__title,
+  .notes-band__intro {
+    grid-column: 1;
+    padding-left: 0;
+  }
+
+  .notes-band__title {
+    font-size: 1.7rem;
+  }
+
+  .notes-band__intro {
+    font-size: 1rem;
+  }
+
+  .notes-band__mark {
+    align-self: start;
+    width: auto;
+  }
+
+  .nm--section {
+    width: 4.5rem;
+  }
+
+  .nm--section.nm--sig {
+    width: 4rem;
+  }
+
+  .notes-row {
+    gap: 0;
+  }
+
+  .notes-row:not(:has(.notes-row__mark)) .notes-row__term {
+    grid-column: 1 / -1;
+  }
+
+  .notes-row__term {
+    padding: 0.6rem 0.75rem 0.55rem;
+    font-size: 1.1rem;
+  }
+
+  .notes-row__mark {
+    align-self: stretch;
+    align-items: center;
+    padding: 0.3rem 0.75rem 0.3rem 0;
+    background: var(--notes-rail);
+  }
+
+  .notes-row:hover .notes-row__mark {
+    background: var(--notes-rail-on);
+  }
+
+  .notes-row__body {
+    padding: 0.65rem 0 0.9rem;
+  }
+
+  .notes-sub {
+    padding-left: 0.75rem;
+  }
+
+  .notes-section--kanon {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
+    padding-top: 1.2rem;
+  }
+}
+
+/* znaky oddílů */
+.nm .nm-book {
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.nm .nm-book-spine {
+  stroke: var(--color-ink);
+  stroke-width: 1.3;
+}
+
+.nm .nm-book-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  stroke-width: 1;
+}
+
+.nm .nm-book-mark {
+  fill: var(--nm-c0);
+}
+
+.nm .nm-tri {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.nm .nm-vertex {
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.nm .nm-vertex--on {
+  fill: var(--nm-b);
+  stroke: var(--nm-b);
+}

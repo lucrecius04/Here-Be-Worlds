@@ -145,7 +145,7 @@ export type KinshipEvidence = {
   axes: { same: Array<(typeof AXIS_KEYS)[number]>; near: Array<(typeof AXIS_KEYS)[number]> };
   character: {
     /** Společné nálady: `main` / `sub` říká, kde ji má první svět (kvůli lokalizovanému názvu). */
-    moods: Array<'main' | 'sub'>;
+    moods: MoodHit[];
     fields: Array<'sourceOfPower' | 'societalOrder' | 'spatialScope' | 'historicalDepth' | 'protagonistPerspective'>;
     memorySpan: boolean;
     myth: boolean;
@@ -162,6 +162,19 @@ function enMain(field: { en: string }): string {
 function enSub(field: { en: string; sub?: { en: string } }): string | null {
   const extra = field.sub?.en?.trim();
   return extra ? extra : null;
+}
+
+/** Shoda nálady: hlavní, nebo vedlejší podle pořadí (`sub0`, `sub1`). */
+export type MoodHit = 'main' | `sub${number}`;
+
+/** Nálady pole (hlavní a vedlejší rozdělené čárkou) jako porovnatelné klíče bez opakování. */
+export function moodCues(field: { en: string; sub?: { en: string } }): string[] {
+  const out = [normalizeCue(enMain(field))];
+  for (const part of (enSub(field) ?? '').replace(OVERLAP_PREFIX, '').split(',')) {
+    const cue = normalizeCue(part);
+    if (cue && !out.includes(cue)) out.push(cue);
+  }
+  return out;
 }
 
 export function normalizeCue(value: string): string {
@@ -215,12 +228,13 @@ export function kinshipEvidence(a: World, b: World): KinshipEvidence {
     else if (delta === 1) near.push(key);
   }
 
-  /* Nálada jako dvojice hlavní + vedlejší: počítá se každá nálada, kterou mají oba světy, ať je u nich hlavní, nebo vedlejší. */
-  const moodsB = [enMain(b.metadata.atmosphere), enSub(b.metadata.atmosphere)].filter((m): m is string => Boolean(m)).map(normalizeCue);
-  const moods: Array<'main' | 'sub'> = [];
-  if (moodsB.includes(normalizeCue(enMain(a.metadata.atmosphere)))) moods.push('main');
-  const subA = enSub(a.metadata.atmosphere);
-  if (subA && normalizeCue(subA) !== normalizeCue(enMain(a.metadata.atmosphere)) && moodsB.includes(normalizeCue(subA))) moods.push('sub');
+  /* Nálada: hlavní a nejvýš dvě vedlejší („secondary: Melancholy, Fear“). Počítá se každá nálada, kterou mají oba
+     světy, ať je u nich hlavní, nebo vedlejší; nejvýš dvě shody (body pilíře Charakter se nemění). */
+  const moodsB = moodCues(b.metadata.atmosphere);
+  const moods: MoodHit[] = [];
+  moodCues(a.metadata.atmosphere).forEach((cue, k) => {
+    if (moods.length < 2 && moodsB.includes(cue)) moods.push(k === 0 ? 'main' : (`sub${k - 1}` as MoodHit));
+  });
 
   const fields = (
     ['sourceOfPower', 'societalOrder', 'spatialScope', 'historicalDepth', 'protagonistPerspective'] as const

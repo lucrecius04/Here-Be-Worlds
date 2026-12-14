@@ -2266,3 +2266,30 @@ html[data-theme='dark'] .atlas-dock__jump {
     margin-top: 0.7rem;
   }
 }
+
+/* ═════════ Nižší panel filtrů (2026-12-14, majitel: „je dost vysoký, hodně volného místa“) ═════════
+   Obsah beze změny: Další filtry stojí na konci řádku s hledáním, Tématem a Náladou, menší mezery mezi řádky. */
+@media (min-width: 721px) {
+  .atlas-console .atlas-tabs {
+    margin-bottom: 0.4rem;
+  }
+  .atlas-console .atlas-tab {
+    padding: 0.6rem 0 0.5rem;
+  }
+  .atlas-console .atlas-toolbar {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 0.75rem 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .atlas-console .atlas-filters__extra-toggle {
+    grid-column: auto;
+    align-self: end;
+    padding-bottom: 0.2rem;
+  }
+  .atlas-console .atlas-controls {
+    padding-top: 0.55rem;
+  }
+  .atlas-console {
+    padding-bottom: 0.7rem;
+  }
+}

@@ -17,6 +17,8 @@ Rozbor „Stránka archetypu — rozbor a návrhy“ v Claude Docs (https://clau
 
 Majitel: „hlavní kolečko máme hotové, zbývá Kontakt, Teoretické zázemí, O projektu a Vysvětlivky“, každá jiný žánr; po nich zamyslet se nad strukturou celého webu. Pořadí: Vysvětlivky → O atlasu → Teoretické zázemí → Kontakt → celá stavba.
 - **Vysvětlivky hotové (2026-12-14):** rozbor „Vysvětlivky — rozbor a návrhy“ v Claude Docs (https://claude.ai/artifact/W3VNPVoXGDhfm1qVVBzFC8), majitel schválil všechny dávky (popis v CLAUDE.md u `/notes/`). Otevřené: texty polí Charakteru napsal atlas („pak je dyžtak upravíme“); text o kánonu zůstává na konci beze změny (majitel nevěděl kam, atlas posoudil, že jako závěrečná výhrada patří na konec); odkazy „Co je …?“ na ostatních stránkách vedou dál na oddíly, šlo by je postupně přesměrovat přímo na hesla (třeba stupeň příbuznosti ve Srovnání na `#sourozenci`).
+- **Druhé kolo vzhledu Vysvětlivek (2026-12-14):** kapitoly jako pásy se znakem oddílu, lišta hesel, Kánon jako noční pás do patičky (popis v CLAUDE.md).
+- **Další úpravy téhož dne (majitel):** Silent Hill má druhou vedlejší náladu Strach (`vedlejší: Melancholie, Strach`; od teď smí mít svět dvě vedlejší nálady oddělené čárkou, příbuznost (`moodCues` v `compare.ts`), důkazy (`kin-evidence.ts`) a Moře (`moodParts` v `SeaChart.tsx`) je čtou zvlášť; u Silent Hillu se žádný stupeň příbuznosti ani tři nejbližší nezměnili); panel filtrů v atlasu nižší (267 → 178 px na počítači, Další filtry na konci řádku s hledáním, blok „Nižší panel filtrů“ na konci `atlas.css`).
 - Dál: O atlasu.
 
 ## Rozpracováno: Témata (od 2026-12-12)

@@ -279,7 +279,18 @@ const slowFlight = (from: View, to: View) => {
 
 /** Klíče nálad ostrova (hlavní a vedlejší) pro zvýraznění z hledání: anglický název malými písmeny. */
 const moodKeys = (i: { mood: { main: LocalizedString; second: LocalizedString | null } }) =>
-  [i.mood.main.en, i.mood.second?.en].filter((v): v is string => Boolean(v)).map((v) => v.toLowerCase());
+  moodParts(i).map((m) => m.en.toLowerCase());
+
+/** Hlavní a vedlejší nálady ostrova; vedlejší mohou být dvě („Melancholie, Strach“). */
+function moodParts(i: { mood: { main: LocalizedString; second: LocalizedString | null } }): LocalizedString[] {
+  const out: LocalizedString[] = [i.mood.main];
+  if (i.mood.second) {
+    const en = i.mood.second.en.split(',');
+    const cs = (i.mood.second.cs ?? i.mood.second.en).split(',');
+    en.forEach((e, k) => out.push({ en: e.trim(), cs: (cs[k] ?? e).trim() }));
+  }
+  return out;
+}
 
 const fold = (s: string) => s.toLocaleLowerCase('cs').normalize('NFD').replace(/[̀-ͯ]/g, '');
 
@@ -3220,8 +3231,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     // nálady: pohled nemají, hledání jen zvýrazní ostrovy, které ji mají jako hlavní nebo vedlejší
     const moods = new Map<string, { label: string; count: number }>();
     for (const i of islands) {
-      for (const m of [i.mood.main, i.mood.second]) {
-        if (!m) continue;
+      for (const m of moodParts(i)) {
         const key = m.en.toLowerCase();
         const cur = moods.get(key) ?? { label: t(m, locale), count: 0 };
         cur.count += 1;

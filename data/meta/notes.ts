@@ -86,14 +86,13 @@ export type NoteSection = {
   foot?: { href: string; label: LocalizedString }[];
 };
 
-/** Upřesnění hodnot, které samy nestačí (v atlasu jen název). */
+/** Upřesnění hodnot, které samy nestačí (v atlasu jen název); u prostorového dosahu není potřeba (2026-12-14, majitel). */
 export const valueGloss: Record<string, LocalizedString> = {
   Generační: { cs: 'desetiletí, několik generací', en: 'decades, a few generations' },
   Historická: { cs: 'zaznamenaná staletí', en: 'recorded centuries' },
   Civilizační: { cs: 'říše a kultury v tisíciletích', en: 'empires and cultures across millennia' },
   Mytická: { cs: 'vznik světa, bohů a prvních civilizací', en: 'the making of the world, gods and first civilizations' },
   Kosmická: { cs: 'cykly přesahující jednotlivé civilizace', en: 'cycles beyond any one civilization' },
-  Lokalita: { cs: 'budova, stanice, izolované místo', en: 'a building, station or isolated place' },
 };
 
 const SIN_HELP: LocalizedString = {

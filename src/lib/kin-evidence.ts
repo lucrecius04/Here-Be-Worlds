@@ -89,8 +89,12 @@ export function pillarEvidence(key: PillarKey, a: World, b: World, ctx: Evidence
   if (key === 'character') {
     const items: string[] = [];
     for (const where of ev.character.moods) {
-      const field = where === 'main' ? a.metadata.atmosphere : a.metadata.atmosphere.sub;
-      if (field) items.push(t(field, locale).replace(SUB_PREFIX, ''));
+      if (where === 'main') items.push(t(a.metadata.atmosphere, locale));
+      else {
+        const sub = a.metadata.atmosphere.sub;
+        const part = sub ? t(sub, locale).replace(SUB_PREFIX, '').split(',')[Number(where.slice(3))] : undefined;
+        if (part) items.push(part.trim());
+      }
     }
     for (const field of ev.character.fields) {
       const value = t(a.metadata[field], locale);

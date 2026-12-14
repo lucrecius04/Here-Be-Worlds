@@ -8,7 +8,7 @@ import { NOTE_SECTIONS, noteCanon, noteKinLevels, noteScale, type NoteTerm } fro
 import axesMeta from '../../../data/meta/axes.json';
 import { HolderIcon } from '../triads/HolderIcon';
 import { RingGlyph } from '../narration/glyphs';
-import { NoteMark, KinMark } from './NoteMark';
+import { NoteMark, KinMark, SectionMark } from './NoteMark';
 import '../../styles/notes.css';
 
 /** Jeden ze šesti kruhů vyprávění (texty z data/meta/narrative-tools.json, posílá je stránka). */
@@ -211,9 +211,17 @@ export default function NotesPage({ base, rings, values, typeGroups, index, hues
       </nav>
 
       {NOTE_SECTIONS.map((section) => (
-        <section className="notes-section" id={section.id} key={section.id}>
-          <h2 className="doc-h2 notes-section__title">{t(section.title, locale)}</h2>
-          {section.intro ? <p className="notes-section__intro">{t(section.intro, locale)}</p> : null}
+        <section className={`notes-section notes-section--${section.id}`} id={section.id} key={section.id}>
+          {/* nadpis oddílu jako kapitola: tónovaný pás přes celou šířku se znakem oddílu */}
+          <header className="notes-band">
+            <div className="notes-band__text">
+              <h2 className="notes-band__title">{t(section.title, locale)}</h2>
+              {section.intro ? <p className="notes-band__intro">{t(section.intro, locale)}</p> : null}
+            </div>
+            <div className="notes-band__mark">
+              <SectionMark id={section.id} />
+            </div>
+          </header>
 
           {section.blocks.map((block, bi) => {
             if (block.kind === 'terms')

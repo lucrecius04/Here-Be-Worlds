@@ -375,3 +375,98 @@ export function KinMark({ level }: { level: number }) {
     </svg>
   );
 }
+
+/**
+ * Znak oddílu v pásu nadpisu (2026-12-14, majitel: „ať to není jednolité, zmet textu“): větší kresba, která oddíl
+ * pojmenuje obrazem, ze stejného jazyka jako značky hesel. Plátno 120 × 72.
+ */
+export function SectionMark({ id }: { id: string }) {
+  const S = (children: React.ReactNode) => (
+    <svg className="nm nm--section" viewBox="0 0 120 72" aria-hidden="true" focusable="false">
+      {children}
+    </svg>
+  );
+  switch (id) {
+    case 'svet':
+      // otevřená kniha kroniky se záložkou v barvě archetypu
+      return S(
+        <>
+          <path className="nm-book" d="M60 18C48 12 30 12 16 16v40c14-4 32-4 44 2 12-6 30-6 44-2V16C90 12 72 12 60 18Z" />
+          <path className="nm-book-spine" d="M60 18v40" />
+          {[24, 30, 36, 42].map((y) => (
+            <g key={y}>
+              <path className="nm-book-line" d={`M24 ${y + 0.5}c9-2 20-2 30 1`} />
+              <path className="nm-book-line" d={`M66 ${y + 1.5}c10-3 21-3 30-1`} />
+            </g>
+          ))}
+          <path className="nm-book-mark" d="M84 12v22l4-4 4 4V12z" />
+        </>,
+      );
+    case 'stupnice':
+      // pět pětidílných pruhů, v každém svítí jeden dílek
+      return S(
+        <>
+          {[2, 4, 1, 3, 5].map((on, row) => (
+            <g key={row}>
+              {[1, 2, 3, 4, 5].map((k) => (
+                <rect key={k} className={`nm-cell nm-cell--bar${k === on ? ' is-on' : ''}`} x={22 + (k - 1) * 16} y={10 + row * 12} width={14} height={5} />
+              ))}
+            </g>
+          ))}
+        </>,
+      );
+    case 'triada':
+      // tři vrcholy triády: hřích vlevo dole, dilema vpravo dole, tajemství nahoře
+      return S(
+        <>
+          <path className="nm-tri" d="M60 10 98 62H22Z" />
+          <circle className="nm-vertex" cx={60} cy={10} r={6} />
+          <circle className="nm-vertex" cx={22} cy={62} r={6} />
+          <circle className="nm-vertex nm-vertex--on" cx={98} cy={62} r={6} />
+        </>,
+      );
+    case 'charakter':
+      return S(
+        <>
+          {Array.from({ length: 7 }, (_, k) => (
+            <rect key={k} className="nm-chip" style={{ fill: `var(--nm-c${k})` }} x={10 + k * 14.5} y={30} width={11} height={11} />
+          ))}
+          <line className="nm-axis" x1={8} x2={112} y1={50} y2={50} />
+        </>,
+      );
+    case 'hlubina':
+      return S(
+        <>
+          <line className="nm-surface" x1={30} x2={90} y1={10} y2={10} />
+          {[38, 54, 70].map((x, k) => (
+            <g key={x}>
+              <rect className="nm-full" x={x} y={10} width={12} height={8 + k * 4} />
+              <rect className="nm-pale" x={x} y={18 + k * 4} width={12} height={[22, 36, 48][k]} />
+            </g>
+          ))}
+          <line className="nm-seam" x1={50} x2={70} y1={40} y2={40} />
+        </>,
+      );
+    case 'poetika':
+      return <SignatureGlyph counts={[2, 1, 3, 1, 2, 2]} own={3} className="nm nm--section nm--sig" />;
+    case 'pribuznost':
+      return S(
+        <>
+          <circle className="nm-kin nm-kin--a" cx={50} cy={36} r={22} />
+          <circle className="nm-kin nm-kin--b" cx={70} cy={36} r={22} />
+        </>,
+      );
+    case 'more':
+      return S(
+        <>
+          <path className="nm-myth-line" d={shore(52, 36, 30, 2)} />
+          <path className="nm-depth" d={shore(52, 36, 24, 2)} />
+          <path className="nm-depth" d={shore(52, 36, 19, 2)} />
+          <path className="nm-land" d={shore(52, 36, 14, 2)} />
+          <path className="nm-voyage" d="M92 60C102 50 104 40 100 28" />
+        </>,
+      );
+    default:
+      return null;
+  }
+}
