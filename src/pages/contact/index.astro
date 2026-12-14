@@ -9,8 +9,18 @@ const base = import.meta.env.BASE_URL;
 const worldNames = Object.fromEntries(
   worlds.filter((w) => !w.draft).map((w) => [w.id, { cs: w.gameTitle.cs ?? w.gameTitle.en, en: w.gameTitle.en }]),
 );
+import AtlasOnward from '../../components/i18n/AtlasOnward';
 ---
 
 <BaseLayout title="Kontakt — Here Be Worlds" description={uiT('contact.description', 'cs')}>
   <ContactPage client:load base={base} worldNames={worldNames} />
+  <AtlasOnward
+    client:load
+    base={base}
+    current="/contact/"
+    links={[
+      { to: '/about/', cs: 'O atlasu', en: 'About the atlas' },
+      { to: '/notes/', cs: 'Vysvětlivky', en: 'Notes' },
+    ]}
+  />
 </BaseLayout>

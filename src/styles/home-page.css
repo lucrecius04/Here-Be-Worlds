@@ -2028,3 +2028,215 @@ html[data-theme='dark'] .hp-journey__img img {
   flex-wrap: wrap;
   gap: 0.4rem 1.5rem;
 }
+
+/* ---------- Plánek atlasu (2026-12-14, místo Tří cest) ----------
+   Co atlas obsahuje a jak je postavený: tři sloupce se svislými linkami jako Tři cesty. */
+.hp-plan {
+  margin-top: 5rem;
+  padding-top: 1.4rem;
+  border-top: 3px double var(--color-ink);
+}
+
+.hp-plan__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1rem 3rem;
+  align-items: baseline;
+  margin-bottom: 2rem;
+}
+
+.hp-plan__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 2.3vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.hp-plan__lead {
+  margin: 0;
+  max-width: 44rem;
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.hp-plan__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--color-line);
+}
+
+.hp-plan__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 1.375rem 2rem 1.625rem;
+  border-left: 1px solid var(--color-line);
+}
+
+.hp-plan__col:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.hp-plan__col:last-child {
+  padding-right: 0;
+}
+
+.hp-plan__label {
+  margin: 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.hp-plan__main {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.hp-plan__main:hover,
+.hp-plan__main:focus-visible {
+  color: var(--color-accent);
+}
+
+.hp-plan__main:hover .hp-way__arrow,
+.hp-plan__main:focus-visible .hp-way__arrow {
+  transform: translateX(0.25em);
+}
+
+.hp-plan__text {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.hp-plan__sub,
+.hp-plan__foot a {
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  color: var(--color-ink);
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.hp-plan__sub:hover,
+.hp-plan__sub:focus-visible,
+.hp-plan__foot a:hover,
+.hp-plan__foot a:focus-visible {
+  color: var(--color-accent);
+  text-decoration-style: solid;
+}
+
+.hp-plan__views {
+  list-style: none;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.15rem 1.25rem;
+  width: 100%;
+}
+
+.hp-plan__views a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.hp-plan__views .site-explore__glyph {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0;
+  color: var(--color-gold-ink);
+  opacity: 1;
+}
+
+.hp-plan__views a:hover,
+.hp-plan__views a:focus-visible {
+  color: var(--color-accent);
+}
+
+.hp-plan__foot {
+  margin: 1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-line);
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 1000px) {
+  .hp-plan__head {
+    grid-template-columns: 1fr;
+  }
+
+  .hp-plan__cols {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hp-plan__col:nth-child(3) {
+    grid-column: 1 / -1;
+    padding: 1.375rem 0 1.625rem;
+    border-left: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .hp-plan__col:nth-child(2) {
+    padding-right: 0;
+  }
+
+  .hp-plan__views {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .hp-plan {
+    margin-top: 3.5rem;
+  }
+
+  .hp-plan__cols {
+    grid-template-columns: 1fr;
+  }
+
+  .hp-plan__col,
+  .hp-plan__col:first-child,
+  .hp-plan__col:nth-child(2),
+  .hp-plan__col:nth-child(3) {
+    grid-column: auto;
+    padding: 1.25rem 0;
+    border-left: 0;
+  }
+
+  .hp-plan__col + .hp-plan__col {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .hp-plan__main {
+    font-size: 1.5rem;
+  }
+
+  .hp-plan__views {
+    grid-template-columns: 1fr 1fr;
+  }
+}

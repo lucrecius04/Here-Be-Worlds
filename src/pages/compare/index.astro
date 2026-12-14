@@ -88,6 +88,7 @@ const legends = (seaLegends as unknown as { legends: Array<{ id: string; approve
     kind: l.motif.kind,
     motif: typeLabel(l.motif.kind, l.motif.type),
   }));
+import AtlasOnward from '../../components/i18n/AtlasOnward';
 ---
 
 <BaseLayout
@@ -108,5 +109,15 @@ const legends = (seaLegends as unknown as { legends: Array<{ id: string; approve
     themeLabels={themeLabels}
     axes={axesMeta}
     base={base}
+  />
+  <AtlasOnward
+    client:load
+    base={base}
+    current="/compare/"
+    links={[
+      { to: '/archetypy/', cs: 'Archetypy světů vedle sebe', en: 'Archetypes side by side' },
+      { to: '/map/', cs: 'Mapa souřadnic', en: 'Coordinate map' },
+      { to: '/atlas/', cs: 'Všechny světy v atlasu', en: 'All worlds in the atlas' },
+    ]}
   />
 </BaseLayout>

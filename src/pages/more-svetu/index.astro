@@ -1,4 +1,5 @@
 ---
+import AtlasOnward from '../../components/i18n/AtlasOnward';
 /**
  * Moře světů (do 2026-11-29 pracovně Mapa známých světů, adresa /navrh-mapy/ přesměrovává). Zveřejněno 2026-11-29: odkazy ze spisu světa (Příbuzenstvo), ze stránek putování, z lupy, patičky, Dalších pohledů v atlasu a z Tří cest na titulní straně; v hlavičce zatím není (majitel).
  * Polohy ostrovů: data/meta/sea-chart.json (npm run sea-chart), tvar pobřeží, hloubky, mlha, přístavy
@@ -297,5 +298,15 @@ const stamp = `${today.getDate()}. ${today.getMonth() + 1}. ${today.getFullYear(
     charting={charting}
     fresh={fresh}
     preview={preview}
+  />
+  <AtlasOnward
+    client:load
+    base={base}
+    current="/more-svetu/"
+    links={[
+      { to: '/putovani/', cs: 'Všech 22 putování', en: 'All 22 journeys', journey: true },
+      { to: '/archetypy/', cs: 'Archetypy světů', en: 'Archetypes of worlds' },
+      { to: '/hlubina-casu/', cs: 'Hlubina času', en: 'Deep time' },
+    ]}
   />
 </BaseLayout>

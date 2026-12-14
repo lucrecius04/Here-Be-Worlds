@@ -5,6 +5,7 @@ import { deepTimeChapters, deepTimeWorlds } from '../../lib/deep-time-pages';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const now = new Date().getFullYear();
+import AtlasOnward from '../../components/i18n/AtlasOnward';
 ---
 
 <BaseLayout
@@ -12,4 +13,14 @@ const now = new Date().getFullYear();
   description="Jak hluboko sahá paměť herních světů: všech 43 světů atlasu jako vrty od přítomnosti do nejstarších dějin, od dvanácti dní Pathologicu po miliardu let Mass Effectu."
 >
   <DeepTime client:load base={base} worlds={deepTimeWorlds} chapters={deepTimeChapters} now={now} />
+  <AtlasOnward
+    client:load
+    base={base}
+    current="/hlubina-casu/"
+    links={[
+      { to: '/more-svetu/?pohled=vraky', cs: 'Vraky na Moři světů', en: 'Wrecks on the Sea of Worlds', journey: true },
+      { to: '/archetypy/#ar-mem', cs: 'Paměť archetypů', en: 'Memory of archetypes' },
+      { to: '/notes/#hlubina', cs: 'Co je Hlubina času?', en: 'What is deep time?' },
+    ]}
+  />
 </BaseLayout>

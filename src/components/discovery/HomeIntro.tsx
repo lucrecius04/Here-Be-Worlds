@@ -11,6 +11,7 @@ import DailyMystery from './DailyMystery';
 import type { RiddleCounts } from '../../lib/riddle-day';
 import ReaderDesk from './ReaderDesk';
 import WorldCompass from './WorldCompass';
+import { EXPLORE_VIEWS, ViewGlyph } from '../i18n/site-nav';
 import { buildSky, windingPath } from '../../lib/sky';
 import HomeSea, { type HomeSeaData } from './HomeSea';
 
@@ -543,26 +544,59 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
 
         <WorldCompass worlds={worlds} locale={locale} base={base} alwaysOpen />
 
-        <nav className="hp-ways" aria-label={uiT('home2.waysAria', locale)}>
-          <a className="hp-way" href={withBase(base, '/poetika-svetu/')}>
-            <span className="hp-way__title">
-              {uiT('narrPage.title', locale)} <span className="hp-way__arrow" aria-hidden="true">→</span>
-            </span>
-            <span className="hp-way__text">{uiT('home2.wayNarration', locale)}</span>
-          </a>
-          <a className="hp-way" href={withBase(base, '/galerie-triad/')}>
-            <span className="hp-way__title">
-              {uiT('triads.title', locale)} <span className="hp-way__arrow" aria-hidden="true">→</span>
-            </span>
-            <span className="hp-way__text">{uiT('home2.wayTriads', locale)}</span>
-          </a>
-          <a className="hp-way" href={withBase(base, '/more-svetu/')}>
-            <span className="hp-way__title">
-              {uiT('nav.sea', locale)} <span className="hp-way__arrow" aria-hidden="true">→</span>
-            </span>
-            <span className="hp-way__text">{uiT('home2.waySea', locale)}</span>
-          </a>
-        </nav>
+        {/* Plánek atlasu (dávka C rozboru „Stavba celého webu“, 2026-12-14; dřív Tři cesty):
+            co atlas obsahuje a jak je postavený, ve třech sloupcích jako rejstřík. */}
+        <section className="hp-plan" aria-labelledby="hp-plan-h">
+          <div className="hp-plan__head">
+            <h2 className="hp-plan__title" id="hp-plan-h">
+              {uiT('home2.planTitle', locale)}
+            </h2>
+            <p className="hp-plan__lead">{uiT('home2.planLead', locale)}</p>
+          </div>
+          <div className="hp-plan__cols">
+            <div className="hp-plan__col">
+              <p className="hp-plan__label">{uiT('home2.planWorldsLabel', locale)}</p>
+              <a className="hp-plan__main" href={withBase(base, '/atlas/')}>
+                {uiT('nav.atlas', locale)} <span className="hp-way__arrow" aria-hidden="true">→</span>
+              </a>
+              <p className="hp-plan__text">
+                {uiT('home2.planWorlds', locale).replace('{n}', String(worlds.filter((w) => !w.draft).length))}
+              </p>
+              <a className="hp-plan__sub" href={withBase(base, '/compare/')}>
+                {uiT('nav.compare', locale)}
+              </a>
+            </div>
+            <div className="hp-plan__col">
+              <p className="hp-plan__label">{uiT('home2.planReadLabel', locale)}</p>
+              <a className="hp-plan__main" href={withBase(base, '/putovani/')}>
+                {uiT('nav.trails', locale)} <span className="hp-way__arrow" aria-hidden="true">→</span>
+              </a>
+              <p className="hp-plan__text">{uiT('home2.planRead', locale).replace('{n}', String(TRAILS.length))}</p>
+              <a className="hp-plan__sub" href={withBase(base, '/more-svetu/')}>
+                {uiT('nav.sea', locale)}
+              </a>
+            </div>
+            <div className="hp-plan__col">
+              <p className="hp-plan__label">{uiT('home2.planViewsLabel', locale)}</p>
+              <ul className="hp-plan__views">
+                {EXPLORE_VIEWS.map((view) => (
+                  <li key={view.id}>
+                    <a href={withBase(base, view.to)}>
+                      <ViewGlyph id={view.id} />
+                      {uiT(view.title, locale)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <p className="hp-plan__foot">
+            {uiT('home2.planFoot', locale)}{' '}
+            <a href={withBase(base, '/about/')}>{uiT('footer.aboutProject', locale)}</a>{' '}
+            {uiT('home2.planFootAnd', locale)}{' '}
+            <a href={withBase(base, '/notes/')}>{uiT('footer.method', locale)}</a>.
+          </p>
+        </section>
 
         <section className="hp-essay-row" aria-label={uiT('essay.title', locale)}>
           <article className="hp-essay">

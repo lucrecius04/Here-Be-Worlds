@@ -8,6 +8,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { themes, matrix, together, chapters } = themesIndexData();
 // Téma dne v den sestavení; prohlížeč přepočítá dnešek
 const dayIndex = featuredWorldIndex(themes.length);
+import AtlasOnward from '../../components/i18n/AtlasOnward';
 ---
 
 <BaseLayout
@@ -15,4 +16,14 @@ const dayIndex = featuredWorldIndex(themes.length);
   description={`${themes.length} témat, ke kterým se herní světy vracejí: bohové, vina a vykoupení, smrt a nesmrtelnost, cyklické dějiny… Ke každému světy, putování a podoba tématu.`}
 >
   <ThemesIndex client:load base={base} themes={themes} matrix={matrix} together={together} chapters={chapters} dayIndex={dayIndex} />
+  <AtlasOnward
+    client:load
+    base={base}
+    current="/temata/"
+    links={[
+      { to: '/more-svetu/?pohled=proudy', cs: 'Proudy na Moři světů', en: 'Currents on the Sea of Worlds', journey: true },
+      { to: '/putovani/', cs: 'Putování', en: 'Journeys' },
+      { to: '/atlas/', cs: 'Atlas podle témat', en: 'Atlas by theme' },
+    ]}
+  />
 </BaseLayout>

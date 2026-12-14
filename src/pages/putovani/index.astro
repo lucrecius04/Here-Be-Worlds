@@ -34,6 +34,7 @@ const trailWorlds = worlds
     chapterId: w.chapterId,
     accent: chapters.find((c) => c.id === w.chapterId)?.accent ?? { light: 'currentColor', dark: 'currentColor' },
   }));
+import AtlasOnward from '../../components/i18n/AtlasOnward';
 ---
 
 <BaseLayout
@@ -52,5 +53,15 @@ const trailWorlds = worlds
     groups={TRAIL_GROUPS}
     daily={daily}
     seaChart={voyagesChart()}
+  />
+  <AtlasOnward
+    client:load
+    base={base}
+    current="/putovani/"
+    links={[
+      { to: '/more-svetu/', cs: 'Plavby po Moři světů', en: 'Voyages on the Sea of Worlds', journey: true },
+      { to: '/temata/', cs: 'Témata', en: 'Themes' },
+      { to: '/teoreticke-zazemi/', cs: 'Teoretické zázemí', en: 'Theoretical background' },
+    ]}
   />
 </BaseLayout>
