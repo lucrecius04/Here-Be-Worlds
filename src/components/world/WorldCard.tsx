@@ -119,6 +119,7 @@ export default function WorldCard({
           </div>
         </div>
         <section className="wc-triad" aria-label={uiT('card.triadAria', locale)}>
+          <h2 className="wc-triad__title">{uiT('card.triadTitle', locale)}</h2>
           <a className="wc-triad__help" href={`${baseUrl}/notes/#triada`}>
             {uiT('compare.triadWhat', locale)}
           </a>
@@ -198,6 +199,9 @@ export default function WorldCard({
         ))}
       </div>
 
+      <div className="wc-chapter">
+        <h2 className="wc-chapter__title">{uiT('card.actWorld', locale)}</h2>
+      </div>
       <div className="wc-act wc-act--world">
         <dl className="wc-meta" aria-label={uiT('card.metadataAria', locale)}>
           {meta.map(([labelKey, field]) => (
