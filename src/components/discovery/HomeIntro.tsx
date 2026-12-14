@@ -208,7 +208,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                 <span className="hp-hero__random-star" aria-hidden="true" />
                 <span className="hp-hero__random-label">{uiT('home2.random', locale)}</span>
               </button>
-              <a className="hp-hero__atlas" href={withBase(base, '/about/')}>
+              <a className="hp-hero__atlas hp-hero__about" href={withBase(base, '/about/')}>
                 {uiT('footer.aboutProject', locale)}
               </a>
             </p>
@@ -342,7 +342,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             <div className="hp-wrap">
               <p className="hp-sea__caption hp-sea__caption--go">
                 <a className="hp-sea__go" href={withBase(base, '/more-svetu/')}>
-                  {locale === 'cs' ? 'Prozkoumat Moře světů' : 'Explore the Sea of Worlds'} <span aria-hidden="true">→</span>
+                  {locale === 'cs' ? 'Prozkoumat Moře světů' : 'Explore the Sea of Worlds'}
                 </a>
               </p>
             </div>
@@ -420,13 +420,13 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                 {/* zlatý štítek je jen v úvodu; tady tichá cesta do eseje a na Moře */}
                 <p className="hp-journey__go">
                   <a className="hp-journey__read" href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}>
-                    {uiT('home2.readEssay', locale)} <span aria-hidden="true">→</span>
+                    {uiT('home2.readEssay', locale)}
                   </a>
                   {featuredTrail.info?.minutes ? (
                     <span className="hp-journey__meta">{uiT('home2.journeyEssay', locale).replace('{m}', String(featuredTrail.info.minutes))}</span>
                   ) : null}
                   <a className="hp-journey__sea" href={withBase(base, `/more-svetu/?plavba=${trailSlug(featuredTrail.trail.id)}`)}>
-                    {uiT('trails.sailOnSea', locale)} <span aria-hidden="true">→</span>
+                    {uiT('trails.sailOnSea', locale)}
                   </a>
                 </p>
               </article>
@@ -454,7 +454,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                       ) : null}
                       {/* plavba po putování: dřív „Další plavby“ pod mapou */}
                       <a className="hp-journey-small__sea" href={withBase(base, `/more-svetu/?plavba=${trailSlug(trail.id)}`)}>
-                        {uiT('home2.sailShort', locale)} <span aria-hidden="true">→</span>
+                        {uiT('home2.sailShort', locale)}
                       </a>
                     </span>
                   </article>
@@ -582,7 +582,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             </h2>
             <p className="hp-essay__lead">{uiT('essay.homeLead', locale)}</p>
             <a className="hp-link" href={withBase(base, '/anatomie-herniho-lore/')}>
-              {uiT('essay.homeCta', locale)} →
+              {uiT('essay.homeCta', locale)}
             </a>
           </article>
           {essayImage ? (
@@ -741,9 +741,9 @@ function FeaturedDesk({
         </dl>
         <p className="hp-day__go">
           <a className="hp-day__explore" href={href}>
-            {uiT('atlasPage.exploreWorld', locale)} <span aria-hidden="true">→</span>
+            {uiT('atlasPage.exploreWorld', locale)}
           </a>
-          <a href={withBase(base, `/worlds/${world.id}/?view=chronicle`)}>{uiT('home.readChronicle', locale)}</a>
+          <a href={withBase(base, `/worlds/${world.id}/?view=chronicle`)}>{uiT('home.readChronicle', locale).replace(/\s*→$/, '')}</a>
         </p>
       </div>
     </article>

@@ -15,7 +15,7 @@ Hotové dávky A (hlavní navigace, Prozkoumat, hlavička na telefonu, Zpět nah
 
 ## Titulní strana (rozbor 2026-12-14, Claude Docs „Titulní strana — rozbor a návrhy“, https://claude.ai/artifact/8e223ZujGVTeBsoPJZK9MA)
 
-Dávky podle odpovědí majitele hotové (2026-12-14), úpravy 2026-12-15 také. Otevřené: **noční pásy titulní strany** s drobným detailem (návrhy A zlatá vlna, B loxodromy z růžice, C hvězdy; čeká na volbu majitele), **podoba odkazů a výzev** (A dnešní modré se šipkou, B kurzíva Brygady v tuši se zlatou linkou bez šipky, C jako B s manikulou ☞; platilo by pro celý web, čeká na volbu); **úvodní text** vedle nadpisu („Průvodce herním lore…“) přepsat spolu s Gemini (majitel: „na to se pak ještě podíváme s Gemini“). Co se chystá ukazuje jen RSS, dokud je `upcoming.json` prázdné a žádný svět nečeká na odkrytí.
+Dávky podle odpovědí majitele hotové (2026-12-14), úpravy 2026-12-15 také. Noční pásy: majitel vybral B (loxodromy z růžice), hotovo. Otevřené: **odkazy jako v knize** (návrh B, kurzíva Brygady v tuši se zlatou linkou, bez šipky) běží jako pilot na titulní straně, rozšíření na celý web čeká na majitele; **znak lodi bez kruhu** zkusit i jinde (návrhy: koncová značka eseje a kroniky, plavby místo šipky, Putování dne na stránce Putování, 404); **úvodní text** vedle nadpisu („Průvodce herním lore…“) přepsat spolu s Gemini (majitel: „na to se pak ještě podíváme s Gemini“). Co se chystá ukazuje jen RSS, dokud je `upcoming.json` prázdné a žádný svět nečeká na odkrytí.
 
 ## Na úplný konec, před překladem do angličtiny
 

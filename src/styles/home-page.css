@@ -3258,3 +3258,115 @@ html[data-theme='dark'] .compass__pick {
     transition: none;
   }
 }
+
+/* ---------- Titulní strana, úpravy 2026-12-15 (majitel) ---------- */
+/* Dnes vedle zlatého štítku, O atlasu stranou vpravo */
+.hp-hero__actions {
+  align-items: center;
+}
+
+.hp-hero__actions .hp-hero__today {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0 0 0 0.85rem;
+  text-wrap: balance;
+}
+
+.hp-hero__about {
+  margin-left: auto;
+}
+
+.hp-ship {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+
+/* noční kapitoly titulní strany: loxodromy z malé růžice vpravo, jako by moře nahoře pokračovalo (návrh B) */
+@media screen {
+  .hp-chapter.is-night {
+    position: relative;
+    padding-right: 7.5rem;
+  }
+
+  .hp-chapter.is-night::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: min(34rem, 70%);
+    height: 7.5rem;
+    transform: translateY(-50%);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='120' viewBox='0 0 600 120'%3E%3Cg stroke='%23d9b26a' stroke-width='.7' stroke-opacity='.26'%3E%3Cline x1='540' y1='60' x2='1240' y2='60'/%3E%3Cline x1='540' y1='60' x2='1227' y2='197'/%3E%3Cline x1='540' y1='60' x2='1187' y2='328'/%3E%3Cline x1='540' y1='60' x2='1122' y2='449'/%3E%3Cline x1='540' y1='60' x2='1035' y2='555'/%3E%3Cline x1='540' y1='60' x2='929' y2='642'/%3E%3Cline x1='540' y1='60' x2='808' y2='707'/%3E%3Cline x1='540' y1='60' x2='677' y2='747'/%3E%3Cline x1='540' y1='60' x2='540' y2='760'/%3E%3Cline x1='540' y1='60' x2='403' y2='747'/%3E%3Cline x1='540' y1='60' x2='272' y2='707'/%3E%3Cline x1='540' y1='60' x2='151' y2='642'/%3E%3Cline x1='540' y1='60' x2='45' y2='555'/%3E%3Cline x1='540' y1='60' x2='-42' y2='449'/%3E%3Cline x1='540' y1='60' x2='-107' y2='328'/%3E%3Cline x1='540' y1='60' x2='-147' y2='197'/%3E%3Cline x1='540' y1='60' x2='-160' y2='60'/%3E%3Cline x1='540' y1='60' x2='-147' y2='-77'/%3E%3Cline x1='540' y1='60' x2='-107' y2='-208'/%3E%3Cline x1='540' y1='60' x2='-42' y2='-329'/%3E%3Cline x1='540' y1='60' x2='45' y2='-435'/%3E%3Cline x1='540' y1='60' x2='151' y2='-522'/%3E%3Cline x1='540' y1='60' x2='272' y2='-587'/%3E%3Cline x1='540' y1='60' x2='403' y2='-627'/%3E%3Cline x1='540' y1='60' x2='540' y2='-640'/%3E%3Cline x1='540' y1='60' x2='677' y2='-627'/%3E%3Cline x1='540' y1='60' x2='808' y2='-587'/%3E%3Cline x1='540' y1='60' x2='929' y2='-522'/%3E%3Cline x1='540' y1='60' x2='1035' y2='-435'/%3E%3Cline x1='540' y1='60' x2='1122' y2='-329'/%3E%3Cline x1='540' y1='60' x2='1187' y2='-208'/%3E%3Cline x1='540' y1='60' x2='1227' y2='-77'/%3E%3C/g%3E%3Ccircle cx='540' cy='60' r='31' fill='none' stroke='%23d9b26a' stroke-opacity='.5' stroke-width='.9'/%3E%3Ccircle cx='540' cy='60' r='27' fill='none' stroke='%23d9b26a' stroke-opacity='.28' stroke-width='.7'/%3E%3Cpath d='M521.6 41.6 L543 57 L558.4 78.4 L537 63Z M558.4 41.6 L543 63 L521.6 78.4 L537 57Z' fill='%23d9b26a' fill-opacity='.35'/%3E%3Cpath d='M540 22 L546.5 60 L540 98 L533.5 60Z M502 60 L540 53.5 L578 60 L540 66.5Z' fill='%23d9b26a' fill-opacity='.7'/%3E%3Ccircle cx='540' cy='60' r='2.2' fill='%23161f36'/%3E%3C/svg%3E") no-repeat right center / auto 100%;
+    -webkit-mask-image: linear-gradient(to left, #000 35%, transparent);
+    mask-image: linear-gradient(to left, #000 35%, transparent);
+    pointer-events: none;
+  }
+
+  .hp-chapter.is-night > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Odkazy jako v knize (pilot na titulní straně, návrh B): kurzíva Brygady v tuši, tenká zlatá linka, bez šipky;
+   při najetí linka zesílí. Tlačítka a ovládání zůstávají v písmu rozhraní. */
+.hp :is(.hp-journey__read, .hp-journey__sea, .hp-journey-small__sea, .hp-journeys__head .hp-link, .hp-essay .hp-link,
+  .hp-day__go a, .hp-news__rss, .compass--bare .compass__compare) {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+  color: var(--color-ink);
+  text-decoration: none;
+  padding-bottom: 2px;
+  background: linear-gradient(var(--color-gold-ink), var(--color-gold-ink)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.18s ease, color 0.18s ease;
+}
+
+.hp :is(.hp-journey__read, .hp-journey__sea, .hp-journey-small__sea, .hp-journeys__head .hp-link, .hp-essay .hp-link,
+  .hp-day__go a, .hp-news__rss, .compass--bare .compass__compare):is(:hover, :focus-visible) {
+  background-size: 100% 2px;
+  text-decoration: none;
+}
+
+.hp :is(.hp-journey__read, .hp-journey-small__sea, .hp-day__go a, .hp-news__rss) {
+  font-size: 1.125rem;
+}
+
+/* na noci krémově se zlatou linkou */
+.hp :is(.hp-sea__caption--go a, .hp-chapter__links a) {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  color: #ece8e0;
+  text-decoration: none;
+  padding-bottom: 2px;
+  background: linear-gradient(var(--mark-glow), var(--mark-glow)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.18s ease;
+}
+
+.hp :is(.hp-sea__caption--go a, .hp-chapter__links a):is(:hover, :focus-visible) {
+  background-size: 100% 2px;
+  text-decoration: none;
+  color: #fff;
+}
+
+@media (max-width: 720px) {
+  .hp-hero__actions .hp-hero__today {
+    margin: 0;
+  }
+
+  .hp-hero__about {
+    margin-left: 0;
+  }
+
+  .hp-chapter.is-night {
+    padding-right: 4.5rem;
+  }
+
+  .hp-chapter.is-night::after {
+    height: 5.5rem;
+  }
+}
