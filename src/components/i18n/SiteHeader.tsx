@@ -22,7 +22,11 @@ export default function SiteHeader({ base, path = '/' }: Props) {
   const exploreBtnRef = useRef<HTMLButtonElement>(null);
 
   // Kde čtenář je: adresa bez základu webu (GitHub Pages) → oddíl hlavní navigace.
-  const local = path.startsWith(base) ? path.slice(base.length) || '/' : path;
+  // Základ přichází s lomítkem na konci i bez něj (nasazení má HBW_BASE /Here-Be-Worlds/),
+  // adresa uvnitř webu má vždy začínat lomítkem.
+  const root = base.replace(/\/+$/, '');
+  const rest = root && path.startsWith(root) ? path.slice(root.length) : path;
+  const local = rest.startsWith('/') ? rest : `/${rest}`;
   const section: NavSection | null = navSection(local);
   const currentView = EXPLORE_VIEWS.find((view) => view.match(local))?.id ?? null;
 
