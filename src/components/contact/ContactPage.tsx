@@ -102,7 +102,7 @@ export default function ContactPage({ base, worldNames }: Props) {
   const label = (text: string, required?: boolean) => (
     <span className="contact-field__label">
       {text}
-      {required ? <em className="contact-field__req">{tr('required')}</em> : null}
+      {required ? <em className="contact-field__req">({tr('required')})</em> : null}
     </span>
   );
 

@@ -477,3 +477,21 @@ html[data-theme='dark'] .contact-page {
   font-size: 0.875rem;
   color: var(--color-wrong);
 }
+
+/* Hláška pod polem nesmí pole posunout (2026-12-14, majitel): leží pod polem v mezeře mezi řádky formuláře */
+.contact-field {
+  position: relative;
+  align-content: start;
+}
+
+.contact-field > .contact-field__error {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  left: 0;
+  right: 0;
+}
+
+.contact-form__row,
+.contact-form {
+  row-gap: 2rem;
+}

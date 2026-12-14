@@ -738,3 +738,9 @@ html:not([data-theme='dark']) .about-why__ship {
     grid-column: 1 / -1;
   }
 }
+
+/* Kotvy kapitol (např. #jak-atlas-vznika z Kontaktu): nadpis nesmí zajet pod lepivou hlavičku webu */
+.about-chapter,
+.about-why {
+  scroll-margin-top: var(--site-header-height, 0px);
+}
