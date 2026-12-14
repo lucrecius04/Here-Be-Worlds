@@ -37,13 +37,18 @@ type Props = {
   notes: EssayNote[];
 };
 
+/** Výklad delší než tolik slov je na počítači sbalený na začátek (asi šest řádků). */
+const LONG_WORDS = 110;
+
 export default function SourcesPage({ base, title, kicker, areas, intro, method, biblio, authors, terms, nums, matrix, notes }: Props) {
   const locale = useLocale();
   const tr = (k: string) => uiT(`sources.${k}`, locale);
   const [azMode, setAzMode] = useState<'authors' | 'terms'>('authors');
   const [azOpen, setAzOpen] = useState(false);
-  // na telefonu je otevřené vždy jen jedno heslo (2026-12-14, majitel: ať se stránka nenatahuje)
-  const [open, setOpen] = useState('');
+  // otevřená hesla; na telefonu vždy jen jedno (2026-12-14, majitel: ať se stránka nenatahuje),
+  // na počítači je dlouhý výklad sbalený na začátek a otevřít jde víc hesel najednou
+  const [open, setOpen] = useState<Set<string>>(() => new Set());
+  const isPhone = () => window.matchMedia('(max-width: 760px)').matches;
   const [uses, setUses] = useState<Set<string>>(() => new Set());
   const [current, setCurrent] = useState('');
 
@@ -58,20 +63,20 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
   const settleOn = (id: string) =>
     requestAnimationFrame(() => {
       const el = document.getElementById(id);
-      if (!el || !window.matchMedia('(max-width: 760px)').matches) return;
+      if (!el || !isPhone()) return;
       const top = el.getBoundingClientRect().top;
       if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ block: 'start' });
     });
   const toggleEntry = (id: string) => {
-    setOpen((cur) => (cur === id ? '' : id));
+    setOpen((cur) => (isPhone() ? new Set(cur.has(id) ? [] : [id]) : toggle(cur, id)));
     settleOn(id);
   };
 
-  // příchod z odkazu (marginálie eseje, rejstřík): na telefonu se heslo rozbalí
+  // příchod z odkazu (marginálie eseje, rejstřík, lupa): heslo se rozbalí
   useEffect(() => {
     const onHash = () => {
       const id = decodeURIComponent(location.hash.slice(1));
-      if (id) setOpen(id);
+      if (id) setOpen((cur) => (isPhone() ? new Set([id]) : new Set(cur).add(id)));
     };
     onHash();
     window.addEventListener('hashchange', onHash);
@@ -149,13 +154,15 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
   };
 
   const Entry = ({ e }: { e: SourceEntry }) => {
-    const isOpen = open === e.id;
+    const isOpen = open.has(e.id);
+    // na počítači se sbalí jen výklad delší než asi šest řádků
+    const isLong = e.body.split(/\s+/).length > LONG_WORDS;
     const usesOpen = uses.has(e.id);
     const first = e.works[0];
     const hasUses = e.trails.length + e.pages.length > 0;
     const thumbs = e.trails.filter((t) => t.image).slice(0, 3);
     return (
-      <div className={`notes-row src-row${isOpen ? ' is-open' : ''}${e.model ? ' is-model' : ''}`} id={e.id}>
+      <div className={`notes-row src-row${isOpen ? ' is-open' : ''}${isLong ? ' is-long' : ''}${e.model ? ' is-model' : ''}`} id={e.id}>
         <dt className="notes-row__term src-row__term">
           <span className="src-row__name">{e.name}</span>
           <span className="notes-row__sub">{e.field}</span>

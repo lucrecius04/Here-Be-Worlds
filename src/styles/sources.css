@@ -1141,3 +1141,53 @@ html[data-theme='dark'] .src-trail img {
     color: var(--color-night-kicker);
   }
 }
+
+/* ---------- Sbalený výklad na počítači (2026-12-14, majitel): dlouhé heslo ukáže začátek výkladu, zbytek po „Číst celé heslo“ ---------- */
+@media screen and (min-width: 761px) {
+  .src-row.is-long {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .src-row.is-long .src-row__term,
+  .src-row.is-long .src-row__side {
+    grid-row: 1 / 4;
+  }
+
+  .src-row.is-long .src-row__text {
+    padding-bottom: 0;
+  }
+
+  .src-row.is-long:not(.is-open) .src-row__text {
+    max-height: 10.6rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 45%, transparent);
+    mask-image: linear-gradient(#000 45%, transparent);
+  }
+
+  .src-row.is-long .src-row__toggle {
+    display: block;
+    grid-column: 2;
+    grid-row: 3;
+    padding: 0.1rem 0 1.15rem;
+  }
+
+  .src-row.is-long .src-more {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.25rem 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  .src-row.is-long .src-more:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
