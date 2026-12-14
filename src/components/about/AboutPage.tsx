@@ -265,6 +265,7 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
             <p>{withEm(tr('about.why1'))}</p>
             <p>{withEm(tr('about.why2'))}</p>
             <p>{withEm(tr('about.why3'))}</p>
+            <p>{withEm(tr('about.why4'))}</p>
           </div>
         </div>
       </section>
