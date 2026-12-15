@@ -775,6 +775,9 @@ html.hs-intro .hs-beam {
 
   .hs-scroll {
     overflow-x: auto;
+    /* jen do stran (2026-12-15, majitel): svisle se mapa nehýbe, tah nahoru a dolů posouvá stránku;
+       přečníval paprsek majáku, ten se teď na spodním okraji mapy ořízne */
+    overflow-y: hidden;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
