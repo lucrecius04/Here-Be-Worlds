@@ -202,21 +202,35 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           </div>
           <div className="hp-hero__side">
             <p className="hp-hero__lead">{uiT('home2.lead', locale)}</p>
+            {/* Hlavní výzva jako trasa dne (2026-12-15, majitel vybral návrh A místo zlatého štítku, který mají weby od AI):
+                světy dnešního putování jako zastávky v barvách archetypů na zlaté lince, na konci loď ze znaku; po najetí
+                loď propluje trasu doleva (do minulosti, jako ve znaku) a nápis se podtrhne zlatě. */}
             <p className="hp-hero__actions">
-              {/* jedno zlaté tlačítko, jeden cíl: dnešní putování (rozbor titulní strany 2026-12-14) */}
               <a
-                className="hp-btn hp-btn--tab"
+                className="hp-voyage"
                 href={withBase(base, featuredTrail ? `/putovani/${trailSlug(featuredTrail.trail.id)}/` : '/putovani/')}
               >
-                {uiT('home2.heroJourneys', locale)}
+                {featuredTrail ? (
+                  <span className="hp-voyage__route" aria-hidden="true">
+                    {featuredTrail.members.map((w) => (
+                      <i key={w.id} style={hueVars(chapterById[w.chapterId]?.accent)} />
+                    ))}
+                    <span className="hp-voyage__ship">
+                      <ShipMark />
+                    </span>
+                  </span>
+                ) : null}
+                <span className="hp-voyage__go">{uiT('home2.heroJourneys', locale)}</span>
+                {featuredTrail ? (
+                  <span className="hp-voyage__name">
+                    {uiT(featuredTrail.trail.nameKey, locale)},{' '}
+                    {uiT(
+                      locale === 'cs' && featuredTrail.members.length < 5 ? 'home2.heroWorldsFew' : 'home2.heroWorldsMany',
+                      locale,
+                    ).replace('{n}', String(featuredTrail.members.length))}
+                  </span>
+                ) : null}
               </a>
-              {/* kam zlatý štítek vede, aby to nebyla střelba naslepo (2026-12-15, majitel) */}
-              {featuredTrail ? (
-                <span className="hp-hero__today">
-                  {uiT('home2.heroToday', locale)}{' '}
-                  <a href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}>{uiT(featuredTrail.trail.nameKey, locale)}</a>
-                </span>
-              ) : null}
             </p>
             <div className="hp-hero__quiet">
               {/* hledání místo odkazu Otevřít atlas (2026-12-15, závěrečný rozbor): víc tlačítek nepřibylo */}
