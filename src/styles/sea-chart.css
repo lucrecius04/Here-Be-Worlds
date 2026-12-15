@@ -6288,3 +6288,57 @@ html.sc-locked body {
     padding-right: 0;
   }
 }
+
+/* Celá obrazovka: vršek (pásek rámu a pohledy) je noční jako hlavička webu, aby zapadl do zbytku webu
+   (2026-12-15, majitel). Řádek s hledáním a plavbou zůstává na papíře jako ovládání. */
+.sc-stage.is-immersive {
+  --sc-top-night: var(--night-band, var(--color-night));
+  --sc-top-ink: #f4f2ee;
+  --sc-top-muted: rgb(236 232 224 / 0.66);
+  --sc-top-line: rgb(236 232 224 / 0.22);
+}
+
+.sc-stage.is-immersive::before {
+  --sc-strip: rgb(236 232 224 / 0.42);
+  background-color: var(--sc-top-night);
+  background-image:
+    linear-gradient(rgb(236 232 224 / 0.55), rgb(236 232 224 / 0.55)),
+    repeating-linear-gradient(90deg, var(--sc-strip) 0 3.125rem, transparent 3.125rem 6.25rem),
+    linear-gradient(rgb(236 232 224 / 0.55), rgb(236 232 224 / 0.55)),
+    linear-gradient(var(--mark-glow), var(--mark-glow));
+}
+
+.sc-stage.is-immersive .sc-lensband::before {
+  background: var(--sc-top-night);
+  box-shadow: 0 0 0 100vmax var(--sc-top-night);
+}
+
+.sc-stage.is-immersive .sc-lensband {
+  --sc-ink: var(--sc-top-ink);
+  --sc-muted: var(--sc-top-muted);
+}
+
+.sc-stage.is-immersive .sc-lens.is-active {
+  border-bottom-color: var(--mark-glow);
+}
+
+.sc-stage.is-immersive .sc-lens-group {
+  border-left-color: var(--sc-top-line);
+}
+
+.sc-stage.is-immersive .sc-lens-group__label::after {
+  border-top-color: var(--sc-top-line);
+}
+
+.sc-stage.is-immersive .sc-bar .sc-full-btn,
+.sc-stage.is-immersive .sc-bar .sc-full-btn[aria-pressed='true'] {
+  color: var(--sc-top-ink);
+}
+
+@media (max-width: 720px) {
+  /* na telefonu jsou pohledy výběrem pod páskem; noční je jen pásek a znak Zavřít leží na papíře */
+  .sc-stage.is-immersive .sc-bar .sc-full-btn,
+  .sc-stage.is-immersive .sc-bar .sc-full-btn[aria-pressed='true'] {
+    color: var(--sc-ink);
+  }
+}

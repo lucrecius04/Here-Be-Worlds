@@ -4251,19 +4251,9 @@ html[data-theme='dark'] .world-card--page {
   }
 }
 
-/* Čtyři oddíly stránky světa (2026-12-15, majitel): Svět v kostce · Svět zblízka · Číst dál · Příbuzenstvo.
-   První oddíl začíná kousek pod titulním listem, aby noc a pás oddílu nesplynuly; nadpis Příbuzenstva
-   nese pás oddílu, vlastní nadpis bloku zůstává jen pro čtečky. */
+/* Oddíly stránky světa (2026-12-15, majitel): vršek bez pásu · Řád a paměť · Kronika a putování · Příbuzenstvo.
+   Nadpis Příbuzenstva nese pás oddílu, vlastní nadpis bloku zůstává jen pro čtečky. */
 @media screen {
-  .world-card--page .wc-chapter--first {
-    margin-top: 0;
-  }
-
-  /* pod pásem oddílu už vzduch nese pás sám, horní odsazení karty by dělalo díru */
-  .world-card--page .wc-chapter--first + .wc-act--essence > .wc-top {
-    padding-top: 0;
-  }
-
   .world-card--page .wc-chapter--kin + .related-worlds .related-worlds__head h2 {
     position: absolute;
     width: 1px;

@@ -141,19 +141,25 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
         <p className="hp-kicker">
           {uiT('home.dailyMystery', locale)} · {kickerDate}
         </p>
-        <p className="hp-mystery__nav">
-          <button type="button" className="hp-mystery__nav-btn" disabled={offset <= -DAYS_BACK} onClick={() => setOffset(offset - 1)}>
-            {uiT('home.mysteryPrev', locale)}
-          </button>
-          <span aria-hidden="true">|</span>
-          <button type="button" className="hp-mystery__nav-btn" disabled={offset >= 0} onClick={() => setOffset(offset + 1)}>
-            {uiT('home.mysteryNext', locale)}
-          </button>
-        </p>
       </div>
-      {/* hádanky posledních sedmi dní jdou odkliknout nazpátek (majitel 2026-12-15): dny přes celou šířku,
-          v kroužku zelená fajfka = uhodnuto, červený křížek = vedle */}
-      <p className="hp-mystery__days" role="group" aria-label={uiT('home.mysteryDays', locale)}>
+      {/* hádanky posledních sedmi dní jdou odkliknout nazpátek (majitel 2026-12-15): šipky předchozí a následující
+          den po stranách řady dní; v kroužku zelená fajfka = uhodnuto, červený křížek = vedle */}
+      <div
+        className="hp-mystery__days"
+        role="group"
+        aria-label={uiT('home.mysteryDays', locale)}
+        title={played ? uiT('home.mysteryWeek', locale).replace('{won}', String(won)).replace('{lost}', String(played - won)) : undefined}
+      >
+        <button
+          type="button"
+          className="hp-mystery__step"
+          disabled={offset <= -DAYS_BACK}
+          aria-label={uiT('home.mysteryPrev', locale)}
+          title={uiT('home.mysteryPrev', locale)}
+          onClick={() => setOffset(offset - 1)}
+        >
+          ‹
+        </button>
         {Array.from({ length: DAYS_BACK + 1 }, (_, k) => {
           const off = k - DAYS_BACK;
           const date = addDays(today, off);
@@ -174,7 +180,17 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
             </button>
           );
         })}
-      </p>
+        <button
+          type="button"
+          className="hp-mystery__step"
+          disabled={offset >= 0}
+          aria-label={uiT('home.mysteryNext', locale)}
+          title={uiT('home.mysteryNext', locale)}
+          onClick={() => setOffset(offset + 1)}
+        >
+          ›
+        </button>
+      </div>
       {!riddle ? (
         <p className="hp-mystery__loading">{uiT('riddle.loading', locale)}</p>
       ) : (
@@ -224,8 +240,9 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
             </ul>
           ) : null}
           {axesWorld ? <AxisBars world={axesWorld} locale={locale} /> : null}
-          {answered && riddle.scale ? (
-            <p className="hp-mystery__scale" aria-hidden="true">
+          {/* údaje po odpovědi mají místo vyhrazené předem, aby deska po odpovědi nerostla (majitel 2026-12-15) */}
+          {riddle.scale ? (
+            <p className={`hp-mystery__scale${answered ? '' : ' is-pending'}`} aria-hidden="true">
               {t(riddle.scale.left, locale)} ↔ {t(riddle.scale.right, locale)}
             </p>
           ) : null}
@@ -280,15 +297,11 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
               );
             })}
           </div>
-          {answered && played >= 2 ? (
-            // série posledních sedmi dní (závěrečný rozbor titulní strany 2026-12-15); tečky dní jsou nahoře u dní
-            <p className="hp-mystery__week">
-              {uiT('home.mysteryWeek', locale).replace('{won}', String(won)).replace('{lost}', String(played - won))}
-            </p>
-          ) : null}
-          {answered && riddle.more ? (
-            <p className="hp-mystery__more">
-              <a href={withBase(base, riddle.more.href)}>{t(riddle.more.label, locale)}</a>
+          {riddle.more ? (
+            <p className={`hp-mystery__more${answered ? '' : ' is-pending'}`} aria-hidden={!answered}>
+              <a href={withBase(base, riddle.more.href)} tabIndex={answered ? undefined : -1}>
+                {t(riddle.more.label, locale)}
+              </a>
             </p>
           ) : null}
         </>
