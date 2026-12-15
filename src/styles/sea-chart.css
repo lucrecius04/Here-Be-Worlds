@@ -6342,3 +6342,44 @@ html.sc-locked body {
     color: var(--sc-ink);
   }
 }
+
+/* Celá obrazovka: noc sahá až přes řádek s hledáním a plavbou (2026-12-15, majitel: posunout modrou až na
+   lištu). Popisky a pole krémově, linky pod poli světlé, zaostřené pole zlatě; rozbalené seznamy (výsledky
+   hledání, plavby, pohledy na telefonu) zůstávají na své světlé ploše. Dole zlatá vlasová linka. */
+.sc-stage.is-immersive .sc-bar {
+  background: var(--sc-top-night);
+  border-bottom: 1px solid color-mix(in srgb, var(--mark-glow) 70%, transparent);
+}
+
+.sc-stage.is-immersive .sc-bar .sc-search input,
+.sc-stage.is-immersive .sc-bar .sc-voyage-pick__btn,
+.sc-stage.is-immersive .sc-bar .sc-lens-pick__btn {
+  color: var(--sc-top-ink);
+  border-bottom-color: rgb(236 232 224 / 0.38);
+}
+
+.sc-stage.is-immersive .sc-bar .sc-search input::placeholder {
+  color: var(--sc-top-muted);
+}
+
+.sc-stage.is-immersive .sc-bar .sc-search input:focus,
+.sc-stage.is-immersive .sc-bar .sc-voyage-pick__btn:focus,
+.sc-stage.is-immersive .sc-bar .sc-voyage-pick__btn:hover,
+.sc-stage.is-immersive .sc-bar .sc-lens-pick__btn:hover {
+  border-bottom-color: var(--mark-glow);
+}
+
+.sc-stage.is-immersive .sc-bar .sc-voyage-pick__label {
+  color: var(--sc-top-muted);
+}
+
+.sc-stage.is-immersive .sc-bar .sc-flow-steps button {
+  color: var(--sc-top-ink);
+}
+
+@media (max-width: 720px) {
+  .sc-stage.is-immersive .sc-bar .sc-full-btn,
+  .sc-stage.is-immersive .sc-bar .sc-full-btn[aria-pressed='true'] {
+    color: var(--sc-top-ink);
+  }
+}

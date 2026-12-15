@@ -4103,3 +4103,86 @@ html[data-theme='dark'] .hp-find__list {
   color: var(--color-ink);
 }
 
+
+/* Svět dne a hádanka sevřeněji (2026-12-15, majitel: Svět dne poloprázdný, mraky volného místa):
+   hádanka širší, takže se zadání zalomí do méně řádků a deska může být nižší; Svět dne s menší kresbou
+   a menším nadpisem, obsah svisle uprostřed desky stejné výšky. */
+@media (min-width: 1101px) {
+  .hp-today {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .hp-today .hp-riddle {
+    --hp-riddle-h: 33.5rem;
+    padding: 1.25rem 1.6rem 1.4rem;
+  }
+
+  .hp-day {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 1.5rem;
+    padding: 1.25rem 1.6rem 1.4rem;
+  }
+
+  .hp-day__art {
+    height: 15rem;
+  }
+
+  .hp-day__title {
+    font-size: clamp(2rem, 2.7vw, 2.55rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .hp-day__core {
+    font-size: 1.125rem;
+    line-height: 1.42;
+    margin-bottom: 0.9rem;
+  }
+
+  .hp-day__facts {
+    margin-bottom: 1rem;
+    padding-top: 0.75rem;
+  }
+
+  .hp-day__facts > div {
+    grid-template-columns: 8.25rem minmax(0, 1fr);
+  }
+
+  .hp-today .hp-mystery__days {
+    margin-bottom: 0.9rem;
+  }
+}
+
+/* nejvyšší hádanky (aktéři se souřadnicemi, charakter, podpis poetiky) hustěji, aby deska mohla být nižší */
+@media (min-width: 1101px) {
+  .hp-today .hp-mystery .axis-bars {
+    gap: 0.3rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .hp-today .hp-mystery__lines div {
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    padding-top: 0.4rem;
+  }
+
+  .hp-today .hp-mystery__lines {
+    gap: 0.4rem;
+  }
+
+  .hp-today .hp-mystery__choices {
+    gap: 0.35rem;
+  }
+
+  .hp-today .hp-mystery__choice {
+    min-height: 2.7rem;
+    padding: 0.35rem 0.9rem;
+  }
+
+  .hp-today .hp-mystery__prompt {
+    margin-bottom: 0.6rem;
+  }
+
+  .hp-today .hp-mystery__more {
+    margin-top: 0.6rem;
+  }
+}

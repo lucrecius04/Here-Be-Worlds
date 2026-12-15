@@ -4270,3 +4270,53 @@ html[data-theme='dark'] .world-card--page {
     background-image: none;
   }
 }
+
+/* Podpis světa u Poetiky světa vlevo, kde mají ostatní nadpisy znak (2026-12-15, majitel) */
+.wc-label--sig {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.wc-label--sig .wc-sig {
+  margin-top: 0;
+}
+
+.wc-label--sig .wc-rings {
+  width: 2.1rem;
+}
+
+/* Sevřenější stránka světa na počítači (2026-12-15, majitel: mezery mezi oddíly a částmi menší) */
+@media screen and (min-width: 721px) {
+  .world-card--page {
+    --wc-gap: 2.25rem;
+    --wc-act-gap: 4rem;
+  }
+
+  .world-card--page .wc-chapter {
+    margin-bottom: 2rem;
+    padding: 1.3rem 0 1.2rem;
+  }
+
+  .world-card--page .wc-act--essence > .wc-triad {
+    margin-top: calc(var(--wc-gap) + 0.25rem);
+  }
+}
+
+@media screen and (min-width: 721px) {
+  .world-card--page .world-page__pane-scroll > .wc-journeys {
+    margin-top: 3rem;
+  }
+
+  .world-card--page .wc-journeys__list {
+    margin-top: 1.4rem;
+    row-gap: 1.6rem;
+  }
+}
+
+@media screen and (min-width: 1101px) {
+  /* pět putování v jedné řadě, ať pátá kresba nevisí sama pod nimi */
+  .world-card--page .wc-journeys__list {
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    column-gap: 2rem;
+  }
+}

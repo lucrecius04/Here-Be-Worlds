@@ -566,6 +566,25 @@ const BUILDERS: Record<RiddleKind, Builder> = {
   signature,
 };
 
+/**
+ * Po odpovědi vede hádanka vždy někam dál (2026-12-15, majitel: u prvotního hříchu nebyl žádný odkaz).
+ * Druhy bez vlastního odkazu dostanou odkaz podle toho, z čeho hádanka je.
+ */
+const FALLBACK_MORE: Partial<Record<RiddleKind, (id: string) => { label: LocalizedString; href: string }>> = {
+  sin: (id) => ({ label: L('riddle.moreTriad'), href: `${GALLERY_PATH}?svet=${id}` }),
+  dilemma: (id) => ({ label: L('riddle.moreTriad'), href: `${GALLERY_PATH}?svet=${id}` }),
+  secret: (id) => ({ label: L('riddle.moreTriad'), href: `${GALLERY_PATH}?svet=${id}` }),
+  core: (id) => ({ label: L('riddle.moreChronicle'), href: `/worlds/${id}/?view=chronicle` }),
+  cover: (id) => ({ label: L('riddle.moreChronicle'), href: `/worlds/${id}/?view=chronicle` }),
+  actors: (id) => ({ label: L('riddle.moreFacts'), href: `/worlds/${id}/?view=appendices` }),
+};
+
+function withMore(kind: RiddleKind, d: Draft): Draft {
+  if (d.more || !d.about) return d;
+  const make = FALLBACK_MORE[kind];
+  return { ...d, more: make ? make(d.about) : { label: L('riddle.moreWorld'), href: `/worlds/${d.about}/` } };
+}
+
 /** Celý zásobník po druzích; pořadí uvnitř druhu je pevné (stejná data = stejné hádanky). */
 export function buildRiddles(): Record<RiddleKind, Riddle[]> {
   const out = {} as Record<RiddleKind, Riddle[]>;
@@ -573,7 +592,7 @@ export function buildRiddles(): Record<RiddleKind, Riddle[]> {
     const rand = mulberry32(1009 * (i + 1));
     out[kind] = BUILDERS[kind](rand)
       .filter((d) => d.choices.length === 3 && d.choices.some((c) => c.id === d.answer))
-      .map((d, n) => ({ key: riddleKey(kind, n), kind, ...d }));
+      .map((d, n) => ({ key: riddleKey(kind, n), kind, ...withMore(kind, d) }));
   });
   return out;
 }

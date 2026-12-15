@@ -29,7 +29,7 @@ export default function ChronicleInvite({ world, data, onOpen, onOpenAppendices,
   const teaser = world.chronicleTeaser ? t(world.chronicleTeaser, locale) : '';
   return (
     <section className="wc-invite" aria-labelledby="wc-invite-title">
-      <p className="wc-label">{uiT('world.inviteKicker', locale)}</p>
+      {/* štítek „Kronika“ nad názvem zrušen, název kroniky slovo Kronika vždy nese (2026-12-15, majitel) */}
       <h2 id="wc-invite-title" className="wc-invite__title">
         {t(world.chronicleTitle, locale)}
       </h2>
