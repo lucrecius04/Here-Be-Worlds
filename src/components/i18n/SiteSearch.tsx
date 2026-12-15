@@ -115,6 +115,22 @@ export default function SiteSearch({ base }: Props) {
     buttonRef.current?.focus({ preventScroll: true });
   }, []);
 
+  // Pole hledání jinde na stránce (titulní strana) otevře tenhle panel s tím, co čtenář napsal.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const q = (e as CustomEvent<{ q?: string }>).detail?.q ?? '';
+      setQuery(q);
+      openSearch();
+    };
+    const onPrefetch = () => prefetch();
+    window.addEventListener('hbw:search', onOpen);
+    window.addEventListener('hbw:search-prefetch', onPrefetch);
+    return () => {
+      window.removeEventListener('hbw:search', onOpen);
+      window.removeEventListener('hbw:search-prefetch', onPrefetch);
+    };
+  }, [openSearch, prefetch]);
+
   // `/` nebo Ctrl+K otevře hledání odkudkoli (mimo psaní do pole).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -137,7 +153,14 @@ export default function SiteSearch({ base }: Props) {
   useEffect(() => {
     if (!open) return undefined;
     document.documentElement.classList.add('is-search-open');
-    const frame = requestAnimationFrame(() => inputRef.current?.focus());
+    const frame = requestAnimationFrame(() => {
+      const input = inputRef.current;
+      if (!input) return;
+      input.focus();
+      // přišlo-li hledání s rozepsaným slovem, kurzor patří na jeho konec
+      const end = input.value.length;
+      input.setSelectionRange(end, end);
+    });
     return () => {
       cancelAnimationFrame(frame);
       document.documentElement.classList.remove('is-search-open');

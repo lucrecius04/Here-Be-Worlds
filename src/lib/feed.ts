@@ -3,7 +3,8 @@
  * Skládá se při sestavení z dat, nic se nepíše ručně:
  * - svět: publikovaný (`!draft`), datum = `publishAt` (až přibude postupné odkrývání) nebo `addedAt`;
  * - putování: schválená esej (`approved: true`) s datem `published` ve frontmatteru;
- * - esej z content/essays/: s datem `published` (adresa /<soubor>/).
+ * - esej z content/essays/: s datem `published` (adresa /<soubor>/);
+ * - nová stránka atlasu: ručně v data/meta/site-news.json (jen stránky, které přibyly).
  * Položka s datem v budoucnosti se vynechá: objeví se až v sestavení po tom dni
  * (s plánovaným pravidelným sestavením tak kanál sám ohlásí odkrytý svět).
  * Nový druh obsahu = nový zdroj v `feedItems` se stejným tvarem `FeedItem`.
@@ -14,8 +15,9 @@ import { TRAILS, trailSlug } from './trails';
 import { publishedEssayFor } from './trail-pages';
 import themesData from '../../data/meta/theme-taxonomy.json';
 import { ATLAS_TODAY } from './reveal';
+import siteNews from '../../data/meta/site-news.json';
 
-export type FeedKind = 'world' | 'journey' | 'essay';
+export type FeedKind = 'world' | 'journey' | 'essay' | 'page';
 
 export type FeedItem = {
   /** Trvalý identifikátor položky (nemění se, ani když se změní název). */
@@ -35,6 +37,7 @@ const KIND_LABEL: Record<FeedKind, string> = {
   world: 'Nově zmapováno',
   journey: 'Nové putování',
   essay: 'Esej',
+  page: 'Nová stránka',
 };
 
 const essayFiles = import.meta.glob('../../content/essays/*.md', {
@@ -110,10 +113,29 @@ function essayItems(): FeedItem[] {
     .filter((x): x is FeedItem => x !== null);
 }
 
+function pageItems(): FeedItem[] {
+  return siteNews.pages
+    .filter((p) => isDate(p.date))
+    .map((p) => ({
+      guid: `page:${p.id}`,
+      kind: 'page' as const,
+      title: p.title,
+      description: p.description,
+      path: p.path,
+      date: p.date,
+      categories: ['Nová stránka'],
+    }));
+}
+
+/** Znak nové stránky (site-nav.tsx; `sea` = loď ze znaku). */
+export function pageGlyph(id: string): string | undefined {
+  return siteNews.pages.find((p) => p.id === id)?.glyph;
+}
+
 /** Položky kanálu od nejnovější; `today` = den sestavení (YYYY-MM-DD), budoucí se vynechají. */
 export function feedItems(today: string = ATLAS_TODAY): FeedItem[] {
-  const order: Record<FeedKind, number> = { world: 0, journey: 1, essay: 2 };
-  return [...worldItems(), ...journeyItems(), ...essayItems()]
+  const order: Record<FeedKind, number> = { world: 0, journey: 1, essay: 2, page: 3 };
+  return [...worldItems(), ...journeyItems(), ...essayItems(), ...pageItems()]
     .filter((item) => item.date <= today)
     .sort((a, b) => b.date.localeCompare(a.date) || order[a.kind] - order[b.kind] || a.title.localeCompare(b.title, 'cs'));
 }

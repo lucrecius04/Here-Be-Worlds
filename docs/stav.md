@@ -24,6 +24,8 @@ Dávky podle odpovědí majitele hotové (2026-12-14), úpravy 2026-12-15 také.
 
 ## Úplně nakonec, až po angličtině (majitel 2026-12-14)
 
+- **Počítadlo návštěv a odběr e-mailem (2026-12-15, závěrečný rozbor titulní strany).** Kód je hotový a vypnutý v `src/lib/site-config.ts`. Majitel založí účet na goatcounter.com (zdarma, bez cookies, bez lišty se souhlasem) a dá kód webu do `GOATCOUNTER`; účet na buttondown.com (odběr s potvrzením e-mailem, napojení na RSS) a uživatelské jméno do `BUTTONDOWN`. Pak: vyzkoušet odběr, doplnit větu o odběru a počítadle do zásad na Kontaktu (`contact.privacy`) a zvážit pole odběru i v patičce a na O atlasu. Odběr jde zatím vidět jen s `?navrh`.
+
 - **Odesílání Kontaktu.** Formulář zatím nic neodesílá, ale po kliknutí ukáže „Zpráva byla úspěšně odeslána“ (majitel 2026-12-14: plně funkční to bude, až to půjde ven). Před spuštěním: služba pro formuláře (Web3Forms nebo Formspree, klíč založí majitel na svůj e-mail), doplnit `CONTACT_ENDPOINT` a `CONTACT_KEY` v `ContactPage.tsx`, vyzkoušet odeslání i chybu a upravit větu o e-mailu (`contact.privacy`): zpráva půjde přes server té služby. Ostatní body rozboru Kontaktu jsou hotové (2026-12-14).
 - **Registrace webu.** Majitel 2026-12-14: „musíme i registrovat stránku webovou“. Upřesnit, co všechno: vlastní doména místo `lucrecius04.github.io/Here-Be-Worlds` (pak `HBW_SITE`, `HBW_BASE`, soubor `CNAME`, přegenerovat karty pro sdílení kvůli adrese), přihlášení do Google Search Console a Seznam Webmaster. Web zatím nemá `sitemap.xml` ani `robots.txt` (doplnit, např. `@astrojs/sitemap`, jinak ručně; drafty, náhledy a `noindex` stránky vynechat).
 

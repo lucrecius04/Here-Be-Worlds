@@ -26,6 +26,7 @@ const {
 } = Astro.props;
 import { withBase } from '../lib/base-url';
 import { uiT } from '../lib/i18n';
+import { GOATCOUNTER } from '../lib/site-config';
 
 const base = import.meta.env.BASE_URL;
 // Jeden oddělovač názvu webu v titulku (2026-12-14): „Stránka — Here Be Worlds“.
@@ -113,6 +114,10 @@ const published = worlds
         });
       })();
     </script>
+    {/* počítadlo návštěv bez cookies (GoatCounter); zapne se kódem webu v site-config.ts, náhledy (noindex) se nepočítají */}
+    {GOATCOUNTER && !noindex ? (
+      <script is:inline async data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`} src="https://gc.zgo.at/count.js" />
+    ) : null}
   </head>
   <body>
     <a class="skip-link" href="#obsah" data-en={uiT('nav.skip', 'en')}>{uiT('nav.skip', 'cs')}</a>

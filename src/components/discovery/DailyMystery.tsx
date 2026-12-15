@@ -49,6 +49,15 @@ function storedPick(day: number, riddle: Riddle): string | null {
   return riddle.choices.some((c) => c.id === id) ? id : null;
 }
 
+/** Posledních sedm dní hádanky (od nejstaršího): true uhodnuto, false vedle, null nehráno nebo bez záznamu. */
+function weekOf(day: number): (boolean | null)[] {
+  const answers = readAnswers();
+  return Array.from({ length: 7 }, (_, k) => {
+    const ok = answers[String(day - 6 + k)]?.split('|')[2];
+    return ok === '1' ? true : ok === '0' ? false : null;
+  });
+}
+
 const loaded = new Map<string, Promise<Riddle | null>>();
 
 function fetchRiddle(base: string, key: string): Promise<Riddle | null> {
@@ -83,6 +92,8 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
   const [riddle, setRiddle] = useState<Riddle | null>(null);
   const [failed, setFailed] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
+  const [week, setWeek] = useState<(boolean | null)[]>([]);
+  const todayNumber = dayNumber(today);
   const viewDate = offset === 0 ? today : addDays(today, offset);
   const day = dayNumber(viewDate);
   const featuredId = catalog.length > 0 ? catalog[featuredWorldIndex(catalog.length, viewDate)]?.id : undefined;
@@ -95,6 +106,7 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
       setRiddle(next);
       setFailed(!next);
       setPicked(next ? storedPick(day, next) : null);
+      setWeek(weekOf(todayNumber));
     });
     return () => {
       live = false;
@@ -112,8 +124,12 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
   const pick = (id: string) => {
     if (!riddle) return;
     setPicked(id);
-    saveAnswer(day, `${riddle.key}|${id}`);
+    // třetí část záznamu = uhodnuto (1) nebo ne (0), pro řádek posledních sedmi dní
+    saveAnswer(day, `${riddle.key}|${id}|${id === riddle.answer ? 1 : 0}`);
+    setWeek(weekOf(todayNumber));
   };
+  const played = week.filter((v) => v !== null).length;
+  const won = week.filter((v) => v === true).length;
 
   return (
     <section className="hp-mystery" aria-label={uiT('home.dailyMystery', locale)} aria-busy={!riddle}>
@@ -236,6 +252,17 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
               );
             })}
           </div>
+          {answered && played >= 2 ? (
+            // série posledních sedmi dní (závěrečný rozbor titulní strany 2026-12-15); bez sdílení (majitel)
+            <p className="hp-mystery__week">
+              <span className="hp-mystery__week-days" aria-hidden="true">
+                {week.map((v, k) => (
+                  <i key={k} className={v === true ? 'is-won' : v === false ? 'is-lost' : undefined} />
+                ))}
+              </span>
+              {uiT('home.mysteryWeek', locale).replace('{won}', String(won)).replace('{lost}', String(played - won))}
+            </p>
+          ) : null}
           {answered && riddle.more ? (
             <p className="hp-mystery__more">
               <a href={withBase(base, riddle.more.href)}>{t(riddle.more.label, locale)}</a>

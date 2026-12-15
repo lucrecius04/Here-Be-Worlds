@@ -25,7 +25,7 @@ type Stats = {
   memory: { cs: [string, string]; en: [string, string] };
 };
 
-type News = { kind: 'world' | 'journey' | 'essay'; title: string; path: string; date: string };
+type News = { kind: 'world' | 'journey' | 'essay' | 'page'; title: string; path: string; date: string };
 
 type Props = {
   base: string;
@@ -128,7 +128,7 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
     },
   ];
 
-  const newsKind = { world: 'about.newsWorld', journey: 'about.newsJourney', essay: 'about.newsEssay' } as const;
+  const newsKind = { world: 'about.newsWorld', journey: 'about.newsJourney', essay: 'about.newsEssay', page: 'about.newsPage' } as const;
 
   return (
     <article className="doc about-page">

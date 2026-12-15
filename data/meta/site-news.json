@@ -1,0 +1,53 @@
+{
+  "_note": "Nové stránky atlasu v kanálu novinek (RSS a Nově v atlasu na titulní straně). Jen stránky, které na webu přibyly, ne úpravy stávajících. glyph = znak pohledu ze site-nav.tsx (archetypes, themes, deep, triads, poetics, map) nebo sea pro Moře světů.",
+  "pages": [
+    {
+      "id": "archetypy",
+      "title": "Archetypy světů",
+      "description": "Sedm archetypů vedle sebe: souřadnice, charakter, paměť světů a příbuznost mezi nimi.",
+      "path": "/archetypy/",
+      "date": "2026-12-13",
+      "glyph": "archetypes"
+    },
+    {
+      "id": "more-svetu",
+      "title": "Moře světů",
+      "description": "Mapa, na které je každý svět ostrovem a každé putování plavbou.",
+      "path": "/more-svetu/",
+      "date": "2026-11-29",
+      "glyph": "sea"
+    },
+    {
+      "id": "poetika-svetu",
+      "title": "Poetika světů",
+      "description": "Čím herní světy vyprávějí: nástroje vyprávění v šesti kruzích, od slova k hráči.",
+      "path": "/poetika-svetu/",
+      "date": "2026-11-25",
+      "glyph": "poetics"
+    },
+    {
+      "id": "hlubina-casu",
+      "title": "Hlubina času",
+      "description": "Jak hluboko do minulosti sahá paměť každého světa, od jedenácti dní po miliardu let.",
+      "path": "/hlubina-casu/",
+      "date": "2026-11-24",
+      "glyph": "deep"
+    },
+    {
+      "id": "temata",
+      "title": "Témata",
+      "description": "Dvacet témat, která se herními světy táhnou, a kde se potkávají.",
+      "path": "/temata/",
+      "date": "2026-11-24",
+      "glyph": "themes"
+    },
+    {
+      "id": "galerie-triad",
+      "title": "Galerie triád",
+      "description": "Prvotní hříchy, ústřední dilemata a hlavní tajemství všech světů na jednom místě.",
+      "path": "/galerie-triad/",
+      "date": "2026-11-24",
+      "glyph": "triads"
+    }
+  ]
+}
