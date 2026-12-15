@@ -4788,3 +4788,38 @@ html[data-theme='dark'] .hp-find__list {
     padding-top: 2rem;
   }
 }
+
+/* ---------- Telefon: první obrazovka podle zkoušky C (2026-12-15 večer, majitel vybral C pro telefon) ----------
+   Nadpis a první věta úvodu na střed, bez výzvy Vydat se na putování (Putování dne je hned pod Mořem), pod nimi
+   pole hledání a řádek Náhodný svět / O atlasu, Moře začíná hned pod tím. Počítač zatím beze změny. */
+@media (max-width: 720px) {
+  .hp-hero {
+    padding-top: 2rem;
+    text-align: center;
+  }
+
+  .hp-hero__main,
+  .hp-hero__side {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .hp-hero__lead-rest,
+  .hp-hero__actions {
+    display: none;
+  }
+
+  .hp-hero__lead {
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  .hp-hero__quiet {
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .hp-night .hs {
+    margin-top: 0;
+  }
+}

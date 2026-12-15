@@ -224,7 +224,21 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             </h1>
           </div>
           <div className="hp-hero__side">
-            <p className="hp-hero__lead">{uiT('home2.lead', locale)}</p>
+            {/* na telefonu jen první věta (2026-12-15 večer, majitel vybral podobu C: nápis a hledání na střed) */}
+            {(() => {
+              const lead = uiT('home2.lead', locale);
+              const cut = lead.search(/(?<=\.)\s/);
+              return (
+                <p className="hp-hero__lead">
+                  {cut < 0 ? lead : (
+                    <>
+                      <span className="hp-hero__lead-first">{lead.slice(0, cut)}</span>
+                      <span className="hp-hero__lead-rest">{lead.slice(cut)}</span>
+                    </>
+                  )}
+                </p>
+              );
+            })()}
             {/* Hlavní výzva (2026-12-15 večer, majitel vybral B): otázka eseje dnešního putování, velký nápis a „Dnes: …“.
                 Ostrovy s lodí opakovaly Moře světů hned pod úvodem. */}
             <div className="hp-hero__actions">
