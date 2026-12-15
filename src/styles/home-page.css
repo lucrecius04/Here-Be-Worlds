@@ -3427,3 +3427,60 @@ html[data-theme='dark'] .compass__pick {
     border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='17' viewBox='0 0 8 17'%3E%3Crect y='5.5' width='8' height='1' fill='%23f4f2ee' fill-opacity='.6'/%3E%3Crect y='10.5' width='8' height='1' fill='%23f4f2ee' fill-opacity='.6'/%3E%3C/svg%3E") 8 0 8 0 / 8px 0 / 0 50vw round;
   }
 }
+
+/* Jak je atlas postavený: Atlas a Srovnání, Putování a Moře světů jako rovnocenné dvojice (2026-12-15, majitel:
+   hlavní odkaz a tečkovaný pododkaz vypadaly jako dva různé formáty). Každá položka = název Brygadou a pod ním
+   krátká věta. */
+.hp-plan__pair {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.hp-plan__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.hp-plan__name:hover,
+.hp-plan__name:focus-visible {
+  color: var(--color-accent);
+}
+
+.hp-plan__desc {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 720px) {
+  .hp-plan .hp-plan__col {
+    display: block;
+  }
+
+  .hp-plan .hp-plan__col .hp-plan__label {
+    display: block;
+  }
+
+  .hp-plan__pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.25rem;
+    margin-top: 0.35rem;
+  }
+
+  .hp-plan__name {
+    font-size: 1.25rem;
+  }
+
+  .hp-plan__desc {
+    font-size: 0.9375rem;
+  }
+}

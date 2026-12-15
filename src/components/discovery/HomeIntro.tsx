@@ -473,28 +473,38 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           <h2 className="hp-plan__title" id="hp-plan-h">
             {uiT('home2.planTitle', locale)}
           </h2>
-          <div className="hp-plan__col">
-            <p className="hp-plan__label">{uiT('home2.planWorldsLabel', locale)}</p>
-            <a className="hp-plan__main" href={withBase(base, '/atlas/')}>
-              {uiT('nav.atlas', locale)}
-            </a>
-            <p className="hp-plan__text">
-              {uiT('home2.planWorlds', locale).replace('{n}', String(worlds.filter((w) => !w.draft).length))}
-            </p>
-            <a className="hp-plan__sub" href={withBase(base, '/compare/')}>
-              {uiT('nav.compare', locale)}
-            </a>
-          </div>
-          <div className="hp-plan__col">
-            <p className="hp-plan__label">{uiT('home2.planReadLabel', locale)}</p>
-            <a className="hp-plan__main" href={withBase(base, '/putovani/')}>
-              {uiT('nav.trails', locale)}
-            </a>
-            <p className="hp-plan__text">{uiT('home2.planRead', locale).replace('{n}', String(TRAILS.length))}</p>
-            <a className="hp-plan__sub" href={withBase(base, '/more-svetu/')}>
-              {uiT('nav.sea', locale)}
-            </a>
-          </div>
+          {/* Světy a Čtení napříč: dvě rovnocenné položky se stejnou podobou (2026-12-15, majitel: Atlas
+              a Srovnání patří do stejného oddílu, tak ať nejsou každý jinak) */}
+          {[
+            {
+              label: 'home2.planWorldsLabel',
+              items: [
+                { to: '/atlas/', name: 'nav.atlas', desc: 'home2.planAtlas', n: worlds.filter((w) => !w.draft).length },
+                { to: '/compare/', name: 'nav.compare', desc: 'home2.planCompare' },
+              ],
+            },
+            {
+              label: 'home2.planReadLabel',
+              items: [
+                { to: '/putovani/', name: 'nav.trails', desc: 'home2.planTrails', n: TRAILS.length },
+                { to: '/more-svetu/', name: 'nav.sea', desc: 'home2.planSea' },
+              ],
+            },
+          ].map((col) => (
+            <div className="hp-plan__col" key={col.label}>
+              <p className="hp-plan__label">{uiT(col.label, locale)}</p>
+              <ul className="hp-plan__pair">
+                {col.items.map((item) => (
+                  <li key={item.to}>
+                    <a className="hp-plan__name" href={withBase(base, item.to)}>
+                      {uiT(item.name, locale)}
+                    </a>
+                    <p className="hp-plan__desc">{uiT(item.desc, locale).replace('{n}', String(item.n ?? ''))}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
           <div className="hp-plan__col">
             <p className="hp-plan__label">{uiT('home2.planViewsLabel', locale)}</p>
             <ul className="hp-plan__views">
