@@ -121,7 +121,9 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   // Obloha je od 2026-12-08 skrytá (majitel: jeden jazyk, svět je všude ostrov); `?obloha` ji ukáže pro srovnání.
   const [showSky, setShowSky] = useState(false);
   // Zkouška první obrazovky (2026-12-15 večer, majitel): ?uvod=a|b|c, jen v prohlížeči toho, kdo ho zapne.
-  const [intro, setIntro] = useState<'' | 'a' | 'b' | 'c'>('');
+  // Od 2026-12-15 večer platí podoba C (nápis a hledání na střed) na počítači i telefonu; zkouška `?uvod=a|b`
+  // ukáže ostatní podoby, `?uvod=puvodni` dřívější úvod s výzvou Vydat se na putování.
+  const [intro, setIntro] = useState<'' | 'a' | 'b' | 'c'>('c');
 
   // Popsané světy se po skupinkách střídají pořád; stojí jen při rozsvíceném souhvězdí (kurzor na
   // názvu archetypu), na kartě v pozadí a u čtenáře, který nechce pohyb. Na úzkém a dotykovém
@@ -141,6 +143,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
     setToday(now);
     const uvod = new URLSearchParams(window.location.search).get('uvod');
     if (uvod === 'a' || uvod === 'b' || uvod === 'c') setIntro(uvod);
+    else if (uvod === 'puvodni') setIntro('');
     const daily = new Set(dailyTrails(dayNumber(now)).map((tr) => tr.id));
     const pool = TRAILS.filter((tr) => !daily.has(tr.id)).map((tr) => tr.id);
     for (let i = pool.length - 1; i > 0; i -= 1) {
