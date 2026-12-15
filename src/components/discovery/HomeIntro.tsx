@@ -205,9 +205,9 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
       : '\u00a0';
   // na telefonu kratší znění, aby se řádek vešel nejvýš na dva řádky (majitel 2026-12-15)
   const todayLine = (
-    <p className="hp-today" aria-live="off">
-      <span className="hp-today__long">{todayParts('home2.todayLine')}</span>
-      <span className="hp-today__short">{todayParts('home2.todayLineShort')}</span>
+    <p className="hp-liveline" aria-live="off">
+      <span className="hp-liveline__long">{todayParts('home2.todayLine')}</span>
+      <span className="hp-liveline__short">{todayParts('home2.todayLineShort')}</span>
     </p>
   );
   const tagline = (info?: JourneyInfo, descKey?: string) =>

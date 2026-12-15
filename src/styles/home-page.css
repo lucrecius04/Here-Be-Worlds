@@ -4828,14 +4828,14 @@ html[data-theme='dark'] .hp-find__list {
    „Dnes je Světem dne … a loď na Moři světů pluje po putování ….“ Tichá věta místo další výzvy: web je každý den
    jiný. Na telefonu (podoba C) a ve zkoušce první obrazovky; na počítači výchozí úvod má výzvu se stejným putováním,
    tam se řádek neukazuje. */
-.hp-today {
+.hp-liveline {
   margin: 1.1rem 0 0;
   font: italic 400 1.02rem/1.5 var(--font-text);
   color: rgb(244 242 238 / 0.72);
   text-wrap: balance;
 }
 
-.hp-today a {
+.hp-liveline a {
   font-family: var(--font-display);
   font-weight: 500;
   color: #f4f2ee;
@@ -4845,26 +4845,26 @@ html[data-theme='dark'] .hp-find__list {
   transition: background-size 0.18s ease;
 }
 
-.hp-today a:hover,
-.hp-today a:focus-visible {
+.hp-liveline a:hover,
+.hp-liveline a:focus-visible {
   background-size: 100% 2px;
 }
 
-.hp-hero > .hp-wrap .hp-today,
-.hp-hero .hp-today {
+.hp-hero > .hp-wrap .hp-liveline,
+.hp-hero .hp-liveline {
   display: none;
 }
 
-.hp-cover .hp-today {
+.hp-cover .hp-liveline {
   display: block;
 }
 
-.hp-cover--c .hp-today {
+.hp-cover--c .hp-liveline {
   text-align: center;
 }
 
 @media (max-width: 720px) {
-  .hp-hero .hp-today {
+  .hp-hero .hp-liveline {
     display: block;
     max-width: 22rem;
     margin: 1rem auto 0;
@@ -4874,21 +4874,21 @@ html[data-theme='dark'] .hp-find__list {
 }
 
 /* Živý řádek na telefonu: kratší znění, nejvýš dva řádky (majitel 2026-12-15) */
-.hp-today__short {
+.hp-liveline__short {
   display: none;
 }
 
 @media (max-width: 720px) {
-  .hp-today__long {
+  .hp-liveline__long {
     display: none;
   }
 
-  .hp-today__short {
+  .hp-liveline__short {
     display: inline;
   }
 
-  .hp-hero .hp-today,
-  .hp-cover .hp-today {
+  .hp-hero .hp-liveline,
+  .hp-cover .hp-liveline {
     max-width: none;
     margin-top: 0.85rem;
     font-size: 0.9rem;
