@@ -971,6 +971,10 @@ html.hs-intro .hs-beam {
 /* ---------- Putování dne pluje s lodí (2026-12-15 večer, majitel) ----------
    Štítek pod lodí: kurzíva jako poznámky kartografa, krémově s okrajem v barvě moře, při najetí zlatě.
    Na telefonu není (mapa se posouvá do stran a štítky značek jsou schované), tam zůstává živý řádek nad mapou. */
+.hs-ship-label {
+  pointer-events: auto;
+}
+
 .hs-ship-label__text {
   font-family: var(--font-label);
   font-style: italic;
