@@ -189,6 +189,23 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   const startWorlds = START_WORLDS.map((id) => byId.get(id)).filter((w): w is World => Boolean(w));
   // Putování, po kterém loď popluje zítra (jen v prohlížeči, den se zná až tam).
   const tomorrowTrail = today ? dailyTrails(dayNumber(today) + 1)[0] : undefined;
+  // Živý řádek pod hledáním (2026-12-15 večer, majitel: „toto můžeš zkusit“): Svět dne a putování, po kterém
+  // dnes pluje loď. Den se zná až v prohlížeči, do té doby řádek drží místo prázdný.
+  const todayLine = (
+    <p className="hp-today" aria-live="off">
+      {featured && featuredTrail && today
+        ? uiT('home2.todayLine', locale).split(/(\{world\}|\{trail\})/).map((part, i) =>
+            part === '{world}' ? (
+              <a key={i} href={withBase(base, `/worlds/${featured.id}/`)}>{t(featured.gameTitle, locale)}</a>
+            ) : part === '{trail}' ? (
+              <a key={i} href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}>{uiT(featuredTrail.trail.nameKey, locale)}</a>
+            ) : (
+              part
+            ),
+          )
+        : '\u00a0'}
+    </p>
+  );
   const tagline = (info?: JourneyInfo, descKey?: string) =>
     locale === 'cs' && info?.tagline ? info.tagline : descKey ? uiT(descKey, locale) : '';
 
@@ -198,6 +215,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
         {intro ? (
           <IntroCover
             variant={intro}
+            todayLine={todayLine}
             title={<>{titleA}{titleEm}{titleB}</>}
             lead={uiT('home2.lead', locale)}
             find={<HeroFind locale={locale} examples={FIND_EXAMPLES[locale] ?? FIND_EXAMPLES.cs} base={base} />}
@@ -266,6 +284,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                 {uiT('footer.aboutProject', locale)}
               </a>
             </div>
+            {todayLine}
           </div>
         </div>
         )}
@@ -1065,9 +1084,10 @@ function Shelf({
  * Výzva Vydat se na putování ve všech chybí (Putování dne je hned pod Mořem).
  */
 function IntroCover({
-  variant, title, lead, find, random, onRandom, about, aboutHref, world, image, chapterName, hue, worldHref, locale,
+  variant, title, lead, find, random, onRandom, about, aboutHref, world, image, chapterName, hue, worldHref, locale, todayLine,
 }: {
   variant: 'a' | 'b' | 'c';
+  todayLine: ReactNode;
   title: ReactNode;
   lead: string;
   find: ReactNode;
@@ -1118,7 +1138,7 @@ function IntroCover({
           <div className="hp-cover__world is-empty" aria-hidden="true" />
         )
       ) : (
-        <div className="hp-cover__find">{find}{links}</div>
+        <div className="hp-cover__find">{find}{links}{todayLine}</div>
       )}
     </div>
   );

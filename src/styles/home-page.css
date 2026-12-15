@@ -4823,3 +4823,52 @@ html[data-theme='dark'] .hp-find__list {
     margin-top: 0;
   }
 }
+
+/* ---------- Živý řádek pod hledáním (2026-12-15 večer) ----------
+   „Dnes je Světem dne … a loď na Moři světů pluje po putování ….“ Tichá věta místo další výzvy: web je každý den
+   jiný. Na telefonu (podoba C) a ve zkoušce první obrazovky; na počítači výchozí úvod má výzvu se stejným putováním,
+   tam se řádek neukazuje. */
+.hp-today {
+  margin: 1.1rem 0 0;
+  font: italic 400 1.02rem/1.5 var(--font-text);
+  color: rgb(244 242 238 / 0.72);
+  text-wrap: balance;
+}
+
+.hp-today a {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: #f4f2ee;
+  text-decoration: none;
+  padding-bottom: 1px;
+  background: linear-gradient(var(--mark-glow, #c9a24a), var(--mark-glow, #c9a24a)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.18s ease;
+}
+
+.hp-today a:hover,
+.hp-today a:focus-visible {
+  background-size: 100% 2px;
+}
+
+.hp-hero > .hp-wrap .hp-today,
+.hp-hero .hp-today {
+  display: none;
+}
+
+.hp-cover .hp-today {
+  display: block;
+}
+
+.hp-cover--c .hp-today {
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .hp-hero .hp-today {
+    display: block;
+    max-width: 22rem;
+    margin: 1rem auto 0;
+    font-size: 0.98rem;
+    text-align: center;
+  }
+}
