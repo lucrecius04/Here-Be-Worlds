@@ -27,12 +27,12 @@ function readAnswers(): Record<string, string> {
   }
 }
 
-function saveAnswer(day: number, value: string) {
+function saveAnswer(day: number, value: string, today: number) {
   try {
     const answers = { ...readAnswers(), [String(day)]: value };
     const recent = Object.keys(answers)
       .map(Number)
-      .filter((key) => key >= day - 7)
+      .filter((key) => key >= today - 7)
       .reduce<Record<string, string>>((acc, key) => ({ ...acc, [String(key)]: answers[String(key)] }), {});
     localStorage.setItem(STORAGE_KEY, JSON.stringify(recent));
   } catch {
@@ -48,6 +48,9 @@ function storedPick(day: number, riddle: Riddle): string | null {
   if (key !== null && key !== riddle.key) return null;
   return riddle.choices.some((c) => c.id === id) ? id : null;
 }
+
+/** Kolik dní nazpět jde hádanky ještě odkliknout (dnešek je nula). */
+const DAYS_BACK = 6;
 
 /** Posledních sedm dní hádanky (od nejstaršího): true uhodnuto, false vedle, null nehráno nebo bez záznamu. */
 function weekOf(day: number): (boolean | null)[] {
@@ -88,13 +91,14 @@ const hue = (accent: { light: string; dark: string }) =>
   ({ '--hm-hue-l': accent.light, '--hm-hue-d': accent.dark }) as CSSProperties;
 
 export default function DailyMystery({ catalog, counts, locale, base, today }: Props) {
-  const [offset, setOffset] = useState<0 | -1>(0);
+  const [offset, setOffset] = useState(0);
   const [riddle, setRiddle] = useState<Riddle | null>(null);
   const [failed, setFailed] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [week, setWeek] = useState<(boolean | null)[]>([]);
   const todayNumber = dayNumber(today);
   const viewDate = offset === 0 ? today : addDays(today, offset);
+  const weekday = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'cs-CZ', { weekday: 'short' });
   const day = dayNumber(viewDate);
   const featuredId = catalog.length > 0 ? catalog[featuredWorldIndex(catalog.length, viewDate)]?.id : undefined;
 
@@ -125,7 +129,7 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
     if (!riddle) return;
     setPicked(id);
     // třetí část záznamu = uhodnuto (1) nebo ne (0), pro řádek posledních sedmi dní
-    saveAnswer(day, `${riddle.key}|${id}|${id === riddle.answer ? 1 : 0}`);
+    saveAnswer(day, `${riddle.key}|${id}|${id === riddle.answer ? 1 : 0}`, todayNumber);
     setWeek(weekOf(todayNumber));
   };
   const played = week.filter((v) => v !== null).length;
@@ -137,14 +141,28 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
         <p className="hp-kicker">
           {uiT('home.dailyMystery', locale)} · {kickerDate}
         </p>
-        <p className="hp-mystery__nav">
-          <button type="button" className="hp-mystery__nav-btn" disabled={offset === -1} onClick={() => setOffset(-1)}>
-            {uiT('home.mysteryYesterday', locale)}
-          </button>
-          <span aria-hidden="true">|</span>
-          <button type="button" className="hp-mystery__nav-btn" disabled={offset === 0} onClick={() => setOffset(0)}>
-            {uiT('home.mysteryToday', locale)}
-          </button>
+        {/* hádanky posledních sedmi dní jdou odkliknout nazpátek (majitel 2026-12-15); u dne zlatá tečka
+            = uhodnuto, prázdný kroužek = vedle */}
+        <p className="hp-mystery__days" role="group" aria-label={uiT('home.mysteryDays', locale)}>
+          {Array.from({ length: DAYS_BACK + 1 }, (_, k) => {
+            const off = k - DAYS_BACK;
+            const date = addDays(today, off);
+            const state = week[k];
+            const name = off === 0 ? uiT('home.mysteryTodayShort', locale) : weekday.format(date).replace('.', '');
+            return (
+              <button
+                key={off}
+                type="button"
+                className={`hp-mystery__day${off === offset ? ' is-on' : ''}${state === true ? ' is-won' : state === false ? ' is-lost' : ''}`}
+                aria-pressed={off === offset}
+                title={formatMysteryKicker(date, locale)}
+                onClick={() => setOffset(off)}
+              >
+                <i aria-hidden="true" />
+                {name}
+              </button>
+            );
+          })}
         </p>
       </div>
       {!riddle ? (
@@ -253,13 +271,8 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
             })}
           </div>
           {answered && played >= 2 ? (
-            // série posledních sedmi dní (závěrečný rozbor titulní strany 2026-12-15); bez sdílení (majitel)
+            // série posledních sedmi dní (závěrečný rozbor titulní strany 2026-12-15); tečky dní jsou nahoře u dní
             <p className="hp-mystery__week">
-              <span className="hp-mystery__week-days" aria-hidden="true">
-                {week.map((v, k) => (
-                  <i key={k} className={v === true ? 'is-won' : v === false ? 'is-lost' : undefined} />
-                ))}
-              </span>
               {uiT('home.mysteryWeek', locale).replace('{won}', String(won)).replace('{lost}', String(played - won))}
             </p>
           ) : null}

@@ -27,6 +27,8 @@ const chapterCards = chapters.map((c) => ({
   thesis: c.thesis,
   accent: c.accent,
   count: worlds.filter((w) => w.chapterId === c.id && !w.draft).length,
+  // i světy, které se teprve odkryjí: polička z nich skládá řádky, aby se s odkrýváním nepřeskupovala
+  total: worlds.filter((w) => w.chapterId === c.id && (!w.draft || scheduledWorlds.some((s) => s.id === w.id))).length,
 }));
 
 const published = worlds.filter((world) => !world.draft);
@@ -88,6 +90,8 @@ const news = feedItems()
       kindOrder[a.kind] - kindOrder[b.kind] ||
       (worldNumber.get(b.guid.slice(6)) ?? 0) - (worldNumber.get(a.guid.slice(6)) ?? 0),
   )
+  // nové stránky atlasu nejvýš jednou: novinky mají nést hlavně světy, putování a eseje (majitel 2026-12-15)
+  .filter((item, i, all) => item.kind !== 'page' || all.findIndex((x) => x.kind === 'page') === i)
   .slice(0, 3)
   .map((item) => {
     const id = item.guid.split(':')[1];

@@ -26,6 +26,8 @@ export type ChapterCardData = {
   thesis: LocalizedString;
   accent: { light: string; dark: string };
   count: number;
+  /** Počet světů i s těmi, které se teprve odkryjí (rozložení poličky). */
+  total?: number;
 };
 
 export type JourneyInfo = {
@@ -218,7 +220,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             </p>
             <div className="hp-hero__quiet">
               {/* hledání místo odkazu Otevřít atlas (2026-12-15, závěrečný rozbor): víc tlačítek nepřibylo */}
-              <HeroFind locale={locale} examples={FIND_EXAMPLES[locale] ?? FIND_EXAMPLES.cs} />
+              <HeroFind locale={locale} examples={FIND_EXAMPLES[locale] ?? FIND_EXAMPLES.cs} base={base} />
               <button type="button" className="hp-hero__random" onClick={openRandom}>
                 {/* zlatá tečka jako bóje a lucerna na Moři světů */}
                 <span className="hp-hero__random-star" aria-hidden="true" />
@@ -887,6 +889,28 @@ function NewsRow({
 
 /** Zmapované světy jako polička: archetyp nad řadou kreseb; najetí ukáže jádro ve lístku nad kresbou,
     takže se nic nepřeskládá (2026-12-15, majitel: text pod archetypem poskakoval). */
+
+/** Kolik kreseb se na počítači vejde na jeden řádek poličky; dva archetypy stojí vedle sebe, když se vejdou. */
+const SHELF_LINE = 10;
+
+/**
+ * Řádky poličky (2026-12-15, majitel: s přibývajícími světy se polička nesmí přeskupovat).
+ * Archetypy jdou v pořadí atlasu; dva sousední stojí na řádku vedle sebe, když se jejich světy vejdou.
+ * Počítá se se všemi světy včetně těch, které se teprve odkryjí (`total`), takže dvojice i šířky řádků
+ * zůstanou stejné od prvního dne a nové světy jen doplňují místo.
+ */
+function shelfLines(chapters: ChapterCardData[]): ChapterCardData[][] {
+  const size = (c: ChapterCardData) => Math.max(c.count, c.total ?? 0);
+  const lines: ChapterCardData[][] = [];
+  for (const c of chapters) {
+    if (size(c) === 0) continue;
+    const last = lines[lines.length - 1];
+    if (last && last.length === 1 && size(last[0]) + size(c) <= SHELF_LINE) last.push(c);
+    else lines.push([c]);
+  }
+  return lines;
+}
+
 function Shelf({
   chapters,
   worlds,
@@ -917,7 +941,9 @@ function Shelf({
   const tipChapter = tipWorld ? chapters.find((c) => c.id === tipWorld.chapterId) : undefined;
   return (
     <div className="hp-shelf" ref={boxRef} onMouseLeave={() => setTip(null)}>
-      {chapters.map((chapter) => {
+      {shelfLines(chapters).map((line) => (
+        <div key={line.map((c) => c.id).join('+')} className={`hp-shelf__line${line.length > 1 ? ' is-pair' : ''}`}>
+      {line.map((chapter) => {
         const items = worlds
           .filter((w) => w.chapterId === chapter.id)
           .sort((a, b) => t(a.gameTitle, locale).localeCompare(t(b.gameTitle, locale), 'cs'));
@@ -927,7 +953,7 @@ function Shelf({
             key={chapter.id}
             id={`rejstrik-${chapter.id}`}
             className="hp-shelf__row"
-            style={{ ...hueVars(chapter.accent), '--n': items.length } as CSSProperties}
+            style={{ ...hueVars(chapter.accent), '--n': Math.max(items.length, chapter.total ?? 0) } as CSSProperties}
           >
             <p className="hp-shelf__head">
               <a className="hp-shelf__name" href={withBase(base, `/chapters/${chapter.id}/`)}>
@@ -963,6 +989,8 @@ function Shelf({
           </div>
         );
       })}
+        </div>
+      ))}
       {tip && tipWorld ? (
         <div
           className={`hp-shelf__tip is-night${tip.below ? ' is-below' : ''}`}

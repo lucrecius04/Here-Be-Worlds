@@ -162,6 +162,7 @@ export const ui: Record<Locale, UiTree> = {
       signupError: 'Tohle nevypadá jako e-mailová adresa.',
       signupDone: 'Díky. Na {email} ti přijde e-mail, ve kterém odběr potvrdíš.',
       findExample: 'Hledej třeba {q}',
+      findAll: 'Všechny výsledky pro „{q}“, i v textech kronik a esejí',
       random: 'Náhodný svět',
       skyAria: 'Obloha světů: každá hvězda je jeden svět, souhvězdí jsou archetypy',
       latest: 'Nově zmapováno',
@@ -721,6 +722,8 @@ export const ui: Record<Locale, UiTree> = {
       mysteryYesterday: '‹ Včerejší hádanka',
       mysteryWeek: 'Za posledních sedm dní: {won} uhodnuto, {lost} vedle',
       mysteryToday: 'Dnešní ›',
+      mysteryTodayShort: 'dnes',
+      mysteryDays: 'Hádanky posledních sedmi dní',
       compassToggle: 'Hledat podle vlastních souřadnic',
       compassTitle: 'Tvůj otisk světa',
       compassLead:
@@ -1836,6 +1839,7 @@ Ber prosím tento atlas jako skromnou poctu všem scenáristům, designérům a 
       signupError: 'That does not look like an e-mail address.',
       signupDone: 'Thanks. We sent a confirmation e-mail to {email}.',
       findExample: 'Try {q}',
+      findAll: 'All results for “{q}”, including chronicles and essays',
       random: 'Random world',
       skyAria: 'Sky of worlds: every star is one world, constellations are archetypes',
       latest: 'Newly mapped',
@@ -2394,6 +2398,8 @@ Ber prosím tento atlas jako skromnou poctu všem scenáristům, designérům a 
       mysteryYesterday: '‹ Yesterday’s mystery',
       mysteryWeek: 'Last seven days: {won} solved, {lost} missed',
       mysteryToday: 'Today ›',
+      mysteryTodayShort: 'today',
+      mysteryDays: 'Mysteries of the last seven days',
       compassToggle: 'Search by your own coordinates',
       compassTitle: 'Your world imprint',
       compassLead:

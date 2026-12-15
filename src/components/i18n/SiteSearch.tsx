@@ -4,9 +4,9 @@ import { useLocale } from '../../lib/locale-store';
 import { uiT, worldsCountLabel, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import { readReaderDesk } from '../../lib/reader-desk';
+import { loadSiteIndex as loadIndex } from '../../lib/site-search-load';
 import {
   comparePair,
-  createSiteIndex,
   matchRanges,
   searchSite,
   type SearchEntry,
@@ -20,24 +20,6 @@ const TEXT_LIMIT = 5;
 const TEXT_MAX = 30;
 
 type Props = { base: string };
-
-/** Rejstřík se načte jednou za návštěvu stránky, poprvé při najetí na lupu nebo jejím otevření. */
-let indexPromise: Promise<{ index: SiteIndex; entries: SearchEntry[] }> | null = null;
-function loadIndex(base: string) {
-  if (!indexPromise) {
-    indexPromise = fetch(withBase(base, '/search-index.json'))
-      .then((r) => {
-        if (!r.ok) throw new Error(String(r.status));
-        return r.json() as Promise<SearchEntry[]>;
-      })
-      .then((entries) => ({ index: createSiteIndex(entries), entries }))
-      .catch((err) => {
-        indexPromise = null;
-        throw err;
-      });
-  }
-  return indexPromise;
-}
 
 type Row = {
   key: string;

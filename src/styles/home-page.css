@@ -2839,7 +2839,11 @@ html[data-theme='dark'] .hp-shelf__row {
   --hue: var(--hue-d);
 }
 
-.hp-shelf__row:first-child {
+.hp-shelf__line {
+  display: contents;
+}
+
+.hp-shelf__line:first-child > .hp-shelf__row:first-child {
   border-top: 0;
   padding-top: 0.25rem;
 }
@@ -3537,24 +3541,160 @@ html[data-theme='dark'] .compass__pick {
   display: none;
 }
 
-.hp-find:focus-within {
-  outline: 2px solid var(--mark-glow);
-  outline-offset: 4px;
+.hp-find__wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
 }
 
-.hp-find__key {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1;
-  padding: 0.2rem 0.4rem;
-  border: 1px solid rgb(236 232 224 / 0.3);
+/* Pole má místo žlutého rámečku jen silnější zlatou linku (majitel 2026-12-15: rámeček při kliknutí
+   působil divně); kurzor v poli je vidět sám. */
+.hp-find:focus-within {
+  border-bottom-color: var(--mark-glow);
+  box-shadow: 0 1px 0 var(--mark-glow);
+}
+
+.hp-find__input:focus,
+.hp-find__input:focus-visible {
+  outline: none;
+}
+
+/* Nápověda v prázdném poli: místo psacího stroje se nápovědy prolínají, každá stejně dlouho */
+.hp-find__hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.0625rem;
+  font-weight: 500;
   color: rgb(236 232 224 / 0.62);
 }
 
-@media (hover: none), (max-width: 720px) {
-  .hp-find__key {
-    display: none;
+.hp-find__hint.is-cycling {
+  animation: hp-find-hint 3.6s ease-in-out infinite;
+}
+
+@keyframes hp-find-hint {
+  0% { opacity: 0; transform: translateY(0.2em); }
+  14% { opacity: 1; transform: none; }
+  86% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-0.2em); }
+}
+
+/* Výsledky pod polem: vlastní noční plocha s vlasovou linkou, leží nad mapou */
+.hp-find__list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  max-height: min(26rem, 60vh);
+  overflow-y: auto;
+  padding: 0.5rem 0 0.35rem;
+  background: #1f2a47;
+  border: 1px solid rgb(236 232 224 / 0.22);
+  border-top: 2px solid var(--mark-glow);
+  color: #f4f2ee;
+}
+
+html[data-theme='dark'] .hp-find__list {
+  background: #1e2848;
+}
+
+.hp-find__group {
+  margin: 0.45rem 0 0.15rem;
+  padding: 0 0.9rem;
+  font: italic 400 0.8125rem/1.3 var(--font-label);
+  color: var(--mark-glow);
+}
+
+.hp-find__row:first-child .hp-find__group {
+  margin-top: 0;
+}
+
+.hp-find__item {
+  --hue: var(--hue-d, var(--mark-glow));
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.35rem 0.9rem;
+  color: #f4f2ee;
+  text-decoration: none;
+}
+
+.hp-find__item.is-active {
+  background: rgb(236 232 224 / 0.09);
+}
+
+.hp-find__dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--hue);
+  transform: translateY(-0.05em);
+}
+
+.hp-find__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.hp-find__title mark {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--mark-glow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.hp-find__sub {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: italic 400 0.875rem/1.3 var(--font-label);
+  color: rgb(236 232 224 / 0.62);
+}
+
+.hp-find__none {
+  margin: 0.2rem 0 0.4rem;
+  padding: 0 0.9rem;
+  font: italic 400 0.9375rem/1.4 var(--font-label);
+  color: rgb(236 232 224 / 0.75);
+}
+
+.hp-find__all {
+  display: block;
+  width: 100%;
+  margin: 0.4rem 0 0;
+  padding: 0.55rem 0.9rem 0.4rem;
+  border: 0;
+  border-top: 1px solid rgb(236 232 224 / 0.18);
+  background: none;
+  text-align: left;
+  font: italic 500 0.9375rem/1.35 var(--font-display);
+  color: #f4f2ee;
+  cursor: pointer;
+}
+
+.hp-find__all.is-active {
+  background: rgb(236 232 224 / 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-find__hint.is-cycling {
+    animation: none;
   }
 }
 
@@ -3641,29 +3781,58 @@ html[data-theme='dark'] .compass__pick {
   color: var(--color-ink-muted);
 }
 
-.hp-mystery__week-days {
+.hp-mystery__week {
+  margin-top: 0.75rem;
+}
+
+/* Hádanky posledních sedmi dní (majitel 2026-12-15): den = tlačítko, tečka nad ním nese výsledek */
+.hp-mystery__days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.1rem;
+  margin: 0 0 0.875rem;
+}
+
+.hp-mystery__day {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.2rem;
+  min-width: 1.9rem;
+  padding: 0.15rem 0.25rem 0.2rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: italic 400 0.875rem/1.1 var(--font-label);
+  color: var(--color-ink-muted);
+  cursor: pointer;
 }
 
-.hp-mystery__week-days i {
-  width: 0.55rem;
-  height: 0.55rem;
+.hp-mystery__day i {
+  width: 0.45rem;
+  height: 0.45rem;
   border-radius: 50%;
-  background: var(--color-line);
-  transform: scale(0.55);
+  box-shadow: inset 0 0 0 1px var(--color-line);
 }
 
-.hp-mystery__week-days i.is-won {
+.hp-mystery__day.is-won i {
   background: var(--color-gold-ink);
-  transform: none;
+  box-shadow: none;
 }
 
-.hp-mystery__week-days i.is-lost {
-  background: transparent;
+.hp-mystery__day.is-lost i {
   box-shadow: inset 0 0 0 1.5px var(--color-ink-muted);
-  transform: none;
+}
+
+.hp-mystery__day:hover {
+  color: var(--color-ink);
+}
+
+.hp-mystery__day.is-on {
+  color: var(--color-ink);
+  font-weight: 600;
+  border-bottom-color: var(--color-ink);
+  cursor: default;
 }
 
 /* Kde začít: tichá věta nad poličkou s knižními odkazy */
@@ -3697,6 +3866,11 @@ html[data-theme='dark'] .compass__pick {
     --shelf-item: 7.35rem;
     --shelf-gap: 0.9rem;
     container-type: inline-size;
+  }
+
+  /* řádek poličky: jeden archetyp, nebo dva vedle sebe (dvojice skládá shelfLines podle všech světů
+     včetně těch, které se teprve odkryjí, takže se s odkrýváním nepřeskupuje) */
+  .hp-shelf__line {
     display: flex;
     flex-wrap: wrap;
     column-gap: 2rem;
