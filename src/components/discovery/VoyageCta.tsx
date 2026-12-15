@@ -73,12 +73,12 @@ function layout(islands: VoyageIsland[]) {
   // aby vlnka nebyla pravidelná jako sinusovka (2026-12-15 večer, majitel: jen malinko)
   const rand = seededRandom(islands.map((i) => i.id).join('|'));
   const jitter = (amp: number) => (rand() - 0.5) * 2 * amp;
-  const pts: Array<[number, number]> = [[2, mid + 8 + jitter(4)]];
+  const pts: Array<[number, number]> = [[2, mid + 8 + jitter(6)]];
   placed.forEach((p, k) => {
     const side = k % 2 ? -1 : 1;
-    pts.push([p.cx + jitter(p.R * 0.35), p.cy + side * (p.R + 3 + rand() * 6)]);
+    pts.push([p.cx + jitter(p.R * 0.5), p.cy + side * (p.R + 2 + rand() * 11)]);
     const next = placed[k + 1];
-    if (next) pts.push([(p.cx + p.R + next.cx - next.R) / 2 + jitter(3), mid + side * -2 + jitter(5)]);
+    if (next) pts.push([(p.cx + p.R + next.cx - next.R) / 2 + jitter(5), mid + side * -2 + jitter(10)]);
   });
   pts.push([shipX - 4, mid + 6]);
   return { placed, width, height, route: smooth(pts), ship: [shipX, mid + 6] as [number, number] };
@@ -114,7 +114,7 @@ export default function VoyageCta({ href, islands, go, today, name }: Props) {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
       const dir = Math.sign(target - pos);
-      const speed = dir < 0 ? 0.21 : 0.45; // tam pomalu, zpátky rychleji (2026-12-15 večer, majitel: o polovinu pomaleji)
+      const speed = dir < 0 ? 0.075 : 0.3; // tam pomalu (asi 13 s), zpátky rychleji (2026-12-15 večer, majitel: hodně zpomalit)
       pos = dir < 0 ? Math.max(target, pos - speed * dt) : Math.min(target, pos + speed * dt);
       place(dir);
       if (pos !== target) raf = requestAnimationFrame(step);

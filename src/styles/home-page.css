@@ -4622,13 +4622,16 @@ html[data-theme='dark'] .hp-find__list {
     margin-top: 0.25rem;
   }
 
+  /* rám kratší a šedobílý (2026-12-15 večer, majitel: o trošku kratší, spíš bílé nebo šedivé) */
   .hp-voyage {
-    padding: 1.05rem 0 1.1rem;
-    border-top: 2px solid var(--mark-glow, #e5be7e);
-    border-bottom: 2px solid var(--mark-glow, #e5be7e);
+    --hp-frame: rgb(236 232 224 / 0.5);
+    --hp-frame-thin: rgb(236 232 224 / 0.28);
+    padding: 1.15rem 0 1.2rem;
     background:
-      linear-gradient(color-mix(in srgb, var(--mark-glow, #e5be7e) 55%, transparent), color-mix(in srgb, var(--mark-glow, #e5be7e) 55%, transparent)) 0 3px / 100% 1px no-repeat,
-      linear-gradient(color-mix(in srgb, var(--mark-glow, #e5be7e) 55%, transparent), color-mix(in srgb, var(--mark-glow, #e5be7e) 55%, transparent)) 0 calc(100% - 3px) / 100% 1px no-repeat;
+      linear-gradient(var(--hp-frame), var(--hp-frame)) 50% 0 / 84% 2px no-repeat,
+      linear-gradient(var(--hp-frame-thin), var(--hp-frame-thin)) 50% 5px / 84% 1px no-repeat,
+      linear-gradient(var(--hp-frame-thin), var(--hp-frame-thin)) 50% calc(100% - 5px) / 84% 1px no-repeat,
+      linear-gradient(var(--hp-frame), var(--hp-frame)) 50% 100% / 84% 2px no-repeat;
   }
 
   .hp-hero__quiet {
