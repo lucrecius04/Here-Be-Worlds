@@ -4984,3 +4984,43 @@ html[data-theme='dark'] .hp-today-sec .hp-day {
   justify-content: center;
   gap: 0;
 }
+
+/* ---------- Dnes v atlasu, šesté kolo (2026-12-16, majitel) ----------
+   Větší otázka hádanky; týden s kroužky na vlastním papírovém proužku uvnitř tónované desky; u Novinek
+   lákavý text pod názvem. */
+.hp-today .hp-mystery__prompt {
+  font-size: 1.95rem;
+  line-height: 1.15;
+}
+
+.hp-today .hp-mystery__days {
+  padding: 0.55rem 0.6rem 0.25rem;
+  background: var(--color-paper);
+  border: 0;
+  border-top: 2px solid var(--color-ink);
+}
+
+html[data-theme='dark'] .hp-today .hp-mystery__days {
+  background: color-mix(in srgb, var(--color-paper) 70%, var(--color-band));
+}
+
+.hp-news__teaser {
+  display: -webkit-box;
+  margin-top: 0.2rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font: italic 400 1rem/1.45 var(--font-text);
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 720px) {
+  .hp-today .hp-mystery__prompt {
+    font-size: 1.75rem;
+  }
+
+  .hp-news__teaser {
+    -webkit-line-clamp: 2;
+    font-size: 0.9375rem;
+  }
+}

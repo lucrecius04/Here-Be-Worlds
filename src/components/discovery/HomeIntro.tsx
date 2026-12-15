@@ -189,7 +189,6 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   const [featuredTrail, ...otherTrails] = trails;
   const startWorlds = START_WORLDS.map((id) => byId.get(id)).filter((w): w is World => Boolean(w));
   // Putování, po kterém loď popluje zítra (jen v prohlížeči, den se zná až tam).
-  const tomorrowTrail = today ? dailyTrails(dayNumber(today) + 1)[0] : undefined;
   // Živý řádek pod hledáním (2026-12-15 večer, majitel: „toto můžeš zkusit“): Svět dne a putování, po kterém
   // dnes pluje loď. Den se zná až v prohlížeči, do té doby řádek drží místo prázdný.
   const todayParts = (key: string) =>
@@ -496,13 +495,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                       </span>
                     </article>
                   ))}
-                  {/* zítřejší plavba: důvod se vrátit (závěrečný rozbor titulní strany 2026-12-15) */}
-                  {tomorrowTrail ? (
-                    <p className="hp-journeys__tomorrow">
-                      {uiT('home2.tomorrow', locale)}{' '}
-                      <a href={withBase(base, `/putovani/${trailSlug(tomorrowTrail.id)}/`)}>{uiT(tomorrowTrail.nameKey, locale)}</a>.
-                    </p>
-                  ) : null}
+                  {/* zítřejší plavbu majitel 2026-12-16 zrušil: pod Putováním dne zbývalo hodně místa */}
                 </div>
               </div>
             </div>
@@ -831,6 +824,8 @@ export type HomeNewsItem = {
   label?: { en: string; cs?: string };
   accent?: ChapterCardData['accent'];
   image?: TrailImage | null;
+  /** krátký lákavý text: jádro světa, otázka putování nebo eseje (2026-12-16, majitel) */
+  teaser?: string;
 };
 
 /** Pod Světem dne: tři poslední novinky atlasu (světy, putování, eseje) oddělené svislými linkami;
@@ -891,6 +886,7 @@ function NewsRow({
                 <a className="hp-news__name" href={href}>
                   {item.title}
                 </a>
+                {item.teaser ? <span className="hp-news__teaser">{item.teaser}</span> : null}
               </span>
             </li>
           );

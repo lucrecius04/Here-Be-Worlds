@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeIntro from '../components/discovery/HomeIntro';
 import { worlds, chapters } from '../lib/worlds';
+import { t } from '../lib/i18n';
 import { TRAILS } from '../lib/trails';
 import { essayFor } from '../lib/trail-pages';
 import { riddleCounts } from '../lib/riddles';
@@ -90,8 +91,8 @@ const news = feedItems()
       kindOrder[a.kind] - kindOrder[b.kind] ||
       (worldNumber.get(b.guid.slice(6)) ?? 0) - (worldNumber.get(a.guid.slice(6)) ?? 0),
   )
-  // nové stránky atlasu nejvýš jednou: novinky mají nést hlavně světy, putování a eseje (majitel 2026-12-15)
-  .filter((item, i, all) => item.kind !== 'page' || all.findIndex((x) => x.kind === 'page') === i)
+  // v Novinkách jen světy, putování a eseje, žádné nové stránky (majitel 2026-12-16)
+  .filter((item) => item.kind !== 'page')
   .slice(0, 3)
   .map((item) => {
     const id = item.guid.split(':')[1];
@@ -106,6 +107,8 @@ const news = feedItems()
       label: chapter ? (chapter.short ?? chapter.title) : undefined,
       accent: chapter?.accent,
       glyph: item.kind === 'page' ? pageGlyph(id) : undefined,
+      // lákavý text: u světa jádro, u putování a eseje první věta popisu (otázka eseje)
+      teaser: world ? t(world.core, 'cs') : (item.description.match(/^.*?[.?!](?=\s|$)/)?.[0] ?? item.description),
       image: world ? facts[world.id]?.image ?? null : trail ? trailImages(base, trail.id)[0] ?? null : id === 'anatomie-herniho-lore' ? anatomyImage(base) : null,
     };
   });
