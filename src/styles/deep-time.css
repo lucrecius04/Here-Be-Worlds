@@ -2319,3 +2319,25 @@ polygon.dt-crack {
     color: var(--color-night-soft);
   }
 }
+
+/* ---------- Jak velký kus dějin hraješ: řádky lehce podbarvené (2026-12-16, majitel) ----------
+   Pruhy světů leží na jemném tónu pásu, aby vystoupily z papíru; mezi řádky úzká mezera papíru místo linky. */
+.dt-share__row,
+html[data-theme='dark'] .dt-share__row {
+  margin-bottom: 3px;
+  border-bottom: 0;
+  background: color-mix(in srgb, var(--color-band) 55%, var(--color-paper));
+}
+
+html[data-theme='dark'] .dt-share__row {
+  background: color-mix(in srgb, var(--color-band) 70%, var(--color-paper));
+}
+
+.dt-share__row:hover {
+  background: color-mix(in srgb, var(--color-band) 85%, var(--color-paper));
+}
+
+.dt-share__row.is-focus,
+html[data-theme='dark'] .dt-share__row.is-focus {
+  background: color-mix(in srgb, var(--dt-hue) 10%, var(--color-band));
+}
