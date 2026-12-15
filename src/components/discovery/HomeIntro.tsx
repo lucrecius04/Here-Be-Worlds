@@ -82,8 +82,8 @@ const SKY_NAME: Record<string, string> = {
 
 /** Příklady, které se vypisují v poli hledání v úvodu (všechny v rejstříku lupy něco najdou). */
 const FIND_EXAMPLES: Record<string, string[]> = {
-  cs: ['Anor Londo', 'Zaklínač', 'pomsta', 'Rapture', 'Marika', 'cyklické dějiny', 'Mass Effect', 'Alessa'],
-  en: ['Anor Londo', 'The Witcher', 'Rapture', 'Marika', 'Mass Effect', 'Alessa'],
+  cs: ['Zaklínač', 'pomsta', 'Fallout', 'nesmrtelnost', 'Mass Effect', 'cyklické dějiny', 'Rapture', 'bohové'],
+  en: ['The Witcher', 'revenge', 'Fallout', 'immortality', 'Mass Effect', 'Rapture'],
 };
 
 /** Kde začít: světy, které zná skoro každý (nezveřejněný se vynechá). */

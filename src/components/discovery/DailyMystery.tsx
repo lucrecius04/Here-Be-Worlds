@@ -141,30 +141,40 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
         <p className="hp-kicker">
           {uiT('home.dailyMystery', locale)} · {kickerDate}
         </p>
-        {/* hádanky posledních sedmi dní jdou odkliknout nazpátek (majitel 2026-12-15); u dne zlatá tečka
-            = uhodnuto, prázdný kroužek = vedle */}
-        <p className="hp-mystery__days" role="group" aria-label={uiT('home.mysteryDays', locale)}>
-          {Array.from({ length: DAYS_BACK + 1 }, (_, k) => {
-            const off = k - DAYS_BACK;
-            const date = addDays(today, off);
-            const state = week[k];
-            const name = off === 0 ? uiT('home.mysteryTodayShort', locale) : weekday.format(date).replace('.', '');
-            return (
-              <button
-                key={off}
-                type="button"
-                className={`hp-mystery__day${off === offset ? ' is-on' : ''}${state === true ? ' is-won' : state === false ? ' is-lost' : ''}`}
-                aria-pressed={off === offset}
-                title={formatMysteryKicker(date, locale)}
-                onClick={() => setOffset(off)}
-              >
-                <i aria-hidden="true" />
-                {name}
-              </button>
-            );
-          })}
+        <p className="hp-mystery__nav">
+          <button type="button" className="hp-mystery__nav-btn" disabled={offset <= -DAYS_BACK} onClick={() => setOffset(offset - 1)}>
+            {uiT('home.mysteryPrev', locale)}
+          </button>
+          <span aria-hidden="true">|</span>
+          <button type="button" className="hp-mystery__nav-btn" disabled={offset >= 0} onClick={() => setOffset(offset + 1)}>
+            {uiT('home.mysteryNext', locale)}
+          </button>
         </p>
       </div>
+      {/* hádanky posledních sedmi dní jdou odkliknout nazpátek (majitel 2026-12-15): dny přes celou šířku,
+          v kroužku zelená fajfka = uhodnuto, červený křížek = vedle */}
+      <p className="hp-mystery__days" role="group" aria-label={uiT('home.mysteryDays', locale)}>
+        {Array.from({ length: DAYS_BACK + 1 }, (_, k) => {
+          const off = k - DAYS_BACK;
+          const date = addDays(today, off);
+          const state = week[k];
+          const name = off === 0 ? uiT('home.mysteryTodayShort', locale) : weekday.format(date).replace('.', '');
+          return (
+            <button
+              key={off}
+              type="button"
+              className={`hp-mystery__day${off === offset ? ' is-on' : ''}${state === true ? ' is-won' : state === false ? ' is-lost' : ''}`}
+              aria-pressed={off === offset}
+              title={formatMysteryKicker(date, locale)}
+              aria-label={`${formatMysteryKicker(date, locale)}${state === true ? `, ${uiT('home.mysteryRight', locale)}` : state === false ? `, ${uiT('home.mysteryWrong', locale)}` : ''}`}
+              onClick={() => setOffset(off)}
+            >
+              <i aria-hidden="true">{state === true ? '✓' : state === false ? '✗' : ''}</i>
+              <span aria-hidden="true">{name}</span>
+            </button>
+          );
+        })}
+      </p>
       {!riddle ? (
         <p className="hp-mystery__loading">{uiT('riddle.loading', locale)}</p>
       ) : (

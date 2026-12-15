@@ -515,7 +515,7 @@ export default function WorldPageShell({
               }}
             />
             <div className="wc-chapter">
-              <h2 className="wc-chapter__title">{uiT('card.actLinks', locale)}</h2>
+              <h2 className="wc-chapter__title">{uiT('card.actRead', locale)}</h2>
             </div>
             {invite && world.chronicleTitle ? (
               <ChronicleInvite
@@ -531,6 +531,11 @@ export default function WorldPageShell({
               <span>Here Be Worlds · {uiT('world.printFoot', locale)}</span>
               <span>{pageUrl}</span>
             </p>
+            {related.length ? (
+              <div className="wc-chapter wc-chapter--kin">
+                <h2 className="wc-chapter__title">{uiT('world.similarWorlds', locale)}</h2>
+              </div>
+            ) : null}
             <SimilarWorlds
               items={related}
               sourceId={world.id}

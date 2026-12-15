@@ -4250,3 +4250,33 @@ html[data-theme='dark'] .world-card--page {
     border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='17' viewBox='0 0 8 17'%3E%3Crect y='5' width='8' height='1' fill='%23fff' fill-opacity='.85'/%3E%3Crect y='11' width='8' height='1' fill='%23fff' fill-opacity='.85'/%3E%3C/svg%3E") 8 0 8 0 / 8px 0 / 0 50vw round;
   }
 }
+
+/* Čtyři oddíly stránky světa (2026-12-15, majitel): Svět v kostce · Svět zblízka · Číst dál · Příbuzenstvo.
+   První oddíl začíná kousek pod titulním listem, aby noc a pás oddílu nesplynuly; nadpis Příbuzenstva
+   nese pás oddílu, vlastní nadpis bloku zůstává jen pro čtečky. */
+@media screen {
+  .world-card--page .wc-chapter--first {
+    margin-top: 0;
+  }
+
+  /* pod pásem oddílu už vzduch nese pás sám, horní odsazení karty by dělalo díru */
+  .world-card--page .wc-chapter--first + .wc-act--essence > .wc-top {
+    padding-top: 0;
+  }
+
+  .world-card--page .wc-chapter--kin + .related-worlds .related-worlds__head h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .world-card--page .wc-chapter--kin + .related-worlds {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    background-image: none;
+  }
+}

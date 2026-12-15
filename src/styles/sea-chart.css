@@ -6244,3 +6244,47 @@ html.sc-locked body {
     background-position: 0 5px, 0 6px, 0 11px, 0 14px;
   }
 }
+
+/* Zavřít celou obrazovku stojí vpravo nahoře hned pod páskem rámu, ne v řádku s plavbou a hledáním
+   (2026-12-15, majitel). Na telefonu jen znak v rohu vedle výběru pohledu. */
+.sc-stage.is-immersive .sc-bar .sc-full-btn {
+  position: absolute;
+  z-index: 5;
+  top: calc(1.5rem + 0.55rem);
+  right: 1.25rem;
+  margin: 0;
+}
+
+/* pohledy mu nechají místo, aby se v užším okně nepřekrývaly */
+.sc-stage.is-immersive .sc-lenses {
+  padding-right: 5.5rem;
+}
+
+@media (max-width: 720px) {
+  .sc-stage.is-immersive .sc-bar .sc-full-btn {
+    top: calc(1.25rem + 0.7rem);
+    right: 0.75rem;
+    padding: 0.45rem;
+  }
+
+  .sc-stage.is-immersive .sc-bar .sc-full-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .sc-stage.is-immersive .sc-bar .sc-full-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sc-stage.is-immersive .sc-lens-pick {
+    margin-right: 2.25rem;
+  }
+
+  .sc-stage.is-immersive .sc-lenses {
+    padding-right: 0;
+  }
+}

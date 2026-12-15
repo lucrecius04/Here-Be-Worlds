@@ -104,6 +104,12 @@ export default function WorldCard({
       {/* Stránka ve třech dějstvích (dávka G, 2026-12-07): Podstata (jádro, obrázek, profil, triáda, příšera) ·
           Svět (šest údajů, čím je charakteristický, Hlubina, rejstřík) · Souvislosti (pozvánka do kroniky a
           Příbuzenstvo ve WorldPageShell). Dějství dělí větší mezera a silná linka. */}
+      {/* Čtyři oddíly stránky (2026-12-15, majitel: dělení Svět · Souvislosti bylo nesrozumitelné):
+          Svět v kostce (jádro, obrázek, profil, triáda, příšera) · Svět zblízka (údaje, Hlubina, rejstřík) ·
+          Číst dál (kronika a putování) · Příbuzenstvo; poslední dva skládá WorldPageShell. */}
+      <div className="wc-chapter wc-chapter--first">
+        <h2 className="wc-chapter__title">{uiT('card.actEssence', locale)}</h2>
+      </div>
       <div className="wc-act wc-act--essence">
         <div className={`wc-top${image ? ' has-image' : ''}`}>
           {image ? <WorldImage image={image} className="wc-image" /> : null}
