@@ -375,7 +375,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             <p className="hp-chapter__sub">{uiT('home2.todaySub', locale)}</p>
           </div>
           {/* Putování dne je od 2026-12-15 v noci první deska kapitoly Dnes v atlasu (rozbor po úvodu C, majitel: ano);
-              oddíl Jak je atlas postavený zrušen (stejné odkazy má hlavička, panel Prozkoumat a patička). */}
+              Putování dne a Svět dne jsou stejné desky ke čtení, hádanka je hra na tónované desce, Novinky tichý řádek. */}
           {featuredTrail ? (
             <div className="hp-journeys">
               <div className="hp-journeys__head">
@@ -563,6 +563,65 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             <p className="hp-chapter__sub">{uiT('home.compassLead', locale)}</p>
           </div>
           <WorldCompass worlds={worlds} locale={locale} base={base} alwaysOpen bare />
+        </section>
+
+        {/* Plánek atlasu (rozbor titulní strany 2026-12-14): od 2026-12-15 v noci na konci nad esejí (majitel), jako
+            shrnutí cest atlasem; nahoře ho zastoupí hlavička, hledání a Projít všech světů. */}
+        <section className="hp-plan" aria-labelledby="hp-plan-h">
+          <h2 className="hp-plan__title" id="hp-plan-h">
+            {uiT('home2.planTitle', locale)}
+          </h2>
+          {/* Světy a Čtení napříč: dvě rovnocenné položky se stejnou podobou (2026-12-15, majitel: Atlas
+              a Srovnání patří do stejného oddílu, tak ať nejsou každý jinak) */}
+          {[
+            {
+              label: 'home2.planWorldsLabel',
+              items: [
+                { to: '/atlas/', name: 'nav.atlas', desc: 'home2.planAtlas', n: worlds.filter((w) => !w.draft).length },
+                { to: '/compare/', name: 'nav.compare', desc: 'home2.planCompare' },
+              ],
+            },
+            {
+              label: 'home2.planReadLabel',
+              items: [
+                { to: '/putovani/', name: 'nav.trails', desc: 'home2.planTrails', n: TRAILS.length },
+                { to: '/more-svetu/', name: 'nav.sea', desc: 'home2.planSea' },
+              ],
+            },
+          ].map((col) => (
+            <div className="hp-plan__col" key={col.label}>
+              <p className="hp-plan__label">{uiT(col.label, locale)}</p>
+              <ul className="hp-plan__pair">
+                {col.items.map((item) => (
+                  <li key={item.to}>
+                    <a className="hp-plan__name" href={withBase(base, item.to)}>
+                      {uiT(item.name, locale)}
+                    </a>
+                    <p className="hp-plan__desc">{uiT(item.desc, locale).replace('{n}', String(item.n ?? ''))}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div className="hp-plan__col">
+            <p className="hp-plan__label">{uiT('home2.planViewsLabel', locale)}</p>
+            <ul className="hp-plan__views">
+              {EXPLORE_VIEWS.map((view) => (
+                <li key={view.id}>
+                  <a href={withBase(base, view.to)}>
+                    <ViewGlyph id={view.id} />
+                    {uiT(view.title, locale)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="hp-plan__foot">
+            {uiT('home2.planFoot', locale)}{' '}
+            <a href={withBase(base, '/about/')}>{uiT('footer.aboutProject', locale)}</a>{' '}
+            {uiT('home2.planFootAnd', locale)}{' '}
+            <a href={withBase(base, '/notes/')}>{uiT('footer.method', locale)}</a>.
+          </p>
         </section>
 
         <section className="hp-essay-row" aria-label={uiT('essay.title', locale)}>

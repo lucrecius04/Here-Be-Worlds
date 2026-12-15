@@ -1016,22 +1016,6 @@ html.hs-intro .hs-beam {
   outline: none;
 }
 
-/* Štítek lodi jen na volném moři (rozbor po úvodu C, 2026-12-15 v noci): v přístavu ustoupí jménu ostrova. */
-.hs-ship-label {
-  transition: opacity 0.45s ease;
-}
-
-.hs-ship-label.is-moored {
-  opacity: 0;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hs-ship-label {
-    transition: none;
-  }
-}
-
 /* Cesta na velké Moře pod růžicí (rozbor po úvodu C, 2026-12-15 v noci): na počítači je vidět už na první obrazovce,
    na telefonu (mapa se posouvá do stran a růžice bývá mimo výřez) zůstává odkaz pod mapou. */
 .hs-go {

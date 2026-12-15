@@ -862,10 +862,10 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
             </g>
           </g>
 
-          {/* Putování dne pluje s lodí jako štítek pod ní (2026-12-15 večer, majitel: věta o lodi patří k lodi); v přístavu
-              zmizí, jméno ostrova tam rozsvítí loď sama a štítek by ho přejel */}
+          {/* Putování dne pluje s lodí jako štítek pod ní (2026-12-15 večer, majitel: věta o lodi patří k lodi); zůstává i
+              v přístavu (majitel 2026-12-15 v noci) */}
           {dailyVoyageName && voyage && voyage.id === dailyVoyage ? (
-            <g ref={shipLabelRef} className={`hs-ship-label${moored ? ' is-moored' : ''}`} transform="translate(-100 -100)">
+            <g ref={shipLabelRef} className="hs-ship-label" transform="translate(-100 -100)">
               <a href={withBase(base, `/putovani/${voyage.slug}/`)} tabIndex={-1}>
                 <text x={0} y={34} className="hs-ship-label__text">
                   {uiT('home2.shipLabel', locale).replace('{trail}', dailyVoyageName)}
