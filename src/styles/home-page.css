@@ -4608,3 +4608,30 @@ html[data-theme='dark'] .hp-find__list {
     margin-bottom: 1.25rem;
   }
 }
+
+/* ---------- Výzva v úvodu: nápis na střed, na telefonu orámovaná (2026-12-15 večer, majitel) ----------
+   Nápis a „Dnes: …“ na střed pod výřezem plavby. Na telefonu ji od úvodu nad ní i od hledání pod ní oddělí
+   zlatá dvojitá linka jako rám staré mapy (silná a tenká) nahoře i dole, bez desky. */
+.hp-voyage {
+  justify-items: center;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .hp-hero__actions {
+    margin-top: 0.25rem;
+  }
+
+  .hp-voyage {
+    padding: 1.05rem 0 1.1rem;
+    border-top: 2px solid var(--mark-glow, #e5be7e);
+    border-bottom: 2px solid var(--mark-glow, #e5be7e);
+    background:
+      linear-gradient(color-mix(in srgb, var(--mark-glow, #e5be7e) 55%, transparent), color-mix(in srgb, var(--mark-glow, #e5be7e) 55%, transparent)) 0 3px / 100% 1px no-repeat,
+      linear-gradient(color-mix(in srgb, var(--mark-glow, #e5be7e) 55%, transparent), color-mix(in srgb, var(--mark-glow, #e5be7e) 55%, transparent)) 0 calc(100% - 3px) / 100% 1px no-repeat;
+  }
+
+  .hp-hero__quiet {
+    margin-top: 0.15rem;
+  }
+}

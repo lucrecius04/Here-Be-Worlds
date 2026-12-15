@@ -7,7 +7,7 @@
  */
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 import { BOAT_TRANSFORM, FEATHER, HULL, WAVE, WAVE_TRANSFORM } from '../../lib/brand-mark';
-import { depthReach, islandShape } from '../../lib/sea-chart';
+import { depthReach, islandShape, seededRandom } from '../../lib/sea-chart';
 
 export type VoyageIsland = {
   id: string;
@@ -68,13 +68,17 @@ function layout(islands: VoyageIsland[]) {
   const shipX = x + SHIP * 0.55;
   const width = shipX + SHIP * 0.7;
   const height = mid * 2 + 4;
-  // trasa kličkuje: kolem prvního ostrova spodem, kolem dalšího horem…, mezi ostrovy prochází úžinou
-  const pts: Array<[number, number]> = [[2, mid + 10]];
+  // trasa kličkuje: kolem prvního ostrova spodem, kolem dalšího horem…, mezi ostrovy prochází úžinou;
+  // odstup od břehu a místa obratů se mírně liší (semínko z ostrovů, takže stejné putování má stejnou trasu),
+  // aby vlnka nebyla pravidelná jako sinusovka (2026-12-15 večer, majitel: jen malinko)
+  const rand = seededRandom(islands.map((i) => i.id).join('|'));
+  const jitter = (amp: number) => (rand() - 0.5) * 2 * amp;
+  const pts: Array<[number, number]> = [[2, mid + 8 + jitter(4)]];
   placed.forEach((p, k) => {
     const side = k % 2 ? -1 : 1;
-    pts.push([p.cx, p.cy + side * (p.R + 4)]);
+    pts.push([p.cx + jitter(p.R * 0.35), p.cy + side * (p.R + 3 + rand() * 6)]);
     const next = placed[k + 1];
-    if (next) pts.push([(p.cx + p.R + next.cx - next.R) / 2, mid + side * -2]);
+    if (next) pts.push([(p.cx + p.R + next.cx - next.R) / 2 + jitter(3), mid + side * -2 + jitter(5)]);
   });
   pts.push([shipX - 4, mid + 6]);
   return { placed, width, height, route: smooth(pts), ship: [shipX, mid + 6] as [number, number] };
@@ -110,7 +114,7 @@ export default function VoyageCta({ href, islands, go, today, name }: Props) {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
       const dir = Math.sign(target - pos);
-      const speed = dir < 0 ? 0.42 : 0.9; // tam pomalu, zpátky rychleji
+      const speed = dir < 0 ? 0.21 : 0.45; // tam pomalu, zpátky rychleji (2026-12-15 večer, majitel: o polovinu pomaleji)
       pos = dir < 0 ? Math.max(target, pos - speed * dt) : Math.min(target, pos + speed * dt);
       place(dir);
       if (pos !== target) raf = requestAnimationFrame(step);
