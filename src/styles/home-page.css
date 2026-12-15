@@ -3419,16 +3419,11 @@ html[data-theme='dark'] .compass__pick {
 
 /* noční kapitoly titulní strany (2026-12-15, majitel: po růžici, hvězdách a rastru teček nakonec jen linka):
    obyčejný noční pás a v něm dvě zlaté vlasové linky přes celou šířku, 6 px pod horním a nad dolním okrajem.
-   Kreslí je border-image (horní a dolní řez dlaždice), prostřední řádek plné noci se roztáhne přes pás,
-   přesah 50vw do stran nepřidá posuvník. */
+   Noc do stran kreslí jako dřív box-shadow, linky border-image (horní a dolní řez průhledné dlaždice, přesah
+   50vw do stran nepřidá posuvník). Výplň pásu přes border-image (fill) některé prohlížeče v přesahu
+   nekreslí a po stranách zůstal papír (2026-12-15). */
 @media screen {
   .hp .hp-chapter.is-night {
-    box-shadow: none;
-    clip-path: none;
-    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='17' viewBox='0 0 8 17'%3E%3Crect width='8' height='17' fill='%23161f36'/%3E%3Crect y='5.5' width='8' height='1' fill='%23d9b26a' fill-opacity='.8'/%3E%3Crect y='10.5' width='8' height='1' fill='%23d9b26a' fill-opacity='.8'/%3E%3C/svg%3E") 8 0 8 0 fill / 8px 0 / 0 50vw round;
-  }
-
-  [data-theme='dark'] .hp .hp-chapter.is-night {
-    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='17' viewBox='0 0 8 17'%3E%3Crect width='8' height='17' fill='%231a2442'/%3E%3Crect y='5.5' width='8' height='1' fill='%23d9b26a' fill-opacity='.8'/%3E%3Crect y='10.5' width='8' height='1' fill='%23d9b26a' fill-opacity='.8'/%3E%3C/svg%3E");
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='17' viewBox='0 0 8 17'%3E%3Crect y='5.5' width='8' height='1' fill='%23d9b26a' fill-opacity='.8'/%3E%3Crect y='10.5' width='8' height='1' fill='%23d9b26a' fill-opacity='.8'/%3E%3C/svg%3E") 8 0 8 0 / 8px 0 / 0 50vw round;
   }
 }
