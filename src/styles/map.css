@@ -2490,12 +2490,15 @@ html[data-theme='dark'] .cm {
     gap: 0.55rem;
   }
 
+  /* telefon: políčka přes celou šířku a póly pod konci stupnice (2026-12-15 večer, majitel: dlouhé póly
+     Jednoznačné a Metafyzično přetékaly do políček a přes okraj) */
   .cm-pick__row {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
-      'name name name'
-      'l cells r';
-    row-gap: 0.2rem;
+      'name name'
+      'cells cells'
+      'l r';
+    row-gap: 0.25rem;
   }
 
   .cm-pick__name {
@@ -2504,11 +2507,13 @@ html[data-theme='dark'] .cm {
 
   .cm-pick__pole {
     grid-area: l;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
+    text-align: left;
   }
 
   .cm-pick__pole.is-right {
     grid-area: r;
+    text-align: right;
   }
 
   .cm-pick__cells {
@@ -2516,8 +2521,9 @@ html[data-theme='dark'] .cm {
   }
 
   .cm-pick__cell {
-    width: 2.1rem;
-    height: 2.1rem;
+    flex: 1 1 0;
+    width: auto;
+    height: 2.4rem;
   }
 
   .cm-pick--section {

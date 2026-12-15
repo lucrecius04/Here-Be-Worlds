@@ -17,6 +17,7 @@ import { FEATHER, HULL, WAVE, BOAT_TRANSFORM, WAVE_TRANSFORM, SAIL_VIEWBOX } fro
 import type { TrailImage } from '../../lib/trail-images';
 import { ShipMark } from '../i18n/ShipMark';
 import HeroFind from './HeroFind';
+import VoyageCta, { type VoyageIsland } from './VoyageCta';
 import NewsSignup from './NewsSignup';
 
 export type ChapterCardData = {
@@ -184,6 +185,16 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   const startWorlds = START_WORLDS.map((id) => byId.get(id)).filter((w): w is World => Boolean(w));
   // Putování, po kterém loď popluje zítra (jen v prohlížeči, den se zná až tam).
   const tomorrowTrail = today ? dailyTrails(dayNumber(today) + 1)[0] : undefined;
+  // ostrovy dnešního putování pro výzvu v úvodu (polohy na mapě nepotřebuje, jen tvar, dosah a paměť)
+  const voyageIslands = useMemo<VoyageIsland[]>(() => {
+    if (!featuredTrail || !sea) return [];
+    const byIsland = new Map(sea.islands.map((i) => [i.id, i]));
+    return featuredTrail.members.flatMap((w) => {
+      const i = byIsland.get(w.id);
+      if (!i) return [];
+      return [{ id: i.id, name: t(i.title, locale), hue: chapterById[w.chapterId]?.accent.dark, r: i.r, arch: i.arch, depth: i.depth, myth: i.myth }];
+    });
+  }, [featuredTrail, sea, chapterById, locale]);
   const tagline = (info?: JourneyInfo, descKey?: string) =>
     locale === 'cs' && info?.tagline ? info.tagline : descKey ? uiT(descKey, locale) : '';
 
@@ -202,34 +213,23 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           </div>
           <div className="hp-hero__side">
             <p className="hp-hero__lead">{uiT('home2.lead', locale)}</p>
-            {/* Hlavní výzva jako trasa dne (2026-12-15, majitel vybral návrh A místo zlatého štítku, který mají weby od AI):
-                světy dnešního putování jako zastávky v barvách archetypů na zlaté lince, na konci loď ze znaku; po najetí
-                loď propluje trasu doleva (do minulosti, jako ve znaku) a nápis se podtrhne zlatě. */}
-            <p className="hp-hero__actions">
-              <a
-                className="hp-voyage"
-                href={withBase(base, featuredTrail ? `/putovani/${trailSlug(featuredTrail.trail.id)}/` : '/putovani/')}
-              >
-                {featuredTrail ? (
-                  <span className="hp-voyage__route" aria-hidden="true">
-                    {featuredTrail.members.map((w) => (
-                      <i key={w.id} style={hueVars(chapterById[w.chapterId]?.accent)} />
-                    ))}
-                    <span className="hp-voyage__ship">
-                      <ShipMark />
-                    </span>
-                  </span>
-                ) : null}
-                <span className="hp-voyage__go">{uiT('home2.heroJourneys', locale)}</span>
-                {featuredTrail ? (
-                  <span className="hp-voyage__name">
-                    {/* bez počtu světů (2026-12-15, majitel): ten je vidět z trasy nad nápisem */}
-                    <span className="hp-voyage__today">{uiT('home2.heroToday', locale)}</span>{' '}
-                    {uiT(featuredTrail.trail.nameKey, locale)}
-                  </span>
-                ) : null}
-              </a>
-            </p>
+            {/* Hlavní výzva jako výřez plavby (2026-12-15 večer, majitel: deska s nápisem byla generická, řetěz ostrovů
+                nechat): skutečné ostrovy dnešního putování z Moře světů, zlatá trasa a loď, která po najetí propluje. */}
+            <div className="hp-hero__actions">
+              {featuredTrail && voyageIslands.length ? (
+                <VoyageCta
+                  href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}
+                  islands={voyageIslands}
+                  go={uiT('home2.heroJourneys', locale)}
+                  today={uiT('home2.heroToday', locale)}
+                  name={uiT(featuredTrail.trail.nameKey, locale)}
+                />
+              ) : (
+                <a className="hp-voyage" href={withBase(base, '/putovani/')}>
+                  <span className="hp-voyage__go">{uiT('home2.heroJourneys', locale)}</span>
+                </a>
+              )}
+            </div>
             <div className="hp-hero__quiet">
               {/* hledání místo odkazu Otevřít atlas (2026-12-15, závěrečný rozbor): víc tlačítek nepřibylo */}
               <HeroFind locale={locale} examples={FIND_EXAMPLES[locale] ?? FIND_EXAMPLES.cs} base={base} />
@@ -809,8 +809,11 @@ function FeaturedDesk({
           <a className="hp-day__explore" href={href}>
             {uiT('atlasPage.exploreWorld', locale)}
           </a>
-          <a href={withBase(base, `/worlds/${world.id}/?view=chronicle`)}>{uiT('home.readChronicle', locale).replace(/\s*→$/, '')}</a>
-          {facts?.minutes ? <span className="hp-day__minutes">{uiT('home2.dayMinutes', locale).replace('{m}', String(facts.minutes))}</span> : null}
+          {/* odkaz a doba čtení spolu: na telefonu stojí doba čtení pod odkazem, ne osiřelá na dalším řádku */}
+          <span className="hp-day__read">
+            <a href={withBase(base, `/worlds/${world.id}/?view=chronicle`)}>{uiT('home.readChronicle', locale).replace(/\s*→$/, '')}</a>
+            {facts?.minutes ? <span className="hp-day__minutes">{uiT('home2.dayMinutes', locale).replace('{m}', String(facts.minutes))}</span> : null}
+          </span>
         </p>
       </div>
     </article>
