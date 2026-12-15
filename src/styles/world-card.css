@@ -4320,3 +4320,14 @@ html[data-theme='dark'] .world-card--page {
     column-gap: 2rem;
   }
 }
+
+/* ---------- Profil světa na telefonu: širší pruhy (2026-12-15 večer, majitel: „kostičky jde udělat trochu
+   širší, místo je“) ----------
+   Sloupce pólů jsou jen tak široké jako nejdelší pól tučně (Jednoznačné, Metafyzično při 12 px kolem 80 px),
+   pruh dostane zbytek: na 390 px zhruba 170 px místo 134. */
+@media (max-width: 560px) {
+  .wc-axis {
+    grid-template-columns: 5.25rem minmax(0, 1fr) 5.25rem;
+    gap: 0.6rem;
+  }
+}

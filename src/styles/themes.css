@@ -2688,3 +2688,49 @@ html[data-theme='dark'] .th-key span {
 html[data-theme='dark'] .th-matrix__cell {
   background: color-mix(in srgb, var(--color-accent) calc(var(--tone, 0%) * 0.75), transparent);
 }
+
+/* ---------- Typické pro téma / pro archetyp jako nadřazený oddíl (2026-12-15 večer, majitel) ----------
+   Nadpis působil jako další položka výčtu: dlaždice měly silnější linku než on. Teď oddíl otevírá dvojitá
+   linka (silná a tenká) a větší nadpis, dlaždice dělí jen vlasová linka. Platí na stránce tématu i archetypu. */
+.th-page .th-data__more {
+  position: relative;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 3px solid var(--color-ink);
+}
+
+.th-page .th-data__more::before {
+  content: '';
+  position: absolute;
+  inset: 3px 0 auto;
+  height: 1px;
+  background: var(--color-ink);
+}
+
+.th-page .th-data__more > .th-sub {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.th-page .th-data__more > .ch-note {
+  margin: 0 0 1.25rem;
+}
+
+.th-page .th-data__more .th-tile {
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+
+@media (max-width: 760px) {
+  .th-page .th-data__more {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+  }
+
+  .th-page .th-data__more > .th-sub {
+    font-size: 1.5rem;
+  }
+
+  .th-page .th-data__more .th-tile {
+    padding: 0.6rem 0 0.7rem;
+  }
+}
