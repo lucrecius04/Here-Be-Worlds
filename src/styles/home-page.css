@@ -4186,3 +4186,111 @@ html[data-theme='dark'] .hp-find__list {
     margin-top: 0.6rem;
   }
 }
+
+/* Svět dne a hádanka pod sebou přes celou šířku (2026-12-15, majitel: Svět dne byl neúměrně velký na tak
+   málo textu). Svět dne = kresba, jméno s jádrem a vpravo údaje; hádanka = nahoře štítek a dny v jednom
+   řádku, pod nimi zadání vlevo a volby vpravo. Desky drží výšku obsahu, hádanka stálou výšku. */
+.hp-mystery__qa,
+.hp-mystery__ask,
+.hp-mystery__answer {
+  display: contents;
+}
+
+@media (min-width: 1101px) {
+  .hp-today {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .hp-day {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 2.25rem;
+    padding: 1.4rem 2rem 1.5rem 1.6rem;
+  }
+
+  .hp-day__art {
+    height: 12rem;
+  }
+
+  .hp-day__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas:
+      'label facts'
+      'title facts'
+      'core facts'
+      'go facts';
+    align-content: center;
+    column-gap: 2.5rem;
+  }
+
+  .hp-day__label { grid-area: label; }
+  .hp-day__title { grid-area: title; }
+  .hp-day__core { grid-area: core; margin-bottom: 0.9rem; }
+  .hp-day__go { grid-area: go; }
+
+  .hp-day__facts {
+    grid-area: facts;
+    align-self: center;
+    margin: 0;
+    padding: 0.25rem 0 0.25rem 2.25rem;
+    border-top: 0;
+    border-left: 1px solid var(--color-line);
+  }
+
+  .hp-day__facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+    padding: 0.45rem 0;
+  }
+
+  .hp-day__facts > div + div {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .hp-today .hp-riddle {
+    --hp-riddle-h: 0;
+    min-height: 0;
+    padding: 1.15rem 2rem 1.4rem;
+  }
+
+  .hp-today .hp-mystery__head {
+    margin: 0;
+  }
+
+  .hp-today .hp-mystery {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: center;
+  }
+
+  /* štítek s datem vlevo, dny vpravo v jednom řádku */
+  .hp-today .hp-mystery__days {
+    margin: 0;
+  }
+
+  .hp-today .hp-mystery__qa {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: 3rem;
+    align-items: start;
+    min-height: var(--hp-qa-h, 13.5rem);
+    margin-top: 1.25rem;
+  }
+
+  .hp-today .hp-mystery__ask,
+  .hp-today .hp-mystery__answer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hp-today .hp-mystery__answer .hp-mystery__choices {
+    margin-top: 0;
+  }
+
+  .hp-today .hp-mystery__prompt {
+    margin-top: 0;
+  }
+}

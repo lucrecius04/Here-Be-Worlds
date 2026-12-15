@@ -194,7 +194,9 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
       {!riddle ? (
         <p className="hp-mystery__loading">{uiT('riddle.loading', locale)}</p>
       ) : (
-        <>
+        <div className="hp-mystery__qa">
+          {/* zadání vlevo, volby vpravo: na počítači leží hádanka přes celou šířku pod Světem dne (2026-12-15, majitel) */}
+          <div className="hp-mystery__ask">
           <h2 className="hp-mystery__prompt">{t(riddle.prompt, locale)}</h2>
           {riddle.worlds ? (
             <ul className="hp-mystery__worlds">
@@ -240,6 +242,8 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
             </ul>
           ) : null}
           {axesWorld ? <AxisBars world={axesWorld} locale={locale} /> : null}
+          </div>
+          <div className="hp-mystery__answer">
           {/* údaje po odpovědi mají místo vyhrazené předem, aby deska po odpovědi nerostla (majitel 2026-12-15) */}
           {riddle.scale ? (
             <p className={`hp-mystery__scale${answered ? '' : ' is-pending'}`} aria-hidden="true">
@@ -304,7 +308,8 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
               </a>
             </p>
           ) : null}
-        </>
+          </div>
+        </div>
       )}
     </section>
   );
