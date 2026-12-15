@@ -17,7 +17,7 @@ import { FEATHER, HULL, WAVE, BOAT_TRANSFORM, WAVE_TRANSFORM, SAIL_VIEWBOX } fro
 import type { TrailImage } from '../../lib/trail-images';
 import { ShipMark } from '../i18n/ShipMark';
 import HeroFind from './HeroFind';
-import VoyageCta, { type VoyageIsland } from './VoyageCta';
+import HeroInvite from './HeroInvite';
 import NewsSignup from './NewsSignup';
 
 export type ChapterCardData = {
@@ -185,16 +185,6 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   const startWorlds = START_WORLDS.map((id) => byId.get(id)).filter((w): w is World => Boolean(w));
   // Putování, po kterém loď popluje zítra (jen v prohlížeči, den se zná až tam).
   const tomorrowTrail = today ? dailyTrails(dayNumber(today) + 1)[0] : undefined;
-  // ostrovy dnešního putování pro výzvu v úvodu (polohy na mapě nepotřebuje, jen tvar, dosah a paměť)
-  const voyageIslands = useMemo<VoyageIsland[]>(() => {
-    if (!featuredTrail || !sea) return [];
-    const byIsland = new Map(sea.islands.map((i) => [i.id, i]));
-    return featuredTrail.members.flatMap((w) => {
-      const i = byIsland.get(w.id);
-      if (!i) return [];
-      return [{ id: i.id, name: t(i.title, locale), hue: chapterById[w.chapterId]?.accent.dark, r: i.r, arch: i.arch, depth: i.depth, myth: i.myth }];
-    });
-  }, [featuredTrail, sea, chapterById, locale]);
   const tagline = (info?: JourneyInfo, descKey?: string) =>
     locale === 'cs' && info?.tagline ? info.tagline : descKey ? uiT(descKey, locale) : '';
 
@@ -213,16 +203,16 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           </div>
           <div className="hp-hero__side">
             <p className="hp-hero__lead">{uiT('home2.lead', locale)}</p>
-            {/* Hlavní výzva jako výřez plavby (2026-12-15 večer, majitel: deska s nápisem byla generická, řetěz ostrovů
-                nechat): skutečné ostrovy dnešního putování z Moře světů, zlatá trasa a loď, která po najetí propluje. */}
+            {/* Hlavní výzva (2026-12-15 večer, majitel vybral B): otázka eseje dnešního putování, velký nápis a „Dnes: …“.
+                Ostrovy s lodí opakovaly Moře světů hned pod úvodem. */}
             <div className="hp-hero__actions">
-              {featuredTrail && voyageIslands.length ? (
-                <VoyageCta
+              {featuredTrail ? (
+                <HeroInvite
                   href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}
-                  islands={voyageIslands}
                   go={uiT('home2.heroJourneys', locale)}
                   today={uiT('home2.heroToday', locale)}
                   name={uiT(featuredTrail.trail.nameKey, locale)}
+                  question={tagline(featuredTrail.info, featuredTrail.trail.descKey)}
                 />
               ) : (
                 <a className="hp-voyage" href={withBase(base, '/putovani/')}>
@@ -859,7 +849,6 @@ function NewsRow({
     <div className="hp-news">
       <div className="hp-news__head">
         <p className="hp-news__label">
-          <i className="hp-news__star" aria-hidden="true" />
           {uiT('home2.newsTitle', locale)}
         </p>
         {charting?.writing || charting?.reveal ? (
