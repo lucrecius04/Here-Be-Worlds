@@ -6211,3 +6211,44 @@ html.sc-locked body {
     padding-right: 0;
   }
 }
+
+/* loď v hlavičce se pomalu houpe na vlně (2026-12-15, majitel: ať pluje); individuální translate a rotate
+   se skládají s transformem polohy, nic se nepřepíše */
+@media (prefers-reduced-motion: no-preference) {
+  .sc-head .sc-head__ship {
+    transform-origin: 50% 78%;
+    animation: sc-ship-sail 7s ease-in-out infinite;
+  }
+
+  .sc-head .sc-head__ship .ship-mark__wave {
+    animation: sc-ship-wave 7s ease-in-out infinite;
+  }
+}
+
+@keyframes sc-ship-sail {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -2.5deg;
+  }
+  25% {
+    translate: -3px -3px;
+  }
+  50% {
+    translate: -5px -1px;
+    rotate: 2.5deg;
+  }
+  75% {
+    translate: -2px -4px;
+  }
+}
+
+@keyframes sc-ship-wave {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 3px 0;
+  }
+}

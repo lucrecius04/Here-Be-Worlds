@@ -476,7 +476,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           <div className="hp-plan__col">
             <p className="hp-plan__label">{uiT('home2.planWorldsLabel', locale)}</p>
             <a className="hp-plan__main" href={withBase(base, '/atlas/')}>
-              {uiT('nav.atlas', locale)} <span className="hp-way__arrow" aria-hidden="true">→</span>
+              {uiT('nav.atlas', locale)}
             </a>
             <p className="hp-plan__text">
               {uiT('home2.planWorlds', locale).replace('{n}', String(worlds.filter((w) => !w.draft).length))}
@@ -488,7 +488,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           <div className="hp-plan__col">
             <p className="hp-plan__label">{uiT('home2.planReadLabel', locale)}</p>
             <a className="hp-plan__main" href={withBase(base, '/putovani/')}>
-              {uiT('nav.trails', locale)} <span className="hp-way__arrow" aria-hidden="true">→</span>
+              {uiT('nav.trails', locale)}
             </a>
             <p className="hp-plan__text">{uiT('home2.planRead', locale).replace('{n}', String(TRAILS.length))}</p>
             <a className="hp-plan__sub" href={withBase(base, '/more-svetu/')}>
