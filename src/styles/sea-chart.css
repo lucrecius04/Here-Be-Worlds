@@ -6176,35 +6176,35 @@ html.sc-locked body {
   /* uprostřed výšky pásu hlavičky (2026-12-15, majitel) */
   top: 50%;
   transform: translateY(-50%);
-  width: 7.5rem;
-  height: 7.5rem;
+  width: 8.75rem;
+  height: 8.75rem;
   margin: 0;
   pointer-events: none;
 }
 
 @media (max-width: 1000px) {
   .sc-head .sc-head__ship {
-    width: 5rem;
-    height: 5rem;
+    width: 5.75rem;
+    height: 5.75rem;
     top: 0.5rem;
     transform: none;
   }
 
   .sc-head .atlas-page__title,
   .sc-head .atlas-page__lead {
-    padding-right: 5.5rem;
+    padding-right: 6.25rem;
   }
 }
 
 @media (max-width: 720px) {
   .sc-head .sc-head__ship {
-    width: 3.6rem;
-    height: 3.6rem;
+    width: 4.2rem;
+    height: 4.2rem;
     top: 0;
   }
 
   .sc-head .atlas-page__title {
-    padding-right: 4rem;
+    padding-right: 4.6rem;
   }
 
   .sc-head .atlas-page__lead {

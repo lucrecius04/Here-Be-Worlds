@@ -3417,26 +3417,18 @@ html[data-theme='dark'] .compass__pick {
   --hp-book-link: var(--color-ink);
 }
 
-/* noční kapitoly titulní strany (2026-12-15, majitel: růžice ani hvězdy ne, zkusit linku nebo přechod pásu):
-   kousek pod horním okrajem pásu vlasová zlatá linka přes celou šířku a spodní okraj se rozpadá do papíru
-   rastrem teček jako v rytině (tečky řídnou dolů, jako přechod z papíru do noci na stránce tématu).
-   Celý pás kreslí border-image: řádek plné noci se roztáhne přes pás, přesah 50vw do stran nepřidá posuvník,
-   rastr leží 2 rem pod pásem (v jeho dolním okraji). */
+/* noční kapitoly titulní strany (2026-12-15, majitel: po růžici, hvězdách a rastru teček nakonec jen linka):
+   obyčejný noční pás a v něm dvě zlaté vlasové linky přes celou šířku, 6 px pod horním a nad dolním okrajem.
+   Kreslí je border-image (horní a dolní řez dlaždice), prostřední řádek plné noci se roztáhne přes pás,
+   přesah 50vw do stran nepřidá posuvník. */
 @media screen {
   .hp .hp-chapter.is-night {
     box-shadow: none;
     clip-path: none;
-    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='41' viewBox='0 0 8 41'%3E%3Crect width='8' height='9' fill='%23161f36'/%3E%3Crect y='5.5' width='8' height='1' fill='%23d9b26a' fill-opacity='.75'/%3E%3Ccircle cx='-8' cy='12.5' r='3.7' fill='%23161f36'/%3E%3Ccircle cx='0' cy='12.5' r='3.7' fill='%23161f36'/%3E%3Ccircle cx='8' cy='12.5' r='3.7' fill='%23161f36'/%3E%3Ccircle cx='-4' cy='19' r='2.75' fill='%23161f36'/%3E%3Ccircle cx='4' cy='19' r='2.75' fill='%23161f36'/%3E%3Ccircle cx='12' cy='19' r='2.75' fill='%23161f36'/%3E%3Ccircle cx='-8' cy='25.5' r='1.9' fill='%23161f36'/%3E%3Ccircle cx='0' cy='25.5' r='1.9' fill='%23161f36'/%3E%3Ccircle cx='8' cy='25.5' r='1.9' fill='%23161f36'/%3E%3Ccircle cx='-4' cy='32' r='1.1' fill='%23161f36'/%3E%3Ccircle cx='4' cy='32' r='1.1' fill='%23161f36'/%3E%3Ccircle cx='12' cy='32' r='1.1' fill='%23161f36'/%3E%3Ccircle cx='-8' cy='38' r='0.45' fill='%23161f36'/%3E%3Ccircle cx='0' cy='38' r='0.45' fill='%23161f36'/%3E%3Ccircle cx='8' cy='38' r='0.45' fill='%23161f36'/%3E%3C/svg%3E") 8 0 32 0 fill / 8px 0 2rem / 0 50vw 2rem round;
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='17' viewBox='0 0 8 17'%3E%3Crect width='8' height='17' fill='%23161f36'/%3E%3Crect y='5.5' width='8' height='1' fill='%23d9b26a' fill-opacity='.8'/%3E%3Crect y='10.5' width='8' height='1' fill='%23d9b26a' fill-opacity='.8'/%3E%3C/svg%3E") 8 0 8 0 fill / 8px 0 / 0 50vw round;
   }
 
   [data-theme='dark'] .hp .hp-chapter.is-night {
-    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='41' viewBox='0 0 8 41'%3E%3Crect width='8' height='9' fill='%231a2442'/%3E%3Crect y='5.5' width='8' height='1' fill='%23d9b26a' fill-opacity='.75'/%3E%3Ccircle cx='-8' cy='12.5' r='3.7' fill='%231a2442'/%3E%3Ccircle cx='0' cy='12.5' r='3.7' fill='%231a2442'/%3E%3Ccircle cx='8' cy='12.5' r='3.7' fill='%231a2442'/%3E%3Ccircle cx='-4' cy='19' r='2.75' fill='%231a2442'/%3E%3Ccircle cx='4' cy='19' r='2.75' fill='%231a2442'/%3E%3Ccircle cx='12' cy='19' r='2.75' fill='%231a2442'/%3E%3Ccircle cx='-8' cy='25.5' r='1.9' fill='%231a2442'/%3E%3Ccircle cx='0' cy='25.5' r='1.9' fill='%231a2442'/%3E%3Ccircle cx='8' cy='25.5' r='1.9' fill='%231a2442'/%3E%3Ccircle cx='-4' cy='32' r='1.1' fill='%231a2442'/%3E%3Ccircle cx='4' cy='32' r='1.1' fill='%231a2442'/%3E%3Ccircle cx='12' cy='32' r='1.1' fill='%231a2442'/%3E%3Ccircle cx='-8' cy='38' r='0.45' fill='%231a2442'/%3E%3Ccircle cx='0' cy='38' r='0.45' fill='%231a2442'/%3E%3Ccircle cx='8' cy='38' r='0.45' fill='%231a2442'/%3E%3C/svg%3E");
-  }
-}
-
-@media screen and (max-width: 720px) {
-  .hp .hp-chapter.is-night {
-    border-image-width: 8px 0 1.25rem;
-    border-image-outset: 0 50vw 1.25rem;
+    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='17' viewBox='0 0 8 17'%3E%3Crect width='8' height='17' fill='%231a2442'/%3E%3Crect y='5.5' width='8' height='1' fill='%23d9b26a' fill-opacity='.8'/%3E%3Crect y='10.5' width='8' height='1' fill='%23d9b26a' fill-opacity='.8'/%3E%3C/svg%3E");
   }
 }
