@@ -633,6 +633,20 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
           aria-label={locale === 'cs' ? 'Moře světů: každý ostrov je jeden herní svět, čím jsou si světy příbuznější, tím blíž leží, a kraje jsou archetypy' : 'Sea of Worlds: every island is one game world, close kin lie together and regions are archetypes'}
         >
           <defs>
+            {/* plocha moře pod ostrovy kopíruje měsíční svit pozadí (.hs-stage), aby vnitřky linek hloubky
+                nebyly v tmavém motivu černé díry (2026-12-15, majitel) */}
+            <radialGradient
+              id="hs-sea-grad"
+              gradientUnits="userSpaceOnUse"
+              cx={VB.x + 0.42 * VB.w}
+              cy={VB.y + 0.55 * VB.h}
+              r={0.62 * VB.w}
+              gradientTransform={`translate(${VB.x + 0.42 * VB.w} ${VB.y + 0.55 * VB.h}) scale(1 ${((0.64 * VB.h) / (0.62 * VB.w)).toFixed(4)}) translate(${-(VB.x + 0.42 * VB.w)} ${-(VB.y + 0.55 * VB.h)})`}
+            >
+              <stop offset="0" className="hs-sea-stop hs-sea-stop--0" />
+              <stop offset="0.55" className="hs-sea-stop hs-sea-stop--1" />
+              <stop offset="1" className="hs-sea-stop hs-sea-stop--2" />
+            </radialGradient>
             {/* loxodromy se od růžice ztrácejí do noci, aby síť nekončila tvrdě na okraji výřezu */}
             <radialGradient id="hs-rhumb-grad" gradientUnits="userSpaceOnUse" cx={rose[0]} cy={rose[1]} r="1250">
               <stop offset="0" stopColor="#fff" />

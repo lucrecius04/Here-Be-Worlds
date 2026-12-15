@@ -1651,20 +1651,23 @@ a:focus-visible > .ship-mark {
 }
 
 /* finis: koncová značka za dlouhým textem jako v knize */
-.finis {
+/* dvojitá třída: odstavce v textu eseje a kroniky mají vlastní okraje a šířku */
+.finis.finis {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 1.1rem;
-  margin: 3.5rem auto 3rem;
-  max-width: 20rem;
+  /* pole na šířku čtecího sloupce (43 rem), loď v jeho středu, linky po 8,5 rem (2026-12-15, majitel) */
+  margin: 3.5rem 0 3rem;
+  width: 100%;
+  max-width: 43rem;
   color: var(--color-ink);
 }
 
 .finis::before,
 .finis::after {
   content: '';
-  flex: 1;
+  flex: 0 1 8.5rem;
   height: 1px;
   background: var(--color-line);
 }

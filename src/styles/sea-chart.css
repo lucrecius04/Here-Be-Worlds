@@ -6164,3 +6164,43 @@ html.sc-locked body {
   color: var(--color-accent);
   border-bottom-color: currentColor;
 }
+
+/* loď ze znaku vpravo v hlavičce Moře (2026-12-15, majitel) */
+.sc-head {
+  position: relative;
+}
+
+.sc-head .sc-head__ship {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--band-pad, 2rem) - 0.4rem);
+  width: 7.5rem;
+  height: 7.5rem;
+  margin: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1000px) {
+  .sc-head .sc-head__ship {
+    width: 5rem;
+    height: 5rem;
+    top: 0.5rem;
+    bottom: auto;
+  }
+
+  .sc-head .atlas-page__title {
+    padding-right: 5.5rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .sc-head .sc-head__ship {
+    width: 3.6rem;
+    height: 3.6rem;
+    top: 0;
+  }
+
+  .sc-head .atlas-page__title {
+    padding-right: 4rem;
+  }
+}

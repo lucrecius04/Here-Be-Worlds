@@ -43,6 +43,7 @@ import LensPicker from './LensPicker';
 import { axisPoleLabel } from '../discovery/MiniAxes';
 import axesMeta from '../../../data/meta/axes.json';
 import type { TrailImage } from '../../lib/trail-images';
+import { ShipMark } from '../i18n/ShipMark';
 
 type Island = {
   id: string;
@@ -3293,6 +3294,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   return (
     <div className="sc-page">
       <header className="atlas-page__head page-band sc-head is-night">
+        {/* loď ze znaku vpravo v hlavičce: tady se pluje (2026-12-15, majitel) */}
+        <ShipMark className="sc-head__ship" />
         <h1 className="atlas-page__title display">{locale === 'cs' ? 'Moře světů' : 'Sea of Worlds'}</h1>
         <p className="atlas-page__lead">
           {locale === 'cs'

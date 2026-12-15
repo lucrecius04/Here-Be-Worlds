@@ -128,7 +128,7 @@
 }
 
 .hs-rose__pivot {
-  fill: var(--sea);
+  fill: url(#hs-sea-grad);
   stroke: var(--muted);
   stroke-width: 0.9;
 }
@@ -148,7 +148,7 @@
 /* ---------- ostrovy ---------- */
 
 .hs-water {
-  fill: var(--sea);
+  fill: url(#hs-sea-grad);
   stroke: var(--hue);
   stroke-width: 0.65;
   /* vnější linky blednou */
@@ -950,4 +950,17 @@ html.hs-intro .hs-beam {
   .hp-sea__more {
     display: none;
   }
+}
+
+/* barvy plochy moře pod ostrovy = měsíční svit .hs-stage složený přes noc pásu (2026-12-15) */
+.hs-sea-stop--0 {
+  stop-color: color-mix(in srgb, rgb(26, 42, 74) 95%, var(--color-night));
+}
+
+.hs-sea-stop--1 {
+  stop-color: color-mix(in srgb, rgb(18, 28, 52) 55%, var(--color-night));
+}
+
+.hs-sea-stop--2 {
+  stop-color: var(--color-night);
 }
