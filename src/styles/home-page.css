@@ -4872,3 +4872,27 @@ html[data-theme='dark'] .hp-find__list {
     text-align: center;
   }
 }
+
+/* Živý řádek na telefonu: kratší znění, nejvýš dva řádky (majitel 2026-12-15) */
+.hp-today__short {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .hp-today__long {
+    display: none;
+  }
+
+  .hp-today__short {
+    display: inline;
+  }
+
+  .hp-hero .hp-today,
+  .hp-cover .hp-today {
+    max-width: none;
+    margin-top: 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+}

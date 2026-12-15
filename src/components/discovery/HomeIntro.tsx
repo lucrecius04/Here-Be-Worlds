@@ -191,10 +191,9 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   const tomorrowTrail = today ? dailyTrails(dayNumber(today) + 1)[0] : undefined;
   // Živý řádek pod hledáním (2026-12-15 večer, majitel: „toto můžeš zkusit“): Svět dne a putování, po kterém
   // dnes pluje loď. Den se zná až v prohlížeči, do té doby řádek drží místo prázdný.
-  const todayLine = (
-    <p className="hp-today" aria-live="off">
-      {featured && featuredTrail && today
-        ? uiT('home2.todayLine', locale).split(/(\{world\}|\{trail\})/).map((part, i) =>
+  const todayParts = (key: string) =>
+    featured && featuredTrail && today
+      ? uiT(key, locale).split(/(\{world\}|\{trail\})/).map((part, i) =>
             part === '{world}' ? (
               <a key={i} href={withBase(base, `/worlds/${featured.id}/`)}>{t(featured.gameTitle, locale)}</a>
             ) : part === '{trail}' ? (
@@ -203,7 +202,12 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               part
             ),
           )
-        : '\u00a0'}
+      : '\u00a0';
+  // na telefonu kratší znění, aby se řádek vešel nejvýš na dva řádky (majitel 2026-12-15)
+  const todayLine = (
+    <p className="hp-today" aria-live="off">
+      <span className="hp-today__long">{todayParts('home2.todayLine')}</span>
+      <span className="hp-today__short">{todayParts('home2.todayLineShort')}</span>
     </p>
   );
   const tagline = (info?: JourneyInfo, descKey?: string) =>
