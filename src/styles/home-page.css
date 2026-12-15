@@ -4498,3 +4498,113 @@ html[data-theme='dark'] .hp-find__list {
     font-size: 0.875rem;
   }
 }
+
+/* ---------- Nově v atlasu: odběr přes RSS na konci oddílu (2026-12-15 večer, majitel) ---------- */
+.hp-news__foot {
+  margin: 0.9rem 0 0;
+}
+
+/* ---------- Telefon sevřenější (2026-12-15 večer, majitel: velké mezery v Putování dne, Nově v atlasu a poličce) ----------
+   Menší odsazení pásu Putování dne, hustší trasa, výzvy hned pod ní, Další putování bez prázdného místa mezi linkami;
+   Nově v atlasu s menší kresbou a řádky; polička bez prázdného místa pod jmény; menší odstupy kapitol. */
+@media (max-width: 720px) {
+  .hp-journeys {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .hp-journeys__head {
+    margin-bottom: 1rem;
+  }
+
+  .hp-journeys__grid {
+    row-gap: 1.75rem;
+  }
+
+  .hp-journey__title {
+    margin-bottom: 0.75rem;
+  }
+
+  .hp-journey .hp-route {
+    row-gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .hp-journey__go {
+    gap: 0.5rem 1.25rem;
+    padding-top: 0.5rem;
+  }
+
+  .hp-journeys__more {
+    padding-top: 1.25rem;
+  }
+
+  .hp-journeys__more > .hp-kicker {
+    margin-bottom: 0.6rem;
+  }
+
+  .hp-journey-small {
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.9rem;
+  }
+
+  .hp-journeys__more .hp-journey-small:last-of-type {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .hp-journeys__tomorrow {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+  }
+
+  .hp-news {
+    margin-top: 1.5rem;
+    padding-top: 0.9rem;
+  }
+
+  .hp-news__head {
+    margin-bottom: 0.6rem;
+  }
+
+  .hp-news__list li,
+  .hp-news__list li:first-child {
+    gap: 0.9rem;
+    padding: 0.55rem 0;
+  }
+
+  .hp-news__list .hp-news__art {
+    flex: none;
+    width: 5.5rem;
+    height: 4.25rem;
+  }
+
+  .hp-news__name {
+    font-size: 1.1rem;
+    line-height: 1.25;
+  }
+
+  .hp-shelf__row,
+  .hp-shelf__row:first-child {
+    padding-bottom: 0.6rem;
+  }
+
+  .hp-shelf__head {
+    margin-bottom: 0.6rem;
+  }
+
+  .hp-shelf__items li {
+    display: flex;
+  }
+
+  .hp-shelf__more {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+  }
+
+  .hp-chapter.is-night {
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+  }
+}

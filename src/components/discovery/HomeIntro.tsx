@@ -862,17 +862,16 @@ function NewsRow({
           <i className="hp-news__star" aria-hidden="true" />
           {uiT('home2.newsTitle', locale)}
         </p>
-        <p className="hp-news__next">
-          {charting?.writing ? (
-            <span>
-              {uiT('about.nextWriting', locale)} <strong>{charting.writing}</strong>.
-            </span>
-          ) : null}
-          {charting?.reveal ? <span>{uiT('about.nextReveal', locale).replace('{date}', date(charting.reveal))}</span> : null}
-          <a className="hp-news__rss" href={withBase(base, '/rss.xml')} type="application/rss+xml">
-            {uiT('about.rss', locale)}
-          </a>
-        </p>
+        {charting?.writing || charting?.reveal ? (
+          <p className="hp-news__next">
+            {charting?.writing ? (
+              <span>
+                {uiT('about.nextWriting', locale)} <strong>{charting.writing}</strong>.
+              </span>
+            ) : null}
+            {charting?.reveal ? <span>{uiT('about.nextReveal', locale).replace('{date}', date(charting.reveal))}</span> : null}
+          </p>
+        ) : null}
       </div>
       <NewsSignup locale={locale} />
       <ul className="hp-news__list">
@@ -898,6 +897,12 @@ function NewsRow({
           );
         })}
       </ul>
+      {/* odběr přes RSS až na konci oddílu (2026-12-15 večer, majitel), ne hned pod nadpisem */}
+      <p className="hp-news__foot">
+        <a className="hp-news__rss" href={withBase(base, '/rss.xml')} type="application/rss+xml">
+          {uiT('about.rss', locale)}
+        </a>
+      </p>
     </div>
   );
 }
