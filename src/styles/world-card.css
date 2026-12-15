@@ -4018,13 +4018,6 @@ html[data-theme='dark'] .world-card--page {
     color: var(--color-night-ink);
   }
 
-  .world-card--page .wc-chapter__title::after {
-    content: '';
-    display: block;
-    width: 3.5rem;
-    margin-top: 0.7rem;
-    border-top: 2px solid var(--color-night-kicker);
-  }
 
   .world-card--page .wc-act--world,
   .world-card--page .world-page__pane-scroll > .wc-invite {
