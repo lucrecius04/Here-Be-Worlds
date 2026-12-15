@@ -1009,3 +1009,9 @@ html.hs-intro .hs-beam {
     display: none;
   }
 }
+
+/* Štítek nemá být v pořadí Tab (tabIndex -1); prohlížeč mu po návratu zpět vrátil zaměření a kreslil kolem něj prstenec. */
+.hs-ship-label a:focus,
+.hs-ship-label a:focus-visible {
+  outline: none;
+}
