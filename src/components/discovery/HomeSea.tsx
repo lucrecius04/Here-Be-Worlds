@@ -63,6 +63,8 @@ type Props = {
   /** Jméno Putování dne: plave s lodí jako štítek pod ní (2026-12-15 večer, místo živého řádku na počítači). */
   dailyVoyageName?: string;
   shownVoyage: string | null;
+  /** Cesta na velké Moře světů: tichý odkaz pod růžicí (na počítači; na telefonu stojí pod mapou). */
+  go?: { href: string; label: string };
 };
 
 /** Výřez mapy 1600 × 1000: ostrovy s linkami hloubky, kraje a růžice, bez prázdného okraje. */
@@ -264,7 +266,7 @@ function placeNames(islands: HomeSeaIsland[], shapes: Map<string, IslandShape>, 
 
 /* ---------- hlavní komponenta ---------- */
 
-export default function HomeSea({ sea, chapters, locale, base, featuredId, newIds, dailyVoyage, dailyVoyageName, shownVoyage }: Props) {
+export default function HomeSea({ sea, chapters, locale, base, featuredId, newIds, dailyVoyage, dailyVoyageName, shownVoyage, go }: Props) {
   const { islands, regions, voyages, rose, waves, charting } = sea;
   const rootRef = useRef<HTMLDivElement>(null);
   const shipRef = useRef<SVGGElement>(null);
@@ -860,9 +862,10 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
             </g>
           </g>
 
-          {/* Putování dne pluje s lodí jako štítek pod ní (2026-12-15 večer, majitel: věta o lodi patří k lodi) */}
+          {/* Putování dne pluje s lodí jako štítek pod ní (2026-12-15 večer, majitel: věta o lodi patří k lodi); v přístavu
+              zmizí, jméno ostrova tam rozsvítí loď sama a štítek by ho přejel */}
           {dailyVoyageName && voyage && voyage.id === dailyVoyage ? (
-            <g ref={shipLabelRef} className="hs-ship-label" transform="translate(-100 -100)">
+            <g ref={shipLabelRef} className={`hs-ship-label${moored ? ' is-moored' : ''}`} transform="translate(-100 -100)">
               <a href={withBase(base, `/putovani/${voyage.slug}/`)} tabIndex={-1}>
                 <text x={0} y={34} className="hs-ship-label__text">
                   {uiT('home2.shipLabel', locale).replace('{trail}', dailyVoyageName)}
@@ -881,6 +884,11 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
         {/* paprsek majáku a lucerna: vrstvy HTML, které se jen otáčejí a posouvají (skladatel, bez překreslení SVG) */}
         {lantern ? <div className="hs-beam" style={{ left: pct(lantern.x, 'x'), top: pct(lantern.y, 'y') }} aria-hidden="true" /> : null}
         <div className="hs-lamp" aria-hidden="true" />
+        {go ? (
+          <a className="hs-go" href={go.href} style={{ left: pct(rose[0], 'x'), top: pct(rose[1] + 78, 'y') }}>
+            {go.label}
+          </a>
+        ) : null}
         {card && !narrow ? card : null}
       </div>
       </div>

@@ -17,7 +17,6 @@ import { FEATHER, HULL, WAVE, BOAT_TRANSFORM, WAVE_TRANSFORM, SAIL_VIEWBOX } fro
 import type { TrailImage } from '../../lib/trail-images';
 import { ShipMark } from '../i18n/ShipMark';
 import HeroFind from './HeroFind';
-import HeroInvite from './HeroInvite';
 import NewsSignup from './NewsSignup';
 
 export type ChapterCardData = {
@@ -120,10 +119,6 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   const [skyPick, setSkyPick] = useState<string[] | null>(null);
   // Obloha je od 2026-12-08 skrytá (majitel: jeden jazyk, svět je všude ostrov); `?obloha` ji ukáže pro srovnání.
   const [showSky, setShowSky] = useState(false);
-  // Zkouška první obrazovky (2026-12-15 večer, majitel): ?uvod=a|b|c, jen v prohlížeči toho, kdo ho zapne.
-  // Od 2026-12-15 večer platí podoba C (nápis a hledání na střed) na počítači i telefonu; zkouška `?uvod=a|b`
-  // ukáže ostatní podoby, `?uvod=puvodni` dřívější úvod s výzvou Vydat se na putování.
-  const [intro, setIntro] = useState<'' | 'a' | 'b' | 'c'>('c');
 
   // Popsané světy se po skupinkách střídají pořád; stojí jen při rozsvíceném souhvězdí (kurzor na
   // názvu archetypu), na kartě v pozadí a u čtenáře, který nechce pohyb. Na úzkém a dotykovém
@@ -141,9 +136,6 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   useEffect(() => {
     const now = new Date();
     setToday(now);
-    const uvod = new URLSearchParams(window.location.search).get('uvod');
-    if (uvod === 'a' || uvod === 'b' || uvod === 'c') setIntro(uvod);
-    else if (uvod === 'puvodni') setIntro('');
     const daily = new Set(dailyTrails(dayNumber(now)).map((tr) => tr.id));
     const pool = TRAILS.filter((tr) => !daily.has(tr.id)).map((tr) => tr.id);
     for (let i = pool.length - 1; i > 0; i -= 1) {
@@ -219,84 +211,20 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   return (
     <div className="hp">
       <section className="hp-night" aria-labelledby="hp-title">
-        {intro ? (
-          <IntroCover
-            variant={intro}
-            todayLine={todayLine}
-            atlasHref={withBase(base, '/atlas/')}
-            browse={uiT('home2.browseAll', locale).replace('{n}', String(worlds.length))}
-            title={<>{titleA}{titleEm}{titleB}</>}
-            lead={uiT('home2.lead', locale)}
-            find={<HeroFind locale={locale} examples={FIND_EXAMPLES[locale] ?? FIND_EXAMPLES.cs} base={base} />}
-            random={uiT('home2.random', locale)}
-            onRandom={openRandom}
-            about={uiT('footer.aboutProject', locale)}
-            aboutHref={withBase(base, '/about/')}
-            world={featured}
-            image={featured ? facts[featured.id]?.image ?? null : null}
-            chapterName={featuredChapter ? t(featuredChapter.short ?? featuredChapter.title, locale) : ''}
-            hue={featuredChapter?.accent.dark}
-            worldHref={featured ? withBase(base, `/worlds/${featured.id}/`) : ''}
-            locale={locale}
-          />
-        ) : (
-        <div className="hp-wrap hp-hero">
-          <div className="hp-hero__main">
-            {/* Bez štítku nad nadpisem a bez jednoho slova kurzívou (2026-12-07, rozbor „Jak poznat web od AI“):
-                obojí patří k šabloně, první dojem nese obloha. */}
-            <h1 id="hp-title" className="hp-hero__title">
-              {titleA}
-              {titleEm}
-              {titleB}
-            </h1>
-          </div>
-          <div className="hp-hero__side">
-            {/* na telefonu jen první věta (2026-12-15 večer, majitel vybral podobu C: nápis a hledání na střed) */}
-            {(() => {
-              const lead = uiT('home2.lead', locale);
-              const cut = lead.search(/(?<=\.)\s/);
-              return (
-                <p className="hp-hero__lead">
-                  {cut < 0 ? lead : (
-                    <>
-                      <span className="hp-hero__lead-first">{lead.slice(0, cut)}</span>
-                      <span className="hp-hero__lead-rest">{lead.slice(cut)}</span>
-                    </>
-                  )}
-                </p>
-              );
-            })()}
-            {/* Hlavní výzva (2026-12-15 večer, majitel vybral B): otázka eseje dnešního putování, velký nápis a „Dnes: …“.
-                Ostrovy s lodí opakovaly Moře světů hned pod úvodem. */}
-            <div className="hp-hero__actions">
-              {featuredTrail ? (
-                <HeroInvite
-                  href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}
-                  go={uiT('home2.heroJourneys', locale)}
-                  today={uiT('home2.heroToday', locale)}
-                  name={uiT(featuredTrail.trail.nameKey, locale)}
-                  question={tagline(featuredTrail.info, featuredTrail.trail.descKey)}
-                />
-              ) : (
-                <a className="hp-voyage" href={withBase(base, '/putovani/')}>
-                  <span className="hp-voyage__go">{uiT('home2.heroJourneys', locale)}</span>
-                </a>
-              )}
-            </div>
-            <div className="hp-hero__quiet">
-              {/* hledání místo odkazu Otevřít atlas (2026-12-15, závěrečný rozbor): víc tlačítek nepřibylo */}
-              <HeroFind locale={locale} examples={FIND_EXAMPLES[locale] ?? FIND_EXAMPLES.cs} base={base} />
-              <button type="button" className="hp-hero__random" onClick={openRandom}>
-                <span className="hp-hero__random-label">{uiT('home2.random', locale)}</span>
-              </button>
-              <a className="hp-hero__atlas hp-hero__about" href={withBase(base, '/about/')}>
-                {uiT('footer.aboutProject', locale)}
-              </a>
-            </div>
-            {todayLine}
-          </div>
-        </div>
-        )}
+        {/* Úvod (podoba C, 2026-12-15, majitel): nápis, jedna věta, hledání a tiché odkazy na střed. Zkoušené podoby A, B
+            a dřívější úvod s výzvou Vydat se na putování smazané po potvrzení (2026-12-15 v noci). */}
+        <IntroCover
+          todayLine={todayLine}
+          atlasHref={withBase(base, '/atlas/')}
+          browse={uiT('home2.browseAll', locale).replace('{n}', String(worlds.length))}
+          title={<>{titleA}{titleEm}{titleB}</>}
+          lead={uiT('home2.lead', locale)}
+          find={<HeroFind locale={locale} examples={FIND_EXAMPLES[locale] ?? FIND_EXAMPLES.cs} base={base} />}
+          random={uiT('home2.random', locale)}
+          onRandom={openRandom}
+          about={uiT('footer.aboutProject', locale)}
+          aboutHref={withBase(base, '/about/')}
+        />
 
         {showSky ? (
         <div className="hp-wrap">
@@ -421,8 +349,9 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               dailyVoyage={today ? featuredTrail?.trail.id : undefined}
               dailyVoyageName={featuredTrail ? uiT(featuredTrail.trail.nameKey, locale) : undefined}
               shownVoyage={route}
+              go={{ href: withBase(base, '/more-svetu/'), label: locale === 'cs' ? 'Prozkoumat Moře světů' : 'Explore the Sea of Worlds' }}
             />
-            {/* pod mapou jen cesta na Moře; loď a dnešní putování přebírá pás Putování dne pod nocí */}
+            {/* pod mapou cesta na Moře jen na telefonu; na počítači stojí pod růžicí (2026-12-15 v noci) */}
             <div className="hp-wrap">
               <p className="hp-sea__caption hp-sea__caption--go">
                 <a className="hp-sea__go" href={withBase(base, '/more-svetu/')}>
@@ -435,187 +364,6 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
       </section>
 
       <div className="hp-wrap hp-body">
-        {featuredTrail ? (
-          <section className="hp-journeys" aria-labelledby="hp-journeys-title">
-            <div className="hp-journeys__head">
-              {/* loď z Moře nad námi pluje právě po tomhle putování: pás na mapu navazuje (rozbor titulní strany 2026-12-14) */}
-              <p className="hp-kicker hp-journeys__kicker">
-                <ShipGlyph />
-                <span>{uiT('trails.daily', locale)}</span>
-                <span className="hp-journeys__ship">{uiT('home2.dailyShip', locale)}</span>
-              </p>
-              <a className="hp-link" href={withBase(base, '/putovani/')}>
-                {uiT('trails.all', locale).replace('{n}', String(TRAILS.length))}
-              </a>
-            </div>
-            <div className="hp-journeys__grid">
-              <article className={`hp-journey${featuredTrail.info?.image ? ' has-image' : ''}`}>
-                <h2 id="hp-journeys-title" className="hp-journey__title">
-                  <a href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}>{uiT(featuredTrail.trail.nameKey, locale)}</a>
-                </h2>
-                <div className="hp-journey__top">
-                <div className="hp-journey__intro">
-                <p className="hp-journey__question">{tagline(featuredTrail.info, featuredTrail.trail.descKey)}</p>
-                {featuredTrail.info?.quote && locale === 'cs' ? (
-                  <blockquote className="hp-journey__quote">
-                    <p>„{featuredTrail.info.quote}“</p>
-                    {featuredTrail.info.quoteSource ? <cite>{featuredTrail.info.quoteSource}</cite> : null}
-                  </blockquote>
-                ) : null}
-                </div>
-                {featuredTrail.info?.image ? (
-                  <a
-                    className="hp-journey__img"
-                    href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}
-                    tabIndex={-1}
-                    aria-hidden="true"
-                  >
-                    <img
-                      src={featuredTrail.info.image.src}
-                      alt=""
-                      decoding="async"
-                      className={featuredTrail.info.image.ink ? 'has-ink' : undefined}
-                      style={inkStyle(featuredTrail.info.image)}
-                    />
-                    {/* Tónová křivka pro světlý motiv: krémový papír do bílé (po multiply splyne s pásem),
-                        střední tóny mlhy o něco tmavší, aby kresba nepůsobila přesvíceně. */}
-                    <svg className="hp-journey__tone" aria-hidden="true" focusable="false">
-                      <filter id="hp-journey-tone" colorInterpolationFilters="sRGB">
-                        <feComponentTransfer>
-                          <feFuncR type="gamma" amplitude="1.011" exponent="1.35" offset="0" />
-                          <feFuncG type="gamma" amplitude="1.092" exponent="1.35" offset="0" />
-                          <feFuncB type="gamma" amplitude="1.178" exponent="1.35" offset="0" />
-                        </feComponentTransfer>
-                      </filter>
-                    </svg>
-                  </a>
-                ) : null}
-                </div>
-                <ol className="hp-route" aria-label={uiT('home2.routeAria', locale)}>
-                  {featuredTrail.members.map((w, i, all) => (
-                    <li key={w.id} style={routeVars(chapterById[w.chapterId]?.accent, chapterById[all[i + 1]?.chapterId]?.accent)}>
-                      <a href={withBase(base, `/worlds/${w.id}/`)}>
-                        <i aria-hidden="true" />
-                        <span>{t(w.gameTitle, locale).replace(/(\d) (\d{3})/g, '$1\u00a0$2')}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-                {/* zlatý štítek je jen v úvodu; tady tichá cesta do eseje a na Moře */}
-                <p className="hp-journey__go">
-                  <a className="hp-journey__read" href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}>
-                    {uiT('home2.readEssay', locale)}
-                  </a>
-                  {featuredTrail.info?.minutes ? (
-                    <span className="hp-journey__meta">{uiT('home2.journeyEssay', locale).replace('{m}', String(featuredTrail.info.minutes))}</span>
-                  ) : null}
-                  <a className="hp-journey__sea" href={withBase(base, `/more-svetu/?plavba=${trailSlug(featuredTrail.trail.id)}`)}>
-                    <ShipMark />
-                    {uiT('trails.sailOnSea', locale)}
-                  </a>
-                </p>
-              </article>
-              <div className="hp-journeys__more">
-                <p className="hp-kicker">{uiT('home2.moreJourneys', locale)}</p>
-                {otherTrails.map(({ trail, info, members }) => (
-                  <article key={trail.id} className="hp-journey-small">
-                    <a className="hp-journey-small__title" href={withBase(base, `/putovani/${trailSlug(trail.id)}/`)}>
-                      {uiT(trail.nameKey, locale)}
-                    </a>
-                    <span className="hp-journey-small__question">{tagline(info, trail.descKey)}</span>
-                    <span className="hp-route hp-route--small" aria-hidden="true">
-                      {members.map((w) => (
-                        <span key={w.id} style={hueVars(chapterById[w.chapterId]?.accent)}>
-                          <i />
-                          {t(w.gameTitle, locale).replace(/(\d) (\d{3})/g, '$1\u00a0$2')}
-                        </span>
-                      ))}
-                    </span>
-                    <span className="hp-journey-small__foot">
-                      {info?.minutes ? (
-                        <span className="hp-journey__meta hp-journey-small__meta">
-                          {uiT('home2.journeyEssay', locale).replace('{m}', String(info.minutes))}
-                        </span>
-                      ) : null}
-                      {/* plavba po putování: dřív „Další plavby“ pod mapou */}
-                      <a className="hp-journey-small__sea" href={withBase(base, `/more-svetu/?plavba=${trailSlug(trail.id)}`)}>
-                        <ShipMark />
-                        {uiT('home2.sailShort', locale)}
-                      </a>
-                    </span>
-                  </article>
-                ))}
-                {/* zítřejší plavba: důvod se vrátit (závěrečný rozbor titulní strany 2026-12-15) */}
-                {tomorrowTrail ? (
-                  <p className="hp-journeys__tomorrow">
-                    {uiT('home2.tomorrow', locale)}{' '}
-                    <a href={withBase(base, `/putovani/${trailSlug(tomorrowTrail.id)}/`)}>{uiT(tomorrowTrail.nameKey, locale)}</a>.
-                  </p>
-                ) : null}
-              </div>
-            </div>
-          </section>
-        ) : null}
-
-        {/* Plánek atlasu (rozbor titulní strany 2026-12-14): hned pod Putováním dne, kde ho nováček potřebuje,
-            zhuštěný na jeden řádek tří vstupů. */}
-        <section className="hp-plan" aria-labelledby="hp-plan-h">
-          <h2 className="hp-plan__title" id="hp-plan-h">
-            {uiT('home2.planTitle', locale)}
-          </h2>
-          {/* Světy a Čtení napříč: dvě rovnocenné položky se stejnou podobou (2026-12-15, majitel: Atlas
-              a Srovnání patří do stejného oddílu, tak ať nejsou každý jinak) */}
-          {[
-            {
-              label: 'home2.planWorldsLabel',
-              items: [
-                { to: '/atlas/', name: 'nav.atlas', desc: 'home2.planAtlas', n: worlds.filter((w) => !w.draft).length },
-                { to: '/compare/', name: 'nav.compare', desc: 'home2.planCompare' },
-              ],
-            },
-            {
-              label: 'home2.planReadLabel',
-              items: [
-                { to: '/putovani/', name: 'nav.trails', desc: 'home2.planTrails', n: TRAILS.length },
-                { to: '/more-svetu/', name: 'nav.sea', desc: 'home2.planSea' },
-              ],
-            },
-          ].map((col) => (
-            <div className="hp-plan__col" key={col.label}>
-              <p className="hp-plan__label">{uiT(col.label, locale)}</p>
-              <ul className="hp-plan__pair">
-                {col.items.map((item) => (
-                  <li key={item.to}>
-                    <a className="hp-plan__name" href={withBase(base, item.to)}>
-                      {uiT(item.name, locale)}
-                    </a>
-                    <p className="hp-plan__desc">{uiT(item.desc, locale).replace('{n}', String(item.n ?? ''))}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <div className="hp-plan__col">
-            <p className="hp-plan__label">{uiT('home2.planViewsLabel', locale)}</p>
-            <ul className="hp-plan__views">
-              {EXPLORE_VIEWS.map((view) => (
-                <li key={view.id}>
-                  <a href={withBase(base, view.to)}>
-                    <ViewGlyph id={view.id} />
-                    {uiT(view.title, locale)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p className="hp-plan__foot">
-            {uiT('home2.planFoot', locale)}{' '}
-            <a href={withBase(base, '/about/')}>{uiT('footer.aboutProject', locale)}</a>{' '}
-            {uiT('home2.planFootAnd', locale)}{' '}
-            <a href={withBase(base, '/notes/')}>{uiT('footer.method', locale)}</a>.
-          </p>
-        </section>
-
         <ReaderDesk locale={locale} base={base} />
 
         {/* ---------- Dnes v atlasu: noční kapitola, Svět dne s kresbou, hádanka, co je nového ---------- */}
@@ -626,6 +374,129 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             </h2>
             <p className="hp-chapter__sub">{uiT('home2.todaySub', locale)}</p>
           </div>
+          {/* Putování dne je od 2026-12-15 v noci první deska kapitoly Dnes v atlasu (rozbor po úvodu C, majitel: ano);
+              oddíl Jak je atlas postavený zrušen (stejné odkazy má hlavička, panel Prozkoumat a patička). */}
+          {featuredTrail ? (
+            <div className="hp-journeys">
+              <div className="hp-journeys__head">
+                {/* loď z Moře nad námi pluje právě po tomhle putování: pás na mapu navazuje (rozbor titulní strany 2026-12-14) */}
+                <p className="hp-kicker hp-journeys__kicker">
+                  <ShipGlyph />
+                  <span>{uiT('trails.daily', locale)}</span>
+                  <span className="hp-journeys__ship">{uiT('home2.dailyShip', locale)}</span>
+                </p>
+                <a className="hp-link" href={withBase(base, '/putovani/')}>
+                  {uiT('trails.all', locale).replace('{n}', String(TRAILS.length))}
+                </a>
+              </div>
+              <div className="hp-journeys__grid">
+                <article className={`hp-journey${featuredTrail.info?.image ? ' has-image' : ''}`}>
+                  <h3 id="hp-journeys-title" className="hp-journey__title">
+                    <a href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}>{uiT(featuredTrail.trail.nameKey, locale)}</a>
+                  </h3>
+                  <div className="hp-journey__top">
+                  <div className="hp-journey__intro">
+                  <p className="hp-journey__question">{tagline(featuredTrail.info, featuredTrail.trail.descKey)}</p>
+                  {featuredTrail.info?.quote && locale === 'cs' ? (
+                    <blockquote className="hp-journey__quote">
+                      <p>„{featuredTrail.info.quote}“</p>
+                      {featuredTrail.info.quoteSource ? <cite>{featuredTrail.info.quoteSource}</cite> : null}
+                    </blockquote>
+                  ) : null}
+                  </div>
+                  {featuredTrail.info?.image ? (
+                    <a
+                      className="hp-journey__img"
+                      href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    >
+                      <img
+                        src={featuredTrail.info.image.src}
+                        alt=""
+                        decoding="async"
+                        className={featuredTrail.info.image.ink ? 'has-ink' : undefined}
+                        style={inkStyle(featuredTrail.info.image)}
+                      />
+                      {/* Tónová křivka pro světlý motiv: krémový papír do bílé (po multiply splyne s pásem),
+                          střední tóny mlhy o něco tmavší, aby kresba nepůsobila přesvíceně. */}
+                      <svg className="hp-journey__tone" aria-hidden="true" focusable="false">
+                        <filter id="hp-journey-tone" colorInterpolationFilters="sRGB">
+                          <feComponentTransfer>
+                            <feFuncR type="gamma" amplitude="1.011" exponent="1.35" offset="0" />
+                            <feFuncG type="gamma" amplitude="1.092" exponent="1.35" offset="0" />
+                            <feFuncB type="gamma" amplitude="1.178" exponent="1.35" offset="0" />
+                          </feComponentTransfer>
+                        </filter>
+                      </svg>
+                    </a>
+                  ) : null}
+                  </div>
+                  <ol className="hp-route" aria-label={uiT('home2.routeAria', locale)}>
+                    {featuredTrail.members.map((w, i, all) => (
+                      <li key={w.id} style={routeVars(chapterById[w.chapterId]?.accent, chapterById[all[i + 1]?.chapterId]?.accent)}>
+                        <a href={withBase(base, `/worlds/${w.id}/`)}>
+                          <i aria-hidden="true" />
+                          <span>{t(w.gameTitle, locale).replace(/(\d) (\d{3})/g, '$1\u00a0$2')}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                  {/* zlatý štítek je jen v úvodu; tady tichá cesta do eseje a na Moře */}
+                  <p className="hp-journey__go">
+                    <a className="hp-journey__read" href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}>
+                      {uiT('home2.readEssay', locale)}
+                    </a>
+                    {featuredTrail.info?.minutes ? (
+                      <span className="hp-journey__meta">{uiT('home2.journeyEssay', locale).replace('{m}', String(featuredTrail.info.minutes))}</span>
+                    ) : null}
+                    <a className="hp-journey__sea" href={withBase(base, `/more-svetu/?plavba=${trailSlug(featuredTrail.trail.id)}`)}>
+                      <ShipMark />
+                      {uiT('trails.sailOnSea', locale)}
+                    </a>
+                  </p>
+                </article>
+                <div className="hp-journeys__more">
+                  <p className="hp-kicker">{uiT('home2.moreJourneys', locale)}</p>
+                  {otherTrails.map(({ trail, info, members }) => (
+                    <article key={trail.id} className="hp-journey-small">
+                      <a className="hp-journey-small__title" href={withBase(base, `/putovani/${trailSlug(trail.id)}/`)}>
+                        {uiT(trail.nameKey, locale)}
+                      </a>
+                      <span className="hp-journey-small__question">{tagline(info, trail.descKey)}</span>
+                      <span className="hp-route hp-route--small" aria-hidden="true">
+                        {members.map((w) => (
+                          <span key={w.id} style={hueVars(chapterById[w.chapterId]?.accent)}>
+                            <i />
+                            {t(w.gameTitle, locale).replace(/(\d) (\d{3})/g, '$1\u00a0$2')}
+                          </span>
+                        ))}
+                      </span>
+                      <span className="hp-journey-small__foot">
+                        {info?.minutes ? (
+                          <span className="hp-journey__meta hp-journey-small__meta">
+                            {uiT('home2.journeyEssay', locale).replace('{m}', String(info.minutes))}
+                          </span>
+                        ) : null}
+                        {/* plavba po putování: dřív „Další plavby“ pod mapou */}
+                        <a className="hp-journey-small__sea" href={withBase(base, `/more-svetu/?plavba=${trailSlug(trail.id)}`)}>
+                          <ShipMark />
+                          {uiT('home2.sailShort', locale)}
+                        </a>
+                      </span>
+                    </article>
+                  ))}
+                  {/* zítřejší plavba: důvod se vrátit (závěrečný rozbor titulní strany 2026-12-15) */}
+                  {tomorrowTrail ? (
+                    <p className="hp-journeys__tomorrow">
+                      {uiT('home2.tomorrow', locale)}{' '}
+                      <a href={withBase(base, `/putovani/${trailSlug(tomorrowTrail.id)}/`)}>{uiT(tomorrowTrail.nameKey, locale)}</a>.
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+          ) : null}
           <div className="hp-today">
             {featured ? (
               <FeaturedDesk
@@ -1086,17 +957,10 @@ function Shelf({
   );
 }
 
-/**
- * Zkouška první obrazovky (2026-12-15 večer, majitel: nevím, co na první obrazovku patří):
- *  A · Moře jako obálka: nadpis, jedna věta a hledání nízko, Moře hned pod nimi na první obrazovce
- *  B · Svět dne jako obálka: vedle nadpisu velká kresba dnešního světa, jeho jméno a jádro
- *  C · jen nápis a hledání: nadpis na střed, jedna věta, velké pole hledání
- * Výzva Vydat se na putování ve všech chybí (Putování dne je hned pod Mořem).
- */
+/** Úvod titulní strany: nápis, první věta úvodu, hledání a tři tiché odkazy, pod nimi živý řádek (jen na telefonu). */
 function IntroCover({
-  variant, title, lead, find, random, onRandom, about, aboutHref, world, image, chapterName, hue, worldHref, locale, todayLine, atlasHref, browse,
+  title, lead, find, random, onRandom, about, aboutHref, todayLine, atlasHref, browse,
 }: {
-  variant: 'a' | 'b' | 'c';
   todayLine: ReactNode;
   atlasHref: string;
   browse: string;
@@ -1107,53 +971,26 @@ function IntroCover({
   onRandom: () => void;
   about: string;
   aboutHref: string;
-  world?: World;
-  image: TrailImage | null;
-  chapterName: string;
-  hue?: string;
-  worldHref: string;
-  locale: Locale;
 }) {
   const short = lead.split(/(?<=\.)\s/)[0];
-  const links = (
-    <p className="hp-cover__links">
-      <button type="button" className="hp-hero__random" onClick={onRandom}>
-        <span className="hp-hero__random-label">{random}</span>
-      </button>
-      {/* cesta pro toho, kdo nic konkrétního nehledá (2026-12-15 večer) */}
-      <a className="hp-hero__atlas hp-cover__browse" href={atlasHref}>{browse}</a>
-      <a className="hp-hero__atlas hp-hero__about" href={aboutHref}>{about}</a>
-    </p>
-  );
   return (
-    <div className={`hp-wrap hp-cover hp-cover--${variant}`}>
+    <div className="hp-wrap hp-cover hp-cover--c">
       <div className="hp-cover__main">
         <h1 id="hp-title" className="hp-cover__title">{title}</h1>
-        <p className="hp-cover__lead">{variant === 'b' ? lead : short}</p>
-        {variant === 'b' ? <div className="hp-cover__find">{find}{links}</div> : null}
+        <p className="hp-cover__lead">{short}</p>
       </div>
-      {variant === 'b' ? (
-        world ? (
-          <a className="hp-cover__world" href={worldHref} style={{ '--hue': hue } as CSSProperties}>
-            {image ? (
-              <span className="hp-cover__art" aria-hidden="true">
-                <img src={image.src} alt="" decoding="async" />
-              </span>
-            ) : null}
-            <span className="hp-cover__kicker">
-              {locale === 'cs' ? 'Svět dne' : 'World of the day'}
-              {chapterName ? <span className="hp-cover__arch"> · {chapterName}</span> : null}
-            </span>
-            <span className="hp-cover__name">{t(world.gameTitle, locale)}</span>
-            <span className="hp-cover__core">{t(world.core, locale)}</span>
-            <span className="hp-cover__go">{locale === 'cs' ? 'Prozkoumat svět' : 'Explore the world'}</span>
-          </a>
-        ) : (
-          <div className="hp-cover__world is-empty" aria-hidden="true" />
-        )
-      ) : (
-        <div className="hp-cover__find">{find}{links}{todayLine}</div>
-      )}
+      <div className="hp-cover__find">
+        {find}
+        <p className="hp-cover__links">
+          <button type="button" className="hp-hero__random" onClick={onRandom}>
+            <span className="hp-hero__random-label">{random}</span>
+          </button>
+          {/* cesta pro toho, kdo nic konkrétního nehledá (2026-12-15 večer) */}
+          <a className="hp-hero__atlas hp-cover__browse" href={atlasHref}>{browse}</a>
+          <a className="hp-hero__atlas hp-hero__about" href={aboutHref}>{about}</a>
+        </p>
+        {todayLine}
+      </div>
     </div>
   );
 }

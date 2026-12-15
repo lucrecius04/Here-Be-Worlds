@@ -4268,93 +4268,6 @@ html[data-theme='dark'] .hp-find__list {
   }
 }
 
-/* ---------- Hlavní výzva titulní strany (2026-12-15 večer) ----------
-   Velký nápis kurzívou Brygady a „Dnes: <putování>“ bez desky; obsah nad nápisem viz blok „Výzva v úvodu: otázka
-   eseje“ níž. Úvod je vždy noc. */
-.hp-hero__actions {
-  display: block;
-  margin-top: 0.4rem;
-}
-
-.hp-voyage {
-  display: grid;
-  justify-items: start;
-  gap: 0.25rem;
-  width: 100%;
-  color: #f4f2ee;
-  text-decoration: none;
-}
-
-.hp-voyage__go {
-  padding-bottom: 0.18rem;
-  font: italic 600 clamp(2.15rem, 2.75vw, 2.65rem) / 1.08 var(--font-display);
-  letter-spacing: -0.01em;
-  color: #f4f2ee;
-  background: linear-gradient(var(--mark-glow, #e5be7e), var(--mark-glow, #e5be7e)) 0 100% / 0 2px no-repeat;
-  transition: color 0.35s ease, background-size 0.5s ease;
-}
-
-.hp-voyage:hover .hp-voyage__go,
-.hp-voyage:focus-visible .hp-voyage__go {
-  color: var(--mark-glow, #e5be7e);
-  background-size: 100% 2px;
-}
-
-.hp-voyage__name {
-  font: 400 1.1rem/1.35 var(--font-display);
-  color: rgb(244 242 238 / 0.92);
-}
-
-.hp-voyage__today {
-  font: italic 400 1rem/1 var(--font-label);
-  color: rgb(236 232 224 / 0.62);
-}
-
-.hp-voyage:focus-visible {
-  outline: 1px solid var(--mark-glow, #e5be7e);
-  outline-offset: 0.4rem;
-}
-
-/* Telefon: úvod sevřenější (menší nadpis, odstavec a mezery), aby se výzva i hledání vešly na první obrazovku. */
-@media (max-width: 720px) {
-  .hp-hero {
-    padding-top: 1.4rem;
-    row-gap: 1.1rem;
-  }
-
-  .hp-hero__title {
-    font-size: 2.45rem;
-    line-height: 1;
-  }
-
-  .hp-hero__side {
-    gap: 1.1rem;
-  }
-
-  .hp-hero__lead {
-    font-size: 1.02rem;
-    line-height: 1.55;
-  }
-
-  .hp-voyage__go {
-    font-size: 2.15rem;
-  }
-
-  .hp-voyage__name {
-    font-size: 1.05rem;
-  }
-
-  .hp-hero__quiet {
-    margin-top: 0.4rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hp-voyage__go {
-    transition: none;
-  }
-}
-
 /* ---------- Svět dne na telefonu (2026-12-15 večer, majitel: hodně volného místa) ----------
    Menší kresba a jádro, údaje jako dvousloupcová tabulka (popisek vlevo, hodnota vpravo), doba čtení pod odkazem
    Číst kroniku (dřív osiřela na dalším řádku přes levý okraj). Na počítači odkaz a doba čtení stojí v řádku jako dřív. */
@@ -4519,58 +4432,7 @@ html[data-theme='dark'] .hp-find__list {
   }
 }
 
-/* ---------- Výzva v úvodu: nápis na střed, na telefonu orámovaná (2026-12-15 večer, majitel) ----------
-   Otázka, nápis a „Dnes: …“ na střed. Na telefonu ji od úvodu nad ní i od hledání pod ní oddělí šedobílá dvojitá
-   linka (silná a tenká) nahoře i dole, bez desky. */
-.hp-voyage {
-  justify-items: center;
-  text-align: center;
-}
-
-@media (max-width: 720px) {
-  .hp-hero__actions {
-    margin-top: 0.25rem;
-  }
-
-  /* rám kratší a šedobílý (2026-12-15 večer, majitel: o trošku kratší, spíš bílé nebo šedivé) */
-  .hp-voyage {
-    --hp-frame: rgb(236 232 224 / 0.5);
-    --hp-frame-thin: rgb(236 232 224 / 0.28);
-    padding: 1.15rem 0 1.2rem;
-    background:
-      linear-gradient(var(--hp-frame), var(--hp-frame)) 50% 0 / 84% 2px no-repeat,
-      linear-gradient(var(--hp-frame-thin), var(--hp-frame-thin)) 50% 5px / 84% 1px no-repeat,
-      linear-gradient(var(--hp-frame-thin), var(--hp-frame-thin)) 50% calc(100% - 5px) / 84% 1px no-repeat,
-      linear-gradient(var(--hp-frame), var(--hp-frame)) 50% 100% / 84% 2px no-repeat;
-  }
-
-  .hp-hero__quiet {
-    margin-top: 0.15rem;
-  }
-}
-
-/* ---------- Výzva v úvodu: otázka eseje (2026-12-15 večer, majitel vybral podobu B ze tří) ----------
-   `HeroInvite.tsx`: bez obrázku (ostrovy opakovaly Moře hned pod úvodem), nad velkým nápisem kurzívou otázka eseje
-   dnešního putování. Nápis, „Dnes: …“ a rám na telefonu jsou společné s `.hp-voyage`. */
-.hp-invite {
-  gap: 0.35rem;
-}
-
-.hp-invite__question {
-  max-width: 26rem;
-  margin-bottom: 0.6rem;
-  font: italic 400 1.2rem/1.4 var(--font-text);
-  color: rgb(244 242 238 / 0.86);
-  text-wrap: balance;
-}
-
-@media (max-width: 720px) {
-  .hp-invite__question {
-    font-size: 1.08rem;
-  }
-}
-
-/* ---------- Zkouška první obrazovky (2026-12-15 večer, ?uvod=a|b|c, `IntroCover` v HomeIntro.tsx) ---------- */
+/* ---------- Úvod titulní strany, podoba C (2026-12-15, `IntroCover` v HomeIntro.tsx; zkoušené podoby A a B smazané) ---------- */
 .hp-cover {
   display: grid;
   gap: 1.5rem 3.5rem;
@@ -4607,112 +4469,8 @@ html[data-theme='dark'] .hp-find__list {
   margin: 0;
 }
 
-/* A · Moře jako obálka: nízký úvod v jednom řádku, Moře hned pod ním */
-.hp-cover--a {
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  align-items: end;
-  padding-top: 2.25rem;
-}
-
-.hp-cover--a .hp-cover__title {
-  font-size: clamp(2.3rem, 4.2vw, 3.9rem);
-}
-
-.hp-cover--a .hp-cover__lead {
-  font-size: 1.1rem;
-}
-
-.hp-night:has(.hp-cover--a) .hs,
 .hp-night:has(.hp-cover--c) .hs {
   margin-top: 0;
-}
-
-/* B · Svět dne jako obálka */
-.hp-cover--b {
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: center;
-}
-
-.hp-cover--b .hp-cover__title {
-  font-size: clamp(2.6rem, 5.4vw, 5rem);
-}
-
-.hp-cover--b .hp-cover__find {
-  margin-top: 2rem;
-  max-width: 30rem;
-}
-
-.hp-cover__world {
-  display: grid;
-  justify-items: center;
-  gap: 0.35rem;
-  text-align: center;
-  color: var(--color-night-ink);
-  text-decoration: none;
-}
-
-.hp-cover__world.is-empty {
-  min-height: 30rem;
-}
-
-.hp-cover__art {
-  display: block;
-  width: min(25rem, 100%);
-  height: 19rem;
-  margin-bottom: 0.6rem;
-}
-
-.hp-cover__art img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: brightness(0.86);
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
-    linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent),
-    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
-  -webkit-mask-composite: source-in, source-in;
-  mask-image:
-    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
-    linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent),
-    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
-  mask-composite: intersect, intersect;
-  transition: filter 0.4s ease, transform 0.6s ease;
-}
-
-.hp-cover__world:hover .hp-cover__art img {
-  filter: brightness(1);
-  transform: scale(1.02);
-}
-
-.hp-cover__kicker {
-  font: italic 400 1rem/1.3 var(--font-label);
-  color: var(--mark-glow, #e5be7e);
-}
-
-.hp-cover__arch {
-  color: color-mix(in srgb, var(--hue, #e5be7e) 55%, #f4f2ee);
-}
-
-.hp-cover__name {
-  font: 600 clamp(1.6rem, 2.2vw, 2rem)/1.1 var(--font-display);
-  color: #f4f2ee;
-}
-
-.hp-cover__core {
-  max-width: 26rem;
-  font: italic 400 1.08rem/1.45 var(--font-display);
-  color: rgb(244 242 238 / 0.82);
-  text-wrap: balance;
-}
-
-.hp-cover__go {
-  margin-top: 0.45rem;
-  padding-bottom: 0.1rem;
-  font: italic 500 1.05rem/1.3 var(--font-display);
-  color: #f4f2ee;
-  border-bottom: 1px solid var(--mark-glow, #e5be7e);
 }
 
 /* C · jen nápis a hledání, na střed */
@@ -4738,13 +4496,6 @@ html[data-theme='dark'] .hp-find__list {
   text-align: left;
 }
 
-@media (max-width: 900px) {
-  .hp-cover--a,
-  .hp-cover--b {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 720px) {
   .hp-cover {
     padding-top: 1.4rem;
@@ -4760,67 +4511,8 @@ html[data-theme='dark'] .hp-find__list {
     font-size: 1.02rem;
   }
 
-  .hp-cover--a .hp-cover__title {
-    font-size: 2.1rem !important;
-  }
-
-  .hp-cover--b .hp-cover__find {
-    margin-top: 1.2rem;
-  }
-
-  .hp-cover--b .hp-cover__main {
-    display: contents;
-  }
-
-  .hp-cover--b .hp-cover__world {
-    order: 2;
-  }
-
-  .hp-cover--b .hp-cover__find {
-    order: 3;
-  }
-
-  .hp-cover__art {
-    height: 13rem;
-  }
-
   .hp-cover--c {
     padding-top: 2rem;
-  }
-}
-
-/* ---------- Telefon: první obrazovka podle zkoušky C (2026-12-15 večer, majitel vybral C pro telefon) ----------
-   Nadpis a první věta úvodu na střed, bez výzvy Vydat se na putování (Putování dne je hned pod Mořem), pod nimi
-   pole hledání a řádek Náhodný svět / O atlasu, Moře začíná hned pod tím. Počítač zatím beze změny. */
-@media (max-width: 720px) {
-  .hp-hero {
-    padding-top: 2rem;
-    text-align: center;
-  }
-
-  .hp-hero__main,
-  .hp-hero__side {
-    flex-basis: 100%;
-    max-width: none;
-  }
-
-  .hp-hero__lead-rest,
-  .hp-hero__actions {
-    display: none;
-  }
-
-  .hp-hero__lead {
-    max-width: 22rem;
-    margin-inline: auto;
-  }
-
-  .hp-hero__quiet {
-    justify-content: space-between;
-    text-align: left;
-  }
-
-  .hp-night .hs {
-    margin-top: 0;
   }
 }
 
@@ -4956,4 +4648,36 @@ html[data-theme='dark'] .hp-find__list {
     font-size: 0.88rem;
     white-space: nowrap;
   }
+}
+
+/* ---------- Rozbor po úvodu C (2026-12-15 v noci, majitel: „pusť se do práce“) ----------
+   Putování dne je první deska kapitoly Dnes v atlasu (pás hned pod nočním nadpisem), oddíl Jak je atlas postavený
+   zrušen. Hádanka: zadání i volby svisle na střed stálé výšky, krátká hádanka už nemá pod volbami prázdnou desku.
+   Telefon: Další putování jen názvem, dobou čtení a Proplout. */
+.hp-today-sec > .hp-journeys {
+  margin-top: 0;
+}
+
+@media (min-width: 1101px) {
+  .hp-today .hp-mystery__qa {
+    align-items: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .hp-journey-small__question,
+  .hp-journey-small .hp-route--small {
+    display: none;
+  }
+}
+
+/* Kapitola Dnes v atlasu navazuje rovnou na noc s Mořem (bez proužku papíru mezi dvěma nocemi) a Putování dne
+   leží hned pod jejím nadpisem; Svět dne pod pásem má zase vzduch. */
+.hp-night + .hp-body .hp-today-sec > .hp-chapter {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.hp-today-sec > .hp-journeys + .hp-today {
+  margin-top: 2.5rem;
 }

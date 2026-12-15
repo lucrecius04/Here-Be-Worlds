@@ -26,7 +26,7 @@ html body :is(
   .tg-head__links a, .un-item__read, .ts-part__read, .ts-go a,
   .wc-axes__notes, .related-worlds__map, .related-worlds__compare, .wj-item__go, .wd__open, .kin-sea__go, .kin-row__caption a, .wc-triad__help,
   .cmp-cell__type a, .cmp-go, .cmp-help, .cmp-kin__help, .cmp-section__help, .cmp-textlink,
-  .src-more, .wc-invite__more, .th-sea__go a
+  .src-more, .wc-invite__more, .th-sea__go a, .hs-go
 ) {
   font-family: var(--font-display);
   font-style: italic;
@@ -120,7 +120,7 @@ html body :where(.site-main) :where(p, li, dd, td, blockquote) > a:where(:not([c
 }
 
 /* výřezy Moře na noci (stránky témat a archetypu, O atlasu) leží mimo .is-night */
-html body .th-sea__go a {
+html body :is(.th-sea__go a, .hs-go) {
   --color-book-link: var(--color-night-ink, #ece8e0);
   --color-gold-ink: var(--mark-glow);
 }
