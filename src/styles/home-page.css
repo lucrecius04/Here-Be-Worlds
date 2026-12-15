@@ -4896,3 +4896,41 @@ html[data-theme='dark'] .hp-find__list {
     text-wrap: balance;
   }
 }
+
+/* ---------- Úvod C, druhé kolo (2026-12-15 večer, majitel: „můžeš“) ----------
+   Odkaz Projít všech N světů mezi Náhodným světem a O atlasu; výraznější pole hledání (jediná hlavní akce);
+   živý řádek na počítači nahradil štítek Putování dne, který pluje s lodí po Moři (HomeSea), a Svět dne
+   ukazuje maják. Na telefonu živý řádek zůstává. */
+.hp-cover__browse {
+  text-align: center;
+}
+
+.hp-cover--c .hp-find {
+  padding: 0.3rem 0 0.45rem;
+  border-bottom: 1.5px solid rgb(236 232 224 / 0.55);
+}
+
+.hp-cover--c .hp-find__input {
+  font-size: 1.3rem;
+}
+
+.hp-cover--c .hp-find__glass {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+@media (min-width: 721px) {
+  .hp-cover .hp-liveline {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .hp-cover--c .hp-find__input {
+    font-size: 1.15rem;
+  }
+
+  .hp-cover__links {
+    gap: 0.75rem;
+  }
+}

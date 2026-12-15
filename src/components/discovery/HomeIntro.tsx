@@ -223,6 +223,8 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           <IntroCover
             variant={intro}
             todayLine={todayLine}
+            atlasHref={withBase(base, '/atlas/')}
+            browse={uiT('home2.browseAll', locale).replace('{n}', String(worlds.length))}
             title={<>{titleA}{titleEm}{titleB}</>}
             lead={uiT('home2.lead', locale)}
             find={<HeroFind locale={locale} examples={FIND_EXAMPLES[locale] ?? FIND_EXAMPLES.cs} base={base} />}
@@ -417,6 +419,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               featuredId={featured?.id}
               newIds={[...newIds]}
               dailyVoyage={today ? featuredTrail?.trail.id : undefined}
+              dailyVoyageName={featuredTrail ? uiT(featuredTrail.trail.nameKey, locale) : undefined}
               shownVoyage={route}
             />
             {/* pod mapou jen cesta na Moře; loď a dnešní putování přebírá pás Putování dne pod nocí */}
@@ -1091,10 +1094,12 @@ function Shelf({
  * Výzva Vydat se na putování ve všech chybí (Putování dne je hned pod Mořem).
  */
 function IntroCover({
-  variant, title, lead, find, random, onRandom, about, aboutHref, world, image, chapterName, hue, worldHref, locale, todayLine,
+  variant, title, lead, find, random, onRandom, about, aboutHref, world, image, chapterName, hue, worldHref, locale, todayLine, atlasHref, browse,
 }: {
   variant: 'a' | 'b' | 'c';
   todayLine: ReactNode;
+  atlasHref: string;
+  browse: string;
   title: ReactNode;
   lead: string;
   find: ReactNode;
@@ -1115,6 +1120,8 @@ function IntroCover({
       <button type="button" className="hp-hero__random" onClick={onRandom}>
         <span className="hp-hero__random-label">{random}</span>
       </button>
+      {/* cesta pro toho, kdo nic konkrétního nehledá (2026-12-15 večer) */}
+      <a className="hp-hero__atlas hp-cover__browse" href={atlasHref}>{browse}</a>
       <a className="hp-hero__atlas hp-hero__about" href={aboutHref}>{about}</a>
     </p>
   );

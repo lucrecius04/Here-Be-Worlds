@@ -14,7 +14,7 @@
  * Obloha (`buildSky`) zůstává v kódu skrytá, ukáže ji `?obloha` (HomeIntro).
  */
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
-import { t, type Locale } from '../../lib/i18n';
+import { t, uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import type { LocalizedString } from '../../schemas/world';
 import { joinList } from '../../lib/list-join';
@@ -60,6 +60,8 @@ type Props = {
   newIds: string[];
   /** Putování dne (loď po něm pluje) a putování, které se čtenáři zrovna ukazuje (najetí na název pod mapou). */
   dailyVoyage?: string;
+  /** Jméno Putování dne: plave s lodí jako štítek pod ní (2026-12-15 večer, místo živého řádku na počítači). */
+  dailyVoyageName?: string;
   shownVoyage: string | null;
 };
 
@@ -262,10 +264,11 @@ function placeNames(islands: HomeSeaIsland[], shapes: Map<string, IslandShape>, 
 
 /* ---------- hlavní komponenta ---------- */
 
-export default function HomeSea({ sea, chapters, locale, base, featuredId, newIds, dailyVoyage, shownVoyage }: Props) {
+export default function HomeSea({ sea, chapters, locale, base, featuredId, newIds, dailyVoyage, dailyVoyageName, shownVoyage }: Props) {
   const { islands, regions, voyages, rose, waves, charting } = sea;
   const rootRef = useRef<HTMLDivElement>(null);
   const shipRef = useRef<SVGGElement>(null);
+  const shipLabelRef = useRef<SVGGElement>(null);
   const turnRef = useRef<SVGGElement>(null);
   const wakeRef = useRef<SVGPathElement>(null);
   const legRefs = useRef<Array<SVGPathElement | null>>([]);
@@ -361,8 +364,10 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
     if (!legs.length) return undefined;
     const lengths = legs.map((p) => p.getTotalLength());
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const label = shipLabelRef.current;
     const place = (x: number, y: number, right: boolean) => {
       ship.setAttribute('transform', `translate(${fx(x - 12)} ${fx(y - 15.5)}) scale(1.35)`);
+      if (label) label.setAttribute('transform', `translate(${fx(x)} ${fx(y)})`);
       turn.classList.toggle('is-right', right);
     };
     const start = legs[0].getPointAtLength(0);
@@ -854,6 +859,17 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
               </g>
             </g>
           </g>
+
+          {/* Putování dne pluje s lodí jako štítek pod ní (2026-12-15 večer, majitel: věta o lodi patří k lodi) */}
+          {dailyVoyageName && voyage && voyage.id === dailyVoyage ? (
+            <g ref={shipLabelRef} className="hs-ship-label" transform="translate(-100 -100)">
+              <a href={withBase(base, `/putovani/${voyage.slug}/`)}>
+                <text x={0} y={34} className="hs-ship-label__text">
+                  {uiT('home2.shipLabel', locale).replace('{trail}', dailyVoyageName)}
+                </text>
+              </a>
+            </g>
+          ) : null}
 
           {/* jméno ostrova, ve kterém loď kotví, leží nad lodí */}
           {moored && names.get(moored) ? (
