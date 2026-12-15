@@ -759,10 +759,11 @@ function FeaturedDesk({
   return (
     <article className={`hp-day${facts?.image ? ' has-image' : ''}`} style={hueVars(chapter?.accent)}>
       <WorldTone />
+      {/* název části jako u Putování dne, Hádanky a Novinek (2026-12-16, majitel: oddělit výrazněji) */}
+      <p className="hp-part hp-day__part">{uiT('home.featured', locale)}</p>
       {facts?.image ? <WorldArt image={facts.image} href={href} className="hp-day__art" /> : null}
       <div className="hp-day__text">
         <p className="hp-day__label">
-          <span className="hp-day__kicker">{uiT('home.featured', locale)}</span>
           <span className="hp-day__tag">
             {[chapter ? t(chapter.short ?? chapter.title, locale) : '', t(world.metadata.genreProfile, locale)].filter(Boolean).join(' · ')}
           </span>
@@ -857,7 +858,7 @@ function NewsRow({
   return (
     <div className="hp-news">
       <div className="hp-news__head">
-        <p className="hp-news__label">
+        <p className="hp-news__label hp-part">
           {uiT('home2.newsTitle', locale)}
         </p>
         {charting?.writing || charting?.reveal ? (

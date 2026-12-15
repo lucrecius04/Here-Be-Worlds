@@ -138,9 +138,8 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
   return (
     <section className="hp-mystery" aria-label={uiT('home.dailyMystery', locale)} aria-busy={!riddle}>
       <div className="hp-mystery__head">
-        <p className="hp-kicker">
-          {uiT('home.dailyMystery', locale)} · {kickerDate}
-        </p>
+        <p className="hp-part">{uiT('home.dailyMystery', locale)}</p>
+        <p className="hp-mystery__date">{kickerDate}</p>
       </div>
       {/* hádanky posledních sedmi dní jdou odkliknout nazpátek (majitel 2026-12-15): šipky předchozí a následující
           den po stranách řady dní; v kroužku zelená fajfka = uhodnuto, červený křížek = vedle */}
