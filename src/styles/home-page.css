@@ -4569,3 +4569,222 @@ html[data-theme='dark'] .hp-find__list {
     font-size: 1.08rem;
   }
 }
+
+/* ---------- Zkouška první obrazovky (2026-12-15 večer, ?uvod=a|b|c, `IntroCover` v HomeIntro.tsx) ---------- */
+.hp-cover {
+  display: grid;
+  gap: 1.5rem 3.5rem;
+  padding-top: 2.75rem;
+}
+
+.hp-cover__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--color-night-button);
+  text-wrap: balance;
+}
+
+.hp-cover__lead {
+  margin: 1rem 0 0;
+  font: 400 1.2rem/1.5 var(--font-text);
+  color: var(--color-night-soft);
+  max-width: 34rem;
+}
+
+.hp-cover__links {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin: 0.4rem 0 0;
+}
+
+.hp-cover__links .hp-hero__random {
+  flex-basis: auto;
+  margin: 0;
+}
+
+/* A · Moře jako obálka: nízký úvod v jednom řádku, Moře hned pod ním */
+.hp-cover--a {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  padding-top: 2.25rem;
+}
+
+.hp-cover--a .hp-cover__title {
+  font-size: clamp(2.3rem, 4.2vw, 3.9rem);
+}
+
+.hp-cover--a .hp-cover__lead {
+  font-size: 1.1rem;
+}
+
+.hp-night:has(.hp-cover--a) .hs,
+.hp-night:has(.hp-cover--c) .hs {
+  margin-top: 0;
+}
+
+/* B · Svět dne jako obálka */
+.hp-cover--b {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.hp-cover--b .hp-cover__title {
+  font-size: clamp(2.6rem, 5.4vw, 5rem);
+}
+
+.hp-cover--b .hp-cover__find {
+  margin-top: 2rem;
+  max-width: 30rem;
+}
+
+.hp-cover__world {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  color: var(--color-night-ink);
+  text-decoration: none;
+}
+
+.hp-cover__world.is-empty {
+  min-height: 30rem;
+}
+
+.hp-cover__art {
+  display: block;
+  width: min(25rem, 100%);
+  height: 19rem;
+  margin-bottom: 0.6rem;
+}
+
+.hp-cover__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0.86);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  mask-composite: intersect, intersect;
+  transition: filter 0.4s ease, transform 0.6s ease;
+}
+
+.hp-cover__world:hover .hp-cover__art img {
+  filter: brightness(1);
+  transform: scale(1.02);
+}
+
+.hp-cover__kicker {
+  font: italic 400 1rem/1.3 var(--font-label);
+  color: var(--mark-glow, #e5be7e);
+}
+
+.hp-cover__arch {
+  color: color-mix(in srgb, var(--hue, #e5be7e) 55%, #f4f2ee);
+}
+
+.hp-cover__name {
+  font: 600 clamp(1.6rem, 2.2vw, 2rem)/1.1 var(--font-display);
+  color: #f4f2ee;
+}
+
+.hp-cover__core {
+  max-width: 26rem;
+  font: italic 400 1.08rem/1.45 var(--font-display);
+  color: rgb(244 242 238 / 0.82);
+  text-wrap: balance;
+}
+
+.hp-cover__go {
+  margin-top: 0.45rem;
+  padding-bottom: 0.1rem;
+  font: italic 500 1.05rem/1.3 var(--font-display);
+  color: #f4f2ee;
+  border-bottom: 1px solid var(--mark-glow, #e5be7e);
+}
+
+/* C · jen nápis a hledání, na střed */
+.hp-cover--c {
+  justify-items: center;
+  text-align: center;
+  gap: 1.75rem;
+  padding-top: 3.5rem;
+  padding-bottom: 1rem;
+}
+
+.hp-cover--c .hp-cover__title {
+  font-size: clamp(2.6rem, 6vw, 5.4rem);
+}
+
+.hp-cover--c .hp-cover__lead {
+  margin-inline: auto;
+  max-width: 38rem;
+}
+
+.hp-cover--c .hp-cover__find {
+  width: min(40rem, 100%);
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  .hp-cover--a,
+  .hp-cover--b {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .hp-cover {
+    padding-top: 1.4rem;
+    gap: 1.1rem;
+  }
+
+  .hp-cover__title {
+    font-size: 2.45rem !important;
+  }
+
+  .hp-cover__lead {
+    margin-top: 0.7rem;
+    font-size: 1.02rem;
+  }
+
+  .hp-cover--a .hp-cover__title {
+    font-size: 2.1rem !important;
+  }
+
+  .hp-cover--b .hp-cover__find {
+    margin-top: 1.2rem;
+  }
+
+  .hp-cover--b .hp-cover__main {
+    display: contents;
+  }
+
+  .hp-cover--b .hp-cover__world {
+    order: 2;
+  }
+
+  .hp-cover--b .hp-cover__find {
+    order: 3;
+  }
+
+  .hp-cover__art {
+    height: 13rem;
+  }
+
+  .hp-cover--c {
+    padding-top: 2rem;
+  }
+}

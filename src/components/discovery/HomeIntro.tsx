@@ -120,6 +120,8 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   const [skyPick, setSkyPick] = useState<string[] | null>(null);
   // Obloha je od 2026-12-08 skrytá (majitel: jeden jazyk, svět je všude ostrov); `?obloha` ji ukáže pro srovnání.
   const [showSky, setShowSky] = useState(false);
+  // Zkouška první obrazovky (2026-12-15 večer, majitel): ?uvod=a|b|c, jen v prohlížeči toho, kdo ho zapne.
+  const [intro, setIntro] = useState<'' | 'a' | 'b' | 'c'>('');
 
   // Popsané světy se po skupinkách střídají pořád; stojí jen při rozsvíceném souhvězdí (kurzor na
   // názvu archetypu), na kartě v pozadí a u čtenáře, který nechce pohyb. Na úzkém a dotykovém
@@ -137,6 +139,8 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   useEffect(() => {
     const now = new Date();
     setToday(now);
+    const uvod = new URLSearchParams(window.location.search).get('uvod');
+    if (uvod === 'a' || uvod === 'b' || uvod === 'c') setIntro(uvod);
     const daily = new Set(dailyTrails(dayNumber(now)).map((tr) => tr.id));
     const pool = TRAILS.filter((tr) => !daily.has(tr.id)).map((tr) => tr.id);
     for (let i = pool.length - 1; i > 0; i -= 1) {
@@ -191,6 +195,24 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   return (
     <div className="hp">
       <section className="hp-night" aria-labelledby="hp-title">
+        {intro ? (
+          <IntroCover
+            variant={intro}
+            title={<>{titleA}{titleEm}{titleB}</>}
+            lead={uiT('home2.lead', locale)}
+            find={<HeroFind locale={locale} examples={FIND_EXAMPLES[locale] ?? FIND_EXAMPLES.cs} base={base} />}
+            random={uiT('home2.random', locale)}
+            onRandom={openRandom}
+            about={uiT('footer.aboutProject', locale)}
+            aboutHref={withBase(base, '/about/')}
+            world={featured}
+            image={featured ? facts[featured.id]?.image ?? null : null}
+            chapterName={featuredChapter ? t(featuredChapter.short ?? featuredChapter.title, locale) : ''}
+            hue={featuredChapter?.accent.dark}
+            worldHref={featured ? withBase(base, `/worlds/${featured.id}/`) : ''}
+            locale={locale}
+          />
+        ) : (
         <div className="hp-wrap hp-hero">
           <div className="hp-hero__main">
             {/* Bez štítku nad nadpisem a bez jednoho slova kurzívou (2026-12-07, rozbor „Jak poznat web od AI“):
@@ -232,6 +254,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             </div>
           </div>
         </div>
+        )}
 
         {showSky ? (
         <div className="hp-wrap">
@@ -1016,6 +1039,73 @@ function Shelf({
           ) : null}
         </div>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * Zkouška první obrazovky (2026-12-15 večer, majitel: nevím, co na první obrazovku patří):
+ *  A · Moře jako obálka: nadpis, jedna věta a hledání nízko, Moře hned pod nimi na první obrazovce
+ *  B · Svět dne jako obálka: vedle nadpisu velká kresba dnešního světa, jeho jméno a jádro
+ *  C · jen nápis a hledání: nadpis na střed, jedna věta, velké pole hledání
+ * Výzva Vydat se na putování ve všech chybí (Putování dne je hned pod Mořem).
+ */
+function IntroCover({
+  variant, title, lead, find, random, onRandom, about, aboutHref, world, image, chapterName, hue, worldHref, locale,
+}: {
+  variant: 'a' | 'b' | 'c';
+  title: ReactNode;
+  lead: string;
+  find: ReactNode;
+  random: string;
+  onRandom: () => void;
+  about: string;
+  aboutHref: string;
+  world?: World;
+  image: TrailImage | null;
+  chapterName: string;
+  hue?: string;
+  worldHref: string;
+  locale: Locale;
+}) {
+  const short = lead.split(/(?<=\.)\s/)[0];
+  const links = (
+    <p className="hp-cover__links">
+      <button type="button" className="hp-hero__random" onClick={onRandom}>
+        <span className="hp-hero__random-label">{random}</span>
+      </button>
+      <a className="hp-hero__atlas hp-hero__about" href={aboutHref}>{about}</a>
+    </p>
+  );
+  return (
+    <div className={`hp-wrap hp-cover hp-cover--${variant}`}>
+      <div className="hp-cover__main">
+        <h1 id="hp-title" className="hp-cover__title">{title}</h1>
+        <p className="hp-cover__lead">{variant === 'b' ? lead : short}</p>
+        {variant === 'b' ? <div className="hp-cover__find">{find}{links}</div> : null}
+      </div>
+      {variant === 'b' ? (
+        world ? (
+          <a className="hp-cover__world" href={worldHref} style={{ '--hue': hue } as CSSProperties}>
+            {image ? (
+              <span className="hp-cover__art" aria-hidden="true">
+                <img src={image.src} alt="" decoding="async" />
+              </span>
+            ) : null}
+            <span className="hp-cover__kicker">
+              {locale === 'cs' ? 'Svět dne' : 'World of the day'}
+              {chapterName ? <span className="hp-cover__arch"> · {chapterName}</span> : null}
+            </span>
+            <span className="hp-cover__name">{t(world.gameTitle, locale)}</span>
+            <span className="hp-cover__core">{t(world.core, locale)}</span>
+            <span className="hp-cover__go">{locale === 'cs' ? 'Prozkoumat svět' : 'Explore the world'}</span>
+          </a>
+        ) : (
+          <div className="hp-cover__world is-empty" aria-hidden="true" />
+        )
+      ) : (
+        <div className="hp-cover__find">{find}{links}</div>
+      )}
     </div>
   );
 }
