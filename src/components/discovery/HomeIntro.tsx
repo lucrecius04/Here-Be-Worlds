@@ -111,8 +111,9 @@ function routeVars(
 export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, sea, facts = {}, charting, news, base }: Props) {
   const locale = useLocale();
   const [today, setToday] = useState<Date | null>(null);
-  // Předěl mezi Mořem a kapitolou Dnes v atlasu, zkouška podob (2026-12-16, majitel: vymysli alternativy): ?predel=a|b|c
-  const [divide, setDivide] = useState<'a' | 'b' | 'c'>('a');
+  // Předěl mezi Mořem a kapitolou Dnes v atlasu (2026-12-16, majitel): výchozí D = dnešní datum mezi linkami
+  // jako záhlaví listu (loď ze znaku byla hned znovu u Putování dne); ?predel=b|c dál ukáže rám mapy a linku pobřeží.
+  const [divide, setDivide] = useState<'d' | 'b' | 'c'>('d');
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get('predel');
     if (v === 'b' || v === 'c') setDivide(v);
@@ -373,9 +374,15 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
 
         {/* ---------- Dnes v atlasu: noční kapitola, Svět dne s kresbou, hádanka, co je nového ---------- */}
         <section className="hp-today-sec" aria-labelledby="hp-today-title">
-          {/* předěl mezi Mořem a kapitolou: A loď mezi linkami, B rám mapy, C linka pobřeží */}
+          {/* předěl mezi Mořem a kapitolou: D dnešní datum mezi linkami, B rám mapy, C linka pobřeží */}
           <div className={`hp-divide hp-divide--${divide}`} aria-hidden="true">
-            {divide === 'a' ? <ShipMark /> : null}
+            {divide === 'd' ? (
+              <span className="hp-divide__date">
+                {today
+                  ? today.toLocaleDateString(locale === 'en' ? 'en-GB' : 'cs-CZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+                  : '\u00a0'}
+              </span>
+            ) : null}
           </div>
           <div className="hp-chapter is-night">
             <h2 className="hp-chapter__title" id="hp-today-title">
