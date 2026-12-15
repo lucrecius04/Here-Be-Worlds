@@ -1044,7 +1044,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
         <ul>
           <li>
             <a href={withBase(base, '/more-svetu/')}>
-              {uiT('archetypesPage.seaGo', locale)} <span aria-hidden="true">→</span>
+              {uiT('archetypesPage.seaGo', locale)}
             </a>
           </li>
           <li>

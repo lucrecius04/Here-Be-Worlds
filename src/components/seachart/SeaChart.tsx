@@ -716,7 +716,7 @@ function SceneView({
             {page.motto.world && byId.get(page.motto.world) ? (
               // zdroj motta vede na kroniku: „Kronika Pláže“ sama o sobě čtenáři nic neřekne
               <a href={withBase(base, `/worlds/${page.motto.world}/?view=chronicle`)}>
-                {page.motto.source} · {t(byId.get(page.motto.world)!.title, locale)} <span aria-hidden="true">→</span>
+                {page.motto.source} · {t(byId.get(page.motto.world)!.title, locale)}
               </a>
             ) : (
               page.motto.source
@@ -750,7 +750,7 @@ function SceneView({
           {/* úvodní plavba: rejstřík plaveb otevírá tlačítko deníku dole, tady jen první plavby z přístavu */}
           {guide ? null : (
             <a className="sc-log__go" href={essayHref()}>
-              {uiT('home2.journeyGo', locale)} <span aria-hidden="true">→</span>
+              {uiT('home2.journeyGo', locale)}
             </a>
           )}
           {onward.length && onSail ? (
@@ -778,7 +778,7 @@ function SceneView({
         <p className="sc-log__links">
           {guide ? null : (
             <a href={essayHref(page.anchor)}>
-              {cs ? 'Číst v eseji' : 'Read in the essay'} <span aria-hidden="true">→</span>
+              {cs ? 'Číst v eseji' : 'Read in the essay'}
             </a>
           )}
           {page.link ? (
@@ -3320,7 +3320,6 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
               <GuideRose className="sc-head__guide-rose" />
               <span className="sc-head__guide-k">{locale === 'cs' ? 'Poprvé tady?' : 'First time here?'}</span>
               <span className="sc-head__guide-t">{t(guide.title, locale)}</span>
-              <span className="sc-head__guide-arrow" aria-hidden="true">→</span>
             </button>
           </p>
         ) : null}
@@ -4580,7 +4579,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             ) : null}
             <div className="sc-card__acts">
               <a className="sc-card__go" href={withBase(base, `/worlds/${sel.id}/`)}>
-                {locale === 'cs' ? 'Prozkoumat svět' : 'Explore the world'} <span aria-hidden="true">→</span>
+                {locale === 'cs' ? 'Prozkoumat svět' : 'Explore the world'}
               </a>
               <button type="button" className="sc-card__share" onClick={() => shareIsland(sel.id, t(sel.title, locale))} aria-live="polite">
                 {shared === sel.id ? (locale === 'cs' ? 'Odkaz zkopírován' : 'Link copied') : locale === 'cs' ? 'Sdílet ostrov' : 'Share island'}

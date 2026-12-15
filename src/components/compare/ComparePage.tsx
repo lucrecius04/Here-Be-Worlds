@@ -2203,7 +2203,7 @@ function WorldSlot({
               <a key={link.href} className="cmp-go" href={withBase(base, link.href)}>
                 <span className="cmp-go__dot" aria-hidden="true" />
                 <span className="cmp-go__label">{link.label}</span>
-                <span className="cmp-go__arrow" aria-hidden="true">→</span>
+                
               </a>
             ))}
             <span className="cmp-slot__gap" aria-hidden="true" />

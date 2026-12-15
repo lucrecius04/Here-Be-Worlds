@@ -84,7 +84,7 @@ export default function WorldJourneys({ worldId, journeys, base }: Props) {
               </ol>
               <p className="wj-item__ways">
                 <a className="wj-item__go" href={href}>
-                  {uiT('home2.journeyGo', locale)} →
+                  {uiT('home2.journeyGo', locale)}
                 </a>
                 {/* dávka F, bod 22: druhý tichý odkaz na plavbu po Moři světů (všech 22 putování má scénář) */}
                 <a className="wj-item__sea" href={withBase(base, `/more-svetu/?plavba=${journey.slug}`)}>

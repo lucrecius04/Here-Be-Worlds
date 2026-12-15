@@ -400,7 +400,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
       </svg>
       <p className="th-sea__go">
         <a href={seaHref}>
-          {go ? go.label : locale === 'cs' ? 'Proud na Moři světů' : 'This current on the Sea of Worlds'} <span aria-hidden="true">→</span>
+          {go ? go.label : locale === 'cs' ? 'Proud na Moři světů' : 'This current on the Sea of Worlds'}
         </a>
       </p>
     </figure>

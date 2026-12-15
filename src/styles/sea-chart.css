@@ -6211,3 +6211,36 @@ html.sc-locked body {
     padding-right: 0;
   }
 }
+
+/* Celá obrazovka: nahoře pásek rámu mapy (2026-12-15, majitel: vršek byl nalepený na okraj obrazovky).
+   Stejný motiv jako rám archu: vnější linka, střídavé dílky, vnitřní linka a pod nimi vlasová linka;
+   ovládání tím sjede o kus níž. Na pásu hlavičky (tón pásu), v noci na noci. */
+.sc-stage.is-immersive::before {
+  --sc-strip: color-mix(in srgb, var(--sc-rule) 88%, transparent);
+  content: '';
+  flex: none;
+  display: block;
+  height: 1.5rem;
+  background-color: var(--color-band);
+  background-image:
+    linear-gradient(var(--sc-rule), var(--sc-rule)),
+    repeating-linear-gradient(90deg, var(--sc-strip) 0 3.125rem, transparent 3.125rem 6.25rem),
+    linear-gradient(var(--sc-rule), var(--sc-rule)),
+    linear-gradient(var(--sc-rule), var(--sc-rule));
+  background-size: 100% 1px, 100% 6px, 100% 1px, 100% 1px;
+  background-position: 0 7px, 0 8px, 0 14px, 0 18px;
+  background-repeat: no-repeat;
+}
+
+.sc-stage.is-immersive .sc-bar {
+  --sc-bar-top: 0.35rem;
+  padding-top: 0.35rem;
+}
+
+@media (max-width: 720px) {
+  .sc-stage.is-immersive::before {
+    height: 1.25rem;
+    background-size: 100% 1px, 100% 5px, 100% 1px, 100% 1px;
+    background-position: 0 5px, 0 6px, 0 11px, 0 14px;
+  }
+}

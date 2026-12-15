@@ -267,7 +267,7 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
                 {renderWorlds(dailyItems[0])}
                 <p className="trails-daily__go">
                   <a className="trails-daily__cta" href={withBase(base, `${trailHref}${dailyItems[0].slug}/`)}>
-                    {uiT('trailsPage.go', locale)} <span aria-hidden="true">→</span>
+                    {uiT('trailsPage.go', locale)}
                   </a>
                   {dailyItems[0].essayMinutes !== null ? (
                     <span className="trails-daily__min">{uiT('trailsPage.essay', locale).replace('{n}', String(dailyItems[0].essayMinutes))}</span>

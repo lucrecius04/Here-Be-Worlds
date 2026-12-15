@@ -97,7 +97,7 @@ export default function AtlasToday({ world, facts, titleOf, chapter, questions, 
               ) : null}
             </dl>
             <a className="atlas-day__go" href={href}>
-              {uiT('atlasPage.exploreWorld', locale)} <span aria-hidden="true">→</span>
+              {uiT('atlasPage.exploreWorld', locale)}
             </a>
           </div>
         </article>

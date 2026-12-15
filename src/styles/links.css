@@ -1,0 +1,143 @@
+/* ---------- Odkazy jako v knize, celý web (2026-12-15, majitel po pilotu na titulní straně) ----------
+   Samostatné odkazy (výzvy, cesty dál, nápovědy „Co je …?“, odkazy pod kartami a v listech):
+   kurzíva Brygady v námořnické modři s tenkou zlatou linkou, bez šipky; při najetí linka zesílí.
+   Na nočních plochách krémově se zlatou linkou ze znaku. Odkazy v souvislém textu drží písmo
+   textu, berou jen barvu a zlatou linku. Tlačítka, záložky, štítky a jména světů v kartách se nemění.
+   Selektory mají navíc `html body`, aby vyhrály nad styly jednotlivých stránek, které se načítají později. */
+
+html body :is(
+  .about-next a, .about-end a,
+  .ar-band__go,
+  .atlas-day__go, .atlas-summary__theme a, .atlas-note a,
+  .ch-poetics__go, .ch-band__go, .ch-nb__key a,
+  .tl__open, .mg-sheet__go, .chronicle-report a,
+  .contact-tip dd a,
+  .dt-world__more a, .dt-key__more a, .dt-ev__go,
+  .essay__sea, .essay__sea-end a, .en-sheet__go,
+  .hp-link, .hp-featured__links a, .atlas-page__more a, .atlas-page__lead-link,
+  .reader-desk__resume, .compass__compare,
+  .cm-card__go a, .cm-side__compare a, .cm-you__actions a, .cm-end a, .cm-sheet__row a, .cm-sheet__compare,
+  .nv-head__links a, .nv-tool__go a, .nv-outside__read, .ns-tool__more, .ns-go a, .ns-similar__cmp, .nv-compass__go, .nv-modes__what,
+  .notes-head__essay a, .notes-section__foot a, .notes-row__links a,
+  .sc-card__go, .sc-legend__poster, .sc-log__links a, .sc-log__quote cite a,
+  .ss__atlas a,
+  .th-legend a, .th-sub__help, .th-head__go a,
+  .trails-row__essay, .trails-daily__sea, .trails-row__sea, .tsea__caption a, .tsea__go, .tsea__essay,
+  .tg-head__links a, .un-item__read, .ts-part__read, .ts-go a,
+  .wc-axes__notes, .related-worlds__map, .related-worlds__compare, .wj-item__go, .wd__open, .kin-sea__go, .kin-row__caption a, .wc-triad__help,
+  .cmp-cell__type a, .cmp-go, .cmp-help, .cmp-kin__help, .cmp-section__help, .cmp-textlink,
+  .src-more, .wc-invite__more, .th-sea__go a
+) {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-book-link);
+  text-decoration: none;
+  padding-bottom: 1px;
+  background-image: linear-gradient(var(--color-gold-ink), var(--color-gold-ink));
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  transition: background-size 0.18s ease, color 0.18s ease;
+}
+
+html body :is(
+  .about-next a, .about-end a,
+  .ar-band__go,
+  .atlas-day__go, .atlas-summary__theme a, .atlas-note a,
+  .ch-poetics__go, .ch-band__go, .ch-nb__key a,
+  .tl__open, .mg-sheet__go, .chronicle-report a,
+  .contact-tip dd a,
+  .dt-world__more a, .dt-key__more a, .dt-ev__go,
+  .essay__sea, .essay__sea-end a, .en-sheet__go,
+  .hp-link, .hp-featured__links a, .atlas-page__more a, .atlas-page__lead-link,
+  .reader-desk__resume, .compass__compare,
+  .cm-card__go a, .cm-side__compare a, .cm-you__actions a, .cm-end a, .cm-sheet__row a, .cm-sheet__compare,
+  .nv-head__links a, .nv-tool__go a, .nv-outside__read, .ns-tool__more, .ns-go a, .ns-similar__cmp, .nv-compass__go, .nv-modes__what,
+  .notes-head__essay a, .notes-section__foot a, .notes-row__links a,
+  .sc-card__go, .sc-legend__poster, .sc-log__links a, .sc-log__quote cite a,
+  .ss__atlas a,
+  .th-legend a, .th-sub__help, .th-head__go a,
+  .trails-row__essay, .trails-daily__sea, .trails-row__sea, .tsea__caption a, .tsea__go, .tsea__essay,
+  .tg-head__links a, .un-item__read, .ts-part__read, .ts-go a,
+  .wc-axes__notes, .related-worlds__map, .related-worlds__compare, .wj-item__go, .wd__open, .kin-sea__go, .kin-row__caption a, .wc-triad__help,
+  .cmp-cell__type a, .cmp-go, .cmp-help, .cmp-kin__help, .cmp-section__help, .cmp-textlink,
+  .src-more, .wc-invite__more, .th-sea__go a
+):is(:hover, :focus-visible) {
+  color: var(--color-book-link);
+  text-decoration: none;
+  background-size: 100% 2px;
+}
+
+/* bez šipky: šipky za textem odkazu (CSS) */
+html body .cmp-cell__type a::after {
+  content: none;
+}
+
+/* Dál v atlasu na konci stránek: už je to Brygada, jen barva a linka jako v knize */
+html body :is(.onward a, .th-end a, .tg-end a, .ch-end a, .cm-end a, .ar-end a) {
+  color: var(--color-book-link);
+  text-decoration: none;
+  background-image: linear-gradient(var(--color-gold-ink), var(--color-gold-ink));
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  transition: background-size 0.18s ease;
+}
+
+html body :is(.onward a, .th-end a, .tg-end a, .ch-end a, .cm-end a, .ar-end a):is(:hover, :focus-visible) {
+  color: var(--color-book-link);
+  text-decoration: none;
+  background-size: 100% 2px;
+}
+
+/* Odkazy v souvislém textu: písmo textu zůstává, barva knižní, místo tečkované linky zlatá */
+html body :is(
+  .essay-prose a:not([class]), .doc-lead a, .doc-prose a, .about-step__text a, .about-note a,
+  .src-intro a, .src-row__text a, .src-biblio a, .src-method a,
+  .chronicle-prose a:not([class]), .notes-row__text a
+),
+html body :where(.site-main) :where(p, li, dd, td, blockquote) > a:where(:not([class])) {
+  color: var(--color-book-link);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--color-gold-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+html body :is(
+  .essay-prose a:not([class]), .doc-lead a, .doc-prose a, .about-step__text a, .about-note a,
+  .src-intro a, .src-row__text a, .src-biblio a, .src-method a,
+  .chronicle-prose a:not([class]), .notes-row__text a
+):is(:hover, :focus-visible),
+html body :where(.site-main) :where(p, li, dd, td, blockquote) > a:where(:not([class])):is(:hover, :focus-visible) {
+  color: var(--color-book-link);
+  text-decoration-color: var(--color-gold-ink);
+  text-decoration-thickness: 2px;
+}
+
+/* výřezy Moře na noci (stránky témat a archetypu, O atlasu) leží mimo .is-night */
+html body .th-sea__go a {
+  --color-book-link: var(--color-night-ink, #ece8e0);
+  --color-gold-ink: var(--mark-glow);
+}
+
+html body .th-sea__go {
+  font-size: 1rem;
+}
+
+/* Na noci (noční titulní listy, kapitoly, listy, verdikt Srovnání): krémově se zlatou linkou ze znaku */
+html body .is-night :is(a:not([class*='btn']):not([class*='tab'])) {
+  --color-book-link: var(--color-night-ink, #ece8e0);
+  --color-gold-ink: var(--mark-glow);
+}
+
+@media print {
+  html body :is(.essay-prose, .doc-prose, .chronicle-prose) a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

@@ -4247,6 +4247,6 @@ html[data-theme='dark'] .world-card--page {
    titulní strany (2026-12-15, majitel): 6 px pod horním a nad dolním okrajem pásu přes celou šířku okna */
 @media screen {
   .world-card--page .wc-chapter {
-    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='17' viewBox='0 0 8 17'%3E%3Crect y='5.5' width='8' height='1' fill='%23f4f2ee' fill-opacity='.6'/%3E%3Crect y='10.5' width='8' height='1' fill='%23f4f2ee' fill-opacity='.6'/%3E%3C/svg%3E") 8 0 8 0 / 8px 0 / 0 50vw round;
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='17' viewBox='0 0 8 17'%3E%3Crect y='5' width='8' height='1' fill='%23fff' fill-opacity='.85'/%3E%3Crect y='11' width='8' height='1' fill='%23fff' fill-opacity='.85'/%3E%3C/svg%3E") 8 0 8 0 / 8px 0 / 0 50vw round;
   }
 }

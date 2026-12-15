@@ -131,7 +131,7 @@ export function EssayNoteSheet({ note, base, onClose }: { note: EssayNote; base:
       <a className="en-sheet__go" href={withBase(base, note.href)}>
         {uiT(note.kind === 'world' ? 'essay.noteWorld' : 'essay.noteSource', locale)}
         {/* šipka jen u cesty do světa (pravidlo šipek), ne u odkazu do Teoretického zázemí */}
-        {note.kind === 'world' ? <span aria-hidden="true"> →</span> : null}
+        
       </a>
     </aside>
   );

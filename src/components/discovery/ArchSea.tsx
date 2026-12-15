@@ -111,7 +111,7 @@ export default function ArchSea({ sea, base, locale, active, onActive }: Props) 
       </svg>
       <p className="th-sea__go">
         <a href={withBase(base, '/more-svetu/')}>
-          {uiT('archetypesPage.seaGo', locale)} <span aria-hidden="true">→</span>
+          {uiT('archetypesPage.seaGo', locale)}
         </a>
       </p>
     </figure>

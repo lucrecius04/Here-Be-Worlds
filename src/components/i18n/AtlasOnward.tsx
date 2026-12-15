@@ -34,7 +34,7 @@ export default function AtlasOnward({ base, current, links }: Props) {
           <li key={l.to}>
             <a href={withBase(base, l.to)}>
               {locale === 'en' ? l.en : l.cs}
-              {l.journey ? <span aria-hidden="true"> →</span> : null}
+              
             </a>
           </li>
         ))}

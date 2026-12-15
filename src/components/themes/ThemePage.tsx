@@ -413,7 +413,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
         <ul>
           <li>
             <a href={withBase(base, `/more-svetu/?pohled=proudy&jen=${theme.slug}`)}>
-              {uiT('themesPage.seaCurrent', locale)} <span aria-hidden="true">→</span>
+              {uiT('themesPage.seaCurrent', locale)}
             </a>
           </li>
           <li>

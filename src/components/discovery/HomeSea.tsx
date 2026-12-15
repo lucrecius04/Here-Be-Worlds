@@ -544,7 +544,7 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
           </p>
         ) : null}
         <a className="hs-card__go" href={withBase(base, `/worlds/${activeIsland.id}/`)} onClick={flyName}>
-          {locale === 'cs' ? 'Prozkoumat svět' : 'Explore the world'} <span aria-hidden="true">→</span>
+          {locale === 'cs' ? 'Prozkoumat svět' : 'Explore the world'}
         </a>
       </div>
     );

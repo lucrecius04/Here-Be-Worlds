@@ -783,7 +783,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
         <ul>
           <li>
             <a href={withBase(base, `/more-svetu/?kraj=${id}`)}>
-              {uiT('chapterPage.seaRegion', locale)} <span aria-hidden="true">→</span>
+              {uiT('chapterPage.seaRegion', locale)}
             </a>
           </li>
           <li>

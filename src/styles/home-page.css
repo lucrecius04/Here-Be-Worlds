@@ -3410,11 +3410,7 @@ html[data-theme='dark'] .compass__pick {
 
 /* knižní odkazy světlejší námořnickou modří (2026-12-15, majitel vybral C); v tmavém motivu tuš noci */
 .hp {
-  --hp-book-link: #2c3d73;
-}
-
-[data-theme='dark'] .hp {
-  --hp-book-link: var(--color-ink);
+  --hp-book-link: var(--color-book-link);
 }
 
 /* noční kapitoly titulní strany (2026-12-15, majitel: po růžici, hvězdách a rastru teček nakonec jen linka):
@@ -3424,7 +3420,7 @@ html[data-theme='dark'] .compass__pick {
    nekreslí a po stranách zůstal papír (2026-12-15). */
 @media screen {
   .hp .hp-chapter.is-night {
-    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='17' viewBox='0 0 8 17'%3E%3Crect y='5.5' width='8' height='1' fill='%23f4f2ee' fill-opacity='.6'/%3E%3Crect y='10.5' width='8' height='1' fill='%23f4f2ee' fill-opacity='.6'/%3E%3C/svg%3E") 8 0 8 0 / 8px 0 / 0 50vw round;
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='17' viewBox='0 0 8 17'%3E%3Crect y='5' width='8' height='1' fill='%23fff' fill-opacity='.85'/%3E%3Crect y='11' width='8' height='1' fill='%23fff' fill-opacity='.85'/%3E%3C/svg%3E") 8 0 8 0 / 8px 0 / 0 50vw round;
   }
 }
 

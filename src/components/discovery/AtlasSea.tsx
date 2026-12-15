@@ -236,7 +236,7 @@ export default function AtlasSea({ islands, regions, lit, info, base, locale, se
           <span className="atlas-sea__hint">{uiT('atlasPage.seaHint', locale)}</span>
         )}
         <a className="atlas-sea__go" href={seaHref}>
-          {uiT('atlasPage.seaGo', locale)} <span aria-hidden="true">→</span>
+          {uiT('atlasPage.seaGo', locale)}
         </a>
       </figcaption>
     </figure>

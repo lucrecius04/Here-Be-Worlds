@@ -640,7 +640,7 @@ export default function AtlasExplorer({
             <span className="atlas-note__name">{uiT(activeTrail.nameKey, locale)}</span>{' '}
             <span className="atlas-note__text">{uiT(activeTrail.descKey, locale)}</span>{' '}
             <a href={withBase(baseUrl, `/putovani/${filters.trail}/`)}>
-              {uiT('atlasPage.readTrail', locale)} <span aria-hidden="true">→</span>
+              {uiT('atlasPage.readTrail', locale)}
             </a>
           </p>
         ) : null}

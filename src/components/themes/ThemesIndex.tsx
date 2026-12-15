@@ -164,7 +164,7 @@ export default function ThemesIndex({ base, themes, matrix, together, chapters, 
           <p className="th-head__lead">{uiT('themesPage.lead', locale)}</p>
           <p className="th-head__go">
             <a href={withBase(base, '/more-svetu/?pohled=proudy')}>
-              {uiT('themesPage.seaGo', locale)} <span aria-hidden="true">→</span>
+              {uiT('themesPage.seaGo', locale)}
             </a>
           </p>
         </div>
