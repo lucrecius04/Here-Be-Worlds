@@ -223,11 +223,9 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                 <span className="hp-voyage__go">{uiT('home2.heroJourneys', locale)}</span>
                 {featuredTrail ? (
                   <span className="hp-voyage__name">
-                    {uiT(featuredTrail.trail.nameKey, locale)},{' '}
-                    {uiT(
-                      locale === 'cs' && featuredTrail.members.length < 5 ? 'home2.heroWorldsFew' : 'home2.heroWorldsMany',
-                      locale,
-                    ).replace('{n}', String(featuredTrail.members.length))}
+                    {/* bez počtu světů (2026-12-15, majitel): ten je vidět z trasy nad nápisem */}
+                    <span className="hp-voyage__today">{uiT('home2.heroToday', locale)}</span>{' '}
+                    {uiT(featuredTrail.trail.nameKey, locale)}
                   </span>
                 ) : null}
               </a>

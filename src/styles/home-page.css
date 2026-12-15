@@ -4296,21 +4296,44 @@ html[data-theme='dark'] .hp-find__list {
 }
 
 /* ---------- Hlavní výzva jako trasa dne (2026-12-15, majitel vybral návrh A) ----------
-   Místo zlatého štítku: světy dnešního putování jako zastávky v barvách archetypů na zlaté lince, vpravo loď ze
-   znaku, pod nimi nápis kurzívou Brygady a název putování s počtem světů. Po najetí loď propluje trasu doleva
-   (do minulosti, jako ve znaku) a nápis se zlatě podtrhne. Úvod je vždy noc, barvy zastávek jsou noční. */
+   Pozvánka na vlastní desce (odpoledne týž den, majitel: vypadalo to jako běžný text): o tón světlejší noc se zlatou
+   dvojitou linkou nahoře jako rám staré mapy, v ní světy dnešního putování jako zastávky v barvách archetypů na zlaté
+   lince a vpravo loď ze znaku, pod nimi velký zlatý nápis kurzívou Brygady a „Dnes: <putování>“ (bez počtu světů,
+   ten je vidět z trasy). Po najetí loď propluje trasu doleva (do minulosti, jako ve znaku), deska se rozjasní
+   a nápis se zlatě podtrhne. Úvod je vždy noc, barvy zastávek jsou noční. */
 .hp-hero__actions {
   display: block;
-  margin-top: 0.4rem;
+  margin-top: 0.6rem;
 }
 
 .hp-voyage {
-  display: inline-grid;
+  position: relative;
+  display: grid;
   justify-items: start;
-  gap: 0.5rem;
-  max-width: 100%;
+  gap: 0.35rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.35rem 1.5rem 1.3rem;
   color: #f4f2ee;
   text-decoration: none;
+  background: linear-gradient(180deg, rgb(244 242 238 / 0.075), rgb(244 242 238 / 0.03));
+  border-top: 2px solid var(--mark-glow, #e5be7e);
+  transition: background-color 0.3s ease;
+}
+
+.hp-voyage::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 1px;
+  background: color-mix(in srgb, var(--mark-glow, #e5be7e) 55%, transparent);
+}
+
+.hp-voyage:hover,
+.hp-voyage:focus-visible {
+  background-color: rgb(244 242 238 / 0.045);
 }
 
 .hp-voyage__route {
@@ -4318,8 +4341,9 @@ html[data-theme='dark'] .hp-find__list {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(22rem, 100%);
+  width: 100%;
   height: 1.7rem;
+  margin-bottom: 0.45rem;
   padding: 0 2.7rem 0 0.15rem;
   box-sizing: border-box;
 }
@@ -4370,10 +4394,10 @@ html[data-theme='dark'] .hp-find__list {
 }
 
 .hp-voyage__go {
-  padding-bottom: 0.15rem;
-  font: italic 600 1.75rem/1.1 var(--font-display);
+  padding-bottom: 0.2rem;
+  font: italic 600 clamp(1.9rem, 2.4vw, 2.35rem) / 1.08 var(--font-display);
   letter-spacing: -0.01em;
-  color: #f4f2ee;
+  color: var(--mark-glow, #e5be7e);
   background: linear-gradient(var(--mark-glow, #e5be7e), var(--mark-glow, #e5be7e)) 0 100% / 0 2px no-repeat;
   transition: background-size 0.35s ease;
 }
@@ -4384,31 +4408,60 @@ html[data-theme='dark'] .hp-find__list {
 }
 
 .hp-voyage__name {
-  font: italic 400 1rem/1.35 var(--font-label);
-  color: rgb(236 232 224 / 0.72);
+  font: 400 1.15rem/1.35 var(--font-display);
+  color: #f4f2ee;
+}
+
+.hp-voyage__today {
+  font: italic 400 1rem/1 var(--font-label);
+  color: rgb(236 232 224 / 0.66);
 }
 
 .hp-voyage:focus-visible {
   outline: 1px solid var(--mark-glow, #e5be7e);
-  outline-offset: 0.4rem;
+  outline-offset: 0.3rem;
 }
 
+/* Telefon: úvod sevřenější (menší nadpis, odstavec a mezery), aby se pozvánka i hledání vešly na první obrazovku. */
 @media (max-width: 720px) {
-  .hp-voyage {
-    display: grid;
-    width: 100%;
+  .hp-hero {
+    padding-top: 1.4rem;
+    row-gap: 1.1rem;
   }
 
-  .hp-voyage__route {
-    width: 100%;
+  .hp-hero__title {
+    font-size: 2.45rem;
+    line-height: 1;
+  }
+
+  .hp-hero__side {
+    gap: 1.1rem;
+  }
+
+  .hp-hero__lead {
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+
+  .hp-voyage {
+    padding: 1.1rem 1.15rem 1.15rem;
   }
 
   .hp-voyage__go {
-    font-size: 1.5rem;
+    font-size: 1.85rem;
+  }
+
+  .hp-voyage__name {
+    font-size: 1.08rem;
+  }
+
+  .hp-hero__quiet {
+    margin-top: 0.4rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hp-voyage,
   .hp-voyage__ship,
   .hp-voyage__go {
     transition: none;
