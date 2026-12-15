@@ -1713,18 +1713,6 @@ html[data-theme='dark'] .hp-journey__img img {
   text-align: left;
 }
 
-/* Hvězda jako na obloze nad tím: zlatá tečka se září, při najetí se rozsvítí. */
-.hp-hero__random-star {
-  position: relative;
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--mark-glow, #e5be7e);
-  box-shadow: 0 0 0 3px rgb(229 190 126 / 0.14), 0 0 10px 1px rgb(229 190 126 / 0.45);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
 .hp-hero__random-label {
   border-bottom: 1px dotted rgb(229 190 126 / 0.55);
   padding-bottom: 0.05rem;
@@ -1734,12 +1722,6 @@ html[data-theme='dark'] .hp-journey__img img {
 .hp-hero__random-arrow {
   color: var(--mark-glow, #e5be7e);
   transition: transform 0.25s ease;
-}
-
-.hp-hero__random:hover .hp-hero__random-star,
-.hp-hero__random:focus-visible .hp-hero__random-star {
-  transform: scale(1.35);
-  box-shadow: 0 0 0 4px rgb(229 190 126 / 0.2), 0 0 16px 3px rgb(229 190 126 / 0.7);
 }
 
 .hp-hero__random:hover .hp-hero__random-label,
@@ -1759,7 +1741,6 @@ html[data-theme='dark'] .hp-journey__img img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hp-hero__random-star,
   .hp-hero__random-label,
   .hp-hero__random-arrow {
     transition: none;

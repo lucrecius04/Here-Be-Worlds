@@ -224,8 +224,6 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               {/* hledání místo odkazu Otevřít atlas (2026-12-15, závěrečný rozbor): víc tlačítek nepřibylo */}
               <HeroFind locale={locale} examples={FIND_EXAMPLES[locale] ?? FIND_EXAMPLES.cs} base={base} />
               <button type="button" className="hp-hero__random" onClick={openRandom}>
-                {/* zlatá tečka jako bóje a lucerna na Moři světů */}
-                <span className="hp-hero__random-star" aria-hidden="true" />
                 <span className="hp-hero__random-label">{uiT('home2.random', locale)}</span>
               </button>
               <a className="hp-hero__atlas hp-hero__about" href={withBase(base, '/about/')}>
