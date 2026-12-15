@@ -111,6 +111,12 @@ function routeVars(
 export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, sea, facts = {}, charting, news, base }: Props) {
   const locale = useLocale();
   const [today, setToday] = useState<Date | null>(null);
+  // Předěl mezi Mořem a kapitolou Dnes v atlasu, zkouška podob (2026-12-16, majitel: vymysli alternativy): ?predel=a|b|c
+  const [divide, setDivide] = useState<'a' | 'b' | 'c'>('a');
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get('predel');
+    if (v === 'b' || v === 'c') setDivide(v);
+  }, []);
   const [litGroup, setLitGroup] = useState<string | null>(null);
   const [phase, setPhase] = useState(0);
   // Putování, jehož trasa je právě nakreslená přes oblohu (najetí na jeho název pod oblohou).
@@ -368,6 +374,10 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
 
         {/* ---------- Dnes v atlasu: noční kapitola, Svět dne s kresbou, hádanka, co je nového ---------- */}
         <section className="hp-today-sec" aria-labelledby="hp-today-title">
+          {/* předěl mezi Mořem a kapitolou: A loď mezi linkami, B rám mapy, C linka pobřeží */}
+          <div className={`hp-divide hp-divide--${divide}`} aria-hidden="true">
+            {divide === 'a' ? <ShipMark /> : null}
+          </div>
           <div className="hp-chapter is-night">
             <h2 className="hp-chapter__title" id="hp-today-title">
               {uiT('home2.todayTitle', locale)}
@@ -565,12 +575,16 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           <WorldCompass worlds={worlds} locale={locale} base={base} alwaysOpen bare />
         </section>
 
-        {/* Plánek atlasu (rozbor titulní strany 2026-12-14): od 2026-12-15 v noci na konci nad esejí (majitel), jako
-            shrnutí cest atlasem; nahoře ho zastoupí hlavička, hledání a Projít všech světů. */}
-        <section className="hp-plan" aria-labelledby="hp-plan-h">
-          <h2 className="hp-plan__title" id="hp-plan-h">
-            {uiT('home2.planTitle', locale)}
-          </h2>
+        {/* Plánek atlasu (rozbor titulní strany 2026-12-14): od 2026-12-15 v noci na konci nad esejí (majitel), od
+            2026-12-16 jako vlastní noční kapitola (majitel: vypadal jako součást kompasu). */}
+        <section className="hp-plan-sec" aria-labelledby="hp-plan-h">
+          <div className="hp-chapter is-night">
+            <h2 className="hp-chapter__title" id="hp-plan-h">
+              {uiT('home2.planTitle', locale)}
+            </h2>
+            <p className="hp-chapter__sub">{uiT('home2.planSub', locale)}</p>
+          </div>
+          <div className="hp-plan">
           {/* Světy a Čtení napříč: dvě rovnocenné položky se stejnou podobou (2026-12-15, majitel: Atlas
               a Srovnání patří do stejného oddílu, tak ať nejsou každý jinak) */}
           {[
@@ -622,6 +636,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             {uiT('home2.planFootAnd', locale)}{' '}
             <a href={withBase(base, '/notes/')}>{uiT('footer.method', locale)}</a>.
           </p>
+          </div>
         </section>
 
         <section className="hp-essay-row" aria-label={uiT('essay.title', locale)}>

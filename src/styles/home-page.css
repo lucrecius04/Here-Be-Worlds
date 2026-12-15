@@ -4730,15 +4730,145 @@ html[data-theme='dark'] .hp-today .hp-riddle {
   }
 }
 
-/* Jak je atlas postavený na konci nad esejí (2026-12-15 v noci, majitel): víc vzduchu od kompasu i od eseje */
-.hp-plan {
-  margin-top: 5.5rem;
+/* ---------- Předěl, desky bez rámů a plánek jako kapitola (2026-12-16, majitel) ----------
+   Předěl mezi Mořem a kapitolou Dnes v atlasu ve třech zkoušených podobách (?predel=a|b|c): A loď ze znaku mezi
+   linkami jako finis za kapitolou mapy, B rám mapy (silná a tenká linka přes celou šířku), C linka pobřeží (zlatá
+   vlnka přes celou šířku). Putování dne a Svět dne jsou bez desky a rámu, dělí je vlasová linka; hádanka zůstává
+   jako hra na tónované desce. Jak je atlas postavený je vlastní noční kapitola, aby nepatřil ke kompasu. */
+.hp-night + .hp-body .hp-today-sec > .hp-chapter {
+  margin-top: 0;
+}
+
+.hp-divide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  height: 6.5rem;
+  color: var(--color-ink);
+}
+
+.hp-divide--a::before,
+.hp-divide--a::after {
+  content: '';
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.hp-divide--a .ship-mark {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+}
+
+.hp-divide--b {
+  position: relative;
+  height: 4.5rem;
+}
+
+.hp-divide--b::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -100vmax;
+  right: -100vmax;
+  height: 8px;
+  margin-top: -4px;
+  border-top: 3px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.hp-divide--c {
+  position: relative;
+  height: 5.5rem;
+}
+
+.hp-divide--c::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -100vmax;
+  right: -100vmax;
+  height: 10px;
+  margin-top: -5px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Cpath d='M0 5 Q12 0 24 5 T48 5' fill='none' stroke='%237a5d25' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x center / 48px 10px;
+}
+
+html[data-theme='dark'] .hp-divide--c::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Cpath d='M0 5 Q12 0 24 5 T48 5' fill='none' stroke='%23d6b46a' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+/* Putování dne a Svět dne bez desky: jen obsah na papíře, dělí je vlasová linka */
+.hp-today-sec > .hp-journeys,
+html[data-theme='dark'] .hp-today-sec > .hp-journeys {
+  margin: 0;
+  padding: 0.5rem 0 2.75rem;
+  background: none;
+  border: 0;
+}
+
+.hp-today-sec .hp-day,
+html[data-theme='dark'] .hp-today-sec .hp-day {
+  padding: 2.5rem 0 2.75rem;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.hp-today-sec .hp-today {
+  margin-top: 0;
+}
+
+/* Jak je atlas postavený: noční kapitola, pod ní tři sloupce bez vlastního nadpisu */
+.hp-plan-sec {
   margin-bottom: 4.5rem;
 }
 
+.hp-plan-sec .hp-plan {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.25fr);
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.hp-plan-sec .hp-plan .hp-plan__col:first-of-type {
+  padding-left: 0;
+  border-left: 0;
+}
+
 @media (max-width: 720px) {
-  .hp-plan {
-    margin-top: 3.5rem;
+  .hp-divide {
+    height: 4.25rem;
+    gap: 1rem;
+  }
+
+  .hp-divide--a .ship-mark {
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+
+  .hp-today-sec > .hp-journeys,
+  html[data-theme='dark'] .hp-today-sec > .hp-journeys {
+    padding: 0 0 2rem;
+  }
+
+  .hp-today-sec .hp-day,
+  html[data-theme='dark'] .hp-today-sec .hp-day {
+    padding: 1.75rem 0 2rem;
+  }
+
+  .hp-plan-sec {
     margin-bottom: 3rem;
+  }
+
+  .hp-plan-sec .hp-plan {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hp-plan-sec .hp-plan .hp-plan__col:first-of-type {
+    border-top: 0;
+    padding-top: 0;
   }
 }
