@@ -62,3 +62,7 @@ Gems pro osobní účty skončily: od 17. 11. 2026 jsou jen ke čtení a 17. 12.
 Zadání `zadani/davka-2-kratke-texty.md`. Přílohy skládá `npx tsx scripts/gemini-batch-texts.ts` do `bundles/gemini/davka-2-kratke-texty/`: `ZADANI.md`, `texty-svetu.md` (texty k redakci a podklady s fakty), `archetypy.md` a `statistika-opakovani.md`. Pošli do nového chatu se Skillem.
 
 Hotovo 2026-12-16 a zapracováno (vyhodnocení v Claude Docs, odkaz v `docs/stav.md`). Ověřilo se, že Gemini s podklady dávky dělá věcné chyby z neúplných výňatků (spojené družiny, obrácená příčina, čísla), a že tajemství musí znát druh z Galerie triád: příště ho dát do příloh rovnou.
+
+## Dávka 2b: střední texty
+
+Prvotní hřích a ústřední dilema (43 + 43), Čím je svět charakteristický (172), legendy příšer (18) a otázky a výklady témat (20 + 20). Zadání `zadani/davka-2b-stredni-texty.md`, přílohy `npx tsx scripts/gemini-batch-medium.ts` do `bundles/gemini/davka-2b-stredni-texty/` (triády s typem z Galerie triád a začátkem rozboru kroniky, rysy, příšery s triádami jejich světů, témata se světy, statistika opakování). Typ triády, motiv a světy příšer a počet rysů se nemění. Výklady plaveb (asi 20 000 slov) přijdou zvlášť.
