@@ -2,7 +2,7 @@
 
 Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje `CLAUDE.md`. Tady je jen to, co z něj nevyčteš: rozpracované a odložené věci, nápady čekající na rozhodnutí a tipy k prostředí. Po větším kusu práce soubor aktualizovat, hotové položky mazat.
 
-Naposledy aktualizováno: 2026-12-14.
+Naposledy aktualizováno: 2026-12-16.
 
 ## Stavba webu (rozbor 2026-12-14, Claude Docs „Stavba celého webu — rozbor a návrhy“, https://claude.ai/artifact/HixqC5FqDE4WNyAjz2j6U8)
 
@@ -12,6 +12,10 @@ Hotové dávky A (hlavní navigace, Prozkoumat, hlavička na telefonu, Zpět nah
 - **Drobné cíle pro prst** v hustých mřížkách (tečky na Mapě souřadnic, Archetypech, v Poetice a atlasu) axe dál hlásí; vedle nich je vždy seznam nebo list, takže jde o vědomou výjimku. Pokud se bude chtít úplná čistota, zvětšit dotykovou plochu kolem teček.
 - **Staré náhledy** (`/putovani/navrh-obrazku/`, `/navrh-hvezdne-mapy/`, `/putovani/navrh/<slug>/`) jsou `noindex`; smazat, až je majitel nebude potřebovat.
 - **robots.txt** začne platit až s vlastní doménou; do té doby mapu webu ohlásit přímo v Google Search Console (patří k registraci webu níž).
+
+## Jednotnost vzhledu celého webu (rozbor 2026-12-16, čeká na odpovědi)
+
+Claude Docs „Celý web — rozbor jednotnosti vzhledu“ (https://claude.ai/artifact/2AB5VhsA3NBb5ux5GJhmeu): 26 stránek nafocených a strojově změřených (počítač, telefon, tmavý motiv). Nálezy: noční kapitola v 9 velikostech nadpisu a 5 skladbách, asi 90 velikostí písma, 5 tónů desek a 7 podob horní linky, linky 2 i 3 px ve stejné roli, přepínače ve třech podobách, Dál v atlasu ve třech podobách a na 5 stránkách chybí, mezery kolem kapitol 44–96 px, čtečky začínají na čtyřech různých místech. Chyby: umělá kurzíva (Public Sans a Plex Mono italic: Teoretické zázemí Číst celé heslo, stránka tématu prázdné archetypy, Anatomie vyprávění „také“, Srovnání stupnice Hlubiny), Putování přetéká na 360 px (odkaz pod mapou plaveb), světlé zlato `#E5BE7E` na papíře u voliče souřadnic. Styly: 57 000 řádků, BaseLayout načítá na každé stránce i styly titulní strany, karty světa, kroniky, Srovnání, Mapy a archetypu (372 kB, 65 kB po kompresi). Návrh dávek A (chyby) a B (úklid bez změny vzhledu) jde hned, C–G (stupnice písma, jedna kapitola, dvě desky, tři linky, přepínač, Dál v atlasu, telefon, tmavý motiv) po devíti otázkách v dokumentu. Skripty měření v `/tmp/aud/` (mimo repozitář, po restartu prostředí zmizí; postup je popsaný v dokumentu).
 
 ## Titulní strana (rozbor 2026-12-14, Claude Docs „Titulní strana — rozbor a návrhy“, https://claude.ai/artifact/8e223ZujGVTeBsoPJZK9MA)
 
