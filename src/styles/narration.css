@@ -4320,3 +4320,59 @@ html[data-theme='dark'] .nv-compass__list li {
 .nv-siglist__key {
   --nv-hue: var(--color-ink);
 }
+
+/* ---------- Dávka 1 Gemini (2026-12-16): na počítači u každého způsobu jen ukázka, ostatní nástroje
+   pod „Dalších N nástrojů“ (stránka byla 13 obrazovek dlouhá). Telefon má způsoby sbalené celé, tisk vše. ---------- */
+.nv-tools__more {
+  display: none;
+}
+
+@media screen and (min-width: 721px) {
+  .nv-tools.is-folded > .nv-tool:not(.is-sample) {
+    display: none;
+  }
+
+  .nv-tools__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.9rem;
+    padding: 0.35rem 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .nv-tools__more:hover,
+  .nv-tools__more:focus-visible {
+    color: var(--color-accent);
+  }
+
+  .nv-tools__plus {
+    position: relative;
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .nv-tools__plus::before,
+  .nv-tools__plus::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0.55rem;
+    height: 1.5px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+
+  .nv-tools__plus::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}

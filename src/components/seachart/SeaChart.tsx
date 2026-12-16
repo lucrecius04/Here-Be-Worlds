@@ -1482,6 +1482,16 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
       }
     } else if (id && byId.has(id)) setTimeout(() => pick(id), 60);
     else if (kraj && regionById.has(kraj)) setTimeout(() => focusRegion(kraj), 60);
+    /* odkaz na konkrétní místo mapy (ostrov, kraj, plavba, pohled): stránka sjede k mapě, aby ostrov nebyl
+       pod okrajem obrazovky (dávka 1 Gemini, 2026-12-16) */
+    if ((id || kraj || plavba || (isLens(pohled) && pohled !== 'mapa')) && window.scrollY < 40) {
+      const el = wrapRef.current;
+      if (el) {
+        const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-header-height')) || 64;
+        const top = el.getBoundingClientRect().top + window.scrollY - head - 16;
+        window.scrollTo({ top: Math.max(0, top) });
+      }
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size]);
 

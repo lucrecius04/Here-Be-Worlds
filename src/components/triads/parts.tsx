@@ -1,4 +1,4 @@
-import { createContext, useContext, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { Children, createContext, useContext, useEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { t, uiT, worldCountLabel, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
@@ -212,12 +212,15 @@ export function TypeHead({
   part,
   type,
   count,
+  also = 0,
   open,
   onToggle,
 }: {
   part: TriadPart;
   type: TriadType;
   count: number;
+  /** Hraniční případy navíc (filtr v atlasu je počítá s hlavními, proto jsou vidět u počtu; dávka 1 Gemini). */
+  also?: number;
   open: boolean;
   onToggle: () => void;
 }) {
@@ -260,7 +263,10 @@ export function TypeHead({
         </div>
         {question ? <p className="tg-type__q">{t(question, locale)}</p> : null}
         {desc ? <p className="tg-type__desc">{t(desc, locale)}</p> : null}
-        <p className="tg-type__count">{worldCountLabel(count, locale)}</p>
+        <p className="tg-type__count">
+          {worldCountLabel(count, locale)}
+          {also ? <span className="tg-type__also"> {uiT('triads.countAlso', locale).replace('{n}', String(also))}</span> : null}
+        </p>
       </div>
       <div className="tg-type__more">
         {insights.length ? (
@@ -337,14 +343,39 @@ export function AlsoReach({ part, also }: { part: TriadPart; also: string }) {
 }
 
 /** skupina hraničních případů na konci typu: vlastní podbarvený blok s nadpisem a výkladem */
+/**
+ * Hraniční případy typu: sbalené pod nadpisem s počtem (dávka 1 Gemini, 2026-12-16; galerie byla 11 obrazovek dlouhá).
+ * Kotva na svět uvnitř (např. #t-<svět>) blok rozbalí; tisk ukáže vše.
+ */
 export function AlsoBox({ children, list = 'ul' }: { children: ReactNode; list?: 'ul' | 'ol' }) {
   const locale = useLocale();
   const List = list;
+  const ref = useRef<HTMLDetailsElement>(null);
+  const n = Children.toArray(children).filter(Boolean).length;
+  useEffect(() => {
+    const openIfTarget = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (id && ref.current?.querySelector(`[id="${CSS.escape(id)}"]`)) ref.current.open = true;
+    };
+    openIfTarget();
+    window.addEventListener('hashchange', openIfTarget);
+    const beforePrint = () => {
+      if (ref.current) ref.current.open = true;
+    };
+    window.addEventListener('beforeprint', beforePrint);
+    return () => {
+      window.removeEventListener('hashchange', openIfTarget);
+      window.removeEventListener('beforeprint', beforePrint);
+    };
+  }, []);
   return (
-    <div className="tg-alsobox">
-      <p className="tg-alsobox__title">{uiT('triads.alsoGroup', locale)}</p>
+    <details className="tg-alsobox" ref={ref}>
+      <summary className="tg-alsobox__title">
+        <span className="tg-alsobox__sign" aria-hidden="true" />
+        {uiT('triads.alsoGroup', locale)} <span className="tg-alsobox__n">{n}</span>
+      </summary>
       <p className="tg-alsobox__note">{uiT('triads.alsoGroupNote', locale)}</p>
       <List className="tg-list tg-alsobox__list">{children}</List>
-    </div>
+    </details>
   );
 }

@@ -837,7 +837,7 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
                   key={i.id}
                   x={n.x}
                   y={n.y}
-                  className={`hs-name${dim(i.id) ? ' is-dim' : ''}${strong ? ' is-strong' : ''}${moored === i.id ? ' is-moored' : ''}`}
+                  className={`hs-name${dim(i.id) ? ' is-dim' : ''}${strong ? ' is-strong' : ''}${moored === i.id ? ' is-moored' : ''}${featuredId === i.id ? ' is-today' : ''}`}
                   style={{ ...hue(chapterById.get(i.chapterId)?.accent), '--d': `${(Math.hypot(i.x - 800, i.y - 500) / 900 + 0.5).toFixed(2)}s` } as CSSProperties}
                 >
                   {t(i.title, locale)}

@@ -2824,3 +2824,75 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     color: #fff;
   }
 }
+
+/* ---------- Dávka 1 Gemini (2026-12-16): hraniční případy sbalené pod nadpisem s počtem ---------- */
+.tg-alsobox {
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+
+.tg-alsobox[open] {
+  padding-bottom: 1.4rem;
+}
+
+.tg-alsobox > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.tg-alsobox > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tg-alsobox__n {
+  font: italic 400 0.9375rem var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.tg-alsobox__sign {
+  position: relative;
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.tg-alsobox__sign::before,
+.tg-alsobox__sign::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.5rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+}
+
+.tg-alsobox__sign::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.tg-alsobox[open] .tg-alsobox__sign::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.tg-alsobox > summary:hover,
+.tg-alsobox > summary:focus-visible {
+  color: var(--color-accent);
+}
+
+.tg-alsobox[open] > .tg-alsobox__note {
+  margin-top: 0.4rem;
+}
+
+.tg-type__also {
+  font-family: var(--font-label);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}

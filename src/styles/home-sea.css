@@ -1012,3 +1012,16 @@ html.hs-intro .hs-beam {
     display: block;
   }
 }
+
+/* Dávka 1 Gemini (2026-12-16): na telefonu je jméno Světa dne u majáku vidět hned, ještě před prvním klepnutím,
+   aby mapa ukázala, že ostrovy jsou světy */
+@media (max-width: 720px) {
+  .hs-name.is-today {
+    display: inline;
+    font-size: 24px;
+    font-weight: 620;
+    fill: var(--ink);
+    fill-opacity: 1;
+    stroke-width: 5;
+  }
+}

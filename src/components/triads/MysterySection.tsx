@@ -220,6 +220,7 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
                 part="mystery"
                 type={k}
                 count={sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.mystery === k.id).length}
+                also={sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.mysteryAlso === k.id).length}
                 open={isOpen}
                 onToggle={() => onToggle(anchor)}
               />

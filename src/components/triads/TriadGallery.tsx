@@ -285,7 +285,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
                     id={anchor}
                     aria-labelledby={`${anchor}-h`}
                   >
-                    <TypeHead part={s.part} type={type} count={members.length} open={isOpen} onToggle={() => toggleType(anchor)} />
+                    <TypeHead part={s.part} type={type} count={members.length} also={alsoHere.length} open={isOpen} onToggle={() => toggleType(anchor)} />
                     <div className="tg-type__body" id={`${anchor}-body`}>
                     <WorldsLabel />
                     <ul className="tg-list">

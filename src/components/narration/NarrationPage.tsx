@@ -325,6 +325,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
 
   /* ---------- telefon: vždy jen jeden rozbalený způsob ---------- */
   const [open, setOpen] = useState<string | null>(null);
+  const [restOpen, setRestOpen] = useState<Set<string>>(() => new Set());
   const settleOn = (id: string) =>
     requestAnimationFrame(() => {
       const el = document.getElementById(id);
@@ -397,6 +398,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
       const tool = tools.find((x) => toolId(x) === id);
       const techId = tool ? tool.technique : techById.has(id) ? id : null;
       if (tool) ensureRing(tool.ring);
+      if (tool) setRestOpen((cur) => (cur.has(tool.technique) ? cur : new Set(cur).add(tool.technique)));
       if (techId) setOpen(techId);
       if (tool || techId) {
         const url = new URL(window.location.href);
@@ -651,6 +653,9 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
     const list = orderedTools.filter((tool) => tool.technique === tech.id);
     const sample = list.find((x) => toolKey(x) === samples[tech.id]);
     const rest = list.filter((x) => x !== sample);
+    // na počítači jen ukázka a ostatní nástroje pod „Dalších N nástrojů“ (dávka 1 Gemini, 2026-12-16);
+    // při zvýraznění archetypu nebo režimu a po skoku na nástroj je způsob celý
+    const folded = Boolean(sample) && rest.length > 0 && !filtering && !restOpen.has(tech.id);
     const fact = facts[tech.id];
     const isOpen = open === tech.id;
     return (
@@ -718,10 +723,20 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
           ) : null}
         </div>
         <div className="nv-tech__body" id={`${tech.id}-body`}>
-          <ul className="nv-tools">
+          <ul className={`nv-tools${folded ? ' is-folded' : ''}`}>
             {sample ? renderTool(sample, true) : null}
             {rest.map((tool) => renderTool(tool, false))}
           </ul>
+          {folded ? (
+            <button
+              type="button"
+              className="nv-tools__more"
+              onClick={() => setRestOpen((cur) => new Set(cur).add(tech.id))}
+            >
+              <span className="nv-tools__plus" aria-hidden="true" />
+              {uiT('narrPage.moreTools', locale).replace('{n}', toolsLabel(rest.length, locale))}
+            </button>
+          ) : null}
           <button
             type="button"
             className="nv-tech__close"

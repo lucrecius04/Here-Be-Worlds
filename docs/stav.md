@@ -4,6 +4,13 @@ Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje
 
 Naposledy aktualizováno: 2026-12-16.
 
+## Revize s Gemini (od 2026-12-16)
+
+- **Dávka 1 (posouzení webu) je hotová a zapracovaná**, vyhodnocení v Claude Docs „Dávka 1 od Gemini — vyhodnocení posouzení webu“ (https://claude.ai/artifact/ScEtWp5K49pWnnRdf7Qc3P), co se změnilo je v CLAUDE.md (oddíl Estetika, „Dávka 1 od Gemini“).
+- **Čeká na majitele:** adresa pro „Raději e-mailem?“ pod Kontaktem (`CONTACT_EMAIL` v `src/lib/site-config.ts`).
+- **Další:** dávka 2, redakce krátkých textů (jádra, upoutávky, otázky, teze; do ní patří i spoilery v Hlavním tajemství všech 43 světů a druhý odstavec pod tezí archetypu). Zadání `docs/pro-gemini/zadani/davka-2-kratke-texty.md` ještě napsat.
+- **Nezměněno úmyslně:** filtr Prvotní hřích, Ústřední dilema a Hlavní tajemství v atlasu dál počítá hlavní i hraniční typ (otázka „Které světy stojí na krvi?“ = 8 světů); Galerie to teď ukazuje u počtu typu („7 světů a 1 hraničně“).
+
 ## Stavba webu (rozbor 2026-12-14, Claude Docs „Stavba celého webu — rozbor a návrhy“, https://claude.ai/artifact/HixqC5FqDE4WNyAjz2j6U8)
 
 Hotové dávky A (hlavní navigace, Prozkoumat, hlavička na telefonu, Zpět nahoru), B (přístupnost), C (Dál v atlasu, plánek na titulní straně) a D (404, sitemap, canonical, titulky, lehčí hlavička a patička). Zbývá:
