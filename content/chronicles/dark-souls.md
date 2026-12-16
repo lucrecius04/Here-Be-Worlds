@@ -126,7 +126,7 @@ Do rozpadajícího se království přichází Nositel prokletí (Bearer of the 
 
 Poslední díl zachycuje svět v posledním stadiu vyčerpání. Cyklus propojování se opakoval tolikrát, že se hroutí geografie i čas. Království z různých věků se k sobě přitahují a vrší se kolem hradu Lothric. První plamen je tak slabý, že ho nedokáže udržet ani oběť obyčejného hrdiny.
 
-Královská rodina Lothricu po generace šlechtila dokonalého dědice, prince Lothrika, aby se stal novým Pánem popela. Neduživý princ se ale podíval na zubožený svět kolem sebe a rozhodl se k tiché vzpouře. Odmítl se upálit. Usadil se ve své věži po boku zmrzačeného staršího bratra Loriana a rozhodl se nechat oheň zemřít. Fanoušci spekulují, že ho tak vedl jeho tajemný učitel, podle některých samotný Aldia.
+Královská rodina Lothricu po generace šlechtila bezvadného dědice, prince Lothrika, aby se stal novým Pánem popela. Neduživý princ se ale podíval na zubožený svět kolem sebe a rozhodl se k tiché vzpouře. Odmítl se upálit. Usadil se ve své věži po boku zmrzačeného staršího bratra Loriana a rozhodl se nechat oheň zemřít. Fanoušci spekulují, že ho tak vedl jeho tajemný učitel, podle některých samotný Aldia.
 
 V panice ze zhasínajícího světa zazní zvon, který probudí předchozí Pány popela: Strážce propasti z Farronu, lidožravého světce Aldricha, obra Yhorma a kováře Ludletha. Mají oheň propojit znovu. Jenže kromě drobného Ludletha všichni odmítli. Po zkušenosti s bolestí prvního upálení opustili trůny a vrátili se do svých rozpadlých domovů čekat na konec.
 
@@ -241,7 +241,7 @@ Je důstojnější za cenu sebeklamu a nekonečného utrpení uměle udržovat p
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
-Celá trilogie vyvěrá z jednoho konkrétního, doslova pojmenovaného činu, který zrodil titul Scholar of the First Sin: Gwynova Prvotního hříchu – násilného propojení Prvního plamene a uvalení Temného znamení na lidstvo. Když podle přirozených zákonů vesmíru začal První plamen po Věku ohně slábnout, aby uvolnil místo Věku tmy (tedy věku obyčejných lidí a Temné duše), odmítl se Pán slunečního světla Gwyn vzdát své nadvlády. Před vstoupením do výhně uvalil na lidské válečníky ohnivý cejch (Darksign), který požíral jejich lidskost, falšoval dějiny a obětoval vlastní tělo jako palivo pro oheň. Tímto činem znásilnil přirozený koloběh přírody, zastavil čas a uvrhl svět do prokletí nemrtvých.
+Celá trilogie vyvěrá z jednoho konkrétního, doslova pojmenovaného činu, který zrodil titul Scholar of the First Sin: Gwynova Prvotního hříchu, tedy násilného propojení Prvního plamene a uvalení Temného znamení na lidstvo. Když podle přirozených zákonů vesmíru začal První plamen po Věku ohně slábnout, aby uvolnil místo Věku tmy (tedy věku obyčejných lidí a Temné duše), odmítl se Pán slunečního světla Gwyn vzdát své nadvlády. Před vstoupením do výhně uvalil na lidské válečníky ohnivý cejch (Darksign), který požíral jejich lidskost, falšoval dějiny a obětoval vlastní tělo jako palivo pro oheň. Tímto činem znásilnil přirozený koloběh přírody, zastavil čas a uvrhl svět do prokletí nemrtvých.
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
@@ -249,7 +249,7 @@ Hlavní zvrat přichází v prvním díle ve dvou fázích: rozbitím sluneční
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
-Největší mezerou v kánonu je skutečná podoba Věku tmy (Age of Dark), pravdivost tvrzení obou Prvotních hadů (Frampta a Kaatheho) a identita zapomenutého Nenápadného trpaslíka (Furtive Pygmy). Hra nikdy neukáže, zda je Věk tmy skutečně spravedlivým věkem svobodného lidstva, jak tvrdí Kaathe, nebo děsivou propastí monster, jak tvrdí Frampt (ostatně všude, kde se ve hře Propast provalila – v Oolacile či Novém Londu –, přinesla šílenství a zkázu). Existují dva hlavní výklady:
+Největší mezerou v kánonu je skutečná podoba Věku tmy (Age of Dark), pravdivost tvrzení obou Prvotních hadů (Frampta a Kaatheho) a identita zapomenutého Nenápadného trpaslíka (Furtive Pygmy). Hra nikdy neukáže, zda je Věk tmy skutečně spravedlivým věkem svobodného lidstva, jak tvrdí Kaathe, nebo děsivou propastí monster, jak tvrdí Frampt (ostatně všude, kde se ve hře Propast provalila, v Oolacile či Novém Londu, přinesla šílenství a zkázu). Existují dva hlavní výklady:
 
 ### Možné výklady
 
@@ -257,7 +257,7 @@ Největší mezerou v kánonu je skutečná podoba Věku tmy (Age of Dark), prav
 
 ### Možné výklady
 
-**Buddisticko-cyklický výklad (Mijazakiho skepse):** Jak ukazuje Dark Souls II a III, v konečném důsledku nezáleží na tom, zda hráč na konci oheň zapálí, nebo ho nechá zhasnout. Svět je uvězněn v nekonečném koloběhu (Samsáře): po každém ohni přijde tma a v naprosté tmě jednoho dne opět přeskočí jiskřička, takže každé království (Lordran, Drangleic, Lothric) je jen další vrstvou popela na témže ohništi.
+**Buddisticko-cyklický výklad (Mijazakiho skepse):** Jak ukazuje Dark Souls II a III, v konečném důsledku nezáleží na tom, zda hráč na konci oheň zapálí, nebo ho nechá zhasnout. Svět je uvězněn v nekonečném koloběhu (Samsáře): po každém ohni přijde tma a v úplné tmě jednoho dne opět přeskočí jiskřička, takže každé království (Lordran, Drangleic, Lothric) je jen další vrstvou popela na témže ohništi.
 
 ## 5. Hlavní nástroje vyprávění
 
@@ -267,11 +267,11 @@ Největší mezerou v kánonu je skutečná podoba Věku tmy (Age of Dark), prav
 
 **Prostorové vyprávění bez mapy (Vertikalita Lordranu):** V prvním díle mluví samotná geografie: vysoko nahoře na skále září nablýskané město bohů Anor Londo, pod ním žijí lidé v hradbách, ještě níže hnijí vyvrhelové v bažině Blighttownu a úplně dole v podzemí leží popel Prastarých draků a zapomenuté město lidí v Novém Londu, které bohové raději zatopili vodou.
 
-**Kontrast v závěrečné hudbě (Plin Plin Plon):** Skladba Motoie Sakuraby pro souboj s Gwynem (jejíž motiv později cituje i hudba k souboji s Duší popela v DS3) používá pouze bílé klávesy klavíru – jednoduchou, melancholickou třínotovou melodii bez chorálů, která beze slov vypráví, že tady už nejde o žádnou slávu, ale o nekonečnou únavu.
+**Kontrast v závěrečné hudbě (Plin Plin Plon):** Skladba Motoie Sakuraby pro souboj s Gwynem (jejíž motiv později cituje i hudba k souboji s Duší popela v DS3) používá pouze bílé klávesy klavíru. Jednoduchá, melancholická třínotová melodie bez chorálů beze slov vypráví, že tu už nejde o slávu, ale o nekonečnou únavu.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-**Ztráta příběhu pro běžného hráče (Závislost na komunitních vykladačích):** Běžný hráč, který dohraje Dark Souls bez čtení popisů v inventáři na obrazovkách načítání, často netuší ani to, proč vlastně zabíjel jednotlivé bosse, kdo byl Gwyn a co znamená závěrečná animace – příběh je natolik schovaný, že pro miliony lidí existuje jen zprostředkovaně přes videa tvůrců jako VaatiVidya.
+**Ztráta příběhu pro běžného hráče (Závislost na komunitních vykladačích):** Běžný hráč, který dohraje Dark Souls bez čtení popisů v inventáři na obrazovkách načítání, často netuší ani to, proč vlastně zabíjel jednotlivé bosse, kdo byl Gwyn a co znamená závěrečná animace. Příběh je natolik schovaný, že pro miliony lidí existuje jen zprostředkovaně přes videa tvůrců jako VaatiVidya.
 
 **Tragická statičnost vedlejších postav:** Protože se svět nachází po apokalypse, téměř každá přátelská postava, které v dobré víře pomůžete posunout její příběhovou linku (Solaire, Siegmeyer z Catariny, Lucatiel), skončí tím, že najde svůj cíl, ztratí smysl života, zešílí (Goes Hollow) a vy ji musíte vlastníma rukama zabít. Po čase se toto schéma stává předvídatelným.
 
