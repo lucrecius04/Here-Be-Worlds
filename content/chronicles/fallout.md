@@ -14,7 +14,7 @@ coverRange: "od Velké války po návrat do Kalifornie"
 
 *„„Válka. Válka se nikdy nemění.““*
 
-Tato nesmrtelná věta (v originále pronesená chraplavým hlasem Rona Perlmana) definuje celý vesmír Falloutu. Na první pohled působí tenhle svět skoro vesele – z rádia vyhrávají swingové šlágry z padesátých let, z plakátů se usmívá blonďatý maskot Vault Boy se zdviženým palcem a na stole stojí vychlazená láhev Nuka-Coly.
+Tato nesmrtelná věta (v originále pronesená chraplavým hlasem Rona Perlmana) definuje celý vesmír Falloutu. Na první pohled působí tenhle svět skoro vesele: z rádia vyhrávají swingové šlágry z padesátých let, z plakátů se usmívá blonďatý maskot Vault Boy se zdviženým palcem a na stole stojí vychlazená láhev Nuka-Coly.
 
 Jenže pod touto pastelovou, retro-futuristickou slupkou se skrývá jedna z nejděsivějších satir na lidskou náturu, korporátní chamtivost a politický cynismus, jaká kdy byla napsána. Je to příběh o světě, který zničil sám sebe, a když přeživší vylezli z popela, okamžitě začali dělat úplně stejné chyby znovu.
 
@@ -29,7 +29,7 @@ Abychom pochopili Fallout, musíme se vrátit na konec druhé světové války. 
 
 Ve světě Falloutu však tranzistor vynalezen nebyl (přinejmenším ne v podobě, která by změnila svět). Věda se místo miniaturizace vydala cestou štěpení jádra a vakuových elektronek.
 
-Výsledkem byl fascinující hybrid: svět až do konce 21. století uvízl v estetice, kultuře, oblékání a bezbřehém optimismu amerických 50. let, ale disponoval neuvěřitelnou jadernou technologií. V domácnostech bzučeli levitující robotičtí sluhové Mister Handy, po dálnicích se proháněla chromovaná auta s jaderným reaktorem pod kapotou a lidstvo stavělo kolosální sálové počítače na děrné štítky. Byl to svět amerického snu z dob studené války, nafouknutý do groteskních rozměrů.
+Výsledkem byl zvláštní hybrid: svět až do konce 21. století uvízl v estetice, kultuře, oblékání a bezbřehém optimismu amerických 50. let, ale disponoval neuvěřitelnou jadernou technologií. V domácnostech bzučeli levitující robotičtí sluhové Mister Handy, po dálnicích se proháněla chromovaná auta s jaderným reaktorem pod kapotou a lidstvo stavělo kolosální sálové počítače na děrné štítky. Byl to svět amerického snu z dob studené války, nafouknutý do groteskních rozměrů.
 
 Jenže tento sen měl háček. I když jaderná energie poháněla auta a topila v domech, průmysl, výroba plastů a zemědělství stále zoufale závisely na ropě a uranu. A v polovině 21. století začaly obojí docházet.
 
@@ -42,9 +42,9 @@ KNIHA DRUHÁ
 
 V dubnu roku 2052 vyschla ropná pole v Texasu a krátce nato zdražily státy Blízkého východu ropu natolik, že se zhroutila světová ekonomika. Začaly Války o zdroje (Resource Wars):
 
-**Zánik Evropy a Blízkého východu:** Evropské státy (sdružené v Evropském společenství) napadly Blízký východ, aby si vynutily dodávky ropy silou. Válka trvala osm let, během nichž byl v prosinci 2053 jadernou bombou zničen Tel Aviv. Když v roce 2060 vyschl úplně poslední ropný vrt na Blízkém východě, válka ze dne na den skončila – nebylo už o co bojovat. Evropské společenství se rozpadlo a bývalé spojenecké státy se vrhly jeden na druhého v bratrovražedné válce o poslední zbytky surovin.
+**Zánik Evropy a Blízkého východu:** Evropské státy (sdružené v Evropském společenství) napadly Blízký východ, aby si vynutily dodávky ropy silou. Válka trvala osm let, během nichž byl v prosinci 2053 jadernou bombou zničen Tel Aviv. Když v roce 2060 vyschl úplně poslední ropný vrt na Blízkém východě, válka ze dne na den skončila, protože už nebylo o co bojovat. Evropské společenství se rozpadlo a bývalé spojenecké státy se vrhly jeden na druhého v bratrovražedné válce o poslední zbytky surovin.
 
-**Nový mor a policejní stát v USA:** Spojené státy uzavřely hranice. Aby vláda potlačila vnitřní nepokoje, rozdělila zemi na 13 vojenských okruhů (Commonwealthů). Situaci zhoršil únik biologické zbraně známé jako Nový mor (New Plague), která zabíjela statisíce Američanů. Vláda v čele s armádním dodavatelem West Tek začala tajně vyvíjet univerzální lék, z něhož se postupně stal FEV (Forced Evolutionary Virus – Virus nucené evoluce), látka schopná přepisovat lidskou DNA a tvořit nezranitelné supervojáky.
+**Nový mor a policejní stát v USA:** Spojené státy uzavřely hranice. Aby vláda potlačila vnitřní nepokoje, rozdělila zemi na 13 vojenských okruhů (Commonwealthů). Situaci zhoršil únik biologické zbraně známé jako Nový mor (New Plague), která zabíjela statisíce Američanů. Vláda v čele s armádním dodavatelem West Tek začala tajně vyvíjet univerzální lék, z něhož se postupně stal FEV (Forced Evolutionary Virus, Virus nucené evoluce), látka schopná přepisovat lidskou DNA a tvořit nezranitelné supervojáky.
 
 **Čínsko-americká válka a anexe Kanady:** Poslední velké naleziště ropy na planetě leželo pod Aljaškou. V zimě 2066 zaútočila zoufalá, hladovějící Čína přímo na Aljašku a obsadila město Anchorage. Aby mohla americká armáda přesouvat jednotky na sever, začala Kanadu brutálně okupovat a v roce 2076 ji oficiálně anektovala. Američtí vojáci v nově vyvinutých Energozbrojích (Power Armor) stříleli kanadské demonstranty v ulicích v přímém televizním přenosu.
 
@@ -63,7 +63,7 @@ Byla to však nejhorší lež v dějinách lidstva.
 
 Vault-Tec postavil pouze 122 krytů, což stačilo sotva pro zlomek procenta populace. A co hůř: ve spolupráci s Enklávou nebyly tyto kryty vůbec určeny k tomu, aby kohokoliv zachránily. Enkláva totiž plánovala, že až Země shoří, poletí její členové kolonizovat vesmír ve vícegenerační vesmírné lodi. Aby zjistili, jak se budou lidé chovat v uzavřeném prostoru během staletí letu, proměnili téměř všechny Vaulty (kromě sedmnácti „kontrolních“) ve zvrhlé sociologické a psychologické laboratoře, o kterých jejich obyvatelé neměli ani tušení:
 
-**Vault 12 (Bakersfield):** Dveře krytu byly navrženy tak, aby se vůbec nedaly pořádně dovřít – Vault-Tec chtěl zkoumat účinky masivní radiace na vybrané vzorky populace.
+**Vault 12 (Bakersfield):** Dveře krytu byly navrženy tak, aby se vůbec nedaly pořádně dovřít, protože Vault-Tec chtěl zkoumat účinky masivní radiace na vybrané vzorky populace.
 
 **Vault 11:** Počítač krytu oznámil obyvatelům, že každý rok musejí ze svého středu demokraticky zvolit jednoho člověka a obětovat ho, jinak počítač všechny zabije. Lidé se celé generace vraždili, intrikovali a vydírali, až zbylo posledních pět přeživších, kteří odmítli dál hrát. Počítač jim tehdy přehrál nahranou zprávu: „Gratulujeme! Jste zářným příkladem lidské ušlechtilosti. Nikdo nemusel zemřít. Dveře jsou otevřené.“ Čtyři z pěti přeživších spáchali na místě sebevraždu.
 
@@ -92,15 +92,15 @@ KNIHA ČTVRTÁ
 
 Když se usadil radioaktivní prach a černý déšť, svět venku se změnil k nepoznání. Ti, kteří neměli štěstí (nebo smůlu) dostat se do Vaultů a nezemřeli v plamenech, čelili mutacím. Z lidí vystavených extrémní radiaci, kterým opadala kůže a maso, ale radiace jim paradoxně prodloužila život na stovky let, se stali Ghúlové (část z nich časem přišla o rozum a zdivočela). Zvířata zmutovala: z medvědů se stali Yao Guai, z krav dvouhlavé Brahmíny a z geneticky upravených chameleonů smrtící predátoři Páradrapové (Deathclaws).
 
-Jen pár dní před dopadem bomb se na vojenské základně Mariposa v Kalifornii odehrála klíčová vzpoura. Kapitán americké armády Roger Maxson zjistil, že vědci v podzemí základny testují virus FEV na živých amerických vojácích – vězních. Maxson nechal vědce popravit, prohlásil svou jednotku za odtrženou od armády USA a o pár dní později s nimi v bezpečí bunkru přežil jadernou apokalypsu.
+Jen pár dní před dopadem bomb se na vojenské základně Mariposa v Kalifornii odehrála vzpoura, která změnila dějiny pustiny. Kapitán americké armády Roger Maxson zjistil, že vědci v podzemí základny testují virus FEV na živých amerických vojácích, vězních. Maxson nechal vědce popravit, prohlásil svou jednotku za odtrženou od armády USA a o pár dní později s nimi v bezpečí bunkru přežil jadernou apokalypsu.
 
-Když Maxson se svými muži v energozbrojích vylezl na povrch, odvedl je do vládního bunkru Lost Hills a založil Bratrstvo oceli (Brotherhood of Steel) – rytířský řád, jehož posláním se stalo shromažďovat a střežit předválečné technologie, aby se lidstvo už nikdy nemohlo samo zničit.
+Když Maxson se svými muži v energozbrojích vylezl na povrch, odvedl je do vládního bunkru Lost Hills a založil Bratrstvo oceli (Brotherhood of Steel), rytířský řád, jehož posláním se stalo shromažďovat a střežit předválečné technologie, aby se lidstvo už nikdy nemohlo samo zničit.
 
 O pětadvacet let později (v roce 2102, kam je zasazen Fallout 76) se v horách Západní Virginie otevírá kontrolní Vault 76, jehož obyvatelé mají za úkol začít s obnovou Ameriky, ale musejí čelit spálenému moru šířenému obřími zmutovanými netopýry. Skutečné formování nové civilizace však probíhalo na západním pobřeží v Kalifornii.
 
 Tam do trosek základny Mariposa sestoupil v roce 2102 vyhoštěný lékař jménem Richard Moreau (Grey). Při nehodě spadl přímo do kádě s čistým virem FEV. Měsíce se v toxické břečce rozpouštěl a přetvářel, až z něj vyrostla gigantická, telepatická masová entita srostlá s palubním počítačem základny. Přijal jméno The Master (Vůdce).
 
-Master dospěl k šílené, ale logické vizi: lidé jsou rozdělení a neschopní míru. Pokud však všechny lidi ponoří do viru FEV a promění je v Supermutanty – obří, silné, neplodné a vůči radiaci imunní válečníky napojené na jedno vědomí –, zavládne na Zemi Jednota (The Unity) a věčný mír. Začal proto unášet obyvatele Pustiny a budovat armádu Supermutantů.
+Master dospěl k šílené, ale logické vizi: lidé jsou rozdělení a neschopní míru. Pokud však všechny lidi ponoří do viru FEV a promění je v Supermutanty (obří, silné, neplodné a vůči radiaci imunní válečníky napojené na jedno vědomí), zavládne na Zemi Jednota (The Unity) a věčný mír. Začal proto unášet obyvatele Pustiny a budovat armádu Supermutantů.
 
 ![Schéma 1: Cesta viru FEV. Od laboratoří West Teku k Supermutantům a plánům Enklávy.](/chronicles/fallout/fig_fev.png)
 
@@ -115,7 +115,7 @@ KNIHA PÁTÁ
 
 V prosinci 2161 se v kalifornském Vaultu 13 rozbije vodní čip, který čistí pitnou vodu. Správce krytu vyšle jednoho obyvatele (Vault Dwellera) do neznámé Pustiny, aby našel náhradní díl. Hrdina čip v mrtvém městě Necropolis skutečně najde, ale po návratu domů zjistí, že armáda Supermutantů unáší lidi a chystá se vyvrátit i dveře Vaultu 13.
 
-Vault Dweller se proto vydá zpět, s pomocí Bratrstva oceli vyhodí do povětří základnu Mariposa a v katedrále v ruinách Los Angeles čelí samotnému Masterovi. (Pokud má hráč u sebe pitevní zprávy z Bratrstva a ukáže Masterovi, že všichni jeho Supermutanti jsou zcela neplodní – a jeho „nová rasa“ tedy za jednu generaci vyhyne –, Master v zoufalství nad zbytečností svých zločinů spáchá sebevraždu odpálením jaderné hlavice).
+Vault Dweller se proto vydá zpět, s pomocí Bratrstva oceli vyhodí do povětří základnu Mariposa a v katedrále v ruinách Los Angeles čelí samotnému Masterovi. (Pokud má hráč u sebe pitevní zprávy z Bratrstva a ukáže Masterovi, že všichni jeho Supermutanti jsou zcela neplodní, takže jeho „nová rasa“ za jednu generaci vyhyne, Master v zoufalství nad zbytečností svých zločinů spáchá sebevraždu odpálením jaderné hlavice).
 
 Když se však zjizvený hrdina vrátí k branám Vaultu 13, čeká ho nejslavnější hořkosladký konec herní historie: Správce mu poděkuje za záchranu světa, ale odmítne ho pustit dovnitř. Bojí se, že by se hrdina stal pro mladé lidi v krytu symbolem a všichni by chtěli odejít ven: „Jsi hrdina. A proto musíš odejít.“
 
@@ -126,11 +126,11 @@ KNIHA ŠESTÁ
 
 ---
 
-Vyhnaný hrdina z prvního dílu odešel na sever do divočiny a založil tam kmenovou vesnici Arroyo. Spolu s malou osadou Shady Sands, kterou během svého putování zachránil před nájezdníky, tak položil základy nového světa. Ze Shady Sands totiž během několika desetiletí vyrostla Nová kalifornská republika (NCR) – skutečný demokratický stát s vlastní armádou, měnou, daněmi a zákony, který postupně sjednotil stovky tisíc lidí na západním pobřeží.
+Vyhnaný hrdina z prvního dílu odešel na sever do divočiny a založil tam kmenovou vesnici Arroyo. Spolu s malou osadou Shady Sands, kterou během svého putování zachránil před nájezdníky, tak položil základy nového světa. Ze Shady Sands totiž během několika desetiletí vyrostla Nová kalifornská republika (NCR), skutečný demokratický stát s vlastní armádou, měnou, daněmi a zákony, který postupně sjednotil stovky tisíc lidí na západním pobřeží.
 
-Uplynulo 80 let. Vesnici Arroyo sužuje strašlivé sucho. Starší kmene proto vyšle vnuka původního hrdiny – Vyvoleného (The Chosen One) –, aby našel bájný GECK (Garden of Eden Creation Kit), předválečný kufřík s teraformační technologií, osivem a studenou fúzí, který dokáže z pouště udělat zahradu.
+Uplynulo 80 let. Vesnici Arroyo sužuje strašlivé sucho. Starší kmene proto vyšle vnuka původního hrdiny, Vyvoleného (The Chosen One), aby našel bájný GECK (Garden of Eden Creation Kit), předválečný kufřík s teraformační technologií, osivem a studenou fúzí, který dokáže z pouště udělat zahradu.
 
-Vyvolený GECK ve Vaultu 13 najde, ale když se vrátí domů, zjistí, že jeho vesnici unesli vojáci v dosud neviděných černých energozbrojích přilétající ve vrtulníkových strojích Vertibird. Byla to Enkláva – potomci předválečné americké vlády z ropné plošiny v Tichém oceánu.
+Vyvolený GECK ve Vaultu 13 najde, ale když se vrátí domů, zjistí, že jeho vesnici unesli vojáci v dosud neviděných černých energozbrojích přilétající ve vrtulníkových strojích Vertibird. Byla to Enkláva, potomci předválečné americké vlády z ropné plošiny v Tichém oceánu.
 
 Enkláva v čele s prezidentem Richardsonem a děsivým, v kybernetické zbroji zakovaným agentem Frankem Horriganem se rozhodla, že je čas vzít si Ameriku zpět. Jenže Enkláva považovala všechny lidi na pevnině (včetně obyvatel otevřených Vaultů) za „nečisté mutanty“ kontaminované radiací. Jejich plán byl prostý: vypustit do tryskového proudění atmosféry upravený virus FEV, který během týdne vyhladí veškerý život na celé planetě kromě čistokrevných členů Enklávy. Vyvolený pronikne přímo na ropnou plošinu Poseidon, osvobodí svůj kmen, zabije monstrózního Franka Horrigana a odpálí reaktor plošiny, čímž západní větev Enklávy vymaže z povrchu zemského.
 
@@ -141,11 +141,11 @@ KNIHA SEDMÁ
 
 ---
 
-Přeživší zbytky Enklávy pod vedením superpočítače (umělé inteligence) s osobností prezidenta Johna Henryho Edena a plukovníka Autumna se přesunuly přes celý kontinent na východ – do rozbombardovaného Washingtonu D.C. (Capital Wasteland). Zdejší pustina je mnohem zpustošenější než v Kalifornii, zamořená Supermutanty z místního Vaultu 87 a bez pitné vody.
+Přeživší zbytky Enklávy pod vedením superpočítače (umělé inteligence) s osobností prezidenta Johna Henryho Edena a plukovníka Autumna se přesunuly přes celý kontinent na východ, do rozbombardovaného Washingtonu D.C. (Capital Wasteland). Zdejší pustina je mnohem zpustošenější než v Kalifornii, zamořená Supermutanty z místního Vaultu 87 a bez pitné vody.
 
-Z Vaultu 101 zde v roce 2277 utíká mladý hrdina (Lone Wanderer), aby našel svého otce Jamese. Zjistí, že jeho otec nebyl rodilým obyvatelem Vaultu, ale vědcem, který před lety pracoval na Projektu Čistota (Project Purity) – obří čističce u Památníku Jeffersona, která měla vyčistit celou řeku Potomac a dát východnímu pobřeží pitnou vodu zdarma.
+Z Vaultu 101 zde v roce 2277 utíká mladý hrdina (Lone Wanderer), aby našel svého otce Jamese. Zjistí, že jeho otec nebyl rodilým obyvatelem Vaultu, ale vědcem, který před lety pracoval na Projektu Čistota (Project Purity), obří čističce u Památníku Jeffersona, která měla vyčistit celou řeku Potomac a dát východnímu pobřeží pitnou vodu zdarma.
 
-Když se otec pokusí projekt konečně zprovoznit, vtrhne do čističky Enkláva. James se obětuje, aby čističku nevydal do rukou plukovníka Autumna. Hrdina je později zajat a odveden do bunkru Raven Rock přímo k prezidentu Edenovi – a s šokem zjišťuje, že prezident USA je už desítky let jen starý sálový počítač ZAX, který chce do čističky vody přimíchat jedovatý virus FEV a zopakovat genocidní plán z druhého dílu. Hrdina s pomocí místní, mnohem altruističtější větve Bratrstva oceli (a jejich obřího předválečného robota Liberty Prime, který po Enklávě hází taktické jaderné bomby za doprovodu protikomunistických hesel) Enklávu drtivě porazí a čističku spustí.
+Když se otec pokusí projekt konečně zprovoznit, vtrhne do čističky Enkláva. James se obětuje, aby čističku nevydal do rukou plukovníka Autumna. Hrdina je později zajat a odveden do bunkru Raven Rock přímo k prezidentu Edenovi a s šokem zjišťuje, že prezident USA je už desítky let jen starý sálový počítač ZAX, který chce do čističky vody přimíchat jedovatý virus FEV a zopakovat genocidní plán z druhého dílu. Hrdina s pomocí místní, mnohem altruističtější větve Bratrstva oceli (a jejich obřího předválečného robota Liberty Prime, který po Enklávě hází taktické jaderné bomby za doprovodu protikomunistických hesel) Enklávu drtivě porazí a čističku spustí.
 
 KNIHA OSMÁ
 
@@ -164,7 +164,7 @@ V Mohavské pustině se v roce 2281 střetávají tři nesmiřitelné vize budou
 
 **Pan House (Mr. Robert House):** Geniální předválečný miliardář a zakladatel korporace RobCo. House jadernou válku předpověděl, nechal své tělo uložit do komory s podporou života v suterénu mrakodrapu Lucky 38 a pomocí laserových děl na střeše sestřelil většinu čínských raket mířících na Las Vegas. Nyní, po 200 letech, chce pomocí armády robotických Securitronů proměnit New Vegas v technologickou autokracii, která do padesáti let vyšle kolonizační lodě ke hvězdám.
 
-Mezi těmito třemi mlýnskými kameny stojí Kurýr (The Courier) – pošťák, kterého na začátku hry přepadnou u městečka Goodsprings, vezmou mu záhadný Platinový žeton (obsahující vylepšený operační systém pro Houseovu armádu robotů), střelí ho do hlavy a zahrabou do mělkého hrobu. Kurýr však přežije a v druhé bitvě o Hooverovu přehradu sám rozhodne, komu připadne Mohavská pustina.
+Mezi těmito třemi mlýnskými kameny stojí Kurýr (The Courier), pošťák, kterého na začátku hry přepadnou u městečka Goodsprings, vezmou mu záhadný Platinový žeton (obsahující vylepšený operační systém pro Houseovu armádu robotů), střelí ho do hlavy a zahrabou do mělkého hrobu. Kurýr však přežije a v druhé bitvě o Hooverovu přehradu sám rozhodne, komu připadne Mohavská pustina.
 
 KNIHA DEVÁTÁ
 
@@ -173,11 +173,11 @@ KNIHA DEVÁTÁ
 
 ---
 
-Šest let po událostech v New Vegas se přesouváme do Bostonu (The Commonwealth). Ve Vaultu 111 se po 210 letech z kryospánku probouzí Jediný přeživší (Sole Survivor) – předválečný voják (nebo právnička), který během krátkého probuzení před desítkami let bezmocně sledoval, jak neznámí únosci zastřelili jeho partnera a ukradli mu malého syna Shauna.
+Šest let po událostech v New Vegas se přesouváme do Bostonu (The Commonwealth). Ve Vaultu 111 se po 210 letech z kryospánku probouzí Jediný přeživší (Sole Survivor), předválečný voják (nebo právnička), který během krátkého probuzení před desítkami let bezmocně sledoval, jak neznámí únosci zastřelili jeho partnera a ukradli mu malého syna Shauna.
 
-Když vyleze do ruin Bostonu, zjistí, že celý region žije v permanentní paranoie z tajemné podzemní organizace zvané Institut (The Institute) – potomků vědců z předválečné univerzity MIT (CIT), kteří po staletí v čistých podzemních laboratořích vyvíjeli špičkovou technologii a pohlížejí na povrch jako na odumřelé smetiště.
+Když vyleze do ruin Bostonu, zjistí, že celý region žije v permanentní paranoie z tajemné podzemní organizace zvané Institut (The Institute), potomků vědců z předválečné univerzity MIT (CIT), kteří po staletí v čistých podzemních laboratořích vyvíjeli špičkovou technologii a pohlížejí na povrch jako na odumřelé smetiště.
 
-Institut vyrábí Syntetiky (Synths) – umělé lidi. První dvě generace byly jen plastoví roboti, ale 3. generace Syntetiků je ukovaná z organického masa, kostí a krve (vytvořených na bázi nekontaminované DNA malého Shauna). Jsou k nerozeznání od skutečných lidí, mají emoce, sny a často ani sami nevědí, že jsou syntetičtí. Institut je využívá jako otroky a špiony a s jejich pomocí v noci unáší obyvatele povrchu, které nahrazuje poslušnými dvojníky.
+Institut vyrábí Syntetiky (Synths), umělé lidi. První dvě generace byly jen plastoví roboti, ale 3. generace Syntetiků je ukovaná z organického masa, kostí a krve (vytvořených na bázi nekontaminované DNA malého Shauna). Jsou k nerozeznání od skutečných lidí, mají emoce, sny a často ani sami nevědí, že jsou syntetičtí. Institut je využívá jako otroky a špiony a s jejich pomocí v noci unáší obyvatele povrchu, které nahrazuje poslušnými dvojníky.
 
 Když se hrdina konečně teleportuje přímo do srdce Institutu, čeká ho šok: jeho unesený syn Shaun byl unesen už před 60 lety. Dnes je z něj umírající šedesátiletý stařec přezdívaný Otec (Father), který celý Institut vede! Hrdina se tak musí rozhodnout mezi vlastním synem (Institutem), podzemním hnutím Železnice (Railroad) bojujícím za svobodu Syntetiků, a militantním Bratrstvem oceli, které přiletělo ve vzducholodi Prydwen s cílem Institut i všechny „ohavné“ Syntetiky vyhladit.
 
@@ -339,13 +339,13 @@ Válka se totiž opravdu nikdy nemění. Ani po dvou stech letech v popelu.
 
 ## 1. Ústřední otázka světa
 
-Poučí se lidstvo ze svých chyb, nebo je odsouzeno opakovat stejnou jadernou sebedestrukci v novém šatě, přičemž lidská povaha zůstává v pustině naprosto neměnná?
+Poučí se lidstvo ze svých chyb, nebo je odsouzeno opakovat stejnou jadernou sebedestrukci v novém šatě, přičemž lidská povaha zůstává v pustině neměnná?
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
 Prvotním hříchem vesmíru Falloutu není individuální selhání jednotlivce, ale chladnokrevný, systémový cynismus předválečné americké elity a korporátního kapitalismu:
 
-**Korporátní a vládní zrada (Projekt Vault-Tec a Enkláva):** Vláda Spojených států spolu s korporacemi jako Vault-Tec, West Tek a RobCo věděla, že Války o zdroje nevyhnutelně vyústí v globální jadernou záhubu. Místo aby investovali zdroje do záchrany planety nebo odvrácení války, využili tuto krizi jako dokonalou příležitost. Vláda uprchla na ropnou plošinu a Vault-Tec proměnil miliony důvěřivých občanů v pokusné králíky ve zvrhlých sociologických experimentech, přičemž samotné kryty byly plánovány spíše jako dlouhodobé testy než jako skutečná záchrana.
+**Korporátní a vládní zrada (Projekt Vault-Tec a Enkláva):** Vláda Spojených států spolu s korporacemi jako Vault-Tec, West Tek a RobCo věděla, že Války o zdroje nevyhnutelně vyústí v globální jadernou záhubu. Místo aby investovali zdroje do záchrany planety nebo odvrácení války, využili tuto krizi jako vítanou příležitost. Vláda uprchla na ropnou plošinu a Vault-Tec proměnil miliony důvěřivých občanů v pokusné králíky ve zvrhlých sociologických experimentech, přičemž samotné kryty byly plánovány spíše jako dlouhodobé testy než jako skutečná záchrana.
 
 **Technologická a morální hybris:** Předválečná společnost dosáhla vrcholu vědeckého pokroku, ale zcela ztratila morální zábrany (což symbolizuje vývoj biologické zbraně FEV a brutální anexe sousedních zemí). Svět shořel v ohni ne proto, že by lidem chyběly technologie, ale proto, že technologická moc předčila lidskou moudrost.
 
@@ -353,13 +353,13 @@ Prvotním hříchem vesmíru Falloutu není individuální selhání jednotlivce
 
 Největším narativním zvratem celé franšízy není odhalení konkrétního záporáka, ale postupné odkrývání skutečného účelu krytů a původců jaderné zkázy:
 
-**Pravda o Vault-Tec a zničení Shady Sands (Zjištění z Falloutu 4 a seriálu):** Původní hry z dílny Black Isle / Interplay (Fallout 1 a 2) stavěly na tom, že jaderná válka byla tragickým výsledkem globálního geopolitického konfliktu mezi USA a Čínou. Moderní kánon (zejména seriál z roku 2024) však tento děj zásadně přepisuje a prohlubuje: odhaluje, že předválečná korporátní elita (Vault-Tec) sama aktivně tlačila na eskalaci konfliktu a podnítila (či přímo spustila) první jaderný úder, protože mír by znamenal konec jejich moci a zkrachování jejich podzemního impéria.
+**Pravda o Vault-Tec a zničení Shady Sands (Zjištění z Falloutu 4 a seriálu):** Původní hry z dílny Black Isle / Interplay (Fallout 1 a 2) stavěly na tom, že jaderná válka byla tragickým výsledkem globálního geopolitického konfliktu mezi USA a Čínou. Moderní kánon (zejména seriál z roku 2024) však tento děj podstatně přepisuje a prohlubuje: odhaluje, že předválečná korporátní elita (Vault-Tec) sama aktivně tlačila na eskalaci konfliktu a podnítila (či přímo spustila) první jaderný úder, protože mír by znamenal konec jejich moci a zkrachování jejich podzemního impéria.
 
 **Zničení Shady Sands jako cyklický posun:** Když v seriálu vyjde najevo, že nově vzniklou civilizaci NCR (Nové kalifornské republiky) nenechali zničit divocí nájezdníci z Pustiny, ale předválečný manažer Vault-Tec v krytu (Hank MacLean) pomocí atomové bomby, zcela to přepisuje perspektivu dosavadních her. Ukazuje se, že největším nepřítelem obnovy lidstva není zmutovaná příroda ani divoši, ale nesmrtelná, parazitická předválečná korporace, která odmítá připustit, že by lidstvo mohlo vybudovat lepší svět bez její kontroly.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
-Sága Falloutu v sobě nese několik zásadních narativních neznámých, nad nimiž fanoušci a autoři debatují:
+Sága Falloutu v sobě nese několik velkých narativních neznámých, nad nimiž fanoušci a autoři debatují:
 
 ### Možné výklady
 
@@ -371,7 +371,7 @@ Sága Falloutu v sobě nese několik zásadních narativních neznámých, nad n
 
 ## 5. Hlavní nástroje vyprávění
 
-**Environmentální vyprávění a tragédie v detailech (Environmental Storytelling):** Fallout je mistrem ve vyprávění příběhů bez jediného slova. Kostry nalezené v koupelně Vaultu nebo ruinách domu, rozhádané terminalové zápisky rodiny těsně před dopadem bomb, nedopitá Nuka-Cola na stole v opuštěné kanceláři – prostor sám o sobě křičí o tom, co se tu odehrálo v posledních vteřinách starého světa.
+**Environmentální vyprávění a tragédie v detailech (Environmental Storytelling):** Fallout je mistrem ve vyprávění příběhů bez jediného slova. Kostry nalezené v koupelně Vaultu nebo ruinách domu, rozhádané terminálové zápisky rodiny těsně před dopadem bomb, nedopitá Nuka-Cola na stole v opuštěné kanceláři: prostor sám o sobě křičí o tom, co se tu odehrálo v posledních vteřinách starého světa.
 
 **Retro-futuristická satira a disonantní humor:** Kontrast mezi extrémní, bezútěšnou brutalitou Pustiny (rozstřílená těla, otrokáři, radiace) a veselou, naivní estetikou amerických 50. let (veselý maskot Vault Boy, optimistické reklamy na snídaňové cereálie, swingová hudba z Pip-Boye) funguje jako ostrý satirický nástroj, který umocňuje absurditu lidského počínání.
 
@@ -385,9 +385,9 @@ Přestože má Fallout obrovskou fanouškovskou základnu, jeho narativní vývo
 
 **Retcony a ignorování starého kánonu (Bethesda vs. Black Isle):** Největší bolest fanoušků původních her. Od té doby, co sérii převzala Bethesda (Fallout 3, 4), dochází k častému přepisování pravidel a geografických reálií. Například fungování Bratrstva oceli (které je v prvních dílech vzácným, technologicky opatrným řádem, ale v pozdějších hrách se mění v globální imperiální armádu mající základnu na každém rohu) nebo technologický pokrok v Pustině působí nekonzistentně.
 
-**Syndrom „200 let starého nepořádku“ (Stagnace světa):** Kritici poukazují na to, že v hrách jako Fallout 3 nebo Fallout 4 (odehrávajících se více než dvě stě let po jaderné válce) lidé stále žijí v rozbořených plechových boudách, jedí pochybné konzervy (Cram) a kolem jejich osad se volně potulují hordy ghúlů a raiderských tlup. Zatímco na západním pobřeží vyrostla plnohodnotná republika (NCR), východní pobřeží působí, jako by bomby spadly před deseti lety – lidé se za dvě století nenaučili uklidit sutiny ani postavit novou střechu.
+**Syndrom „200 let starého nepořádku“ (Stagnace světa):** Kritici poukazují na to, že v hrách jako Fallout 3 nebo Fallout 4 (odehrávajících se více než dvě stě let po jaderné válce) lidé stále žijí v rozbořených plechových boudách, jedí pochybné konzervy (Cram) a kolem jejich osad se volně potulují hordy ghúlů a raiderských tlup. Zatímco na západním pobřeží vyrostla plnohodnotná republika (NCR), východní pobřeží působí, jako by bomby spadly před deseti lety, a lidé se za dvě století nenaučili uklidit sutiny ani postavit novou střechu.
 
-**Předvídatelná hlavní zápletka („Hledání rodinného příslušníka“):** Jak Fallout 3 (hledání otce), tak Fallout 4 (hledání uneseného syna) využívají totožnou, melodramatickou výchozí zápletku – hlavní hrdina opouští bezpečí Vaultu, aby našel pokrevního příbuzného. Kritici tomuto motivu vyčítají, že omezuje hráčovu svobodu v budování vlastní roleplayingové identity (postava v úvodu působí nepřiměřeně úzkostlivě a fixovaně) a opakuje stejnou emoční šablonu.
+**Předvídatelná hlavní zápletka („Hledání rodinného příslušníka“):** Jak Fallout 3 (hledání otce), tak Fallout 4 (hledání uneseného syna) využívají totožnou, melodramatickou výchozí zápletku: hlavní hrdina opouští bezpečí Vaultu, aby našel pokrevního příbuzného. Kritici tomuto motivu vyčítají, že omezuje hráčovu svobodu v budování vlastní roleplayingové identity (postava v úvodu působí nepřiměřeně úzkostlivě a fixovaně) a opakuje stejnou emoční šablonu.
 
 ## Zdroje a literatura
 
