@@ -494,3 +494,10 @@ html[data-theme='dark'] .contact-page {
 .contact-form {
   row-gap: 2rem;
 }
+
+/* Dávka 1 Gemini (2026-12-16): přímý e-mail pod formulářem, ukáže se až s adresou v site-config.ts */
+.contact-mail {
+  margin: 1.25rem 0 0;
+  font: italic 400 1rem/1.5 var(--font-text);
+  color: var(--color-ink-muted);
+}

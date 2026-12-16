@@ -4300,3 +4300,69 @@ html[data-theme='dark'] .world-card--page {
     content: none;
   }
 }
+
+/* ---------- Dávka 1 Gemini (2026-12-16) ----------
+   Kronika hned pod jádrem (knižní odkaz a doba čtení) a věta, co dělá příšera z Moře na stránce světa. */
+.wc-read {
+  display: block;
+  margin-top: 1.1rem;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+html body .wc-read__link {
+  border: 0;
+  margin: 0;
+  padding: 0 0 1px;
+  background-color: transparent;
+  cursor: pointer;
+  font-size: 1.1875rem;
+}
+
+.wc-read__min {
+  color: var(--color-ink-muted);
+}
+
+.wc-monster__why {
+  display: block;
+  margin: 0.15rem 0 0.35rem;
+  font: italic 400 0.9375rem/1.45 var(--font-text);
+  color: var(--color-ink-muted);
+}
+
+@media print {
+  .wc-read {
+    display: none;
+  }
+}
+
+/* Název souřadnice drobně nad pětidílným pruhem (dávka 1 Gemini, 2026-12-16) */
+.wc-axes__rows {
+  row-gap: 1.3rem;
+  padding-top: 0.55rem;
+}
+
+.wc-axis__name {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  font: italic 400 0.8125rem/1 var(--font-label);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media print {
+  .wc-axes__rows {
+    row-gap: 1rem;
+  }
+}
+
+/* Mezi všemi světy: konce řady pojmenované (dávka 1 Gemini, 2026-12-16) */
+.kin-row__ends i {
+  font-family: var(--font-label);
+  font-style: italic;
+}

@@ -9,6 +9,7 @@ import { HolderIcon } from './HolderIcon';
 import { SectionMark } from './glyphs';
 import { AlsoBox, AlsoMain, AlsoReach, TypeClose, TypeHead, TypeIllustration, WorldLink, WorldsLabel, typeAnchor, useGallery } from './parts';
 import '../../styles/triads.css';
+import { fixZ } from '../../lib/cz-prep';
 
 /**
  * Hlavní tajemství (dřív samostatná Mapa neznáma, od 2026-11-25 třetí oddíl Galerie triád):
@@ -95,7 +96,7 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
                 {allArt ? <TypeIllustration image={images[k.id]} className="tg-art tg-art--tile" /> : null}
                 <span className="tg-tile__top">
                   <span className="tg-tile__n">
-                    {arch ? uiT('triads.ofType', locale).replace('{n}', String(lit.length)).replace('{total}', String(members.length)) : members.length}
+                    {arch ? fixZ(uiT('triads.ofType', locale).replace('{n}', String(lit.length)).replace('{total}', String(members.length))) : members.length}
                   </span>
                 </span>
                 <span className="tg-tile__name">{t(k.label, locale)}</span>

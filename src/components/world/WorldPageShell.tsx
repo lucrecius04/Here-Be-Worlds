@@ -507,6 +507,7 @@ export default function WorldPageShell({
               archetypeAvg={archetypeAvg}
               archetypeTitle={archetypeShort ?? chapterTitle}
               themeCounts={themeCounts}
+              chronicleLink={invite ? { minutes: invite.minutes, onOpen: () => openView('chronicle') } : null}
               onOpenDeep={(view, anchor) => openView(view, anchor)}
               onOpenAnalysis={(anchor) => {
                 if (chronicle === null) setChronicleLoading(true);

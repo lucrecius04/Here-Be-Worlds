@@ -9,6 +9,7 @@ import TrailsSea from './TrailsSea';
 import type { VoyagesChart } from '../../lib/trail-end';
 import '../../styles/trails.css';
 import { ShipMark } from '../i18n/ShipMark';
+import { fixZ } from '../../lib/cz-prep';
 
 export type TrailsIndexWorld = {
   id: string;
@@ -327,7 +328,7 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
         </div>
         {filtering ? (
           <p className="trails-found" aria-live="polite">
-            {uiT('trailsPage.found', locale).replace('{n}', String(found)).replace('{total}', String(trails.length))}
+            {fixZ(uiT('trailsPage.found', locale).replace('{n}', String(found)).replace('{total}', String(trails.length)))}
             <button type="button" className="trails-clear" onClick={clearAll}>
               {uiT('trailsPage.clear', locale)}
             </button>
@@ -391,9 +392,12 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
                         </p>
                         <p className="trails-row__foot">
                           {tr.essayMinutes !== null ? (
-                            <a className="trails-row__essay" href={withBase(base, `${trailHref}${tr.slug}/`)}>
-                              {uiT('trailsPage.essay', locale).replace('{n}', String(tr.essayMinutes))}
-                            </a>
+                            <span className="trails-row__read">
+                              <a className="trails-row__essay" href={withBase(base, `${trailHref}${tr.slug}/`)}>
+                                {uiT('trailsPage.essayRead', locale)}
+                              </a>
+                              <span className="trails-row__min"> {uiT('card.readMinutes', locale).replace('{m}', String(tr.essayMinutes))}</span>
+                            </span>
                           ) : (
                             <span className="trails-row__essay is-pending">{uiT('trailsPage.essayPending', locale)}</span>
                           )}

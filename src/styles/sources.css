@@ -1145,3 +1145,8 @@ html[data-theme='dark'] .src-trail img {
     cursor: pointer;
   }
 }
+
+/* Dávka 1 Gemini (2026-12-16): víc vzduchu mezi textem do ztracena a tlačítkem Číst celé heslo */
+.src-row.is-long .src-row__toggle {
+  padding-top: 0.6rem;
+}

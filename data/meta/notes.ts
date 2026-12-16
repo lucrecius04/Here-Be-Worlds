@@ -208,7 +208,7 @@ export const NOTE_SECTIONS: NoteSection[] = [
             term: { cs: 'Kompas a ladění', en: 'Compass and tuning' },
             mark: 'kompas',
             help: {
-              cs: 'Kompas „Který svět je tvůj?“ a volič „Kde leží tvůj svět?“ pracují jen se souřadnicemi: najdou svět nejblíž tvému ladění a protinožce, který je nejdál. Příbuznost nepočítají, proto se mohou lišit od Srovnání.',
+              cs: 'Kompas „Který svět je tvůj?“ na titulní straně, v atlasu i na Mapě souřadnic pracuje jen se souřadnicemi: najde svět nejblíž tvé volbě i ten nejvzdálenější. Příbuznost nepočítá, proto se může lišit od Srovnání.',
               en: 'The “Which world is yours?” compass and the “Where does your world lie?” picker work with the coordinates alone: they find the world closest to your tuning and the antipode farthest from it. They do not compute kinship, so they can differ from Compare.',
             },
           },

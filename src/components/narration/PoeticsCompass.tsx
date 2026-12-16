@@ -3,6 +3,7 @@ import { t, uiT, type Locale } from '../../lib/i18n';
 import { joinList } from '../../lib/list-join';
 import { withBase } from '../../lib/base-url';
 import type { NarrPageFamily, NarrPageTechnique, NarrPageTool, NarrPageWorld } from './NarrationPage';
+import { fixZ } from '../../lib/cz-prep';
 
 const MAX = 5;
 const hue = (accent: { light: string; dark: string }) =>
@@ -92,7 +93,7 @@ export default function PoeticsCompass({ base, locale, rings, techniques, tools,
                       {t(w.title, locale)}
                     </button>
                     <p className="nv-compass__hits">
-                      {fill(uiT('narrPage.compassHits', locale), { c: String(hits.length), n: String(picked.length) })}{' '}
+                      {fixZ(fill(uiT('narrPage.compassHits', locale), { c: String(hits.length), n: String(picked.length) }))}{' '}
                       {joinList(hits.map(techName), locale)}
                     </p>
                     <a className="nv-compass__go" href={withBase(base, `/worlds/${w.id}/`)}>

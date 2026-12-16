@@ -946,6 +946,14 @@ function KinRanks({ filled, worlds, locale }: { filled: FilledSlot[]; worlds: Wo
           </div>
         );
       })}
+      {/* konce řady slovy (dávka 1 Gemini, 2026-12-16) */}
+      <div className="cmp-grid cmp-ranks__ends" aria-hidden="true">
+        <div className="cmp-grid__label" />
+        <p>
+          <span>{uiT('compare.rankNear', locale)}</span>
+          <span>{uiT('compare.rankFar', locale)}</span>
+        </p>
+      </div>
     </div>
   );
 }

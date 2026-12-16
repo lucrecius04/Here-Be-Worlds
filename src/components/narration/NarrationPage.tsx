@@ -12,6 +12,7 @@ import NarrSheet from './NarrSheet';
 import PoeticsCompass from './PoeticsCompass';
 import type { TrailImage } from '../../lib/trail-images';
 import '../../styles/narration.css';
+import { zPrep } from '../../lib/cz-prep';
 
 export type NarrPageFamily = {
   id: string;
@@ -98,7 +99,7 @@ const toolsLabel = (n: number, locale: Locale) => plural(n, locale, 'toolOne', '
 const techLabel = (n: number, locale: Locale) => plural(n, locale, 'techOne', 'techFew', 'techMany');
 const ringLabel = (n: number, locale: Locale) => plural(n, locale, 'ringOne', 'ringFew', 'ringMany');
 /** „z“ nebo „ze“ před číslovkou (ze dvou, ze sedmi, ze sedmnácti). */
-const zPrep = (n: number, locale: Locale) => (locale === 'en' ? 'of' : n === 2 || n === 7 || n === 17 || (n >= 70 && n < 80) ? 'ze' : 'z');
+// z / ze před číslem: sdílené pravidlo celého webu (cz-prep.ts)
 
 const SPECTRUM_ID = 'od-slova-k-hraci';
 const WORLDS_ID = 'svety';

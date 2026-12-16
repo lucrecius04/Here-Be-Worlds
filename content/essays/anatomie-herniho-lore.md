@@ -225,7 +225,7 @@ K tomu dva menší jevy. **Retcony** bývají problém tam, kde svět staví na 
 
 ## Matice světů
 
-Každý svět atlasu se dá popsat čtyřmi sloupci: ústřední dilema, prvotní hřích, hlavní tajemství a hlavní zvrat. Kde je některý sloupec slabý, oslabuje se celý svět. Matice shrnuje všech 43 světů. Formulace jsou zkratky triády ze stránek světů, kde najdete plné znění.
+Každý svět atlasu se dá popsat čtyřmi sloupci: ústřední dilema, prvotní hřích, hlavní tajemství a hlavní zvrat. Kde je některý sloupec slabý, oslabuje se celý svět. Matice shrnuje první tři, tedy triádu, u všech 43 světů. Formulace jsou zkratky triády ze stránek světů, kde najdete plné znění.
 
 | Svět | Ústřední dilema | Prvotní hřích | Hlavní tajemství |
 |---|---|---|---|

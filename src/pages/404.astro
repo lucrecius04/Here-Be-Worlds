@@ -27,8 +27,8 @@ const base = import.meta.env.BASE_URL;
       </p>
     </header>
     <p class="nf-help">
-      Zkus <a href={withBase(base, '/atlas/')}>atlas světů</a>, nebo hledání: lupa nahoře v hlavičce, nebo klávesa
-      <kbd>/</kbd>. Na <a href={withBase(base, '/')}>titulní straně</a> začíná všechno znovu.
+      Zkus <a href={withBase(base, '/atlas/')}>atlas světů</a>, nebo hledání: lupa nahoře v hlavičce<span class="nf-key">, nebo klávesa
+      <kbd>/</kbd></span>. Na <a href={withBase(base, '/')}>titulní straně</a> začíná všechno znovu.
     </p>
   </article>
   <AtlasOnward
@@ -44,6 +44,13 @@ const base = import.meta.env.BASE_URL;
 </BaseLayout>
 
 <style>
+  /* klávesa / nemá na dotykovém displeji smysl (dávka 1 Gemini) */
+  @media (hover: none), (max-width: 720px) {
+    .nf-key {
+      display: none;
+    }
+  }
+
   .nf-head {
     position: relative;
   }

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { joinList } from '../../lib/list-join';
-import { t, uiT, type Locale } from '../../lib/i18n';
+import { t, uiT, worldsCountLabel, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import {
@@ -365,10 +365,9 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
         </div>
         <div>
           <dt>{uiT('deepTime.noDates', locale)}</dt>
-          <dd className="dt-records__value">
-            {records.noDates.length} {locale === 'cs' ? (records.noDates.length >= 5 ? 'světů' : 'světy') : 'worlds'}
-          </dd>
+          <dd className="dt-records__value">{worldsCountLabel(records.noDates.length, locale)}</dd>
           <dd className="dt-records__who">{names(records.noDates)}</dd>
+          <dd className="dt-records__note">{uiT('deepTime.noDatesNote', locale)}</dd>
         </div>
       </dl>
 

@@ -49,6 +49,8 @@ export default function FiveAxes({ world, notesHref, mapHref, average = null, av
           const leftShort = axisPoleLabel(axis, 'left', locale);
           const rightShort = axisPoleLabel(axis, 'right', locale);
           const lean = value < 3 ? 'left' : value > 3 ? 'right' : null;
+          // název souřadnice drobně nad pruhem (dávka 1 Gemini, 2026-12-16): propojí kartu s Mapou souřadnic
+          const name = uiT(`map.name${axis.id[0].toUpperCase()}${axis.id.slice(1)}`, locale);
           const avg = average?.[axis.id];
           const avgNote = avg != null ? `${uiT('world.archetypeAvg', locale)}${averageTitle ? ` ${averageTitle}` : ''}: ${fmt(avg, locale)}` : '';
           return (
@@ -56,13 +58,14 @@ export default function FiveAxes({ world, notesHref, mapHref, average = null, av
               className="wc-axis"
               key={axis.id}
               role="img"
-              aria-label={`${left} ${value} / 5 ${right}${avgNote ? `; ${avgNote}` : ''}`}
+              aria-label={`${name}: ${left} ${value} / 5 ${right}${avgNote ? `; ${avgNote}` : ''}`}
               title={avgNote ? `${t(axis.help, locale)}\n\n${avgNote[0].toUpperCase()}${avgNote.slice(1)}` : t(axis.help, locale)}
             >
               <span className={`wc-axis__pole${lean === 'left' ? ' is-lean' : ''}`}>
                 <PoleText long={left} short={leftShort} />
               </span>
               <span className="wc-axis__cells" aria-hidden="true">
+                <span className="wc-axis__name">{name}</span>
                 {[1, 2, 3, 4, 5].map((tick) => (
                   <i key={tick} className={tick === value ? 'is-on' : undefined} />
                 ))}

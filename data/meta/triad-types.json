@@ -47,7 +47,7 @@
     {
       "id": "lidskost-nebo-preziti",
       "label": { "cs": "Lidskost, nebo přežití", "en": "Humanity or survival" },
-      "desc": { "cs": "Kolik z sebe smí člověk obětovat, aby vůbec přežil?", "en": "How much of oneself may be sacrificed just to survive?" }
+      "desc": { "cs": "Kolik ze sebe smí člověk obětovat, aby vůbec přežil?", "en": "How much of oneself may be sacrificed just to survive?" }
     },
     {
       "id": "pravda-nebo-mytus",

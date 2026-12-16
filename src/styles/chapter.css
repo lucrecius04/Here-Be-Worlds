@@ -1606,8 +1606,11 @@ html[data-theme='dark'] .ch-row__art img {
   color: var(--color-ink-muted);
 }
 
-.ch-cgroups:not(.is-all) .ch-cgroup.is-extra {
-  display: none;
+/* skupiny za prvními šesti světy se schovávají jen na telefonu, tam je i tlačítko Ukázat všech (oprava 2026-12-16, dávka 1 Gemini) */
+@media (max-width: 760px) {
+  .ch-cgroups:not(.is-all) .ch-cgroup.is-extra {
+    display: none;
+  }
 }
 
 @media (max-width: 720px) {

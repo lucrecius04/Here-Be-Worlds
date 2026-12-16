@@ -243,7 +243,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
       {/* Podoba archetypu: souřadnice proti atlasu, charakter světů, víc než jinde v atlasu, poetika */}
       <section className="th-section th-section--first th-shape th-data" aria-labelledby="ch-shape">
         <div className="th-data__card">
-          <h2 className="th-data__title" id="ch-shape">
+          <h2 className="th-data__title visually-hidden" id="ch-shape">
             {uiT('chapterPage.shape', locale)}
           </h2>
           <div className="th-shape__grid ch-shape__grid">

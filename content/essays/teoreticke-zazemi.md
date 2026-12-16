@@ -10,7 +10,7 @@ description: Odborné prameny atlasu Here Be Worlds – teorie fikčních svět�
 
 Atlas Here Be Worlds čte herní světy jako literatura čte romány: ptá se, co je drží pohromadě, proč některé žijí desítky let a jiné zůstanou kulisou. Metodu, kterou k tomu používáme, popisuje esej [Anatomie herního lore](/anatomie-herniho-lore/). Tahle stránka ukazuje, o co se opírá.
 
-Pojmy, se kterými pracujeme, nejsou naše. Přicházejí z devíti oblastí: z teorie fikčních světů, z kritiky fantastiky, z herních studií, z myšlení o hrůze a posvátnu, z dějin náboženství a mýtu, z výzkumu paměti, z filozofie osobní identity, z dějin moci a dohledu a z dílny samotných tvůrců. Ke každé knize uvádíme, co v ní je a k čemu ji v atlasu potřebujeme. Na konci jsou knihy, které by sem ještě patřily, a úplný seznam literatury.
+Pojmy, se kterými pracujeme, nejsou naše. Přicházejí z devíti oblastí: z teorie fikčních světů, z kritiky fantastiky, z herních studií, z myšlení o hrůze a posvátnu, z dějin náboženství a mýtu, z výzkumu paměti, z filozofie osobní identity, z dějin moci a dohledu a z dílny samotných tvůrců. Ke každé knize uvádíme, co v ní je a k čemu ji v atlasu potřebujeme. Na konci je úplný seznam literatury.
 
 K tomu klasické pojmy, které esej Anatomie herního lore používá: fabule a syžet ruských formalistů (Šklovskij, Tomaševskij), tedy události v pořadí, v jakém se staly, a v pořadí, v jakém se je dozvídáme; Aristotelova peripetie a anagnórize z *Poetiky*, Eliotův objektivní korelativ (1919) a Bachtinova polyfonie z knihy o Dostojevském (1929).
 
@@ -368,4 +368,4 @@ Několik autorů má známé slabiny; výhradu najdeš přímo u jejich hesla. F
 **Texty atlasu**
 
 - [Anatomie herního lore](/anatomie-herniho-lore/), esej o metodě atlasu.
-- [Na mrtvole boha](/putovani/na-mrtvole-boha/), esej k putování.
+- [Putování atlasem](/putovani/), 22 esejů k putováním.

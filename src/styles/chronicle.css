@@ -2896,3 +2896,16 @@ html[data-theme='dark'] .ce__books li {
     width: calc(43rem + 14.5rem);
   }
 }
+
+/* ---------- Dávka 1 Gemini (2026-12-16): upozornění na spoilery jednotně u všech kronik ----------
+   Tichý řádek pod nadpisem obálky s tušovou linkou vlevo (dřív skrytý, upozornění stálo až v textu úvodu). */
+.chronicle-scroll .chronicle-cover__spoiler {
+  display: block;
+  max-width: 34rem;
+  margin: 1.1rem 0 0;
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  border-left: 2px solid color-mix(in srgb, var(--color-ink) 45%, transparent);
+  text-align: left;
+  font: italic 400 0.9375rem/1.45 var(--font-text);
+  color: var(--color-ink-muted);
+}

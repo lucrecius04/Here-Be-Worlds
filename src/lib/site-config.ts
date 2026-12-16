@@ -11,3 +11,9 @@
  */
 export const GOATCOUNTER = '';
 export const BUTTONDOWN = '';
+
+/**
+ * Adresa pro přímý e-mail pod formulářem Kontaktu (dávka 1 Gemini, 2026-12-16): dokud formulář nic neodesílá,
+ * řádek „Raději e-mailem?“ ukáže tuhle adresu. Prázdná = řádek se neukáže. Adresu doplní majitel.
+ */
+export const CONTACT_EMAIL = '';

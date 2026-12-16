@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { NightChapter } from '../i18n/NightChapter';
 import { t, uiT, type Locale } from '../../lib/i18n';
-import { agoMid, formatDuration, isRange, shareBucket } from '../../lib/deep-time';
+import { agoMid, formatDuration, formatDurationOf, isRange, shareBucket } from '../../lib/deep-time';
 import type { Item } from './DeepIndex';
 import { PartH } from './marks';
 
@@ -138,7 +138,7 @@ export default function PlayedShare({
       ? ''
       : w.sum.played <= 0
         ? `${cs ? 'paměť' : 'memory'} ${formatDuration(w.sum.deepest, locale)}`
-        : `${formatDuration(w.sum.played, locale)} ${cs ? 'z' : 'of'} ${formatDuration(w.sum.deepest, locale)}`;
+        : `${formatDuration(w.sum.played, locale)} ${formatDurationOf(w.sum.deepest, locale)}`;
   return (
     <section className="dt-share" id="kus-dejin" aria-labelledby="dt-share-h">
       <NightChapter

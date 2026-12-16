@@ -287,7 +287,7 @@ Největší mezerou na prahu závěrečného třetího dílu je skutečná povah
 
 **Průhledy (Vantages) a osobní mikro-příběhy:** Vedle velkých dějin o konci světa vypráví hra tragédii zániku skrze drobné lidské osudy ukryté ve sběratelských předmětech – nejslavnějším z nich je série dvanácti Průhledů v prvním díle (Apocashitstorm Tour), v nichž napravený feťák Bashar Mati v posledních dnech před příchodem robotů objíždí místa svého života a píše dojemný dopis na rozloučenou své mrtvé matce.
 
-**Proměna hrdinky ze samotářky v vůdkyni (Společenská základna):** Zatímco v prvním díle je Aloy kvůli svému dětství vyvrhele osamělou vlčicí, která odmítá pomoc druhých a nese váhu světa sama (stejně jako její genetická předloha Elisabet), ve druhém díle slouží středová Základna jako živoucí prostor, kde Aloy tráví čas se svými přáteli ze všech kmenů, učí je pracovat s Fokusem a přijímá Betu jako rodinu.
+**Proměna hrdinky ze samotářky ve vůdkyni (Společenská základna):** Zatímco v prvním díle je Aloy kvůli svému dětství vyvrhele osamělou vlčicí, která odmítá pomoc druhých a nese váhu světa sama (stejně jako její genetická předloha Elisabet), ve druhém díle slouží středová Základna jako živoucí prostor, kde Aloy tráví čas se svými přáteli ze všech kmenů, učí je pracovat s Fokusem a přijímá Betu jako rodinu.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 

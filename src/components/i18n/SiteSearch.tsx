@@ -15,6 +15,7 @@ import {
 } from '../../lib/site-search';
 import { searchTexts, wantsTextSearch, type TextHit } from '../../lib/text-search';
 import '../../styles/site-search.css';
+import { fixZ } from '../../lib/cz-prep';
 
 const TEXT_LIMIT = 5;
 const TEXT_MAX = 30;
@@ -408,9 +409,11 @@ export default function SiteSearch({ base }: Props) {
                     </button>
                   ) : (
                     <p className="ss-more ss-more--note">
-                      {uiT('siteSearch.textCapped', locale)
-                        .replace('{shown}', String(section.rows.length))
-                        .replace('{n}', String(texts.total))}
+                      {fixZ(
+                        uiT('siteSearch.textCapped', locale)
+                          .replace('{shown}', String(section.rows.length))
+                          .replace('{n}', String(texts.total)),
+                      )}
                     </p>
                   )
                 ) : null}

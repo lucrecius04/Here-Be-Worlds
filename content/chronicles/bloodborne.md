@@ -255,7 +255,7 @@ Největší mezerou v příběhu je skutečná motivace Měsíčního přízraku
 
 **Zvukové vyprávění za zavřenými dveřmi:** Většina obyvatel Yharnamu se nikdy neukáže – hráč s nimi rozmlouvá pouze přes zamčené dveře se zapálenou červenou lucernou. Jak noc postupuje a Rudý měsíc stoupá, hlasy za dveřmi postupně tichnou, mění se v zvířecí vrčení nebo v šílený smích.
 
-**Zdrženlivost hudby:** Během procházení celého města nehrá vůbec žádná hudba, pouze kroky, vítr a sténání; teprve při střetu s bossem propukne mohutný živý symfonický orchestr a latinský sbor (např. skladba Ludwig, the Holy Blade), jehož texty zpívají přímo o hříších dané postavy.
+**Zdrženlivost hudby:** Během procházení celého města nehraje vůbec žádná hudba, pouze kroky, vítr a sténání; teprve při střetu s bossem propukne mohutný živý symfonický orchestr a latinský sbor (např. skladba Ludwig, the Holy Blade), jehož texty zpívají přímo o hříších dané postavy.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 

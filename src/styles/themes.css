@@ -2486,3 +2486,21 @@ html[data-theme='dark'] .th-matrix__cell {
 .th-day {
   border-top-color: var(--color-gold-ink);
 }
+
+/* Dávka 1 Gemini (2026-12-16): název Tématu dne viditelně jako odkaz (zlatá linka jako knižní odkazy webu);
+   na telefonu je deska zkrácená, tak ať je poznat, že vede dál */
+.th-day__name a {
+  padding-bottom: 1px;
+  background: linear-gradient(var(--color-gold-ink), var(--color-gold-ink)) 0 100% / 100% 1px no-repeat;
+}
+
+.th-day__name a:hover,
+.th-day__name a:focus-visible {
+  text-decoration: none;
+  background-size: 100% 2px;
+}
+
+.is-night .th-day__name a,
+.th-head.is-night .th-day__name a {
+  background-image: linear-gradient(var(--mark-glow), var(--mark-glow));
+}

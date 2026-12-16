@@ -14,6 +14,8 @@ describe('klíčoví aktéři jako odkazy na hesla', () => {
     expect(firstSentence('Pán slunečního svitu. Druhá věta.')).toBe('Pán slunečního svitu. Druhá věta');
     expect(firstSentence('Krátce. A tady je druhá, mnohem delší věta, která pokračuje.')).toBe('Krátce. A tady je druhá, mnohem delší věta, která pokračuje');
     expect(firstSentence('x '.repeat(200)).length).toBeLessThanOrEqual(182);
+    // řadová číslovka větu nekončí
+    expect(firstSentence('Velitel špehů, který ve 3. díle sesadí krále. Druhá věta.')).toBe('Velitel špehů, který ve 3. díle sesadí krále');
   });
 
   it('aktér složený z kousků dá přesně původní text a každý odkaz vede na existující heslo', () => {

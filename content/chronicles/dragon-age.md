@@ -207,7 +207,7 @@ V lednu a únoru roku 2025 následovala ve studiu BioWare tvrdá vlna restruktur
 | Solas (Fen'Harel / Strachovlk) | Ústřední postava celé ságy; prastarý elfský duch Moudrosti proměněný v boha rebelie, který před věky stvořil Závoj a v moderní době jej chce ze žalu znovu strhnout. |
 | Morrigan | Cynická čarodějka z divočiny a dcera Flemeth; klíčová postava 1., 3. a 4. dílu, která nakonec přijme odkaz a božskou jiskru elfské bohyně Mythal. |
 | Flemeth (Asha'bellanar / Mythal) | Legendární čarodějka z Korcarijské divočiny měnící se v draka, která po tisíce let nosila ve svém těle duši zavražděné elfské bohyně spravedlnosti Mythal. |
-| Varric Tethras | Šarmantní trpasličí kupec, spisovatel a kušník s milovanou zbraní Biancou; vypravěč 2. dílu, společník v 3. díle a mentor Rooka, jenž je v úvodu 4. dílu zabit Solasem. |
+| Varric Tethras | Šarmantní trpasličí kupec, spisovatel a kušník s milovanou zbraní Biancou; vypravěč 2. dílu, společník ve 3. díle a mentor Rooka, jenž je v úvodu 4. dílu zabit Solasem. |
 | Alistair Theirin | Dobrosrdečný, vtipkující bývalý templář a Šedý strážce v 1. díle; utajený syn krále Marica, který se může stát králem Fereldenu. |
 | Leliana a Cassandra Pentaghast | „Levá a pravá ruka Božské Justinie“: bývalá orlesiánská špionka a bardka (a pozdější šéfka rozvědky či nová Božská) a nesmlouvavá Hledačka pravdy, které společně založí Inkvizici. |
 | Anders (a Spravedlnost) | Zběhlý mág a léčitel v 1. (DLC Awakening) a 2. díle, který splyne s duchem Spravedlnosti a výbuchem katedrály v Kirkwallu rozpoutá celokontinentální válku. |

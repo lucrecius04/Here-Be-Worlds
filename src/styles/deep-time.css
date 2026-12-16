@@ -2134,3 +2134,10 @@ html[data-theme='dark'] .dt-share__row.is-focus {
     cursor: pointer;
   }
 }
+
+/* Dávka 1 Gemini (2026-12-16): rekord Bez kalendáře s větou, co znamená (dřív Bez letopočtu, pletl se s mýtem) */
+.dt-records__note {
+  margin-top: 0.35rem !important;
+  font: italic 400 0.875rem/1.45 var(--font-text);
+  color: var(--color-ink-muted);
+}

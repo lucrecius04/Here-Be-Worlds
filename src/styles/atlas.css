@@ -2220,3 +2220,23 @@ html[data-theme='dark'] .atlas-dock__jump {
     padding-bottom: 0.7rem;
   }
 }
+
+/* ---------- Dávka 1 Gemini (2026-12-16): Začni otázkou jako knižní odkazy ----------
+   Otázka v námořnické modři kurzívou Brygady se zlatou linkou (jako ostatní samostatné odkazy webu),
+   při najetí linka zesílí; posun a linka vlevo zůstávají. */
+.atlas-question .atlas-question__text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-book-link);
+  text-decoration: none;
+  padding-bottom: 1px;
+  background: linear-gradient(var(--color-gold-ink), var(--color-gold-ink)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.18s ease;
+}
+
+.atlas-question:hover .atlas-question__text,
+.atlas-question:focus-visible .atlas-question__text {
+  color: var(--color-book-link);
+  background-size: 100% 2px;
+}

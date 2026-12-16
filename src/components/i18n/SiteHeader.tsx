@@ -157,6 +157,35 @@ export default function SiteHeader({ base, path = '/' }: Props) {
     </ul>
   );
 
+  // stránky o atlasu a metodě: tichý řádek v panelu Prozkoumat a v menu telefonu (dávka 1 Gemini, 2026-12-16)
+  const method = (variant: 'panel' | 'menu') => {
+    const pages =
+      variant === 'panel'
+        ? [['/about/', 'nav.about'], ['/notes/', 'nav.notes'], ['/anatomie-herniho-lore/', 'nav.anatomy']]
+        : [['/about/', 'nav.about'], ['/notes/', 'nav.notes'], ['/contact/', 'nav.contact']];
+    return (
+      <div className={`site-method site-method--${variant}`}>
+        <p className="site-method__label">{uiT('nav.method', locale)}</p>
+        <ul className="site-method__list">
+          {pages.map(([to, key]) => (
+            <li key={to}>
+              <a
+                href={withBase(base, to)}
+                aria-current={local === to ? 'page' : undefined}
+                onClick={() => {
+                  setExploreOpen(false);
+                  setMenuOpen(false);
+                }}
+              >
+                {uiT(key, locale)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  };
+
   return (
     <header
       ref={headerRef}
@@ -196,6 +225,7 @@ export default function SiteHeader({ base, path = '/' }: Props) {
                   <p className="site-explore__intro">{uiT('nav.exploreLead', locale)}</p>
                 </div>
                 {views('panel')}
+                {method('panel')}
               </div>
             </div>
             {link('/compare/', 'nav.compare', 'compare')}
@@ -204,6 +234,7 @@ export default function SiteHeader({ base, path = '/' }: Props) {
           <div className="site-menu__explore">
             <p className="site-menu__label">{uiT('nav.explore', locale)}</p>
             {views('menu')}
+            {method('menu')}
           </div>
           <LanguageSwitcher />
         </div>

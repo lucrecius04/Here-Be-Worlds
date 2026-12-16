@@ -3,6 +3,7 @@
  * Data v data/meta/deep-time.json (ověřená proti Faktografii kronik). Tady jen typy, odvozené
  * údaje a měřítko (logaritmické od jednoho roku, pod rokem odmocnina, dole mýtický čas).
  */
+import { zPrepCs } from './cz-prep';
 import raw from '../../data/meta/deep-time.json';
 
 export type DeepKind = 'origin' | 'turn' | 'catastrophe' | 'game';
@@ -240,6 +241,31 @@ export function formatDuration(years: number, locale: Loc): string {
   return locale === 'cs'
     ? `${nf(b, locale, 1)} ${Number.isInteger(b) ? csPlural(b, 'miliarda', 'miliardy', 'miliard') : 'miliardy'} let`
     : `${nf(b, locale, 1)} billion years`;
+}
+
+/** Délka ve 2. pádě s předložkou: „z 1 miliardy let“, „ze 4 208 let“, „z 1 roku“ (věty „948 let z …“). */
+export function formatDurationOf(years: number, locale: Loc): string {
+  if (locale !== 'cs') return `of ${formatDuration(years, locale)}`;
+  const gen = (n: number, one: string, many: string) => (n === 1 ? one : many);
+  let num: number;
+  let words: string;
+  if (years < 1 / 365) {
+    num = Math.round(years * 525960);
+    words = gen(num, 'minuty', 'minut');
+  } else if (years < 1) {
+    num = Math.round(years * 365);
+    words = gen(num, 'dne', 'dní');
+  } else if (years < 1e6) {
+    num = Math.round(years);
+    words = gen(num, 'roku', 'let');
+  } else if (years < 1e9) {
+    num = Number((years / 1e6).toPrecision(2));
+    words = `${Number.isInteger(num) ? gen(num, 'milionu', 'milionů') : 'milionu'} let`;
+  } else {
+    num = Number((years / 1e9).toPrecision(2));
+    words = `${Number.isInteger(num) ? gen(num, 'miliardy', 'miliard') : 'miliardy'} let`;
+  }
+  return `${zPrepCs(num)} ${nf(num, locale, 1)} ${words}`;
 }
 
 const MAGNITUDE: Array<[number, number, { cs: string; en: string }]> = [

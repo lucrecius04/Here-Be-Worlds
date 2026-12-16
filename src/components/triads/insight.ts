@@ -1,3 +1,4 @@
+import { zPrepCs } from '../../lib/cz-prep';
 import { WORLD_TRIAD_TYPES, type TriadPart } from '../../lib/triad-types';
 import type { TriadWorld } from './shared';
 
@@ -7,7 +8,7 @@ import type { TriadWorld } from './shared';
  */
 
 /** „z“ nebo „ze“ před číslovkou (ze dvou, ze sedmi, ze sedmnácti). */
-export const zPrep = (n: number) => (n === 2 || n === 7 || n === 17 || (n >= 70 && n < 80) || n === 200 || n === 700 ? 'ze' : 'z');
+export const zPrep = (n: number) => zPrepCs(n);
 
 export type Insight =
   | { kind: 'home'; chapter: string; c: number; n: number }

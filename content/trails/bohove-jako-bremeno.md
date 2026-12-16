@@ -71,7 +71,7 @@ Podle nejrozšířenějšího výkladu jde Gwynův prvotní hřích ještě hlou
 
 ### Elden Ring: pozlacené vězení bez smrti
 
-V Mezizemí se božský řád nezasekává na ohništi, ale přímo ve zdrojovém kódu reality. Královna Marika Věčná, nádoba Eldenského prstenu seslaného Vnějším bohem zvaným Vyšší vůle, vytrhla z Prstenu Runu smrti (Předurčenou smrt) a ukryla ji u Maliketha. Ustavením Zlatého řádu pod Stromem světa zakázala umírání a proměnila konečnost v kacířství. Vše, co připomínalo dřívější divokou éru Tygli – především děti narozené s rohy zvané Znamení –, prohlásila za nečisté a nechala svrhnout do stok pod Leyndellem, včetně vlastních synů Morgotta a Mohga.
+V Mezizemí se božský řád nezasekává na ohništi, ale přímo ve zdrojovém kódu reality. Královna Marika Věčná, nádoba Eldenského prstenu seslaného Vnějším bohem zvaným Vyšší vůle, vytrhla z Prstenu Runu smrti (Předurčenou smrt) a ukryla ji u Maliketha. Ustavením Zlatého řádu pod Stromem světa zakázala umírání a proměnila konečnost v kacířství. Vše, co připomínalo dřívější divokou éru Tyglu – především děti narozené s rohy zvané Znamení –, prohlásila za nečisté a nechala svrhnout do stok pod Leyndellem, včetně vlastních synů Morgotta a Mohga.
 
 Rozšíření *Shadow of the Erdtree* ukázalo, že Marika nebyla od počátku chladným tyranem. Vyrostla v Šamanské vesnici, jejíž ženy národ Rohatých stahoval z kůže a zaživa pěchoval do keramických nádob. Když Marika u Božské brány vystoupala k božství, vyslala svého utajeného syna Messmera Napichovače, aby Rohaté vyhladil – a pak na něj hodila veškerou vinu, zatáhla nad Zemí stínu závoj a nechala ho tam po tisíciletí opuštěného. Z oběti se stala bohyně, jejíž zářivý řád bez patiny (opět Boymina obnovující nostalgie) stojí na utajené genocidě a rodinné tragédii.
 

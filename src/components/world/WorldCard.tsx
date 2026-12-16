@@ -61,6 +61,8 @@ type Props = {
   archetypeTitle?: LocalizedString;
   /** Kolik zveřejněných světů má každé téma světa; u nejvýš čtyř stojí za tématem počet (dávka I). */
   themeCounts?: Record<string, number>;
+  /** Řádek s kronikou hned pod jádrem (dávka 1 Gemini, 2026-12-16): kronika je hlavní obsah a pozvánka je až dole. */
+  chronicleLink?: { minutes: number; onOpen: () => void } | null;
 };
 
 /** Téma je vzácné, když ho mají nejvýš čtyři světy atlasu. */
@@ -81,6 +83,7 @@ export default function WorldCard({
   archetypeAvg = null,
   archetypeTitle,
   themeCounts = {},
+  chronicleLink = null,
 }: Props) {
   const locale = useLocale();
   const actors = t(world.metadata.keyActors, locale);
@@ -110,7 +113,19 @@ export default function WorldCard({
       <div className="wc-act wc-act--essence">
         <div className={`wc-top${image ? ' has-image' : ''}`}>
           {image ? <WorldImage image={image} className="wc-image" /> : null}
-          <p className="wc-core">{t(world.core, locale)}</p>
+          <p className="wc-core">
+            {t(world.core, locale)}
+            {chronicleLink && world.chronicleTitle ? (
+              <span className="wc-read">
+                <button type="button" className="wc-read__link" onClick={chronicleLink.onOpen}>
+                  {t(world.chronicleTitle, locale)}
+                </button>
+                {chronicleLink.minutes ? (
+                  <span className="wc-read__min"> {uiT('card.readMinutes', locale).replace('{m}', String(chronicleLink.minutes))}</span>
+                ) : null}
+              </span>
+            ) : null}
+          </p>
           <div className="wc-profile">
             <FiveAxes
               world={world}
@@ -175,6 +190,7 @@ export default function WorldCard({
                 {t(CREATURE_NAMES[monster.creature as keyof typeof CREATURE_NAMES] ?? { en: monster.creature }, locale)}
                 <i> · {t(monster.epithet, locale)}</i>
               </span>
+              <span className="wc-monster__why">{uiT('card.monsterWhy', locale)}</span>
               <span className="wc-monster__motif">
                 {uiT(MONSTER_FIELD[monster.kind], locale)}: <b>{t(monster.motif, locale)}</b>
               </span>

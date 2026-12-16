@@ -91,9 +91,10 @@ const news = feedItems()
       kindOrder[a.kind] - kindOrder[b.kind] ||
       (worldNumber.get(b.guid.slice(6)) ?? 0) - (worldNumber.get(a.guid.slice(6)) ?? 0),
   )
-  // v Novinkách jen světy, putování a eseje, žádné nové stránky (majitel 2026-12-16)
-  .filter((item) => item.kind !== 'page')
-  .slice(0, 3)
+  // nové stránky nejvýš jedna ze tří, dokud se světy neodkrývají postupně (dávka 1 Gemini, majitel 2026-12-16)
+  .filter((item, k, all) => item.kind !== 'page' || all.slice(0, k).every((x) => x.kind !== 'page'))
+  // víc kandidátů: titulní strana v prohlížeči vynechá putování, které je ten den v Dnes v atlasu
+  .slice(0, 6)
   .map((item) => {
     const id = item.guid.split(':')[1];
     const world = item.kind === 'world' ? published.find((w) => w.id === id) : undefined;

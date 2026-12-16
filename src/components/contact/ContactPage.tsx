@@ -3,6 +3,7 @@ import { withBase } from '../../lib/base-url';
 import { uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import '../../styles/contact.css';
+import { CONTACT_EMAIL } from '../../lib/site-config';
 
 type Topic = 'fact' | 'world' | 'collab' | 'other';
 type Props = { base: string; worldNames: Record<string, { cs: string; en: string }> };
@@ -221,6 +222,11 @@ export default function ContactPage({ base, worldNames }: Props) {
               ) : null}
             </form>
           )}
+          {CONTACT_EMAIL ? (
+            <p className="contact-mail">
+              {tr('mailLead')} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            </p>
+          ) : null}
         </div>
 
         <aside className="contact-side" aria-labelledby="contact-tips">

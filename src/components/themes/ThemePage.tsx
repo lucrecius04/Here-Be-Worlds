@@ -14,6 +14,7 @@ import { AXIS_KEYS } from '../../lib/axes';
 import type { TrailImage } from '../../lib/trail-images';
 import ThemeSea from './ThemeSea';
 import '../../styles/themes.css';
+import { fixZ } from '../../lib/cz-prep';
 
 type Props = {
   base: string;
@@ -120,7 +121,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
           druhé kolo téhož dne: nadpis v desce, souřadnice čísly jako v atlasu, „víc než jinde“ s vinětami) */}
       <section className="th-section th-section--first th-shape th-data" aria-labelledby="th-shape">
         <div className="th-data__card">
-          <h2 className="th-data__title" id="th-shape">
+          <h2 className="th-data__title visually-hidden" id="th-shape">
             {uiT('themesPage.shape', locale)}
           </h2>
           <div className="th-shape__grid">
@@ -158,7 +159,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
                         <span
                           className="th-arch__cells"
                           role="img"
-                          aria-label={uiT('themesPage.ofArchetype', locale).replace('{n}', String(n)).replace('{total}', String(c.total))}
+                          aria-label={fixZ(uiT('themesPage.ofArchetype', locale).replace('{n}', String(n)).replace('{total}', String(c.total)))}
                         >
                           {Array.from({ length: c.total }, (_, k) => (
                             <i key={k} className={k < n ? 'is-on' : undefined} />

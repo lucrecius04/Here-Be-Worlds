@@ -202,7 +202,7 @@
       "present": "Návrat Poskvrněných · Elden Ring",
       "events": [
         { "ago": "myth", "when": "Pravěk (Éra draků)", "kind": "origin", "text": "Dračí pán Placidusax, z hvězd dopadá Eldenské zvíře" },
-        { "ago": "myth", "when": "Éra Tygli a Rohatých", "kind": "turn", "text": "Kultura Rohatých v Zemi stínu" },
+        { "ago": "myth", "when": "Éra Tyglu a Rohatých", "kind": "turn", "text": "Kultura Rohatých v Zemi stínu" },
         { "ago": null, "when": "Maričin výstup", "kind": "turn", "text": "Marika vystoupá k božství" },
         { "ago": [1000, 10000], "when": "Zrození Zlatého řádu", "kind": "turn", "text": "Strom světa a Zlatý řád; Marika pak vládne po tisíce let" },
         { "ago": null, "when": "Křížová výprava Messmera", "kind": "catastrophe", "text": "Vyhlazení Rohatých, Messmer čeká tisíce let" },

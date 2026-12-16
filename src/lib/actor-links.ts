@@ -29,7 +29,8 @@ import { key } from './glossary-match';
 /** První věta výkladu (popisek při najetí); delší se zkrátí na hranici slova. */
 export function firstSentence(text: string, max = 180): string {
   const t = plain(text);
-  const m = /^(.+?[.!?])(\s|$)/.exec(t);
+  // konec věty jen před velkým písmenem nebo uvozovkou; „ve 3. díle“ větu nekončí
+  const m = /^(.+?[.!?])(?=\s+[„"\p{Lu}]|$)/u.exec(t);
   let s = m && m[1].length >= 25 ? m[1] : t;
   if (s.length > max) s = `${s.slice(0, s.lastIndexOf(' ', max - 1))} …`;
   return s.replace(/\.$/, '');

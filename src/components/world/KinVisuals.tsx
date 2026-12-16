@@ -206,8 +206,12 @@ export function KinRow({ dots, selfId, base, accents }: { dots: KinDot[]; selfId
       {/* jména na koncích řady (dávka J, 2026-12-09): u prvních teček tři nejbližší, u poslední nejvzdálenější svět */}
       {dots.length > 4 ? (
         <p className="kin-row__ends" aria-hidden="true">
-          <span>{joinList(dots.slice(0, 3).map((d) => t(d.title, locale)), locale)}</span>
-          <span>{t(dots[dots.length - 1].title, locale)}</span>
+          <span>
+            <i>{uiT('compare.rankNear', locale)}</i> {joinList(dots.slice(0, 3).map((d) => t(d.title, locale)), locale)}
+          </span>
+          <span>
+            <i>{uiT('compare.rankFar', locale)}</i> {t(dots[dots.length - 1].title, locale)}
+          </span>
         </p>
       ) : null}
       {/* na telefonu jméno klepnuté tečky pod mřížkou (popisek u tečky by v mřížce přetékal) */}

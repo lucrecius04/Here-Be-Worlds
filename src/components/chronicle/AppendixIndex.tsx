@@ -4,6 +4,7 @@ import remarkGfm from 'remark-gfm';
 import { uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { matchesQuery, normText, type AppendixSection, type IndexEntry, type IndexKind, type IndexTableData } from '../../lib/appendix-index';
+import { zPrep } from '../../lib/cz-prep';
 
 /* ---------- hledání v rejstříku: dotaz a počty shod pro oddíly ---------- */
 
@@ -224,7 +225,7 @@ export function IndexBar({ sections, counts, q, onQuery, total, found }: BarProp
         />
         {q ? (
           <span className="ix-bar__found" aria-live="polite">
-            {hit >= 0 && found ? `${Math.min(hit + 1, found)} / ${found}` : `${found} ${locale === 'cs' ? 'z' : 'of'} ${total} ${entriesWord(total, locale)}`}
+            {hit >= 0 && found ? `${Math.min(hit + 1, found)} / ${found}` : `${found} ${zPrep(total, locale)} ${total} ${entriesWord(total, locale)}`}
           </span>
         ) : null}
         {q && found ? (

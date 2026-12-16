@@ -8,7 +8,7 @@
  */
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { NightChapter } from '../i18n/NightChapter';
-import { t, uiT } from '../../lib/i18n';
+import { t, uiT, worldsCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { joinList } from '../../lib/list-join';
@@ -540,7 +540,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                     <a key={w.id} href={withBase(base, `/worlds/${w.id}/`)} data-name={t(w.title, locale)} aria-label={t(w.title, locale)} />
                   ))}
                 </span>
-                <span className="ar-card__n">{fill('archetypesPage.worlds', { n: c.worlds.length })}</span>
+                <span className="ar-card__n">{worldsCountLabel(c.worlds.length, locale)}</span>
               </p>
               {/* telefon: poetika a typické až po klepnutí (2026-12-13, majitel: úsporné karty) */}
               <button

@@ -12,6 +12,7 @@ import { AlsoBox, AlsoMain, AlsoReach, Gallery, IllustrationTone, TriadFigure, T
 import type { TrailImage } from '../../lib/trail-images';
 import { hueVars, type GalleryLegend, type TriadChapter, type TriadWorld, type TypeFacts } from './shared';
 import '../../styles/triads.css';
+import { fixZ } from '../../lib/cz-prep';
 
 export type { TriadChapter, TriadWorld };
 
@@ -252,7 +253,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
                         {art ? <TypeIllustration image={art} className="tg-art tg-art--tile" /> : null}
                         <span className="tg-tile__top">
                           <span className="tg-tile__n">
-                            {arch ? uiT('triads.ofType', locale).replace('{n}', String(lit.length)).replace('{total}', String(members.length)) : members.length}
+                            {arch ? fixZ(uiT('triads.ofType', locale).replace('{n}', String(lit.length)).replace('{total}', String(members.length))) : members.length}
                           </span>
                         </span>
                         <span className="tg-tile__name">{t(type.label, locale)}</span>

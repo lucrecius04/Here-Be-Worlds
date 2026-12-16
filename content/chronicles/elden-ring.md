@@ -29,13 +29,13 @@ Následující text mapuje kosmologii Vnějších bohů, krvavý zrod Zlatého �
 
 *„Nic nezapáchá tak těžce jako nesmrtelnost, kterou jste lidem nařídili zákonem.“*
 
-Kontinent zvaný Mezizemí (The Lands Between) nebyl vždy panstvím jediného zlatého stromu. V pradávných věcích zde vládli nesmrtelní kamenní draci pod vedením dračího pána Placidusaxe a z nitra země tryskala divoká, nezkrocená životní energie v podobě Tygli (The Crucible) – prvotního pramene života, v němž se všechny tvary bytí mísily dohromady a z něhož vyrůstaly rohy, křídla i ocasy.
+Kontinent zvaný Mezizemí (The Lands Between) nebyl vždy panstvím jediného zlatého stromu. V pradávných věcích zde vládli nesmrtelní kamenní draci pod vedením dračího pána Placidusaxe a z nitra země tryskala divoká, nezkrocená životní energie v podobě Tyglu (The Crucible) – prvotního pramene života, v němž se všechny tvary bytí mísily dohromady a z něhož vyrůstaly rohy, křídla i ocasy.
 
 Tento divoký svět však změnil zásah z hlubokého vesmíru. Mezizemí je totiž předmětem neustálého zájmu nehmotných kosmických entit zvaných Vnější bohové (Outer Gods), z nichž každý ztělesňuje určitý přírodní či metafyzický princip. Nejmocnější z nich, Vyšší vůle (The Greater Will) – božstvo absolutního řádu, kauzality a světla –, vyslalo z hvězd na povrch Mezizemí zlatou kometu. S ní dopadla na zem jak prastará Matka prstů Metyr, přes níž komunikují zástupci božstva zvaní Dva prsty (Two Fingers), tak Eldenský prsten (The Elden Ring). Nejde o šperk na ruku, ale o metafyzický svazek zlatých světelných run, který funguje jako zdrojový kód samotné reality: jaké runy do Eldenského prstenu vložíte, takovými fyzikálními a biologickými zákony se bude řídit celý svět.
 
-Nádobou a nositelkou tohoto Prstenu se stala královna Marika Věčná z rodu Numenů. Aby ustavila svůj nový věk a vybudovala nad pramenem Tygli kolosální zlatý Strom světa (Erdtree), učinila Marika radikální krok: vyrvala z Eldenského prstenu Runu smrti, zvanou Předurčená smrt (Destined Death), a ukryla ji do meče svého věrného zvířecího stínu a nevlastního bratra Maliketha.
+Nádobou a nositelkou tohoto Prstenu se stala královna Marika Věčná z rodu Numenů. Aby ustavila svůj nový věk a vybudovala nad pramenem Tyglu kolosální zlatý Strom světa (Erdtree), učinila Marika radikální krok: vyrvala z Eldenského prstenu Runu smrti, zvanou Předurčená smrt (Destined Death), a ukryla ji do meče svého věrného zvířecího stínu a nevlastního bratra Maliketha.
 
-Tímto činem zrodila Zlatý řád (The Golden Order) – teokratické impérium založené na dogmatu, že Marika je jediným pravým bohem a že smrt neexistuje. Když obyvatel Mezizemí zemře, jeho duše neodchází do zásvětí, ale je skrze kořeny v podzemních katakombách vsáta zpět do Stromu světa, aby se po čase znovu zrodila. Zlaté světlo Stromu světa však mělo svou odvrácenou tvář: vše, co připomínalo divokou minulost Tygli – jako rohaté děti zvané Znamení (Omens), kočovní kupci či obři –, bylo prohlášeno za nečisté kacířství, vyhlazeno ohněm nebo svrženo v okovech do stok pod hlavním městem Leyndell.
+Tímto činem zrodila Zlatý řád (The Golden Order) – teokratické impérium založené na dogmatu, že Marika je jediným pravým bohem a že smrt neexistuje. Když obyvatel Mezizemí zemře, jeho duše neodchází do zásvětí, ale je skrze kořeny v podzemních katakombách vsáta zpět do Stromu světa, aby se po čase znovu zrodila. Zlaté světlo Stromu světa však mělo svou odvrácenou tvář: vše, co připomínalo divokou minulost Tyglu – jako rohaté děti zvané Znamení (Omens), kočovní kupci či obři –, bylo prohlášeno za nečisté kacířství, vyhlazeno ohněm nebo svrženo v okovech do stok pod hlavním městem Leyndell.
 
 ČÁST PRVNÍ · KAPITOLA DRUHÁ
 
@@ -69,7 +69,7 @@ Krátce po této noci královna Marika z neznámých příčin pozvedla kladivo 
 
 Skutečný původ královny Mariky i příčina jejího šílenství zůstávaly dlouho zahaleny tajemstvím, dokud Poskvrněný nesestoupil skrze uschlou paži uneseného Miquelly do Země stínu (Shadow of the Erdtree). Tato rozsáhlá oblast bývala kdysi samým středem Mezizemí – místem, kde Marika poprvé vstoupila k božství –, avšak královna ji později pomocí obřího magického závoje doslova vyřízla z mapy a ukryla před zraky světa.
 
-V odlehlé Šamanské vesnici se totiž skrývá Maričino nejbolestnější trauma. Její lid, šamanky z rodu Numenů, měl zvláštní biologickou vlastnost: jejich maso se dokázalo hladce spojovat s masem jiných tvorů. Právě proto je tehdy vládnoucí národ Rohatých (Hornsent), uctívající posvátnost rohů a Tygli, bezcitně lovil, stahoval z kůže a zaživa napěchovával spolu s kousky hříšníků do obřích keramických nádob v bláhové víře, že tím v nádobách „vypěstují“ světce.
+V odlehlé Šamanské vesnici se totiž skrývá Maričino nejbolestnější trauma. Její lid, šamanky z rodu Numenů, měl zvláštní biologickou vlastnost: jejich maso se dokázalo hladce spojovat s masem jiných tvorů. Právě proto je tehdy vládnoucí národ Rohatých (Hornsent), uctívající posvátnost rohů a Tyglu, bezcitně lovil, stahoval z kůže a zaživa napěchovával spolu s kousky hříšníků do obřích keramických nádob v bláhové víře, že tím v nádobách „vypěstují“ světce.
 
 Marika, tehdy jen bezmocná dívka z vyvražděné vesnice, s vedením Dvou prstů došla k Božské bráně na vrcholu věže Enir-Ilim a vystoupala k božství (podle útržků ve hře skrze „svádění a zradu“). Aby však zahladila stopy svého zrození a pomstila svůj lid, vyslala později do Země stínu svého utajeného syna Messmera Napichovače (Messmer the Impaler). Messmer, prokletý vnitřním ohněm a propastným hadem, zahájil na matčin rozkaz genocidní křížovou výpravu: jeho armády Rohaté bez milosti upalovaly a napichovaly na kůly. Aby sama Marika zůstala v očích Mezizemí čistou, spravedlivou bohyní, hodila veškerou špínu a vinu za tento masakr na bedra svého milujícího syna, zatáhla nad zemí stín a nechala v něm Messmera po tisíce let čekat na matku, která se už nikdy nevrátila.
 
@@ -119,7 +119,7 @@ Pokud Prsten pouze slepí v jeho původní podobě, nastane Věk úpadku (Age of
 
 Existují však ještě dvě radikální cesty, které starý systém zcela opouštějí. Pokud Poskvrněný splnil úkoly měsíční princezny Ranni, nesáhne na Maričino tělo vůbec; místo toho vyvolá Ranni. Ta vezme rozbitý Eldenský prsten i celý systém božského dohledu a odnese jej se svým novým chotěm na tisíciletou pouť do chladné, hvězdné temnoty hlubokého vesmíru (Věk hvězd). Lidé na zemi tím ztratí hřejivou jistotu zlatého světla a viditelného boha, ale poprvé v dějinách získají plnou svobodu žít v nejistotě pod chladnou noční oblohou.
 
-A konečně nejtemnější cesta čeká na toho, kdo sestoupil až na samé dno stok pod Leyndellem a nechal své tělo popálit Třemi prsty (Three Fingers), vyslanci Vnějšího boha Sběsilého plamene (Frenzied Flame). Tento bůh šílenství a nihilismu tvrdí, že samotný okamžik, kdy se na počátku vesmíru oddělil život z prvotní Jednoty, byl tragickou chybou, protože s individuálním životem přišlo na svět utrpení, hlad, války a žal. Jediným lékem na bolest existence je spálit celý svět žlutým ohněm chaosu a roztavit všechny duše i hmotu zpět do jediné nerozlišené polévky – zatímco nad hořícími troskami světa kráčí přeživší Melina s otevřeným fialovým okem připravená přinést novému Pánu šílenství jeho Předurčenou smrt.
+A konečně nejtemnější cesta čeká na toho, kdo sestoupil až na samé dno stok pod Leyndellem a nechal své tělo popálit Třemi prsty (Three Fingers), vyslanci Vnějšího boha Zběsilého plamene (Frenzied Flame). Tento bůh šílenství a nihilismu tvrdí, že samotný okamžik, kdy se na počátku vesmíru oddělil život z prvotní Jednoty, byl tragickou chybou, protože s individuálním životem přišlo na svět utrpení, hlad, války a žal. Jediným lékem na bolest existence je spálit celý svět žlutým ohněm chaosu a roztavit všechny duše i hmotu zpět do jediné nerozlišené polévky – zatímco nad hořícími troskami světa kráčí přeživší Melina s otevřeným fialovým okem připravená přinést novému Pánu šílenství jeho Předurčenou smrt.
 
 ### Možné výklady
 
@@ -149,7 +149,7 @@ V současnosti (v roce 2026) se univerzum Elden Ringu rozrůstá daleko za hrani
 | Období | Událost |
 | --- | --- |
 | Pravěk (Éra draků) | Nad Mezizemím vládne dračí Eldenský pán Placidusax; z hvězd dopadá na zem Matka prstů Metyr a později Eldenské zvíře (Eldenský prsten). |
-| Éra Tygli a Rohatých | V Zemi stínu vládne kultura Rohatých (Hornsent) uctívající prvotní Tygli; šamanky z Maričiny vesnice jsou mučeny a pěchovány do nádob. |
+| Éra Tyglu a Rohatých | V Zemi stínu vládne kultura Rohatých (Hornsent) uctívající prvotní Tygl; šamanky z Maričiny vesnice jsou mučeny a pěchovány do nádob. |
 | Maričin výstup a Zrada | Marika u Božské brány vystoupá k božství; Metyr podle výkladu komunity ztrácí spojení s Vyšší vůlí, avšak dál „vede“ svět skrze Dva prsty. |
 | Zrození Zlatého řádu | Marika vyjme z Prstenu Runu smrti (svěří ji Malikethovi), nechá vyrůst Strom světa, dobude kontinent s Godfreym a zahalí Zemi stínu závojem. |
 | Křížová výprava Messmera | Marika vyšle svého syna Messmera do ukryté Země stínu vyhladit Rohaté a sama jej tam navždy opustí. |
@@ -164,7 +164,7 @@ V současnosti (v roce 2026) se univerzum Elden Ringu rozrůstá daleko za hrani
 | Název božstva | Doména a projevy | Kdo mu slouží nebo je jím proklet |
 | --- | --- | --- |
 | Vyšší vůle (The Greater Will) | Kosmický řád, kauzalita, zlaté světlo a struktura zákona (Eldenský prsten). Podle výkladu komunity v dávnověku opustila svět a zanechala zde jen své posly. | Eldenské zvíře, Matka prstů Metyr, Dva prsty, král Radagon, král Morgott. |
-| Sběsilý plamen (Frenzied Flame) | Absolutní chaos, šílenství, žlutý oheň a nihilistická touha roztavit veškerý rozdělený život zpět do jediné bezbolestné Prvotní jednoty. | Tři prsty (pod Leyndellem), Shabriri, Hyetta, kočovní kupci pohřbení zaživa, Midra v Zemi stínu. |
+| Zběsilý plamen (Frenzied Flame) | Absolutní chaos, šílenství, žlutý oheň a nihilistická touha roztavit veškerý rozdělený život zpět do jediné bezbolestné Prvotní jednoty. | Tři prsty (pod Leyndellem), Shabriri, Hyetta, kočovní kupci pohřbení zaživa, Midra v Zemi stínu. |
 | Bůh Šarlatové hniloby | Rozklad, znovuzrození skrze plísně, hmyz a stagnující, jedovaté bažiny. | Malenia (jako nedobrovolná nádoba), mudrc Gowry, služebníci hmyzu, Romina (Světkyně poupěte). |
 | Beztvará matka (Formless Mother) | Matka pravdy; božstvo krve, ran, bolesti a rituálního prolévání prokleté krve z jiné dimenze. | Mohg, Pán krve (a jeho krvavá dynastie Mohgwyn), váleční chirurgové v čele s Varrém. |
 | Temný měsíc a Hvězdy | Chladná, neosobní kosmická osudovost noční oblohy, nezávislá na zlatém světle a církevních dogmatech. | Princezna Ranni, královna Rennala, prastaří hvězdopravci. |
@@ -210,12 +210,12 @@ V současnosti (v roce 2026) se univerzum Elden Ringu rozrůstá daleko za hrani
 | Výraz | Význam |
 | --- | --- |
 | Eldenský prsten (Elden Ring) | Metafyzická soustava světelných run seslaná z hvězd, která definuje fyzikální, biologické a duchovní zákony Mezizemí. |
-| Strom světa (The Erdtree) | Gigantický zlatý strom vyrostlý nad prastarou Tyglí, který po odstranění Runy smrti recykluje duše zemřelých a symbolizuje Zlatý řád. |
+| Strom světa (The Erdtree) | Gigantický zlatý strom vyrostlý nad prastarým Tyglem, který po odstranění Runy smrti recykluje duše zemřelých a symbolizuje Zlatý řád. |
 | Milost (Grace of Gold) | Zlatá energie udělovaná Stromem světa (a Marikou), která se zrcadlí v očích požehnaných obyvatel a ukazuje Poskvrněným cestu. |
 | Předurčená smrt (Destined Death) | Runa smrti; přirozený princip konečnosti bytí, který Marika vyňala z Eldenského prstenu, aby zajistila sobě a svému rodu věčnost. |
 | Vyvolení (Empyreans) | Bytosti (Marika, Ranni, Miquella, Malenia) vybrané Dvěma prsty jako jediné schopné stát se novým bohem a nádobou pro Eldenský prsten. |
 | Tygel (The Crucible) | Prapůvodní forma Stromu světa; divoký kotel surové životní energie, v němž neexistoval rozdíl mezi druhy a jenž se dnes projevuje růstem rohů a křídel. |
-| Znamení (Omens) | Děti narozené s prokletím Tygli (pokryté rohy prorůstajícími kůží a pronásledované přízraky); v éře Rohatých uctívané jako svaté, pod Marikou zavírané do stok. |
+| Znamení (Omens) | Děti narozené s prokletím Tyglu (pokryté rohy prorůstajícími kůží a pronásledované přízraky); v éře Rohatých uctívané jako svaté, pod Marikou zavírané do stok. |
 | Ti, kteří žijí ve smrti | Nemrtvé bytosti vzniklé kontaktem s kořeny Stromu světa nakaženými mrtvým tělem Godwyna Zlatého; nedokážou splynout se stromem a jsou pronásledováni církví. |
 
 ## Rozbor vyprávění
@@ -238,7 +238,7 @@ Největší záměrnou mezerou je identita a minulost Meliny a Přeludné králo
 
 ### Možné výklady
 
-**Melina jako třetí sourozenec a dědička Smrti:** Popisy z Shadow of the Erdtree potvrdily, že Messmer měl mladší sestru, která stejně jako on viděla vize ohně. Pokud se hráč stane Pánem Sběsilého plamene (a Melina se předtím neobětovala), ukáže dodatečná závěrečná scéna Melinu s otevřeným dosud zavřeným levým okem – které má přesně onu fialovou („soumračnou“) barvu Přeludné královny, dávné Maričiny rivalky poražené Malikethem. Část teoretiků proto usuzuje, že Marika po porážce Přeludné královny zapečetila její moc přímo do své vlastní nejmladší dcery Meliny jako poslední pojistku pro případ, že bude třeba Strom světa spálit.
+**Melina jako třetí sourozenec a dědička Smrti:** Popisy z Shadow of the Erdtree potvrdily, že Messmer měl mladší sestru, která stejně jako on viděla vize ohně. Pokud se hráč stane Pánem Zběsilého plamene (a Melina se předtím neobětovala), ukáže dodatečná závěrečná scéna Melinu s otevřeným dosud zavřeným levým okem – které má přesně onu fialovou („soumračnou“) barvu Přeludné královny, dávné Maričiny rivalky poražené Malikethem. Část teoretiků proto usuzuje, že Marika po porážce Přeludné královny zapečetila její moc přímo do své vlastní nejmladší dcery Meliny jako poslední pojistku pro případ, že bude třeba Strom světa spálit.
 
 ### Možné výklady
 
@@ -246,7 +246,7 @@ Největší záměrnou mezerou je identita a minulost Meliny a Přeludné králo
 
 ## 5. Hlavní nástroje vyprávění
 
-**Vizuální a barevná symbolika (Color Coding):** Hra vypráví historii barvami dříve, než hráč přečte jediný řádek – čisté zlato (Zlatý řád), rudé zlato (prvotní éra Tygli a Godfreyho), šarlatová (hniloba), chladná modrá (hvězdný osud a Carianská rodina), žlutooranžová (Sběsilý plamen) a černo-rudá (Předurčená smrt).
+**Vizuální a barevná symbolika (Color Coding):** Hra vypráví historii barvami dříve, než hráč přečte jediný řádek – čisté zlato (Zlatý řád), rudé zlato (prvotní éra Tyglu a Godfreyho), šarlatová (hniloba), chladná modrá (hvězdný osud a Carianská rodina), žlutooranžová (Zběsilý plamen) a černo-rudá (Předurčená smrt).
 
 **Architektonická stratigrafie:** Svět je postaven doslova ve vrstvách na sobě; čím hlouběji do podzemí hráč sestupuje (z Leyndellu přes stoky až ke kořenům s Godwynovou tváří a Věčným městům Nokronu), tím starší a potlačenější vrstvy civilizací odkrývá.
 

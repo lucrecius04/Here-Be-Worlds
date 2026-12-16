@@ -224,6 +224,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           onRandom={openRandom}
           about={uiT('footer.aboutProject', locale)}
           aboutHref={withBase(base, '/about/')}
+          newcomer={{ lead: uiT('home2.newcomerLead', locale), link: uiT('home2.newcomerLink', locale), href: withBase(base, '/putovani/') }}
         />
 
         {showSky ? (
@@ -514,7 +515,12 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               {today ? <DailyMystery catalog={worlds} counts={riddleCounts} locale={locale} base={base} today={today} /> : null}
             </div>
           </div>
-          <NewsRow news={news ?? []} charting={charting} locale={locale} base={base} />
+          <NewsRow
+            news={(news ?? []).filter((item) => !trails.some(({ trail }) => item.path === `/putovani/${trailSlug(trail.id)}/`)).slice(0, 3)}
+            charting={charting}
+            locale={locale}
+            base={base}
+          />
         </section>
 
         {/* ---------- Zmapované světy: polička kreseb po archetypech ---------- */}
@@ -1006,8 +1012,9 @@ function Shelf({
 
 /** Úvod titulní strany: nápis, první věta úvodu, hledání a tři tiché odkazy, pod nimi živý řádek (jen na telefonu). */
 function IntroCover({
-  title, lead, find, random, onRandom, about, aboutHref, todayLine, atlasHref, browse,
+  title, lead, find, random, onRandom, about, aboutHref, todayLine, atlasHref, browse, newcomer,
 }: {
+  newcomer: { lead: string; link: string; href: string };
   todayLine: ReactNode;
   atlasHref: string;
   browse: string;
@@ -1035,6 +1042,10 @@ function IntroCover({
           {/* cesta pro toho, kdo nic konkrétního nehledá (2026-12-15 večer) */}
           <a className="hp-hero__atlas hp-cover__browse" href={atlasHref}>{browse}</a>
           <a className="hp-hero__atlas hp-hero__about" href={aboutHref}>{about}</a>
+        </p>
+        {/* vstup pro čtenáře, který hry nezná (dávka 1 Gemini, 2026-12-16) */}
+        <p className="hp-cover__newcomer">
+          {newcomer.lead} <a href={newcomer.href}>{newcomer.link}</a>
         </p>
         {todayLine}
       </div>

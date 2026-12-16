@@ -116,7 +116,15 @@ export default function AtlasExplorer({
   initialTheme = '',
 }: Props) {
   const locale = useLocale();
-  const defs = useMemo(() => filterDefs(themeLabels, triadOptions), [themeLabels, triadOptions]);
+  // hodnoty, které nemá žádný svět atlasu (např. Sentimentálnost), se ve filtrech neukazují (dávka 1 Gemini, 2026-12-16)
+  const defs = useMemo(
+    () =>
+      filterDefs(themeLabels, triadOptions).map((d) => ({
+        ...d,
+        options: d.options.filter((o) => worlds.some((w) => d.test(w, facts[w.id], o.value))),
+      })),
+    [themeLabels, triadOptions, worlds, facts],
+  );
   const defBy = useMemo(() => new Map(defs.map((d) => [d.key, d])), [defs]);
   const newIds = useMemo(() => new Set(latestAdded(worlds, 2).map((world) => world.id)), [worlds]);
   const chapterBy = useMemo(() => new Map(chapters.map((c) => [c.id, c])), [chapters]);

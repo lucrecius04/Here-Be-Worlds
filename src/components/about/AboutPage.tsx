@@ -297,7 +297,12 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
                 </p>
               ) : null}
             </div>
-          ) : null}
+          ) : (
+            // když se nic nepíše ani neodkrývá, věta místo prázdného místa (dávka 1 Gemini, 2026-12-16)
+            <div className="about-next__soon">
+              <p>{tr('about.nextQuiet')}</p>
+            </div>
+          )}
           {news.length ? (
             <div className="about-news">
               <h3 className="about-news__title">{tr('about.newsTitle')}</h3>

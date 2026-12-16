@@ -3412,8 +3412,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         <h1 className="atlas-page__title display">{locale === 'cs' ? 'Moře světů' : 'Sea of Worlds'}</h1>
         <p className="atlas-page__lead">
           {locale === 'cs'
-            ? 'Každý svět je ostrov: blízcí příbuzní leží u sebe, kraje jsou archetypy a hloubka moře je paměť světa. Pohledy nad mapou ukážou vždy jednu další vrstvu a po putováních se dá vyplout.'
-            : 'Every world is an island: close kin lie together, regions are archetypes and the depth of the sea is the memory of its world. The lenses above the chart each show one more layer, and you can set sail along the journeys.'}
+            ? 'Každý svět je ostrov: blízcí příbuzní leží u sebe, jak jen to plocha mapy dovolí, kraje jsou archetypy a hloubka moře je paměť světa. Pohledy nad mapou ukážou vždy jednu další vrstvu a po putováních se dá vyplout.'
+            : 'Every world is an island: close kin lie together as far as the chart allows, regions are archetypes and the depth of the sea is the memory of its world. The lenses above the chart each show one more layer, and you can set sail along the journeys.'}
         </p>
         {/* průvodce mapou hned u vstupu: nováček sem přichází (2026-12-04, majitel) */}
         {guide ? (
