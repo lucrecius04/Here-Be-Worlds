@@ -508,7 +508,7 @@ html[data-theme='dark'] .cmp-slot__option {
   padding: 0 0.15rem;
   border: 0;
   background: none;
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   line-height: 1;
   color: var(--color-ink-muted);
   cursor: pointer;
@@ -662,7 +662,7 @@ html[data-theme='dark'] .cmp-slot__option {
 }
 
 .cmp-trails__name {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.2;
   color: var(--color-ink);
@@ -746,7 +746,7 @@ html[data-theme='dark'] .cmp-slot__option {
 .cmp-loom__half {
   margin-top: 2.5rem;
   padding-top: 0.8rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
 }
 
 .cmp-loom__half:first-of-type {
@@ -1427,7 +1427,7 @@ html[data-theme='dark'] .cmp-slot__option {
   }
 
   .cmp-slot__title {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
 
   .cmp-slot__core {
@@ -1938,13 +1938,13 @@ html[data-theme='dark'] .cmp-slot__option {
 
 .cmp {
   --cmp-panel-pad: 1.75rem;
-  --cmp-panel-bg: color-mix(in srgb, var(--color-tile) 55%, #ffffff);
-  --cmp-panel-line: color-mix(in srgb, var(--color-ink) 16%, var(--color-paper));
+  --cmp-panel-bg: var(--desk-light);
+  --cmp-panel-line: var(--desk-light-line);
 }
 
 html[data-theme='dark'] .cmp {
-  --cmp-panel-bg: color-mix(in srgb, var(--color-band) 82%, #4a6190);
-  --cmp-panel-line: color-mix(in srgb, var(--color-ink) 22%, var(--color-band));
+  --cmp-panel-bg: var(--desk-light);
+  --cmp-panel-line: var(--desk-light-line);
 }
 
 .cmp-panel {
@@ -3385,7 +3385,7 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
   width: max-content;
   max-width: min(26rem, 80vw);
   padding: 0.45rem 0.85rem 0.5rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   background: var(--cmp-panel-bg, var(--color-paper));
   outline: 1px solid var(--color-line);
   font-family: var(--font-display);
@@ -3556,7 +3556,7 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
   align-items: center;
   gap: 0.1rem;
   padding: 0.3rem 0.55rem 0.35rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   background: var(--cmp-panel-bg, var(--color-paper));
   outline: 1px solid var(--color-line);
   transform: translateX(-50%);

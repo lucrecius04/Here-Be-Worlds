@@ -515,7 +515,7 @@ html[data-theme='dark'] .dt-abyss-1 {
   margin: -0.4rem -0.4rem 0 0;
   border: 0;
   background: none;
-  font: 400 1.4rem/1 var(--font-sans);
+  font: 400 1.375rem/1 var(--font-sans);
   color: var(--color-ink-muted);
   cursor: pointer;
 }
@@ -528,7 +528,7 @@ html[data-theme='dark'] .dt-abyss-1 {
 .dt-world__name {
   margin: 0.25rem 0 0;
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: 1.625rem;
   font-weight: 600;
   line-height: 1.1;
 }
@@ -584,7 +584,7 @@ html[data-theme='dark'] .dt-abyss-1 {
   margin: 0.9rem 0 0;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 0.975rem;
+  font-size: 1rem;
   line-height: 1.4;
 }
 
@@ -1111,7 +1111,7 @@ html[data-theme='dark'] .dt-ours__row * {
 .dt-panel__kicker,
 .dt-world__facts dt,
 .dt-world__sub {
-  font-size: 0.9075rem;
+  font-size: 0.9375rem;
 }
 
 /* ---------- Vlastní hlas, třetí úklid (2026-12-09): slova na stupnici (mýtický čas, cyklus, později) kurzívou textového písma ---------- */
@@ -1320,7 +1320,7 @@ html[data-theme='dark'] .dt-stratum {
   padding: 0.65rem 0.85rem 0.7rem;
   background: var(--color-paper);
   border: 1px solid var(--color-line);
-  border-top: 2px solid var(--color-accent);
+  border-top: 3px solid var(--color-accent);
   font: 400 0.8125rem/1.35 var(--font-sans);
   color: var(--color-ink);
 }
@@ -2039,7 +2039,7 @@ polygon.dt-crack {
   position: absolute;
   right: 0.65rem;
   transform: translateY(-50%);
-  font: 400 0.77rem/1 var(--font-sans);
+  font: 400 0.75rem/1 var(--font-sans);
   color: var(--color-ink);
   white-space: nowrap;
 }
@@ -2094,11 +2094,11 @@ polygon.dt-crack {
 html[data-theme='dark'] .dt-share__row {
   margin-bottom: 3px;
   border-bottom: 0;
-  background: color-mix(in srgb, var(--color-band) 55%, var(--color-paper));
+  background: var(--wash);
 }
 
 html[data-theme='dark'] .dt-share__row {
-  background: color-mix(in srgb, var(--color-band) 70%, var(--color-paper));
+  background: var(--wash);
 }
 
 .dt-share__row:hover {

@@ -527,7 +527,7 @@ html[data-theme='dark'] .ss__panel {
 
 .ss-group__label,
 .ss-text__where {
-  font-size: 0.9075rem;
+  font-size: 0.9375rem;
 }
 
 /* Panel hledání jako noc hlavičky (2026-12-14, majitel): stejná noc jako panel Prozkoumat,
@@ -571,7 +571,7 @@ html[data-theme='dark'] .ss__panel {
 }
 
 .ss__close-x {
-  font: 300 1.6rem/1 var(--font-sans);
+  font: 300 1.625rem/1 var(--font-sans);
   font-style: normal;
   margin-top: -0.1rem;
 }

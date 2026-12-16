@@ -320,7 +320,7 @@ html[data-theme='dark'] .nv-matrix tbody tr {
   column-gap: 3rem;
   align-items: start;
   padding-top: 1.25rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   margin-bottom: 0.5rem;
 }
 
@@ -331,7 +331,7 @@ html[data-theme='dark'] .nv-matrix tbody tr {
 .nv-family__question {
   margin: 0.6rem 0 0;
   font-family: var(--font-display);
-  font-size: 1.3125rem;
+  font-size: 1.375rem;
   font-style: italic;
   font-weight: 400;
   line-height: 1.3;
@@ -446,7 +446,7 @@ html[data-theme='dark'] .nv-matrix tbody tr {
 .nv-tech__name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.4375rem;
+  font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.01em;
@@ -648,7 +648,7 @@ html[data-theme='dark'] .nv-matrix tbody tr {
 .nv-worlds {
   margin-top: 5rem;
   padding-top: 1.25rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   scroll-margin-top: var(--nv-scroll);
 }
 
@@ -1017,7 +1017,7 @@ html[data-theme='dark'] .nv-matrix tbody tr {
   }
 
   .nv-ringlist li.is-own-start {
-    border-top: 2px solid var(--color-ink);
+    border-top: 3px solid var(--color-ink);
   }
 
   .nv-ringlist a {
@@ -1164,7 +1164,7 @@ html[data-theme='dark'] .nv-matrix tbody tr {
 }
 
 .nv-map__caption {
-  font-size: 0.99rem;
+  font-size: 1rem;
 }
 
 .nv-family__count,
@@ -1176,12 +1176,12 @@ html[data-theme='dark'] .nv-matrix tbody tr {
 .nv-head__meta,
 .nv-jump a,
 .nv-rings__title {
-  font-size: 0.99rem;
+  font-size: 1rem;
 }
 
 .nv-family__kin,
 .nv-matrix__group-meta {
-  font-size: 0.9075rem;
+  font-size: 0.9375rem;
 }
 
 .nv-tool__arch,
@@ -1189,7 +1189,7 @@ html[data-theme='dark'] .nv-matrix tbody tr {
 .nv-matrix__band,
 .nv-matrix__corner,
 .nv-ringlist__kin {
-  font-size: 0.825rem;
+  font-size: 0.8125rem;
 }
 
 /* ---------- Vlastní hlas, úklid (2026-12-08): poslední slova v mono a verzálkách převedena na kurzívu textového písma ---------- */
@@ -1261,7 +1261,7 @@ html[data-theme='dark'] .ns-similar li {
   margin: 0;
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.99rem;
+  font-size: 1rem;
   color: var(--color-ink-muted);
 }
 
@@ -1365,7 +1365,7 @@ html[data-theme='dark'] .ns-similar li {
 
 .nv-tip__world {
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
   padding-top: 0.35rem;
@@ -1380,7 +1380,7 @@ html[data-theme='dark'] .ns-similar li {
 
 .nv-tip__title {
   font-family: var(--font-text);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.35;
 }
 
@@ -1427,7 +1427,7 @@ html[data-theme='dark'] .ns-similar li {
 .nv-pick__label {
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.99rem;
+  font-size: 1rem;
   color: var(--color-ink-muted);
 }
 
@@ -1564,7 +1564,7 @@ html[data-theme='dark'] .ns-similar li {
 .nv-bridge i {
   font-family: var(--font-label);
   font-weight: 400;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--color-accent);
 }
 
@@ -1672,7 +1672,7 @@ html[data-theme='dark'] .ns-similar li {
 .nv-reach {
   margin: 0.5rem 0 0;
   padding: 1.1rem 1.4rem 1.3rem;
-  background: color-mix(in srgb, var(--color-band) 55%, var(--color-paper));
+  background: var(--wash);
   border: 1px dashed color-mix(in srgb, var(--color-ink) 40%, transparent);
 }
 
@@ -1687,7 +1687,7 @@ html[data-theme='dark'] .ns-similar li {
   margin: 0.15rem 0 0.9rem;
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--color-ink-muted);
 }
 
@@ -1720,7 +1720,7 @@ html[data-theme='dark'] .ns-similar li {
 
 .nv-reach__tool {
   font-family: var(--font-text);
-  font-size: 0.96rem;
+  font-size: 0.9375rem;
   line-height: 1.35;
 }
 
@@ -1731,7 +1731,7 @@ html[data-theme='dark'] .ns-similar li {
 .nv-reach__where {
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--color-ink-muted);
 }
 
@@ -1801,7 +1801,7 @@ html[data-theme='dark'] .ns-similar li {
 .nv-outside__text {
   margin: 0.5rem 0 0;
   font-family: var(--font-text);
-  font-size: 0.98rem;
+  font-size: 1rem;
   line-height: 1.6;
   text-wrap: pretty;
 }
@@ -2008,7 +2008,7 @@ html[data-theme='dark'] .ns-similar li {
   margin: 0;
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--color-ink-muted);
 }
 
@@ -2023,7 +2023,7 @@ html[data-theme='dark'] .ns-similar li {
 .ns-tool__lead {
   margin: 0.35rem 0 0;
   font-family: var(--font-text);
-  font-size: 0.96rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--color-ink-muted);
   text-wrap: pretty;
@@ -2046,7 +2046,7 @@ html[data-theme='dark'] .ns-similar li {
 .ns-block {
   margin: 0.9rem -2rem 0;
   padding: 1rem 2rem 1.1rem;
-  background: color-mix(in srgb, var(--color-band) 55%, var(--color-paper));
+  background: var(--wash);
   border-top: 1px solid var(--color-ink);
 }
 
@@ -2159,7 +2159,7 @@ html[data-theme='dark'] .ns-similar li {
   .nv-tech__card {
     max-width: none;
     border: 0;
-    background: color-mix(in srgb, var(--color-band) 55%, var(--color-paper));
+    background: var(--wash);
   }
 
   .nv-tech__head {
@@ -2168,11 +2168,11 @@ html[data-theme='dark'] .ns-similar li {
   }
 
   .nv-tech__name {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
 
   .nv-tech__desc {
-    font-size: 0.96rem;
+    font-size: 0.9375rem;
   }
 
   .nv-tech__toggle {
@@ -2196,7 +2196,7 @@ html[data-theme='dark'] .ns-similar li {
     height: 1.75rem;
     border: 1.5px solid var(--color-ink);
     border-radius: 50%;
-    font: 400 1.15rem/1.6rem var(--font-sans);
+    font: 400 1.125rem/1.6rem var(--font-sans);
     text-align: center;
     color: var(--color-ink);
     transition: transform 0.2s ease, background-color 0.2s ease;
@@ -2351,7 +2351,7 @@ html[data-theme='dark'] .ns-similar li {
   }
 
   .ns-title {
-    font-size: 1.65rem;
+    font-size: 1.625rem;
   }
 
   @keyframes ns-up {
@@ -2505,7 +2505,7 @@ html[data-theme='dark'] .nv-art img.has-ink {
 .nv-day__where dt {
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--color-ink-muted);
 }
 
@@ -2522,7 +2522,7 @@ html[data-theme='dark'] .nv-art img.has-ink {
 
 .nv-day__where > div:last-child a {
   font-family: var(--font-text);
-  font-size: 0.98rem;
+  font-size: 1rem;
 }
 
 .ns-panel {
@@ -2611,7 +2611,7 @@ html[data-theme='dark'] .nv-art img.has-ink {
 
 .nv-day__title .nv-tool__aside {
   font-family: var(--font-text);
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   font-weight: 400;
 }
 
@@ -2749,7 +2749,7 @@ html[data-theme='dark'] .nv-art img.has-ink {
 }
 
 .nv-tool:not(.is-sample) .nv-tool__world {
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
 }
 
 .nv-tool:not(.is-sample) .nv-tool__title {
@@ -2789,7 +2789,7 @@ html[data-theme='dark'] .nv-art img.has-ink {
 .nv-tool.is-sample .nv-tool__aside {
   display: block;
   margin-top: 0.25rem;
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
 }
 
 .nv-tool.is-sample .nv-tool__body {
@@ -2806,7 +2806,7 @@ html[data-theme='dark'] .nv-tool.is-sample {
   }
 
   .nv-tool.is-sample .nv-tool__title {
-    font-size: 1.4rem;
+    font-size: 1.375rem;
   }
 }
 
@@ -3106,7 +3106,7 @@ html[data-theme='dark'] .nv-map__veil {
     height: 1.75rem;
     border: 1.5px solid var(--color-ink);
     border-radius: 50%;
-    font: 400 1.15rem/1.6rem var(--font-sans);
+    font: 400 1.125rem/1.6rem var(--font-sans);
     text-align: center;
     color: var(--color-ink);
   }
@@ -3474,7 +3474,7 @@ html[data-theme='dark'] .nv-siglist li {
 .nv-archs {
   margin-top: 5rem;
   padding-top: 1.25rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   scroll-margin-top: var(--nv-scroll);
 }
 
@@ -3633,7 +3633,7 @@ html[data-theme='dark'] .nv-arch {
   border-bottom: 1px solid transparent;
   background: none;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--color-ink-muted);
   cursor: pointer;
 }
@@ -3670,7 +3670,7 @@ html[data-theme='dark'] .nv-arch {
   align-items: baseline;
   column-gap: 1.25rem;
   padding-top: 0.65rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
 }
 
 .nv-ix__toggle {
@@ -3760,7 +3760,7 @@ html[data-theme='dark'] .nv-ix__row {
   position: absolute;
   top: 0.5rem;
   right: 0.35rem;
-  font: 400 1.2rem/1 var(--font-sans);
+  font: 400 1.1875rem/1 var(--font-sans);
   color: var(--color-ink-muted);
 }
 
@@ -3837,7 +3837,7 @@ html[data-theme='dark'] .nv-ix__row {
   .nv-ix__head {
     padding: 0.85rem 3rem 0.85rem 0.9rem;
     border-top: 0;
-    background: color-mix(in srgb, var(--color-band) 70%, var(--color-paper));
+    background: var(--wash);
   }
 
   .nv-ix.is-open .nv-ix__head {
@@ -3865,7 +3865,7 @@ html[data-theme='dark'] .nv-ix__row {
     height: 1.75rem;
     border: 1.5px solid var(--color-ink);
     border-radius: 50%;
-    font: 400 1.15rem/1.6rem var(--font-sans);
+    font: 400 1.125rem/1.6rem var(--font-sans);
     text-align: center;
     color: var(--color-ink);
   }
@@ -3950,7 +3950,7 @@ html[data-theme='dark'] .nv-ix__row {
   margin: 0;
   padding: 0.6rem 0 0;
   border: 0;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   min-width: 0;
 }
 
@@ -3975,7 +3975,7 @@ html[data-theme='dark'] .nv-ix__row {
   gap: 0.55rem;
   padding: 0.18rem 0;
   font-family: var(--font-text);
-  font-size: 0.9875rem;
+  font-size: 1rem;
   line-height: 1.35;
   cursor: pointer;
 }

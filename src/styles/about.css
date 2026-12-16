@@ -55,7 +55,7 @@
 }
 
 .about-num__to {
-  font: italic 400 0.95rem var(--font-label);
+  font: italic 400 0.9375rem var(--font-label);
   letter-spacing: 0;
   color: var(--color-ink-muted);
 }
@@ -174,7 +174,7 @@
   margin: 0 0 0.5rem;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   line-height: 1.15;
 }
 
@@ -191,7 +191,7 @@
   max-width: 48rem;
   margin: 2.75rem 0 0;
   padding: 1.4rem 1.75rem 1.5rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   background: var(--color-band);
 }
 
@@ -338,14 +338,14 @@ html:not([data-theme='dark']) .about-sea .th-sea__land {
 
 .about-layer {
   padding-top: 0.9rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
 }
 
 .about-layer__title {
   margin: 0 0 0.25rem;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.45rem;
+  font-size: 1.5rem;
   line-height: 1.1;
 }
 
@@ -391,7 +391,7 @@ html:not([data-theme='dark']) .about-sea .th-sea__land {
 }
 
 .about-layer__note {
-  font: italic 400 0.9rem/1.35 var(--font-label);
+  font: italic 400 0.875rem/1.35 var(--font-label);
   color: var(--color-ink-muted);
 }
 
@@ -405,7 +405,7 @@ html:not([data-theme='dark']) .about-sea .th-sea__land {
 
 .about-not__item {
   padding: 1.1rem 1.15rem 1.25rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   background: var(--color-band);
 }
 
@@ -413,14 +413,14 @@ html:not([data-theme='dark']) .about-sea .th-sea__land {
   margin: 0 0 0.5rem;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.2rem;
+  font-size: 1.1875rem;
   line-height: 1.15;
 }
 
 .about-not dd {
   margin: 0;
   font-family: var(--font-text);
-  font-size: 0.9875rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--color-ink);
 }
@@ -707,7 +707,7 @@ html:not([data-theme='dark']) .about-why__ship {
   }
 
   .about-why__title {
-    font-size: 1.85rem;
+    font-size: 1.875rem;
   }
 
   .about-why__text p {

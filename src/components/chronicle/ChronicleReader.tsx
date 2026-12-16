@@ -86,6 +86,12 @@ function scrollHeadingIntoView(root: HTMLElement | null, id: string) {
   const el = root.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
   if (!el) return;
   cancelPendingJump?.();
+  // Faktografie na telefonu ukáže napoprvé dvanáct hesel oddílu; heslo, na které vede odkaz, oddíl rozbalí
+  const clipped = el.closest<HTMLElement>('.ix-list.is-clipped, .ix-works.is-clipped');
+  if (clipped) {
+    clipped.classList.remove('is-clipped');
+    clipped.dispatchEvent(new CustomEvent('hbw:ix-open'));
+  }
   // Skok rovnou na místo jako u esejí: plynulý posun přes celou kroniku míjel všechny kapitoly.
   const mention = el.classList.contains('mg-ref');
   // první zmínka hesla (odkaz „V kronice“ z Faktografie) stojí uprostřed obrazovky, ne pod lištou

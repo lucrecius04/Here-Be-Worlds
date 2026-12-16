@@ -123,7 +123,7 @@ body:has(.world-card--page) {
   }
 
   .site-header__name {
-    font-size: 1.15rem;
+    font-size: 1.125rem;
   }
 }
 
@@ -399,7 +399,7 @@ body:has(.world-card--page) .site-main {
 
 .site-footer__disclaimer {
   margin: 0.4rem 0 0;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   max-width: 40rem;
   margin-left: auto;
   margin-right: auto;
@@ -947,7 +947,7 @@ body:has(.world-card--page) .site-main {
 .site-explore__title {
   margin: 0 0 0.6rem;
   font-family: var(--font-display);
-  font-size: 1.7rem;
+  font-size: 1.75rem;
   font-weight: 600;
   line-height: 1.1;
   color: var(--color-night-ink);
@@ -1015,7 +1015,7 @@ body:has(.world-card--page) .site-main {
 
 .site-explore__name {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.1875rem;
   font-weight: 500;
   line-height: 1.2;
   text-decoration-line: none;
@@ -1300,7 +1300,7 @@ body:has(.world-card--page) .site-main {
   }
 
   .site-header__name {
-    font-size: 1.02rem;
+    font-size: 1rem;
   }
 
   svg.site-header__mark {

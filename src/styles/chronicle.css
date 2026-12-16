@@ -27,7 +27,7 @@
   border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--hue, var(--color-accent)) 10%, var(--color-paper));
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--color-ink);
 }
@@ -58,7 +58,7 @@
   background: transparent;
   border: none;
   border-right: 1px solid var(--color-line);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 .chronicle-toc ul {
@@ -103,7 +103,7 @@
   font-style: italic;
   color: var(--color-ink-muted);
   margin: 0.35rem auto 0;
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
   text-align: center;
 }
 
@@ -118,7 +118,7 @@
   gap: 0.85rem;
   margin: 0.7rem 0 0.9rem;
   color: var(--hue, var(--color-accent));
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
   letter-spacing: 0.12em;
   line-height: 1;
 }
@@ -152,7 +152,7 @@
 .chronicle-book-label {
   margin: 0.35rem 0 0.35rem;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   font-style: normal;
   letter-spacing: 0.18em;
@@ -192,7 +192,7 @@
 .chronicle-prose--appendices {
   max-width: none;
   margin: 0 auto;
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
   line-height: 1.55;
 }
 
@@ -201,7 +201,7 @@
   border-collapse: collapse;
   margin: 1.15rem 0 2rem;
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 
@@ -216,7 +216,7 @@
 .chronicle-prose--body th {
   background: var(--color-tile);
   font-weight: 600;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--hue, var(--color-accent));
@@ -261,7 +261,7 @@
 
 .chronicle-chapter {
   text-align: center;
-  font-size: 2.05rem;
+  font-size: 2rem;
   font-weight: 600;
   letter-spacing: 0.015em;
   line-height: 1.18;
@@ -276,7 +276,7 @@
 
 .chronicle-subhead {
   text-align: left;
-  font-size: 1.38rem;
+  font-size: 1.375rem;
   font-weight: 600;
   line-height: 1.3;
   margin: 2.1rem 0 0.7rem;
@@ -317,14 +317,14 @@
 
 .chronicle-chapter + .chronicle-italic,
 .chronicle-part + .chronicle-italic {
-  font-size: 1.22rem;
+  font-size: 1.25rem;
   margin: 0.15rem 0 0.2rem;
 }
 
 .chronicle-epigraph {
   text-align: center;
   font-style: italic;
-  font-size: 1.12rem;
+  font-size: 1.125rem;
   line-height: 1.55;
   max-width: none;
   margin: 0.35rem 0 1.25rem;
@@ -423,7 +423,7 @@
 
 .chronicle-sources-title {
   text-align: left;
-  font-size: 1.38rem;
+  font-size: 1.375rem;
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.3;
@@ -444,7 +444,7 @@
 }
 
 .chronicle-prose--appendices .chronicle-chapter {
-  font-size: 1.7rem;
+  font-size: 1.75rem;
   margin: 2.1rem 0 0.85rem;
 }
 
@@ -502,7 +502,7 @@
   .chronicle-chapter,
   .chronicle-part,
   .chronicle-cover__title {
-    font-size: 1.8rem;
+    font-size: 1.75rem;
   }
 }
 
@@ -515,7 +515,7 @@
   max-width: 36rem;
   margin: 2.25rem auto 0.5rem;
   padding-top: 0.875rem;
-  border-top: 2px solid var(--hue, var(--color-line));
+  border-top: 3px solid var(--hue, var(--color-line));
   text-indent: 0;
   text-align: left;
   /* prolínání (multiply / screen) potřebuje papír uvnitř vlastní skupiny */
@@ -661,7 +661,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 .chronicle-cover > .chronicle-ornament {
   justify-content: flex-start;
   margin: 1rem 0 0.75rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 .chronicle-cover__range {
@@ -715,7 +715,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 .chronicle-prose--analysis p.chronicle-book-label {
   margin: 4rem 0 0.5rem;
   padding-top: 1.375rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 500;
@@ -727,7 +727,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 .chronicle-prose--narrative > p:not(.chronicle-book-label):not(.chronicle-italic):not(.chronicle-epigraph) + .chronicle-book-label {
   margin-top: 4rem;
   padding-top: 1.375rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
 }
 
 .chronicle-prose--narrative .chronicle-chapter,
@@ -749,7 +749,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 .chronicle-prose--narrative > :not(.chronicle-book-label) + .chronicle-chapter {
   margin-top: 4rem;
   padding-top: 1.375rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
 }
 
 .chronicle-prose--analysis .chronicle-subhead {
@@ -774,7 +774,7 @@ html[data-theme='dark'] .chronicle-zoom img {
   padding-left: 1.25rem;
   border-left: 2px solid var(--hue, var(--color-accent));
   font-family: var(--font-display);
-  font-size: 1.4375rem;
+  font-size: 1.5rem;
   line-height: 1.45;
   text-align: left;
   color: var(--color-ink-muted);
@@ -927,7 +927,7 @@ html[data-theme='dark'] .chronicle-zoom img {
   margin: 0;
   padding: 0.8rem 1.25rem;
   background: var(--color-band);
-  border-top: 2px solid var(--hue, var(--color-ink));
+  border-top: 3px solid var(--hue, var(--color-ink));
 }
 
 .tl__legend {
@@ -938,7 +938,7 @@ html[data-theme='dark'] .chronicle-zoom img {
   padding: 0;
   list-style: none;
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--color-ink);
 }
 
@@ -1008,7 +1008,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 
 .tl__period {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.3;
   color: var(--color-ink);
@@ -1037,7 +1037,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 
 .tl__title {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -1048,7 +1048,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 }
 
 .chronicle-prose--appendices .tl__extra {
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   color: var(--color-ink-muted);
 }
 
@@ -1416,7 +1416,7 @@ html[data-theme='dark'] .chronicle-zoom img {
   padding: 0.45rem 0 0.4rem;
   border-bottom: 2px solid transparent;
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-ink-muted);
   text-decoration: none;
@@ -1474,7 +1474,7 @@ html[data-theme='dark'] .chronicle-zoom img {
   border-radius: 0;
   background: transparent;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--color-ink);
   outline: none;
   -webkit-appearance: none;
@@ -1534,7 +1534,7 @@ html[data-theme='dark'] .chronicle-zoom img {
   padding: 0 0.2rem;
   border: 0;
   background: none;
-  font-size: 1.2rem;
+  font-size: 1.1875rem;
   line-height: 1;
   color: var(--color-ink-muted);
   cursor: pointer;
@@ -1558,7 +1558,7 @@ html[data-theme='dark'] .chronicle-zoom img {
   background: none;
   font-family: var(--font-sans);
   font-style: normal;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-accent);
   cursor: pointer;
@@ -1681,7 +1681,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 .chronicle-prose--appendices .ix-term {
   margin: 0 0 0.2rem;
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.3;
   color: var(--color-ink);
@@ -1690,7 +1690,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 .ix-num {
   margin-right: 0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--hue, var(--color-accent));
 }
@@ -1701,7 +1701,7 @@ html[data-theme='dark'] .chronicle-zoom img {
   gap: 0.1rem 0.9rem;
   margin: 0 0 0.3rem;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   line-height: 1.45;
   color: var(--color-ink);
 }
@@ -1709,14 +1709,14 @@ html[data-theme='dark'] .chronicle-zoom img {
 .chronicle-prose--appendices .ix-body {
   margin: 0.15rem 0 0;
   font-family: var(--font-text);
-  font-size: 0.97rem;
+  font-size: 1rem;
   line-height: 1.52;
   color: var(--color-ink);
 }
 
 .chronicle-prose--appendices .ix-body.is-labelled {
   margin-top: 0.4rem;
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   color: var(--color-ink-muted);
 }
 
@@ -1770,7 +1770,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 .ix-work__year {
   padding: 0.85rem 1rem 0.85rem 0;
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   text-align: right;
   color: var(--hue, var(--color-accent));
@@ -1828,7 +1828,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 
   .ix-work__year {
     padding-right: 0.6rem;
-    font-size: 0.82rem;
+    font-size: 0.8125rem;
   }
 
   .ix-work__year.is-loose {
@@ -1886,9 +1886,9 @@ html[data-theme='dark'] .chronicle-zoom img {
   width: 13.5rem;
   margin: 0.35rem -16.25rem 1.25rem 2.75rem;
   padding-top: 0.55rem;
-  border-top: 2px solid var(--hue, var(--color-accent));
+  border-top: 3px solid var(--hue, var(--color-accent));
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   color: var(--color-ink);
 }
@@ -1939,7 +1939,7 @@ html[data-theme='dark'] .chronicle-zoom img {
   display: block;
   margin-top: 0.15rem;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--color-ink-muted);
 }
@@ -1955,7 +1955,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 .an-note__hint {
   margin-top: 0.45rem;
   font-family: var(--font-text);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   color: var(--color-ink-muted);
 }
@@ -1972,7 +1972,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 .an-note__also {
   margin-top: 0.3rem;
   font-family: var(--font-label);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-style: italic;
   color: var(--color-ink-muted);
 }
@@ -2115,7 +2115,7 @@ html[data-theme='dark'] .chronicle-zoom img {
     padding: 0.45rem 0 0;
     border-top: 1px solid color-mix(in srgb, var(--hue, var(--color-accent)) 55%, var(--color-line));
     font-family: var(--font-text);
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
     font-style: normal;
     font-weight: 400;
     line-height: 1.42;
@@ -2176,7 +2176,7 @@ a.mg-note__term:focus-visible span {
 .mg-note__term {
   margin-bottom: 0.15rem;
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
   color: var(--color-ink);
@@ -2240,13 +2240,13 @@ a.mg-note__term:focus-visible span {
 .mg-sheet__text {
   margin: 0 0 0.75rem;
   font-family: var(--font-text);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
 }
 
 .mg-sheet__go {
   font-family: var(--font-sans);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-accent);
   text-decoration: none;
@@ -2360,7 +2360,7 @@ html:not([data-theme='dark']) .ce__img img.has-ink {
 
 .ce__name {
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.1875rem;
   font-weight: 600;
   line-height: 1.2;
   transition: color 0.15s;
@@ -2375,7 +2375,7 @@ html:not([data-theme='dark']) .ce__img img.has-ink {
 
 .ce__desc {
   font-family: var(--font-text);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-style: italic;
   line-height: 1.45;
   color: var(--color-ink-muted);
@@ -2418,12 +2418,12 @@ html[data-theme='dark'] .ce__books li {
 }
 
 .ce__book .ce__name {
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
 }
 
 .ce__game {
   font-family: var(--font-text);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-style: italic;
   color: var(--color-ink-muted);
 }
@@ -2434,7 +2434,7 @@ html[data-theme='dark'] .ce__books li {
   gap: 0.45rem;
   margin-top: 0.3rem;
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--color-ink-muted);
 }
 
@@ -2521,7 +2521,7 @@ html[data-theme='dark'] .ce__books li {
 
 .ce__stay-name {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.2;
   color: var(--color-night-ink);
@@ -2545,7 +2545,7 @@ html[data-theme='dark'] .ce__books li {
 
 .ce__stay-desc {
   font-family: var(--font-text);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-style: italic;
   color: var(--color-night-muted);
 }
@@ -2625,28 +2625,28 @@ html[data-theme='dark'] .ce__books li {
 }
 
 .chronicle-plate__label {
-  font-size: 0.9075rem;
+  font-size: 0.9375rem;
 }
 
 .tl__label,
 .ce__label,
 .ce__night-label {
-  font-size: 0.8976rem;
+  font-size: 0.875rem;
 }
 
 .chronicle-prose--appendices .ix-kicker {
-  font-size: 0.924rem;
+  font-size: 0.9375rem;
 }
 
 .ix-label,
 .mg-note__kind {
-  font-size: 0.8448rem;
+  font-size: 0.875rem;
 }
 
 .an-note__kicker,
 .an-note__emergent,
 .an-note__sig {
-  font-size: 0.8712rem;
+  font-size: 0.875rem;
 }
 
 /* Iniciála (2026-12-08, Vlastní hlas): první odstavec každé knihy kroniky začíná velkým písmenem přes tři
@@ -2698,15 +2698,15 @@ html[data-theme='dark'] .ce__books li {
 .chronicle-prose p.chronicle-book-label,
 .chronicle-prose--narrative p.chronicle-book-label,
 .chronicle-prose--analysis p.chronicle-book-label {
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
 }
 
 .chronicle-prose .chronicle-interpret {
-  font-size: 0.97rem;
+  font-size: 1rem;
 }
 
 .chronicle-prose--body th {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 /* ---------- Dávka J (2026-12-09): z hesla Faktografie zpět do kroniky ----------
@@ -2818,7 +2818,7 @@ html[data-theme='dark'] .ce__books li {
   border-top: 1px solid var(--color-line);
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   color: var(--color-ink-muted);
 }
 
@@ -2836,5 +2836,63 @@ html[data-theme='dark'] .ce__books li {
 @media print {
   .chronicle-report {
     display: none;
+  }
+}
+
+/* Faktografie na telefonu: napoprvé dvanáct hesel oddílu, ostatní pod „Ukázat všech N hesel“
+   (2026-12-16, rozbor jednotnosti F); hledání i odkaz na heslo oddíl rozbalí. */
+.ix-more {
+  display: none;
+}
+
+@media screen and (max-width: 720px) {
+  .ix-list.is-clipped > .ix-entry:nth-child(n + 13),
+  .ix-works.is-clipped > .ix-work:nth-child(n + 13) {
+    display: none;
+  }
+
+  .ix-more {
+    display: inline-flex;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+}
+
+@media print {
+  .ix-more {
+    display: none !important;
+  }
+}
+
+/* Jeden začátek čtecího sloupce (2026-12-16, rozbor jednotnosti E): kronika a Anatomie vyprávění začínají
+   stejně daleko od obsahu jako eseje (sloupec obsahu 220 px a mezera 3 rem) a poznámky na okraji mají
+   rozměr jako u esejí, aby se i s posunutým sloupcem vešly do okna od 1261 px. */
+@media (min-width: 901px) {
+  .chronicle-layout:not(.chronicle-layout--wide) {
+    column-gap: 3rem;
+  }
+}
+
+@media (min-width: 1261px) {
+  .mg-note {
+    width: 12.5rem;
+    margin: 0.35rem -14.5rem 0.9rem 2rem;
+  }
+
+  .an-note {
+    width: 12.5rem;
+    margin-right: -14.5rem;
+    margin-left: 2rem;
+  }
+
+  .chronicle-prose--narrative + .ce {
+    width: calc(43rem + 14.5rem);
   }
 }

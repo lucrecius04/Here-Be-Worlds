@@ -16,6 +16,11 @@
   --color-chip: #e8e4dd;
   --color-chip-line: #cfc9bf;
   --color-desk: #f4f2ee;
+  /* desky (2026-12-16, rozbor jednotnosti D): světlá deska (panely Srovnání, konzole atlasu, deska stránky světa…),
+     tónovaný pás --color-band a jemné podbarvení vnitřních bloků --wash */
+  --desk-light: color-mix(in srgb, var(--color-tile) 55%, #ffffff);
+  --desk-light-line: color-mix(in srgb, var(--color-ink) 16%, var(--color-paper));
+  --wash: color-mix(in srgb, var(--color-band) 55%, var(--color-paper));
   --color-right: #2f7d52;
   --color-wrong: #b5452f;
   /* noc ve světlém motivu o stupeň světlejší než v tmavém (majitel 2026-12-14): hlavička, patička a noční pásy */
@@ -80,6 +85,9 @@
   --color-chip: #1c2640;
   --color-chip-line: #34406a;
   --color-desk: #0d1324;
+  --desk-light: color-mix(in srgb, var(--color-band) 82%, #4a6190);
+  --desk-light-line: color-mix(in srgb, var(--color-ink) 22%, var(--color-band));
+  --wash: color-mix(in srgb, var(--color-band) 70%, var(--color-paper));
   --color-right: #74c69a;
   --color-wrong: #ee8a76;
   --color-night: #080c18;

@@ -263,7 +263,7 @@ html[data-theme='dark'] .th-journey__img img {
 .th-journey__name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.3125rem;
+  font-size: 1.375rem;
   font-weight: 600;
   line-height: 1.15;
 }
@@ -563,13 +563,13 @@ html[data-theme='dark'] .th-journey__img img {
 }
 
 .th-head__stats {
-  font-size: 0.99rem;
+  font-size: 1rem;
 }
 
 .th-sub,
 .th-sort__label,
 .th-entry__meta {
-  font-size: 0.9075rem;
+  font-size: 0.9375rem;
 }
 
 /* ---------- Moře světů v hlavičce (2026-12-09, místo oblohy; ThemeSea.tsx) ----------
@@ -1062,7 +1062,7 @@ html[data-theme='dark'] .th-journey__img img {
   }
 
   .th-entry__name {
-    font-size: 1.3125rem;
+    font-size: 1.375rem;
   }
 
   .th-entry__q {
@@ -1360,7 +1360,7 @@ html[data-theme='dark'] .th-journey__img img {
   align-content: start;
   height: 100%;
   padding-top: 0.75rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   color: var(--color-ink);
   text-decoration: none;
 }
@@ -1703,7 +1703,7 @@ html[data-theme='dark'] .th-meetlist__cells i {
 .th-entry {
   display: block;
   padding-top: 0.9rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
 }
 
 .th-entry__name {
@@ -1732,7 +1732,7 @@ html[data-theme='dark'] .th-meetlist__cells i {
   list-style: none;
   margin: 0;
   padding: 0.75rem 0 0;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   display: grid;
   gap: 0.55rem;
   font-family: var(--font-label);
@@ -1794,7 +1794,7 @@ html[data-theme='dark'] .th-meetlist__cells i {
 .th-pair__names {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.3125rem;
+  font-size: 1.375rem;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -1928,7 +1928,7 @@ html[data-theme='dark'] .th-pair__worlds li {
   }
 
   .th-entry__name {
-    font-size: 1.3125rem;
+    font-size: 1.375rem;
   }
 }
 
@@ -2099,7 +2099,7 @@ html[data-theme='dark'] .th-card__art img {
   margin: 0;
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.99rem;
+  font-size: 1rem;
   color: var(--color-ink-muted);
 }
 
@@ -2135,7 +2135,7 @@ html[data-theme='dark'] .th-card__art img {
 .th-day__intro {
   margin: 0.65rem 0 0;
   font-family: var(--font-text);
-  font-size: 0.98rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--color-ink-muted);
   text-wrap: pretty;
@@ -2266,7 +2266,7 @@ html[data-theme='dark'] .th-key span {
   height: 1.9rem;
   border: 0;
   background: none;
-  font: 400 1.35rem/1 var(--font-sans);
+  font: 400 1.375rem/1 var(--font-sans);
   color: var(--color-ink-muted);
   cursor: pointer;
 }
@@ -2423,7 +2423,7 @@ html[data-theme='dark'] .th-matrix__cell {
 }
 
 .th-page .th-data__more > .th-sub {
-  font-size: 1.6rem;
+  font-size: 1.625rem;
   margin-bottom: 0.5rem;
 }
 

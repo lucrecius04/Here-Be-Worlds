@@ -74,7 +74,7 @@ html[data-theme='dark'] .notes-page {
   border-bottom: 2px solid var(--color-ink);
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   color: var(--color-ink-muted);
 }
 
@@ -96,7 +96,7 @@ html[data-theme='dark'] .notes-page {
   display: inline-block;
   min-width: 1.35rem;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--color-ink);
 }
@@ -232,7 +232,7 @@ html[data-theme='dark'] .notes-page {
 .notes-sub {
   margin: 2.5rem 0 0;
   padding-top: 0.6rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 600;
@@ -278,7 +278,7 @@ html[data-theme='dark'] .notes-page {
 
 .notes-row__term {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.3;
   color: var(--color-ink);
@@ -310,7 +310,7 @@ html[data-theme='dark'] .notes-page {
   margin: 0.4rem 0 0;
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--color-ink-muted);
 }
@@ -435,7 +435,7 @@ html[data-theme='dark'] .notes-values li.has-hue {
   align-items: center;
   gap: 0.45rem;
   font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--color-ink);
   text-decoration: none;
@@ -484,7 +484,7 @@ html[data-theme='dark'] .notes-values li.has-hue {
   margin: 0;
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   color: var(--color-ink-muted);
 }
 
@@ -989,13 +989,13 @@ html[data-theme='dark'] .notes-values li.has-hue {
    výkladů, vpravo znak oddílu. Hesla mají vlastní sloupec na tónované ploše (rejstříková lišta), který se při najetí
    a po příchodu z odkazu označí linkou vlevo. Kánon na konci jako noční pás, který přejde do patičky. */
 .notes-page {
-  --notes-rail: color-mix(in srgb, var(--color-band) 55%, var(--color-paper));
+  --notes-rail: var(--wash);
   --notes-rail-on: var(--color-band);
   --notes-inset: 1.1rem;
 }
 
 html[data-theme='dark'] .notes-page {
-  --notes-rail: color-mix(in srgb, var(--color-band) 70%, var(--color-paper));
+  --notes-rail: var(--wash);
   --notes-rail-on: color-mix(in srgb, var(--color-band) 80%, #4a6190);
 }
 
@@ -1067,7 +1067,7 @@ html[data-theme='dark'] .notes-page {
   padding: 0.95rem var(--notes-inset) 1rem;
   border-left: 3px solid transparent;
   background: var(--notes-rail);
-  font-size: 1.2rem;
+  font-size: 1.1875rem;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -1111,9 +1111,9 @@ html[data-theme='dark'] .notes-page {
 .notes-sub {
   margin: 2.75rem 0 0;
   padding: 0.55rem calc(var(--notes-inset) + 3px) 0.5rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   background: var(--notes-rail-on);
-  font-size: 1.2rem;
+  font-size: 1.1875rem;
 }
 
 .notes-sub + .notes-list {
@@ -1156,7 +1156,7 @@ html[data-theme='dark'] .notes-page {
   width: fit-content;
   margin-top: 1.25rem;
   padding: 0.9rem 1.25rem 0.95rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   background: var(--notes-rail);
 }
 
@@ -1236,7 +1236,7 @@ html[data-theme='dark'] .notes-section--kanon {
   }
 
   .notes-band__title {
-    font-size: 1.7rem;
+    font-size: 1.75rem;
   }
 
   .notes-band__intro {
@@ -1263,7 +1263,7 @@ html[data-theme='dark'] .notes-section--kanon {
 
   .notes-row__term {
     padding: 0.6rem 0.75rem 0.55rem;
-    font-size: 1.1rem;
+    font-size: 1.125rem;
   }
 
   .notes-row__mark {

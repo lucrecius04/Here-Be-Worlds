@@ -1353,8 +1353,8 @@ html[data-theme='dark'] .ar-page * {
   gap: 0.6rem 1.5rem;
   margin: 0 0 2.25rem;
   padding: 0.85rem 1.1rem 0.9rem;
-  background: color-mix(in srgb, var(--color-band) 70%, var(--color-paper));
-  border-top: 2px solid var(--color-ink);
+  background: var(--wash);
+  border-top: 3px solid var(--color-ink);
 }
 
 /* paměť: přítomnost na pravém konci, výběr ve shluku */
@@ -1441,7 +1441,7 @@ html[data-theme='dark'] .ar-page * {
   padding: 0 0.2rem;
   border: 0;
   background: none;
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   line-height: 1;
   color: var(--color-ink-muted);
   cursor: pointer;

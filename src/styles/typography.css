@@ -51,7 +51,7 @@ h3,
 
 .chronicle-prose {
   font-family: var(--font-text);
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   font-weight: 400;
   line-height: 1.72;
   max-width: var(--read-max);

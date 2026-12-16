@@ -137,7 +137,7 @@
   scroll-margin-top: calc(var(--site-header-height) + 1.5rem);
   margin: 4rem 0 1.25rem;
   padding-top: 1.375rem;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 3vw, 2.75rem);
   font-weight: 600;
@@ -528,7 +528,7 @@ body:has(.essay) {
   list-style: none;
   margin: 0 0 1rem !important;
   padding: 0 !important;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
 }
 
 .trail-world {
@@ -956,11 +956,11 @@ html[data-theme='dark'] .essay-hero img.is-dark-only {
 .trail-world__genre,
 .trail-world__tag,
 .trail-cast__kind {
-  font-size: 0.9075rem;
+  font-size: 0.9375rem;
 }
 
 .trail-themes {
-  font-size: 0.99rem;
+  font-size: 1rem;
 }
 
 .essay__meta {
@@ -1069,7 +1069,7 @@ html[data-theme='dark'] .en-sheet {
   margin-bottom: 0.1rem;
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   color: var(--en-hue);
 }
 .en-anchor--source .en-note__kicker,
@@ -1151,12 +1151,12 @@ a.en-note__term {
 .en-sheet__text {
   margin: 0 0 0.75rem;
   font-family: var(--font-text);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
 }
 .en-sheet__go {
   font-family: var(--font-sans);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-accent);
   text-decoration: none;
@@ -1208,7 +1208,7 @@ a.en-note__term {
   margin: 0 0 0.9rem;
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--color-ink-muted);
 }
 
@@ -1266,7 +1266,7 @@ html[data-theme='dark'] .ee__img img {
 }
 .ee__name {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.1875rem;
   font-weight: 600;
   line-height: 1.2;
   transition: color 0.15s;
@@ -1279,7 +1279,7 @@ html[data-theme='dark'] .ee__img img {
 }
 .ee__question {
   font-family: var(--font-text);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-style: italic;
   line-height: 1.45;
   color: var(--color-ink);
@@ -1287,7 +1287,7 @@ html[data-theme='dark'] .ee__img img {
 .ee__shared {
   margin-top: 0.2rem;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   color: var(--color-ink-muted);
 }
@@ -1324,7 +1324,7 @@ html[data-theme='dark'] .ee__books li {
 }
 .ee__book-name {
   font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
   transition: color 0.15s;
@@ -1332,7 +1332,7 @@ html[data-theme='dark'] .ee__books li {
 .ee__book-game,
 .ee__book-min {
   font-family: var(--font-text);
-  font-size: 0.84rem;
+  font-size: 0.8125rem;
   font-style: italic;
   line-height: 1.35;
   color: var(--color-ink-muted);
@@ -1357,12 +1357,12 @@ html[data-theme='dark'] .ee__books li {
 .ee__night-label {
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--color-night-kicker);
 }
 .ee__night-name {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.2;
   color: var(--color-night-ink);
@@ -1383,7 +1383,7 @@ html[data-theme='dark'] .ee__books li {
 }
 .ee__night-desc {
   font-family: var(--font-text);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-style: italic;
   line-height: 1.45;
   color: var(--color-night-muted);
@@ -1540,7 +1540,7 @@ html[data-theme='dark'] .trail-axis__names > span {
    buňky textovým písmem místo drobného bezpatkového */
 .essay-table table {
   font-family: var(--font-text);
-  font-size: 0.97rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 .essay-table th {
@@ -1573,7 +1573,7 @@ html[data-theme='dark'] .essay-table td.essay-table__world {
 }
 .essay-prose .essay-table td.essay-table__world a {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   color: var(--color-ink);
   text-decoration: none;
@@ -1617,7 +1617,7 @@ html[data-theme='dark'] .essay-table td.essay-table__world {
   padding-left: 0.6rem;
   border-left: 3px solid var(--et-hue);
   font-family: var(--font-display);
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1678,7 +1678,7 @@ html[data-theme='dark'] .essay-triad tbody th {
     display: none;
   }
   .trail-cast__title {
-    font-size: 1.02rem;
+    font-size: 1rem;
   }
 }
 

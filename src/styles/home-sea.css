@@ -996,7 +996,7 @@ html.hs-intro .hs-beam {
   z-index: 3;
   translate: -50% 0;
   white-space: nowrap;
-  font-size: 0.98rem;
+  font-size: 1rem;
 }
 
 .hp-night:has(.hs-go) .hp-sea__caption--go {

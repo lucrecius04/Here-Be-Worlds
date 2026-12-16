@@ -831,7 +831,7 @@ html[data-theme='dark'] .hp-essay__img img {
   margin: 0 0 1.375rem;
   max-width: 38ch;
   font-family: var(--font-text);
-  font-size: 1.3125rem;
+  font-size: 1.375rem;
   line-height: 1.5;
 }
 
@@ -1958,14 +1958,14 @@ html[data-theme='dark'] .hp-journey__img img {
 .hp-day,
 .hp-today .hp-riddle {
   padding: 1.5rem 1.75rem 1.6rem;
-  background: color-mix(in srgb, var(--color-tile) 55%, #ffffff);
+  background: var(--desk-light);
   border: 1px solid color-mix(in srgb, var(--color-ink) 16%, var(--color-paper));
   border-top: 3px solid var(--color-gold-ink);
 }
 
 html[data-theme='dark'] .hp-day,
 html[data-theme='dark'] .hp-today .hp-riddle {
-  background: color-mix(in srgb, var(--color-band) 82%, #4a6190);
+  background: var(--desk-light);
   border-color: color-mix(in srgb, var(--color-ink) 22%, var(--color-band));
   border-top-color: var(--color-gold-ink);
 }
@@ -2253,7 +2253,7 @@ html[data-theme='dark'] .hp-news__list li {
 }
 
 .hp-news__name {
-  font: 600 1.4375rem/1.15 var(--font-display);
+  font: 600 1.5rem/1.15 var(--font-display);
   color: var(--color-ink);
   text-decoration: none;
   text-wrap: balance;
@@ -2306,7 +2306,7 @@ html[data-theme='dark'] .hp-shelf__row {
 }
 
 .hp-shelf__name {
-  font: 600 1.4375rem/1.15 var(--font-display);
+  font: 600 1.5rem/1.15 var(--font-display);
   color: var(--hue);
   text-decoration: none;
 }
@@ -2423,13 +2423,13 @@ html[data-theme='dark'] .hp-shelf__row {
 .compass__pick {
   max-width: 32rem;
   padding: 1rem 1.2rem 1.1rem;
-  background: color-mix(in srgb, var(--color-tile) 55%, #ffffff);
+  background: var(--desk-light);
   border: 1px solid color-mix(in srgb, var(--color-ink) 16%, var(--color-paper));
   border-top: 3px solid var(--color-gold-ink);
 }
 
 html[data-theme='dark'] .compass__pick {
-  background: color-mix(in srgb, var(--color-band) 82%, #4a6190);
+  background: var(--desk-light);
   border-color: color-mix(in srgb, var(--color-ink) 22%, var(--color-band));
 }
 
@@ -2849,7 +2849,7 @@ html[data-theme='dark'] .compass__pick {
 .hp-plan__name {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.45rem;
+  font-size: 1.5rem;
   line-height: 1.15;
   color: var(--color-ink);
   text-decoration: none;
@@ -3007,7 +3007,7 @@ html[data-theme='dark'] .compass__pick {
   padding: 0.5rem 0 0.35rem;
   background: #1f2a47;
   border: 1px solid rgb(236 232 224 / 0.22);
-  border-top: 2px solid var(--mark-glow);
+  border-top: 3px solid var(--mark-glow);
   color: #f4f2ee;
 }
 
@@ -3283,7 +3283,7 @@ html[data-theme='dark'] .hp-find__list {
 
 .hp-today .hp-mystery__prompt {
   margin-bottom: 0.75rem;
-  font-size: 1.4375rem;
+  font-size: 1.5rem;
 }
 
 .hp-today .hp-mystery__clue {
@@ -3701,7 +3701,7 @@ html[data-theme='dark'] .hp-find__list {
 
   .hp-day__core {
     margin-bottom: 0.9rem;
-    font-size: 1.1rem;
+    font-size: 1.125rem;
     line-height: 1.45;
   }
 
@@ -3818,7 +3818,7 @@ html[data-theme='dark'] .hp-find__list {
   }
 
   .hp-news__name {
-    font-size: 1.1rem;
+    font-size: 1.125rem;
     line-height: 1.25;
   }
 
@@ -3862,7 +3862,7 @@ html[data-theme='dark'] .hp-find__list {
 
 .hp-cover__lead {
   margin: 1rem 0 0;
-  font: 400 1.2rem/1.5 var(--font-text);
+  font: 400 1.1875rem/1.5 var(--font-text);
   color: var(--color-night-soft);
   max-width: 34rem;
 }
@@ -3919,7 +3919,7 @@ html[data-theme='dark'] .hp-find__list {
 
   .hp-cover__lead {
     margin-top: 0.7rem;
-    font-size: 1.02rem;
+    font-size: 1rem;
   }
 
   .hp-cover--c {
@@ -3933,7 +3933,7 @@ html[data-theme='dark'] .hp-find__list {
    tam se řádek neukazuje. */
 .hp-liveline {
   margin: 1.1rem 0 0;
-  font: italic 400 1.02rem/1.5 var(--font-text);
+  font: italic 400 1rem/1.5 var(--font-text);
   color: rgb(244 242 238 / 0.72);
   text-wrap: balance;
 }
@@ -3978,7 +3978,7 @@ html[data-theme='dark'] .hp-find__list {
   .hp-cover .hp-liveline {
     max-width: none;
     margin-top: 0.85rem;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     line-height: 1.45;
     text-wrap: balance;
   }
@@ -4016,7 +4016,7 @@ html[data-theme='dark'] .hp-find__list {
 }
 
 .hp-cover--c .hp-find__input {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
 }
 
 .hp-cover--c .hp-find__glass {
@@ -4032,7 +4032,7 @@ html[data-theme='dark'] .hp-find__list {
 
 @media (max-width: 720px) {
   .hp-cover--c .hp-find__input {
-    font-size: 1.15rem;
+    font-size: 1.125rem;
   }
 
   .hp-cover__links {
@@ -4040,7 +4040,7 @@ html[data-theme='dark'] .hp-find__list {
   }
 
   .hp-cover__links > * {
-    font-size: 0.88rem;
+    font-size: 0.875rem;
     white-space: nowrap;
   }
 }
@@ -4075,7 +4075,7 @@ html[data-theme='dark'] .hp-find__list {
 .hp-today-sec > .hp-journeys {
   margin: 0 0 2rem;
   padding: 1.6rem 1.9rem 1.75rem;
-  background: color-mix(in srgb, var(--color-tile) 55%, #ffffff);
+  background: var(--desk-light);
   border: 1px solid color-mix(in srgb, var(--color-ink) 16%, var(--color-paper));
   border-top: 3px solid var(--color-gold-ink);
   box-shadow: none;
@@ -4083,7 +4083,7 @@ html[data-theme='dark'] .hp-find__list {
 }
 
 html[data-theme='dark'] .hp-today-sec > .hp-journeys {
-  background: color-mix(in srgb, var(--color-band) 82%, #4a6190);
+  background: var(--desk-light);
   border-color: color-mix(in srgb, var(--color-ink) 22%, var(--color-band));
   border-top-color: var(--color-gold-ink);
 }
@@ -4297,7 +4297,7 @@ html[data-theme='dark'] .hp-today-sec .hp-day {
 @media (max-width: 720px) {
   .hp-part,
   .hp-journeys__kicker > span:first-of-type {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
 
   .hp-today-sec .hp-day__art {
@@ -4323,7 +4323,7 @@ html[data-theme='dark'] .hp-today-sec .hp-day {
    Větší otázka hádanky; týden s kroužky na vlastním papírovém proužku uvnitř tónované desky; u Novinek
    lákavý text pod názvem. */
 .hp-today .hp-mystery__prompt {
-  font-size: 1.95rem;
+  font-size: 2rem;
   line-height: 1.15;
 }
 
@@ -4331,7 +4331,7 @@ html[data-theme='dark'] .hp-today-sec .hp-day {
   padding: 0.55rem 0.6rem 0.25rem;
   background: var(--color-paper);
   border: 0;
-  border-top: 2px solid var(--color-ink);
+  border-top: 3px solid var(--color-ink);
 }
 
 html[data-theme='dark'] .hp-today .hp-mystery__days {
@@ -4372,7 +4372,7 @@ html[data-theme='dark'] .hp-today .hp-mystery__days {
 
 .hp-divide__date {
   flex: none;
-  font: italic 400 1.3rem/1.2 var(--font-display);
+  font: italic 400 1.25rem/1.2 var(--font-display);
   color: var(--color-ink-muted);
 }
 

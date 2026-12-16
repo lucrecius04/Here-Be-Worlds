@@ -336,7 +336,7 @@
   border: 0;
   background: none;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--sc-ink);
   text-align: left;
   cursor: pointer;
@@ -407,7 +407,7 @@
   border: 0;
   background: none;
   padding: 0 0.3rem;
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   line-height: 1;
   color: var(--sc-muted);
   cursor: pointer;
@@ -1015,7 +1015,7 @@
   border: 0;
   background: none;
   font-family: var(--font-sans);
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   line-height: 1;
   color: var(--sc-ink);
   cursor: pointer;
@@ -1120,7 +1120,7 @@
   height: 2rem;
   border: 0;
   background: none;
-  font-size: 1.35rem;
+  font-size: 1.375rem;
   line-height: 1;
   color: var(--sc-muted);
   cursor: pointer;
@@ -1143,7 +1143,7 @@
 .sc-card__title {
   margin: 0 0 0.65rem;
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: 1.625rem;
   font-weight: 600;
   line-height: 1.12;
   color: var(--sc-ink);
@@ -1611,7 +1611,7 @@
   }
 
   .sc-card__title {
-    font-size: 1.4rem;
+    font-size: 1.375rem;
     margin-bottom: 0.4rem;
   }
 
@@ -1848,7 +1848,7 @@
   padding: 0 0.35rem;
   border: 0;
   background: none;
-  font-size: 1.35rem;
+  font-size: 1.375rem;
   line-height: 1;
   color: var(--sc-muted);
   cursor: pointer;
@@ -1970,7 +1970,7 @@
 .sc-log__title {
   margin: 0 0 0.55rem;
   font-family: var(--font-display);
-  font-size: 1.85rem;
+  font-size: 1.875rem;
   font-weight: 600;
   line-height: 1.06;
   color: var(--sc-ink);
@@ -1979,7 +1979,7 @@
 .sc-log__island {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: 1.625rem;
   font-weight: 600;
   line-height: 1.1;
   color: var(--sc-ink);
@@ -2273,7 +2273,7 @@ html[data-theme='dark'] .sc-log__img--dark {
   border: 1px solid var(--color-line);
   background: none;
   color: var(--sc-ink);
-  font-size: 1.2rem;
+  font-size: 1.1875rem;
 }
 
 .sc-log__next {
@@ -2369,7 +2369,7 @@ html[data-theme='dark'] .sc-log__img--dark {
   }
 
   .sc-log__island {
-    font-size: 1.4rem;
+    font-size: 1.375rem;
   }
 
   .sc-log__nav {
@@ -2618,11 +2618,11 @@ html.sc-locked body {
 }
 
 .sc-frame.is-short .sc-log__title {
-  font-size: 1.35rem;
+  font-size: 1.375rem;
 }
 
 .sc-frame.is-short .sc-log__island {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
 }
 
 .sc-frame.is-short .sc-log__vignette,
@@ -5938,7 +5938,7 @@ html.sc-locked body {
 .sc-card__views-label,
 .sc-legend__sub,
 .sc-poster__label {
-  font-size: 0.9075rem;
+  font-size: 0.9375rem;
 }
 
 .sc-lens-group__label,
@@ -5951,13 +5951,13 @@ html.sc-locked body {
 .sc-wnote__when dt,
 .sc-card__hub-go,
 .sc-lens-pick__head {
-  font-size: 0.825rem;
+  font-size: 0.8125rem;
 }
 
 .sc-key__beacon-k,
 .sc-voyages__kicker,
 .sc-key__guide-k {
-  font-size: 0.8712rem;
+  font-size: 0.875rem;
 }
 
 .sc-wnote__src {
@@ -6008,7 +6008,7 @@ html.sc-locked body {
   display: block;
   margin: 0.45rem 0.3rem 0.15rem;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--sc-ink);
   text-decoration: none;

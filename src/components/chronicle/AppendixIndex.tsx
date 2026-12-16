@@ -347,12 +347,37 @@ function EntryBody({ entry }: { entry: IndexEntry }) {
  * heslo Fraunces, výklad Source Serif; díla jako řada s rokem vydání vlevo. Každé heslo má kotvu
  * (`heslo-…`), na kterou mohou vést odkazy z karty světa a z kroniky.
  */
+/** Na telefonu napoprvé dvanáct hesel oddílu (jen u oddílů nad šestnáct hesel) (2026-12-16, rozbor jednotnosti F); hledání a odkaz na heslo oddíl rozbalí. */
+const PHONE_FIRST = 12;
+
 export function IndexTable({ data }: { data: IndexTableData }) {
   const { q } = useAppendixQuery();
+  const locale = useLocale();
   const shown = q ? data.entries.filter((e) => matchesQuery(e.search, q)) : data.entries;
+  const listRef = useRef<HTMLElement | null>(null);
+  const [all, setAll] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const at = id ? data.entries.findIndex((e) => e.id === id) : -1;
+    return at >= PHONE_FIRST;
+  });
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const open = () => setAll(true);
+    el.addEventListener('hbw:ix-open', open);
+    return () => el.removeEventListener('hbw:ix-open', open);
+  }, []);
+  const clipped = !all && !q && data.entries.length > PHONE_FIRST + 4;
+  const more = clipped ? (
+    <button type="button" className="ix-more" onClick={() => setAll(true)}>
+      {locale === 'cs' ? `Ukázat všech ${data.entries.length} ${entriesWord(data.entries.length, locale)}` : `Show all ${data.entries.length} entries`}
+    </button>
+  ) : null;
   if (data.layout === 'works') {
     return (
-      <ol className="ix-works">
+      <>
+      <ol ref={(n) => { listRef.current = n; }} className={`ix-works${clipped ? ' is-clipped' : ''}`}>
         {data.entries.map((e) => (
           <li key={e.id} id={e.id} className={`ix-work${shown.includes(e) ? '' : ' is-hidden'}`}>
             <span className={`ix-work__year${/^\d{4}$/.test(e.year ?? '') ? '' : ' is-loose'}`}>{e.year}</span>
@@ -366,10 +391,13 @@ export function IndexTable({ data }: { data: IndexTableData }) {
           </li>
         ))}
       </ol>
+      {more}
+      </>
     );
   }
   return (
-    <ul className={`ix-list${data.entries.length < 4 ? ' is-short' : ''}`}>
+    <>
+    <ul ref={(n) => { listRef.current = n; }} className={`ix-list${data.entries.length < 4 ? ' is-short' : ''}${clipped ? ' is-clipped' : ''}`}>
       {data.entries.map((e) => (
         <li key={e.id} id={e.id} className={`ix-entry${shown.includes(e) ? '' : ' is-hidden'}`}>
           <p className="ix-term">
@@ -381,5 +409,7 @@ export function IndexTable({ data }: { data: IndexTableData }) {
         </li>
       ))}
     </ul>
+    {more}
+    </>
   );
 }
