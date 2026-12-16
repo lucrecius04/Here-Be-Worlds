@@ -469,7 +469,10 @@
 
 @media (max-width: 900px), (max-height: 540px) and (pointer: coarse) {
   .chronicle-layout {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): sbalený obsah ukazuje název oddílu, který čteš, na jednom řádku; s prostým 1fr
+       dlouhý název („4. Nosná mezera (co zůstává otevřené a výklady)“) rozšířil sloupec za okraj
+       telefonu a text se vpravo uřízl (2026-12-16). */
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
     overflow: auto;
   }
