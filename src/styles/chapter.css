@@ -1192,35 +1192,49 @@ html[data-theme='dark'] .ch-nb__key i {
   display: none;
 }
 
-/* V1 · Světy jako Obrazy a Rejstřík */
+/* V1 · Světy jako Obrazy a Rejstřík; od 2026-12-16 přepínač jako všude jinde: podtržená volba, bez rámečků */
 .ch-view {
   display: inline-flex;
-  gap: 0;
+  gap: 1.1rem;
   margin-left: auto;
   align-self: center;
-  border: 1px solid color-mix(in srgb, var(--color-ink) 30%, transparent);
 }
 
 .ch-view button {
-  padding: 0.3rem 0.8rem;
+  padding: 0.15rem 0 0.2rem;
   border: 0;
+  border-bottom: 2px solid transparent;
   background: none;
-  font: 500 0.875rem var(--font-sans);
+  font: 500 0.9375rem var(--font-sans);
   color: var(--color-ink-muted);
   cursor: pointer;
 }
 
-.ch-view button + button {
-  border-left: 1px solid color-mix(in srgb, var(--color-ink) 30%, transparent);
-}
-
 .ch-view button.is-on {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  border-bottom-color: currentColor;
+  color: var(--color-ink);
 }
 
-.ch-worlds.is-auto .ch-view__images {
-  background: none;
+.ch-view button:hover,
+.ch-view button:focus-visible {
+  color: var(--color-ink);
+}
+
+.ch-view.is-auto .ch-view__images {
+  border-bottom-color: currentColor;
+  color: var(--color-ink);
+}
+
+@media (max-width: 760px) {
+  .ch-view.is-auto .ch-view__images {
+    border-bottom-color: transparent;
+    color: var(--color-ink-muted);
+  }
+
+  .ch-view.is-auto .ch-view__index {
+    border-bottom-color: currentColor;
+    color: var(--color-ink);
+  }
 }
 
 .ch-rows {

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AtlasOnward from '../../components/i18n/AtlasOnward';
 import NotesPage, { type NoteValue, type NoteTypeGroup } from '../../components/notes/NotesPage';
 import { NARR_RINGS } from '../../lib/narrative-taxonomy';
 import { worlds, chapters, themeTaxonomy } from '../../lib/worlds';
@@ -92,4 +93,14 @@ const hues = Object.fromEntries(chapters.map((c) => [c.id, c.accent]));
   description="Co znamenají pojmy, značky a stupnice atlasu Here Be Worlds: souřadnice, triáda, charakter světa, Hlubina času, poetika, příbuznost a Moře světů."
 >
   <NotesPage client:load base={base} rings={rings} values={values} typeGroups={typeGroups} index={index} hues={hues} />
+  <AtlasOnward
+    client:visible
+    base={base}
+    current="/notes/"
+    links={[
+      { to: '/anatomie-herniho-lore/', cs: 'Anatomie herního lore', en: 'Anatomy of game lore' },
+      { to: '/teoreticke-zazemi/', cs: 'Teoretické zázemí', en: 'Theoretical background' },
+      { to: '/about/', cs: 'O atlasu', en: 'About the atlas' },
+    ]}
+  />
 </BaseLayout>

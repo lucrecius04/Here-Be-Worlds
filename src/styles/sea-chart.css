@@ -103,19 +103,9 @@
   border-bottom: 1px dotted currentColor;
 }
 
-.sc-head__guide-arrow {
-  color: var(--sc-gold);
-  transition: transform 0.25s ease;
-}
-
 .sc-head__guide button:hover .sc-head__guide-rose,
 .sc-head__guide button:focus-visible .sc-head__guide-rose {
   transform: rotate(-22deg);
-}
-
-.sc-head__guide button:hover .sc-head__guide-arrow,
-.sc-head__guide button:focus-visible .sc-head__guide-arrow {
-  transform: translateX(0.25rem);
 }
 
 /* ---------- lišta: kraje a hledání ---------- */
@@ -293,31 +283,6 @@
   stroke-width: 1.25;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.sc-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0 0.4rem;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  color: var(--sc-muted);
-  cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
-}
-
-.sc-tab:hover,
-.sc-tab:focus-visible {
-  color: var(--sc-ink);
-}
-
-.sc-tab.is-active {
-  color: var(--sc-ink);
-  border-bottom-color: var(--hue, var(--sc-ink));
 }
 
 .sc-tab__dot {
@@ -725,27 +690,7 @@
   stop-color: var(--sc-chart);
 }
 
-.sc-fog__veil {
-  fill: url(#sc-fog-veil);
-}
-
-.sc-fog--thinning .sc-fog__veil {
-  fill-opacity: 0.86;
-}
-
-.sc-fog--wisps .sc-fog__veil {
-  fill-opacity: 0.7;
-}
-
 /* nezmapované pobřeží: tečkovaná linka v barvě archetypu */
-.sc-fog__shore {
-  fill: none;
-  stroke: var(--hue);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-dasharray: 0.01 3.6;
-  vector-effect: non-scaling-stroke;
-}
 
 .sc-hit {
   fill: transparent;
@@ -1551,12 +1496,6 @@
 .lg-myth {
   stroke-width: 1.3;
   stroke-dasharray: 0.01 3;
-}
-
-.lg-shore {
-  fill: none;
-  stroke: var(--sc-ink);
-  stroke-width: 1;
 }
 
 .lg-anchor {
@@ -2757,8 +2696,7 @@ html.sc-locked body {
 .sg-line,
 .sg-hair,
 .sg-reef,
-.sg-seal__ring,
-.sg-seal__ribbon {
+.sg-seal__ring {
   vector-effect: non-scaling-stroke;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -2806,12 +2744,6 @@ html.sc-locked body {
   stroke: var(--sc-chart);
   stroke-width: 0.8;
   stroke-opacity: 0.8;
-}
-
-.sg-seal__ribbon {
-  fill: none;
-  stroke: var(--hue, var(--sc-ink));
-  stroke-width: 1.6;
 }
 
 .sg-reef {
@@ -2897,42 +2829,10 @@ html.sc-locked body {
 }
 
 /* otevřeno výkladu: další obrysy, jak je zakreslili jiní kartografové */
-.sc-fog__alt {
-  fill: none;
-  stroke: var(--hue);
-  stroke-width: 1;
-  stroke-linecap: round;
-  stroke-dasharray: 3 2.6;
-  stroke-opacity: 0.55;
-  vector-effect: non-scaling-stroke;
-}
-
-.sc-fog--otevreno-vykladu .sc-fog__veil {
-  fill-opacity: 0.72;
-}
-
-.sc-fog--ceka-na-pokracovani .sc-fog__veil {
-  fill-opacity: 0.86;
-}
 
 /* ---------- mořské proudy ---------- */
 .sc-current {
   pointer-events: none;
-}
-
-.sc-current__band {
-  fill: none;
-  stroke: color-mix(in srgb, var(--sc-ink) 7%, transparent);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.sc-current__line {
-  fill: none;
-  stroke: var(--sc-muted);
-  stroke-width: 0.8;
-  stroke-dasharray: 7 4;
-  opacity: 0.7;
 }
 
 .sc-current__guide {
@@ -2974,10 +2874,6 @@ html.sc-locked body {
   40% {
     opacity: 0.9;
   }
-}
-
-.sc-current-pick select {
-  max-width: 14rem;
 }
 
 /* ---------- karta: podnebí a dominanta ---------- */
@@ -3025,14 +2921,6 @@ html.sc-locked body {
 .sc-legend .sg-fill,
 .sc-legend .sg-fill.sg-line {
   fill: var(--color-tile);
-}
-
-.lg-alt {
-  fill: none;
-  stroke: var(--sc-ink);
-  stroke-width: 1;
-  stroke-dasharray: 2.6 2.2;
-  opacity: 0.6;
 }
 
 .lg-current-band {
@@ -3202,11 +3090,6 @@ html.sc-locked body {
   fill: #dfe4ee;
 }
 
-.sc-marks .sc-fog__shore,
-.sc-marks .sc-fog__alt {
-  stroke: var(--sc-ink);
-}
-
 .sc-marks .sg-mystery {
   opacity: 1;
 }
@@ -3267,13 +3150,6 @@ html.sc-locked body {
 .sc-key .lg-rim .lg-rim__dash {
   stroke-width: 0.7;
   stroke-dasharray: 2.2 1;
-}
-
-.sc-key .lg-orb {
-  fill: none;
-  stroke: var(--hue);
-  stroke-width: 1.2;
-  stroke-dasharray: 3.2 1.6;
 }
 
 .sg-void {
@@ -3519,7 +3395,6 @@ html.sc-locked body {
   fill: var(--tone);
 }
 
-.sc-key li.is-toned .lg-alt,
 .sc-key li.is-toned .lg-myth {
   stroke: var(--tone);
 }
@@ -3597,7 +3472,6 @@ html.sc-locked body {
 /* výběry na Moři bez šipky prohlížeče (ta se v tmavém motivu pod kurzorem rozsvítí světlým polem) a se
    stejnou tenkou šipkou jako katalog a putování (2026-12-01, majitel) */
 .sc-voyage-pick__btn,
-.sc-current-pick select,
 .sc-key__pick select {
   appearance: none;
   background-color: transparent;
@@ -3640,14 +3514,6 @@ html.sc-locked body {
 .sc-flow-steps button:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.2em;
-}
-
-.lg-lens {
-  fill: none;
-  stroke: var(--sc-ink);
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 /* ---------- okno u ostrova: odpověď pohledu ---------- */
@@ -5949,8 +5815,7 @@ html.sc-locked body {
   fill: var(--sc-ink);
 }
 
-.sc-poster__kicker--soft,
-.sc-poster__url {
+.sc-poster__kicker--soft {
   fill: var(--sc-muted);
 }
 
@@ -5980,13 +5845,6 @@ html.sc-locked body {
   stroke-linecap: round;
   stroke-dasharray: 0.01 4.4;
   stroke-opacity: 0.7;
-}
-
-.sc-poster__url {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  text-anchor: end;
 }
 
 /* tisk: jen plakát přes celou stránku na šířku (print.css přepne na světlý motiv) */
@@ -6023,7 +5881,6 @@ html.sc-locked body {
     margin: 0 auto;
   }
 }
-
 
 /* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
    Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */

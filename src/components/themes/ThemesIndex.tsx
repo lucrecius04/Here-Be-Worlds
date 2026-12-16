@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import type { LocalizedString } from '../../schemas/world';
 import { countWord, t, uiT, worldsCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -199,19 +200,24 @@ export default function ThemesIndex({ base, themes, matrix, together, chapters, 
       </header>
 
       <section className="th-section th-register-wrap" aria-labelledby="th-all">
-        <h2 className="th-section__title th-band is-night" id="th-all">
-          {uiT('themesPage.allTitle', locale).replace('{n}', String(themes.length))}
-          <span className="th-band__tools" role="group" aria-label={uiT('themesPage.sort', locale)}>
-            <span className="th-sort__label" aria-hidden="true">
-              {uiT('themesPage.sort', locale)}
+        <NightChapter
+          titleId="th-all"
+          title={uiT('themesPage.allTitle', locale).replace('{n}', String(themes.length))}
+          side={
+            <>
+            <span className="th-band__tools" role="group" aria-label={uiT('themesPage.sort', locale)}>
+              <span className="th-sort__label" aria-hidden="true">
+                {uiT('themesPage.sort', locale)}
+              </span>
+              {(['alpha', 'count'] as const).map((key) => (
+                <button key={key} type="button" aria-pressed={sort === key} onClick={() => setSort(key)}>
+                  {uiT(key === 'alpha' ? 'themesPage.sortAlpha' : 'themesPage.sortCount', locale)}
+                </button>
+              ))}
             </span>
-            {(['alpha', 'count'] as const).map((key) => (
-              <button key={key} type="button" aria-pressed={sort === key} onClick={() => setSort(key)}>
-                {uiT(key === 'alpha' ? 'themesPage.sortAlpha' : 'themesPage.sortCount', locale)}
-              </button>
-            ))}
-          </span>
-        </h2>
+            </>
+          }
+        />
 
         {/* klíč barev čtverečků: co která barva znamená (revize Témat 2026-12-12) */}
         <p className="th-key">
@@ -255,9 +261,10 @@ export default function ThemesIndex({ base, themes, matrix, together, chapters, 
       {/* Kde se témata potkávají, třetí podoba (2026-12-12, majitel: nápověda stále vidět, výpis dvojice vedle mřížky,
           přeskládat): vlevo mřížka, vpravo legenda a pod ní dvojice pod kurzorem; pod tím Drží se spolu a Míjejí se */}
       <section className="th-section th-matrix" aria-labelledby="th-matrix">
-        <h2 className="th-section__title th-band is-night" id="th-matrix">
-          {uiT('themesPage.matrixTitle', locale)}
-        </h2>
+        <NightChapter
+          titleId="th-matrix"
+          title={uiT('themesPage.matrixTitle', locale)}
+        />
         <div className="th-matrix__layout" ref={matrixRef}>
           <div className="th-matrix__wrap">
             <table ref={tableRef} className={`th-matrix__table${cell ? ' has-focus' : ''}`} onMouseLeave={() => setCell(null)}>

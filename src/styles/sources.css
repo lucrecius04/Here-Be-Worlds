@@ -754,30 +754,6 @@
 /* ═════════ Druhé kolo vzhledu (2026-12-14, majitel: celá jména, hezčí odkazy, nadpisy a prokliky do putování) ═════════ */
 
 /* znaky oblastí */
-.src-mark {
-  display: block;
-  width: 100%;
-  height: auto;
-  color: var(--color-ink);
-}
-
-.src-band__mark {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.src-band__mark .src-mark {
-  width: 6.5rem;
-}
-
-.src-band__count {
-  font-family: var(--font-label);
-  font-style: italic;
-  font-size: 0.875rem;
-  color: var(--color-ink-muted);
-}
 
 /* tabule oblastí: znak, název, počet; celá dlaždice ožije pod kurzorem */
 .src-area {
@@ -793,10 +769,6 @@
   grid-template-columns: 3.4rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem;
-}
-
-.src-area__mark .src-mark {
-  width: 3.4rem;
 }
 
 .src-area__title {
@@ -991,13 +963,9 @@ html[data-theme='dark'] .src-trail img {
 }
 
 @media (max-width: 760px) {
-  .src-band__mark .src-mark {
-    width: 4.25rem;
-  }
+  
 
-  .src-band__count {
-    font-size: 0.8rem;
-  }
+  
 
   .src-row__term .notes-row__sub {
     margin-top: 0;
@@ -1074,14 +1042,9 @@ html[data-theme='dark'] .src-trail img {
   }
 
   /* kapitola: rozměry na telefonu (noc platí na všech šířkách, viz níž) */
-  .sources-page .notes-band.src-chapter {
-    margin: 1.25rem 0 1.25rem;
-    padding: 1.6rem 0 1.5rem;
-  }
+  
 
-  .sources-page .src-chapter .notes-band__title {
-    font-size: 1.85rem;
-  }
+  
 
   .sources-page .src-list {
     border-top: 0;
@@ -1140,9 +1103,7 @@ html[data-theme='dark'] .src-trail img {
     color: var(--color-night-soft);
   }
 
-  .sources-page .notes-band.is-night .src-band__count {
-    color: var(--color-night-kicker);
-  }
+  
 }
 
 /* ---------- Sbalený výklad na počítači (2026-12-14, majitel): dlouhé heslo ukáže začátek výkladu, zbytek po „Číst celé heslo“ ---------- */

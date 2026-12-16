@@ -594,8 +594,6 @@ html[data-theme='dark'] .world-card--page {
   color: var(--color-ink-muted);
 }
 
-
-
 /* Profil světa */
 
 .wc-axes__head {
@@ -674,7 +672,6 @@ html[data-theme='dark'] .world-card--page {
   }
 }
 
-
 /* Čím je svět charakteristický */
 
 .wc-signature {
@@ -719,14 +716,6 @@ html[data-theme='dark'] .world-card--page {
   position: relative;
   min-width: 0;
   padding: 1.375rem 0 1.625rem;
-}
-
-.wc-triad__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
 }
 
 .wc-triad__label {
@@ -1001,28 +990,6 @@ a.related-worlds__card:focus-visible .related-worlds__name {
 }
 
 /* ---------- Štítky témat (sdílené se srovnáním) ---------- */
-
-.theme-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
-}
-
-.theme-pill {
-  border: 1px solid var(--color-line);
-  padding: 0.25rem 0.7rem;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  background: transparent;
-  color: var(--color-ink);
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.theme-pill:hover {
-  border-color: var(--color-accent);
-}
 
 /* ---------- Záložka Putování ---------- */
 
@@ -1729,7 +1696,6 @@ html[data-theme='dark'] .wc-monster__world i {
   pointer-events: none;
 }
 
-
 @media (max-width: 720px) {
   .wp-actions {
     gap: 1.25rem;
@@ -1737,7 +1703,6 @@ html[data-theme='dark'] .wc-monster__world i {
   }
 
 }
-
 
 .wp-print-foot {
   display: none;
@@ -1938,16 +1903,6 @@ html[data-theme='dark'] .wc-monster__world i {
   left: 0;
   top: 50%;
   border-top: 1.5px dotted var(--hue);
-}
-
-.wd__cycle {
-  position: absolute;
-  right: -0.25rem;
-  top: -1.4rem;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--hue);
 }
 
 .wd__hit {
@@ -2576,8 +2531,6 @@ html[data-theme='dark'] .kin-row__dot {
   background: var(--wd-bg);
 }
 
-
-
 .wd .wd__present {
   border-color: var(--wd-bg);
 }
@@ -3041,7 +2994,6 @@ html[data-theme='dark'] .wc-image .world-image__dark {
     margin-top: calc(var(--wc-gap) + 1rem);
   }
 }
-
 
 /* ---------- Vlastní hlas (2026-12-07, rozbor „Jak poznat web od AI“) ----------
    Popisky polí kurzívou textového písma jako v atlasech a na mapách, s velkým písmenem jen na začátku.
@@ -4018,7 +3970,6 @@ html[data-theme='dark'] .world-card--page {
     color: var(--color-night-ink);
   }
 
-
   .world-card--page .wc-act--world,
   .world-card--page .world-page__pane-scroll > .wc-invite {
     margin-top: 0;
@@ -4132,7 +4083,6 @@ html[data-theme='dark'] .world-card--page {
   .world-card--page .kin-sea__self path {
     stroke: var(--color-night-kicker);
   }
-
 
   /* nadpisy bloků Brygadou se znakem tuší */
   .world-card--page .wc-axes__head .wc-label,
@@ -4329,5 +4279,24 @@ html[data-theme='dark'] .world-card--page {
   .wc-axis {
     grid-template-columns: 5.25rem minmax(0, 1fr) 5.25rem;
     gap: 0.6rem;
+  }
+}
+
+/* nadpis kapitoly stránky světa stejným stupněm jako noční kapitoly ostatních stránek (2026-12-16) */
+@media screen and (max-width: 720px) {
+  .world-card--page .wc-chapter__title {
+    font-size: 1.875rem;
+  }
+}
+
+/* Ikony jen u základních pojmů (2026-12-16, majitel: „ikony pryč, ať text není zahlcený, nechat jen ty základní“):
+   Profil světa, Triáda, Hlubina světa, Témata a podpis u Poetiky; Čím je svět charakteristický, Klíčoví aktéři,
+   Putování a Příbuzenstvo bez znaku. Stejné kresby nese Srovnání. */
+@media screen {
+  .world-card--page .wc-act--world > .wc-signature .wc-label::before,
+  .world-card--page .wc-lex:last-child .wc-label::before,
+  .world-card--page .wc-journeys .wc-h2::before,
+  .world-card--page .related-worlds .wc-h2::before {
+    content: none;
   }
 }

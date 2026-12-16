@@ -16,6 +16,7 @@ import HomeSea, { type HomeSeaData } from './HomeSea';
 import { FEATHER, HULL, WAVE, BOAT_TRANSFORM, WAVE_TRANSFORM, SAIL_VIEWBOX } from '../../lib/brand-mark';
 import type { TrailImage } from '../../lib/trail-images';
 import { ShipMark } from '../i18n/ShipMark';
+import { NightChapter } from '../i18n/NightChapter';
 import HeroFind from './HeroFind';
 import NewsSignup from './NewsSignup';
 
@@ -375,12 +376,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                 : '\u00a0'}
             </span>
           </div>
-          <div className="hp-chapter is-night">
-            <h2 className="hp-chapter__title" id="hp-today-title">
-              {uiT('home2.todayTitle', locale)}
-            </h2>
-            <p className="hp-chapter__sub">{uiT('home2.todaySub', locale)}</p>
-          </div>
+          <NightChapter titleId="hp-today-title" title={uiT('home2.todayTitle', locale)} sub={uiT('home2.todaySub', locale)} />
           {/* Putování dne je od 2026-12-15 v noci první deska kapitoly Dnes v atlasu (rozbor po úvodu C, majitel: ano);
               Putování dne a Svět dne jsou stejné desky ke čtení, hádanka je hra na tónované desce, Novinky tichý řádek. */}
           {featuredTrail ? (
@@ -523,15 +519,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
 
         {/* ---------- Zmapované světy: polička kreseb po archetypech ---------- */}
         <section className="hp-index" aria-labelledby="hp-index-title">
-          <div className="hp-chapter is-night">
-            <h2 className="hp-chapter__title" id="hp-index-title">
-              {uiT('home2.index', locale)}
-            </h2>
-            <p className="hp-chapter__sub">
-              {uiT('home2.indexSub', locale).replace('{n}', String(worlds.length))}
-            </p>
-
-          </div>
+          <NightChapter titleId="hp-index-title" title={uiT('home2.index', locale)} sub={uiT('home2.indexSub', locale).replace('{n}', String(worlds.length))} />
           {/* Kde začít: tři světy, které zná skoro každý (závěrečný rozbor titulní strany 2026-12-15) */}
           {startWorlds.length >= 2 ? (
             <p className="hp-start">
@@ -557,24 +545,14 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
 
         {/* ---------- Který svět je tvůj? ---------- */}
         <section className="hp-compass" aria-labelledby="hp-compass-title">
-          <div className="hp-chapter is-night">
-            <h2 className="hp-chapter__title" id="hp-compass-title">
-              {uiT('home2.compassTitle', locale)}
-            </h2>
-            <p className="hp-chapter__sub">{uiT('home.compassLead', locale)}</p>
-          </div>
+          <NightChapter titleId="hp-compass-title" title={uiT('home2.compassTitle', locale)} sub={uiT('home.compassLead', locale)} />
           <WorldCompass worlds={worlds} locale={locale} base={base} alwaysOpen bare />
         </section>
 
         {/* Plánek atlasu (rozbor titulní strany 2026-12-14): od 2026-12-15 v noci na konci nad esejí (majitel), od
             2026-12-16 jako vlastní noční kapitola (majitel: vypadal jako součást kompasu). */}
         <section className="hp-plan-sec" aria-labelledby="hp-plan-h">
-          <div className="hp-chapter is-night">
-            <h2 className="hp-chapter__title" id="hp-plan-h">
-              {uiT('home2.planTitle', locale)}
-            </h2>
-            <p className="hp-chapter__sub">{uiT('home2.planSub', locale)}</p>
-          </div>
+          <NightChapter titleId="hp-plan-h" title={uiT('home2.planTitle', locale)} sub={uiT('home2.planSub', locale)} />
           <div className="hp-plan">
           {/* Světy a Čtení napříč: dvě rovnocenné položky se stejnou podobou (2026-12-15, majitel: Atlas
               a Srovnání patří do stejného oddílu, tak ať nejsou každý jinak) */}

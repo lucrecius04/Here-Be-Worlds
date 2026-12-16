@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import { t, uiT, worldCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { DILEMMA_TYPES, SIN_TYPES, WORLD_TRIAD_TYPES } from '../../lib/triad-types';
@@ -80,9 +81,7 @@ export default function PairMap({ sorted, arch, title }: { sorted: TriadWorld[];
 
   return (
     <section className="tg-section tp-section" id={PAIRS_ID} aria-labelledby={`${PAIRS_ID}-h`}>
-      <h2 className="tg-section__title is-night" id={`${PAIRS_ID}-h`}>
-        {title}
-      </h2>
+      <NightChapter titleId={`${PAIRS_ID}-h`} title={title} />
       {best ? (
         <p className="tp-top">
           {fill(uiT('triads.pairsTop', locale), {

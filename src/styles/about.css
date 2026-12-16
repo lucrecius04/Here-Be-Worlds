@@ -101,20 +101,6 @@
   margin-top: 5rem;
 }
 
-.about-band {
-  margin: 0 0 1.75rem;
-  padding: 1.6rem 0 1.5rem;
-  border-top: 3px solid var(--color-ink);
-  background: var(--color-band);
-  box-shadow: 0 0 0 100vmax var(--color-band);
-  clip-path: inset(0 -100vmax);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-
 .about-chapter__lead {
   max-width: 44rem;
   margin: 0 0 2rem;
@@ -665,11 +651,7 @@ html:not([data-theme='dark']) .about-why__ship {
     margin-top: 3.25rem;
   }
 
-  .about-band {
-    padding: 1.1rem 0 1rem;
-    margin-bottom: 1.1rem;
-    font-size: 1.85rem;
-  }
+  
 
   .about-chapter__lead {
     font-size: 1.0625rem;

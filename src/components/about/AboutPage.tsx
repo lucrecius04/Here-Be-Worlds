@@ -5,6 +5,7 @@
  * čísla atlasu jako odkazy. Kapitoly mají stejný jazyk jako ostatní stránky (tónovaný pás přes celou šířku).
  */
 import { useState, type ReactNode } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import { uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
@@ -171,9 +172,10 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
       </div>
 
       <section className="about-chapter" id="jak-atlas-vznika" aria-labelledby="about-how">
-        <h2 className="about-band is-night" id="about-how">
-          {tr('about.howTitle')}
-        </h2>
+        <NightChapter
+          titleId="about-how"
+          title={tr('about.howTitle')}
+        />
         <p className="about-chapter__lead">{tr('about.howLead')}</p>
         <ol className="about-steps">
           {STEPS.map((n) => (
@@ -201,9 +203,10 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
       </section>
 
       <section className="about-chapter" id="co-v-atlasu-najdes" aria-labelledby="about-find">
-        <h2 className="about-band is-night" id="about-find">
-          {tr('about.findTitle')}
-        </h2>
+        <NightChapter
+          titleId="about-find"
+          title={tr('about.findTitle')}
+        />
         <p className="about-chapter__lead">{tr('about.findLead')}</p>
         <div className="about-find">
           <div className="about-sea">
@@ -237,9 +240,10 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
       </section>
 
       <section className="about-chapter" id="cim-atlas-nechce-byt" aria-labelledby="about-not">
-        <h2 className="about-band is-night" id="about-not">
-          {tr('about.notTitle')}
-        </h2>
+        <NightChapter
+          titleId="about-not"
+          title={tr('about.notTitle')}
+        />
         <dl className="about-not">
           {NOT_ITEMS.map((key) => {
             const [term, text] = tr(key).split('|');
@@ -271,9 +275,10 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
       </section>
 
       <section className="about-chapter" id="co-se-chysta" aria-labelledby="about-next">
-        <h2 className="about-band is-night" id="about-next">
-          {tr('about.nextTitle')}
-        </h2>
+        <NightChapter
+          titleId="about-next"
+          title={tr('about.nextTitle')}
+        />
         <div className="about-next">
           {next || nextReveal ? (
             <div className="about-next__soon">

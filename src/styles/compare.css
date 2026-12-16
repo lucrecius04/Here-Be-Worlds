@@ -20,9 +20,6 @@ html[data-theme='dark'] .cmp {
   background: color-mix(in srgb, var(--slot-hue) var(--cmp-wash), var(--color-paper));
 }
 
-
-
-
 /* --- mřížka: sloupec popisků + sloupce světů ------------------------------------- */
 
 .cmp-grid {
@@ -352,23 +349,6 @@ html[data-theme='dark'] .cmp-slot__option {
 
 .cmp-section {
   margin-top: 3.5rem;
-}
-
-.cmp-section__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--color-ink);
-}
-
-.cmp-section__title {
-  margin: 0;
-  font-size: 1.625rem;
-  font-weight: 600;
-  line-height: 1.2;
 }
 
 .cmp-section__tools {
@@ -733,25 +713,6 @@ html[data-theme='dark'] .cmp-slot__option {
   background: var(--color-ink);
 }
 
-.cmp-note {
-  max-width: 46rem;
-  margin: 1.1rem 0 0;
-  font-family: var(--font-text);
-  font-size: 1.0625rem;
-  font-style: italic;
-  line-height: 1.5;
-}
-
-.cmp-note__label {
-  margin-right: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-style: normal;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
 /* --- šest vláken příbuznosti (2026-11-27) --------------------------------------------------
    Každý pilíř je vlákno natažené mezi dvěma světy. Sílu shody nese tvar (žádné, tečkované,
    čárkované, tenké, silné), barva přechází z barvy jednoho světa do barvy druhého (jako linka
@@ -778,29 +739,6 @@ html[data-theme='dark'] .cmp-slot__option {
   min-height: 3.4rem;
   color: inherit;
   text-decoration: none;
-}
-
-.cmp-loom__ends {
-  min-height: 0;
-  padding-bottom: 0.35rem;
-}
-
-.cmp-loom__names {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.cmp-loom__names > span:last-child {
-  text-align: right;
-}
-
-.cmp-loom__names > span:last-child .cmp-mark {
-  margin: 0 0 0 0.45rem;
 }
 
 /* Podoba a Povaha jsou dva zřetelné bloky: silná linka nahoře, pod ní název trojice a její stupeň,
@@ -1201,7 +1139,6 @@ html[data-theme='dark'] .cmp-slot__option {
   transform: translate(calc(-50% + var(--shift, 0rem)), -50%) rotate(45deg);
 }
 
-
 /* --- témata jako mřížka --------------------------------------------------------------- */
 
 .cmp-themes .cmp-grid__label {
@@ -1358,11 +1295,6 @@ html[data-theme='dark'] .cmp-slot__option {
   transition: border-color 0.2s ease;
 }
 
-.cmp-go__arrow {
-  color: var(--slot-hue);
-  transition: transform 0.25s ease;
-}
-
 .cmp-go:hover .cmp-go__dot,
 .cmp-go:focus-visible .cmp-go__dot {
   transform: scale(1.35);
@@ -1374,11 +1306,6 @@ html[data-theme='dark'] .cmp-slot__option {
   border-bottom: 1px solid var(--slot-hue);
 }
 
-.cmp-go:hover .cmp-go__arrow,
-.cmp-go:focus-visible .cmp-go__arrow {
-  transform: translateX(0.25rem);
-}
-
 .cmp-go:focus-visible {
   outline: 1px solid var(--slot-hue);
   outline-offset: 0.25rem;
@@ -1386,8 +1313,7 @@ html[data-theme='dark'] .cmp-slot__option {
 
 @media (prefers-reduced-motion: reduce) {
   .cmp-go__dot,
-  .cmp-go__label,
-  .cmp-go__arrow {
+.cmp-go__label {
     transition: none;
   }
 }
@@ -1425,13 +1351,9 @@ html[data-theme='dark'] .cmp-slot__option {
     padding: 0.7rem 0 0.5rem;
   }
 
-  .cmp-loom__ends {
-    padding: 0 0 0.25rem;
-  }
+  
 
-  .cmp-loom__ends .cmp-thread__label {
-    display: none;
-  }
+  
 
   .cmp-loom__group {
     grid-template-columns: auto minmax(0, 1fr);
@@ -1503,7 +1425,6 @@ html[data-theme='dark'] .cmp-slot__option {
   .cmp-slot {
     padding-top: 0.75rem;
   }
-
 
   .cmp-slot__title {
     font-size: 1.3rem;
@@ -1632,7 +1553,6 @@ html[data-theme='dark'] .cmp-slot__option {
     text-align: right;
   }
 
-
   .cmp-themes .cmp-row {
     grid-template-columns: minmax(0, 1fr) repeat(var(--cmp-cols, 2), 2rem);
     align-items: center;
@@ -1729,11 +1649,6 @@ html[data-theme='dark'] .cmp-slot__option {
   padding-bottom: 1rem;
 }
 
-.cmp-top + * > .cmp-section.cmp-kin > .cmp-section__head {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-line);
-}
-
 /* předěl mezi srovnáním v kostce a podrobnostmi */
 .cmp-details {
   display: flex;
@@ -1780,11 +1695,6 @@ html[data-theme='dark'] .cmp-slot__option {
 /* první oddíl podrobností má hranici v předělu */
 .cmp-details + .cmp-section {
   margin-top: 2rem;
-}
-
-.cmp-details + .cmp-section > .cmp-section__head {
-  padding-top: 0;
-  border-top: 0;
 }
 
 /* --- Dávka 1 (2026-12-04): jména na koncích vláken, sloučené shody, Jen A · Společné · Jen B --- */
@@ -2285,7 +2195,6 @@ html[data-theme='dark'] .cmp-emblem__b {
   margin-top: 0;
 }
 
-
 /* --- prázdný stav: výběr světů jako hlavní věc, pod ním los ------------------------------ */
 
 .cmp-panel.is-start .cmp-slot {
@@ -2467,11 +2376,6 @@ html[data-theme='dark'] .cmp-emblem__b {
 /* --- Dávka 3 (2026-12-04): obrazy z dat – znak oddílu, Hlubina času, příšera, podpis, kresby, Moře ---------- */
 
 /* znak oddílu: malá kresba tuší před nadpisem */
-.cmp-section__title {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
 
 .cmp-icon {
   flex: none;
@@ -3699,7 +3603,6 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
   }
 }
 
-
 /* ---------- Vlastní hlas (2026-12-07, rozbor „Jak poznat web od AI“) ----------
    Popisky kurzívou textového písma, mono jen pro čísla. */
 .cmp-grid__label,
@@ -3707,7 +3610,6 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
 .cmp-slot__option-meta,
 .cmp-start__level,
 .cmp-start__why b,
-.cmp-note__label,
 .cmp-loom__group-name,
 .cmp-thread__name,
 .cmp-narr__ring,
@@ -3736,7 +3638,6 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
 .cmp-slot__option-meta,
 .cmp-start__level,
 .cmp-start__why b,
-.cmp-note__label,
 .cmp-thread__name,
 .cmp-narr__ring,
 .cmp-facts--prose .cmp-cell__who,
@@ -3831,25 +3732,11 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
    Nadpis každého oddílu je noční pás přes celou šířku jako kapitoly na ostatních stránkách;
    předěl Srovnání podrobně se skoky je ovládání, proto tónovaný pás. Jen na obrazovce. */
 @media screen {
-  .cmp-section__head.is-night,
-  .cmp-details + .cmp-section > .cmp-section__head.is-night {
-    margin-bottom: 1.75rem;
-    padding: 1.35rem 0 1.25rem;
-    border-top: 0;
-    background: var(--night-band);
-    box-shadow: 0 0 0 100vmax var(--night-band);
-    clip-path: inset(0 -100vmax);
-  }
+  
 
-  .cmp-section__head.is-night .cmp-section__title {
-    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-  }
+  
 
-  .cmp-section__head.is-night .cmp-icon {
-    width: 1.75rem;
-    height: 1.75rem;
-    stroke: var(--color-night-kicker);
-  }
+  
 
   .cmp-details {
     padding: 0.95rem 0;
@@ -3864,14 +3751,6 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
   }
 }
 
-@media screen and (max-width: 720px) {
-  .cmp-section__head.is-night,
-  .cmp-details + .cmp-section > .cmp-section__head.is-night {
-    margin-bottom: 1.25rem;
-    padding: 1.05rem 0 1rem;
-  }
-}
-
 /* 320 px: pětidílný pruh verdiktu se smí zalomit pod větu (2026-12-14) */
 .cmp-verdict__text {
   min-width: 0;
@@ -3881,5 +3760,20 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
 @media (max-width: 374px) {
   .cmp-ticks i {
     width: 0.9rem;
+  }
+}
+
+/* znak oddílu v noční kapitole: zlatou tuší jako znaky pojmů na stránce světa (2026-12-16) */
+.night-chapter__icon svg.cmp-icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+@media (max-width: 720px) {
+  .night-chapter__icon svg.cmp-icon {
+    width: 1.6rem;
+    height: 1.6rem;
   }
 }

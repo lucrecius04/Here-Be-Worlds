@@ -67,43 +67,8 @@
   padding: 0;
 }
 
-.chronicle-toc__item {
-  margin: 0 0 0.85rem;
-}
-
-.chronicle-toc__item a {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  color: var(--color-ink-muted);
-  text-decoration: none;
-  border-radius: var(--radius-sm);
-  padding: 0.1rem 0.15rem 0.1rem 0.55rem;
-  border-left: 2px solid transparent;
-}
-
-.chronicle-toc__book {
-  font-family: var(--font-sans);
-  font-size: 0.64rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: inherit;
-}
-
-.chronicle-toc__chapter {
-  font-family: var(--font-serif);
-  font-size: 0.98rem;
-  line-height: 1.28;
-  color: inherit;
-}
-
-.chronicle-toc a:hover,
-.chronicle-toc__link--active {
+.chronicle-toc a:hover {
   color: var(--hue, var(--color-accent));
-}
-
-.chronicle-toc__link--active {
-  border-left-color: var(--hue, var(--color-accent));
 }
 
 .chronicle-scroll {
@@ -125,31 +90,12 @@
   border-bottom: none;
 }
 
-.chronicle-cover__kicker {
-  font-family: var(--font-serif);
-  font-size: 1.38rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-  margin: 0 0 0.1rem;
-}
-
 .chronicle-cover__title {
   font-size: 3.15rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.08;
   margin: 0;
-}
-
-.chronicle-cover__tagline {
-  font-family: var(--font-serif);
-  font-size: 1.28rem;
-  font-style: italic;
-  font-weight: 500;
-  margin: 0;
-  color: var(--color-ink);
 }
 
 .chronicle-cover__range {
@@ -286,22 +232,6 @@
   width: 22%;
 }
 
-.world-chronicle-section {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-line);
-}
-
-.world-chronicle-section--embedded {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: none;
-  min-height: 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
 .chronicle-prose--body blockquote {
   border: none;
   margin: 1.4rem auto;
@@ -403,19 +333,6 @@
   text-wrap: balance;
 }
 
-.chronicle-caption {
-  text-align: center;
-  font-style: italic;
-  font-size: 0.92rem;
-  color: var(--color-ink-muted);
-  margin: 1.5rem auto 2rem;
-  text-indent: 0;
-}
-
-.chronicle-rule {
-  display: none;
-}
-
 .chronicle-prose--narrative p,
 .chronicle-prose--analysis p {
   text-align: justify;
@@ -429,7 +346,6 @@
 .chronicle-prose p.chronicle-italic,
 .chronicle-prose p.chronicle-epigraph,
 .chronicle-prose p.chronicle-book-label,
-.chronicle-prose p.chronicle-caption,
 .chronicle-prose--analysis p.chronicle-italic,
 .chronicle-prose--narrative p.chronicle-italic,
 .chronicle-prose--analysis p.chronicle-epigraph,
@@ -460,7 +376,6 @@
 
 .chronicle-italic,
 .chronicle-epigraph,
-.chronicle-caption,
 .chronicle-book-label,
 .chronicle-cover__spoiler {
   text-indent: 0;
@@ -577,10 +492,7 @@
     gap: 0.75rem;
   }
 
-  .chronicle-toc__item {
-    margin: 0;
-    min-width: 9rem;
-  }
+  
 
   .chronicle-scroll {
     overflow: visible;
@@ -720,43 +632,8 @@ html[data-theme='dark'] .chronicle-zoom img {
   border-right: none;
 }
 
-.chronicle-toc__item {
-  margin: 0 0 0.125rem;
-}
-
-.chronicle-toc__item a {
-  gap: 0.1rem;
-  padding: 0.4rem 0.25rem 0.4rem 0.625rem;
-  border-left: 2px solid var(--color-line);
-  border-radius: 0;
-}
-
-.chronicle-toc__book {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-}
-
-.chronicle-toc__chapter {
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
 .chronicle-toc a:hover {
   color: var(--color-ink);
-}
-
-.chronicle-toc__link--active,
-.chronicle-toc a.chronicle-toc__link--active {
-  color: var(--color-ink);
-  border-left-color: var(--hue, var(--color-accent));
-}
-
-.chronicle-toc__link--active .chronicle-toc__chapter {
-  font-weight: 700;
 }
 
 .chronicle-scroll {
@@ -775,15 +652,6 @@ html[data-theme='dark'] .chronicle-zoom img {
   max-width: 43rem;
 }
 
-.chronicle-cover__kicker {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--hue, var(--color-accent));
-}
-
 .chronicle-cover__title {
   font-size: clamp(2.5rem, 4.6vw, 4.25rem);
   line-height: 0.98;
@@ -796,7 +664,6 @@ html[data-theme='dark'] .chronicle-zoom img {
   font-size: 0.85rem;
 }
 
-.chronicle-cover__tagline,
 .chronicle-cover__range {
   margin: 0.25rem 0 0;
   font-family: var(--font-display);
@@ -2424,16 +2291,6 @@ a.mg-note__term:focus-visible span {
   padding: 2.1rem 2.5rem 0;
 }
 
-.ce__kicker {
-  margin: 0 0 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--hue, var(--color-accent));
-}
-
 .ce__title {
   margin: 0;
   font-family: var(--font-display);
@@ -2748,7 +2605,6 @@ html[data-theme='dark'] .ce__books li {
   }
 }
 
-
 /* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
    Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
 .chronicle-plate__label,
@@ -2759,7 +2615,6 @@ html[data-theme='dark'] .ce__books li {
 .an-note__emergent,
 .an-note__sig,
 .mg-note__kind,
-.ce__kicker,
 .ce__label,
 .ce__night-label {
   font-family: var(--font-label);
@@ -2792,10 +2647,6 @@ html[data-theme='dark'] .ce__books li {
 .an-note__emergent,
 .an-note__sig {
   font-size: 0.8712rem;
-}
-
-.ce__kicker {
-  font-size: 0.9504rem;
 }
 
 /* Iniciála (2026-12-08, Vlastní hlas): první odstavec každé knihy kroniky začíná velkým písmenem přes tři

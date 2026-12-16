@@ -43,14 +43,6 @@ html[data-theme='dark'] .ts-worlds li {
   aspect-ratio: 32 / 18;
 }
 
-.tg-glyph--inline {
-  display: inline-block;
-  width: 1.15em;
-  height: 1.15em;
-  margin-right: 0.35em;
-  vertical-align: -0.2em;
-}
-
 .tg-triad {
   display: block;
   flex: none;
@@ -110,14 +102,6 @@ html[data-theme='dark'] .ts-worlds li {
   stroke: var(--color-ink);
   stroke-width: 1;
   opacity: 0.55;
-}
-
-.tg-fig__dir path {
-  fill: none;
-  stroke: var(--color-ink);
-  stroke-width: 1.3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .tg-fig__vertex circle {
@@ -303,21 +287,6 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
 .tg-section {
   margin-top: 5rem;
   scroll-margin-top: var(--tg-scroll);
-}
-
-.tg-section__title {
-  margin: 0 0 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--color-ink);
-  font-family: var(--font-display);
-  font-size: clamp(2.3rem, 3.6vw, 3.2rem);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-
-.tg-section__title {
-  margin-bottom: 2rem;
 }
 
 /* ---------- Od viny k otázce: mřížka hřích × dilema ---------- */
@@ -618,16 +587,6 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
   margin-bottom: 0.6rem;
 }
 
-.tg-tile__glyph {
-  width: 2.1rem;
-  height: 2.1rem;
-}
-
-.tg-tile__glyph.is-wide {
-  height: 1.6rem;
-  margin-top: 0.25rem;
-}
-
 .tg-tile__n {
   font: 400 0.8125rem var(--font-mono);
   color: var(--color-ink-muted);
@@ -788,16 +747,6 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
   display: none;
 }
 
-.tg-glyph--head {
-  width: 3.2rem;
-  height: 3.2rem;
-  margin: 0;
-}
-
-.tg-glyph--head.is-wide {
-  height: 2.2rem;
-}
-
 .tg-type__kicker {
   margin: 0 0 0.3rem;
   font: var(--tg-label);
@@ -865,16 +814,6 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
 }
 
 /* mosty: příšera, putování, nejvzdálenější dvojice */
-.tg-bridge {
-  display: grid;
-  gap: 0.2rem;
-}
-
-.tg-bridge__label {
-  font: var(--tg-label);
-  font-size: 0.875rem;
-  color: var(--color-ink-muted);
-}
 
 .tg-bridge__trails {
   list-style: none;
@@ -1047,26 +986,6 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
 }
 
 /* hraniční případy: vlastní skupina na konci typu s nadpisem, čárkovaná linka a tlumený text */
-.tg-alsohead {
-  grid-column: 1 / -1;
-  margin-top: 0.75rem;
-  padding-top: 1rem;
-  border-top: 1px dashed color-mix(in srgb, var(--color-ink) 45%, transparent);
-}
-
-.tg-alsohead__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-
-.tg-alsohead__note {
-  margin: 0.15rem 0 0;
-  font: var(--tg-label);
-  font-size: 0.875rem;
-  color: var(--color-ink-muted);
-}
 
 /* hraniční případ: čárkovaná linka a tlumený text */
 .tg-entry--also {
@@ -1292,12 +1211,6 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
 /* ---------- Mapa neznáma: rejstřík ---------- */
 .un-register {
   margin-top: 3rem;
-}
-
-.un-register__title {
-  margin: 0 0 0.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--color-line);
 }
 
 .un-item {
@@ -1732,27 +1645,11 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
     border-top: 1px solid var(--color-line);
   }
 
-  .tp-pair__path {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.3rem 0.5rem;
-    margin: 0 0 0.5rem;
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.25;
-  }
+  
 
-  .tp-pair__path .tg-typelink {
-    border-bottom: 0;
-  }
+  
 
-  .tp-pair__and {
-    font: var(--tg-label);
-    font-weight: 400;
-    color: var(--color-ink-muted);
-  }
+  
 
   .tp-legend {
     margin: 0 0 0.75rem;
@@ -1787,9 +1684,7 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
     display: none;
   }
 
-  .tg-section__title {
-    margin-bottom: 0.5rem;
-  }
+  
 
   .un-grid-wrap,
   .un-grid__kicker {
@@ -1800,9 +1695,7 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
     margin-top: 0;
   }
 
-  .un-register__title {
-    display: none;
-  }
+  
 
   /* typ jako řádek: znak, název, otázka a počet; klepnutí rozbalí mosty a světy */
   .tg-type {
@@ -1847,17 +1740,9 @@ html[data-theme='dark'] .tg-filter__btn[aria-pressed='true'] {
     outline-offset: 2px;
   }
 
-  .tg-glyph--head {
-    width: 2.1rem;
-    height: 2.1rem;
-    margin: 0;
-  }
+  
 
-  .tg-glyph--head.is-wide {
-    width: 2.25rem;
-    height: auto;
-    margin: 0;
-  }
+  
 
   .tg-type__kicker,
   .tg-type__desc {
@@ -2062,10 +1947,6 @@ html[data-theme='dark'] .tg-art img.has-ink {
 }
 
 /* znak u dlaždice s obrázkem jen drobně vedle počtu, obrázek nese typ */
-.tg-tiles.has-art .tg-tile__glyph {
-  width: 1.6rem;
-  height: 1.6rem;
-}
 
 .tg-tile a:hover .tg-art img {
   filter: url(#tg-art-tone) saturate(0.85) brightness(0.96);
@@ -2104,7 +1985,6 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
    Tři úrovně: kapitola = tónovaný pás přes celou šířku s počtem typů; typ = karta na vlastní ploše se čtverečkem
    + / −; otevřený typ = ohraničený celek s hlavou na tónu pásu, nadpisem Světy a tlačítkem Sbalit na konci.
    Na počítači zůstává vše beze změny (počet typů, nadpis Světy i Sbalit jsou schované). */
-.tg-section__sub,
 .tg-list__label,
 .tg-type__close {
   display: none;
@@ -2126,22 +2006,9 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     margin-top: 3rem;
   }
 
-  .tg-section__title {
-    margin: 0 calc(-1 * var(--gutter)) 1.1rem;
-    padding: 1.35rem var(--gutter) 1.15rem;
-    border-top: 3px solid var(--color-ink);
-    background-color: var(--color-band);
-    background-image: none;
-    font-size: 2.1rem;
-  }
+  
 
-  .tg-section__sub {
-    display: block;
-    margin-top: 0.35rem;
-    font: italic 400 0.9375rem/1.3 var(--font-label);
-    letter-spacing: 0;
-    color: var(--color-ink-muted);
-  }
+  
 
   /* typ: karta */
   .tg-type {
@@ -2456,16 +2323,9 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     text-decoration: none;
   }
 
-  .tp-pair__type .tg-glyph--inline {
-    flex: none;
-    width: 1.35rem;
-    height: 1.35rem;
-  }
+  
 
-  .tp-pair__type .tg-glyph--inline.is-wide {
-    width: 1.6rem;
-    height: auto;
-  }
+  
 
   .tp-pair .tp-names {
     display: flex;
@@ -2489,9 +2349,7 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     grid-template-columns: 3.4rem minmax(0, 1fr);
   }
 
-  .tg-type:not(.is-open) .tg-type__id.has-thumb .tg-glyph--head {
-    display: none;
-  }
+  
 
   .tg-type:not(.is-open) .tg-art--thumb {
     display: block;
@@ -2664,18 +2522,7 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     margin-top: 6rem;
   }
 
-  .tg-section__title {
-    display: flex;
-    align-items: baseline;
-    gap: 1.1rem;
-    margin: 0 0 2.5rem;
-    padding: 2.1rem 0 2rem;
-    border-top: 3px solid var(--color-ink);
-    background: var(--color-band);
-    box-shadow: 0 0 0 100vmax var(--color-band);
-    clip-path: inset(0 -100vmax);
-    font-size: clamp(2.6rem, 4vw, 3.6rem);
-  }
+  
 
   /* lepivý pruh zakryje pás kapitoly přes celou šířku okna, ne jen v šířce obsahu */
   .tg-sticky {
@@ -2683,12 +2530,7 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
     clip-path: inset(0 -100vmax);
   }
 
-  .tg-section__sub {
-    display: inline;
-    font: italic 400 1.0625rem/1.3 var(--font-label);
-    letter-spacing: 0;
-    color: var(--color-ink-muted);
-  }
+  
 
   /* karta typu vlevo: o trošku výraznější rám */
   .tg-type__head {
@@ -2965,21 +2807,6 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
 }
 
 /* ---------- Noční kapitoly (2026-12-14, majitel): nadpis kapitoly jako noční proužek, viz .is-night v layout.css ---------- */
-@media screen {
-  .tg-section__title.is-night {
-    border-top: 0;
-    background-color: var(--night-band);
-    box-shadow: 0 0 0 100vmax var(--night-band);
-    clip-path: inset(0 -100vmax);
-  }
-}
-
-@media screen and (min-width: 761px) {
-  .tg-section__title.is-night {
-    padding: 1.35rem 0 1.25rem;
-    font-size: clamp(2.2rem, 3.2vw, 2.9rem);
-  }
-}
 
 /* List triády světa: hlava jako noční titulní list (2026-12-14, jako list poetiky a průřez v Hlubině) */
 @media screen {

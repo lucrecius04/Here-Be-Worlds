@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AtlasOnward from '../../components/i18n/AtlasOnward';
 import NarrationPage, { dayList } from '../../components/narration/NarrationPage';
 import { NARR_FAMILIES, NARR_RINGS, NARR_TECHNIQUES, OWN_FROM, narrWorlds, narrChapters, familyCounts } from '../../lib/narrative-tools';
 import { narrPageTools, narrSamples, narrTechFacts } from '../../lib/narration-pages';
@@ -50,5 +51,15 @@ const dayIndex = featuredWorldIndex(dayList(narrPageTools, rings.map((r) => r.id
     samples={narrSamples}
     dayIndex={dayIndex}
     ringImages={ringImages}
+  />
+  <AtlasOnward
+    client:visible
+    base={base}
+    current="/poetika-svetu/"
+    links={[
+      { to: '/anatomie-herniho-lore/#poetika-svetu', cs: 'Poetika světů v Anatomii herního lore', en: 'Poetics in the Anatomy of game lore' },
+      { to: '/teoreticke-zazemi/#herni-vypraveni-sest-kruhu', cs: 'Šest kruhů v Teoretickém zázemí', en: 'Six circles in the Theoretical background' },
+      { to: '/notes/#poetika', cs: 'Co je poetika světa?', en: 'What are the poetics of a world?' },
+    ]}
   />
 </BaseLayout>

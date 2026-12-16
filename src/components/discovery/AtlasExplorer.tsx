@@ -10,6 +10,7 @@
  * - telefon: hledání a Upřesnit v lepivé liště, filtry jako list zespodu.
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import type { World } from '../../schemas/world';
 import type { LocalizedString } from '../../schemas/world';
 import { createWorldIndex, searchWorldIds } from '../../lib/search';
@@ -174,7 +175,7 @@ export default function AtlasExplorer({
       setDocked(box.bottom < head && Boolean(results && results.bottom > head + 120));
       // archetyp, jehož pás je poslední nad čárou pod lištou
       let cur = '';
-      for (const g of document.querySelectorAll<HTMLElement>('.atlas-chapter[data-chapter]')) {
+      for (const g of document.querySelectorAll<HTMLElement>('.night-chapter[data-chapter]')) {
         if (g.getBoundingClientRect().top < head + 90) cur = g.dataset.chapter ?? '';
       }
       setCurrentGroup(cur);
@@ -686,18 +687,18 @@ export default function AtlasExplorer({
               return (
                 <section className={`catalog-group${group.chapter ? '' : ' is-flat'}`} key={group.chapter?.id ?? 'all'} style={hue}>
                   {group.chapter ? (
-                    <header className="atlas-chapter is-night" id={`atlas-g-${group.chapter.id}`} data-chapter={group.chapter.id}>
-                      <h2 className="atlas-chapter__name">
+                    <NightChapter
+                      id={`atlas-g-${group.chapter.id}`}
+                      data={{ chapter: group.chapter.id }}
+                      hue={group.chapter.accent}
+                      title={
                         <a href={withBase(baseUrl, `/chapters/${group.chapter.id}/`)} title={uiT('atlasPage.chapterLink', locale).replace('{name}', t(group.chapter.title, locale))}>
                           {t(group.chapter.short ?? group.chapter.title, locale)}
                         </a>
-                      </h2>
-                      <span className="atlas-chapter__count">
-                        <span className="atlas-chapter__n">{group.worlds.length}</span>{' '}
-                        {worldCountLabel(group.worlds.length, locale).replace(/^\d+\s*/, '')}
-                      </span>
-                      <p className="atlas-chapter__thesis">{t(group.chapter.thesis, locale)}</p>
-                    </header>
+                      }
+                      count={worldCountLabel(group.worlds.length, locale)}
+                      sub={t(group.chapter.thesis, locale)}
+                    />
                   ) : null}
                   {shownView !== 'rejstrik' ? <div className="atlas-results__cards">{renderCards(group.worlds)}</div> : null}
                   {shownView !== 'obrazy' ? (

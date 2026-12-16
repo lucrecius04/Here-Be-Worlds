@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { agoMid, formatDuration, isRange, shareBucket } from '../../lib/deep-time';
 import type { Item } from './DeepIndex';
@@ -140,9 +141,10 @@ export default function PlayedShare({
         : `${formatDuration(w.sum.played, locale)} ${cs ? 'z' : 'of'} ${formatDuration(w.sum.deepest, locale)}`;
   return (
     <section className="dt-share" id="kus-dejin" aria-labelledby="dt-share-h">
-      <h2 className="dt-ours__title is-night" id="dt-share-h">
-        {uiT('deepTime.shareTitle', locale)}
-      </h2>
+      <NightChapter
+        titleId="dt-share-h"
+        title={uiT('deepTime.shareTitle', locale)}
+      />
       <div className="dt-share__bar">
         <p className="dt-share__key" aria-hidden="true">
           <span className="dt-share__k is-bar">{uiT('deepTime.shareKeyBar', locale)}</span>

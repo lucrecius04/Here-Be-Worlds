@@ -5,6 +5,7 @@
  * Data jsou stejná jako na mapě (polohy ze sea-chart.json, pobřeží ze semínka id, přístavy kvůli tvaru břehu).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AtlasOnward from '../../components/i18n/AtlasOnward';
 import SeaPoster from '../../components/seachart/SeaPoster';
 import { chapters } from '../../lib/worlds';
 import { kinWorlds as worlds } from '../../lib/kin-worlds';
@@ -83,6 +84,16 @@ const url = `${site.host}${base}/more-svetu/`;
       <SeaPoster islands={islands} regions={regions} rose={chart.rose as [number, number]} empty={chart.empty as [number, number]} stamp={stamp} url={url} />
     </figure>
   </div>
+  <AtlasOnward
+    client:visible
+    base={base}
+    current="/more-svetu/plakat/"
+    links={[
+      { to: '/more-svetu/', cs: 'Moře světů', en: 'Sea of Worlds' },
+      { to: '/archetypy/', cs: 'Archetypy světů', en: 'Archetypes of worlds' },
+      { to: '/putovani/', cs: 'Putování', en: 'Journeys' },
+    ]}
+  />
 </BaseLayout>
 
 <script>

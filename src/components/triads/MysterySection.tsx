@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
@@ -76,11 +77,12 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
 
   return (
     <section className="tg-section un-section" id={MYSTERIES_ID} aria-labelledby={`${MYSTERIES_ID}-h`}>
-      <h2 className="tg-section__title is-night" id={`${MYSTERIES_ID}-h`}>
-        <SectionMark part="mystery" />
-        {title}
-        <span className="tg-section__sub">{uiT('triads.sectionKinds', locale).replace('{n}', String(MYSTERY_KINDS.length))}</span>
-      </h2>
+      <NightChapter
+        titleId={`${MYSTERIES_ID}-h`}
+        icon={<SectionMark part="mystery" />}
+        title={title}
+        count={uiT('triads.sectionKinds', locale).replace('{n}', String(MYSTERY_KINDS.length))}
+      />
       {/* mapa druhů jako u hříchů a dilemat (od 2026-12-10, s obrázky) */}
       <ol className={`tg-tiles tg-tiles--mystery${allArt ? ' has-art' : ''}`} aria-label={uiT('triads.typeMap', locale)}>
         {MYSTERY_KINDS.map((k) => {

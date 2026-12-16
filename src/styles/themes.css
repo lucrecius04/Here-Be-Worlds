@@ -2,14 +2,12 @@
    Stejný rejstříkový jazyk jako Galerie triád: tmavá linka, mono popisek, Fraunces a Source Serif.
    Barva archetypu jen jako značka (hvězda, čtvereček, linka u záznamu). */
 
-.th-world,
 .th-dot,
 .th-arch__row,
 .th-route li {
   --th-hue: var(--th-hue-l, var(--color-ink-muted));
 }
 
-html[data-theme='dark'] .th-world,
 html[data-theme='dark'] .th-dot,
 html[data-theme='dark'] .th-arch__row,
 html[data-theme='dark'] .th-route li {
@@ -103,25 +101,8 @@ body:has(.th-head) {
   margin-top: 3.5rem;
 }
 
-.th-section__title {
-  margin: 0 0 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--color-ink);
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-
 .th-section--first {
   margin-top: 2.5rem;
-}
-
-.th-section--first .th-section__title {
-  /* bez silné linky; tenkou linku rámu (layout.css) drží kousek nad nadpisem */
-  padding-top: 1rem;
-  border-top: 0;
 }
 
 .th-sub {
@@ -140,48 +121,6 @@ body:has(.th-head) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.75rem 2.5rem;
-}
-
-.th-world {
-  padding-top: 0.75rem;
-  border-top: 3px solid var(--th-hue);
-  transition: opacity 0.2s ease;
-}
-
-.th-world__name {
-  margin: 0;
-}
-
-.th-world__name a {
-  font-family: var(--font-display);
-  font-size: 1.1875rem;
-  font-weight: 600;
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-.th-world__name a:hover,
-.th-world__name a:focus-visible {
-  color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.th-world__arch {
-  margin: 0.2rem 0 0;
-  font: 500 0.6875rem var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-.th-world__core {
-  margin: 0.45rem 0 0;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1rem;
-  line-height: 1.45;
-  text-wrap: pretty;
 }
 
 /* podoba tématu */
@@ -218,15 +157,13 @@ body:has(.th-head) {
   color: var(--color-ink-muted);
 }
 
-.th-arch__cells,
-.th-neigh__cells {
+.th-arch__cells {
   display: flex;
   flex-wrap: wrap;
   gap: 3px;
 }
 
-.th-arch__cells i,
-.th-neigh__cells i {
+.th-arch__cells i {
   width: 0.8rem;
   height: 0.8rem;
   background: var(--color-bar);
@@ -236,22 +173,11 @@ body:has(.th-head) {
   background: var(--th-hue);
 }
 
-.th-arch__n,
-.th-neigh__n {
+.th-arch__n {
   text-align: right;
   font: 500 0.8125rem var(--font-mono);
   color: var(--color-ink-muted);
   font-variant-numeric: tabular-nums;
-}
-
-.th-range {
-  --chapter-hue: var(--color-ink);
-  padding: 0.6rem 0 0.25rem;
-  border-top: 1px solid var(--color-line);
-}
-
-.th-range .axis-range__band {
-  background: color-mix(in srgb, var(--color-ink) 14%, transparent);
 }
 
 .th-legend {
@@ -262,25 +188,6 @@ body:has(.th-head) {
   margin: 1rem 0 0;
   font: 400 0.8125rem var(--font-sans);
   color: var(--color-ink-muted);
-}
-
-.th-legend__mark,
-.th-legend__ref {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-left: 0.25rem;
-  transform: rotate(45deg);
-}
-
-.th-legend__mark {
-  margin-left: 0;
-  background: var(--color-ink);
-}
-
-.th-legend__ref {
-  margin-left: 0.75rem;
-  border: 1.5px solid var(--color-ink-muted);
 }
 
 .th-legend a {
@@ -417,48 +324,8 @@ html[data-theme='dark'] .th-journey__img img {
 }
 
 /* sousední témata */
-.th-neigh {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-width: 52rem;
-  border-top: 1px solid var(--color-line);
-}
-
-.th-neigh__row {
-  display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr) 4.5rem;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.th-neigh__name {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-.th-neigh__name:hover,
-.th-neigh__name:focus-visible {
-  color: var(--color-accent);
-}
-
-.th-neigh__cells i.is-on {
-  background: var(--color-ink);
-}
 
 /* ---------- rejstřík témat ---------- */
-.th-sort {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.15rem 1.25rem;
-  margin: 0 0 1.5rem;
-}
 
 .th-sort__label {
   margin-right: 0.25rem;
@@ -466,27 +333,6 @@ html[data-theme='dark'] .th-journey__img img {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-ink-muted);
-}
-
-.th-sort button {
-  appearance: none;
-  min-height: 2.25rem;
-  padding: 0.3rem 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  font: 500 0.875rem var(--font-sans);
-  color: var(--color-ink-muted);
-  cursor: pointer;
-}
-
-.th-sort button:hover,
-.th-sort button[aria-pressed='true'] {
-  color: var(--color-ink);
-}
-
-.th-sort button[aria-pressed='true'] {
-  border-bottom-color: var(--color-ink);
 }
 
 .th-register {
@@ -558,7 +404,6 @@ html[data-theme='dark'] .th-journey__img img {
   margin-top: 4.5rem;
 }
 
-
 .th-matrix__wrap {
   overflow-x: auto;
 }
@@ -622,9 +467,6 @@ html[data-theme='dark'] .th-journey__img img {
   background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, var(--color-line) 70%, transparent) 3px 4px);
 }
 
-
-
-
 /* ---------- menší displeje ---------- */
 @media (max-width: 1080px) {
   .th-worlds {
@@ -680,13 +522,11 @@ html[data-theme='dark'] .th-journey__img img {
     display: none;
   }
 
-  .th-neigh__row,
   .th-arch__row {
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: 0.4rem;
   }
 
-  .th-neigh__cells,
   .th-arch__cells {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -704,12 +544,10 @@ html[data-theme='dark'] .th-journey__img img {
 
 }
 
-
 /* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
    Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
 .th-head__stats,
 .th-sub,
-.th-world__arch,
 .th-sort__label,
 .th-entry__meta {
   font-family: var(--font-label);
@@ -729,7 +567,6 @@ html[data-theme='dark'] .th-journey__img img {
 }
 
 .th-sub,
-.th-world__arch,
 .th-sort__label,
 .th-entry__meta {
   font-size: 0.9075rem;
@@ -910,8 +747,6 @@ html[data-theme='dark'] .th-journey__img img {
   fill: var(--color-night-ink);
   font-weight: 620;
 }
-
-
 
 .th-sea__go {
   margin: 0.25rem 0 0;
@@ -1250,7 +1085,6 @@ html[data-theme='dark'] .th-journey__img img {
 
 /* ---------- Dávka C rozboru Témat (2026-12-12): data ---------- */
 
-
 /* R4: mřížka a vedle ní Drží se spolu / Míjejí se */
 .th-matrix__layout {
   display: grid;
@@ -1259,9 +1093,6 @@ html[data-theme='dark'] .th-journey__img img {
   align-items: start;
 }
 
-
-
-
 .th-matrix__hatch {
   display: inline-block;
   width: 1rem;
@@ -1269,7 +1100,6 @@ html[data-theme='dark'] .th-journey__img img {
   border: 1px solid var(--color-line);
   background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, var(--color-line) 70%, transparent) 3px 4px);
 }
-
 
 .th-pairs {
   display: grid;
@@ -1349,8 +1179,7 @@ html[data-theme='dark'] .th-journey__img img {
   border-top: 3px solid var(--color-ink);
 }
 
-.th-data .th-arch,
-.th-data .th-range {
+.th-data .th-arch {
   border-top-color: color-mix(in srgb, var(--color-ink) 22%, transparent);
 }
 
@@ -1367,14 +1196,6 @@ html[data-theme='dark'] .th-journey__img img {
   background: var(--th-hue);
 }
 
-.th-data__line {
-  margin: 0 0 0.7rem;
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  line-height: 1.35;
-  color: var(--color-ink);
-}
-
 .th-data__more {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1384,80 +1205,7 @@ html[data-theme='dark'] .th-journey__img img {
   border-top: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
 }
 
-.th-data__over dl {
-  margin: 0;
-  display: grid;
-  gap: 0.45rem;
-}
-
-.th-data__over dl > div {
-  display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
-  gap: 1rem;
-  align-items: baseline;
-}
-
-.th-data__over dt {
-  font-family: var(--font-label);
-  font-style: italic;
-  font-size: 0.9375rem;
-  color: var(--color-ink-muted);
-}
-
-.th-data__over dd {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 0.75rem;
-  align-items: baseline;
-}
-
-.th-data__over dd a,
-.th-data__bridge {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--color-ink);
-  text-decoration: none;
-  border-bottom: 1px dotted color-mix(in srgb, var(--color-ink) 45%, transparent);
-}
-
-.th-data__over dd span {
-  font-family: var(--font-label);
-  font-style: italic;
-  font-size: 0.9375rem;
-  color: var(--color-ink-muted);
-}
-
-.th-data__bridge i {
-  font-family: var(--font-label);
-  font-weight: 400;
-  font-size: 0.9375rem;
-  color: var(--color-accent);
-}
-
-.th-data__over dd a:hover,
-.th-data__over dd a:focus-visible,
-.th-data__bridge:hover,
-.th-data__bridge:focus-visible {
-  color: var(--color-accent);
-  border-bottom-color: currentColor;
-}
-
-.th-data__far .th-sub {
-  margin: 0 0 0.55rem;
-}
-
 /* T5: Potkává se s, značka setkání místo čtverečků */
-.th-neigh--meet .th-neigh__row {
-  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
-}
-
-.th-neigh--meet .th-neigh__n {
-  font-family: var(--font-label);
-  font-style: italic;
-  font-size: 0.9375rem;
-}
 
 .th-apart {
   max-width: 52rem;
@@ -1508,14 +1256,9 @@ html[data-theme='dark'] .th-journey__img img {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .th-data__over dl > div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.1rem;
-  }
+  
 
-  .th-neigh--meet .th-neigh__row {
-    grid-template-columns: 1.6rem minmax(0, 1fr) auto;
-  }
+  
 
   /* archetypy v desce na jednom řádku: název, čtverečky, počet */
   .th-data .th-arch__row {
@@ -1561,28 +1304,9 @@ html[data-theme='dark'] .th-journey__img img {
 /* ---------- Druhé kolo stránky tématu (2026-12-12, majitel: nadpisy výrazněji, souřadnice čitelně, Podoba graficky) ---------- */
 
 /* kapitola jako v Galerii triád: tónovaný pás přes celou šířku okna se silnou linkou a počtem */
-.th-band {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.1rem;
-  margin: 0 0 2rem;
-  padding: 1.6rem 0 1.5rem;
-  border-top: 3px solid var(--color-ink);
-  background: var(--color-band);
-  box-shadow: 0 0 0 100vmax var(--color-band);
-  clip-path: inset(0 -100vmax);
-  font-size: clamp(2.1rem, 3.4vw, 3rem);
-}
 
 .th-section:has(> .th-band) {
   margin-top: 5rem;
-}
-
-.th-band__sub {
-  font: italic 400 1.0625rem/1.3 var(--font-label);
-  letter-spacing: 0;
-  color: var(--color-ink-muted);
 }
 
 /* Podoba tématu: nadpis v desce, souřadnice čísly, víc než jinde s vinětami */
@@ -1791,11 +1515,7 @@ html[data-theme='dark'] .th-meetlist__cells i {
 }
 
 @media (max-width: 760px) {
-  .th-band {
-    font-size: 1.9rem;
-    padding: 1.1rem 0 1rem;
-    margin-bottom: 1.25rem;
-  }
+  
 
   .th-section:has(> .th-band) {
     margin-top: 3rem;
@@ -1872,7 +1592,6 @@ html[data-theme='dark'] .th-meetlist__cells i {
   grid-template-columns: auto minmax(16rem, 1fr);
 }
 
-
 .th-matrix__col.is-on,
 .th-matrix__row.is-on a {
   font-weight: inherit;
@@ -1923,7 +1642,6 @@ html[data-theme='dark'] .th-meetlist__cells i {
   background: color-mix(in srgb, var(--color-accent) 70%, transparent);
 }
 
-
 @media (max-width: 760px) {
   .th-band__tools {
     margin-left: 0;
@@ -1936,7 +1654,6 @@ html[data-theme='dark'] .th-meetlist__cells i {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-
 
 /* rejstřík začíná hned pod hlavičkou, bez mezery papíru navíc */
 .th-section.th-register-wrap {
@@ -2328,9 +2045,6 @@ html[data-theme='dark'] .th-card__art img {
   line-height: 1.45;
   text-wrap: pretty;
 }
-
-
-
 
 @media (max-width: 1200px) {
   .th-cards {
@@ -2734,4 +2448,41 @@ html[data-theme='dark'] .th-matrix__cell {
   .th-page .th-data__more .th-tile {
     padding: 0.6rem 0 0.7rem;
   }
+}
+
+/* Telefon sevřenější (2026-12-16, rozbor jednotnosti F): Téma dne v hlavičce rejstříku jen jako řádek se jménem
+   a otázkou; na stránce tématu a archetypu v hlavičce není Moře světů (odkaz na proud nebo kraj je v Dál v atlasu) */
+@media (max-width: 720px) {
+  .th-day {
+    margin-top: 1.25rem;
+    padding: 0.8rem 1rem 0.9rem;
+  }
+
+  .th-day__label {
+    display: inline;
+    margin-right: 0.5rem;
+  }
+
+  .th-day__name {
+    display: inline;
+    font-size: 1.25rem;
+  }
+
+  .th-day__q {
+    font-size: 1rem;
+  }
+
+  .th-day__intro,
+  .th-day__print {
+    display: none;
+  }
+
+  .th-head > .th-sea {
+    display: none;
+  }
+}
+
+/* Deska dne (2026-12-16, rozbor jednotnosti D): věci dne mají zlatou linku nahoře, ostatní desky tušovou */
+.th-day {
+  border-top-color: var(--color-gold-ink);
 }

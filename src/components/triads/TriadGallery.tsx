@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
@@ -228,11 +229,12 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
           const membersOf = (typeId: string) => sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.[s.part] === typeId);
           return (
             <section key={s.id} className="tg-section" id={s.id} aria-labelledby={`${s.id}-h`}>
-              <h2 className="tg-section__title is-night" id={`${s.id}-h`}>
-                <SectionMark part={s.part} />
-                {uiT(s.titleKey, locale)}
-                <span className="tg-section__sub">{uiT('triads.sectionTypes', locale).replace('{n}', String(s.types.length))}</span>
-              </h2>
+              <NightChapter
+                titleId={`${s.id}-h`}
+                icon={<SectionMark part={s.part} />}
+                title={uiT(s.titleKey, locale)}
+                count={uiT('triads.sectionTypes', locale).replace('{n}', String(s.types.length))}
+              />
 
               {/* mapa typů: celá typologie na jedné obrazovce (na telefonu ji nahrazují sbalené typy) */}
               <ol

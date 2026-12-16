@@ -166,7 +166,6 @@ html[data-theme='dark'] .cm [style*='--c-l'] {
   min-width: 0;
 }
 
-
 .cm-side {
   grid-column: 2;
   grid-row: 1;
@@ -212,7 +211,6 @@ html[data-theme='dark'] .cm [style*='--c-l'] {
   font: 600 1.45rem/1.1 var(--font-display);
   letter-spacing: -0.01em;
 }
-
 
 .cm-strip__plot {
   min-width: 0;
@@ -490,7 +488,6 @@ html[data-theme='dark'] .cm [style*='--c-l'] {
   letter-spacing: -0.01em;
 }
 
-
 .cm-card__facts {
   display: grid;
   gap: 0;
@@ -549,12 +546,6 @@ html[data-theme='dark'] .cm [style*='--c-l'] {
 }
 
 /* =============== 2. Zkřiž dvě souřadnice =============== */
-
-
-
-
-
-
 
 .cm-map {
   display: grid;
@@ -647,7 +638,6 @@ html[data-theme='dark'] .cm [style*='--c-l'] {
   );
 }
 
-
 .cm-gw {
   appearance: none;
   display: inline-flex;
@@ -708,21 +698,7 @@ html[data-theme='dark'] .cm [style*='--c-l'] {
   color: var(--color-ink-muted);
 }
 
-
 /* Deset map */
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
    Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
@@ -780,24 +756,6 @@ html[data-theme='dark'] .cm [style*='--c-l'] {
 }
 
 /* kapitola jako v Galerii triád: tónovaný pás přes celou šířku okna se silnou linkou */
-.cm-band {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.1rem;
-  margin: 4.5rem 0 2rem;
-  padding: 1.5rem 0 1.4rem;
-  border-top: 3px solid var(--color-ink);
-  background: var(--color-band);
-  box-shadow: 0 0 0 100vmax var(--color-band);
-  clip-path: inset(0 -100vmax);
-  font: 600 clamp(2rem, 3.2vw, 2.8rem) / 1.05 var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-.cm-band--first {
-  margin-top: 2.5rem;
-}
 
 .cm-band__tools {
   margin-left: auto;
@@ -836,40 +794,6 @@ html[data-theme='dark'] .cm [style*='--c-l'] {
 
 .cm-picks {
   gap: 0.9rem 1.6rem;
-}
-
-.cm-picks .cm-youfield > span i {
-  background: var(--mark-glow);
-}
-
-.cm-youfield__hint {
-  display: block;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--color-line);
-  font: italic 0.875rem var(--font-label);
-  color: var(--color-ink-muted);
-}
-
-.cm-plate {
-  display: inline-flex;
-  gap: 3px;
-  padding: 0.4rem 0;
-  text-decoration: none;
-}
-
-.cm-plate b {
-  display: inline-grid;
-  place-items: center;
-  width: 1.45rem;
-  height: 1.6rem;
-  border: 1px solid var(--color-gold-ink);
-  font: 600 0.875rem var(--font-mono);
-  color: var(--color-ink);
-}
-
-.cm-plate b:empty {
-  border-style: dashed;
-  border-color: var(--color-line);
 }
 
 .cm-thread-toggle {
@@ -1017,40 +941,6 @@ html[data-theme='dark'] .cm [style*='--c-l'] {
 
 .cm-poles > span:last-child {
   text-align: right;
-}
-
-.cm-poles__worlds {
-  font: italic 400 0.8125rem/1.35 var(--font-label);
-  color: var(--color-ink-muted);
-}
-
-.cm-poles__worlds em {
-  font-style: italic;
-  opacity: 0.8;
-}
-
-.cm-pw {
-  appearance: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--hue);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
-.cm-pw:hover,
-.cm-pw:focus-visible {
-  color: var(--color-accent);
-}
-
-.cm-pw.is-pick {
-  font-weight: 700;
-  text-decoration-color: var(--slot);
 }
 
 /* linky: Tvůj profil zlatě, nitě v barvě archetypu */
@@ -1618,15 +1508,9 @@ html[data-theme='dark'] .cm-prof__row.is-pick > span {
 }
 
 @media (max-width: 720px) {
-  .cm-band {
-    margin: 3rem 0 1.25rem;
-    padding: 1rem 0 0.95rem;
-    font-size: 1.8rem;
-  }
+  
 
-  .cm-band--first {
-    margin-top: 1.5rem;
-  }
+  
 
   .cm-tools {
     position: static;
@@ -2164,8 +2048,7 @@ html[data-theme='dark'] .cm {
   margin-bottom: 0;
 }
 
-.cm-tools .cm-field select,
-.cm-tools .cm-youfield__hint {
+.cm-tools .cm-field select {
   padding-top: 0.2rem;
   padding-bottom: 0.3rem;
 }
@@ -2182,7 +2065,6 @@ html[data-theme='dark'] .cm {
   padding: 0.15rem 0;
   font-size: 0.8125rem;
 }
-
 
 /* =====================================================================================================
    Dotažení (2026-12-13, druhé kolo rozboru „Mapa souřadnic — druhé kolo rozboru“, odpovědi majitele):

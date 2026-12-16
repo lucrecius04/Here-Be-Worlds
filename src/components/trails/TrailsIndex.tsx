@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
@@ -353,13 +354,12 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
           return (
             <section key={sec.id} className={`trails-group${anyOn ? '' : ' is-empty'}`} aria-labelledby={sec.key ? `okruh-${sec.id}` : undefined}>
               {sec.key ? (
-                <header className="trails-group__head is-night">
-                  <h2 id={`okruh-${sec.id}`} className="trails-group__title display">
-                    {uiT(`trailsPage.group${sec.key[0].toUpperCase()}${sec.key.slice(1)}`, locale)}
-                  </h2>
-                  <p className="trails-group__q">{uiT(`trailsPage.group${sec.key[0].toUpperCase()}${sec.key.slice(1)}Q`, locale)}</p>
-                  <p className="trails-group__count">{trailsCount(sec.items.length, locale)}</p>
-                </header>
+                <NightChapter
+                  titleId={`okruh-${sec.id}`}
+                  title={uiT(`trailsPage.group${sec.key[0].toUpperCase()}${sec.key.slice(1)}`, locale)}
+                  count={trailsCount(sec.items.length, locale)}
+                  sub={uiT(`trailsPage.group${sec.key[0].toUpperCase()}${sec.key.slice(1)}Q`, locale)}
+                />
               ) : null}
               <ol className="trails-index">
                 {sec.items.map((tr) => {

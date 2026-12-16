@@ -1,4 +1,4 @@
-import { type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { t, type Locale } from '../../lib/i18n';
 import { SCALE, agoMid, depthY, formatAgo, formatDuration, isRange, measuredHeight, summarize, type GamePart, type LaterPart } from '../../lib/deep-time';
 import type { DeepTimeWorld } from '../../lib/deep-time-pages';
@@ -71,6 +71,8 @@ export function Strip({ w, width = 240 }: { w: Item; width?: number }) {
   );
 }
 
+const PHONE_FIRST = 12;
+
 export default function DeepIndex({
   items,
   chapters,
@@ -94,6 +96,10 @@ export default function DeepIndex({
 }) {
   const chapterOf = new Map(chapters.map((c) => [c.id, c]));
   const cs = locale === 'cs';
+  // telefon: napoprvé dvanáct světů, ostatní pod „Ukázat všech N světů“ (2026-12-16, rozbor jednotnosti F)
+  const [all, setAll] = useState(false);
+  const pickedAt = picked ? items.findIndex((w) => w.id === picked) : -1;
+  const open = all || pickedAt >= PHONE_FIRST;
   return (
     <>
     {/* záhlaví sloupců (2026-12-10, majitel: jinak není jasné, co „60 milionů let“ znamená) */}
@@ -106,7 +112,7 @@ export default function DeepIndex({
       <span>{cs ? 'Paměť světa' : 'Memory of the world'}</span>
       <span className="dt-ix__head-text">{cs ? 'Nejstarší vzpomínka světa' : "The world's oldest memory"}</span>
     </div>
-    <ol className="dt-ix" aria-label={cs ? 'Rejstřík hlubin' : 'Index of depths'}>
+    <ol className={`dt-ix${open ? ' is-all' : ''}`} aria-label={cs ? 'Rejstřík hlubin' : 'Index of depths'}>
       {items.map((w, i) => {
         const c = chapterOf.get(w.chapterId);
         const first = i === 0 || items[i - 1].chapterId !== w.chapterId;
@@ -145,6 +151,11 @@ export default function DeepIndex({
         );
       })}
     </ol>
+    {!open && items.length > PHONE_FIRST ? (
+      <button type="button" className="dt-ix__more" onClick={() => setAll(true)}>
+        {cs ? `Ukázat všech ${items.length} světů` : `Show all ${items.length} worlds`}
+      </button>
+    ) : null}
     </>
   );
 }

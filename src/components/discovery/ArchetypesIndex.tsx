@@ -7,6 +7,7 @@
  * Jazyk oddílů sdílí se stránkami tématu a archetypu (třídy `th-*`), vlastní styly `ar-*` v archetypes.css.
  */
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
@@ -509,12 +510,17 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
 
       {/* Sedm archetypů: rozcestník */}
       <section className="th-section th-section--first ar-cards-wrap" aria-labelledby="ar-all">
-        <h2 className="th-section__title th-band is-night" id="ar-all">
-          {uiT('archetypesPage.all', locale)}
-          <a className="ar-band__go" href={withBase(base, '/notes/#charakter')}>
-            {uiT('archetypesPage.allHelp', locale)}
-          </a>
-        </h2>
+        <NightChapter
+          titleId="ar-all"
+          title={uiT('archetypesPage.all', locale)}
+          side={
+            <>
+            <a className="ar-band__go" href={withBase(base, '/notes/#charakter')}>
+              {uiT('archetypesPage.allHelp', locale)}
+            </a>
+            </>
+          }
+        />
         <ul className="ar-cards">
           {cards.map((c) => (
             <li
@@ -607,12 +613,17 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
 
       {/* Souřadnice: archetyp na řádku, pět stupnic */}
       <section className="th-section ar-axes-wrap" aria-labelledby="ar-axes">
-        <h2 className="th-section__title th-band is-night" id="ar-axes">
-          {uiT('archetypesPage.axes', locale)}
-          <a className="ar-band__go" href={withBase(base, '/notes/#stupnice')}>
-            {uiT('themesPage.coordinatesHelp', locale)}
-          </a>
-        </h2>
+        <NightChapter
+          titleId="ar-axes"
+          title={uiT('archetypesPage.axes', locale)}
+          side={
+            <>
+            <a className="ar-band__go" href={withBase(base, '/notes/#stupnice')}>
+              {uiT('themesPage.coordinatesHelp', locale)}
+            </a>
+            </>
+          }
+        />
         <p className="ar-key">
           <span>
             <svg viewBox="0 0 14 14" aria-hidden="true">
@@ -742,12 +753,17 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
 
       {/* Charakter světů: vybrané pole, hodnoty × archetypy */}
       <section className="th-section ar-char-wrap" aria-labelledby="ar-char">
-        <h2 className="th-section__title th-band is-night" id="ar-char">
-          {uiT('archetypesPage.character', locale)}
-          <a className="ar-band__go" href={withBase(base, groupHelp[group][0])}>
-            {uiT(groupHelp[group][1], locale)}
-          </a>
-        </h2>
+        <NightChapter
+          titleId="ar-char"
+          title={uiT('archetypesPage.character', locale)}
+          side={
+            <>
+            <a className="ar-band__go" href={withBase(base, groupHelp[group][0])}>
+              {uiT(groupHelp[group][1], locale)}
+            </a>
+            </>
+          }
+        />
         <div className="ar-char__bar">
           <div className="ar-char__groups" role="group" aria-label={uiT('archetypesPage.character', locale)}>
             {(['character', 'core', 'themes'] as const).map((g) => (
@@ -818,17 +834,22 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
 
       {/* Paměť světů: každý svět ryskou na jedné logaritmické stupnici */}
       <section className="th-section ar-mem-wrap" aria-labelledby="ar-mem">
-        <h2 className="th-section__title th-band is-night" id="ar-mem">
-          {uiT('archetypesPage.memory', locale)}
-          <span className="ar-band__links">
-            <a className="ar-band__go" href={withBase(base, '/notes/#hlubina')}>
-              {uiT('archetypesPage.memoryHelp', locale)}
-            </a>
-            <a className="ar-band__go" href={withBase(base, '/hlubina-casu/')}>
-              {uiT('archetypesPage.memoryGo', locale)}
-            </a>
-          </span>
-        </h2>
+        <NightChapter
+          titleId="ar-mem"
+          title={uiT('archetypesPage.memory', locale)}
+          side={
+            <>
+            <span className="ar-band__links">
+              <a className="ar-band__go" href={withBase(base, '/notes/#hlubina')}>
+                {uiT('archetypesPage.memoryHelp', locale)}
+              </a>
+              <a className="ar-band__go" href={withBase(base, '/hlubina-casu/')}>
+                {uiT('archetypesPage.memoryGo', locale)}
+              </a>
+            </span>
+            </>
+          }
+        />
         <p className="ar-key">
           <span>
             <i className="ar-key__tick" aria-hidden="true" />
@@ -948,12 +969,17 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
 
       {/* Příbuznost a přesahy: mřížka 7 × 7 */}
       <section className="th-section ar-kin-wrap" aria-labelledby="ar-kin">
-        <h2 className="th-section__title th-band is-night" id="ar-kin">
-          {uiT('archetypesPage.kin', locale)}
-          <a className="ar-band__go" href={withBase(base, '/notes/#pribuznost')}>
-            {uiT('archetypesPage.kinHelp', locale)}
-          </a>
-        </h2>
+        <NightChapter
+          titleId="ar-kin"
+          title={uiT('archetypesPage.kin', locale)}
+          side={
+            <>
+            <a className="ar-band__go" href={withBase(base, '/notes/#pribuznost')}>
+              {uiT('archetypesPage.kinHelp', locale)}
+            </a>
+            </>
+          }
+        />
         <div className="ar-kin" ref={kinRef}>
           <div className="ar-kin__grid" role="table" style={{ '--ar-cols': cards.length } as CSSProperties} onMouseLeave={() => setHoverCell(null)}>
             <div className="ar-kin__row" role="row">

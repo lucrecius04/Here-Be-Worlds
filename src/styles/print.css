@@ -287,8 +287,7 @@
     margin-top: 0 !important;
   }
 
-  .chronicle-ornament,
-  .chronicle-rule {
+  .chronicle-ornament {
     break-after: avoid;
   }
 
@@ -432,7 +431,6 @@
     padding-top: 3mm !important;
   }
 
-  .cmp-section__head,
   .cmp-details {
     break-after: avoid;
   }

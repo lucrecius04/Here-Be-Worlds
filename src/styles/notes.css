@@ -186,12 +186,7 @@ html[data-theme='dark'] .notes-page {
   scroll-margin-top: calc(var(--site-header-height) + 3.75rem);
 }
 
-.notes-section__title {
-  margin-bottom: 0.4rem;
-}
-
 /* úvod oddílu stojí ve sloupci výkladů: stránka má jednu levou hranu textu */
-.notes-section__intro,
 .notes-canon {
   max-width: 40rem;
   margin: 0 0 1.5rem calc(var(--notes-term) + var(--notes-gap));
@@ -1054,12 +1049,6 @@ html[data-theme='dark'] .notes-page {
   color: var(--color-ink);
 }
 
-.notes-band__mark {
-  display: flex;
-  justify-content: center;
-  width: var(--notes-mark);
-}
-
 .nm--section {
   width: 7.5rem;
 }
@@ -1210,10 +1199,6 @@ html[data-theme='dark'] .notes-section--kanon {
   color: var(--color-night-kicker);
 }
 
-.notes-section--kanon .notes-band__mark {
-  display: none;
-}
-
 .notes-section--kanon .notes-band__text {
   display: block;
 }
@@ -1258,10 +1243,7 @@ html[data-theme='dark'] .notes-section--kanon {
     font-size: 1rem;
   }
 
-  .notes-band__mark {
-    align-self: start;
-    width: auto;
-  }
+  
 
   .nm--section {
     width: 4.5rem;
@@ -1358,4 +1340,10 @@ html[data-theme='dark'] .notes-section--kanon {
     font-size: clamp(1.6rem, 1.95vw, 1.95rem);
     text-wrap: balance;
   }
+}
+
+/* pod Kánonem stojí od 2026-12-16 Dál v atlasu (majitel: na všech stránkách kromě kronik a esejí),
+   noční pás už proto nenavazuje na patičku */
+.notes-section--kanon {
+  margin-bottom: 0;
 }

@@ -26,7 +26,8 @@ html body :is(
   .tg-head__links a, .un-item__read, .ts-part__read, .ts-go a,
   .wc-axes__notes, .related-worlds__map, .related-worlds__compare, .wj-item__go, .wd__open, .kin-sea__go, .kin-row__caption a, .wc-triad__help,
   .cmp-cell__type a, .cmp-go, .cmp-help, .cmp-kin__help, .cmp-section__help, .cmp-textlink,
-  .src-more, .wc-invite__more, .th-sea__go a, .hs-go
+  .src-more, .wc-invite__more, .th-sea__go a, .hs-go,
+  .night-chapter__side a
 ) {
   font-family: var(--font-display);
   font-style: italic;
@@ -64,7 +65,8 @@ html body :is(
   .tg-head__links a, .un-item__read, .ts-part__read, .ts-go a,
   .wc-axes__notes, .related-worlds__map, .related-worlds__compare, .wj-item__go, .wd__open, .kin-sea__go, .kin-row__caption a, .wc-triad__help,
   .cmp-cell__type a, .cmp-go, .cmp-help, .cmp-kin__help, .cmp-section__help, .cmp-textlink,
-  .src-more, .wc-invite__more, .th-sea__go a
+  .src-more, .wc-invite__more, .th-sea__go a,
+  .night-chapter__side a
 ):is(:hover, :focus-visible) {
   color: var(--color-book-link);
   text-decoration: none;

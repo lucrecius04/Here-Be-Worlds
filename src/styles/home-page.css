@@ -62,100 +62,6 @@
   color: var(--color-night-ink);
 }
 
-.hp-hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.75rem 3.5rem;
-  padding-top: 3.25rem;
-}
-
-.hp-hero__main {
-  flex: 1 1 35rem;
-  min-width: 0;
-}
-
-.hp-kicker--night {
-  margin-bottom: 1.125rem;
-  font-size: 0.75rem;
-  color: var(--color-night-kicker);
-}
-
-.hp-hero__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.6rem, 6.4vw, 5.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.025em;
-  color: var(--color-night-button);
-  text-wrap: balance;
-}
-
-.hp-hero__title em {
-  font-style: italic;
-  font-weight: 500;
-}
-
-.hp-hero__side {
-  flex: 1 1 21rem;
-  max-width: 27.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.375rem;
-  padding-bottom: 0.375rem;
-}
-
-.hp-hero__lead {
-  margin: 0;
-  font-family: var(--font-text);
-  font-size: 1.25rem;
-  line-height: 1.5;
-  color: var(--color-night-soft);
-}
-
-.hp-hero__actions {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.hp-btn {
-  display: inline-block;
-  padding: 0.875rem 1.375rem;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.hp-btn--light {
-  background: var(--color-night-button);
-  color: #0d1324;
-  border: 1px solid var(--color-night-button);
-}
-
-.hp-btn--light:hover,
-.hp-btn--light:focus-visible {
-  background: #fff;
-}
-
-.hp-btn--ghost {
-  background: transparent;
-  color: var(--color-night-ink);
-  border: 1px solid var(--color-night-edge);
-}
-
-.hp-btn--ghost:hover,
-.hp-btn--ghost:focus-visible {
-  border-color: var(--color-night-soft);
-}
-
 .hp-night :focus-visible {
   outline: 2px solid var(--color-night-kicker);
   outline-offset: 3px;
@@ -313,7 +219,6 @@
   }
 }
 
-
 .hp-star:hover,
 .hp-star:focus-visible {
   z-index: 3;
@@ -443,9 +348,7 @@
     box-shadow: 0 0 8px var(--hue-d);
   }
 
-  .hp-hero__lead {
-    font-size: 1.125rem;
-  }
+  
 }
 
 /* ---------- Tělo stránky ---------- */
@@ -466,101 +369,6 @@
   gap: 2.5rem 3rem;
 }
 
-.hp-featured {
-  flex: 1.2 1 32.5rem;
-  min-width: 0;
-  background: var(--color-tile);
-  border-top: 8px solid var(--hue);
-  padding: 1.875rem 2.125rem 2.125rem;
-  box-shadow: var(--shadow-lift);
-}
-
-.hp-featured--placeholder {
-  min-height: 26rem;
-  border-top-color: var(--color-line);
-}
-
-.hp-featured__meta {
-  margin: 0 0 0.875rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-.hp-featured__arch {
-  color: var(--hue);
-}
-
-.hp-featured__title {
-  margin: 0 0 1rem;
-  font-size: clamp(2.4rem, 4.4vw, 3.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-}
-
-.hp-featured__title a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.hp-featured__title a:hover,
-.hp-featured__title a:focus-visible {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.12em;
-}
-
-.hp-featured__core {
-  margin: 0 0 1.375rem;
-  max-width: 32ch;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.5rem;
-  line-height: 1.38;
-}
-
-.hp-featured .axis-bars {
-  max-width: 31.25rem;
-  margin-bottom: 1.5rem;
-}
-
-.hp-featured__links {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-}
-
-.hp-featured__links a {
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--color-accent);
-  text-decoration: none;
-}
-
-.hp-featured__links a:hover,
-.hp-featured__links a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-@media (max-width: 560px) {
-  .hp-featured {
-    padding: 1.5rem 1.25rem 1.625rem;
-  }
-
-  .hp-featured__core {
-    font-size: 1.3rem;
-  }
-}
-
 /* Hádanka dne */
 
 .hp-riddle {
@@ -575,31 +383,6 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 0.5rem 1rem;
-}
-
-.hp-mystery__nav {
-  margin: 0 0 0.875rem;
-  display: flex;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--color-line);
-}
-
-.hp-mystery__nav-btn {
-  padding: 0;
-  border: none;
-  background: none;
-  font: inherit;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  cursor: pointer;
-}
-
-.hp-mystery__nav-btn:disabled {
-  color: var(--color-ink-muted);
-  cursor: default;
 }
 
 .hp-mystery__prompt {
@@ -971,65 +754,7 @@ a.hp-tab:focus-visible {
 
 /* ---------- Tři cesty ---------- */
 
-.hp-ways {
-  margin-top: 5rem;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--color-line);
-}
-
 /* Tři sloupce oddělené svislými linkami, jako v rejstříkové architektuře stylu. */
-.hp-way {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.375rem 2rem 1.625rem;
-  border-left: 1px solid var(--color-line);
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-.hp-way:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.hp-way:last-child {
-  padding-right: 0;
-}
-
-.hp-way__arrow {
-  display: inline-block;
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 0.8em;
-  color: var(--color-accent);
-  transition: transform 0.15s ease;
-}
-
-.hp-way:hover .hp-way__arrow,
-.hp-way:focus-visible .hp-way__arrow {
-  transform: translateX(0.25em);
-}
-
-.hp-way__title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.75rem;
-  line-height: 1.15;
-}
-
-.hp-way__text {
-  font-family: var(--font-text);
-  font-size: 1.125rem;
-  line-height: 1.45;
-  color: var(--color-ink-muted);
-}
-
-.hp-way:hover .hp-way__title,
-.hp-way:focus-visible .hp-way__title {
-  color: var(--color-accent);
-}
 
 /* ---------- Esej o metodě ---------- */
 
@@ -1111,9 +836,7 @@ html[data-theme='dark'] .hp-essay__img img {
 }
 
 @media (max-width: 720px) {
-  .hp-hero {
-    padding-top: 2.25rem;
-  }
+  
 
   .hp-today {
     padding-top: 2.75rem;
@@ -1134,21 +857,11 @@ html[data-theme='dark'] .hp-essay__img img {
     margin: -0.5rem calc(-1 * var(--gutter)) 0;
   }
 
-  .hp-ways {
-    margin-top: 3.5rem;
-    grid-template-columns: 1fr;
-  }
+  
 
-  .hp-way,
-  .hp-way:first-child,
-  .hp-way:last-child {
-    padding: 1.25rem 0;
-    border-left: 0;
-  }
+  
 
-  .hp-way + .hp-way {
-    border-top: 1px solid var(--color-line);
-  }
+  
 
   .hp-index__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1160,16 +873,6 @@ html[data-theme='dark'] .hp-essay__img img {
 .atlas-page__head {
   margin: 0.5rem 0 2.5rem;
   max-width: 64rem;
-}
-
-.atlas-page__kicker {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
 }
 
 .atlas-page__title {
@@ -1565,18 +1268,6 @@ html[data-theme='dark'] .hp-journey__img img {
   transform: translateX(3px);
 }
 
-.hp-btn--ink {
-  background: var(--color-ink);
-  color: var(--color-paper);
-  border: 1px solid var(--color-ink);
-}
-
-.hp-btn--ink:hover,
-.hp-btn--ink:focus-visible {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-}
-
 .hp-journeys__more {
   display: flex;
   flex-direction: column;
@@ -1719,20 +1410,10 @@ html[data-theme='dark'] .hp-journey__img img {
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.hp-hero__random-arrow {
-  color: var(--mark-glow, #e5be7e);
-  transition: transform 0.25s ease;
-}
-
 .hp-hero__random:hover .hp-hero__random-label,
 .hp-hero__random:focus-visible .hp-hero__random-label {
   color: #fff;
   border-bottom-color: var(--mark-glow, #e5be7e);
-}
-
-.hp-hero__random:hover .hp-hero__random-arrow,
-.hp-hero__random:focus-visible .hp-hero__random-arrow {
-  transform: translateX(0.25rem);
 }
 
 .hp-hero__random:focus-visible {
@@ -1741,35 +1422,13 @@ html[data-theme='dark'] .hp-journey__img img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hp-hero__random-label,
-  .hp-hero__random-arrow {
+  .hp-hero__random-label {
     transition: none;
   }
 }
 
 /* Hlavní tlačítko „Vydej se na putování“: zlatý štítek ze znaku atlasu (rozsvícená vrstva
    s vykrojením vpravo). Barva i tvar odkazují na znak, ne na herní UI. */
-.hp-btn--tab {
-  position: relative;
-  padding-right: 2.125rem;
-  border: 0;
-  border-radius: 0;
-  background: var(--mark-glow, #e5be7e);
-  color: var(--color-night);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 50%, 100% 100%, 0 100%);
-  transition: background-color 0.15s ease;
-}
-
-.hp-btn--tab:hover,
-.hp-btn--tab:focus-visible {
-  background: color-mix(in srgb, var(--mark-glow, #e5be7e) 70%, #fff);
-}
-
-.hp-btn--tab:focus-visible {
-  outline: none;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
 
 .hp-journeys__more > .hp-kicker {
   margin-bottom: 1rem;
@@ -1777,24 +1436,11 @@ html[data-theme='dark'] .hp-journey__img img {
 
 @media (max-width: 720px) {
   /* Na telefonu dvě tlačítka vedle sebe. */
-  .hp-hero__actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.625rem;
-  }
+  
 
-  .hp-hero__actions .hp-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.8rem 0.75rem;
-    font-size: 0.875rem;
-    text-align: center;
-  }
+  
 
-  .hp-hero__actions .hp-btn--tab {
-    padding-right: 1.5rem;
-  }
+  
 
   .hp-hero__random {
     grid-column: 1 / -1;
@@ -1884,7 +1530,6 @@ html[data-theme='dark'] .hp-journey__img img {
   }
 }
 
-
 /* ---------- Vlastní hlas (2026-12-07, rozbor „Jak poznat web od AI“) ----------
    Popisky kurzívou textového písma; jména souhvězdí jako na starých hvězdných mapách (prostrkané
    verzálky patkovým písmem); mono jen pro čísla. Úvod bez štítku nad nadpisem, jedno zlaté tlačítko
@@ -1892,11 +1537,9 @@ html[data-theme='dark'] .hp-journey__img img {
 .hp-kicker,
 .hp-sky__caption,
 .hp-sky__legend a,
-.hp-featured__meta,
 .hp-mystery__lines dt,
 .hp-mystery__note,
 .hp-tab,
-.atlas-page__kicker,
 .atlas-page__more-label,
 .hp-journey__quote cite,
 .hp-star__new {
@@ -1908,7 +1551,6 @@ html[data-theme='dark'] .hp-journey__img img {
 }
 
 .hp-kicker,
-.atlas-page__kicker,
 .atlas-page__more-label,
 .hp-tab {
   font-size: 1rem;
@@ -1916,7 +1558,6 @@ html[data-theme='dark'] .hp-journey__img img {
 
 .hp-sky__caption,
 .hp-sky__legend a,
-.hp-featured__meta,
 .hp-mystery__lines dt,
 .hp-mystery__note,
 .hp-journey__quote cite {
@@ -1939,19 +1580,6 @@ html[data-theme='dark'] .hp-journey__img img {
   letter-spacing: 0.02em;
 }
 
-.hp-hero__quiet {
-  margin: 1.125rem 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.75rem;
-}
-
-.hp-hero__quiet .hp-hero__random {
-  flex-basis: auto;
-  margin-top: 0;
-}
-
 .hp-hero__atlas {
   font-family: var(--font-sans);
   font-size: 0.9375rem;
@@ -1971,8 +1599,7 @@ html[data-theme='dark'] .hp-journey__img img {
 
 /* ---------- Vlastní hlas, úklid (2026-12-08): poslední slova v mono a verzálkách převedena na kurzívu textového písma ---------- */
 .hp-journey__meta,
-.hp-journey-small__meta,
-.hp-mystery__nav-btn {
+.hp-journey-small__meta {
   font-family: var(--font-label);
   font-style: italic;
   font-weight: 400;
@@ -2004,11 +1631,6 @@ html[data-theme='dark'] .hp-journey__img img {
 }
 
 /* Zmapované světy: dva tiché odkazy vedle nadpisu (2026-12-13, stránka Archetypy světů) */
-.hp-index__links {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.5rem;
-}
 
 /* ---------- Plánek atlasu (2026-12-14, místo Tří cest) ----------
    Co atlas obsahuje a jak je postavený: tři sloupce se svislými linkami jako Tři cesty. */
@@ -2016,37 +1638,6 @@ html[data-theme='dark'] .hp-journey__img img {
   margin-top: 5rem;
   padding-top: 1.4rem;
   border-top: 3px double var(--color-ink);
-}
-
-.hp-plan__head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 1rem 3rem;
-  align-items: baseline;
-  margin-bottom: 2rem;
-}
-
-.hp-plan__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.6rem, 2.3vw, 2.1rem);
-  line-height: 1.15;
-}
-
-.hp-plan__lead {
-  margin: 0;
-  max-width: 44rem;
-  font-family: var(--font-text);
-  font-size: 1.125rem;
-  line-height: 1.5;
-  color: var(--color-ink-muted);
-}
-
-.hp-plan__cols {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--color-line);
 }
 
 .hp-plan__col {
@@ -2075,34 +1666,6 @@ html[data-theme='dark'] .hp-journey__img img {
   color: var(--color-ink-muted);
 }
 
-.hp-plan__main {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.75rem;
-  line-height: 1.15;
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-.hp-plan__main:hover,
-.hp-plan__main:focus-visible {
-  color: var(--color-accent);
-}
-
-.hp-plan__main:hover .hp-way__arrow,
-.hp-plan__main:focus-visible .hp-way__arrow {
-  transform: translateX(0.25em);
-}
-
-.hp-plan__text {
-  margin: 0;
-  font-family: var(--font-text);
-  font-size: 1.0625rem;
-  line-height: 1.45;
-  color: var(--color-ink-muted);
-}
-
-.hp-plan__sub,
 .hp-plan__foot a {
   font-family: var(--font-text);
   font-size: 1.0625rem;
@@ -2113,8 +1676,6 @@ html[data-theme='dark'] .hp-journey__img img {
   text-underline-offset: 0.2em;
 }
 
-.hp-plan__sub:hover,
-.hp-plan__sub:focus-visible,
 .hp-plan__foot a:hover,
 .hp-plan__foot a:focus-visible {
   color: var(--color-accent);
@@ -2167,13 +1728,9 @@ html[data-theme='dark'] .hp-journey__img img {
 }
 
 @media (max-width: 1000px) {
-  .hp-plan__head {
-    grid-template-columns: 1fr;
-  }
+  
 
-  .hp-plan__cols {
-    grid-template-columns: 1fr 1fr;
-  }
+  
 
   .hp-plan__col:nth-child(3) {
     grid-column: 1 / -1;
@@ -2196,9 +1753,7 @@ html[data-theme='dark'] .hp-journey__img img {
     margin-top: 3.5rem;
   }
 
-  .hp-plan__cols {
-    grid-template-columns: 1fr;
-  }
+  
 
   .hp-plan__col,
   .hp-plan__col:first-child,
@@ -2213,9 +1768,7 @@ html[data-theme='dark'] .hp-journey__img img {
     border-top: 1px solid var(--color-line);
   }
 
-  .hp-plan__main {
-    font-size: 1.5rem;
-  }
+  
 
   .hp-plan__views {
     grid-template-columns: 1fr 1fr;
@@ -2318,26 +1871,6 @@ html[data-theme='dark'] .hp-journey__img img {
 }
 
 /* pod zlatým štítkem, kam vede */
-.hp-hero__today {
-  display: block;
-  flex-basis: 100%;
-  grid-column: 1 / -1;
-  margin-top: 0.7rem;
-  font: italic 400 1rem/1.4 var(--font-label);
-  color: rgb(236 232 224 / 0.72);
-}
-
-.hp-hero__today a {
-  color: #f1ece2;
-  text-decoration: none;
-  border-bottom: 1px solid rgb(236 232 224 / 0.35);
-}
-
-.hp-hero__today a:hover,
-.hp-hero__today a:focus-visible {
-  color: #fff;
-  border-bottom-color: var(--mark-glow);
-}
 
 /* další putování: název je odkaz, dole doba čtení a plavba */
 .hp-journey-small__title {
@@ -2387,12 +1920,6 @@ html[data-theme='dark'] .hp-journey__img img {
   padding-top: 1.4rem;
 }
 
-.hp-plan__title {
-  align-self: start;
-  padding-right: 2rem;
-  font-size: clamp(1.45rem, 1.9vw, 1.8rem);
-}
-
 .hp-plan .hp-plan__col {
   padding: 0 2rem;
   border-left: 1px solid var(--color-line);
@@ -2407,59 +1934,6 @@ html[data-theme='dark'] .hp-journey__img img {
 }
 
 /* ---------- noční kapitola titulní strany ---------- */
-.hp-chapter {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 1.25rem;
-  margin: 5rem 0 2.25rem;
-  padding: 1.6rem 0 1.5rem;
-  background: var(--color-band);
-  box-shadow: 0 0 0 100vmax var(--color-band);
-  clip-path: inset(0 -100vmax);
-}
-
-@media screen {
-  .hp-chapter.is-night {
-    background: var(--night-band);
-    box-shadow: 0 0 0 100vmax var(--night-band);
-  }
-}
-
-.hp-chapter__title {
-  margin: 0;
-  font: 600 clamp(2rem, 3.2vw, 2.85rem)/1.05 var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-.hp-chapter__sub {
-  margin: 0;
-  font: italic 400 1.0625rem/1.35 var(--font-label);
-  color: var(--color-ink-muted);
-}
-
-.hp-chapter__links {
-  display: flex;
-  gap: 0.5rem 1.5rem;
-  margin-left: auto;
-}
-
-.hp-chapter__links a {
-  font: 600 0.9375rem/1.3 var(--font-sans);
-  color: var(--color-accent);
-  text-decoration: none;
-}
-
-.hp-chapter__links a:hover,
-.hp-chapter__links a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.hp-body > .reader-desk + .hp-today-sec .hp-chapter,
-.hp-plan + .hp-today-sec .hp-chapter {
-  margin-top: 4rem;
-}
 
 .hp-index,
 .hp-compass {
@@ -2637,8 +2111,7 @@ html[data-theme='dark'] :is(.hp-day__art, .hp-news__art, .hp-shelf__art) img {
   font: 400 1rem/1.4 var(--font-text);
 }
 
-.hp-day__facts a,
-.hp-news__line a {
+.hp-day__facts a {
   color: var(--color-ink);
   text-decoration: none;
   background-image: linear-gradient(to right, var(--color-ink-muted) 40%, transparent 0);
@@ -3029,10 +2502,7 @@ html[data-theme='dark'] .compass__pick {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .hp-plan__title {
-    grid-column: 1 / -1;
-    padding-right: 0;
-  }
+  
 
   .hp-plan .hp-plan__col {
     grid-column: auto;
@@ -3093,9 +2563,7 @@ html[data-theme='dark'] .compass__pick {
     margin-top: 2.5rem;
   }
 
-  .hp-plan__title {
-    margin-bottom: 0.75rem;
-  }
+  
 
   .hp-plan .hp-plan__col {
     display: grid;
@@ -3107,8 +2575,7 @@ html[data-theme='dark'] .compass__pick {
     border-top: 1px solid var(--color-line);
   }
 
-  .hp-plan .hp-plan__col .hp-plan__label,
-  .hp-plan .hp-plan__col .hp-plan__text {
+  .hp-plan .hp-plan__col .hp-plan__label {
     display: none;
   }
 
@@ -3121,14 +2588,9 @@ html[data-theme='dark'] .compass__pick {
     grid-column: 1 / -1;
   }
 
-  .hp-chapter {
-    margin: 3.5rem 0 1.5rem;
-    padding: 1.2rem 0 1.1rem;
-  }
+  
 
-  .hp-chapter__links {
-    margin-left: 0;
-  }
+  
 
   .hp-day,
   .hp-today .hp-riddle {
@@ -3238,16 +2700,6 @@ html[data-theme='dark'] .compass__pick {
 
 /* ---------- Titulní strana, úpravy 2026-12-15 (majitel) ---------- */
 /* Dnes vedle zlatého štítku, O atlasu stranou vpravo */
-.hp-hero__actions {
-  align-items: center;
-}
-
-.hp-hero__actions .hp-hero__today {
-  flex: 1 1 12rem;
-  min-width: 0;
-  margin: 0 0 0 0.85rem;
-  text-wrap: balance;
-}
 
 .hp-hero__about {
   margin-left: auto;
@@ -3256,17 +2708,6 @@ html[data-theme='dark'] .compass__pick {
 .hp-ship {
   width: 3.4rem;
   height: 3.4rem;
-}
-
-@media screen {
-  .hp-chapter.is-night {
-    position: relative;
-  }
-
-  .hp-chapter.is-night > * {
-    position: relative;
-    z-index: 1;
-  }
 }
 
 /* Odkazy jako v knize (pilot na titulní straně, návrh B): kurzíva Brygady v tuši, tenká zlatá linka, bez šipky;
@@ -3315,9 +2756,7 @@ html[data-theme='dark'] .compass__pick {
 }
 
 @media (max-width: 720px) {
-  .hp-hero__actions .hp-hero__today {
-    margin: 0;
-  }
+  
 
   .hp-hero__about {
     margin-left: 0;
@@ -3395,11 +2834,6 @@ html[data-theme='dark'] .compass__pick {
    Noc do stran kreslí jako dřív box-shadow, linky border-image (horní a dolní řez průhledné dlaždice, přesah
    50vw do stran nepřidá posuvník). Výplň pásu přes border-image (fill) některé prohlížeče v přesahu
    nekreslí a po stranách zůstal papír (2026-12-15). */
-@media screen {
-  .hp .hp-chapter.is-night {
-    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='17' viewBox='0 0 8 17'%3E%3Crect y='5' width='8' height='1' fill='%23fff' fill-opacity='.85'/%3E%3Crect y='11' width='8' height='1' fill='%23fff' fill-opacity='.85'/%3E%3C/svg%3E") 8 0 8 0 / 8px 0 / 0 50vw round;
-  }
-}
 
 /* Jak je atlas postavený: Atlas a Srovnání, Putování a Moře světů jako rovnocenné dvojice (2026-12-15, majitel:
    hlavní odkaz a tečkovaný pododkaz vypadaly jako dva různé formáty). Každá položka = název Brygadou a pod ním
@@ -3671,7 +3105,6 @@ html[data-theme='dark'] .hp-find__list {
   }
 }
 
-
 /* Nová stránka v Nově v atlasu: místo kresby znak pohledu tuší se zlatem (jako v panelu Prozkoumat) */
 .hp-news__glyph {
   color: var(--color-gold-ink);
@@ -3744,19 +3177,6 @@ html[data-theme='dark'] .hp-find__list {
 }
 
 /* Hádanka: řádek posledních sedmi dní (zlatá tečka uhodnuto, prázdný kroužek vedle, vlasový bod nehráno) */
-.hp-mystery__week {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 0.75rem;
-  margin: 0.9rem 0 0;
-  font: italic 400 0.9375rem/1.35 var(--font-label);
-  color: var(--color-ink-muted);
-}
-
-.hp-mystery__week {
-  margin-top: 0.75rem;
-}
 
 /* Hádanka jako stálá deska (2026-12-15, majitel: deska nesmí růst a smršťovat se podle hádanky, stránka pod ní
    skákala). Řada dní se šipkami předchozí a následující den po stranách, kompaktnější písmo, údaje po odpovědi mají
@@ -4002,11 +3422,6 @@ html[data-theme='dark'] .hp-find__list {
   }
 }
 
-.hp-hero__quiet {
-  row-gap: 0.9rem;
-  margin-top: 1.5rem;
-}
-
 /* Odběr e-mailem pod řádkem Nově v atlasu (viditelný až s nastavenou službou, na zkoušku ?navrh) */
 .hp-signup {
   display: flex;
@@ -4075,7 +3490,6 @@ html[data-theme='dark'] .hp-find__list {
   font: italic 400 1rem/1.4 var(--font-label);
   color: var(--color-ink);
 }
-
 
 /* Svět dne a hádanka sevřeněji (2026-12-15, majitel: Svět dne poloprázdný, mraky volného místa):
    hádanka širší, takže se zadání zalomí do méně řádků a deska může být nižší; Svět dne s menší kresbou
@@ -4426,10 +3840,7 @@ html[data-theme='dark'] .hp-find__list {
     padding-top: 0.75rem;
   }
 
-  .hp-chapter.is-night {
-    margin-top: 2.5rem;
-    margin-bottom: 1.25rem;
-  }
+  
 }
 
 /* ---------- Úvod titulní strany, podoba C (2026-12-15, `IntroCover` v HomeIntro.tsx; zkoušené podoby A a B smazané) ---------- */
@@ -4542,27 +3953,12 @@ html[data-theme='dark'] .hp-find__list {
   background-size: 100% 2px;
 }
 
-.hp-hero > .hp-wrap .hp-liveline,
-.hp-hero .hp-liveline {
-  display: none;
-}
-
 .hp-cover .hp-liveline {
   display: block;
 }
 
 .hp-cover--c .hp-liveline {
   text-align: center;
-}
-
-@media (max-width: 720px) {
-  .hp-hero .hp-liveline {
-    display: block;
-    max-width: 22rem;
-    margin: 1rem auto 0;
-    font-size: 0.98rem;
-    text-align: center;
-  }
 }
 
 /* Živý řádek na telefonu: kratší znění, nejvýš dva řádky (majitel 2026-12-15) */
@@ -4579,7 +3975,6 @@ html[data-theme='dark'] .hp-find__list {
     display: inline;
   }
 
-  .hp-hero .hp-liveline,
   .hp-cover .hp-liveline {
     max-width: none;
     margin-top: 0.85rem;
@@ -4674,7 +4069,6 @@ html[data-theme='dark'] .hp-find__list {
 /* Kapitola Dnes v atlasu navazuje rovnou na noc s Mořem (bez proužku papíru mezi dvěma nocemi) a Putování dne
    leží hned pod jejím nadpisem; Svět dne pod pásem má zase vzduch. */
 
-
 /* ---------- Dnes v atlasu: čtyři části v jednom jazyce (2026-12-15 v noci, majitel: „sjednotit, rozlišit“) ----------
    Putování dne a Svět dne jsou stejné desky ke čtení (světlá deska, rám, zlatá linka nahoře, stejné odsazení), hádanka
    je hra na tónované desce s tušovou linkou a Novinky tichý řádek pod dvojitou linkou. Kapitolu od Moře dělí papír. */
@@ -4735,9 +4129,6 @@ html[data-theme='dark'] .hp-today .hp-riddle {
    linkami jako finis za kapitolou mapy, B rám mapy (silná a tenká linka přes celou šířku), C linka pobřeží (zlatá
    vlnka přes celou šířku). Putování dne a Svět dne jsou bez desky a rámu, dělí je vlasová linka; hádanka zůstává
    jako hra na tónované desce. Jak je atlas postavený je vlastní noční kapitola, aby nepatřil ke kompasu. */
-.hp-night + .hp-body .hp-today-sec > .hp-chapter {
-  margin-top: 0;
-}
 
 .hp-divide {
   display: flex;
@@ -5013,4 +4404,9 @@ html[data-theme='dark'] .hp-today .hp-mystery__days {
     width: 9.75rem;
     height: 7.5rem;
   }
+}
+
+/* noční kapitola hned pod předělem s datem navazuje bez mezery (2026-12-16) */
+.hp-divide + .night-chapter {
+  margin-top: 0;
 }

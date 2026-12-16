@@ -7,6 +7,7 @@
  * (třídy `th-*` v themes.css), vlastní jen `ch-*` v chapter.css.
  */
 import { useState, type CSSProperties } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import type { LocalizedString } from '../../schemas/world';
 import { t, uiT, worldCountLabel, worldsCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -430,17 +431,22 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
       {/* Paměť světů: sloupce Hlubiny času naležato, od nejhlubšího */}
       {data.deep.length ? (
         <section className="th-section" aria-labelledby="ch-memory">
-          <h2 className="th-section__title th-band is-night" id="ch-memory">
-            {uiT('chapterPage.memory', locale)}
-            <span className="ch-band__links">
-              <a className="ch-band__go" href={withBase(base, '/notes/#hlubina')}>
-                {uiT('archetypesPage.memoryHelp', locale)}
-              </a>
-              <a className="ch-band__go" href={withBase(base, `/hlubina-casu/?archetyp=${id}`)}>
-                {uiT('chapterPage.inDeep', locale)}
-              </a>
-            </span>
-          </h2>
+          <NightChapter
+            titleId="ch-memory"
+            title={uiT('chapterPage.memory', locale)}
+            side={
+              <>
+              <span className="ch-band__links">
+                <a className="ch-band__go" href={withBase(base, '/notes/#hlubina')}>
+                  {uiT('archetypesPage.memoryHelp', locale)}
+                </a>
+                <a className="ch-band__go" href={withBase(base, `/hlubina-casu/?archetyp=${id}`)}>
+                  {uiT('chapterPage.inDeep', locale)}
+                </a>
+              </span>
+              </>
+            }
+          />
           <ChapterDeep worlds={data.deep} accent={accent} atlasMedian={atlasMedian} ownMedian={data.memoryMedian} base={base} locale={locale} />
         </section>
       ) : null}
@@ -448,12 +454,17 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
       {/* Příbuzní a sousedé (do 2026-12-12 večer Doma a venku; majitel: bez slova doma, pevné tři sloupce,
           u každého sloupce jedna věta, podle čeho se počítá) */}
       <section className="th-section" aria-labelledby="ch-kin">
-        <h2 className="th-section__title th-band is-night" id="ch-kin">
-          {uiT('chapterPage.kin', locale)}
-          <a className="ch-band__go" href={withBase(base, '/notes/#pribuznost')}>
-            {uiT('chapterPage.kinHelp', locale)}
-          </a>
-        </h2>
+        <NightChapter
+          titleId="ch-kin"
+          title={uiT('chapterPage.kin', locale)}
+          side={
+            <>
+            <a className="ch-band__go" href={withBase(base, '/notes/#pribuznost')}>
+              {uiT('chapterPage.kinHelp', locale)}
+            </a>
+            </>
+          }
+        />
         <div className="ch-kin">
           <div className="ch-kin__col">
             <h3 className="th-sub">{uiT('chapterPage.kinRows', locale)}</h3>
@@ -574,18 +585,23 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
 
       {/* Světy: karty jako na stránce tématu, s ústředním dilematem a odchylkou od archetypu */}
       <section className="th-section" aria-labelledby="ch-worlds">
-        <h2 className="th-section__title th-band is-night" id="ch-worlds">
-          {uiT('chapterPage.worlds', locale)}
-          <span className="th-band__sub">{worldsCountLabel(data.worlds.length, locale)}</span>
-          {/* druhé kolo rozboru (2026-12-13, V1): Obrazy a Rejstřík jako v atlasu; bez volby počítač obrazy, telefon rejstřík */}
-          <span className="ch-view" role="group" aria-label={uiT('chapterPage.viewLabel', locale)}>
-            {(['images', 'index'] as const).map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} className={`ch-view__${v}${view === v ? ' is-on' : ''}`} onClick={() => setView(v)}>
-                {uiT(v === 'images' ? 'chapterPage.viewImages' : 'chapterPage.viewIndex', locale)}
-              </button>
-            ))}
-          </span>
-        </h2>
+        <NightChapter
+          titleId="ch-worlds"
+          title={uiT('chapterPage.worlds', locale)}
+          count={worldsCountLabel(data.worlds.length, locale)}
+          side={
+            <>
+            {/* druhé kolo rozboru (2026-12-13, V1): Obrazy a Rejstřík jako v atlasu; bez volby počítač obrazy, telefon rejstřík */}
+            <span className={`ch-view${view ? '' : ' is-auto'}`} role="group" aria-label={uiT('chapterPage.viewLabel', locale)}>
+              {(['images', 'index'] as const).map((v) => (
+                <button key={v} type="button" aria-pressed={view === v} className={`ch-view__${v}${view === v ? ' is-on' : ''}`} onClick={() => setView(v)}>
+                  {uiT(v === 'images' ? 'chapterPage.viewImages' : 'chapterPage.viewIndex', locale)}
+                </button>
+              ))}
+            </span>
+            </>
+          }
+        />
         <div className={`ch-worlds${view ? ` is-${view}` : ' is-auto'}`}>
         <ul className={`ch-rows`}>
           {data.worlds.map((w, k) => {
@@ -696,10 +712,11 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
 
       {data.journeys.length ? (
         <section className="th-section" aria-labelledby="ch-journeys">
-          <h2 className="th-section__title th-band is-night" id="ch-journeys">
-            {uiT('chapterPage.journeys', locale)}
-            <span className="th-band__sub">{uiT('themesPage.journeysCount', locale).replace('{n}', String(data.journeys.length))}</span>
-          </h2>
+          <NightChapter
+            titleId="ch-journeys"
+            title={uiT('chapterPage.journeys', locale)}
+            count={uiT('themesPage.journeysCount', locale).replace('{n}', String(data.journeys.length))}
+          />
           <ul className="th-journeys">
             {(allJourneys ? data.journeys : data.journeys.slice(0, JOURNEYS_FIRST)).map((j) => {
               const href = withBase(base, `/putovani/${j.slug}/`);
@@ -742,9 +759,10 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
 
       {data.legends.length ? (
         <section className="th-section" aria-labelledby="ch-legends">
-          <h2 className="th-section__title th-band is-night" id="ch-legends">
-            {uiT('chapterPage.legends', locale)}
-          </h2>
+          <NightChapter
+            titleId="ch-legends"
+            title={uiT('chapterPage.legends', locale)}
+          />
           <ul className="ch-legends">
             {data.legends.map((l) => (
               <li key={l.id}>

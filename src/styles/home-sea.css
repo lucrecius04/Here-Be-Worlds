@@ -897,32 +897,7 @@ html.hs-intro .hs-beam {
   color: var(--color-night-muted);
 }
 
-.hp-sea__voyages p {
-  margin: 0;
-}
-
-.hp-sea__voyages a {
-  color: var(--color-night-ink);
-  text-decoration: underline dotted;
-  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.2em;
-}
-
-.hp-sea__voyages a:hover,
-.hp-sea__voyages a:focus-visible,
-.hp-sea__voyages a.is-on {
-  color: var(--mark-glow);
-}
-
 /* zlatá čárkovaná linka jako trasa lodi na mapě */
-.hp-sea__wake {
-  display: inline-block;
-  width: 1.75rem;
-  margin-right: 0.5rem;
-  border-top: 1.5px dashed var(--mark-glow);
-  vertical-align: 0.3em;
-}
 
 .hp-sea__go {
   flex: none;
@@ -950,9 +925,7 @@ html.hs-intro .hs-beam {
     align-items: flex-start;
   }
 
-  .hp-sea__more {
-    display: none;
-  }
+  
 }
 
 /* barvy plochy moře pod ostrovy = měsíční svit .hs-stage složený přes noc pásu (2026-12-15) */

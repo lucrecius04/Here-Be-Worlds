@@ -225,7 +225,6 @@ html[data-theme='dark'] .theme-switch__btn[data-theme-pick='dark'] {
   color: #fff;
 }
 
-
 .site-main {
   --frame-pad-x: var(--gutter);
   --frame-pad-y: 2.5rem;
@@ -365,29 +364,6 @@ body:has(.world-card--page) .site-main {
   gap: 0.22rem;
 }
 
-.site-footer__col--chapters {
-  display: grid;
-  grid-template-columns: auto auto;
-  column-gap: 1.85rem;
-  row-gap: 0.18rem;
-  align-items: start;
-}
-
-.site-footer__col--chapters .site-footer__heading {
-  grid-column: 1 / -1;
-}
-
-.site-footer__chapter-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.22rem;
-}
-
-.site-footer__col--chapters .site-footer__link {
-  white-space: nowrap;
-}
-
 .site-footer__link {
   color: var(--color-night-soft);
   text-decoration: none;
@@ -398,10 +374,6 @@ body:has(.world-card--page) .site-main {
 
 .site-footer__link:hover {
   color: #fff;
-}
-
-.site-footer__link--soon {
-  cursor: default;
 }
 
 .site-footer__bottom {
@@ -440,9 +412,7 @@ body:has(.world-card--page) .site-main {
     column-gap: 1.25rem;
   }
 
-  .site-footer__col--chapters .site-footer__link {
-    white-space: normal;
-  }
+  
 }
 
 @media (max-width: 900px) {
@@ -450,9 +420,7 @@ body:has(.world-card--page) .site-main {
     grid-template-columns: 1fr 1fr;
   }
 
-  .site-footer__col--chapters {
-    grid-template-columns: 1fr 1fr;
-  }
+  
 }
 
 @media (max-width: 600px) {
@@ -476,31 +444,6 @@ body:has(.world-card--page) .site-main {
   border: 1px solid var(--color-line);
   border-radius: var(--radius-sm);
   background: var(--color-paper);
-}
-
-.world-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
-}
-
-.world-teaser {
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.25rem;
-  text-decoration: none;
-  color: inherit;
-  background: var(--color-paper);
-}
-
-.world-teaser:hover {
-  border-color: var(--color-accent);
-}
-
-.world-teaser__title {
-  font-family: var(--font-serif);
-  margin: 0.35rem 0;
-  font-size: 1.35rem;
 }
 
 /* Desktop: menu je jen řádek odkazů a jazyků, tlačítko menu se neukazuje. */
@@ -709,15 +652,6 @@ body:has(.world-card--page) .site-main {
   text-underline-offset: 0.16em;
 }
 
-.doc-h2 {
-  margin: 0 0 1.25rem;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-}
-
 .doc-prose {
   max-width: 40rem;
   font-family: var(--font-text);
@@ -727,52 +661,6 @@ body:has(.world-card--page) .site-main {
 
 .doc-prose p {
   margin: 0 0 1.25em;
-}
-
-.doc-side {
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
-.doc-side__block {
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--color-line);
-}
-
-.doc-side__block:last-child {
-  border-bottom: 1px solid var(--color-line);
-}
-
-.doc-side__block .doc-kicker {
-  margin-bottom: 0.625rem;
-}
-
-.doc-links {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 0.375rem;
-}
-
-.doc-links a {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.125rem;
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-.doc-links a span {
-  color: var(--color-accent);
-  font-family: var(--font-sans);
-  font-weight: 400;
-}
-
-.doc-links a:hover,
-.doc-links a:focus-visible {
-  color: var(--color-accent);
 }
 
 @media (max-width: 720px) {
@@ -831,7 +719,6 @@ body:has(.world-card--page) .site-main {
   }
 }
 
-
 /* ---------- Vlastní hlas (2026-12-07): podtitul znaku a štítky stránek kurzívou ---------- */
 .site-header__tagline,
 .site-footer__tagline,
@@ -860,11 +747,8 @@ body:has(.world-card--page) .site-main {
 .wc-act--world,
 .wc-invite,
 .essay-chapter,
-.tg-section__title,
-.th-section__title,
 .nv-family__head,
 .nv-worlds,
-.dt-ours__title,
 .cmp-details,
 .chronicle-prose--analysis p.chronicle-book-label,
 .chronicle-prose--narrative > p:not(.chronicle-book-label):not(.chronicle-italic):not(.chronicle-epigraph) + .chronicle-book-label {
@@ -933,27 +817,17 @@ body:has(.world-card--page) .site-main {
 /* noční kapitoly na dalších stránkách (2026-12-14, majitel: „implementujeme všude“): pás kapitoly je noc
    místo tónu pásu; tušová linka nahoře odpadá, linka v barvě archetypu v atlasu zůstává v noční podobě */
 @media screen {
-  .th-band.is-night,
-  .cm-band.is-night,
-  .about-band.is-night,
-  .notes-page .notes-band.is-night,
-  .atlas-chapter.is-night {
+  .notes-page .notes-band.is-night {
     border-top-color: transparent;
     background: var(--night-band);
     box-shadow: 0 0 0 100vmax var(--night-band);
   }
 
-  .th-band.is-night,
-  .cm-band.is-night,
-  .about-band.is-night,
   .notes-page .notes-band.is-night {
     border-top-width: 0;
   }
 
-  .atlas-chapter.is-night {
-    --chapter-hue: var(--chapter-hue-dark);
-    border-top-color: var(--chapter-hue-dark);
-  }
+  
 
   .notes-page .notes-band.is-night .notes-band__intro {
     color: var(--color-night-soft);
@@ -1415,8 +1289,7 @@ body:has(.world-card--page) .site-main {
   padding-block: 0.2rem;
 }
 
-.site-footer__col,
-.site-footer__chapter-col {
+.site-footer__col {
   gap: 0;
 }
 
@@ -1682,5 +1555,146 @@ a:focus-visible > .ship-mark {
 @media print {
   .finis {
     margin: 2rem auto;
+  }
+}
+
+/* ---------- Noční kapitola (2026-12-16, rozbor jednotnosti vzhledu, `NightChapter.tsx`) ----------
+   Jediná podoba nadpisu velkého oddílu na všech stránkách: noční pás přes celou šířku se dvěma bílými vlasovými
+   linkami (6 px pod horním a nad dolním okrajem, jako dřív jen titulní strana a stránka světa), nadpis stupněm
+   Kapitola (44 px, telefon 30 px), počet kurzívou za ním, odkazy a ovládání vpravo, podtitul pod ním.
+   Před kapitolou 80 px vzduchu, za ní 32 px (telefon 48 a 24 px). Noc do stran kreslí box-shadow, linky
+   border-image s přesahem 50vw (bez posuvníku). V tisku papír a tuš. */
+.night-chapter {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25rem;
+  row-gap: 0.25rem;
+  margin: 5rem 0 2rem;
+  padding: 1.6rem 0 1.5rem;
+  color: var(--color-ink);
+}
+
+@media screen {
+  .night-chapter {
+    background: var(--night-band);
+    box-shadow: 0 0 0 100vmax var(--night-band);
+    clip-path: inset(0 -100vmax);
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='17' viewBox='0 0 8 17'%3E%3Crect y='5' width='8' height='1' fill='%23fff' fill-opacity='.85'/%3E%3Crect y='11' width='8' height='1' fill='%23fff' fill-opacity='.85'/%3E%3C/svg%3E") 8 0 8 0 / 8px 0 / 0 50vw round;
+  }
+}
+
+.night-chapter > * {
+  position: relative;
+  z-index: 1;
+}
+
+.night-chapter__icon {
+  flex: none;
+  align-self: center;
+  display: inline-flex;
+  margin-right: -0.25rem;
+  color: var(--color-gold-ink);
+}
+
+.night-chapter__icon svg {
+  display: block;
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.night-chapter__title {
+  margin: 0;
+  font: 600 2.75rem/1.1 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+
+.night-chapter__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.night-chapter__title a:hover,
+.night-chapter__title a:focus-visible {
+  color: var(--color-gold-ink);
+}
+
+.night-chapter__count {
+  font: italic 400 1.0625rem/1.3 var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+.night-chapter__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-left: auto;
+  font-size: 0.9375rem;
+}
+
+.night-chapter__sub {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  padding-right: max(0px, calc(100% - 52rem));
+  margin: 0.2rem 0 0;
+  font: italic 400 1.0625rem/1.45 var(--font-label);
+  color: var(--color-ink-muted);
+}
+
+/* linka v barvě archetypu nahoře (jen kapitoly archetypů v atlasu, majitel 2026-12-16: barva nese údaj) */
+.night-chapter.has-hue::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100vmax;
+  right: -100vmax;
+  height: 3px;
+  background: var(--chapter-hue-d);
+}
+
+@media (max-width: 720px) {
+  .night-chapter {
+    column-gap: 0.85rem;
+    margin: 3rem 0 1.5rem;
+    padding: 1.3rem 0 1.2rem;
+  }
+
+  .night-chapter__icon svg {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .night-chapter__title {
+    font-size: 1.875rem;
+  }
+
+  .night-chapter__count,
+  .night-chapter__sub {
+    font-size: 0.9375rem;
+  }
+
+  .night-chapter__side {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+@media print {
+  .night-chapter {
+    margin: 1.5rem 0 0.75rem;
+    padding: 0.4rem 0 0.3rem;
+    border-top: 1.5pt solid #000;
+  }
+
+  .night-chapter__title {
+    font-size: 18pt;
+  }
+
+  .night-chapter.has-hue::before {
+    display: none;
   }
 }

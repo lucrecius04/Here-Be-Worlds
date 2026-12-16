@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import type { LocalizedString, World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -453,9 +454,10 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
 
       <div className="cm-layout">
         {/* ---------- 1. Pět souřadnic ---------- */}
-        <h2 className="cm-band cm-band--first is-night" id="cm-souradnice-title">
-          {uiT('map.bandAxes', locale)}
-        </h2>
+        <NightChapter
+          titleId="cm-souradnice-title"
+          title={uiT('map.bandAxes', locale)}
+        />
         <div className="cm-top">
         <section className="cm-bands" id="cm-souradnice" aria-labelledby="cm-souradnice-title">
           <div className="cm-tools">
@@ -776,9 +778,10 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
 
         {/* ---------- 2. Tvůj profil ---------- */}
         <section className="cm-you" id="cm-ty" aria-labelledby="cm-ty-title">
-          <h2 className="cm-band is-night" id="cm-ty-title">
-            {uiT('map.bandYou', locale)}
-          </h2>
+          <NightChapter
+            titleId="cm-ty-title"
+            title={uiT('map.bandYou', locale)}
+          />
           <div className={`cm-you__grid${youSet ? ' is-set' : ''}`}>
           {youPicker('section')}
           {youSet ? (
@@ -826,9 +829,10 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
 
         {/* ---------- 3. Souvislosti ---------- */}
         <section className="cm-links" id="cm-souvislosti" aria-labelledby="cm-souvislosti-title">
-          <h2 className="cm-band is-night" id="cm-souvislosti-title">
-            {uiT('map.bandLinks', locale)}
-          </h2>
+          <NightChapter
+            titleId="cm-souvislosti-title"
+            title={uiT('map.bandLinks', locale)}
+          />
           <div className="cm-links__body">
             {/* trojúhelník deseti map (počítač) */}
             <div className="cm-tri" role="group" aria-label={uiT('map.bandLinks', locale)}>
@@ -981,24 +985,29 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
 
         {/* ---------- 4. Profily všech světů ---------- */}
         <section className="cm-prof" id="cm-profily" aria-labelledby="cm-profily-title">
-          <h2 className="cm-band is-night" id="cm-profily-title">
-            {uiT('map.bandProfiles', locale)}
-            <span className="cm-band__tools">
-              {youSet ? (
-                <button type="button" aria-pressed={sort?.key === 'you'} onClick={() => setSort({ key: 'you', dir: 1 })}>
-                  {uiT('map.profilesSortYou', locale)}
+          <NightChapter
+            titleId="cm-profily-title"
+            title={uiT('map.bandProfiles', locale)}
+            side={
+              <>
+              <span className="cm-band__tools">
+                {youSet ? (
+                  <button type="button" aria-pressed={sort?.key === 'you'} onClick={() => setSort({ key: 'you', dir: 1 })}>
+                    {uiT('map.profilesSortYou', locale)}
+                  </button>
+                ) : (
+                  /* bez profilu vede na volič v oddílu Tvůj profil */
+                  <a href="#cm-ty" title={uiT('map.profilesSortYouHint', locale)}>
+                    {uiT('map.profilesSortYou', locale)}
+                  </a>
+                )}
+                <button type="button" aria-pressed={!sort} onClick={() => setSort(null)}>
+                  {uiT('map.profilesSortArchetype', locale)}
                 </button>
-              ) : (
-                /* bez profilu vede na volič v oddílu Tvůj profil */
-                <a href="#cm-ty" title={uiT('map.profilesSortYouHint', locale)}>
-                  {uiT('map.profilesSortYou', locale)}
-                </a>
-              )}
-              <button type="button" aria-pressed={!sort} onClick={() => setSort(null)}>
-                {uiT('map.profilesSortArchetype', locale)}
-              </button>
-            </span>
-          </h2>
+              </span>
+              </>
+            }
+          />
           <div className={`cm-prof__table${allRows ? ' is-all' : ''}`} role="table" aria-label={uiT('map.bandProfiles', locale)}>
             <div className="cm-prof__head" role="row">
               <span role="columnheader">{uiT('map.profilesWorld', locale)}</span>

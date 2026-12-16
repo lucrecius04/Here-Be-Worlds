@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import { joinList } from '../../lib/list-join';
 import type { LocalizedString } from '../../schemas/world';
 import { t, uiT, worldCountLabel, type Locale } from '../../lib/i18n';
@@ -1473,9 +1474,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
 
       {/* ---------- Poetika archetypů (druhé kolo rozboru, B1) ---------- */}
       <section className="nv-archs" id={ARCH_ID} aria-labelledby={`${ARCH_ID}-h`}>
-        <h2 className="nv-archs__title is-night" id={`${ARCH_ID}-h`}>
-          {uiT('narrPage.archsTitle', locale)}
-        </h2>
+        <NightChapter titleId={`${ARCH_ID}-h`} title={uiT('narrPage.archsTitle', locale)} />
         <ul className="nv-archs__list">
           {archPoetics.map((a) => {
             const c = chapters.find((x) => x.id === a.id);
@@ -1520,18 +1519,19 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
 
       {/* ---------- Podpis světů ---------- */}
       <section className="nv-worlds" id={WORLDS_ID} aria-labelledby={`${WORLDS_ID}-h`}>
-        <div className="nv-worlds__head is-night">
-          <h2 className="nv-worlds__title" id={`${WORLDS_ID}-h`}>
-            {uiT('narrPage.worldsTitle', locale)}
-          </h2>
-          <div className="nv-sort" role="group" aria-label={uiT('narrPage.sortLabel', locale)}>
-            {(['archetype', 'alpha'] as const).map((s) => (
-              <button key={s} type="button" aria-pressed={sort === s} onClick={() => setSort(s)}>
-                {uiT(`narrPage.sort${s[0].toUpperCase()}${s.slice(1)}`, locale)}
-              </button>
-            ))}
-          </div>
-        </div>
+        <NightChapter
+          titleId={`${WORLDS_ID}-h`}
+          title={uiT('narrPage.worldsTitle', locale)}
+          side={
+            <div className="nv-sort" role="group" aria-label={uiT('narrPage.sortLabel', locale)}>
+              {(['archetype', 'alpha'] as const).map((s) => (
+                <button key={s} type="button" aria-pressed={sort === s} onClick={() => setSort(s)}>
+                  {uiT(`narrPage.sort${s[0].toUpperCase()}${s.slice(1)}`, locale)}
+                </button>
+              ))}
+            </div>
+          }
+        />
 
         {/* telefon: místo tabulky světy se znakem podpisu; klepnutí otevře list poetiky světa */}
         <ul className="nv-siglist">

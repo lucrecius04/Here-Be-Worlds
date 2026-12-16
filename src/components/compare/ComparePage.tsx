@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import { joinList } from '../../lib/list-join';
 import type { LocalizedString, World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
@@ -238,13 +239,11 @@ function Section({
   const [ref, seen] = useInView<HTMLElement>();
   return (
     <section ref={ref} id={id} className={`cmp-section cmp-reveal${seen ? ' is-in' : ''} ${className}`} aria-label={title}>
-      <div className="cmp-section__head is-night">
-        <h2 className="cmp-section__title display">
-          {icon ? <SectionIcon kind={icon} /> : null}
-          {title}
-        </h2>
-        {tools ? <div className="cmp-section__tools">{tools}</div> : null}
-      </div>
+      <NightChapter
+        icon={icon ? <SectionIcon kind={icon} /> : undefined}
+        title={title}
+        side={tools ? <div className="cmp-section__tools">{tools}</div> : undefined}
+      />
       {children}
     </section>
   );
@@ -512,10 +511,12 @@ function SectionIcon({ kind }: { kind: IconKind }) {
         <line x1="9" y1="15" x2="15" y2="15" />
       </>
     ),
+    // stejná kresba jako u Témat na stránce světa (2026-12-16, majitel: ikony pojmů všude stejné)
     themes: (
       <>
-        <circle cx="9" cy="12" r="6" />
-        <circle cx="15" cy="12" r="6" />
+        <path d="M3 7c3-2 6 2 9 0s6-2 9 0" />
+        <path d="M3 12c3-2 6 2 9 0s6-2 9 0" />
+        <path d="M3 17c3-2 6 2 9 0s6-2 9 0" />
       </>
     ),
     triad: (
@@ -1596,7 +1597,6 @@ export default function ComparePage({
 
           <Section
             id="cmp-charakter"
-            icon="character"
             title={uiT('compare.factsTitle', locale)}
             tools={
               <div className="cmp-filter" role="group" aria-label={uiT('compare.factsTitle', locale)}>
@@ -1787,7 +1787,7 @@ export default function ComparePage({
           ) : null}
 
           {sharedTrails.length ? (
-            <Section id="cmp-putovani" icon="trails" title={uiT('compare.trailsTitle', locale)} className="cmp-trails">
+            <Section id="cmp-putovani" title={uiT('compare.trailsTitle', locale)} className="cmp-trails">
               <ul className="cmp-trails__list">
                 {sharedTrails.map(({ trail, inside }) => (
                   <li key={trail.id} className={`cmp-trails__item${trail.image ? ' has-image' : ''}`}>
@@ -1843,7 +1843,6 @@ export default function ComparePage({
           {Object.keys(islands).length ? (
             <Section
               id="cmp-more"
-              icon="sea"
               title={uiT('compare.seaTitle', locale)}
               tools={
                 <a className="cmp-textlink" href={withBase(base, `/more-svetu/?ostrov=${selected[0].id}`)}>

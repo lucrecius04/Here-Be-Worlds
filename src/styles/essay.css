@@ -812,11 +812,6 @@ html[data-theme='dark'] .trail-cast__item {
   aspect-ratio: 3 / 2;
 }
 
-html.pv-inline .essay-hero--band,
-html.pv-quote .essay-hero--band {
-  display: none;
-}
-
 .essay-hero--quote {
   display: none;
   margin: 1.75rem 0 2rem;
@@ -828,26 +823,9 @@ html.pv-quote .essay-hero--band {
   margin: 2.5rem 0 2.75rem;
 }
 
-html.pv-quote .essay-hero--quote {
-  display: block;
-}
-
-html.pv-inline .essay-hero--inline {
-  display: block;
-}
-
-html.pv-bleed .essay-hero--band {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-}
-
 .essay-hero + .essay-layout {
   padding-top: 0;
   border-top: 0;
-}
-
-html.pv-bleed .essay__top:has(+ .essay-hero) {
-  margin-bottom: 0;
 }
 
 @media (max-width: 720px) {
@@ -862,32 +840,8 @@ html.pv-bleed .essay__top:has(+ .essay-hero) {
 
 /* Freska (náhled): obrázek bez rámu, s rozpitým nepravidelným okrajem a odprýsknutými místy, jako by
    se vpíjel do podkladu. Masku (public/navrh-obrazku/freska-maska.png) dodá panel přes --pv-mask. */
-html.pv-fresco .essay-hero {
-  background: none;
-}
-
-html.pv-fresco .essay-hero img {
-  -webkit-mask-image: var(--pv-mask);
-  mask-image: var(--pv-mask);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
 
 /* V tmavém motivu má kresba na papíře masku podle tuše (nepravidelná skvrna místo pravidelného oválu). */
-html.pv-fresco .essay-hero img {
-  -webkit-mask-image: var(--pv-mask), var(--pv-mask-ink, var(--pv-mask));
-  mask-image: var(--pv-mask), var(--pv-mask-ink, var(--pv-mask));
-  -webkit-mask-size: 100% 100%, 100% 100%;
-  mask-size: 100% 100%, 100% 100%;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
-html.pv-fresco[data-theme='dark'] .essay-hero img {
-  filter: brightness(0.8);  /* krémový papír v noci nesvítí */
-}
 
 /* Pod citátem větší: na telefonu přes celou šířku, na počítači přesah do volného místa vpravo. */
 @media (max-width: 720px) {
@@ -941,15 +895,6 @@ html:not([data-theme='dark']) .essay-hero--live img.has-ink {
   filter: brightness(1.06) saturate(0.8);
 }
 
-html.pv-fresco .essay-hero img.pv-ink {
-  -webkit-mask-image: var(--pv-mask), var(--pv-mask-ink);
-  mask-image: var(--pv-mask), var(--pv-mask-ink);
-  -webkit-mask-size: 100% 100%, 100% 100%;
-  mask-size: 100% 100%, 100% 100%;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
 /* Tmavý motiv: jen fresková maska, zvlněný obdélník do ztracena; maska podle tuše by kresbu vykrojila
    podle tvaru skvrny (majitel 2026-11-23: „musí to mít obdélníkový tvar zvlněný“). */
 html[data-theme='dark'] .essay-hero--live img.has-ink {
@@ -984,7 +929,6 @@ html:not([data-theme='dark']) .essay-hero img.is-dark-only {
 html[data-theme='dark'] .essay-hero img.is-dark-only {
   filter: brightness(0.8);
 }
-
 
 /* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
    Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
@@ -1242,13 +1186,7 @@ a.en-note__term {
 .ee__head {
   padding: 2.1rem 2.5rem 0;
 }
-.ee__kicker {
-  margin: 0 0 0.4rem;
-  font-family: var(--font-label);
-  font-style: italic;
-  font-size: 0.95rem;
-  color: var(--color-gold-ink);
-}
+
 .ee__title {
   margin: 0;
   font-family: var(--font-display);
@@ -1874,4 +1812,9 @@ html:not([data-theme='dark']) .ee-sea__land {
 }
 html:not([data-theme='dark']) .ee-sea__names text {
   stroke: var(--ee-sea-tone);
+}
+
+/* Kam dál po putování: tušová linka; zlatá patří jen věcem dne a pozvánce do kroniky (2026-12-16, rozbor jednotnosti D) */
+.ee {
+  border-top-color: var(--color-ink);
 }

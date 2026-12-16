@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { NightChapter } from '../i18n/NightChapter';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { SCALE, YARDSTICKS, eventYear, formatYear, isRange, nf, summarize, type GamePart, type LaterPart } from '../../lib/deep-time';
 import type { DeepTimeWorld } from '../../lib/deep-time-pages';
@@ -136,9 +137,10 @@ export default function OurTimeline({ worlds, now, locale, compact: phone, picke
 
   return (
     <section className="dt-ours" aria-labelledby="dt-ours-h">
-      <h2 className="dt-ours__title is-night" id="dt-ours-h">
-        {uiT('deepTime.oursTitle', locale)}
-      </h2>
+      <NightChapter
+        titleId="dt-ours-h"
+        title={uiT('deepTime.oursTitle', locale)}
+      />
       <p className="dt-ours__lead">{uiT('deepTime.oursLead', locale)}</p>
       <figure
         className="dt-ours__chart"

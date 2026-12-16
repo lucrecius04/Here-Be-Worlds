@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AtlasOnward from '../../components/i18n/AtlasOnward';
 import AtlasExplorer from '../../components/discovery/AtlasExplorer';
 import { worlds, chapters, themeTaxonomy } from '../../lib/worlds';
 import { atlasSea, atlasSlimWorld, atlasTriadOptions, atlasWorlds } from '../../lib/atlas-facts';
@@ -36,5 +37,15 @@ const sea = atlasSea(published);
     sea={sea}
     baseUrl={baseUrl}
     initialTheme=""
+  />
+  <AtlasOnward
+    client:visible
+    base={base}
+    current="/atlas/"
+    links={[
+      { to: '/archetypy/', cs: 'Archetypy světů', en: 'Archetypes of worlds' },
+      { to: '/compare/', cs: 'Srovnání', en: 'Compare' },
+      { to: '/more-svetu/', cs: 'Moře světů', en: 'Sea of Worlds' },
+    ]}
   />
 </BaseLayout>

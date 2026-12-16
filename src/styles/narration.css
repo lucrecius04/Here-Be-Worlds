@@ -3,7 +3,6 @@
    jako Galerie triád. Tři kruhy, které umí jen hra, leží na jemném tónu pásu za silnou linkou. */
 
 .nv-map__tool,
-.nv-readout,
 .nv-tech__squares i,
 .nv-ringlist__squares i,
 .nv-tool,
@@ -12,7 +11,6 @@
 }
 
 html[data-theme='dark'] .nv-map__tool,
-html[data-theme='dark'] .nv-readout,
 html[data-theme='dark'] .nv-tech__squares i,
 html[data-theme='dark'] .nv-ringlist__squares i,
 html[data-theme='dark'] .nv-tool,
@@ -271,52 +269,6 @@ html[data-theme='dark'] .nv-matrix tbody tr {
   justify-content: center;
   min-height: 6.25rem;
   margin-top: 0.75rem;
-}
-
-.nv-readout {
-  display: grid;
-  justify-items: center;
-  gap: 0.25rem;
-  max-width: 36rem;
-  padding-top: 0.6rem;
-  border-top: 3px solid var(--nv-hue);
-  text-align: center;
-}
-
-.nv-readout--hint {
-  border-top-color: var(--color-line);
-  font: 500 0.75rem var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-.nv-readout__world {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0.1rem 0.6rem;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.nv-readout__arch,
-.nv-readout__where {
-  font: 500 0.6875rem var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-.nv-readout__title {
-  font-family: var(--font-text);
-  font-size: 1.0625rem;
-  font-style: italic;
-  line-height: 1.4;
-  text-wrap: balance;
 }
 
 /* telefon: kruhy jako seznam (na počítači skryté) */
@@ -698,24 +650,6 @@ html[data-theme='dark'] .nv-matrix tbody tr {
   padding-top: 1.25rem;
   border-top: 2px solid var(--color-ink);
   scroll-margin-top: var(--nv-scroll);
-}
-
-.nv-worlds__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
-  margin-bottom: 1.5rem;
-}
-
-.nv-worlds__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3.4vw, 2.75rem);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
 }
 
 .nv-sort {
@@ -1209,15 +1143,12 @@ html[data-theme='dark'] .nv-matrix tbody tr {
   }
 }
 
-
 /* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
    Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
 .nv-head__meta,
 .nv-jump a,
 .nv-rings__title,
 .nv-map__caption,
-.nv-readout--hint,
-.nv-readout__arch, .nv-readout__where,
 .nv-family__kin,
 .nv-tool__arch,
 .nv-tool__tag,
@@ -1244,8 +1175,7 @@ html[data-theme='dark'] .nv-matrix tbody tr {
 
 .nv-head__meta,
 .nv-jump a,
-.nv-rings__title,
-.nv-readout--hint {
+.nv-rings__title {
   font-size: 0.99rem;
 }
 
@@ -1386,16 +1316,6 @@ html[data-theme='dark'] .ns-similar li {
   line-height: 1.35;
   text-wrap: pretty;
 }
-
-.nv-day__lead {
-  margin: 0.55rem 0 0;
-  font-family: var(--font-text);
-  font-size: 0.98rem;
-  line-height: 1.5;
-  color: var(--color-ink-muted);
-  text-wrap: pretty;
-}
-
 
 @media (min-width: 1001px) {
   .nv-head {
@@ -2604,7 +2524,6 @@ html[data-theme='dark'] .nv-art img.has-ink {
   font-family: var(--font-text);
   font-size: 0.98rem;
 }
-
 
 .ns-panel {
   display: flex;
@@ -4307,8 +4226,7 @@ html[data-theme='dark'] .nv-compass__list li {
     border-top: 0;
   }
 
-  .nv-archs__title.is-night,
-  .nv-worlds__head.is-night {
+  .nv-archs__title.is-night {
     margin-bottom: 2.25rem;
     padding: 1.6rem 0 1.5rem;
     background: var(--night-band);
@@ -4318,8 +4236,7 @@ html[data-theme='dark'] .nv-compass__list li {
 }
 
 @media screen and (max-width: 720px) {
-  .nv-archs__title.is-night,
-  .nv-worlds__head.is-night {
+  .nv-archs__title.is-night {
     margin-bottom: 1.5rem;
     padding: 1.2rem 0 1.1rem;
   }
@@ -4359,4 +4276,21 @@ html[data-theme='dark'] .nv-compass__list li {
   .ns-close:hover {
     color: #fff;
   }
+}
+
+/* Telefon sevřenější (2026-12-16, rozbor jednotnosti F): Nástroj dne bez kruhu a způsobu, jen svět, nástroj a odkaz */
+@media (max-width: 720px) {
+  .nv-day__where {
+    display: none;
+  }
+}
+
+/* Deska dne (2026-12-16, rozbor jednotnosti D): Nástroj dne se zlatou linkou jako Téma dne, Svět dne a Putování dne */
+.nv-day {
+  border-top-color: var(--color-gold-ink);
+}
+
+/* Nástroj dne leží na noci titulního listu: barva archetypu v tmavé podobě i ve světlém motivu (2026-12-16) */
+.is-night .nv-day {
+  --nv-hue: var(--nv-hue-d, var(--color-ink-muted));
 }

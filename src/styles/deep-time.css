@@ -248,19 +248,6 @@ html[data-theme='dark'] .dt-abyss-1 {
   stroke-width: 2;
 }
 
-.dt-yard line {
-  stroke: var(--color-ink-muted);
-  stroke-width: 1;
-  opacity: 0.6;
-}
-
-.dt-yard text {
-  font-family: var(--font-text);
-  font-style: italic;
-  fill: var(--color-ink-muted);
-  opacity: 0.8;
-}
-
 .dt-group line {
   stroke: var(--dt-hue);
   stroke-width: 3;
@@ -486,144 +473,12 @@ html[data-theme='dark'] .dt-abyss-1 {
 }
 
 /* legenda jako pruh nad grafem */
-.dt-legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 2rem;
-  margin: 0 0 2rem;
-  padding: 1.1rem 1.4rem;
-  background: var(--color-band);
-  border-left: 3px solid var(--color-ink);
-}
-
-.dt-legend ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem 1.5rem;
-}
-
-.dt-legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font: 400 0.8125rem var(--font-sans);
-  line-height: 1.3;
-  color: var(--color-ink);
-}
 
 /* glyfy legendy (neutrální tuš) */
-.dt-glyph {
-  position: relative;
-  display: inline-block;
-  width: 0.7rem;
-  height: 1.3rem;
-  justify-self: center;
-}
-
-.dt-glyph--played {
-  background: var(--color-ink);
-}
 
 /* ryska dílu: přesah v tuši a uvnitř tenká linka papíru */
-.dt-glyph--played::before,
-.dt-glyph--played::after {
-  content: '';
-  position: absolute;
-}
-
-.dt-glyph--played::after {
-  left: -3px;
-  right: -3px;
-  top: calc(55% - 1.5px);
-  height: 3px;
-  background: var(--color-ink);
-}
-
-.dt-glyph--played::before {
-  z-index: 1;
-  left: 0;
-  right: 0;
-  top: calc(55% - 0.5px);
-  height: 1px;
-  background: var(--color-paper);
-}
-
-.dt-glyph--later {
-  width: 0.7rem;
-  background: linear-gradient(var(--color-ink-muted) 50%, transparent 50%) center bottom / 1.5px 4px repeat-y;
-}
-
-.dt-glyph--later::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -2px;
-  width: 7px;
-  height: 7px;
-  transform: translateX(-50%);
-  border: 1.5px solid var(--color-ink);
-  border-radius: 50%;
-  background: var(--color-ink);
-}
 
 /* přítomnost světa: kosočtverec jako na naší časové ose */
-.dt-glyph--now {
-  width: 0.6rem;
-  height: 0.6rem;
-  margin: 0 0.05rem;
-  background: var(--color-ink);
-  transform: rotate(45deg);
-}
-
-.dt-glyph--layers {
-  background: linear-gradient(
-    color-mix(in srgb, var(--color-ink-muted) 45%, transparent) 0 46%,
-    var(--color-paper) 46% 56%,
-    color-mix(in srgb, var(--color-ink-muted) 45%, transparent) 56%
-  );
-}
-
-.dt-glyph--seam {
-  background: color-mix(in srgb, var(--color-ink-muted) 45%, transparent);
-}
-
-.dt-glyph--seam::after {
-  content: '';
-  position: absolute;
-  left: -3px;
-  right: -3px;
-  top: calc(50% - 1.5px);
-  height: 3px;
-  background: var(--color-ink);
-}
-
-.dt-glyph--unsure {
-  background: repeating-linear-gradient(-45deg, var(--color-ink-muted) 0 2px, transparent 2px 4px);
-  opacity: 0.7;
-}
-
-.dt-glyph--myth {
-  width: 0.7rem;
-  background: radial-gradient(circle, var(--color-ink-muted) 1px, transparent 1.5px) center top / 4px 4px repeat-y;
-}
-
-.dt-glyph--myth::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -1px;
-  width: 7px;
-  height: 7px;
-  /* box-sizing: border-box, takže střed kroužku přesně na tečkované linii */
-  transform: translateX(-50%);
-  border: 1.5px solid var(--color-ink);
-  border-radius: 50%;
-  background: var(--color-paper);
-}
 
 /* cyklické dějiny: stejná kresba jako v grafu */
 .dt-cycle-icon {
@@ -639,14 +494,6 @@ html[data-theme='dark'] .dt-abyss-1 {
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.dt-legend__note {
-  flex-basis: 100%;
-  margin: 0;
-  max-width: 62rem;
-  font: 400 0.8125rem/1.45 var(--font-sans);
-  color: var(--color-ink-muted);
 }
 
 /* svět v panelu */
@@ -956,17 +803,6 @@ html[data-theme='dark'] .dt-abyss-1 {
   margin-top: 3.5rem;
 }
 
-.dt-ours__title {
-  margin: 0;
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--color-ink);
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-
 .dt-ours__lead {
   margin: 0.6rem 0 1.5rem;
   max-width: 60ch;
@@ -1043,32 +879,6 @@ html[data-theme='dark'] .dt-abyss-1 {
   fill: var(--color-accent);
 }
 
-.dt-ours__span,
-.dt-ours__fade,
-.dt-ours__played {
-  stroke: var(--dt-hue);
-  stroke-linecap: butt;
-}
-
-.dt-ours__span {
-  stroke-opacity: 0.38;
-}
-
-.dt-ours__fade {
-  stroke-opacity: 0.18;
-  stroke-dasharray: 2 3;
-}
-
-.dt-ours__played {
-  stroke-opacity: 1;
-}
-
-
-.dt-ours__seam {
-  stroke: var(--color-ink);
-  stroke-width: 2;
-}
-
 .dt-ours__now {
   fill: var(--dt-hue);
   stroke: var(--color-paper);
@@ -1107,12 +917,6 @@ html[data-theme='dark'] .dt-ours__row * {
   --dt-hue: var(--dt-hue-d, var(--color-ink-muted));
 }
 
-.dt-ours__break {
-  fill: none;
-  stroke: var(--color-ink-muted);
-  stroke-width: 1.2;
-}
-
 /* lepivé ovládání: řazení a výběr světa zůstanou vidět při posunu */
 .dt-sticky {
   position: sticky;
@@ -1126,10 +930,6 @@ html[data-theme='dark'] .dt-ours__row * {
 
 .dt-sticky .dt-toolbar {
   margin: 0;
-}
-
-.dt-sticky + .dt-legend {
-  margin-top: 1.25rem;
 }
 
 .dt-ours__yard-when {
@@ -1282,7 +1082,6 @@ html[data-theme='dark'] .dt-ours__row * {
   stroke: var(--dt-hue);
   stroke-width: 2;
 }
-
 
 /* ---------- Vlastní hlas (2026-12-08, rozbor „Jak poznat web od AI“) ----------
    Popisky kurzívou textového písma s velkým písmenem jen na začátku; mono jen u čísel, i tam bez verzálek. */
@@ -1695,11 +1494,6 @@ html[data-theme='dark'] .dt-stratum {
 
 .dt-ix__axis {
   stroke: var(--color-line);
-  stroke-width: 1;
-}
-
-.dt-ix__part {
-  stroke: var(--color-paper);
   stroke-width: 1;
 }
 
@@ -2256,22 +2050,7 @@ polygon.dt-crack {
 
 /* Nadpisy oddílů Jak velký kus dějin hraješ a Na naší časové ose jako tónovaný pás přes celou šířku okna
    (2026-12-10, majitel: oddíly splývaly); silná linka nahoře zůstává, také přes celou šířku */
-.dt-ours__title {
-  position: relative;
-  padding: 1.6rem 0 1.4rem;
-  border-top: 0;
-  background: var(--color-band);
-  box-shadow: 0 0 0 100vmax var(--color-band);
-  clip-path: inset(0 -100vmax);
-}
-.dt-ours__title::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100vmax;
-  right: -100vmax;
-  border-top: 2px solid var(--color-ink);
-}
+
 .dt-share .dt-share__bar {
   margin-top: 1.25rem;
 }
@@ -2285,17 +2064,6 @@ polygon.dt-crack {
 }
 
 /* Noční kapitoly (2026-12-14, majitel): nadpisy oddílů jako noční proužek, viz .is-night v layout.css */
-@media screen {
-  .dt-ours__title.is-night {
-    padding: 1.25rem 0 1.15rem;
-    background: var(--night-band);
-    box-shadow: 0 0 0 100vmax var(--night-band);
-  }
-
-  .dt-ours__title.is-night::before {
-    display: none;
-  }
-}
 
 /* Průřez světa (2026-12-14, majitel): hlava jako noční titulní list a panel nad pásy kapitol
    (noční pásy Jak velký kus dějin hraješ a Na naší časové ose ho dřív překrývaly). */
@@ -2340,4 +2108,29 @@ html[data-theme='dark'] .dt-share__row {
 .dt-share__row.is-focus,
 html[data-theme='dark'] .dt-share__row.is-focus {
   background: color-mix(in srgb, var(--dt-hue) 10%, var(--color-band));
+}
+
+/* Rejstřík hlubin na telefonu napoprvé dvanáct světů (2026-12-16, rozbor jednotnosti F);
+   tlačítko stejné jako Ukázat všech N světů na stránce tématu */
+.dt-ix__more {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .dt-ix:not(.is-all) > .dt-ix__row:nth-child(n + 13) {
+    display: none;
+  }
+
+  .dt-ix__more {
+    display: inline-flex;
+    margin-top: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
 }
