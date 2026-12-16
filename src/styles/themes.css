@@ -2573,6 +2573,7 @@ html[data-theme='dark'] .th-key span {
 
 .th-data .th-arch__row.is-empty .th-arch__name,
 .th-data .th-arch__row.is-empty .th-arch__n {
+  font-family: var(--font-label);
   font-style: italic;
 }
 

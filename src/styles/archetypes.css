@@ -1248,8 +1248,12 @@ html[data-theme='dark'] .ar-page * {
   border-bottom: 1px solid transparent;
   background: none;
   font: inherit;
-  color: var(--color-accent);
+  color: var(--color-ink-muted);
   cursor: pointer;
+}
+
+.ar-char__sort button:hover {
+  color: var(--color-ink);
 }
 
 .ar-char__sort button.is-on {

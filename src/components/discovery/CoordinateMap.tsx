@@ -210,8 +210,9 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
     setBin((cur) => (cur?.pinned && cur.key === key && cur.v === v ? null : { key, v, pinned: true }));
   const onPlotLeave = () => setBin((cur) => (cur?.pinned ? cur : null));
 
-  /* Volič profilu: řádek na souřadnici, póly a pět políček 1–5 (sdílí stav s čísly pod pásy). */
-  const youPicker = (where: 'head' | 'section') => (
+  /* Volič profilu: řádek na souřadnici, póly a pět políček 1–5 (sdílí stav s čísly pod pásy).
+     Od 2026-12-16 jen v oddílu Tvůj profil (majitel: z hlavičky pryč). */
+  const youPicker = (where: 'section') => (
     <div className={`cm-pick cm-pick--${where}`} role="group" aria-label={uiT('map.youAsk', locale)}>
       {AXIS_KEYS.map((key, ki) => (
         <div className="cm-pick__row" key={key}>
@@ -401,21 +402,6 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
         <div className="cm-head__text">
           <h1 className="atlas-page__title display">{uiT('map.title', locale)}</h1>
           <p className="atlas-page__lead">{fill(uiT('map.leadAll', locale), { n: worlds.length })}</p>
-        </div>
-        {/* volič Tvého profilu přímo v hlavičce (majitel 2026-12-13: „Kde leží tvůj svět?“, zkusit obě místa) */}
-        <div className="cm-ask">
-          <h2 className="cm-ask__title">{uiT('map.youAsk', locale)}</h2>
-          {youPicker('head')}
-          <p className="cm-ask__foot">
-            {youSet && youHits.nearest[0] ? (
-              <>
-                {uiT('home.compassNearest', locale)}:{' '}
-                <a href="#cm-ty">{name(youHits.nearest[0].world)}</a>
-              </>
-            ) : (
-              uiT('map.youAskLead', locale)
-            )}
-          </p>
         </div>
       </header>
 

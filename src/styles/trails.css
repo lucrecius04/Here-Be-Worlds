@@ -1606,6 +1606,15 @@ html[data-theme='dark'] button.tsea__trail {
   .tsea__caption-go {
     gap: 1rem;
   }
+  /* na úzkém telefonu (360 px) se odkazy nevejdou vedle názvu: zalomí se pod něj (2026-12-16) */
+  .tsea__caption {
+    flex-wrap: wrap;
+  }
+  .tsea__caption-go {
+    flex-wrap: wrap;
+    flex: 1 1 100%;
+    gap: 0.35rem 1rem;
+  }
 }
 /* na telefonu je mapa malá: nabídka leží přes spodek mapy po celé šířce (nevyjede přes nadpis) */
 @media (max-width: 620px) {

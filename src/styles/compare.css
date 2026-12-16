@@ -2506,6 +2506,7 @@ html[data-theme='dark'] .cmp-emblem__b {
   transform: translateY(-50%);
   font-family: var(--font-mono);
   font-size: 0.625rem;
+  font-style: normal;
   letter-spacing: 0.06em;
   text-transform: none;
   white-space: nowrap;

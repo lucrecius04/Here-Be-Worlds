@@ -1146,7 +1146,7 @@ html[data-theme='dark'] .cm-lines .is-you {
   align-content: start;
   gap: 0.2rem;
   padding-top: 0.9rem;
-  border-top: 3px solid var(--mark-glow);
+  border-top: 3px solid var(--color-gold-ink);
 }
 
 .cm-hit.is-far {
@@ -2022,7 +2022,7 @@ html[data-theme='dark'] .cm {
   padding: 0.95rem 1.15rem 1.05rem;
   background: var(--cm-panel-bg);
   border: 1px solid var(--cm-panel-line);
-  border-top: 3px solid var(--mark-glow);
+  border-top: 3px solid var(--color-gold-ink);
 }
 
 .cm-hit.is-far {
@@ -2190,42 +2190,9 @@ html[data-theme='dark'] .cm {
    výpis přihrádky, šrafa prázdných přihrádek, zvýraznění nejodlišnějších světů.
    ===================================================================================================== */
 
-/* ---------- hlavička: text vlevo, volič vpravo ---------- */
-.cm-head {
-  max-width: none;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 29rem);
-  column-gap: 4rem;
-  align-items: start;
-}
-
+/* ---------- hlavička: jen text (volič je od 2026-12-16 jen v oddílu Tvůj profil) ---------- */
 .cm-head__text {
   max-width: 44rem;
-}
-
-.cm-ask {
-  padding: 1rem 1.2rem 0.9rem;
-  background: var(--color-paper);
-  border: 1px solid var(--cm-panel-line);
-  border-top: 3px solid var(--color-ink);
-}
-
-.cm-ask__title {
-  margin: 0 0 0.7rem;
-  font: 600 1.35rem/1.1 var(--font-display);
-  letter-spacing: -0.01em;
-}
-
-.cm-ask__foot {
-  margin: 0.7rem 0 0;
-  font: italic 0.875rem/1.4 var(--font-label);
-  color: var(--color-ink-muted);
-}
-
-.cm-ask__foot a {
-  font: 600 0.9375rem var(--font-display);
-  font-style: normal;
-  color: var(--color-accent);
 }
 
 /* ---------- volič: řádek na souřadnici ---------- */
@@ -2301,7 +2268,7 @@ html[data-theme='dark'] .cm {
   padding: 1rem 1.2rem 1.1rem;
   background: var(--cm-panel-bg);
   border: 1px solid var(--cm-panel-line);
-  border-top: 3px solid var(--mark-glow);
+  border-top: 3px solid var(--color-gold-ink);
 }
 
 .cm-you__grid .cm-you__intro {
@@ -2462,15 +2429,6 @@ html[data-theme='dark'] .cm {
 }
 
 @media (max-width: 1100px) {
-  .cm-head {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.5rem;
-  }
-
-  .cm-ask {
-    max-width: 30rem;
-  }
-
   .cm-you__grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2481,11 +2439,6 @@ html[data-theme='dark'] .cm {
 }
 
 @media (max-width: 720px) {
-  .cm-ask {
-    max-width: none;
-    padding: 0.85rem 0.95rem 0.8rem;
-  }
-
   .cm-pick {
     gap: 0.55rem;
   }

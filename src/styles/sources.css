@@ -708,11 +708,7 @@
     margin: 0.15rem 0 0.2rem;
     padding: 0.25rem 0;
     border: 0;
-    background: none;
-    font-family: var(--font-sans);
     font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--color-accent);
     cursor: pointer;
   }
 
@@ -1185,16 +1181,6 @@ html[data-theme='dark'] .src-trail img {
     gap: 0.55rem;
     padding: 0.25rem 0;
     border: 0;
-    background: none;
-    font-family: var(--font-sans);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--color-accent);
     cursor: pointer;
-  }
-
-  .src-row.is-long .src-more:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
   }
 }

@@ -2104,6 +2104,7 @@ html[data-theme='dark'] .chronicle-zoom img {
 
 .an-note__also {
   margin-top: 0.3rem;
+  font-family: var(--font-label);
   font-size: 0.78rem;
   font-style: italic;
   color: var(--color-ink-muted);
