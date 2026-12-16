@@ -19,7 +19,8 @@
     "bundle:trail": "node scripts/trail-bundle.mjs",
     "test": "vitest run",
     "sea-chart": "tsx scripts/sea-chart.ts",
-    "sea-layers": "node scripts/sea-layers.mjs"
+    "sea-layers": "node scripts/sea-layers.mjs",
+    "gemini": "tsx scripts/gemini-pack.ts"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",
