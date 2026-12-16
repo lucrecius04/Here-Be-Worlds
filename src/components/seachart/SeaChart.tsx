@@ -3395,7 +3395,10 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
 
   const regionLabelOpacity = upp < 0.45 ? 0.35 : 1;
   /** Kartuše jen při pohledu na většinu mapy, a to jen na telefonu (na počítači ji majitel chce vždy, 2026-12-04). */
-  const chartSigns = !narrow || upp * size.w >= CHART_W * 0.7;
+  /* Dávka 1 Gemini (2026-12-16): na telefonu jen u opravdu celé mapy (dřív od 70 %, kartuše pak překrývala jména
+     ostrovů vlevo dole), na počítači se schová při otevřené kartě ostrova nebo listu příšery (mapa ustoupí doleva
+     a kartuše by se useknula). */
+  const chartSigns = narrow ? upp * size.w >= CHART_W * 0.95 : !((selected || tale) && !voyage);
   /* loď: při plavbě tam, kde právě pluje, jinak kotví na rejdě aktuální zastávky; velikost stálá na obrazovce */
   const boatAt = activeTrail ? (boat ?? roadstead(activeTrail.id, activeTrail.stops[stop])) : null;
   const boatSize = 34 * upp;

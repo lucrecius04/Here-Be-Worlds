@@ -2443,3 +2443,15 @@ html[data-theme='dark'] .cm {
     scroll-margin-top: 1rem;
   }
 }
+
+/* Dávka 1 Gemini (2026-12-16): Profily všech světů na telefonu – záhlaví souřadnic lepí pod hlavičkou webu,
+   aby i u dlouhého seznamu bylo jasné, která pětice je která souřadnice */
+@media (max-width: 720px) {
+  .cm-prof__head > span {
+    position: sticky;
+    top: var(--site-header-height, 0px);
+    z-index: 2;
+    padding-top: 0.5rem;
+    background: var(--color-paper);
+  }
+}

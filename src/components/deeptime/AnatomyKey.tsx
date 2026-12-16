@@ -172,7 +172,7 @@ function Ruler() {
   );
 }
 
-export default function AnatomyKey({ locale, base, compact, touch }: { locale: Locale; base: string; compact: boolean; touch: boolean }) {
+export default function AnatomyKey({ locale, base, compact, touch, list = false }: { locale: Locale; base: string; compact: boolean; touch: boolean; list?: boolean }) {
   return (
     <section className="dt-key" aria-label={uiT('deepTime.howTo', locale)}>
       <Column s={compact ? NARROW : WIDE} locale={locale} />
@@ -181,7 +181,8 @@ export default function AnatomyKey({ locale, base, compact, touch }: { locale: L
           <Ruler />
           <p>{uiT('deepTime.keyRuler', locale)}</p>
         </div>
-        <p className="dt-key__slice">{uiT(touch ? 'deepTime.keySliceTouch' : 'deepTime.keySlice', locale)}</p>
+        {/* v Rejstříku hlubin graf se stupnicí není, nápověda k řezu by mátla (dávka 1 Gemini) */}
+        {list ? null : <p className="dt-key__slice">{uiT(touch ? 'deepTime.keySliceTouch' : 'deepTime.keySlice', locale)}</p>}
         <p className="dt-key__more">
           <a href={withBase(base, '/notes/#hlubina')}>{uiT('deepTime.keyMore', locale)}</a>
         </p>

@@ -3792,3 +3792,15 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
     display: none;
   }
 }
+
+/* Dávka 1 Gemini (2026-12-16): Vyměnit a Odebrat na telefonu s větším odstupem a dotykovou plochou */
+@media (max-width: 720px) {
+  .cmp-slot__btns {
+    gap: 1.25rem;
+  }
+
+  .cmp-slot__btns .cmp-textbtn {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.25rem;
+  }
+}

@@ -1792,3 +1792,22 @@ a:focus-visible > .ship-mark {
     font-size: 1.0625rem;
   }
 }
+
+/* Lišty posuvné do strany na telefonu (dávka 1 Gemini, 2026-12-16): okraj, za kterým lišta pokračuje,
+   se ztrácí do pozadí; data-fx nastavuje skript v BaseLayout. */
+@media (max-width: 720px) {
+  [data-fx='r'] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  [data-fx='l'] {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  [data-fx='l r'] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  }
+}

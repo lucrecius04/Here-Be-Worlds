@@ -142,6 +142,7 @@ export default function OurTimeline({ worlds, now, locale, compact: phone, picke
         title={uiT('deepTime.oursTitle', locale)}
       />
       <p className="dt-ours__lead">{uiT('deepTime.oursLead', locale)}</p>
+      {phone ? <p className="dt-ours__hint">{uiT('deepTime.oursSwipe', locale)}</p> : null}
       <figure
         className="dt-ours__chart"
         ref={figRef}

@@ -6252,3 +6252,11 @@ html.sc-locked body {
   text-transform: none;
   font-size: 0.8125rem;
 }
+
+/* Dávka 1 Gemini (2026-12-16): na telefonu jen jedna ikona celé obrazovky (v liště nad mapou);
+   tlačítko mezi + a − se schová, dokud mapa není přes celou obrazovku. */
+@media (max-width: 720px) {
+  .sc-stage:not(.is-immersive) .sc-full-ctl {
+    display: none;
+  }
+}

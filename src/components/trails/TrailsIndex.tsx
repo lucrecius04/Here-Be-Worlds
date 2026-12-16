@@ -113,17 +113,17 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
     [worldOptions, counts, locale, crossSort],
   );
 
-  // Seznam na telefonu: světy na dvou a více stezkách, nejvíc nahoře.
+  // Seznam na telefonu: napoprvé dvanáct nejvíc křížených světů, pak všechny (dávka 1 Gemini, 2026-12-16).
+  const [crossAll, setCrossAll] = useState(false);
   const crossWorlds = useMemo(
     () =>
       [...counts.entries()]
-        .filter(([, n]) => n >= 2)
         .sort((a, b) => b[1] - a[1] || title(a[0]).localeCompare(title(b[0]), locale))
-        .slice(0, 12)
+        .slice(0, crossAll ? undefined : 12)
         .sort((a, b) => (crossSort === 'alpha' ? title(a[0]).localeCompare(title(b[0]), locale) : 0))
         .map(([id]) => id),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [counts, locale, byId, crossSort],
+    [counts, locale, byId, crossSort, crossAll],
   );
 
   const themeName = (slug: string) => (themeLabels[slug] ? t(themeLabels[slug], locale) : slug);
@@ -536,7 +536,7 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
         </div>
 
         <ol className="trails-cross__list">
-          {crossWorlds.slice(0, 12).map((id) => (
+          {crossWorlds.map((id) => (
             <li key={id}>
               <button type="button" onClick={() => pickAndShow(id)} aria-pressed={id === world}>
                 {title(id)}
@@ -545,6 +545,12 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
             </li>
           ))}
         </ol>
+        {crossAll || counts.size <= 12 ? null : (
+          <button type="button" className="trails-cross__all" onClick={() => setCrossAll(true)}>
+            <span className="trails-cross__plus" aria-hidden="true" />
+            {uiT('trailsPage.crossAll', locale).replace('{n}', String(counts.size))}
+          </button>
+        )}
       </section>
     </div>
   );

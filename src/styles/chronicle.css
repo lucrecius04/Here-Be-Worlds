@@ -2909,3 +2909,19 @@ html[data-theme='dark'] .ce__books li {
   font: italic 400 0.9375rem/1.45 var(--font-text);
   color: var(--color-ink-muted);
 }
+
+/* Dávka 1 Gemini (2026-12-16): rozsah let u děl na telefonu bez zalomení („2020–2021“ místo „2020– / 2021“) */
+@media (max-width: 720px) {
+  .ix-work {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+
+  .ix-work__year {
+    padding-right: 0.45rem;
+  }
+
+  .ix-work__year.is-loose {
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+}

@@ -46,6 +46,8 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
   const tr = (k: string) => uiT(`sources.${k}`, locale);
   const [azMode, setAzMode] = useState<'authors' | 'terms'>('authors');
   const [azOpen, setAzOpen] = useState(false);
+  // literatura na telefonu sbalená (dávka 1 Gemini, 2026-12-16): byla asi čtyři obrazovky dlouhá
+  const [biblioOpen, setBiblioOpen] = useState(false);
   // otevřená hesla; na telefonu vždy jen jedno (2026-12-14, majitel: ať se stránka nenatahuje),
   // na počítači je dlouhý výklad sbalený na začátek a otevřít jde víc hesel najednou
   const [open, setOpen] = useState<Set<string>>(() => new Set());
@@ -402,9 +404,15 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
 
       <section className="notes-section src-section src-end" id="zdroje">
         <NightChapter title={tr('tocBiblio')} sub={tr('biblioIntro')} />
-        <div className="src-biblio">
+        <div className={`src-biblio${biblioOpen ? ' is-open' : ''}`}>
           <Md text={biblio} />
         </div>
+        {biblioOpen ? null : (
+          <button type="button" className="src-biblio__more" onClick={() => setBiblioOpen(true)}>
+            <span className="th-journeys__plus" aria-hidden="true" />
+            {tr('biblioAll')}
+          </button>
+        )}
       </section>
     </article>
   );

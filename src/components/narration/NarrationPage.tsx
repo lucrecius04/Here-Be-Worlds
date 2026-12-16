@@ -1535,6 +1535,13 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
         />
 
         {/* telefon: místo tabulky světy se znakem podpisu; klepnutí otevře list poetiky světa */}
+        {/* klíč podpisu (dávka 1 Gemini, 2026-12-16): který půlkruh je který kruh */}
+        <p className="nv-siglist__key">
+          <SignatureGlyph counts={rings.map(() => 1)} own={ownFrom} className="nv-sig nv-sig--key" />
+          <span>
+            {uiT('narrPage.sigKey', locale).replace('{rings}', joinList(rings.map((r) => t(r.short, locale)), locale))}
+          </span>
+        </p>
         <ul className="nv-siglist">
           {sortedWorlds.flatMap((w, row) => {
             const prev = row > 0 ? sortedWorlds[row - 1] : null;

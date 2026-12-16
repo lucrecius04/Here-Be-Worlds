@@ -4294,3 +4294,29 @@ html[data-theme='dark'] .nv-compass__list li {
 .is-night .nv-day {
   --nv-hue: var(--nv-hue-d, var(--color-ink-muted));
 }
+
+/* Dávka 1 Gemini (2026-12-16): klíč podpisu nad seznamem světů na telefonu */
+.nv-siglist__key {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .nv-siglist__key {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.9rem;
+    font: italic 400 0.875rem/1.4 var(--font-text);
+    color: var(--color-ink-muted);
+  }
+
+  .nv-siglist__key .nv-sig--key {
+    flex: none;
+    width: 3.25rem;
+    height: auto;
+  }
+}
+
+.nv-siglist__key {
+  --nv-hue: var(--color-ink);
+}

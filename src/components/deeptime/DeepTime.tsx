@@ -439,7 +439,7 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
         </div>
       ) : null}
       </div>
-      <AnatomyKey locale={locale} base={base} compact={compact} touch={touch} />
+      <AnatomyKey locale={locale} base={base} compact={compact} touch={touch} list={listView} />
 
       <div className={`dt-layout${active && picked ? ' has-panel' : ''}`}>
         <div className="dt-main">

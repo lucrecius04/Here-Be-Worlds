@@ -157,6 +157,50 @@ const published = worlds
         check();
       })();
     </script>
+    <script is:inline>
+      /* Lišty posuvné do strany (dávka 1 Gemini, 2026-12-16): na telefonu se okraj, za kterým lišta pokračuje,
+         ztrácí do pozadí (data-fx="l r"), aby bylo poznat, že jde posunout. Platí pro nízké prvky s vodorovným
+         posunem (do 80 px), mapy a tabulky ne; lišty, které to už umí (.wp-tabs, .atlas-tabs), vynechá. */
+      (function () {
+        var mq = window.matchMedia('(max-width: 720px)');
+        var tracked = new WeakSet();
+        function mark(el) {
+          var max = el.scrollWidth - el.clientWidth;
+          var v = [];
+          if (max > 4) {
+            if (el.scrollLeft > 4) v.push('l');
+            if (el.scrollLeft < max - 4) v.push('r');
+          }
+          var next = v.join(' ');
+          if (next) el.setAttribute('data-fx', next);
+          else el.removeAttribute('data-fx');
+        }
+        function scan() {
+          if (!mq.matches) return;
+          var all = document.querySelectorAll('.site-main *:not(svg *)');
+          for (var i = 0; i < all.length; i++) {
+            var el = all[i];
+            if (el.scrollWidth <= el.clientWidth + 4) continue;
+            if (el.clientHeight > 80 || el.closest('.wp-tabs, .atlas-tabs, table, svg, .sc-stage, .hs')) continue;
+            var ox = getComputedStyle(el).overflowX;
+            if (ox !== 'auto' && ox !== 'scroll') continue;
+            mark(el);
+            if (!tracked.has(el)) {
+              tracked.add(el);
+              el.addEventListener('scroll', function (e) { mark(e.currentTarget); }, { passive: true });
+            }
+          }
+        }
+        var t = 0;
+        function later() {
+          clearTimeout(t);
+          t = setTimeout(scan, 250);
+        }
+        window.addEventListener('load', later);
+        window.addEventListener('resize', later);
+        new MutationObserver(later).observe(document.querySelector('.site-main') || document.body, { childList: true, subtree: true });
+      })();
+    </script>
     {Object.keys(engravings).length ? (
       <script type="application/json" id="hbw-rytina" set:html={JSON.stringify(engravings)} />
     ) : null}

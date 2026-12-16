@@ -1958,3 +1958,42 @@ html[data-theme='dark'] .ar-kin__swatches i {
     scroll-margin-top: 1rem;
   }
 }
+
+/* ---------- Dávka 1 Gemini (2026-12-16): na telefonu celá krátká jména archetypů šikmo nad sloupci ----------
+   V tabulce Charakter, jádro a témata i v mřížce příbuznosti (dřív zalomená „Postapoka-lypsa“, nebo jen barva).
+   Barevná linka archetypu zůstává, jméno nese i bez barvocitu. */
+@media (max-width: 760px) {
+  .ar-char__arch,
+  .ar-kin__col {
+    position: relative;
+    min-height: 6.4rem;
+  }
+
+  .ar-char__arch a {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+  }
+
+  .ar-char__archname,
+  .ar-kin__colname {
+    display: block;
+    position: absolute;
+    left: 0.7rem;
+    bottom: 0.4rem;
+    width: auto;
+    overflow: visible;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    hyphens: none;
+    transform-origin: 0 100%;
+    transform: rotate(-72deg);
+  }
+
+  .ar-kin__colname {
+    color: var(--color-ink);
+  }
+}

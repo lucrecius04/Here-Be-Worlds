@@ -1660,3 +1660,49 @@ html body .trails-row .trails-row__sea {
   flex-wrap: wrap;
   justify-content: space-between;
 }
+
+/* Dávka 1 Gemini (2026-12-16): seznam křižovatek na telefonu napoprvé dvanáct světů, pak všechny */
+.trails-cross__all {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .trails-cross__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1rem;
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .trails-cross__plus {
+    position: relative;
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .trails-cross__plus::before,
+  .trails-cross__plus::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0.55rem;
+    height: 1.5px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+
+  .trails-cross__plus::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}

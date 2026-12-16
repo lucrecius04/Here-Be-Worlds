@@ -1721,3 +1721,8 @@ html[data-theme='dark'] .ch-row__art img {
     scroll-margin-top: 1rem;
   }
 }
+
+/* Dávka 1 Gemini (2026-12-16): paměť světa v řádku Paměti světů se na telefonu nezalomí */
+.ch-deep__len {
+  white-space: nowrap;
+}

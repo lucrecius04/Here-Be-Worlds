@@ -4441,3 +4441,30 @@ html[data-theme='dark'] .hp-today .hp-mystery__days {
     font-size: 0.9375rem;
   }
 }
+
+/* Dávka 1 Gemini (2026-12-16): řada dní hádanky na telefonu s většími dotykovými plochami (vzhled stejný) */
+@media (max-width: 720px) {
+  .hp-mystery__day {
+    min-height: 2.75rem;
+    justify-content: center;
+  }
+
+  .hp-mystery__step {
+    min-width: 2.25rem;
+    min-height: 2.75rem;
+    padding: 0 0.4rem;
+  }
+}
+
+/* Dávka 1 Gemini (2026-12-16): polička na telefonu – čtvrtá kresba vykukuje a pravý okraj se ztrácí,
+   aby bylo poznat, že řada pokračuje do strany */
+@media (max-width: 720px) {
+  .hp-shelf__items li {
+    width: 6.6rem;
+  }
+
+  .hp-shelf__items {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+}
