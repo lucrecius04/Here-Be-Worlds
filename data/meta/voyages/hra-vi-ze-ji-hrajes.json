@@ -60,7 +60,7 @@
       "section": "Undertale: paměť, kterou nevymaže reset",
       "lens": "moc",
       "text": "Pohádkové RPG Undertale se odehrává v Podzemí pod horou Ebott, kam lidé kdysi zahnali monstra. Na mapě tu moc pramení z Odhodlání v lidských duších, takže zlaté ukládací hvězdičky nejsou vnějším servisem programu, ale fyzikální silou světa. Kvítek Flowey si pamatuje smazané pokusy, král Asgore trojzubcem rozbije tlačítko Slitování, Omega Flowey přepíše ukládací soubor a kostlivec Sans v Poslední chodbě útočí přímo v menu.",
-      "quote": "Prahový objekt, který hráč považuje za svůj spínač mimo příběh, se stává předmětem boje uvnitř fikce."
+      "quote": "Prahový objekt, který hráč považuje za svůj spínač mimo příběh, se mění v předmět boje uvnitř fikce."
     },
     {
       "kind": "island",
@@ -124,12 +124,12 @@
         {
           "face": 1,
           "text": "Inscryption a částečně i Undertale ruší představu počítače jako bezpečné klece. Ve skleněném pavilonu Marie-Laure Ryanové by tu přestalo být jasné, na které straně skla divák stojí.",
-          "quote": "Když P03 mění podobu celého programu, bere za rukojmí Lukeovy soubory a posílá kartu živému hráči na jiném počítači, přestává být fikce uzavřeným obrazem a stává se nezvaným hostem na vašem stole."
+          "quote": "Když P03 mění podobu celého programu, bere za rukojmí Lukeovy soubory a posílá kartu živému hráči na jiném počítači, není už fikce uzavřeným obrazem, ale nezvaným hostem na vašem stole."
         },
         {
           "face": 2,
           "text": "NieR: Automata a Pathologic nesázejí na pád iluze kvůli ponížení ani hororu, ale kvůli soucitu – ať jde o obětovaný uložený postup, nebo o otázku soucitu s figurkami v pískovišti.",
-          "quote": "Obě přiznají, že postavy jsou daty nebo panenkami – a právě proto na vás přenesou břemeno jejich smyslu."
+          "quote": "Obě přiznají, že postavy jsou daty nebo panenkami, a tím na vás přenesou břemeno jejich smyslu."
         },
         {
           "face": "all",
@@ -150,7 +150,7 @@
         "pathologic"
       ],
       "text": "Pětice světů sahá na souřadnici Poznatelnost od středu až po samý pól záhady – od doktora W. D. Gastera přes soubor OLD_DATA a zacyklení androidů až po podstatu moru a zákonitosti mnohovesmíru. Nad ostrovy se na mapě scházejí všechny tři podoby tajemství: jedině u Pathologic mezeru zapečetili sami tvůrci, u Undertale odpověď čeká na pokračování a u Inscryption, NieR: Automata i BioShocku zůstává otevřená výkladu.",
-      "quote": "Odhalení umělosti světa tedy nevede k tomu, že by záhada zmizela – v Inscryption ani v Pathologic rozbití iluze neodpoví na hlavní tajemství, naopak otevře hlubší vrstvu nejistoty."
+      "quote": "Odhalení umělosti světa tedy nevede k tomu, že by záhada zmizela. V Inscryption ani v Pathologic rozbití iluze neodpoví na hlavní tajemství, naopak otevře hlubší vrstvu nejistoty."
     },
     {
       "kind": "medium",
@@ -194,7 +194,7 @@
       ],
       "orderBy": "hopeDespair",
       "text": "Podobně vyhraněný obraz dává souřadnice Vyhlídka: čtveřice světů Inscryption, NieR: Automata, BioShock i nejtemnější Pathologic míří zřetelně k zoufalství, zatímco na straně naděje stojí jediné Undertale, ačkoliv v něm hráč může zvolit i cestu Genocidy. Počasí na mapě kreslí právě Vyhlídku. Jediné slunce celé plavby svítí nad Undertale, a i to se prodírá těžkým šedým mrakem. Nad Inscryption, NieR: Automata a BioShockem leží dusno, nad Pathologic se žene bouře.",
-      "quote": "Jakmile hra zpochybní svobodu, paměť nebo realitu světa, málokdy z toho vzejde pohádka – a Undertale si naději drží proto, že vedle Genocidy nabízí cestu, na níž nemusí nikdo zemřít."
+      "quote": "Jakmile hra zpochybní svobodu, paměť nebo realitu světa, málokdy z toho vzejde pohádka. Undertale si naději drží proto, že vedle Genocidy nabízí cestu, na níž nemusí nikdo zemřít."
     },
     {
       "kind": "proof",
@@ -218,7 +218,7 @@
       "section": "Co zbude po pádu čtvrté stěny",
       "image": 3,
       "text": "Jakmile hra prolomí obrazovku, svět přichází o bezpečí uzavřené kulisy a mění se v zrcadlo či práh. Pravidla programu přestávají být neviditelná a přenášejí ústřední spor z postav na člověka před monitorem. Ten zároveň ztrácí svou neviditelnost i alibi všemocného pána času. Jeho poslušnost, zvědavost a soucit se náhle počítají doopravdy, jako stín, který se z obrazu rozlévá ven z rámu.",
-      "quote": "Právě tehdy, když skleněná stěna praskne, se ukáže, že hra nikdy nebyla jen na obrazovce – celou dobu probíhala na vaší straně stolu."
+      "quote": "Právě tehdy, když skleněná stěna praskne, se ukáže, že hra nikdy nebyla jen na obrazovce. Celou dobu probíhala na vaší straně stolu."
     }
   ]
 }

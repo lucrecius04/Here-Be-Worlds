@@ -67,7 +67,7 @@
       "section": "Deus Ex: tělo na předpis a řízený odpor",
       "lens": "rad",
       "text": "Svět Deus Ex sleduje tiché přebírání moci od řádu Iluminátů přes biočipy firmy Tai Yong Medical až po organizaci Majestic 12 a biotechnologickou společnost VersaLife. Roku 2027 drží lidi s implantáty v dluhovém otroctví nutnost kupovat lék Neuropozyne, zatímco DNA šéfa ostrahy Adama Jensena, který lék nepotřebuje, zůstává zatajena. Roku 2052 pak VersaLife Boba Page vypustí nanovirus Šedá smrt kvůli monopolu na vakcínu Ambrosia a roku 2072 tajně řídí Ilumináti obě znepřátelené strany.",
-      "quote": "Kde soukromý kartel ovládá i vlastní opozici, stává se samotný konflikt jen řízenou správou portfolia."
+      "quote": "Kde soukromý kartel ovládá i vlastní opozici, je samotný konflikt jen řízenou správou portfolia."
     },
     {
       "kind": "island",
@@ -105,7 +105,7 @@
       "steps": [
         {
           "text": "Pět světů nenabízí jen samostatné padouchy, ale tři návazné stupně téhož hospodaření. Každý další krok posouvá hranici soukromého zájmu hlouběji.",
-          "quote": "Když pět světů putování položíme vedle sebe, nevidíme pět náhodných padouchů, ale tři patra téhož procesu – postupné privatizace všeho, co dříve patřilo obci, přírodě nebo samotnému člověku."
+          "quote": "Když pět světů putování položíme vedle sebe, nevidíme pět náhodných padouchů, ale tři patra téhož procesu: postupné privatizace všeho, co dříve patřilo obci, přírodě nebo samotnému člověku."
         },
         {
           "face": 0,
@@ -120,7 +120,7 @@
         {
           "face": 2,
           "text": "Když selže kontrola, firma nevyvozuje pokoru: vyrábí vakcíny na vlastní virus, zneužívá pohromy jako zkoušky nebo maže knihovnu lidského vědění.",
-          "quote": "Neomluví se a nezanikne – katastrofu zaúčtuje."
+          "quote": "Neomluví se a nezanikne. Katastrofu zaúčtuje."
         },
         {
           "face": "all",
@@ -134,7 +134,7 @@
       "section": "Tři patra privatizace",
       "lens": "tajemstvi",
       "text": "Prvotní hřích tu nevzniká z mýtu, ale z obchodního rozhodnutí, a u tří z pěti ostrovů stojí v kouli tentýž znak postavy bez tváře, protože záhada míří na skryté aktéry. Odpověď u Falloutu zamkli tvůrci, Cyberpunk 2077 čeká na pokračování a ostatní zůstávají otevřené výkladu.",
-      "quote": "A na rozdíl od mytologických světů tu řízená mezera nemíří na povahu bohů, ale na to, kdo tahá za nitky v pozadí – kdo je Pan Modrooký, kdo leží v trezoru VersaLife, kdo je Ada Wongová, kdo odpálil první bombu a co skrývá rozpolcená mysl Nemesis."
+      "quote": "A na rozdíl od mytologických světů tu řízená mezera nemíří na povahu bohů, ale na to, kdo tahá za nitky v pozadí: kdo je Pan Modrooký, kdo leží v trezoru VersaLife, kdo je Ada Wongová, kdo odpálil první bombu a co skrývá rozpolcená mysl Nemesis."
     },
     {
       "kind": "medium",
@@ -146,7 +146,7 @@
         "href": "/poetika-svetu/#stopy-v-prostoru"
       },
       "text": "Herní prostředí funguje jako paměťový palác, v němž hráč pročítá terminály, deníky i hologramy. Pravidla a omezení odhalují povahu systému, za každým nepřátelským tělem stojí konkrétní firemní podpis a zároveň platí, že samotné tyto světy vznikají pod velkými značkami.",
-      "quote": "Hráč tu v pojmech Assmannové vstupuje do rozbité úložné paměti: stává se auditorem, který čte interní složky dávno po skončení tiskové konference."
+      "quote": "Hráč tu v pojmech Assmannové vstupuje do rozbité úložné paměti jako auditor, který čte interní složky dávno po skončení tiskové konference."
     },
     {
       "kind": "proof",
@@ -164,7 +164,7 @@
       "lens": "vody",
       "orderBy": "moralClarityAmbiguity",
       "text": "Zatímco u Resident Evil a Horizonu je hladina nejklidnější, u Night City se točí víry. Tam, kde je korporace srostlá se všedním životem, mizí jediný viník a hranice se rozmazávají.",
-      "quote": "Resident Evil a Horizon stojí u morální jednoznačnosti na hodnotě 2: zlo tu má konkrétní jméno, tvář i logo – lord Spencer, Umbrella, Ted Faro, Far Zenith."
+      "quote": "Resident Evil a Horizon stojí u morální jednoznačnosti na hodnotě 2, protože zlo tu má konkrétní jméno, tvář i logo (lord Spencer, Umbrella, Ted Faro, Far Zenith)."
     },
     {
       "kind": "epilog",

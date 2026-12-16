@@ -70,7 +70,7 @@
       "lens": "vraky",
       "wreck": "Čas nesnází",
       "text": "Na Mečovém pobřeží světa Baldur's Gate mají nebesa nebezpečně lidskou tvář. Už arcimág Karsus roku −339 DR zničil létající říši Netheril, když se pokusil ukrást moc bohyni magie. Tři smrtelní dobrodruzi Bane, Myrkul a Bhaal zase vykopli dveře sálu unaveného boha smrti Jergala, aby si hrou náhody rozebrali domény tyranie, mrtvých a vraždy. Když pak nejvyšší bůh Ao roku 1358 DR svrhl bohy v Čase nesnází do smrtelných těl, zplodil Bhaal před smrtí desítky dětí napříč všemi rasami.",
-      "quote": "Nebyly to děti z lásky, nýbrž pojistka: měly se navzájem vyvraždit, aby ten poslední posloužil jako schránka pro otcovo znovuzrození."
+      "quote": "Nebyly to děti z lásky, ale pojistka. Měly se navzájem vyvraždit, aby ten poslední posloužil jako schránka pro otcovo znovuzrození."
     },
     {
       "kind": "island",
@@ -155,7 +155,7 @@
       "steps": [
         {
           "text": "Sedm panteonů spojuje tíha shůry, ale jejich kořeny se liší – od lidských ambicí přes kosmické bojiště až po strach z rozkladu či přehnanou péči.",
-          "quote": "Položíme-li všech sedm světů vedle sebe, ukáže se, že božské břemeno nevyrůstá ze stejného kořene – a podle povahy zátěže se mění i to, co se s bohy musí stát."
+          "quote": "Položíme-li všech sedm světů vedle sebe, ukáže se, že božské břemeno nevyrůstá ze stejného kořene. Podle povahy zátěže se mění i to, co se s bohy musí stát."
         },
         {
           "face": 0,
@@ -165,7 +165,7 @@
         {
           "face": 1,
           "text": "Kde proti sobě stojí sterilní řád a pekelný chaos nebo soupeřící božské síly, tam se smrtelník stává jen nečistou anomálií či pěšákem v cizím sporu.",
-          "quote": "Druhým je válka extrémů (Diablo a částečně spor Aedra/Daedra a elfů s lidmi v Elder Scrolls), kde člověk není cílem, nýbrž bojištěm cizích principů."
+          "quote": "Druhým je válka extrémů (Diablo a částečně spor Aedra/Daedra a elfů s lidmi v Elder Scrolls), kde člověk není cílem, ale bojištěm cizích principů."
         },
         {
           "face": 2,
@@ -207,7 +207,7 @@
         "href": "/poetika-svetu/#pravidla-ktera-vypravi"
       },
       "text": "Edward Castronova vidí v herních bozích placebo dodávající činům váhu, videohry však převádějí teologii přímo do mechanik. Jaroslav Švelch upozorňuje, že bytost s ukazatelem zdraví ztrácí vznešenost, a proto hry tento slib lámou: v duchu procedurální rétoriky Iana Bogosta nelze boha v Pillars of Eternity II porazit silou a v Hades II se Čas přetočí zpět. Podle testu převyprávění Jespera Juula pak pravidla splývají s božským zákonem – od ohnišť Dark Souls a řeky Styx až po svobodu Vězně v Elder Scrolls.",
-      "quote": "Hra vás nenechá o vzpouře proti nebesům jen číst – nutí vás v jejich pravidlech žít, dokud nepoznáte, kde tlačí."
+      "quote": "Hra vás nenechá o vzpouře proti nebesům jen číst. Nutí vás v jejich pravidlech žít, dokud nepoznáte, kde tlačí."
     },
     {
       "kind": "proof",
@@ -216,7 +216,7 @@
       "lens": "vody",
       "orderBy": "moralClarityAmbiguity",
       "text": "Nejtěsnější shodu celého výběru ukazuje souřadnice Morálka, kde se všech sedm světů drží těsně kolem středu stupnice. Na mapě má voda kolem ostrovů jen dvě podoby, mělčiny a příboj – nikde se neobjevuje klidná hladina černobílého příběhu ani víry úplné relativizace. Marika zakázala smrt z traumatu ztráty, Engwithané ukovali bohy ze strachu z lidské krutosti, Hádes mlčel ze strachu z války a i Inarius kdysi hledal útočiště.",
-      "quote": "Právě proto je břemeno bohů tak tíživé: nebesa tu nejsou jen komiksovým padouchem."
+      "quote": "Proto je břemeno bohů tak tíživé: nebesa tu nejsou jen komiksovým padouchem."
     },
     {
       "kind": "proof",

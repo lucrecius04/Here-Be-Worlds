@@ -43,7 +43,7 @@ Všechny rozebrané světy se opírají o stejných sedm pilířů. Nejsilnějš
 4. **Hrdina jako klíč k tajemství světa.** Bezejmenný, Poslední odvržený, Jack z BioShocku, Simon ze SOMY, James ze Silent Hillu. Odhalit pravdu o světě znamená odhalit pravdu o sobě.
 5. **Morální šeď a frakce, které mají kus pravdy.** Ideologie v Disco Elysium, Waidwen a Thaos v Pillars of Eternity, Cerberus a gethové v Mass Effectu, Impérium ve Warhammeru jako nejméně zlé monstrum. Nepřítel má argumenty, ne jen zbraně.
 6. **Řízená mezera.** Autor něco záměrně nedořekne, ale nechá dost stop, aby se o tom dalo přemýšlet. Dark Souls a Elder Scrolls na tom staví celou komunitu.
-7. **Mechanika jako význam.** V Planescape je smrt jen údržba, a právě proto je hlavním tématem. V BioShocku se poslušnost hráče ukáže jako zápletka. V NieR je obsahem příběhu i smazání vlastního uloženého postupu.
+7. **Mechanika jako význam.** V Planescape je smrt jen údržba, a proto je hlavním tématem. V BioShocku se poslušnost hráče ukáže jako zápletka. V NieR je obsahem příběhu i smazání vlastního uloženého postupu.
 
 První dva pilíře jsou nejdůležitější a všechny ostatní z nich vyrůstají. Svět bez ústřední otázky může být bohatý, ale zůstane encyklopedií, ne dílem.
 
@@ -141,7 +141,7 @@ Němý hrdina (Gordon Freeman, Vyvolený nemrtvý z Dark Souls) je nádoba pro h
 
 ### Volba jako odpověď, nebo osud jako tragédie
 
-Západní CRPG dávají hráči volbu, která je odpovědí na ústřední otázku: Proudy v Numeneře, konce Planescape, frakce Falloutu. Japonská škola často pracuje s osudem: v NieR a Dark Souls je volba zúžena na přijetí, nebo odmítnutí cyklu, a právě v tom je její síla. Slabé jsou obě varianty, když je volba binární bodovací systém bez tematického obsahu.
+Západní CRPG dávají hráči volbu, která je odpovědí na ústřední otázku: Proudy v Numeneře, konce Planescape, frakce Falloutu. Japonská škola často pracuje s osudem: v NieR a Dark Souls je volba zúžena na přijetí, nebo odmítnutí cyklu, a v tom je její síla. Slabé jsou obě varianty, když je volba binární bodovací systém bez tematického obsahu.
 
 ### Společníci jako argumenty
 

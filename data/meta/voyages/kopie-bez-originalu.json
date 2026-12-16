@@ -92,7 +92,7 @@
       "section": "Fallout: syntetik, který o sobě neví",
       "lens": "rad",
       "text": "V postapokalyptických troskách Bostonu roku 2287 vyrábí podzemní Institut syntetiky třetí generace z organického masa, kostí a krve podle předválečné DNA uneseného dítěte z Vaultu 111. Na rozdíl od dřívějších plastových robotů tito lidé dýchají, sní a mnozí vůbec netuší, že se nenarodili lidským rodičům. Zatímco Bratrstvo oceli v nich vidí nebezpečnou ohavnost a hnutí Železnice jim přiznává právo na svobodu, nad celým Commonwealthem visí Girardova krize ze ztráty rozdílů: soused může být náhradou z podzemí.",
-      "quote": "Jentschova nejistota, zda proti nám stojí živá bytost, nebo automat, tu přestává být problémem pozorovatele a mění se v paranoiu celé společnosti."
+      "quote": "Jentschova nejistota, zda proti nám stojí živá bytost, nebo automat, tu už není problémem pozorovatele. Mění se v paranoiu celé společnosti."
     },
     {
       "kind": "island",
@@ -112,7 +112,7 @@
       "lens": "rad",
       "sailFlow": "identity-and-existence",
       "text": "Kyberpunkový konspirační thriller Deus Ex se odehrává roku 2052 ve světě, kde za fasádou vlád tahají za nitky Ilumináti a organizace Majestic 12. Její šéf Bob Page si pro loutkovou agenturu UNATCO nechal naklonovat dvojici nanoaugmentovaných agentů, bratry JC a Paula Dentonovy. Oba však zklamou záměr svých tvůrců: Paul zběhne k povstalcům z NSF a JC se proti Majestic 12 obrátí ve chvíli, kdy odhalí, že smrtící virus Šedá smrt vyrobila v tajných laboratořích korporace VersaLife.",
-      "quote": "Klonování tu nikomu nebere duši ani odpovědnost – oba bratři mají vlastní dějiny, vazby i rozhodnutí, tedy plný vztah R, jenž přerůstá účel, pro který vznikli."
+      "quote": "Klonování tu nikomu nebere duši ani odpovědnost. Oba bratři mají vlastní dějiny, vazby i rozhodnutí, tedy plný vztah R, jenž přerůstá účel, pro který vznikli."
     },
     {
       "kind": "island",
@@ -136,12 +136,12 @@
       "steps": [
         {
           "text": "Od sítě strojů po klony v kolébkách a digitální kopie v lebce se těchto šest světů nespojuje v jediné varování. Rozhoduje způsob, jakým umělá bytost vstupuje do světa.",
-          "quote": "Když všech šest světů položíme vedle sebe, nevidíme jednotný strach z techniky, nýbrž čtyři přesně odlišitelné způsoby, jakými vyrobená bytost vzniká – a co při tom dělá s originálem."
+          "quote": "Když všech šest světů položíme vedle sebe, nevidíme jednotný strach z techniky, ale čtyři přesně odlišitelné způsoby, jakými vyrobená bytost vzniká a co při tom dělá s originálem."
         },
         {
           "face": 0,
           "text": "Klony v podzemní kolébce, naklonovaní agenti, Syntetici z předválečné DNA i podstrčené děti v postýlkách dokazují první polovinu Parfitovy teze: samotná genetická shoda nikdy nezaručí tutéž osobu.",
-          "quote": "Bez psychické návaznosti nevzniká pokračování originálu, nýbrž nový člověk."
+          "quote": "Bez psychické návaznosti nevzniká pokračování originálu, ale nový člověk."
         },
         {
           "face": 1,
@@ -178,7 +178,7 @@
         "cyberpunk-2077"
       ],
       "text": "Všech šest světů tohoto putování staví otázku duše na čistě pozemský základ, bez bohů či posmrtných sfér, které by lidství zaručovaly shůry. Na mapě stojí nad každým z šesti ostrovů táž dominanta techniky. V každém světě nese jiné jméno, ale nikde se nezvedá zvonice víry ani obelisk bohů. O tom, kdo má právo na život a svobodu, se tu rozhoduje v laboratořích, serverovnách a správních radách, ne na nebesích.",
-      "quote": "Kdo ovládne klonování, sken mozku nebo čip, drží v rukou samotnou definici člověka – a přesně to se vrací v Ústředních dilematech světů od Halo přes Deus Ex až po Cyberpunk 2077."
+      "quote": "Kdo ovládne klonování, sken mozku nebo čip, drží v rukou samotnou definici člověka. Přesně to se vrací v Ústředních dilematech světů od Halo přes Deus Ex až po Cyberpunk 2077."
     },
     {
       "kind": "medium",
@@ -220,7 +220,7 @@
       "lens": "pocasi",
       "orderBy": "hopeDespair",
       "text": "Rozhodující čáru putování kreslí souřadnice Vyhlídka. Ve třech nejnadějnějších světech – Mass Effectu, Halo a Horizonu – si vyrobená bytost dokáže vybojovat vlastní místo skrze vztah k druhým. Počasí na mapě kreslí právě Vyhlídku: nad nadějnou trojicí slunce proráží mraky, uprostřed leží mlha nad Falloutem a Deus Ex a nad Night City dusno.",
-      "quote": "Naopak čím těsněji korporace, moc nebo ideologie proměňují tělo a mysl v majetek – od Syntetiků v podzemí Institutu a biočipů Iluminátů (Vyhlídka 3) až po Duševraha a Mikoshi v Night City (Vyhlídka 4) –, tím méně místa zbývá pro přežití bez ztráty sebe sama."
+      "quote": "Naopak čím těsněji korporace, moc nebo ideologie proměňují tělo a mysl v majetek (od Syntetiků v podzemí Institutu a biočipů Iluminátů ve Vyhlídce 3 až po Duševraha a Mikoshi v Night City ve Vyhlídce 4), tím méně místa zbývá pro přežití bez ztráty sebe sama."
     },
     {
       "kind": "epilog",
@@ -228,7 +228,7 @@
       "section": "Kde začíná duše a co zbude z originálu",
       "image": 3,
       "text": "Duše vyrobené bytosti se nerodí z genetického kódu, skenu mozku ani povolení stvořitele. Začíná ve chvíli, kdy se kopie odpojí od cizího účelu, jako když se Geth zeptá na vlastní duši nebo se naklonovaný agent obrátí proti těm, kdo ho stvořili. Rozhoduje vlastní prožívání, paměť a vztahy. Zároveň však existence přesné kopie nikdy nezruší ztrátu originálu: zničený mozek v Duševrahu ani unesené dítě nahrazené klonem nelze bez újmy přepsat novým vydáním.",
-      "quote": "Z originálu nezbude nesmrtelnost, nýbrž jen otisk, který předá dál – a nová bytost, která si s tím otiskem bude muset poradit po svém."
+      "quote": "Z originálu nezbude nesmrtelnost, ale jen otisk, který předá dál, a nová bytost, která si s tím otiskem bude muset poradit po svém."
     }
   ]
 }
