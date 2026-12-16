@@ -1,8 +1,8 @@
-<!-- Vygenerováno: npm run gemini (soubory 01–04 v jednom). Neupravovat ručně. -->
+<!-- Vygenerováno: npm run gemini (soubory 01–04 a pravidla psaní v jednom). Neupravovat ručně. -->
 
 # Here Be Worlds – podklady pro auditora
 
-Referenční příloha Skillu: pravidla, mapa webu, pojmy a kategorie a stylová příručka.
+Referenční příloha Skillu: pravidla, mapa webu, pojmy a kategorie, stylová příručka a pravidla psaní textů.
 
 ## Pravidla pro Gemini: posouzení webu a redakce textů
 
@@ -555,3 +555,121 @@ Jádra Mass Effectu a Outer Wilds majitel považuje za dobrá, jak jsou („Gala
 2. Navrhni pro daný druh textu formu: jak dlouhý, co musí obsahovat, čím začíná, čím končí. Ukaž ji na třech světech.
 3. Teprve po schválení formy navrhuj úpravy ostatních textů. Krátký text smíš podle schválené formy přestavět celý. Do tabulky dávej jen změny; dobré texty vypiš na konec jedním řádkem jako „beze změny“.
 4. Fakta ber jen z podkladů dávky; nic nepřidávej z vlastních znalostí o hrách. Chybí-li konkrétní detail, nech v návrhu místo „[doplní Claude z kroniky: …]“.
+
+---
+
+## Pravidla psaní textů Here Be Worlds
+
+Jedno místo, kde jsou všechna pravidla pro texty atlasu: kroniky, eseje, krátké texty na stránkách světů, texty Moře světů i drobné texty rozhraní. Platí pro Clauda, Gemini i každého dalšího autora. Vznikla z rozhodnutí majitele a z redakce s Gemini (dávky 1 až 3, prosinec 2026) a z celého průchodu esejí 2026-12-17.
+
+Když se tu něco změní, změň to tady a ne jen v zadání jedné dávky. Podrobnější podklady: `docs/pro-gemini/04-stylova-prirucka.md` (krátké texty, statistika šablon), `docs/pro-autory/README.md` (stavba eseje ke putování), `docs/pro-gemini/01-pravidla.md` (role Gemini a tvar odevzdávky).
+
+---
+
+### 1. Tón a hlas
+
+- **Vzor tónu je týdeník Respekt.** Věcně, konkrétně, s lehkou ironií místo patosu. Encyklopedická stavba, psaná tak, aby čtenáře chytla. Klidný a sebejistý jazyk, bez reklamy a bez bulvárního vzrušení. Vážnost nese obsah, hravost pointa.
+- **Nemá být poznat autor AI.** To je hlavní měřítko u všech textů. Neduhy, podle kterých se AI pozná, jsou v oddílu 3.
+- **Oslovení:** web čtenáři **tyká** („Nastav si…“, „Poznáš…“), stejně tak O atlasu (od 2026-12-14). **Eseje** putování a Anatomie herního lore píšou v první osobě množného čísla a čtenáři **vykají** („ukážeme“, „všimněte si“). Krátké texty u světů (triáda, rysy) píšou neosobně nebo tykají, nikdy nevykají. **Kroniky** čtenáře neoslovují.
+- **Konkrétní místo obecného.** Jméno, místo, událost nebo číslo nese víc než „temný“, „hluboký“, „fascinující“. Místo „hra pracuje s motivem viny“ napsat, kdo co udělal.
+- **Podstata na začátku.** První slova věty i textu říkají, o čem je.
+- **Výklad atlasu označit.** Co je naše čtení, ne fakt hry, uvést „v našem čtení“, „pro atlas je to…“ (ale ne v každé větě, viz 3.9).
+
+### 2. Fakta
+
+- **Platí kronika.** Když se karta světa a kronika liší, rozhoduje kronika. Jména postav, míst, frakcí a řádů přesně jako v kronice, i s velkými písmeny.
+- **Nic si nedomýšlet.** Kdo co způsobil, proč a v jakém pořadí, jen tak, jak to říká kronika. Co v ní není, do textu nepatří, nebo dostane značku `[OVĚŘIT: …]` (u Gemini „[doplní Claude z kroniky: …]“).
+- **Souřadnice** brát přesně z karty světa (1–5), ne od oka.
+- **Spoilery:** krátké texty (jádro, triáda, rysy, upoutávky, příšery) nic neprozrazují. V esejích menší zmínky smí, velké zvraty a konce patří do spoilerového bloku. Kronika vypráví celý příběh (upozornění stojí nad ní).
+- **Ověřená drobná fakta** (z redakce 2026-12): Ted Faro je kanonicky první *trillionaire* (česky bilionář), Far Zenith jsou miliardáři; Warhammer 40 000 v textu s mezerou, anglicky jen v názvech her; Tygl je mužského rodu.
+
+### 3. Neduhy textu od AI (co hledat a opravovat)
+
+Seřazeno podle toho, jak často je v našich textech potkáváme.
+
+1. **Pointa za pomlčkou.** „… – a svět se zhroutil.“, „… – stačilo počkat.“ Jedna za čas nevadí; vadí, když jí končí každý odstavec. V esejích bylo na začátku 7,4 pomlčky na tisíc slov, po průchodu 1,6.
+2. **„nýbrž“.** Knižní a v našich textech šablonové. Nahradit „ale“ (a hlídat, ať ve větě nevzniknou dvě „ale“).
+3. **„právě proto“, „právě tady“, „právě tím“, věta začínající „Právě …“.** Většinou stačí „proto“, „tady“, „tím“, nebo slovosled: „Z pronásledování dělá past směs strachu a rozsudku.“
+4. **„stává se / přestává být“, „přestává být X a stává se Y“.** Raději „stane se“, „změní se v“, „už není…, ale…“, nebo jiné sloveso („vyrůstá“).
+5. **Antiteze jako šablona.** „Nejde o X, ale o Y“, „Není to jen X“, „nejen…, ale i“. Říct rovnou, co to je.
+6. **Hodnoticí přívlastky místo faktu.** Mistrný, geniální, fascinující, monumentální, mrazivý, klíčový, zásadní, naprostý, jedinečný, legendární, ikonický, epický, nezapomenutelný. Škrtnout, nebo ponechat; **nenahrazovat slovem s jiným významem** („mrazivá“ ≠ „chladná“). Zůstává, co popisuje měřítko nebo skutečný status („monumentální scenérie“, „kultovní román“) a co je pojem tématu („dokonalá společnost“ v Ráji, který se nepovedl, Foucaultovo „dokonale spravované město“).
+7. **Výčty po třech.** „Strach, pýcha a touha“, „kdo…, co… a proč…“, tři přívlastky za sebou. Často stačí dva členy nebo jeden konkrétní.
+8. **„spočívá v tom“, „v jádru“, „jinými slovy“.** Říct rovnou.
+9. **„Pro atlas je to…“ několikrát za sebou.** Jednou v oddílu stačí.
+10. **Dvojtečka uprostřed souvislého textu**, kde stačí tečka nebo čárka. Dvě dvojtečky v jednom odstavci už jsou moc.
+11. **Jednotvárný rytmus a dlouhé věty.** Čtyři stejně dlouhé věty po sobě zní jako stroj. Věta nad 40–45 slov se vsuvkami ve vsuvkách se rozdělí.
+12. **Stejný začátek vět** v odstavci („Hra…“, „Hra…“, „Hra…“).
+
+### 4. Jak neduhy opravovat (aby nevznikl nový)
+
+Poučení z průchodu esejí a ze čtení Gemini (2026-12-17):
+
+- **Pointu za pomlčkou nerozdělovat automaticky tečkou.** Tečka jen tam, kde druhá věta unese vlastní váhu. Jinak čárka, dvojtečka, závorka nebo spojka („ale“, „a“, „protože“, „takže“).
+- **Nevyrábět šablonu „Není X. Je Y.“**, „Nevybírá jen X. Vybírá Y.“ Místo toho jedna věta: „…není X, ale Y“.
+- **Hlídat krátké úsečné věty.** Dvě věty pod šest slov blízko sebe zní jako staccato. Po rozdělení zkontrolovat celý odstavec.
+- **Jedna pomlčka v závěru odstavce nebo eseje smí zůstat.** Cílem není nula pomlček, ale aby nebyly pravidlem. Párové pomlčky kolem krátké vložky jsou v pořádku.
+- **Vložku mezi pomlčkami** u dlouhého výčtu převést na závorku nebo čárky; u vysvětlení přidat „tedy“, aby se nespojila s výčtem.
+- **Po rozdělení věty zkontrolovat podmět** (u nové věty často chybí, „Přepisuje DNA“ → „ADAM přepisuje DNA“), rod a číslo zájmen a čas (minulý a přítomný nemíchat).
+- **Pomlčku ani dvojtečku nenahrazovat středníkem.** Nepřidávat knižní „jež“.
+- **Nic věcného nesmí zmizet**: přívlastek, podmínka, příčina („– protože“ nahradit „totiž“, ne škrtnout).
+- **Sloveso nenahrazovat podstatným jménem** („jak Úřad zareagoval“, ne „reakce Úřadu“).
+- **Dobrý text nechat.** Zasahovat jen tam, kde neduh bije do očí. Pestrost vznikne i z toho, že část textů zůstane.
+- **Fakta, jména, čísla, citace, názvy a markdown** (odkazy, tučné, kurzíva, anglické názvy v závorce) zůstávají přesně.
+
+### 5. Druhy textů
+
+#### Kroniky (`content/chronicles/*.md`)
+
+- Autorský text, fakta ověřená. Při redakci **jen forma a rytmus**, nezkracovat, nepřepisovat obsah.
+- Stavba: Úvodem, knihy (`##`), Epilog, Odkaz, Přílohy (Faktografie: tabulky), Rozbor vyprávění (oddíly 1–6, Možné výklady), Zdroje. Oddíl „5. Hlavní nástroje vyprávění“ má jeden odstavec na nástroj; počet odstavců se nesmí změnit (páruje se s `narrative-tools.json`).
+- **Neměnit:** motta pod nadpisy (*„…“*, používá je Hádanka dne), tabulky Příloh (časová osa se páruje s `timeline-rows.json`), názvy her s rokem v závorce, nadpisy (kotvy).
+- **Výňatky vraků** (`data/meta/sea-wrecks.json`, zdroj „kronika“) jsou doslovné celé věty z vyprávění: po úpravě věty srovnat (test `sea-wrecks.test.ts`).
+
+#### Eseje putování, Anatomie herního lore, Teoretické zázemí (`content/trails/`, `content/essays/`)
+
+- Stavba a kontrolní seznam: `docs/pro-autory/README.md`. Nejvýš 5 000 slov, jedna otázka, konec na ni odpovídá.
+- **Tučná otázka putování** v úvodu a závěru je otázka z karty putování (`tagline`) a mění se jen spolu s ní.
+- Odborník při prvním výskytu: obor, jméno, kniha kurzívou a rok. Výhrady k Girardovi, Eliademu, Suvinovi a Mendlesohn jednou zmínit, když o ně esej stojí.
+- **Citace plaveb** (`quote` ve `data/meta/voyages/*.json`) jsou doslovné celé věty z esejí, ne ze spoilerů: po úpravě věty srovnat (test `voyage-scenes.test.ts`).
+- Eseje jiných autorů (Gemini) Claude nepřepisuje, jen kontroluje proti kronikám a drobně opravuje.
+
+#### Krátké texty u světa (`data/worlds.json`)
+
+| Text | Délka | Forma |
+| --- | --- | --- |
+| **Jádro** (`core`) | 1–2 věty, asi 15–30 slov | Konkrétní obraz světa a jeho napětí. Šablona „Svět, v němž… – a …“ nejvýš u pár světů (dnes Fallout, Mass Effect, Outer Wilds, Resident Evil). Žádné slovo ani obraz ve víc než třech jádrech. |
+| **Upoutávka kroniky** (`chronicleTeaser`) | 1 věta, 6–16 slov | Proč kroniku číst, ne rozsah dějin. „Od X po Y“ jen výjimečně (dnes Warcraft, XCOM, Xenoblade, DOOM). |
+| **Podtitul kroniky** (`subtitlePoetic`) | 2–3 slova | Je to jméno („Kronika Popela“), neměnit. |
+| **Prvotní hřích** | 11–22 slov, 1–2 věty | Počátek světa, ne jeho rozuzlení. Bez „… – a …“, bez vykání. |
+| **Ústřední dilema** | 1 otázka, 10–20 slov | Zůstává otázkou. Hlídat opakované začátky („Dokáže člověk…“). |
+| **Hlavní tajemství** | 1 otázka | Bez spoileru. |
+| **Čím je svět charakteristický** (`signatureBullets`) | 4 rysy, 8–16 slov | „Heslo. Vysvětlení.“ (první věta se sází tučně). Bez slova „hrdina“, bez spoilerů, neopakovat jádro, čtyři rysy jednoho světa nezačínají stejně. |
+
+Obecně u krátkých textů: jeden obraz s pointou, která se nevysvětluje; krátká věta, pak delší; ve druhé větě raději zopakovat podstatné jméno, než nechat hádat podmět; řečnická otázka jen tam, kde je žánrem (dilema, tajemství, otázka putování a tématu).
+
+#### Další krátké texty
+
+- **Úvod archetypu** (`lead` v `chapters.json`): co teze neřekne, konkrétní světy místo obecného popisu.
+- **Otázka a výklad tématu** (`theme-taxonomy.json`): výklad 28–50 slov, co pod téma patří a čím se liší od sousedního, dva světy jako příklad.
+- **Otázka a popis putování** (frontmatter eseje): jedna věta.
+- **Legendy příšer** (`sea-legends.json`): úvod jako námořnická pověst s obrazem tvora, do 45 slov, každá jinak; věta pro svět do 35 slov bez jmen ze spoilerů; závěr do 25 slov. Ne „Tři světy…“, ne „Plavci by řekli…“.
+- **Výklady scén plaveb** (`voyages/*.json`): nejvýš 100 slov. Věty o poloze na mapě („na východě“) platí jen pro dnešní mapu, po přepočtu Moře zkontrolovat. Šablonu epilogu („X světů dává na úvodní otázku … odpověď“) nejvýš ve třech plavbách.
+- **Úvody stránek, popisy pro vyhledávače, texty rozhraní** (`src/lib/i18n.ts`): krátce, navést a nezdržet. Bez vysvětlujících vět tam, kde stačí barva, osa nebo pozice.
+
+### 6. Slovník a typografie
+
+- **Archetyp** (ne oblast, krajina, kapitola), **profil archetypu**, **přesah**; „kraj“ jen na Moři světů.
+- **Souřadnice** Vyhlídka, Poznatelnost, Měřítko, Morálka, Realita, nikdy „osy“ (výjimka: časová osa). V textu „s Vyhlídkou 3“, „na hodnotě 3“, ne „ve Vyhlídce 3“.
+- **Triáda**: Prvotní hřích, Ústřední dilema, Hlavní tajemství. **Poetika světů** (čím svět vypráví), **Anatomie vyprávění** je jen záložka. **Putování** (ne stezka), **Moře světů**, **Hlubina času**, **stránka světa** (nikdy „spis“), příbuznost jen slovy (Sourozenci … Cizí), nikdy procenta.
+- Názvy světů jako v atlasu: Zaklínač, Elder Scrolls, Warhammer 40 000.
+- Výčty česky „A, B a C“, žádné řetězy „A · B · C“.
+- Uvozovky „takto“, pomlčka s mezerami – takto, čísla s mezerou (40 000), letopočty bez mezery, výpustka jako jeden znak …, názvy děl kurzívou. Anglický originál nanejvýš v závorce kurzívou při prvním výskytu.
+- **z / ze před číslem** podle výslovnosti (ze 2, ze 7, ze sta; `src/lib/cz-prep.ts`).
+
+### 7. Postup redakce dlouhých textů
+
+1. Najít místa: `python3 scripts/text-tics.py <soubor nebo maska>` vypíše věty se znaky z oddílu 3 (`--bloky` projde i spoilerové bloky a rámečky). Je to vodítko, ne příkaz.
+2. Opravit větu po větě v kontextu odstavce, podle oddílu 4.
+3. Srovnat citace plaveb a výňatky vraků, spustit `npx vitest run` a `npm run build`.
+4. Na vzorku (dvě eseje, dvě kroniky) nechat přečíst druhé oko (Gemini): zní text přirozeně, nevzniklo nové staccato, nechybí návaznost?
+5. Zapsat do `docs/stav.md`, co se změnilo, a nová poučení přidat sem.

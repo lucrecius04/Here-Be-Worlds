@@ -61,6 +61,8 @@ Rozsah **3 500–4 500 slov, nikdy přes 5 000**. Hutně a kratší je lepší n
 
 ## 5. Styl
 
+Všechna pravidla psaní textů atlasu (i co opravovat a jak) jsou souhrnně v `docs/pravidla-psani.md`; tady je výtah pro eseje.
+
 Esej je autorský text atlasu. Píše se v **první osobě množného čísla** („ukážeme“, „vidíme“) a čtenáři se **vyká** („najdete“, „všimněte si“). Web jinde čtenáři tyká, ale eseje a stránka O atlasu jsou výjimka.
 
 - **Jasně a konkrétně.** Krátké odstavce, jedna myšlenka v odstavci. Místo abstraktního tvrzení konkrétní obraz ze světa. Místo „hra pracuje s motivem viny“ napsat, kdo co udělal.

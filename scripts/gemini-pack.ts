@@ -457,6 +457,7 @@ const CONTEXT_PARTS = [
   '02-mapa-webu.md',
   '03-pojmy-a-kategorie.md',
   '04-stylova-prirucka.md',
+  '../pravidla-psani.md',
 ];
 const context = CONTEXT_PARTS.map((f) => fs.readFileSync(path.join(OUT, f), 'utf8').trim())
   // nadpisy vložených souborů o úroveň níž, ať má celek jediný nadpis první úrovně
@@ -464,7 +465,7 @@ const context = CONTEXT_PARTS.map((f) => fs.readFileSync(path.join(OUT, f), 'utf
   .join('\n\n---\n\n');
 fs.writeFileSync(
   path.join(OUT, 'AUDIT_CONTEXT.md'),
-  `<!-- Vygenerováno: npm run gemini (soubory 01–04 v jednom). Neupravovat ručně. -->\n\n# Here Be Worlds – podklady pro auditora\n\nReferenční příloha Skillu: pravidla, mapa webu, pojmy a kategorie a stylová příručka.\n\n${context}\n`,
+  `<!-- Vygenerováno: npm run gemini (soubory 01–04 a pravidla psaní v jednom). Neupravovat ručně. -->\n\n# Here Be Worlds – podklady pro auditora\n\nReferenční příloha Skillu: pravidla, mapa webu, pojmy a kategorie, stylová příručka a pravidla psaní textů.\n\n${context}\n`,
 );
 for (const f of ['03-pojmy-a-kategorie.md', '05-statistika-opakovani.md'])
   console.log(f, fs.statSync(path.join(OUT, f)).size, 'B');

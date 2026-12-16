@@ -15,6 +15,7 @@ Počítá se kmen slova (temný, temnota, temně = temn), takže jsou mezi výsk
 | Kronika Dark Souls | Strach ze tmy | temnotě, temnotu | 4 |
 | Kronika Warcraft | Pád Lordaeronu | mrazivý, mrazivého, mrazivém | 4 |
 | Esej Nákaza s vlastní vůlí | Šest tváří vědomé nákazy | mrazivý, mrazivému | 3 |
+| Esej Ráj, který se nepovedl | Co zbude, když prasknou zdi ráje | dokonalé, dokonalý, dokonalou | 3 |
 | Kronika BioShock | 4. Nosná mezera (co zůstává otevřené a výklady) | paradox, paradoxu | 3 |
 | Kronika Diablo | Anu a Tathamet | temnotu, temnota, temnotou | 3 |
 | Kronika Path of Exile | 5. Hlavní nástroje vyprávění | unikátní, unikátních | 3 |
@@ -117,21 +118,21 @@ v aspoň pěti.
 | v jadru | 3 | 0 | 4 | Kronika Halo (2) |
 | nejde jen o | 1 | 0 | 0 | Esej Pod lhostejnými hvězdami (1) |
 | neni to jen | 0 | 0 | 1 | Kronika Horizon (1) |
-| neni jen | 6 | 0 | 3 | Kronika Pathologic (2) |
-| a prave | 28 | 2 | 11 | Esej Křehká hranice svobodné vůle (5) |
-| prave proto | 15 | 1 | 4 | Esej Křehká hranice svobodné vůle (3) |
+| neni jen | 8 | 0 | 3 | Kronika Pathologic (2) |
+| a prave | 6 | 0 | 11 | Esej Uvězněni v kruhu (2) |
+| prave proto | 0 | 0 | 4 | Kronika Diablo (1) |
 | jinymi slovy | 0 | 0 | 0 | – |
 | jako by | 3 | 0 | 4 | Teoretické zázemí (2) |
 | svym zpusobem | 0 | 0 | 0 | – |
 | v podstate | 0 | 0 | 4 | Kronika Elder Scrolls (1) |
 | do jiste miry | 0 | 0 | 0 | – |
-| nejen | 10 | 1 | 15 | Kronika Disco Elysium (2) |
-| hraje klicovou roli | 1 | 0 | 0 | Esej Netvor v zrcadle (1) |
-| stava se | 12 | 0 | 5 | Esej Logo nad troskami (3) |
+| nejen | 9 | 1 | 15 | Kronika Disco Elysium (2) |
+| hraje klicovou roli | 0 | 0 | 0 | – |
+| stava se | 2 | 0 | 5 | Kronika Disco Elysium (2) |
 | tim spis | 0 | 0 | 0 | – |
 | nikoli jako | 3 | 0 | 0 | Esej Nákaza s vlastní vůlí (1) |
 | ne jako | 5 | 1 | 1 | Kronika Tides of Numenera (1) |
-| ale jako | 4 | 0 | 8 | Kronika Assassin's Creed (1) |
+| ale jako | 7 | 0 | 8 | Kronika Assassin's Creed (1) |
 | v tom spociva | 1 | 0 | 0 | Esej Kopie bez originálu (1) |
 | tady je | 2 | 0 | 0 | Esej Na mrtvole boha (1) |
 | o to vic | 0 | 0 | 0 | – |
