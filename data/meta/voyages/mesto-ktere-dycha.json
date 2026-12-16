@@ -37,7 +37,7 @@
         "source": "Kronika Mlhy",
         "world": "silent-hill"
       },
-      "text": "Sedm herních světů – od noir detektivky a kyberpunku přes psychologický horor až po planární fantasy – spojuje prostředí, které není pouhou kulisou. Jejich skutečným středem není žádný hrdina, nýbrž město samotné: zdi si pamatují víc než obyvatelé, čtvrti podléhají horečce a architektura klade člověku odpor. Všech sedm klade jedinou otázku: kdy přestává být město pozadím a stává se živou postavou – a co to udělá s člověkem, který uvnitř ní žije?",
+      "text": "V sedmi herních světech od noir detektivky a kyberpunku přes psychologický horor až po planární fantasy není prostředí pouhou kulisou. Jejich skutečným středem je město samotné, ne hrdina. Zdi si pamatují víc než obyvatelé, čtvrti podléhají horečce a architektura klade člověku odpor. Všech sedm se ptá, kdy město přestává být pozadím a mění se v živou postavu, a co to udělá s člověkem, který v něm žije.",
       "quote": "Odpověď neleží v počtu věží ani v rozloze mapy, ale v tom, jak město uchovává paměť, jak onemocní a jakou vůli dokáže svým obyvatelům vnutit."
     },
     {
@@ -62,7 +62,7 @@
       "section": "Disco Elysium: hlas z rozstřílených fasád",
       "lens": "vraky",
       "wreck": "Revacholská komuna",
-      "text": "Noir detektivka Disco Elysium se odehrává v přístavní čtvrti Martinaise v okupovaném městě Revachol na isole Insulinde. Poté, co Koalice národů roku ’08 bombardovala Revacholskou komunu, zůstaly tu krátery po granátech, rozstřílené činžáky a zamrzlá zdymadla. Mezi isolami navíc leží Šeď, přebytek zkapalněné minulosti, jejíž dvoumilimetrovou trhlinu zkoumá v opuštěném kostele Soona Luukanen-Kilde. K detektivu Harrieru Du Bois tu v hlavě promlouvá řada vnitřních hlasů – a mezi nimi schopnost zvaná zachvění.",
+      "text": "Noir detektivka Disco Elysium se odehrává v přístavní čtvrti Martinaise v okupovaném městě Revachol na isole Insulinde. Poté, co Koalice národů roku ’08 bombardovala Revacholskou komunu, zůstaly tu krátery po granátech, rozstřílené činžáky a zamrzlá zdymadla. Mezi isolami navíc leží Šeď, přebytek zkapalněné minulosti, jejíž dvoumilimetrovou trhlinu zkoumá v opuštěném kostele Soona Luukanen-Kilde. K detektivu Harrieru Du Bois tu v hlavě promlouvá řada vnitřních hlasů, mezi nimi i schopnost zvaná zachvění.",
       "quote": "Zatímco ostatní hlasy v detektivově hlavě zastupují rozum, svaly nebo pudy, zachvění je hlasem samotného města."
     },
     {
@@ -80,7 +80,7 @@
       "title": "Cizí dech",
       "section": "Dishonored: olej z velryb a stěny na ozubených kolech",
       "lens": "moc",
-      "text": "V průmyslové Ostrovní říši světa Dishonored reagují velkoměsta na každý čin: v Dunwallu rozčlenil ulice roku 1837 krysí mor a Systém Chaosu proměňuje mrtvoly v roje krys a Krvavých much, zatímco v Karnace roku 1852 přestavuje Hodinové panství Kirina Jindoshe své zdi a Stiltonovo sídlo láme čas mezi ruinou a plesem. Celý průmysl přitom pohání objev Antona Sokolova: v Rothwildových docích porcují pily zaživa kytovce, jejichž těla současně zasahují do paralelní Prázdnoty.",
+      "text": "V průmyslové Ostrovní říši světa Dishonored reagují velkoměsta na každý čin. V Dunwallu rozčlenil ulice roku 1837 krysí mor a Systém Chaosu proměňuje mrtvoly v roje krys a Krvavých much. V Karnace roku 1852 zase přestavuje Hodinové panství Kirina Jindoshe své zdi a Stiltonovo sídlo láme čas mezi ruinou a plesem. Celý průmysl přitom pohání objev Antona Sokolova: v Rothwildových docích porcují pily zaživa kytovce, jejichž těla současně zasahují do paralelní Prázdnoty.",
       "quote": "Světelné stěny, lampy i strážní věže Dunwallu tak nesvítí z uhlí, ale z utrpení tvorů zpívajících v jiném světě."
     },
     {
@@ -135,7 +135,7 @@
         "disco-elysium",
         "planescape-torment"
       ],
-      "text": "V moři mezi třemi ostrovy – Silent Hillem, Disco Elysium a Planescape: Torment – se na mapě vynořuje želva, legenda atlasu o osobní vině: tři města, v nichž návštěvníkovi neublíží nic zvenku, ale to, co si sám přinesl v paměti. Zatímco Sigil formuje přesvědčení a Revachol nese jizvy minulosti, u jezera Toluca se ulice přeskupují pro každého zvlášť – ve špitál pro Alessu, požár pro Angelu i hotel Lakeview pro Jamese Sunderlanda.",
+      "text": "V moři mezi ostrovy Silent Hill, Disco Elysium a Planescape: Torment se na mapě vynořuje želva, legenda atlasu o osobní vině. Jde o tři města, v nichž návštěvníkovi neublíží nic zvenku, ale to, co si sám přinesl v paměti. Zatímco Sigil formuje přesvědčení a Revachol nese jizvy minulosti, u jezera Toluca se ulice přeskupují pro každého zvlášť: ve špitál pro Alessu, požár pro Angelu i hotel Lakeview pro Jamese Sunderlanda.",
       "quote": "Silent Hill ukazuje krajní podobu živého města: takového, které nemá jedinou pevnou mapu, protože jeho pravými cihlami jsou hříchy a stesky návštěvníků."
     },
     {
@@ -217,7 +217,7 @@
       "section": "Kdo tu vlastně bydlí v kom",
       "lens": "kompas",
       "orderBy": "realismMetaphysical",
-      "text": "Souřadnice Realita v tomto výběru pokrývá celé rozpětí od čistého realismu po hluboké metafyzično. Na mapě u Night City střelka kompasu pevně stojí, u Revacholu a Rapture se mírně odchyluje, u Dunwallu a Gorchonu se kývá a u Silent Hillu se Sigilem se naplno točí – města přitom dýchají stejně silně na obou koncích.",
+      "text": "Souřadnice Realita v tomto výběru pokrývá celé rozpětí od čistého realismu po hluboké metafyzično. Na mapě u Night City střelka kompasu pevně stojí, u Revacholu a Rapture se mírně odchyluje, u Dunwallu a Gorchonu se kývá a u Silent Hillu se Sigilem se naplno točí. Města přitom dýchají stejně silně na obou koncích.",
       "quote": "Živé město nepotřebuje kouzla ani duchy. Ožívá stejně silně kybernetickým trhem a betonovou vertikálou jako prastarou mocí jezera nebo zákonem víry."
     },
     {
@@ -233,7 +233,7 @@
       "kind": "epilog",
       "title": "Přistání",
       "section": "Kdo tu vlastně bydlí v kom",
-      "text": "Sedm měst dává na úvodní otázku jasnou odpověď. Město přestává být pouhou kulisou a jeho dláždění začíná dýchat ve chvíli, kdy místo neutrálního prostoru nese vlastní paměť, zranitelnost a vůli – ať se brání horečkou, reaguje na prolitou krev, nebo pod nohama poutníků skládá stěny ze zatajené viny. S obyvatelem uvnitř to zruší poslední iluzi, že stojí venku a může ulicemi jen projít bez stopy.",
+      "text": "Město přestává být pouhou kulisou a jeho dláždění začíná dýchat ve chvíli, kdy místo neutrálního prostoru nese vlastní paměť, zranitelnost a vůli. Jednou se brání horečkou, jindy reaguje na prolitou krev, nebo pod nohama poutníků skládá stěny ze zatajené viny. S obyvatelem uvnitř to zruší poslední iluzi, že stojí venku a může ulicemi jen projít bez stopy.",
       "quote": "Člověk si v takovém světě nevybírá jen to, kým bude – vybírá si, kolik z něj si město smí nechat."
     }
   ]

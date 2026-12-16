@@ -29,7 +29,7 @@ Následující text mapuje dějiny prvních civilizací Wraeclastu, krvavý pád
 
 *„Lidé se nemodlí k bohům proto, že by byli spravedliví, ale proto, že kdokoli sedí na dost vysokém kopci z mrtvol, začne odspodu vypadat svatě.“*
 
-Abychom pochopili, proč na plážích Wraeclastu vstávají mrtví z hrobů a proč obyčejný barevný drahokam vložený do rukojeti meče propůjčí člověku moc metat blesky, musíme se vrátit na samý úsvit lidských dějin. V pradávných věcích nebyli bohové nehmotnými stvořiteli vesmíru. Byli to docela obyčejní smrtelní lidé, kterým se prostřednictvím mimořádných činů, krutosti nebo odříkání podařilo nashromáždit dostatek lidské víry a uctívání, až vystoupali k božství (Ascendence).
+Abychom pochopili, proč na plážích Wraeclastu vstávají mrtví z hrobů a proč obyčejný barevný drahokam vložený do rukojeti meče propůjčí člověku moc metat blesky, musíme se vrátit na samý úsvit lidských dějin. V pradávných dobách nebyli bohové nehmotnými stvořiteli vesmíru. Byli to docela obyčejní smrtelní lidé, kterým se prostřednictvím mimořádných činů, krutosti nebo odříkání podařilo nashromáždit dostatek lidské víry a uctívání, až vystoupali k božství (Ascendence).
 
 Jakmile se však tito smrtelníci stali bohy – od sluneční bohyně Solaris a měsíční Lunaris přes matku pouště Garukhan až po obřího boha hladu Kitavu –, ztratili špetku lidského soucitu. Proměnili se v malicherné, narcistické tyrany, kteří po tisíce let vedli mezi sebou nekonečné války o území a nutili lidské kmeny, aby za ně umíraly jako bezcenný dobytek.
 
@@ -118,7 +118,7 @@ Po pádu Kitavy se před Vyhnancem otevírá druhá, kosmická vrstva světa Pat
 
 V troskách chrámu v Sarnu a později na Oriathu stojí prastarý zlatý přístroj, do kterého lze vkládat kamenné kotouče popsané runami – Mapy (Maps). Když se přístroj aktivuje, otevře kolem stolu šest portálů vedoucích do snových kapesních dimenzí: paralelních světů, zkreslených vzpomínek a možných realit, které dohromady tvoří síť zvanou Atlas.
 
-Architektem současné podoby tohoto bludiště byl geniální oriathský učenec Valdo Caeserius. Před lety pracoval pro nejvyššího templáře Venaria, který našel prastarý mapový přístroj a nutil Valda, aby přístroj zprovoznil. Když Valdo se svou malou dcerkou Zanou v patách do přístroje poprvé vstoupil, zjistil, že v hlubinách této snové prázdnoty spí uvězněná prastará mezidimenzionální kosmická bytost nepředstavitelné hrůzy: Starší (The Elder) – chapadlovitý lovecraftovský parazit z prázdnoty mezi hvězdami, který se živí lidskou představivostí, strachem a vzpomínkami.
+Architektem současné podoby tohoto bludiště byl geniální oriathský učenec Valdo Caeserius. Před lety pracoval pro nejvyššího templáře Venaria, který našel prastarý mapový přístroj a nutil Valda, aby přístroj zprovoznil. Když Valdo se svou malou dcerkou Zanou v patách do přístroje poprvé vstoupil, zjistil, že v hlubinách této snové prázdnoty spí uvězněný Starší (The Elder). Tato prastará mezidimenzionální bytost je chapadlovitý lovecraftovský parazit z prázdnoty mezi hvězdami, který se živí lidskou představivostí, strachem a vzpomínkami.
 
 Arogantní templář Venarius nařídil Valdovi, aby Staršího ze snového vězení propustil v bláhové víře, že jej církev použije jako zbraň. Jakmile však pečeť praskla, Starší Venaria okamžitě pohltil a zajal i samotného Valda Caeseria. Aby Valdo zachránil svou dceru Zanu na druhé straně portálu, podvolil se moci Staršího: během desetiletí v zajetí ztratil paměť na své lidské jméno, zešílel a proměnil se v božského Tvůrce světů (The Shaper) – bytost s hvězdnou oblohou v plášti, která v Atlasu z vlastních rozbitých vzpomínek na dětství své dcery neustále staví a přetváří stovky nových snových světů, zatímco Starší za ním tyto světy požírá a rozkládá zevnitř.
 
@@ -282,17 +282,17 @@ Největší mezerou celého univerza je identita prastarého Chaosu (Trialmaster
 
 ### Možné výklady
 
-**Zanina příprava na válku proti hráči:** Poté, co Zana na konci linky se Sirusem v slzách odešla do neznáma, protože pochopila, že samotný Mapový přístroj a „hráč“ jsou pro svět největší hrozbou, očekává komunita v plném vyvrcholení Path of Exile 2 její návrat – tentokrát však ne jako spojenkyně, ale jako té, která se pokusí zastavit samotného Vyhnance.
+**Zanina příprava na válku proti hráči:** Na konci linky se Sirusem Zana v slzách odešla do neznáma, protože pochopila, že samotný Mapový přístroj a „hráč“ jsou pro svět největší hrozbou. V plném vyvrcholení Path of Exile 2 komunita očekává její návrat, tentokrát už jako někoho, kdo se namísto spojenectví pokusí zastavit samotného Vyhnance.
 
 ## 5. Hlavní nástroje vyprávění
 
 **Diegetická ekonomika (Peníze jako nástroj řemesla a příběhu):** V Path of Exile neexistuje zlato. Veškerá měna ve hře (Orby) jsou fyzické thaumaturgické artefakty, kterými se přímo upravuje realita zbraní a zbrojí (když chcete změnit magické vlastnosti meče, musíte na něj doslova „utratit“ minci Chaos Orb) a na každé takové měně je vytesán kus filozofie světa (např. Orb of Regret – Sféra lítosti, kterou přepisujete své minulé chyby ve stromu dovedností).
 
-**Ironický humor v popisech unikátních předmětů (Flavour Text):** Podobně jako u her od FromSoftware leží obrovská část historie světa v krátkých básních a citátech na stovkách unikátních zbraní a prstenů. Jsou psány s mrazivým cynismem – vyprávějí o tom, jak vědci Maligaro a Shavronne mučili lidi, jak císař Chitus prodával úřady za peníze rodině Perandusů nebo jak císař Izaro kázal o spravedlnosti, zatímco ho vlastní synovec zazdíval do hrobky.
+**Ironický humor v popisech unikátních předmětů (Flavour Text):** Podobně jako u her od FromSoftware leží obrovská část historie světa v krátkých básních a citátech na stovkách unikátních zbraní a prstenů. Jsou psány s cynismem a vyprávějí o tom, jak vědci Maligaro a Shavronne mučili lidi, jak císař Chitus prodával úřady za peníze rodině Perandusů nebo jak císař Izaro kázal o spravedlnosti, zatímco ho vlastní synovec zazdíval do hrobky.
 
 **Zrcadlení historie v druhé polovině kampaně a v PoE 2:** Hra mistrně pracuje s návratem na známá místa, která se změnila vašimi činy – v prvním díle projdete pět dějství, a v šestém až desátém dějství procházíte přesně tytéž lokace znovu poté, co je rozvrátilo probuzení bohů; v Path of Exile 2 pak vidíte svět, který se o dvacet let později pokouší žít v troskách toho, co vaše postava z prvního dílu spáchala.
 
-**Labyrint a komentář císaře Izara:** Během průchodu pastmi Labyrintu k vám z amplionů promlouvá duch zazděného císaře Izara hlubokým, stoickým hlasem o podstatě vlády, zrady a moci („Moudrý císař ví, že ti, kdo stojí nejblíže trůnu, drží nejostřejší nože“) – což proměňuje mechanickou zkoušku postavy v politicko-filozofický rituál.
+**Labyrint a komentář císaře Izara:** Během průchodu pastmi Labyrintu k vám z amplionů promlouvá duch zazděného císaře Izara hlubokým, stoickým hlasem o podstatě vlády, zrady a moci („Moudrý císař ví, že ti, kdo stojí nejblíže trůnu, drží nejostřejší nože“). Mechanickou zkoušku postavy tím proměňuje v politicko-filozofický rituál.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 

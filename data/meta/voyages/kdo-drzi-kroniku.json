@@ -36,7 +36,7 @@
         "source": "Kronika Tassingu",
         "world": "pentiment"
       },
-      "text": "Když ve středověku přestal vyhovovat starý text na drahém pergamenu, písař vzal nožík, seškrabal inkoust a přes staré řádky napsal nové. Takovému palimpsestu se podobají i dějiny: málokdy zmizí docela, spíš přes ně někdo položí novou vrstvu. Šest herních světů – od bavorského údolí a fantasy kontinentů po galaktické impérium a pekelnou krajinu – spojuje boj o zápis minulosti i jediná otázka: kdo smí rozhodnout, která verze platí, a co se stane s tím, kdo nahlédne za vrchní zápis?",
+      "text": "Když ve středověku přestal vyhovovat starý text na drahém pergamenu, písař vzal nožík, seškrabal inkoust a přes staré řádky napsal nové. Takovému palimpsestu se podobají i dějiny: málokdy zmizí docela, spíš přes ně někdo položí novou vrstvu. Šest herních světů, od bavorského údolí a fantasy kontinentů po galaktické impérium a pekelnou krajinu, spojuje boj o zápis minulosti a jediná otázka. Kdo smí rozhodnout, která verze platí, a co se stane s tím, kdo nahlédne za vrchní zápis?",
       "quote": "Odpověď těchto šesti světů totiž nekončí u odhalení podvodu; začíná ve chvíli, kdy zůstanete s otevřeným archivem v rukou."
     },
     {
@@ -52,7 +52,7 @@
         "warhammer-40k",
         "pillars-of-eternity"
       ],
-      "text": "Proud Víra na mapě spojuje pět ze šesti ostrovů, protože hlídaný kánon bývá kánonem církve – stranou stojí jen DOOM, jehož kroniku nepíšou kněží – a na prvních třech úsecích plavbu ponese. Egyptolog Jan Assmann popisuje kanonizaci jako uzavření tradice, jež oddělí pravověrnost od hereze. Michel Foucault přidává síť moci-vědění, kde výslech a spis mění člověka v případ, Mircea Eliade mýtizaci a Svetlana Boym nostalgii bez prasklin. Aleida Assmannová pak vedle funkční paměti, která ospravedlňuje moc, staví úložnou paměť zapomenutých archivů jako korektiv řádu.",
+      "text": "Proud Víra na mapě spojuje pět ze šesti ostrovů a na prvních třech úsecích plavbu ponese, protože hlídaný kánon bývá kánonem církve. Stranou stojí jen DOOM, jehož kroniku nepíšou kněží. Egyptolog Jan Assmann popisuje kanonizaci jako uzavření tradice, jež oddělí pravověrnost od hereze. Michel Foucault přidává síť moci-vědění, kde výslech a spis mění člověka v případ, Mircea Eliade mýtizaci a Svetlana Boym nostalgii bez prasklin. Aleida Assmannová pak vedle funkční paměti, která ospravedlňuje moc, staví úložnou paměť zapomenutých archivů jako korektiv řádu.",
       "quote": "Kde ji režim zničí, zmizí podle Assmannové i možnost změny."
     },
     {
@@ -73,7 +73,7 @@
       "lens": "vraky",
       "wreck": "Velká válka",
       "sailFlow": "faith",
-      "text": "Epická fantasy Elder Scrolls vypráví dějiny kontinentu Tamriel ze stovek zaujatých knih, které si odporují, a ukazuje politickou úpravu paměti: zákaz uctívání boha Talose po Bělozlatém konkordátu rozvrací Skyrim v občanskou válku a při Dračím zlomu v Daggerfallu platilo šest konců současně. Nad celým děním stojí nezničitelné Prastaré svitky mimo čas, jež obsahují všechny možnosti najednou. Teprve pohled čtenáře proroctví uzamkne – za cenu zraku, jako u slepých Kněží můr –, zatímco tajemného Vězně bez rodokmenu Svitky nesvazují.",
+      "text": "Epická fantasy Elder Scrolls vypráví dějiny kontinentu Tamriel ze stovek zaujatých knih, které si odporují, a ukazuje politickou úpravu paměti. Zákaz uctívání boha Talose po Bělozlatém konkordátu rozvrací Skyrim v občanskou válku a při Dračím zlomu v Daggerfallu platilo šest konců současně. Nad celým děním stojí nezničitelné Prastaré svitky mimo čas, jež obsahují všechny možnosti najednou. Teprve pohled čtenáře proroctví uzamkne – za cenu zraku, jako u slepých Kněží můr –, zatímco tajemného Vězně bez rodokmenu Svitky nesvazují.",
       "quote": "Kdo v Tamrielu drží pero, platí očima – jen ten, kdo v kronice dosud nemá řádek, smí psát svobodně."
     },
     {
@@ -169,7 +169,7 @@
         "dragon-age",
         "warhammer-40k"
       ],
-      "text": "Většina ostrovů leží na souřadnici Poznatelnost uprostřed a Elder Scrolls ještě blíž záhadě: v archivu zůstává dost stop k usvědčení lži, ne však k uzavření dějin. Nad Pentimentem, Elder Scrolls, Dragon Age a Warhammerem 40 000 se na mapě zavírají čtyři temné zapečetěné koule, jejichž odpovědi tvůrci zamkli navždy – archiv mlčí i pro autory.",
+      "text": "Většina ostrovů leží na souřadnici Poznatelnost uprostřed a Elder Scrolls ještě blíž záhadě: v archivu zůstává dost stop k usvědčení lži, ne však k uzavření dějin. Nad Pentimentem, Elder Scrolls, Dragon Age a Warhammerem 40 000 se na mapě zavírají čtyři temné zapečetěné koule, jejichž odpovědi tvůrci zamkli navždy. Archiv tu mlčí i pro autory.",
       "quote": "Právě zde žije řízená mezera – zmizení Dwemerů, existence Stvořitele, dva vymazaní Primarchové nebo skutečný vrah v Tassingu."
     },
     {
@@ -207,7 +207,7 @@
       "title": "Přistání",
       "section": "Komu nakonec patří kronika",
       "image": 3,
-      "text": "Šest světů dává na úvodní otázku střízlivou odpověď. Minulost zprvu patří tomu, kdo ovládne kánon, archiv a právo trestat pochybnost – církvi, inkvizici, vítěznému panteonu či korporaci. Kdo nahlédne pod seškrabaný pergamen, nikdy neodejde bez šrámu: ztrácí zrak, klid mysli, víru nebo iluzi neviny. Jakmile se však ukáže, že pod každou malbou i vrchním písmem prosvítá starší vrstva, ztrácí oficiální zápis svou nedotknutelnost.",
+      "text": "Minulost zprvu patří tomu, kdo ovládne kánon, archiv a právo trestat pochybnost, ať je to církev, inkvizice, vítězný panteon či korporace. Kdo nahlédne pod seškrabaný pergamen, nikdy neodejde bez šrámu: ztrácí zrak, klid mysli, víru nebo iluzi neviny. Jakmile se však ukáže, že pod každou malbou i vrchním písmem prosvítá starší vrstva, ztrácí oficiální zápis svou nedotknutelnost.",
       "quote": "Naděje těchto světů nezačíná tam, kde najdeme neomylnou kroniku bez škrtů. Začíná ve chvíli, kdy se archiv znovu otevře a nikdo už nemůže předstírat, že jeho verze byla jediná."
     }
   ]

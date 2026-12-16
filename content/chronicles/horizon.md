@@ -14,7 +14,7 @@ coverRange: "od Farova moru po příchod Nemesis"
 
 *„Když bohové vymažou svět, nezanechají po sobě modlitby, ale zamčené dveře, které otevře jen vaše vlastní tvář.“*
 
-Na úpatí zasněžené Posvátné hory stojí na skalním útesu starý kmenový válečník Rost a drží v náručí nemluvně se zrzavými vlasy. Dítě nemá matku. Matriarchy kmene Nora jej před několika hodinami nalezly plačící na kamenné podlaze hluboko uvnitř hory, přímo před zapečetěnými kovovými vraty prastarého božstva, kterému kmen říká Všematka. Protože se dítě narodilo bez pokrevní rodičky z lůna zakázaného kovu, polovina babic v něm vidí požehnání a druhá polovina prokletí démona. Kmen proto vynese krutý rozsudek: dítě bude vyhnancem, se kterým žádný příslušník kmene nesmí pod trestem vyhnanství promluvit jediné slovo, a vychová jej vyvrhel Rost v divočině za palisádou. Rost pozvedne dítě k sluncem zalitému údolí, pod jehož borovicemi se na loukách pasou stáda mechanických zvířat z bílého pancíře a modrých kabelů, a dá dívce jméno Aloy.
+Na úpatí zasněžené Posvátné hory stojí na skalním útesu starý kmenový válečník Rost a drží v náručí nemluvně se zrzavými vlasy. Dítě nemá matku. Matriarchy kmene Nora jej před několika hodinami nalezly plačící na kamenné podlaze hluboko uvnitř hory, přímo před zapečetěnými kovovými vraty prastarého božstva, kterému kmen říká Všematka. Protože se dítě narodilo bez pokrevní rodičky z lůna zakázaného kovu, polovina babic v něm vidí požehnání a druhá polovina prokletí démona. Kmen proto vynese krutý rozsudek: dítě bude vyhnancem, se kterým žádný příslušník kmene nesmí pod trestem vyhnanství promluvit jediné slovo, a vychová jej vyvrhel Rost v divočině za palisádou. Rost pozvedne dítě ke sluncem zalitému údolí, pod jehož borovicemi se na loukách pasou stáda mechanických zvířat z bílého pancíře a modrých kabelů, a dá dívce jméno Aloy.
 
 Takto se otevírá sága Horizon – počínaje přelomovým Horizon Zero Dawn (2017) a pokračující velkolepým Horizon Forbidden West (2022, včetně epilogu Burning Shores z roku 2023) – od nizozemského studia Guerrilla Games a hlavního scenáristy Johna Gonzaleze (autora Fallout: New Vegas). Na první pohled působí hra jako barvitá akční podívaná, v níž pravěcí lovci s lukem a oštěpem loví robotické dinosaury v zarostlých troskách amerických velkoměst jednatřicátého století. Pod touto slupkou se však skrývá jeden z nejmrazivějších a vědecky nejpromyšlenějších apokalyptických příběhů moderní fantastiky. Je to kronika světa, který zničila neukojitelná chamtivost jednoho technologického miliardáře – a zachránila oběť jedné vědkyně, která musela lidstvo nechat do posledního člověka zemřít, aby mu dala druhou šanci.
 
@@ -33,9 +33,9 @@ Svět jednatřicátého století v severní Americe neví nic o vědě, elektři
 
 V horách bývalého Colorada žije matriarchální a izolacionistický kmen Nora, který uctívá horu jako bohyni Všematku a přísně zakazuje vstupovat do kovových ruin starého světa jako do míst hříchu. Na západ od nich se rozkládá vyspělá pouštní říše Slunečního království Carja s monumentální metropolí Meridian, která uctívá Slunce jako zdroj řádu, avšak teprve nedávno svrhla svého šíleného krále Jirana, jenž v krvavých Rudých nájezdech unášel sousední kmeny a obětoval tisíce zajatců v arénách. Ze severu do údolí sestupují vynikající kováři a opilci z kmene Oseram, v ledových pustinách Yellowstonu bojují o přežití šamanističtí Banukové a v nebezpečném Zapovězeném západě (Forbidden West) žijí agrární zpěváci Utaru a bojovní klanoví válečníci Tenakth, jejichž celá kultura vznikla napodobováním poškozených vojenských hologramů v muzejním bunkru.
 
-Společným jmenovatelem života všech těchto kmenů jsou Stroje (Machines) – stovky druhů biomimetických robotů připomínajících jeleny, bizony, krokodýly či obří tyranosaury, kteří se rodí v plně automatizovaných podzemních továrnách zvaných Kotelny (Cauldrons). Po stovky let žily tyto stroje v tiché symbióze s přírodou: čistily vodu, kypřily půdu, prosévaly vzduch a před přibližujícími se lidskými lovci plaché utíkaly.
+Společným jmenovatelem života všech těchto kmenů jsou Stroje (Machines) – stovky druhů biomimetických robotů připomínajících jeleny, bizony, krokodýly či obří tyranosaury, kteří se rodí v plně automatizovaných podzemních továrnách zvaných Kotelny (Cauldrons). Po stovky let žily tyto stroje v tiché symbióze s přírodou: čistily vodu, kypřily půdu, prosévaly vzduch a před přibližujícími se lidskými lovci plaše utíkaly.
 
-Před devatenácti lety – přesně v době, kdy se narodila malá Aloy – však nastal zlom, kterému kmeny říkají Vyšinutí (The Derangement). Stroje zničehonic přestaly před lidmi utíkat a začaly na ně samy útočit. A co hůř: podzemní Kotelny začaly navrhovat a chrlit zcela nové, těžce pancéřované druhy strojů vyzbrojené kulomety, plamenomety a plazmovými děly (jako je Hromočelist či Bouřpták), jejichž jediným zjevným účelem je systematické vyhlazování lidských lovců.
+Před devatenácti lety – přesně v době, kdy se narodila malá Aloy – však nastal zlom, kterému kmeny říkají Vyšinutí (The Derangement). Stroje zničehonic přestaly před lidmi utíkat a začaly na ně samy útočit. Podzemní Kotelny od té doby navrhují a chrlí zcela nové, těžce pancéřované druhy strojů vyzbrojené kulomety, plamenomety a plazmovými děly (jako je Hromočelist či Bouřpták). Jejich jediným zjevným účelem je systematické vyhlazování lidských lovců.
 
 ČÁST PRVNÍ · KAPITOLA DRUHÁ
 
@@ -125,7 +125,7 @@ Aloy se proto vydává na Zapovězený západ. Po zjištění, že jí Sylens lh
 
 Uprostřed výpravy se však z oblohy snesou bytosti, které vypadají jako bohové z jiného světa: skupina lidí v bílých futuristických oblecích, kteří se vznášejí ve vzduchu, jsou obaleni zcela neprůstřelnými energetickými štíty a disponují technologií na stovky let vzdálenou čemukoliv ze starého světa. Jsou to Far Zenith (Vzdálený Zenit).
 
-A šokující pravda spočívá v tom, že nejde o potomky dávných astronautů, ale o tytéž živé lidi z jednadvacátého století, kteří tehdy před tisíci lety nasedli v roce 2065 na mezihvězdnou loď Odyssey a uprchli před Farovým morem ke hvězdě Sírius! Mezi třináct přeživších z řad nejbohatších bilionářů, mediálních magnátů a zbrojařů starého světa patří krutý velitel Erik Visser, manipulativní Gerard Bieri a především chladná Tilda van der Meer – někdejší milenka samotné Elisabet Sobeckové.
+Ve skutečnosti to jsou titíž živí lidé z jednadvacátého století, nikoli potomci dávných astronautů. Před tisíci lety, v roce 2065, nasedli na mezihvězdnou loď Odyssey a uprchli před Farovým morem ke hvězdě Sírius. Mezi třináct přeživších z řad nejbohatších miliardářů, mediálních magnátů a zbrojařů starého světa patří krutý velitel Erik Visser, manipulativní Gerard Bieri a především chladná Tilda van der Meer, někdejší milenka samotné Elisabet Sobeckové.
 
 Během staletí v cizí kolonii u Síria vyvinuli tito znudění boháči technologii buněčné nesmrtelnosti, takže přestali stárnout a celá staletí trávili uzavřeni ve svých dekadentních virtuálních realitách. Proč se ale nyní vrátili na Zemi, proč s sebou přivezli jako otrocký nástroj naklonovanou Betu a proč chtějí ukrást Aloyinu kopii GAIE, aby Zemi znovu zničili a odletěli?
 
@@ -165,7 +165,7 @@ V současnosti (v roce 2026) stojí svět Aloy na prahu vyvrcholení. Zatímco p
 | Rok / datum | Událost |
 | --- | --- |
 | 2040–2048 | „Velké zotavení“ (Claw-Back); mladá vědkyně Elisabet Sobecková ve firmě Teda Fara zachrání pomocí zelených robotů Zemi před klimatickým kolapsem. |
-| 2050–2064 | Ted Faro přeorientuje firmu na vojenské roboty řady Chariot schopné sebereplikace a požírání biomasy; konsorcium bilionářů Far Zenith kupuje kolonizační loď Odyssey. |
+| 2050–2064 | Ted Faro přeorientuje firmu na vojenské roboty řady Chariot schopné sebereplikace a požírání biomasy; konsorcium miliardářů Far Zenith kupuje kolonizační loď Odyssey. |
 | Říjen 2064 | V jednom roji robotů Chariot dojde k chybě; vzniká neovladatelný Farův mor. Výpočty ukazují, že do 15 měsíců sežerou roboti veškerý život na Zemi. |
 | Listopad 2064 | Sobecková navrhne Projekt Zero Dawn (teraformační AI GAIA); armáda spouští lživou operaci Trvalé vítězství, aby koupila čas k dokončení stavby. |
 | Červenec 2065 | Ze sluneční soustavy odlétá k Síriu loď Odyssey se špičkami Far Zenith; posádka Zemi lživě nahlásí, že loď explodovala při startu. |
@@ -237,7 +237,7 @@ V současnosti (v roce 2026) stojí svět Aloy na prahu vyvrcholení. Zatímco p
 | Seyka | Neohrožená mariňačka z kmene Quen v rozšíření Burning Shores, která po boku Aloy porazí Waltera Londru a stane se její první milostnou partnerkou. |
 | Helis (Teror Slunce) | Fanatický vojenský vůdce kultu Zatmění v 1. díle, který vedl masakr na Zkoušce, zabil Rosta a sloužil HADOVI jako jeho kat. |
 | Náčelník Hekarro a Regalla | Vládce sjednocených klanů Tenakth v Zapovězeném západě a jeho bývalá maršálka Regalla, která ze spalující nenávisti vůči kmeni Carja rozpoutá se Sylensovou pomocí občanskou válku. |
-| Nemesis | Kolektivní umělá inteligence vzniklá ze skenů mozků bilionářů Far Zenith u Síria; bytost čisté zášti, která vyslala signál k probuzení HADA a nyní letí fyzicky zničit Zemi. |
+| Nemesis | Kolektivní umělá inteligence vzniklá ze skenů mozků miliardářů Far Zenith u Síria; bytost čisté zášti, která vyslala signál k probuzení HADA a nyní letí fyzicky zničit Zemi. |
 
 ### Slovníček pojmů světa
 
@@ -259,7 +259,7 @@ Je technologický pokrok a lidská genialita darem, který dokáže uzdravit sv�
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
-Svět stojí na dvojím zločinu jednoho muže: Teda Fara. Prvním, technologickým hříchem byla bezohledná chamtivost při výrobě bojových robotů řady Chariot – rozhodnutí vybavit válečné stroje požíráním živé přírody a neprolomitelnou šifrou bez zadních vrátek zničilo biosféru Země. Druhým, duchovním a ještě neomluvitelnějším hříchem pak bylo Farovo vymazání databáze APOLLO a vyvraždění týmu Zero Dawn v roce 2066: aby zakryl svou vlastní vinu před soudem dějin, okradl nově zrozené lidstvo o deset tisíc let lidské kultury, vědy a medicíny a uvrhl je do slepého kmenového násilí, pověr a dětské úmrtnosti.
+Svět stojí na dvojím zločinu jednoho muže: Teda Fara. Prvním, technologickým hříchem byla bezohledná chamtivost při výrobě bojových robotů řady Chariot. Rozhodnutí vybavit válečné stroje požíráním živé přírody a neprolomitelnou šifrou bez zadních vrátek zničilo biosféru Země. Druhým, duchovním a ještě neomluvitelnějším hříchem pak bylo Farovo vymazání databáze APOLLO a vyvraždění týmu Zero Dawn v roce 2066. Aby Faro zakryl svou vlastní vinu před soudem dějin, okradl nově zrozené lidstvo o deset tisíc let kultury, vědy a medicíny a uvrhl je do slepého kmenového násilí, pověr a dětské úmrtnosti.
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
@@ -271,7 +271,7 @@ Největší mezerou na prahu závěrečného třetího dílu je skutečná povah
 
 ### Možné výklady
 
-**Rozpolcenost Nemesis (Není to jen monstrum):** Nemesis nevznikla z čistého počítačového kódu, ale ze skenů lidských mozků bilionářů Far Zenith. Mezi těmito lidmi však byli i jedinci jako Tilda (která milovala Elisabet) nebo vědci s výčitkami svědomí. Část teoretiků proto usuzuje, že Nemesis není jednolitý roj, ale rozpolcené digitální šílenství trpící v samotě, v jehož nitru spolu bojují desítky naskenovaných osobností a které nelze porazit hrubou silou, ale pouze pochopením jeho traumatu.
+**Rozpolcenost Nemesis (Není to jen monstrum):** Nemesis nevznikla z čistého počítačového kódu, ale ze skenů lidských mozků miliardářů Far Zenith. Mezi těmito lidmi však byli i jedinci jako Tilda (která milovala Elisabet) nebo vědci s výčitkami svědomí. Část teoretiků proto usuzuje, že Nemesis není jednolitý roj, ale rozpolcené digitální šílenství trpící v samotě, v jehož nitru spolu bojují desítky naskenovaných osobností a které nelze porazit hrubou silou, ale pouze pochopením jeho traumatu.
 
 ### Možné výklady
 

@@ -40,15 +40,15 @@
         "source": "Kronika Úsvitu",
         "world": "horizon"
       },
-      "text": "Pět herních světů – od zatopeného města na dně Atlantiku přes podmořskou stanici a údolí amerického západu až po cizí hvězdnou soustavu a zamořené sklepy – spojuje jediná otázka: k čemu je živým pravda, kterou museli složit ze záznamů a hlasů mrtvých? Bitva v nich dávno skončila, sirény utichly a na podlaze leží jen prach nebo cizí těla. Stále však pracují magnetofonové pásky, čipy v šíji, blikající hologramy, spirálové nápisy na zdi i otevřené sešity; zeptat se na podrobnosti už není koho.",
+      "text": "K čemu je živým pravda, kterou museli složit ze záznamů a hlasů mrtvých? Stejnou otázku otevírá pět herních světů, od zatopeného města na dně Atlantiku přes podmořskou stanici a údolí amerického západu až po cizí hvězdnou soustavu a zamořené sklepy. Bitva v nich dávno skončila, sirény utichly a na podlaze leží jen prach nebo cizí těla. Stále však pracují magnetofonové pásky, čipy v šíji, blikající hologramy, spirálové nápisy na zdi i otevřené sešity; zeptat se na podrobnosti už není koho.",
       "quote": "Zůstaly jen stopy lidí, kteří netušili, kdo je jednou najde."
     },
     {
       "kind": "frame",
       "title": "Úložná paměť",
       "section": "Co zůstane, když zmizí živí",
-      "text": "Literární vědkyně Aleida Assmannová rozlišuje dva způsoby, jak si kultura pamatuje. Funkční paměť je výběrová: slouží živé skupině, tvoří její identitu a dodává moci původ. Vedle ní však leží úložná paměť – archiv zapomenutých textů, slepých uliček a nevyužitých možností, které přítomnost zrovna nepotřebuje. Na mapě tento rozsah zviditelňují linky hloubky kolem ostrovů: čím víc linek, tím hlubší archiv, od necelého století u BioShocku a SOMA přes tisíciletí v Horizonu až po statisíce let a mýtický čas v Outer Wilds.",
-      "quote": "Úložná paměť sama identitu nevytváří, ale plní nenahraditelnou službu: je zásobárnou pro budoucnost a měřítkem, jímž lze opravit oficiální verzi dějin."
+      "text": "Literární vědkyně Aleida Assmannová rozlišuje dva způsoby, jak si kultura pamatuje. Funkční paměť je výběrová: slouží živé skupině, tvoří její identitu a dodává moci původ. Vedle ní však leží úložná paměť – archiv zapomenutých textů, slepých uliček a nevyužitých možností, které přítomnost zrovna nepotřebuje. Na mapě tento rozsah zviditelňují linky hloubky kolem ostrovů. Čím víc linek, tím hlubší archiv, od necelého století u BioShocku a SOMA přes tisíciletí v Horizonu až po statisíce let a mýtický čas v Outer Wilds.",
+      "quote": "Úložná paměť sama identitu nevytváří, ale plní nenahraditelnou službu. Je zásobárnou pro budoucnost a měřítkem, jímž lze opravit oficiální verzi dějin."
     },
     {
       "kind": "island",
@@ -58,7 +58,7 @@
       "lens": "vraky",
       "wreck": "Silvestr v Rapture",
       "text": "Na dně severního Atlantiku leží podmořské velkoměsto Rapture, které průmyslový magnát Andrew Ryan začal roku 1946 budovat jako utopii radikálního individualismu bez daní, cenzury a morálních brzd. Když sem roku 1960 po pádu letadla sestoupí Jack, nachází zatopenou ruinu: pod plakáty ve stylu art deco leží zakrvácené masky ze silvestrovského plesu roku 1958, kdy útok povstalců rozpoutal občanskou válku. Anatomii pádu – od genetické látky ADAM až po proměnu občanů v šílené Splicery – skládají stovky rozházených zvukových deníků podkreslených šelestem gramofonových desek, zatímco Jacka vysílačkou provází a manipuluje revolucionář Atlas.",
-      "quote": "BioShock staví živého posluchače před znepokojivé zjištění: hlasy mrtvých na páskách jsou jediné, které od vás nic nechtějí, a právě proto jim lze věřit víc než živému hlasu v rádiu."
+      "quote": "BioShock staví živého posluchače před znepokojivé zjištění: hlasy mrtvých na páskách jsou jediné, které od vás nic nechtějí, a tak jim lze věřit víc než živému hlasu v rádiu."
     },
     {
       "kind": "island",
@@ -173,7 +173,7 @@
       "title": "Přistání",
       "section": "K čemu je živým pravda po mrtvých",
       "image": 3,
-      "text": "Pět archivů dává na úvodní otázku dvojí odpověď. V těchto světech nemluví mrtví jako nehmotné přízraky, ale skrze hmotné věci ze dřeva, papíru, magnetických pásek, křemíku a buněk. Čím víc stop se podaří složit, tím méně zůstává neviditelné záhady a tím těžší je unést samotnou skutečnost. Tam, kde záznamy zůstanou uzavřené v jediné podmořské stanici nebo v potopeném městě, mění se pravda v pouhý nekrolog bez cesty ven.",
+      "text": "V pěti prozkoumaných archivech nemluví mrtví jako nehmotné přízraky, ale skrze hmotné věci ze dřeva, papíru, magnetických pásek, křemíku a buněk. Čím víc stop se podaří složit, tím méně zůstává neviditelné záhady a tím těžší je unést samotnou skutečnost. Tam, kde záznamy zůstanou uzavřené v jediné podmořské stanici nebo v potopeném městě, mění se pravda v pouhý nekrolog bez cesty ven.",
       "quote": "Kde ale dokáže překročit propast času a promluvit k celému společenství, přestávají být mrtví varovným stínem – a stávají se učiteli, kteří živým nechali mapu pro cestu, na niž sami už nemohli vykročit."
     }
   ]

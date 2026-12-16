@@ -39,8 +39,8 @@
         "source": "Kronika Popela",
         "world": "dark-souls"
       },
-      "text": "Lidé si dlouho představovali kruh jako ochranu před zánikem: jaro se vrací po zimě, obřad vrací svět k počátku a to, co se opakuje, nemůže docela zmizet. V sedmi herních světech – od intimní pohádky pod horou a antického podsvětí přes temnou fantasy až po galaktickou válku – se však věky, dny i životy vracejí na začátek s opačným znaménkem. Všechny kladou jedinou otázku: co drží čas v kruhu a jakou cenu musí svět zaplatit, aby se znovu rozběhl?",
-      "quote": "Kruh v nich nebývá útěchou, nýbrž klecí, strojem moci nebo zkouškou vytrvalosti – a čas, který se točí na místě, se nakonec promění v únavu, zapomínání nebo lež."
+      "text": "Lidé si dlouho představovali kruh jako ochranu před zánikem: jaro se vrací po zimě, obřad vrací svět k počátku a to, co se opakuje, nemůže docela zmizet. V sedmi herních světech se však věky, dny i životy vracejí na začátek s opačným znaménkem, ať jde o intimní pohádku pod horou, antické podsvětí, temnou fantasy nebo galaktickou válku. Všechny kladou jedinou otázku: co drží čas v kruhu a jakou cenu musí svět zaplatit, aby se znovu rozběhl?",
+      "quote": "Kruh v nich nebývá útěchou, ale klecí, strojem moci nebo zkouškou vytrvalosti. Čas, který se točí na místě, se nakonec promění v únavu, zapomínání nebo lež."
     },
     {
       "kind": "frame",
@@ -82,7 +82,7 @@
       "title": "Moc vrátit čas",
       "section": "Undertale: moc vrátit čas a prázdnota nudy",
       "lens": "moc",
-      "text": "V komorní pohádce Undertale spadne dítě do Podzemí pod horou Ebott, kam lidé za kouzelnou bariéru kdysi uvěznili monstra. Časová smyčka tu není kosmickou kletbou ani božským údělem, nýbrž vlastností samotné lidské duše zvané Odhodlání. Tato síla dává svému nositeli moc ukládat a vracet čas a uvnitř světa platí jako skutečný fyzikální zákon. Když lze každé setkání přehrát znovu a každé rozhodnutí beze stopy smazat, mizí strach z následků a soucit se snadno mění v chladnou zvědavost.",
+      "text": "V komorní pohádce Undertale spadne dítě do Podzemí pod horou Ebott, kam lidé za kouzelnou bariéru kdysi uvěznili monstra. Časová smyčka tu vyrůstá z vlastnosti samotné lidské duše zvané Odhodlání, ne z kosmické kletby či božského údělu. Svému nositeli dává moc ukládat a vracet čas a uvnitř světa platí jako skutečný fyzikální zákon. Když lze každé setkání přehrát znovu a každé rozhodnutí beze stopy smazat, mizí strach z následků a soucit se snadno mění v chladnou zvědavost.",
       "quote": "Právě tady se ukazuje, co kruh udělá s bytostí, které nikdo nemůže ublížit."
     },
     {
@@ -92,7 +92,7 @@
       "section": "Dark Souls: klec bez třetích dveří",
       "lens": "vraky",
       "wreck": "Zrození ohně",
-      "text": "Temná fantasy Dark Souls staví svůj svět na Prvním plameni, s jehož zrozením přišla dvojnost světla a tmy. Když bůh Gwyn ze strachu před Věkem tmy sestoupil do Pece jako palivo, proměnil Eliadův rituál obnovy v nekonečný rozklad. V království Drangleic tu past prohlédl král Vendrick a v Lothricu odmítli Páni popela další oběť. Osobní cenou tohoto bezčasí je Temné znamení – Turnerův práh, jenž se nikdy nezavře: nemrtví nemohou zemřít a s dalšími návraty ztrácejí vzpomínky, až z nich zůstanou bezduší Prázdní.",
+      "text": "Temná fantasy Dark Souls staví svůj svět na Prvním plameni, s jehož zrozením přišla dvojnost světla a tmy. Když bůh Gwyn ze strachu před Věkem tmy sestoupil do Pece jako palivo, proměnil Eliadův rituál obnovy v nekonečný rozklad. V království Drangleic tu past prohlédl král Vendrick a v Lothricu odmítli Páni popela další oběť. Osobní cenou tohoto bezčasí je Temné znamení, Turnerův práh, který se nikdy nezavře. Nemrtví nemohou zemřít a s dalšími návraty ztrácejí vzpomínky, až z nich zůstanou bezduší Prázdní.",
       "quote": "Tolkienova tíha nekonečného sériového života tu má tělesnou podobu rozpadu mysli."
     },
     {
@@ -167,7 +167,7 @@
         "hades",
         "mass-effect"
       ],
-      "text": "Nad každým z těchto světů zůstává řízená mezera přesně tam, kde končí smyčka: jaký bude Věk tmy v Dark Souls, co je podstatou Oka vesmíru v Outer Wilds, co zamýšlejí Sudičky v Hades nebo jaký je hlubší důvod sklizně Smrťáků v Mass Effectu. Na mapě nad těmito čtyřmi ostrovy visí koule tajemství – dvě se znakem okraje světa a dvě se znakem síly bez jména –, žádnou však tvůrci nezamkli a všechny čtyři mezery zůstávají otevřené výkladu.",
+      "text": "Nad každým z těchto světů zůstává řízená mezera přesně tam, kde končí smyčka: jaký bude Věk tmy v Dark Souls, co je podstatou Oka vesmíru v Outer Wilds, co zamýšlejí Sudičky v Hades nebo jaký je hlubší důvod sklizně Smrťáků v Mass Effectu. Na mapě nad těmito čtyřmi ostrovy visí koule tajemství, dvě se znakem okraje světa a dvě se znakem síly bez jména. Žádnou však tvůrci nezamkli a všechny čtyři mezery zůstávají otevřené výkladu.",
       "quote": "Svět, který po rozbití kruhu dopředu ukáže hotový ráj, by zradil vlastní téma."
     },
     {
@@ -205,7 +205,7 @@
       "title": "Přistání",
       "section": "Co zbude, když kruh praskne",
       "image": 3,
-      "text": "Sedm světů vede k jedné odpovědi na úvodní otázku. Čas v kruhu drží odmítnutí konce – jednou jako strach z neznámého zítřka, podruhé jako chladný příkaz stroje, potřetí jako pohodlná moc bez následků. Cena za jeho rozběhnutí je pokaždé stejná: vzdát se záchranné sítě. Dokud zůstává otevřená cesta zpět, žádná ztráta nedolehne naplno, ale ani jediný nový děj nemůže skutečně začít; váhu vracejí minutám až nevratná rozhodnutí.",
+      "text": "Čas v kruhu drží odmítnutí konce. Jednou má podobu strachu z neznámého zítřka, podruhé chladného příkazu stroje a potřetí pohodlné moci bez následků. Cena za jeho rozběhnutí je pokaždé stejná: vzdát se záchranné sítě. Dokud zůstává otevřená cesta zpět, žádná ztráta nedolehne naplno, ale ani jediný nový děj nemůže skutečně začít; váhu vracejí minutám až nevratná rozhodnutí.",
       "quote": "Kruh chrání před smrtí jen tím, že zakáže život."
     }
   ]

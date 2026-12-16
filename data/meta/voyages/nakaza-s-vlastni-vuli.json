@@ -38,14 +38,14 @@
         "source": "Kronika Prstenců",
         "world": "halo"
       },
-      "text": "Obyčejná nemoc se šíří slepě a zabíjí bez záměru. Ve chvílích, kdy fantastické světy přisoudí nákaze vlastní mysl, cíl nebo pána, však choroba neútočí jen na tělo: vstupuje do vzpomínek, přepisuje věrnost a dělá z oběti nástroj cizího plánu. Šest herních světů – od vojenské sci-fi a vesmírných rojů přes temné podzemí až po mytickou fantasy – klade jedinou otázku: co z člověka a ze světa zbude, když nákaza bere i paměť a vůli, a za jakou cenu se dá zastavit?",
+      "text": "Obyčejná nemoc se šíří slepě a zabíjí bez záměru. Ve chvílích, kdy fantastické světy přisoudí nákaze vlastní mysl, cíl nebo pána, však choroba neútočí jen na tělo: vstupuje do vzpomínek, přepisuje věrnost a dělá z oběti nástroj cizího plánu. Šest herních světů od vojenské sci-fi a vesmírných rojů přes temné podzemí až po mytickou fantasy klade jedinou otázku. Co z člověka a ze světa zbude, když nákaza bere i paměť a vůli, a za jakou cenu se dá zastavit?",
       "quote": "Odpovědi se neliší jen podle povahy choroby, ale hlavně podle toho, čeho jsou živí ochotni se vzdát, aby přežili."
     },
     {
       "kind": "frame",
       "title": "Anatomie cizí vůle",
       "section": "Anatomie cizí vůle",
-      "text": "Strach z nákazy měnící podstatu člověka sahá hlouběji než biologie. Antropoložka Mary Douglasová vnímá nečistotu jako narušení hranic těla a řádu, které však rituál dokáže obrátit v sílu. Filozof René Girard čte mor jako ztrátu společenských rozdílů, zatímco historik Michel Foucault staví proti vyhnání malomocného přísně střežené morové město. Britský filozof Derek Parfit spojuje identitu osoby s návazností vzpomínek a pracuje i s jejich splynutím. Noël Carroll v hororu pojmenoval tyto nečisté proměny jako fúzi a zmnožení.",
+      "text": "Strach z nákazy měnící podstatu člověka sahá hlouběji než biologie. Antropoložka Mary Douglasová vnímá nečistotu jako narušení hranic těla a řádu, které však rituál dokáže obrátit v sílu. Filozof René Girard čte mor jako ztrátu společenských rozdílů, zatímco historik Michel Foucault staví proti vyhnání malomocného přísně střežené morové město. Identitu osoby spojuje s návazností vzpomínek i jejich splynutím britský filozof Derek Parfit. Samotné nečisté proměny pak Noël Carroll v hororu pojmenoval jako fúzi a zmnožení.",
       "quote": "Nakažený stojí na hraně mezi živým a mrtvým, mezi vlastním já a cizí vůlí, mezi člověkem a hmyzem či plísní."
     },
     {
@@ -73,7 +73,7 @@
       "title": "Morové zrno",
       "section": "Warcraft: morové zrno a trůn, který nesmí osiřet",
       "lens": "moc",
-      "text": "Fantasy svět Azeroth ve Warcraftu zná nákazu vůle v dvojí podobě. Nemrtvá Pohroma, řízená Králem lichů, jehož duši démon připoutal k meči Mrazivý smutek, šíří morové obilí, jež mění obyvatele v poslušné šiky – mladý paladin Arthas Menethil kvůli němu nechal vyvraždit nakažené město Stratholme. V hlubinách dějin však leží opačný paradox: uvěznění Staří bohové kdysi seslali na kamenné a kovové služebníky Titánů Kletbu masa, která necitlivé výtvory proměnila ve smrtelné lidi, trpaslíky a gnómy.",
+      "text": "Fantasy svět Azeroth ve Warcraftu zná nákazu vůle v dvojí podobě. Nemrtvá Pohroma, řízená Králem lichů, jehož duši démon připoutal k meči Mrazivý smutek, šíří morové obilí, které mění obyvatele v poslušné šiky. Mladý paladin Arthas Menethil kvůli němu nechal vyvraždit nakažené město Stratholme. V hlubinách dějin však leží opačný paradox: uvěznění Staří bohové kdysi seslali na kamenné a kovové služebníky Titánů Kletbu masa, která necitlivé výtvory proměnila ve smrtelné lidi, trpaslíky a gnómy.",
       "quote": "V našem výkladu jde o čistý příklad Douglasové obratu anomálie v plodnost: bez nákazy, která narušila sterilní řád Titánů, by lidstvo na Azerothu vůbec neexistovalo."
     },
     {
@@ -92,7 +92,7 @@
       "section": "Elden Ring: božský rozklad a klid bez svobody",
       "lens": "rad",
       "text": "V temné fantasy Elden Ring ustrnulo roztříštěné Mezizemí ve stagnaci poté, co královna Marika vytrhla z Eldenského prstenu Runu smrti. Zatímco mrtvé tělo poloboha Godwyna prorůstá pod kořeny Stromu světa a Miquella chce nastolit mír odebráním svobodné vůle, neporažená šermířka Malenia nese od narození Šarlatovou hnilobu. V bitvě proti generálu Radahnovi tento božský květ rozkladu uvolnila.",
-      "quote": "Jediný rozkvět proměnil celou provincii Caelid v rudou, jedovatou pustinu plnou zmutovaných psů a vran – a generálu Radahnovi rozežral mozek k nepříčetnému lidožroutství."
+      "quote": "Jediný rozkvět proměnil celou provincii Caelid v rudou, jedovatou pustinu plnou zmutovaných psů a vran, generálu Radahnovi pak rozežral mozek k nepříčetnému lidožroutství."
     },
     {
       "kind": "island",
@@ -126,7 +126,7 @@
         {
           "face": 2,
           "text": "Literární kritik John Clute popsal řídnutí, při němž zdravá země slábne a mění se v parodii sebe sama. V Elden Ringu a Pathfinderu přesahuje nákaza lidské tělo a zasahuje samotnou krajinu i řád reality.",
-          "quote": "Šarlatová hniloba v Caelidu, Godwynovy kořeny pod Stromem světa a Světová rána na Golarionu – mění podle Cluta samotnou „zemi“ v nemocný organismus, jehož rány mění zákonitosti celého okolí."
+          "quote": "Krajinný a metafyzický rozklad (Šarlatová hniloba v Caelidu, Godwynovy kořeny pod Stromem světa a Světová rána na Golarionu) proměňuje podle Cluta samotnou „zemi“ v nemocný organismus, jehož rány mění zákonitosti celého okolí."
         },
         {
           "face": "all",
@@ -143,7 +143,7 @@
         "label": "Poetika světů: Stopy v prostoru",
         "href": "/poetika-svetu/#stopy-v-prostoru"
       },
-      "text": "Videohry nevyprávějí o nákaze jen zvenčí, ale převádějí ji přímo do pravidel. Mediální teoretik Henry Jenkins upozorňuje na prostorové vyprávění: hráč sám prochází rudým Caelidem, Mrtvou brázdou ve Warcraftu i katakombami pod Tristramem. Ian Bogost ukazuje, že hra přesvědčuje i tím, co zakáže: Stratholme nejde vyléčit a Mýtická cesta v Pathfinderu přepíše hrdinův vztah k nečisté moci. A Jesper Juul ukazuje propojení pravidel se světem, když se v Halo uprostřed kampaně změní samotný cíl boje.",
+      "text": "Videohry nevyprávějí o nákaze jen zvenčí, ale převádějí ji přímo do pravidel. Mediální teoretik Henry Jenkins upozorňuje na prostorové vyprávění: hráč sám prochází rudým Caelidem, Mrtvou brázdou ve Warcraftu i katakombami pod Tristramem. Ian Bogost připomíná, že hra přesvědčuje i tím, co zakáže. Stratholme nejde vyléčit a Mýtická cesta v Pathfinderu přepíše hrdinův vztah k nečisté moci. V duchu Jespera Juula se pak pravidla propojují se světem ve chvíli, kdy se v Halo uprostřed kampaně změní samotný cíl boje.",
       "quote": "Mechanika boje s vlnami parazitů či správy křížové výpravy tak sama dokazuje, že nákazu s vlastní vůlí nelze vyřešit jednou čistou ránou."
     },
     {
@@ -169,7 +169,7 @@
       "title": "Přistání",
       "section": "Co zbude, když nákaza ustoupí",
       "image": 3,
-      "text": "Šest světů tak dává na úvodní otázku neúprosnou odpověď. Když choroba bere paměť i vůli, zbude z člověka buď prázdná schránka v kolektivní mysli, nebo bytost, která si musela část sebe sama odříznout, aby přežila. Také ze světa zůstává krajina poznamenaná lékem skoro stejně hluboko jako samotnou nemocí – spálená pustina, roztržená země či ticho po zničeném řádu. Záchrana zde nikdy nepřichází bez hluboké jizvy.",
+      "text": "Když choroba bere paměť i vůli, zbude z člověka buď prázdná schránka v kolektivní mysli, nebo bytost, která si musela část sebe sama odříznout, aby přežila. Ze světa pak zůstává spálená pustina, roztržená země či ticho po zničeném řádu, tedy krajina poznamenaná lékem skoro stejně silně jako samotnou nemocí. Záchrana tu nikdy nepřichází bez trvalé jizvy.",
       "quote": "Nákazu s vlastní vůlí nelze porazit čistýma rukama – buď zaplatíte kusem toho, co jste bránili, nebo musíte kousek jedu vzít do vlastních žil a naučit se ho ovládnout."
     }
   ]

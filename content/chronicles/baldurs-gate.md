@@ -16,7 +16,7 @@ coverRange: "od pádu Netherilu po Starší mozek"
 
 Tímto citátem Friedricha Nietzscheho začínala v roce 1998 úplně první hra série Baldur's Gate – a málokterá věta vystihuje podstatu této ságy lépe.
 
-Zatímco Warhammer je o galaktickém fanatismu a Fallout o popelu jaderné války, Baldur's Gate (zasazené do obřího světa Forgotten Realms / Zapomenutých říší na kontinentu Faerûn) je epická sága o prokleté krvi, parazitech v mysli a smrtelnících, kteří si troufli sáhnout na moc bohů – a bohové jim to neodpustili.
+Zatímco Warhammer je o galaktickém fanatismu a Fallout o popelu jaderné války, Baldur's Gate (zasazené do obřího světa Forgotten Realms / Zapomenutých říší na kontinentu Faerûn) je sága o prokleté krvi, parazitech v mysli a smrtelnících, kteří si troufli sáhnout na moc bohů. Bohové jim to neodpustili.
 
 Pojďme si tenhle fascinující vesmír odvyprávět od prastarých říší, které létaly v oblacích, přes božské intriky až po poslední bitvu o osud samotného města Baldur's Gate.
 
@@ -39,7 +39,7 @@ Sama Gith však v Pekle zmizela a trůn si uzurpovala její nástupkyně Vlaakit
 
 **2. Pád Netherilu: Když si člověk chtěl hrát na boha (−339 DR)**
 
-Na samotné planetě Toril (na kontinentu Faerûn) mezitím vzkvétalo nejmocnější lidské magické impérium všech dob – Netheril. Jeho obyvatelé ovládali Tkanivo (The Weave) – neviditelnou síť magie, kterou spravuje bohyně magie Mystra (tehdy známá jako Mystryl) – tak dokonale, že odřízli vrcholky hor, otočili je vzhůru nohama a postavili na nich létající města vznášející se v oblacích.
+Na samotné planetě Toril (na kontinentu Faerûn) mezitím vzkvétalo nejmocnější lidské magické impérium všech dob – Netheril. Jeho obyvatelé ovládali Tkanivo (The Weave), neviditelnou síť magie, kterou spravuje bohyně Mystra (tehdy známá jako Mystryl). Zacházeli s ním tak dokonale, že odřízli vrcholky hor, otočili je vzhůru nohama a postavili na nich létající města vznášející se v oblacích.
 
 Netheril však napadla podzemní rasa monster Phaerimmů, která začala vysávat magii ze země. Nejgeniálnější a nejpyšnější arcimág Netherilu, muž jménem Karsus, se rozhodl, že svůj národ zachrání tím nejradikálnějším možným způsobem. Sestrojil jediné kouzlo 12. úrovně v dějinách (Karsův avatar), které mu mělo umožnit dočasně ukrást božskou moc samotné bohyni magie a zničit nepřátele.
 

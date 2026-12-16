@@ -14,7 +14,7 @@ coverRange: "pod každou malbou prosvítá jiná"
 
 *„Žádnou chybu nelze z pergamenu seškrábat tak hluboko, aby pod novým písmem nezůstal stín starého hříchu.“*
 
-Ruka svírající malý, ostrý nožík pomalu přejíždí po drsném telecím pergamenu. Pod ostřím se v jemných šupinkách odlupuje pozlacená iniciála a bledne černý inkoust dávné modlitby. Když je list čistý, namočí mladý tovaryš brk a přes obnaženou stopu starého textu začne psát příběh svého vlastního života. Píše se rok 1518 a z oken sedláckého statku v malém horno-bavorském městečku Tassing je vidět špička benediktinského opatství Kiersau, opřená o zasněžené štíty Alp. Mladý iluminátor Andreas Maler z Norimberku zde dokončuje své mistrovské dílo ve zdejším skriptoriu, netuše, že za několik hodin propukne bouře, po níž už nebude moci ze svého svědomí seškrábat vůbec nic.
+Ruka svírající malý, ostrý nožík pomalu přejíždí po drsném telecím pergamenu. Pod ostřím se v jemných šupinkách odlupuje pozlacená iniciála a bledne černý inkoust dávné modlitby. Když je list čistý, namočí mladý tovaryš brk a přes obnaženou stopu starého textu začne psát příběh svého vlastního života. Píše se rok 1518 a z oken sedláckého statku v malém hornobavorském městečku Tassing je vidět špička benediktinského opatství Kiersau, opřená o zasněžené štíty Alp. Mladý iluminátor Andreas Maler z Norimberku dokončuje své mistrovské dílo ve zdejším skriptoriu, netuše, že za několik hodin propukne bouře, po níž už nebude moci ze svého svědomí seškrábat vůbec nic.
 
 Takto se otevírá Pentiment (2022), unikátní historická a detektivní hra od studia Obsidian Entertainment a jejího režiséra i hlavního scenáristy Joshe Sawyera. Samotný název vychází z malířského termínu pentimento (z italského slova pro „pokání“ či „lítost“) – jevu, kdy pod vrchní vrstvou přemalovaného obrazu začnou po staletích prosvítat obrysy původní skici, kterou se autor pokusil zakrýt. V tomto světě neexistují draci, magie ani nadpřirozené příšery; přesto je Tassing šestnáctého století místem stejně hlubokého tajemství jako Sigil nebo Revachol. Je to kronika čtvrtstoletí jednoho alpského údolí, stojícího na prahu reformace, knihtisku a krvavých selských válek, v němž se malíř stává nedobrovolným soudcem nad životem a smrtí svých sousedů.
 
@@ -102,7 +102,7 @@ Otec Thomas barona ani Otta nezabil vlastníma rukama; stál za anonymními lís
 
 Thomas propadl hrůze, že pokud by učený baron Lorenz nebo vzbouřilý sedlák Otto na tuto lež v archivech přišli a zveřejnili ji, prostí obyvatelé Tassingu by ztratili svou víru, městečko by přišlo o poutníky a celý smysl jejich staletého utrpení by se rozpadl v prach. Aby ochránil uklidňující mýtus, stal se architektem vražd. Když je však nyní v podzemí konfrontován s Magdalene a Andreasem a vidí, že město jeho krvavou oběť nepotřebuje, pronese poslední modlitbu, strhne dřevěnou podpěru římské klenby a nechá se zaživa pohřbít pod tunami kamení.
 
-Magdalene s Andreasem prchají na denní světlo. Na stěně radnice pak Magdalene dokončí svou velkou fresku dějin Tassingu – a právě hráč rozhodne, jakou pravdu do čerstvé omítky vyobrazí: zda lidem odhalí římské a pohanské kořeny města, zda oslaví selský odboj, nebo zda nechá staré mýty odpočívat, zatímco stárnoucí Andreas nachází po čtvrtstoletí klid, aby v Tassingu v míru dožil.
+Magdalene s Andreasem prchají na denní světlo. Na stěně radnice pak Magdalene dokončí svou velkou fresku dějin Tassingu a hráč rozhodne, jakou pravdu do čerstvé omítky vyobrazí: zda lidem odhalí římské a pohanské kořeny města, zda oslaví selský odboj, nebo zda nechá staré mýty odpočívat. Stárnoucí Andreas mezitím nachází po čtvrtstoletí klid, aby v Tassingu v míru dožil.
 
 ## Přílohy
 
@@ -222,7 +222,7 @@ Největší mezerou, o níž hráči vedou nekonečné spory, je identita skute�
 
 **Absence tradiční herní smyčky:** V celé hře není jediný souboj, žádný inventář v pravém slova smyslu a téměř žádné těžké logické hádanky; pro část hráčů jde spíše o interaktivní historický román než o plnohodnotné RPG.
 
-**Falešná iluze ovlivnění velkých dějin:** Bez ohledu na to, koho hráč popraví a jak usilovně se snaží uklidnit situaci ve druhém dějství, selské povstání a požár kláštera nastanou vždy – jedinec v pojetí Joshe Sawyera nedokáže zastavit kola dějin, může jen zmírnit bolest několika konkrétních lidí kolem sebe.
+**Falešná iluze ovlivnění velkých dějin:** Bez ohledu na to, koho hráč popraví a jak usilovně se snaží uklidnit situaci ve druhém dějství, selské povstání a požár kláštera nastanou vždy. Jedinec v pojetí Joshe Sawyera nedokáže zastavit kola dějin, může jen zmírnit bolest několika konkrétních lidí kolem sebe.
 
 ## Zdroje a literatura
 

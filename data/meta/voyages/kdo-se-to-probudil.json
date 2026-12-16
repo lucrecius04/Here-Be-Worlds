@@ -37,14 +37,14 @@
         "source": "Kronika Revacholu",
         "world": "disco-elysium"
       },
-      "text": "Probudit se bez minulosti vypadá na první pohled jako úleva, jenže tělo si pamatuje jizvy i cizí puls, které mysl vytěsnila, a svět kolem žádnou ztrátu paměti neutrpěl. Pět herních světů napříč čtyřmi archetypy – od metafyzického mnohovesmíru a alternativní detektivky přes podmořský sci-fi horor po vysokou fantasy – se ptá na jediné: kým je ten, kdo se probudí bez paměti, v cizím těle nebo uprostřed cizího příběhu? V žádném z nich není amnézie jen pohodlnou výmluvou pro začátek děje.",
+      "text": "Probudit se bez minulosti vypadá na první pohled jako úleva, jenže tělo si pamatuje jizvy i cizí puls, které mysl vytěsnila, a svět kolem žádnou ztrátu paměti neutrpěl. Pět herních světů ze čtyř archetypů, od metafyzického mnohovesmíru a alternativní detektivky přes podmořský sci-fi horor po vysokou fantasy, se ptá na jediné: kým je ten, kdo se probudí bez paměti, v cizím těle nebo uprostřed cizího příběhu? V žádném z nich není amnézie jen pohodlnou výmluvou pro začátek děje.",
       "quote": "Pokaždé jde o zrcadlo, v němž se pravda o světě kryje s pravdou o člověku, který v něm právě otevřel oči."
     },
     {
       "kind": "frame",
       "title": "Novic na prahu",
       "section": "Novic na prahu a zrcadlo paměti",
-      "text": "Antropolog Victor Turner popsal přechodový rituál ve třech fázích: odloučení, práh a znovuzačlenění. Hrdinové bez jména se probouzejí právě na prahu jako nepopsané desky, ale přechod se u nich zadrhl. Literární teoretik Tzvetan Todorov přidal váhání mezi skutečným a imaginárním i témata dvojníků a zrcadel. Kritici John Clute a John Grant pak čtou amnézii jako řídnutí směřující k okamžiku rozpoznání.",
+      "text": "Antropolog Victor Turner popsal přechodový rituál ve třech fázích: odloučení, práh a znovuzačlenění. Hrdinové bez jména se probouzejí právě na prahu jako nepopsané desky, ale přechod se u nich zadrhl. Literární teoretik Tzvetan Todorov k tomu přidal váhání mezi skutečným a imaginárním i témata dvojníků a zrcadel, zatímco kritici John Clute a John Grant čtou amnézii jako řídnutí směřující k okamžiku rozpoznání.",
       "quote": "Clute přitom rozlišuje toto rozpoznání od pojmového průlomu ve sci-fi: zatímco pojmový průlom vede ven, k pochopení, jaký svět ve skutečnosti je, rozpoznání vede dovnitř – k uznání, že jsme uprostřed toho příběhu byli celou dobu."
     },
     {
@@ -155,7 +155,7 @@
       "section": "Kdo se to tedy probudil",
       "lens": "kompas",
       "orderBy": "realismMetaphysical",
-      "text": "Největší rozptyl celého putování leží na souřadnici Realita, která pokrývá celou stupnici od technologického realismu SOMA přes přízemní svět Disco Elysium, science fantasy Tides of Numenera a vysokou fantasy Baldur's Gate až po čisté metafyzično Planescape: Torment. Na mapě nese každý ostrov jiný stupeň: u SOMA střelka kompasu stojí, s každým dalším světem se rozkývá víc, až se u Planescape: Torment naplno točí – probuzení bez sebe se odehraje na každém schodu. Podobně se rozprostírá i Měřítko, od jediné duše po celé pobřeží.",
+      "text": "Největší rozptyl celého putování leží na souřadnici Realita, která pokrývá celou stupnici od technologického realismu SOMA přes přízemní svět Disco Elysium, science fantasy Tides of Numenera a vysokou fantasy Baldur's Gate až po čisté metafyzično Planescape: Torment. Na mapě nese každý ostrov jiný stupeň. U SOMA střelka kompasu stojí a s každým dalším světem se rozkývá víc, až se u Planescape: Torment naplno točí. Probuzení bez sebe se tak odehrává na každém schodu. Podobně se rozprostírá i Měřítko, od jediné duše po celé pobřeží.",
       "quote": "Probuzení bez paměti nepotřebuje kouzla ani bohy; stejně ostře funguje pod vodou v ocelové stanici jako na pitevním stole uprostřed mnohovesmíru."
     },
     {
@@ -164,7 +164,7 @@
       "section": "Kdo se to tedy probudil",
       "lens": "pocasi",
       "orderBy": "hopeDespair",
-      "text": "Zatímco souřadnice Morálka a Poznatelnost drží všechny světy v úzké shodě, bez jasného dobra a zla i bez úplné nepoznatelnosti, rozhodující dělicí čáru kreslí Vyhlídka. Nejblíž naději stojí Baldur's Gate, ve středu Planescape: Torment a Tides of Numenera, blíže zoufalství Disco Elysium a na samém pólu zoufalství SOMA. Počasí na mapě kreslí právě Vyhlídku: nad Baldur's Gate slunce proráží těžký šedý mrak, nad Planescape: Torment a Tides of Numenera leží mlha, nad Disco Elysium dusno a nad SOMA bouře: čím dál od naděje, tím hustší obloha.",
+      "text": "Zatímco souřadnice Morálka a Poznatelnost drží všechny světy v úzké shodě, bez jasného dobra a zla i bez úplné nepoznatelnosti, rozhodující dělicí čáru kreslí Vyhlídka. Nejblíž naději stojí Baldur's Gate, ve středu Planescape: Torment a Tides of Numenera, blíže zoufalství Disco Elysium a na samém pólu zoufalství SOMA. Počasí na mapě kreslí právě Vyhlídku. Nad Baldur's Gate slunce proráží těžký šedý mrak, nad Planescape: Torment a Tides of Numenera leží mlha, nad Disco Elysium dusno a nad SOMA bouře. Čím dál od naděje, tím hustší obloha.",
       "quote": "Tohle rozložení přímo odpovídá na otázku, zda lze Turnerův rituál prahu dokončit."
     },
     {
@@ -172,7 +172,7 @@
       "title": "Přistání",
       "section": "Kdo se to tedy probudil",
       "image": 3,
-      "text": "Pět probuzení dává na úvodní otázku střízlivou odpověď. Člověkem se v těchto světech nikdo nestává jen tím, jaké vzpomínky si nese z minulosti ani v čí schránce otevřel oči. Minulost tu vždycky dožene přítomnost – jako jizva na zádech, nesplacený dluh, hlas v hlavě nebo cizí tělo – a zbaví hrdinu alibi nepopsané desky. O tom, kým skutečně je, se nerozhoduje v okamžiku probuzení, ale ve chvíli pohledu do zrcadla.",
+      "text": "Člověkem se v těchto světech nikdo nestává jen tím, jaké vzpomínky si nese z minulosti ani v čí schránce otevřel oči. Minulost tu vždycky dožene přítomnost – jako jizva na zádech, nesplacený dluh, hlas v hlavě nebo cizí tělo – a zbaví hrdinu alibi nepopsané desky. O tom, kým skutečně je, se nerozhoduje v okamžiku probuzení, ale ve chvíli pohledu do zrcadla.",
       "quote": "Paměť a tělo určují účet, který leží na stole; identita začíná teprve podpisem pod tím, co uděláte dál."
     }
   ]

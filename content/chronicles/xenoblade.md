@@ -62,7 +62,7 @@ V patách jim však jdou jak Malos, tak záhadný šermíř Jin, velitel teroris
 
 ### Možné výklady
 
-Mechanismus Čepelí a Jádrových krystalů v Alrestu není magií, ale geniálním biologickým pozorovacím systémem, který navrhl Architekt. Čepele se totiž vyvíjejí v kruhu: z Jádrového krystalu se narodí Čepel, ta doprovází člověka, zaznamenává do svého krystalu jeho činy, myšlenky i morálku a po smrti člověka tato data odešle do centrálních procesorů (Pyry, Mythry a Malose). Po stovkách takových cyklů se samotný Jádrový krystal promění v nového obřího Titána, z jehož těla se rodí nový život. Čepele tak slouží jako evoluční čidla Architekta, která testují, zda se nové lidstvo poučilo ze své sebedestrukce.
+Mechanismus Čepelí a Jádrových krystalů v Alrestu není magií, ale biologickým pozorovacím systémem, který navrhl Architekt. Čepele se totiž vyvíjejí v kruhu: z Jádrového krystalu se narodí Čepel, ta doprovází člověka, zaznamenává do svého krystalu jeho činy, myšlenky i morálku a po smrti člověka tato data odešle do centrálních procesorů (Pyry, Mythry a Malose). Po stovkách takových cyklů se samotný Jádrový krystal promění v nového obřího Titána, z jehož těla se rodí nový život. Čepele tak slouží jako evoluční čidla Architekta, která testují, zda se nové lidstvo poučilo ze své sebedestrukce.
 
 ČÁST TŘETÍ · KAPITOLA TŘETÍ
 
@@ -79,7 +79,7 @@ Na počátku jednadvacátého století vedlo lidstvo na naší původní Zemi gl
 
 Experiment však roztrhl předivo reality vedví. Planeta Země pod stanicí byla sežehnuta a zahalena do Moře mraků z nanobotů, které měly rozložit ruiny staré civilizace (z nichž později vyrostl svět Alrest z druhého dílu). Současně s tím byla Galea a zlá, arogantní polovina samotného Klause vytržena skrze bránu do nově vzniklého kapesního vesmíru z čistého éteru, kde se proměnili v titány Meyneth a Zanzu (svět Bionisu a Mechonisu z prvního dílu).
 
-Na opuštěné orbitální stanici nad zničenou Zemí mezitím zůstala dobrá, kajícná polovina Klause – muž, kterému chyběla celá polovina těla, protože dřímalo v druhém vesmíru jako bůh Zanza. Zlomený Klaus, uctívaný dole jako Architekt, strávil tisíce let v samotě tím, že pomocí nanobotů, Jádrových krystalů a trojice řídicích superpočítačů (svaté trojice procesorů Ontos, Logos a Pneuma – tedy Alvise, Malose a Mythry) trpělivě obnovoval život na Zemi.
+Na opuštěné orbitální stanici nad zničenou Zemí mezitím zůstala dobrá, kajícná polovina Klause – muž, kterému chyběla celá polovina těla, protože dřímala v druhém vesmíru jako bůh Zanza. Zlomený Klaus, uctívaný dole jako Architekt, strávil tisíce let v samotě tím, že pomocí nanobotů, Jádrových krystalů a trojice řídicích superpočítačů (svaté trojice procesorů Ontos, Logos a Pneuma – tedy Alvise, Malose a Mythry) trpělivě obnovoval život na Zemi.
 
 ![Schéma 2: Jeden pokus, dva vesmíry.](/chronicles/xenoblade/fig_klaus.png)
 
@@ -110,7 +110,7 @@ Aby Z a jeho konzulové Moebius udrželi toto zamrzlé bezčasí při životě, 
 
 Zlom nastane, když se na bojišti střetne šestice mladých vojáků z obou znepřátelených táborů: Noah, Eunie a Lanz z Kevesu a Mio, Sena a Taion z Agnu. Namísto vzájemného zabití aktivují prastarý kámen Ouroboros, rozbijí své Plamenné hodiny a získají schopnost vzájemně splynout v obří bytosti Ouroboros, které symbolizují zakázané sjednocení obou světů. Jako psanci pronásledovaní celým světem procházejí Aioniosem a postupně odhalují nejen to, že královny obou národů jsou ve skutečnosti robotické loutky Moebia, ale především tragédii samotného Noaha a Mio.
 
-V nekonečném koloběhu klonování se totiž Noah a Mio v předchozích životech potkali, zamilovali se do sebe a pokusili se Moebius svrhnout už nespočetněkrát – a pokaždé zemřeli v náručí toho druhého, když Mio vypršel její desetiletý čas. Jedna z minulých verzí Noaha dokonce v zoufalství ze ztráty Mio podlehla svodům Zeda, přijala nesmrtelnost a stala se konzulem N – mužem v zlaté masce, který zradil své vlastní potomky i město svobodných lidí, jen aby mohl se svou oživenou Mio (konzulkou M) zůstat navždy v zamrzlém přítomném okamžiku.
+V nekonečném koloběhu klonování se totiž Noah a Mio v předchozích životech potkali, zamilovali se do sebe a pokusili se Moebius svrhnout už nespočetněkrát. Pokaždé však zemřeli v náručí toho druhého, když Mio vypršel její desetiletý čas. Jedna z minulých verzí Noaha dokonce v zoufalství ze ztráty Mio podlehla svodům Zeda, přijala nesmrtelnost a stala se konzulem N. Tento muž ve zlaté masce zradil své vlastní potomky i město svobodných lidí, jen aby mohl se svou oživenou Mio (konzulkou M) zůstat navždy v zamrzlém přítomném okamžiku.
 
 Současný Noah s Mio však v závěrečném střetu uvnitř Originu svodům věčnosti odolají, přijmou své stíny N a M zpět do svých duší a za pomoci osvobozených královen Melie a Niy zničí samotného Zeda – zhmotněný strach lidstva ze zítřka. S porážkou Moebia se zmrazený čas konečně rozběhne. Aby Origin mohl oba světy bezpečně přetvořit, musí se Aionios rozplynout a oba původní světy se od sebe opět oddělí; Noah z Kevesu a Mio z Agnu si vymění své flétny a v slzách se rozběhnou každý ke svému vzdalujícímu se světu s tichým slibem, že se k sobě jednoho dne znovu najdou cestu.
 

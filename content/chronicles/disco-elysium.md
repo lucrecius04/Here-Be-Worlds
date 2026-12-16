@@ -16,7 +16,7 @@ coverRange: "město, které přežilo konec dějin"
 
 Tma ustupuje pomalu, lepkavá jako zbytek laciného likéru na dně rozbité láhve. Na studené podlaze pokoje v hostinci Whirling-in-Rags leží muž ve spodním prádle, obklopený troskami vlastního důstojnického pokoje a vlastního života. Nad hlavou se mu líně otáčí stropní ventilátor, na jehož lopatce visí jako groteskní oprátka křiklavě vzorovaná kravata. Muž neví, jak se jmenuje, neví, v jakém roce se nachází, a netuší ani to, jak vypadá jeho vlastní tvář, dokud ze zamlženého zrcadla v koupelně nesetře páru. Ví jen to, že mu třeští hlava a že v jeho lebce spolu hlučně rozmlouvají fragmenty jeho vlastního roztříštěného vědomí.
 
-Tento okamžik naprostého lidského bankrotu otevírá Disco Elysium, přelomové RPG od estonského kolektivu ZA/UM, které po svém vydání v roce 2019 a rozšíření The Final Cut v roce 2021 předefinovalo hranice vyprávění ve videohrách. Nejde o příběh vyvoleného hrdiny, který zachrání svět před prastarým zlem, ale o hluboce lidskou studii muže středního věku, jenž se v rozbombardovaném, cizími mocnostmi spravovaném městě snaží vyšetřit jednu vraždu a přitom se nezabít. Svět kolem něj, zvaný Elysium, není kulisou, nýbrž zrcadlem jeho vlastního rozkladu: místem vybudovaným na troskách poražených revolucí, ztracených lásek a dějin, které nikam nevedou.
+Tento okamžik naprostého lidského bankrotu otevírá Disco Elysium, přelomové RPG od estonského kolektivu ZA/UM, které po svém vydání v roce 2019 a rozšíření The Final Cut v roce 2021 předefinovalo hranice vyprávění ve videohrách. Místo vyvoleného hrdiny, který zachrání svět před prastarým zlem, přináší hra lidskou studii muže středního věku. Ten se v rozbombardovaném, cizími mocnostmi spravovaném městě snaží vyšetřit jednu vraždu a přitom se nezabít. Svět kolem něj, zvaný Elysium, zrcadlí jeho vlastní rozklad. Je vybudovaný na troskách poražených revolucí, ztracených lásek a dějin, které nikam nevedou.
 
 Následující text představuje ucelenou kroniku tohoto světa, jeho geografie, politiky i samotného případu v přístavní čtvrti Martinaise. Upozorňujeme čtenáře, že tato brožura slouží jako kompletní průvodce příběhem i mytologií světa a bez obalu vyzrazuje veškerá dějová tajemství, identitu vraha i samotné rozuzlení osudu hlavního hrdiny.
 
@@ -161,7 +161,7 @@ Po návratu na pevninu čeká na Harryho jeho stará jednotka ze 41. okrsku v č
 
 ### Možné výklady
 
-Setkání s Insulinskou strašilkou bývá vykládáno jako klíčový filozofický bod celé hry. V příběhu, kde je naprosto vše – od stávky přes vraždu až po Harryho zlomené srdce – svázáno řetězem příčin, dějinných křivd a racionální skepse, představuje obří hmyz čistou milost a nemožný zázrak. Strašilka Harrymu v tichém dialogu sděluje, že lidské vědomí je prokletím, které si lidé vymysleli sami, ale zároveň mu dává naději: pokud může v šedivém rákosí za benzínkou existovat nepopsatelná krása, pak ani Harryho život není předem prohranou rovnicí.
+Setkání s Insulinskou strašilkou bývá vykládáno jako klíčový filozofický bod celé hry. V příběhu, kde je naprosto vše – od stávky přes vraždu až po Harryho zlomené srdce – svázáno řetězem příčin, dějinných křivd a racionální skepse, představuje obří hmyz čistou milost a nemožný zázrak. Strašilka Harrymu v tichém dialogu sděluje, že lidské vědomí je prokletím, které si lidé vymysleli sami, ale zároveň mu dává naději. Pokud může v šedivém rákosí za benzínkou existovat nepopsatelná krása, pak ani Harryho život není předem prohranou rovnicí.
 
 ČÁST ČTVRTÁ · KAPITOLA OSMÁ
 
@@ -189,7 +189,7 @@ Pod okny velkých hráčů žijí ti, které systém semlel. Dvanáctiletý Cuno
 
 Pod povrchem detektivky a politického thrilleru je Disco Elysium především pojednáním o selhání a o tom, co přichází po něm. Většina vyprávění končí tam, kde tento příběh začíná: po válce, po rozchodu, po ztrátě iluzí, v okamžiku, kdy už není co zachraňovat. Město Revachol a detektiv Harrier Du Bois jsou si v tomto směru k nerozeznání podobní. Oba měli kdysi slibnou budoucnost, oba prožili svou velkou revoluci i svou velkou lásku a oba nyní leží v troskách, spravováni cizími silami a sužováni hlasy z minulosti, které jim nedovolují pohnout se z místa.
 
-Hra k tomuto stavu nepřistupuje s cynickým výsměchem, ale s hlubokou, bolestnou empatií. Ideologie, do nichž se Harry i obyvatelé města utíkají, jsou zde odhaleny jako berličky pro zlomená srdce: člověk se stává fašistou, protože ho opustila žena a on nesnese vlastní bezmoc; stává se komunistou, protože nedokáže přestat truchlit pro spravedlivější svět; stává se moralistou, protože má panický strach z další bolesti. Žádná z těchto velkých myšlenek však nedokáže opravit rozbité zdymadlo v Martinaise ani vrátit zpět mrtvé.
+Hra k tomuto stavu nepřistupuje s cynickým výsměchem, ale s bolestnou empatií. Ideologie, do nichž se Harry i obyvatelé města utíkají, jsou zde odhaleny jako berličky pro zlomená srdce: člověk se stává fašistou, protože ho opustila žena a on nesnese vlastní bezmoc; stává se komunistou, protože nedokáže přestat truchlit pro spravedlivější svět; stává se moralistou, protože má panický strach z další bolesti. Žádná z těchto velkých myšlenek však nedokáže opravit rozbité zdymadlo v Martinaise ani vrátit zpět mrtvé.
 
 Přesto Disco Elysium není nihilistickým dílem. Jeho ústředním poselstvím je vzdorovitý, téměř absurdní optimismus, který se rodí přímo na dně porážky. Paměť je v tomto světě břemenem, které v podobě Šedi doslova pohlcuje horizont, ale pokus o úplné zapomnění vede jen k šílenství. Jedinou cestou ven je přijmout vlastní selhání, přiznat si jizvy, oholit si – nebo nechat narůst – zanedbanou tvář a udělat další drobný krok.
 
@@ -312,7 +312,7 @@ Má smysl vstát z podlahy, zachovat si lidskost a snažit se dělat správnou v
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
-Svět stojí na dvojím paralelním prvotním hříchu – historickém a intimním, které se navzájem zrcadlí. V rovině světa šlo o rozstřílení Revacholské komuny koaličními vojsky v roce ’08 a následné uvržení města do čtyřicetiletého okupačního bezčasí: moment, kdy světový kapitál a Moralintern násilně zastavili dějiny a zanechali obyvatele žít v kráterech po granátech bez práva na vlastní budoucnost. V osobní rovině pak tento pád přesně kopíruje Harryho neschopnost přijmout odchod Dory Ingerlund před šesti lety: místo aby nechal minulost odejít, proměnil svou bolest v destruktivní kult, kterým otrávil sebe i své okolí a nakonec si vymazal vlastní paměť.
+Svět stojí na dvojím paralelním prvotním hříchu – historickém a intimním, které se navzájem zrcadlí. V rovině světa šlo o rozstřílení Revacholské komuny koaličními vojsky v roce ’08 a následné uvržení města do čtyřicetiletého okupačního bezčasí. Tehdy světový kapitál a Moralintern násilně zastavili dějiny a zanechali obyvatele žít v kráterech po granátech bez práva na vlastní budoucnost. V osobní rovině tento pád přesně kopíruje Harryho neschopnost přijmout odchod Dory Ingerlund před šesti lety. Místo aby Harry nechal minulost odejít, proměnil svou bolest v destruktivní kult, kterým otrávil sebe i své okolí a nakonec si vymazal vlastní paměť.
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 

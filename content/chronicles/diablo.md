@@ -60,7 +60,7 @@ Peklo však smlouvy nedodržuje – respektive v nich hledá kličky. Čtyři Me
 
 **Velký podvod:** Později vyšlo najevo, že Prvotní Zla se nechala „vyhnat“ schválně. Byl to jejich mistrovský plán, jak obejít pakt s Nebesy, dostat se přímo do Svatyně a ovládnout jak lidstvo, tak Kámen světa zevnitř.
 
-Archanděl Tyrael viděl, jak tři bratři pustoší lidský svět, ale Nebesa odmítala zasáhnout. Tyrael proto jednal na vlastní pěst: odlomil tři úlomky ze samotného Kamene světa – Kameny duší (Soulstones) – a předal je tajnému řádu lidských mágů, které založil a pojmenoval Horadrimové (vedl je mág Tal Rasha; posledním z jejich následovníků byl o staletí později učenec Deckard Cain).
+Archanděl Tyrael viděl, jak tři bratři pustoší lidský svět, ale Nebesa odmítala zasáhnout. Tyrael proto jednal na vlastní pěst. Odlomil tři úlomky ze samotného Kamene světa, takzvané Kameny duší (Soulstones), a předal je tajnému řádu lidských mágů, který založil a pojmenoval Horadrimové. Vedl je mág Tal Rasha a posledním z jejich následovníků byl o staletí později učenec Deckard Cain.
 
 Horadrimové bratry jednoho po druhém vystopovali a uvěznili do Kamenů duší:
 

@@ -38,7 +38,7 @@
         "source": "Kronika Úřadu",
         "world": "control"
       },
-      "text": "Nepřetržitá vážnost v temných světech brzy otupí smysly. Sedm rozdílných herních vesmírů – od řeckého podsvětí, zjizvené detektivky a tajného úřadu přes temný karetní srub, podzemí monster a spálenou Ameriku až po pekelnou sci-fi řežbu – proto uprostřed zkázy pouští swing z rádia nebo staví úřední přepážku. Všechny se ptají, k čemu slouží smích v temném světě a proč po jeho utichnutí bolí víc než čistá vážnost.",
+      "text": "Nepřetržitá vážnost v temných světech brzy otupí smysly. Sedm rozdílných herních vesmírů proto uprostřed zkázy pouští swing z rádia nebo staví úřední přepážku. Sahají od řeckého podsvětí, zjizvené detektivky a tajného úřadu přes temný karetní srub, podzemí monster a spálenou Ameriku až po pekelnou sci-fi řežbu. Všechny se ptají, k čemu slouží smích v temném světě a proč po jeho utichnutí bolí víc než čistá vážnost.",
       "quote": "Odpověď se láme na tom, kdo se směje, komu smích patří a co v místnosti zůstane, když dohraje hudba."
     },
     {
@@ -56,7 +56,7 @@
         "fallout",
         "doom"
       ],
-      "text": "Na mapě spojuje všech sedm ostrovů jediný proud tématu Humor, ironie, nadsázka, který ponese loď celou plavbu. Literární teoretik Tzvetan Todorov popsal kafkovskou adaptaci, v níž si rodina i úředník zvyknou na netvora jako na zpožděný vlak, i Gogolovu absurditu. Farah Mendlesohnová k tomu přidává prahovou fantasy bez hnutí brvou a s Edwardem Jamesem parodii žánrových klišé po vzoru Diany Wynne Jonesové. Antropolog Victor Turner popsal rituály převrácení postavení, pouto rovných zvané communitas a dvorního šaška na okraji hierarchie.",
+      "text": "Na mapě spojuje všech sedm ostrovů jediný proud tématu Humor, ironie, nadsázka, který ponese loď celou plavbu. Literární teoretik Tzvetan Todorov popsal kafkovskou adaptaci, v níž si rodina i úředník zvyknou na netvora jako na zpožděný vlak, i Gogolovu absurditu. Farah Mendlesohnová k tomu přidává prahovou fantasy bez hnutí brvou a s Edwardem Jamesem parodii žánrových klišé po vzoru Diany Wynne Jonesové. Rituály převrácení postavení, pouto rovných zvané communitas a dvorního šaška na okraji hierarchie pak přiblížil antropolog Victor Turner.",
       "quote": "Protože stojí mimo hierarchii v trvalém „postavení bez postavení“, smí jako privilegovaný soudce mravů vyslovit pravdy, za které by ostatní zaplatili hlavou."
     },
     {
@@ -170,7 +170,7 @@
         "fallout",
         "doom"
       ],
-      "text": "Na nejtěžším místě těchto světů leží řízená mezera: co Luke Carder zahlédl v souboru OLD_DATA, co zamýšlejí Sudičky, kdo odpálil první bombu a čí hlas vykřikl „Ne!“ při smrti Khan Maykr. Na mapě se nad touto čtveřicí ostrovů zavírají temné koule všech tří podob – dvakrát otevřené výkladu, jednou s pečetí tvůrců a jednou čekající na pokračování.",
+      "text": "Na nejtěžším místě těchto světů leží řízená mezera: co Luke Carder zahlédl v souboru OLD_DATA, co zamýšlejí Sudičky, kdo odpálil první bombu a čí hlas vykřikl „Ne!“ při smrti Khan Maykr. Nad touto čtveřicí ostrovů se na mapě zavírají temné koule všech tří podob. Dvě zůstávají otevřené výkladu, jedna nese pečeť tvůrců a jedna čeká na pokračování.",
       "quote": "Kde se vtip utne, zůstává otázka, na kterou se nedá odpovědět úsměvem."
     },
     {
@@ -182,7 +182,7 @@
         "label": "Poetika světů: Smrt a návrat",
         "href": "/poetika-svetu/#smrt-a-navrat"
       },
-      "text": "Videohry dokážou přetavit smích v ticho samotnými pravidly. V duchu testu převyprávění Jespera Juula a procedurální rétoriky Iana Bogosta se ironie odehrává přímo v akci – kelímkem vody či odstrčeným monitorem. Jaroslav Švelch popisuje monstra jako zkrocenou magii, která udržuje rytmus hry; nezničitelný Astrální bodec v Control už zkrotit nejde. Janet H. Murrayová pak dodává, že možnost zkusit vše znovu táhne médium ke komedii, dokud neudeří nevratná ztráta – a právě s tímto střetem hrají všechny tyto světy.",
+      "text": "Videohry dokážou přetavit smích v ticho samotnými pravidly. V duchu testu převyprávění Jespera Juula a procedurální rétoriky Iana Bogosta se ironie odehrává přímo v akci – kelímkem vody či odstrčeným monitorem. Jaroslav Švelch popisuje monstra jako zkrocenou magii, která udržuje rytmus hry; nezničitelný Astrální bodec v Control už zkrotit nejde. Janet H. Murrayová pak dodává, že možnost zkusit vše znovu táhne médium ke komedii, dokud neudeří nevratná ztráta. A s tímto střetem hrají všechny tyto světy.",
       "quote": "Smrt v nich zpočátku působí lehce – další výstup ze Styxu, další karta smrti, nové načtení pozice."
     },
     {
@@ -191,7 +191,7 @@
       "section": "Kdy smích bolí víc než vážnost",
       "lens": "pocasi",
       "orderBy": "hopeDespair",
-      "text": "Na souřadnici Vyhlídka se sedmice světů rozprostírá od výrazné naděje Hades a Undertale přes střed Falloutu a Control až k temným světům Disco Elysium, Inscryption a DOOM. Počasí na mapě kreslí právě Vyhlídku a ostrovy se rozsvěcují v jejím pořadí: jediné čisté slunce atlasu svítí nad Hades, slunce za mraky nad Undertale, mlha nad Falloutem a Control a dusno nad Disco Elysium, Inscryption i DOOMem – a smích zní pod každou z těch obloh.",
+      "text": "Na souřadnici Vyhlídka se sedmice světů rozprostírá od výrazné naděje Hades a Undertale přes střed Falloutu a Control až k temným světům Disco Elysium, Inscryption a DOOM. Počasí na mapě kreslí právě Vyhlídku a ostrovy se rozsvěcují v jejím pořadí. Jediné čisté slunce atlasu svítí nad Hades, slunce za mraky nad Undertale, mlha nad Falloutem a Control a dusno nad Disco Elysium, Inscryption i DOOMem. Smích ale zní pod každou z těch obloh.",
       "quote": "Smích stojí v nejnadějnějších světech atlasu stejně pevně jako ve velmi temných – rozdíl leží v tom, zda se v něm ještě rodí živé společenství, nebo už jen ironie nad troskami."
     },
     {
@@ -208,7 +208,7 @@
       "title": "Přistání",
       "section": "Kdy smích bolí víc než vážnost",
       "image": 3,
-      "text": "Sedm světů ukazuje, že smích nad propastí plní tři úlohy najednou: chrání křehké společenství před otupěním, usvědčuje aroganci moci skrze její usměvavou masku a ukolébá hráče, aby vzápětí pocítil váhu vlastních činů. A právě proto po svém utichnutí bolí víc než nepřetržitá temnota. Čistá vážnost si totiž drží bezpečný odstup, kdežto humor z postav udělá živé lidi, s nimiž lze sdílet stůl, špagety, cigaretu nebo špatný vtip.",
+      "text": "Sedm světů ukazuje, že smích nad propastí plní tři úlohy najednou: chrání křehké společenství před otupěním, usvědčuje aroganci moci skrze její usměvavou masku a ukolébá hráče, aby vzápětí pocítil váhu vlastních činů. Proto po svém utichnutí bolí víc než nepřetržitá temnota. Čistá vážnost si totiž drží bezpečný odstup, kdežto humor z postav udělá živé lidi, s nimiž lze sdílet stůl, špagety, cigaretu nebo špatný vtip.",
       "quote": "Když pak hudba náhle ztichne a propast se otevře pod nohama, nespadne do ní abstraktní hrdina, ale někdo, komu jste se před chvílí smáli do očí."
     }
   ]

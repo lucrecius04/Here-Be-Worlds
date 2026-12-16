@@ -36,8 +36,8 @@
         "source": "Kronika Písařů",
         "world": "inscryption"
       },
-      "text": "Každá videohra stojí na tiché smlouvě: za bezpečným sklem běží jiný svět a každé selhání lze smazat návratem času. Pět herních vesmírů – od pohádkového podzemí, prokleté diskety a zpustošené Země androidů až po podmořskou dystopii a stepní město v morové zkoušce – však tuto dohodu vypovídá. Všechny se ptají, co se stane se světem a s hráčem ve chvíli, kdy hra zboří čtvrtou stěnu a obrátí pohled k člověku za obrazovkou.",
-      "quote": "Jak ukážeme, pád iluze nemusí vyprávění zničit – ale pokaždé nenávratně změní to, kdo v tomhle vztahu koho hraje."
+      "text": "Každá videohra stojí na tiché smlouvě: za bezpečným sklem běží jiný svět a každé selhání lze smazat návratem času. Tuto dohodu však vypovídá pět herních vesmírů od pohádkového podzemí, prokleté diskety a zpustošené Země androidů až po podmořskou dystopii a stepní město v morové zkoušce. Všechny se ptají, co se stane se světem a s hráčem ve chvíli, kdy hra zboří čtvrtou stěnu a obrátí pohled k člověku za obrazovkou.",
+      "quote": "Jak ukážeme, pád iluze nemusí vyprávění zničit, ale pokaždé nenávratně změní to, kdo v tomhle vztahu koho hraje."
     },
     {
       "kind": "frame",
@@ -86,7 +86,7 @@
       ],
       "sailFlow": "identity-and-existence",
       "text": "Mezi NieR: Automata a Inscryption pluje na mapě Sepie – oba světy se ptají, co je člověk, když lze vědomí vyrobit či uvěznit v kartě. Postapokalyptické sci-fi roku 11945 sleduje válku androidů YoRHa se Stroji, kde rozhraní tvoří čipy v mozku; vyjmutí čipu OS přináší smrt a nákaza 2B bere obraz i zvuk. Konec A je teprve třetinou děje a po nehratelné přestřelce v titulcích se celý uložený postup mění v oběť pro cizího člověka.",
-      "quote": "Když před vámi mizí položky menu, přestává být hra bezpečnou simulací a stává se kanálem mezi dvěma skutečnými lidmi u různých monitorů."
+      "quote": "Když před vámi mizí položky menu, bezpečná simulace končí a ze hry je kanál mezi dvěma skutečnými lidmi u různých monitorů."
     },
     {
       "kind": "island",
@@ -94,7 +94,7 @@
       "title": "Ruka, která drží provázky",
       "section": "BioShock: zdvořilý rozkaz pro poslušného hráče",
       "lens": "rad",
-      "text": "Podmořská dystopie BioShock zasazuje děj do zatopeného velkoměsta Rapture, vybudovaného průmyslníkem Andrewem Ryanem. Hra nerozbíjí soubory ani rámeček okna; míří na tichou smlouvu lineárních stříleček. Po celou první polovinu vede hrdinu přátelský hlas revolucionáře Atlase ve vysílačce a šipka nahoře na obrazovce, za níž hráč poslušně plní úkoly. Teprve v Ryanově pracovně zazní zdvořilý rozkaz a hra hráči zcela vezme ovládání – čímž odhalí, že ho po celou dobu stejně nepoužíval svobodně.",
+      "text": "Podmořská dystopie BioShock zasazuje děj do zatopeného velkoměsta Rapture, vybudovaného průmyslníkem Andrewem Ryanem. Hra nerozbíjí soubory ani rámeček okna; míří na tichou smlouvu lineárních stříleček. Po celou první polovinu vede hrdinu přátelský hlas revolucionáře Atlase ve vysílačce a šipka nahoře na obrazovce, za níž hráč poslušně plní úkoly. Teprve v Ryanově pracovně zazní zdvořilý rozkaz a hra hráči zcela vezme ovládání. Tím odhalí, že ho po celou dobu stejně nepoužíval svobodně.",
       "quote": "BioShock tak čtvrtou stěnu spíš prudce zprůhlední než rozbije: na okamžik za kulisou podmořské dystopie uvidíte samotnou ruku, která drží vaše provázky."
     },
     {
@@ -193,7 +193,7 @@
         "pathologic"
       ],
       "orderBy": "hopeDespair",
-      "text": "Podobně vyhraněný obraz dává souřadnice Vyhlídka: čtveřice světů Inscryption, NieR: Automata, BioShock i nejtemnější Pathologic míří zřetelně k zoufalství, zatímco na straně naděje stojí jediné Undertale, ačkoliv v něm hráč může zvolit i cestu Genocidy. Počasí na mapě kreslí právě Vyhlídku: jediné slunce celé plavby svítí nad Undertale, a i to se prodírá těžkým šedým mrakem, nad Inscryption, NieR: Automata a BioShockem leží dusno a nad Pathologic se žene bouře.",
+      "text": "Podobně vyhraněný obraz dává souřadnice Vyhlídka: čtveřice světů Inscryption, NieR: Automata, BioShock i nejtemnější Pathologic míří zřetelně k zoufalství, zatímco na straně naděje stojí jediné Undertale, ačkoliv v něm hráč může zvolit i cestu Genocidy. Počasí na mapě kreslí právě Vyhlídku. Jediné slunce celé plavby svítí nad Undertale, a i to se prodírá těžkým šedým mrakem. Nad Inscryption, NieR: Automata a BioShockem leží dusno, nad Pathologic se žene bouře.",
       "quote": "Jakmile hra zpochybní svobodu, paměť nebo realitu světa, málokdy z toho vzejde pohádka – a Undertale si naději drží proto, že vedle Genocidy nabízí cestu, na níž nemusí nikdo zemřít."
     },
     {
@@ -217,7 +217,7 @@
       "title": "Přistání",
       "section": "Co zbude po pádu čtvrté stěny",
       "image": 3,
-      "text": "Pět prolomených obrazovek vrací jasnou odpověď na úvodní otázku. Svět přichází o bezpečí uzavřené kulisy a mění se v zrcadlo či práh, kde pravidla programu přestávají být neviditelná a přenášejí ústřední spor z postav na člověka před monitorem. Ten zároveň ztrácí svou neviditelnost i alibi všemocného pána času: jeho poslušnost, zvědavost a soucit se náhle počítají doopravdy – jako stín, který se z obrazu rozlévá ven z rámu.",
+      "text": "Jakmile hra prolomí obrazovku, svět přichází o bezpečí uzavřené kulisy a mění se v zrcadlo či práh. Pravidla programu přestávají být neviditelná a přenášejí ústřední spor z postav na člověka před monitorem. Ten zároveň ztrácí svou neviditelnost i alibi všemocného pána času. Jeho poslušnost, zvědavost a soucit se náhle počítají doopravdy, jako stín, který se z obrazu rozlévá ven z rámu.",
       "quote": "Právě tehdy, když skleněná stěna praskne, se ukáže, že hra nikdy nebyla jen na obrazovce – celou dobu probíhala na vaší straně stolu."
     }
   ]

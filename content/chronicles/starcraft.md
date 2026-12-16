@@ -14,7 +14,7 @@ coverRange: "vesmírná opera v blátě"
 
 *„V tomhle koutě galaxie nikdo nehledá spravedlnost; hledáte tu jen patrony do pušky a někoho, kdo vám nepustí kulku do zad, než dopijete sklenici.“*
 
-V špinavém baru na okrajové pouštní planetě Mar Sara se líně otáčí stropní ventilátor a z jukeboxu vyhrává unavené country. U pultu sedí šerif Jim Raynor, popíjí levnou syntetickou whiskey a dívá se na zaprášenou fotografii své mrtvé ženy a syna. Venku za plechovými zdmi osady se v červeném písku plazí cizí, hmyzu podobné bestie, které během několika týdnů sežraly úrodu i sousední kolonie, zatímco zkorumpovaná lidská vláda Konfederace uvalila na planetu karanténu a nechala osadníky napospas smrti. Když se Raynor rozhodne porušit rozkazy a zachránit místní obyvatele, zatkne ho konfederační armáda za velezradu. A v ten samý okamžik se na obloze nad vedlejším světem Chau Sara vynoří flotila oslnivých zlatých křižníků prastaré mimozemské rasy Protossů a jediným paprskem plazmy vypálí povrch celé planety až na holou skálu.
+Ve špinavém baru na okrajové pouštní planetě Mar Sara se líně otáčí stropní ventilátor a z jukeboxu vyhrává unavené country. U pultu sedí šerif Jim Raynor, popíjí levnou syntetickou whiskey a dívá se na zaprášenou fotografii své mrtvé ženy a syna. Venku za plechovými zdmi osady se v červeném písku plazí cizí, hmyzu podobné bestie, které během několika týdnů sežraly úrodu i sousední kolonie, zatímco zkorumpovaná lidská vláda Konfederace uvalila na planetu karanténu a nechala osadníky napospas smrti. Když se Raynor rozhodne porušit rozkazy a zachránit místní obyvatele, zatkne ho konfederační armáda za velezradu. A v ten samý okamžik se na obloze nad vedlejším světem Chau Sara vynoří flotila oslnivých zlatých křižníků prastaré mimozemské rasy Protossů a jediným paprskem plazmy vypálí povrch celé planety až na holou skálu.
 
 Takto se otevírá StarCraft (1998, s datadiskem Brood War) a jeho monumentální třídílné pokračování StarCraft II (2010–2015) od amerického studia Blizzard Entertainment, pod jehož světem a příběhem jsou podepsáni tvůrci Chris Metzen a James Phinney. Hra, která definovala moderní elektronický sport a strategii v reálném čase, přinesla do herního světa nečekaně syrovou „vesmírnou operu v blátě“. Namísto uhlazených posádek ve stylu Star Treku obývají sektor Koprulu propuštění trestanci, zkorumpovaní politici a zradou zjizvení psanci, kteří uvízli v mlýnském kameni mezi všežravým biologickým Rojem a chladnou náboženskou pýchou umírajícího impéria.
 
@@ -35,7 +35,7 @@ Odříznuti od Země a odkázáni jen na rezavějící techniku z rozebraných a
 
 Lidé však v sektoru nebyli sami. Od nepaměti zde vládli Protossové – vznešená, technologicky nepředstavitelně vyspělá rasa telepatických válečníků a filozofů z džunglové planety Aiur. Po krvavé občanské válce známé jako Věk sváru sjednotil jejich společnost mystik Khas pomocí učení zvaného Khala: mentálního a duchovního pouta, které skrze dlouhé nervové úponky na hlavách propojilo mysli a emoce všech Protossů do jediné harmonické sítě. Ti, kteří se ze strachu ze ztráty individuality odmítli ke Khale připojit a rituálně si své nervové úponky uřízli, byli z Aiuru vyhnáni do chladného vesmíru jako opovrhovaní Temní templáři (Dark Templar, zvaní Nerazim).
 
-Třetí silou, která se v tichosti blížila z hlubokého vesmíru jako hejno kobylek, byli Zergové (Zerg Swarm) – biologická noční můra tvořená miliony hmyzích a plazích monster, která nepoužívají žádnou techniku z kovu, ale pěstují si živoucí budovy i vesmírné koráby z vlastního masa, vstřebávají genetický kód cizích druhů a bez vlastní vůle poslouchají jediný ústřední mozek: Nadvědomí (The Overmind).
+Třetí silou, která se v tichosti blížila z hlubokého vesmíru jako hejno kobylek, byli Zergové (Zerg Swarm), biologická noční můra tvořená miliony hmyzích a plazích monster. Nepoužívají žádnou techniku z kovu, ale pěstují si živoucí budovy i vesmírné koráby z vlastního masa, vstřebávají genetický kód cizích druhů a bez vlastní vůle poslouchají jediný ústřední mozek, Nadvědomí (The Overmind).
 
 ![Schéma 1: Tři rasy sektoru Koprulu a jejich stvořitelé.](/chronicles/starcraft/fig_rasy.png)
 
@@ -85,7 +85,7 @@ V závěrečné bitvě na spáleném Aiuru, když už spojené armády Protossů
 
 *Schéma 2: Proměny Sarah Kerriganové.*
 
-Smrtí Nadvědomí v následné Válce krve (Brood War) však mír nenastal. Zranění Protossové museli opustit zamořený Aiur a prchnout branou na temnou planetu vyhnanců Shakuras. Do sektoru navíc vtrhla expediční flotila ze samotné Země (UED) s cílem zotročit Zergy a podrobit si ztracené kolonie. A právě v tomto chaosu rozehrála osvobozená Královna čepelí svou mistrovskou šachovou partii.
+Smrtí Nadvědomí v následné Válce krve (Brood War) však mír nenastal. Zranění Protossové museli opustit zamořený Aiur a prchnout branou na temnou planetu vyhnanců Shakuras. Do sektoru navíc vtrhla expediční flotila ze samotné Země (UED) s cílem zotročit Zergy a podrobit si ztracené kolonie. V tomto chaosu rozehrála osvobozená Královna čepelí svou šachovou partii.
 
 Předstírala bezbrannost, přesvědčila Jima Raynora, císaře Mengska i Protosse, aby jí pomohli zničit pozemskou flotilu a zbylé zergské mozky – a v okamžiku společného vítězství všechny své spojence bez milosti zradila. Mentálně si podrobila protosskou matriarchu Raszagal, kterou pak musel zabít sám Zeratul, nechala povraždit generála Dukea a Raynorova přítele Fenixe a na oběžné dráze planety Char rozdrtila spojené flotily Dominia, Země i Protossů současně. Jim Raynor tehdy do vysílačky přísahal Kerriganové, že bez ohledu na to, jak dlouho to bude trvat, on sám bude tím mužem, který ji jednou zabije. Královna čepelí se se svým vítězným Rojem stáhla na Char – a na celé čtyři roky záhadně zmlkla.
 
@@ -123,7 +123,7 @@ Artanis se s hrstkou přeživších stáhne na prastarou vlajkovou archu Oštěp
 
 Když Artanis v návratu na Aiur srazí Amonovu fyzickou schránku, uvede k životu jediné možné řešení: s pomocí artefaktu Xel'Naga na krátký okamžik oslabí Amonovo sevření a v dějinách nevídaném aktu vzdoru si miliony Protossů po celé planetě vlastními energetickými čepelemi v téže vteřině odříznou své posvátné nervové úponky. Tisíciletá jednota Khaly končí; Protossové ztrácejí své kolektivní vědomí a poprvé v dějinách zůstávají ve svých myslích bolestně sami jako jednotlivci – ale jsou navždy svobodní od Amona.
 
-V závěrečném Epilogu (Into the Void) se spojí flotily všech tří ras – lidé pod velením Jima Raynora a císaře Valeriana, svobodní Protossové pod vedením Artanise a Roj pod vedením Kerriganové – a vstoupí branou přímo do jiné dimenze: do Prázdnoty (The Void), aby zničili Amona v jeho vlastním světě.
+V závěrečném Epilogu (Into the Void) se spojí flotily všech tří ras – lidé pod velením Jima Raynora a císaře Valeriana, svobodní Protossové pod vedením Artanise a Roj pod vedením Kerriganové – a vstoupí branou přímo do jiné dimenze, do Prázdnoty (The Void), aby zničili Amona v jeho vlastním světě.
 
 V hlubinách Prázdnoty nachází spojenci posledního žijícího pravého Xel'Nagu jménem Ouros (jenž předtím vystupoval v podobě ducha mrtvého Tassadara). Ouros vysvětlí, že Amon rozbil nekonečný cyklus znovuzrození vesmíru a že porazit Xel'Nagu v Prázdnotě může pouze jiný Xel'Naga.
 
@@ -272,7 +272,7 @@ Největší mezerou celého univerza je závěrečná scéna v baru na Mar Saře
 
 **Asymetrie ras promítnutá do interiéru základen (SC II):** Ve druhém díle mezi misemi procházíte třemi zcela odlišnými velitelskými palubami, které odrážejí duši každé rasy: zadýmaná kantýna na Hyperionu s televizními zprávami UNN (které lživou propagandou překrucují vaši poslední misi), biologická líheň Leviatanu, kde mluvíte s evolučními parazity, a vznešený můstek archy Oštěp Adunův.
 
-**Kontrast lidského humoru a kosmického patosu:** Jedinečná tónina série stojí na střetu tří jazykových registrů – zatímco Protossové hovoří v archaických, shakespearovských verších o cti a Zergové v syčivých biologických imperfektech, Terrané mluví jazykem amerického Jihu, vězeňského slangu a vietnamských válečných filmů (Vetřelci, Hvězdná pěchota).
+**Kontrast lidského humoru a kosmického patosu:** Tónina série stojí na střetu tří jazykových registrů. Zatímco Protossové hovoří v archaických, shakespearovských verších o cti a Zergové v syčivých biologických imperativech, Terrané mluví jazykem amerického Jihu, vězeňského slangu, filmů o Vietnamu a vojenské sci-fi (Vetřelci, Hvězdná pěchota).
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 

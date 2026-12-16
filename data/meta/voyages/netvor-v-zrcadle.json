@@ -35,8 +35,8 @@
         "source": "Kronika Bezejmenného",
         "world": "planescape-torment"
       },
-      "text": "Klasický příběh o lovu na příšeru stojí na bezpečné vzdálenosti: na jedné straně hrdina se zbraní, na druhé cizí tvor mimo lidský řád. Pět herních světů napříč pěti žánry – psychologickým hororem, metafikcí, planární fantasy, industriální dystopií i postapokalypsou – tuto čáru pomalu maže. Všechny směřují k jediné otázce: co se stane s hrdinstvím a vinou ve chvíli, kdy se netvor na konci cesty ukáže být naším vlastním odrazem?",
-      "quote": "Cesta, na kterou se vydáte s přesvědčením, že napravujete cizí zločin nebo bráníte ohrožený svět, se v polovině zlomí – a viník, po němž pátráte, stojí celou dobu na vaší straně obrazovky."
+      "text": "Klasický příběh o lovu na příšeru stojí na bezpečné vzdálenosti: na jedné straně hrdina se zbraní, na druhé cizí tvor mimo lidský řád. Pět herních světů tuto čáru pomalu maže napříč psychologickým hororem, metafikcí, planární fantasy, industriální dystopií i postapokalypsou. Všechny směřují k jediné otázce: co se stane s hrdinstvím a vinou ve chvíli, kdy se netvor na konci cesty ukáže být naším vlastním odrazem?",
+      "quote": "Cesta, na kterou se vydáte s přesvědčením, že napravujete cizí zločin nebo bráníte ohrožený svět, se v polovině zlomí. Viník, po němž pátráte, stojí celou dobu na vaší straně obrazovky."
     },
     {
       "kind": "frame",
@@ -177,8 +177,8 @@
         "nier-automata"
       ],
       "orderBy": "intimateEpic",
-      "text": "První výraznou shodou všech pěti světů je souřadnice Měřítko, na níž se celá pětice drží u pólu Intimity – od komorního Silent Hillu, Undertale a Planescape: Torment přes Dishonored až po NieR: Automata. Mapa ukazuje prostorový dosah, nikoli Měřítko, a právě proto vyniká kontrast: největším ostrovem je rozlehlé souostroví mnohovesmíru Planescape: Torment, a přesto i v něm jde o několik nejbližších lidí. Nikde nerozhoduje mapa říší, nýbrž pohled mezi manželi, otcem a dcerou či dvojicí androidů.",
-      "quote": "Netvor v zrcadle potřebuje blízkost: v davu a na velké mapě se ztrácí tvář."
+      "text": "První výraznou shodou všech pěti světů je souřadnice Měřítko, na níž se celá pětice drží u pólu Intimity – od komorního Silent Hillu, Undertale a Planescape: Torment přes Dishonored až po NieR: Automata. Mapa ukazuje prostorový dosah, ne Měřítko, a tím spíš vyniká kontrast. Největším ostrovem je rozlehlé souostroví mnohovesmíru Planescape: Torment, a přesto i v něm jde o několik nejbližších lidí. Místo mapy říší tu všude rozhoduje pohled mezi manželi, otcem a dcerou či dvojicí androidů.",
+      "quote": "Netvor v zrcadle potřebuje blízkost. V davu a na velké mapě se ztrácí tvář."
     },
     {
       "kind": "proof",
@@ -193,7 +193,7 @@
         "nier-automata"
       ],
       "orderBy": "realismMetaphysical",
-      "text": "Na rozdíl od těsné blízkosti v Měřítku pokrývá pětice na souřadnici Realita téměř celé rozpětí od vědeckofantastické továrny po čisté metafyzično – a stejně různorodě se rozprostírá na Poznatelnosti, od hluboké záhady Silent Hillu po přehlednější archivy. Na mapě se podle toho různí všech pět kompasů: u NieR: Automata se střelka jen mírně odchyluje, u Undertale a Dishonored se kývá a u Silent Hillu s Planescape: Torment se naplno točí dokola.",
+      "text": "Na rozdíl od těsné blízkosti v Měřítku pokrývá pětice na souřadnici Realita téměř celé rozpětí od vědeckofantastické továrny po čisté metafyzično. Stejně různorodě se rozprostírá i na Poznatelnosti, od hluboké záhady Silent Hillu po přehlednější archivy. Na mapě se podle toho různí všech pět kompasů: u NieR: Automata se střelka jen mírně odchyluje, u Undertale a Dishonored se kývá a u Silent Hillu s Planescape: Torment se naplno točí dokola.",
       "quote": "Zrcadlo tedy nepotřebuje jediný druh světa: dokáže fungovat v mlze podvědomí i v továrně na androidy, tam, kde pravda uniká jednoznačnému konci, i tam, kde leží v otevřeném archivu."
     },
     {
@@ -209,7 +209,7 @@
         "nier-automata"
       ],
       "orderBy": "hopeDespair",
-      "text": "Rozhodující zlom leží ve spojení souřadnic Vyhlídka a Morálka. Na mapě ukazují vody Morálku v pořadí Vyhlídky od naděje k zoufalství a obě spolu jdou ruku v ruce: jako jediné má zčeřenou vodu Undertale, za ním leží v příboji čtveřice Planescape: Torment, Silent Hill, Dishonored a NieR: Automata. Ve čtení atlasu podle Johna Cluta rozhoduje okamžik rozpoznání mezi řídnutím a uzdravením – v Undertale ještě stačí, protože zbraň lze od první chvíle odložit.",
+      "text": "Rozhodující zlom leží ve spojení souřadnic Vyhlídka a Morálka. Na mapě ukazují vody Morálku v pořadí Vyhlídky od naděje k zoufalství a obě spolu jdou ruku v ruce: jako jediné má zčeřenou vodu Undertale, za ním leží v příboji čtveřice Planescape: Torment, Silent Hill, Dishonored a NieR: Automata. Ve čtení atlasu podle Johna Cluta rozhoduje okamžik rozpoznání mezi řídnutím a uzdravením. V Undertale ještě stačí, protože zbraň lze od první chvíle odložit.",
       "quote": "Ve zbylých čtyřech světech už rozpoznání staré rány nezhojí; dává pouze poslední zbytek důstojnosti."
     },
     {

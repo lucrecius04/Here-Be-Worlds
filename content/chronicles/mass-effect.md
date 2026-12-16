@@ -51,7 +51,7 @@ Aby Smrťáci ušetřili čas a energii mezi jednotlivými „sklizněmi“, vyb
 
 Fyzikálním základem tohoto světa je efekt hmotnosti (Mass Effect): při průchodu elektrického proudu vzácným prvkem nula (Element Zero / Eezo) vzniká pole temné energie, které dokáže snižovat nebo zvyšovat hmotnost objektů. To umožňuje nadsvětelné lety, umělou gravitaci a u některých jedinců i telekinetické schopnosti zvané biotika.
 
-**Jak fungovala past Smrťáků:** Když nová primitivní rasa vyletěla do vesmíru, dříve či později našla Hmotnostní vysílače a Citadelu. Místo aby vyvíjela vlastní technologie, začala používat ty „nalezené“. Tím se její technologický vývoj vydal přesně po kolejích, které Smrťáci naplánovali. A z Citadely se stalo hlavní město galaxie – kde měly všechny rasy svou vládu, ekonomiku a záznamy.
+**Jak fungovala past Smrťáků:** Když nová primitivní rasa vyletěla do vesmíru, dříve či později našla Hmotnostní vysílače a Citadelu. Místo aby vyvíjela vlastní technologie, začala používat ty „nalezené“. Tím se její technologický vývoj vydal přesně po kolejích, které Smrťáci naplánovali. A z Citadely se stalo hlavní město galaxie, kde měly všechny rasy svou vládu, ekonomiku a záznamy.
 
 Každých 50 000 let, když vyspělé civilizace dosáhly vrcholu, vyslali Smrťáci z temného mezigalaktického prostoru signál do Citadely. Citadela totiž nebyla jen stanice – byl to obří Hmotnostní vysílač. Signál ho otevřel, flotila Smrťáků se v jedné vteřině vynořila přímo v hlavním městě galaxie, zničila vedení, odpojila síť vysílačů (čímž izolovala jednotlivé hvězdné soustavy) a během několika staletí systematicky zlikvidovala veškerý vyspělý život. Primitivní rasy (jako třeba tehdejší jeskynní lidi na Zemi) nechali na pokoji, zahladili stopy a vrátili se spát do temného prostoru na dalších 50 000 let.
 
@@ -384,7 +384,7 @@ Přestože je původní trilogie považována za jedno z nejlepších vyprávěn
 
 **Nucené spojenectví s Cerberem a loutka Kai Leng:** V prvním díle je Cerberus vykreslen jako banda neschopných šílených vědců; ve druhém díle je z nich najednou všemocná organizace s neomezeným rozpočtem a hráč je nucen pro ně pracovat bez možnosti odejít k Alianci. Ve třetím díle se pak z Cerberu stává regulérní armáda schopná dobýt i Citadelu a do příběhu je vnořen zabiják Kai Leng – postava s „neprůstřelným scénářem“ (plot armor), u níž hra v cutscénách uměle bere hráči kontrolu a dělá ze Sheparda neschopného amatéra.
 
-**Zamknutí klíčového lore do placených DLC:** Postavy a informace naprosto zásadní pro pochopení celého příběhu – jako Javik (jediný žijící Prothean v ME3, který byl na disku v den vydání), původ samotných Smrťáků (Leviathan) nebo dějový most k invazi Smrťáků (Arrival pro ME2) – byly vyříznuty ze základních her a prodávány zvlášť. Hráč bez DLC tak dostal neúplný příběh.
+**Zamknutí klíčového lore do placených DLC:** Ze základních her byly vyříznuty a zvlášť prodávány postavy a informace zásadní pro pochopení celého příběhu. Patří mezi ně Javik (jediný žijící Prothean v ME3, který byl na disku v den vydání), původ samotných Smrťáků (Leviathan) a dějový most k invazi Smrťáků (Arrival pro ME2). Hráč bez DLC tak dostal neúplný příběh.
 
 ## Zdroje a literatura
 

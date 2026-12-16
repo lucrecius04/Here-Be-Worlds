@@ -113,7 +113,7 @@ Souostroví Mrtvého ohně představuje jednu z nejkomplexnějších studií kol
 
 *„Bohové stvořili Kolo, abychom se neztratili ve tmě; teprve když ho rozbijete, zjistíte, zda se v ní dá chodit.“*
 
-Když se Pozorovatel s pomocí jedné z vybraných námořních frakcí probije skrze bouři Ondřina hněvu do zapomenuté engwithanské metropole Ukaizo, dochází ke konfrontaci, která převrátí základy celého světa Eora. Ukaizo není obyčejným městem: právě zde Engwithané před tisíci lety postavili Velké Kolo – gigantické soukolí z adry a mědi, které mechanicky pohání a řídí samotný proces reinkarnace na celé planetě.
+Když se Pozorovatel s pomocí jedné z vybraných námořních frakcí probije skrze bouři Ondřina hněvu do zapomenuté engwithanské metropole Ukaizo, dochází ke konfrontaci, která převrátí základy celého světa Eora. V Ukaizu totiž Engwithané před tisíci lety postavili Velké Kolo, gigantické soukolí z adry a mědi, které mechanicky pohání a řídí samotný proces reinkarnace na celé planetě.
 
 Nynější systém reinkarnace totiž nebyl přirozený. V dávných dobách před Engwithany se duše rodily a vracely chaoticky a svobodně; teprve Engwithané postavili v Ukaizu stroj, který tok duší násilně usměrnil do pevného potrubí, aby z každého průchodu duše „odčerpával“ drobnou daň duchovní energie a krmil jí umělé bohy na nebesích. Smrtelníci nebyli dětmi bohů, ale jejich bateriemi.
 
@@ -267,7 +267,7 @@ Největší mezerou po radikálním konci druhého dílu (Deadfire, kde bůh sv�
 
 ## 5. Hlavní nástroje vyprávění
 
-**Mechanika Pozorovatele (Čtení minulých životů a duší):** Hlavní hrdina není běžný dobrodruh, ale Pozorovatel (Watcher) – člověk s probuzenou schopností vidět do cizích duší, mluvit s mrtvými a nahlížet do vlastních předchozích reinkarnací. Hra tak nepracuje s abstraktní magií, ale s „duchovní forenzní vědou“: dotykem předmětu nebo mrtvoly si hráč přečte pocity, hříchy a poslední myšlenky oběti.
+**Mechanika Pozorovatele (Čtení minulých životů a duší):** Hlavní hrdina je Pozorovatel (Watcher), člověk s probuzenou schopností vidět do cizích duší, mluvit s mrtvými a nahlížet do vlastních předchozích reinkarnací. Místo abstraktní magie tu hra pracuje s „duchovní forenzní vědou“: dotykem předmětu nebo mrtvoly si hráč přečte pocity, hříchy a poslední myšlenky oběti.
 
 **Ilustrované skriptové interakce (Kniha s doprovodnými kresbami):** Klíčové akční a průzkumné pasáže (šplhání po útesech, prohledávání potopených ruin, plížení chrámem) se neodehrávají v izometrickém pohledu, ale přepnou se do podoby ručně kreslené knihy s inkoustovými ilustracemi a zvukovými efekty, v níž hráč volí postupy podle svých vlastností a předmětů v batohu.
 

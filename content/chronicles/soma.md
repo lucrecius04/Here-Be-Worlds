@@ -16,7 +16,7 @@ coverRange: "kdo zůstal ve tmě"
 
 Slunce nad jarním Torontem roku 2015 svítí do oken malého bytu, když si mladý knihkupec Simon Jarrett dopije ranní kávu a vydá se na experimentální skenování mozku. Před několika týdny přežil těžkou autonehodu, při níž zahynula jeho blízká přítelkyně Ashley, a v jeho lebce zůstalo pomalé, smrtelné krvácení. V zastrčené laboratoři si Simon sedá do kovového křesla, doktor Munshi mu k hlavě přikládá snímací helmu a vyzve ho, aby se usmál jako u fotografa. Záblesk. Simon zamrká a otevře oči. Jenže v místnosti je náhle tma, vzduch páchne mořskou solí, shnilými řasami a spáleným olejem, doktor je pryč a za pancéřovým oknem se místo kanadských ulic převaluje černá hlubina Atlantského oceánu.
 
-Tak začíná SOMA, přelomový psychologický a vědeckofantastický horor od švédského studia Frictional Games (tvůrců série Amnesia) z roku 2015 pod vedením režiséra Thomase Gripa a scenáristy Mikaela Hedberga. Na rozdíl od tradičních hororů, které straší krví a lekačkami, staví SOMA svou hrůzu na děsivých důsledcích transhumanismu, umělé inteligence a filozofie mysli. Nejde o boj s monstry o holý život, ale o postupné, bolestné zjišťování, že hranice mezi člověkem, strojem a mrtvolou už neexistuje.
+Tak začíná SOMA, přelomový psychologický a vědeckofantastický horor od švédského studia Frictional Games (tvůrců série Amnesia) z roku 2015 pod vedením režiséra Thomase Gripa a scenáristy Mikaela Hedberga. Na rozdíl od tradičních hororů, které straší krví a lekačkami, staví SOMA svou hrůzu na důsledcích transhumanismu, umělé inteligence a filozofie mysli. Boj s monstry o holý život tu ustupuje postupnému, bolestnému zjišťování, že hranice mezi člověkem, strojem a mrtvolou už neexistuje.
 
 Následující kronika mapuje pád podmořské základny PATHOS-II, šílenství umělé inteligence WAU i mrazivé rozuzlení Simonovy pouti k vesmírné Arše. Upozorňujeme čtenáře, že text slouží jako kompletní průvodce příběhem a bez obalu vyzrazuje všechna dějová tajemství, pravou povahu hlavního hrdiny i samotný závěr hry.
 
@@ -121,7 +121,7 @@ Teprve po závěrečných titulcích se obraz naposledy rozsvítí. Muž se prob
 
 ### Možné výklady
 
-Pořadí dvou závěrečných scén – nejprve zoufalství v temné kobce na dně oceánu a teprve po titulcích probuzení na slunečné Arše – bývá považováno za jeden z nejgeniálnějších režijních tahů v dějinách videoher. Pokud by hra skončila rovnou probuzením v ráji, hráč by cítil běžné vítězství. Tím, že autoři přinutili hráče zůstat v kůži Simona 3, který nikam neodletěl, prožije hráč na vlastní kůži plnou hrůzu kopírování vědomí – a následný pohled na usměvavého Simona 4 na Arše v něm místo úlevy vyvolá mrazivý pocit odcizení vůči sobě samému.
+Pořadí dvou závěrečných scén – nejprve zoufalství v temné kobce na dně oceánu a teprve po titulcích probuzení na slunečné Arše – bývá považováno za jeden z nejgeniálnějších režijních tahů v dějinách videoher. Pokud by hra skončila rovnou probuzením v ráji, hráč by cítil běžné vítězství. Tím, že autoři přinutili hráče zůstat v kůži Simona 3, který nikam neodletěl, prožije hráč naplno hrůzu kopírování vědomí. Následný pohled na usměvavého Simona 4 na Arše v něm pak místo úlevy vyvolá pocit odcizení vůči sobě samému.
 
 ## Epilog
 
@@ -248,7 +248,7 @@ Největší filozofickou mezerou, kolem níž komunita vede spory už deset let,
 
 **Manipulace s perspektivou první osoby (Trik kontinuity):** Nejsilnějším vypravěčským nástrojem hry je střih kamery. Během prvních dvou kopírování (z Toronta 2015 do Upsilonu 2104 a ze Simona-2 do Simona-3 v Omicronu) přeskočí kamera hráče okamžitě do očí nové kopie, takže hráč prožije iluzi „úspěšného přenosu“. Při závěrečném nahrání mozku do satelitu ARK na dně propasti však autoři provedou geniálně krutý obrat: tentokrát kamera s odeslanými daty neodletí, ale zůstane sedět v očích starého Simona-3 v železném křesle na dně oceánu, zatímco rampa venku vystřelí satelit do vesmíru. Hráč tak na vlastní kůži prožije osud toho, kdo při kopírování zůstal pozadu.
 
-**Horor z empatie místo lekaček (Etické pasti):** Děs v SOMA nepramení z toho, že vás honí příšera, ale z nutnosti ubližovat trpícím lidským myslím v cizích schránkách – musíte odpojit ze zásuvky robota, který si myslí, že je člověk ležící v nemocnici, musíte zavraždit nebo mučit v simulaci naskenovanou mysl Brandona Wana, abyste z něj vytáhli bezpečnostní kód, a poslouchat jeho pláč.
+**Horor z empatie místo lekaček (Etické pasti):** Děs v SOMA nepramení z toho, že vás honí příšera, ale z nutnosti ubližovat trpícím lidským myslím v cizích schránkách. Musíte odpojit ze zásuvky robota, který si myslí, že je člověk ležící v nemocnici. Jindy musíte v simulaci zavraždit nebo mučit naskenovanou mysl Brandona Wana, abyste z něj vytáhli bezpečnostní kód, a poslouchat jeho pláč.
 
 **Černá skříňka (Blackbox) jako posmrtné svědectví:** Každý mrtvý zaměstnanec stanice má v hlavě voperovaný čip Černé skříňky; když se ho Simon dotkne, zaslechne posledních deset vteřin života daného člověka před smrtí včetně tlukotu jeho srdce.
 

@@ -37,7 +37,7 @@
         "source": "Kronika Úřadu",
         "world": "control"
       },
-      "text": "Útočiště i vězení stavějí z týchž prvků: silné zdi, hlídaný práh a zámek. Šest herních světů – od moskevského podzemního krytu, gotického sídla a dřevěné chaty přes mrakodrap a očíslované město až po okupovanou planetu – spojuje přežití, moc i konspirace. Všechny se ptají, kdy se ochranný prostor mění ve vězení a kdo v tu chvíli drží klíče. Dokud člověk zamyká zevnitř, má dům.",
+      "text": "Útočiště i vězení stavějí z týchž prvků: silné zdi, hlídaný práh a zámek. Přežití, moc i konspirace spojují šest herních světů od moskevského podzemního krytu, gotického sídla a dřevěné chaty přes mrakodrap a očíslované město až po okupovanou planetu. Všechny se ptají, kdy se ochranný prostor mění ve vězení a kdo v tu chvíli drží klíče. Dokud člověk zamyká zevnitř, má dům.",
       "quote": "Jakmile někdo zamkne zvenčí – anebo vás přesvědčí, že za prahem nezbylo nic než smrt – promění se tatáž místnost v celu."
     },
     {
@@ -143,7 +143,7 @@
         "half-life",
         "xcom"
       ],
-      "text": "V nejsilnějších klecích neleží hlavní otázka za prvními dveřmi, ale u identity posledního klíčníka. Nad třemi ostrovy – Inscryption, Half-Life a XCOM – se na mapě zavírají temné koule tajemství a žádnou z nich nikdo nezapečetil: všechny zůstávají otevřené výkladu, zatímco ostatní tři ostrovy stojí bez koule, neboť jejich hlavní záhada leží jinde. I nad okupovanou planetou zůstává otázka, kdo stojí ještě dál.",
+      "text": "V nejsilnějších klecích neleží hlavní otázka za prvními dveřmi, ale u identity posledního klíčníka. Nad ostrovy Inscryption, Half-Life a XCOM se na mapě zavírají temné koule tajemství a žádnou z nich nikdo nezapečetil. Všechny tři zůstávají otevřené výkladu, zatímco ostatní tři ostrovy stojí bez koule, protože jejich hlavní záhada leží jinde. I nad okupovanou planetou zůstává otázka, kdo stojí ještě dál.",
       "quote": "Kdo je G-Man? Co leželo v souboru OLD_DATA?"
     },
     {
@@ -155,7 +155,7 @@
         "label": "Poetika světů: Rozhraní uvnitř příběhu",
         "href": "/poetika-svetu/#rozhrani-uvnitr-pribehu"
       },
-      "text": "V herních prostorech popsaných Henrym Jenkinsem jako narativní architektura naráží člověk do zátarasů v Half-Life i dubových dveří v Resident Evil vlastním pohybem. Espen Aarseth vidí cestu ven ve střídání slepé uličky a odhalení při hledání filmu v chatě či průchodu labyrintem Popelníku, Ian Bogost v přesvědčování omezeními jako u zašedlého tlačítka a Jesper Juul ve splynutí pravidla s fikcí, když v Metru obrazovku nahrazují hodinky a praskající maska. Literatura i film znají strašidelné domy a dystopická města po staletí.",
+      "text": "V herních prostorech popsaných Henrym Jenkinsem jako narativní architektura naráží člověk do zátarasů v Half-Life i dubových dveří v Resident Evil vlastním pohybem. Espen Aarseth vidí cestu ven ve střídání slepé uličky a odhalení při hledání filmu v chatě či průchodu labyrintem Popelníku, Ian Bogost pak v přesvědčování omezeními jako u zašedlého tlačítka. Jesper Juul upozorňuje na splynutí pravidla s fikcí, když v Metru obrazovku nahrazují hodinky a praskající maska. Literatura i film znají strašidelné domy a dystopická města po staletí.",
       "quote": "Videohra k nim však přidává něco, co stránka ani plátno nenabídnou: tělesnou zkušenost zamčených dveří."
     },
     {
@@ -165,7 +165,7 @@
       "lens": "vody",
       "orderBy": "moralClarityAmbiguity",
       "text": "Voda kolem ostrovů na mapě hrubne po schodech, od zčeřené hladiny přes mělčiny až k příboji. Nejhrubší je tam, kde se stírá hranice mezi ochráncem a věznitelem.",
-      "quote": "Podobně se rozchází i Morálka (rozpětí 2 až 4): jednoznačnější korporátní zlo v Resident Evil (2) stojí proti složitějším kompromisům v Half-Life, Inscryption a XCOM (3) až po hlubokou šeď Metra a Control (4), kde samotní ochránci lidstva – od plukovníka Mlynáře po Úřad v Nejstarším domě – pomáhají stavět klece, před nimiž měli chránit."
+      "quote": "Podobně se rozchází i Morálka (rozpětí 2 až 4): jednoznačnější korporátní zlo v Resident Evil (2) stojí proti složitějším kompromisům v Half-Life, Inscryption a XCOM (3) až po hlubokou šeď Metra a Control (4). V obou posledních světech samotní ochránci lidstva, od plukovníka Mlynáře po Úřad v Nejstarším domě, pomáhají stavět klece, před nimiž měli chránit."
     },
     {
       "kind": "proof",
@@ -173,7 +173,7 @@
       "section": "Kdy se z domova stane cela",
       "lens": "kompas",
       "orderBy": "realismMetaphysical",
-      "text": "Na mapě se střelka kompasu u Resident Evil, Half-Life a XCOM jen mírně odchyluje, u Metra se chvěje a u Inscryption s Control se kývá – jenže Half-Life má klidnou střelku, a přesto nejhlubší záhadu. Rozhodující předěl totiž nevede souřadnicí Realita, nýbrž Poznatelností. Zatímco v Resident Evil, XCOM a Metru dostane protivník po rozbití fasády jasné jméno, v Inscryption, Control a Half-Life odhalí každý útěk z jedné místnosti jen větší, nepochopitelný rámec.",
+      "text": "Na mapě se střelka kompasu u Resident Evil, Half-Life a XCOM jen mírně odchyluje, u Metra se chvěje a u Inscryption s Control se kývá. Jenže Half-Life má klidnou střelku, a přesto nejhlubší záhadu. Rozhodující předěl tu totiž kreslí Poznatelnost, ne Realita. Zatímco v Resident Evil, XCOM a Metru dostane protivník po rozbití fasády jasné jméno, v Inscryption, Control a Half-Life odhalí každý útěk z jedné místnosti jen větší, nepochopitelný rámec.",
       "quote": "Přesně podle Fisherova pravidla tu tísnivost nemizí, protože posledního původce nelze poznat."
     },
     {
@@ -181,7 +181,7 @@
       "title": "Přistání",
       "section": "Kdy se z domova stane cela",
       "image": 3,
-      "text": "Šest uzavřených domů přináší na úvodní otázku jasnou odpověď. Útočiště se mění ve vězení ve chvíli, kdy přestane sloužit tomu, kdo žije uvnitř, a začne sloužit tomu, kdo ovládá práh – ať jej hlídají hádanky v sídle, betonové zdi úřadu, obrazovky velkoměsta nebo bílý plášť kliniky. Skutečné útočiště dovoluje vyjít ven. V lehčích případech drží klíče tyran či korporace, v těch nejtěžších však strach a zvyk samotného vězně.",
+      "text": "Útočiště se mění ve vězení ve chvíli, kdy přestane sloužit tomu, kdo žije uvnitř, a začne sloužit tomu, kdo ovládá práh. Nezáleží na tom, zda jej hlídají hádanky v sídle, betonové zdi úřadu, obrazovky velkoměsta nebo bílý plášť kliniky. Skutečné útočiště dovoluje vyjít ven. V lehčích případech drží klíče tyran či korporace, v těch nejtěžších však strach a zvyk samotného vězně.",
       "quote": "Odejít z takového domu pak neznamená jen odemknout zámek. Znamená to snést chvíli, kdy se tapeta odloupe a za stěnou zafouká studený vítr neznámého světa."
     }
   ]

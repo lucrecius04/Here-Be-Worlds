@@ -38,7 +38,7 @@
         "source": "Kronika Pathologic",
         "world": "pathologic"
       },
-      "text": "Když na město padne mor nebo v klášteře zůstane mrtvý šlechtic, lidé unesou ztrátu, hlad i strach, ale těžko snášejí pohromu bez lidského úmyslu. Rychlejší úlevou než hledání léku bývá ukázat prstem a dát zmatku tvář cizince či podivína. Šest herních světů – od historické detektivky v alpském údolí přes psychologický horor až po temnou fantasy – tak klade jedinou otázku: co se stane s pravdou a s člověkem, když společnost v krizi potřebuje viníka víc než řešení?",
+      "text": "Když na město padne mor nebo v klášteře zůstane mrtvý šlechtic, lidé unesou ztrátu, hlad i strach, ale těžko snášejí pohromu bez lidského úmyslu. Rychlejší úlevou než hledání léku bývá ukázat prstem a dát zmatku tvář cizince či podivína. Šest herních světů od historické detektivky v alpském údolí přes psychologický horor až po temnou fantasy se proto ptá na jediné: co se stane s pravdou a s člověkem, když společnost v krizi potřebuje viníka víc než řešení?",
       "quote": "A zatímco staré mýty vyprávěly příběh obětního beránka z bezpečného břehu pronásledovatelů, hry ten kruh převracejí naruby – někdy vás postaví přímo doprostřed, jindy vám vtisknou do ruky prst, kterým musíte ukázat."
     },
     {
@@ -127,7 +127,7 @@
         {
           "face": 2,
           "text": "Silent Hill a Dragon Age – a v závěru i katakomby Tassingu či kamenná svatyně Cizince – sledují, co po oběti zbývá po staletích. Aleida Assmannová rozlišuje funkční paměť, jíž si moc vytváří čistý původ, a úložnou paměť odložených stop.",
-          "quote": "Hráč přichází jako čtenář úložné paměti – archivů, ruin a potlačených vzpomínek – a dívá se, jak se oficiální verze rozpadá."
+          "quote": "Hráč přichází jako čtenář úložné paměti, tedy archivů, ruin a potlačených vzpomínek, a dívá se, jak se oficiální verze rozpadá."
         },
         {
           "face": "all",
@@ -167,7 +167,7 @@
       "section": "Co zbude z pravdy, když dav najde viníka",
       "lens": "vody",
       "orderBy": "moralClarityAmbiguity",
-      "text": "Nejsilnější shoda celého putování leží na souřadnici Morálka: všech šest světů se drží u pólu morální složitosti, bez čirého zla a bezchybné nevinnosti. Na mapě není u žádného ostrova klidná hladina, zčeřená voda ani mělčiny – Dishonored, Pentiment a Silent Hill leží v příboji, zatímco Pathologic, Zaklínač a Dragon Age se točí ve vírech. Hrozba tu má totiž téměř vždy reálný základ: Písečný mor skutečně vyhlazuje čtvrti a mágové v Thedasu opravdu mohou podlehnout démonům.",
+      "text": "Nejsilnější shoda celého putování leží na souřadnici Morálka: všech šest světů se drží u pólu morální složitosti, bez čirého zla a bezchybné nevinnosti. Na mapě nemá žádný ostrov klidnou hladinu, zčeřenou vodu ani mělčiny. Dishonored, Pentiment a Silent Hill leží v příboji, kdežto Pathologic, Zaklínač a Dragon Age se točí ve vírech. Hrozba tu má totiž téměř vždy reálný základ: Písečný mor skutečně vyhlazuje čtvrti a mágové v Thedasu opravdu mohou podlehnout démonům.",
       "quote": "Právě směs oprávněného strachu a nespravedlivého rozsudku dělá z pronásledování tak přesvědčivou past."
     },
     {
@@ -176,7 +176,7 @@
       "section": "Co zbude z pravdy, když dav najde viníka",
       "lens": "pocasi",
       "orderBy": "hopeDespair",
-      "text": "Na souřadnici Vyhlídka nestojí žádný ze šesti světů blízko naděje; dělí je teprve Poznatelnost, tedy to, nakolik lze příčinu pohromy poznat. Počasí na mapě kreslí právě Vyhlídku: nad Pentimentem, Zaklínačem a Dragon Age leží mlha, nad Dishonored a Silent Hillem dusno s nízkými oblaky a nad Pathologicem bouře – slunce nemá žádný ostrov. Kde pohroma uniká důkazu nebo míří do svědomí, tíseň nezmizí.",
+      "text": "Na souřadnici Vyhlídka nestojí žádný ze šesti světů blízko naděje; dělí je teprve Poznatelnost, tedy to, nakolik lze příčinu pohromy poznat. Počasí na mapě kreslí právě Vyhlídku. Nad Pentimentem, Zaklínačem a Dragon Age leží mlha, nad Dishonored a Silent Hillem dusno s nízkými oblaky a nad Pathologicem bouře. Slunce tu nemá žádný ostrov. Kde pohroma uniká důkazu nebo míří do svědomí, tíseň nezmizí.",
       "quote": "V Zaklínači (Poznatelnost 2, Vyhlídka 3), Pentimentu (3, 3) a Dragon Age (3, 3) může hrdina přinejmenším odhalit strůjce, podvržený mýtus nebo zatajenou historii – a jakmile lež dostane jméno, přestane být osudem."
     },
     {
@@ -184,7 +184,7 @@
       "title": "Přistání",
       "section": "Co zbude z pravdy, když dav najde viníka",
       "image": 3,
-      "text": "Šest světů dává na úvodní otázku neúprosnou odpověď. Když společnost v krizi potřebuje viníka víc než řešení, stává se pravda překážkou, kterou je třeba odstranit z očí či přepsat do písně o cizím hříchu, protože ukazuje na vlastní ránu obce. Člověk přestává být osobou a mění se v nádobu pro cizí strach – jako cizinec u vlaku, mutant u vidlí nebo stařec vybraný před příjezdem soudce. Oběť přitom krizi nikdy nevyřeší, nanejvýš ji na chvíli zakryje dýmem z hranice.",
+      "text": "Když společnost v krizi potřebuje viníka víc než řešení, pravda překáží. Ukazuje totiž na vlastní ránu obce, a proto je třeba ji odstranit z očí či přepsat do písně o cizím hříchu. Člověk přestává být osobou a mění se v nádobu pro cizí strach – jako cizinec u vlaku, mutant u vidlí nebo stařec vybraný před příjezdem soudce. Oběť přitom krizi nikdy nevyřeší, nanejvýš ji na chvíli zakryje dýmem z hranice.",
       "quote": "Naděje tu nezačíná vítězstvím nad nepřítelem, ale tišším gestem: když člověk uprostřed kruhu odmítne hrát roli, kterou mu dav přidělil, a když soudce raději unese nejistotu než další jistou lež."
     }
   ]

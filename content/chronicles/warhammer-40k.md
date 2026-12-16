@@ -14,7 +14,7 @@ coverRange: "od Války v Nebesích po éru Indomitus"
 
 *„„Zapomeňte na příslib vědy a pokroku, neboť v ponuré temnotě daleké budoucnosti není nic než válka. Mezi hvězdami není mír, jen věčnost krveprolití a jatka za doprovodu smíchu žíznivých bohů.““*
 
-Touto formulí začíná řada knih z vesmíru Warhammer 40,000. Není to jen příběh o budoucnosti lidstva; je to monumentální antická tragédie roztažená přes miliony hvězd, příběh o tom, jak největší sen o osvícení, rozumu a svobodě skončil v nejtemnější totalitní noční můře, jakou si lze představit.
+Touto formulí začíná řada knih z vesmíru Warhammer 40 000. Příběh o budoucnosti lidstva tu má podobu antické tragédie roztažené přes miliony hvězd. Vypráví o tom, jak největší sen o osvícení, rozumu a svobodě skončil v nejtemnější totalitní noční můře, jakou si lze představit.
 
 Pojďme otevřít kroniku této galaxie a přečíst si její příběh od prvního výstřelu před šedesáti miliony let až po smrtelnou křeč přítomnosti.
 
@@ -77,7 +77,7 @@ Na zpustošené Terře v té chvíli vystoupil ze stínů Císař. Už nemohl je
 
 Císařova vize byla radikální: žádné náboženství, žádní bohové, žádné pověry. Pouze čistá věda, rozum a logika. Císař totiž věděl děsivé tajemství, které před všemi zatajil: Bohové Chaosu ve Warpu žijí z víry, uctívání a emocí smrtelníků. Věřil, že pokud lidstvo odnaučí věřit v bohy a přesune ho do bezpečí staré eldarské Pavučiny, Bohové Chaosu doslova vyhladoví.
 
-Aby během několika staletí znovu sjednotil ztracené lidské světy po celé galaxii, vytvořil Císař ve své laboratoři svůj mistrovský kus: dvacet Primarchů. Byli to nesmrtelní polobohové ukovaní z jeho vlastní DNA (a z tajné moci, kterou Císař kdysi ukradl samotným Bohům Chaosu). Každý z dvaceti synů ztělesňoval jednu část Císařovy osobnosti – jeden byl geniální stratég, druhý stavitel pevností, třetí mistr magie, čtvrtý okřídlený anděl. Z genetického materiálu každého Primarchy pak Císař vytvořil dvacet legií Vesmírných mariňáků (Adeptus Astartes) – nadlidských, geneticky vylepšených válečníků v těžkých energozbrojích.
+Aby během několika staletí znovu sjednotil ztracené lidské světy po celé galaxii, vytvořil Císař ve své laboratoři dvacet Primarchů. Byli to nesmrtelní polobohové ukovaní z jeho vlastní DNA (a z tajné moci, kterou Císař kdysi ukradl samotným Bohům Chaosu). Každý z dvaceti synů ztělesňoval jednu část Císařovy osobnosti – jeden byl geniální stratég, druhý stavitel pevností, třetí mistr magie, čtvrtý okřídlený anděl. Z genetického materiálu každého Primarchy pak Císař vytvořil dvacet legií Vesmírných mariňáků (Adeptus Astartes) – nadlidských, geneticky vylepšených válečníků v těžkých energozbrojích.
 
 Bohové Chaosu však vycítili Císařův plán. Pronikli přes ochranná pole jeho laboratoře na Terře, otevřeli vír ve Warpu a všech dvacet inkubátorů s malými Primarchy rozházeli po celé galaxii.
 
@@ -302,7 +302,7 @@ Má ještě smysl bojovat za přežití lidstva, pokud jedinou cenou za odvráce
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
-Tragédie Warhammeru 40,000 vyrůstá ze dvou prapůvodních selhání, která odsoudila galaxii k věčnému utrpení miliony let předtím, než se narodil současný člověk:
+Tragédie Warhammeru 40 000 vyrůstá ze dvou prapůvodních selhání, která odsoudila galaxii k věčnému utrpení miliony let předtím, než se narodil současný člověk:
 
 **Kosmický hřích Prastarých (Odmítnutí soucitu a zplození války):** Když krátkověcí a rakovinou sužovaní Necrontyři prosili nesmrtelné Prastaré (Old Ones) o lék na své utrpení, Prastaří je z chladného kalkulu odmítli. Když pak vypukla Válka v Nebesích, Prastaří místo hledání míru geneticky vyrobili celé rasy válečníků (Eldary a Krorky/Orky) s extrémním psychickým napojením na Warp. Právě bolest a běsnění těchto uměle stvořených armád nevratně otrávily kdysi klidný oceán duší (Immaterium) a zrodily v něm parazitické Bohy Chaosu.
 
@@ -352,7 +352,7 @@ Tvůrci z Games Workshopu záměrně udržují v základech světa několik obř
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-Rozsah a komerční povaha Warhammeru 40,000 s sebou nesou specifické narativní neduhy, které fanoušci často kritizují:
+Rozsah a komerční povaha Warhammeru 40 000 s sebou nesou specifické narativní neduhy, které fanoušci často kritizují:
 
 **Ztráta původní politické satiry a heroizace fašismu:** V 80. a 90. letech vznikl Warhammer 40K jako kousavá britská punková satira na thatchismus, náboženský fundamentalismus, xenofobii a totalitní režimy – Impérium v něm bylo jednoznačně vykresleno jako zrůdné monstrum. S postupnou komercionalizací a snahou prodávat plastové modely Vesmírných mariňáků jako „hlavních hrdinů“ však moderní příběhy často sklouzávají k tomu, že prezentují fanatické nadlidi Impéria neironicky jako ušlechtilé rytíře a jejich genocidní činy omlouvají jako „nutné zlo“.
 

@@ -263,7 +263,7 @@ Největší mezerou v kánonu je skutečná podoba Věku tmy (Age of Dark), prav
 
 **Archeologie mezer (Mijazakiho dětská metoda čtení):** Hidetaka Mijazaki navrhl vyprávění podle své zkušenosti z dětství, kdy četl anglické fantasy knihy, jimž rozuměl jen každé druhé slovo, a chybějící děj si musel domýšlet z ilustrací. Hra proto nabízí jen útržky příběhu v popisech nalezených předmětů a zbytek nechává na dedukci hráče z prostředí.
 
-**Soubojová mechanika jako zrcadlo psychologie (Hollowing):** Ústřední stav světa – Vyhasínání (Hollowing), kdy nemrtvý neztratí rozum kvůli počtu smrtí, ale až tehdy, když ztratí cíl a naději – přímo zrcadlí samotného hráče u obrazovky. Postava hráče doopravdy „ztratí duši“ jedině tehdy, když se skutečný hráč u ovladače vzteky vzdá, odinstaluje hru a nechá svého rytíře navždy sedět u ohniště.
+**Soubojová mechanika jako zrcadlo psychologie (Hollowing):** Ústřední stav světa, Vyhasínání (Hollowing), přímo zrcadlí samotného hráče u obrazovky. Nemrtvý neztratí rozum kvůli počtu smrtí, ale až tehdy, když ztratí cíl a naději. Postava hráče doopravdy „ztratí duši“ jedině tehdy, když se skutečný hráč u ovladače vzteky vzdá, odinstaluje hru a nechá svého rytíře navždy sedět u ohniště.
 
 **Prostorové vyprávění bez mapy (Vertikalita Lordranu):** V prvním díle mluví samotná geografie: vysoko nahoře na skále září nablýskané město bohů Anor Londo, pod ním žijí lidé v hradbách, ještě níže hnijí vyvrhelové v bažině Blighttownu a úplně dole v podzemí leží popel Prastarých draků a zapomenuté město lidí v Novém Londu, které bohové raději zatopili vodou.
 

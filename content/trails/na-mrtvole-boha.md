@@ -13,7 +13,7 @@ description: Bloodborne, Xenoblade, Elder Scrolls, Pathfinder a Warhammer 40 000
 *„Když je celým vaším světem mrtvé tělo boha, dříve či později se musíte zeptat, kdo mu tehdy zasadil ránu.“*
 *(Kronika Xenoblade)*
 
-Jeden z nejstarších obrazů, jaký si lidé o světě vyprávějí, zní takto: na počátku byl bůh, pak zemřel a z jeho těla vzniklo všechno ostatní. Hory jsou jeho kosti, moře jeho krev, nebe jeho lebka. Mýty ten obraz používaly, aby vysvětlily, proč je svět uspořádaný. Herní světy se k němu vracejí, ale používají ho opačně. Mrtvé tělo boha u nich nevysvětluje řád, nýbrž rozklad: proč svět hnije, proč se v něm stále válčí a proč je všechno, co mají jeho obyvatelé, vlastně kradené.
+Jeden z nejstarších obrazů, jaký si lidé o světě vyprávějí, zní takto: na počátku byl bůh, pak zemřel a z jeho těla vzniklo všechno ostatní. Hory jsou jeho kosti, moře jeho krev, nebe jeho lebka. Mýty ten obraz používaly, aby vysvětlily, proč je svět uspořádaný. Herní světy se k němu vracejí, ale používají ho opačně. Mrtvé tělo boha u nich namísto řádu vysvětluje rozklad: proč svět hnije, proč se v něm stále válčí a proč je všechno, co mají jeho obyvatelé, vlastně kradené.
 
 Toto putování atlasu spojuje pět světů, které stojí doslova na ostatcích božstev. V **Xenoblade** se žije na tělech dvou mrtvých titánů. V **Elder Scrolls** leží pod sopkou vyrvané srdce boha, který svět vymyslel. V **Bloodborne** vyplavilo moře mrtvolu bohyně a učenci ji rozřezali. Ve **Warhammeru 40 000** sedí na zlatém trůnu deset tisíc let tlející tělo člověka, kterého lidstvo prohlásilo za boha. A v **Pathfinderu** bůh lidstva zemřel v hodině, kdy se měl vrátit, a po jeho smrti zůstala ve světě otevřená rána.
 

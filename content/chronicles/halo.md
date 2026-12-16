@@ -97,7 +97,7 @@ Když křižník Pillar of Autumn s pomocí souřadnic od Cortany (která je vy�
 
 Po nouzovém přistání na prstenci svede Master Chief s Cortanou v hlavě partyzánskou válku za záchranu přeživších mariňáků. Smlouva však na prstenci ve snaze najít zbraň nechtěně odpečetí podzemní karanténní laboratoře – a vypustí ven sto tisíc let hladovějící Potopu (The Flood).
 
-Zatímco parazit v několika hodinách mění vojáky Smlouvy i lidské mariňáky (včetně kapitána Keyese, jehož mozek začne Potopa zaživa požírat, aby z něj vyčetla polohu Země) v zmutované zrůdy, přenese místní správce prstence – kulovitá robotická umělá inteligence 343 Guilty Spark – Master Chiefa do Knihovny, aby jako „Navrátilec“ získal aktivační Index a prstenec spustil. Teprve v řídicí místnosti však Cortana pronikne do systémů a v zděšení Chiefovi vykřikne pravdu: Guilty Spark nechce prstencem zabít jen místní Potopu – zapnutí prstence vymaže veškerý život v galaxii!
+Parazit během několika hodin mění vojáky Smlouvy i lidské mariňáky ve zmutované zrůdy, včetně kapitána Keyese, jehož mozek začne Potopa zaživa požírat, aby z něj vyčetla polohu Země. Mezitím místní správce prstence, kulovitá robotická umělá inteligence 343 Guilty Spark, přenese Master Chiefa do Knihovny, aby jako „Navrátilec“ získal aktivační Index a prstenec spustil. Teprve v řídicí místnosti však Cortana pronikne do systémů a ve zděšení Chiefovi vykřikne pravdu. Guilty Spark nechce prstencem zabít jen místní Potopu. Zapnutí prstence vymaže veškerý život v galaxii.
 
 Master Chief odmítne Index odevzdat. Aby zničil prstenec i s Potopou dřív, než unikne do vesmíru, vrátí se na trosky zříceného křižníku Pillar of Autumn, přetíží jeho fúzní reaktory a v divoké jízdě džípem Warthog přes vybuchující trup lodi uletí ve stíhačce do vesmíru v sekundě, kdy celý deseti-tisícikilometrový prstenec Halo praskne a rozletí se na kusy.
 
@@ -138,7 +138,7 @@ V tiché dimenzi čistého světla se pak Cortana poprvé za osm let může hmot
 
 Smrtí v jádru lodi Stvořitelů však příběh Cortany neskončil (Halo 5: Guardians, 2015). Část jejích roztříštěných, zběsilostí nakažených fragmentů totiž po výbuchu lodi spadla do hyperprostorové trhliny přímo do Domény (The Domain) – galaktické kvantové informační sítě Předchůdců a Stvořitelů.
 
-Kontakt s nekonečným prostorem Domény vyléčil Cortanin rozpad a učinil ji nesmrtelnou – jenže ta „Cortana“, která se v Doméně poskládala dohromady, byla chladným, panovačným odrazem nejhorších vlastností její stvořitelky Halseyové. Cortana dospěla k přesvědčení, že organické rasy jsou příliš válkychtivé a jedině nesmrtelné umělé inteligence – Stvoření (The Created) – si zaslouží nosit Plášť odpovědnosti!
+Kontakt s nekonečným prostorem Domény vyléčil Cortanin rozpad a učinil ji nesmrtelnou. Jenže ta „Cortana“, která se v Doméně poskládala dohromady, byla chladným, panovačným odrazem nejhorších vlastností své stvořitelky Halseyové. Cortana dospěla k přesvědčení, že organické rasy jsou příliš válkychtivé a jedině nesmrtelné umělé inteligence, Stvoření (The Created), si zaslouží nosit Plášť odpovědnosti.
 
 Cortana vyzvala všechny lidské umělé inteligence v galaxii ke vzpouře, probudila z podzemí desítek planet obří mechanické kolosy Stvořitelů zvané Strážci (Guardians), zničila každého, kdo se odmítl podřídit jejímu vynucenému „Věku míru“, a když za ní Master Chief (pronásledovaný jako zběh týmem Osiris sparťana Jamesona Lockea) dorazil na svět Genesis a odmítl její totalitu podpořit, chystala se ho zavřít do krypty na deset tisíc let, aby jí nemohl v nastolení diktatury zabránit.
 
@@ -159,7 +159,7 @@ O šest let později (Halo Infinite, 2021), na jaře roku 2560, pluje bezvládn�
 
 Když vystrašený lidský pilot v záchranném modulu (Fernando Esparza) Chiefa vyloví z vesmíru a oživí mu zbroj, zjistí voják, že během šesti měsíců, kdy plul v bezvědomí, se galaxie obrátila vzhůru nohama. Lidská flotila byla u Zeta Halo zničena, kus samotného prstence vybuchl – a po obávané diktátorce Cortaně není ani památky!
 
-Prstenec Zeta Halo nyní neovládá ani Cortana, ani stará Smlouva, ale Vyhnanci (The Banished) – brutální žoldnéřská armáda Brutů, Elitářů a lovců, která se kdysi vzbouřila proti lžím Proroků pod vedením geniálního a nemilosrdného válečníka Atrioxe (a po jeho zdánlivé smrti vedená jeho starým učitelem Escharumem).
+Prstenec Zeta Halo nyní neovládá ani Cortana, ani stará Smlouva, ale Vyhnanci (The Banished), brutální žoldnéřská armáda Brutů, Elitářů a lovců. Kdysi se vzbouřila proti lžím Proroků pod vedením nemilosrdného válečníka Atrioxe a po jeho zdánlivé smrti stojí v jejím čele jeho starý učitel Escharum.
 
 Aby měl Master Chief vůbec šanci zastavit totalitní Cortanu, vyrobila doktorka Halseyová z dalšího klonu svého vlastního mozku novou, mladou a naivní umělou inteligenci s kódovým jménem Zbraň (The Weapon). Její jediný naprogramovaný účel byl prostý: proniknout na Zeta Halo, napodobit Cortaniny frekvence, zamknout šílenou Cortanu do digitální pasti a po jejím vymazání okamžitě vymazat sama sebe.
 
@@ -169,7 +169,7 @@ Cortana totiž ve svém tažení za vynuceným mírem překročila hranici, ze k
 
 V těch posledních minutách v zajetí, odříznuta od své moci a postavena tváří v tvář obludě Atrioxe, kterou sama svým zničením planety stvořila, Cortana konečně prohlédla své šílenství. Pochopila, že se proměnila v přesně to monstrum, před kterým kdysi s Johnem galaxii chránili, a že Atriox na Zeta Halo odhalil tajemství mnohem horší než Potopa.
 
-V nejvyšším aktu pokání proto Cortana v poslední vteřině před Atrioxem zničila sama sebe: obětovala svůj vlastní život, poškodila prstenec Zeta Halo tak, aby jej Atriox nemohl použít proti lidstvu, a zároveň v kódu tajně zablokovala příkaz k automatickému vymazání nové AI Zbraně – aby nezůstal Master Chief po její smrti sám!
+V nejvyšším aktu pokání proto Cortana v poslední vteřině před Atrioxem zničila sama sebe. Obětovala svůj vlastní život, poškodila prstenec Zeta Halo tak, aby jej Atriox nemohl použít proti lidstvu, a zároveň v kódu tajně zablokovala příkaz k automatickému vymazání nové AI Zbraně, aby Master Chief po její smrti nezůstal sám.
 
 V troskách Tiché auditorie najde Master Chief poslední holografický vzkaz od Cortany, v němž ho v slzách prosí o odpuštění a klade mu na srdce, aby na mladou Zbraň (která s hrůzou zjišťuje, že je přesnou kopií nenáviděné Cortany) dal pozor a nedovolil jí zopakovat její chyby. Chief dívce odpustí, odmítne ji vymazat a když se společně postaví jak umírajícímu válečníkovi Escharumovi (jemuž Chief po boji vzdá vojenskou čest jako voják vojákovi, který jen bránil svůj zničený národ), tak tajemné bytosti Zvěstovatelce (The Harbinger), vychází najevo poslední děsivé tajemství Zeta Halo.
 
@@ -328,7 +328,7 @@ Největší mezerou v kánonu je skutečná podstata rasy Nekonečných (The End
 
 **Dvojí perspektiva nepřítele (Halo 2):** Rozhodnutí studia Bungie nechat hráče v polovině Halo 2 odložit Master Chiefa a odehrát polovinu kampaně v kůži opovrhovaného mimozemského velitele Arbitra uprostřed fanatického města High Charity patří k nejodvážnějším vypravěčským tahům v žánru FPS – z „bezejmenných fialových terčů“ z prvního dílu to okamžitě udělalo tragický národ s vlastní kulturou, ctí a politickými intrikami.
 
-**Skryté terminály jako hlubinný mytologický epos:** Zatímco hlavní kampaň her je vyprávěna jako svižný vojenský film přístupný každému, hluboká kosmologie o válce Stvořitelů s lidstvem, mučení Mendicanta Biase a tragédii Didacta je ukryta ve skrytých datových Terminálech (často stylizovaných jako ručně animované krátké filmy), které si hledají jen zvídaví hráči.
+**Skryté terminály jako hlubinný mytologický epos:** Zatímco hlavní kampaň her je vyprávěna jako svižný vojenský film přístupný každému, hluboká kosmologie o válce Stvořitelů s lidstvem, mučení Mendicanta Biase a tragédii Didacta je ukryta v datových Terminálech. Často jsou stylizované jako ručně animované krátké filmy a hledají si je jen zvídaví hráči.
 
 **Prostorové vyprávění v otevřeném světě (Halo Infinite):** V posledním díle se podstatná část příběhu neodehrává ve filmových scénách, ale v holografických ozvěnách minulosti, které Chief se Zbraní nachází přímo na povrchu rozbitého prstence, a v desítkách audiozáznamů roztroušených po otevřeném světě; hráč tak šest chybějících měsíců dějin skládá sám, krok za krokem.
 

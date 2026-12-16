@@ -16,7 +16,7 @@ coverRange: "od Iluminátů po Helios"
 
 Těmito slovy promlouvá v prvním Deus Ex umělá inteligence Morpheus k JC Dentonovi – a právě v nich se skrývá celý vesmír Deus Ex.
 
-Zatímco Mass Effect řeší vesmírné civilizace a Fallout jaderný popel, Deus Ex je nejdůslednějším cyberpunkovým thrillerem v dějinách her. Není to příběh o neonových ulicích a punkové vzpouře (jako v Cyberpunk 2077). Je to mrazivá, hluboce intelektuální detektivka o globálních konspiracích, tajných společnostech, proměně lidské identity skrze kybernetické augmentace a o otázce, zda má lidstvo právo řídit vlastní evoluci, nebo zda je pouze loutkou v rukou neviditelných elit.
+Zatímco Mass Effect řeší vesmírné civilizace a Fallout jaderný popel, Deus Ex je nejdůslednějším cyberpunkovým thrillerem v dějinách her. Místo neonových ulic a punkové vzpoury (jako v Cyberpunk 2077) nabízí mrazivou intelektuální detektivku o globálních konspiracích, tajných společnostech, proměně lidské identity skrze kybernetické augmentace a o otázce, zda má lidstvo právo řídit vlastní evoluci, nebo zda je pouze loutkou v rukou neviditelných elit.
 
 Otevřeme si kroniku světa Deus Ex – od tajných společností osvícenské doby až po digitální apokalypsu 21. století.
 
@@ -335,9 +335,9 @@ Vzhledem k tomu, že Eidos Montreal po vydání Mankind Divided (2016) nedokonč
 
 **Design pohlcující simulace (Immersive Sim) a prostor jako morální volba:** Vyprávění v Deus Ex neprobíhá jen v cutscénách, ale přímo v architektuře úrovní. Každá budova má vchod pro střelce, větrací šachtu pro tichého infiltrátora, terminál pro hackera a kancelář pro manipulátora v rozhovoru. Způsob, jakým hráč prostorem projde (zda povraždí celou policejní stanici, nebo projde jako duch bez jediného výstřelu), přímo mění reakce postav v dialozích – kolegové i nepřátelé hráči jeho brutalitu či zdrženlivost vyčtou do očí.
 
-**Slídění v cizím soukromí (E-maily, kapesní sekretářky a noviny):** Klíčovým nositelem atmosféry je korporátní a osobní voyeurismus. Hráč hackuje počítače řadových úředníků, čte jejich banální stížnosti na srážky ze mzdy, milostné aféry, upomínky za Neuropozyne i přísně tajné rozkazy k likvidaci svědků. Velká globální konspirace je tak skládána z drobných, bolestně lidských střípků každodenní byrokracie.
+**Slídění v cizím soukromí (E-maily, kapesní sekretářky a noviny):** Atmosféru nese korporátní a osobní voyeurismus. Hráč hackuje počítače řadových úředníků, čte jejich banální stížnosti na srážky ze mzdy, milostné aféry, upomínky za Neuropozyne i přísně tajné rozkazy k likvidaci svědků. Velká globální konspirace je tak skládána z drobných, bolestně lidských střípků každodenní byrokracie.
 
-**Slovní souboje jako psychologické bossfighty (Social Boss Battles):** Unikátní prvek přinesený v Human Revolution. Nejdůležitější střety ve hře (např. s Davidem Sarifem, Billem Taggartem nebo Hughem Darrowem) se nevyhrávají zbraní, ale čtením mikroexpresí v tváři protivníka, sledováním jeho tepu a volbou správného psychologického tlaku (empatie, apel na ego, nebo konfrontace).
+**Slovní souboje jako psychologické bossfighty (Social Boss Battles):** Prvek, který do série přineslo Human Revolution. Nejdůležitější střety ve hře (např. s Davidem Sarifem, Billem Taggartem nebo Hughem Darrowem) se nevyhrávají zbraní, ale čtením mikroexpresí v tváři protivníka, sledováním jeho tepu a volbou správného psychologického tlaku (empatie, apel na ego, nebo konfrontace).
 
 **Vizuální symbolika Ikarova mýtu (Černo-zlatý kyber-renesanční styl):** Prequelové hry používají silný vizuální meta-jazyk. Kombinace černé a zlaté barvy spolu s renesančním oblečením postav a opakujícím se motivem Ikara letícího příliš blízko ke slunci vizuálně podtrhuje myšlenku, že lidstvo zažívá novou renesanci vědy, ale jeho vosková křídla (augmentace) se chystají roztéct v žáru vlastní pýchy.
 

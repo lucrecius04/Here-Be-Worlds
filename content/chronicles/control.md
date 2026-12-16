@@ -14,7 +14,7 @@ coverRange: "nic není jen předmět"
 
 *„Většina lidí žije v malém pokoji s vymalovanými stěnami a modlí se, aby se tapeta nikdy neodloupla.“*
 
-Do mramorové vstupní haly nenápadného betonového mrakodrapu na dolním Manhattanu vchází z rušné newyorské ulice zrzavá žena v kožené bundě. Jmenuje se Jesse Fadenová a posledních sedmnáct let strávila na útěku před stíny své minulosti. V budově je nepřirozené ticho. Na recepci nesedí žádný vrátný, bezpečnostní rámy nefungují a na dřevem obložených stěnách visí portréty přísných mužů v oblecích ze šedesátých let. Jesse nevede dovnitř žádná mapa ani policejní odznak, nýbrž tichý, nehmotný hlas v její vlastní hlavě, kterému od dětství říká Polaris. O pár chvil později potká v chodbě podivínského finského údržbáře Ahtiho, který jí s mopem v ruce lámanou angličtinou oznámí, že přišla na pracovní pohovor na místo jeho asistenta, a pošle ji k výtahu. Když Jesse otevře dveře ředitelské kanceláře v nejvyšším patře, najde na koberci mrtvolu ředitele se střelnou ránou ve spánku a u jeho ruky podivný černý revolver, který se před jejíma očima vlní jako živý kov. Jesse zbraň zvedne – a namísto smrti se ocitne v Astrální sféře, projde zkouškou a stane se novou Ředitelkou Federálního úřadu pro kontrolu.
+Do mramorové vstupní haly nenápadného betonového mrakodrapu na dolním Manhattanu vchází z rušné newyorské ulice zrzavá žena v kožené bundě. Jmenuje se Jesse Fadenová a posledních sedmnáct let strávila na útěku před stíny své minulosti. V budově je nepřirozené ticho. Na recepci nesedí žádný vrátný, bezpečnostní rámy nefungují a na dřevem obložených stěnách visí portréty přísných mužů v oblecích ze šedesátých let. Jesse nevede dovnitř žádná mapa ani policejní odznak, ale tichý, nehmotný hlas v její vlastní hlavě, kterému od dětství říká Polaris. O pár chvil později potká v chodbě podivínského finského údržbáře Ahtiho, který jí s mopem v ruce lámanou angličtinou oznámí, že přišla na pracovní pohovor na místo jeho asistenta, a pošle ji k výtahu. Když Jesse otevře dveře ředitelské kanceláře v nejvyšším patře, najde na koberci mrtvolu ředitele se střelnou ránou ve spánku a u jeho ruky podivný černý revolver, který se před jejíma očima vlní jako živý kov. Jesse zbraň zvedne. Namísto smrti se však ocitne v Astrální sféře, projde zkouškou a stane se novou Ředitelkou Federálního úřadu pro kontrolu.
 
 Takto se otevírá Control (2019, včetně rozšíření The Foundation a AWE z roku 2020), vrcholné paranormální akční dílo finského studia Remedy Entertainment pod vedením kreativního ředitele Sama Lakea a režiséra Mikaela Kasurinena. Hra přetavila prvky žánru New Weird, vládní konspirační teorie a internetové mýty typu SCP Foundation do chladného, kafkovsky absurdního světa, v němž se nepochopitelné kosmické hrůzy evidují pomocí psacích strojů, potrubní pošty a děrných štítků. Současně se Control stal úhelným kamenem tzv. Remedy Connected Universe – zastřešující sítě, která do jediného sdíleného světa pevně svázala osudy spisovatele Alana Wakea z městečka Bright Falls s tajnými archivy v New Yorku.
 
@@ -123,7 +123,7 @@ Zde se setkává s Bývalým (The Former) – obřím jednookým hmyzím netvore
 
 Rada jsou parazitičtí cizinci, kteří Nejstarší dům nestvořili, pouze se v něm usadili, zotročují si lidské Ředitele a zatajují před nimi klíčové informace. Když Rada v Základech zkusí s Jesse manipulovat a odepřít jí schopnosti, Jesse se jí otevřeně vzepře: porazí Marshallovou (o níž se ukáže, že už byla dávno mrtvá), opraví Hřebík s pomocí Bývalého a v duchu si zapíše, že až bude Nejstarší dům vyčištěn od Zvuku, dojde na účtování se samotnou Radou.
 
-Souběžně s tím v zapečetěném sektoru Vyšetřování (AWE) zlikviduje monstrum tvořené čistou temnotou a zvukem – bývalého doktora Emila Hartmana z městečka Bright Falls, kterého pohltila Temná přítomnost z jezera Cauldron Lake. Když je Hartman zničen, rozezní se na ovládacím pultu FBC po letech ticha poplašný alarm: monitorovací stanice v městečku Bright Falls ve státě Washington hlásí novou Událost změněného světa – událost datovanou několik let do budoucnosti.
+Souběžně s tím v zapečetěném sektoru Vyšetřování (AWE) zlikviduje monstrum tvořené čistou temnotou a zvukem – bývalého doktora Emila Hartmana z městečka Bright Falls, kterého pohltila Temná přítomnost z jezera Cauldron Lake. Když je Hartman zničen, rozezní se na ovládacím pultu FBC po letech ticha poplašný alarm. Monitorovací stanice v městečku Bright Falls ve státě Washington hlásí novou Událost změněného světa, datovanou několik let do budoucnosti.
 
 ## Epilog
 
@@ -225,7 +225,7 @@ Může si člověk uprostřed nepochopitelného vesmíru plného kosmických sil
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
-Svět stojí na institucionální aroganci a ztrátě lidskosti FBC v městečku Ordinary (2002). Prvotním hříchem nebylo to, že malé děti našly na skládce projektor, ale to, jak na tragédii zareagoval Úřad pod vedením Trenche, Darlinga a Marshallové: místo aby traumatizovaným sourozencům pomohli, unesli desetiletého Dylana, zavřeli ho jako pokusné zvíře do betonové cely, vymazali jeho dětství a současně v tajnosti sami lezli do zakázaného projektoru těžit z něj moc – čímž si z cizí dimenze přinesli Zvuk a ve vlastním sklepě si vychovali svého budoucího hrobníka.
+Svět stojí na institucionální aroganci a ztrátě lidskosti FBC v městečku Ordinary (2002). Prvotním hříchem nebylo to, že malé děti našly na skládce projektor, ale to, jak na tragédii zareagoval Úřad pod vedením Trenche, Darlinga a Marshallové. Místo aby traumatizovaným sourozencům pomohli, unesli desetiletého Dylana, zavřeli ho jako pokusné zvíře do betonové cely a vymazali jeho dětství. Současně v tajnosti sami lezli do zakázaného projektoru těžit z něj moc, čímž si z cizí dimenze přinesli Zvuk a ve vlastním sklepě si vychovali svého budoucího hrobníka.
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
@@ -253,7 +253,7 @@ Největší mezerou v příběhu je otázka, nakolik jsou Jesse Fadenová a jej�
 
 **Multimediální vrstvení (Live-action, loutky a vnitřní monolog):** Remedy kombinuje herní engine s hranými videi – nadšené vědecké přednášky doktora Darlinga (Matthew Porretta) na filmových pásech, znepokojivý dětský loutkový seriál Threshold Kids (pomocí něhož se Úřad neohrabaně pokoušel vysvětlit paranormální zákony malému Dylanovi) a průsvitné siluety ředitele Trenche na Horké lince. Samotná Jesse navíc vede uprostřed dialogů s lidmi tiché vnitřní rozhovory s Polaris (a tedy i s hráčem).
 
-**Architektura jako vypravěč stavu mysli:** Nejstarší dům fyzicky reaguje na příběh – chodby zamořené Zvukem jsou pokřivené, zalité krvavou rudou a rozbité do chaotických krychlí; jakmile Jesse uzel v místnosti očistí, stěny se s dunivým rachotem poskládají zpět do symetrického, dřevem a betonem obloženého brutalismu.
+**Architektura jako vypravěč stavu mysli:** Nejstarší dům fyzicky reaguje na příběh. Chodby zamořené Zvukem jsou pokřivené, zalité krvavou rudou a rozbité do chaotických krychlí. Jakmile Jesse uzel v místnosti očistí, stěny se s dunivým rachotem poskládají zpět do symetrického, dřevem a betonem obloženého brutalismu.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 

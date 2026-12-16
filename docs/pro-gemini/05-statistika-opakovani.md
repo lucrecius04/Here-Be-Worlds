@@ -49,16 +49,16 @@ v aspoň pěti.
 | Oddíl | Slovo | Ve kolika kronikách | Kde |
 | --- | --- | --- | --- |
 | Odkaz | triumfu, triumf, triumfem | 12 | Cyberpunk 2077, Death Stranding, Disco Elysium, Dishonored, Dragon Age, Horizon, Inscryption, Outer Wilds, Pathfinder, Silent Hill, SOMA, Xenoblade |
-| Úvodem | monumentální, monumentálním | 11 | BioShock, Death Stranding, Elden Ring, Halo, Pathfinder, Planescape: Torment, StarCraft, Zaklínač, Warcraft, Warhammer 40 000, Xenoblade |
-| 6. Co na vyprávění kritici a hráči vytýkají | geniálním, geniální, geniálně | 10 | BioShock, DOOM, Halo, Horizon, Inscryption, Outer Wilds, Planescape: Torment, SOMA, Zaklínač, XCOM |
-| Úvodem | hluboce, hlubokého, hluboko | 9 | Deus Ex, Disco Elysium, Hades, Halo, Horizon, Metro, Outer Wilds, Pentiment, XCOM |
 | Odkaz | souběžně | 9 | Assassin's Creed, BioShock, Control, Cyberpunk 2077, Death Stranding, Horizon, Zaklínač, Undertale, Xenoblade |
 | 4. Nosná mezera | nekonečném, nekonečných, nekoneční | 9 | Dark Souls, Halo, Mass Effect, NieR: Automata, Outer Wilds, Pentiment, Pillars of Eternity, Silent Hill, Tides of Numenera |
 | 6. Co na vyprávění kritici a hráči vytýkají | filozofické, filozofického, filozofickou | 9 | BioShock, Death Stranding, Disco Elysium, Elder Scrolls, Metro, NieR: Automata, Pathologic, Pillars of Eternity, Planescape: Torment |
+| 6. Co na vyprávění kritici a hráči vytýkají | geniálním, geniální, geniálně | 9 | BioShock, DOOM, Halo, Horizon, Outer Wilds, Planescape: Torment, SOMA, Zaklínač, XCOM |
 | 6. Co na vyprávění kritici a hráči vytýkají | politickou, politicky, politické | 9 | Deus Ex, Disco Elysium, Dragon Age, Halo, Metro, Pillars of Eternity, StarCraft, Zaklínač, Warhammer 40 000 |
 | Úvodem | nekonečné, nekonečnému, nekonečného | 8 | Bloodborne, Dishonored, Elden Ring, Hades, NieR: Automata, Path of Exile, Pathologic, Xenoblade |
+| Úvodem | monumentální, monumentálním | 8 | Death Stranding, Elden Ring, Halo, Planescape: Torment, StarCraft, Zaklínač, Warcraft, Xenoblade |
 | 5. Hlavní nástroje vyprávění | zrcadlo, zrcadlí, zrcadle | 8 | Dark Souls, Death Stranding, Diablo, Dishonored, Half-Life, Halo, Pathfinder, Pentiment |
 | 5. Hlavní nástroje vyprávění | vizuální, vizuálně | 8 | Deus Ex, Elden Ring, Half-Life, NieR: Automata, Outer Wilds, Pathfinder, Pentiment, Silent Hill |
+| Úvodem | hluboce, hlubokého, hluboko | 7 | Hades, Halo, Horizon, Metro, Outer Wilds, Pentiment, XCOM |
 | 2. Prvotní hřích | roviny, rovině | 7 | Diablo, Disco Elysium, DOOM, Inscryption, Silent Hill, StarCraft, XCOM |
 | 3. Hlavní zvrat a jak přepisuje předchozí děj | politický, politickým, politickou | 7 | Cyberpunk 2077, Disco Elysium, Dishonored, Mass Effect, Pathologic, StarCraft, Zaklínač |
 | 6. Co na vyprávění kritici a hráči vytýkají | extrémní, extrémně | 7 | Bloodborne, Pathfinder, Planescape: Torment, SOMA, Undertale, Warhammer 40 000, XCOM |
@@ -67,8 +67,8 @@ v aspoň pěti.
 | 3. Hlavní zvrat a jak přepisuje předchozí děj | zásadními, zásadních, zásadní | 6 | Deus Ex, Diablo, Dishonored, Elden Ring, Fallout, Half-Life |
 | 5. Hlavní nástroje vyprávění | hluboké, hluboká, hluboký | 6 | Fallout, Halo, Metro, Outer Wilds, Path of Exile, XCOM |
 | Úvodem | filozofická, filozofických, filozofickou | 5 | BioShock, NieR: Automata, Pathfinder, Planescape: Torment, Tides of Numenera |
-| Úvodem | zrcadlově, zrcadla, zrcadlem | 5 | BioShock, Disco Elysium, Elden Ring, Silent Hill, Tides of Numenera |
-| Úvodem | mrazivá, mrazivým, mrazivém | 5 | Deus Ex, Elder Scrolls, Halo, Inscryption, SOMA |
+| Úvodem | zrcadlově, zrcadla, zrcadlí | 5 | BioShock, Disco Elysium, Elden Ring, Silent Hill, Tides of Numenera |
+| Úvodem | mrazivou, mrazivým, mrazivém | 5 | Deus Ex, Elder Scrolls, Halo, Inscryption, SOMA |
 | Úvodem | politicky, politický, politické | 5 | Dragon Age, Fallout, Pathfinder, Pathologic, Zaklínač |
 | Odkaz | dramatickou, dramaticky, dramatických | 5 | Assassin's Creed, Death Stranding, Disco Elysium, Pillars of Eternity, Undertale |
 | Odkaz | zároveň | 5 | Assassin's Creed, Bloodborne, Dragon Age, StarCraft, Tides of Numenera |
@@ -77,8 +77,6 @@ v aspoň pěti.
 | 5. Hlavní nástroje vyprávění | filozofický, filozofické, filozofických | 5 | Cyberpunk 2077, Dragon Age, Path of Exile, Pathologic, Planescape: Torment |
 | 5. Hlavní nástroje vyprávění | nespolehlivý, nespolehliví, nespolehlivého | 5 | Diablo, Dragon Age, Elder Scrolls, Half-Life, Tides of Numenera |
 | 6. Co na vyprávění kritici a hráči vytýkají | výrazným, výrazně, výraznými | 5 | Baldur's Gate, Dishonored, Mass Effect, Path of Exile, Planescape: Torment |
-| 6. Co na vyprávění kritici a hráči vytýkají | zásadní, zásadně, zásadních | 5 | Bloodborne, Cyberpunk 2077, Dragon Age, Mass Effect, Pathologic |
-| 6. Co na vyprávění kritici a hráči vytýkají | naprosté, naprostá, naprosto | 5 | Half-Life, Halo, Mass Effect, NieR: Automata, Path of Exile |
 | 6. Co na vyprávění kritici a hráči vytýkají | drtivá, drtivě, drtivého | 5 | Metro, Tides of Numenera, Warhammer 40 000, XCOM, Xenoblade |
 | Úvodem | kultovním, kultovní | 4 | Metro, Planescape: Torment, Undertale, XCOM |
 | Odkaz | kultovního | 4 | BioShock, Control, Metro, Tides of Numenera |
@@ -92,7 +90,8 @@ v aspoň pěti.
 | 4. Nosná mezera | hluboce, hlubokých, hlubokého | 4 | Metro, Tides of Numenera, XCOM, Xenoblade |
 | 5. Hlavní nástroje vyprávění | geniálně, geniální | 4 | BioShock, Bloodborne, Pathfinder, SOMA |
 | 6. Co na vyprávění kritici a hráči vytýkají | nekonečně, nekonečná, nekonečnými | 4 | Assassin's Creed, Diablo, Tides of Numenera, XCOM |
-| 6. Co na vyprávění kritici a hráči vytýkají | hluboký, hluboce, hlubokou | 4 | BioShock, Elder Scrolls, Half-Life, Tides of Numenera |
+| 6. Co na vyprávění kritici a hráči vytýkají | zásadní, zásadně, zásadních | 4 | Bloodborne, Cyberpunk 2077, Dragon Age, Mass Effect |
+| 6. Co na vyprávění kritici a hráči vytýkají | naprosté, naprostá, naprosto | 4 | Half-Life, Halo, NieR: Automata, Path of Exile |
 | Úvodem | klíčových, klíčového | 3 | Assassin's Creed, Bloodborne, Warcraft |
 | Úvodem | propast, propasti | 3 | Baldur's Gate, Pathfinder, Undertale |
 | Úvodem | naprostého, naprosté | 3 | Disco Elysium, Inscryption, Metro |
@@ -105,12 +104,11 @@ v aspoň pěti.
 | 4. Nosná mezera | výrazná, výrazně | 3 | Baldur's Gate, Mass Effect, Pathologic |
 | 4. Nosná mezera | paradox, paradoxu | 3 | BioShock, NieR: Automata, Pathfinder |
 | 4. Nosná mezera | mrazivě, mrazivou, mrazivá | 3 | Mass Effect, Zaklínač, Warhammer 40 000 |
-| 5. Hlavní nástroje vyprávění | mrazivého, mrazivým | 3 | Control, Path of Exile, SOMA |
 | 5. Hlavní nástroje vyprávění | nekonečnou, nekonečný | 3 | Dark Souls, Disco Elysium, Warhammer 40 000 |
-| 5. Hlavní nástroje vyprávění | mistrně | 3 | Diablo, Half-Life, Path of Exile |
 | 5. Hlavní nástroje vyprávění | ozvěnami, ozvěny, ozvěna | 3 | Half-Life, Tides of Numenera, Warcraft |
 | 5. Hlavní nástroje vyprávění | propasti, propastí | 3 | Pathfinder, Silent Hill, SOMA |
 | 6. Co na vyprávění kritici a hráči vytýkají | fascinující | 3 | DOOM, StarCraft, Warhammer 40 000 |
+| 6. Co na vyprávění kritici a hráči vytýkají | hluboce, hlubokou | 3 | Elder Scrolls, Half-Life, Tides of Numenera |
 
 ## 3. Sledované obraty v dlouhých textech
 
@@ -118,22 +116,22 @@ v aspoň pěti.
 | --- | --- | --- | --- | --- |
 | v jadru | 3 | 0 | 4 | Kronika Halo (2) |
 | nejde jen o | 1 | 0 | 0 | Esej Pod lhostejnými hvězdami (1) |
-| neni to jen | 0 | 0 | 2 | Kronika Horizon (1) |
+| neni to jen | 0 | 0 | 1 | Kronika Horizon (1) |
 | neni jen | 6 | 0 | 3 | Kronika Pathologic (2) |
-| a prave | 32 | 2 | 14 | Esej Křehká hranice svobodné vůle (5) |
-| prave proto | 20 | 1 | 6 | Esej Křehká hranice svobodné vůle (3) |
+| a prave | 28 | 2 | 11 | Esej Křehká hranice svobodné vůle (5) |
+| prave proto | 15 | 1 | 4 | Esej Křehká hranice svobodné vůle (3) |
 | jinymi slovy | 0 | 0 | 0 | – |
 | jako by | 3 | 0 | 4 | Teoretické zázemí (2) |
 | svym zpusobem | 0 | 0 | 0 | – |
 | v podstate | 0 | 0 | 4 | Kronika Elder Scrolls (1) |
 | do jiste miry | 0 | 0 | 0 | – |
-| nejen | 10 | 1 | 16 | Kronika Disco Elysium (2) |
+| nejen | 10 | 1 | 15 | Kronika Disco Elysium (2) |
 | hraje klicovou roli | 1 | 0 | 0 | Esej Netvor v zrcadle (1) |
-| stava se | 16 | 0 | 6 | Esej Logo nad troskami (3) |
+| stava se | 12 | 0 | 5 | Esej Logo nad troskami (3) |
 | tim spis | 0 | 0 | 0 | – |
 | nikoli jako | 3 | 0 | 0 | Esej Nákaza s vlastní vůlí (1) |
-| ne jako | 5 | 1 | 2 | Kronika Path of Exile (1) |
-| ale jako | 4 | 0 | 9 | Kronika Assassin's Creed (1) |
+| ne jako | 5 | 1 | 1 | Kronika Tides of Numenera (1) |
+| ale jako | 4 | 0 | 8 | Kronika Assassin's Creed (1) |
 | v tom spociva | 1 | 0 | 0 | Esej Kopie bez originálu (1) |
 | tady je | 2 | 0 | 0 | Esej Na mrtvole boha (1) |
 | o to vic | 0 | 0 | 0 | – |
