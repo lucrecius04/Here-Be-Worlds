@@ -56,3 +56,7 @@ Antigravity je agentní editor od Googlu s vlastním prohlížečem. Hodí se je
 3. Kdyby sáhl do jiných souborů, vrať je příkazem `git checkout -- .` (mimo složku `vystupy/`).
 
 Gems pro osobní účty skončily: od 17. 11. 2026 jsou jen ke čtení a 17. 12. 2026 zmizí. Nahrazují je Skills.
+
+## Dávka 2: krátké texty
+
+Zadání `zadani/davka-2-kratke-texty.md`. Přílohy skládá `npx tsx scripts/gemini-batch-texts.ts` do `bundles/gemini/davka-2-kratke-texty/`: `ZADANI.md`, `texty-svetu.md` (texty k redakci a podklady s fakty), `archetypy.md` a `statistika-opakovani.md`. Pošli do nového chatu se Skillem.

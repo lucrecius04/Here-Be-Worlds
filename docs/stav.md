@@ -8,7 +8,7 @@ Naposledy aktualizováno: 2026-12-16.
 
 - **Dávka 1 (posouzení webu) je hotová a zapracovaná**, vyhodnocení v Claude Docs „Dávka 1 od Gemini — vyhodnocení posouzení webu“ (https://claude.ai/artifact/ScEtWp5K49pWnnRdf7Qc3P), co se změnilo je v CLAUDE.md (oddíl Estetika, „Dávka 1 od Gemini“).
 - **Čeká na majitele:** adresa pro „Raději e-mailem?“ pod Kontaktem (`CONTACT_EMAIL` v `src/lib/site-config.ts`).
-- **Další:** dávka 2, redakce krátkých textů (jádra, upoutávky, otázky, teze; do ní patří i spoilery v Hlavním tajemství všech 43 světů a druhý odstavec pod tezí archetypu). Zadání `docs/pro-gemini/zadani/davka-2-kratke-texty.md` ještě napsat.
+- **Dávka 2** (redakce krátkých textů: jádra, upoutávky, spoilery v Hlavním tajemství, úvody archetypů) připravená 2026-12-16: zadání `docs/pro-gemini/zadani/davka-2-kratke-texty.md`, přílohy skládá `npx tsx scripts/gemini-batch-texts.ts` do `bundles/gemini/davka-2-kratke-texty/` (texty světů s podklady z triády, rysů a úvodu kroniky, archetypy, statistika opakování). Gemini odpovídá ve dvou krocích: nejdřív forma a tři ukázky, po schválení tabulky. Odpověď Claude ověří proti kronikám a předloží majiteli v Claude Docs.
 - **Nezměněno úmyslně:** filtr Prvotní hřích, Ústřední dilema a Hlavní tajemství v atlasu dál počítá hlavní i hraniční typ (otázka „Které světy stojí na krvi?“ = 8 světů); Galerie to teď ukazuje u počtu typu („7 světů a 1 hraničně“).
 
 ## Stavba webu (rozbor 2026-12-14, Claude Docs „Stavba celého webu — rozbor a návrhy“, https://claude.ai/artifact/HixqC5FqDE4WNyAjz2j6U8)
