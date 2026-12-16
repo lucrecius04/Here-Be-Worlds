@@ -87,9 +87,9 @@ export type Legend = {
 
 export const WRECK_BANDS: Array<{ id: WreckMark['band']; label: LocalizedString; note: LocalizedString }> = [
   { id: 'myth', label: { cs: 'Mýtický čas', en: 'Mythic time' }, note: { cs: 'Zatopená svatyně', en: 'Sunken shrine' } },
-  { id: 'pradavno', label: { cs: 'Pradávno', en: 'In deep time' }, note: { cs: 'Víc než 10 000 let před přítomností hry', en: 'Over 10,000 years before the game' } },
-  { id: 'davno', label: { cs: 'Dávno', en: 'Long ago' }, note: { cs: '100 až 10 000 let před přítomností hry', en: '100 to 10,000 years before the game' } },
-  { id: 'nedavno', label: { cs: 'Nedávno', en: 'Recently' }, note: { cs: 'Do sta let před přítomností hry', en: 'Within a century before the game' } },
+  { id: 'pradavno', label: { cs: 'Pradávno', en: 'In deep time' }, note: { cs: 'Víc než 10 000 let před přítomností světa', en: 'Over 10,000 years before the world’s present' } },
+  { id: 'davno', label: { cs: 'Dávno', en: 'Long ago' }, note: { cs: '100 až 10 000 let před přítomností světa', en: '100 to 10,000 years before the world’s present' } },
+  { id: 'nedavno', label: { cs: 'Nedávno', en: 'Recently' }, note: { cs: 'Do sta let před přítomností světa', en: 'Within a century before the world’s present' } },
 ];
 
 export type LensRegion = { id: string; title: LocalizedString; short?: LocalizedString; light: string; dark: string; count: number };
@@ -734,7 +734,7 @@ export function LensNote({ lens, island: i, locale, at, frame, themes, current, 
   } else if (lens === 'vraky') {
     body = i.wrecks.length ? (
       <>
-        <p className="sc-note__sub">{cs ? 'Od nejstaršího záznamu · před přítomností hry' : 'Oldest record first · before the game’s present'}</p>
+        <p className="sc-note__sub">{cs ? 'Od nejstaršího záznamu · před přítomností světa' : 'Oldest record first · before the world’s present'}</p>
         <ol className="sc-note__wrecks">
           {i.wrecks.map((w) => (
             <li key={w.key} style={tone(w.band)}>

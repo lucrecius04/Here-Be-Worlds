@@ -41,6 +41,35 @@ describe('mapa známých světů (sea-chart)', () => {
     expect(clash).toEqual([]);
   });
 
+  it('blízcí příbuzní leží u sebe: aspoň 60 % tří nejbližších příbuzných mezi šesti nejbližšími ostrovy', async () => {
+    // Mapa skládá polohy z indexu příbuznosti (t-SNE, kraje, příšery); kalibrace 2026-12-16: 67 %, stará mapa 58 %.
+    const { kinPublished } = await import('./kin-worlds');
+    const { kinshipRanking } = await import('./compare');
+    const W = kinPublished.filter((w) => positions[w.id]);
+    const d = (a: string, b: string) => Math.hypot(positions[a][0] - positions[b][0], positions[a][1] - positions[b][1]);
+    let hits = 0;
+    let total = 0;
+    for (const w of W) {
+      const near = W.filter((o) => o !== w).sort((a, b) => d(w.id, a.id) - d(w.id, b.id)).slice(0, 6);
+      for (const k of kinshipRanking(w, W, 3)) {
+        total += 1;
+        if (near.includes(k.world)) hits += 1;
+      }
+    }
+    expect(hits / total).toBeGreaterThanOrEqual(0.6);
+  });
+
+  it('světy jedné příšery leží blízko sebe (nejvýš 320 jednotek mapy)', async () => {
+    const legends = (await import('../../data/meta/sea-legends.json')).default as { legends: Array<{ id: string; worlds: string[] }> };
+    for (const l of legends.legends) {
+      const ws = l.worlds.filter((id) => positions[id]);
+      for (let a = 0; a < ws.length; a += 1) for (let b = a + 1; b < ws.length; b += 1) {
+        const dist = Math.hypot(positions[ws[a]][0] - positions[ws[b]][0], positions[ws[a]][1] - positions[ws[b]][1]);
+        expect(dist, `${l.id}: ${ws[a]} × ${ws[b]}`).toBeLessThanOrEqual(320);
+      }
+    }
+  });
+
   it('každý dosah světa má velikost ostrova', () => {
     const known = new Set(['Location', 'City', 'Region', 'Continent', 'World', 'Star system', 'Galaxy', 'Multiverse and planes']);
     for (const w of published) expect(known.has(scopeKey(w.metadata.spatialScope.en)), w.metadata.spatialScope.en).toBe(true);

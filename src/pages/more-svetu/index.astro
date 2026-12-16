@@ -146,17 +146,25 @@ const legends = (legendData.legends as LegendRaw[])
     // dvojice (od 2026-12-04) leží v hustším moři: menší odstup od ostrovů a jiných příšer, aby zůstala u svých
     // ostrovů; trojice mají odstupy beze změny (jejich místa schválil majitel)
     const pair = trio.length === 2;
-    const margin = pair ? 30 : 46;
+    const margin = pair ? 42 : 52; // 2026-12-16: kresba tvora je široká asi 50 jednotek, dřív ležela přes sousední ostrov
     const spacing = pair ? 115 : 150;
     const clearance = (x: number, y: number) =>
       Math.min(
         ...islands.map((i) => Math.hypot(x - i.x, y - i.y) - (i.arch ? i.r * 1.36 : i.r) - depthReach(i.depth, i.myth)),
         ...legendPlaced.map((p) => (Math.hypot(x - p.x, y - p.y) * margin) / spacing),
       );
-    const free = (x: number, y: number) =>
+    // místa, kam příšera nesmí nikdy, ani když volné moře není: kartuše, legenda, růžice a „zde budou světy“
+    const zone = (x: number, y: number) =>
       x > 90 && x < CHART_W - 90 && y > 80 && y < CHART_H - 80 &&
+      !(x < 480 && y > CHART_H - 260) &&
+      !(x > CHART_W - 340 && y > CHART_H - 150) &&
+      Math.hypot(x - chart.rose[0], y - chart.rose[1]) > 130 &&
+      Math.hypot(x - chart.empty[0], y - chart.empty[1]) > 110;
+    const free = (x: number, y: number) =>
+      zone(x, y) &&
       islands.every((i) => Math.hypot(x - i.x, y - i.y) > (i.arch ? i.r * 1.36 : i.r) + depthReach(i.depth, i.myth) + margin) &&
-      islands.every((i) => !(Math.abs(x - i.x) < (pair ? Math.max(80, (i.title.cs ?? i.title.en).length * 4.8 + 30) : 80) && y > i.y && y - i.y < i.r + (pair ? 75 : 60))) &&
+      // jméno pod ostrovem podle jeho skutečné délky (2026-12-16: dřív u trojic pevně 80 a kruhy příšer ležely přes jména)
+      islands.every((i) => !(Math.abs(x - i.x) < Math.max(80, (i.title.cs ?? i.title.en).length * 4.8 + 30) && y > i.y && y - i.y < i.r + (pair ? 75 : 60))) &&
       legendPlaced.every((p) => Math.hypot(x - p.x, y - p.y) > spacing) &&
       regions.every((r) => !(Math.abs(x - r.x) < 150 && Math.abs(y - r.y) < 40));
     let at = { x: Math.round(cx), y: Math.round(cy) };
@@ -175,7 +183,7 @@ const legends = (legendData.legends as LegendRaw[])
           found = true;
           break search;
         }
-        if (x > 90 && x < CHART_W - 90 && y > 80 && y < CHART_H - 80) {
+        if (zone(x, y)) {
           const c = clearance(x, y);
           if (c > best.c) best = { x, y, c };
         }

@@ -34,6 +34,21 @@ export type FxFog = {
 };
 /** Mořský proud (pohled Proudy): jeden úsek mezi dvěma ostrovy s tématem. */
 export type FxFlow = { id: string; pts: Pt[] };
+
+/** Vzdálenost každého ostrova k nejbližšímu sousedovi (střed od středu), spočítaná jednou pro danou sadu ostrovů. */
+const nearestCache = new WeakMap<object, Map<string, number>>();
+function nearestOf(islands: Array<{ id: string; x: number; y: number }>): Map<string, number> {
+  const hit = nearestCache.get(islands);
+  if (hit) return hit;
+  const out = new Map<string, number>();
+  for (const a of islands) {
+    let d = Infinity;
+    for (const b of islands) if (b !== a) d = Math.min(d, Math.hypot(a.x - b.x, a.y - b.y));
+    out.set(a.id, d);
+  }
+  nearestCache.set(islands, out);
+  return out;
+}
 export type FxIsland = {
   id: string;
   x: number;
@@ -481,8 +496,11 @@ export function createFx(
     const viewH = (f.w * f.height) / f.width;
     // buňka má na obrazovce aspoň 104 px (na telefonu méně, aby se sousedé nepřekrývali)
     const minPx = Math.max(58, Math.min(104, f.width * 0.16));
+    const near = nearestOf(islands);
     islands.forEach((i, idx) => {
-      const w = Math.max(i.r * 2.5 + 30, minPx * u);
+      /* v hustých shlucích se buňka zmenší, aby se mraky sousedů nesléva a nepřekrývaly jim jména
+         (2026-12-16, rozbor Moře světů): nejvýš o kus víc než vzdálenost k nejbližšímu ostrovu */
+      const w = Math.min(Math.max(i.r * 2.5 + 30, minPx * u), Math.max(i.r * 2.2 + 14, (near.get(i.id) ?? Infinity) * 1.02));
       if (i.x + w < f.x || i.x - w > f.x + f.w || i.y + w < f.y || i.y - w * 1.2 > f.y + viewH) return;
       const seed = seeds.get(i.id) ?? 0;
       quiet = lit ? !lit.has(i.id) : false;

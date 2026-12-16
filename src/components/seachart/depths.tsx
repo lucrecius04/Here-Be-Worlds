@@ -108,13 +108,13 @@ type WreckNoteProps = {
 };
 
 /** Okno u vraku: jméno události, kdy se stala, výňatek z kroniky, odkazy. Šipky projdou vraky ostrova po řadě. */
-/** Jak dlouho před přítomností hry se to stalo, slovy pro okno vraku. */
+/** Jak dlouho před přítomností světa se to stalo, slovy pro okno vraku. */
 function sinceText(w: WreckMark, locale: Locale): string {
   const cs = locale === 'cs';
   if (w.myth) return cs ? 'Mýtický čas, mimo letopočet' : 'Mythic time, outside any calendar';
   const age = t(w.age, locale);
   if (/^(datum neuvedeno|bez data|date not given|undated)$/i.test(age)) return cs ? 'Kronika neuvádí' : 'Not given in the chronicle';
-  if (/^0(\s|$)/.test(age)) return cs ? 'V přítomnosti hry' : 'In the game’s present';
+  if (/^0(\s|$)/.test(age)) return cs ? 'V přítomnosti světa' : 'In the world’s present';
   return age;
 }
 
@@ -161,7 +161,7 @@ export function WreckNote({ island: i, wreck: w, locale, base, at, frame, island
         </button>
       </p>
       <h2 className="sc-note__title">{w.title}</h2>
-      {/* kdy se to stalo a jak dlouho to bylo před přítomností hry, každé na svém řádku se štítkem
+      {/* kdy se to stalo a jak dlouho to bylo před přítomností světa, každé na svém řádku se štítkem
           (2026-11-30, majitel: dřív dvě čísla vedle sebe bez vysvětlení) */}
       <dl className="sc-wnote__when">
         {w.when !== w.title && !/^před\s/i.test(w.when) ? (
@@ -171,7 +171,7 @@ export function WreckNote({ island: i, wreck: w, locale, base, at, frame, island
           </div>
         ) : null}
         <div>
-          <dt>{w.myth ? (cs ? 'Doba' : 'Time') : cs ? 'Před přítomností hry' : 'Before the game’s present'}</dt>
+          <dt>{w.myth ? (cs ? 'Doba' : 'Time') : cs ? 'Před přítomností světa' : 'Before the world’s present'}</dt>
           <dd>{sinceText(w, locale)}</dd>
         </div>
       </dl>

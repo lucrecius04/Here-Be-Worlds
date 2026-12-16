@@ -184,8 +184,59 @@ function Ship() {
 
 type Note = { key: string; text: { cs: string; en: string }; x: number; y: number; anchor: 'start' | 'middle' | 'end'; to: [number, number]; from: [number, number] };
 
-/** Kam poznámky patří: do prázdného moře, s vlasovou linkou k věci, kterou vysvětlují. */
-function notesFor(byId: Map<string, HomeSeaIsland>): Note[] {
+/** Kam poznámky patří: do prázdného moře, s vlasovou linkou k věci, kterou vysvětlují. Místo se hledá kolem cíle
+ *  (2026-12-16 po přepočtu Moře: dřív stály poznámky na pevných souřadnicích a po přepočtu ležely přes ostrovy a jména). */
+function notesFor(
+  byId: Map<string, HomeSeaIsland>,
+  names: Map<string, { x: number; y: number }>,
+  regions: HomeSeaData['regions'],
+  marks: Array<[number, number]>,
+  locale: Locale,
+): Note[] {
+  const FS = 16;
+  const islands = [...byId.values()];
+  const taken: Box[] = regions.map((r) => {
+    const lines = locale === 'cs' ? r.linesCs : r.linesEn;
+    const w = Math.max(...lines.map((l) => l.length)) * REGION * 0.86;
+    const h = lines.length * REGION * 1.25;
+    return [r.x - w / 2, r.y - h / 2, r.x + w / 2, r.y + h / 2];
+  });
+  for (const i of islands) {
+    const n = names.get(i.id);
+    if (!n) continue;
+    const w = t(i.title, locale).length * NAME * 0.5;
+    taken.push([n.x - w / 2, n.y - NAME, n.x + w / 2, n.y + NAME * 0.3]);
+  }
+  for (const [mx, my] of marks) taken.push([mx - 40, my - 30, mx + 60, my + 12]);
+  const clear = (b: Box) =>
+    b[0] > VB.x + 18 && b[2] < VB.x + VB.w - 18 && b[1] > VB.y + 14 && b[3] < VB.y + VB.h - 14 &&
+    !taken.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) &&
+    islands.every((i) => {
+      const rr = (i.arch ? i.r * 1.32 : i.r) + depthReach(i.depth, i.myth) + 4;
+      const cx = Math.max(b[0], Math.min(b[2], i.x));
+      const cy = Math.max(b[1], Math.min(b[3], i.y));
+      return Math.hypot(i.x - cx, i.y - cy) > rr;
+    });
+  const place = (key: string, text: { cs: string; en: string }, to: [number, number]): Note | null => {
+    const lines = text[locale === 'cs' ? 'cs' : 'en'].split('\n');
+    const w = Math.max(...lines.map((l) => l.length)) * FS * 0.46;
+    const h = lines.length * FS * 1.25;
+    for (let d = 40; d < 520; d += 14) {
+      for (let k = 0; k < 24; k += 1) {
+        const a = (k / 24) * Math.PI * 2;
+        const cx = to[0] + Math.cos(a) * d;
+        const cy = to[1] + Math.sin(a) * d * 0.8;
+        const box: Box = [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
+        if (!clear(box)) continue;
+        taken.push(box);
+        // vlasová linka od bližšího okraje poznámky k cíli
+        const fromX = to[0] < box[0] ? box[0] - 6 : to[0] > box[2] ? box[2] + 6 : cx;
+        const fromY = to[1] < box[1] ? box[1] - 4 : to[1] > box[3] ? box[3] + 2 : cy;
+        return { key, text, x: fx(box[0]), y: fx(box[1] + FS * 0.95), anchor: 'start', from: [fx(fromX), fx(fromY)], to };
+      }
+    }
+    return null;
+  };
   const out: Note[] = [];
   const shore = (id: string, angle: number, extra = 3) => {
     const i = byId.get(id);
@@ -193,35 +244,23 @@ function notesFor(byId: Map<string, HomeSeaIsland>): Note[] {
     const rr = (i.arch ? i.r * 1.3 : i.r * 0.98) + extra;
     return [fx(i.x + Math.cos(angle) * rr), fx(i.y + Math.sin(angle) * rr)] as [number, number];
   };
-  // ostrov = svět: u Resident Evil na východním okraji moře
+  // ostrov = svět: u Resident Evil
   const re = shore('resident-evil', Math.PI * 0.42, 4);
-  if (re) out.push({ key: 'island', text: { cs: 'Každý ostrov je jeden herní svět.', en: 'Every island is one game world.' }, x: 1506, y: 640, anchor: 'end', from: [1452, 622], to: re });
+  const n1 = re ? place('island', { cs: 'Každý ostrov je jeden herní svět.', en: 'Every island is one game world.' }, re) : null;
+  if (n1) out.push(n1);
   // příbuznost = blízkost: Elden Ring a Dark Souls, sourozenci
   const er = byId.get('elden-ring');
   const ds = byId.get('dark-souls');
-  if (er && ds)
-    out.push({
-      key: 'kin',
-      text: { cs: 'Čím jsou si světy příbuznější\npodobou i povahou, tím blíž leží.', en: 'The closer two worlds are\nin look and nature, the nearer they lie.' },
-      x: 112,
-      y: 688,
-      anchor: 'start',
-      from: [128, 676],
-      to: [fx((er.x + ds.x) / 2 - 18), fx((er.y + ds.y) / 2 + 8)],
-    });
+  if (er && ds) {
+    const n2 = place('kin', { cs: 'Čím jsou si světy příbuznější\npodobou i povahou, tím blíž leží.', en: 'The closer two worlds are\nin look and nature, the nearer they lie.' }, [fx((er.x + ds.x) / 2), fx((er.y + ds.y) / 2)]);
+    if (n2) out.push(n2);
+  }
   // linky hloubky = paměť světa: Warhammer 40 000 (paměť přes deset tisíc let)
   const wh = byId.get('warhammer-40k');
   if (wh) {
     const reach = wh.r + depthReach(wh.depth, wh.myth);
-    out.push({
-      key: 'depth',
-      text: { cs: 'Linky kolem břehu: jak hluboko sahá paměť světa.', en: 'Lines around the shore: how deep a world’s memory runs.' },
-      x: 132,
-      y: 132,
-      anchor: 'start',
-      from: [360, 142],
-      to: [fx(wh.x - reach * 0.66), fx(wh.y - reach * 0.7)],
-    });
+    const n3 = place('depth', { cs: 'Linky kolem břehu: jak hluboko sahá paměť světa.', en: 'Lines around the shore: how deep a world’s memory runs.' }, [fx(wh.x - reach * 0.66), fx(wh.y - reach * 0.7)]);
+    if (n3) out.push(n3);
   }
   return out;
 }
@@ -314,7 +353,6 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
     [islands, mounted],
   );
   const names = useMemo(() => (mounted ? placeNames(islands, shapes, regions, locale) : new Map<string, { x: number; y: number }>()), [islands, shapes, regions, locale, mounted]);
-  const notes = useMemo(() => (mounted ? notesFor(byId) : []), [byId, mounted]);
   // moře mělčích ostrovů přes moře hlubších, aby se linky sousedů nekřížily
   const seaOrder = useMemo(() => [...islands].sort((a, b) => b.depth - a.depth || Number(b.myth) - Number(a.myth)), [islands]);
   const geo = useMemo(() => islands.map((i) => ({ id: i.id, x: i.x, y: i.y, r: i.r, arch: i.arch })), [islands]);
@@ -340,6 +378,10 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
         })
         .filter((b): b is { id: string; x: number; y: number; angle: number } => Boolean(b)),
     [newIds, geo, byId, beacon],
+  );
+  const notes = useMemo(
+    () => (mounted ? notesFor(byId, names, regions, [...buoys.map((b) => [b.x, b.y] as [number, number]), ...(beacon ? [[beacon.x, beacon.y] as [number, number]] : [])], locale) : []),
+    [byId, names, regions, buoys, beacon, locale, mounted],
   );
 
   const voyageId = shownVoyage ?? dailyVoyage ?? null;

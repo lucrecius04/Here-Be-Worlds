@@ -464,11 +464,17 @@ export const Islands = memo(function Islands({ islands, shapes, styles, toned, f
                 }
               }}
             >
-              {/* vržený stín na moře na jihovýchod (tři vrstvy do ztracena); jinak ostrov kreslený jako dřív */}
-              <path d={sh.coast} className="sc-cast" transform="translate(8 10.5)" />
-              <path d={sh.coast} className="sc-cast" transform="translate(5.2 6.8)" />
-              <path d={sh.coast} className="sc-cast" transform="translate(2.6 3.4)" />
-              <path d={sh.coast} className="sc-shade" transform="translate(0.9 1.1)" />
+              {/* vržený stín na moře na jihovýchod (tři vrstvy do ztracena); jinak ostrov kreslený jako dřív.
+                  Stín a obrys stínu pobřeží jen opakují (<use>) cestu z <defs> (2026-12-16: stránka měla každé pobřeží
+                  pětkrát, přes 650 kB HTML); barvu a tah dědí z <use>, cesta v defs žádné nemá */}
+              <defs>
+                <path id={`sc-coast-${i.id}`} d={sh.coast} />
+              </defs>
+              <use href={`#sc-coast-${i.id}`} className="sc-cast" transform="translate(8 10.5)" />
+              <use href={`#sc-coast-${i.id}`} className="sc-cast" transform="translate(5.2 6.8)" />
+              <use href={`#sc-coast-${i.id}`} className="sc-cast" transform="translate(2.6 3.4)" />
+              <use href={`#sc-coast-${i.id}`} className="sc-shade" transform="translate(0.9 1.1)" />
+              {/* pevnina sama zůstává cestou: má tah stálé tloušťky (vector-effect se do <use> nedědí) */}
               <path d={sh.coast} className="sc-land" />
               <circle cx={i.x} cy={i.y} r={i.r * (i.arch ? 1.35 : 1.05) + 8} className="sc-hit" />
             </g>
@@ -716,7 +722,11 @@ function SceneView({
             {page.motto.world && byId.get(page.motto.world) ? (
               // zdroj motta vede na kroniku: „Kronika Pláže“ sama o sobě čtenáři nic neřekne
               <a href={withBase(base, `/worlds/${page.motto.world}/?view=chronicle`)}>
-                {page.motto.source} · {t(byId.get(page.motto.world)!.title, locale)}
+                {(() => {
+                  // „Kronika Xenoblade · Xenoblade“: jméno světa, které už stojí v názvu kroniky, se neopakuje
+                  const world = t(byId.get(page.motto.world)!.title, locale);
+                  return page.motto.source.toLocaleLowerCase(locale).includes(world.toLocaleLowerCase(locale)) ? page.motto.source : `${page.motto.source} · ${world}`;
+                })()}
               </a>
             ) : (
               page.motto.source
@@ -1219,26 +1229,6 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     const pseudo = { id: `proud:${current}`, stops: currentStops };
     return voyageLegs(pseudo, islands, harbourPlan(islands, [pseudo]));
   }, [currentStops, current, islands]);
-  /* nejdelší úsek proudu nese jeho jméno */
-  const currentLabelLeg = useMemo(() => {
-    let best = -1;
-    let len = 0;
-    currentLegs.forEach((leg, k) => {
-      const d = Math.hypot(leg.pts[leg.pts.length - 1][0] - leg.pts[0][0], leg.pts[leg.pts.length - 1][1] - leg.pts[0][1]);
-      if (d > len) {
-        len = d;
-        best = k;
-      }
-    });
-    return best;
-  }, [currentLegs]);
-  /* popisek proudu vždy zleva doprava, aby nestál hlavou dolů */
-  const currentLabelD = useMemo(() => {
-    const leg = currentLegs[currentLabelLeg];
-    if (!leg) return '';
-    const pts = leg.pts[0][0] <= leg.pts[leg.pts.length - 1][0] ? leg.pts : [...leg.pts].reverse();
-    return `M${pts.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join('L')}`;
-  }, [currentLegs, currentLabelLeg]);
   /* šipky proudu podél úseků trasy (proud nese loď) */
   useEffect(() => {
     if (!legs.length) {
@@ -1357,6 +1347,14 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     const prevFree = Math.max(0.45, 1 - (prevL + prevR) / Math.max(1, size.w));
     if (v.w * prevFree < CHART_W * 0.98) return; // přiblíženo: karta ani nápověda mapě nevadí
     // byla vidět celá mapa: celá mapa do volné části rámu vedle panelu, po zavření zpět přes celý rám
+    if (legend && !voyage && padLeft > 0) {
+      /* velká nápověda: mapa vedle ní na celou výšku rámu (2026-12-16, rozbor Moře světů: dřív se zmenšila
+         na šířku volné části a nad ní i pod ní zůstal prázdný stůl); do stran ji jde posunout */
+      const w = Math.min(maxViewW(), (CHART_H / aspect) * 1.02);
+      const free = freeFrac();
+      flyTo(clamp({ x: CHART_W / 2 - w * (padLeft / Math.max(1, size.w) + free / 2), y: 0, w }));
+      return;
+    }
     flyTo(padLeft + padRight > 0 ? clamp({ x: 0, y: 0, w: maxViewW() }) : clamp(fitAll()));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [padLeft, padRight]);
@@ -3080,39 +3078,153 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         boxes.push([b.x - bw / 2, b.y - 19 * k, b.x + bw / 2, b.y + 4 * k]);
       }
     }
+    // pohled Kompas: růžice u ostrovů (míry jako paintCompass) zabírají místo, jméno se jim vyhne (2026-12-16)
+    if (lens === 'kompas') {
+      for (const i of islands) {
+        if (sceneSet && !sceneSet.has(i.id)) continue;
+        const sh = shapes.get(i.id);
+        if (!sh) continue;
+        const R = Math.max(Math.min(15, Math.max(9, i.r * 0.4)), 13 * upp);
+        const dx = sh.compass[0] - i.x;
+        const dy = sh.compass[1] - i.y;
+        const d = Math.hypot(dx, dy) || 1;
+        const cx = sh.compass[0] + (dx / d) * R * 1.15;
+        const cy = sh.compass[1] + (dy / d) * R * 1.15;
+        boxes.push([cx - R * 1.05, cy - R * 1.6, cx + R * 1.05, cy + R * 1.05]);
+      }
+    }
     const regionBoxes = regions.map((r) => {
       const lines = locale === 'cs' ? r.linesCs : r.linesEn;
       const w = Math.max(...lines.map((l) => l.length)) * REGION_FONT * (0.72 + REGION_TRACK);
       const h = lines.length * REGION_FONT * 1.25;
       return [r.x - w / 2, r.y - h / 2, r.x + w / 2, r.y + h / 2] as [number, number, number, number];
     });
-    const out: Array<{ i: Island; x: number; y: number; strong: boolean }> = [];
+    const out: Array<{ i: Island; x: number; y: number; strong: boolean; anchor: 'middle' | 'start' | 'end'; below: boolean }> = [];
     const visible = (x: number, y: number) => x > drawn.x - 40 && x < drawn.x + layerW * drawn.u + 40 && y > drawn.y - 40 && y < drawn.y + layerH * drawn.u + 40;
+    type Box = [number, number, number, number];
+    const overlaps = (a: Box, b: Box) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+    // cizí ostrov pod jménem (náhradní místo nad ostrovem nebo vedle něj nesmí ležet přes jiný ostrov)
+    const overIsland = (b: Box, own: string) =>
+      islands.some((o) => {
+        if (o.id === own) return false;
+        const rr = o.r * (o.arch ? 1.25 : 0.95);
+        const cx = Math.max(b[0], Math.min(b[2], o.x));
+        const cy = Math.max(b[1], Math.min(b[3], o.y));
+        return Math.hypot(o.x - cx, o.y - cy) < rr;
+      });
+    // jména krajů jsou vidět jen v pohledu Ostrovy, jinde místo nezabírají
+    const regionsCount = !lensOn && upp > 0.75;
     for (const i of order) {
       if (!visible(i.x, i.y)) continue;
       const title = t(i.title, locale);
       const w = title.length * nameSize * 0.5;
       const sh = shapes.get(i.id)!;
-      const y = sh.foot + nameSize * 1.25;
-      const box: [number, number, number, number] = [i.x - w / 2 - 2 * upp, y - nameSize, i.x + w / 2 + 2 * upp, y + nameSize * 0.3];
       // ostrovy scény plavby mají jméno vždy (na telefonu se jinak nevešlo a štítek důkazu visel bez jména)
       const must = i.id === selected || i.id === hovered || i.id === stopId || Boolean(sceneSet?.has(i.id));
       const kinOfSel = Boolean(sel?.kin.some((k) => k.id === i.id));
-      const hit = (b: [number, number, number, number]) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1];
-      // jména krajů jsou vidět jen v pohledu Ostrovy, jinde místo nezabírají
-      if (!must && (boxes.some(hit) || (!lensOn && !kinOfSel && upp > 0.75 && regionBoxes.some(hit)))) continue;
-      // na velmi vzdáleném pohledu (telefon) jen jména, která se dají přečíst kolem velkých ostrovů
-      if (!must && i.r / upp < 7) continue;
-      boxes.push(box);
-      out.push({
-        i,
-        x: i.x,
-        y,
-        strong: must || Boolean(sel?.kin.some((k) => k.id === i.id)),
-      });
+      // na velmi vzdáleném pohledu (telefon) jen jména, která se dají přečíst kolem ostrovů aspoň střední velikosti
+      if (!must && i.r / upp < 5) continue;
+      /* Místa pro jméno (2026-12-16, rozbor Moře světů): pod ostrovem, nad ním, vpravo a vlevo od něj; dřív jen pod
+         ostrovem, a když tam stálo jméno kraje, ostrov zůstal bez jména (Dishonored, Disco Elysium, Tides of Numenera). */
+      const top = i.y - i.r * (i.arch ? 1.3 : 1.02);
+      const side = i.r * (i.arch ? 1.3 : 1.05) + 5 * upp;
+      const yMid = i.y + nameSize * 0.35;
+      const spots: Array<{ x: number; y: number; anchor: 'middle' | 'start' | 'end'; box: Box; below: boolean }> = [
+        { x: i.x, y: sh.foot + nameSize * 1.25, anchor: 'middle', below: true, box: [i.x - w / 2 - 2 * upp, sh.foot + nameSize * 0.25, i.x + w / 2 + 2 * upp, sh.foot + nameSize * 1.55] },
+        { x: i.x, y: top - nameSize * 0.45, anchor: 'middle', below: false, box: [i.x - w / 2 - 2 * upp, top - nameSize * 1.45, i.x + w / 2 + 2 * upp, top - nameSize * 0.15] },
+        { x: i.x + side, y: yMid, anchor: 'start', below: false, box: [i.x + side - 2 * upp, yMid - nameSize, i.x + side + w + 2 * upp, yMid + nameSize * 0.3] },
+        { x: i.x - side, y: yMid, anchor: 'end', below: false, box: [i.x - side - w - 2 * upp, yMid - nameSize, i.x - side + 2 * upp, yMid + nameSize * 0.3] },
+      ];
+      let spot = spots[0];
+      if (!must) {
+        const free = (b: Box, withRegions: boolean) => !boxes.some((x) => overlaps(b, x)) && !(withRegions && regionsCount && !kinOfSel && regionBoxes.some((x) => overlaps(b, x)));
+        // místo bez jiného jména, jména kraje i cizího ostrova; nakonec pod ostrovem i přes kraj ostrova souseda
+        // (jako dřív), ale nikdy přes jméno kraje: na malé mapě se jméno raději nenapíše
+        const found = spots.find((sp) => free(sp.box, true) && !overIsland(sp.box, i.id)) ?? (free(spots[0].box, true) ? spots[0] : null);
+        if (!found) continue;
+        spot = found;
+      }
+      boxes.push(spot.box);
+      out.push({ i, x: spot.x, y: spot.y, anchor: spot.anchor, below: spot.below, strong: must || kinOfSel });
     }
     return out;
   }, [islands, selected, hovered, stopId, sel, focusIds, regions, locale, drawn, layerW, layerH, nameSize, upp, shapes, lensOn, charting, lens, activeTrail, buoys, buoyPx, sceneSet]);
+
+  /* Jméno mořského proudu (2026-12-16, rozbor Moře světů): na nejdelším úseku, kde nepřekryje jméno ostrova ani
+     ostrov; dřív leželo vždy na nejdelším úseku a přes jména. Když se nevejde nikam, jméno proudu nese legenda. */
+  const currentLabel = useMemo(() => {
+    if (lens !== 'proudy' || !currentTheme || !currentLegs.length) return null;
+    const text = `${locale === 'cs' ? 'proud' : 'current'} · ${t(currentTheme.label, locale).toLocaleLowerCase(locale)}`;
+    const lift = Math.max(18 * upp, Math.max(14, 26 * upp) * 0.6 + 6 * upp);
+    // jména ztlumených ostrovů (bez tématu) smí proud i jeho jméno přejít, jména ostrovů proudu ne
+    const nameBoxes = names
+      .filter((n) => !focusIds || focusIds.has(n.i.id))
+      .map((n) => {
+        const w = t(n.i.title, locale).length * nameSize * 0.5;
+        const x0 = n.anchor === 'start' ? n.x : n.anchor === 'end' ? n.x - w : n.x - w / 2;
+        return [x0, n.y - nameSize, x0 + w, n.y + nameSize * 0.3] as [number, number, number, number];
+      });
+    // celý proud jako jedna čára (úseky jdou za sebou); jméno smí ležet kdekoli na ní, i přes přístav
+    const whole: Array<[number, number]> = [];
+    for (const leg of currentLegs) for (const q of leg.pts) {
+      const last = whole[whole.length - 1];
+      if (!last || Math.hypot(last[0] - q[0], last[1] - q[1]) > 0.01) whole.push([q[0], q[1]]);
+    }
+    let best: { d: string; at: number; side: 1 | -1; fs: number } | null = null;
+    // dlouhé jméno („humor, ironie, nadsázka“) se zkusí i menším písmem
+    for (const fs of [16 * upp, 13 * upp]) {
+    const need = text.length * fs * 0.52;
+    for (const raw of [whole, [...whole].reverse()]) {
+      const cum = [0];
+      for (let k = 1; k < raw.length; k += 1) cum.push(cum[k - 1] + Math.hypot(raw[k][0] - raw[k - 1][0], raw[k][1] - raw[k - 1][1]));
+      const len = cum[cum.length - 1];
+      if (len < need * 1.08) break;
+      const at = (dist: number): [number, number, number, number] => {
+        let k = 1;
+        while (k < cum.length - 1 && cum[k] < dist) k += 1;
+        const seg = cum[k] - cum[k - 1] || 1;
+        const f = (dist - cum[k - 1]) / seg;
+        const tx = (raw[k][0] - raw[k - 1][0]) / seg;
+        const ty = (raw[k][1] - raw[k - 1][1]) / seg;
+        return [raw[k - 1][0] + (raw[k][0] - raw[k - 1][0]) * f, raw[k - 1][1] + (raw[k][1] - raw[k - 1][1]) * f, tx, ty];
+      };
+      const fits = (mid: number, side: 1 | -1) => {
+        const a = at(mid - need / 2);
+        const b = at(mid + need / 2);
+        // písmo jen zleva doprava a po čáře bez ostrých zatáček (jinak by stálo hlavou dolů nebo se lámalo)
+        if (b[0] - a[0] < need * 0.7) return false;
+        for (let dist = mid - need / 2; dist <= mid + need / 2; dist += fs * 0.45) {
+          const [x, y, tx, ty] = at(dist);
+          if (tx < 0.2) return false;
+          // nad proudem (side 1) leží účaří o „lift“ výš, pod proudem o lift + výšku písma níž
+          const off = side === 1 ? lift : -(lift * 0.55 + fs * 0.7);
+          const cx = x + ty * off;
+          const cy = y - tx * off - fs * 0.3;
+          const rr = fs * 0.55;
+          if (nameBoxes.some((bx) => cx + rr > bx[0] && cx - rr < bx[2] && cy + rr > bx[1] && cy - rr < bx[3])) return false;
+          if (islands.some((i) => Math.hypot(i.x - cx, i.y - cy) < i.r * (i.arch ? 1.3 : 1.02) + rr)) return false;
+        }
+        return true;
+      };
+      // od středu proudu k jeho koncům
+      const step = fs;
+      search: for (let off = 0; off < len / 2; off += step) {
+        for (const mid of off ? [len / 2 - off, len / 2 + off] : [len / 2]) {
+          if (mid - need / 2 < 0 || mid + need / 2 > len) continue;
+          for (const side of [1, -1] as const) {
+            if (fits(mid, side)) {
+              best = { d: `M${raw.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join('L')}`, at: mid / len, side, fs };
+              break search;
+            }
+          }
+        }
+      }
+      if (best) break;
+    }
+    if (best) break;
+    }
+    return best ? { d: best.d, text, fs: best.fs, dy: best.side === 1 ? -lift : lift * 0.55 + best.fs * 0.7, at: best.at } : null;
+  }, [lens, currentTheme, currentLegs, locale, upp, names, nameSize, islands, focusIds]);
 
   /* Rytá poznámka u břehu (2026-12-04, majitel): při velkém přiblížení se pod jménem ostrova vypíše drobně profil
      archetypu a jádro světa, jako poznámky na starých mapách. Jen na čisté mapě (Ostrovy, mimo plavbu), jen u
@@ -3124,7 +3236,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     const per = narrow ? 24 : 30; // znaků na řádek jádra
     const placed: Array<[number, number, number, number]> = names.map((n) => {
       const w = t(n.i.title, locale).length * nameSize * 0.5;
-      return [n.x - w / 2, n.y - nameSize, n.x + w / 2, n.y + nameSize * 0.3];
+      const x0 = n.anchor === 'start' ? n.x : n.anchor === 'end' ? n.x - w : n.x - w / 2;
+      return [x0, n.y - nameSize, x0 + w, n.y + nameSize * 0.3];
     });
     const wrap = (text: string) => {
       const lines: string[] = [];
@@ -3141,7 +3254,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     const out: Array<{ id: string; x: number; y: number; kicker: string; lines: string[] }> = [];
     for (const n of names) {
       const i = n.i;
-      if (i.id === selected || i.r / upp < (narrow ? 62 : 86) || (focusIds && !focusIds.has(i.id))) continue;
+      if (!n.below || i.id === selected || i.r / upp < (narrow ? 62 : 86) || (focusIds && !focusIds.has(i.id))) continue;
       const lines = wrap(t(i.core, locale));
       if (lines.length > 5) continue;
       const kicker = t(i.genre, locale);
@@ -3630,7 +3743,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             <rect x={70} y={818} width={348} height={118} className="sc-cartouche__box sc-cartouche__box--in" />
             <text x={244} y={862} className="sc-cartouche__title">
               Here{' '}
-              <tspan fontStyle="italic" fontWeight="500">
+              <tspan fontWeight="400">
                 Be
               </tspan>{' '}
               Worlds
@@ -3704,12 +3817,12 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
           {lensOn && lens === 'vraky' ? <WreckMarks islands={sceneIslands} upp={upp} band={keyHover ?? only} open={wreckOpen} island={note} /> : null}
           {lensOn && lens === 'prisery' ? <LegendMarks legends={legends} byId={byId} upp={upp} active={tale} hover={taleHover ?? keyHover} locale={locale} /> : null}
           {/* jméno mořského proudu na jeho nejdelším úseku (proud sám kreslí plátno) */}
-          {lens === 'proudy' && currentTheme && currentLabelLeg >= 0 ? (
+          {currentLabel ? (
             <g className="sc-current" aria-hidden="true">
-              <path id="sc-current-label" d={currentLabelD} className="sc-current__guide" />
-              <text className="sc-current__name" style={{ fontSize: 16 * upp }} dy={-Math.max(18 * upp, Math.max(14, 26 * upp) * 0.6 + 6 * upp)}>
-                <textPath href="#sc-current-label" startOffset="50%" textAnchor="middle">
-                  {locale === 'cs' ? 'proud' : 'current'} · {t(currentTheme.label, locale).toLocaleLowerCase(locale)}
+              <path id="sc-current-label" d={currentLabel.d} className="sc-current__guide" />
+              <text className="sc-current__name" style={{ fontSize: currentLabel.fs }} dy={currentLabel.dy}>
+                <textPath href="#sc-current-label" startOffset={`${Math.round(currentLabel.at * 100)}%`} textAnchor="middle">
+                  {currentLabel.text}
                 </textPath>
               </text>
             </g>
@@ -3772,7 +3885,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                 x={n.x}
                 y={n.y}
                 className={`sc-name${n.strong ? ' is-strong' : ''}${focusIds && !focusIds.has(n.i.id) ? ' is-dim' : ''}${emergingSet.has(n.i.id) ? (emergeFrom ? ' is-emerging is-rising' : ' is-emerging') : ''}`}
-                style={{ strokeWidth: 3.2 * upp }}
+                style={{ strokeWidth: 3.2 * upp, textAnchor: n.anchor }}
               >
                 {t(n.i.title, locale)}
               </text>

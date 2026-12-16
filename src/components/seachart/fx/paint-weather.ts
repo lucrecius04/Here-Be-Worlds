@@ -193,14 +193,17 @@ const fog = (p: Pen, c: Cell) => {
 const sun = (p: Pen, c: Cell) => {
   const { i, seed, u, w, top, den, time } = c;
   const cx = i.x;
-  const hue = p.hue(i.overcast ? 'zatazeno' : 'jasno');
+  // tón ostrova nese hodnotu (u slunce za mraky olivově šedý), slunce samo je vždy zlaté: dřív bylo u slunce za mraky
+  // šedé i s paprsky a vypadalo jako přeháňka (2026-12-16, rozbor Moře světů)
+  const tone = p.hue(i.overcast ? 'zatazeno' : 'jasno');
+  const hue = p.hue('jasno');
   const bright = p.pen(hue, 1);
   const soft = p.pen(hue, 2);
   // slunce za mraky (Vyhlídka 2): slunce jen proráží těžký šedý mrak:
   // méně záře, paprsky jen zpod mraku, horní půlka slunce schovaná (2026-12-02, majitel)
   const gloom = i.overcast ? 1 : 0;
   // teplé světlo rozlité přes ostrov (o něco střídmější než dřív, aby jasno nepůsobilo bezstarostně)
-  p.stamp(p.washOf(hue, 0.55), cx - 0.04 * w, i.y - 0.12 * w, w * 1.15, w * 0.95, (p.dark ? 0.42 : 0.6) * (1 - 0.35 * gloom));
+  p.stamp(p.washOf(tone, 0.55), cx - 0.04 * w, i.y - 0.12 * w, w * 1.15, w * 0.95, (p.dark ? 0.42 : 0.6) * (1 - 0.35 * gloom));
   // slunce za okrajem oblaku vlevo nahoře: dýchá (záře a paprsky se pomalu nadouvají), občas se rozzáří;
   // paprsky se velmi pomalu otáčejí a střídavě slábnou
   const sx = cx - 0.26 * w;

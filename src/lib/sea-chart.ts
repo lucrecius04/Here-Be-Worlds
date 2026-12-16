@@ -101,16 +101,29 @@ function ring(cx: number, cy: number, r: number, prof: ReturnType<typeof profile
 /** Uzavřená hladká křivka (Catmull-Rom → kubické Bézierovy) přes body. */
 function smoothPath(pts: Array<[number, number]>): string {
   const n = pts.length;
-  const f = (v: number) => Math.round(v * 10) / 10;
-  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+  // Body na desetiny jednotky jako dřív, zapsané relativně k předchozímu bodu („c“): stejný tvar, kratší text
+  // (2026-12-16: pobřeží a linky hloubky tvořily většinu HTML Moře světů). Rozdíly se počítají ze zaokrouhlených
+  // bodů, takže se chyba nesčítá.
+  const f = (v: number) => Math.round(v * 10);
+  const num = (tenths: number, lead: boolean) => {
+    const v = tenths / 10;
+    const txt = Number.isInteger(v) ? String(v) : String(v).replace(/^(-?)0\./, '$1.');
+    return lead || txt.startsWith('-') ? txt : ` ${txt}`;
+  };
+  let px = f(pts[0][0]);
+  let py = f(pts[0][1]);
+  let d = `M${num(px, true)}${num(py, false)}`;
   for (let i = 0; i < n; i += 1) {
     const p0 = pts[(i - 1 + n) % n];
     const p1 = pts[i];
     const p2 = pts[(i + 1) % n];
     const p3 = pts[(i + 2) % n];
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    d += `C${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(p2[0])} ${f(p2[1])}`;
+    const c1 = [f(p1[0] + (p2[0] - p0[0]) / 6), f(p1[1] + (p2[1] - p0[1]) / 6)];
+    const c2 = [f(p2[0] - (p3[0] - p1[0]) / 6), f(p2[1] - (p3[1] - p1[1]) / 6)];
+    const e = [f(p2[0]), f(p2[1])];
+    d += `c${num(c1[0] - px, true)}${num(c1[1] - py, false)}${num(c2[0] - px, false)}${num(c2[1] - py, false)}${num(e[0] - px, false)}${num(e[1] - py, false)}`;
+    px = e[0];
+    py = e[1];
   }
   return `${d}Z`;
 }

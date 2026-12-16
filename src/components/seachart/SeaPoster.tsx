@@ -170,7 +170,7 @@ export default function SeaPoster({ islands, regions, rose, empty, stamp, url }:
         <rect x={70} y={818} width={348} height={118} className="sc-cartouche__box sc-cartouche__box--in" />
         <text x={244} y={862} className="sc-cartouche__title">
           Here{' '}
-          <tspan fontStyle="italic" fontWeight="500">
+          <tspan fontWeight="400">
             Be
           </tspan>{' '}
           Worlds

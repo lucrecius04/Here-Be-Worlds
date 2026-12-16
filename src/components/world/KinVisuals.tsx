@@ -61,6 +61,52 @@ function SeaSvg({ sea, selfId, base, className }: { sea: SeaView; selfId: string
     () => new Map(sea.islands.map((i) => [i.id, islandShape(i.id, i.x, i.y, i.r, i.arch)])),
     [sea],
   );
+  /* Jména bez překryvů (2026-12-16: u vzdálených příbuzných ukazuje výřez skoro celé Moře a jména se slévala):
+     svět a jeho příbuzní pod ostrovem, a když tam už jméno stojí, nad ostrovem; okolní ostrovy jen tam, kde nic
+     nepřekryjí. */
+  const labels = useMemo(() => {
+    type B = readonly [number, number, number, number];
+    const hit = (bx: B, list: B[]) => list.some((o) => bx[0] < o[2] && bx[2] > o[0] && bx[1] < o[3] && bx[3] > o[1]);
+    type Anchor = 'middle' | 'start' | 'end';
+    const boxAt = (i: SeaView['islands'][number], size: number, yy: number, xx = i.x, anchor: Anchor = 'middle'): B => {
+      const len = t(i.title, locale).length * size * 0.58;
+      const x0 = anchor === 'start' ? xx : anchor === 'end' ? xx - len : xx - len / 2;
+      return [x0, yy - size, x0 + len, yy + size * 0.3];
+    };
+    const taken: B[] = [];
+    const kinY = new Map<string, { x: number; y: number; anchor: Anchor }>();
+    for (const i of sea.islands.filter((o) => o.rank !== null).sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))) {
+      const size = fs * (i.id === selfId ? 1.3 : 1.08);
+      const reach = i.r * (i.arch ? 1.3 : 1.05);
+      const spots: Array<{ x: number; y: number; anchor: Anchor }> = [
+        { x: i.x, y: shapes.get(i.id)!.foot + fs * 1.4, anchor: 'middle' },
+        { x: i.x, y: i.y - reach - fs * 0.45, anchor: 'middle' },
+        { x: i.x - reach - fs * 0.4, y: i.y + size * 0.35, anchor: 'end' },
+        { x: i.x + reach + fs * 0.4, y: i.y + size * 0.35, anchor: 'start' },
+      ];
+      const land = (bx: B) =>
+        sea.islands.some((o) => {
+          if (o.id === i.id) return false;
+          const rr = o.r * (o.arch ? 1.25 : 0.95);
+          const cx = Math.max(bx[0], Math.min(bx[2], o.x));
+          const cy = Math.max(bx[1], Math.min(bx[3], o.y));
+          return Math.hypot(o.x - cx, o.y - cy) < rr;
+        });
+      const box = (sp: (typeof spots)[number]) => boxAt(i, size, sp.y, sp.x, sp.anchor);
+      const pick = spots.find((sp) => !hit(box(sp), taken) && !land(box(sp))) ?? spots.find((sp) => !hit(box(sp), taken)) ?? spots[0];
+      taken.push(box(pick));
+      kinY.set(i.id, pick);
+    }
+    const other = new Set<string>();
+    for (const i of [...sea.islands].filter((o) => o.rank === null).sort((a, b) => b.r - a.r)) {
+      if (!(i.x > x + w * 0.05 && i.x < x + w * 0.95 && shapes.get(i.id)!.foot + fs * 1.3 < y + h)) continue;
+      const bx = boxAt(i, fs * 0.8, shapes.get(i.id)!.foot + fs * 1.05);
+      if (hit(bx, taken)) continue;
+      taken.push(bx);
+      other.add(i.id);
+    }
+    return { kinY, other };
+  }, [sea, shapes, fs, locale, selfId, x, y, w, h]);
   return (
       <svg className={className} viewBox={`${x} ${y} ${w} ${h}`} role="group" aria-label={uiT('world.islandOnSea', locale)}>
         <rect className="kin-sea__water" x={x} y={y} width={w} height={h} />
@@ -70,7 +116,7 @@ function SeaSvg({ sea, selfId, base, className }: { sea: SeaView; selfId: string
             <a key={i.id} href={withBase(base, `/worlds/${i.id}/`)} className="kin-sea__other" style={hue(i.accent, 'hue')}>
               <title>{t(i.title, locale)}</title>
               <path d={shapes.get(i.id)!.coast} />
-              {i.x > x + w * 0.05 && i.x < x + w * 0.95 && shapes.get(i.id)!.foot + fs * 1.3 < y + h ? (
+              {labels.other.has(i.id) ? (
                 <text x={i.x} y={shapes.get(i.id)!.foot + fs * 1.05} style={{ fontSize: fs * 0.8 }} textAnchor="middle">
                   {t(i.title, locale)}
                 </text>
@@ -88,7 +134,7 @@ function SeaSvg({ sea, selfId, base, className }: { sea: SeaView; selfId: string
             const body = (
               <>
                 <path d={shapes.get(i.id)!.coast} />
-                <text x={i.x} y={shapes.get(i.id)!.foot + fs * 1.4} style={{ fontSize: fs * (self ? 1.3 : 1.08) }} textAnchor="middle">
+                <text x={labels.kinY.get(i.id)?.x ?? i.x} y={labels.kinY.get(i.id)?.y ?? shapes.get(i.id)!.foot + fs * 1.4} style={{ fontSize: fs * (self ? 1.3 : 1.08) }} textAnchor={labels.kinY.get(i.id)?.anchor ?? 'middle'}>
                   {t(i.title, locale)}
                 </text>
               </>

@@ -8,10 +8,18 @@ Naposledy aktualizováno: 2026-12-16.
 
 Hotové dávky A (hlavní navigace, Prozkoumat, hlavička na telefonu, Zpět nahoru), B (přístupnost), C (Dál v atlasu, plánek na titulní straně) a D (404, sitemap, canonical, titulky, lehčí hlavička a patička). Zbývá:
 - **Při překladu do angličtiny:** rozdělit `i18n.ts` po jazycích (dnes 47 kB s oběma jazyky na každé stránce), anglická verze na vlastních adresách `/en/…` se správným `lang` a `hreflang`, sjednotit adresy do češtiny (`/svety/`, `/srovnani/`, `/archetypy/<id>/`…) se starými přesměrovanými (majitel: až později).
-- **Moře světů lehčí:** HTML má 1,8 MB (337 kB po kompresi); pobřeží by se dalo počítat až v prohlížeči jako na titulní straně. Před prací přečíst `docs/mapa-pohledy-a-grafika.md`.
+- **Moře světů lehčí:** po rozboru Moře (2026-12-16) HTML 1,88 → asi 1,0 MB (pobřeží jednou v `<defs>`, stín přes `<use>`, cesty relativně). Dál by šlo kreslit linky hloubky až v prohlížeči (dnes asi polovina zbylého HTML) a zeštíhlit vlastnosti ostrovů (asi 360 kB). Před prací přečíst `docs/mapa-pohledy-a-grafika.md`.
 - **Drobné cíle pro prst** v hustých mřížkách (tečky na Mapě souřadnic, Archetypech, v Poetice a atlasu) axe dál hlásí; vedle nich je vždy seznam nebo list, takže jde o vědomou výjimku. Pokud se bude chtít úplná čistota, zvětšit dotykovou plochu kolem teček.
 - **Starý náhled** `/putovani/navrh/<slug>/` (náhled neschválené eseje, `noindex`) zůstává; `/putovani/navrh-obrazku/` a `/navrh-hvezdne-mapy/` smazané 2026-12-16.
 - **robots.txt** začne platit až s vlastní doménou; do té doby mapu webu ohlásit přímo v Google Search Console (patří k registraci webu níž).
+
+## Moře světů (rozbor 2026-12-16, Claude Docs „Moře světů — rozbor a návrhy“, https://claude.ai/artifact/4ATECvg8iqf3U1o7oagSCS)
+
+Hotové dávky A, B, C, E a F podle odpovědí majitele (popis v CLAUDE.md u Moře). Otevřené:
+- **Přepočtená mapa:** sci-fi leží na východě (dřív na severu); kraje drží pohromadě o něco líp než dřív, ale Horor zůstává rozptýlený (Silent Hill, SOMA, Bloodborne a Resident Evil mají příbuzné jinde). Nejvzdálenější příbuzní, které 2D mapa nespojí: Zaklínač a Fallout, Warhammer a Path of Exile, Xenoblade a Diablo. Kdyby majitel chtěl sci-fi zase nahoře, jde to vynutit za cenu asi devíti párů příbuzných.
+- **Začátek úvodní plavby** ukazuje dál celou mapu vedle deníku (nad ní a pod ní pruh stolu): na celou výšku by se z mapy uřízla asi třetina do stran. Velká nápověda mapu na celou výšku má.
+- **Výřez Moře na stránce světa** u světa s velmi vzdáleným příbuzným (Zaklínač a Fallout) ukazuje skoro celou mapu a jména příbuzných se tlačí (jméno se už vyhýbá jiným jménům a ostrovům, kde to jde).
+- **Zmapované světy pod mapou** zůstaly ve staré podobě se štítky (majitel: „takto to stačí“).
 
 ## Jednotnost vzhledu celého webu (rozbor 2026-12-16, Claude Docs „Celý web — rozbor jednotnosti vzhledu“, https://claude.ai/artifact/2AB5VhsA3NBb5ux5GJhmeu)
 
