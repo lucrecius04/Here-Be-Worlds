@@ -65,5 +65,5 @@ Jádra Mass Effectu a Outer Wilds majitel považuje za dobrá, jak jsou („Gala
 
 1. Nejdřív si přečti celý soubor textů jednoho druhu pod sebou (všech 43 jader) a všimni si, co se opakuje.
 2. Navrhni pro daný druh textu formu: jak dlouhý, co musí obsahovat, čím začíná, čím končí. Ukaž ji na třech světech.
-3. Teprve po schválení formy navrhuj úpravy ostatních textů. U textů, které jsou dobré, napiš „beze změny“.
-4. Fakta ověřuj v kronice; nic nepřidávej z vlastních znalostí o hrách.
+3. Teprve po schválení formy navrhuj úpravy ostatních textů. Krátký text smíš podle schválené formy přestavět celý. Do tabulky dávej jen změny; dobré texty vypiš na konec jedním řádkem jako „beze změny“.
+4. Fakta ber jen z podkladů dávky; nic nepřidávej z vlastních znalostí o hrách. Chybí-li konkrétní detail, nech v návrhu místo „[doplní Claude z kroniky: …]“.

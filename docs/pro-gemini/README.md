@@ -10,8 +10,8 @@ Zadání a rozhodnutí jsou v Claude Docs „Zadání pro Gemini — posouzení 
 
 | Soubor | Co v něm je | Jak vzniká |
 | --- | --- | --- |
-| `AUDIT_CONTEXT.md` | **Soubor pro Skill:** soubory 00–04 v jednom | `npm run gemini` |
-| `00-pokyny-gemu.md` | Hlavička Skillu: kdo je Gemini, jak spolupracujeme, co platí vždy | ručně |
+| `SKILL.md` | **Jádro Skillu:** kdo je Gemini, role, jak spolupracujeme, co platí vždy | ručně |
+| `AUDIT_CONTEXT.md` | **Příloha Skillu:** soubory 01–04 v jednom | `npm run gemini` |
 | `01-pravidla.md` | Role, zásady, slovník atlasu a tvar odevzdávky | ručně |
 | `02-mapa-webu.md` | Všechny stránky, co na nich je a odkud se berou texty | ručně, po větší změně webu upravit |
 | `03-pojmy-a-kategorie.md` | Pojmy z Vysvětlivek, archetypy, souřadnice, charakter, typy triád, kruhy poetiky a témata | `npm run gemini` |
@@ -27,13 +27,13 @@ Dávky (snímky stránek, rejstřík krátkých textů, kusy dlouhých textů) s
 ### Jednou na začátku
 
 1. V aplikaci Gemini (https://gemini.google.com) založ Skill **Here Be Worlds – Auditor**.
-2. Vlož do něj obsah souboru `AUDIT_CONTEXT.md`.
-3. Kdyby Skill unesl jen krátké pokyny, vlož do něj `00-pokyny-gemu.md` a `AUDIT_CONTEXT.md` přikládej do chatu jako soubor.
+2. Do hlavních instrukcí vlož `SKILL.md`.
+3. Jako přílohu (referenční soubor) přidej `AUDIT_CONTEXT.md`. Kdyby Skill přílohy neuměl, přikládej `AUDIT_CONTEXT.md` do každého chatu dávky.
 
 ### Po větší změně webu nebo textů
 
 1. Spusť `npm run gemini`.
-2. Ve Skillu vyměň obsah za nový `AUDIT_CONTEXT.md`.
+2. Ve Skillu vyměň přílohu za nový `AUDIT_CONTEXT.md`. `SKILL.md` se mění jen výjimečně.
 
 ### Každá dávka
 

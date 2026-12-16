@@ -5,8 +5,8 @@
  *   03-pojmy-a-kategorie.md  – pojmy a kategorie atlasu tak, jak je čtenář potká (z Vysvětlivek a dat)
  *   05-statistika-opakovani.md – kde se slova a obraty opakují tak hustě, že to čtenář postřehne
  *
- * a nakonec `AUDIT_CONTEXT.md`: soubory 00–04 v jednom, k uložení jako Skill v aplikaci Gemini
- * („Here Be Worlds – Auditor“). Statistika 05 se přikládá až k dávce textů.
+ * a nakonec `AUDIT_CONTEXT.md`: soubory 01–04 v jednom jako referenční příloha Skillu v aplikaci Gemini
+ * („Here Be Worlds – Auditor“; jádro Skillu je ruční `SKILL.md`). Statistika 05 se přikládá až k dávce textů.
  *
  * Ručně psané soubory (README, pravidla, mapa webu, stylová příručka) skript nemění.
  * Spuštění: `npm run gemini` (= `tsx scripts/gemini-pack.ts`). Po změně dat nebo textů spustit znovu.
@@ -451,9 +451,8 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, '03-pojmy-a-kategorie.md'), pojmy());
 fs.writeFileSync(path.join(OUT, '05-statistika-opakovani.md'), statistika());
 
-// Jeden soubor pro Skill v Gemini: pokyny, pravidla, mapa webu, pojmy a stylová příručka za sebou.
+// Referenční příloha Skillu v Gemini: pravidla, mapa webu, pojmy a stylová příručka za sebou.
 const CONTEXT_PARTS = [
-  '00-pokyny-gemu.md',
   '01-pravidla.md',
   '02-mapa-webu.md',
   '03-pojmy-a-kategorie.md',
@@ -461,11 +460,11 @@ const CONTEXT_PARTS = [
 ];
 const context = CONTEXT_PARTS.map((f) => fs.readFileSync(path.join(OUT, f), 'utf8').trim())
   // nadpisy vložených souborů o úroveň níž, ať má celek jediný nadpis první úrovně
-  .map((t, i) => (i === 0 ? t : t.replace(/^(#{1,5}) /gm, '#$1 ')))
+  .map((t) => t.replace(/^(#{1,5}) /gm, '#$1 '))
   .join('\n\n---\n\n');
 fs.writeFileSync(
   path.join(OUT, 'AUDIT_CONTEXT.md'),
-  `<!-- Vygenerováno: npm run gemini (soubory 00–04 v jednom). Neupravovat ručně. -->\n\n${context}\n`,
+  `<!-- Vygenerováno: npm run gemini (soubory 01–04 v jednom). Neupravovat ručně. -->\n\n# Here Be Worlds – podklady pro auditora\n\nReferenční příloha Skillu: pravidla, mapa webu, pojmy a kategorie a stylová příručka.\n\n${context}\n`,
 );
 for (const f of ['03-pojmy-a-kategorie.md', '05-statistika-opakovani.md'])
   console.log(f, fs.statSync(path.join(OUT, f)).size, 'B');
