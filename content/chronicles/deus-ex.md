@@ -14,11 +14,11 @@ coverRange: "od Iluminátů po Helios"
 
 *„„Bůh byl snem o dobré vládě. Brzy budete mít svého Boha a vytvoříte si ho vlastníma rukama.“ (Morpheus, Deus Ex)“*
 
-Těmito slovy promlouvá v prvním Deus Ex umělá inteligence Morpheus k JC Dentonovi – a právě v nich se skrývá celý vesmír Deus Ex.
+Těmito slovy promlouvá v prvním Deus Ex umělá inteligence Morpheus k JC Dentonovi a skrývá se v nich celý vesmír Deus Ex.
 
-Zatímco Mass Effect řeší vesmírné civilizace a Fallout jaderný popel, Deus Ex je nejdůslednějším cyberpunkovým thrillerem v dějinách her. Místo neonových ulic a punkové vzpoury (jako v Cyberpunk 2077) nabízí mrazivou intelektuální detektivku o globálních konspiracích, tajných společnostech, proměně lidské identity skrze kybernetické augmentace a o otázce, zda má lidstvo právo řídit vlastní evoluci, nebo zda je pouze loutkou v rukou neviditelných elit.
+Zatímco Mass Effect řeší vesmírné civilizace a Fallout jaderný popel, Deus Ex je nejdůslednějším cyberpunkovým thrillerem v dějinách her. Místo neonových ulic a punkové vzpoury (jako v Cyberpunk 2077) nabízí chladnou intelektuální detektivku o globálních konspiracích, tajných společnostech, proměně lidské identity skrze kybernetické augmentace a o otázce, zda má lidstvo právo řídit vlastní evoluci, nebo zda je pouze loutkou v rukou neviditelných elit.
 
-Otevřeme si kroniku světa Deus Ex – od tajných společností osvícenské doby až po digitální apokalypsu 21. století.
+Otevřeme si kroniku světa Deus Ex, od tajných společností osvícenské doby až po digitální apokalypsu 21. století.
 
 KNIHA PRVNÍ
 
@@ -27,7 +27,7 @@ KNIHA PRVNÍ
 
 ---
 
-Abychom pochopili události herní ságy, musíme se vrátit hluboko do minulosti – do doby, kdy si mocní poprvé uvědomili, že informace a vliv jsou silnější než armády.
+Abychom pochopili události herní ságy, musíme se vrátit hluboko do minulosti, do doby, kdy si mocní poprvé uvědomili, že informace a vliv jsou silnější než armády.
 
 Roku 1776 založil bavorský profesor Adam Weishaupt tajný řád Iluminátů. Podle herního kánonu řád nezanikl, ale přežil v utajení a postupně se z něj stala skrytá aliance nejmocnějších průmyslníků, bankéřů, politiků a vědců. Jejich cílem nebylo ničit svět, ale naopak vládnout mu a ochránit ho před ním samým. Věřili, že lidstvo je příliš hloupé, roztříštěné a chaotické, a proto potřebuje jemně, neviditelně směřovat k jednotné globální harmonii. Ilumináti kontrolovali ropu, medicínu, média i vlády velmocí.
 
@@ -48,13 +48,13 @@ KNIHA DRUHÁ
 
 Píše se rok 2027. Svět se nachází v období obrovského technologického boomu. Společnost Sarif Industries, v jejíž čele stojí vizionář David Sarif, patří ke světové špičce ve vývoji mechanických augmentací (kybernetických protéz končetin a orgánů, které jsou často silnější a schopnější než lidské tělo).
 
-Lidstvo je však hluboce rozdělené. Vznikají radikální hnutí (politická Fronta lidskosti Williama Taggarta a militantní skupina Purity First), která augmentace odmítají a považují je za rouhání proti přírodě. A miliony lidí, kteří vylepšení nutně potřebují, se dostávají do dluhového otroctví korporací, protože bez pravidelných dávek drahého léku zvaného Neuropozyne (který zabraňuje imunitní reakci těla na kovové implantáty) jejich tělo začne augmentace odmítat a člověk trpí šílenými bolestmi.
+Lidstvo je však rozpolcené. Vznikají radikální hnutí (politická Fronta lidskosti Williama Taggarta a militantní skupina Purity First), která augmentace odmítají a považují je za rouhání proti přírodě. A miliony lidí, kteří vylepšení nutně potřebují, se dostávají do dluhového otroctví korporací, protože bez pravidelných dávek drahého léku zvaného Neuropozyne (který zabraňuje imunitní reakci těla na kovové implantáty) jejich tělo začne augmentace odmítat a člověk trpí šílenými bolestmi.
 
 **Příběh Adama Jensena**
 
 Hlavním hrdinou je Adam Jensen, bývalý policista z Detroitu a šéf ostrahy v Sarif Industries. Když do sídla společnosti zaútočí neznámá žoldácká armáda (vedená augmentovaným zabijákem Jaronem Namirem, s nímž přichází i obr Lawrence Barrett), Sarifovy laboratoře jsou vyhlazeny a Adam je při obraně vědců brutálně zmrzačen a téměř zemře.
 
-David Sarif však svého šéfa ostrahy tajně zachrání – nechá ho na operačním stole doslova složit dohromady a prošpikovat nejmodernějšími experimentálními augmentacemi na trhu.
+David Sarif však svého šéfa ostrahy tajně zachrání: nechá ho na operačním stole doslova složit dohromady a prošpikovat nejmodernějšími experimentálními augmentacemi na trhu.
 
 Když se Adam o šest měsíců později probouzí, je z něj chodící zbraň s čepeli v předloktích, nepropustnou kůží a vestavěným radarem. Sarif ho vyšle zjistit, kdo za útokem stál a co ukradené tajné dokumenty znamenaly.
 
@@ -66,7 +66,7 @@ Klíčovou roli v jejich plánu hraje Zhao Yun Ru, šéfka čínské korporace T
 
 V Singapuru pak Adam zjistí, že unesení vědci (včetně jeho bývalé přítelkyně Megan Reedové) jsou naživu. Ilumináti je drží v tajném zařízení, kde musí pokračovat ve výzkumu technologie, jež dokáže augmentované lidi na dálku ovládat.
 
-Pak ale zasáhne otec augmentací Hugh Darrow. Z obří stanice Panchaea v Severním ledovém oceánu vyšle přes biočipy signál, který augmentované lidi po celém světě dožene k šílenství a násilí – tak začíná Incident. Darrow chce lidstvu ukázat, jak nebezpečná je technologie, kterou sám pomohl stvořit.
+Pak ale zasáhne otec augmentací Hugh Darrow. Z obří stanice Panchaea v Severním ledovém oceánu vyšle přes biočipy signál, který augmentované lidi po celém světě dožene k šílenství a násilí. Tak začíná Incident. Darrow chce lidstvu ukázat, jak nebezpečná je technologie, kterou sám pomohl stvořit.
 
 V závěru na stanici Panchaea se Adam utká se Zhao Yun Ru, která se napojí na superpočítač Hyron, a nakonec stojí před volbou, jak celému světu podat pravdu o tom, co se stalo:
 
@@ -87,7 +87,7 @@ KNIHA TŘETÍ
 
 ---
 
-Píše se rok 2029 – pouhé dva roky po událostech v Panchaei. Svět se stále vzpamatovává z největší katastrofy svých novodobých dějin – z Incidentu (The Aug Incident).
+Píše se rok 2029, pouhé dva roky po událostech v Panchaei. Svět se stále vzpamatovává z největší katastrofy svých novodobých dějin, z Incidentu (The Aug Incident).
 
 Darrowův signál tehdy během okamžiku dohnal přes zmíněné biočipy augmentované lidi po celém světě do stavu nepříčetného, zuřivého šílenství. Miliony nevinných lidí v ulicích zaútočily na své rodiny a přátele, než signál ustal. Svět se přes noc obrátil proti všem „Augům“.
 
@@ -95,7 +95,7 @@ Darrowův signál tehdy během okamžiku dohnal přes zmíněné biočipy augmen
 
 Adam Jensen přežil potopení Panchaei a nyní pracuje v Praze pro protiteroristickou jednotku Interpolu TF29 (kterou ale potají prorůstají Ilumináti), a zároveň jako dvojitý agent spolupracuje s hackerským kolektivem Juggernaut a jeho tajemným vůdcem Janusem.
 
-Praha v Mankind Divided je mistrovským dílem dystopického designu:
+Praha v Mankind Divided je vrcholem dystopického designu:
 
 Město je rozděleno na dvě poloviny. Neaugmentovaní lidé žijí v normálních čtvrtích, zatímco všichni augmentovaní lidé jsou nuceni žít v obří, přelidněné, špinavé a policií střežené ghetto zvané Golem City (gigantický betonový komplex Útulek na okraji Prahy).
 
@@ -107,7 +107,7 @@ Adam mezitím zjišťuje, že ani nová vlna teroru není tím, čím se zdá. B
 
 *Schéma 2: Cesta od léku k mechanickému apartheidu*
 
-Příběh vrcholí v londýnském Apex Centre, kde Adam musí zachránit delegáty OSN shromážděné Nathanielem Brownem a porazit augmentovaného žoldáka Viktora Marčenka. Přitom odhalí spiknutí sahající až do nejvyšších pater mezinárodních korporací (včetně vlivné skupiny VersaLife). Ve scéně po titulcích se pak sejde rada Iluminátů – Lucius DeBeers, Volkard Rand a psychiatrička TF29 Delara Auzenne, která Adama celou dobu sledovala – a radí se, jak s ním naložit. Hra sice končí poměrně náhle (a hráč, který se v Praze vloupá do trezoru banky Palisade, v něm může najít tělo muže s Adamovou tváří, což může odkazovat na klony z původní hry z roku 2000), ale dokonale vystihuje atmosféru světa, který se řítí do nevyhnutelného kolapsu.
+Příběh vrcholí v londýnském Apex Centre, kde Adam musí zachránit delegáty OSN shromážděné Nathanielem Brownem a porazit augmentovaného žoldáka Viktora Marčenka. Přitom odhalí spiknutí sahající až do nejvyšších pater mezinárodních korporací (včetně vlivné skupiny VersaLife). Ve scéně po titulcích se pak sejde rada Iluminátů (Lucius DeBeers, Volkard Rand a psychiatrička TF29 Delara Auzenne, která Adama celou dobu sledovala) a radí se, jak s ním naložit. Hra sice končí poměrně náhle (a hráč, který se v Praze vloupá do trezoru banky Palisade, v něm může najít tělo muže s Adamovou tváří, což může odkazovat na klony z původní hry z roku 2000), ale přesně vystihuje atmosféru světa, který se řítí do nevyhnutelného kolapsu.
 
 KNIHA ČTVRTÁ
 
@@ -118,17 +118,17 @@ KNIHA ČTVRTÁ
 
 Předchozí dvě hry byly prequelem. Nyní se posouváme k původní kultovní hře z roku 2000, která se odehrává v roce 2052.
 
-Svět je v naprostém rozvratu. Na Zemi vypukla pandemie neznámé, vysoce nakažlivé a neléčitelné nemoci zvané Šedá smrt (Grey Death). Vlády a korporace kontrolují dodávky jediného účinného léku – Ambrosie. Jenže Ambrosie je tak drahá, že si ji mohou dovolit jen ti nejbohatší politici a špičky byznysu. Obyčejní lidé, dělníci a chudí lidé na ulicích umírají po milionech, což vede k masivním nepokojům a vzniku teroristické organizace NSF (National Secessionist Forces).
+Svět je v úplném rozvratu. Na Zemi vypukla pandemie neznámé, vysoce nakažlivé a neléčitelné nemoci zvané Šedá smrt (Grey Death). Vlády a korporace kontrolují dodávky jediného účinného léku, Ambrosie. Jenže Ambrosie je tak drahá, že si ji mohou dovolit jen ti nejbohatší politici a špičky byznysu. Obyčejní lidé, dělníci a chudí lidé na ulicích umírají po milionech, což vede k masivním nepokojům a vzniku teroristické organizace NSF (National Secessionist Forces).
 
 **Příběh JC Dentona**
 
-Hlavním hrdinou je JC Denton, elitní agent vládní organizace UNATCO (United Nations Anti-Terrorist Coalition). JC je geneticky vylepšený člověk (nanotechnologické augmentace jsou v roce 2052 mnohem dál než mechanické implantáty z doby Adama Jensena – JC má nanoboty přímo v krvi, což mu umožňuje neviditelnost, supersilné skoky nebo hackování systémů vlastní myslí).
+Hlavním hrdinou je JC Denton, elitní agent vládní organizace UNATCO (United Nations Anti-Terrorist Coalition). JC je geneticky vylepšený člověk (nanotechnologické augmentace jsou v roce 2052 mnohem dál než mechanické implantáty z doby Adama Jensena: JC má nanoboty přímo v krvi, což mu umožňuje neviditelnost, supersilné skoky nebo hackování systémů vlastní myslí).
 
 JC je vyslán do New Yorku, aby potlačil teroristy z NSF a zajistil ukradenou zásilku Ambrosie. Postupně však zjišťuje děsivou pravdu, kterou mu jeho vlastní velení zatajovalo:
 
 Šedá smrt není přírodní virus. Vytvořila ho korporace VersaLife (v jejímž čele stojí Bob Page) v tajných laboratořích. Page záměrně vypustil virus do světa, aby mohl kontrolovat lidi skrze monopol na lék Ambrosiu.
 
-UNATCO není nezávislá vládní organizace – je to loutka v rukou Majestic 12, tajné organizace, kterou Bob Page vytvořil, když se odtrhl od Iluminátů.
+UNATCO není nezávislá vládní organizace, ale loutka v rukou Majestic 12, tajné organizace, kterou Bob Page vytvořil, když se odtrhl od Iluminátů.
 
 JC Denton se vzbouří proti svým velitelům, opustí UNATCO a spojí se s rebely z NSF a později i se zbytkem starých Iluminátů v čele s Morganem Everettem (kteří už v té době ztratili nad Bobem Pagem kontrolu a sami se ho bojí).
 
@@ -140,7 +140,7 @@ V samotném finále se JC utká s Bobem Pagem v jeho pevnosti v nevadské Oblast
 
 JC Denton ho porazí a stojí před třemi epickými závěry (které definovaly filozofii celého sci-fi žánru):
 
-Spojení s Helios (Cesta transhumanismu): JC se spojí s umělou inteligencí Helios (vzniklou spojením Daedala a Icaruse) a stane se benevolentním, vševědoucím digitálním vládcem celé planety. Lidstvo sice ztratí soukromí, ale dosáhne dokonalého míru a technologické harmonie bez válek a chyb.
+Spojení s Helios (Cesta transhumanismu): JC se spojí s umělou inteligencí Helios (vzniklou spojením Daedala a Icaruse) a stane se benevolentním, vševědoucím digitálním vládcem celé planety. Lidstvo sice ztratí soukromí, ale dosáhne úplného míru a technologické harmonie bez válek a chyb.
 
 Návrat k temnu (Cesta svobody): JC odpálí globální komunikační sítě, zničí internet a veškerou satelitní infrastrukturu. Svět se vrátí do předtechnologického věku, k lokálním kmenům a komunitám. Lidstvo bude svobodné, ale zaplatí za to zhroucením civilizace a ztrátou velké části vědění.
 
@@ -157,7 +157,7 @@ KNIHA PÁTÁ
 
 ---
 
-Hra Deus Ex: Invisible War se odehrává 20 let po událostech prvního dílu (v roce 2072). Svět prošel tzv. Kolapsem (The Collapse) – následkem zničení globálních sítí JC Dentonem v prvním dílu (bez ohledu na to, jaký konec hráč zvolil, historie to interpretuje jako pád infrastruktury).
+Hra Deus Ex: Invisible War se odehrává 20 let po událostech prvního dílu (v roce 2072). Svět prošel tzv. Kolapsem (The Collapse), následkem zničení globálních sítí JC Dentonem v prvním dílu (bez ohledu na to, jaký konec hráč zvolil, historie to interpretuje jako pád infrastruktury).
 
 Hlavním hrdinou je Alex D (jehož pohlaví a vzhled si hráč může zvolit), student vojenské akademie v Chicagu, které je zničeno teroristickým útokem. Alex je evakuován do Seattlu a zaplétá se do války mezi dvěma hlavními frakcemi nového světa:
 
@@ -293,27 +293,27 @@ V roce 2022 koupila Eidos Montreal švédská skupina Embracer, která v lednu 2
 
 ## 1. Ústřední otázka světa
 
-Má lidstvo v éře technologického přepisování vlastního těla i mysli ještě šanci na svobodnou vůli, nebo je demokracie neudržitelnou iluzí a člověk potřebuje nadřazeného správce – ať už v podobě skrytých elit, korporací, nebo vševědoucí umělé inteligence?
+Má lidstvo v éře technologického přepisování vlastního těla i mysli ještě šanci na svobodnou vůli, nebo je demokracie neudržitelnou iluzí a člověk potřebuje nadřazeného správce, ať už v podobě skrytých elit, korporací, nebo vševědoucí umělé inteligence?
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
-Vesmír Deus Ex vyrůstá ze dvou provázaných prvotních hříchů – jednoho politického a jednoho genetického:
+Vesmír Deus Ex vyrůstá ze dvou provázaných prvotních hříchů, jednoho politického a jednoho genetického:
 
-**Paternalistická pýcha Iluminátů (Krádež lidského osudu):** Prvotním hříchem tajných společností (Iluminátů pod vedením Luciuse DeBeerse a Morgana Everetta) nebylo přání svět zničit, ale přesvědčení, že běžný člověk je příliš iracionální a sebedestruktivní na to, aby směl vládnout sám sobě. Ilumináti vybudovali globální klec z bank, médií a korporací v domnění, že jsou „moudrými pastýři“. Jenže tím, že připravili státy o skutečnou suverenitu a soustředili veškerou moc do skrytých struktur, připravili půdu pro Boba Page a jeho kliku Majestic 12 – žáka, který pochopil, že když už je globální řídící aparát hotový, stačí zabít pastýře a prohlásit se rovnou za boha.
+**Paternalistická pýcha Iluminátů (Krádež lidského osudu):** Prvotním hříchem tajných společností (Iluminátů pod vedením Luciuse DeBeerse a Morgana Everetta) nebylo přání svět zničit, ale přesvědčení, že běžný člověk je příliš iracionální a sebedestruktivní na to, aby směl vládnout sám sobě. Ilumináti vybudovali globální klec z bank, médií a korporací v domnění, že jsou „moudrými pastýři“. Jenže tím, že připravili státy o skutečnou suverenitu a soustředili veškerou moc do skrytých struktur, připravili půdu pro Boba Page a jeho kliku Majestic 12, žáka, který pochopil, že když už je globální řídící aparát hotový, stačí zabít pastýře a prohlásit se rovnou za boha.
 
-**Komodifikace lidského těla (Tajemství DNA Adama Jensena):** V moderní prequelové větvi (Human Revolution) je biologickým prvotním hříchem zjištění vědkyně Megan Reedové, že Adam Jensen (jako opuštěné dítě z genetických pokusů laboratoří White Helix) má v sobě unikátní mutaci: jeho tělo přirozeně neodmítá mechanické implantáty a nepotřebuje lék Neuropozyne. David Sarif i Ilumináti tento objev zatajili. Místo aby lidstvo osvobodili od bolestivé závislosti, využili Jensenovu DNA k tajnému výzkumu pro elity, zatímco miliony běžných „Augů“ ponechali v dluhovém otroctví závislých na drahé chemii, skrze niž je lze kdykoliv ovládnout.
+**Komodifikace lidského těla (Tajemství DNA Adama Jensena):** V moderní prequelové větvi (Human Revolution) je biologickým prvotním hříchem zjištění vědkyně Megan Reedové, že Adam Jensen (jako opuštěné dítě z genetických pokusů laboratoří White Helix) má v sobě ojedinělou mutaci: jeho tělo přirozeně neodmítá mechanické implantáty a nepotřebuje lék Neuropozyne. David Sarif i Ilumináti tento objev zatajili. Místo aby lidstvo osvobodili od bolestivé závislosti, využili Jensenovu DNA k tajnému výzkumu pro elity, zatímco miliony běžných „Augů“ ponechali v dluhovém otroctví závislých na drahé chemii, skrze niž je lze kdykoliv ovládnout.
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Sága pracuje se dvěma zásadními narativními obraty, které zpětně mění postavení hlavního hrdiny ze „zachránce systému“ na jeho nevědomý produkt:
+Sága pracuje se dvěma narativními obraty, které zpětně mění postavení hlavního hrdiny ze „zachránce systému“ na jeho nevědomý produkt:
 
-**Zrada v UNATCO a umělý původ Šedé smrti (Původní Deus Ex, 2000):** Celou první třetinu hry plní hráč v roli JC Dentona rozkazy protiteroristické organizace OSN (UNATCO) a loví „teroristy“ z NSF, kteří kradou vakcínu Ambrosia. Zlom nastává, když JC (postrčen svým zběhlým bratrem Paulem) odhalí, že žádní vnější teroristé neohrožují svět – samotný smrtící virus Šedá smrt je nanotechnologický konstrukt vyrobený korporací VersaLife (Bobem Pagem) za tiché asistence šéfa UNATCO. Zvrat kompletně přepisuje předchozí hodiny hraní: hráč si uvědomí, že celou dobu nebyl policistou bránícím pořádek, ale nájemným gestapákem globálního kartelu, který popravoval jediné lidi bojující za svobodu. Navíc vychází najevo, že samotný JC i jeho bratr Paul jsou uměle naklonované experimentální schránky vyvinuté organizací Majestic 12.
+**Zrada v UNATCO a umělý původ Šedé smrti (Původní Deus Ex, 2000):** Celou první třetinu hry plní hráč v roli JC Dentona rozkazy protiteroristické organizace OSN (UNATCO) a loví „teroristy“ z NSF, kteří kradou vakcínu Ambrosia. Zlom nastává, když JC (postrčen svým zběhlým bratrem Paulem) odhalí, že žádní vnější teroristé neohrožují svět. Samotný smrtící virus Šedá smrt je nanotechnologický konstrukt vyrobený korporací VersaLife (Bobem Pagem) za tiché asistence šéfa UNATCO. Zvrat kompletně přepisuje předchozí hodiny hraní: hráč si uvědomí, že celou dobu nebyl policistou bránícím pořádek, ale nájemným gestapákem globálního kartelu, který popravoval jediné lidi bojující za svobodu. Navíc vychází najevo, že samotný JC i jeho bratr Paul jsou uměle naklonované experimentální schránky vyvinuté organizací Majestic 12.
 
 **Globální ovládací čip a Panchaea (Human Revolution, 2027):** Adam Jensen stráví celou hru pátráním po unesených vědcích ze Sarif Industries v domnění, že brání svobodný technologický pokrok. Odhalení, že zkorumpovaný biočip (distribuovaný pod záminkou softwarové opravy milionům lidí po celém světě) umožňuje Iluminátům jedním stiskem tlačítka vypnout vůli všech augmentovaných lidí, přepisuje celý Zlatý věk kybernetiky na celosvětový koncentrační tábor, z něhož není úniku.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
-Vzhledem k tomu, že Eidos Montreal po vydání Mankind Divided (2016) nedokončil plánovanou prequelovou trilogii, zůstává v srdci ságy několik fascinujících mezer:
+Vzhledem k tomu, že Eidos Montreal po vydání Mankind Divided (2016) nedokončil plánovanou prequelovou trilogii, zůstává v srdci ságy několik lákavých mezer:
 
 ### Možné výklady
 
@@ -333,7 +333,7 @@ Vzhledem k tomu, že Eidos Montreal po vydání Mankind Divided (2016) nedokonč
 
 ## 5. Hlavní nástroje vyprávění
 
-**Design pohlcující simulace (Immersive Sim) a prostor jako morální volba:** Vyprávění v Deus Ex neprobíhá jen v cutscénách, ale přímo v architektuře úrovní. Každá budova má vchod pro střelce, větrací šachtu pro tichého infiltrátora, terminál pro hackera a kancelář pro manipulátora v rozhovoru. Způsob, jakým hráč prostorem projde (zda povraždí celou policejní stanici, nebo projde jako duch bez jediného výstřelu), přímo mění reakce postav v dialozích – kolegové i nepřátelé hráči jeho brutalitu či zdrženlivost vyčtou do očí.
+**Design pohlcující simulace (Immersive Sim) a prostor jako morální volba:** Vyprávění v Deus Ex neprobíhá jen v cutscénách, ale přímo v architektuře úrovní. Každá budova má vchod pro střelce, větrací šachtu pro tichého infiltrátora, terminál pro hackera a kancelář pro manipulátora v rozhovoru. Způsob, jakým hráč prostorem projde (zda povraždí celou policejní stanici, nebo projde jako duch bez jediného výstřelu), přímo mění reakce postav v dialozích: kolegové i nepřátelé hráči jeho brutalitu či zdrženlivost vyčtou do očí.
 
 **Slídění v cizím soukromí (E-maily, kapesní sekretářky a noviny):** Atmosféru nese korporátní a osobní voyeurismus. Hráč hackuje počítače řadových úředníků, čte jejich banální stížnosti na srážky ze mzdy, milostné aféry, upomínky za Neuropozyne i přísně tajné rozkazy k likvidaci svědků. Velká globální konspirace je tak skládána z drobných, bolestně lidských střípků každodenní byrokracie.
 
@@ -345,7 +345,7 @@ Vzhledem k tomu, že Eidos Montreal po vydání Mankind Divided (2016) nedokonč
 
 Přestože původní Deus Ex (2000) a Human Revolution (2011) patří do zlatého fondu herní historie, narativní stránka série trpí několika známými slabinami:
 
-**Useknutý konec Mankind Divided a zmrazení značky:** Největší frustrace celé komunity. Deus Ex: Mankind Divided (2016) má fenomenálně vybudovaný svět (zejména Prahu roku 2029 a vedlejší detektivní příběhy), ale hlavní dějová linka skončí přesně v okamžiku, kdy se má rozjet skutečné střetnutí s Ilumináty – jako by knize někdo vytrhl poslední třetinu. Protože vydavatel Square Enix (a později Embracer Group v roce 2024) vývoj pokračování zrušil, zůstal příběh Adama Jensena dodnes nedovyprávěný.
+**Useknutý konec Mankind Divided a zmrazení značky:** Největší frustrace celé komunity. Deus Ex: Mankind Divided (2016) má výborně vybudovaný svět (zejména Prahu roku 2029 a vedlejší detektivní příběhy), ale hlavní dějová linka skončí přesně v okamžiku, kdy se má rozjet skutečné střetnutí s Ilumináty, jako by knize někdo vytrhl poslední třetinu. Protože vydavatel Square Enix (a později Embracer Group v roce 2024) vývoj pokračování zrušil, zůstal příběh Adama Jensena dodnes nedovyprávěný.
 
 **Mechanická redukce závěru na „Tlačítkomat“ v Human Revolution:** Stejně jako o rok později Mass Effect 3, i závěr Human Revolution na stanici Panchaea schytal kritiku za to, že po desítkách hodin nuancovaného rozhodování postaví hráče do jedné místnosti se čtyřmi tlačítky (čtyřmi vysílacími pulty), kde si hráč jen vybere, jaké předpřipravené video s Adamovým monologem si pustí, bez ohledu na to, jak se choval po zbytek hry.
 
