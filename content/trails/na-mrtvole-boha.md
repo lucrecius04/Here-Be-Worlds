@@ -81,7 +81,7 @@ Ve Warhammeru 40 000 je mrtvý bůh zároveň největší ironií celého vesmí
 
 Z ateisty se mezitím stal Bůh-Císař. Státní církev převzala knihu, kterou kdysi napsal zrádce, a pochybovat o Císařově božství je hrdelní zločin. Aleida Assmannová by to nazvala oficiální pamětí: moc potřebuje původ, a když ho najde, zapomene, odkud ho vzala. Jeho mysl ve Warpu svítí jako Astronomican, maják, podle kterého se řídí všechny lidské lodě. A aby Císař na trůnu nedotlel docela, svážejí Černé lodě Inkvizice každý den tisíc mladých psykerů, jejichž duše trůn spálí jako palivo. Impérium tedy nejenže uctívá mrtvolu, ale každý den ji krmí lidmi. Je to Teotihuacan ve vesmírném měřítku: bůh, který vznikl z oběti, svítí jen tak dlouho, dokud dostává další.
 
-Tohle je Nietzscheho stín v jeskyni dotažený do důsledků. Bůh, který nechtěl být bohem, je mrtvý natolik, že nemůže promluvit, a živý natolik, že na něm visí celá civilizace. Lidé neuctívají jeho myšlenku, ale jeho tělo. A tělo jim nemůže odporovat. Když syn Roboute Guilliman po deseti tisících letech vstoupí do trůnního sálu, nenajde otce, ale rozbitou mysl, která v něm vidí jen poslední nástroj.
+Tohle je Nietzscheho stín v jeskyni dotažený do důsledků. Bůh, který nechtěl být bohem, je mrtvý natolik, že nemůže promluvit, a živý natolik, že na něm visí celá civilizace. Lidé neuctívají jeho myšlenku, ale jeho tělo, a tělo jim nemůže odporovat. Když syn Roboute Guilliman po deseti tisících letech vstoupí do trůnního sálu, nenajde otce, ale rozbitou mysl, která v něm vidí jen poslední nástroj.
 
 ### Pathfinder: bůh, který se nevrátil
 

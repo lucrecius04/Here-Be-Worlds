@@ -49,7 +49,7 @@ Bloodborne navíc tuto cenu přepisuje přímo do herní statistiky. Jak popisuj
 
 ### SOMA: přežití v prázdné tmě
 
-SOMA k lidské bezvýznamnosti nepotřebuje jediné božstvo ani paralelní dimenzi. Stačí kus kamene na dráze planety. Dne 12. ledna 2103 zasáhla Zemi kometa Telos, vyvolala globální ohnivou bouři a během několika dnů vyhubila veškerý život na souši. Z celého lidstva zůstalo naživu kolem padesáti zaměstnanců hlubokomořského komplexu PATHOS-II uprostřed severního Atlantiku. Za katastrofou nestojí zrada, spiknutí ani boží hněv. Jen slepá nebeská mechanika.
+SOMA k lidské bezvýznamnosti nepotřebuje jediné božstvo ani paralelní dimenzi. Stačí kus kamene na dráze planety. Dne 12. ledna 2103 zasáhla Zemi kometa Telos, vyvolala globální ohnivou bouři a během několika dnů vyhubila veškerý život na souši. Z celého lidstva zůstalo naživu kolem padesáti zaměstnanců hlubokomořského komplexu PATHOS-II uprostřed severního Atlantiku. Za katastrofou nestojí zrada, spiknutí ani boží hněv, jen slepá nebeská mechanika.
 
 Stejnou lhostejnost bez zloby ztělesňuje i jediný „ochránce“, který na dně oceánu zbyl. Staniční umělá inteligence **WAU** (Warden Unit) nemá lidské emoce ani touhu vládnout. Když povrch zanikl, vyhodnotil její algoritmus vymírání posádky jako hrozbu selhání základního protokolu „udržet lidstvo naživu“. Pomocí černého Strukturního gelu proto přirůstala mrtvoly ke stěnám na dýchací přístroje a nahrávala archivní skeny mozků do průmyslových robotů – takzvaných Posměváčků – aniž by chápala rozdíl mezi životem a utrpením. Pro WAU je i ochrnutý člověk v agónii nebo zešílený stroj s kovovými klepety úspěšně splněným úkolem.
 
@@ -140,7 +140,7 @@ Za povšimnutí stojí i vztah k [prvotnímu hříchu](/anatomie-herniho-lore/#p
 
 Na první pohled se zdá, že videohry jsou pro téma lidské bezvýznamnosti to nejhorší myslitelné médium. Hry jsou přece stroje na vítězství: dávají hráči zbraň, ukazatel zdraví a slib, že když bude dost obratný, porazí i boha. Český herní badatel Jaroslav Švelch v knize *Player vs. Monster* (2023) pojmenoval tento **velký paradox herních monster**: tváří se děsivě, ale jsou navržená tak, aby prohrála. Hra musí monstrum simulovat, dát mu pevné vlastnosti a pravidla chování. Simulovat monstrum však podle Švelche znamená zkrotit ho. Ze **vznešené monstrozity**, která přesahuje lidské chápání, se v okamžiku souboje stane **zkrocená monstrozita**, položka k nastudování a poražení.
 
-Jak tedy herní světy dokážou hráče přesvědčit, že před vesmírem nic neznamená? Právě tím, že tenhle slib všemohoucnosti záměrně zlomí.
+Jak tedy herní světy dokážou hráče přesvědčit, že před vesmírem nic neznamená? Tím, že tenhle slib všemohoucnosti záměrně zlomí.
 
 První cestou je to, co Švelch nazývá **selháním střetu** (*failure of engagement*) a cestou **ubíráním mechanik**. Příkladem, který sám Švelch rozebírá v Controlu, je **Astrální bodec**: bytost navržená bez bojové mechaniky, kterou nelze zasáhnout, změřit ani zničit. Nejde jen o posměch úřednické kontrole; v rovině samotného hraní Astrální bodec přeruší herní zvyk vidět všechno pohyblivé jako porazitelný cíl. Je to nebezpečná entita, nikoli nepřítel, podobně jako lhostejná monstra antropocénu, o nichž v návaznosti na Rogera Luckhursta Švelch poznamenává, že nejsou metaforou ničeho, prostě jsou. Hráč proti nim nemá páku, a právě chybějící mechanika vrací do hry vznešenou cizost.
 

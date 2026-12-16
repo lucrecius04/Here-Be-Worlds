@@ -149,7 +149,7 @@ Ze srovnání vystupují tři logiky uvěznění.
 
 ## Proč hry žijí z návratů
 
-Kniha a film dokážou o časové smyčce vyprávět, ale pro videohru je kruh přirozeným skupenstvím. Nejsilnější světy tohoto putování tu technickou nutnost neskrývají. Dělají z ní filozofii.
+Kniha a film dokážou o časové smyčce vyprávět, ale pro videohru je kruh přirozeným skupenstvím. Nejsilnější světy tohoto putování tu technickou nutnost neskrývají, ale dělají z ní filozofii.
 
 První vysvětlení nabízí teoretička digitálních médií Janet H. Murrayová v knize *Hamlet on the Holodeck* (1997, aktualizované vydání 2016). Digitální médium je svou povahou multiformní a umožňuje každou situaci zkusit znovu; toto odmítnuté uzavření ale podle Murrayové přirozeně popírá smrtelnost a táhne hry ke komedii. Naše putování ukazuje, jak se hry s tímto sklonem perou. *Undertale* převrací možnost vyzkoušet všechny varianty (tedy to, čemu Murrayová po psychologovi Winnicottovi říká nasycení) v mrazivý portrét Floweyho, kterého beznáslednost připravila o soucit. *Outer Wilds* a *Dark Souls* naproti tomu vtahují do opakování tragický proces: smyčka v nich konečnost neruší, jen k ní pomalu vychovává.
 
@@ -161,7 +161,7 @@ Třetí rozměr dodávají norský teoretik Espen Aarseth v knize *Cybertext* (1
 
 Když položíme všech sedm světů vedle sebe na pěti souřadnicích atlasu, ukáže se nečekaně jasný obraz toho, jak o cyklech přemýšlejí.
 
-Nejvýmluvnější je souřadnice **Vyhlídka** (od Naděje 1 k Zoufalství 5). Navzdory chmurnému názvu putování má pět ze sedmi světů blíž k naději: *Hades* stojí na hodnotě 1, *Outer Wilds*, *Undertale*, *Xenoblade* a *Mass Effect* shodně na hodnotě 2. Všech pět chápe kruh jako místo, odkud se dá vystoupit, nebo jehož smysl lze proměnit. Jedinou výjimkou jsou *Dark Souls* a *NieR: Automata*, oba na hodnotě 4 (a oba zároveň s nejvyšší souřadnicí **Morálka** v tomto putování, rovněž 4). Právě v těchto dvou světech drží čas v kruhu moc postavená na strachu nebo na lži a ani po pádu pánů nikdo nezaručí, že se jiskra nebo chyba v kódu nevrátí.
+Nejvýmluvnější je souřadnice **Vyhlídka** (od Naděje 1 k Zoufalství 5). Navzdory chmurnému názvu putování má pět ze sedmi světů blíž k naději: *Hades* stojí na hodnotě 1, *Outer Wilds*, *Undertale*, *Xenoblade* a *Mass Effect* shodně na hodnotě 2. Všech pět chápe kruh jako místo, odkud se dá vystoupit, nebo jehož smysl lze proměnit. Jedinou výjimkou jsou *Dark Souls* a *NieR: Automata*, oba na hodnotě 4 (a oba zároveň s nejvyšší souřadnicí **Morálka** v tomto putování, rovněž 4). V těchto dvou světech drží čas v kruhu moc postavená na strachu nebo na lži a ani po pádu pánů nikdo nezaručí, že se jiskra nebo chyba v kódu nevrátí.
 
 Naproti tomu souřadnice **Měřítko** a **Realita** se rozprostírají prakticky přes celou stupnici. Měřítko sahá od komorního Podzemí *Undertale* (1) a rodinného domu *Hades* (2) přes *NieR: Automata* (3) a *Outer Wilds* s *Dark Souls* (4) až k vesmírným rozměrům *Xenoblade* a *Mass Effectu* (5). Realita se táhne od technologického sci-fi *Mass Effectu* a *NieR: Automata* (2) přes *Outer Wilds* (3) a *Undertale* s *Xenoblade* (4) až k čistému metafyzičnu *Hades* a *Dark Souls* (5). Data atlasu tím potvrzují jednu zákonitost: mechanismus smyčky nezávisí na velikosti světa ani na magii. Stejná klec dokáže sevřít padesátitisíciletou galaxii i jedinou podzemní zahradu se zlatými květy.
 
@@ -169,7 +169,7 @@ Zvláštní místo má souřadnice **Poznatelnost**. Šest světů leží na hod
 
 Můžeme tedy odpovědět na otázku z úvodu: **Co drží čas v kruhu – a jakou cenu musí svět zaplatit, aby se znovu rozběhl?** Čas v kruhu drží odmítnutí konce: jednou jako strach z neznámého zítřka, podruhé jako chladný příkaz stroje, potřetí jako pohodlná moc bez následků. A cena za jeho rozběhnutí je vždy stejná, ať se platí jádrem časového stroje, rozplynutím zamrzlého světa, odložením ovladače, nebo koncem starého řádu: **vzdát se záchranné sítě**.
 
-Dokud lze všechno vrátit zpět, nebolí žádná ztráta naplno. Nic ale také nemůže skutečně začít. Teprve ve chvíli, kdy hrdina vytáhne warpové jádro, odmítne znovu přiložit do pece nebo nechá přátele vyjít ze hry na slunce, získají minuty zase svou váhu. Kruh chrání před smrtí jen tím, že zakáže život.
+Dokud lze všechno vrátit zpět, nebolí žádná ztráta naplno, ale nic také nemůže skutečně začít. Teprve ve chvíli, kdy hrdina vytáhne warpové jádro, odmítne znovu přiložit do pece nebo nechá přátele vyjít ze hry na slunce, získají minuty zase svou váhu. Kruh chrání před smrtí jen tím, že zakáže život.
 
 ## Zdroje
 
