@@ -91,7 +91,7 @@
       ],
       "core": {
         "en": "A world where people become gods—and must learn not to be their property.",
-        "cs": "Svět, v němž se z lidí stávají bohové – a lidé se pak musí naučit nebýt jejich majetkem."
+        "cs": "Na Mečovém pobřeží si božské úřady rozebrali bývalí smrtelníci. Z jejich područí se vymaňují hrdinové, kteří nesou v žilách prokletou krev nebo v mysli parazita."
       },
       "signatureBullets": [
         {
@@ -220,13 +220,13 @@
         },
         "ultimateMystery": {
           "en": "Who is Withers? The game never says aloud, but nearly everything points to Jergal, the ancient god of death.",
-          "cs": "Kdo je Withers? Hra to nikdy neřekne nahlas, ale téměř vše ukazuje na Jergala, prastarého boha smrti."
+          "cs": "Kdo se skrývá za nemrtvým písařem Withersem, jehož totožnost hra nikdy neprozradí?"
         }
       },
       "chronicleSlug": "baldurs-gate",
       "chronicleTeaser": {
         "en": "From Netheril's fall and the Mind Flayer revolt to Bhaal's blood and the fall of Elturel—a saga of divine theft and mortal appetite.",
-        "cs": "Od pádu Netherilu po krev Bhaala a pád Elturelu."
+        "cs": "Jak si tři smrtelníci přivlastnili moc bohů a roztočili staletí intrik na Mečovém pobřeží."
       }
     },
     {
@@ -327,7 +327,7 @@
       ],
       "core": {
         "en": "A world where even fire grows old—and every heroism only prolongs the dying.",
-        "cs": "Svět, v němž stárne i oheň – a každé hrdinství jen prodlužuje umírání."
+        "cs": "První plamen dohasíná, ale bohové se tmy báli natolik, že ho drží při životě. Nemrtví s Temným znamením vstávají znovu a znovu a hrdinstvím jen oddalují konec."
       },
       "signatureBullets": [
         {
@@ -463,7 +463,7 @@
       "chronicleSlug": "dark-souls",
       "chronicleTeaser": {
         "en": "From Lord Souls and Gwyn's sacrifice to endless relinks—the ash remembers everything the flames forgot.",
-        "cs": "Od Pánství duší po nekonečné znovuzapálení – popel pamatuje."
+        "cs": "Dějiny jednoho dohasínajícího plamene a království, která zmizela v popelu strachu ze tmy."
       }
     },
     {
@@ -557,7 +557,7 @@
       ],
       "core": {
         "en": "Humanity is the unwanted child of angels and demons—and both sides want to save or enslave it.",
-        "cs": "Lidstvo je nechtěné dítě andělů a démonů – a obě strany ho chtějí buď spasit, nebo zotročit."
+        "cs": "Svatyně vznikla jako úkryt před válkou nebes a pekel, jenže její obyvatelé jsou nechtěnými kříženci obou stran. O lidské duše tu stejně fanaticky usilují démoni i archandělé."
       },
       "signatureBullets": [
         {
@@ -692,7 +692,7 @@
       "chronicleSlug": "diablo",
       "chronicleTeaser": {
         "en": "From Anu and Tathamet to Tristram's cathedral—an Eternal Conflict fought in human flesh.",
-        "cs": "Od Anua a Tathameta po katedrálu v Tristramu."
+        "cs": "Zrod nebes, pekel i lidstva v milionileté válce, kterou nikdo nedokáže ukončit."
       }
     },
     {
@@ -785,7 +785,7 @@
       ],
       "core": {
         "en": "Každá víra a každá říše Thedasu stojí na staré lži – a pravda bývá horší než mýtus.",
-        "cs": "Každá víra a každá říše Thedasu stojí na staré lži – a pravda bývá horší než mýtus."
+        "cs": "V Thedasu hlídají Templáři mágy pod zámkem a Šedí strážci se proti podzemní nákaze očkují černou krví jejích stvůr. Pod posvátnými dogmaty Oltáře tu navíc doutnají nepohodlné dějiny."
       },
       "signatureBullets": [
         {
@@ -913,7 +913,7 @@
       "chronicleSlug": "dragon-age",
       "chronicleTeaser": {
         "en": "From the Titans and the Veil to the return of the elven gods.",
-        "cs": "Od Titánů a Závoje po návrat elfských bohů."
+        "cs": "Dvě desetiletí bojů o Thedas, kde se slavná proroctví a církevní dogmata bortí pod tíhou minulosti."
       }
     },
     {
@@ -1006,7 +1006,7 @@
       ],
       "core": {
         "en": "Pozlacený svět, který zapomněl umírat – a teď čeká, kdo jeho rozbitý řád znovu sestaví.",
-        "cs": "Pozlacený svět, který zapomněl umírat – a teď čeká, kdo jeho rozbitý řád znovu sestaví."
+        "cs": "Věčná královna vymazala v Mezizemí smrt, aby její říše zůstala navždy zlatá. Pod září obřího stromu tak země zaživa hnije a trosky mají posbírat dávní vyhnanci."
       },
       "signatureBullets": [
         {
@@ -1133,7 +1133,7 @@
       "chronicleSlug": "elden-ring",
       "chronicleTeaser": {
         "en": "From Marika's rise to the Shattering and the Land of Shadow.",
-        "cs": "Od Maričina zrodu po Roztříštění a Zemi stínu."
+        "cs": "Shakespearovská rodinná tragédie polobohů, jejíž mytologický základ sepsal George R. R. Martin."
       }
     },
     {
@@ -1226,7 +1226,7 @@
       ],
       "core": {
         "en": "Svět, který je snem spícího boha – a v němž se dají přepsat i dějiny, když se zlomí čas.",
-        "cs": "Svět, který je snem spícího boha – a v němž se dají přepsat i dějiny, když se zlomí čas."
+        "cs": "Za kulisami rytířské fantasy s draky tepe v Tamrielu divoká metafyzika. Tamní kroniky si odporují a čas se dokáže rozlomit do protichůdných dějin, které platí současně."
       },
       "signatureBullets": [
         {
@@ -1353,7 +1353,7 @@
       "chronicleSlug": "elder-scrolls",
       "chronicleTeaser": {
         "en": "From Lorkhan's Heart to the return of the Dragonborn.",
-        "cs": "Od Lorkhanova srdce po návrat drakobijců."
+        "cs": "Staleté sváry lidí a elfů v kronice, která přiznává, že dějiny nemají jednu pravdu."
       }
     },
     {
@@ -1446,7 +1446,7 @@
       ],
       "core": {
         "en": "Útěk z podsvětí, který se opakuje znovu a znovu – a pokaždé vede o krok blíž k odpuštění.",
-        "cs": "Útěk z podsvětí, který se opakuje znovu a znovu – a pokaždé vede o krok blíž k odpuštění."
+        "cs": "Princ Zagreus utíká z otcova Podsvětí, přestože cestou pokaždé zemře. Každá porážka ho ale vrátí domů mezi rozhádané řecké bohy a posune rodinný spor o jeden rozhovor dál."
       },
       "signatureBullets": [
         {
@@ -1568,13 +1568,13 @@
         },
         "ultimateMystery": {
           "en": "Co zamýšlejí Sudičky? Na konci ohlásí nový věk, v němž už nebudou plést osudy.",
-          "cs": "Co zamýšlejí Sudičky? Na konci ohlásí nový věk, v němž už nebudou plést osudy."
+          "cs": "Co chystají Sudičky pro svět za soumrakem řeckých bohů?"
         }
       },
       "chronicleSlug": "hades",
       "chronicleTeaser": {
         "en": "From the fall of Chronos to Zagreus's escape and the war with Time.",
-        "cs": "Od Chronova pádu po Zagreův útěk a válku s Časem."
+        "cs": "Rodinné drama z řeckého Podsvětí, kde každá prohra a smrt posouvá dějiny dál."
       }
     },
     {
@@ -1668,7 +1668,7 @@
       ],
       "core": {
         "en": "Kontinent vyhnanců, kde každý, kdo porazí tyrana, sáhne po jeho moci – a stane se dalším.",
-        "cs": "Kontinent vyhnanců, kde každý, kdo porazí tyrana, sáhne po jeho moci – a stane se dalším."
+        "cs": "Teokratický Oriath vyhazuje své odsouzence na prokletý kontinent Wraeclast. Trosky zaniklých říší tu nabízejí zakázanou moc, která z každého vítězného vyhnance brzy vyrobí dalšího tyrana."
       },
       "signatureBullets": [
         {
@@ -1794,7 +1794,7 @@
       "chronicleSlug": "path-of-exile",
       "chronicleTeaser": {
         "en": "From the Beast and the Vaal Empire to the Seed of Corruption.",
-        "cs": "Od Bestie a Vaalské říše po Semeno zkázy."
+        "cs": "Říše na troskách říší a zakázané drahokamy, které z každého vládce udělají monstrum."
       }
     },
     {
@@ -1887,7 +1887,7 @@
       ],
       "core": {
         "en": "Svět, kde zemřel bůh lidstva a proroctví přestala platit – a smrtelníci si musí psát pravidla sami.",
-        "cs": "Svět, kde zemřel bůh lidstva a proroctví přestala platit – a smrtelníci si musí psát pravidla sami."
+        "cs": "Na Golarionu bez vysvětlení zemřel bůh lidstva a všechna proroctví přestala platit. Uprostřed invaze démonů ze Světové rány si tak smrtelníci píší vlastní pravidla."
       },
       "signatureBullets": [
         {
@@ -2014,7 +2014,7 @@
       "chronicleSlug": "pathfinder",
       "chronicleTeaser": {
         "en": "From the death of Aroden to the closing of the Worldwound.",
-        "cs": "Od smrti Arodena po uzavření Světové rány."
+        "cs": "Století bez proroctví a křížové výpravy na hranici propasti, odkud proudí démoni."
       }
     },
     {
@@ -2107,7 +2107,7 @@
       ],
       "core": {
         "en": "Svět, v němž se nepřátelé střídají jako roční období – a každá válka začíná odplatou za tu předchozí.",
-        "cs": "Svět, v němž se nepřátelé střídají jako roční období – a každá válka začíná odplatou za tu předchozí."
+        "cs": "Když se v bažinách Azerothu otevřel zelený portál pro orky z umírajícího světa, začal koloběh odplaty mezi Aliancí a Hordou. Každé křehké příměří tu jen chystá příští válku."
       },
       "signatureBullets": [
         {
@@ -2233,7 +2233,7 @@
       "chronicleSlug": "warcraft",
       "chronicleTeaser": {
         "en": "From the Titans and the Burning Legion to the Worldsoul.",
-        "cs": "Od Titánů a Plamenné legie po Duši světa."
+        "cs": "Od prvního střetu u Temného portálu po generace válek, v nichž orkové nejsou jen netvoři."
       }
     },
     {
@@ -2326,7 +2326,7 @@
       ],
       "core": {
         "en": "Svět, v němž netvorem bývá častěji člověk než bestie – a zaklínač musí volit mezi dvěma zly.",
-        "cs": "Svět, v němž netvorem bývá častěji člověk než bestie – a zaklínač musí volit mezi dvěma zly."
+        "cs": "Z chlapců vystavených mutacím přežije sotva každý třetí a stane se zaklínačem, lovcem příšer. Lidé jím pohrdají, a přesto ho najímají i tam, kde je zrůdou sám člověk."
       },
       "signatureBullets": [
         {
@@ -2447,13 +2447,13 @@
         },
         "ultimateMystery": {
           "en": "Co Ciri doopravdy udělala ve věži s Bílou zimou – a jak přežila Zkoušku trav?",
-          "cs": "Co Ciri doopravdy udělala ve věži s Bílou zimou – a jak přežila Zkoušku trav?"
+          "cs": "Jak mohla Ciri projít Zkouškou trav, kterou podstupovali jen malí chlapci?"
         }
       },
       "chronicleSlug": "the-witcher",
       "chronicleTeaser": {
         "en": "From the Conjunction of the Spheres to Ciri's path.",
-        "cs": "Od Konjunkce sfér po stezku Ciri."
+        "cs": "Herní pokračování Sapkowského ságy, v němž se slovanský folklór potkává s válkami impérií."
       }
     },
     {
@@ -2547,7 +2547,7 @@
       ],
       "core": {
         "en": "Ve vesmíru, kde nebe a peklo spolu obchodují s lidskými dušemi, je jedinou spravedlností muž, který nepřestane bojovat.",
-        "cs": "Ve vesmíru, kde nebe a peklo spolu obchodují s lidskými dušemi, je jedinou spravedlností muž, který nepřestane bojovat."
+        "cs": "Korporace na Marsu těží energii samotného Pekla a v její laboratoři leží na pitevním stole kamenný sarkofág. Když se otevře, démoni poznají vlastní noční můru."
       },
       "signatureBullets": [
         {
@@ -2668,13 +2668,13 @@
         },
         "ultimateMystery": {
           "en": "Čí hlas vykřikne „Ne!“ při smrti Khan Maykr? Podle režiséra Huga Martina to není Davoth, ale jiná, dosud neukázaná bytost.",
-          "cs": "Čí hlas vykřikne „Ne!“ při smrti Khan Maykr? Podle režiséra Huga Martina to není Davoth, ale jiná, dosud neukázaná bytost."
+          "cs": "Komu patří neznámý hlas, který se ozve ve zlomové chvíli války s Peklem?"
         }
       },
       "chronicleSlug": "doom",
       "chronicleTeaser": {
         "en": "From Phobos and Argent D'Nur to Immora.",
-        "cs": "Od Phobosu a Argent D'Nur po Immoru."
+        "cs": "Z přímočaré řežby démonů na Marsu až k biblicky rozmáchlé mytologii nebe a pekla."
       }
     },
     {
@@ -2768,7 +2768,7 @@
       ],
       "core": {
         "en": "Lidstvo bojuje o přežití v galaxii, kterou kdysi samo ovládalo – a nikdo si to už nepamatuje.",
-        "cs": "Lidstvo bojuje o přežití v galaxii, kterou kdysi samo ovládalo – a nikdo si to už nepamatuje."
+        "cs": "Lidstvo na pokraji vyhlazení vložilo naději do unesených dětí ve zbroji supervojáků. Jeden z nich s umělou inteligencí v přilbě teď před fanatickou aliancí brání záhadný vesmírný prstenec."
       },
       "signatureBullets": [
         {
@@ -2888,13 +2888,13 @@
         },
         "ultimateMystery": {
           "en": "Kdo jsou Nekoneční a proč se jich Stvořitelé báli natolik, že je zmrazili mimo čas?",
-          "cs": "Kdo jsou Nekoneční a proč se jich Stvořitelé báli natolik, že je zmrazili mimo čas?"
+          "cs": "Jaký cizí řád děsil i stavitele prstenců natolik, že ho uvěznili mimo čas?"
         }
       },
       "chronicleSlug": "halo",
       "chronicleTeaser": {
         "en": "From the Forerunners and the Flood to Zeta Halo.",
-        "cs": "Od Předchůdců a Potopy po Zeta Halo."
+        "cs": "Galaktická válka s fanatickou aliancí a tajemství obřích prstenců starých sto tisíc let."
       }
     },
     {
@@ -3118,7 +3118,7 @@
       "chronicleSlug": "mass-effect",
       "chronicleTeaser": {
         "en": "From the Leviathans' original sin to the end of the cycle.",
-        "cs": "Od prvotního hříchu Leviathanů po konec cyklu."
+        "cs": "Kosmický cyklus galaxie, v níž vyspělé civilizace mizí každých padesát tisíc let podle jízdního řádu."
       }
     },
     {
@@ -3211,7 +3211,7 @@
       ],
       "core": {
         "en": "Tři rasy na okraji galaxie, stvořené k válce cizí vůlí – a lidé, kteří se mezi nimi snaží zůstat lidmi.",
-        "cs": "Tři rasy na okraji galaxie, stvořené k válce cizí vůlí – a lidé, kteří se mezi nimi snaží zůstat lidmi."
+        "cs": "Na okraji galaxie uvízli potomci lidských trestanců mezi všežravým hmyzím Rojem a pyšným impériem Protossů. Spíš než spravedlnost tu osadník potřebuje patrony do pušky a krytá záda."
       },
       "signatureBullets": [
         {
@@ -3334,13 +3334,13 @@
         },
         "ultimateMystery": {
           "en": "Co znamená poslední scéna v baru na Mar Saře – návrat Kerriganové, nebo Raynorův sen?",
-          "cs": "Co znamená poslední scéna v baru na Mar Saře – návrat Kerriganové, nebo Raynorův sen?"
+          "cs": "Je poslední scéna celé ságy skutečným návratem, nebo jen snem?"
         }
       },
       "chronicleSlug": "starcraft",
       "chronicleTeaser": {
         "en": "From the Xel'Naga to the fall of Amon.",
-        "cs": "Od Xel'Nagů po pád Amona."
+        "cs": "Zrození Královny čepelí a krvavé mocenské převraty v okrajovém sektoru Koprulu."
       }
     },
     {
@@ -3434,7 +3434,7 @@
       ],
       "core": {
         "en": "Ve vzdálené temné budoucnosti je jen válka – a lidstvo přežívá jen proto, že se vzdalo lidskosti.",
-        "cs": "Ve vzdálené temné budoucnosti je jen válka – a lidstvo přežívá jen proto, že se vzdalo lidskosti."
+        "cs": "Vize rozumu a pokroku skončila v galaktické teokracii, jejíž lodě připomínají katedrály a vládce přežívá mrtvý na Zlatém trůnu. Druh tu vydrží jen za cenu ztráty veškerého soucitu."
       },
       "signatureBullets": [
         {
@@ -3561,7 +3561,7 @@
       "chronicleSlug": "warhammer-40k",
       "chronicleTeaser": {
         "en": "From the War in Heaven to the Indomitus era.",
-        "cs": "Od Války v Nebesích po éru Indomitus."
+        "cs": "Jak se lidský sen o rozumu změnil v teokracii, kterou živí tisíc psykerů denně."
       }
     },
     {
@@ -3654,7 +3654,7 @@
       ],
       "core": {
         "en": "Lidstvo prohrálo válku o Zemi – a teď vede odboj proti okupantům, kteří mu slibují ráj.",
-        "cs": "Lidstvo prohrálo válku o Zemi – a teď vede odboj proti okupantům, kteří mu slibují ráj."
+        "cs": "Mimozemská invaze neskončila vítězstvím, ale kapitulací. Zatímco okupační správa slibuje obyvatelům léčbu a pořádek, rozptýlený odboj sází na ukořistěné zbraně nepřítele a vojáky, kteří mohou kdykoli padnout."
       },
       "signatureBullets": [
         {
@@ -3773,13 +3773,13 @@
         },
         "ultimateMystery": {
           "en": "Kdo je Skutečný nepřítel z hlubin vesmíru, před nímž Starší utíkali?",
-          "cs": "Kdo je Skutečný nepřítel z hlubin vesmíru, před nímž Starší utíkali?"
+          "cs": "Jaká hrozba z hlubin vesmíru je skutečným důvodem invaze na Zemi?"
         }
       },
       "chronicleSlug": "xcom",
       "chronicleTeaser": {
         "en": "From the 2015 invasion to City 31.",
-        "cs": "Od invaze roku 2015 po Město 31."
+        "cs": "Od starých konspirací o létajících talířích k zoufalému odboji proti okupantům Země."
       }
     },
     {
@@ -3881,7 +3881,7 @@
       ],
       "core": {
         "en": "Světy na tělech obrů, které si vysnil jediný člověk – a život, který se musí naučit žít bez jeho snu.",
-        "cs": "Světy na tělech obrů, které si vysnil jediný člověk – a život, který se musí naučit žít bez jeho snu."
+        "cs": "Uprostřed bezbřehého oceánu strnuli dva mrtví obři velikosti kontinentů a na jejich kůži i pancíři vyrostl život. Národy lidí a strojů teď bojují na tělech padlých titánů."
       },
       "signatureBullets": [
         {
@@ -4003,13 +4003,13 @@
         },
         "ultimateMystery": {
           "en": "Co je Conduit a kam vede modré světlo na konci Future Redeemed – k ságám Xenogears a Xenosaga?",
-          "cs": "Co je Conduit a kam vede modré světlo na konci Future Redeemed – k ságám Xenogears a Xenosaga?"
+          "cs": "Jaká síla stojí za zrodem světů na tělech mrtvých titánů?"
         }
       },
       "chronicleSlug": "xenoblade",
       "chronicleTeaser": {
         "en": "From Bionis and Mechonis to a future no one wrote.",
-        "cs": "Od Bionisu a Mechonisu po budoucnost, kterou nikdo nenapsal."
+        "cs": "Od války lidí a strojů na tělech padlých titánů po spor o právo na vlastní budoucnost."
       }
     },
     {
@@ -4103,7 +4103,7 @@
       ],
       "core": {
         "en": "Svět rozdrolený smrtí, který se dá znovu spojit jen pěšky – jeden náklad, jeden most a jeden člověk po druhém.",
-        "cs": "Svět rozdrolený smrtí, který se dá znovu spojit jen pěšky – jeden náklad, jeden most a jeden člověk po druhém."
+        "cs": "Déšť urychluje stárnutí a po rozpadlé Americe se potulují neviditelní přízraci ze záhrobí. Zemi tu nezachraňuje armáda, ale osamělý kurýr, který ji pěšky znovu propojuje."
       },
       "signatureBullets": [
         {
@@ -4233,7 +4233,7 @@
       "chronicleSlug": "death-stranding",
       "chronicleTeaser": {
         "en": "From the Death Stranding to the Plate Gate.",
-        "cs": "Od Přílivu smrti po Deskovou bránu."
+        "cs": "Šesté vymírání na Zemi, vyprávěné přes metaforu lana a hole místo vojenských tažení."
       }
     },
     {
@@ -4458,7 +4458,7 @@
       "chronicleSlug": "fallout",
       "chronicleTeaser": {
         "en": "From the Great War to the return to California.",
-        "cs": "Od Velké války po návrat do Kalifornie."
+        "cs": "Satira na atomový optimismus padesátých let a na lidstvo, které v pustině opakuje staré chyby."
       }
     },
     {
@@ -4552,7 +4552,7 @@
       ],
       "core": {
         "en": "Tisíc let po konci světa chodí po Zemi stroje jako zvěř – a lidé zapomněli, kdo je kdysi stvořil.",
-        "cs": "Tisíc let po konci světa chodí po Zemi stroje jako zvěř – a lidé zapomněli, kdo je kdysi stvořil."
+        "cs": "Tisíc let po zániku civilizace loví kmenoví válečníci s lukem stáda mechanických zvířat v zarostlých troskách velkoměst. Dávnou techniku uctívají jako posvátnou, aniž tuší, co zničilo jejich předky."
       },
       "signatureBullets": [
         {
@@ -4672,13 +4672,13 @@
         },
         "ultimateMystery": {
           "en": "Co je Nemesis? Vznikla ze skenů mozků Far Zenith, mezi nimiž byli i lidé se svědomím.",
-          "cs": "Co je Nemesis? Vznikla ze skenů mozků Far Zenith, mezi nimiž byli i lidé se svědomím."
+          "cs": "Co je to za sílu, která se z vesmíru blíží k obnovené Zemi?"
         }
       },
       "chronicleSlug": "horizon",
       "chronicleTeaser": {
         "en": "From the Faro Plague to the coming of Nemesis.",
-        "cs": "Od Farova moru po příchod Nemesis."
+        "cs": "Archeologie zaniklé civilizace v zarostlých troskách měst, jimiž v jednatřicátém století táhnou stáda strojů."
       }
     },
     {
@@ -4772,7 +4772,7 @@
       ],
       "core": {
         "en": "Poslední lidé žijí v tunelech moskevského metra – a i tam stavějí stejné říše, které je zničily.",
-        "cs": "Poslední lidé žijí v tunelech moskevského metra – a i tam stavějí stejné říše, které je zničily."
+        "cs": "Pod zamrzlou Moskvou roku 2033 se z jednotlivých stanic metra staly nepřátelské státy. Přeživší v betonových tunelech znovu vystavěli stejné ideologie, které jim vzaly povrch."
       },
       "signatureBullets": [
         {
@@ -4894,13 +4894,13 @@
         },
         "ultimateMystery": {
           "en": "Proč lidé v románu Metro 2035 odmítnou odejít, zatímco hra Exodus končí nadějí?",
-          "cs": "Proč lidé v románu Metro 2035 odmítnou odejít, zatímco hra Exodus končí nadějí?"
+          "cs": "Má lidstvo z moskevských tunelů budoucnost na povrchu, když se konce románu a hry rozcházejí?"
         }
       },
       "chronicleSlug": "metro",
       "chronicleTeaser": {
         "en": "From Judgment Day to Lake Baikal.",
-        "cs": "Od Soudného dne po Bajkal."
+        "cs": "Podzemní dějiny moskevských stanic, kde se v tunelech po jaderné válce vrátily staré totalitní říše."
       }
     },
     {
@@ -4994,7 +4994,7 @@
       ],
       "core": {
         "en": "Androidi bojují za lidstvo, které dávno vymřelo – a v nepřátelských strojích potkávají sami sebe.",
-        "cs": "Androidi bojují za lidstvo, které dávno vymřelo – a v nepřátelských strojích potkávají sami sebe."
+        "cs": "Nad rezavými ruinami Země vedou androidi se zavázanýma očima tisíciletou válku proti armádě plechových robotů. Nepřátelské stroje si však mezi bitvami začínají zakládat vlastní vesnice a rodiny."
       },
       "signatureBullets": [
         {
@@ -5117,13 +5117,13 @@
         },
         "ultimateMystery": {
           "en": "Proč se 2B a 9S zacyklili ve vzájemném zabíjení – a kdo jsou Červené dívky?",
-          "cs": "Proč se 2B a 9S zacyklili ve vzájemném zabíjení – a kdo jsou Červené dívky?"
+          "cs": "Kým jsou androidi YoRHa, když vlastní paměť a poslání zůstávají skryté i jim samým?"
         }
       },
       "chronicleSlug": "nier-automata",
       "chronicleTeaser": {
         "en": "From Project Gestalt to the androids' last war.",
-        "cs": "Od Projektu Gestalt po poslední válku androidů."
+        "cs": "Tisíciletá historie světa, v němž spolu bojují kovové stroje a hledají, co dělá člověka člověkem."
       }
     },
     {
@@ -5217,7 +5217,7 @@
       ],
       "core": {
         "en": "Město, které léčí krví a za oponou noci skrývá bohy – a kdo je spatří, přestává být člověkem.",
-        "cs": "Město, které léčí krví a za oponou noci skrývá bohy – a kdo je spatří, přestává být člověkem."
+        "cs": "Viktoriánský Yharnam proslul zázračnou léčbou krví, jenže z uzdravených se za soumraku stávají bestie. Lovci v dlouhých kabátech čistí dlážděné ulice a pozdě zjišťují, že noční můra nekončí."
       },
       "signatureBullets": [
         {
@@ -5337,13 +5337,13 @@
         },
         "ultimateMystery": {
           "en": "Proč chce Měsíční přízrak zabít dítě Mergo – a proč si hrdina napsal „Hledej bledou krev“?",
-          "cs": "Proč chce Měsíční přízrak zabít dítě Mergo – a proč si hrdina napsal „Hledej bledou krev“?"
+          "cs": "Co se stalo těsně před začátkem noci Honu, že si lovec vlastním rukopisem zanechal vzkaz „Hledej bledou krev“?"
         }
       },
       "chronicleSlug": "bloodborne",
       "chronicleTeaser": {
         "en": "From the Pthumerians to the end of the Night of the Hunt.",
-        "cs": "Od Pthumeřanů po konec noci Honu."
+        "cs": "Jak se viktoriánský hon na vlkodlaky v uličkách Yharnamu zlomí v nepředstavitelnou noční můru."
       }
     },
     {
@@ -5563,7 +5563,7 @@
       "chronicleSlug": "resident-evil",
       "chronicleTeaser": {
         "en": "From the Arklay mansion back to Raccoon City.",
-        "cs": "Od Arklayského sídla po návrat do Raccoon City."
+        "cs": "Třicet let biologického hororu, v němž má každé monstrum vlastní rozpočet a firemní logo."
       }
     },
     {
@@ -5657,7 +5657,7 @@
       ],
       "core": {
         "en": "Město, které každému ukáže, co v sobě skrývá – a jehož mlha je jen jiné slovo pro svědomí.",
-        "cs": "Město, které každému ukáže, co v sobě skrývá – a jehož mlha je jen jiné slovo pro svědomí."
+        "cs": "Do mlhavého města nad jezerem Toluca nejsou povoláni stateční, ale zlomení lidé s potlačenou vinou. Každý návštěvník tu prochází vlastním peklem, kde monstra nosí podobu jeho trestu."
       },
       "signatureBullets": [
         {
@@ -5783,7 +5783,7 @@
       "chronicleSlug": "silent-hill",
       "chronicleTeaser": {
         "en": "From the sacred lake to the Order and its god.",
-        "cs": "Od posvátného jezera po Řád a jeho boha."
+        "cs": "Čtvrt století výprav do prokletého města, jehož mlha vytahuje na povrch potlačené viny poutníků."
       }
     },
     {
@@ -5877,7 +5877,7 @@
       ],
       "core": {
         "en": "Na dně oceánu přežívají poslední zbytky lidstva – v kopiích, které nevědí, že nejsou originálem.",
-        "cs": "Na dně oceánu přežívají poslední zbytky lidstva – v kopiích, které nevědí, že nejsou originálem."
+        "cs": "Po jediném mrknutí při vyšetření mozku se Simon probouzí o bezmála sto let později na stanici na dně Atlantiku. V temnotě oceánu tu potkává stroje přesvědčené, že jsou lidmi."
       },
       "signatureBullets": [
         {
@@ -6003,7 +6003,7 @@
       "chronicleSlug": "soma",
       "chronicleTeaser": {
         "en": "From the comet impact to the ARK.",
-        "cs": "Od dopadu komety po ARK."
+        "cs": "Pád podmořské základny PATHOS-II a děsivé důsledky pokusů oddělit lidskou mysl od těla."
       }
     },
     {
@@ -6097,7 +6097,7 @@
       ],
       "core": {
         "en": "Dějiny lidstva jako tajná válka dvou řádů – a v jejich pozadí ti, kdo kdysi člověka stvořili.",
-        "cs": "Dějiny lidstva jako tajná válka dvou řádů – a v jejich pozadí ti, kdo kdysi člověka stvořili."
+        "cs": "Přístroj Animus otevírá v genetické paměti vzpomínky předků z křížových výprav i renesanční Florencie. Za známými dějinami se v nich táhne tisíce let trvající stínová válka dvou tajných řádů."
       },
       "signatureBullets": [
         {
@@ -6219,13 +6219,13 @@
         },
         "ultimateMystery": {
           "en": "Co chystá vzkříšený Basim, alias Loki, v moderním světě – a kým je Eva?",
-          "cs": "Co chystá vzkříšený Basim, alias Loki, v moderním světě – a kým je Eva?"
+          "cs": "Co má v plánu Basim, který vždy jednal na vlastní pěst?"
         }
       },
       "chronicleSlug": "assassins-creed",
       "chronicleTeaser": {
         "en": "From the fall of the Isu to the return of Loki.",
-        "cs": "Od pádu Isu po návrat Lokiho."
+        "cs": "Tisíce let stínové války Asasínů s Templáři, schované za nejznámějšími kulisami světových dějin."
       }
     },
     {
@@ -6318,7 +6318,7 @@
       ],
       "core": {
         "en": "Policista bez paměti se probouzí ve městě, které prohrálo revoluci – a obojí se snaží znovu poskládat.",
-        "cs": "Policista bez paměti se probouzí ve městě, které prohrálo revoluci – a obojí se snaží znovu poskládat."
+        "cs": "V přístavní čtvrti zlomené prohranou revolucí se na podlaze hostince probouzí policista bez paměti. Než vyšetří místní vraždu, čeká ho hlučná hádka s vlastními roztříštěnými myšlenkami."
       },
       "signatureBullets": [
         {
@@ -6439,13 +6439,13 @@
         },
         "ultimateMystery": {
           "en": "Co je Šeď – a je Harry jen geniální troska, nebo bytost napojená na entropii světa?",
-          "cs": "Co je Šeď – a je Harry jen geniální troska, nebo bytost napojená na entropii světa?"
+          "cs": "Čím ve skutečnosti je rozpínající se Šeď, která mezi ostrovy Elysia zvolna pohlcuje samotnou realitu?"
         }
       },
       "chronicleSlug": "disco-elysium",
       "chronicleTeaser": {
         "en": "From the fallen revolution to one investigation in Martinaise.",
-        "cs": "Od pádu revoluce po jedno vyšetřování v Martinaise."
+        "cs": "Politika a geografie poraženého Revacholu na pozadí jediného případu v přístavní čtvrti Martinaise."
       }
     },
     {
@@ -6538,7 +6538,7 @@
       ],
       "core": {
         "en": "Vraždy v alpském údolí 16. století, které nelze s jistotou vyřešit – jen rozhodnout, komu uvěříme.",
-        "cs": "Vraždy v alpském údolí 16. století, které nelze s jistotou vyřešit – jen rozhodnout, komu uvěříme."
+        "cs": "V alpském městečku šestnáctého století se iluminátor z Norimberku stává nedobrovolným soudcem záhadných vražd. Pravého pachatele se nedozví a koho obviní, rozhodne sám."
       },
       "signatureBullets": [
         {
@@ -6658,13 +6658,13 @@
         },
         "ultimateMystery": {
           "en": "Kdo skutečně zabil barona Lorenze a dřevorubce Otta? Hra to záměrně neprozradí.",
-          "cs": "Kdo skutečně zabil barona Lorenze a dřevorubce Otta? Hra to záměrně neprozradí."
+          "cs": "Kdo spáchal vraždy v Tassingu, když hra sama nikdy nevynese verdikt?"
         }
       },
       "chronicleSlug": "pentiment",
       "chronicleTeaser": {
         "en": "From the Romans to the Reformation: three murders in one valley.",
-        "cs": "Od Římanů po reformaci: tři vraždy v jednom údolí."
+        "cs": "Čtvrt století alpského městečka, kde se norimberský iluminátor stává nedobrovolným soudcem lidí, mezi nimiž žije."
       }
     },
     {
@@ -6763,7 +6763,7 @@
       ],
       "core": {
         "en": "Města postavená na slibu dokonalé svobody, v nichž všichni jen poslouchají – a nejposlušnější ze všech je hráč.",
-        "cs": "Města postavená na slibu dokonalé svobody, v nichž všichni jen poslouchají – a nejposlušnější ze všech je hráč."
+        "cs": "Jednu utopii postavili z bezbřehého kapitalismu pod hladinou Atlantiku, druhou z náboženského fanatismu v oblacích. Obě slibovaly dokonalou společnost a obě se proměnily v jatka."
       },
       "signatureBullets": [
         {
@@ -6885,13 +6885,13 @@
         },
         "ultimateMystery": {
           "en": "Jak funguje mnohovesmír? Comstock je vymazán ze všech realit, a přesto jeden žije v Rapture.",
-          "cs": "Jak funguje mnohovesmír? Comstock je vymazán ze všech realit, a přesto jeden žije v Rapture."
+          "cs": "Jaká neviditelná síla určuje neměnné konstanty, kvůli nimž každý příběh začíná u majáku?"
         }
       },
       "chronicleSlug": "bioshock",
       "chronicleTeaser": {
         "en": "From Columbia to Rapture: always a lighthouse, a man, a city.",
-        "cs": "Od Columbie po Rapture: vždycky maják, muž a město."
+        "cs": "Vzestup a pád dvou zrcadlových utopií, kterým ke zkáze stačila ideologie zbavená soucitu."
       }
     },
     {
@@ -6985,7 +6985,7 @@
       ],
       "core": {
         "en": "Město, kde si korporace koupily těla, ulice i posmrtný život – a jediná svoboda je shořet rychle.",
-        "cs": "Město, kde si korporace koupily těla, ulice i posmrtný život – a jediná svoboda je shořet rychle."
+        "cs": "V kalifornském Night City si nadnárodní korporace zprivatizovaly ulice i orgány. Místo záchrany lidstva tu žoldáci bojují o vlastní kůži, zatímco jim cizí čip přepisuje vědomí."
       },
       "signatureBullets": [
         {
@@ -7107,13 +7107,13 @@
         },
         "ultimateMystery": {
           "en": "Kdo je Pan Modrooký a jaká mocnost zpoza Černé zdi přepisuje lidem mozek?",
-          "cs": "Kdo je Pan Modrooký a jaká mocnost zpoza Černé zdi přepisuje lidem mozek?"
+          "cs": "Komu vlastně slouží Pan Modrooký?"
         }
       },
       "chronicleSlug": "cyberpunk-2077",
       "chronicleTeaser": {
         "en": "From the Corporate Wars to the Relic in a mercenary's head.",
-        "cs": "Od korporátních válek po Relic v hlavě žoldáka."
+        "cs": "Korporátní války a privatizace lidského těla v dějinách kalifornské metropole Night City."
       }
     },
     {
@@ -7208,7 +7208,7 @@
       ],
       "core": {
         "en": "Svět, v němž se tělo vylepšuje jako stroj – a kdo vyrábí díly, rozhoduje i o tom, kdo bude člověkem.",
-        "cs": "Svět, v němž se tělo vylepšuje jako stroj – a kdo vyrábí díly, rozhoduje i o tom, kdo bude člověkem."
+        "cs": "Kybernetické augmentace rozdělily společnost na dvě kasty a proměnily tělo v projekt na zakázku. V zákulisí přitom neviditelné elity rozhodují, kdo smí řídit další evoluci."
       },
       "signatureBullets": [
         {
@@ -7329,13 +7329,13 @@
         },
         "ultimateMystery": {
           "en": "Kdo leží v trezoru VersaLife s tváří Adama Jensena – a kdo je Janus?",
-          "cs": "Kdo leží v trezoru VersaLife s tváří Adama Jensena – a kdo je Janus?"
+          "cs": "Je Adam Jensen v Mankind Divided stále tím mužem, kterým byl?"
         }
       },
       "chronicleSlug": "deus-ex",
       "chronicleTeaser": {
         "en": "From the Illuminati to Helios.",
-        "cs": "Od Iluminátů po Helios."
+        "cs": "Konspirační thriller o tajných společnostech, které připravily státy o moc ve jménu nové evoluce."
       }
     },
     {
@@ -7429,7 +7429,7 @@
       ],
       "core": {
         "en": "Impérium poháněné velrybím olejem a morem – a muž s božskou mocí, který si musí vybrat, zda bude katem.",
-        "cs": "Impérium poháněné velrybím olejem a morem – a muž s božskou mocí, který si musí vybrat, zda bude katem."
+        "cs": "Průmyslovou metropoli Dunwall pohání velrybí olej a dusí krysí mor. Křivě obviněný strážce tu dostává nadpřirozený cejch a míra násilí, kterou v pomstě zvolí, proměňuje samotné město."
       },
       "signatureBullets": [
         {
@@ -7557,7 +7557,7 @@
       "chronicleSlug": "dishonored",
       "chronicleTeaser": {
         "en": "From the birth of the Outsider to his release.",
-        "cs": "Od zrození Cizince po jeho vysvobození."
+        "cs": "Pád císařovny, krysí mor v Dunwallu a účet, který město vystaví za každou pomstu."
       }
     },
     {
@@ -7651,7 +7651,7 @@
       ],
       "core": {
         "en": "Jediný pokus v laboratoři otevřel bránu – a Země se stala provincií impéria, které sklízí celé světy.",
-        "cs": "Jediný pokus v laboratoři otevřel bránu – a Země se stala provincií impéria, které sklízí celé světy."
+        "cs": "Jediný nevydařený pokus v laboratoři Black Mesa změnil Zemi v byrokratickou kolonii cizího impéria. O osudu přeživších tu vedle mlčícího fyzika rozhoduje tajemný úředník s kufříkem."
       },
       "signatureBullets": [
         {
@@ -7776,7 +7776,7 @@
       "chronicleSlug": "half-life",
       "chronicleTeaser": {
         "en": "From the resonance cascade at Black Mesa to White Forest.",
-        "cs": "Od rezonanční kaskády v Black Mesa po White Forest."
+        "cs": "Cizí okupace vyvolaná vědeckou arogancí, vyprávěná bez jediného filmového střihu."
       }
     },
     {
@@ -7869,7 +7869,7 @@
       ],
       "core": {
         "en": "Úřad, který katalogizuje nadpřirozeno – a sám sídlí v budově, která mění tvar a myslí po svém.",
-        "cs": "Úřad, který katalogizuje nadpřirozeno – a sám sídlí v budově, která mění tvar a myslí po svém."
+        "cs": "V nenápadném mrakodrapu na Manhattanu eviduje federální úřad nebezpečné ledničky a projektory v začerněných spisech, zatímco sama budova úředníkům pod nohama mění tvar."
       },
       "signatureBullets": [
         {
@@ -7989,13 +7989,13 @@
         },
         "ultimateMystery": {
           "en": "Jsou Jesse a Dylan dva lidé, nebo jedna rozštěpená bytost – a napsal její příchod Alan Wake?",
-          "cs": "Jsou Jesse a Dylan dva lidé, nebo jedna rozštěpená bytost – a napsal její příchod Alan Wake?"
+          "cs": "Jsou Jesse Fadenová a její bratr Dylan opravdu dva různí lidé?"
         }
       },
       "chronicleSlug": "control",
       "chronicleTeaser": {
         "en": "From the founding of the Bureau to the Hiss in the Oldest House.",
-        "cs": "Od založení Úřadu po Šum v Nejstarším domě."
+        "cs": "Kafkovský archiv paranormálních jevů, kde se kosmické záhady hlásí na psacím stroji a potrubní poštou."
       }
     },
     {
@@ -8089,7 +8089,7 @@
       ],
       "core": {
         "en": "Karetní hra v temné chatě, která je hrou ve hře – a pod ní se skrývá prokletý kód, který nikdo neměl najít.",
-        "cs": "Karetní hra v temné chatě, která je hrou ve hře – a pod ní se skrývá prokletý kód, který nikdo neměl najít."
+        "cs": "V dřevěné chatě rozdává stín karty lesních zvířat, za něž se platí obětí slabších i vlastním zubem. Pak ale jedna z karet promluví a celá hra se začne bortit."
       },
       "signatureBullets": [
         {
@@ -8209,13 +8209,13 @@
         },
         "ultimateMystery": {
           "en": "Co viděl Luke Carder v souboru OLD_DATA, než disketu rozbil kladivem?",
-          "cs": "Co viděl Luke Carder v souboru OLD_DATA, než disketu rozbil kladivem?"
+          "cs": "Co skrývají stará data v kódu karetní hry, kterou nikdo neměl najít?"
         }
       },
       "chronicleSlug": "inscryption",
       "chronicleTeaser": {
         "en": "From a floppy disk buried in the woods to the four Scrybes.",
-        "cs": "Od diskety zakopané v lese po čtyři Písaře."
+        "cs": "Karetní partie v lesní chatě, v níž karty mluví a sama hra odmítá zůstat jen hrou."
       }
     },
     {
@@ -8432,13 +8432,13 @@
         },
         "ultimateMystery": {
           "en": "Je Oko vesmíru vědomá bytost, nebo slepý kvantový mechanismus zrodu vesmírů?",
-          "cs": "Je Oko vesmíru vědomá bytost, nebo slepý kvantový mechanismus zrodu vesmírů?"
+          "cs": "Je Oko vesmíru vědomou bytostí, nebo jen slepým kvantovým mechanismem?"
         }
       },
       "chronicleSlug": "outer-wilds",
       "chronicleTeaser": {
         "en": "From the Nomai to the Eye of the Universe.",
-        "cs": "Od Nomaiů po Oko vesmíru."
+        "cs": "Příběh zmizelé civilizace, který si vesmírný poutník skládá z nápisů po planetách bez jediné zbraně."
       }
     },
     {
@@ -8532,7 +8532,7 @@
       ],
       "core": {
         "en": "Město ve stepi, kde mor trvá dvanáct dní – a každý den je méně času, chleba a lidí, které lze zachránit.",
-        "cs": "Město ve stepi, kde mor trvá dvanáct dní – a každý den je méně času, chleba a lidí, které lze zachránit."
+        "cs": "V odlehlé stepi propuká dvanáctidenní mor a čas neúprosně odtikává, takže nejde stihnout vše. Tři léčitelé přitom stejnou nákazu čtou ve třech zcela neslučitelných pravdách."
       },
       "signatureBullets": [
         {
@@ -8659,7 +8659,7 @@
       "chronicleSlug": "pathologic",
       "chronicleTeaser": {
         "en": "Twelve days of plague in the Town on the Gorkhon.",
-        "cs": "Dvanáct dní moru ve Městě na Gorchonu."
+        "cs": "Dvanáct dní moru ve stepním městě očima tří léčitelů, z nichž žádný nezná celou pravdu."
       }
     },
     {
@@ -8753,7 +8753,7 @@
       ],
       "core": {
         "en": "Muž, který nemůže zemřít, se probouzí v márnici bez paměti – a každý jeho minulý život po sobě nechal jizvy.",
-        "cs": "Muž, který nemůže zemřít, se probouzí v márnici bez paměti – a každý jeho minulý život po sobě nechal jizvy."
+        "cs": "Na pitevním stole v Márnici otevírá oči bez paměti zjizvený muž, který nemůže zemřít. Místo záchrany království vyráží do mnohovesmíru po stopách minulých životů hledat právo na konec."
       },
       "signatureBullets": [
         {
@@ -8874,13 +8874,13 @@
         },
         "ultimateMystery": {
           "en": "Jaký zločin spáchala První inkarnace a jaké je pravé jméno Bezejmenného? Hráč ho nikdy neuslyší.",
-          "cs": "Jaký zločin spáchala První inkarnace a jaké je pravé jméno Bezejmenného? Hráč ho nikdy neuslyší."
+          "cs": "Kým byl Bezejmenný, než ztratil své jméno?"
         }
       },
       "chronicleSlug": "planescape-torment",
       "chronicleTeaser": {
         "en": "From the Nameless One's first life to the Fortress of Regrets.",
-        "cs": "Od prvního života Bezejmenného po Pevnost lítosti."
+        "cs": "Komorní pouť skrz mnohovesmír za otázkou, co dokáže změnit povahu člověka."
       }
     },
     {
@@ -8974,7 +8974,7 @@
       ],
       "core": {
         "en": "Země za miliardu let, postavená na troskách osmi civilizací – a ty jsi jen tělo, které po sobě odhodil bůh.",
-        "cs": "Země za miliardu let, postavená na troskách osmi civilizací – a ty jsi jen tělo, které po sobě odhodil bůh."
+        "cs": "Na Zemi za miliardu let leží pozůstatky osmi zaniklých civilizací, jejichž technika působí jako magie. Do této krajiny padá z nebe opuštěné tělo, které po sobě odhodil nesmrtelný pán."
       },
       "signatureBullets": [
         {
@@ -9101,7 +9101,7 @@
       "chronicleSlug": "tides-of-numenera",
       "chronicleTeaser": {
         "en": "From the Changing God to the Last Castoff.",
-        "cs": "Od Měnícího se boha po Posledního odvrženého."
+        "cs": "Devátý věk planety Země a pátrání po tom, jakou váhu má jeden odvržený život."
       }
     },
     {
@@ -9195,7 +9195,7 @@
       ],
       "core": {
         "en": "Svět, kde nikdo nemusí zemřít – a hra si pamatuje, co jste udělali, i když jste se vrátili zpátky.",
-        "cs": "Svět, kde nikdo nemusí zemřít – a hra si pamatuje, co jste udělali, i když jste se vrátili zpátky."
+        "cs": "Dítě zřícené pod horu Ebott nemusí v podzemní říši monster zabít jediného nepřítele. Každý tah navíc zůstává zapsaný, protože tamní postavy si pamatují i to, co hráč vrátil zpět."
       },
       "signatureBullets": [
         {
@@ -9322,7 +9322,7 @@
       "chronicleSlug": "undertale",
       "chronicleTeaser": {
         "en": "From the war of humans and monsters to a barrier that can fall.",
-        "cs": "Od války lidí a monster po bariéru, která může padnout."
+        "cs": "Jak osmibitové dobrodružství z podzemní sluje obrátilo naruby padesát let herních zvyků."
       }
     },
     {
@@ -9415,7 +9415,7 @@
       ],
       "core": {
         "en": "Svět, v němž víra drží pohromadě celou společnost – i když jsou bohové jen dokonale postavená lež.",
-        "cs": "Svět, v němž víra drží pohromadě celou společnost – i když jsou bohové jen dokonale postavená lež."
+        "cs": "V renesanční Eoře se vědci pokoušejí změřit duši stejně přesně jako střelný prach. Kdo však ve staré svatyni přežije výbuch duchovního stroje, začne v cizích duších číst jejich minulé životy."
       },
       "signatureBullets": [
         {
@@ -9536,13 +9536,13 @@
         },
         "ultimateMystery": {
           "en": "Co leželo pod Kolem před Engwithany – a jak bude fungovat svět bez něj?",
-          "cs": "Co leželo pod Kolem před Engwithany – a jak bude fungovat svět bez něj?"
+          "cs": "Jaká prastará síla leží v hlubinách Eory pod samotným koloběhem duší?"
         }
       },
       "chronicleSlug": "pillars-of-eternity",
       "chronicleTeaser": {
         "en": "From the Engwithans to the broken Wheel.",
-        "cs": "Od Engwithanů po rozbité Kolo."
+        "cs": "Koloběh duší, renesanční věda a otázka, co vlastně drží nebesa Eory pohromadě."
       }
     },
     {

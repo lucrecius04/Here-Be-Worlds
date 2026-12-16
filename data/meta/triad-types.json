@@ -136,7 +136,7 @@
     "path-of-exile": { "sin": "lek-horsi-nez-nemoc", "dilemma": "moc-a-laskavost", "mystery": "postava-bez-tvare", "mysterySub": "prostrednik", "holder": "otevreno-vykladu" },
     "pathfinder": { "sin": "tvor-jako-nastroj", "dilemma": "svoboda-nebo-spravce", "mystery": "ztracena-udalost", "holder": "zamceno-tvurci" },
     "warcraft": { "sin": "lek-horsi-nez-nemoc", "dilemma": "zopakuje-se-to", "dilemmaAlso": "svoboda-nebo-spravce", "mystery": "sila-bez-jmena", "mysterySub": "mlcici-zaklad", "holder": "ceka-na-pokracovani" },
-    "the-witcher": { "sin": "tvor-jako-nastroj", "dilemma": "lidskost-nebo-preziti", "mystery": "ztracena-udalost", "holder": "otevreno-vykladu" },
+    "the-witcher": { "sin": "tvor-jako-nastroj", "dilemma": "lidskost-nebo-preziti", "mystery": "ztracena-udalost", "holder": "ceka-na-pokracovani" },
     "doom": { "sin": "krev-v-zakladech", "dilemma": "lidskost-nebo-preziti", "mystery": "postava-bez-tvare", "mysterySub": "prostrednik", "holder": "ceka-na-pokracovani" },
     "halo": { "sin": "krev-v-zakladech", "dilemma": "co-je-clovek", "mystery": "sila-bez-jmena", "mysterySub": "cizi-rad", "holder": "otevreno-vykladu" },
     "mass-effect": { "sin": "lek-horsi-nez-nemoc", "sinAlso": "tvor-jako-nastroj", "dilemma": "zopakuje-se-to", "mystery": "sila-bez-jmena", "mysterySub": "cizi-rad", "holder": "otevreno-vykladu" },

@@ -60,3 +60,5 @@ Gems pro osobní účty skončily: od 17. 11. 2026 jsou jen ke čtení a 17. 12.
 ## Dávka 2: krátké texty
 
 Zadání `zadani/davka-2-kratke-texty.md`. Přílohy skládá `npx tsx scripts/gemini-batch-texts.ts` do `bundles/gemini/davka-2-kratke-texty/`: `ZADANI.md`, `texty-svetu.md` (texty k redakci a podklady s fakty), `archetypy.md` a `statistika-opakovani.md`. Pošli do nového chatu se Skillem.
+
+Hotovo 2026-12-16 a zapracováno (vyhodnocení v Claude Docs, odkaz v `docs/stav.md`). Ověřilo se, že Gemini s podklady dávky dělá věcné chyby z neúplných výňatků (spojené družiny, obrácená příčina, čísla), a že tajemství musí znát druh z Galerie triád: příště ho dát do příloh rovnou.
