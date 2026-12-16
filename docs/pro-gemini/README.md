@@ -1,47 +1,58 @@
 # Podklady pro Gemini
 
-Složka pro práci s Gemini na posouzení webu (role A), redakci textů (role B) a později kontrole kategorií (role C). Zadání a rozhodnutí: Claude Docs „Zadání pro Gemini — posouzení webu a redakce textů“ (https://claude.ai/artifact/MKhmMbbGaaJ9y8T5ZQFimx).
+Tahle složka slouží k práci s Gemini na třech věcech. Každá je samostatná role:
+
+- **A:** posouzení webu.
+- **B:** redakce textů.
+- **C:** kontrola kategorií, ta přijde později.
+
+Zadání a rozhodnutí jsou v Claude Docs „Zadání pro Gemini — posouzení webu a redakce textů“ (https://claude.ai/artifact/MKhmMbbGaaJ9y8T5ZQFimx).
 
 | Soubor | Co v něm je | Jak vzniká |
 | --- | --- | --- |
-| `00-pokyny-gemu.md` | Krátký text do pokynů Gemu | ručně |
-| `01-pravidla.md` | Role, zásady, slovník atlasu, tvar odevzdávky | ručně |
-| `02-mapa-webu.md` | Všechny stránky, co na nich je, odkud se berou texty | ručně, po větší změně webu upravit |
-| `03-pojmy-a-kategorie.md` | Pojmy z Vysvětlivek, archetypy, souřadnice, charakter, typy triád, kruhy poetiky, témata | `npm run gemini` |
-| `04-stylova-prirucka.md` | Druhy krátkých textů, styl, zkušební návrhy | ručně |
-| `05-statistika-opakovani.md` | Kde se slova a obraty opakují hustě | `npm run gemini` |
-| `zadani/` | Zadání jednotlivých dávek (celé, ke zkopírování) | ručně |
-| `vystupy/` | Sem píše Gemini své výstupy | Gemini |
+| `AUDIT_CONTEXT.md` | **Soubor pro Skill:** soubory 00–04 v jednom | `npm run gemini` |
+| `00-pokyny-gemu.md` | Hlavička Skillu: kdo je Gemini, jak spolupracujeme, co platí vždy | ručně |
+| `01-pravidla.md` | Role, zásady, slovník atlasu a tvar odevzdávky | ručně |
+| `02-mapa-webu.md` | Všechny stránky, co na nich je a odkud se berou texty | ručně, po větší změně webu upravit |
+| `03-pojmy-a-kategorie.md` | Pojmy z Vysvětlivek, archetypy, souřadnice, charakter, typy triád, kruhy poetiky a témata | `npm run gemini` |
+| `04-stylova-prirucka.md` | Druhy krátkých textů, styl a zkušební návrhy | ručně |
+| `05-statistika-opakovani.md` | Kde se slova a obraty opakují hustě; přikládá se k dávce textů | `npm run gemini` |
+| `zadani/` | Zadání jednotlivých dávek, celá, ke zkopírování | ručně |
+| `vystupy/` | Výstupy Gemini, pokud je chceme mít v repozitáři | Claude |
 
-Dávky (snímky stránek, rejstřík krátkých textů, kusy dlouhých textů) se neukládají do repozitáře; skládají se do `bundles/gemini/` a majitel je dostane v konverzaci.
+Dávky (snímky stránek, rejstřík krátkých textů, kusy dlouhých textů) se neukládají do repozitáře. Skládají se do `bundles/gemini/` a majitel je dostane v konverzaci.
 
-## Doporučená cesta: Google Antigravity
+## Cesta: chat v Gemini se Skillem
 
-Antigravity (agentní editor od Googlu s Gemini) pracuje přímo nad repozitářem: přečte si kroniky, data i tyto podklady sám a web si otevře ve vlastním prohlížeči. Nic se nemusí nahrávat ani fotit.
+### Jednou na začátku
 
-1. V Antigravity otevři složku s klonem repozitáře (`git pull` na `main`, ať je aktuální).
-2. Pro každou dávku spusť nového agenta a vlož mu zadání dávky (celé zadání je v `zadani/`).
-3. Agent nic na webu nemění; svůj výstup zapíše do `docs/pro-gemini/vystupy/<dávka>.md`. Ten soubor pošli Claudovi (nebo ho pushni, Claude si ho stáhne).
-4. Kdyby agent přesto sáhl do jiných souborů, vrať je (`git checkout -- .` mimo složku `vystupy/`).
+1. V aplikaci Gemini (https://gemini.google.com) založ Skill **Here Be Worlds – Auditor**.
+2. Vlož do něj obsah souboru `AUDIT_CONTEXT.md`.
+3. Kdyby Skill unesl jen krátké pokyny, vlož do něj `00-pokyny-gemu.md` a `AUDIT_CONTEXT.md` přikládej do chatu jako soubor.
 
-## Náhradní cesty
+### Po větší změně webu nebo textů
 
-- **Google AI Studio:** do uložených systémových pokynů (Saved system instructions) vlož `00-pokyny-gemu.md`, do chatu přilož soubory `01`–`05` a soubory dávky. Soubory tam po čase vyprší, u každé dávky je přilož znovu.
-- **Aplikace Gemini:** Gems pro osobní účty skončily (od 17. 11. 2026 jen ke čtení, 17. 12. 2026 zmizí); nahrazují je Skills. Pokyny `00` se dají uložit jako skill, soubory `01`–`05` a soubory dávky se přikládají do chatu.
+1. Spusť `npm run gemini`.
+2. Ve Skillu vyměň obsah za nový `AUDIT_CONTEXT.md`.
 
-## Jak založit Gem (jednou, jen dokud Gems existují)
+### Každá dávka
 
-1. Na https://gemini.google.com otevři vlevo **Gems** (Prozkoumat Gems) a **Nový Gem**.
-2. Jméno: **Here Be Worlds — redaktor**.
-3. Do **Pokyny** vlož celý obsah souboru `00-pokyny-gemu.md`.
-4. Do **Znalosti (Knowledge)** nahraj soubory `01` až `05` (Gem jich unese nejvýš 10).
-5. Ulož.
+1. Otevři **nový chat** se Skillem. Dlouhé chaty ztrácejí přehled.
+2. Přilož soubory dávky. Dostaneš je od Clauda.
+3. Vlož zadání dávky ze složky `zadani/`. V balíčku dávky je jako `ZADANI.md`.
+4. Odpověď Gemini zkopíruj celou a pošli ji Claudovi.
+5. Claude každý návrh ověří proti kronikám, slovníku a dopadům na zbytek webu. Vyhodnocení ti připraví v Claude Docs: u každého bodu převzít, upravit nebo zamítnout.
+6. Ty odpovíš v dokumentu.
+7. Claude schválené zapracuje a pošle snímky před a po.
 
-Po změně webu nebo textů pusť `npm run gemini` a v Gemu vyměň soubory `03` a `05` (případně i ostatní, které se změnily).
+Do webu jde jen to, co majitel schválí. Gemini sám do repozitáře nic nepíše.
 
-## Jak pracovat s dávkou
+## Volitelně: Google Antigravity
 
-1. Pro každou dávku otevři **nový chat** s tímto Gemem (dlouhé chaty ztrácejí přehled).
-2. Přilož soubory dávky a vlož zadání dávky (je vždy v jejím README).
-3. Odpověď Gemini zkopíruj nebo ulož a pošli Claudovi. Claude každou změnu ověří proti kronikám a slovníku a předloží ji ke schválení.
-4. Do webu jde jen to, co majitel schválí.
+Antigravity je agentní editor od Googlu s vlastním prohlížečem. Hodí se jen tehdy, když má Gemini sám proklikat živý web, třeba vyzkoušet filtry, hledání nebo Moře světů. Postup:
+
+1. Otevři v něm klon repozitáře. Nejdřív udělej `git pull` na `main`.
+2. Agentovi dej zadání dávky s pokynem, ať výstup zapíše do `docs/pro-gemini/vystupy/` a nic jiného nemění.
+3. Kdyby sáhl do jiných souborů, vrať je příkazem `git checkout -- .` (mimo složku `vystupy/`).
+
+Gems pro osobní účty skončily: od 17. 11. 2026 jsou jen ke čtení a 17. 12. 2026 zmizí. Nahrazují je Skills.
