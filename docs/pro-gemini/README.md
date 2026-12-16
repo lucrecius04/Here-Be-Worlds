@@ -65,4 +65,6 @@ Hotovo 2026-12-16 a zapracováno (vyhodnocení v Claude Docs, odkaz v `docs/stav
 
 ## Dávka 2b: střední texty
 
+Hotová a zapracovaná 2026-12-16 (vyhodnocení https://claude.ai/artifact/PGEoWm3w3rHfESAToDBFou). Gemini po Claudově kontrole ještě stylově přečetl jeho úpravy (soubor `bundles/gemini/davka-2b-claude-upravy.md`).
+
 Prvotní hřích a ústřední dilema (43 + 43), Čím je svět charakteristický (172), legendy příšer (18) a otázky a výklady témat (20 + 20). Zadání `zadani/davka-2b-stredni-texty.md`, přílohy `npx tsx scripts/gemini-batch-medium.ts` do `bundles/gemini/davka-2b-stredni-texty/` (triády s typem z Galerie triád a začátkem rozboru kroniky, rysy, příšery s triádami jejich světů, témata se světy, statistika opakování). Typ triády, motiv a světy příšer a počet rysů se nemění. Výklady plaveb (asi 20 000 slov) přijdou zvlášť.

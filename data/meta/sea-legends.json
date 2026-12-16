@@ -8,20 +8,20 @@
       "creature": "leviatan",
       "epithet": { "cs": "Ta, která leží pod základy", "en": "She who lies beneath the foundations" },
       "lead": {
-        "cs": "Tři světy v téhle části moře začínají stejně: jejich řád vyrostl z vraždy nebo ze znesvěcení posvátného a všechno, co přišlo potom, z toho činu dál čerpá. Plavci by řekli, že pod hladinou leží tělo, na kterém stojí přístavy.",
+        "cs": "Pod zdejším dnem prý spí tělo, o které se opírají celé přístavy. Každý řád v okolí vyrostl z dávné vraždy nebo znesvěcení posvátného a dodnes žije z krve v základech.",
         "en": "Three worlds in this stretch of sea begin the same way: their order grew out of a murder or a desecration, and everything after keeps drawing on that act. Sailors would say a body lies beneath the water, and the harbours are built on it."
       },
       "parts": {
         "bloodborne": {
-          "cs": "Učenci z Byrgenwerthu znesvětili mrtvou bohyni a vyvraždili Rybářskou osadu. Na lovce za to padla kletba, kterou nesou dodnes.",
+          "cs": "Léčivá církev vybudovala Yharnam na zázračné Staré krvi. Za ní ale stojí temný zločin dávných učenců z Byrgenwerthu a kletba, kterou lovci platí dodnes.",
           "en": "The scholars of Byrgenwerth defiled a dead goddess and slaughtered the Fishing Hamlet. A curse fell on the hunters for it, and they still carry it."
         },
         "dishonored": {
-          "cs": "Kult rituálně podřízl patnáctiletého chlapce a uvěznil jeho duši v Prázdnotě. Z té oběti se zrodil Cizinec a s ním magie, kterou rozdává lidem.",
+          "cs": "Nad Dunwallem bdí Cizinec zrozený z dávné lidské oběti a průmyslové impérium mezitím běží na oleji z obřích mořských velryb.",
           "en": "A cult ritually killed a fifteen-year-old boy and bound his soul in the Void. From that sacrifice the Outsider was born, and with him the magic he hands out to people."
         },
         "pathologic": {
-          "cs": "Kainové vztyčili uprostřed stepi Mnohostěn a jeho nosníkem probodli spící tělo matky Bodcho. Město roste nad ránou a Haruspex slyší v moru hlas rozhněvané země.",
+          "cs": "Nad posvátnou stepí vyrostla podivná věž Mnohostěn a její železný trn proráží živou zemi Bodcho. Město na řece Gorchon tak stojí přímo na otevřené ráně.",
           "en": "The Kains raised the Polyhedron in the middle of the steppe and pierced the sleeping body of Mother Bodho with its pillar. The Town grows above the wound, and the Haruspex hears the voice of the angry earth in the plague."
         }
       },
@@ -38,25 +38,25 @@
       "creature": "had",
       "epithet": { "cs": "Had z odvrženého stínu", "en": "The serpent of the cast-off shadow" },
       "lead": {
-        "cs": "Tady se potkávají světy, ve kterých katastrofu spustil ten, kdo ji chtěl odvrátit. Zlo do nich nepřišlo zvenku, vyrostlo z dobrého úmyslu nebo ze strachu.",
+        "cs": "V těchto vodách prý krouží had zrozený z vlastního odvrženého stínu. Připomíná kraje, kde zkáza nedorazila zvenčí, ale vyrostla ze strachu a dobrého úmyslu ji odvrátit.",
         "en": "Here meet worlds where the catastrophe was set off by someone trying to prevent it. Evil did not come from outside; it grew from a good intention or from fear."
       },
       "parts": {
         "diablo": {
-          "cs": "Anu ze sebe vyrval veškerou temnotu, aby byl čistý. Z odvrženého stínu povstal sedmihlavý drak Tathamet a jejich souboj zrodil Nebesa, Pekla i Věčný konflikt.",
+          "cs": "Prapůvodní bytost chtěla být dokonale čistá, a tak ze sebe vyrvala všechnu temnotu. Z odhozeného stínu ale povstal sedmihlavý drak a z jejich souboje se zrodila Nebesa i Pekla.",
           "en": "Anu tore all darkness out of himself to be pure. From the cast-off shadow rose the seven-headed dragon Tathamet, and their duel gave birth to the Heavens, the Hells and the Eternal Conflict."
         },
         "dragon-age": {
-          "cs": "Solas vytvořil Závoj, aby zastavil tyranské elfské bohy. Odřízl tím svět od magie, elfská říše se zhroutila a jeho vlastní lid přišel o nesmrtelnost.",
+          "cs": "Závoj měl kdysi spoutat tyranské elfské bohy. Odřízl však Thedas od magie Úniku, takže se stará říše zhroutila a její lid přišel o nesmrtelnost.",
           "en": "Solas created the Veil to stop the tyrant elven gods. In doing so he cut the world off from magic, the elven empire collapsed and his own people lost their immortality."
         },
         "path-of-exile": {
-          "cs": "Bůh Hřích stvořil ze soucitu Bestii, aby uspala jeho kruté bratry. Jejich moc ale začala prýštit k nohám smrtelníků a kdo po ní sáhl, dopadl jako Vaalové.",
+          "cs": "Bestie pod horou Vysoká brána měla ze soucitu uspat kruté bohy. Jejich moc se z ní ale začala potit jako Drahokamy ctnosti a každého, kdo po nich sáhl, nakonec rozežrala.",
           "en": "The god Sin created the Beast out of compassion, to put his cruel brothers to sleep. But their power began to seep up at the feet of mortals, and whoever reached for it ended like the Vaal."
         }
       },
       "close": {
-        "cs": "Ve všech třech světech platí totéž: kdo chtěl svět očistit, otevřel mu novou ránu.",
+        "cs": "Kdo chtěl na těchto březích jednou provždy uklidit, otevřel pod nimi jen hlubší ránu.",
         "en": "The same holds in all three worlds: whoever tried to cleanse the world opened a new wound in it."
       },
       "approved": true
@@ -68,20 +68,20 @@
       "creature": "ryba",
       "epithet": { "cs": "Ryba s falešným světlem", "en": "The fish with the false light" },
       "lead": {
-        "cs": "Tři světy, jejichž řád stojí na zamlčení. Drží jen do chvíle, než někdo pravdu vytáhne na světlo, a proto je v nich odhalení nebezpečnější než samotná lež.",
+        "cs": "Hlídky na přídi občas spatří svítící návnadu těsně pod hladinou, za níž číhá tlama. Stejně lákavý klid drží blízké říše pohromadě jen do chvíle, než někdo posvítí na zatajenou pravdu.",
         "en": "Three worlds whose order rests on something kept quiet. It holds only until someone drags the truth into the light, which is why uncovering it is more dangerous than the lie itself."
       },
       "parts": {
         "elder-scrolls": {
-          "cs": "Lorkhan přiměl prvotní duchy, aby obětovali část své podstaty a postavili smrtelný svět. Za trest přišel o srdce a o tom, kdo koho tehdy podvedl, se v Tamrielu přou celé víry.",
+          "cs": "Stvoření smrtelného Tamrielu provází podezření z dávného podvodu. Dodnes se přou celé víry i vzájemně si odporující kroniky o to, zda byl zrod světa darem, nebo pastí.",
           "en": "Lorkhan persuaded the primordial spirits to sacrifice part of their being and build a mortal world. As punishment he lost his heart, and whole faiths in Tamriel still argue over who deceived whom."
         },
         "hades": {
-          "cs": "Hádes zatajil pravdu o Persefoně a o tom, kdo je Zagreova matka. Celý dům podsvětí žil ve lži, dokud se syn nevydal pravdu hledat.",
+          "cs": "Dům podsvětí drží při sobě přísné mlčení o dávném rodinném sporu. Teprve Zagreův tvrdohlavý útěk za pravdou rozplétá síť lží, kterou nad síní natáhl jeho otec.",
           "en": "Hades kept the truth about Persephone hidden, and with it who Zagreus's mother is. The whole house of the underworld lived in a lie until the son set out to find the truth."
         },
         "pillars-of-eternity": {
-          "cs": "Engwithané zjistili, že nebesa jsou prázdná. Ze strachu z chaosu vyrobili bohy z duší vlastního národa a pravdu o nich pohřbili.",
+          "cs": "Víra v Eoře stojí na dědictví zaniklých Engwithanů. Tajný řád Olověného klíče už staletí hlídá, aby nikdo nenahlédl pod povrch jejich svatyní.",
           "en": "The Engwithans discovered that the heavens were empty. Afraid of chaos, they made gods out of the souls of their own people and buried the truth about them."
         }
       },
@@ -98,25 +98,25 @@
       "creature": "meduza",
       "epithet": { "cs": "Medúza, která neumírá", "en": "The jellyfish that does not die" },
       "lead": {
-        "cs": "Světy, ve kterých něco, co mělo skončit, skončit nesmělo. Odložený konec se nikam neztratil, jen se začal rozlézat.",
+        "cs": "V bezvětří splývá pod přídí medúza, kterou nezabije ani stáří, jen se pomalu rozlézá do šířky. Stejně se v okolních krajích chová konec, jenž kdysi nesměl nastat.",
         "en": "Worlds where something that should have ended was not allowed to end. The postponed ending did not go away; it began to spread."
       },
       "parts": {
         "death-stranding": {
-          "cs": "Amelie poslala mrtvého novorozeného Sama zpátky mezi živé. Protrhla tím hranici smrti a mrtví začali prosakovat do světa živých.",
+          "cs": "Rozpadlou Amerikou bloudí neviditelní přízraci ze záhrobí a déšť zrychluje stárnutí všeho, na co dopadne. Hranice mezi životem a smrtí povolila, protože kdosi odmítl nechat mrtvého odejít.",
           "en": "Amelie sent the dead newborn Sam back among the living. In doing so she tore the boundary of death, and the dead began to seep into the world of the living."
         },
         "outer-wilds": {
-          "cs": "Obyvatelé Cizince zjistili, že Oko znamená konec jejich světa, a jeho volání umlčeli, i za cenu uvěznění Vězně. Konec tím jen odsunuli: slunce stejně vybuchne a soustava se točí ve smyčce dlouhé dvaadvacet minut.",
+          "cs": "Malá soustava uvízla ve dvaadvacetiminutové smyčce a pokaždé ji zakončí výbuch slunce. Zánik se tu pořád odkládá, ale nikam nezmizel.",
           "en": "The inhabitants of the Stranger learned that the Eye meant the end of their world and silenced its call, even at the cost of imprisoning the Prisoner. They only postponed the end: the sun still goes supernova, and the system turns in a twenty-two-minute loop."
         },
         "tides-of-numenera": {
-          "cs": "Měnící se bůh unikal smrti tím, že se stěhoval do nových těl. Opuštěné schránky nechával napospas osudu a ty teď bloudí světem bez vlastního jména.",
+          "cs": "Nesmrtelný pán Devátého světa se vyhýbá hrobu přeskakováním do nových těl. Po jeho útěku před stářím zůstávají na zemi odvržené schránky, které se probouzejí k vlastnímu životu.",
           "en": "The Changing God escaped death by moving into new bodies. He left the abandoned shells to their fate, and now they wander the world without names of their own."
         }
       },
       "close": {
-        "cs": "Konec, který nepřišel, se ve všech třech světech změnil v něco horšího než konec.",
+        "cs": "Odložená smrt tady nikomu nic nezachránila. Jen se proměnila v mnohem horší podobu zániku.",
         "en": "In all three worlds, the ending that never came turned into something worse than an ending."
       },
       "approved": true
@@ -128,7 +128,7 @@
       "creature": "oko",
       "epithet": { "cs": "Oko za okrajem mapy", "en": "The eye beyond the edge of the chart" },
       "lead": {
-        "cs": "Tři vesmírné světy sdílejí stejné neznámo: za vším, co se v nich děje, stojí síla, kterou nikdo nedokáže pojmenovat. Ví se jen, že se jí báli i ti nejmocnější.",
+        "cs": "Kartografové na tenhle okraj charty kreslí otevřené oko hledící ze tmy. Hvězdné cesty pod ním řídí síla bez jména, ze které měli strach i nejmocnější vládci galaxie.",
         "en": "Three spacefaring worlds share the same unknown: behind everything that happens in them stands a power no one can name. All anyone knows is that even the mightiest feared it."
       },
       "parts": {
@@ -137,7 +137,7 @@
           "en": "The Forerunners ruled the galaxy, yet they feared the Endless so much that they froze them outside time. Who the Endless are, the games do not say."
         },
         "mass-effect": {
-          "cs": "Smrťáci každých padesát tisíc let sklidí vyspělé civilizace. Proč to skutečně dělají, zůstalo otevřené: linka o temné energii, která to měla vysvětlit, se nikdy nedopsala.",
+          "cs": "Každých padesát tisíc let smetou vyspělé civilizace záhadní Smrťáci. Jejich skutečný důvod zůstal zahalený, protože původní dějová linka o temné energii se nikdy nedopsala.",
           "en": "Every fifty thousand years the Reapers harvest the advanced civilisations. Why they really do it remains open: the dark energy storyline meant to explain it was never finished."
         },
         "xcom": {
@@ -146,7 +146,7 @@
         }
       },
       "close": {
-        "cs": "Ve všech třech světech je nejsilnější ten, kdo zůstal mimo obraz.",
+        "cs": "Nejmocnější hráč na tomhle moři nikdy nevstoupí na palubu, dívá se jen ze tmy za okrajem.",
         "en": "In all three worlds the strongest is the one who stayed out of the picture."
       },
       "approved": true
@@ -158,25 +158,25 @@
       "creature": "sepie",
       "epithet": { "cs": "Průsvitná, co nosí cizí tváře", "en": "The translucent one wearing borrowed faces" },
       "lead": {
-        "cs": "Tři světy kladou stejnou otázku: kde začíná člověk, když se dá vědomí vyrobit, zkopírovat nebo odhodit?",
+        "cs": "Pod hladinou proplouvá průsvitná bytost, která si půjčuje cizí tváře a žádná jí nezůstane. Okolní světy zkoumají hranici osoby tam, kde se lidské vědomí dá vyrobit nebo zkopírovat.",
         "en": "Three worlds ask the same question: where does a person begin when a mind can be made, copied or thrown away?"
       },
       "parts": {
         "nier-automata": {
-          "cs": "Androidi bojují za lidstvo, které už dávno neexistuje, a stroje kolem nich si samy hledají smysl. Zbývá jen to, co si dokážou dát navzájem.",
+          "cs": "Na troskách Země proti sobě stojí androidi se zavázanýma očima a plechoví roboti, kteří si mezi bitvami zakládají vesnice a rodiny. Čím dál hůř se poznává, kdo je ještě stroj.",
           "en": "Androids fight for a humanity that has long ceased to exist, while the machines around them search for meaning on their own. All that is left is what they can give one another."
         },
         "inscryption": {
-          "cs": "Ve hře jsou uvězněné duše, z lidí se stávají karty a strážci hry se přou, co s nimi: vyprávět příběhy, nebo je jen optimalizovat.",
+          "cs": "V dřevěné chatě ožívají karty lesních zvířat, promlouvají a prosí o pomoc. Co z živé bytosti zůstane, když ji pravidla uzavřou do herního balíčku?",
           "en": "Souls are trapped inside the game, people become cards, and the game's keepers argue over what to do with them: tell stories, or merely optimise them."
         },
         "soma": {
-          "cs": "Vědomí lidí ze stanice PATHOS-II se dá nahrát do strojů. Kopie se probouzí s pocitem, že je originál, a originál zůstává na dně.",
+          "cs": "Na potemnělé stanici PATHOS-II na dně Atlantiku potkává Simon stroje pevně přesvědčené, že jsou stále lidmi. Co z člověka zůstane, když tělo nahradí ocel?",
           "en": "The minds of the people of PATHOS-II can be uploaded into machines. The copy wakes up feeling it is the original, and the original stays on the sea floor."
         }
       },
       "close": {
-        "cs": "Žádný z těch světů neodpovídá jednoznačně. Všechny tři ale hledají člověka tam, kde zbylo jen vědomí.",
+        "cs": "Jasnou odpověď tu nenajdeš. Každý z ostrovů ale hledá člověka pod maskou tam, kde zbylo už jen samotné vědomí.",
         "en": "None of these worlds gives a clear answer. But all three look for a person where only a mind is left."
       },
       "approved": true
@@ -188,25 +188,25 @@
       "creature": "uroboros",
       "epithet": { "cs": "Had, který si kouše ocas", "en": "The serpent biting its own tail" },
       "lead": {
-        "cs": "Světy po konci světa, které stojí před stejnou zkouškou: poučí se z katastrofy, nebo ji v novém šatě zopakují?",
+        "cs": "Kolem spálených břehů se kroutí had, který si dokola kouše vlastní ocas. Obyvatelé těchto trosek přežili pád civilizace a hned stojí před zkouškou, zda stejnou zkázu neroztočí nanovo.",
         "en": "Worlds after the end of the world, facing the same test: will they learn from the catastrophe, or repeat it in new clothes?"
       },
       "parts": {
         "fallout": {
-          "cs": "Jaderná válka spálila svět a v pustině už zase rostou frakce, které chtějí totéž co ti před ní: moc, území a pravdu jen pro sebe.",
+          "cs": "Z popela jaderné války vyrostly v pustině nové frakce. Než se prach usadil, už se znovu rvou o stejnou moc a území jako jejich předchůdci.",
           "en": "Nuclear war burned the world, and in the wasteland factions are growing again that want what their predecessors wanted: power, territory and a truth of their own."
         },
         "horizon": {
-          "cs": "Bohatí a mocní kdysi málem spálili planetu. Nový svět vyrostl z technologie, která ho měla uzdravit, a znovu se o ni přetahují ti, kdo by ji raději zneužili.",
+          "cs": "Dávná civilizace za sebou zanechala zarostlé ruiny a stáda mechanických zvířat. Kmeny na jejích troskách uctívají starou techniku, aniž tuší, jaké chyby předků znovu probouzejí.",
           "en": "The rich and powerful once nearly burned the planet. A new world grew from the technology meant to heal it, and once again those who would rather abuse it are fighting over it."
         },
         "metro": {
-          "cs": "Lidé v moskevském metru přežili válku a hned si pod zemí postavili tytéž režimy, které je k ní dovedly: komunisty, fašisty i obchodníky.",
+          "cs": "Jakmile se za přeživšími zavřely hermobrány moskevského metra, postavili si v tunelech tytéž znepřátelené režimy, které jim spálily povrch.",
           "en": "The people of the Moscow metro survived the war and at once built underground the same regimes that led them to it: communists, fascists and merchants."
         }
       },
       "close": {
-        "cs": "Ve všech třech světech je největším nebezpečím zapomnění.",
+        "cs": "Největší hrozbou pod těmito vlnami není radiace ani zima, ale krátká lidská paměť.",
         "en": "In all three worlds the greatest danger is forgetting."
       },
       "approved": true
@@ -218,25 +218,25 @@
       "creature": "kraken",
       "epithet": { "cs": "Chobotnice se zlatými přísavkami", "en": "The octopus with golden suckers" },
       "lead": {
-        "cs": "Tři světy prodané za výhodu několika. Katastrofa v nich nepřišla od bohů ani z hlubin vesmíru, ale z rozhodnutí za zavřenými dveřmi.",
+        "cs": "Tady se z hlubin nezvedá hněv bohů, ale chapadla se zlatými přísavkami. Kolem těchto ostrovů svět nezničila nenávist. Stačilo pár podpisů za zavřenými dveřmi a výhodný obchod pro hrstku vyvolených.",
         "en": "Three worlds sold for the advantage of a few. Catastrophe came to them not from gods or the depths of space, but from decisions made behind closed doors."
       },
       "parts": {
         "cyberpunk-2077": {
-          "cs": "Arasaka si přivlastnila lidské vědomí: Duševrahem ho vytrhne z těla a zavře do vězení Mikoshi. Korporace tak vlastní i posmrtný život.",
+          "cs": "V Night City si megakorporace zprivatizovaly ulice, lidské orgány i samotnou smrt. Arasaka nabízí zámožným uložení vědomí na čip, zatímco ostatní jsou jen spotřební zboží.",
           "en": "Arasaka has claimed human minds as its property: Soulkiller tears a mind from its body and locks it in the Mikoshi prison. The corporation owns even the afterlife."
         },
         "deus-ex": {
-          "cs": "Ilumináti připravili státy o suverenitu a moc přesunuli do skrytých struktur. Svět řídí lidé, které nikdo nevolil.",
+          "cs": "Augmentace rozdělily společnost na dvě kasty, ale skutečný boj probíhá v zákulisí. O budoucnosti evoluce i celých států potichu rozhodují spolky, které nikdo nevolil.",
           "en": "The Illuminati stripped states of their sovereignty and moved power into hidden structures. The world is run by people no one elected."
         },
         "half-life": {
-          "cs": "Vědci z Black Mesa léta drancovali dimenzi Xen kvůli prestiži a dotacím, až otevřeli cestu impériu Combine.",
+          "cs": "V laboratořích Black Mesa zvítězily státní zakázky a soupeření s Aperture Science nad bezpečností planety. Jediný přetížený pokus pak proměnil Zemi v kolonii cizího impéria.",
           "en": "For years the scientists of Black Mesa plundered the Xen dimension for prestige and grants, until they opened the way for the Combine empire."
         }
       },
       "close": {
-        "cs": "Ve všech třech světech je konec světa obchodní rozhodnutí, které někdo podepsal.",
+        "cs": "Když chobotnice stáhne loď ke dnu, nezůstane po ní ani výkřik, jen podepsané obchodní rozhodnutí.",
         "en": "In all three worlds the end of the world is a business decision someone signed off on."
       },
       "approved": true
@@ -248,7 +248,7 @@
       "creature": "zelva",
       "epithet": { "cs": "Ta, která vyplave z paměti", "en": "She who surfaces from memory" },
       "lead": {
-        "cs": "Světy osobní viny. Netvoři v nich nevylézají z moře, ale z hrdinovy paměti, a otázka je jen jedna: dá se s vlastní vinou žít a změnit se?",
+        "cs": "Ve zdejší mlze se netvoři nezvedají z hlubin, ale vyplouvají ze zatopených sklepů paměti. Tohle pobřeží zajímá jediná věc, totiž zda člověk unese vlastní vinu a dokáže se změnit.",
         "en": "Worlds of personal guilt. Their monsters do not rise from the sea but from the hero's memory, and there is only one question: can one live with one's own guilt, and change?"
       },
       "parts": {
@@ -261,12 +261,12 @@
           "en": "The detective wakes up on the floor with no memory, among the ruins of his own life and of a lost revolution. The whole investigation is also a question of whether it is worth getting up."
         },
         "planescape-torment": {
-          "cs": "Bezejmenný žije nespočet životů a v každém napáchal škody, na které si nepamatuje. Teď musí zjistit, jestli lítost vyváží tisíc let sobectví.",
+          "cs": "Na pitevním stole v Márnici začíná Bezejmenný znovu bez vzpomínek na škody ze svých minulých životů. Cestou mnohovesmírem hledá, co vůbec dokáže člověka změnit.",
           "en": "The Nameless One has lived countless lives and in each did harm he cannot remember. Now he must find out whether remorse can outweigh a thousand years of selfishness."
         }
       },
       "close": {
-        "cs": "Ve všech třech světech vede cesta ven jen jedna: přiznat si, co člověk udělal.",
+        "cs": "Z téhle mlhy nevyvede žádný kompas. Jediná cesta ven vede přes přiznání všeho, co mělo zůstat potopené.",
         "en": "In all three worlds there is only one way out: admitting what you have done."
       },
       "approved": true
@@ -278,25 +278,25 @@
       "creature": "sirena",
       "epithet": { "cs": "Ta, jejíž píseň zní jako vlastní vůle", "en": "She whose song sounds like your own will" },
       "lead": {
-        "cs": "Tři světy v téhle části moře se ptají na totéž: patří osud lidem, nebo těm, kdo je potichu řídí? V každém z nich zní hlas, který rozkazuje tak, že poslušný má pocit, že se rozhodl sám. Plavci by řekli, že tu zpívá siréna a kormidelník si myslí, že kormidlo drží on.",
+        "cs": "Siréna tu zpívá tak tiše, až kormidelník věří, že kormidlo drží sám. Mezi ostrovy se přitom rozhoduje, zda lidský osud patří lidem, nebo hlasům v pozadí.",
         "en": "Three worlds in this stretch of sea ask the same thing: does fate belong to people, or to those who quietly steer them? In each of them a voice gives orders in such a way that the obedient feel they chose for themselves. Sailors would say a siren sings here, and the helmsman thinks his hand is on the wheel."
       },
       "parts": {
         "assassins-creed": {
-          "cs": "Isu stvořili lidi jako poslušné nářadí s přijímačem v mozku a Jablko ráje zlomilo vůli každému, komu ho držitel ukázal. Templáři i Asasíni chtějí mír: jedni ho chtějí vykoupit kontrolou, druzí svobodou.",
+          "cs": "Ve stínové válce za kulisami dějin usilují Templáři o bezpečný mír pod pevnou kontrolou, zatímco Asasíni brání svobodu dělat vlastní chyby. Mezi nimi leží zlaté artefakty schopné ohnout vůli.",
           "en": "The Isu created humans as obedient tools with a receiver in the brain, and an Apple of Eden broke the will of anyone its holder showed it to. Templars and Assassins both want peace: one side would buy it with control, the other with freedom."
         },
         "bioshock": {
-          "cs": "Andrew Ryan postavil Rapture jako ráj svobodné volby, a přece Jacka celou cestu vedla zdvořilá věta „Byl bys tak laskav?“. Ryan mu ji před smrtí vrátil: člověk si volí, otrok poslouchá.",
+          "cs": "Podmořské Rapture slibovalo bezbřehou svobodu trhu a nebeská Columbia vykoupení vírou. Oba vysněné ráje však brzy odhalí, jak snadno ideologie promění svobodného občana v poslušnou loutku.",
           "en": "Andrew Ryan built Rapture as a paradise of free choice, and yet Jack was led the whole way by a polite phrase: “Would you kindly?” Before he died, Ryan turned it back on him: a man chooses, a slave obeys."
         },
         "control": {
-          "cs": "Úřadu pro kontrolu vládne Rada, která mluví Ředitelce přímo do mysli, a chodbami Nejstaršího domu zní z úst ovládnutých agentů mantra Zvuku. Jesse se nakonec vzepře oběma hlasům.",
+          "cs": "Chodbami Nejstaršího domu se rozléhá mantra cizího Zvuku a do myslí zaměstnanců Úřadu promlouvá tajemná Rada. V budově, která sama mění tvar, není jisté, čí hlas posloucháš.",
           "en": "The Bureau of Control is ruled by the Board, which speaks straight into the Director’s mind, while the corridors of the Oldest House echo with the Hiss’s chant from the mouths of possessed agents. In the end Jesse defies both voices."
         }
       },
       "close": {
-        "cs": "Jablko, zdvořilá věta i šepot pyramidy berou lidem vůli tak, aby si toho nevšimli. Kdo je poslouchá, slyší v nich sám sebe.",
+        "cs": "Tahle píseň bere lidem vůli tak hladce, že v cizím rozkazu slyší jen vlastní rozhodnutí.",
         "en": "The Apple, the polite phrase and the pyramid’s whisper take away people’s will so that they never notice. Whoever listens hears their own voice in them."
       },
       "approved": true
@@ -308,16 +308,16 @@
       "creature": "hydra",
       "epithet": { "cs": "Hydra, které dorůstají hlavy", "en": "The hydra whose heads grow back" },
       "lead": {
-        "cs": "Tři světy v téhle části moře vedou válku, která nemá konec, a každý z nich se ptá, kolik ze sebe smí člověk obětovat, aby vůbec přežil. Plavci by řekli, že tu žije hydra: za každou useknutou hlavu dorostou dvě a kdo s ní bojuje dost dlouho, začne se jí podobat.",
+        "cs": "Kdo utne zdejší hydře jednu hlavu, vyrostou jí dvě nové, a kdo s ní bojuje dost dlouho, začne se jí podobat. Okolní války nemají konec a ptají se po ceně přežití.",
         "en": "Three worlds in this stretch of sea fight a war without end, and each asks how much of oneself may be sacrificed just to survive. Sailors would say a hydra lives here: for every head cut off two grow back, and whoever fights it long enough begins to resemble it."
       },
       "parts": {
         "doom": {
-          "cs": "Mariňák se rozhodl zůstat v Pekle a bojovat věčně, aby démoni už nikdy nenapadli Zemi, a zaplatil za to klidem, řečí i kusem lidství. Maykrové mezitím lisovali mučené lidské duše na Argentovou energii, aby jejich říše žila dál.",
+          "cs": "Proti démonům stojí osamělý Slayer, který za nekonečný boj s Peklem platí klidem i řečí. Válka proti zkáze tu pohltila všechno lidské.",
           "en": "The marine chose to stay in Hell and fight forever so that the demons would never again invade Earth, and he paid for it with his peace, his speech and part of his humanity. Meanwhile the Maykrs pressed tortured human souls into Argent Energy to keep their realm alive."
         },
         "starcraft": {
-          "cs": "Sarah Kerriganovou proměnili Zergové v Královnu čepelí a později se do zergské podoby vrátila sama, protože jako člověk by Mengskovu pevnost nedobyla. Celá sága se ptá, jestli lze porazit monstra, aniž se člověk sám stane monstrem.",
+          "cs": "Na okraji galaxie drtí lidské osadníky všežravý Roj i hrdí Protossové. Zrazená vojačka Kerriganová se v tomhle soukolí proměnila v Královnu čepelí, živý důkaz, kolik stojí přežití.",
           "en": "The Zerg turned Sarah Kerrigan into the Queen of Blades, and later she returned to Zerg form of her own will, because as a human she could never have taken Mengsk’s stronghold. The whole saga asks whether monsters can be beaten without becoming one."
         },
         "warhammer-40k": {
@@ -326,7 +326,7 @@
         }
       },
       "close": {
-        "cs": "Mariňák, Královna čepelí i Impérium přežili, protože se vzdali kusu toho, co chtěli zachránit. A hydře dál dorůstají hlavy.",
+        "cs": "Všichni tu přežili jen proto, že odhodili kus toho, co původně bránili. A hydře mezitím dál dorůstají hlavy.",
         "en": "The marine, the Queen of Blades and the Imperium all survived by giving up part of what they meant to save. And the hydra’s heads keep growing back."
       },
       "approved": true
@@ -338,16 +338,16 @@
       "creature": "hipokampus",
       "epithet": { "cs": "Kůň s rybím ocasem a udidlem v tlamě", "en": "The horse with a fish’s tail and a bit in its mouth" },
       "lead": {
-        "cs": "Tři světy v téhle části moře stojí na tom, že někdo zplodil, vyšlechtil nebo přetvořil živé bytosti, aby mu posloužily jako nástroj. Plavci by řekli, že tu plave kůň s rybím ocasem: tvor složený z cizích částí a zapřažený do služby, kterou si nevybral.",
+        "cs": "Z vln se vynořuje mořský kůň s udidlem v tlamě, poskládaný z cizích těl pro službu, kterou si nevybral. Na březích zase mocní vyrábějí ze živých bytostí poslušné nástroje.",
         "en": "Three worlds in this stretch of sea rest on someone fathering, breeding or reshaping living beings to serve as tools. Sailors would say a horse with a fish’s tail swims here: a creature made of borrowed parts and harnessed to a service it never chose."
       },
       "parts": {
         "baldurs-gate": {
-          "cs": "Bůh vraždy Bhaal zplodil po celém kontinentu desítky dětí, aby se navzájem vyvraždily a poslední mu posloužilo jako schránka pro návrat. Kult Absolutna pak lidem vkládal do očí pulce Mozkožroutů, aby z nich udělal poslušné pěšáky.",
+          "cs": "Bůh vraždy Bhaal si na Mečovém pobřeží zplodil potomstvo jen jako krvavou pojistku. O staletí později kult Absolutna vkládá zajatcům do mysli parazity, aby z nich udělal loutky.",
           "en": "Bhaal, the god of murder, fathered dozens of children across the continent so that they would slaughter one another and the last would serve as the vessel for his return. Later the Cult of the Absolute put mind flayer tadpoles into people’s eyes to make them obedient pawns."
         },
         "pathfinder": {
-          "cs": "Víla Nyrissa nechávala smrtelníky budovat království, aby je pak zničila a sebrala z každého zrnko prachu do číše. Velitel křížové výpravy se zase dozví, že mu jeho mýtickou moc voperovala do duše Areelu Vorlesh.",
+          "cs": "V Ukradených zemích budují smrtelníci nová království a ve Světové ráně táhnou na křížovou výpravu proti démonům. Teprve cestou zjišťují, že v pozadí jejich duší i říší tahají za nitky nesmrtelní manipulátoři.",
           "en": "The fey Nyrissa let mortals build kingdoms only to destroy them and gather a grain of dust from each into her cup. The Knight Commander of the crusade learns that his mythic power was grafted into his soul by Areelu Vorlesh."
         },
         "the-witcher": {
@@ -356,7 +356,7 @@
         }
       },
       "close": {
-        "cs": "Bhaalovy děti, Nyrissini králové i zaklínači byli stvořeni pro cizí účel. Každý z těch příběhů se ptá, jestli se nástroj může vzepřít ruce, která ho drží.",
+        "cs": "Udidlo drží pevně, dokud se kůň nevzepře. Každý z těchto břehů zkouší, zda se živý nástroj dokáže vymanit z ruky, která ho drží.",
         "en": "Bhaal’s children, Nyrissa’s kings and the witchers were all made for someone else’s purpose. Each of these stories asks whether a tool can defy the hand that holds it."
       },
       "approved": true
@@ -368,16 +368,16 @@
       "creature": "drak",
       "epithet": { "cs": "Drak, kterému v tlamě dohasíná oheň", "en": "The dragon with a dying fire in its jaws" },
       "lead": {
-        "cs": "Dva sousední světy na tomhle místě moře se ptají na totéž: udržet řád, který dohasíná, nebo ho nechat skončit a vstoupit do neznáma? Plavci by řekli, že tu plave drak, kterému v tlamě dohasíná oheň, a nikdo se neodváží mu ho přiložit ani uhasit.",
+        "cs": "Na obzoru plave drak s dohasínajícím žárem v tlamě a nikdo z posádky neví, zda mu má přiložit, nebo plamen uhasit. Stejná volba svírá oba sousední kraje.",
         "en": "Two neighbouring worlds in this stretch of sea ask the same thing: keep a fading order alive, or let it end and step into the unknown? Sailors would say a dragon swims here with a dying fire in its jaws, and no one dares either to feed it or to put it out."
       },
       "parts": {
         "dark-souls": {
-          "cs": "Gwyn obětoval sám sebe jako palivo Prvního plamene, aby Věk ohně neskončil, a svět uvízl v kletbě nemrtvých. Na konci pouti stojí Vyvolený nemrtvý u ohniště: buď se nechá sežehnout a Věk ohně prodlouží, nebo oheň nechá vyhasnout.",
+          "cs": "Bohové Anor Londa se báli Věku tmy natolik, že První plamen udrželi při životě za cenu kletby nemrtvých. Vyvolený teď kráčí popelem a rozhoduje, zda dohořívající věk ještě prodlouží.",
           "en": "Gwyn gave himself as fuel for the First Flame so that the Age of Fire would not end, and the world was caught in the curse of the undead. At the end of the pilgrimage the Chosen Undead stands at the bonfire: either be burned to prolong the Age of Fire, or let the flame go out."
         },
         "elden-ring": {
-          "cs": "Marika vyrvala z Eldenského prstenu Runu smrti, aby už nikoho neztratila, a zastavila tím přirozený běh světa. Poskvrněný se rozhoduje, jestli zářivý Zlatý řád postavený na lži udrží, nebo přijme smrtelnost a svobodu bez bohů.",
+          "cs": "Pod září obřího stromu hnije Mezizemí zaživa, protože královna vymazala ze Zlatého řádu smrt. Dávní vyhnanci sbírají střepy rozbitého prstenu a stojí mezi záchranou lesku a koncem vlády bohů.",
           "en": "Marika tore the Rune of Death out of the Elden Ring so that she would never lose anyone again, and with it she halted the natural course of the world. The Tarnished must decide whether to uphold the radiant Golden Order built on a lie, or to accept mortality and a freedom without gods."
         }
       },
@@ -394,7 +394,7 @@
       "creature": "lastura",
       "epithet": { "cs": "Lastura, ve které šumí, co se stalo", "en": "The shell that murmurs what happened" },
       "lead": {
-        "cs": "Dva sousední světy na tomhle místě moře skrývají událost, kterou nikdo neuvidí: stala se, nechala stopy, ale hra ji drží pod zámkem. Plavci by řekli, že tu na dně leží lastura; když si ji přiložíš k uchu, šumí v ní, co se stalo, jenže slova nerozeznáš.",
+        "cs": "Přiložíš-li k uchu lasturu vylovenou ze dna, zaslechneš šum dávné události, jenže slova nikdy nerozeznáš. Oba blízké břehy schovaly klíčovou chvíli pod zámek a nechaly po ní jen stopy.",
         "en": "Two neighbouring worlds in this stretch of sea hide an event no one will ever see: it happened, it left traces, but the game keeps it under lock. Sailors would say a shell lies on the seabed; hold it to your ear and it murmurs what happened, but you cannot make out the words."
       },
       "parts": {
@@ -403,7 +403,7 @@
           "en": "Baron Lorenz is found stabbed in the chapter house, and Andreas Maler must decide for himself whom his testimony will send to the scaffold. Who really killed the baron, the game deliberately never tells."
         },
         "inscryption": {
-          "cs": "Když jsou všichni čtyři Písaři mrtví, zůstane na disketě jediný soubor OLD_DATA. Luke Carder ho otevře; co uvidí, nevíme, vidíme jen jeho zděšenou tvář a kladivo, kterým disketu rozbije.",
+          "cs": "Kdesi hluboko v kódu nalezené karetní hry leží starý soubor OLD_DATA, který neměl nikdo objevit. Stopy po něm rozkládají samotnou partii, ale pravou podobu tajemství hra nikdy neodkryje.",
           "en": "When all four Scrybes are dead, a single file remains on the disk: OLD_DATA. Luke Carder opens it; what he sees, we never learn – we see only his horrified face and the hammer he smashes the disk with."
         }
       },
@@ -420,7 +420,7 @@
       "creature": "mnich",
       "epithet": { "cs": "Mořský mnich, který nemá tvář", "en": "The sea monk with no face" },
       "lead": {
-        "cs": "Dva sousední světy na tomhle místě moře mají uprostřed postavu, o které víme, že byla, ale ne kým. Plavci by řekli, že se tu z vody vynořuje mořský mnich: kápě, ruce, a pod kápí nic.",
+        "cs": "Z pěny občas vystoupí kápě mořského mnicha, ale pod suknem zeje prázdno. Podobná postava stojí v jádru obou kronik. Všichni znají stopy její práce, ale nikdo její tvář.",
         "en": "Two neighbouring worlds in this stretch of sea have at their centre someone we know existed, but not who. Sailors would say a sea monk rises from the water here: a hood, two hands, and nothing under the hood."
       },
       "parts": {
@@ -429,7 +429,7 @@
           "en": "The royal scientist W. D. Gaster built the Core that powers the whole Underground, and then fell into his own invention. He was erased from existence and shattered across time; he speaks only in Wingdings."
         },
         "planescape-torment": {
-          "cs": "Bezejmenný si po první smrti nepamatuje vlastní jméno ani zločin, před jehož trestem chtěl uniknout. Na konci své jméno získá zpět, ale hráč ho nikdy neuslyší.",
+          "cs": "Bezejmenný se probouzí bez vzpomínek na svůj první život i dávný zločin. Napříč rovinami potkává ozvěny muže, kterým kdysi býval, ale vlastní jméno zůstává pod hladinou zapomnění.",
           "en": "After his first death the Nameless One remembers neither his own name nor the crime whose punishment he wanted to escape. In the end he regains his name, but the player never hears it."
         }
       },
@@ -446,7 +446,7 @@
       "creature": "rejnok",
       "epithet": { "cs": "Rejnok, který leží pod pískem", "en": "The ray that lies beneath the sand" },
       "lead": {
-        "cs": "Dva sousední světy na tomhle místě moře ovládají korporace a skryté spolky a v obou se pohybuje někdo, o kom nikdo neví, kým doopravdy je. Plavci by řekli, že tu pod pískem leží rejnok: vidíš jen obrys a nevíš, kdy bodne.",
+        "cs": "Pod jemným pískem na mělčině se rýsuje jen obrys rejnoka a nevíš, kdy švihne ostnem. Stejně nečitelně se ve stínech korporací pohybují lidé bez skutečného jména.",
         "en": "Two neighbouring worlds in this stretch of sea are ruled by corporations and hidden societies, and in both moves someone no one truly knows. Sailors would say a ray lies under the sand here: you see only its outline and never know when it will strike."
       },
       "parts": {
@@ -455,7 +455,7 @@
           "en": "Ada Wong steals viruses for one secret organisation after another, and at the decisive moment always betrays whoever she is working for. No one knows her past, and even the name Ada Wong is false."
         },
         "deus-ex": {
-          "cs": "Adam Jensen pracuje v Praze pro jednotku, kterou potají prorůstají Ilumináti, a zároveň pro hackery Januse, jehož tvář nikdo nezná. V trezoru korporace VersaLife pak najde tělo muže se svou vlastní tváří.",
+          "cs": "V pražských stínech pracuje Adam Jensen pro tajnou jednotku prorostlou Ilumináty i pro neviditelného hackera Januse. Čím hlouběji ale pátrá, tím víc se rozpadá jistota o jeho vlastní minulosti.",
           "en": "In Prague Adam Jensen works for a task force secretly riddled with the Illuminati, and at the same time for the hackers of Janus, whose face no one knows. In a VersaLife vault he then finds the body of a man with his own face."
         }
       },
@@ -472,16 +472,16 @@
       "creature": "velryba",
       "epithet": { "cs": "Velryba, kterou plavci mají za ostrov", "en": "The whale that sailors take for an island" },
       "lead": {
-        "cs": "Dva sousední světy na tomhle místě moře stojí na síle, která nemá jméno ani tvář: na bohu, který spí, nebo mlčí. Plavci by řekli, že tu leží velryba, kterou mají za ostrov: přistanou na ní, rozdělají oheň a nevědí, na čem stojí.",
+        "cs": "Námořníci tu prý přistáli na klidném ostrově, rozdělali oheň a teprve v kouři si všimli, že se pod nimi zvedá hřbet. Podobně se daří národům, pod jejichž nohama spí či mlčí nepojmenovaný bůh.",
         "en": "Two neighbouring worlds in this stretch of sea rest on a power with neither name nor face: a god who sleeps, or keeps silent. Sailors would say a whale lies here that they take for an island: they land on it, light a fire, and never know what they are standing on."
       },
       "parts": {
         "warcraft": {
-          "cs": "Titáni bdí nad Dušemi světů, zárodky nových Titánů, které dřímají v jádrech planet. Jednou z nich je sama Azeroth; čím doopravdy je a co s ní Titáni zamýšlejí, má teprve ukázat sága Worldsoul.",
+          "cs": "V jádrech planet dřímají Duše světů, zárodky budoucích Titánů, a jednou z nich je sama Azeroth. Co s ní Titáni zamýšlejí, má teprve odhalit sága Worldsoul.",
           "en": "The titans watch over world-souls, the seeds of new titans slumbering in the cores of planets. Azeroth itself is one of them; what it truly is and what the titans intend for it, the Worldsoul saga has yet to show."
         },
         "dragon-age": {
-          "cs": "Píseň světla učí, že svět stvořil jediný Stvořitel, ale Corypheus našel ve Zlatém městě trůn prázdný. Jestli Stvořitel existuje, studio přísahalo nikdy definitivně nepotvrdit ani nevyvrátit.",
+          "cs": "Píseň světla učí o jediném Stvořiteli, jenže Zlaté město se podle starých svědectví ukázalo prázdné. Zda nad Thedasem někdo bdí, zůstává navždy otevřené.",
           "en": "The Chant of Light teaches that the world was made by a single Maker, yet Corypheus found the throne in the Golden City empty. Whether the Maker exists, the studio has sworn never to confirm or deny."
         }
       },
@@ -498,21 +498,21 @@
       "creature": "hvezdice",
       "epithet": { "cs": "Hvězdice, ve které svítí cizí nebe", "en": "The starfish in which a foreign sky shines" },
       "lead": {
-        "cs": "Dva sousední světy na tomhle místě moře se točí kolem brány, ze které se rodí vesmíry, a nikdo neví, jestli za ní někdo je. Plavci by řekli, že na dně leží hvězdice, ve které svítí cizí nebe.",
+        "cs": "Na dně téhle úžiny leží hvězdice a uvnitř jejích ramen svítí cizí noční obloha. Obě souostroví se točí kolem prahu, z něhož se rodí nové vesmíry.",
         "en": "Two neighbouring worlds in this stretch of sea revolve around a gate from which universes are born, and no one knows whether anyone stands behind it. Sailors would say a starfish lies on the seabed, and a foreign sky shines inside it."
       },
       "parts": {
         "xenoblade": {
-          "cs": "Klaus spustil Conduit, bránu do vyšších dimenzí s nekonečnou energií, a stvořil tím nové vesmíry, ve kterých se odehrává celá sága. Co Conduit je a kam vede modré světlo na konci Future Redeemed, zůstává otevřené.",
+          "cs": "Všechny světy ságy mají společný počátek v síle, která přesahuje zákony vesmíru. Odkud se vzala a kam vede, zůstává ve tmě.",
           "en": "Klaus activated the Conduit, a gate to higher dimensions with limitless energy, and with it created the new universes in which the whole saga takes place. What the Conduit is, and where the blue light at the end of Future Redeemed leads, remains open."
         },
         "outer-wilds": {
-          "cs": "Obyvatelé Cizince zjistili, že Oko vesmíru znamená konec jejich světa, a jeho volání umlčeli. Jestli je Oko vědomá bytost, nebo slepý kvantový mechanismus zrodu vesmírů, hra neříká.",
+          "cs": "Všemi stopami zmizelých Nomaiů prostupuje záhadné Oko vesmíru starší než samotná soustava. Zda jde o vědomou bytost, nebo jen slepý kvantový mechanismus, zůstává bez odpovědi.",
           "en": "The inhabitants of the Stranger learned that the Eye of the Universe meant the end of their world, and they silenced its call. Whether the Eye is a conscious being or a blind quantum mechanism of universe-birth, the game does not say."
         }
       },
       "close": {
-        "cs": "Conduit i Oko otevírají cestu k novému začátku. Kdo nebo co čeká na druhé straně, nechávají oba světy ve tmě.",
+        "cs": "Hvězdice ukazuje směr za hranici známé oblohy, ale co čeká na druhé straně, nechává v temnotě.",
         "en": "The Conduit and the Eye both open the way to a new beginning. Who or what waits on the other side, both worlds leave in the dark."
       },
       "approved": true

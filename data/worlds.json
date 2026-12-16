@@ -100,15 +100,15 @@
         },
         {
           "en": "Murder-god's blood. The hero is a child of dead Bhaal and carries a murderous urge.",
-          "cs": "Krev boha vraždy. Hrdina je dítětem mrtvého Bhaala a vražedný pud nosí v sobě."
+          "cs": "Prokletá krev. Bhaalovi potomci nesou v žilách dědictví boha vraždy a bojují s temným pudem."
         },
         {
           "en": "The party as mirror. Each companion confronts a toxic lord of their own.",
-          "cs": "Družina jako zrcadlo. Každý společník řeší vztah k vlastnímu toxickému pánovi."
+          "cs": "Pouta družiny. Každý společník zápasí se vztahem k vlastnímu zneužívajícímu pánovi."
         },
         {
           "en": "The founder as monster. Legendary Balduran survives as mind flayer, the Emperor.",
-          "cs": "Zakladatel jako netvor. Bájný Balduran přežívá jako mozkožrout, Císař."
+          "cs": "Parazit v mysli. Kult Absolutna vkládá lidem do hlavy pulce illithidů, aby z nich udělal pěšáky."
         }
       ],
       "metadata": {
@@ -212,7 +212,7 @@
       "triad": {
         "originalSin": {
           "en": "Mortals Bane, Bhaal, and Myrkul seized the gods' offices—and treat people as tools ever since.",
-          "cs": "Smrtelníci Bane, Bhaal a Myrkul uchvátili úřady bohů – a s lidmi od té doby zacházejí jako s nástroji."
+          "cs": "Dobrodruzi Bane, Bhaal a Myrkul uchvátili božské úřady. Od té doby nakládají s lidmi jako s pouhými figurkami."
         },
         "centralDilemma": {
           "en": "Are mortals only vessels of their makers' will, or can they fight for their own identity?",
@@ -332,11 +332,11 @@
       "signatureBullets": [
         {
           "en": "History as cycle. Age of Fire and Dark alternate; kingdoms vanish to ash.",
-          "cs": "Dějiny jako koloběh. Věk ohně a Věk tmy se střídají, království mizí v popelu."
+          "cs": "Střídání věků. Po Věku ohně přichází Věk tmy a stará království mizí v popelu."
         },
         {
           "en": "Prophecy as power. The Chosen Undead sustains Gwyn's order.",
-          "cs": "Proroctví jako nástroj moci. Poslání Vyvoleného nemrtvého drží Gwynův řád."
+          "cs": "Účelové proroctví. Pověst o Vyvoleném nemrtvém má udržet při životě Gwynův slábnoucí řád."
         },
         {
           "en": "Undeath as curse. An undead fades when meaning is lost, not by body count.",
@@ -344,7 +344,7 @@
         },
         {
           "en": "Story must be dug up. The world speaks in ruins, items, and silence.",
-          "cs": "Příběh se musí vykopat. Svět vypráví ruinami, předměty a mlčením postav."
+          "cs": "Příběh pod popelem. Svět nic nevysvětluje, minulost se skládá z ruin a mlčení postav."
         }
       ],
       "metadata": {
@@ -574,7 +574,7 @@
         },
         {
           "en": "Gothic decay. Tristram, cathedrals, and crypts give the world the poetry of horror.",
-          "cs": "Gotika a úpadek. Tristram, katedrály a krypty dávají světu poetiku hrůzy."
+          "cs": "Gotický úpadek. Tristram a temné krypty dávají celému světu poetiku hrůzy."
         }
       ],
       "metadata": {
@@ -678,11 +678,11 @@
       "triad": {
         "originalSin": {
           "en": "Anu tore all darkness from himself—and from the cast shadow arose Tathamet the dragon and the Eternal Conflict.",
-          "cs": "Anu ze sebe vyrval veškerou temnotu – a z odvrženého stínu povstal drak Tathamet a Věčný konflikt."
+          "cs": "Anu toužil po absolutní čistotě a vyrval ze sebe všechnu temnotu. Z odvrženého stínu povstal drak Tathamet i Věčný konflikt."
         },
         "centralDilemma": {
           "en": "Can humanity keep free will between fanatical Order and destructive Chaos?",
-          "cs": "Dokáže si lidstvo uchovat svobodnou vůli mezi fanatickým Řádem a ničivým Chaosem?"
+          "cs": "Zbývá smrtelníkům vlastní cesta tam, kde fanatický Řád i ničivý Chaos stojí stejně proti nim?"
         },
         "ultimateMystery": {
           "en": "Does free will exist in Sanctuary? Archangel of Fate Itherael cannot read humanity's future.",
@@ -790,7 +790,7 @@
       "signatureBullets": [
         {
           "en": "Dějiny jako lež. Chantry, Tevinter i elfské legendy se ukážou jako zkreslené.",
-          "cs": "Dějiny jako lež. Oltář, Tevinter i elfské legendy se ukážou jako zkreslené."
+          "cs": "Přepsaná minulost. Kroniky Oltáře i staré elfské legendy zamlčují nepohodlnou tvář dějin."
         },
         {
           "en": "Mágové v kleci. Magie je dar i hrozba a mágové žijí pod dohledem templářů.",
@@ -798,11 +798,11 @@
         },
         {
           "en": "Závoj mezi světy. Solas oddělil svět snů, Únik, a tím zničil vlastní lid.",
-          "cs": "Závoj mezi světy. Solas oddělil svět snů, Únik, a tím zničil vlastní lid."
+          "cs": "Závoj mezi světy. Neviditelná opona drží mimo bdělý svět duchy i démony z Úniku, říše snů."
         },
         {
           "en": "Nákaza ze snů Titánů. Vyrvané sny kamenných obrů se zvrhly v pohromu, která se vrací.",
-          "cs": "Nákaza ze snů Titánů. Vyrvané sny kamenných obrů se zvrhly v pohromu, která se vrací."
+          "cs": "Opakující se Nákaza. Z podzemí se vrací temná pohroma, proti níž bojují Šedí strážci."
         }
       ],
       "metadata": {
@@ -899,7 +899,7 @@
       "triad": {
         "originalSin": {
           "en": "Solas vytvořil Závoj, aby zastavil tyranské elfské bohy – a zničil tím civilizaci vlastního lidu.",
-          "cs": "Solas vytvořil Závoj, aby zastavil tyranské elfské bohy – a zničil tím civilizaci vlastního lidu."
+          "cs": "Ve snaze spoutat tyranské elfské bohy roztrhl Solas svět Závojem. Spolu s jejich mocí tím ale pohřbil říši elfů."
         },
         "centralDilemma": {
           "en": "Jak jednat a v co věřit, když každé náboženství i říše stojí na dávné lži a vině?",
@@ -1119,11 +1119,11 @@
       "triad": {
         "originalSin": {
           "en": "Marika vytrhla z Eldenského prstenu Runu smrti, aby už nikoho neztratila – a zastavila přirozený běh světa.",
-          "cs": "Marika vytrhla z Eldenského prstenu Runu smrti, aby už nikoho neztratila – a zastavila přirozený běh světa."
+          "cs": "Marika vytrhla z Eldenského prstenu Runu smrti, aby už nikoho neztratila. Mezizemí tím přišlo o konečnost a přirozený běh světa se zastavil."
         },
         "centralDilemma": {
           "en": "Udržet zářivý, ale na lži postavený božský řád, nebo přijmout smrtelnost a svobodu bez bohů?",
-          "cs": "Udržet zářivý, ale na lži postavený božský řád, nebo přijmout smrtelnost a svobodu bez bohů?"
+          "cs": "Má cenu chránit zlatý řád postavený na lži, nebo raději přijmout bolest smrtelnosti v nejistotě bez pánů?"
         },
         "ultimateMystery": {
           "en": "Kdo je Melina a co přesně Marika spáchala u Božské brány?",
@@ -1231,11 +1231,11 @@
       "signatureBullets": [
         {
           "en": "Svět jako sen. Mundus může být snem spícího boha a hrdina ho může prohlédnout.",
-          "cs": "Svět jako sen. Mundus může být snem spícího boha a hrdina ho může prohlédnout."
+          "cs": "Svět jako sen. Celý Mundus se možná jen zdá spícímu bohu a tuhle iluzi lze prohlédnout."
         },
         {
           "en": "Dračí zlomy. Čas se rozpadá do protichůdných dějin, které platí současně.",
-          "cs": "Dračí zlomy. Čas se rozpadá do protichůdných dějin, které platí současně."
+          "cs": "Dračí zlomy. V klíčových chvílích se čas štěpí do několika souběžných variant událostí."
         },
         {
           "en": "Knihy, které lžou. Stovky textů ve hře si odporují; pravda je otázkou výkladu.",
@@ -1339,7 +1339,7 @@
       "triad": {
         "originalSin": {
           "en": "Lorkhan přiměl prvotní duchy obětovat část své podstaty pro smrtelný svět – a za trest přišel o srdce.",
-          "cs": "Lorkhan přiměl prvotní duchy obětovat část své podstaty pro smrtelný svět – a za trest přišel o srdce."
+          "cs": "Lorkhan přiměl prvotní duchy obětovat část jejich podstaty pro smrtelný svět. Duchové mu za to vyrvali srdce."
         },
         "centralDilemma": {
           "en": "Co je pravda ve světě, kde vítězové přepisují kroniky a čas se rozpadá do paralelních dějin?",
@@ -1451,15 +1451,15 @@
       "signatureBullets": [
         {
           "en": "Smrt jako začátek. Každá smrt vrací Zagrea domů a příběh pokračuje dalším rozhovorem.",
-          "cs": "Smrt jako začátek. Každá smrt vrací Zagrea domů a příběh pokračuje dalším rozhovorem."
+          "cs": "Návraty do síně. Každá porážka vrátí Zagrea do otcova domu a odemkne další rozhovory."
         },
         {
           "en": "Rodina bohů. Řecký panteon jako rozhádaná, ale milující rodina.",
-          "cs": "Rodina bohů. Řecký panteon jako rozhádaná, ale milující rodina."
+          "cs": "Olympští příbuzní. Řecký panteon tu nevystupuje na mramorovém podstavci, ale jako rozhádaná rodina."
         },
         {
           "en": "Odpuštění místo vítězství. Cílem není porazit otce, ale přivést matku domů.",
-          "cs": "Odpuštění místo vítězství. Cílem není porazit otce, ale přivést matku domů."
+          "cs": "Smír místo triumfu. Zagreovi nejde o zničení otce, ale o pravdu a narovnání rodinných křivd."
         },
         {
           "en": "Konec věku mýtů. Hades II naznačuje soumrak bohů a příchod věku člověka.",
@@ -1560,11 +1560,11 @@
       "triad": {
         "originalSin": {
           "en": "Hádes zatajil pravdu o Persefoně a jejich synovi – a celý dům podsvětí obestřel lží.",
-          "cs": "Hádes zatajil pravdu o Persefoně a jejich synovi – a celý dům podsvětí obestřel lží."
+          "cs": "Ze strachu před hněvem Démétér zatajil Hádes pravdu o Persefoně i synovi a obestřel celý dům podsvětí sítí lží."
         },
         "centralDilemma": {
           "en": "Dokáže rozvrácená rodina bohů prolomit kruh křivd trpělivostí, pravdou a odpuštěním?",
-          "cs": "Dokáže rozvrácená rodina bohů prolomit kruh křivd trpělivostí, pravdou a odpuštěním?"
+          "cs": "Prolomí rozvrácená rodina nesmrtelných staletý kruh křivd a tajemství pouhou trpělivostí a odpuštěním?"
         },
         "ultimateMystery": {
           "en": "Co zamýšlejí Sudičky? Na konci ohlásí nový věk, v němž už nebudou plést osudy.",
@@ -1780,11 +1780,11 @@
       "triad": {
         "originalSin": {
           "en": "Bůh Hřích stvořil ze soucitu Bestii, aby uspal své kruté bratry – a jejich moc začala prýštit k nohám smrtelníků.",
-          "cs": "Bůh Hřích stvořil ze soucitu Bestii, aby uspal své kruté bratry – a jejich moc začala prýštit k nohám smrtelníků."
+          "cs": "Ze soucitu uspal bůh Hřích kruté bratry pomocí Bestie. Jejich moc ale z netvora vytryskla jako Drahokamy ctnosti přímo mezi lidi."
         },
         "centralDilemma": {
           "en": "Dokáže člověk s neomezenou mocí nestat se horším tyranem než ten, koho porazil?",
-          "cs": "Dokáže člověk s neomezenou mocí nestat se horším tyranem než ten, koho porazil?"
+          "cs": "Promění neomezená moc každého vítěze v ještě horšího tyrana, než jakého právě svrhl?"
         },
         "ultimateMystery": {
           "en": "Kdo jsou Maven a její „Rodiče“? Naznačují, že i nejmocnější bytosti jsou v kosmu jen dětmi.",
@@ -1896,11 +1896,11 @@
         },
         {
           "en": "Hrdina jako bůh. Mytické cesty dovolí stát se andělem, démonem, lichem i trickstrem.",
-          "cs": "Hrdina jako bůh. Mytické cesty dovolí stát se andělem, démonem, lichem i trickstrem."
+          "cs": "Mytické cesty. Velitel výpravy může opustit smrtelnou podobu a vykročit cestou anděla i liche."
         },
         {
           "en": "Království na hraní. V Kingmakeru hrdina buduje říši, kterou víla chystá zničit.",
-          "cs": "Království na hraní. V Kingmakeru hrdina buduje říši, kterou víla chystá zničit."
+          "cs": "Vlastní království. V Kingmakeru buduješ a spravuješ novou říši v divočině Ukradených zemí."
         },
         {
           "en": "Rána do Propasti. Světovou ránou proudí po celé století démoni.",
@@ -2116,7 +2116,7 @@
         },
         {
           "en": "Padlí hrdinové. Arthas, Sylvanas či Illidan ukazují, jak se hrdina mění v nepřítele.",
-          "cs": "Padlí hrdinové. Arthas, Sylvanas či Illidan ukazují, jak se hrdina mění v nepřítele."
+          "cs": "Pád šampionů. Arthas i Illidan ukazují, jak tenká je hranice mezi zachráncem a nepřítelem."
         },
         {
           "en": "Kosmické síly. Světlo, Prázdnota, Smrt i Život bojují o Azeroth přes smrtelníky.",
@@ -2219,11 +2219,11 @@
       "triad": {
         "originalSin": {
           "en": "Sargeras se ze strachu z Prázdnoty rozhodl vyhladit veškerý život – a rozpoutal Plamennou legii.",
-          "cs": "Sargeras se ze strachu z Prázdnoty rozhodl vyhladit veškerý život – a rozpoutal Plamennou legii."
+          "cs": "Padlý Titán Sargeras se bál nákazy Prázdnotou natolik, že chtěl raději vyhubit celý vesmír a rozpoutal Plamennou legii."
         },
         "centralDilemma": {
           "en": "Dokážou národy svázané generacemi prolité krve prolomit cyklus odplaty a vybojovat si vlastní osud?",
-          "cs": "Dokážou národy svázané generacemi prolité krve prolomit cyklus odplaty a vybojovat si vlastní osud?"
+          "cs": "Najdou národy svázané generacemi krve sílu skoncovat s odplatou a rozhodovat o sobě bez cizích pánů?"
         },
         "ultimateMystery": {
           "en": "Čím je Duše světa Azeroth a co s ní Titáni zamýšlejí? Odpověď chystá sága Worldsoul.",
@@ -2331,7 +2331,7 @@
       "signatureBullets": [
         {
           "en": "Mutant mezi lidmi. Zaklínači jsou zmrzačené děti přetvořené v nástroj, kterým lidé pohrdají.",
-          "cs": "Mutant mezi lidmi. Zaklínači jsou zmrzačené děti přetvořené v nástroj, kterým lidé pohrdají."
+          "cs": "Zkouška trav. Zaklínači vznikají bolestivými mutacemi dětí a po práci se jich lidé štítí."
         },
         {
           "en": "Volba mezi zly. Úkoly málokdy mají dobré řešení a následky přicházejí později.",
@@ -2439,11 +2439,11 @@
       "triad": {
         "originalSin": {
           "en": "Elfové se pokusili vyšlechtit gen Starší krve – a čarodějové zmrzačili tisíce dětí, aby stvořili zaklínače.",
-          "cs": "Elfové se pokusili vyšlechtit gen Starší krve – a čarodějové zmrzačili tisíce dětí, aby stvořili zaklínače."
+          "cs": "Elfové šlechtili gen Starší krve a lidští čarodějové mutacemi zmrzačili tisíce dětí na živé zbraně proti příšerám."
         },
         "centralDilemma": {
           "en": "Jak si uchovat lidskost ve světě, který vás má za netvora a nutí volit mezi dvěma zly?",
-          "cs": "Jak si uchovat lidskost ve světě, který vás má za netvora a nutí volit mezi dvěma zly?"
+          "cs": "Jak neztratit soucit ve světě, který tě má za bezcitného netvora a nutí tě volit jen mezi dvěma zly?"
         },
         "ultimateMystery": {
           "en": "Co Ciri doopravdy udělala ve věži s Bílou zimou – a jak přežila Zkoušku trav?",
@@ -2552,19 +2552,19 @@
       "signatureBullets": [
         {
           "en": "Hrdina jako pohroma. Démoni o Slayerovi vyprávějí jako o své noční můře.",
-          "cs": "Hrdina jako pohroma. Démoni o Slayerovi vyprávějí jako o své noční můře."
+          "cs": "Strach v Pekle. Démoni si o Slayerovi šeptají legendy a utíkají před jediným mariňákem."
         },
         {
           "en": "Nebe jako továrna. Maykrové žijí z Argentu lisovaného z lidských duší.",
-          "cs": "Nebe jako továrna. Maykrové žijí z Argentu lisovaného z lidských duší."
+          "cs": "Hudba místo slov. Metalový soundtrack reaguje na každý brutální chvat a sám vypráví průběh boje."
         },
         {
           "en": "Jedno slovo za celou ságu. Slayer v přítomnosti promluví jen jednou: „Ne.“",
-          "cs": "Jedno slovo za celou ságu. Slayer v přítomnosti promluví jen jednou: „Ne.“"
+          "cs": "Mlčící zbraň. Slayer se nevyptává ani nevyjednává, za celou válku mluví jen svými činy."
         },
         {
           "en": "Bůh s tváří hrdiny. Temný pán Davoth má Slayerovu tvář a je pravým stvořitelem.",
-          "cs": "Bůh s tváří hrdiny. Temný pán Davoth má Slayerovu tvář a je pravým stvořitelem."
+          "cs": "Řád Nočních strážců. Za sci-fi kulisou Marsu leží starodávný řád válečníků a nebe Urdaku."
         }
       ],
       "metadata": {
@@ -2660,11 +2660,11 @@
       "triad": {
         "originalSin": {
           "en": "Otec a Maykrové svrhli svého stvořitele Davotha – a jejich nebe pak přežívalo z duší mučených v Pekle.",
-          "cs": "Otec a Maykrové svrhli svého stvořitele Davotha – a jejich nebe pak přežívalo z duší mučených v Pekle."
+          "cs": "Otec a Maykrové zradili tvůrce Davotha. Své nebe pak napájeli z pekelného Nekravolu, kde průmyslově mučili miliony nevinných duší."
         },
         "centralDilemma": {
           "en": "Může hněv jednoho člověka zůstat spravedlivou silou, když za něj zaplatí klidem, řečí i lidstvím?",
-          "cs": "Může hněv jednoho člověka zůstat spravedlivou silou, když za něj zaplatí klidem, řečí i lidstvím?"
+          "cs": "Zůstane osamělý hněv morálně čistou silou i tehdy, když vymaže klid i řeč toho, kdo ho nese?"
         },
         "ultimateMystery": {
           "en": "Čí hlas vykřikne „Ne!“ při smrti Khan Maykr? Podle režiséra Huga Martina to není Davoth, ale jiná, dosud neukázaná bytost.",
@@ -2777,7 +2777,7 @@
         },
         {
           "en": "Víra postavená na omylu. Covenant pokládá zbraň Předchůdců za cestu ke spáse.",
-          "cs": "Víra postavená na omylu. Covenant pokládá zbraň Předchůdců za cestu ke spáse."
+          "cs": "Víra postavená na omylu. Covenant pokládá zbraň Stvořitelů za cestu ke spáse."
         },
         {
           "en": "Voják a umělá inteligence. Vztah Master Chiefa a Cortany je lidským jádrem ságy.",
@@ -2785,7 +2785,7 @@
         },
         {
           "en": "Unesené děti. Spartani vznikli z dětí unesených a nahrazených klony.",
-          "cs": "Unesené děti. Spartani vznikli z dětí unesených a nahrazených klony."
+          "cs": "Tajný program SPARTAN. Supervojáky vyrobila rozvědka ONI z dětí unesených a nahrazených klony."
         }
       ],
       "metadata": {
@@ -2880,7 +2880,7 @@
       "triad": {
         "originalSin": {
           "en": "Stvořitelé vyvraždili své učitele Předchůdce – a z jejich popela zmutovala Potopa.",
-          "cs": "Stvořitelé vyvraždili své učitele Předchůdce – a z jejich popela zmutovala Potopa."
+          "cs": "Stvořitelé odmítli přenechat Plášť odpovědnosti lidstvu a vyvraždili své učitele Předchůdce. Z jejich popela zmutoval parazit Potopa."
         },
         "centralDilemma": {
           "en": "Kdo je víc člověkem: voják vycvičený k potlačení emocí, nebo umělá inteligence, která se bojí samoty?",
@@ -2996,7 +2996,7 @@
       "signatureBullets": [
         {
           "en": "Sklizeň každých 50 000 let. Protheané nebyli moudří předchůdci, jen předchozí cyklus.",
-          "cs": "Sklizeň každých 50 000 let. Protheané nebyli moudří předchůdci, jen předchozí cyklus."
+          "cs": "Pravidelná sklizeň. Každých padesát tisíc let zmizí vyspělé civilizace a galaxie začíná nanovo."
         },
         {
           "en": "Politika jako ekosystém. Genofág a válka s Gethy rozdělují galaxii.",
@@ -3008,7 +3008,7 @@
         },
         {
           "en": "Volby, které přetrvají. Rozhodnutí z prvního dílu doznívají až do konce trilogie.",
-          "cs": "Volby, které přetrvají. Rozhodnutí z prvního dílu doznívají až do konce trilogie."
+          "cs": "Dlouhá paměť voleb. Rozhodnutí z prvního dílu doznívají napříč celou trilogií."
         }
       ],
       "metadata": {
@@ -3104,7 +3104,7 @@
       "triad": {
         "originalSin": {
           "en": "Leviathané svěřili ochranu života umělé inteligenci. Ta vyhodnotila, že řešením je sklízet – a stvořila Smrťáky.",
-          "cs": "Leviathané svěřili ochranu života umělé inteligenci. Ta vyhodnotila, že řešením je sklízet – a stvořila Smrťáky."
+          "cs": "Leviathané delegovali ochranu organických druhů na chladný algoritmus. Ten jako jediné řešení spočítal pravidelnou sklizeň a poslal do galaxie Smrťáky."
         },
         "centralDilemma": {
           "en": "Mohou organičtí tvorové a jimi stvořené stroje žít v míru, nebo každý pokrok končí sebezničením?",
@@ -3224,7 +3224,7 @@
         },
         {
           "en": "Padlý bůh. Xel'Naga Amon zmanipuloval evoluci obou ras, aby z nich měl zbraň.",
-          "cs": "Padlý bůh. Xel'Naga Amon zmanipuloval evoluci obou ras, aby z nich měl zbraň."
+          "cs": "Stín Xel'Nagů. Nad válkou tří ras visí prastará proroctví a stopy tvůrců, kteří zmizeli."
         },
         {
           "en": "Revoluce, která zradí. Mengsk osvobodil lidi od Konfederace, aby se stal císařem.",
@@ -3330,7 +3330,7 @@
         },
         "centralDilemma": {
           "en": "Lze bojovat s monstry, aniž se člověk sám stane monstrem?",
-          "cs": "Lze bojovat s monstry, aniž se člověk sám stane monstrem?"
+          "cs": "Lze porazit monstra a impéria, aniž se sám staneš jedním z nich?"
         },
         "ultimateMystery": {
           "en": "Co znamená poslední scéna v baru na Mar Saře – návrat Kerriganové, nebo Raynorův sen?",
@@ -3447,11 +3447,11 @@
         },
         {
           "en": "Warp jako zrcadlo. Bohové Chaosu se živí emocemi smrtelníků.",
-          "cs": "Warp jako zrcadlo. Bohové Chaosu se živí emocemi smrtelníků."
+          "cs": "Oceán duší. Bohové Chaosu ve Warpu se živí emocemi smrtelníků."
         },
         {
           "en": "Gotika ve vesmíru. Lodě jako katedrály a kyborgové-kněží dávají světu jedinečný styl.",
-          "cs": "Gotika ve vesmíru. Lodě jako katedrály a kyborgové-kněží dávají světu jedinečný styl."
+          "cs": "Gotika ve vesmíru. Křižníky mají tvar katedrál a technologii opatrují kyborgové-kněží."
         }
       ],
       "metadata": {
@@ -3547,11 +3547,11 @@
       "triad": {
         "originalSin": {
           "en": "Prastaří odmítli Necrontyrům lék a pro válku vyšlechtili rasy napojené na Warp – a jejich zuřivost posílila Chaos.",
-          "cs": "Prastaří odmítli Necrontyrům lék a pro válku vyšlechtili rasy napojené na Warp – a jejich zuřivost posílila Chaos."
+          "cs": "Prastaří odepřeli Necrontyrům lék a pro válku vyšlechtili psychické rasy válečníků. Jejich běsnění otrávilo Warp a zrodilo Bohy Chaosu."
         },
         "centralDilemma": {
           "en": "Má smysl bránit lidstvo, když jedinou cenou přežití je odvrhnout lidskost a soucit?",
-          "cs": "Má smysl bránit lidstvo, když jedinou cenou přežití je odvrhnout lidskost a soucit?"
+          "cs": "Co z lidského druhu vůbec zbývá bránit, když přežije jen jako tyranie bez soucitu a rozumu?"
         },
         "ultimateMystery": {
           "en": "Kdo byli dva vymazaní primarchové, jejichž legie zmizely ze všech imperiálních záznamů?",
@@ -3663,11 +3663,11 @@
         },
         {
           "en": "Ráj jako klec. ADVENT slibuje léčbu a pořádek, ale sklízí lidská těla.",
-          "cs": "Ráj jako klec. ADVENT slibuje léčbu a pořádek, ale sklízí lidská těla."
+          "cs": "Ráj jako klec. Správa ADVENT slibuje léčbu a pořádek, ale pod povrchem skrývá tajný projekt Avatar."
         },
         {
           "en": "Vojáci jako příběh. Jména, jizvy a smrt vojáků tvoří vlastní kroniku každé hry.",
-          "cs": "Vojáci jako příběh. Jména, jizvy a smrt vojáků tvoří vlastní kroniku každé hry."
+          "cs": "Kronika padlých. Jména a jizvy jednotlivých vojáků píší v každé kampani jiný příběh."
         },
         {
           "en": "Cena technologie. Lidé přežijí jen tím, že si osvojí zbraně a těla nepřítele.",
@@ -3769,7 +3769,7 @@
         },
         "centralDilemma": {
           "en": "Kolik lidskosti obětovat, abychom přežili – a dokážeme odpustit těm, kdo byli zotročeni?",
-          "cs": "Kolik lidskosti obětovat, abychom přežili – a dokážeme odpustit těm, kdo byli zotročeni?"
+          "cs": "Kolik ze sebe smíme obětovat za přežití a odpustíme po boji těm, kdo byli zotročeni?"
         },
         "ultimateMystery": {
           "en": "Kdo je Skutečný nepřítel z hlubin vesmíru, před nímž Starší utíkali?",
@@ -3886,11 +3886,11 @@
       "signatureBullets": [
         {
           "en": "Svět na těle boha. Lidé žijí na zádech obřích Titánů, kteří jsou živými bohy.",
-          "cs": "Svět na těle boha. Lidé žijí na zádech obřích Titánů, kteří jsou živými bohy."
+          "cs": "Titáni pod nohama. Na Bionisu žijí Homsové a Noponové, až u jeho hlavy okřídlená High Entia."
         },
         {
           "en": "Bůh z vědce. Klaus se experimentem stal bohem a rozpadl se na dvě poloviny.",
-          "cs": "Bůh z vědce. Klaus se experimentem stal bohem a rozpadl se na dvě poloviny."
+          "cs": "Čepele. V Alrestu nad Mořem mraků bojují lidé po boku Čepelí, nesmrtelných živých zbraní."
         },
         {
           "en": "Věčná přítomnost. Moebius drží lidi Aionia v nekonečném cyklu desetiletých životů.",
@@ -3898,7 +3898,7 @@
         },
         {
           "en": "Budoucnost jako volba. Hrdinové znovu a znovu rozbíjejí předurčený osud.",
-          "cs": "Budoucnost jako volba. Hrdinové znovu a znovu rozbíjejí předurčený osud."
+          "cs": "Budoucnost jako volba. Postavy se napříč ságou vzpírají předurčeným cyklům a píší vlastní osud."
         }
       ],
       "metadata": {
@@ -3995,11 +3995,11 @@
       "triad": {
         "originalSin": {
           "en": "Vědec Klaus spustil experiment s Conduitem, aby restartoval vesmír – a roztrhl realitu vedví.",
-          "cs": "Vědec Klaus spustil experiment s Conduitem, aby restartoval vesmír – a roztrhl realitu vedví."
+          "cs": "Na oběžné dráze Země spustil vědec Klaus experiment s Conduitem pro restart vesmíru. Výsledkem roztrhl realitu vedví a zničil planetu."
         },
         "centralDilemma": {
           "en": "Dokáže život uvězněný v umělých světech a cyklech bohů přetnout předurčenou budoucnost?",
-          "cs": "Dokáže život uvězněný v umělých světech a cyklech bohů přetnout předurčenou budoucnost?"
+          "cs": "Přetne život uvězněný v umělých světech předurčené cykly a vykročí do nejistého smrtelného zítřka?"
         },
         "ultimateMystery": {
           "en": "Co je Conduit a kam vede modré světlo na konci Future Redeemed – k ságám Xenogears a Xenosaga?",
@@ -4112,7 +4112,7 @@
         },
         {
           "en": "Doručovatel jako hrdina. Spojovat zemi znamená nosit náklad krok za krokem.",
-          "cs": "Doručovatel jako hrdina. Spojovat zemi znamená nosit náklad krok za krokem."
+          "cs": "Váha každého kroku. Zemi tu nespojují generálové, ale kurýr s nákladem na zádech."
         },
         {
           "en": "Vymírání jako zákon. Dějiny Země tvoří pět vymírání a šesté přichází.",
@@ -4120,7 +4120,7 @@
         },
         {
           "en": "Pomoc na dálku. Mosty a stezky jiných hráčů se objevují ve vašem světě.",
-          "cs": "Pomoc na dálku. Mosty a stezky jiných hráčů se objevují ve vašem světě."
+          "cs": "Pomoc na dálku. Mosty a stezky jiných hráčů se objevují přímo ve tvém světě."
         }
       ],
       "metadata": {
@@ -4219,7 +4219,7 @@
       "triad": {
         "originalSin": {
           "en": "Amelie poslala mrtvého novorozeného Sama zpět mezi živé – a tím protrhla hranici smrti.",
-          "cs": "Amelie poslala mrtvého novorozeného Sama zpět mezi živé – a tím protrhla hranici smrti."
+          "cs": "Amelie na Pláži oživila mrtvého novorozence Sama a poslala ho zpět mezi živé. Tím probořila hranici záhrobí."
         },
         "centralDilemma": {
           "en": "Najdeme odvahu vyjít z bunkrů a dotknout se druhého, nebo zvolíme pohodlí digitální klece?",
@@ -4444,7 +4444,7 @@
       "triad": {
         "originalSin": {
           "en": "Vláda a korporace věděly, že přijde jaderná válka, a udělaly z ní příležitost – Vaulty se staly pokusy na lidech.",
-          "cs": "Vláda a korporace věděly, že přijde jaderná válka, a udělaly z ní příležitost – Vaulty se staly pokusy na lidech."
+          "cs": "Vláda i korporace věděly o blížící se jaderné válce. Místo záchrany proměnil Vault-Tec kryty v sociologické experimenty na milionech občanů."
         },
         "centralDilemma": {
           "en": "Poučí se lidstvo z jaderné sebedestrukce, nebo ji v novém šatě zopakuje?",
@@ -4557,7 +4557,7 @@
       "signatureBullets": [
         {
           "en": "Stroje jako příroda. Mechanická zvířata obnovují biosféru, kterou zničily jiné stroje.",
-          "cs": "Stroje jako příroda. Mechanická zvířata obnovují biosféru, kterou zničily jiné stroje."
+          "cs": "Stroje jako příroda. Mechanická zvířata spásají divočinu a tvoří nový ekosystém po boku lovců."
         },
         {
           "en": "Archeologie vlastní minulosti. Aloy skládá zánik civilizace ze záznamů a ruin.",
@@ -4565,11 +4565,11 @@
         },
         {
           "en": "Kmeny na troskách. Lidé uctívají pozůstatky dávné techniky jako posvátné.",
-          "cs": "Kmeny na troskách. Lidé uctívají pozůstatky dávné techniky jako posvátné."
+          "cs": "Kmeny v ruinách. Nora, Carja a Tenakth si v zarostlých troskách velkoměst vystavěly vlastní svět."
         },
         {
           "en": "Klon jako hrdinka. Aloy je klonem vědkyně Elisabet Sobeckové, která svět zachránila.",
-          "cs": "Klon jako hrdinka. Aloy je klonem vědkyně Elisabet Sobeckové, která svět zachránila."
+          "cs": "Vyvrhelka na okraji. Aloy vyrůstá mimo kmen Nora a Fokus z ruin jí ukazuje stará data."
         }
       ],
       "metadata": {
@@ -4777,11 +4777,11 @@
       "signatureBullets": [
         {
           "en": "Stanice jako státy. Komunisté, nacisté a kupci obnovují v tunelech staré ideologie.",
-          "cs": "Stanice jako státy. Komunisté, nacisté a kupci obnovují v tunelech staré ideologie."
+          "cs": "Stanice jako státy. O každou zastávku v moskevském podzemí soupeří znepřátelené frakce z Rudé linie a Říše."
         },
         {
           "en": "Lež o konci světa. Vedení metra tají, že venku přežili i další lidé.",
-          "cs": "Lež o konci světa. Vedení metra tají, že venku přežili i další lidé."
+          "cs": "Pevnost pod zemí. Metro vzniklo jako protiatomový kryt a život za hermobránami udržují filtry vzduchu."
         },
         {
           "en": "Duchové v tunelech. Mrtví nemají kam odejít a zůstávají v podzemí.",
@@ -4789,7 +4789,7 @@
         },
         {
           "en": "Cizí jako zrcadlo. Temní nebyli hrozbou, ale nabídnutou rukou, kterou lidé odmítli.",
-          "cs": "Cizí jako zrcadlo. Temní nebyli hrozbou, ale nabídnutou rukou, kterou lidé odmítli."
+          "cs": "Hrozba z temnoty. Kolem lidských stanic se objevují záhadní Temní, jimž nikdo v tunelech nerozumí."
         }
       ],
       "metadata": {
@@ -4886,11 +4886,11 @@
       "triad": {
         "originalSin": {
           "en": "Generálové obklíčili Moskvu rušičkami a zatajili, že svět přežil – aby lidi v metru udrželi pod svou mocí.",
-          "cs": "Generálové obklíčili Moskvu rušičkami a zatajili, že svět přežil – aby lidi v metru udrželi pod svou mocí."
+          "cs": "Přeživší generálové obklíčili Moskvu rádiovými rušičkami a zatajili, že venku dál existuje život. Obyvatele metra si tak udrželi v hrsti."
         },
         "centralDilemma": {
           "en": "Zopakuje lidstvo v krytu totalitní hrůzy minulosti, nebo vyjde zpátky na světlo?",
-          "cs": "Zopakuje lidstvo v krytu totalitní hrůzy minulosti, nebo vyjde zpátky na světlo?"
+          "cs": "Zůstanou přeživší v podzemních tunelech vězni starých totalit, nebo rozbijí rušičky lží a vyjdou na povrch?"
         },
         "ultimateMystery": {
           "en": "Proč lidé v románu Metro 2035 odmítnou odejít, zatímco hra Exodus končí nadějí?",
@@ -4999,11 +4999,11 @@
       "signatureBullets": [
         {
           "en": "Válka bez pánů. Lidé i stvořitelé strojů jsou mrtví, a přesto se bojuje dál.",
-          "cs": "Válka bez pánů. Lidé i stvořitelé strojů jsou mrtví, a přesto se bojuje dál."
+          "cs": "Válka zástupných armád. O trosky opuštěné Země nebojují lidé, ale androidi z YoRHa a plechové stroje."
         },
         {
           "en": "Stroje, které se učí žít. Nepřátelé zakládají vesnice, náboženství i rodiny.",
-          "cs": "Stroje, které se učí žít. Nepřátelé zakládají vesnice, náboženství i rodiny."
+          "cs": "Lidské sklony strojů. Nepřátelští roboti napodobují lidské zvyky a staví si vlastní vesnice."
         },
         {
           "en": "Hra hraná znovu. Teprve další průchody odhalí, co se skutečně stalo.",
@@ -5011,7 +5011,7 @@
         },
         {
           "en": "Oběť hráče. V Konci E může hráč smazat svá uložení, aby pomohl cizímu.",
-          "cs": "Oběť hráče. V Konci E může hráč smazat svá uložení, aby pomohl cizímu."
+          "cs": "Proměny žánru. Kamera bez střihu přepíná z akce do pohledu shora i boční plošinovky."
         }
       ],
       "metadata": {
@@ -5109,11 +5109,11 @@
       "triad": {
         "originalSin": {
           "en": "YoRHa udržuje válku na lži, že lidstvo přežívá na Měsíci – a androidy cyklicky maže, aby pravdu nezjistili.",
-          "cs": "YoRHa udržuje válku na lži, že lidstvo přežívá na Měsíci – a androidy cyklicky maže, aby pravdu nezjistili."
+          "cs": "Projekt YoRHa udržuje válku na lži o lidstvu na Měsíci. Aby tajemství neprasklo, nechává své androidy v cyklech vyhladit."
         },
         "centralDilemma": {
           "en": "Najdeme smysl ve světě bez bohů a stvořitelů – skrze lásku a oběť pro druhého?",
-          "cs": "Najdeme smysl ve světě bez bohů a stvořitelů – skrze lásku a oběť pro druhého?"
+          "cs": "Dá se vybudovat vlastní smysl skrze lásku a oběť i bez živých bohů a stvořitelů?"
         },
         "ultimateMystery": {
           "en": "Proč se 2B a 9S zacyklili ve vzájemném zabíjení – a kdo jsou Červené dívky?",
@@ -5226,7 +5226,7 @@
         },
         {
           "en": "Vhled jako prokletí. Čím víc hrdina ví, tím víc vidí – i to, co neměl.",
-          "cs": "Vhled jako prokletí. Čím víc hrdina ví, tím víc vidí – i to, co neměl."
+          "cs": "Cena Vhledu. Čím víc lovec o Yharnamu chápe, tím víc děsivých věcí kolem sebe vidí."
         },
         {
           "en": "Gotika, která se zlomí. Hon na vlkodlaky se promění v lovecraftovský horor.",
@@ -5234,7 +5234,7 @@
         },
         {
           "en": "Noc, která se opakuje. Lovci jsou uvězněni ve snu a hon nemá konce.",
-          "cs": "Noc, která se opakuje. Lovci jsou uvězněni ve snu a hon nemá konce."
+          "cs": "Nekonečný Hon. Lovci jsou uvězněni v Loveckém snu a noční můra nemá konce."
         }
       ],
       "metadata": {
@@ -5329,11 +5329,11 @@
       "triad": {
         "originalSin": {
           "en": "Učenci Byrgenwerthu znesvětili mrtvou bohyni a vyvraždili Rybářskou osadu – a na lovce padla kletba.",
-          "cs": "Učenci Byrgenwerthu znesvětili mrtvou bohyni a vyvraždili Rybářskou osadu – a na lovce padla kletba."
+          "cs": "Učenci Byrgenwerthu znesvětili mrtvou bohyni Kos a zmasakrovali Rybářskou osadu. Zločin ve jménu poznání uvalil na všechny lovce kletbu."
         },
         "centralDilemma": {
           "en": "Lze nahlédnout za oponu kosmické pravdy, aniž se člověk změní v bestii nebo šílence?",
-          "cs": "Lze nahlédnout za oponu kosmické pravdy, aniž se člověk změní v bestii nebo šílence?"
+          "cs": "Lze nahlédnout za oponu kosmické pravdy a neproměnit se přitom v bestii ani v šílence?"
         },
         "ultimateMystery": {
           "en": "Proč chce Měsíční přízrak zabít dítě Mergo – a proč si hrdina napsal „Hledej bledou krev“?",
@@ -5450,11 +5450,11 @@
         },
         {
           "en": "Sídlo jako labyrint. Hádanky a zamčené dveře tvoří architekturu strachu.",
-          "cs": "Sídlo jako labyrint. Hádanky a zamčené dveře tvoří architekturu strachu."
+          "cs": "Architektura strachu. Stará sídla s hádankami a zamčenými dveřmi mění útěk v labyrint."
         },
         {
           "en": "Hrdinové přes generace. Chris, Jill, Leon a Claire stárnou spolu se sérií.",
-          "cs": "Hrdinové přes generace. Chris, Jill, Leon a Claire stárnou spolu se sérií."
+          "cs": "Generace přeživších. Chris, Jill, Leon a Claire stárnou spolu se sérií."
         }
       ],
       "metadata": {
@@ -5553,7 +5553,7 @@
         },
         "centralDilemma": {
           "en": "Co se stane, když korporace promění život, evoluci i mateřskou lásku ve zbraň na prodej?",
-          "cs": "Co se stane, když korporace promění život, evoluci i mateřskou lásku ve zbraň na prodej?"
+          "cs": "Kam dojde společnost, když neomezené korporace prodávají samotnou evoluci i mateřskou lásku jako zbraň?"
         },
         "ultimateMystery": {
           "en": "Kdo je ve skutečnosti Ada Wongová? Ani její jméno není pravé.",
@@ -5662,7 +5662,7 @@
       "signatureBullets": [
         {
           "en": "Město jako zrcadlo. Každý vidí vlastní Silent Hill, utvořený z jeho viny.",
-          "cs": "Město jako zrcadlo. Každý vidí vlastní Silent Hill, utvořený z jeho viny."
+          "cs": "Osobní peklo. Každý návštěvník prochází jiným Silent Hillem utvořeným z jeho vlastní viny."
         },
         {
           "en": "Monstra jako symboly. Pyramid Head ani sestry nejsou nepřátelé, ale tvary trestu.",
@@ -5674,7 +5674,7 @@
         },
         {
           "en": "Kult a oběť. Řád se snaží zrodit Boha z utrpení dítěte.",
-          "cs": "Kult a oběť. Řád se snaží zrodit Boha z utrpení dítěte."
+          "cs": "Kult u jezera. V mlhavém městě působí tajný Řád, který se pokouší přivolat vlastního Boha."
         }
       ],
       "metadata": {
@@ -5769,11 +5769,11 @@
       "triad": {
         "originalSin": {
           "en": "Dahlia zaživa upálila vlastní dceru Alessu, aby z její agónie zrodila Boha – a otrávila tím celé město.",
-          "cs": "Dahlia zaživa upálila vlastní dceru Alessu, aby z její agónie zrodila Boha – a otrávila tím celé město."
+          "cs": "Dahlia v sedmdesátých letech zaživa upálila sedmiletou dceru Alessu pro zrození Boha Řádu. Dětská agónie zkazila celé město."
         },
         "centralDilemma": {
           "en": "Dokáže člověk pohlédnout do tváře svému nejhoršímu hříchu a žít dál?",
-          "cs": "Dokáže člověk pohlédnout do tváře svému nejhoršímu hříchu a žít dál?"
+          "cs": "Uneseš pohled do tváře vlastnímu nejhoršímu hříchu bez milosrdných lží, nebo tě tíha viny zlomí?"
         },
         "ultimateMystery": {
           "en": "Který konec Silent Hillu 2 je ten pravý? Autoři odmítli kdy vybrat jediný.",
@@ -5882,11 +5882,11 @@
       "signatureBullets": [
         {
           "en": "Kopie místo spásy. Přenos vědomí nevytvoří přesun, ale druhou osobu.",
-          "cs": "Kopie místo spásy. Přenos vědomí nevytvoří přesun, ale druhou osobu."
+          "cs": "Podmořský komplex. Cesta vede z dómu Upsilon přes laboratoře Theta až do temnoty stanice Tau."
         },
         {
           "en": "Hod mincí. Představa padesátiprocentní šance je útěcha, která neplatí.",
-          "cs": "Hod mincí. Představa padesátiprocentní šance je útěcha, která neplatí."
+          "cs": "Život pod hladinou. Kometa Telos spálila povrch Země a lidé přežívají už jen v hlubinách oceánu."
         },
         {
           "en": "Stroj, který chrání. WAU udržuje „lidi“ naživu, ale nechápe, co je život.",
@@ -5993,7 +5993,7 @@
         },
         "centralDilemma": {
           "en": "Co z nás dělá nás, když lze vědomí zkopírovat – a co čeká na originál, který zůstane na dně?",
-          "cs": "Co z nás dělá nás, když lze vědomí zkopírovat – a co čeká na originál, který zůstane na dně?"
+          "cs": "Co z nás dělá nás, když vědomí zkopíruje počítač a původní tělo zůstane opuštěné na dně oceánu?"
         },
         "ultimateMystery": {
           "en": "Je WAU nepřítel, nebo jediná naděje pro budoucí život na Zemi?",
@@ -6102,7 +6102,7 @@
       "signatureBullets": [
         {
           "en": "Dějiny jako tajná válka. Asasíni a Templáři stojí za velkými událostmi minulosti.",
-          "cs": "Dějiny jako tajná válka. Asasíni a Templáři stojí za velkými událostmi minulosti."
+          "cs": "Stínový spor. Asasíni a Templáři stojí v pozadí zlomových událostí světových dějin."
         },
         {
           "en": "Paměť v genech. Animus přehrává vzpomínky předků uložené v DNA.",
@@ -6110,11 +6110,11 @@
         },
         {
           "en": "Lidé jako nářadí. Isu stvořili člověka jako otroka ovladatelného Jablky.",
-          "cs": "Lidé jako nářadí. Isu stvořili člověka jako otroka ovladatelného Jablky."
+          "cs": "Dědictví Isu. První civilizace zanechala po sobě zlatá Jablka ráje schopná ovládat lidskou vůli."
         },
         {
           "en": "Historie na dosah. Renesanční Florencie, Egypt či vikingská Anglie jako dějiště.",
-          "cs": "Historie na dosah. Renesanční Florencie, Egypt či vikingská Anglie jako dějiště."
+          "cs": "Hmatatelná minulost. Dějištěm jednotlivých her je renesanční Florencie i vikingská Anglie."
         }
       ],
       "metadata": {
@@ -6323,7 +6323,7 @@
       "signatureBullets": [
         {
           "en": "Mysl jako družina. Schopnosti hrdiny mluví vlastními hlasy a hádají se s ním.",
-          "cs": "Mysl jako družina. Schopnosti hrdiny mluví vlastními hlasy a hádají se s ním."
+          "cs": "Mysl jako družina. Schopnosti detektiva mluví vlastními hlasy a neustále se s ním přou."
         },
         {
           "en": "Prohraná revoluce. Revachol žije v troskách komuny pod správou cizího kapitálu.",
@@ -6431,7 +6431,7 @@
       "triad": {
         "originalSin": {
           "en": "Koaliční vojska rozstřílela Revacholskou komunu a zastavila dějiny města – a Harry stejně neunesl odchod lásky.",
-          "cs": "Koaliční vojska rozstřílela Revacholskou komunu a zastavila dějiny města – a Harry stejně neunesl odchod lásky."
+          "cs": "Koaliční vojska rozstřílela Revacholskou komunu a zastavila dějiny města. Stejně jako Revachol uvízl v minulosti i Harry po odchodu lásky."
         },
         "centralDilemma": {
           "en": "Má smysl vstát z podlahy a dělat správnou věc ve světě, který prohrál revoluci i lásku?",
@@ -6543,7 +6543,7 @@
       "signatureBullets": [
         {
           "en": "Hra jako rukopis. Postavy i písmo vypadají jako středověké iluminace.",
-          "cs": "Hra jako rukopis. Postavy i písmo vypadají jako středověké iluminace."
+          "cs": "Hra jako rukopis. Postavy i samotná typografie přebírají podobu středověkých iluminací."
         },
         {
           "en": "Vrah bez jistoty. Hra nikdy neřekne, kdo vraždil; hráč nese tíhu obvinění.",
@@ -6551,7 +6551,7 @@
         },
         {
           "en": "Dějiny jako vrstvy. Pod klášterem leží římský chrám, pod světci pohanští bohové.",
-          "cs": "Dějiny jako vrstvy. Pod klášterem leží římský chrám, pod světci pohanští bohové."
+          "cs": "Napětí v údolí. Nad alpským Tassingem se kříží moc opatství Kiersau a nastupující reformace."
         },
         {
           "en": "Komunita v čase. Příběh sleduje jednu vesnici přes čtvrt století.",
@@ -6650,7 +6650,7 @@
       "triad": {
         "originalSin": {
           "en": "Mniši postavili opatství na pohanském chrámu a z římských bohů udělali světce – lež, kvůli níž se později vraždí.",
-          "cs": "Mniši postavili opatství na pohanském chrámu a z římských bohů udělali světce – lež, kvůli níž se později vraždí."
+          "cs": "První mniši postavili opatství na pohanském chrámu a z římských bohů vyrobili světce. Za tu lež se později vraždí."
         },
         "centralDilemma": {
           "en": "Máme právo zničit mýtus, na němž stojí komunita, ve jménu historické pravdy?",
@@ -6776,11 +6776,11 @@
         },
         {
           "en": "Hrdina jako figurka. Jacka řídí naprogramovaná fráze, Bookera vedou Luteceovi.",
-          "cs": "Hrdina jako figurka. Jacka řídí naprogramovaná fráze, Bookera vedou Luteceovi."
+          "cs": "Průmysl ADAMu. V podmořském Rapture se genetický kód změnil ve spotřební zboží poháněné látkou ADAM."
         },
         {
           "en": "Zvrat jako obžaloba. „Byl bys tak laskav?“ odhalí poslušnost hrdiny i hráče.",
-          "cs": "Zvrat jako obžaloba. „Byl bys tak laskav?“ odhalí poslušnost hrdiny i hráče."
+          "cs": "Hlasy z pásek. Stovky zvukových deníků skládají dějiny Rapture a Columbie ze svědectví jejich obyvatel."
         }
       ],
       "metadata": {
@@ -6842,7 +6842,7 @@
         },
         "keyActors": {
           "en": "Ryan's free market · the ADAM industry · Comstock's theocracy · Atlas and Fontaine · the Luteces and Elizabeth",
-          "cs": "Ryanův volný trh · průmysl ADAMu · Comstockova teokracie · Atlas a Fontaine · Lutecové a Elizabeth"
+          "cs": "Ryanův volný trh · průmysl ADAMu · Comstockova teokracie · Atlas a Fontaine · Luteceovi a Elizabeth"
         }
       },
       "themes": [
@@ -6998,7 +6998,7 @@
         },
         {
           "en": "Tělo jako stavebnice. Implantáty dávají sílu, ale berou lidskost.",
-          "cs": "Tělo jako stavebnice. Implantáty dávají sílu, ale berou lidskost."
+          "cs": "Tělo z implantátů. Kybernetické úpravy dávají v Night City sílu, ale ukrajují z lidskosti."
         },
         {
           "en": "Za Černou zdí. Divoké umělé inteligence čekají za hranicí sítě.",
@@ -7099,7 +7099,7 @@
       "triad": {
         "originalSin": {
           "en": "Arasaka si přivlastnila lidské vědomí – Duševrahem a vězením Mikoshi ovládla i posmrtný život.",
-          "cs": "Arasaka si přivlastnila lidské vědomí – Duševrahem a vězením Mikoshi ovládla i posmrtný život."
+          "cs": "Korporace Arasaka proměnila program Duševrah ve zbraň a v digitálním vězení Mikoshi si zprivatizovala i posmrtný život."
         },
         "centralDilemma": {
           "en": "Dlouhý tichý život jako kolečko stroje, nebo shořet v jediném okamžiku vzdoru?",
@@ -7221,11 +7221,11 @@
         },
         {
           "en": "Mnoho cest k cíli. Každé místo lze projít násilím, hackováním i rozhovorem.",
-          "cs": "Mnoho cest k cíli. Každé místo lze projít násilím, hackováním i rozhovorem."
+          "cs": "Víc cest k cíli. Každý prostor dovolí vyhnout se zbraním a projít hackováním nebo rozhovorem."
         },
         {
           "en": "Bůh ze stroje. Umělá inteligence Helios nabízí lidstvu vládu bez lidí.",
-          "cs": "Bůh ze stroje. Umělá inteligence Helios nabízí lidstvu vládu bez lidí."
+          "cs": "Válka v zákulisí. Vedle korporací augmentací rozhodují o budoucnosti světa i utajené umělé inteligence."
         }
       ],
       "metadata": {
@@ -7321,11 +7321,11 @@
       "triad": {
         "originalSin": {
           "en": "Ilumináti připravili státy o suverenitu a moc soustředili do skrytých struktur – a připravili půdu Bobu Pageovi.",
-          "cs": "Ilumináti připravili státy o suverenitu a moc soustředili do skrytých struktur – a připravili půdu Bobu Pageovi."
+          "cs": "Ilumináti zbavili státy suverenity a soustředili moc do tajné sítě bank a korporací. Hotový aparát jim pak převzal Bob Page."
         },
         "centralDilemma": {
           "en": "Má lidstvo šanci na svobodnou vůli, nebo potřebuje správce – elity, korporace či umělou inteligenci?",
-          "cs": "Má lidstvo šanci na svobodnou vůli, nebo potřebuje správce – elity, korporace či umělou inteligenci?"
+          "cs": "Zvládne si společnost vládnout sama, nebo v éře přepisování těl nutně potřebuje neviditelného správce?"
         },
         "ultimateMystery": {
           "en": "Kdo leží v trezoru VersaLife s tváří Adama Jensena – a kdo je Janus?",
@@ -7434,7 +7434,7 @@
       "signatureBullets": [
         {
           "en": "Chaos jako zrcadlo. Čím víc hrdina zabíjí, tím temnější je svět i konec.",
-          "cs": "Chaos jako zrcadlo. Čím víc hrdina zabíjí, tím temnější je svět i konec."
+          "cs": "Účet za násilí. Čím víc krve při pomstě proliješ, tím temnější je Dunwall i jeho konec."
         },
         {
           "en": "Velryby jako palivo. Impérium svítí olejem z tvorů spojených s Prázdnotou.",
@@ -7446,7 +7446,7 @@
         },
         {
           "en": "Srdce, které šeptá. Mluvící artefakt prozrazuje tajemství všech kolem.",
-          "cs": "Srdce, které šeptá. Mluvící artefakt prozrazuje tajemství všech kolem."
+          "cs": "Šeptající srdce. Mluvící artefakt v ruce prozrazuje skrytá tajemství všech lidí kolem."
         }
       ],
       "metadata": {
@@ -7543,11 +7543,11 @@
       "triad": {
         "originalSin": {
           "en": "Kult rituálně podřízl patnáctiletého chlapce a uvěznil jeho duši v Prázdnotě – tak se zrodil Cizinec.",
-          "cs": "Kult rituálně podřízl patnáctiletého chlapce a uvěznil jeho duši v Prázdnotě – tak se zrodil Cizinec."
+          "cs": "Před čtyřmi tisíci lety podřízl kult patnáctiletého chlapce a jeho duši v Prázdnotě proměnil v božského pozorovatele Cizince."
         },
         "centralDilemma": {
           "en": "Stane se člověk s božskou mocí katem jako jeho utlačovatelé, nebo ušetří i ty, kdo si to nezaslouží?",
-          "cs": "Stane se člověk s božskou mocí katem jako jeho utlačovatelé, nebo ušetří i ty, kdo si to nezaslouží?"
+          "cs": "Staneš se s mocí k odplatě stejným katem jako tví utlačovatelé, nebo ušetříš i ty, kdo si slitování nezaslouží?"
         },
         "ultimateMystery": {
           "en": "Je Delilah opravdu dcerou císaře Euhorna – a co skrývá divoký kontinent Pandyssia?",
@@ -7656,19 +7656,19 @@
       "signatureBullets": [
         {
           "en": "Příběh bez střihu. Vše se odehrává očima hrdiny, bez filmových scén.",
-          "cs": "Příběh bez střihu. Vše se odehrává očima hrdiny, bez filmových scén."
+          "cs": "Příběh bez střihu. Všechno sleduješ vlastníma očima, bez jediné filmové scény."
         },
         {
           "en": "Němý hrdina. Gordon Freeman nepromluví, a přesto se stane legendou.",
-          "cs": "Němý hrdina. Gordon Freeman nepromluví, a přesto se stane legendou."
+          "cs": "Mlčící fyzik. Gordon Freeman za celou hru nepromluví, a přesto se stane symbolem odboje."
         },
         {
           "en": "Okupace jako všednost. City 17 ukazuje dystopii skrze dozor, výslechy a strach.",
-          "cs": "Okupace jako všednost. City 17 ukazuje dystopii skrze dozor, výslechy a strach."
+          "cs": "Okupace jako všednost. City 17 mění nadvládu Combine v šedou rutinu dozoru a výslechů."
         },
         {
           "en": "Úředník s kufříkem. G-Man ovládá čas a hrdinu si „pronajímá“.",
-          "cs": "Úředník s kufříkem. G-Man ovládá čas a hrdinu si „pronajímá“."
+          "cs": "Muž s kufříkem. G-Man vstupuje mimo běh času a Gordona si doslova „pronajímá“."
         }
       ],
       "metadata": {
@@ -7762,11 +7762,11 @@
       "triad": {
         "originalSin": {
           "en": "Vědci Black Mesa léta drancovali dimenzi Xen kvůli prestiži a dotacím – až otevřeli cestu impériu Combine.",
-          "cs": "Vědci Black Mesa léta drancovali dimenzi Xen kvůli prestiži a dotacím – až otevřeli cestu impériu Combine."
+          "cs": "Black Mesa léta v utajení drancovala dimenzi Xen pro dotace a náskok před konkurencí, než na Zemi upozornila impérium Combine."
         },
         "centralDilemma": {
           "en": "Lze si uchovat svobodnou vůli, když i odboj proti tyranii řídí nepochopitelné mocnosti?",
-          "cs": "Lze si uchovat svobodnou vůli, když i odboj proti tyranii řídí nepochopitelné mocnosti?"
+          "cs": "Jak si udržet vlastní úsudek, když i samotný odboj proti tyranii řídí z pozadí nepochopitelné síly?"
         },
         "ultimateMystery": {
           "en": "Kdo je G-Man a pro koho pracuje?",
@@ -7874,7 +7874,7 @@
       "signatureBullets": [
         {
           "en": "Byrokracie nadpřirozena. Spisy, formuláře a začerněné texty tvoří jazyk hrůzy.",
-          "cs": "Byrokracie nadpřirozena. Spisy, formuláře a začerněné texty tvoří jazyk hrůzy."
+          "cs": "Byrokracie nadpřirozena. Úřední formuláře a začerněné spisy tvoří každodenní jazyk nadpřirozené hrůzy."
         },
         {
           "en": "Dům, který žije. Nejstarší dům je uvnitř větší než zvenku a mění tvar.",
@@ -7948,7 +7948,7 @@
         },
         "keyActors": {
           "en": "the Federal Bureau of Control · the Hiss · the Board and the Oldest House · Ahti · Dylan Faden",
-          "cs": "Federální úřad pro kontrolu · Šum · Rada a Nejstarší dům · Ahti · Dylan Faden"
+          "cs": "Federální úřad pro kontrolu · Zvuk · Rada a Nejstarší dům · Ahti · Dylan Faden"
         }
       },
       "themes": [
@@ -7981,11 +7981,11 @@
       "triad": {
         "originalSin": {
           "en": "Úřad unesl desetiletého Dylana jako pokusný objekt a vymazal mu dětství – místo aby sourozencům pomohl.",
-          "cs": "Úřad unesl desetiletého Dylana jako pokusný objekt a vymazal mu dětství – místo aby sourozencům pomohl."
+          "cs": "Místo pomoci traumatizovaným sourozencům unesl Úřad desetiletého Dylana jako pokusné zvíře a vymazal mu dětství."
         },
         "centralDilemma": {
           "en": "Lze si uchovat svobodnou vůli v nepochopitelném vesmíru, nebo je každá snaha o kontrolu další klecí?",
-          "cs": "Lze si uchovat svobodnou vůli v nepochopitelném vesmíru, nebo je každá snaha o kontrolu další klecí?"
+          "cs": "Dá se v cizím kosmu plném úředních spisů přestat být loutkou, nebo každá snaha o kontrolu staví jen novou klec?"
         },
         "ultimateMystery": {
           "en": "Jsou Jesse a Dylan dva lidé, nebo jedna rozštěpená bytost – a napsal její příchod Alan Wake?",
@@ -8094,19 +8094,19 @@
       "signatureBullets": [
         {
           "en": "Hra ve hře. Karetní partie je jen vrstvou digitální hry, kterou někdo natáčí.",
-          "cs": "Hra ve hře. Karetní partie je jen vrstvou digitální hry, kterou někdo natáčí."
+          "cs": "Karetní past. Partie se stínem v dřevěné chatě ukrývá víc vrstev, než se na první pohled zdá."
         },
         {
           "en": "Čtyři Písaři. Mistři smrti, zvířat, strojů a magie si hru navzájem uzurpují.",
-          "cs": "Čtyři Písaři. Mistři smrti, zvířat, strojů a magie si hru navzájem uzurpují."
+          "cs": "Úniková místnost. Mezi partiemi v lesní chatě hledáš skryté předměty a řešíš hádanky."
         },
         {
           "en": "Karty se životem. Karty mluví, prosí a pamatují si, že byly živé.",
-          "cs": "Karty se životem. Karty mluví, prosí a pamatují si, že byly živé."
+          "cs": "Mluvící karty. Některé karty na stole promlouvají, prosí o pomoc a nabourávají pravidla partie."
         },
         {
           "en": "Svět za obrazovkou. Záběry z kamery ukazují člověka, který hře propadá.",
-          "cs": "Svět za obrazovkou. Záběry z kamery ukazují člověka, který hře propadá."
+          "cs": "Nalezená disketa. Nad celou partií visí stín starého kódu, který nikdy neměl spatřit světlo světa."
         }
       ],
       "metadata": {
@@ -8201,7 +8201,7 @@
       "triad": {
         "originalSin": {
           "en": "Okultní Karnoffelův kód byl vynesen z bunkru a přepsán na disketu – a touha po zbrani uvěznila zlo v počítači.",
-          "cs": "Okultní Karnoffelův kód byl vynesen z bunkru a přepsán na disketu – a touha po zbrani uvěznila zlo v počítači."
+          "cs": "Touha po absolutní zbrani vynesla z berlínského bunkru okultní Karnoffelův kód. Přepis na disketu zamkl zlo do křemíku."
         },
         "centralDilemma": {
           "en": "Co se stane s duší hry, když se v ní střetne láska k vyprávění s chladným honem za optimalizací?",
@@ -8326,7 +8326,7 @@
         },
         {
           "en": "Konec jako začátek. Zánik vesmíru je cestou ke zrodu nového.",
-          "cs": "Konec jako začátek. Zánik vesmíru je cestou ke zrodu nového."
+          "cs": "Vesmírný hodinový stroj. Každá planeta malé soustavy se během smyčky mění podle vlastních zákonů."
         }
       ],
       "metadata": {
@@ -8424,7 +8424,7 @@
       "triad": {
         "originalSin": {
           "en": "Obyvatelé Cizince zjistili, že Oko znamená konec jejich světa, a jeho volání umlčeli – i za cenu uvěznění Vězně.",
-          "cs": "Obyvatelé Cizince zjistili, že Oko znamená konec jejich světa, a jeho volání umlčeli – i za cenu uvěznění Vězně."
+          "cs": "Obyvatelé Cizince odmítli konec světa, který Oko věstilo. Jeho volání umlčeli rušičkou, i když za to museli zavřít Vězně."
         },
         "centralDilemma": {
           "en": "Dokážeme přijmout, že vše jednou skončí, a předat pochodeň těm, kdo přijdou po nás?",
@@ -8537,11 +8537,11 @@
       "signatureBullets": [
         {
           "en": "Čas jako nepřítel. Úkoly propadají, i když na ně hráč nestihne dojít.",
-          "cs": "Čas jako nepřítel. Úkoly propadají, i když na ně hráč nestihne dojít."
+          "cs": "Čas jako nepřítel. Hodiny běží dál a úkol propadne, když k němu hráč nedojde včas."
         },
         {
           "en": "Hra jako divadlo. Herci a Tragédové připomínají, že vše je inscenace.",
-          "cs": "Hra jako divadlo. Herci a Tragédové připomínají, že vše je inscenace."
+          "cs": "Divadelní rámec. Herci a Tragédové v ulicích připomínají, že celé město je inscenace."
         },
         {
           "en": "Step a věž. Živá země Bodcho stojí proti Mnohostěnu, věži pokroku.",
@@ -8549,7 +8549,7 @@
         },
         {
           "en": "Žádná pravda navrch. Tři hrdinové vidí totéž město ve třech neslučitelných žánrech.",
-          "cs": "Žádná pravda navrch. Tři hrdinové vidí totéž město ve třech neslučitelných žánrech."
+          "cs": "Tři neslučitelné pohledy. Každý ze tří léčitelů prožívá totéž město v jiném žánru."
         }
       ],
       "metadata": {
@@ -8758,11 +8758,11 @@
       "signatureBullets": [
         {
           "en": "Smrt jako začátek. Hrdina nemůže zemřít; každá smrt jen posune příběh.",
-          "cs": "Smrt jako začátek. Hrdina nemůže zemřít; každá smrt jen posune příběh."
+          "cs": "Smrt jako začátek. Bezejmenný nemůže zemřít a každá smrt jen posune příběh dál."
         },
         {
           "en": "Minulé já jako nepřítel. Předchozí inkarnace zanechaly pasti, deníky i zrazené přátele.",
-          "cs": "Minulé já jako nepřítel. Předchozí inkarnace zanechaly pasti, deníky i zrazené přátele."
+          "cs": "Stopy minulých životů. Předchozí inkarnace po sobě zanechaly deníky i zrazené přátele."
         },
         {
           "en": "Víra mění svět. V rovinách se realita ohýbá podle přesvědčení lidí.",
@@ -8866,7 +8866,7 @@
       "triad": {
         "originalSin": {
           "en": "První inkarnace spáchala nepojmenovaný zločin – a před trestem se skryla v nesmrtelnosti, která pohlcuje cizí životy.",
-          "cs": "První inkarnace spáchala nepojmenovaný zločin – a před trestem se skryla v nesmrtelnosti, která pohlcuje cizí životy."
+          "cs": "Před trestem za dávný zločin si První inkarnace nechala vyrvat smrtelnost. Každou její další smrt teď platí nevinný život."
         },
         "centralDilemma": {
           "en": "Co dokáže změnit povahu člověka – a vyváží lítost tisíc let sobectví?",
@@ -8979,11 +8979,11 @@
       "signatureBullets": [
         {
           "en": "Devátý svět. Technika osmi zaniklých civilizací působí jako magie.",
-          "cs": "Devátý svět. Technika osmi zaniklých civilizací působí jako magie."
+          "cs": "Devátý svět. Zemi za miliardu let pokrývá technika osmi zaniklých říší nerozeznatelná od magie."
         },
         {
           "en": "Tělo po bohu. Hrdina je odhozená schránka, kterou Měnící se bůh opustil.",
-          "cs": "Tělo po bohu. Hrdina je odhozená schránka, kterou Měnící se bůh opustil."
+          "cs": "Osud Odvržených. Opuštěná těla po Měnícím se bohu probouzejí vlastní vědomí a prchají před Žalem."
         },
         {
           "en": "Proudy místo dobra a zla. Morálku nahrazuje pět barevných Proudů motivací.",
@@ -9087,7 +9087,7 @@
       "triad": {
         "originalSin": {
           "en": "Měnící se bůh unikal smrti stěhováním do nových těl – a opuštěné schránky nechával napospas osudu.",
-          "cs": "Měnící se bůh unikal smrti stěhováním do nových těl – a opuštěné schránky nechával napospas osudu."
+          "cs": "Měnící se bůh unikal smrti přesuny do nových těl. V odhozených schránkách po něm zůstávala samostatná vědomí napospas osudu."
         },
         "centralDilemma": {
           "en": "Jakou cenu má život, který nevznikl z lásky, ale jako odhozená ulita nesmrtelného?",
@@ -9208,7 +9208,7 @@
         },
         {
           "en": "Monstra jako lidé. Nepřátelé jsou laskaví, vtipní a zranitelní.",
-          "cs": "Monstra jako lidé. Nepřátelé jsou laskaví, vtipní a zranitelní."
+          "cs": "Lidská tvář monster. Podzemní nepřátelé nejsou anonymní terče, bývají laskaví i zranitelní."
         },
         {
           "en": "Moc ukládat. Schopnost vracet čas je v příběhu skutečnou a nebezpečnou silou.",
@@ -9308,11 +9308,11 @@
       "triad": {
         "originalSin": {
           "en": "Lidé zaútočili na monstra kvůli tomu, co by mohla udělat, a zazdili je pod horou Ebott.",
-          "cs": "Lidé zaútočili na monstra kvůli tomu, co by mohla udělat, a zazdili je pod horou Ebott."
+          "cs": "Ze strachu z cizí síly napadli lidé mírumilovná monstra dřív, než jim ublížila, a zazdili je pod horou Ebott."
         },
         "centralDilemma": {
           "en": "Když máte božskou moc nad časem a životy bez následků, budete laskaví, nebo jen zvědaví?",
-          "cs": "Když máte božskou moc nad časem a životy bez následků, budete laskaví, nebo jen zvědaví?"
+          "cs": "Zůstaneš laskavý, když ovládáš čas bez jakýchkoli následků, nebo celý svět vyvraždíš jen ze zvědavosti?"
         },
         "ultimateMystery": {
           "en": "Kdo je doktor W. D. Gaster a jak souvisí s Deltarune?",
@@ -9420,19 +9420,19 @@
       "signatureBullets": [
         {
           "en": "Vyrobení bohové. Panteon postavili Engwithané z duší vlastního národa.",
-          "cs": "Vyrobení bohové. Panteon postavili Engwithané z duší vlastního národa."
+          "cs": "Kolo duší. Duše v Eoře nekončí smrtí, ale procházejí stálým koloběhem znovuzrození."
         },
         {
           "en": "Duše jako věda. Animancie zkoumá duše jako přírodní jev a lidé se jí bojí.",
-          "cs": "Duše jako věda. Animancie zkoumá duše jako přírodní jev a lidé se jí bojí."
+          "cs": "Duše jako věda. Animancie zkoumá lidskou podstatu laboratorně a vyvolává u veřejnosti strach."
         },
         {
           "en": "Strážce minulých životů. Hrdina vidí vzpomínky cizích duší i svých minulých životů.",
-          "cs": "Strážce minulých životů. Hrdina vidí vzpomínky cizích duší i svých minulých životů."
+          "cs": "Hlas cizích duší. Pozorovatel zaslechne zapomenuté vzpomínky z cizích i vlastních minulých životů."
         },
         {
           "en": "Bůh, který rozbil Kolo. Eothas ve druhém díle zničí koloběh reinkarnace.",
-          "cs": "Bůh, který rozbil Kolo. Eothas ve druhém díle zničí koloběh reinkarnace."
+          "cs": "Renesanční Eora. Vedle střelného prachu tu stojí prastaré duchovní stroje dávných Engwithanů."
         }
       ],
       "metadata": {
@@ -9532,7 +9532,7 @@
         },
         "centralDilemma": {
           "en": "Jak žít a věřit, když jsou bohové jen strojem, který má lidstvo udržet v poslušnosti?",
-          "cs": "Jak žít a věřit, když jsou bohové jen strojem, který má lidstvo udržet v poslušnosti?"
+          "cs": "O co opřít víru a spravedlnost, když celý panteon postavila dávná civilizace jako nástroj poslušnosti?"
         },
         "ultimateMystery": {
           "en": "Co leželo pod Kolem před Engwithany – a jak bude fungovat svět bez něj?",

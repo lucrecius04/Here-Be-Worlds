@@ -144,14 +144,14 @@ Stavba „není to X, ale Y“ a výčty po třech se strojově spolehlivě naj�
 
 | Soubor textů | Počet | S pomlčkou „ – a “ | S pomlčkou vůbec | Začíná „Od … po“ | S otazníkem | Nejčastější první slova |
 | --- | --- | --- | --- | --- | --- | --- |
-| Jádra světů | 43 | 38 | 42 | 0 | 0 | Svět 10×, Město 4×, Lidstvo 3×, Ve 2× |
-| Upoutávky kronik | 43 | 0 | 1 | 42 | 0 | Od 42× |
-| Prvotní hříchy | 43 | 23 | 31 | 0 | 0 | – |
-| Ústřední dilemata | 43 | 3 | 5 | 0 | 43 | Dokáže 5×, Co 5×, Lze 4×, Má 4× |
-| Hlavní tajemství | 43 | 10 | 12 | 0 | 43 | Kdo 14×, Co 9×, Proč 5×, Je 3× |
-| Čím je svět charakteristický | 172 | 0 | 1 | 0 | 1 | Bůh 6×, Hra 5×, Dějiny 4×, Svět 4× |
-| Výklady témat | 20 | 0 | 0 | 0 | 0 | Světy 4× |
+| Jádra světů | 43 | 4 | 4 | 0 | 0 | V 8×, Na 5×, Korporace 2× |
+| Upoutávky kronik | 43 | 0 | 0 | 2 | 0 | Jak 4×, Od 3×, Čtvrt 2×, Pád 2× |
+| Prvotní hříchy | 43 | 0 | 0 | 0 | 0 | Ze 3×, Před 2× |
+| Ústřední dilemata | 43 | 1 | 1 | 0 | 43 | Co 5×, Jak 3×, Má 3×, Lze 2× |
+| Hlavní tajemství | 43 | 2 | 2 | 0 | 43 | Kdo 10×, Co 5×, Je 5×, Jaká 4× |
+| Čím je svět charakteristický | 172 | 0 | 0 | 0 | 0 | Válka 4×, Hra 3×, Bohové 2×, Příběh 2× |
+| Výklady témat | 20 | 0 | 0 | 0 | 0 | Postavy 2×, Říše 2× |
 
 Nejčastější slova v jádrech světů (kmen, ve kolika jádrech):
 
-galaxii/galaxie 3×, skrývá 3×, postavená 3×
+démoni/démonů 3×, korporace 3×

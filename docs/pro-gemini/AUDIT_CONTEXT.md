@@ -207,7 +207,7 @@ Pět stupnic od 1 do 5, na kterých má místo každý svět. Na stránce světa
 
 - **Průměr a rozpětí**: U víc světů najednou (archetyp, téma, výběr v atlasu) je plný kosočtverec jejich průměr, prázdný průměr celého atlasu a pás rozpětí sahá od nejnižšího po nejvyšší svět.
 - **Souvislost**: Jak často jdou dvě souřadnice spolu: silná, střední, slabá, nebo žádná. Silná znamená, že světy blízko jednoho pólu bývají blízko i určitého pólu druhé souřadnice. Je to sklon, ne pravidlo.
-- **Kompas a ladění**: Kompas „Který svět je tvůj?“ a volič „Kde leží tvůj svět?“ pracují jen se souřadnicemi: najdou svět nejblíž tvému ladění a protinožce, který je nejdál. Příbuznost nepočítají, proto se mohou lišit od Srovnání.
+- **Kompas a ladění**: Kompas „Který svět je tvůj?“ na titulní straně, v atlasu i na Mapě souřadnic pracuje jen se souřadnicemi: najde svět nejblíž tvé volbě i ten nejvzdálenější. Příbuznost nepočítá, proto se může lišit od Srovnání.
 
 #### Triáda
 Jádro příběhu ve třech větách: co se stalo na počátku, jakou otázku svět klade a co zůstane otevřené. Typy jsou výklad atlasu, ne kánon her; hraniční svět může patřit i k druhému typu.
@@ -296,19 +296,19 @@ Na Moři světů je svět ostrovem: čím jsou si světy příbuznější podobo
 ### Archetypy
 
 - **Fantasy**: teze „Světy magie, bohů a mýtů – od vznešených říší po popelavé ruiny.“
-  Úvod na stránce archetypu: Svět, kde se staré mýty a božská moc mísí s osudy smrtelníků. Místo, kde meče a magie oživují krajiny plné neprozkoumaných ruin, hlubokých kleteb a naděje na vykoupení.
+  Úvod na stránce archetypu: Bohové a prastaré kletby zasahují přímo do lidských osudů a smrtelníci si proti nim vybojovávají vlastní prostor. Platí to pro ironické drama řecké božské rodiny stejně jako pro vyhořelá království.
 - **Science fiction**: teze „Věda a technologie otevírají cestu ke hvězdám i k novým formám života.“
-  Úvod na stránce archetypu: Vesmíry ocelových věží, hvězdných koridorů a technologií tak pokročilých, že se prolínají se zázrakem. Místo, kde lidstvo roztahuje křídla ke hvězdám, ale naráží na limity vlastního rozumu a staré hříchy civilizací.
+  Úvod na stránce archetypu: Patří sem diplomatické aliance i blátivé kolonie trestanců, odboj na okupované Zemi i gotická teokracie roztažená přes miliony hvězd. Pokročilá technika tu civilizace nezbavuje starých chyb, jen zdražuje každé selhání.
 - **Postapokalypsa**: teze „Civilizace padla, ale život pokračuje v troskách.“
-  Úvod na stránce archetypu: Krajina po tichém či ohlušujícím konci, kde civilizace zanechala jen ohořelé trosky a prach. Svět, kde se na popelu starého světa teprve rodí otázka, co znamená znovu začít.
+  Úvod na stránce archetypu: Konec civilizace tu provází černý humor padesátých let i těsnota tunelů metra. Ať je nálada jakákoli, v troskách se pokaždé zkouší, co z lidské povahy zbude bez starého řádu.
 - **Horor**: teze „Strach jako hlavní jazyk světa.“
-  Úvod na stránce archetypu: Místo, kde se realita tenčí a do tmy ustupují všechny lidské jistoty. Svět, kde strach není jen emocí, ale vlastním jazykem, kterým promlouvají dávná tajemství a skryté hrozby.
+  Úvod na stránce archetypu: Hrůza může nést firemní logo a laboratorní rozpočet, stejně jako vyrůstat z lidského svědomí. Kromě holého života je v sázce i hranice, kde člověk končí.
 - **Dystopie**: teze „Společnosti, které slibovaly ráj, a postavily klec.“
-  Úvod na stránce archetypu: Dokonale naplánovaná společnost, která slibovala ráj, ale postavila klec. Svět sevřený v okovech řádu, kde je svoboda nejnebezpečnějším luxusem a každá vzpoura vykoupena krví.
+  Úvod na stránce archetypu: Klec tu stavějí neonové korporace stejně zdatně jako cizí okupanti. Hrubá síla jim přitom nestačí, a tak učí lidi brát vlastní podřízenost jako nutný pořádek či svobodu.
 - **Historické a alternativní světy**: teze „Světy na skutečných dějinách nebo na jejich věrné ozvěně.“
-  Úvod na stránce archetypu: Pozemské dějiny, které se na křižovatce osudu vydaly jinou, temnější či podivuhodnější cestou. Svět, kde známé kulisy minulosti skrývají neznámé mocenské hry, skryté kulty a proměněný řád věcí.
+  Úvod na stránce archetypu: Minulost v těchto světech žije jako vrstvy pověstí a politických účtů, které si každá doba přepisuje po svém. Potkává se tu šestnácté století bez jediné kapky magie se stínovou válkou schovanou za skutečnými dějinami.
 - **Metafyzické a experimentální světy**: teze „Světy, v nichž se láme samotná struktura reality.“
-  Úvod na stránce archetypu: Prostory, kde se fyzikální zákony hroutí a tvar reality určuje lidská mysl, sen nebo paměť. Svět, který odmítá prostou logiku a vtahuje hráče do hlubin čisté symboliky a tajemných paradoxů.
+  Úvod na stránce archetypu: Jádrem záhady je sama stavba reality a způsob vyprávění. Vládní budova tu mění půdorys a postavy si pamatují i kroky, které hráč vzal zpět.
 
 ### Pět souřadnic (stupnice 1–5)
 
@@ -341,7 +341,7 @@ Na Moři světů je svět ostrovem: čím jsou si světy příbuznější podobo
 #### Ústřední dilemata
 
 - **Svoboda, nebo správce**: Patří osud lidem, nebo těm, kdo je řídí – bohům, elitám, strojům? Světy: Baldur's Gate, Diablo, Pathfinder, Xenoblade, Assassin's Creed, BioShock, Deus Ex, Half-Life, Control.
-- **Lidskost, nebo přežití**: Kolik z sebe smí člověk obětovat, aby vůbec přežil? Světy: Zaklínač, DOOM, StarCraft, Warhammer 40 000, XCOM.
+- **Lidskost, nebo přežití**: Kolik ze sebe smí člověk obětovat, aby vůbec přežil? Světy: Zaklínač, DOOM, StarCraft, Warhammer 40 000, XCOM.
 - **Pravda, nebo mýtus**: Má se bourat lež, na které stojí společenství? Světy: Dragon Age, Elder Scrolls, Pentiment, Pillars of Eternity.
 - **Udržet, nebo nechat skončit**: Držet zhasínající řád, nebo vykročit do neznáma za ním? Světy: Dark Souls, Elden Ring, Cyberpunk 2077, Outer Wilds, Pathologic.
 - **Zopakuje se to?**: Poučí se svět z katastrofy, nebo ji v novém šatě zopakuje? Světy: Warcraft, Mass Effect, Fallout, Horizon, Metro.
@@ -444,45 +444,45 @@ Některé výrazné rysy nejsou způsobem vyprávění, ale tím, o čem se vypr
 ### Témata (20)
 
 - **Bohové** – otázka: „Co dluží bohové lidem a co lidé bohům?“
-  Výklad: Světy, ve kterých bohové opravdu jsou: chodí po zemi, umírají, dají se svrhnout, zabít nebo sestrojit. Téma se ptá po smlouvě mezi nimi a lidmi, ne po tom, čemu kdo věří; to patří k Víře. Nejvíc ho nesou fantasy světy, od Dark Souls po Pillars of Eternity, kde jsou bohové dílem lidských rukou.
+  Výklad: Božstva tu skutečně zasahují do chodu věcí, kráčejí po zemi a sama mohou padnout. Zatímco Víra zkoumá lidské přesvědčení, tohle téma sleduje přímý vztah mezi panteonem a smrtelníky. Nejsilněji zní ve fantasy světech jako Dark Souls nebo Hades.
 - **Cyklické dějiny** – otázka: „Dá se vystoupit z dějin, které se pořád opakují?“
-  Výklad: Dějiny, které se točí v kruhu: věk ohně, který se znovu zapaluje, sklizeň, která přichází každých padesát tisíc let, smyčka času, která se vždy vrátí na začátek. Téma se neptá jen, co se stalo, ale jestli se z kruhu dá vystoupit.
+  Výklad: Čas se tu neposouvá vpřed, ale vrací se po stejné stopě. V Dark Souls znovu dohořívá věk ohně a v Mass Effectu přichází každých padesát tisíc let další sklizeň. Nejde tu jen o minulost, ale o naději, že se dá koloběh přetnout.
 - **Humor, ironie, nadsázka** – otázka: „Proč se dá smát i nad koncem světa?“
-  Výklad: Smích jako způsob, jak unést konec světa: satira, černý humor, nadsázka a hry, které si dělají legraci samy ze sebe. Nejde o odlehčení, ale o úhel pohledu; ironie Falloutu nebo Disco Elysia říká o světě stejně vážné věci jako tragédie.
+  Výklad: Satira a černý humor tu neslouží k pouhému odlehčení, ale jako ostrý úhel pohledu. Plakátový optimismus Falloutu i hořká ironie Disco Elysia dokážou o úpadku mluvit stejně vážně jako tragédie. Do tématu patří i světy, které s nadsázkou obracejí naruby vlastní žánrová pravidla.
 - **Identita a existence** – otázka: „Kdo jsem, když mi vezmou paměť, tělo nebo jméno?“
-  Výklad: Hrdinové bez paměti, kopie, stroje a vědomí v cizích tělech, od Planescape: Torment po SOMU. Na rozdíl od Svobodné vůle a osudu tu nejde o to, kdo rozhoduje, ale o to, kým vůbec jsem.
+  Výklad: Postavy bez minulosti, myslící stroje i lidské vědomí přenesené do cizích těl. Kde Svobodná vůle a osud zkoumají cenu rozhodnutí, tam se tohle téma ptá na samotné hranice osoby. Silně se o něj opírají třeba Planescape: Torment a SOMA.
 - **Kolaps civilizace** – otázka: „Co zbude, když se zhroutí všechno, co lidé postavili?“
-  Výklad: Světy po pádu nebo uprostřed něj: trosky měst, zapomenuté technologie a lidé, kteří žijí z toho, co zbylo. Téma sleduje osud celého světa; jak se v něm dá vydržet den po dni, je otázka Přežití.
+  Výklad: Říše se hroutí před očima, nebo po nich zbyly jen trosky měst a zapomenuté stroje. Kdo chce vědět, jak jednotlivec přečká další noc, zamíří k Přežití. Tady jde o osud celých společností, třeba v pustinách Falloutu a v umírajícím impériu Warhammer 40 000.
 - **Konspirace** – otázka: „Kdo doopravdy tahá za nitky?“
-  Výklad: Skrytá moc, která řídí události za zády všech: korporace, tajná bratrstva, úřady, které oficiálně neexistují. Od Politiky a intrik se liší tím, že stojí na tajemství; kdo tahá za nitky, se dozvídáš až postupně, pokud vůbec.
+  Výklad: Události tu v utajení řídí korporace a bratrstva mimo jakýkoli veřejný dohled. Zatímco v Politice a intrikách soupeři jednají u otevřeného stolu, v Konspiraci zůstávají skuteční hráči schovaní za oponou. Stopu k nim skládáš až postupně, například v Deus Ex nebo Control, pokud je vůbec najdeš.
 - **Láska a vztahy** – otázka: „Co unese láska ve světě, který se rozpadá?“
-  Výklad: Láska, rodina a blízkost uprostřed světa, který se rozpadá. Pouto tu nebývá útěchou, ale zkouškou: Hades vypráví o synovi, který hledá matku, Silent Hill o muži, který se vrací za ženou.
+  Výklad: Rodinná a partnerská pouta tu málokdy slouží jako bezpečný přístav. Spíš vystavují postavy nejtvrdší zkoušce uprostřed rozpadu. Hades stojí na synově cestě za matkou a Silent Hill na muži, který se do mlhy vrací za ztracenou ženou.
 - **Moc a nadvláda** – otázka: „Kdo smí vládnout a co ho to stojí?“
-  Výklad: Kdo vládne, jak moc získal a co za ni platí. Patří sem říše, korporace, tyrani i ti, kdo je svrhnou, a jejich oběti. Na rozdíl od Politiky a intrik nejde o hru jednotlivců, ale o samotný řád moci.
+  Výklad: Říše, korporace i tyrani drží v rukou celý řád věcí, dokud je někdo nesvrhne. Zatímco Politika a intriky sledují osobní dohody a zrady jednotlivců, tohle téma míří na samotnou stavbu nadvlády a cenu, kterou za ni platí vládci i poddaní.
 - **Objevování** – otázka: „Co čeká za okrajem mapy?“
   Výklad: Cesta za okraj mapy pro radost z poznání, ne pro kořist. Svět se tu otevírá tomu, kdo se dívá; v Outer Wilds je jedinou odměnou to, co pochopíš.
 - **Odhalování minulosti** – otázka: „Co se tu stalo, než jsme přišli?“
-  Výklad: Světy, do kterých se přichází pozdě: rozhodující věci se už staly a hráč je skládá z trosek, nápisů a vzpomínek. Dark Souls a Elden Ring vyprávějí právě tak, popisky předmětů místo kroniky.
+  Výklad: Do těchto příběhů přicházíš pozdě. Rozhodující události dávno skončily a jejich podobu skládáš zpětně z ruin a zapomenutých záznamů. Právě tak vypráví Dark Souls nebo Elden Ring, kde kroniku nahrazují stručné popisky předmětů.
 - **Pokrok a jeho důsledky** – otázka: „Kolik smí stát krok kupředu?“
-  Výklad: Věda, technika a touha jít dál, a účet, který přijde potom. Patří sem laboratoře, které otevřely bránu, pokusy na lidech i města postavená na snu o lepším člověku.
+  Výklad: Touha posunout hranice vědy a techniky tu vždycky končí krutým účtem. Spadají sem laboratoře, které nechtěně otevřely cizí bránu jako v Half-Life, i celá města postavená na snu o dokonalém člověku, třeba podmořské Rapture v BioShocku.
 - **Politika a intriky** – otázka: „Komu věřit, když každý hraje svou hru?“
-  Výklad: Spojenectví, zrady a vyjednávání, kde každý hraje svou hru. Hráč se tu často musí rozhodnout, komu dá hlas, a nese následky. Dishonored, Zaklínač i Dragon Age stojí na dvorech, frakcích a tichých dohodách.
+  Výklad: O moc se tu bojuje vyjednáváním a zradami za dvorními dveřmi, kde málokdo stojí čistě na tvé straně. Často musíš zvolit spojence a nést nepříjemné následky. Zaklínač i Dragon Age staví celé příběhy na soupeření frakcí a tichých dohodách.
 - **Pomsta** – otázka: „Uleví pomsta, nebo jen prodlouží ránu?“
   Výklad: Rána, která volá po odplatě, a otázka, jestli ji odplata zahojí. Ve Warcraftu začíná každá válka odplatou za tu předchozí, Dishonored nechává na hráči, zda pomstu vykoná krví.
 - **Přátelství a společenství** – otázka: „Co drží lidi pohromadě, když už nic jiného nefunguje?“
-  Výklad: Družina, posádka, vesnice nebo náhodní poutníci, kteří spolu vydrží. Téma se ptá, co lidi drží pohromadě, když selže všechno ostatní; Death Stranding stojí přímo na znovuspojování rozdělené země.
+  Výklad: Cizinci na společné cestě, posádka lodi i malá komunita čelí světu, v němž instituce selhaly. Záleží na tom, jakou sílu má vzájemná důvěra. Třeba Death Stranding staví celé putování na snaze znovu propojit rozdělenou zemi, zatímco Baldur's Gate na proměnlivé družině.
 - **Přežití** – otázka: „Co všechno je člověk ochoten udělat, aby přežil?“
-  Výklad: Hlad, nemoc, monstra a málo nábojů: svět, ve kterém je úkolem každého dne prostě přežít. Na rozdíl od Kolapsu civilizace tu jde o jednotlivce a o to, co je ochoten udělat, aby se dožil rána.
+  Výklad: V těchto kulisách se nehraje o velkou politiku, ale o hlad, nemoc a poslední náboje. Zatímco Kolaps civilizace sleduje pád celých říší, tady stojí uprostřed jednotlivec a cena za každé další ráno, třeba v morovém městě Pathologic nebo v tunelech Metra.
 - **Smrt a nesmrtelnost** – otázka: „Co znamená konec, když se dá obejít?“
-  Výklad: Světy, kde smrt není konec: oživování, věčný návrat, duše přenesené do strojů nebo do jiných těl. Hra smrt obvykle mění v pouhou mechaniku, tady se z ní stává otázka, co potom konec vůbec znamená.
+  Výklad: Hry obvykle berou smrt jako prosté znovunačtení uložené pozice. Tady ale konečnost opravdu zmizela, ať už kvůli kletbě nemrtvých v Dark Souls, nebo přesouvání vědomí do nových těl v Tides of Numenera. Když nelze umřít, mění se hodnota všeho živého.
 - **Svobodná vůle a osud** – otázka: „Volím sám, nebo jen plním, co bylo napsáno?“
-  Výklad: Proroctví, předurčení a cizí příkazy proti vlastní volbě. Herní světy mají k tomuto tématu blízko, protože i hráč volí jen z toho, co mu hra dovolí; BioShock z toho udělal jedno z nejslavnějších odhalení.
+  Výklad: Proti vlastnímu rozhodování tu stojí proroctví a neviditelné rozkazy. Hry mají k tomuto sporu přirozeně blízko, protože i mimo příběh volíš jen z možností, které ti pravidla povolí. V Zaklínači i v Undertale tahle hranice mezi svobodou a scénářem určuje celý tón vyprávění.
 - **Válka** – otázka: „Proč válka nikdy nekončí?“
-  Výklad: Válka jako stav světa, ne jako jedna bitva: konflikty bez konce, armády bez tváře a vojáci, kteří zapomněli, proč bojují. Sci-fi ji vede mezi hvězdami, fantasy mezi královstvími, otázka zůstává stejná.
+  Výklad: Boj tu není jednorázovou bitvou, ale trvalým stavem světa. Nekonečné konflikty polykají celé generace vojáků, kteří už dávno zapomněli jejich původní důvod. Ať ji vede Warhammer 40 000 mezi hvězdami, nebo Warcraft mezi královstvími, její logika zůstává stejná.
 - **Vina a vykoupení** – otázka: „Dá se vina odčinit, nebo jen nést?“
-  Výklad: Co člověk udělal a jestli se to dá napravit. Patří sem hrdinové, kteří se vracejí ke svým činům, a světy, které je za ně trestají; Planescape: Torment i Disco Elysium začínají tím, že si hrdina na svou vinu nepamatuje.
+  Výklad: Postavy se tu vracejí na místa vlastních selhání a zkoušejí zjistit, co z minulosti ještě unese nápravu. Někdy je trestá samotná krajina jako v Silent Hillu, jindy se k dávnému dluhu musejí teprve rozvzpomenout, tak jako v Planescape: Torment a Disco Elysium.
 - **Víra** – otázka: „Čemu věřit, když bohové mlčí nebo lžou?“
-  Výklad: Víra, církve, proroctví a kacířství, tedy to, co s posvátnem dělají lidé. Bohové přitom mohou mlčet, lhát, nebo vůbec neexistovat; rozhoduje, co víra s lidmi udělá. Od Pentimentu a sporu o pravdu v horském městečku po Warhammer 40 000, kde víra drží pohromadě celé impérium.
+  Výklad: Nejde tu o samotné bohy jako v tématu Bohové, ale o církve, kacířství a sílu lidského přesvědčení. Vyšší moc může být skutečná i vymyšlená, rozhoduje její dopad na společnost. V Pentimentu rozděluje spor o pravdu alpské městečko, ve Warhammeru 40 000 drží oddanost pohromadě celé impérium.
 
 ---
 
