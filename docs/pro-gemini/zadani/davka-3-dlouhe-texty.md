@@ -47,6 +47,18 @@ Málo a cíleně. Typicky jedna až dvě věty v odstavci, který opravdu potře
 - Na konci každého souboru řádek „Beze změny: …“ se značkami odstavců, které jsou v pořádku.
 - Když se to nevejde do jedné odpovědi, skonči po celém textu (kronice, eseji, plavbě) a napiš, že pokračuješ.
 
+**Upřesnění po ukázkách (2026-12-16, platí pro všechny části dávky 3)**
+
+- Pomlčku ani dvojtečku nenahrazuj středníkem, raději věty rozděl.
+- Nepřidávej knižní tvary jako „jež“ (ty, které už v textu jsou, smíš nechat).
+- Po rozdělení věty zkontroluj podmět a rod a číslo zájmen („Tkanivo… s ním“, ne „s ní“) a že každá věta sama o sobě říká totéž co původní.
+- Při dělení vět nesmí zmizet žádný věcný přívlastek („nepočetná bratrstva“), sloveso nenahrazuj podstatným jménem („to, jak zareagoval Úřad“, ne „reakce Úřadu“) a nové slovo nesmí v odstavci stát podruhé.
+- Hodnoticí slovo škrtni, nebo ponech. Nenahrazuj ho slovem s jiným významem („mrazivá“ ≠ „chladná“, „mistrovská“ ≠ „vlastní“). Slovo, které popisuje měřítko nebo skutečný status („monumentální scenérie“, „kultovní román“), zůstává.
+- Souběžné části (kategorie typologie, oddíly) drž ve stejném tvaru.
+- Drobné pravopisné chyby a chybějící mezery oprav rovnou a označ je v Proč.
+- Plavby: šablonovou první větu epilogů („X světů dává na úvodní otázku … odpověď“) obměňuj, ponech ji nejvýš ve třech plavbách; vynechat ji smíš, jen když odpověď nese další věta, a napiš to do Proč. Vsuvky „– od X přes Y až po Z –“ v prolozích uvolňuj, fakta a výčet světů zachovej.
+- Eseje: tučné hlavní otázky putování beze změny (jsou to otázky z karet putování), oslovení čtenáře ponech.
+
 **Co bude dál**
 
 Claude každou úpravu ověří proti originálu (fakta, jména, markdown) a předloží majiteli. Nejistá místa může vrátit k tobě.
