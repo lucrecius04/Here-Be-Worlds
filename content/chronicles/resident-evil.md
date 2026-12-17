@@ -44,7 +44,7 @@ Oswell E. Spencer však netoužil jen po penězích. Jako fanatický eugenik poh
 
 ---
 
-*„Vědec, kterému ukradnete celoživotní práci a hodíte ho do stoky, se nevrátí s žalobou, ale s epidemií.“*
+*„Vědec, kterému ukradnete celoživotní práci a hodíte ho do stoky, se nevrátí se žalobou, ale s epidemií.“*
 
 Samotný virus Progenitor byl pro bojové využití příliš nestabilní. Průlom přinesl až doktor James Marcus, který v roce 1978 zkombinoval Progenitor s DNA pijavic a stvořil slavný T-virus (Tyrant Virus). Látka dokázala oživit mrtvou buněčnou tkáň a stimulovat růst svalů, jenže jako vedlejší účinek u devadesáti procent nakažených způsobovala odumření mozkové kůry, rozklad kůže a neukojitelný kanibalský hlad. Měnila lidi v zombie. Pouze jeden člověk z deseti milionů měl správnou genetickou stavbu na to, aby se po nakažení T-virem proměnil v poslušného, inteligentního supervojáka: Tyranta.
 
@@ -100,7 +100,7 @@ Příběh začíná v roce 2017, kdy obyčejný systémový inženýr Ethan Wint
 
 Jak Ethan s hrůzou zjišťuje (poté, co mu zdivočelá Mia uřízne motorovou pilou ruku a Jack mu ji vzápětí přišije zpět pomocí léčivého roztoku), Bakerovi bývali laskaví, pohostinní farmáři. Před třemi lety však u jejich břehu v bouři ztroskotal tanker, z něhož zachránili malou, na pohled zhruba desetiletou holčičku jménem Eveline (a její tajnou eskortu Miu, která ve skutečnosti pracovala pro zločinecký syndikát The Connections).
 
-Eveline nebyla obyčejné dítě. Byla to geneticky vypěstovaná bio-zbraň typu E, infikovaná super-organismem zvaným Plíseň (The Mold). Eveline neměla v úmyslu dobývat svět; protože vyrostla v sterilní laboratoři bez lásky, byla patologicky posedlá jedinou touhou: mít vlastní rodinu, která ji nikdy neopustí. Pomocí spór plísně proto nakazila Bakerovy i Miu, napojila jejich mysli na své kolektivní vědomí, proměnila je ve své poslušné, nesmrtelné „rodiče“ a nutila je unášet tuláky z okolí, aby se rodina rozrůstala. Když však Eveline kvůli vadě v DNA začala rychle stárnout do podoby nemohoucí stařeny v kolečkovém křesle, Ethan jí s pomocí Chrise Redfielda vstříkl do těla toxin, zničil její zmutovanou podobu a odletěl s vyléčenou Miou do Evropy začít nový život.
+Eveline nebyla obyčejné dítě. Byla to geneticky vypěstovaná bio-zbraň typu E, infikovaná super-organismem zvaným Plíseň (The Mold). Eveline neměla v úmyslu dobývat svět; protože vyrostla ve sterilní laboratoři bez lásky, byla patologicky posedlá jedinou touhou: mít vlastní rodinu, která ji nikdy neopustí. Pomocí spór plísně proto nakazila Bakerovy i Miu, napojila jejich mysli na své kolektivní vědomí, proměnila je ve své poslušné, nesmrtelné „rodiče“ a nutila je unášet tuláky z okolí, aby se rodina rozrůstala. Když však Eveline kvůli vadě v DNA začala rychle stárnout do podoby nemohoucí stařeny v kolečkovém křesle, Ethan jí s pomocí Chrise Redfielda vstříkl do těla toxin, zničil její zmutovanou podobu a odletěl s vyléčenou Miou do Evropy začít nový život.
 
 O tři roky později (Resident Evil Village) však do jejich evropského domu vtrhne komando vedené samotným Chrisem Redfieldem, zdánlivě rozstřílí Mie tělo na kusy a unese Ethanovu malou, novorozenou dcerku Rosemary (Rose). Při převozu v zasněžených horách východní Evropy transport havaruje a Ethan se ocitá v odlehlé horské vesnici, které z gotického hradu a okolních panství vládnou čtyři zmutovaní šlechtici: obří upíří šlechtična Lady Alcina Dimitrescu, loutkářka Donna Beneviento, slizký Salvatore Moreau a kov magneticky ovládající Karl Heisenberg.
 
@@ -108,7 +108,7 @@ Nad těmito čtyřmi pány vládne záhadná Matka Miranda a v její laboratoři
 
 Matka Miranda není moderní vědkyně; je to nesmrtelná žena narozená v devatenáctém století. Když v roce 1919 zemřela její desetiletá dcerka Eva na španělskou chřipku, odešla zoufalá Miranda do jeskyně pod vesnicí spáchat sebevraždu. Tam v zemi narazila na Megamycete (Černého boha), gigantickou, po tisíciletí rostoucí podzemní kořenovou síť černé plísně, která do své houbové struktury jako obří biologický pevný disk nahrává a uchovává kompletní DNA i vědomí všech lidí, kteří v údolí kdy zemřeli a byli pohřbeni!
 
-Miranda se s plísní spojila, získala nesmrtelnost a schopnost měnit tvar (před začátkem hry dokonce unesla skutečnou Miu a sama v přestrojení za Miu žila v Ethanově domě, na což přišel právě Chris Redfield). Po celých sto let prováděla Miranda na obyvatelích vesnice pokusy s cílem najít dokonalou tělesnou schránku, do níž by mohla z podzemního Megamycete stáhnout vědomí své mrtvé dcerky Evy. Její předchozí pokusy (včetně stvoření čtyř pánů vesnice pomocí parazita Cadou i poskytnutí vzorku plísně syndikátu The Connections, z něhož vznikla Eveline v sedmém díle!) byly pro Evu příliš slabé. Teprve v Ethanově a Miině dceři Rose konečně našla vhodnou nádobu, kterou na kusy rozložila do čtyř rituálních baněk.
+Miranda se s plísní spojila, získala nesmrtelnost a schopnost měnit tvar (před začátkem hry dokonce unesla skutečnou Miu a sama v přestrojení za Miu žila v Ethanově domě, na což přišel právě Chris Redfield). Po celých sto let prováděla Miranda na obyvatelích vesnice pokusy s cílem najít dokonalou tělesnou schránku, do níž by mohla z podzemního Megamycete stáhnout vědomí své mrtvé dcerky Evy. Její předchozí pokusy (včetně stvoření čtyř pánů vesnice pomocí parazita Cadou i poskytnutí vzorku plísně syndikátu The Connections, z něhož vznikla Eveline v sedmém díle!) byly pro Evu příliš slabé. Teprve v Ethanově a Miině dceři Rose konečně našla dokonalou nádobu, kterou na kusy rozložila do čtyř rituálních baněk.
 
 V laboratoři Mirandy navíc Chris Redfield objeví starý dopis psaný rukou Oswella E. Spencera: ukazuje se, že v padesátých letech dvacátého století zbloudil v těchto horách mladý student medicíny Spencer, kterého zachránila právě Matka Miranda. Byla to ona, kdo tehdy mladého Spencera naučil základům evoluční virologie, a dokonce i slavný znak červenobílého deštníku korporace Umbrella si Spencer odnesl z prastarého symbolu, který vesnice uctívala!
 
@@ -224,15 +224,15 @@ Co se stane s lidskou společností, když neomezená korporátní moc a posedlo
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
-Svět stojí na koloniální loupeži a eugenické pýše v africké jeskyni (1966). Prvotním hříchem bylo to, že trojice západních aristokratů (Spencer, Marcus, Ashford) vyhnala domorodý kmen Ndipaya z jeho posvátné jeskyně, zmocnila se květiny Schody ke Slunci a namísto léčení lidstva založila farmaceutickou korporaci Umbrella jen jako pračku peněz pro financování šlechtitelského snu o rase nadlidí a výrobu monster v tajných sklepeních.
+Svět stojí na koloniální loupeži a eugenické pýše v africké jeskyni (1966). Prvotním hříchem bylo to, že trojice západních aristokratů (Spencer, Marcus, Ashford) vyhnala domorodý kmen Ndipaya z jeho posvátné jeskyně a zmocnila se květiny Schody ke Slunci. Namísto léčení lidstva pak založila farmaceutickou korporaci Umbrella jen jako pračku peněz pro financování šlechtitelského snu o rase nadlidí a výrobu monster v tajných sklepeních.
 
 Tento korporátní hřích pak ještě předchází osobní hřích Matky Mirandy v roce 1919, která pro sobecké vzkříšení jediného mrtvého dítěte po celé století obětovala stovky nevinných vesničanů a naučila mladého Spencera přezírat lidský život.
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Sága obsahuje dva velké zvraty (jeden definující starou éru a jeden moderní éru). Ve staré éře je to odhalení zrady velitele Alberta Weskera v podzemní laboratoři prvního dílu (1996) a následný rozsah spiknutí v Raccoon City. Hráč si většinu první hry myslí, že čelí náhodné nehodě v opuštěném domě po boku svého statečného velitele; zjištění, že celý masakr týmu S.T.A.R.S. byla předem zaplacená bojová zkouška zbraní zosnovaná vlastním velitelem a že v Raccoon City je na výplatní pásce Umbrelly i šéf policie a starosta, mění horor v domečku hrůzy na paranoidní korporátní thriller.
+Sága obsahuje dva velké zvraty (jeden definující starou éru a jeden moderní éru). Ve staré éře je to odhalení zrady velitele Alberta Weskera v podzemní laboratoři prvního dílu (1996) a následný rozsah spiknutí v Raccoon City. Hráč si většinu první hry myslí, že čelí náhodné nehodě v opuštěném domě po boku svého statečného velitele. Celý masakr týmu S.T.A.R.S. však byla předem zaplacená bojová zkouška zbraní zosnovaná vlastním velitelem a v Raccoon City je na výplatní pásce Umbrelly i šéf policie a starosta. Toto zjištění mění horor v domečku hrůzy na paranoidní korporátní thriller.
 
-V moderní éře je pak nejlepším zvratem odhalení na konci Resident Evil Village, že hlavní hrdina Ethan Winters zemřel už na začátku sedmého dílu a celé dvě hry je chodící kolonií černé plísně. Tento zvrat zpětně a s ironickou logikou vysvětluje tu nejabsurdnější herní mechaniku obou dílů: fakt, že si Ethan v průběhu her několikrát přišil uříznutou ruku nebo nohu pouhým politím léčivou tekutinou, nebyl hloupým herním klišé, ale přímou stopou, že jeho tělo dávno netvoří lidské maso, ale houbové vlákno.
+V moderní éře je pak hlavním zvratem odhalení na konci Resident Evil Village, že hlavní hrdina Ethan Winters zemřel už na začátku sedmého dílu a celé dvě hry je chodící kolonií černé plísně. Tento zvrat zpětně a s ironickou logikou vysvětluje tu nejabsurdnější herní mechaniku obou dílů: fakt, že si Ethan v průběhu her několikrát přišil uříznutou ruku nebo nohu pouhým politím léčivou tekutinou, nebyl hloupým herním klišé, ale přímou stopou, že jeho tělo dávno netvoří lidské maso, ale houbové vlákno.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
@@ -244,7 +244,7 @@ Největší mezerou v kánonu je skutečná identita, původ a cíle Ady Wongov�
 
 ### Možné výklady
 
-**Spící hrozba Alex Weskerové:** V odbočce Revelations 2 (2015) se Albertově „sestře“ Alex Weskerové podařilo to, v čem všichni ostatní selhali: nahrála kopii svého vědomí do mozku osiřelé holčičky Natalie Kordové, kterou adoptoval Barry Burton. V závěrečné scéně se malá Natalia usmívá nad kafkovskou knihou s probuzenou myslí šílené Weskerové a tato časovaná bomba v kánonu dodnes tiká a čeká na své odpálení.
+**Spící hrozba Alex Weskerové:** V odbočce Revelations 2 (2015) se Albertově „sestře“ Alex Weskerové podařilo to, v čem všichni ostatní selhali. Nahrála kopii svého vědomí do mozku osiřelé holčičky Natalie Kordové, kterou adoptoval Barry Burton. V závěrečné scéně se malá Natalia usmívá nad kafkovskou knihou s probuzenou myslí šílené Weskerové a tato časovaná bomba v kánonu dodnes tiká a čeká na své odpálení.
 
 ## 5. Hlavní nástroje vyprávění
 
@@ -252,13 +252,13 @@ Největší mezerou v kánonu je skutečná identita, původ a cíle Ady Wongov�
 
 **Architektura jako odraz šílenství tvůrců:** Prostředí v Resident Evil nejsou racionální vojenské bunkry. Jsou to operně přemrštěné gotické vily, muzea a hrady, kde se dveře na záchod či do laboratoře odemykají vložením tří drahokamů do očí sochy tygra nebo přehráním sonáty na klavír. Lore toto šílenství vtipně zdůvodňuje excentrickou povahou lorda Spencera a architekta Trevora.
 
-**Dvojí perspektiva průchodu (Scénáře A / B a Zapping systém):** Zejména v původním druhém díle (1998) vyprávěla hra jeden příběh ze dvou zrcadlových úhlů pohledu (Leon a Claire); to, co jste v prvním průchodu vzali ze skříňky nebo kterého bosse jste zabili, v druhém průchodu za druhou postavu přímo změnilo stav chodeb a dialogů.
+**Dvojí perspektiva průchodu (Scénáře A / B a Zapping systém):** Zejména v původním druhém díle (1998) vyprávěla hra jeden příběh ze dvou zrcadlových úhlů pohledu (Leon a Claire). To, co hráč v prvním průchodu vzal ze skříňky nebo kterého bosse zabil, v druhém průchodu za druhou postavu přímo změnilo stav chodeb a dialogů.
 
 **Videokazety nalezených záznamů (RE 7):** V sedmém díle posouvá příběh kupředu nacházení starých VHS kazet. Když kazetu vložíte do přehrávače, nepřehraje se jen pasivní film, ale vy sami v kůži kameramana předchozí oběti interaktivně odehrajete její poslední minuty před smrtí, což vám v přítomnosti odhalí skryté pasti v téže místnosti.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-**Tónová schizofrenie mezi komorním hororem a akčním béčkem:** Série se neustále zmítá mezi dvěma neslučitelnými póly. Každá hra začne jako klaustrofobický horor o přežití s posledními třemi náboji v komoře (Spencerovo sídlo, policejní stanice, dům Bakerových) a téměř pokaždé skončí v posledních dvou hodinách v podzemní hi-tech laboratoři jako přepálený akční velkofilm, v němž hrdina rozbíjí pěstí obří balvany v lávě (RE 5) nebo střílí z orbitálního laseru do stometrové stěny masa.
+**Tónová schizofrenie mezi komorním hororem a akčním béčkem:** Série se neustále zmítá mezi dvěma neslučitelnými póly. Každá hra začne jako klaustrofobický horor o přežití s posledními třemi náboji v komoře (Spencerovo sídlo, policejní stanice, dům Bakerových). Téměř pokaždé však skončí v posledních dvou hodinách v podzemní hi-tech laboratoři jako přepálený akční velkofilm, v němž hrdina rozbíjí pěstí obří balvany v lávě (RE 5) nebo střílí z orbitálního laseru do stometrové stěny masa.
 
 **Nafukování historie o dosud nezmíněné „skutečné prapůvodce“ (Retcony):** Aby autoři udrželi mytologii při životě třicet let, musí v každém novém díle odhalit, že za dosavadním původem virů stál ještě někdo starší. Nejvíce to pocítilo finále Resident Evil Village, kde hra na pár listech papíru v poslední půlhodině náhle oznámila, že zakladatele Umbrelly Spencera vlastně všechno naučila Matka Miranda a že mu dokonce nakreslila i logo firmy. Na část fanoušků to působilo jako laciný pokus násilně roubovat nový příběh s vlkodlaky a upíry na klasický kánon z roku 1996.
 

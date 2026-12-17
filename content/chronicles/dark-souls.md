@@ -265,7 +265,7 @@ Největší mezerou v kánonu je skutečná podoba Věku tmy (Age of Dark), prav
 
 **Soubojová mechanika jako zrcadlo psychologie (Hollowing):** Ústřední stav světa, Vyhasínání (Hollowing), přímo zrcadlí samotného hráče u obrazovky. Nemrtvý neztratí rozum kvůli počtu smrtí, ale až tehdy, když ztratí cíl a naději. Postava hráče doopravdy „ztratí duši“ jedině tehdy, když se skutečný hráč u ovladače vzteky vzdá, odinstaluje hru a nechá svého rytíře navždy sedět u ohniště.
 
-**Prostorové vyprávění bez mapy (Vertikalita Lordranu):** V prvním díle mluví samotná geografie: vysoko nahoře na skále září nablýskané město bohů Anor Londo, pod ním žijí lidé v hradbách, ještě níže hnijí vyvrhelové v bažině Blighttownu a úplně dole v podzemí leží popel Prastarých draků a zapomenuté město lidí v Novém Londu, které bohové raději zatopili vodou.
+**Prostorové vyprávění bez mapy (Vertikalita Lordranu):** V prvním díle mluví samotná geografie. Vysoko nahoře na skále září nablýskané město bohů Anor Londo, pod ním žijí lidé v hradbách a ještě níže hnijí vyvrhelové v bažině Blighttownu. Úplně dole v podzemí leží popel Prastarých draků a zapomenuté město lidí v Novém Londu, které bohové raději zatopili vodou.
 
 **Kontrast v závěrečné hudbě (Plin Plin Plon):** Skladba Motoie Sakuraby pro souboj s Gwynem (jejíž motiv později cituje i hudba k souboji s Duší popela v DS3) používá pouze bílé klávesy klavíru. Jednoduchá, melancholická třínotová melodie bez chorálů beze slov vypráví, že tu už nejde o slávu, ale o nekonečnou únavu.
 
@@ -275,7 +275,7 @@ Největší mezerou v kánonu je skutečná podoba Věku tmy (Age of Dark), prav
 
 **Tragická statičnost vedlejších postav:** Protože se svět nachází po apokalypse, téměř každá přátelská postava, které v dobré víře pomůžete posunout její příběhovou linku (Solaire, Siegmeyer z Catariny, Lucatiel), skončí tím, že najde svůj cíl, ztratí smysl života, zešílí (Goes Hollow) a vy ji musíte vlastníma rukama zabít. Po čase se toto schéma stává předvídatelným.
 
-**Únava z opakování motivů ve třetím díle:** Zatímco Dark Souls II se pokusil vyprávět osobitý příběh o osobní ztrátě paměti a prokletí krále Vendricka, Dark Souls III byl částí kritiky vytýkán přílišný návrat k fan-servisu a přímým citacím prvního dílu (návrat Anor Londa, Andreho či Siegwarda), které místy působily jako recyklace vlastního mýtu.
+**Únava z opakování motivů ve třetím díle:** Dark Souls II se pokusil vyprávět osobitý příběh o osobní ztrátě paměti a prokletí krále Vendricka. Dark Souls III naopak část kritiky vytýkala přílišný návrat k fan-servisu a přímým citacím prvního dílu (návrat Anor Londa, Andreho či Siegwarda), které místy působily jako recyklace vlastního mýtu.
 
 ## Zdroje a literatura
 

@@ -35,7 +35,7 @@ Tento divoký svět však změnil zásah z hlubokého vesmíru. Mezizemí je tot
 
 Nádobou a nositelkou tohoto Prstenu se stala královna Marika Věčná z rodu Numenů. Aby ustavila svůj nový věk a vybudovala nad pramenem Tyglu kolosální zlatý Strom světa (Erdtree), učinila Marika radikální krok: vyrvala z Eldenského prstenu Runu smrti, zvanou Předurčená smrt (Destined Death), a ukryla ji do meče svého věrného zvířecího stínu a nevlastního bratra Maliketha.
 
-Tímto činem zrodila Zlatý řád (The Golden Order), teokratické impérium založené na dogmatu, že Marika je jediným pravým bohem a že smrt neexistuje. Když obyvatel Mezizemí zemře, jeho duše neodchází do zásvětí, ale je skrze kořeny v podzemních katakombách vsáta zpět do Stromu světa, aby se po čase znovu zrodila. Zlaté světlo Stromu světa však mělo svou odvrácenou tvář. Vše, co připomínalo divokou minulost Tyglu – rohaté děti zvané Znamení (Omens), kočovní kupci či obři –, bylo prohlášeno za nečisté kacířství, vyhlazeno ohněm nebo svrženo v okovech do stok pod hlavním městem Leyndell.
+Tímto činem zrodila Zlatý řád (The Golden Order), teokratické impérium založené na dogmatu, že Marika je jediným pravým bohem a že smrt neexistuje. Když obyvatel Mezizemí zemře, jeho duše neodchází do zásvětí, ale je skrze kořeny v podzemních katakombách vsáta zpět do Stromu světa, aby se po čase znovu zrodila. Zlaté světlo Stromu světa však mělo svou odvrácenou tvář. Vše, co připomínalo divokou minulost Tyglu – jako rohaté děti zvané Znamení (Omens), kočovní kupci či obři –, bylo prohlášeno za nečisté kacířství, vyhlazeno ohněm nebo svrženo v okovech do stok pod hlavním městem Leyndell.
 
 ČÁST PRVNÍ · KAPITOLA DRUHÁ
 
@@ -46,9 +46,9 @@ Tímto činem zrodila Zlatý řád (The Golden Order), teokratické impérium za
 
 *„Dokonalé království nepotřebuje vnějšího nepřítele; stačí mu rodina polobohů, kteří sedí u jednoho stolu.“*
 
-Po staletí dobýval Maričin první manžel, první Eldenský pán Godfrey, celý kontinent v čele svých válečníků. Jakmile však poslední nepřátelé padli a celá země ležela Marice u nohou, královna náhle zbavila Godfreyho i jeho armádu zlaté Milosti, prohlásila je za Poskvrněné a vyhnala je za moře bojovat a zemřít v cizině. Dala jim jen tichý příslib, že jednoho dne jim Milost vrátí a povolá je zpět.
+Po staletí dobýval Maričin první manžel, první Eldenský pán Godfrey, celý kontinent v čele svých válečníků. Jakmile však poslední nepřátelé padli a celá země ležela Marice u nohou, královna náhle zbavila Godfreyho i jeho armádu zlaté Milosti, prohlásila je za Poskvrněné a vyhnala je za moře bojovat a zemřít v cizině. Zároveň jim dala tichý příslib, že jim Milost jednoho dne vrátí a povolá je zpět.
 
-Mezitím se v královské rodině rozrůstalo prokletí. Ze spojení Mariky a Godfreyho se zrodil milovaný Godwyn Zlatý. Jeho bratři-dvojčata Morgott a Mohg se však narodili pokrytí nekontrolovatelně rostoucími rohy jako prokletá Znamení a matka je v hanbě nechala potají zavřít do podzemních stok. Když pak vojevůdce Radagon opustil svou první ženu, měsíční královnu Rennalu z akademie Raya Lucaria (s níž měl děti Ranni, Rykarda a Radahna), a stal se v Leyndellu druhým manželem samotné Mariky, narodila se jim dvojčata Miquella a Malenia. Oba byli rovněž těžce prokletí: Miquella věčným dětstvím, které nikdy nedospěje, a Malenia nevyléčitelnou Šarlatovou hnilobou, která zevnitř požírá její tělo.
+Mezitím se v královské rodině rozrůstalo prokletí. Ze spojení Mariky a Godfreyho se zrodil jediný dokonalý syn, milovaný Godwyn Zlatý. Jeho bratři-dvojčata Morgott a Mohg se však narodili pokrytí nekontrolovatelně rostoucími rohy jako prokletá Znamení a matka je v hanbě nechala potají zavřít do podzemních stok. Když pak vojevůdce Radagon opustil svou první ženu, měsíční královnu Rennalu z akademie Raya Lucaria (s níž měl děti Ranni, Rykarda a Radahna), a stal se v Leyndellu druhým manželem samotné Mariky, narodila se jim dvojčata Miquella a Malenia. Oba byli rovněž těžce prokletí: Miquella věčným dětstvím, které nikdy nedospěje, a Malenia nevyléčitelnou Šarlatovou hnilobou, která zevnitř požírá její tělo.
 
 První prasklinu do Zlatého řádu zasadila Ranni, měsíční princezna. Ranni odmítla roli Vyvolené (Empyrean), nástupkyně, jejíž tělo měly Dva prsty použít jako novou loutku pro Vyšší vůli. V osudnou Noc černých nožů (Night of the Black Knives) ukradla úlomek Runy smrti od Maliketha, vkovala jej do dýk nájemných vražedkyň a nechala zavraždit Godwyna Zlatého. V témže okamžiku pak Ranni zabila své vlastní tělo. Runa smrti se tím rozštěpila vedví: u Ranni zemřelo jen tělo, takže její svobodná duše mohla přeskočit do čtyřruké loutky, zatímco u Godwyna zemřela pouze duše. Godwynovo obří, bezduché tělo však v zemi odmítlo zemřít; pohřbeno u kořenů Stromu světa začalo rakovinně prorůstat celým kontinentem jako Princ smrti a šířit kletbu nemrtvých.
 
@@ -115,7 +115,7 @@ Když Poskvrněný konečně vstoupí do nitra hořícího kmene Stromu světa, 
 
 Po porážce Eldenského zvířete stojí Poskvrněný uprostřed popela před bezhlavým, zkamenělým torzem královny Mariky. V rukou drží posbírané Velké runy a má možnost vložit Maričinu hlavu zpět na ramena a opravit Eldenský prsten. To, jaký svět se z tohoto činu zrodí, závisí výhradně na tom, jakou novou filosofickou Runu do zdrojového kódu reality vepíše.
 
-Pokud Prsten pouze slepí v jeho původní podobě, nastane Věk úpadku (Age of Fracture), unavené pokračování starého Zlatého řádu se všemi jeho vadami. Pokud využije runy získané od lidských myslitelů, může přepsat samotné zákony vesmíru. Runa smrtícího prince od Fii včlení do přirozeného řádu konečně i nemrtvé (Věk soumraku), zatímco ohavná kletba Pojídače výkalů nakazí každou budoucí duši prokletím rohů, aby v rovnosti utrpení už nikdo nebyl vyvolený (Požehnání zoufalství). Pomocí runy učence Zlaté masky může hráč zbavit Zlatý řád vrtošivých a chybujících bohů, jako byla Marika, a proměnit jej v čistý, neosobní matematický zákon (Věk řádu).
+Pokud Prsten pouze slepí v jeho původní podobě, nastane Věk úpadku (Age of Fracture), unavené pokračování starého Zlatého řádu se všemi jeho vadami. Pokud využije runy získané od lidských myslitelů, může přepsat samotné zákony vesmíru. Runa smrtícího prince od Fii včlení do přirozeného řádu konečně i nemrtvé (Věk soumraku), zatímco ohavná kletba Pojídače výkalů nakazí každou budoucí duši prokletím rohů, aby v rovnosti utrpení už nikdo nebyl vyvolený (Požehnání zoufalství). Dokonalá runa učence Zlaté masky zbaví Zlatý řád vrtošivých a chybujících bohů, jako byla Marika, a promění jej v čistý, neosobní matematický zákon (Věk řádu).
 
 Existují však ještě dvě radikální cesty, které starý systém zcela opouštějí. Pokud Poskvrněný splnil úkoly měsíční princezny Ranni, nesáhne na Maričino tělo vůbec; místo toho vyvolá Ranni. Ta vezme rozbitý Eldenský prsten i celý systém božského dohledu a odnese jej se svým novým chotěm na tisíciletou pouť do chladné, hvězdné temnoty hlubokého vesmíru (Věk hvězd). Lidé na zemi tím ztratí hřejivou jistotu zlatého světla a viditelného boha, ale poprvé v dějinách získají plnou svobodu žít v nejistotě pod chladnou noční oblohou.
 
@@ -136,7 +136,7 @@ Když Elden Ring v únoru 2022 vyšel, způsobil v herním průmyslu událost de
 
 V červnu 2024 pak studio vydalo datadisk Shadow of the Erdtree, který svým rozsahem zastínil většinu plnohodnotných her na trhu, stal se nejlépe hodnoceným rozšířením v dějinách a definitivně zodpověděl otázky kolem Miquelly a Maričina původu. V květnu 2025 na tento svět navázala samostatná kooperativní odbočka Elden Ring: Nightreign pod režijním vedením Džunja Išizakiho, která přenesla soubojový systém a mytologii do rychlého formátu přežití v paralelním Limveldu.
 
-V roce 2026 se univerzum Elden Ringu rozrůstá daleko za hranice původní hry. Režisér Hidetaka Mijazaki sice již dříve uvedl, že přímé pokračování Elden Ring 2 momentálně není v plánu a studio se soustředí na menší, různorodé projekty (jako je multiplayerový The Duskbloods pro Nintendo Switch 2, odložený na rok 2027). Filmové studio A24 však ve spolupráci se společností Bandai Namco zahájilo práce na celovečerní hrané adaptaci pod režijním a scenáristickým vedením Alexe Garlanda (Ex Machina, Občanská válka) s premiérou plánovanou na 3. března 2028. Svět pod zlatým stromem tak nadále září jako jeden z nejbohatších mýtů moderní doby.
+V roce 2026 se univerzum Elden Ringu rozrůstá daleko za hranice původní hry. Režisér Hidetaka Mijazaki sice již dříve uvedl, že přímé pokračování Elden Ring 2 momentálně není v plánu a studio se soustředí na menší, různorodé projekty (jako je multiplayerový The Duskbloods pro Nintendo Switch 2, odložený na rok 2027). Filmové studio A24 však ve spolupráci se společností Bandai Namco zahájilo práce na celovečerní hrané adaptaci pod režijním a scenáristickým vedením Alexe Garlanda (Ex Machina, Občanská válka) s premiérou plánovanou na 3. března 2028. Svět pod zlatým stromem tak zůstává jedním z nejpropracovanějších mýtů moderní doby.
 
 ## Přílohy
 
@@ -230,7 +230,7 @@ Svět vychází ze dvojího propojeného prvotního hříchu. Prvním, biologick
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Hra obsahuje dva zásadní zvraty (v základní hře a v DLC). V základní hře je to nápis v Leyndellu: „Radagon je Marika.“ Do té chvíle vnímá hráč Mariku jako vzdálenou oběť uvězněnou ve stromu a Radagona jako cizího vojevůdce. Odhalení, že jde o jedinou rozštěpenou bytost, mění celé Roztříštění z války frakcí na vnitřní sebevražedný zápas jednoho boha se sebou samým: Marika si uvědomila zrůdnost svého řádu a naplánovala vlastní smrt skrze návrat Poskvrněných, zatímco ona sama byla za tento čin ukřižována uvnitř Stromu, k němuž vchod zatarasily trny. Druhým zvratem v Shadow of the Erdtree je odhalení Matky prstů Metyr: zjištění, že Dva prsty podle všeho už dlouhé věky nemají žádné skutečné spojení s Vyšší vůlí, zpětně ruší veškerou božskou legitimitu Zlatého řádu a odhaluje jej jako improvizovanou lež opuštěného kosmického tvora.
+Hra obsahuje dva zásadní zvraty (v základní hře a v DLC). V základní hře je to nápis v Leyndellu: „Radagon je Marika.“ Do té chvíle vnímá hráč Mariku jako vzdálenou oběť uvězněnou ve stromu a Radagona jako cizího vojevůdce. Odhalení, že jde o jedinou rozštěpenou bytost, mění celé Roztříštění z války frakcí na vnitřní sebevražedný zápas jednoho boha se sebou samým. Marika si uvědomila zrůdnost svého řádu a naplánovala vlastní smrt skrze návrat Poskvrněných, zatímco sama byla za tento čin ukřižována uvnitř Stromu, k němuž vchod zatarasily trny. Druhým zvratem v Shadow of the Erdtree je odhalení Matky prstů Metyr: zjištění, že Dva prsty podle všeho už dlouhé věky nemají žádné skutečné spojení s Vyšší vůlí, zpětně ruší veškerou božskou legitimitu Zlatého řádu a odhaluje jej jako improvizovanou lež opuštěného kosmického tvora.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
@@ -246,7 +246,7 @@ Největší záměrnou mezerou je identita a minulost Meliny a Přeludné králo
 
 ## 5. Hlavní nástroje vyprávění
 
-**Vizuální a barevná symbolika (Color Coding):** Hra vypráví historii barvami dříve, než hráč přečte jediný řádek. Čisté zlato (Zlatý řád), rudé zlato (prvotní éra Tyglu a Godfreyho), šarlatová (hniloba), chladná modrá (hvězdný osud a Carianská rodina), žlutooranžová (Zběsilý plamen) a černo-rudá (Předurčená smrt).
+**Vizuální a barevná symbolika (Color Coding):** Hra vypráví historii barvami dříve, než hráč přečte jediný řádek. Využívá čisté zlato (Zlatý řád), rudé zlato (prvotní éra Tyglu a Godfreyho), šarlatovou (hniloba), chladnou modrou (hvězdný osud a Carianská rodina), žlutooranžovou (Zběsilý plamen) a černo-rudou (Předurčená smrt).
 
 **Architektonická stratigrafie:** Svět je postaven doslova ve vrstvách na sobě; čím hlouběji do podzemí hráč sestupuje (z Leyndellu přes stoky až ke kořenům s Godwynovou tváří a Věčným městům Nokronu), tím starší a potlačenější vrstvy civilizací odkrývá.
 
@@ -260,7 +260,7 @@ Největší záměrnou mezerou je identita a minulost Meliny a Přeludné králo
 
 **Křehkost vedlejších úkolů (Quest design):** Postavy se po obří mapě přesouvají bez jakýchkoliv značek v deníku a často hovoří v hádankách; pokud hráč postoupí v hlavním příběhu o krok dál, polovina vedlejších příběhových linek se v tichosti přeruší a postavy zemřou, aniž by hráč tušil proč.
 
-**Náhlá změna motivace v závěru DLC:** Část hráčů a kritiků vytýkala datadisku Shadow of the Erdtree, že spojení Miquelly se znovuzrozeným Radahnem v posledním souboji působilo oproti nevyřešené záhadě mrtvého Godwyna nedostatečně připraveně v původní hře a že samotnému konci DLC chybí důstojná závěrečná tečka reagující na pád nového boha.
+**Náhlá změna motivace v závěru DLC:** Část hráčů a kritiků vytýkala datadisku Shadow of the Erdtree, že spojení Miquelly se znovuzrozeným Radahnem v posledním souboji působilo oproti nevyřešené záhadě mrtvého Godwyna nedostatečně připraveně v původní hře. Samotnému konci DLC podle nich chybí důstojná závěrečná tečka reagující na pád nového boha.
 
 ## Zdroje a literatura
 

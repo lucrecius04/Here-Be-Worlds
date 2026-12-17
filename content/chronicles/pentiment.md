@@ -31,7 +31,7 @@ Následující text mapuje vrstvy dějin pod opatstvím Kiersau, tři osudová d
 
 Městečko Tassing v Horním Bavorsku počátku šestnáctého století je na první pohled klidným mikrokosmem na konci světa, ale pod jeho drny na sebe narážejí tři nesmiřitelné epochy lidských dějin. Nejhlubší vrstvu tvoří antika a pohanství: římské rozvaliny, akvadukt a podzemní prostory pod městem a k tomu lidové zvyky, v nichž vesničané stále potají uctívají Perchtu, alpskou bohyni zimy a předení.
 
-Střední vrstvu představuje středověký řád, ztělesněný dvojitým benediktinským opatstvím Kiersau (kde vedle mnichů žijí v odděleném konventu i řeholnice). Opatství bylo po staletí duchovním i vzdělanostním centrem kraje, proslulým svým skriptoriem, kde mniši ručně opisovali a zdobili vzácné rukopisy. V roce 1518 je však klášter v úpadku: v skriptoriu už pracují jen hrstky starců, církevní pokladna zeje prázdnotou a současný opat Gernot dusí sedláky v údolí stále vyššími daněmi, robotou a poplatky za mletí obilí.
+Střední vrstvu představuje středověký řád, ztělesněný dvojitým benediktinským opatstvím Kiersau (kde vedle mnichů žijí v odděleném konventu i řeholnice). Opatství bylo po staletí duchovním i vzdělanostním centrem kraje, proslulým svým skriptoriem, kde mniši ručně opisovali a zdobili vzácné rukopisy. V roce 1518 je však klášter v úpadku: ve skriptoriu už pracují jen hrstky starců, církevní pokladna zeje prázdnotou a současný opat Gernot dusí sedláky v údolí stále vyššími daněmi, robotou a poplatky za mletí obilí.
 
 Třetí, nejdravejší vrstva pak do údolí prosakuje z velkých měst jako Norimberk, Augsburg či Wittenberg: je to renesance, humanismus a hřmění začínající reformace. Do Tassingu přicházejí tištěné knihy, které berou práci písařům, šíří se pamflety Martina Luthera zpochybňující moc papeže i klášterů a mezi utlačovanými sedláky v hospodě začíná klíčit nebezpečná myšlenka, že před Bohem jsou si urozený opat i prostý dřevorubec rovni.
 
@@ -46,7 +46,7 @@ Třetí, nejdravejší vrstva pak do údolí prosakuje z velkých měst jako Nor
 
 ---
 
-*„Když pošlete vyšetřovatele bez důkazů a s šibenicí za oknem, nenajde vám vraha, ale člověka, kterého si přejete oběsit.“*
+*„Když pošlete vyšetřovatele bez důkazů a se šibenicí za oknem, nenajde vám vraha, ale člověka, kterého si přejete oběsit.“*
 
 První dějství příběhu odstartuje příjezd urozeného mecenáše opatství, barona Lorenze Rothvogela. Tento vzdělaný, ale arogantní a bezohledný šlechtic vyznává novoty, otevřeně pohrdá mnišskou tradicí a během své krátké návštěvy si stihne znepřátelit polovinu údolí, od opata Gernota, kterému hrozí odebráním finanční podpory, až po vesničany a jeptišky, s nimiž jedná s krutou povýšeností.
 

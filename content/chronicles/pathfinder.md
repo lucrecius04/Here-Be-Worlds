@@ -153,7 +153,7 @@ Konečné zúčtování (Kapitola 5 & 6) vede Velitele a jeho armádu přes osvo
 
 Zde, na prahu mezi Golarionem a Propastí, stojí Areelu Vorlesh. Tváří v tvář Veliteli přizná krutou pravdu o tom, jak Světovou ránu uzavřít: trhlina mezi světy je sešita ze dvou duší spojených jedním poutem, z duše Areelu a z duše Velitele. Aby se Světová rána navždy zacelila a Golarion byl zachráněn, musí být jedna z těchto dvou duší svržena do jícnu trhliny a zničena.
 
-Závěr celé ságy se v této chvíli láme do několika epických vyústění podle zvolené Mýtické cesty a chování hráče:
+Závěr celé ságy se v této chvíli láme do několika vyústění podle zvolené Mýtické cesty a chování hráče:
 
 **Oběť Dítěte nebo Matky:** Velitel může pro záchranu světa skočit do trhliny sám a obětovat svůj život, anebo může porazit Areelu, popravit ji a svrhnout do propasti svou „matku“. Pokud ji v rozhovorech přesvědčí, že i když v něm není plně zachována paměť jejího původního dítěte, její životní dílo nebylo marné, vrhne se pohnutá Areelu do trhliny dobrovolně sama, aby zachránila život svého syna či dcery!
 
@@ -176,7 +176,7 @@ Příběh značky Pathfinder je triumfem tvůrčí nezávislosti. Když v roce 2
 
 Převést takto gigantický a matematicky složitý systém na obrazovky počítačů se dlouho zdálo nemožné, až do roku 2016, kdy vzniklo studio Owlcat Games (založené veterány herního průmyslu v čele s Olegem Špilčevským a Alexandrem Mišulinem, které dnes sídlí na Kypru). Jejich adaptace Kingmaker (2018) a především Wrath of the Righteous (2021) dokázaly, že na trhu existuje obrovský hlad po nekompromisních, sto-padesátihodinových klasických RPG, která hráče nevodí za ruku a nabízejí mu svobodu stát se v příběhu doslova čímkoliv od světce po požírače světů. Obě hry prodaly miliony kopií a staly se pilíři žánru po boku Pillars of Eternity a Baldur’s Gate 3.
 
-Samotný svět Golarionu mezitím prošel na přelomu let 2023 a 2024 zásadní proměnou známou jako Pathfinder Remaster a událost War of Immortals (Boží déšť / Godsrain). Vydavatelství Paizo v reakci na licenční spory definitivně odstřihlo poslední zbytek starého názvosloví z D&D a přímo v kánonu světa nechalo v epické bitvě zemřít prastarého boha války Goruma. Jeho božská krev se rozpršela po celé planetě Golarion a probudila ve smrtelnících novou vlnu mýtických hrdinů přesně tak, jak to ukázal Wrath of the Righteous.
+Samotný svět Golarionu mezitím prošel na přelomu let 2023 a 2024 zásadní proměnou známou jako Pathfinder Remaster a událost War of Immortals (Boží déšť / Godsrain). Vydavatelství Paizo v reakci na licenční spory definitivně odstřihlo poslední zbytek starého názvosloví z D&D a přímo v kánonu světa nechalo v bitvě zemřít prastarého boha války Goruma. Jeho božská krev se rozpršela po celé planetě Golarion a probudila ve smrtelnících novou vlnu mýtických hrdinů přesně tak, jak to ukázal Wrath of the Righteous.
 
 V současnosti (v roce 2026) se univerzum rozrůstá na dvou frontách. Kmenové studio Owlcat Games po dokončení podpory Wrath of the Righteous (završené šestým datadiskem A Dance of Masks v létě 2024) a obřím úspěchu sci-fi RPG Warhammer 40,000: Rogue Trader vyvíjí RPG Warhammer 40,000: Dark Heresy (plánované na rok 2027) a v červnu 2025 odhalilo velkorozpočtové akční sci-fi RPG The Expanse: Osiris Reborn (plánované na druhé čtvrtletí 2027). Samotný Pathfinder mezitím ožívá v projektech kanadského studia BKOM (Pathfinder: Abomination Vaults) a v klasickém RPG Pathfinder: The Dragon’s Demand (podle stejnojmenného stolního dobrodružství, financovaném přes Kickstarter) od studia Ossian pod vedením veterána z BioWare Alana Mirandy. Brána ke Hvězdnému kameni v Absalomu tak zůstává otevřená pro každého, kdo se nebojí skočit do tmy.
 
@@ -282,7 +282,7 @@ Obě velké kapitoly ságy vyrůstají ze zrcadlového prvotního hříchu nesmr
 
 V Kingmakeru je prvotním hříchem sadistické zmrzačení duše víly Nyrissy Lucernovým králem: okamžik, kdy jí božský vládce za pouhou pýchu vyřízl z hrudi schopnost milovat a přinutil ji po tisíce let chladnokrevně pěstovat a vyvražďovat smrtelná království jako daň za odpuštění.
 
-Ve Wrath of the Righteous je pak prvotním hříchem nemilosrdný byrokratický soud bohyně smrti Pharasmy nad dítětem Areelu Vorlesh a následná matčina vzpoura: protože kosmický řád odsoudil duši dospívajícího dítěte k věčnému rozkladu v Propasti, rozhodla se matka Areelu roztrhnout svět vedví, pustit na Golarion miliony démonů a sto let topit kontinent v krvi, jen aby vytvořila podmínky pro znovuzrození svého dítěte.
+Ve Wrath of the Righteous je pak prvotním hříchem nemilosrdný byrokratický soud bohyně smrti Pharasmy nad dítětem Areelu Vorlesh a následná matčina vzpoura. Kosmický řád odsoudil duši dospívajícího dítěte k věčnému rozkladu v Propasti, a tak se matka Areelu rozhodla roztrhnout svět vedví, pustit na Golarion miliony démonů a sto let topit kontinent v krvi, jen aby vytvořila podmínky pro znovuzrození svého dítěte.
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
@@ -294,7 +294,7 @@ Největší mezerou celého univerza Pathfinder (kterou vydavatelství Paizo př
 
 ### Možné výklady
 
-**Záhada smrti Arodena:** Podle nejrozšířenějších teorií se Aroden buď dobrovolně obětoval v tajném boji mimo čas, aby zastavil probuzení Rovaguga či návrat nemrtvého tyrana Tar-Baphona, anebo si po přečtení budoucnosti uvědomil, že pokud zůstane živým bohem a patronem lidstva, lidé se na něj budou věčně spoléhat jako na chůvu a nikdy nedospějí ke svobodné vůli, a proto spáchal božskou sebevraždu, aby lidem rozbil okovy proroctví.
+**Záhada smrti Arodena:** Podle nejrozšířenějších teorií se Aroden buď dobrovolně obětoval v tajném boji mimo čas, aby zastavil probuzení Rovaguga či návrat nemrtvého tyrana Tar-Baphona, anebo si po přečtení budoucnosti uvědomil, že pokud zůstane živým bohem a patronem lidstva, lidé se na něj budou věčně spoléhat jako na chůvu a nikdy nedospějí ke svobodné vůli. V tom případě spáchal božskou sebevraždu, aby lidem rozbil okovy proroctví.
 
 ### Možné výklady
 
@@ -302,23 +302,23 @@ Největší mezerou celého univerza Pathfinder (kterou vydavatelství Paizo př
 
 ### Možné výklady
 
-**Tajemství vypravěče (Kdo byl Vypravěč a proč mu vzali paměť):** Závěrečné složení poznámek starého slepého Vypravěče odhalí, že tento zdánlivě vedlejší stařec byl před deseti tisíci lety prvním architektem, který se pokusil spojit sféry vesmíru do jedné a oddělit Golarion od zbytku kosmu, aby planetu uchránil před Pádem Země, což přímo zrcadlí čin samotné Areelu Vorlesh.
+**Tajemství vypravěče (Kdo byl Vypravěč a proč mu vzali paměť):** Závěrečné složení poznámek starého slepého Vypravěče odhalí, že tento zdánlivě vedlejší stařec byl před deseti tisíci lety prvním architektem, který se pokusil spojit sféry vesmíru do jedné a oddělit Golarion od zbytku kosmu, aby planetu uchránil před Pádem Země. Jeho čin přímo zrcadlí čin samotné Areelu Vorlesh.
 
 ## 5. Hlavní nástroje vyprávění
 
-**Mýtické cesty jako kompletní přepsání žánru a tónu hry (Wrath of the Righteous):** Hra neobsahuje jen různé konce, ale deset radikálně odlišných příběhových perspektiv uprostřed téže války. Pokud hrajete za Anděla, hrajete vážný hrdinský epos o cti; pokud za Liche, přestavíte hrad na nekropoli, vaši živí společníci vás v hrůze opustí a nahradíte je němými kostlivci zabitých nepřátel; pokud za Aeona, vidíte kolem provinilých lidí v městě modrou auru hříchu a vedete soudní procesy; a pokud za Šibala (Trickstera), promění se celá hra v surreálnou černou komedii, která paroduje samotná pravidla stolního RPG.
+**Mýtické cesty jako kompletní přepsání žánru a tónu hry (Wrath of the Righteous):** Hra neobsahuje jen různé konce, ale deset radikálně odlišných příběhových perspektiv uprostřed téže války. Pokud hrajete za Anděla, hrajete vážný hrdinský epos o cti. Pokud za Liche, přestavíte hrad na nekropoli, vaši živí společníci vás v hrůze opustí a nahradíte je němými kostlivci zabitých nepřátel. Pokud za Aeona, vidíte kolem provinilých lidí v městě modrou auru hříchu a vedete soudní procesy. A pokud za Šibala (Trickstera), promění se celá hra v surreálnou černou komedii, která paroduje samotná pravidla stolního RPG.
 
 **Správa království a tažení jako zrcadlo vládce:** V Kingmakeru i Wrath nejste jen pěšákem v lese, ale sedíte v trůnním sále a vydáváte dekrety. Rozhodnutí, koho jmenujete ministrem financí nebo generálem, zda v zemi povolíte nekromancii či zdaníte rolníky, přímo mění vizuální podobu náměstí vašeho města i to, jaké jednotky pod vámi pochodují.
 
-**Dekonstrukce náboženství skrze dětskou ateistku Ember a pekelníka Regilla:** Hra podrývá černobílé vidění skrze družinu. Ve světě, kde bohové prokazatelně existují a dávají kněžím kouzla, chodí malá zmrzačená elfka Ember a s dětskou prostotou vysvětluje křižákům i démonům, že bohové jsou jen mocní zbabělci a slaboši, kteří nám nedokážou pomoct, a proto si musíme pomáhat sami; vedle ní pak gnóm Regill dokazuje, že přísné, bezcitné zlo Řádu je v boji proti chaosu Propasti mnohem spolehlivějším spojencem než roztříštěné a naivní dobro královny Galfrey.
+**Dekonstrukce náboženství skrze dětskou ateistku Ember a pekelníka Regilla:** Hra podrývá černobílé vidění skrze družinu. Ve světě, kde bohové prokazatelně existují a dávají kněžím kouzla, chodí malá zmrzačená elfka Ember a s dětskou prostotou vysvětluje křižákům i démonům, že bohové jsou jen mocní zbabělci a slaboši, kteří nám nedokážou pomoct, a proto si musíme pomáhat sami. Vedle ní pak gnóm Regill dokazuje, že přísné, bezcitné zlo Řádu je v boji proti chaosu Propasti mnohem spolehlivějším spojencem než roztříštěné a naivní dobro královny Galfrey.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-**Extrémní matematická bariéra systému (Pravidlové peklo před příběhem):** Aby si hráč mohl vychutnat vynikající příběh, musí se nejprve prokousat jedním z nejsložitějších tabulkových systémů v historii videoher (převzatým z první edice stolního Pathfinderu). Vytvoření postavy připomíná vyplňování daňového přiznání se stovkami talentů a před každým těžším soubojem musí hráč na družinu nakouzlit dvacet podpůrných kouzel (pre-buffing), jinak ho řadový démon zabije na jednu ránu.
+**Extrémní matematická bariéra systému (Pravidlové peklo před příběhem):** Aby si hráč mohl vychutnat příběh, musí se nejprve prokousat jedním z nejsložitějších tabulkových systémů v historii videoher (převzatým z první edice stolního Pathfinderu). Vytvoření postavy připomíná vyplňování daňového přiznání se stovkami talentů a před každým těžším soubojem musí hráč na družinu nakouzlit dvacet podpůrných kouzel (pre-buffing), jinak ho řadový démon zabije na jednu ránu.
 
-**Únavné nadstavbové minihry (Správa království a Křižácké bitvy):** Zatímco z příběhového hlediska dává velení armádě smysl, samotné mechanické provedení správy baronátu (v Kingmakeru, kde může vaše království zkrachovat a skončit Game Overem kvůli špatným hodům kostkou u poradců) a tahových šachových bitev na mapě (ve Wrath, napodobujících zjednodušené Heroes of Might and Magic) většina kritiků i hráčů označovala za zdlouhavou, repetitivní brzdu tempa.
+**Únavné nadstavbové minihry (Správa království a Křižácké bitvy):** Z příběhového hlediska dává velení armádě smysl. Samotné mechanické provedení správy baronátu (v Kingmakeru, kde může vaše království zkrachovat a skončit Game Overem kvůli špatným hodům kostkou u poradců) a tahových šachových bitev na mapě (ve Wrath, napodobujících zjednodušené Heroes of Might and Magic) však většina kritiků i hráčů označovala za zdlouhavou, repetitivní brzdu tempa.
 
-**Sadistické hádanky (Enigma a Dům na hraně času):** Poslední kapitola Kingmakeru (House at the Edge of Time, kde musí hráč bloudit identickými chodbami v mlze mezi dvěma dimenzemi a čelit divokým honům, které mu zabíjejí společníky) a vedlejší pyramida The Enigma pro společnici Nenio ve Wrath (plná desítek otravných skládacích hádanek s barevnými krystaly) získaly v komunitě pověst nejvíce frustrujících pasáží moderních RPG.
+**Sadistické hádanky (Enigma a Dům na hraně času):** Poslední kapitola Kingmakeru (House at the Edge of Time, kde musí hráč bloudit identickými chodbami v mlze mezi dvěma dimenzemi a čelit divokým honům, které mu zabíjejí společníky) získala v komunitě pověst jedné z nejvíce frustrujících pasáží moderních RPG. Stejnou pověst má vedlejší pyramida The Enigma pro společnici Nenio ve Wrath, plná desítek otravných skládacích hádanek s barevnými krystaly.
 
 ## Zdroje a literatura
 

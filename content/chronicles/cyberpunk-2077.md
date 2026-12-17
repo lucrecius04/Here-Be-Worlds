@@ -81,7 +81,7 @@ Při zběsilém útěku z hotelu je Jackie smrtelně postřelen a poškozený ch
 
 Z hrobu na skládce vytáhne polomrtvého V bývalý Saburův věrný osobní strážce Goro Takemura (který vzápětí zabije DeShawna) a odveze ho na kliniku rozparovače Viktora Vektora. Verdikt lékaře je neúprosný: biočip z hlavy nelze vyjmout, protože už srostl s poškozeným mozkem a drží V naživu. Nanoboti přitom nezadržitelně přestavují Vho synaptické dráhy na Johnnyho. V zbývá jen několik týdnů života, během nichž bude vykašlávat krev, dokud jeho vlastní vědomí nezanikne a v jeho těle nezůstane jen oživený Johnny Silverhand.
 
-První setkání obou vědomí v Vho bytě je násilným bojem o volant vlastního těla. Rozzuřený duch Johnnyho (který se po padesáti letech v digitální temnotě Mikoshi náhle probudil v cizím těle v roce 2077) se pokouší V přimět k sebevraždě a V do sebe sype prášky blokující halucinace. Postupně však oba pochopí, že jsou na jedné potápějící se lodi. Jak se jejich vzpomínky a pocity začínají prolínat (V začíná podvědomě kouřit Johnnyho cigarety a přebírat jeho cynismus, zatímco sebestředný narcis Johnny poprvé po půl století nahlédne své vlastní chyby očima druhého člověka), mění se vzájemná nenávist v hluboké, tragické pouto dvou duší čekajících na popravu.
+První setkání obou vědomí ve Vho bytě je násilným bojem o volant vlastního těla. Rozzuřený duch Johnnyho (který se po padesáti letech v digitální temnotě Mikoshi náhle probudil v cizím těle v roce 2077) se pokouší V přimět k sebevraždě a V do sebe sype prášky blokující halucinace. Postupně však oba pochopí, že jsou na jedné potápějící se lodi. Jak se jejich vzpomínky a pocity začínají prolínat (V začíná podvědomě kouřit Johnnyho cigarety a přebírat jeho cynismus, zatímco sebestředný narcis Johnny poprvé po půl století nahlédne své vlastní chyby očima druhého člověka), mění se vzájemná nenávist v hluboké, tragické pouto dvou duší čekajících na popravu.
 
 ČÁST TŘETÍ · KAPITOLA ČTVRTÁ
 
@@ -110,7 +110,7 @@ Na střeše nad nočním Night City (nebo na operačním sále NUSA) se tak osud
 
 **Hvězda a Slunce (The Star / The Sun):** Pokud V odmítne korporace a vtrhne do Mikoshi s nomády Panam (nebo s Rogue či v sebevražedném sólovém útoku Don't Fear the Reaper po boku samotného Johnnyho), pohltí Alt vězněné duše a Johnny Silverhand dobrovolně odejde s Alt za Černou zeď, aby přenechal V jeho zbývajících šest měsíců života. V pak buď opustí prokleté město přes jezero do svobodných pustin s Panam a novou rodinou, anebo jako král žoldnéřů poslušně letí ve skafandru na poslední sebevražednou loupež na orbitální kasino Křišťálový palác.
 
-**Střídmost (Temperance):** V může v Mikoshi učinit nejvyšší oběť: sám odejde s Alt do digitálního neznáma za Černou zeď a přenechá své vlastní tělo Johnnymu Silverhandovi, kterému v něm hrozí už jen běžné lidské stáří. Změněný, pokorný Johnny pak v Vho těle navštíví hřbitov, koupí mladému sousedovi kytaru, odloží svou padesátiletou nenávist a odjíždí autobusem z Night City začít nový, klidný život, který si pro sebe nedokázal vybojovat napoprvé.
+**Střídmost (Temperance):** V může v Mikoshi učinit nejvyšší oběť. Sám odejde s Alt do digitálního neznáma za Černou zeď a přenechá své vlastní tělo Johnnymu Silverhandovi, kterému v něm hrozí už jen běžné lidské stáří. Změněný, pokorný Johnny pak ve Vho těle navštíví hřbitov, koupí mladému sousedovi kytaru, odloží svou padesátiletou nenávist a odjíždí autobusem z Night City začít nový, klidný život, který si pro sebe nedokázal vybojovat napoprvé.
 
 ![Schéma 2: Konce hry podle toho, komu V svěří svůj osud.](/chronicles/cyberpunk-2077/fig_konce.png)
 
@@ -118,7 +118,7 @@ Na střeše nad nočním Night City (nebo na operačním sále NUSA) se tak osud
 
 ### Možné výklady
 
-Nejhlubším tajemstvím vyprávění Cyberpunku 2077 je skutečnost, že Johnnyho vzpomínky na rok 2023 jsou lží jeho vlastního ega. Když V v průběhu hry prožívá Johnnyho retrospektivní vzpomínku na jaderný útok na Arasaka Tower, vidíme Johnnyho jako ústředního akčního hrdinu, který sám nese bombu a svede epický duel s Adamem Smasherem na střeše. Podle stolního kánonu Mikea Pondsmitha to bylo úplně jinak: akci ve skutečnosti velel Morgan Blackhand, zatímco Johnny byl jen vedlejším členem podpůrného týmu a Adam Smasher ho v laboratoři bez povšimnutí rozstřílel vedví jedinou dávkou z brokovnice během dvou vteřin. Johnnyho narcistické vědomí si během padesáti let v digitální samotě Mikoshi prostě přepsalo vzpomínku tak, aby v ní nebyl bezvýznamnou obětí, ale hlavním hrdinou.
+Nejhlubším tajemstvím vyprávění Cyberpunku 2077 je skutečnost, že Johnnyho vzpomínky na rok 2023 jsou lží jeho vlastního ega. Když V v průběhu hry prožívá Johnnyho retrospektivní vzpomínku na jaderný útok na Arasaka Tower, vidíme Johnnyho jako ústředního akčního hrdinu, který sám nese bombu a svede duel s Adamem Smasherem na střeše. Podle stolního kánonu Mikea Pondsmitha to bylo úplně jinak: akci ve skutečnosti velel Morgan Blackhand, zatímco Johnny byl jen vedlejším členem podpůrného týmu a Adam Smasher ho v laboratoři bez povšimnutí rozstřílel vedví jedinou dávkou z brokovnice během dvou vteřin. Johnnyho narcistické vědomí si během padesáti let v digitální samotě Mikoshi prostě přepsalo vzpomínku tak, aby v ní nebyl bezvýznamnou obětí, ale hlavním hrdinou.
 
 ## Epilog
 
@@ -227,7 +227,7 @@ Hra obsahuje dva hluboké zvraty, jeden intimní a jeden politický. Intimním z
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
-Největší a nejděsivější mezerou celého světa Cyberpunku 2077, která prostupuje nejlepšími vedlejšími úkoly i datadiskem Phantom Liberty, je identita Pana Modrookého (Mr. Blue Eyes), spiknutí kolem manželů Peralezových a tichá invaze umělých inteligencí zpoza Černé zdi (Night Corp). Když V vyšetřuje případ budoucího starosty Jeffersona Peraleze, zjistí, že neznámá mocnost mu pomocí vysílačů den za dnem přepisuje mozek a mění jeho vzpomínky, aniž by s tím šlo cokoliv udělat; když mu to V na lavičce prozradí, stojí na protějším balkóně a tiše vás pozoruje muž v obleku se studeně modře svítícíma očima, týž muž, který v Phantom Liberty zařídí let Songbird na Měsíc a v konci Slunce si najme V na loupež v Křišťálovém paláci. Existují dva hlavní výklady:
+Největší a nejděsivější mezerou celého světa Cyberpunku 2077, která prostupuje řadou vedlejších úkolů i datadiskem Phantom Liberty, je identita Pana Modrookého (Mr. Blue Eyes), spiknutí kolem manželů Peralezových a tichá invaze umělých inteligencí zpoza Černé zdi (Night Corp). Když V vyšetřuje případ budoucího starosty Jeffersona Peraleze, zjistí, že neznámá mocnost mu pomocí vysílačů den za dnem přepisuje mozek a mění jeho vzpomínky, aniž by s tím šlo cokoliv udělat. Když mu to V na lavičce prozradí, stojí na protějším balkóně a tiše oba pozoruje muž v obleku se studeně modře svítícíma očima. Je to týž muž, který v Phantom Liberty zařídí let Songbird na Měsíc a v konci Slunce si najme V na loupež v Křišťálovém paláci. Existují dva hlavní výklady:
 
 ### Možné výklady
 
@@ -239,9 +239,9 @@ Největší a nejděsivější mezerou celého světa Cyberpunku 2077, která pr
 
 ## 5. Hlavní nástroje vyprávění
 
-**Nerozlučný pohled první osoby a diegetické prolínání myslí:** Rozhodnutí studia neopustit pohled z vlastních očí (s výjimkou úplně posledního záběru hry, kdy kamera poprvé ukáže Vho tvář ze třetí osoby na znamení, že příběh skončil) má zásadní vypravěčský důvod: umožňuje zhmotnit přítomnost Johnnyho Silverhanda. Johnny se v místnosti nepohybuje jako fyzický společník. Sedí na kapotě auta, opírá se o zeď přímo ve vašem zorném poli tam, kam se zrovna podíváte, a reaguje na vaše činy jako vaše zhmotněné druhé svědomí.
+**Nerozlučný pohled první osoby a diegetické prolínání myslí:** Rozhodnutí studia neopustit pohled z vlastních očí (s výjimkou úplně posledního záběru hry, kdy kamera poprvé ukáže Vho tvář ze třetí osoby na znamení, že příběh skončil) má zásadní vypravěčský důvod. Umožňuje zhmotnit přítomnost Johnnyho Silverhanda. Johnny se v místnosti nepohybuje jako fyzický společník. Sedí na kapotě auta, opírá se o zeď přímo ve vašem zorném poli tam, kam se zrovna podíváte, a reaguje na vaše činy jako vaše zhmotněné druhé svědomí.
 
-**Choreografie scény v reálném čase (Interactive Scene System):** Na rozdíl od tradičních her, kde postavy při dialogu strnule stojí naproti sobě, vedou v Cyberpunku postavy nejdůležitější rozhovory za jízdy v autě, při opékání jídla u ohně v poušti nebo na střeše nad městem; to, kam se hráč během rozhovoru dívá, jak blízko si sedne nebo zda si vezme nabízenou láhev piva, plynule mění řeč těla a tón rozhovoru bez přerušení střihu.
+**Choreografie scény v reálném čase (Interactive Scene System):** Na rozdíl od tradičních her, kde postavy při dialogu strnule stojí naproti sobě, vedou v Cyberpunku postavy nejdůležitější rozhovory za jízdy v autě, při opékání jídla u ohně v poušti nebo na střeše nad městem. To, kam se hráč během rozhovoru dívá, jak blízko si sedne nebo zda si vezme nabízenou láhev piva, plynule mění řeč těla a tón rozhovoru bez přerušení střihu.
 
 **Teze „Loď Théseova“ promítnutá do dialogů:** Jak hra postupuje, dialogové možnosti V se nenápadně mění. V začíná mluvit Johnnyho slovníkem, zatímco Johnny ve vašich nočních rozhovorech přebírá Vho strach ze smrti a empatii k přátelům, takže na konci už nelze přesně říct, kde končí V a kde začíná Johnny.
 
@@ -253,7 +253,7 @@ Největší a nejděsivější mezerou celého světa Cyberpunku 2077, která pr
 
 **Opětovný rozpor mezi spěchem na smrt a otevřeným světem:** Podobně jako v Zaklínači 3 naráží hlavní zápletka na strukturu otevřeného světa. Viktor vám oznámí, že vám v hlavě tiká bomba a zbývá vám pár týdnů života, a V na obrazovce co chvíli kašle krev a omdlévá. Herní design po vás ale zároveň chce, abyste si kupovali luxusní byty, závodili v autech a řešili stovky drobných pouličních přestřelek pro policii.
 
-**Absence šťastného konce (Krutý nihilismus žánru):** Ačkoliv to přesně odpovídá zákonům žánru kyberpunk („V Night City nejsou žádné šťastné konce, jen pro lidi jako my ne“), část hráčů nesla těžce fakt, že ani po stovce hodin dřiny a s rozšířením Phantom Liberty neexistuje jediná cesta, v níž by si V zachránil plný život a zároveň nepřišel o všechny své přátele a schopnosti.
+**Absence šťastného konce (Krutý nihilismus žánru):** Přesně to odpovídá zákonům žánru kyberpunk („V Night City nejsou žádné šťastné konce, jen pro lidi jako my ne“). Část hráčů přesto nesla těžce fakt, že ani po stovce hodin dřiny a s rozšířením Phantom Liberty neexistuje jediná cesta, v níž by si V zachránil plný život a zároveň nepřišel o všechny své přátele a schopnosti.
 
 ## Zdroje a literatura
 

@@ -50,7 +50,7 @@ Nad tímto chaotickým kotlem andělů, démonů a ztracených poutníků bdí P
 
 ---
 
-*„Každý filosof v Sigilu má pravdu, dokud nepotká někoho s silnější vírou a ostřejším nožem.“*
+*„Každý filosof v Sigilu má pravdu, dokud nepotká někoho se silnější vírou a ostřejším nožem.“*
 
 Jelikož v mnohovesmíru platí, že víra mění realitu, nejsou filozofické směry v Sigilu pouhou akademickou debatou, ale bojem o samotnou podstatu vesmíru. Městu dominují ideologické skupiny zvané frakce (Factions), z nichž každá spravuje část městské infrastruktury a prosazuje svůj vlastní výklad smyslu existence.
 
@@ -94,7 +94,7 @@ Ravel mu vyhověla a provedla temný rituál, při němž z jeho hrudi doslova v
 
 ### Možné výklady
 
-Samotný původní zločin První inkarnace není ve hře nikdy explicitně pojmenován, což dalo vzniknout řadě kánonických teorií. Nejčastěji se na základě útržků vzpomínek v katakombách a rozhovorů s věštci usuzuje, že Bezejmenný nebyl prostým vrahem, ale vojevůdcem nebo zrádcem, jehož lež či zbabělost způsobila zkázu celého národa či města a uvrhla statisíce duší do Války krve, čímž na dlouhá staletí vychýlila kosmickou rovnováhu ve prospěch zla.
+Samotný původní zločin První inkarnace není ve hře nikdy explicitně pojmenován, což dalo vzniknout řadě kanonických teorií. Nejčastěji se na základě útržků vzpomínek v katakombách a rozhovorů s věštci usuzuje, že Bezejmenný nebyl prostým vrahem, ale vojevůdcem nebo zrádcem, jehož lež či zbabělost způsobila zkázu celého národa či města a uvrhla statisíce duší do Války krve, čímž na dlouhá staletí vychýlila kosmickou rovnováhu ve prospěch zla.
 
 ČÁST TŘETÍ · KAPITOLA PÁTÁ
 
@@ -258,7 +258,7 @@ Celý příběh Bezejmenného vyrůstá z dvojího prvotního hříchu První in
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Hlavní zvrat přichází v závěrečné třetině hry (od rozhovoru s Ravel v bludišti až po konfrontaci v Pevnosti lítosti) s odhalením, že záhadný úhlavní nepřítel, který vás celou hru pronásleduje a posílá na vás Stíny, je vaše vlastní odtržená Smrtelnost (Transcendentní) a že zdaleka nejhorším monstrem v příběhu nebyl on, ale vy sami ve svých předchozích inkarnacích (zejména v podobě chladné Praktické inkarnace). Hráč padesát hodin pátrá po zloději, který mu ukradl paměť a jméno, v domnění, že je nevinnou obětí kletby. Zjištění, že jste si nesmrtelnost vynutili sami ze strachu, že jste v minulých životech chladnokrevně zotročili Dak'kona, dohnali k šílenství Ignuse, obětovali milující Deionarru a zavinili smrt tisíců lidí proměněných ve Stíny, obrací celý žánr RPG naruby: výprava za záchranou hrdinova života se mění ve výpravu za hrdinovou popravou, v níž je jediným morálním vítězstvím získat zpět právo zemřít a jít do pekla.
+Hlavní zvrat přichází v závěrečné třetině hry (od rozhovoru s Ravel v bludišti až po konfrontaci v Pevnosti lítosti). Záhadný úhlavní nepřítel, který vás celou hru pronásleduje a posílá na vás Stíny, je vaše vlastní odtržená Smrtelnost (Transcendentní), a zdaleka nejhorším monstrem v příběhu nebyl on, ale vy sami ve svých předchozích inkarnacích (zejména v podobě chladné Praktické inkarnace). Hráč padesát hodin pátrá po zloději, který mu ukradl paměť a jméno, v domnění, že je nevinnou obětí kletby. Nesmrtelnost jste si vynutili sami ze strachu a v minulých životech jste chladnokrevně zotročili Dak'kona, dohnali k šílenství Ignuse, obětovali milující Deionarru a zavinili smrt tisíců lidí proměněných ve Stíny. Toto zjištění obrací celý žánr RPG naruby: výprava za záchranou hrdinova života se mění ve výpravu za hrdinovou popravou, v níž je jediným morálním vítězstvím získat zpět právo zemřít a jít do pekla.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
@@ -282,7 +282,7 @@ Největší záměrnou mezerou v kánonu, kterou Chris Avellone odmítl kdykoliv
 
 **Subverze všech klišé stolního Dungeons & Dragons:** Každý tradiční prvek fantasy je zde převrácen. Místo draků a skřetů bojujete s filozofickými koncepty. Nevěstinec v Sigilu nabízí platonické debaty bez tělesného sexu a nejlepší „zbraní“ ve hře není meč, ale vysoká hodnota Moudrosti, Inteligence a Charismatu, která odemyká větvené dialogové stromy.
 
-**Víra měnící fyzikální realitu v přímém přenosu:** V Sigilu platí, že čemu dostatečně silně věříte, to se stane skutečností. Pokud Bezejmenný v rozhovorech opakovaně zalže, že zná muže jménem Adahn, samotná síla jeho lži způsobí, že se v hospodě zhmotní skutečný živý muž jménem Adahn, který je zmatený z toho, kde se vzal; v souboji s Triasem či Transcendentním pak může hrdina nepřítele doslova vymazat ze světa tím, že ho argumenty donutí pochybovat o jeho vlastní existenci.
+**Víra měnící fyzikální realitu v přímém přenosu:** V Sigilu platí, že čemu dostatečně silně věříte, to se stane skutečností. Pokud Bezejmenný v rozhovorech opakovaně zalže, že zná muže jménem Adahn, samotná síla jeho lži způsobí, že se v hospodě zhmotní skutečný živý muž jménem Adahn, který je zmatený z toho, kde se vzal. V souboji s Triasem či Transcendentním pak může hrdina nepřítele doslova vymazat ze světa tím, že ho argumenty donutí pochybovat o jeho vlastní existenci.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 

@@ -54,7 +54,7 @@ Společným jmenovatelem Protossů a Zergů je prastará kosmická rasa Xel'Naga
 
 V roce 2499 přivedlo Nadvědomí svůj Roj do sektoru Koprulu. Proč? Protože k porážce mocných Protossů postrádali Zergové telepatickou sílu a nově se rodící psionický potenciál lidské rasy představoval ideální kořist k asimilaci.
 
-Uprostřed této invaze zachrání šerifa Jima Raynora z konfederačního vězení povstalecká organizace Synové Korhalu, vedená charismatickým šlechticem Arcturusem Mengskem, jehož domovskou planetu Korhal dříve Konfederace proměnila v radioaktivní poušť jadernými bombami. Po Mengskově boku bojuje bývalá konfederační vražedkyně (Duch) se zrzavými vlasy jménem Sarah Kerriganová, kterou Mengsk osvobodil z mentálního otroctví a do které se Raynor hluboce zamiluje.
+Uprostřed této invaze zachrání šerifa Jima Raynora z konfederačního vězení povstalecká organizace Synové Korhalu, vedená charismatickým šlechticem Arcturusem Mengskem, jehož domovskou planetu Korhal dříve Konfederace proměnila v radioaktivní poušť jadernými bombami. Po Mengskově boku bojuje bývalá elitní konfederační vražedkyně (Duch) se zrzavými vlasy jménem Sarah Kerriganová, kterou Mengsk osvobodil z mentálního otroctví a do které se Raynor hluboce zamiluje.
 
 Když se však povstalci probijí až k hlavní planetě Konfederace Tarsonis, odhodí Arcturus Mengsk masku osvoboditele. Rozhodne se totiž zničit Konfederaci tím nejzrůdnějším možným způsobem: navzdory prosbám Raynora a Kerriganové nechá na povrchu Tarsonu rozmístit ukradené psionické vysílače, které z hlubokého vesmíru přilákají miliardy Zergů přímo na miliardové lidské metropole. A když se na oběžné dráze objeví flotila Protossů vedená ušlechtilým vykonavatelem Tassadarem, která se snaží Zergy zastavit, pošle Mengsk Kerriganovou s malým oddílem na povrch, aby Protossům zabránila v zásahu.
 
@@ -121,7 +121,7 @@ V jediné vteřině promluvil Amon skrze Khalu do myslí milionů protosských v
 
 Artanis se s hrstkou přeživších stáhne na prastarou vlajkovou archu Oštěp Adunův (Spear of Adun) a zahájí zoufalou pouť galaxií za sjednocením všech protosských frakcí – od Temných templářů přes umělou inteligenci Očistitelů (Purifiers) v čele s mechanickou reinkarnací přítele Fenixe až po kruté Tal'darim vedené vychytralým Alarakem –, zatímco Amonova armáda kříženců (Hybridů) pálí světy všech tří ras.
 
-Když Artanis v návratu na Aiur srazí Amonovu fyzickou schránku, uvede k životu jediné možné řešení. S pomocí artefaktu Xel'Naga na krátký okamžik oslabí Amonovo sevření a v dějinách nevídaném aktu vzdoru si miliony Protossů po celé planetě vlastními energetickými čepelemi v téže vteřině odříznou své posvátné nervové úponky. Tisíciletá jednota Khaly končí; Protossové ztrácejí své kolektivní vědomí a poprvé v dějinách zůstávají ve svých myslích bolestně sami jako jednotlivci, ale navždy svobodní od Amona.
+Když Artanis v návratu na Aiur srazí Amonovu fyzickou schránku, uvede k životu jediné možné řešení. S pomocí artefaktu Xel'Naga na krátký okamžik oslabí Amonovo sevření a v jediném aktu vzdoru si miliony Protossů po celé planetě vlastními energetickými čepelemi v téže vteřině odříznou své posvátné nervové úponky. Tisíciletá jednota Khaly končí; Protossové ztrácejí své kolektivní vědomí a poprvé v dějinách zůstávají ve svých myslích bolestně sami jako jednotlivci, ale navždy svobodní od Amona.
 
 V závěrečném Epilogu (Into the Void) se spojí flotily všech tří ras (lidé pod velením Jima Raynora a císaře Valeriana, svobodní Protossové pod vedením Artanise a Roj pod vedením Kerriganové) a vstoupí branou přímo do jiné dimenze, do Prázdnoty (The Void), aby zničili Amona v jeho vlastním světě.
 
@@ -252,7 +252,7 @@ Svět stojí na dvojím prvotním hříchu, kosmickém a lidském. V kosmické r
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Sága obsahuje dva klíčové zvraty (jeden v prvním a jeden ve druhém díle). V StarCraftu I je to Mengskova zrada na Tarsonu a následný přerod Kerriganové v Brood War. Hráč v první kampani věří, že vede ušlechtilé povstalce proti zlému impériu; odhalení, že Mengsk je ještě horší masový vrah než Konfederace a že z milované hrdinky Kerriganové se po smrti Nadvědomí nestala zachráněná oběť, ale nejchladnokrevnější manipulátorka v galaxii, která v Brood War všechny přechytračí a porazí, změnilo standardní sci-fi na temnou politickou tragédii, kde vyhrálo čisté zlo. Ve StarCraftu II pak roli zvratu plní zjevení vize o nevinnosti Nadvědomí a pád Khaly pod moc Amona: zjištění, že obávané Nadvědomí z prvního dílu bylo ve skutečnosti nedobrovolným otrokem Amona a že posvátná protosská jednota Khala není požehnáním, ale otevřenými zadními vrátky pro zotročení celého národa, zpětně přepsalo jak motivaci stvoření Královny čepelí, tak smysl třítisíciletého pronásledování Temných templářů.
+Sága obsahuje dva klíčové zvraty (jeden v prvním a jeden ve druhém díle). V StarCraftu I je to Mengskova zrada na Tarsonu a následný přerod Kerriganové v Brood War. Hráč v první kampani věří, že vede ušlechtilé povstalce proti zlému impériu. Mengsk je však ještě horší masový vrah než Konfederace a z milované hrdinky Kerriganové se po smrti Nadvědomí nestala zachráněná oběť, ale nejchladnokrevnější manipulátorka v galaxii, která v Brood War všechny přechytračí a porazí. Toto odhalení změnilo standardní sci-fi na temnou politickou tragédii, kde vyhrálo čisté zlo. Ve StarCraftu II pak roli zvratu plní zjevení vize o nevinnosti Nadvědomí a pád Khaly pod moc Amona. Obávané Nadvědomí z prvního dílu bylo ve skutečnosti nedobrovolným otrokem Amona a posvátná protosská jednota Khala není požehnáním, ale otevřenými zadními vrátky pro zotročení celého národa. Toto zjištění zpětně přepsalo jak motivaci stvoření Královny čepelí, tak smysl třítisíciletého pronásledování Temných templářů.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
@@ -268,9 +268,9 @@ Největší mezerou celého univerza je závěrečná scéna v baru na Mar Saře
 
 ## 5. Hlavní nástroje vyprávění
 
-**Vyprávění uprostřed strategické bitvy (In-mission storytelling):** Blizzard zdokonalil metodu, kdy se klíčové dialogy, zrady a charakterové zlomy neodehrávají jen v předrenderovaných filmech mezi misemi, ale přímo v malých portrétech v rohu obrazovky uprostřed probíhající bitvy (např. okamžik, kdy za vámi na Tarsonu běží miliardy Zergů a Mengsk v přímém přenosu vypne vysílačku Kerriganové).
+**Vyprávění uprostřed strategické bitvy (In-mission storytelling):** Blizzard zdokonalil metodu, kdy se klíčové dialogy, zrady a charakterové zlomy neodehrávají jen v předrenderovaných filmech mezi misemi, ale přímo v malých portrétech v rohu obrazovky uprostřed probíhající bitvy. Příkladem je okamžik, kdy za vámi na Tarsonu běží miliardy Zergů a Mengsk v přímém přenosu vypne vysílačku Kerriganové.
 
-**Asymetrie ras promítnutá do interiéru základen (SC II):** Ve druhém díle mezi misemi procházíte třemi zcela odlišnými velitelskými palubami, které odrážejí duši každé rasy: zadýmaná kantýna na Hyperionu s televizními zprávami UNN (které lživou propagandou překrucují vaši poslední misi), biologická líheň Leviatanu, kde mluvíte s evolučními parazity, a vznešený můstek archy Oštěp Adunův.
+**Asymetrie ras promítnutá do interiéru základen (SC II):** Ve druhém díle mezi misemi procházíte třemi zcela odlišnými velitelskými palubami, které odrážejí duši každé rasy. Je to zadýmaná kantýna na Hyperionu s televizními zprávami UNN (které lživou propagandou překrucují vaši poslední misi), biologická líheň Leviatanu, kde mluvíte s evolučními parazity, a vznešený můstek archy Oštěp Adunův.
 
 **Kontrast lidského humoru a kosmického patosu:** Tónina série stojí na střetu tří jazykových registrů. Zatímco Protossové hovoří v archaických, shakespearovských verších o cti a Zergové v syčivých biologických imperativech, Terrané mluví jazykem amerického Jihu, vězeňského slangu, filmů o Vietnamu a vojenské sci-fi (Vetřelci, Hvězdná pěchota).
 
@@ -280,7 +280,7 @@ Největší mezerou celého univerza je závěrečná scéna v baru na Mar Saře
 
 **Oslabení postavy Královny čepelí a retcon Nadvědomí:** V Brood War byla Kerriganová poutavá tím, že šlo o nejchytřejší a dobrovolně bezcitnou královnu vesmíru. Rozhodnutí scenáristů ve druhém díle vysvětlit její krutost tím, že ji i Nadvědomí vlastně „ovládal zlý hlas Amona“, a následně z ní v závěru Epilogu udělat doslovného ohnivého anděla a spasitelku vesmíru (tzv. Space Jesus trop), vnímala část kritiky jako popření její původní tragické síly.
 
-**Melodramatizace milostné linky:** Zatímco v prvním díle přísahal zlomený Jim Raynor po zavraždění svého přítele Fenixe, že Kerriganovou vlastníma rukama zabije, v úvodu Wings of Liberty na tuto přísahu bez vysvětlení zapomene a stane se z něj trpící romantický hrdina ochotný obětovat životy svých vojáků pro záchranu ženy, která mezitím vyvraždila miliardy lidí.
+**Melodramatizace milostné linky:** V prvním díle přísahal zlomený Jim Raynor po zavraždění svého přítele Fenixe, že Kerriganovou vlastníma rukama zabije. V úvodu Wings of Liberty na tuto přísahu bez vysvětlení zapomene a stane se z něj trpící romantický hrdina ochotný obětovat životy svých vojáků pro záchranu ženy, která mezitím vyvraždila miliardy lidí.
 
 ## Zdroje a literatura
 

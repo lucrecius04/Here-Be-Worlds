@@ -245,21 +245,21 @@ Největší mezerou v příběhu je skutečná motivace Měsíčního přízraku
 
 ### Možné výklady
 
-**Teorie soucitných bohů (Ukončení utrpení):** Opírá se o opakovanou kanonickou větu v popisech hry: „Velicí jsou ve své podstatě soucitní, a když jsou voláni, odpovídají.“ Podle tohoto výkladu bylo mrtvě narozené vědomí Merga zneužíváno Školou Mensis v kruté kleci, která trhala realitu a působila agónii jak Mergovi, tak jeho matce Yharnam. Měsíční přízrak proto vyslal Lovce ne ze zloby, ale jako akt milosrdenství, aby zvrhlý lidský rituál ukončil a nechal božské dítě konečně v klidu zemřít (za což se duch královny Yharnam po souboji Lovci uctivě ukloní).
+**Teorie soucitných bohů (Ukončení utrpení):** Opírá se o opakovanou kanonickou větu v popisech hry „Velicí jsou ve své podstatě soucitní, a když jsou voláni, odpovídají.“ Podle tohoto výkladu bylo mrtvě narozené vědomí Merga zneužíváno Školou Mensis v kruté kleci, která trhala realitu a působila agónii jak Mergovi, tak jeho matce Yharnam. Měsíční přízrak proto vyslal Lovce ne ze zloby, ale jako akt milosrdenství, aby zvrhlý lidský rituál ukončil a nechal božské dítě konečně v klidu zemřít (za což se duch královny Yharnam po souboji Lovci uctivě ukloní).
 
 ## 5. Hlavní nástroje vyprávění
 
-**Mechanika Vhledu měnící svět (Insight as Perception):** Geniální propojení herní statistiky s vyprávěním. Pokud má hráč v první polovině hry nasbíráno přes 40 bodů Vhledu, začne na budovách vidět neviditelné Amygdaly, slyšet pláč dítěte Merga a u církevních sluhů se objeví nové útoky dávno předtím, než v příběhu zabije Rom. Šílenství tak přímo přepisuje audiovizuální podobu světa.
+**Mechanika Vhledu měnící svět (Insight as Perception):** Propojení herní statistiky s vyprávěním. Pokud má hráč v první polovině hry nasbíráno přes 40 bodů Vhledu, začne na budovách vidět neviditelné Amygdaly, slyšet pláč dítěte Merga a u církevních sluhů se objeví nové útoky dávno předtím, než v příběhu zabije Rom. Šílenství tak přímo přepisuje audiovizuální podobu světa.
 
-**Prostorové vrstvení (Snová archeologie):** Svět funguje na principu „jak nahoře, tak dole“: uprostřed leží bdělý Yharnam, pod ním v zemi spí minulost v kalichových hrobkách Pthumeru a vysoko nad ním v mracích plují na sobě navrstvené snové dimenze (Lovcova noční můra, nad ní Hranice noční můry se stěžni lodí a nejvýše Rybářská osada, ze které doslova padají ulity dolů do nižších snů).
+**Prostorové vrstvení (Snová archeologie):** Svět funguje na principu „jak nahoře, tak dole“. Uprostřed leží bdělý Yharnam, pod ním v zemi spí minulost v kalichových hrobkách Pthumeru a vysoko nad ním v mracích plují na sobě navrstvené snové dimenze (Lovcova noční můra, nad ní Hranice noční můry se stěžni lodí a nejvýše Rybářská osada, ze které doslova padají ulity dolů do nižších snů).
 
-**Zvukové vyprávění za zavřenými dveřmi:** Většina obyvatel Yharnamu se nikdy neukáže a hráč s nimi rozmlouvá pouze přes zamčené dveře se zapálenou červenou lucernou. Jak noc postupuje a Rudý měsíc stoupá, hlasy za dveřmi postupně tichnou, mění se v zvířecí vrčení nebo v šílený smích.
+**Zvukové vyprávění za zavřenými dveřmi:** Většina obyvatel Yharnamu se nikdy neukáže a hráč s nimi rozmlouvá pouze přes zamčené dveře se zapálenou červenou lucernou. Jak noc postupuje a Rudý měsíc stoupá, hlasy za dveřmi postupně tichnou, mění se ve zvířecí vrčení nebo v šílený smích.
 
 **Zdrženlivost hudby:** Během procházení celého města nehraje vůbec žádná hudba, pouze kroky, vítr a sténání; teprve při střetu s bossem propukne mohutný živý symfonický orchestr a latinský sbor (např. skladba Ludwig, the Holy Blade), jehož texty zpívají přímo o hříších dané postavy.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-**Extrémní kryptičnost bez překladových nuancí:** Podobně jako u jiných her Mijazakiho je klíč k pochopení celého příběhu v několika jednovětných vzkazech pohozených na podlaze v opuštěných učebnách (např. vzkaz o „hledání bledé krve“ či třech třetinách šňůry), přičemž anglický překlad v některých místech setřel zásadní rozdíly japonského originálu (např. rozlišení mezi prastarou krví a Bledou krví).
+**Extrémní kryptičnost bez překladových nuancí:** Podobně jako u jiných her Mijazakiho je klíč k pochopení celého příběhu v několika jednovětných vzkazech pohozených na podlaze v opuštěných učebnách (např. vzkaz o „hledání bledé krve“ či třech třetinách šňůry). Anglický překlad navíc v některých místech setřel zásadní rozdíly japonského originálu (např. rozlišení mezi prastarou krví a Bledou krví).
 
 **Odtrženost Kalichových kobek (Chalice Dungeons):** Ačkoliv podzemní labyrinty obsahují zcela klíčový lore o původu Pthumeřanů a královny Yharnam, jsou navrženy jako repetitivní, procedurálně skládané bludiště oddělené od hlavní mapy, takže se k samotné královně Yharnam dostane jen nepatrný zlomek nejvytrvalejších hráčů.
 

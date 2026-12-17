@@ -60,12 +60,17 @@ Druhé čtení Gemini po průchodu kronik (2026-12-17, vzorek Elden Ring a Mass 
 
 - **Odstraňovat jen dramatické pomlčky před pointou.** Vsuvka, která má uvnitř čárky nebo závorky, si pomlčky nechá, nebo se věta rozdělí. Nikdy z ní nedělat řetěz čárek ani závorku v závorce.
 - **Dvě samostatné věty nespojovat čárkou** (vzniká nečitelný řetěz). Tečka, dvojtečka, nebo spojka.
-- **Za tučným štítkem bodu** („**Název:** …“) už v řádku nesmí být druhá dvojtečka. Vysvětlení se připojí tečkou nebo vedlejší větou.
+- **Za tučným štítkem bodu** („**Název:** …“) nesmí v první větě stát druhá dvojtečka. Vysvětlení se připojí tečkou nebo vedlejší větou; výčet dostane sloveso („Využívá čisté zlato…“), nikdy holou větu bez přísudku.
 - **Hodnoticí slovo nahradit konkrétní vlastností, nebo škrtnout.** Nevyměňovat ho za synonymum (geniální → skvělý, naprostý → bezvadný, rozsáhlý, výborný, strašlivý, znepokojivý, kultovní, přelomový, ultimátní, bezprecedentní, grandiózní jsou stejný neduh).
 - **Pojmy uvnitř světa zůstávají**, i když zní jako hodnocení: božská dokonalost, dokonalé tělo, dokonalý dědic. Hodnotí je svět, ne autor.
 - **Magazínové superlativy pryč** („jedna z nejlepších her všech dob“, „nejikoničtější“, „skvělé DLC“, „kultovní status“). Kde je fakt (ocenění, prodeje), nechat fakt.
 - **Věty nad zhruba 45 slov, které nesou dvě a více dějů, rozdělit** na normálně dlouhé věty (ne do staccata). Výčet nebo jeden děj s přívlastky smí zůstat delší.
 - **Po úpravě přečíst celou větu znovu**: opakovaný kořen („pro studio … pro studio“), chybějící mezera za tečkou, zdvojená věta. Zjevné chyby originálu (překlep, zdvojená věta) opravit hned.
+- **Po rozdělení věty hlídat hranici:** nová věta potřebuje jasný podmět, když v předchozí vystupují dvě postavy („V rozhodující chvíli malý Temný vnikne…“, „Na podzim vlak vjíždí…“); stejné jméno přes tečku nahradit zájmenem („Chána. Ten…“); souběžné děje nechat se „zatímco“ nebo „přičemž“, ne s holým „a“.
+- **Nic nepřidávat ani neubírat mimochodem:** omezující „jen“ do věty, kde v originále nebylo, mění význam; určení, která nesou kontrast („jediný dokonalý syn“) nebo příklad („jako rohaté děti“), musí zůstat.
+- **Jedna perspektiva v odstavci:** v dějových kapitolách nepřeskakovat z postavy na „hráče“, v Rozboru vyprávění nestřídat „hráč“ a „vy“ v jedné větě.
+- **Rozbor vyprávění stejně přísně jako kapitoly** (dlouhé věty, superlativy jako ikonický, kultovní, nejrevoluční, unikát, virální senzace).
+- **Strojová kontrola po každé redakci:** vokalizace předložek (ve spotřební, se žoldnéřem, ke kolejím), dvojtvary uvnitř textu (kanonický, ne kánonický), zdvojená slova, chybějící mezera za tečkou.
 - **Neutrální funkční slova a tučná záhlaví bodů nechat**: zásadní, klíčový, výrazný nejsou neduh. Kosmetická výměna (zásadní → velký, klíčový → důležitý) text nezlepší.
 
 ## 5. Druhy textů

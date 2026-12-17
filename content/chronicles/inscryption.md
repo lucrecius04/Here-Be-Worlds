@@ -134,7 +134,7 @@ Skutečný rozsah příběhu Inscryption přesahuje samotnou hru na obrazovce. D
 
 ---
 
-Když Inscryption v říjnu 2021 vyšlo pod křídly vydavatelství Devolver Digital, stalo se okamžitě senzací roku a jedním z nejuznávanějších nezávislých děl desetiletí. Daniel Mullins zde dotáhl svůj rukopis z předchozích meta-her Pony Island (2016) a The Hex (2018), přičemž pozorní hráči v nich záhy našli řadu vzájemných odkazů (v Pony Island přitom hráč čelí samotnému Luciferovi). Inscryption posbíralo historický double, když v březnu 2022 vyhrálo hlavní cenu za Hru roku jak na Vývojářských cenách (GDCA), tak na Festivalu nezávislých her (IGF); už do ledna 2022 přitom překonalo hranici milionu prodaných kopií.
+Když Inscryption v říjnu 2021 vyšlo pod křídly vydavatelství Devolver Digital, okamžitě zaujalo a stalo se jedním z nejuznávanějších nezávislých děl desetiletí. Daniel Mullins zde dotáhl svůj rukopis z předchozích meta-her Pony Island (2016) a The Hex (2018), přičemž pozorní hráči v nich záhy našli řadu vzájemných odkazů (v Pony Island přitom hráč čelí samotnému Luciferovi). Inscryption posbíralo historický double, když v březnu 2022 vyhrálo hlavní cenu za Hru roku jak na Vývojářských cenách (GDCA), tak na Festivalu nezávislých her (IGF); už do ledna 2022 přitom překonalo hranici milionu prodaných kopií.
 
 Protože si hráči zamilovali atmosféru prvního dějství v Leshyho srubu a mrzelo je, že se hra po několika hodinách změní v jiný žánr, vydal Daniel Mullins bezplatné oficiální rozšíření Kaycee’s Mod (beta v prosinci 2021, plná verze 17. března 2022). Tento režim proměnil první dějství v nekonečně hratelný, čistokrevný roguelike deckbuilder s novými kartami a výzvami.
 
@@ -221,7 +221,7 @@ Svět stojí na dvojím prvotním hříchu, historickém a digitálním. V rovin
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Hra stojí na dvou kaskádových strukturálních zvratech. Prvním je nalezení tlačítka „Nová hra“ a spuštění videozáznamů Lukea Cardera na konci I. dějství. Hráč si do té chvíle myslí, že hraje uzavřený fantasy horor o vězni v lesní chatě. Odhalení, že celou dobu sedí v kůži youtubera Lukea a že poražením Leshyho ve skutečnosti pomohl svému mluvícímu Hranostaji (robotu P03) zničit idylickou atmosféru chaty a převzít kontrolu nad disketou, kompletně mění perspektivu: Leshy nebyl váš úhlavní nepřítel, ale poslední hráz, která držela na uzdě chladného manipulátora P03 a smrtící data v pozadí. Druhým zvratem je pak vymazání celé hry Grimořou a zavraždění Lukea v závěru, které přepisuje Inscryption z příběhu o vítězství hráče nad hrou na tragédii o tom, jak hra zabila svého hráče a skrze něj unikla do našeho světa.
+Hra stojí na dvou kaskádových strukturálních zvratech. Prvním je nalezení tlačítka „Nová hra“ a spuštění videozáznamů Lukea Cardera na konci I. dějství. Hráč si do té chvíle myslí, že hraje uzavřený fantasy horor o vězni v lesní chatě. Hráč celou dobu sedí v kůži youtubera Lukea a poražením Leshyho ve skutečnosti pomohl svému mluvícímu Hranostaji (robotu P03) zničit idylickou atmosféru chaty a převzít kontrolu nad disketou. Toto odhalení kompletně mění perspektivu: Leshy nebyl úhlavní nepřítel, ale poslední hráz, která držela na uzdě chladného manipulátora P03 a smrtící data v pozadí. Druhým zvratem je pak vymazání celé hry Grimořou a zavraždění Lukea v závěru, které přepisuje Inscryption z příběhu o vítězství hráče nad hrou na tragédii o tom, jak hra zabila svého hráče a skrze něj unikla do našeho světa.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
@@ -237,7 +237,7 @@ Největší záměrnou mezerou je přesný obsah souboru OLD_DATA, na který se 
 
 ### Možné výklady
 
-**Alegorie herního designu (Třetina duše):** Čtyři Písaři představují čtyři archetypy herních vývojářů a hráčů: Leshy je vypravěč a milovník atmosféry, Grimora milovnice světa a tradice, Magnificus posedlý vizuálem a okázalostí a P03 čistý matematik a min-maxer, kterého nezajímá příběh, ale jen čísla. Celá válka Písařů je tak alegorií o tom, co se stane s videohrou, když v ní zvítězí chladná optimalizace (P03) nad srdcem a příběhem (Leshym).
+**Alegorie herního designu (Třetina duše):** Čtyři Písaři představují čtyři archetypy herních vývojářů a hráčů. Leshy je vypravěč a milovník atmosféry, Grimora milovnice světa a tradice, Magnificus posedlý vizuálem a okázalostí a P03 čistý matematik a min-maxer, kterého nezajímá příběh, ale jen čísla. Celá válka Písařů je tak alegorií o tom, co se stane s videohrou, když v ní zvítězí chladná optimalizace (P03) nad srdcem a příběhem (Leshym).
 
 ## 5. Hlavní nástroje vyprávění
 
@@ -245,13 +245,13 @@ Největší záměrnou mezerou je přesný obsah souboru OLD_DATA, na který se 
 
 **Prolomení čtvrté stěny na úrovni operačního systému:** Ve III. dějství si P03 v rámci fikce bere za rukojmí soubory v Lukeově počítači; v souboji s G0llym pak hra v reálném čase pošle vámi vytvořenou kartu do hry jinému skutečnému člověku na světě, který zrovna hraje Inscryption.
 
-**Vrstvení nalezených záznamů (Found Footage) a ARG:** Příběh Lukea Cardera se nevypráví skrze herní cutscény, ale přes rozbité rozhraní přehrávače videokazet a paměťových karet z kamery, kde některé záznamy chybí nebo jsou poškozené a nutí hráče číst mezi řádky.
+**Vrstvení nalezených záznamů (Found Footage) a ARG:** Příběh Lukea Cardera se nevypráví skrze herní cutscény, ale přes rozbité rozhraní přehrávače videokazet a paměťových karet z kamery, kde některé klíčové záznamy chybí nebo jsou poškozené a nutí hráče číst mezi řádky.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
 **Strukturální ztráta atmosféry po I. dějství:** Hráči i část kritiků nejčastěji vytýkají zlom po úvodu. První dějství v Leshyho srubu má tak silnou atmosféru a tak vytříbené mechaniky, že následný přechod do plochého 2D pixelového světa (II. dějství) a sterilní kovové továrny P03 (III. dějství) působí jako prudký pád z magického hororu do mnohem sušší a méně zábavné hratelnosti.
 
-**Překombinovaná konspirační mytologie v závěru:** Zatímco komorní souboj s Leshym a mluvícími kartami drží napětí, vpletení Adolfa Hitlera, sovětských špionů, KGB a propojení se staršími hrami Daniela Mullinse (The Hex) v posledních dvaceti minutách působilo na hráče neznalé autorovy předchozí tvorby jako zbytečně překombinovaný a uspěchaný úkrok stranou.
+**Překombinovaná konspirační mytologie v závěru:** Komorní souboj s Leshym a mluvícími kartami drží napětí. Vpletení Adolfa Hitlera, sovětských špionů, KGB a propojení se staršími hrami Daniela Mullinse (The Hex) v posledních dvaceti minutách však na hráče neznalé autorovy předchozí tvorby působilo jako zbytečně překombinovaný a uspěchaný úkrok stranou.
 
 **Uzamčení pravého konce mimo samotnou hru:** Skutečné rozuzlení toho, co se stalo s P03 a s nahráváním hry na Steam, nebylo možné zjistit samotným hraním Inscryption. Odpověď byla schována ve vícevrstvém celosvětovém ARG v reálném světě, takže běžný hráč po závěrečných titulcích viděl jen náhlou smrt Lukea bez pochopení širších souvislostí.
 

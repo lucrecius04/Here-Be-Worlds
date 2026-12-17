@@ -12,7 +12,7 @@ coverRange: "od Velké války po návrat do Kalifornie"
 
 ---
 
-*„„Válka. Válka se nikdy nemění.““*
+*„Válka. Válka se nikdy nemění.“*
 
 Tato nesmrtelná věta (v originále pronesená chraplavým hlasem Rona Perlmana) definuje celý vesmír Falloutu. Na první pohled působí tenhle svět skoro vesele: z rádia vyhrávají swingové šlágry z padesátých let, z plakátů se usmívá blonďatý maskot Vault Boy se zdviženým palcem a na stole stojí vychlazená láhev Nuka-Coly.
 
@@ -145,7 +145,7 @@ Přeživší zbytky Enklávy pod vedením superpočítače (umělé inteligence)
 
 Z Vaultu 101 zde v roce 2277 utíká mladý hrdina (Lone Wanderer), aby našel svého otce Jamese. Zjistí, že jeho otec nebyl rodilým obyvatelem Vaultu, ale vědcem, který před lety pracoval na Projektu Čistota (Project Purity), obří čističce u Památníku Jeffersona, která měla vyčistit celou řeku Potomac a dát východnímu pobřeží pitnou vodu zdarma.
 
-Když se otec pokusí projekt konečně zprovoznit, vtrhne do čističky Enkláva. James se obětuje, aby čističku nevydal do rukou plukovníka Autumna. Hrdina je později zajat a odveden do bunkru Raven Rock přímo k prezidentu Edenovi a s šokem zjišťuje, že prezident USA je už desítky let jen starý sálový počítač ZAX, který chce do čističky vody přimíchat jedovatý virus FEV a zopakovat genocidní plán z druhého dílu. Hrdina s pomocí místní, mnohem altruističtější větve Bratrstva oceli (a jejich obřího předválečného robota Liberty Prime, který po Enklávě hází taktické jaderné bomby za doprovodu protikomunistických hesel) Enklávu drtivě porazí a čističku spustí.
+Když se otec pokusí projekt konečně zprovoznit, vtrhne do čističky Enkláva. James se obětuje, aby čističku nevydal do rukou plukovníka Autumna. Hrdina je později zajat a odveden do bunkru Raven Rock přímo k prezidentu Edenovi a se šokem zjišťuje, že prezident USA je už desítky let jen starý sálový počítač ZAX, který chce do čističky vody přimíchat jedovatý virus FEV a zopakovat genocidní plán z druhého dílu. Hrdina s pomocí místní, mnohem altruističtější větve Bratrstva oceli (a jejich obřího předválečného robota Liberty Prime, který po Enklávě hází taktické jaderné bomby za doprovodu protikomunistických hesel) Enklávu drtivě porazí a čističku spustí.
 
 KNIHA OSMÁ
 
@@ -385,7 +385,7 @@ Přestože má Fallout obrovskou fanouškovskou základnu, jeho narativní vývo
 
 **Retcony a ignorování starého kánonu (Bethesda vs. Black Isle):** Největší bolest fanoušků původních her. Od té doby, co sérii převzala Bethesda (Fallout 3, 4), dochází k častému přepisování pravidel a geografických reálií. Například fungování Bratrstva oceli (které je v prvních dílech vzácným, technologicky opatrným řádem, ale v pozdějších hrách se mění v globální imperiální armádu mající základnu na každém rohu) nebo technologický pokrok v Pustině působí nekonzistentně.
 
-**Syndrom „200 let starého nepořádku“ (Stagnace světa):** Kritici poukazují na to, že v hrách jako Fallout 3 nebo Fallout 4 (odehrávajících se více než dvě stě let po jaderné válce) lidé stále žijí v rozbořených plechových boudách, jedí pochybné konzervy (Cram) a kolem jejich osad se volně potulují hordy ghúlů a raiderských tlup. Zatímco na západním pobřeží vyrostla plnohodnotná republika (NCR), východní pobřeží působí, jako by bomby spadly před deseti lety, a lidé se za dvě století nenaučili uklidit sutiny ani postavit novou střechu.
+**Syndrom „200 let starého nepořádku“ (Stagnace světa):** Kritici poukazují na to, že v hrách jako Fallout 3 nebo Fallout 4 (odehrávajících se více než dvě stě let po jaderné válce) lidé stále žijí v rozbořených plechových boudách a jedí pochybné konzervy (Cram). Kolem jejich osad se přitom volně potulují hordy ghúlů a raiderských tlup. Zatímco na západním pobřeží vyrostla plnohodnotná republika (NCR), východní pobřeží působí, jako by bomby spadly před deseti lety, a lidé se za dvě století nenaučili uklidit sutiny ani postavit novou střechu.
 
 **Předvídatelná hlavní zápletka („Hledání rodinného příslušníka“):** Jak Fallout 3 (hledání otce), tak Fallout 4 (hledání uneseného syna) využívají totožnou, melodramatickou výchozí zápletku, v níž hlavní hrdina opouští bezpečí Vaultu, aby našel pokrevního příbuzného. Kritici tomuto motivu vyčítají, že omezuje hráčovu svobodu v budování vlastní roleplayingové identity (postava v úvodu působí nepřiměřeně úzkostlivě a fixovaně) a opakuje stejnou emoční šablonu.
 

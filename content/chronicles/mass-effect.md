@@ -126,7 +126,7 @@ KNIHA PÁTÁ
 
 Jen měsíc po bitvě o Citadelu hlídkuje Normandy SR-1 v odlehlém sektoru, když ji přepadne neznámá organicko-kovová loď. Normandy je rozstřílena na kusy, posádka se evakuuje, ale Shepard při záchraně pilota Jokera umírá ve vzduchoprázdnu a jeho tělo shoří v atmosféře planety.
 
-O dva roky později (2185) se Shepard probouzí na operačním stole. Lidská pro-teroristická a šovinistická organizace Cerberus, vedená tajemným Záhadným mužem (Illusive Man), utratila miliardy kreditů v Projektu Lazarus, posbírala Shepardovy ostatky a doslova ho znovu složila a oživila.
+O dva roky později (2185) se Shepard probouzí na operačním stole. Lidská proteroristická a šovinistická organizace Cerberus, vedená tajemným Záhadným mužem (Illusive Man), utratila miliardy kreditů v Projektu Lazarus, posbírala Shepardovy ostatky a doslova ho znovu složila a oživila.
 
 **Hrozba Kolektorů:** Z okraje galaxie mizí celé lidské kolonie a statisíce lidí se ztrácejí beze stopy. Rada Citadely to ignoruje, a tak Záhadný muž postaví pro Sheparda novou, větší loď Normandy SR-2 a pošle ho zjistit pravdu.
 
@@ -364,15 +364,15 @@ Vesmír Mass Effectu obsahuje tři obří interpretační mezery, o kterých kom
 
 ## 5. Hlavní nástroje vyprávění
 
-**Přenos rozhodnutí a proměnlivý kánon (Save Import):** Nejrevolučnější vypravěčský nástroj série. Rozhodnutí z prvního dílu (záchrana Kaidana/Ashley, osud královny Rachni, přežití Wrexe na Virmire) se přenášejí do druhého a třetího dílu. Příběh tak nepůsobí jako fixní scénář, ale jako hráčova osobní biografie.
+**Přenos rozhodnutí a proměnlivý kánon (Save Import):** Vypravěčský nástroj, kterým se série nejvíc odlišila. Rozhodnutí z prvního dílu (záchrana Kaidana/Ashley, osud královny Rachni, přežití Wrexe na Virmire) se přenášejí do druhého a třetího dílu. Příběh tak nepůsobí jako fixní scénář, ale jako hráčova osobní biografie.
 
 **Morální binarita (Paragon vs. Renegade) a filmová interrupce:** Dialogové kolo kombinované od druhého dílu s kontextovými akcemi v reálném čase (možnost uprostřed rozhovoru vyhodit žoldáka z mrakodrapu nebo naopak obejmout plačící Tali) dává hráči kontrolu nejen nad obsahem řečeného, ale i nad tónem a řečí těla hlavního hrdiny.
 
-**Loď jako živoucí mikrokosmos (Hub-based storytelling):** Fregata Normandy slouží jako klidné oko hurikánu. Zatímco mise na planetách posouvají globální děj, rozhovory s posádkou v strojovně, u baru nebo v ubikacích mezi misemi nesou celou emocionální váhu ságy. Hráč nebojuje za abstraktní „galaxii“, ale za konkrétní přátele na palubě své lodi.
+**Loď jako živoucí mikrokosmos (Hub-based storytelling):** Fregata Normandy slouží jako klidné oko hurikánu. Zatímco mise na planetách posouvají globální děj, rozhovory s posádkou ve strojovně, u baru nebo v ubikacích mezi misemi nesou celou emocionální váhu ságy. Hráč nebojuje za abstraktní „galaxii“, ale za konkrétní přátele na palubě své lodi.
 
 **Dabovaný Kodex (Worldbuilding skrze encyklopedii):** Aby dialogy nemusely trpět nepřirozeným vysvětlováním fyziky a politiky, přesunulo BioWare tvrdá sci-fi data (fungování zbraní, ekonomiku, biologii ras) do plně namluveného encyklopedického Kodexu, který má atmosféru vojenského brífinku.
 
-**Meta-komentář a sebeparodie:** Série dokáže vystoupit sama ze sebe a dělat si legraci z vlastních klišé, od kultovních rozhovorů ve výtazích v prvním díle přes Shepardovo příšerné taneční umění až po celé rozlučkové DLC Citadel v ME3, které funguje jako vědomá pocta komunitě a memům.
+**Meta-komentář a sebeparodie:** Série dokáže vystoupit sama ze sebe a dělat si legraci z vlastních klišé, od proslulých rozhovorů ve výtazích v prvním díle přes Shepardovo příšerné taneční umění až po celé rozlučkové DLC Citadel v ME3, které funguje jako vědomá pocta komunitě a memům.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
@@ -380,7 +380,7 @@ Původní trilogie má i přes svůj věhlas několik výrazných slabin:
 
 **Kontroverzní závěr Mass Effectu 3 („Tři barvy“):** Největší bouře v dějinách herní narace. Po sto hodinách budování světa, kde záleželo na každém rozhodnutí, dostali hráči v původní verzi konce z března 2012 v posledních deseti minutách novou postavu (hvězdného chlapce / Katalyzátora). Ta jim nabídla tři tlačítka lišící se prakticky jen barvou výbuchu (červená, modrá, zelená), přičemž předchozí rozhodnutí neměla na samotnou animaci téměř žádný vliv. Ačkoliv bezplatné DLC Extended Cut a rozšíření Leviathan zpětně doplnily kontext a epilogy, pachuť z deus ex machina v podobě zbraně Crucible zůstala.
 
-**Syndrom „prostředního dílu“ u Mass Effectu 2:** Z hlediska čistého posunu hlavního děje je Mass Effect 2 v podstatě obří odbočkou. Na začátku ME2 jsou Smrťáci na cestě z temného prostoru a na konci ME2 jsou... stále na cestě z temného prostoru. Hra funguje spíš jako sbírka dvanácti povídek o členech posádky, ale hlavní dějovou linku o přípravě galaxie na invazi téměř neposunula. Scenáristy Mass Effectu 3 to pak donutilo Mass Effectu 3 řešit celou válku i hledání zbraně ve spěchu během jediného dílu.
+**Syndrom „prostředního dílu“ u Mass Effectu 2:** Z hlediska čistého posunu hlavního děje je Mass Effect 2 v podstatě obří odbočkou. Na začátku ME2 jsou Smrťáci na cestě z temného prostoru a na konci ME2 jsou... stále na cestě z temného prostoru. Hra funguje spíš jako sbírka dvanácti povídek o členech posádky, ale hlavní dějovou linku o přípravě galaxie na invazi téměř neposunula. Scenáristy Mass Effectu 3 to pak donutilo řešit celou válku i hledání zbraně ve spěchu během jediného dílu.
 
 **Nucené spojenectví s Cerberem a loutka Kai Leng:** V prvním díle je Cerberus vykreslen jako banda neschopných šílených vědců; ve druhém díle je z nich najednou všemocná organizace s neomezeným rozpočtem a hráč je nucen pro ně pracovat bez možnosti odejít k Alianci. Ve třetím díle už má Cerberus regulérní armádu schopnou dobýt i Citadelu. Do příběhu zároveň vstupuje zabiják Kai Leng, postava s „neprůstřelným scénářem“ (plot armor), u níž hra v cutscénách uměle bere hráči kontrolu a dělá ze Sheparda neschopného amatéra.
 

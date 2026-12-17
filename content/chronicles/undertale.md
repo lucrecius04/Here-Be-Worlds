@@ -56,7 +56,7 @@ Když Chara zemřelo, zdrcený Asriel pohltil jeho lidskou duši. V tom okamžik
 
 Když vesničané spatřili na návsi příšeru držící mrtvé lidské dítě, domnívali se, že je příšera zabila, a zasypali Asriela deštěm šípů a ran. Asriel měl moc vyhladit celou vesnici jediným mávnutím ruky. Namísto toho se s tichým úsměvem zvedl, vzal tělo sourozence zpět do náruče, nechal se smrtelně rozstřílet bez jediného protiútoku a doklopýtal zpět za Bariéru do královské zahrady. Tam se jeho tělo rozpadlo na prach, který se rozsypal po záhonu zlatých květin.
 
-V jediné noci přišli král Asgore a královna Toriel o obě své děti. Zlomený Asgore v návalu hněvu a bolesti vyhlásil válku lidstvu: přísahal svému lidu, že každý další člověk, který spadne do Podzemí, bude zabit, a až král nasbírá sedm duší v skleněných nádobách, stane se bohem, zničí Bariéru a vyhladí lidi z povrchu země. Znechucená královna Toriel, která poznala, že její muž jen zbaběle prodlužuje utrpení a v hloubi duše vůbec zabíjet nechce, ho opustila a zabarikádovala se na samém začátku Podzemí v Ruinách, aby chránila příchozí děti před svým manželem. Během následujících let spadlo do Podzemí dalších šest lidí a ani jeden z nich Podzemí živý neopustil. Všech šest duší skončilo ve skleněných válcích u trůnu. Chyběla už jen sedmá.
+V jediné noci přišli král Asgore a královna Toriel o obě své děti. Zlomený Asgore v návalu hněvu a bolesti vyhlásil válku lidstvu: přísahal svému lidu, že každý další člověk, který spadne do Podzemí, bude zabit, a až král nasbírá sedm duší ve skleněných nádobách, stane se bohem, zničí Bariéru a vyhladí lidi z povrchu země. Znechucená královna Toriel, která poznala, že její muž jen zbaběle prodlužuje utrpení a v hloubi duše vůbec zabíjet nechce, ho opustila a zabarikádovala se na samém začátku Podzemí v Ruinách, aby chránila příchozí děti před svým manželem. Během následujících let spadlo do Podzemí dalších šest lidí a ani jeden z nich Podzemí živý neopustil. Všech šest duší skončilo ve skleněných válcích u trůnu. Chyběla už jen sedmá.
 
 ### Možné výklady
 
@@ -71,11 +71,11 @@ Experimenty královské vědkyně Alphys v Pravé laboratoři (True Lab) vysvět
 
 *„Každé monstrum v této jeskyni na vás útočí jen proto, že má větší strach z vaší samoty než ze své vlastní.“*
 
-Když osmé lidské dítě propadne do Ruin a za pomoci mateřské Toriel unikne spárům Floweyho, otevírá se před ním rozmanitý svět Podzemí: od zasněženého lesa v Sněžíně (Snowdin) přes třpytivé jeskyně Vodopádu (Waterfall) až po lávové továrny Horkozemě (Hotland) a futuristické Jádro (The Core), které kdysi zkonstruoval předchozí královský vědec W. D. Gaster, než spadl do svého vlastního výtvoru a roztříštil se napříč časem a prostorem.
+Když osmé lidské dítě propadne do Ruin a za pomoci mateřské Toriel unikne spárům Floweyho, otevírá se před ním rozmanitý svět Podzemí: od zasněženého lesa ve Sněžíně (Snowdin) přes třpytivé jeskyně Vodopádu (Waterfall) až po lávové továrny Horkozemě (Hotland) a futuristické Jádro (The Core), které kdysi zkonstruoval předchozí královský vědec W. D. Gaster, než spadl do svého vlastního výtvoru a roztříštil se napříč časem a prostorem.
 
 Na této cestě potkává dítě postavy, které navzdory svému grotesknímu vzhledu zrcadlí hluboké lidské obavy a touhy. Ve Sněžíně žijí dva bratři kostlivci. Vysoký, hlučný a dobrosrdečný Papyrus se zoufale snaží chytit člověka pomocí dětinských hádanek a talířů špaget, jen aby ho přijali do Královské stráže a našel si přátele. Jeho malý, obtloustlý bratr Sans je líný vtipálek v modré mikině, který prodává párky v rohlíku a vypráví mizerné slovní hříčky u kečupu v hospodě u Grillbyho. V kritických chvílích mu však zhasnou zorničky a z jeho poznámek vyvstává podezření, že jako jediný v celém Podzemí přesně ví o existenci časových linií a ukládání hry.
 
-Ve Vodopádu velí Královské stráži Undyne, jednooká, vášnivá rybí válečnice s oštěpy z modré magie, která byla vychována v přesvědčení, že lidé jsou necitelná monstra. Přesto je pod svým brněním natolik čestná, že když ji v Horkozemi zmůže vedro a vy ji polijete kelímkem vody, přestane s vámi bojovat. V Horkozemi se pak dítě zaplete do podivného divadla plaché vědkyně Alphys. Alphys se stydí za své strašlivé experimenty v podzemní laboratoři a zoufale touží po tom, aby ji někdo měl rád. Nastrojí proto se svým vynálezem – narcistickou televizní hvězdou, robotem Mettatonem – sérii falešných nebezpečí, z nichž vás „zachraňuje“, dokud se robot nevymkne kontrole a nepokusí se vám vzít duši doopravdy, aby sám prošel Bariérou a stal se hvězdou mezi lidmi.
+Ve Vodopádu velí Královské stráži Undyne, jednooká, vášnivá rybí válečnice s oštěpy z modré magie, která byla vychována v přesvědčení, že lidé jsou necitelná monstra. Přesto je pod svým brněním natolik čestná, že když ji v Horkozemi zmůže vedro a vy ji polijete kelímkem vody, přestane s vámi bojovat. V Horkozemi se pak dítě zaplete do podivného divadla plaché vědkyně Alphys. Ta se stydí za své strašlivé experimenty v podzemní laboratoři a zoufale touží po tom, aby ji někdo měl rád. Nastrojí proto se svým vynálezem – narcistickou televizní hvězdou, robotem Mettatonem – sérii falešných nebezpečí, z nichž vás „zachraňuje“, dokud se robot nevymkne kontrole a nepokusí se vám vzít duši doopravdy, aby sám prošel Bariérou a stal se hvězdou mezi lidmi.
 
 ČÁST TŘETÍ · KAPITOLA ČTVRTÁ
 
@@ -133,7 +133,7 @@ Bez ohledu na to, co odpovíte, Chara jedním drtivým sekem rozsekne samotné o
 
 ### Možné výklady
 
-Nejrozšířenější (byť hrou přímo nepotvrzená) teorie komunity, známá jako Narrachara (Chara jako vypravěč), mění pohled na postavu prvního dítěte. Chara totiž nepromlouvá k hráči jen na konci Genocidní cesty; jeho hlasem jsou psány veškeré bílé popisné texty v celé hře („Navzdory všemu jsi to pořád ty“, vtipné komentáře k kaktusům i špagetám). Chara je jako duch připoutáno k Friskovi na všech cestách: pokud hrajete jako pacifista, roste spolu s vámi v laskavého, vtipného průvodce a pomáhá vám zachránit svého bratra Asriela; teprve když ho hráč nakrmí dvaceti úrovněmi násilí (LV 20), promění se v bezcitného démona. Zlo v Undertale tak nepochází z mrtvého dítěte, ale čistě z prstů hráče na klávesnici.
+Nejrozšířenější (byť hrou přímo nepotvrzená) teorie komunity, známá jako Narrachara (Chara jako vypravěč), mění pohled na postavu prvního dítěte. Chara totiž nepromlouvá k hráči jen na konci Genocidní cesty; jeho hlasem jsou psány veškeré bílé popisné texty v celé hře („Navzdory všemu jsi to pořád ty“, vtipné komentáře ke kaktusům i špagetám). Chara je jako duch připoutáno k Friskovi na všech cestách: pokud hrajete jako pacifista, roste spolu s vámi v laskavého, vtipného průvodce a pomáhá vám zachránit svého bratra Asriela; teprve když ho hráč nakrmí dvaceti úrovněmi násilí (LV 20), promění se v bezcitného démona. Zlo v Undertale tak nepochází z mrtvého dítěte, ale čistě z prstů hráče na klávesnici.
 
 ## Epilog
 
@@ -243,7 +243,7 @@ Největší a nejslavnější mezerou celého univerza Tobyho Foxe je postava do
 
 ### Možné výklady
 
-**Spor o morálku Chary (Obránci vs. Žalobci):** Polovina komunity vnímá Charu jako od narození narušeného manipulátora, který zneužil Asriela ke svému plánu na vyvraždění lidské vesnice; druhá polovina upozorňuje, že šlo o týrané dítě, které uteklo na horu Ebott spáchat sebevraždu, obětovalo vlastní život v bolestech z otravy pro svobodu monster a k násilí v Genocidě ho dohnal až samotný hráč.
+**Spor o morálku Chary (Obránci vs. Žalobci):** Polovina komunity vnímá Charu jako od narození narušeného manipulátora, který zneužil Asriela ke svému plánu na vyvraždění lidské vesnice. Druhá polovina upozorňuje, že šlo o týrané dítě, které uteklo na horu Ebott spáchat sebevraždu, obětovalo vlastní život v bolestech z otravy pro svobodu monster a k násilí v Genocidě ho dohnal až samotný hráč.
 
 ### Možné výklady
 
@@ -251,7 +251,7 @@ Největší a nejslavnější mezerou celého univerza Tobyho Foxe je postava do
 
 ## 5. Hlavní nástroje vyprávění
 
-**Diegetické uložení a nahrání pozice (Meta-mechanika času):** Ukládací hvězdičky ve světě nejsou neviditelnou pomůckou v menu, ale skutečným fyzikálním jevem uvnitř příběhu. Pokud vás Toriel omylem zabije a vy si nahrajete pozici, podívá se na vás s děsem v očích a zeptá se, zda jste právě neviděli ducha; Flowey si pamatuje, že jste v prvním průchodu zabili Toriel, pak jste dostali výčitky svědomí, nahráli pozici a ušetřili ji, a na místě se vám vysměje za vaše pokrytectví.
+**Diegetické uložení a nahrání pozice (Meta-mechanika času):** Ukládací hvězdičky ve světě nejsou neviditelnou pomůckou v menu, ale skutečným fyzikálním jevem uvnitř příběhu. Pokud vás Toriel omylem zabije a vy si nahrajete pozici, podívá se na vás s děsem v očích a zeptá se, zda jste právě neviděli ducha. Flowey si zase pamatuje, že jste v prvním průchodu zabili Toriel, pak jste dostali výčitky svědomí, nahráli pozici a ušetřili ji, a na místě se vám vysměje za vaše pokrytectví.
 
 **Bojové rozhraní jako psychologický dialog:** Každé monstrum vyjadřuje své emoce tvarem a pohybem svých střel na malém čtvercovém bojišti (např. plačící příšera střílí slzy, které se vám vyhýbají; unavený Asgore útočí pomalu a neochotně; šílený Flowey rozbije samotný rámeček okna).
 
@@ -259,11 +259,11 @@ Největší a nejslavnější mezerou celého univerza Tobyho Foxe je postava do
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-**Extrémní kontrast v hratelnosti mezi cestami:** Zatímco Pacifistická cesta je plná vtipných hádanek, pestrých soubojů a dialogů, Genocidní cesta je záměrně navržena jako úmorná, nudná dřina (hodiny chození tam a zpět v prázdných chodbách s vypnutými hádankami), kterou však opepří dva nejlepší a mechanicky nejzábavnější souboje v celé hře (Undyne a Sans). Hráč je tak paradoxně odměněn špičkovou hratelností za chování, které hra morálně odsuzuje.
+**Extrémní kontrast v hratelnosti mezi cestami:** Zatímco Pacifistická cesta je plná vtipných hádanek, pestrých soubojů a dialogů, Genocidní cesta je záměrně navržena jako úmorná, nudná dřina (hodiny chození tam a zpět v prázdných chodbách s vypnutými hádankami), kterou však opepří dva mechanicky nejpestřejší souboje v celé hře (Undyne a Sans). Hráč je tak paradoxně odměněn špičkovou hratelností za chování, které hra morálně odsuzuje.
 
 **Vizuální a technická strohost:** Rozhodnutí stylizovat hru do extrémně jednoduché, místy až záměrně ošklivé osmibitové grafiky s černým pozadím v soubojích tvoří pro část publika nepřekonatelnou estetickou bariéru.
 
-**Nutnost opakovaného průchodu pro pravý konec:** Hráč nemůže dosáhnout pravého Pacifistického konce napoprvé; i když nikoho nezabije, musí nejprve dohrát pochmurný Neutrální konec s Omega Floweym a teprve na jeho radu nahrát uloženou pozici a vrátit se pro dopis od Undyne, což u méně informovaných hráčů vede k pocitu, že hra skončila neuspokojivě.
+**Nutnost opakovaného průchodu pro pravý konec:** Hráč nemůže dosáhnout pravého Pacifistického konce napoprvé. I když nikoho nezabije, musí nejprve dohrát pochmurný Neutrální konec s Omega Floweym a teprve na jeho radu nahrát uloženou pozici a vrátit se pro dopis od Undyne, což u méně informovaných hráčů vede k pocitu, že hra skončila neuspokojivě.
 
 ## Zdroje a literatura
 

@@ -12,7 +12,7 @@ coverRange: "od Války v Nebesích po éru Indomitus"
 
 ---
 
-*„„Zapomeňte na příslib vědy a pokroku, neboť v ponuré temnotě daleké budoucnosti není nic než válka. Mezi hvězdami není mír, jen věčnost krveprolití a jatka za doprovodu smíchu žíznivých bohů.““*
+*„Zapomeňte na příslib vědy a pokroku, neboť v ponuré temnotě daleké budoucnosti není nic než válka. Mezi hvězdami není mír, jen věčnost krveprolití a jatka za doprovodu smíchu žíznivých bohů.“*
 
 Touto formulí začíná řada knih z vesmíru Warhammer 40 000. Příběh o budoucnosti lidstva tu má podobu antické tragédie roztažené přes miliony hvězd. Vypráví o tom, jak největší sen o osvícení, rozumu a svobodě skončil v nejtemnější totalitní noční můře, jakou si lze představit.
 
@@ -29,7 +29,7 @@ Dávno předtím, než na Zemi z prachu povstal první člověk, před šedesát
 
 Na okraji galaxie, pod spalující září umírajícího slunce, však žila jiná rasa: Necrontyři. Jejich životy byly krátké, bolestivé a prožrané radiační rakovinou z jejich hvězdy. Když potkali nesmrtelné Prastaré, prosili je o tajemství věčného života. Prastaří však ze strachu o rovnováhu vesmíru odmítli.
 
-V srdcích Necrontyrů se zrodila spalující hořkost. Ve své touze po pomstě objevili bytosti staré jako samotný vesmír: C'tan, Hvězdné bohy, energetické upíry pasoucí se na umírajících sluncích. C'tan nabídli Necrontyrům dar, který jim Prastaří odepřeli: nesmrtelnost. Byla to však ďábelská past. C'tan postavili obří biotransferové pece, do nichž napochodoval celý národ Necrontyrů. Jejich trpící maso shořelo na prach, C'tan zhltli jejich duše jako delikatesu a mysli Necrontyrů uzamkli do tichých kostlivých těl z živoucího kovu. Zrodili se Nekroni (Necrons), bezduší, nesmrtelní otroci.
+V srdcích Necrontyrů se zrodila spalující hořkost. Ve své touze po pomstě objevili bytosti staré jako samotný vesmír: C'tan, Hvězdné bohy, energetické upíry pasoucí se na umírajících sluncích. C'tan nabídli Necrontyrům dar, který jim Prastaří odepřeli: nesmrtelnost. Byla to však ďábelská past. C'tan postavili obří biotransferové pece, do nichž napochodoval celý národ Necrontyrů. Jejich trpící maso shořelo na prach, C'tan zhltli jejich duše jako delikatesu a mysli Necrontyrů uzamkli do tichých kostlivých těl ze živoucího kovu. Zrodili se Nekroni (Necrons), bezduší, nesmrtelní otroci.
 
 Vypukla Válka v Nebesích, konflikt tak děsivý, že hvězdy zhasínaly jako sfouknuté svíčky. Prastaří, zatlačení do kouta nemilosrdnými legiemi Nekronů, stvořili genetickým inženýrstvím rasy válečníků, které měly bojovat za ně: vznešené a psychicky nadané Aeldari (Eldary) a brutální, spórami se množící biologickou zbraň Krorky (z nichž později zdegenerovali dnešní Orkové).
 
@@ -348,7 +348,7 @@ Tvůrci z Games Workshopu záměrně udržují v základech světa několik obř
 
 **Gotický maximalismus a prostor jako katedrála:** Architektura je přímým nositelem příběhu. Vesmírné lodě nejsou sterilní sci-fi plavidla jako v Mass Effectu, ale deset kilometrů dlouhé létající gotické katedrály, v jejichž podpalubí tisíce zotročených nevolníků ručně na řetězech nabíjejí makroděla velikosti paneláků. Prostor okamžitě komunikuje úpadek vědy v náboženský rituál.
 
-**Dehumanizace skrze jazyk a tělo:** Příběh pracuje s šokující normalizací hrůzy. Ve světě 40K nejsou žádné počítače (protože AI je zakázaná); místo nich slouží jako výpočetní jednotky, otevírače dveří či dětské hračky Servitoři (lobotomizovaní trestanci a kloni s kusy stroje naroubovanými přímo do živého mozku) nebo létající lidské lebky (Servo-skulls).
+**Dehumanizace skrze jazyk a tělo:** Příběh pracuje se šokující normalizací hrůzy. Ve světě 40K nejsou žádné počítače (protože AI je zakázaná); místo nich slouží jako výpočetní jednotky, otevírače dveří či dětské hračky Servitoři (lobotomizovaní trestanci a kloni s kusy stroje naroubovanými přímo do živého mozku) nebo létající lidské lebky (Servo-skulls).
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
@@ -360,7 +360,7 @@ Rozsah a komerční povaha Warhammeru 40 000 s sebou nesou specifické narativn�
 
 **Nafouknutí Horova kacířství a rozmělnění mýtu:** Původně mělo být Horovo kacířství jen záhadnou mytologickou minulostí zahalenou v mlze věků. Knižní série od Black Library se však kvůli obřímu prodejnímu úspěchu natáhla na 54 číslovaných svazků (plus desítku knih Obléhání Terry). Tím, že autoři vysvětlili každý detail, každou hádku Primarchů a zavedli desítky zbytečných podzápletek (např. tajnou organizaci Cabalu a přehnané množství nesmrtelných Perpetualů), ztratila dávná minulost svou mýtickou tajemnost.
 
-**„Grimderp“ (Když temnota přeroste v absurditu) a matoucí čísla:** Snaha některých autorů trumfnout se v tom, jak moc je svět krutý, občas vede k nechtěné parodii (komunitou přezdívané Grimderp), například k popisům, kdy elitní Šedí rytíři povraždí své vlastní spojenkyně ze Sester bitvy jen proto, aby si jejich „čistou krví“ pomazali zbroj proti démonům. Stejně tak autoři pověstně nezvládají měřítko čísel: planetární války o celé světy s miliardami obyvatel jsou v knihách často vybojovány armádami, které mají menší počet vojáků než jedna bitva u Stalingradu ve druhé světové válce.
+**„Grimderp“ (Když temnota přeroste v absurditu) a matoucí čísla:** Snaha některých autorů trumfnout se v tom, jak moc je svět krutý, občas vede k nechtěné parodii, kterou komunita přezdívá Grimderp. Příkladem jsou popisy, kdy elitní Šedí rytíři povraždí své vlastní spojenkyně ze Sester bitvy jen proto, aby si jejich „čistou krví“ pomazali zbroj proti démonům. Stejně tak autoři pověstně nezvládají měřítko čísel: planetární války o celé světy s miliardami obyvatel jsou v knihách často vybojovány armádami, které mají menší počet vojáků než jedna bitva u Stalingradu ve druhé světové válce.
 
 ## Zdroje a literatura
 

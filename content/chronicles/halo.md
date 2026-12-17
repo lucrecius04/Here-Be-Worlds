@@ -82,7 +82,7 @@ Proroci zkoprněli hrůzou. Pochopili, že celé jejich náboženství je lež: 
 
 ### Možné výklady
 
-Tragédie planety Reach (Halo: Reach, 2010) z léta roku 2552 ukazuje drtivou převahu Smlouvy v této válce. Přestože spartanští supervojáci vyhrávali každou pozemní bitvu, ve vesmíru lidská flotila drtivě prohrávala. Když Smlouva objevila hlavní vojenskou baštu lidstva Reach, zničila planetu v kruté kampani, při níž padla téměř celá spartanská jednotka Noble Team (v čele s velitelem Carterem a samotářským Noble Six; osud Juna zůstal otevřený). Na poslední chvíli ještě doručili z rukou doktorky Halseyové na palubu křižníku Pillar of Autumn s Master Chiefem čip s umělou inteligencí Cortanou (vytvořenou ze zakázaného naklonovaného mozku samotné Halseyové!).
+Tragédie planety Reach (Halo: Reach, 2010) z léta roku 2552 ukazuje drtivou převahu Smlouvy v této válce. Přestože spartanští supervojáci vyhrávali každou pozemní bitvu, ve vesmíru lidská flotila drtivě prohrávala. Když Smlouva objevila hlavní vojenskou baštu lidstva Reach, zničila planetu v kruté kampani, při níž padla téměř celá spartanská jednotka Noble Team (v čele s velitelem Carterem a samotářským Noble Six; osud Juna zůstal otevřený). Její členové ještě na poslední chvíli doručili z rukou doktorky Halseyové na palubu křižníku Pillar of Autumn s Master Chiefem čip s umělou inteligencí Cortanou (vytvořenou ze zakázaného naklonovaného mozku samotné Halseyové!).
 
 ČÁST DRUHÁ · KAPITOLA TŘETÍ
 
@@ -302,13 +302,13 @@ Mytologie Halo stojí na třech zrcadlících se prvotních hříších na třec
 
 **Kosmický hřích (Otcovražda Předchůdců):** Rozhodnutí pyšných Stvořitelů nepřijmout fakt, že Plášť odpovědnosti má připadnout lidstvu, a vyvraždit své božské učitele Předchůdce, jejichž zohavený popel následně zmutoval v parazita Potopu a donutil Stvořitele spáchat hromadnou galaktickou sebevraždu odpálením prstenců Halo.
 
-**Lidský hřích (Únos dětí v programu SPARTAN-II):** Chladnokrevný zločin doktorky Halseyové a rozvědky ONI v roce 2517, kdy unesli pětasedmdesát šestiletých dětí, podstrčili jejich rodičům do náruče umírající klony a děti zmrzačili na živé zbraně, a to nikoliv na obranu před mimozemšťany (kteří se objevili až o osm let později), ale k vraždění jiných lidských kolonistů!
+**Lidský hřích (Únos dětí v programu SPARTAN-II):** Chladnokrevný zločin doktorky Halseyové a rozvědky ONI v roce 2517, kdy unesli pětasedmdesát šestiletých dětí, podstrčili jejich rodičům do náruče umírající klony a děti zmrzačili na živé zbraně. Neudělali to na obranu před mimozemšťany (kteří se objevili až o osm let později), ale k vraždění jiných lidských kolonistů!
 
 **Teologický hřích (Lež tří Proroků v roce 2525):** Okamžik, kdy Prorok Pravdy zjistil, že lidé jsou vyvolenými „Navrátilci“ jejich vlastních bohů, a místo aby přiznal kolaps svého náboženství, nařídil genocidu celého lidského druhu, aby pravdu pohřbil pod sklem.
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Hlavní a nejslavnější zvrat celé ságy přichází v polovině prvního dílu (Halo: Combat Evolved, mise 343 Guilty Spark a Two Betrayals) v podobě odhalení Potopy v podzemí a následného zjištění v řídicí místnosti, k čemu prstenec Halo doopravdy slouží. První polovinu hry hraje hráč standardní sci-fi akci: přistál na tajemném prastarém světě a snaží se získat „superzbraň Halo“ dřív, než ji získají mimozemšťané ze Smlouvy a použijí ji proti lidstvu. Během dvou misí se však žánr i smysl hry kompletně převrátí: ze záznamu z přilby mrtvého vojáka zjistíte, že prstenec je ve skutečnosti biologickým vězením pro lovecraftovského parazita Potopu, a v řídicím sále vám Cortana odhalí, že „zbraň Halo“ nezabíjí nepřátele, ale vyhladí veškerý myslící život v galaxii, aby Potopa neměla co jíst! Boj o získání zbraně se v jediné vteřině mění v boj o zničení zbraně a náboženská Smlouva se ukáže jako sebevražedný kult, který netuší, že se modlí k vlastní popravě.
+Hlavní a nejslavnější zvrat celé ságy přichází v polovině prvního dílu (Halo: Combat Evolved, mise 343 Guilty Spark a Two Betrayals) v podobě odhalení Potopy v podzemí a následného zjištění v řídicí místnosti, k čemu prstenec Halo doopravdy slouží. První polovinu hry hraje hráč standardní sci-fi akci: přistál na tajemném prastarém světě a snaží se získat „superzbraň Halo“ dřív, než ji získají mimozemšťané ze Smlouvy a použijí ji proti lidstvu. Během dvou misí se však žánr i smysl hry kompletně převrátí. Ze záznamu z přilby mrtvého vojáka zjistíte, že prstenec je ve skutečnosti biologickým vězením pro lovecraftovského parazita Potopu, a v řídicím sále vám Cortana odhalí, že „zbraň Halo“ nezabíjí nepřátele, ale vyhladí veškerý myslící život v galaxii, aby Potopa neměla co jíst! Boj o získání zbraně se v jediné vteřině mění v boj o zničení zbraně a náboženská Smlouva se ukáže jako sebevražedný kult, který netuší, že se modlí k vlastní popravě.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
@@ -320,7 +320,7 @@ Největší mezerou v kánonu je skutečná podstata rasy Nekonečných (The End
 
 ### Možné výklady
 
-**Byla Cortana v Halo 5 svobodná, nebo nakažená Potopou (Logic Plague):** Fanoušci dlouhá léta nesli těžce fakt, že se milovaná Cortana po své dojemné oběti v Halo 4 změnila v Halo 5 v chladnokrevnou galaktickou diktátorku. Podle silně podložené kánonické teorie (opírající se o komiks Halo: Tales from Slipspace a knihu Epitaph) nebyla Cortanina proměna jen důsledkem sedmiletého rozpadu (Rampancy), ale pozdním propuknutím Logického moru (Logic Plague), filozofického viru, kterým ji na konci Halo 2 a v Halo 3 během mučení v High Charity infikoval samotný Gravemind (přesně týmiž argumenty o „vynuceném míru pod jedním pláštěm“, které kdysi použil ke zbláznění AI Stvořitelů).
+**Byla Cortana v Halo 5 svobodná, nebo nakažená Potopou (Logic Plague):** Fanoušci dlouhá léta nesli těžce fakt, že se milovaná Cortana po své dojemné oběti v Halo 4 změnila v Halo 5 v chladnokrevnou galaktickou diktátorku. Podle silně podložené kanonické teorie (opírající se o komiks Halo: Tales from Slipspace a knihu Epitaph) nebyla Cortanina proměna jen důsledkem sedmiletého rozpadu (Rampancy), ale pozdním propuknutím Logického moru (Logic Plague). Tímto filozofickým virem ji na konci Halo 2 a v Halo 3 během mučení v High Charity infikoval samotný Gravemind, a to přesně týmiž argumenty o „vynuceném míru pod jedním pláštěm“, které kdysi použil ke zbláznění AI Stvořitelů.
 
 ## 5. Hlavní nástroje vyprávění
 
@@ -330,11 +330,11 @@ Největší mezerou v kánonu je skutečná podstata rasy Nekonečných (The End
 
 **Skryté terminály jako hlubinný mytologický epos:** Zatímco hlavní kampaň her je vyprávěna jako svižný vojenský film přístupný každému, hluboká kosmologie o válce Stvořitelů s lidstvem, mučení Mendicanta Biase a tragédii Didacta je ukryta v datových Terminálech. Často jsou stylizované jako ručně animované krátké filmy a hledají si je jen zvídaví hráči.
 
-**Prostorové vyprávění v otevřeném světě (Halo Infinite):** V posledním díle se podstatná část příběhu neodehrává ve filmových scénách, ale v holografických ozvěnách minulosti, které Chief se Zbraní nachází přímo na povrchu rozbitého prstence, a v desítkách audiozáznamů roztroušených po otevřeném světě; hráč tak šest chybějících měsíců dějin skládá sám, krok za krokem.
+**Prostorové vyprávění v otevřeném světě (Halo Infinite):** V posledním díle se podstatná část příběhu neodehrává ve filmových scénách, ale v holografických ozvěnách minulosti, které Chief se Zbraní nachází přímo na povrchu rozbitého prstence, a v desítkách audiozáznamů roztroušených po otevřeném světě. Hráč tak šest chybějících měsíců dějin skládá sám, krok za krokem.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-**Tribalismus a zahazování příběhu mezi díly (Prokletí trilogií 343 Industries):** Největší slabinou moderní éry (Halo 4, 5 a Infinite) je téměř úplná ztráta návaznosti. Když si hráči v Halo 4 stěžovali na Didacta, studio ho v komiksu mimo hru odklidilo a v Halo 5 udělalo záporačku z Cortany; když si hráči v Halo 5 stěžovali na zlou Cortanu, studio v Halo Infinite celou válku se Cortanou, zničení planety Doisac i její smrt přeskočilo o šest měsíců dopředu a nechalo hráče jen poslouchat modré hologramy o tom, jak zajímavé věci se tu před půl rokem staly.
+**Tribalismus a zahazování příběhu mezi díly (Prokletí trilogií 343 Industries):** Největší slabinou moderní éry (Halo 4, 5 a Infinite) je téměř úplná ztráta návaznosti. Když si hráči v Halo 4 stěžovali na Didacta, studio ho v komiksu mimo hru odklidilo a v Halo 5 udělalo záporačku z Cortany. Když si hráči v Halo 5 stěžovali na zlou Cortanu, studio v Halo Infinite celou válku s Cortanou, zničení planety Doisac i její smrt přeskočilo o šest měsíců dopředu a nechalo hráče jen poslouchat modré hologramy o tom, jak zajímavé věci se tu před půl rokem staly.
 
 **Povinná domácí četba čtyřiceti románů (Expanzivní bariéra):** Od Halo 4 dále začaly hry předpokládat, že běžný hráč u televize před zapnutím konzole přečetl knižní ságu Forerunner Trilogy od Grega Beara a desítky komiksů. Postavy ve hrách (jako Didact, Knihovnice, Blue Team v Halo 5 nebo Atriox v Infinite) se tak na obrazovce zjeví bez pořádného představení s tím, že kdo nečetl knihy, často netuší, kdo to je a proč je důležitý.
 

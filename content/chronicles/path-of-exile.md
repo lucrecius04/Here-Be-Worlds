@@ -64,7 +64,7 @@ O čtyři sta let později založili tito potomci Azmerů pod vedením císaře 
 
 Slib však vydržel jen do chvíle, než kolem roku 1300 V. I. nastoupil na trůn císař Chitus Perandus a jeho vrchní vědec Malachai. Malachai zopakoval Doryaniho pýchu v průmyslovém měřítku: v dolech pod horou Vysoká brána odhalil samotné masité tělo Bestie a začal z něj těžit drahokamy po tunách. Jeho nejvýznamnějším (a nejzrůdnějším) vynálezem byla Thaumaturgická implantace, tedy zjištění, že pokud se surový drahokam Bestie nevykládá do prstenů, ale chirurgicky se zatluče přímo do živého lidského masa a páteře, vznikne z člověka nesmrtelný nadčlověk, Thaumaturg (jako byli Malachaiovi tři učedníci Shavronne, Maligaro a Doedre či obří popravčí Brutus).
 
-Rostoucí zvrhlost šlechty vyvolala v roce 1333 V. I. Povstání čistoty (Purity Rebellion). Pod vedením zbožného vysokého templáře Volla z Thebru povstali utlačovaní občané společně s otroky Karui (vedenými králem Kaomem) a Marakethy (vedenými slepou bojovnicí Deshret), dobyli Sarn a císaře Chituse zabili. Když však čerstvě korunovaný císař Voll vjel do dolů pod Vysokou bránou, aby nechal vyplenit Malachaiovu laboratoř a démonické drahokamy zničit, vyšel mu vstříc spoutaný Malachai s šokující nabídkou. Tvrdil, že sestavil v nitru Bestie Přístroj vytržení (The Rapture Device), který dokáže jedním stisknutím Bestii navždy zabít a očistit svět od veškeré korupce.
+Rostoucí zvrhlost šlechty vyvolala v roce 1333 V. I. Povstání čistoty (Purity Rebellion). Pod vedením zbožného vysokého templáře Volla z Thebru povstali utlačovaní občané společně s otroky Karui (vedenými králem Kaomem) a Marakethy (vedenými slepou bojovnicí Deshret), dobyli Sarn a císaře Chituse zabili. Když však čerstvě korunovaný císař Voll vjel do dolů pod Vysokou bránou, aby nechal vyplenit Malachaiovu laboratoř a démonické drahokamy zničit, vyšel mu vstříc spoutaný Malachai se šokující nabídkou. Tvrdil, že sestavil v nitru Bestie Přístroj vytržení (The Rapture Device), který dokáže jedním stisknutím Bestii navždy zabít a očistit svět od veškeré korupce.
 
 Zbožný Voll Malachaiovi naivně uvěřil a nechal ho stroj spustit.
 
@@ -157,7 +157,7 @@ Semeno zkázy (The Seed of Corruption) je pozůstatkem Bestie, kterou Vyhnanec p
 
 Semeno se však dostalo do rukou hraběnky Orianny. Protože mladá Bestie je zpočátku jen poddajným zrcadlem emocí svého okolí, nakrmila ji Orianna lidskou bolestí, strachem a krví. Mládě Bestie zmutovalo do mobilní, vše pohlcující apokalypsy známé jako Zkáza (The Corruption), kterou hraběnka s pomocí oživeného krále Faridunů Jamanry a jeho obřího pouštního kolosu veze napříč pouští Vastiri směrem k prastarým ruinám Vaalů, aby ji vykrmila obětmi a přetvořila svět k obrazu svému.
 
-Vyhnanec s Hříchem po boku pronásleduje Orianninu karavanu napříč písky Vastiri, kde čelí zkorumpovaným klanům Marakethů a zradě uvnitř karavany Ardura. Plaví se po vlnách k roztroušenému souostroví Ngamakanui, domovu kmenů Karui, kde z moře a sopek vstávají zkažené ozvěny prastarých předků, a sestupuje do hlubin džungle, kde poslední zbytky civilizace Vaalů a přeživší divotvůrci odhalují dávná tajemství krve a času. Musí zastavit růst nové Bestie dřív, než její plné dospění vymaže z Wraeclastu poslední zbytek svobodné vůle. Příběh předběžného přístupu zatím končí čtvrtým dějstvím na souostroví Ngamakanui (rozšíření The Third Edict, srpen 2025); plná verze Path of Exile 2 má vyjít 11. prosince 2026 jako hra zdarma (free-to-play) a doplnit kampaň o poslední dvě dějství.
+Vyhnanec s Hříchem po boku pronásleduje Orianninu karavanu napříč písky Vastiri, kde čelí zkorumpovaným klanům Marakethů a zradě uvnitř karavany Ardura. Plaví se po vlnách k roztroušenému souostroví Ngamakanui, domovu kmenů Karui, kde z moře a sopek vstávají zkažené ozvěny prastarých předků, a sestupuje do hlubin džungle, kde poslední zbytky civilizace Vaalů a přeživší divotvůrci odhalují dávná tajemství krve a času. Vyhnanec musí zastavit růst nové Bestie dřív, než její plné dospění vymaže z Wraeclastu poslední zbytek svobodné vůle. Příběh předběžného přístupu zatím končí čtvrtým dějstvím na souostroví Ngamakanui (rozšíření The Third Edict, srpen 2025); plná verze Path of Exile 2 má vyjít 11. prosince 2026 jako hra zdarma (free-to-play) a doplnit kampaň o poslední dvě dějství.
 
 ## Přílohy
 
@@ -274,7 +274,7 @@ Největší mezerou celého univerza je identita prastarého Chaosu (Trialmaster
 
 ### Možné výklady
 
-**Hierarchie kosmických predátorů (Jsme jen mraveniště):** Bytosti, které hráči s obrovským vypětím v Atlasu porážejí (jako Starší, Sežehující exarcha či Požírač světů), nejsou nejvyššími bohy vesmíru. Jak odhalují texty kolem postavy Maven, samotná Maven je v měřítku kosmu jen malým „batoletem“, které si hraje s našimi světy jako s chrastítkem, zatímco Exarcha a Požírač jsou jen řadoví pěšáci mnohem strašnějších kosmických entit (The Tangle, The Cleansing Fire, The Decay), které k Wraeclastu teprve pomalu otáčejí zrak.
+**Hierarchie kosmických predátorů (Jsme jen mraveniště):** Bytosti, které hráči s obrovským vypětím v Atlasu porážejí (jako Starší, Sežehující exarcha či Požírač světů), nejsou nejvyššími bohy vesmíru. Jak odhalují texty kolem postavy Maven, samotná Maven je v měřítku kosmu jen malým „batoletem“, které si hraje s našimi světy jako s chrastítkem. Exarcha a Požírač jsou zase jen řadoví pěšáci mnohem strašnějších kosmických entit (The Tangle, The Cleansing Fire, The Decay), které k Wraeclastu teprve pomalu otáčejí zrak.
 
 ### Možné výklady
 
@@ -296,11 +296,11 @@ Největší mezerou celého univerza je identita prastarého Chaosu (Trialmaster
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-**Naprosté válcování příběhu rychlostí hratelnosti („Zoom-zoom meta“):** Největším nepřítelem vyprávění v Path of Exile je samotný žánr akčního RPG. Protože hra odměňuje rychlost zabíjení a efektivitu, devadesát devět procent hráčů zběsile odklikává dialogová okna bez přečtení jediného řádku a sprintuje mapami k další truhle s kořistí, takže o tom, že hra má vůbec nějaký propracovaný příběh o Hříchu, Bestii a Zaně, se většina komunity dozví až ze souhrnných videí vykladačů (jako je KittenCatNoodle).
+**Naprosté válcování příběhu rychlostí hratelnosti („Zoom-zoom meta“):** Největším nepřítelem vyprávění v Path of Exile je samotný žánr akčního RPG. Hra odměňuje rychlost zabíjení a efektivitu, a tak devadesát devět procent hráčů zběsile odklikává dialogová okna bez přečtení jediného řádku a sprintuje mapami k další truhle s kořistí. O tom, že hra má vůbec nějaký propracovaný příběh o Hříchu, Bestii a Zaně, se většina komunity dozví až ze souhrnných videí vykladačů (jako je KittenCatNoodle).
 
 **Odstraňování kapitol příběhu z hry kvůli sezónním ligám (FOMO v loru):** Protože je Path of Exile živá online hra vyvíjená v tříměsíčních sezónách (Ligách), dochází k tomu, že celé obří kapitoly hlavního příběhu jsou po několika letech z hry natrvalo odstraněny a nahrazeny novými. Hráč, který hru zapne dnes, tak už ve hře nikdy nezažije původní příběh o válce Tvůrce se Starším ani tragédii Siruse a pěti Dobyvatelů, protože byla nahrazena linkou s Maven. V příběhu tak zeje obří díra, kterou nelze dohrát.
 
-**Nevýraznost vlastního hrdiny v prvním díle:** Zatímco svět kolem něj (Dominus, Malachai, Izaro, Hřích, Zana) je napsán a nadabován špičkově, samotný Vyhnanec má v druhé polovině prvního dílu (od V. do X. dějství) z produkčních důvodů zcela vypnutý hlasový komentář k událostem, takže poté, co omylem vypustí na svět hladové bohy a vyvraždí půlku kontinentu, na to neřekne ani jediné slovo. (Což výrazně napravil až druhý díl s plně namluvenými reakcemi postav).
+**Nevýraznost vlastního hrdiny v prvním díle:** Svět kolem něj (Dominus, Malachai, Izaro, Hřích, Zana) je napsán a nadabován špičkově, ale samotný Vyhnanec má v druhé polovině prvního dílu (od V. do X. dějství) z produkčních důvodů zcela vypnutý hlasový komentář k událostem. Poté, co omylem vypustí na svět hladové bohy a vyvraždí půlku kontinentu, na to proto neřekne ani jediné slovo. (Což výrazně napravil až druhý díl s plně namluvenými reakcemi postav).
 
 ## Zdroje a literatura
 

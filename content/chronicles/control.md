@@ -69,7 +69,7 @@ Postava údržbáře Ahtiho, který se volně prochází nejstřeženějšími s
 
 *„Nejhorší špion není ten, kterého si nepřítel koupí penězi, ale ten, kterému šeptá do ucha, že mu chtějí sebrat křeslo.“*
 
-Když Jesse v roce 2019 vstoupí do Nejstaršího domu, je celý komplex neprodyšně uzavřen v nouzové karanténě. Příčinou není porucha, ale Zvuk (The Hiss), agresivní, nehmotná rezonanční bytost z cizí dimenze, která pronikla do budovy, ovládla mysli tisíců agentů a změnila chodby v surrealistické peklo zalité rudým světlem. Lidé nakažení Zvukem levitují v řadách pod stropy kanceláří a jako lidské ampliony v transu dokola odříkávají nesmyslnou dadaistickou mantru („Jsi červ skrz čas. Hromová píseň tě pokřiví...“), dokud se při přiblížení vetřelce nepromění v zmutované zabijáky.
+Když Jesse v roce 2019 vstoupí do Nejstaršího domu, je celý komplex neprodyšně uzavřen v nouzové karanténě. Příčinou není porucha, ale Zvuk (The Hiss), agresivní, nehmotná rezonanční bytost z cizí dimenze, která pronikla do budovy, ovládla mysli tisíců agentů a změnila chodby v surrealistické peklo zalité rudým světlem. Lidé nakažení Zvukem levitují v řadách pod stropy kanceláří a jako lidské ampliony v transu dokola odříkávají nesmyslnou dadaistickou mantru („Jsi červ skrz čas. Hromová píseň tě pokřiví...“), dokud se při přiblížení vetřelce nepromění ve zmutované zabijáky.
 
 Jak se nová Ředitelka Jesse probíjí skrze Exekutivní sektor, Údržbu, Výzkum a Věznici, učí se ze záznamů, jak k této katastrofě došlo. Po zabavení diaprojektoru v Ordinary totiž ředitel Trench s doktorem Darlingem zahájili tajné výpravy do jediného nepoškozeného diapozitivu, který z ohně zbyl: do světa s označením Sklíčko-36 (Slidescape-36).
 
@@ -245,7 +245,7 @@ Největší mezerou v příběhu je otázka, nakolik jsou Jesse Fadenová a jej�
 
 ### Možné výklady
 
-**Doslovný kánonický výklad:** Jesse a Dylan jsou skuteční biologičtí sourozenci a odkazy na jediné jméno jsou pouze projevem toho, jak se v Dylanově mysli po nakažení Zvukem slévají paralelní dimenze z mnohovesmíru (o nichž otevřeně mluví ve svých snech o panu Doorovi).
+**Doslovný kanonický výklad:** Jesse a Dylan jsou skuteční biologičtí sourozenci a odkazy na jediné jméno jsou pouze projevem toho, jak se v Dylanově mysli po nakažení Zvukem slévají paralelní dimenze z mnohovesmíru (o nichž otevřeně mluví ve svých snech o panu Doorovi).
 
 ## 5. Hlavní nástroje vyprávění
 
@@ -257,7 +257,7 @@ Největší mezerou v příběhu je otázka, nakolik jsou Jesse Fadenová a jej�
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-**Antiklimaktický závěr základní hry:** Zatímco sekvence v labyrintu Popelníku a následná kancelářská halucinace patří k vrcholům moderního herního vyprávění, samotný závěrečný boj v Astrální sféře nepředstavuje žádného výjimečného bosse, ale jen arénu s běžnými řadovými nepřáteli, po níž příběh náhle skončí bez velké dramatické konfrontace s Dylanem (což částečně napravila až obě příběhová rozšíření).
+**Antiklimaktický závěr základní hry:** Sekvence v labyrintu Popelníku a následná kancelářská halucinace patří k vrcholům moderního herního vyprávění. Samotný závěrečný boj v Astrální sféře však nepředstavuje žádného výjimečného bosse, ale jen arénu s běžnými řadovými nepřáteli, po níž příběh náhle skončí bez velké dramatické konfrontace s Dylanem (což částečně napravila až obě příběhová rozšíření).
 
 **Zahlcení textem narušující tempo:** V druhé polovině hry naráží hráč v každé kanceláři na tři až čtyři složky s dokumenty, zvukové nahrávky a videa současně; pokud chce pochopit plnou hloubku světa, musí neustále zastavovat akční hratelnost a trávit desítky minut čtením v menu.
 

@@ -134,7 +134,7 @@ Nejhlubší spojnicí mezi Hades I a Hades II je proměna vztahu bohů k obyčej
 
 ---
 
-Když studio Supergiant Games (proslulé už dříve atmosférickými klenoty Bastion, Transistor a Pyre) vydalo v září 2020 po dvou letech předběžného přístupu plnou verzi prvního dílu Hades, přepsalo dějiny nezávislých her. Titul s více než třemi sty tisíci slovy namluvených dialogů se stal celosvětovou senzací: posbíral desítky ocenění pro Hru roku (včetně cen BAFTA a DICE) a jako vůbec první videohra v historii získal v roce 2021 prestižní literární cenu Hugo v jednorázově vypsané zvláštní kategorii pro videohry. Ručně kreslené portréty postav od výtvarnice Jen Zee a kytarově-elektronický soundtrack Darrena Korba a zpěvačky Ashley Barrettové proměnily starověké mýty v živý popkulturní fenomén.
+Když studio Supergiant Games (proslulé už dříve atmosférickými klenoty Bastion, Transistor a Pyre) vydalo v září 2020 po dvou letech předběžného přístupu plnou verzi prvního dílu Hades, přepsalo dějiny nezávislých her. Titul s více než třemi sty tisíci slovy namluvených dialogů se stal celosvětovým úspěchem: posbíral desítky ocenění pro Hru roku (včetně cen BAFTA a DICE) a jako vůbec první videohra v historii získal v roce 2021 prestižní literární cenu Hugo v jednorázově vypsané zvláštní kategorii pro videohry. Ručně kreslené portréty postav od výtvarnice Jen Zee a kytarově-elektronický soundtrack Darrena Korba a zpěvačky Ashley Barrettové proměnily starověké mýty v živý popkulturní fenomén.
 
 Hades II je první pokračování, které studio kdy vytvořilo. Hra vstoupila do předběžného přístupu v květnu 2024 a už v testovací verzi nabídla mimořádně rozsáhlý obsah. Po roce a půl intenzivního ladění ve spolupráci s komunitou vyšla 25. září 2025 plná verze 1.0 pro PC (společně s konzolovou premiérou na zařízeních Nintendo Switch a Nintendo Switch 2). O měsíc později, 31. října 2025, studio na podnět hráčů vydalo velkou aktualizaci rozšiřující a prohlubující závěrečné scény s Chronem a Zagreem.
 
@@ -219,7 +219,7 @@ Dokáže rozvrácená rodina, zatížená staletími pýchy, tajemství a mezige
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
-Svět stojí na dvojím mezigeneračním prvotním hříchu. Starším, kosmickým hříchem (který naplno vybuchne v Hades II) bylo svržení a rozsekání Titána Chrona jeho vlastními dětmi a následné přivlastnění si světa Olympany, kteří zapomněli, že násilí plodí další násilí. Mladším, intimním hříchem, jenž pohání Hades I, byl Diův bezohledný „dar“ (předání Persefony Hádovi bez vědomí Démétér) a následný Hádův strach z pravdy: místo aby Hádes čelil hněvu bohyně Démétér a přiznal, co se stalo, obestřel celý svůj dům sítí lží, nechal Persefonu odejít v domnění, že její syn zemřel, a vůči oživenému Zagreovi předstíral celoživotní pohrdání.
+Svět stojí na dvojím mezigeneračním prvotním hříchu. Starším, kosmickým hříchem (který naplno vybuchne v Hades II) bylo svržení a rozsekání Titána Chrona jeho vlastními dětmi a následné přivlastnění si světa Olympany, kteří zapomněli, že násilí plodí další násilí. Mladším, intimním hříchem, jenž pohání Hades I, byl Diův bezohledný „dar“ (předání Persefony Hádovi bez vědomí Démétér) a následný Hádův strach z pravdy. Místo aby Hádes čelil hněvu bohyně Démétér a přiznal, co se stalo, obestřel celý svůj dům sítí lží, nechal Persefonu odejít v domnění, že její syn zemřel, a vůči oživenému Zagreovi předstíral celoživotní pohrdání.
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
@@ -243,15 +243,15 @@ Největší mezerou celého univerza je skutečný úmysl tří Moir (Sudiček) 
 
 **Kontextuální prioritní databáze dialogů:** Hra obsahuje desítky tisíc namluvených replik a řídí je algoritmus. Pamatuje si každou zbraň, každého bosse, který vás zabil, i každé požehnání v kapse. Postavy tak přirozeně komentují přesně to, co jste před minutou zažili.
 
-**Hudební vyprávění (Audio-narrative):** Zpěv v podsvětí patří přímo postavám ve světě (Orfeus, Eurydika, v 2. díle trio mořských sirén Scylla and the Sirens, které během souboje zpívají rockovou píseň vysmívající se přímo Melinoë, přičemž utichnutí kytary či bicích v písni závisí na tom, kterou ze členek kapely v boji zrovna omráčíte).
+**Hudební vyprávění (Audio-narrative):** Zpěv v podsvětí patří přímo postavám ve světě (Orfeus, Eurydika, v 2. díle trio mořských sirén Scylla and the Sirens, které během souboje zpívají rockovou píseň vysmívající se přímo Melinoë). Utichnutí kytary či bicích v písni přitom závisí na tom, kterou ze členek kapely v boji zrovna omráčíte.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
 **Rozpor mezi hratelností a příběhem po epilogu (Post-game dissonance):** Aby studio zdůvodnilo, proč může hráč hrát dál i po definitivním vyřešení příběhu, uchyluje se v obou dílech k poněkud krkolomným berličkám. V jedničce se ze Zagrea stane „inspektor bezpečnosti“, ve dvojce musí Melinoë likvidovat „časové ozvěny“ v paralelních snech, což po emocionálním vrcholu působí jako umělé šlapání vody.
 
-**Kontroverzní obrat v závěru Hades II:** Zatímco první díl měl komorní tón od počátku, druhý díl budoval čtyřicet hodin temnou atmosféru totální války, traumatu z ukradeného dětství a nesmiřitelné pomsty. Náhlé vyřešení konfliktu tím, že se krutý tyran Chronos během jedné scény díky pohledu do alternativní časové linie změní v kajícného, milujícího dědečka (což si 31. října 2025 vyžádalo dodatečný patch, v němž o milosti nově rozhoduje sama Melinoë a vysvětlující scény jsou rozšířené), část hráčů a kritiků vnímala jako příliš uspěchané a nezasloužené odpuštění.
+**Kontroverzní obrat v závěru Hades II:** Zatímco první díl měl komorní tón od počátku, druhý díl budoval čtyřicet hodin temnou atmosféru totální války, traumatu z ukradeného dětství a nesmiřitelné pomsty. Krutý tyran Chronos se během jedné scény díky pohledu do alternativní časové linie změní v kajícného, milujícího dědečka. Toto náhlé vyřešení konfliktu (které si 31. října 2025 vyžádalo dodatečný patch, v němž o milosti nově rozhoduje sama Melinoë a vysvětlující scény jsou rozšířené) část hráčů a kritiků vnímala jako příliš uspěchané a nezasloužené odpuštění.
 
-**Závislost příběhu na náhodě (RNG v dialozích):** Protože postavy mohou při každém návratu do základny pronést jen jednu hlavní promluvu z dlouhé fronty událostí, stane se, že dokončení vedlejšího úkolu (např. osvobození Sisyfa nebo spojení Achillea s Patroklem) trvá desítky hodin jen proto, že dotyčná postava v rozhovoru zrovna upřednostnila poznámku o rybaření nebo o poslední zbrani.
+**Závislost příběhu na náhodě (RNG v dialozích):** Postavy mohou při každém návratu do základny pronést jen jednu hlavní promluvu z dlouhé fronty událostí. Stane se proto, že dokončení vedlejšího úkolu (např. osvobození Sisyfa nebo spojení Achillea s Patroklem) trvá desítky hodin jen kvůli tomu, že dotyčná postava v rozhovoru zrovna upřednostnila poznámku o rybaření nebo o poslední zbrani.
 
 ## Zdroje a literatura
 

@@ -260,13 +260,13 @@ Největší mezerou po skončení The Ancient Gods a vydání prequelu The Dark 
 
 ### Možné výklady
 
-**Teorie cyklického zrcadla (Slayer jako nový Davoth):** Protože v kánonu platí, že „Prvotní bytost (Primeval) může zabít pouze jiná Prvotní bytost“, a protože po Davothově smrti převzal veškerou jeho podstatu Slayer, stal se spící Slayer v sarkofágu novým Stvořitelem a potenciálním novým Temným pánem, jehož probuzení v budoucnu odstartuje nový cyklus stvoření.
+**Teorie cyklického zrcadla (Slayer jako nový Davoth):** V kánonu platí, že „Prvotní bytost (Primeval) může zabít pouze jiná Prvotní bytost“, a po Davothově smrti převzal veškerou jeho podstatu Slayer. Spící Slayer v sarkofágu se tak stal novým Stvořitelem a potenciálním novým Temným pánem, jehož probuzení v budoucnu odstartuje nový cyklus stvoření.
 
 ## 5. Hlavní nástroje vyprávění
 
 **Němý pohyb a řeč těla v pohledu první osoby:** Doom Slayer za tři hry pronese jediné slovo („Ne“), přesto patří k nejvýraznějším charakterům moderních her. Hugo Martin vypráví jeho povahu čistě skrze pohyb kamery a rukou: když Hayden v úvodu DOOM 2016 mluví o tom, že čerpání energie stálo za oběti, Slayer se v přímém přenosu podívá dolů na zohavenou mrtvolu dělníka na podlaze, zatne pěst tak, až mu zapraskají klouby v rukavici, a monitor odstrčí.
 
-**Inverzní horor (Hráč jako monstrum):** Zatímco většina akčních her buduje napětí tím, že dělá z nepřátel děsivou hrozbu pro hráče, DOOM obrací perspektivu naruby: z nalezených kamenných desek (Slayer’s Testaments), které s posvátnou hrůzou v hlase předčítá démonický vypravěč, a z panických hlášení vědců UAC zjišťujete, že vy jste oním neporazitelným bubákem z nočních můr, před kterým se třese celé Peklo.
+**Inverzní horor (Hráč jako monstrum):** Většina akčních her buduje napětí tím, že dělá z nepřátel děsivou hrozbu pro hráče. DOOM obrací perspektivu naruby: z nalezených kamenných desek (Slayer’s Testaments), které s posvátnou hrůzou v hlase předčítá démonický vypravěč, a z panických hlášení vědců UAC zjišťujete, že vy jste oním neporazitelným bubákem z nočních můr, před kterým se třese celé Peklo.
 
 **Satirické hologramy korporace UAC:** Kontrast k biblické vážnosti Pekla tvoří všudypřítomné reklamní hologramy korporace UAC na Marsu a na Zemi, které s jízlivým korporátním optimismem nabádají zaměstnance, aby „darovali krev démonickým rituálům“ a označovali démony politicky korektním termínem „smrtelně znevýhodnění občané“ (mortally challenged).
 

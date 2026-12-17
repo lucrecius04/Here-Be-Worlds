@@ -109,7 +109,7 @@ Když se však oba probijí do Císařského města, je již pozdě na běžnou 
 
 Dvě stě let po Martinově oběti, ve Čtvrtém věku, je Císařství jen stínem své někdejší slávy (The Elder Scrolls V: Skyrim). V mocenském vakuu po zániku dynastie Septimů povstal na jihozápadních ostrovech Summerset radikální elfský režim zvaný Aldmerské dominium, řízený supremacistickou frakcí Thalmor. Tito vznešení elfové (Altmerové) pohrdají lidmi a především nesnesou představu, že by se obyčejný člověk – Tiber Septim – mohl stát bohem Talosem. Po zničující Velké válce donutili oslabeného císaře Tita Medea II. podepsat potupný Bělozlatý konkordát, který pod trestem smrti zakázal uctívání Talose v celé říši.
 
-Tento zákaz rozvrátil severní provincii Skyrim, tradiční kolébku lidské říše. Hrdí Nordové se rozdělili do krvavé občanské války. Císařská legie pod velením generála Tullia se snaží udržet provincii v svazku s Říší, aby společně nabrali síly na další válku s elfy. Vzbouřenecké Bouřné hávy (Stormcloaks) vedené jarlem Ulfrikem Bouřným hávem bojují za plnou nezávislost a svobodu víry a svou neústupností nevědomky hrají přímo do karet intrikám Thalmoru.
+Tento zákaz rozvrátil severní provincii Skyrim, tradiční kolébku lidské říše. Hrdí Nordové se rozdělili do krvavé občanské války. Císařská legie pod velením generála Tullia se snaží udržet provincii ve svazku s Říší, aby společně nabrali síly na další válku s elfy. Vzbouřenecké Bouřné hávy (Stormcloaks) vedené jarlem Ulfrikem Bouřným hávem bojují za plnou nezávislost a svobodu víry a svou neústupností nevědomky hrají přímo do karet intrikám Thalmoru.
 
 Zrovna v okamžiku, kdy má být Ulfrik spolu s náhodným vězněm popraven v pohraniční pevnosti Helgen, snese se z oblohy černý stín a osadu srovná se zemí. Vrátil se Alduin, Požírač světů, prvorozený syn boha Akatoshe v podobě černého draka, jehož kosmickým úkolem je na konci každého časového cyklu (zvaného kalpa) doslova pozřet svět, aby se mohl zrodit nový. Dávní severští hrdinové Alduina nedokázali zabít, a tak ho pomocí prastarého Svitku (Elder Scroll) vystřelili proudem času do budoucnosti. Nyní se drak vynořil v přítomnosti a začal po celém Skyrimu křísit své padlé bratry z mohyl.
 
@@ -250,7 +250,7 @@ Mytologie Aurbisu stojí na dvojím prvotním hříchu zrady. Prvním, kosmický
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Nejsilnější zvraty ságy nespočívají v jednom odhalení, ale v dekonstrukci vyvolenosti v Morrowindu a změně hrdinovy role v Oblivionu. V Morrowindu jde hráč desítky hodin po stopách proroctví o znovuzrozeném hrdinovi Nerevarinovi, jen aby v rozhovorech s Dagothem Urem a Vivecem zjistil, že možná vůbec žádnou reinkarnací Nerevara není: Nerevarinem se nestal proto, že se jím narodil, ale proto, že císařské tajné služby a kmenové rituály pragmaticky splnil krok za krokem tak dlouho, až mu proroctví sedlo jako ušitý kabát. V Oblivionu pak zvrat leží v tom, že vy vůbec nejste hlavním hrdinou příběhu: vyvoleným spasitelem s dračí krví je nemanželský syn císaře Martin Septim, zatímco hráč je jen jeho osobním strážcem a svědkem, který se v závěrečné bitvě dívá ze země na to, jak se Martin promění v avatara boha Akatoshe a obětuje se.
+Nejsilnější zvraty ságy nespočívají v jednom odhalení, ale v dekonstrukci vyvolenosti v Morrowindu a změně hrdinovy role v Oblivionu. V Morrowindu jde hráč desítky hodin po stopách proroctví o znovuzrozeném hrdinovi Nerevarinovi, jen aby v rozhovorech s Dagothem Urem a Vivecem zjistil, že možná vůbec žádnou reinkarnací Nerevara není. Nerevarinem se nestal proto, že se jím narodil, ale proto, že císařské tajné služby a kmenové rituály pragmaticky splnil krok za krokem tak dlouho, až mu proroctví sedlo jako ušitý kabát. V Oblivionu pak zvrat leží v tom, že vy vůbec nejste hlavním hrdinou příběhu. Vyvoleným spasitelem s dračí krví je nemanželský syn císaře Martin Septim, zatímco hráč je jen jeho osobním strážcem a svědkem, který se v závěrečné bitvě dívá ze země na to, jak se Martin promění v avatara boha Akatoshe a obětuje se.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
@@ -262,17 +262,17 @@ Největší mezerou v kánonu jsou dvě záhady: náhlé zmizení celé rasy trp
 
 ### Možné výklady
 
-**Metanarativní výklad stavu CHIM:** Podle esoterických textů Michaela Kirkbridea (36 lekcí Vivecových) je celý vesmír Elder Scrolls pouze snem spící kosmické bytosti (Božské hlavy). Kdo si uvnitř snu uvědomí, že neexistuje a je jen snem, ten se buď z hrůzy okamžitě vypaří z reality (Zero-Sum), anebo v sobě najde tak obrovskou míru sebelásky a pýchy, že si navzdory této pravdě prosadí vlastní existenci, čímž dosáhne stavu CHIM (osvícení, které měli Vivec a Tiber Septim) a získá moc přepisovat svět jako lucidní spáč. Část komunity přitom vykládá CHIM jako uvědomění si postavy, že se nachází ve videohře a má přístup k vývojářské konzoli a modifikacím (Creation Kit).
+**Metanarativní výklad stavu CHIM:** Podle esoterických textů Michaela Kirkbridea (36 lekcí Vivecových) je celý vesmír Elder Scrolls pouze snem spící kosmické bytosti (Božské hlavy). Kdo si uvnitř snu uvědomí, že neexistuje a je jen snem, ten se buď z hrůzy okamžitě vypaří z reality (Zero-Sum), anebo v sobě najde tak obrovskou míru sebelásky a pýchy, že si navzdory této pravdě prosadí vlastní existenci. Tím dosáhne stavu CHIM (osvícení, které měli Vivec a Tiber Septim) a získá moc přepisovat svět jako lucidní spáč. Část komunity přitom vykládá CHIM jako uvědomění si postavy, že se nachází ve videohře a má přístup k vývojářské konzoli a modifikacím (Creation Kit).
 
 ### Možné výklady
 
-**Kdo zabil Nerevara (Dračí zlom u Rudé hory):** Protože u Rudé hory došlo k rozbití času (Dragon Break), platí paradoxně všechny protichůdné výpovědi najednou: Tribunál Nerevara chladnokrevně zavraždil, a zároveň Nerevar zemřel na zranění po boji s Dumacem.
+**Kdo zabil Nerevara (Dračí zlom u Rudé hory):** Protože u Rudé hory došlo k rozbití času (Dragon Break), platí paradoxně všechny protichůdné výpovědi najednou. Tribunál Nerevara chladnokrevně zavraždil, a zároveň Nerevar zemřel na zranění po boji s Dumacem.
 
 ## 5. Hlavní nástroje vyprávění
 
 **Doktrína nespolehlivého vypravěče (Vnitroherní knihovny):** The Elder Scrolls nemá žádný objektivní „Boží hlas“ v kodexu. Veškerý lore se hráč dozvídá ze stovek fyzických knih ležících na policích ve světě, přičemž každou knihu napsal konkrétní zaujatý autor uvnitř světa: císařský propagandista, rasistický elf nebo šílený kultista. O jedné a téže bitvě si tak můžete přečíst tři knihy, které si v základních faktech odporují.
 
-**Dračí zlom (Dragon Break) jako kanonizace všech průchodů:** Aby studio v Daggerfallu (který měl šest zcela protichůdných konců) nemuselo prohlásit pět hráčských voleb za neplatné, vymyslelo koncept Dračího zlomu: při aktivaci kovového boha Numidia se bůh času Akatosh „rozbil“, časová osa se rozštěpila do šesti paralelních větví a po jejich opětném spojení v historii platilo všech šest protichůdných výsledků současně (tzv. Zázrak míru).
+**Dračí zlom (Dragon Break) jako kanonizace všech průchodů:** Aby studio v Daggerfallu (který měl šest zcela protichůdných konců) nemuselo prohlásit pět hráčských voleb za neplatné, vymyslelo koncept Dračího zlomu. Při aktivaci kovového boha Numidia se bůh času Akatosh „rozbil“, časová osa se rozštěpila do šesti paralelních větví a po jejich opětném spojení v historii platilo všech šest protichůdných výsledků současně (tzv. Zázrak míru).
 
 **Archetyp „Vězně“ (The Prisoner):** Téměř každá hra série (s výjimkou Daggerfallu) začíná v poutech nebo ve vězeňské cele bez minulosti. V metafyzice světa (jak vysvětluje Sotha Sil v ESO) není Vězeň jen klišé, ale kosmická konstanta: zatímco běžní lidé i bohové jsou svázáni osudem a příčinou a následkem, pouze Vězeň (hráč) netrpí determinací a vidí dveře z cely ven.
 
@@ -282,7 +282,7 @@ Největší mezerou v kánonu jsou dvě záhady: náhlé zmizení celé rasy trp
 
 **Syndrom „Mistra všech cechů bez následků“:** Ve Skyrimu může tentýž hráč během jednoho týdne vést Cech zlodějů, stát se arcimágem Univerzity v Ledohradu (aniž by uměl jediné pokročilé kouzlo), šéfovat nájemným vrahům Temného bratrstva a zabít císaře, a svět na to téměř nereaguje. Stráže vás oslovují jako řadového pěšáka a jednotlivé příběhové linky o sobě navzájem vůbec nevědí.
 
-**Iluzorní měřítko velkých událostí:** Zatímco v knihách a dialozích se mluví o epických občanských válkách s desetitisícovými armádami a metropolích plných intrik, kvůli technickým limitům enginu vypadá „rozhodující bitva o hlavní město Skyrimu“ jako potyčka dvanácti vojáků na malém dvorku s pěti dřevěnými chalupami.
+**Iluzorní měřítko velkých událostí:** Zatímco v knihách a dialozích se mluví o občanských válkách s desetitisícovými armádami a metropolích plných intrik, kvůli technickým limitům enginu vypadá „rozhodující bitva o hlavní město Skyrimu“ jako potyčka dvanácti vojáků na malém dvorku s pěti dřevěnými chalupami.
 
 ## Zdroje a literatura
 

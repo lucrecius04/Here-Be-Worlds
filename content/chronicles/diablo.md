@@ -140,7 +140,7 @@ Tehdy však sklapla past, kterou Diablo chystal přes dvacet let:
 
 ## Reaper of Souls (Žnec duší)
 
-Po zničení Kamene světa před dvaceti lety záhadně zmizel archanděl moudrosti Malthael. Nyní se vrátil, ale ne jako anděl moudrosti, nýbrž jako Anděl smrti. Malthael totiž dospěl k chladně logickému závěru: lidé mají v sobě krev démonů, a proto dokud bude žít jediný člověk, Věčný konflikt nikdy neskončí.
+Po zničení Kamene světa před dvaceti lety záhadně zmizel archanděl moudrosti Malthael. Nyní se vrátil – nikoliv jako anděl moudrosti, ale jako Anděl smrti. Malthael totiž dospěl k chladně logickému závěru: lidé mají v sobě krev démonů, a proto dokud bude žít jediný člověk, Věčný konflikt nikdy neskončí.
 
 Malthael ukradl Černý kámen duše a pomocí obřích duševních žentourů začal vysávat démonickou esenci ze všech lidí ve Svatyni, čímž zahájil genocidu lidstva. Nephalem se probojoval do pevnosti Pandemonium. Malthael v zoufalství roztříštil Černý kámen duše a absorboval moc Diabla do sebe, ale přesto byl hrdinou zabit.
 
@@ -165,7 +165,7 @@ Lilith přichází s vlastním plánem: ví, že Prvotní Zla (Diablo, Baal a Me
 
 ## Vessel of Hatred (Nádoba nenávisti)
 
-Neyrelle se po bitvě rozhodne sama odejít s Mephistovým Kamenem duše na jih do džunglí Nahantu (Kurastu), aby našla způsob, jak Pána nenávisti definitivně zničit, a neohrozila přitom své přátele. Mephisto ji však skrze kámen pomalu rozkládá zevnitř. V Nahantu mezitím povstává znovuzrozená církev Světla vedená zfanatizovaným Urivarem a prorokem Akaratem (zakladatelem víry Zakarum, jehož duch přebývá v duchovní říši). Hrdina spolu s žoldnéřem Eruem pomůže Neyrelle v říši duchů oddělit se od vlivu kamene, ale v rozhodující chvíli je Eru zradí: uzavře s Mephistem dohodu, aby zachránil Nahantu před okamžitou zkázou, a předá Mephistovi nejcennější kořist, posvátné, neporušené tělo samotného proroka Akarata. Mephisto tak získává dokonalou fyzickou schránku falšující čisté světlo a připravuje se na svůj velký návrat.
+Neyrelle se po bitvě rozhodne sama odejít s Mephistovým Kamenem duše na jih do džunglí Nahantu (Kurastu), aby našla způsob, jak Pána nenávisti definitivně zničit, a neohrozila přitom své přátele. Mephisto ji však skrze kámen pomalu rozkládá zevnitř. V Nahantu mezitím povstává znovuzrozená církev Světla vedená zfanatizovaným Urivarem a prorokem Akaratem (zakladatelem víry Zakarum, jehož duch přebývá v duchovní říši). Hrdina spolu se žoldnéřem Eruem pomůže Neyrelle v říši duchů oddělit se od vlivu kamene, ale v rozhodující chvíli je Eru zradí: uzavře s Mephistem dohodu, aby zachránil Nahantu před okamžitou zkázou, a předá Mephistovi nejcennější kořist, posvátné, neporušené tělo samotného proroka Akarata. Mephisto tak získává dokonalou fyzickou schránku falšující čisté světlo a připravuje se na svůj velký návrat.
 
 ## Epilog
 
@@ -319,7 +319,7 @@ Vesmír Diabla stojí na dvojitém prvotním hříchu, který se zrcadlí z kosm
 
 Sága staví na dvou zásadních narativních obratech, které zpětně mění význam hráčova snažení:
 
-**Sebeoběť jako trojský kůň (Konec Diabla I a odhalení Temného vyhnanství):** Když si princ Aidan v závěru prvního dílu vrazí rudý Kámen duše do čela, vypadá to jako ultimátní hrdinská oběť po vzoru Tal Rashy. Diablo II (a následně Diablo III) však tento akt kompletně přepisuje: odhaluje, že celá událost Temného vyhnanství i samotné Kameny duší (které Horadrimům předal Tyrael, ale o jejichž vadách věděl zkorumpovaný Izual) byly od počátku součástí promyšleného plánu Prvotních Zel. Hrdinovo vítězství v prvním díle tak zpětně vůbec nebylo vítězstvím: hráč celou dobu jen vyráběl a čistil pro Diabla dokonalou tělesnou schránku, skrze niž pak Pán teroru osvobodil své bratry a v šachové partii trvající dvacet let zplodil s čarodějnicí Adrií schránku pro své konečné zrození (Leu).
+**Sebeoběť jako trojský kůň (Konec Diabla I a odhalení Temného vyhnanství):** Když si princ Aidan v závěru prvního dílu vrazí rudý Kámen duše do čela, vypadá to jako konečná hrdinská oběť po vzoru Tal Rashy. Diablo II (a následně Diablo III) však tento akt kompletně přepisuje: odhaluje, že celá událost Temného vyhnanství i samotné Kameny duší (které Horadrimům předal Tyrael, ale o jejichž vadách věděl zkorumpovaný Izual) byly od počátku součástí promyšleného plánu Prvotních Zel. Hrdinovo vítězství v prvním díle tak zpětně vůbec nebylo vítězstvím: hráč celou dobu jen vyráběl a čistil pro Diabla dokonalou tělesnou schránku, skrze niž pak Pán teroru osvobodil své bratry a v šachové partii trvající dvacet let zplodil s čarodějnicí Adrií schránku pro své konečné zrození (Leu).
 
 **Zničení Kamene světa (Konec Diabla II):** Tyraelovo roztříštění kontaminovaného Kamene světa na konci Lord of Destruction přepisuje žánrová pravidla celého světa. Do té chvíle šlo o gotický horor o bezmocných smrtelnících; zničením kamene se ruší Inariova pojistka, probouzí se krev Nephalem a ze smrtelníka se stává nejobávanější síla vesmíru, ze které mají hrůzu i samotní archandělé (což přímo motivuje Malthaelovu genocidu v Reaper of Souls).
 
@@ -357,9 +357,9 @@ Největší záměrnou mezerou v mytologii Svatyně je skutečná povaha svobodn
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-Navzdory kultovnímu statusu čelí vyprávění ságy (zejména od třetího dílu dál) ostré a oprávněné kritice:
+Navzdory oblibě čelí vyprávění ságy (zejména od třetího dílu dál) ostré a oprávněné kritice:
 
-**Komiksová degradace záporáků v Diablu III:** Zatímco v D1 a D2 byli Páni pekel tichými, mystickými silami v pozadí, ze kterých šel strach i proto, že s hráčem téměř nemluvili, v Diablu III se Azmodan (údajně nejschopnější stratég Pekla) a Diablo chovají jako záporáci ze sobotního ranního animáku. Každých deset minut se hráčovi zjeví jako hologram a vyslepičí mu svůj další krok („Nikdy neubráníte bránu! Dobře, ubránili jste bránu, ale nikdy nezničíte mé katapulty!“).
+**Komiksová degradace záporáků v Diablu III:** V D1 a D2 byli Páni pekel tichými, mystickými silami v pozadí, ze kterých šel strach i proto, že s hráčem téměř nemluvili. V Diablu III se naopak Azmodan (údajně nejschopnější stratég Pekla) a Diablo chovají jako záporáci ze sobotního ranního animáku. Každých deset minut se hráčovi zjeví jako hologram a vyslepičí mu svůj další krok („Nikdy neubráníte bránu! Dobře, ubránili jste bránu, ale nikdy nezničíte mé katapulty!“).
 
 **Nedůstojná smrt Deckarda Caina a průhlednost Ley:** Zabití nejikoničtější postavy série (Deckarda Caina) v Diablu III vedlejší, nově představenou „motýlí čarodějnicí“ Magdou v laciné herní cutscéně považují hráči dodnes za největší narativní prohřešek série. Stejně tak byla od prvního aktu snadno čitelná zrada Adrie.
 

@@ -12,7 +12,7 @@ coverRange: "od Iluminátů po Helios"
 
 ---
 
-*„„Bůh byl snem o dobré vládě. Brzy budete mít svého Boha a vytvoříte si ho vlastníma rukama.“ (Morpheus, Deus Ex)“*
+*„Bůh byl snem o dobré vládě. Brzy budete mít svého Boha a vytvoříte si ho vlastníma rukama.“ (Morpheus, Deus Ex)*
 
 Těmito slovy promlouvá v prvním Deus Ex umělá inteligence Morpheus k JC Dentonovi a skrývá se v nich celý vesmír Deus Ex.
 
@@ -138,7 +138,7 @@ Page proto nechal vytvořit druhou umělou inteligenci jménem Icarus, která m�
 
 V samotném finále se JC utká s Bobem Pagem v jeho pevnosti v nevadské Oblasti 51 (Area 51). Page se právě chystá splynout s Heliem, aby se stal nesmrtelným, vševědoucím digitálním bohem nového světa.
 
-JC Denton ho porazí a stojí před třemi epickými závěry (které definovaly filozofii celého sci-fi žánru):
+JC Denton ho porazí a stojí před třemi závěry (které definovaly filozofii celého sci-fi žánru):
 
 Spojení s Helios (Cesta transhumanismu): JC se spojí s umělou inteligencí Helios (vzniklou spojením Daedala a Icaruse) a stane se benevolentním, vševědoucím digitálním vládcem celé planety. Lidstvo sice ztratí soukromí, ale dosáhne úplného míru a technologické harmonie bez válek a chyb.
 
@@ -301,7 +301,7 @@ Vesmír Deus Ex vyrůstá ze dvou provázaných prvotních hříchů, jednoho po
 
 **Paternalistická pýcha Iluminátů (Krádež lidského osudu):** Prvotním hříchem tajných společností (Iluminátů pod vedením Luciuse DeBeerse a Morgana Everetta) nebylo přání svět zničit, ale přesvědčení, že běžný člověk je příliš iracionální a sebedestruktivní na to, aby směl vládnout sám sobě. Ilumináti vybudovali globální klec z bank, médií a korporací v domnění, že jsou „moudrými pastýři“. Jenže tím, že připravili státy o skutečnou suverenitu a soustředili veškerou moc do skrytých struktur, připravili půdu pro Boba Page a jeho kliku Majestic 12, žáka, který pochopil, že když už je globální řídící aparát hotový, stačí zabít pastýře a prohlásit se rovnou za boha.
 
-**Komodifikace lidského těla (Tajemství DNA Adama Jensena):** V moderní prequelové větvi (Human Revolution) je biologickým prvotním hříchem zjištění vědkyně Megan Reedové, že Adam Jensen (jako opuštěné dítě z genetických pokusů laboratoří White Helix) má v sobě ojedinělou mutaci: jeho tělo přirozeně neodmítá mechanické implantáty a nepotřebuje lék Neuropozyne. David Sarif i Ilumináti tento objev zatajili. Místo aby lidstvo osvobodili od bolestivé závislosti, využili Jensenovu DNA k tajnému výzkumu pro elity, zatímco miliony běžných „Augů“ ponechali v dluhovém otroctví závislých na drahé chemii, skrze niž je lze kdykoliv ovládnout.
+**Komodifikace lidského těla (Tajemství DNA Adama Jensena):** V moderní prequelové větvi (Human Revolution) je biologickým prvotním hříchem zjištění vědkyně Megan Reedové, že Adam Jensen (jako opuštěné dítě z genetických pokusů laboratoří White Helix) má v sobě ojedinělou mutaci, díky níž jeho tělo přirozeně neodmítá mechanické implantáty a nepotřebuje lék Neuropozyne. David Sarif i Ilumináti tento objev zatajili. Místo aby lidstvo osvobodili od bolestivé závislosti, využili Jensenovu DNA k tajnému výzkumu pro elity, zatímco miliony běžných „Augů“ ponechali v dluhovém otroctví závislých na drahé chemii, skrze niž je lze kdykoliv ovládnout.
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
@@ -347,9 +347,9 @@ Přestože původní Deus Ex (2000) a Human Revolution (2011) patří do zlatéh
 
 **Useknutý konec Mankind Divided a zmrazení značky:** Největší frustrace celé komunity. Deus Ex: Mankind Divided (2016) má propracovaný svět (zejména Prahu roku 2029 a vedlejší detektivní příběhy), ale hlavní dějová linka skončí přesně v okamžiku, kdy se má rozjet skutečné střetnutí s Ilumináty, jako by knize někdo vytrhl poslední třetinu. Protože vydavatel Square Enix (a později Embracer Group v roce 2024) vývoj pokračování zrušil, zůstal příběh Adama Jensena dodnes nedovyprávěný.
 
-**Mechanická redukce závěru na „Tlačítkomat“ v Human Revolution:** Stejně jako o rok později Mass Effect 3, i závěr Human Revolution na stanici Panchaea schytal kritiku za to, že po desítkách hodin nuancovaného rozhodování postaví hráče do jedné místnosti se čtyřmi tlačítky (čtyřmi vysílacími pulty), kde si hráč jen vybere, jaké předpřipravené video s Adamovým monologem si pustí, bez ohledu na to, jak se choval po zbytek hry.
+**Mechanická redukce závěru na „Tlačítkomat“ v Human Revolution:** Stejně jako o rok později Mass Effect 3 schytal i závěr Human Revolution na stanici Panchaea kritiku za to, že po desítkách hodin nuancovaného rozhodování postaví hráče do jedné místnosti se čtyřmi tlačítky (čtyřmi vysílacími pulty). Hráč si tam jen vybere, jaké předpřipravené video s Adamovým monologem si pustí, bez ohledu na to, jak se choval po zbytek hry.
 
-**Nucené akční bossfighty v původním Human Revolution:** V původní verzi hry z roku 2011 zadalo studio vývoj soubojů s bossy externí firmě, což vedlo k absurdnímu narativnímu i hernímu rozporu: hráč, který celou hru budoval postavu tichého hackera a pacifisty, byl náhle zamčen v malé místnosti a donucen v cutscéně nakráčet přímo do pasti a střílet z těžkých zbraní (napraveno až později v edici Director's Cut).
+**Nucené akční bossfighty v původním Human Revolution:** V původní verzi hry z roku 2011 zadalo studio vývoj soubojů s bossy externí firmě, což vedlo k absurdnímu narativnímu i hernímu rozporu. Hráč, který celou hru budoval postavu tichého hackera a pacifisty, byl náhle zamčen v malé místnosti a donucen v cutscéně nakráčet přímo do pasti a střílet z těžkých zbraní (napraveno až později v edici Director's Cut).
 
 **Těžkopádná alegorie rasismu („Aug Lives Matter“) a zploštění v Invisible War:** Zatímco původní Deus Ex pracoval s politickou filozofií velmi chladně a chytře, marketing a některé pasáže Mankind Divided tlačily paralelu mezi augmentovanými lidmi a historickým rasovým apartheidem příliš doslovně. Hráči a kritici upozorňovali na trhlinu v metafoře: na rozdíl od etnických menšin si totiž „Augové“ během Incidentu skutečně nedobrovolně zmasakrovali miliony sousedů holýma rukama, takže strach běžné populace z lidí s kulometem v paži nebyl pouhým neopodstatněným předsudkem. Druhý díl (Invisible War, 2003) je pak terčem kritiky za to, že v úvodu násilně sloučil všechny tři protichůdné konce prvního dílu do jediné šedivé události, čímž znehodnotil volbu hráče z jedničky.
 

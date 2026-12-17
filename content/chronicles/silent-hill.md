@@ -236,7 +236,7 @@ Mytologie Silent Hillu stojí na dvojím prvotním hříchu, kolektivním (kulto
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Hlavní zvrat celé série přichází v pokoji 312 hotelu Lakeview v Silent Hillu 2, kdy si James Sunderland pustí videokazetu z dovolené. Celou hru vede hráče kupředu romantická a záhadná premisa: truchlící vdovec dostal dopis od ženy, která před třemi lety zemřela na nemoc, a prodírá se peklem, aby ji zachránil. Když však videokazeta na obrazovce nepřenese idylický konec, ale ukáže Jamese, jak nad Mary klečí s polštářem, zhroutí se celá dosavadní realita: Mary nezemřela před třemi lety na nemoc, ale před několika dny či hodinami Jamesovou vlastní rukou, a její mrtvola leží pravděpodobně celou dobu v kufru jeho zaparkovaného auta u vyhlídky! Tento zvrat v jediné vteřině zpětně přepisuje úplně každý detail hry: prázdný list papíru v obálce, sexuálně znetvořená monstra v ulicích, labilní dvojnici Mariu i kata Pyramid Heada. Hráč nebojoval s démony města, aby zachránil manželku, ale kráčel po chodbách svého vlastního potlačeného svědomí k nevyhnutelnému doznání.
+Hlavní zvrat celé série přichází v pokoji 312 hotelu Lakeview v Silent Hillu 2, kdy si James Sunderland pustí videokazetu z dovolené. Celou hru vede hráče kupředu romantická a záhadná premisa: truchlící vdovec dostal dopis od ženy, která před třemi lety zemřela na nemoc, a prodírá se peklem, aby ji zachránil. Když však videokazeta na obrazovce nepřenese idylický konec, ale ukáže Jamese, jak nad Mary klečí s polštářem, zhroutí se celá dosavadní realita. Mary nezemřela před třemi lety na nemoc, ale před několika dny či hodinami Jamesovou vlastní rukou, a její mrtvola leží pravděpodobně celou dobu v kufru jeho zaparkovaného auta u vyhlídky! Tento zvrat v jediné vteřině zpětně přepisuje úplně každý detail hry: prázdný list papíru v obálce, sexuálně znetvořená monstra v ulicích, labilní dvojnici Mariu i kata Pyramid Heada. Hráč nebojoval s démony města, aby zachránil manželku, ale kráčel po chodbách svého vlastního potlačeného svědomí k nevyhnutelnému doznání.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
@@ -244,7 +244,7 @@ Největší mezerou v kánonu (zejména kolem Silent Hillu 2) je otázka skuteč
 
 ### Možné výklady
 
-**Spor o konec „Voda“ (In Water) vs. „Odchod“ (Leave):** Polovina komunity i vývojářů (včetně designéra Masahira Itóa) považuje za nejlogičtější vyústění konec In Water, v němž James neunese pravdu a sjede autem do jezera Toluca, protože do města od počátku přijel spáchat sebevraždu (což podporuje i fakt, že v Silent Hillu 4 jeho otec Frank Sunderland zmíní, že jeho syn a snacha v Silent Hillu beze stopy zmizeli). Druhá polovina hájí konec Leave jako jediné završení Maryina posledního přání v dopise („Chci, abys žil dál“).
+**Spor o konec „Voda“ (In Water) vs. „Odchod“ (Leave):** Polovina komunity i vývojářů (včetně designéra Masahira Itóa) považuje za nejlogičtější vyústění konec In Water, v němž James neunese pravdu a sjede autem do jezera Toluca, protože do města od počátku přijel spáchat sebevraždu. Podporuje to i fakt, že v Silent Hillu 4 jeho otec Frank Sunderland zmíní, že jeho syn a snacha v Silent Hillu beze stopy zmizeli. Druhá polovina hájí konec Leave jako jediné završení Maryina posledního přání v dopise („Chci, abys žil dál“).
 
 ### Možné výklady
 
@@ -256,7 +256,7 @@ Největší mezerou v kánonu (zejména kolem Silent Hillu 2) je otázka skuteč
 
 ## 5. Hlavní nástroje vyprávění
 
-**Design monster jako freudovský psychogram (Masahiro Itó):** Žádné monstrum v Silent Hillu není náhodnou příšerou. Každé je přesným tělesným otiskem traumatu konkrétní postavy: sestry bez tváře v krátkých sukních odrážejí Jamesův strach z nemocničních přístrojů smíchaný s potlačenou sexuální touhou během Maryina umírání; monstrum Abstract Daddy (dva srostlé lidské tvary na rámu postele) zhmotňuje incestní znásilňování Angely jejím otcem; popálené dětské stíny v prvním díle odrážejí šikanu malé Alessy ve škole.
+**Design monster jako freudovský psychogram (Masahiro Itó):** Žádné monstrum v Silent Hillu není náhodnou příšerou. Každé je přesným tělesným otiskem traumatu konkrétní postavy. Sestry bez tváře v krátkých sukních odrážejí Jamesův strach z nemocničních přístrojů smíchaný s potlačenou sexuální touhou během Maryina umírání, monstrum Abstract Daddy (dva srostlé lidské tvary na rámu postele) zhmotňuje incestní znásilňování Angely jejím otcem a popálené dětské stíny v prvním díle odrážejí šikanu malé Alessy ve škole.
 
 **Práce s tichem, mlhou a šumem rádia (Akira Jamaoka):** Původně technické omezení výkonu prvního PlayStationu (který nedokázal vykreslit vzdálené budovy, a tak je autoři zahalili do mlhy a tmy) se stalo nejsilnějším vypravěčským prvkem. Hráč nevidí na pět metrů dopředu a přítomnost zla mu oznamuje pouze praskání statické elektřiny v kapesním rádiu a kovový industriální hluk.
 

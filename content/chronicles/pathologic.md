@@ -257,7 +257,7 @@ Stěžejní zvrat celé série přichází v okamžiku, kdy léčitelé odhalí 
 
 ### Možné výklady
 
-**Mytologicko-ekologický výklad:** Bere doslova perspektivu Haruspexe: země Bodcho je skutečné, živoucí božstvo a příběh pojednává o zániku archaického magického světa pod tíhou průmyslové moderny.
+**Mytologicko-ekologický výklad:** Bere doslova perspektivu Haruspexe. Země Bodcho je skutečné, živoucí božstvo a příběh pojednává o zániku archaického magického světa pod tíhou průmyslové moderny.
 
 ### Možné výklady
 
@@ -265,7 +265,7 @@ Stěžejní zvrat celé série přichází v okamžiku, kdy léčitelé odhalí 
 
 ### Možné výklady
 
-**Metanarativní výklad (výrazně posílený v Pathologic 3):** Čte rozpory ve vyprávění jako důsledek umělosti světa: události nedávají jednoznačný smysl proto, že se odehrávají současně v horečnaté mysli vyslýchaného Daniila Dankovského, na prknech divadla krutosti a v dětské fantazii, kde se pravidla mění podle okamžité nálady tvůrců.
+**Metanarativní výklad (výrazně posílený v Pathologic 3):** Čte rozpory ve vyprávění jako důsledek umělosti světa. Události nedávají jednoznačný smysl proto, že se odehrávají současně v horečnaté mysli vyslýchaného Daniila Dankovského, na prknech divadla krutosti a v dětské fantazii, kde se pravidla mění podle okamžité nálady tvůrců.
 
 ## 5. Hlavní nástroje vyprávění
 
@@ -273,11 +273,11 @@ Pathologic vypráví svůj příběh především skrze prostor a tělesný útl
 
 **Město jako anatomická mapa:** Samotná urbanistika města, navržená jako anatomický řez býčím tělem, znázorňuje ideologický konflikt. Na západě se tyčí vzdušný, nehmotný Mnohostěn (budoucnost a duch), na východě dřepí těžká, krví nasáklá Jatka a Termitiště (minulost a maso) a mezi nimi leží nemocné tkáně obytných čtvrtí.
 
-**Divadelní a literární stylizace dialogů:** Postavy nemluví realistickým hovorovým jazykem, ale v hutných filozofických podobenstvích, šifrách a lžích, často doplněných o útržky stepního jazyka; v původní hře a ve třetím díle jsou navíc rozhovory doprovázeny vnitřními komentáři a dopisy, zatímco Pathologic 2 nahrazuje klasický deník živou myšlenkovou mapou, v níž se úkoly větví jako nervová vlákna v hrdinově hlavě.
+**Divadelní a literární stylizace dialogů:** Postavy nemluví realistickým hovorovým jazykem, ale v hutných filozofických podobenstvích, šifrách a lžích, často doplněných o útržky stepního jazyka. V původní hře a ve třetím díle jsou navíc rozhovory doprovázeny vnitřními komentáři a dopisy, zatímco Pathologic 2 nahrazuje klasický deník živou myšlenkovou mapou, v níž se úkoly větví jako nervová vlákna v hrdinově hlavě.
 
 **Opakování a variace:** Týmž prostorem a týmiž dny prochází čtenář třikrát (a v Pathologic 3 se v nich navíc vrací v časových smyčkách). Stejná událost, například uzavření Termitiště či příjezd Inkvizitorky, přitom mění svůj význam podle toho, kdo ji pozoruje a s jakými předsudky do ní vstupuje.
 
-**Meta prvky a zcizovací efekty:** Vše pak zastřešují meta prvky a zcizovací efekty v duchu brechtovského divadla a Artaudova divadla krutosti: půlnoční pantomimy, přímé oslovování hráče Tragédem a vědomé připomínání, že postavy jsou herci uvěznění v cizím scénáři.
+**Meta prvky a zcizovací efekty:** Vše pak zastřešují meta prvky a zcizovací efekty v duchu brechtovského divadla a Artaudova divadla krutosti, například půlnoční pantomimy, přímé oslovování hráče Tragédem a vědomé připomínání, že postavy jsou herci uvěznění v cizím scénáři.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
@@ -287,7 +287,7 @@ Pathologic vypráví svůj příběh především skrze prostor a tělesný útl
 
 **Metanarativní rozuzlení jako únik od odpovědnosti:** Část publika a recenzentů rovněž kritizuje samotné metanarativní rozuzlení s pískovištěm a divadlem, v němž spatřují autorský únik od odpovědnosti. Obávají se, že odhalení světa jako dětské hry zpětně znehodnocuje desítky hodin prožitého utrpení a morálních dilemat.
 
-**Roztříštění atmosféry v Pathologic 3:** U nejnovějšího Pathologic 3 (2026) pak zaznívá výtka, že nahrazení souvislého dvanáctidenního přežívání skoky v čase a roztříštěním města na menší úseky sice posiluje detektivní a psychologickou linku Bakaláře, ale částečně tím obírá vyprávění o onu pověstnou, pomalu houstnoucí atmosféru neodvratné zkázy, která definovala předchozí díly.
+**Roztříštění atmosféry v Pathologic 3:** U nejnovějšího Pathologic 3 (2026) pak zaznívá výtka, že nahrazení souvislého dvanáctidenního přežívání skoky v čase a roztříštěním města na menší úseky sice posiluje detektivní a psychologickou linku Bakaláře, ale částečně tím obírá vyprávění o pověstnou, pomalu houstnoucí atmosféru neodvratné zkázy. Právě ta přitom definovala předchozí díly.
 
 ## Zdroje a literatura
 
