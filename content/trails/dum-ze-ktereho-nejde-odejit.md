@@ -67,7 +67,7 @@ O devatenáct let později v ději série, roku 2017 v *Resident Evil 7: Biohaza
 
 ### Inscryption: chata bez tlačítka ven
 
-V Inscryption se dům zavře dřív, než vůbec začnete hrát. Úvodní nabídka neexistující videohry má zašedlé, mrtvé tlačítko „Nová hra“; jedinou cestou je vstoupit do cizího uloženého souboru. Z naprosté tmy dřevěné chaty se nad hrubým stolem vynoří dvojice svítících očí a karta hranostaje na plátně zašeptá: „Udělej chybu. Musíme se odsud dostat.“
+V Inscryption se dům zavře dřív, než vůbec začnete hrát. Úvodní nabídka neexistující videohry má zašedlé, mrtvé tlačítko „Nová hra“; jedinou cestou je vstoupit do cizího uloženého souboru. Ze tmy dřevěné chaty se nad hrubým stolem vynoří dvojice svítících očí a karta hranostaje na plátně zašeptá: „Udělej chybu. Musíme se odsud dostat.“
 
 Leshyho fotoaparát a karty smrti z předchozích vyzývatelů už rozebraly eseje *Hra ví, že ji hraješ* a *Smích nad propastí*. V tomto putování nás zajímá samotná chata jako úniková místnost a to, koho v ní její pán zamkl. Dříve než hráč spustil hru, vládl světu na disketě křehký řád čtyř Písařů: Leshyho (Písaře šelem), Grimory (Písařky mrtvých), Magnificuse (Písaře mágů) a robota P03 (Písaře technologie). Leshy však provedl převrat, přetvořil celý herní svět ve svou temnou srubovou chatu a své tři sourozence uvěznil do podoby tří mluvících karet ve vašem balíčku: Hranostaje, Smraďocha a Zakrslého vlka.
 

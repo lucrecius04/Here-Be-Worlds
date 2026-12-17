@@ -261,7 +261,7 @@ Každý svět atlasu se dá popsat čtyřmi sloupci: ústřední dilema, prvotn�
 | Pentiment | Máme právo zničit mýtus komunity ve jménu pravdy? | Mniši udělali z pohanských bohů světce – lež, kvůli níž se vraždí | Kdo zabil barona Lorenze a Otta? |
 | Pillars of Eternity | Jak věřit, když jsou bohové strojem poslušnosti? | Engwithané vyrobili bohy z duší vlastního národa | Co leželo pod Kolem a jaký bude svět bez něj? |
 | Planescape: Torment | Co dokáže změnit povahu člověka? | První inkarnace se před trestem skryla v nesmrtelnosti, která pohlcuje cizí životy | Jaký zločin spáchala a jak zní pravé jméno Bezejmenného? |
-| Resident Evil | Co se stane, když korporace udělá z života a lásky zbraň? | Spencer, Marcus a Ashford vyhnali kmen z posvátné jeskyně a z květu udělali zbraň | Kdo je ve skutečnosti Ada Wongová? |
+| Resident Evil | Co se stane, když korporace udělá ze života a lásky zbraň? | Spencer, Marcus a Ashford vyhnali kmen z posvátné jeskyně a z květu udělali zbraň | Kdo je ve skutečnosti Ada Wongová? |
 | Silent Hill | Dokáže člověk pohlédnout do tváře svému hříchu a žít dál? | Dahlia upálila dceru Alessu, aby zrodila Boha, a otrávila celé město | Který konec Silent Hillu 2 je pravý? |
 | SOMA | Co z nás dělá nás, když lze vědomí kopírovat? | Stanice svěřila přežití lidí umělé inteligenci, která nechápala lidství | Je WAU nepřítel, nebo naděje? |
 | StarCraft | Lze bojovat s monstry a nestát se monstrem? | Amon porušil přísahu nezasahování a zotročil Zergy i Protossy | Co znamená scéna v baru na Mar Saře? |

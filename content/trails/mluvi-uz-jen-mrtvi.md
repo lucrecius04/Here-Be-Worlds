@@ -99,7 +99,7 @@ Hlasy mrtvých v Outer Wilds neukazují, jak odvrátit zkázu. Učí živé opus
 
 Sága korporace Umbrella – od loupeže africké květiny Schody ke Slunci roku 1966 po pád Raccoon City a jeho kráter – vypadá navenek jako akční série o biologických zbraních, ale svou nejhlubší hrůzu od prvního dílu staví na záznamech obětí. Na rozdíl od ostatních světů putování tu totiž archiv nemluví až z bezpečného odstupu po staletích. Mluví ze stolu v místnosti, jejíž bývalý majitel se možná ještě plouží za vedlejšími dveřmi.
 
-Základní podobou jsou opuštěné zápisníky, které zaznamenávají fyzický i duševní rozpad v přímém přenosu. Vzorovým obrazem je deník ošetřovatele ve Spencerově sídle (*Keeper’s Diary*), kde se věcné záznamy o krmení psů během deseti dnů mění ve stížnosti na svědění kůže a odpadávání kusů masa z tváře, až se lidský rozum rozpadne v poslední mezerovitý řádek: „4. Svědí. Chutná.“ Architektura prvních dílů k tomu přidává čistou Bachelardovu vertikálu v gotickém převrácení: nahoře stojí reprezentativní vila či policejní stanice, dole ve sklepě – pod Spencerovým sídlem a v podzemním komplexu NEST – leží laboratoře a spisy o korporátním zločinu, včetně záznamů o čtrnáctileté Lise Trevorové, do níž vědci Umbrelly po celých jedenatřicet let vstřikovali viry a z jejíhož těla William Birkin vyvinul G-virus.
+Základní podobou jsou opuštěné zápisníky, které zaznamenávají fyzický i duševní rozpad v přímém přenosu. Vzorovým obrazem je deník ošetřovatele ve Spencerově sídle (*Keeper’s Diary*), kde se věcné záznamy o krmení psů během deseti dnů mění ve stížnosti na svědění kůže a odpadávání kusů masa z tváře, až se lidský rozum rozpadne v poslední mezerovitý řádek: „4. Svědí. Chutná.“ Architektura prvních dílů k tomu přidává čistou Bachelardovu vertikálu v gotickém převrácení: nahoře stojí reprezentativní vila či policejní stanice, dole ve sklepě – pod Spencerovým sídlem a v podzemním komplexu NEST – leží laboratoře a spisy o korporátním zločinu. Patří k nim i záznamy o čtrnáctileté Lise Trevorové, do níž vědci Umbrelly po celých jedenatřicet let vstřikovali viry a z jejíhož těla William Birkin vyvinul G-virus.
 
 Pozdější díly posunuly posmrtné médium o dva kroky dál. V *Resident Evil 7: Biohazard* nachází Ethan Winters na zchátralé farmě rodiny Bakerových v Louisianě staré videokazety VHS. Když kazetu vloží do přehrávače, nepřehraje se pasivní film: v kůži kameramana předchozí oběti interaktivně odehrajete její poslední minuty před smrtí, a tím si v přítomnosti odhalíte skryté pasti v téže místnosti. Záznam mrtvého tu není jen svědectvím, ale i hratelným návodem, jak přežít příští krok.
 
@@ -115,7 +115,7 @@ Resident Evil ukazuje nejpraktičtější i nejtělesnější podobu hlasu mrtv�
 
 Když všech pět světů položíme vedle sebe, ukáže se, že „hlasy mrtvých“ neplní jedinou funkci. Zásadně se liší tím, jaký vztah vytvářejí mezi záznamem a živým člověkem, který ho čte.
 
-| Svět | Čím mrtví mluví | Co pravda udělá s živými |
+| Svět | Čím mrtví mluví | Co pravda udělá se živými |
 |---|---|---|
 | BioShock | Zvukové deníky, stěny s plakáty a genetická paměť | Odkrývá lež živého průvodce a obžalovává poslušnost hrdiny i hráče |
 | SOMA | Čipy Černé skříňky, záznamy ze stanice Theta a oživené mozkové skeny | Bere živému poslední jistotu, že sám není jen další kopií mrtvého |

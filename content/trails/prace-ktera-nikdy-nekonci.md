@@ -39,7 +39,7 @@ Třetí rozměr přidává religionista Mircea Eliade v knize *Mýtus o věčné
 
 ### Death Stranding: náklad, který sešívá svět
 
-Těžištěm putování je [Death Stranding](/worlds/death-stranding/), kde dřina není kulisou děje, ale samým jádrem přežití. Po kataklyzmatu Přílivu smrti, které protrhlo hranici mezi světem živých a posmrtnou Pláží, se každá nespálená mrtvola do osmačtyřiceti hodin mění v přízrak z antihmoty (VV) a střet s živým vyvolá ničivý Půdní propad. Zbytky lidstva se zahrabaly do podzemních městských uzlů a bunkrů prepperů. Jediným pojítkem mezi nimi zůstali pěší kurýři.
+Těžištěm putování je [Death Stranding](/worlds/death-stranding/), kde dřina není kulisou děje, ale samým jádrem přežití. Po kataklyzmatu Přílivu smrti, které protrhlo hranici mezi světem živých a posmrtnou Pláží, se každá nespálená mrtvola do osmačtyřiceti hodin mění v přízrak z antihmoty (VV) a střet se živým vyvolá ničivý Půdní propad. Zbytky lidstva se zahrabaly do podzemních městských uzlů a bunkrů prepperů. Jediným pojítkem mezi nimi zůstali pěší kurýři.
 
 Sam Porter Bridges nese rozbitou Ameriku doslova na zádech. Hra vychází z metafory lana a hole japonského spisovatele Kóbóa Abeho: hůl odhání zlo, lano přitahuje dobré věci k sobě. Každá cesta mezi uzly Spojených měst Ameriky (UCA) je fyzickým zápasem s terénem, řekami a Časodeštěm. Sam trpí strachem z dotyku a na západ vyráží zprvu neochotně: prosbu své matky, umírající prezidentky Bridget Strandové, odmítne a zlomí ho až zpráva o zajaté sestře Amelii. Z neutrální zakázky se ale krok za krokem rodí pouto: každé připojení uzlu k chirální síti i každý žebřík a lano zanechané v divočině pro cizí kurýry mění osamělý pochod ve společenství.
 
@@ -145,7 +145,7 @@ Položíme-li vedle sebe souřadnice všech pěti světů na stránkách atlasu,
 
 Největší rozpětí má souřadnice **Realita**, která pokrývá celou stupnici od 1 do 5: od historického realismu Pentimentu (1) přes civilní Disco Elysium (2) a technokratický Half-Life (2) po mystickou apokalypsu Death Stranding (4) a kosmický mýtus Dark Souls (5). Data atlasu tak potvrzují, že napětí mezi dřinou a důstojností nepotřebuje bohy ani mimozemské impérium: stejně tvrdě doléhá na alpskou vesnici jako na poušť popela.
 
-Naopak těsně se všech pět světů shlukuje vysoko na souřadnici **Poznatelnost** směrem k Záhadě (od Pentimentu (3) přes Death Stranding a Disco Elysium (4) až k Half-Life a Dark Souls (5)) a stejně vysoko leží i **Morálka** (od 3 u Death Stranding a Half-Life přes 4 u Pentimentu a Dark Souls po 5 u Disco Elysium). Nekonečná práce se nepojí s průhledným světem jasných jistot. Všech pět hrdinů pracuje v mlze: bez záruky, komu jejich úsilí nakonec poslouží a zda lze dějiny zachránit.
+Naopak těsně se všech pět světů shlukuje vysoko na souřadnici **Poznatelnost** směrem k Záhadě, od Pentimentu (3) přes Death Stranding a Disco Elysium (4) až k Half-Life a Dark Souls (5). Stejně vysoko leží i **Morálka**, od 3 u Death Stranding a Half-Life přes 4 u Pentimentu a Dark Souls po 5 u Disco Elysium. Nekonečná práce se nepojí s průhledným světem jasných jistot. Všech pět hrdinů pracuje v mlze: bez záruky, komu jejich úsilí nakonec poslouží a zda lze dějiny zachránit.
 
 Rozdělené je **Měřítko**: Pentiment a Disco Elysium (oba 1) svírají dřinu do sevřeného prostoru vesnice či přístavní čtvrti, zatímco Half-Life (3), Death Stranding (4) a Dark Souls (4) ji rozprostírají přes regiony, kontinenty a věky. Klíčová dělící čára ale prochází souřadnicí **Vyhlídka** (od 2 do 4).
 
