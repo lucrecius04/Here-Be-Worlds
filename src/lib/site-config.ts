@@ -41,3 +41,10 @@ export const EN_ENABLED = false;
  */
 export const AUTHOR_NAME = 'Ladislav';
 export const AUTHOR_PLACE = 'Česká republika';
+
+/**
+ * Web před spuštěním (majitel 2026-12-18: „nechci být ještě online“): všechny stránky mají
+ * `noindex, nofollow` a robots.txt zakazuje procházení. Při spuštění přepnout na false
+ * a v Settings → Pages repozitáře znovu zadat vlastní doménu herebeworlds.org.
+ */
+export const SITE_HIDDEN = true;

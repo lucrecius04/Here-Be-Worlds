@@ -1,5 +1,5 @@
 ---
-import { EN_ENABLED } from '../lib/site-config';
+import { EN_ENABLED, SITE_HIDDEN } from '../lib/site-config';
 import '../styles/fonts.css';
 import fontDisplay from '@fontsource-variable/brygada-1918/files/brygada-1918-latin-wght-normal.woff2?url';
 import fontText from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
@@ -53,7 +53,7 @@ const published = worlds
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
+    {SITE_HIDDEN ? <meta name="robots" content="noindex, nofollow" /> : noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
     <meta property="og:site_name" content="Here Be Worlds" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
