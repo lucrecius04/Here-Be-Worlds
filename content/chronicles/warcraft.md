@@ -201,7 +201,7 @@ Zlom přinesl až přelom let 2022 a 2023. Do křesla výkonného kreativního �
 | Jméno | Kdo nebo co to je |
 | --- | --- |
 | Arthas Menethil (Král lichů) | Korunní princ Lordaeronu a paladin, jehož touha zachránit vlast za každou cenu dohnala k vyvraždění Stratholmu, přijetí meče Mrazivý smutek a splynutí s Králem lichů. |
-| Thrall (Go'el) | Syn náčelníka Durotana vychovaný lidmi jako otrok; osvoboditel orků, zakladatel Nové Hordy a nejmocnější šaman světa, který v The Worldsoul Saga znovu hledá spojení s živly. |
+| Thrall (Go'el) | Syn náčelníka Durotana vychovaný lidmi jako otrok; osvoboditel orků, zakladatel Nové Hordy a nejmocnější šaman světa, který v The Worldsoul Saga znovu hledá spojení se živly. |
 | Jaina Proudmoore | Jedna z nejmocnějších lidských čarodějek a vládkyně ostrovního národa Kul Tiras; Arthasova dávná láska, která po zničení svého města Theramore Hordou prošla cestou od mírotvůrkyně k pomstě a smíření. |
 | Sylvanas Windrunner | Bývalá generálka hraničářů Quel'Thalasu, kterou Arthas zabil a proměnil v nemrtvou bánší; zakladatelka Opuštěných a náčelnice Hordy, která po spojenectví s Věznitelem pyká v Chřtánu. |
 | Illidan Stormrage (Zrádce) | Dvojče Malfuriona a první Lovec démonů; deset tisíc let vězněný antihrdina, který obětoval vlastní lidskost k porážce Plamenné legie a dnes střeží Sargerase v panteonu. |
@@ -273,7 +273,7 @@ Největší současnou mezerou celého univerza, kolem níž je vystavěna prob�
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-**Retcony a zpětné přepisování kánonu (zejména v Shadowlands):** Za třicet let existence změnil Warcraft své vlastní dějiny tolikrát, že i oficiální třídílná encyklopedie World of Warcraft: Chronicle (vydaná v letech 2016–2018 jako definitivní slovo Boží) byla o pár let později relativizována jako „pouhý zaujatý pohled z perspektivy Titánů“. Nejtvrdší kritiku schytal datadisk Shadowlands (2020), který tvrdil, že za stvořením Krále lichů, Plamennou legií i událostmi Warcraftu III stál celou dobu dosud nikdy nezmíněný Věznitel Zovaal, což u fanoušků vyvolalo pocit znehodnocení klasických příběhů.
+**Retcony a zpětné přepisování kánonu (zejména v Shadowlands):** Za třicet let existence změnil Warcraft své vlastní dějiny tolikrát, že i oficiální třídílná encyklopedie World of Warcraft: Chronicle (vydaná v letech 2016–2018 jako definitivní slovo Boží) byla o pár let později relativizována jako „pouhý zaujatý pohled z perspektivy Titánů“. Nejtvrdší kritiku sklidil datadisk Shadowlands (2020), který tvrdil, že za stvořením Krále lichů, Plamennou legií i událostmi Warcraftu III stál celou dobu dosud nikdy nezmíněný Věznitel Zovaal, což u fanoušků vyvolalo pocit znehodnocení klasických příběhů.
 
 **Cyklické opakování stejného schématu („Náčelník Hordy zešílí“):** Aby autoři udrželi při životě umělý konflikt mezi Aliancí a Hordou (které spolu přitom v každém datadisku musí spolupracovat na záchraně světa), nechali dvakrát po sobě náčelníka Hordy spáchat válečné zločiny a stát se záporákem pro obě frakce, nejprve Garroshe Hellscreama v Mists of Pandaria a poté Sylvanas v Battle for Azeroth. Hordu to v očích jejích vlastních hráčů opakovaně morálně ničilo.
 

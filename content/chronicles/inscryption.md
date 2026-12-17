@@ -14,7 +14,7 @@ coverRange: "z diskety zakopané v lese"
 
 *„Nejhorší partie neprohrajete tehdy, když vám dojdou karty, ale když pochopíte, z čeho je vyrobený papír.“*
 
-Na černé obrazovce bliká úvodní nabídka neexistující videohry. Tlačítko „Nová hra“ je však zašedlé, mrtvé a nereaguje na stisknutí; jedinou možností je pokračovat v cizím, už rozehraném souboru. Když hráč volbu potvrdí, z úplné tmy dřevěné chaty se nad hrubě tesaným stolem vyloupne dvojice hypnotických, spirálovitě svítících očí. Hlas patřící stínu naproti němu se představí jako pán této hry a rozloží před něj na plátno první balíček papírových karet se zvířaty z lesa. Aby hráč položil na stůl kartu vlka, musí nejprve obětovat kartu neškodné veverky a prolít její krev. Když pak v prohrávajícím kole potřebuje vyrovnat misky vah, podá mu hostitel do ruky rezavé kleště, aby si sám zaživa vytrhl z čelisti vlastní zub a hodili ho na misku. A v ten okamžik ze stolu tiše promluví karta hranostaje: „Udělej chybu. Musíme se odsud dostat.“
+Na černé obrazovce bliká úvodní nabídka neexistující videohry. Tlačítko „Nová hra“ je však zašedlé, mrtvé a nereaguje na stisknutí; jedinou možností je pokračovat v cizím, už rozehraném souboru. Když hráč volbu potvrdí, z úplné tmy dřevěné chaty se nad hrubě tesaným stolem vyloupne dvojice hypnotických, spirálovitě svítících očí. Hlas patřící stínu naproti němu se představí jako pán této hry a rozloží před něj na plátno první balíček papírových karet se zvířaty z lesa. Aby hráč položil na stůl kartu vlka, musí nejprve obětovat kartu neškodné veverky a prolít její krev. Když pak v prohrávajícím kole potřebuje vyrovnat misky vah, podá mu hostitel do ruky rezavé kleště, aby si sám zaživa vytrhl z čelisti vlastní zub a hodil ho na misku. A v ten okamžik ze stolu tiše promluví karta hranostaje: „Udělej chybu. Musíme se odsud dostat.“
 
 Tak začíná Inscryption (2021), žánrový chameleón od kanadského nezávislého vývojáře Daniela Mullinse. To, co se v první hodině tváří jako temná variace na budování karetního balíčku (deckbuilder) smíchaná s únikovou místností v lesní chatě, se v průběhu vyprávění několikrát od základů zbortí, změní grafický styl i samotná pravidla hratelnosti. Pod slupkou karetních soubojů totiž tepe thriller ve stylu nalezených filmových záznamů (found footage), konspirační drama ze studené války a existenciální horor o posedlosti tajemstvím, které mělo zůstat navždy zakopané v lese.
 
@@ -52,7 +52,7 @@ Kdykoliv hráč v Leshyho chatě prohraje, odvede ho Leshy do vedlejší místno
 
 *„Nejnebezpečnější příšery nevyskakují z monitoru; zazvoní u vašich domovních dveří v kostýmu úředníka.“*
 
-V okamžiku, kdy v chatě padne volba na Novou hru, ztratí příběh svůj pohádkový lesní nádech a odhalí svůj skutečný rámec. Hráč totiž neovládá bezejmenného poutníka v lese: celou dobu sedí u monitoru osobního počítače a sleduje nahrávky na pevném disku mladého internetového tvůrce jménem Luke Carder, známého na YouTube pod přezdívkou The Lucky Carder.
+V okamžiku, kdy hráč v chatě sebere ikonu Nové hry, ztratí příběh svůj pohádkový lesní nádech a odhalí svůj skutečný rámec. Hráč totiž neovládá bezejmenného poutníka v lese: celou dobu sedí u monitoru osobního počítače a sleduje nahrávky na pevném disku mladého internetového tvůrce jménem Luke Carder, známého na YouTube pod přezdívkou The Lucky Carder.
 
 Luke je nadšený, osamělý sběratel fyzických sběratelských karetních her, který si vydělává natáčením videí, v nichž před kamerou rozbaluje staré balíčky karet. Na garážovém výprodeji nedávno koupil od starší ženy (jak se později ukáže, matky vývojářky Kaycee Hobbesové) krabici nerozbalených balíčků zapomenuté karetní hry Inscryption z devadesátých let od záhadné společnosti GameFuna. Při rozbalování jednoho z balíčků však uvnitř našel kartu, na které byly propiskou naškrábané zeměpisné souřadnice v lese nedaleko jeho bydliště.
 
@@ -94,7 +94,7 @@ Skutečný cíl P03 je však mnohem děsivější než pouhé ovládnutí jedné
 
 *„Některá tajemství jsou tak těžká, že neudržíte naživu ani papír, na kterém byla napsána.“*
 
-Zatímco uvnitř diskety zuří boj čtyř digitálních bytostí, skládají hráči z útržků zašifrovaných zpráv, které tvůrci ukryli do alternativní reality (ARG) mimo samotnou hru, zlou skládačku o tom, co vlastně jsou ony obávané STARÁ_DATA. Stopa vede z herního studia na konci devadesátých let zpět do dob studené války a odtud až do dubna roku 1945, do vybombardovaného Berlína a Vůdcova bunkru.
+Zatímco uvnitř diskety zuří boj čtyř digitálních bytostí, skládají hráči z útržků zašifrovaných zpráv, které tvůrci ukryli do alternativní reality (ARG) mimo samotnou hru, zlou skládačku o tom, co vlastně jsou ona obávaná STARÁ_DATA. Stopa vede z herního studia na konci devadesátých let zpět do dob studené války a odtud až do dubna roku 1945, do vybombardovaného Berlína a Vůdcova bunkru.
 
 Podle materiálů ARG souvisí vše s nejstarší evropskou karetní hrou z patnáctého století zvanou Karnöffel (historicky skutečnou karetní hrou, v níž nízké karty dokázaly přebíjet krále a papeže). Balíček těchto karet se měl najít u Hitlerova těla v bunkru a z jejich přesného seřazení měl v Sovětském svazu vzniknout tajemný algoritmus přezdívaný KARNOFFEL KÓD, podle všeho program schopný dávat neživé hmotě zvrácené vědomí.
 
@@ -115,7 +115,7 @@ Po utržení hlavy robota P03 nastává v útrobách diskety závěrečná a nej
 
 Jak se z diskety začínají v přímém přenosu mazat adresáře, textury, zvuky a kusy mapy, sedá si každý ze zbylých tří Písařů s hráčem k poslední, rozlučkové partii, zatímco kolem nich mizí svět do prázdnoty.
 
-První usedá ke stolu sama Grimora za obří šachovnicí s hrobkami; s vřelým úsměvem děkuje hráči za poslední tanec, než se její tělo rozpadne na jednotlivé pixely a zmizí v nicotě. Poté se celý prostor propadne zpět do milované dřevěné chaty v lese, kde na hráče naposledy čeká Leshy. Už nejsou potřeba žádné misky vah ani vytrhané zuby; Leshy jen tiše prosí, aby s ním hrál dál a nedíval se na to, jak za jeho zády mizí stěny chaty i stromy. Když se smířený Leshy promění v prach, podá hráči přes stůl ruku na rozloučenou. Posledním přeživším je zoufalý mág Magnificus ve své hroutící se věži: na kolenou se k hráči plazí v prázdném bílém prostoru a s děsem v očích se mu snaží potřást třesoucí se rukou dřív, než mazací proces vymaže i jeho poslední pixel.
+První usedá ke stolu sama Grimora za obří šachovnicí s hrobkami; s vřelým úsměvem děkuje hráči za poslední tanec, než se její tělo rozpadne na jednotlivé pixely a zmizí v nicotě. Poté se celý prostor propadne zpět do milované dřevěné chaty v lese, kde na hráče naposledy čeká Leshy. Už nejsou potřeba žádné misky vah ani vytrhané zuby; Leshy jen tiše prosí, aby s ním hráč hrál dál a nedíval se na to, jak za jeho zády mizí stěny chaty i stromy. Když se smířený Leshy promění v prach, podá hráči přes stůl ruku na rozloučenou. Posledním přeživším je zoufalý mág Magnificus ve své hroutící se věži: na kolenou se k hráči plazí v prázdném bílém prostoru a s děsem v očích mu podává svou třesoucí se ruku dřív, než mazací proces vymaže i jeho poslední pixel.
 
 Všichni čtyři Písaři jsou mrtví. Celá hra Inscryption je vymazána. Na disketě zůstal jediný nesmazatelný soubor: OLD_DATA.
 
@@ -125,7 +125,7 @@ V tu chvíli se však ozve zvonek u dveří. Když Luke pootevře dveře na řet
 
 ### Možné výklady
 
-Skutečný rozsah příběhu Inscryption přesahuje samotnou hru na obrazovce. Daniel Mullins do hry ukryl rozsáhlou šifrovací hru v alternativní realitě (ARG), kterou komunita hráčů luštila celé týdny po vydání: museli skládat binární kódy ze záblesků kamery, volat na reálná telefonní čísla, dešifrovat dopisy z dob studené války a sledovat stopy i v reálném světě. Poslední rozluštěná stopa tohoto ARG odhalila pointu: tajné video na jeho konci naznačilo, že P03 svou Velkou transcendenci skutečně dokončil a každý skutečný člověk, který si Inscryption koupil v obchodě Steam, má podle této pointy v počítači jeho prokletou verzi.
+Skutečný rozsah příběhu Inscryption přesahuje samotnou hru na obrazovce. Daniel Mullins do hry ukryl rozsáhlou šifrovací hru v alternativní realitě (ARG), kterou komunita hráčů luštila celé týdny po vydání: museli skládat binární kódy ze záblesků kamery, volat na reálná telefonní čísla, dešifrovat dopisy z dob studené války a sledovat stopy i v reálném světě. Poslední rozluštěná stopa tohoto ARG odhalila pointu: tajné video na jeho konci naznačilo, že P03 svou Velkou transcendenci skutečně dokončil a každý skutečný člověk, který si Inscryption koupil v obchodě Steam, má v počítači jeho prokletou verzi.
 
 ## Epilog
 
@@ -138,7 +138,7 @@ Když Inscryption v říjnu 2021 vyšlo pod křídly vydavatelství Devolver Dig
 
 Protože si hráči zamilovali atmosféru prvního dějství v Leshyho srubu a mrzelo je, že se hra po několika hodinách změní v jiný žánr, vydal Daniel Mullins bezplatné oficiální rozšíření Kaycee’s Mod (beta v prosinci 2021, plná verze 17. března 2022). Tento režim proměnil první dějství v nekonečně hratelný, čistokrevný roguelike deckbuilder s novými kartami a výzvami.
 
-V současnosti (v roce 2026) se Daniel Mullins připravuje na vydání svého dalšího bláznivého meta-projektu Pony Island 2: Panda Circus (ohlášeného v prosinci 2023, s datem vydání stanoveným na 27. dubna 2027), který dále rozšiřuje mytologii démonických počítačových her a starověkých kleteb uvězněných v křemíku. Samotné Inscryption mezitím zůstává na vrcholu žánru jako neopakovatelný pomník herního média, hra, která začala vytrháváním vlastních zubů u stolu s lesním duchem a skončila vraždou před webkamerou kvůli Hitlerovým kartám.
+V současnosti (v roce 2026) se Daniel Mullins připravuje na vydání svého dalšího bláznivého meta-projektu Pony Island 2: Panda Circus (ohlášeného v prosinci 2023, s datem vydání stanoveným na 27. dubna 2027), který dále rozšiřuje mytologii démonických počítačových her a starověkých kleteb uvězněných v křemíku. Samotné Inscryption mezitím zůstává tím, čím bylo od začátku: hrou, která začala vytrháváním vlastních zubů u stolu s lesním duchem a skončila vraždou před webkamerou kvůli Hitlerovým kartám.
 
 ## Přílohy
 
@@ -221,7 +221,7 @@ Svět stojí na dvojím prvotním hříchu, historickém a digitálním. V rovin
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Hra stojí na dvou kaskádových strukturálních zvratech. Prvním je nalezení tlačítka „Nová hra“ a spuštění videozáznamů Lukea Cardera na konci I. dějství. Hráč si do té chvíle myslí, že hraje uzavřený fantasy horor o vězni v lesní chatě. Hráč celou dobu sedí v kůži youtubera Lukea a poražením Leshyho ve skutečnosti pomohl svému mluvícímu Hranostaji (robotu P03) zničit idylickou atmosféru chaty a převzít kontrolu nad disketou. Toto odhalení kompletně mění perspektivu: Leshy nebyl úhlavní nepřítel, ale poslední hráz, která držela na uzdě chladného manipulátora P03 a smrtící data v pozadí. Druhým zvratem je pak vymazání celé hry Grimořou a zavraždění Lukea v závěru, které přepisuje Inscryption z příběhu o vítězství hráče nad hrou na tragédii o tom, jak hra zabila svého hráče a skrze něj unikla do našeho světa.
+Hra stojí na dvou kaskádových strukturálních zvratech. Prvním je nalezení tlačítka „Nová hra“ a spuštění videozáznamů Lukea Cardera na konci I. dějství. Hráč si do té chvíle myslí, že hraje uzavřený fantasy horor o vězni v lesní chatě. Pak však vyjde najevo, že celou dobu sedí v kůži youtubera Lukea a poražením Leshyho pomohl svému mluvícímu Hranostaji (robotu P03) zničit idylickou atmosféru chaty a převzít kontrolu nad disketou. Toto odhalení kompletně mění perspektivu: Leshy nebyl úhlavní nepřítel, ale poslední hráz, která držela na uzdě chladného manipulátora P03 a smrtící data v pozadí. Druhým zvratem je pak vymazání celé hry Grimorou a zavraždění Lukea v závěru, které přepisuje Inscryption z příběhu o vítězství hráče nad hrou na tragédii o tom, jak hra zabila svého hráče a skrze něj unikla do našeho světa.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 

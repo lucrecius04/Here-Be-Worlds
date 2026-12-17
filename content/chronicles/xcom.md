@@ -196,7 +196,7 @@ Značka XCOM tak v současnosti (v roce 2026) spočívá ve stavu strategického
 | Druh | Podoba v roce 2015 | Proměna do roku 2035 |
 | --- | --- | --- |
 | Sectoid | Malý, šedivý, nahý klon bez úst; slabý pěšák využívající telepatické propojení myslí. | Dvoumetrový svalnatý tvor s lidskou čelistí a zuby, schopný ovládat mysl vojáků a oživovat mrtvoly. V roce 2040 nejčastější mimozemští intelektuálové a policisté (Verge). |
-| Viper (Thin Man) | Thin Man: Plazí bytost chirurgicky vtištěná do kostry vysokého muže v obleku a brýlích; plive jed. | Viper: Odhození lidského přestrojení; čistá hadí bojovnice s ženským torzem, která oběti stahuje jazykem a škrtí ocasem (dr. Vahlenová z nich vyšlechtila jediného samce – Viper Kinga). |
+| Viper (Thin Man) | Thin Man: Plazí bytost chirurgicky vtištěná do kostry vysokého muže v obleku a brýlích; plive jed. | Viper: Odhození lidského přestrojení; čistá hadí bojovnice se ženským torzem, která oběti stahuje jazykem a škrtí ocasem (dr. Vahlenová z nich vyšlechtila jediného samce – Viper Kinga). |
 | Muton (a Berserker) | Těžkooděný kmenový válečník s obří svalovou hmotou a krevními žlázami řízenými implantáty. | Rychlejší a chytřejší taktický bojovník se sekerou na plazmové pušce; ženské verze jsou zfetované zuřivostí jako slepí Berserkeři. |
 | Chryssalid | Čtyřnohý fialový hmyzovitý predátor, který oběti vstříkne do hrudi embryo a promění ji v chodící kuklu. | Získal schopnost zahrabávat se pod zem a číhat na kořist v norách; jeden zásah jedovým bodcem vytvoří z mrtvoly líheň pro tři nová mláďata. |
 | Archon (Floater) | Floater: Zohavený Muton s uříznutýma nohama a voperovaným tryskovým motorem, který trpí neustálou bolestí. | Archon: Protože ohyzdný Floater děsil lidské civilisty, přetvořili jej Starší do podoby nádherného okřídleného „anděla“ ze zlata a bílého mramoru s tryskami v zádech. |
@@ -221,7 +221,7 @@ Značka XCOM tak v současnosti (v roce 2026) spočívá ve stavu strategického
 | Jméno | Kdo nebo co to je |
 | --- | --- |
 | Velitel (The Commander / Hráč) | Hlavní postava obou her; taktický génius, který je v roce 2015 zajat, 20 let držen ve stázi jako živý počítač ADVENTu a v roce 2035 v těle Avatara porazí Starší. |
-| John „Central“ Bradford | Operační důstojník a pravá ruka Velitele; v 1. díle mladý důstojník ve zeleném svetru, ve 2. díle prošedivělý, alkoholem a jizvami poznamenaný veterán, který se nikdy nevzdal hledání Velitele. |
+| John „Central“ Bradford | Operační důstojník a pravá ruka Velitele; v 1. díle mladý důstojník v zeleném svetru, ve 2. díle prošedivělý, alkoholem a jizvami poznamenaný veterán, který se nikdy nevzdal hledání Velitele. |
 | Doktorka Moira Vahlenová | Hlavní vědkyně XCOMu v 1. díle; brilantní, ale mrazivě bezohledná xenobioložka vyslýchající zajaté cizáky, která po pádu základny v tajné jeskyni vyšlechtila tři zmutované Alien Rulers a beze stopy zmizela. |
 | Doktor Raymond Shen a Lily Shenová | Vrchní inženýr 1. dílu (který s těžkým srdcem stvořil kyborgy MEC a robo-jednotku SHIV) a jeho dcera Lily, která po otcově smrti řídí strojovnu lodi Avenger ve 2. díle (a v rozšíření Shen’s Last Gift objeví otcovu poslední dílnu s bojovými roboty SPARK). |
 | Doktor Richard Tygan | Hlavní vědec XCOMu ve 2. díle; bývalý vysoce postavený biochemik Genových klinik ADVENTu, který zběhl k odboji poté, co odhalil pravdu o rozpouštění lidí, a vyoperoval si vlastní čip z hlavy. |

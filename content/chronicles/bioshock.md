@@ -268,7 +268,7 @@ Největší mezerou v kánonu je mechanismus „konstant a proměnných“ v mno
 
 **Ztráta dechu v poslední třetině původního BioShocku:** Po velkém zvratu a smrti Andrewa Ryana v polovině hry ztratí první díl svého nejsilnějšího ideového protivníka. Následná závěrečná třetina hry a přeměna Franka Fontaina v obří nahé monstrum střílející oheň a led působí jako pád z inteligentního filozofického thrilleru do tuctové komiksové vybíjené.
 
-**Falešná rovnítka v morálce revoluce (Infinite) a retcony v Burial at Sea:** Kritici vytýkali Infinite moment, kdy hra po vykreslení obludného otrokářského rasismu Columbie náhle udělá z černošské vůdkyně utlačovaného odboje Daisy Fitzroyové ženu připravenou zastřelit dítě, aby mohla prohlásit, že „revolucionáři jsou úplně stejní jako utlačovatelé“. Navazující DLC Burial at Sea pak schytalo kritiku za to, že tuto scénu dodatečně vysvětlilo jako divadlo domluvené se sourozenci Luteceovými a příliš násilně svázalo osud Elizabeth se vznikem původního Rapture.
+**Falešná rovnítka v morálce revoluce (Infinite) a retcony v Burial at Sea:** Kritici vytýkali Infinite moment, kdy hra po vykreslení obludného otrokářského rasismu Columbie náhle udělá z černošské vůdkyně utlačovaného odboje Daisy Fitzroyové ženu připravenou zastřelit dítě, aby mohla prohlásit, že „revolucionáři jsou úplně stejní jako utlačovatelé“. Navazující DLC Burial at Sea pak sklidilo kritiku za to, že tuto scénu dodatečně vysvětlilo jako divadlo domluvené se sourozenci Luteceovými a příliš násilně svázalo osud Elizabeth se vznikem původního Rapture.
 
 ## Zdroje a literatura
 

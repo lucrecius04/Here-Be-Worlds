@@ -237,7 +237,7 @@ V únoru 2025 vydal Obsidian po letech vývoje pod vedením režisérky Carrie P
 | Biawac | Smrtící duchovní vichřice vyvolaná náhlým uvolněním velkého množství duší z adry, která živým tvorům v cestě trhá duše z těl. |
 | Bohorození (Godlike) | Jedinci, jichž se v lůně matky dotkl vliv některého z bohů; rodí se s fyzickými znameními (rohy, peří, plameny místo vlasů), jsou neplodní. |
 | Šifra / Psionik (Cipher) | Jedinec s vrozenou schopností vnímat a přímo manipulovat s duchovní energií v myslích ostatních živých tvorů. |
-| Fampyr a Dargul | Nemrtvé bytosti vzniklé chybným připoutáním rozpadající se duše k mrtvému tělu; fampyrové si udržují vysokou inteligenci tím, že vysávají esenci z živých. |
+| Fampyr a Dargul | Nemrtvé bytosti vzniklé chybným připoutáním rozpadající se duše k mrtvému tělu; fampyrové si udržují vysokou inteligenci tím, že vysávají esenci ze živých. |
 
 ## Rozbor vyprávění
 

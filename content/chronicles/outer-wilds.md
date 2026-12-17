@@ -206,7 +206,7 @@ Zatímco v září 2024 otřásla vydavatelstvím Annapurna Interactive hromadn�
 | Projekt Popelavého dvojčete (ATP) | Obří časový stroj v jádru planety Popelavé dvojče, který využívá energii supernovy k odesílání dat a vzpomínek o 22 minut do minulosti. |
 | Kvantová pravidla | Tři fyzikální zákony soustavy, které se hráč musí naučit: pravidlo kvantového zobrazení (fotografie objektu ho zafixuje na místě), provázání (v naprosté tmě se cestovatel přesouvá spolu s objektem) a šesté polohy. |
 | Duchovní hmota (Ghost Matter) | Smrtící, pouhým okem neviditelná exotická radiace z komety Vetřelec (viditelná jen přes objektiv fotoaparátu), která se vypařuje statisíce let a pod vodou je neškodná. |
-| Paměťová socha a Maska | Sochy vyřezané Nomaii na ostrově soch; po spárování s živým tvorem nahrávají jeho vzpomínky a ukládají je do kamenných Masek uvnitř jádra ATP. |
+| Paměťová socha a Maska | Sochy vyřezané Nomaii na ostrově soch; po spárování se živým tvorem nahrávají jeho vzpomínky a ukládají je do kamenných Masek uvnitř jádra ATP. |
 | Signáloskop a Průzkumník (Scout) | Dva základní nástroje hráče: směrový mikrofon pro zachytávání hudby a kvantových frekvencí a vystřelovací sonda s fotoaparátem. |
 | Plavidlo (The Vessel) | Mateřská mezihvězdná loď Nomaiů zarostlá v kořenech Temného trnu, jejíž zprovoznění je klíčem k dosažení Oka vesmíru. |
 | Artefakt (Lucerna) | Kovová lucerna rasy Obyvatel Cizince; pokud s ní tvor usne (nebo zemře) u zeleného ohně, jeho vědomí se přenese do virtuální simulace. |

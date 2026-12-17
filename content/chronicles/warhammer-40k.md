@@ -198,7 +198,7 @@ Guilliman (a spolu s ním nedávno probuzený druhý bratr, Lion El'Jonson, pán
 | Legie Chaosu | Zrádní Vesmírní mariňáci a jejich démoni | Zničit Císaře a podrobit galaxii bohům Chaosu |
 | Démoni | Bytosti Warpu, projevy Bohů Chaosu | Pozřít duše a přetvořit skutečnost |
 | Orkové | Spórami se množící válečníci, potomci Krorků | Bojovat, protože boj je smysl jejich existence |
-| Nekroni | Bezduší vládci z živoucího kovu | Vzít si zpět galaxii, která jim kdysi patřila |
+| Nekroni | Bezduší vládci ze živoucího kovu | Vzít si zpět galaxii, která jim kdysi patřila |
 | Tyranidé | Úlové flotily z mezigalaktické prázdnoty | Pozřít veškerou biomasu galaxie |
 | Eldaři (Aeldari) | Zbytky kdysi vládnoucí rasy | Přežít a uniknout Slaanesh |
 | Drukhari | Eldaři z temných měst v Pavučině | Krmit se utrpením ostatních |

@@ -41,7 +41,7 @@ Sama Gith však v Pekle zmizela a trůn si uzurpovala její nástupkyně Vlaakit
 
 Na samotné planetě Toril (na kontinentu Faerûn) mezitím vzkvétalo nejmocnější lidské magické impérium všech dob, Netheril. Jeho obyvatelé ovládali Tkanivo (The Weave), neviditelnou síť magie, kterou spravuje bohyně Mystra (tehdy známá jako Mystryl). Zacházeli s ním tak obratně, že odřízli vrcholky hor, otočili je vzhůru nohama a postavili na nich létající města vznášející se v oblacích.
 
-Netheril však napadla podzemní rasa monster Phaerimmů, která začala vysávat magii ze země. Nejgeniálnější a nejpyšnější arcimág Netherilu, muž jménem Karsus, se rozhodl, že svůj národ zachrání tím nejradikálnějším možným způsobem. Sestrojil jediné kouzlo 12. úrovně v dějinách (Karsův avatar), které mu mělo umožnit dočasně ukrást božskou moc samotné bohyni magie a zničit nepřátele.
+Netheril však napadla podzemní rasa monster Phaerimmů, která začala vysávat magii ze země. Nejnadanější a nejpyšnější arcimág Netherilu, muž jménem Karsus, se rozhodl, že svůj národ zachrání tím nejradikálnějším možným způsobem. Sestrojil jediné kouzlo 12. úrovně v dějinách (Karsův avatar), které mu mělo umožnit dočasně ukrást božskou moc samotné bohyni magie a zničit nepřátele.
 
 Když však Karsus kouzlo seslal a spojil se s bohyní, stala se katastrofa: lidská mysl nedokázala unést nekonečnou sílu magie. Tkanivo se začalo trhat a hrozilo, že zanikne celý vesmír. Bohyně Mystryl proto v jediném okamžiku spáchala sebevraždu. Tím přerušila Karsovo kouzlo. Veškerá magie na světě na pár minut zcela přestala fungovat.
 
@@ -86,7 +86,7 @@ Bhaalův plán byl chladnokrevný: Až zemřu, probudí se v mých dětech vraž
 
 *Schéma 2: Bhaalův plán na znovuzrození*
 
-Jednu z těchto svatyň, kde měly být Bhaalovy děti jako nemluvňata rituálně obětovány hned po narození, přepadl moudrý mág Gorion se svou družinou (v níž byla i druidka Jaheira). Gorion zachránil dvě malé děti, Abdel Adriana (hráčovu postavu v původní trilogii) a dívku Imoen (o níž tehdy netušil, že má v sobě Bhaalovu jiskru také), a ukryl je za vysokými zdmi knihovnické pevnosti Candlekeep jižně od přístavního velkoměsta Baldur's Gate.
+Jednu z těchto svatyň, kde měly být Bhaalovy děti jako nemluvňata rituálně obětovány hned po narození, přepadl moudrý mág Gorion se svou družinou (v níž byla i druidka Jaheira). Gorion zachránil dvě malé děti, Abdela Adriana (hráčovu postavu v původní trilogii) a dívku Imoen (o níž tehdy netušil, že má v sobě Bhaalovu jiskru také), a ukryl je za vysokými zdmi knihovnické pevnosti Candlekeep jižně od přístavního velkoměsta Baldur's Gate.
 
 KNIHA TŘETÍ
 
@@ -120,9 +120,9 @@ Hrdina se probouzí v kleci v podzemní laboratoři. Nad ním stojí chladný, b
 
 Hrdinovi se podaří z laboratoře uprchnout přímo na rušné náměstí města Athkatla (hlavního města bohaté kupecké říše Amn), ale čarodějové z organizace Zahalení mágové okamžitě zatknou jak Irenica, tak Imoen za nelegální sesílání magie a odvezou je do ostrovního blázince a vězení pro mágy, Spellholdu.
 
-Když hrdina sebere peníze a posádku, vypraví se do Spellholdu, ale padne do Irenicovy pasti. Zde vychází najevo příběh záporáka, na který se v dějinách RPG často odkazuje. Kdo je Jon Irenicus? Kdysi se jmenoval Joneleth a byl nejmocnějším elfským mágem posvátného města Suldanessellar a milencem samotné elfské královny Ellesime. Jenže Jonelethovi nestačilo být elfem: pokusil se vysát životní sílu posvátného Stromu života, aby se sám stal jedním z elfských bohů. Za tento zločin mu elfové provedli nejkrutější možný trest: vyrvali mu jeho elfskou duši, zbavili ho nesmrtelnosti a citu a vyhnali ho jako prázdnou, pomalu umírající schránku.
+Když hrdina sebere peníze a posádku, vypraví se do Spellholdu, ale padne do Irenicovy pasti. Zde vychází najevo Irenicův příběh. Kdo je Jon Irenicus? Kdysi se jmenoval Joneleth a byl nejmocnějším elfským mágem posvátného města Suldanessellar a milencem samotné elfské královny Ellesime. Jenže Jonelethovi nestačilo být elfem: pokusil se vysát životní sílu posvátného Stromu života, aby se sám stal jedním z elfských bohů. Za tento zločin mu elfové provedli nejkrutější možný trest: vyrvali mu jeho elfskou duši, zbavili ho nesmrtelnosti a citu a vyhnali ho jako prázdnou, pomalu umírající schránku.
 
-Proč chtěl hrdinu? Irenicus nehledal moc kvůli nadvládě, hledal náhradní duši, a to rovnou božskou duši Bhaalova zplozence! Ve Spellholdu proto provede rituál, vyrve božskou duši z těla hrdiny (a jeho sestry Imoen si vezme Irenicova upíří sestra Bodhi) a s touto ukradenou božskou jiskrou zaútočí na elfské město Suldanessellar, aby se pomstil královně a dokončil to, co před lety začal.
+Proč chtěl hrdinu? Irenicus nehledal moc kvůli nadvládě, hledal náhradní duši, a to rovnou božskou duši Bhaalova zplozence! Ve Spellholdu proto provede rituál, vyrve božskou duši z těla hrdiny (a duši jeho sestry Imoen si vezme Irenicova upíří sestra Bodhi) a s touto ukradenou božskou jiskrou zaútočí na elfské město Suldanessellar, aby se pomstil královně a dokončil to, co před lety začal.
 
 Hrdina, kterému nyní v hrudi místo duše zeje jen prázdná propast, kvůli níž se v záchvatech hněvu mění v děsivé monstrum Bhaala (Zabijáka / The Slayer), pronásleduje Irenica přes Temné říše (Underdark) až na korunu Stromu života. Zabije Irenica, ale protože má Irenicus stále hrdinovu duši, jsou po smrti oba vtaženi do Pekla, kde svedou finální souboj. Hrdina získává svou duši zpět a Irenicus padá do pekelných plamenů.
 
@@ -162,7 +162,7 @@ Ketheric Thorm (Vyvolený Myrkula, boha smrti): nesmrtelný generál vládnoucí
 
 Temné nutkání / The Dark Urge (původní Vyvolený Bhaala): bytost, kterou Bhaal nestvořil běžným početím, ale vymodeloval ji přímo ze své vlastní mrtvé krve. Byl to samotný mozek celého spiknutí, než ho ze žárlivosti zradila jeho sadistická „sestra“ Orin Červená: probodla mu lebku dýkou a vložila do ní pulce. Zlomeného Vyvoleného pak našli služebníci Mozkožroutů, několik dní s ním experimentovali a nakonec ho bez paměti poslali na palubu lodi Mozkožroutů jako obyčejného vězně.
 
-Tito tři Vyvolení společně pronikli do Pekla do trezoru arcďábla Mefistofela, ukradli prastarou Karsovu korunu z padlého Netherilu a nasadili ji přímo na Starší mozek (Elder Brain) Mozkožroutů ukrytý pod Moonrise Towers!
+Tito tři Vyvolení společně pronikli do Pekla do trezoru arciďábla Mefistofela, ukradli prastarou Karsovu korunu z padlého Netherilu a nasadili ji přímo na Starší mozek (Elder Brain) Mozkožroutů ukrytý pod Moonrise Towers!
 
 Podvod jménem „Absolutno“: Díky Karsově koruně a třem Netherilským kamenům v rukou Gortashe, Ketherica a Orin získali tito tři smrtelníci plnou kontrolu nad Starším mozkem. Pomocí netherilské magie upravili parazitické pulce Mozkožroutů: když teď někdo dostane pulce do oka, nepromění se okamžitě v monstrum. Místo toho začne v hlavě slyšet božský hlas Staršího mozku, kterému říká Absolutno (The Absolute), a stane se fanaticky poslušným pěšákem Kultu Absolutna. Až armáda kultistů potáhne na Baldur's Gate, Gortash vystoupí jako „zachránce“ města se svou Ocelovou hlídkou, nechá se jmenovat absolutním vládcem a ovládne celé Mečové pobřeží.
 
@@ -172,7 +172,7 @@ Podvod jménem „Absolutno“: Díky Karsově koruně a třem Netherilským kam
 
 Plán měl však trhlinu. Královna Githyanki Vlaakith se dozvěděla o existenci Astrálního hranolu, artefaktu, v němž je uvězněn princ Orpheus (který dokáže psionický hlas Absolutna zablokovat). Mladá klerička temné bohyně Shar jménem Shadowheart dostala za úkol tento hranol Githyanki ukrást.
 
-Při návratu však Shadowheart i s hranolem unesl Nautiloid Mozkožroutů, který zároveň nad městem nabíral další oběti. Byli mezi nimi upíří zloděj Astarion, ctižádostivý mág Gale (který má v hrudi tikající časovanou bombu z netherilské magie), pekelná bojovnice Karlach s pekelným motorem místo srdce, šlechtic Wyll, bojovnice Githyanki Lae'zel a samotný hlavní hrdina (ať už hraješ za vlastní postavu, nebo za zrazeného Bhaalova syna Dark Urge).
+Při návratu však Shadowheart i s hranolem unesl Nautiloid Mozkožroutů, který zároveň nad městem nabíral další oběti. Byli mezi nimi upíří zloděj Astarion, ctižádostivý mág Gale (který má v hrudi tikající časovanou bombu z netherilské magie), pekelná bojovnice Karlach s pekelným motorem místo srdce, šlechtic Wyll, bojovnice Githyanki Lae'zel a samotný hlavní hrdina (ať už hráč zvolí vlastní postavu, nebo zrazeného Bhaalova syna Dark Urge).
 
 Všem vložil Mozkožrout na palubě do oka parazita. Jenže než se stačili proměnit v otroky Absolutna, na loď zaútočili Githyanki na rudých dracích, Nautiloid ztroskotal na břehu řeky Chionthar a záhadná síla vycházející z Astrálního hranolu v rukou Shadowheart ochránila mysl celé družiny před hlasem Absolutna.
 
@@ -180,7 +180,7 @@ Zbytek hry je pak honbou za záchranou vlastního mozku i celého světa, během
 
 V samém závěru, když družina porazí Ketherica, Gortashe i Orin a získá všechny tři Netherilské kameny, vyjde najevo poslední zvrat: Starší mozek (Netherbrain) ve skutečnosti celou dobu vodil Mrtvou trojici za nos. Sám totiž přesně vypočítal a zmanipuloval jejich krádež Karsovy koruny i příchod hrdinů, aby za něj zabili jeho věznitele!
 
-Zbavený okovů se gigantický mozek s Karsovou korunou na hlavě vznese přímo nad hořící Baldur's Gate, aby zahájil Velký plán: okamžitou proměnu milionů infikovaných lidí po celém světě v armádu Mozkožroutů. Aby ho bylo možné zastavit, musí se jeden z hrdinů obětovat, ovládnout kameny a rozhodnout, zda Starší mozek nadobro zničí, nebo si Karsovu korunu nasadí na vlastní hlavu a stane se novým Bohem Absolutna. Oběť může podstoupit i osvobozený princ Orpheus nebo jejich spojenec Císař – Mozkožrout, který se kdysi vyprostil z nadvlády mozku a v minulosti nebyl nikým jiným než samotným Balduranem, legendárním mořeplavcem, jenž město Baldur's Gate před staletími založil.
+Zbavený okovů se gigantický mozek s Karsovou korunou na hlavě vznese přímo nad hořící Baldur's Gate, aby zahájil Velký plán: okamžitou proměnu milionů infikovaných lidí po celém světě v armádu Mozkožroutů. Aby ho bylo možné zastavit, musí se jeden z hrdinů obětovat, ovládnout kameny a rozhodnout, zda Starší mozek nadobro zničí, nebo si Karsovu korunu nasadí na vlastní hlavu a stane se novým Bohem Absolutna. Oběť může podstoupit i osvobozený princ Orpheus nebo jejich spojenec Císař – Mozkožrout, který se kdysi vyprostil z nadvlády mozku a v minulosti nebyl nikým jiným než samotným Balduranem, proslulým mořeplavcem, jenž město Baldur's Gate před staletími založil.
 
 ## Epilog
 
@@ -306,7 +306,7 @@ Jsou smrtelníci pouze genetickými a duchovními nádobami odsouzenými plnit v
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
-Vesmír Baldur's Gate vyrůstá ze dvou zrcadlících se prvotních hříchů, z hybris smrtelníků, kteří se chtěli stát bohy, a z cynismu bohů, kteří se smrtelníky zacházejí jako s chovným dobytkem:
+Vesmír Baldur's Gate vyrůstá ze dvou zrcadlících se prvotních hříchů – z hybris smrtelníků, kteří se chtěli stát bohy, a z cynismu bohů, kteří se smrtelníky zacházejí jako s chovným dobytkem:
 
 **Hřích božské uzurpace (Karsova pošetilost a Mrtvá trojice):** Prapůvodním hříchem, jehož trosky leží v základech celé ságy, je odmítnutí smrtelných hranic. Arcimág Karsus ve své pýše ukoval Korunu a pokusil se ukrást moc samotné bohyni magie, čímž zničil říši Netheril. Později spáchali týž hřích smrtelní dobrodruzi Bane, Myrkul a Bhaal, když od unaveného Jergala převzali božská portfolia tyranie, smrti a vraždy. Zlo na Mečovém pobřeží tak nepochází od prapůvodních démonů, ale od lidí, kteří vystoupali na nebesa a zapomněli na lidskost.
 
@@ -352,7 +352,7 @@ V kánonu Baldur's Gate zůstávají tři výrazná bílá místa, která nabíz
 
 ## 5. Hlavní nástroje vyprávění
 
-**Zrcadlení témat v osudech společníků (Thematic Mirroring):** Nejsilnější vypravěčský nástroj série (nejdál dotažený v BG3). Každý člen družiny řeší v osobní lince přesně totéž téma v jiné variaci, vztah k toxickému stvořiteli či pánovi: Astarion k upířímu pánovi Cazadorovi, Shadowheart k bohyni Shar, Lae'zel ke královně Vlaakith, Gale k bohyni Mystře, Wyll k ďáblici Mizore, Karlach k tyranovi Gortashovi a Gorionův svěřenec / Dark Urge k otci Bhaalovi. Rozhovory u táborového ohně tak fungují jako skupinová terapie.
+**Zrcadlení témat v osudech společníků (Thematic Mirroring):** Nejsilnější vypravěčský nástroj série (nejdál dotažený v BG3). Každý člen družiny řeší v osobní lince přesně totéž téma v jiné variaci, vztah k toxickému stvořiteli či pánovi: Astarion k upířímu pánovi Cazadorovi, Shadowheart k bohyni Shar, Lae'zel ke královně Vlaakith, Gale k bohyni Mystře, Wyll k ďáblici Mizoře, Karlach k tyranovi Gortashovi a Gorionův svěřenec / Dark Urge k otci Bhaalovi. Rozhovory u táborového ohně tak fungují jako skupinová terapie.
 
 **Viditelný hod kostkou a vypravěčský hlas (Meta-mechanika D&D):** V Baldur's Gate 3 není herní systém skrytý pod kapotou. Když se hráč pokusí někoho obelhat nebo zlomit pouto parazita, přímo na obrazovce se objeví dvacetistěnná kostka (d20) a všudypřítomný hlas Vypravěčky (Amelia Tyler) komentuje hráčovy vnitřní pochody ve druhé osobě („Cítíš, jak se ti autorita podvoluje...“). Neúspěšný hod přitom neznamená Game Over, ale otevře novou, často ještě zajímavější větev příběhu.
 
@@ -364,7 +364,7 @@ V kánonu Baldur's Gate zůstávají tři výrazná bílá místa, která nabíz
 
 Ani takto oslavovaná sága se nevyhnula výrazným narativním přešlapům, které fanoušci pravidelně kritizují:
 
-**Znehodnocení původní trilogie v oficiálním kánonu (Abdel Adrian a návrat Viconie se Sarevokem):** Největší rána pro pamětníky prvních dvou dílů. Románové adaptace od Philipa Athanse a následný oficiální kánon D&D (5. edice) zredukovaly komplexního hrdinu z BG1/BG2 na jednorozměrného válečníka Abdela Adriana, který v roce 1482 DR zemřel, čímž se Bhaal stejně vrátil k životu (takže celá snaha z původní trilogie přišla vniveč). Podobně Baldur's Gate 3 schytalo ostrou kritiku za to, jak naložilo s Viconií DeVir a Sarevokem: i když je hráč v BG2 během desítek hodin hraní vykoupil a přivedl k dobru, BG3 tento vývoj kompletně ignoruje a dělá z nich opět fanatické, jednorozměrné záporáky.
+**Znehodnocení původní trilogie v oficiálním kánonu (Abdel Adrian a návrat Viconie se Sarevokem):** Největší rána pro pamětníky prvních dvou dílů. Románové adaptace od Philipa Athanse a následný oficiální kánon D&D (5. edice) zredukovaly komplexního hrdinu z BG1/BG2 na jednorozměrného válečníka Abdela Adriana, který v roce 1482 DR zemřel, čímž se Bhaal stejně vrátil k životu (takže celá snaha z původní trilogie přišla vniveč). Podobně Baldur's Gate 3 sklidilo ostrou kritiku za to, jak naložilo s Viconií DeVir a Sarevokem: i když je hráč v BG2 během desítek hodin hraní vykoupil a přivedl k dobru, BG3 tento vývoj kompletně ignoruje a dělá z nich opět fanatické, jednorozměrné záporáky.
 
 **Rozpad tempa a nedotaženost 3. aktu v Baldur's Gate 3:** Zatímco první dva akty BG3 mají precizní gradaci, po příchodu do samotného města Baldur's Gate ve 3. aktu se vyprávění roztříští. Dva ze tří hlavních záporáků po smrti Ketherica Thorma (Enver Gortash a Orin) mají výrazně méně prostoru a Horní město bylo z finální hry před vydáním z velké části vystřiženo (což odnesla zejména linka Gortashe a Karlach). Původní verze hry v srpnu 2023 navíc končila náhlým střihem na přístavním molu bez pořádného rozloučení s družinou; Larian musel hratelný epilog v táboře dopsat a vydat až o několik měsíců později v Patchi 5.
 
