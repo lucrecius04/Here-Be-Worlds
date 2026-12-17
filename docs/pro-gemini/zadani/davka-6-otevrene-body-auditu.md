@@ -13,6 +13,15 @@ Zbylé body jsou otevřené. Majitel nechce rozhodovat jen podle dvou hlasů. Ch
 
 Web znáš z přílohy Skillu (pravidla, slovník, mapa webu, pojmy). Živý web je na https://lucrecius04.github.io/Here-Be-Worlds/. Když si ho můžeš projít, projdi ho. Když ne, napiš, co bys ověřoval.
 
+V příloze je deset snímků dnešního stavu (světlý motiv, počítač 1440 px, telefon 390 px). Ke kterému bodu patří:
+- titulní strana na počítači a na telefonu (bod 4),
+- hádanka dne (bod 5),
+- Moře světů na počítači a na telefonu (bod 7),
+- stránka světa Dark Souls nahoře na počítači a na telefonu (body 8 a 9),
+- triáda a příšera na stránce světa (bod 8),
+- karty v Atlasu (bod 6),
+- Galerie triád (bod 6).
+
 **Otevřené body**
 
 U každého je, co navrhuje Fable a co platí dnes nebo co dřív rozhodl majitel.
