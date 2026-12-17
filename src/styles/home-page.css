@@ -4468,3 +4468,27 @@ html[data-theme='dark'] .hp-today .hp-mystery__days {
     mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
   }
 }
+
+/* Věta Proč a Stejně jako po odpovědi (2026-12-17): místo je vyhrazené předem jako u odkazu dál */
+.hp-mystery__why {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.hp-mystery__why b {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.hp-mystery__alike {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}

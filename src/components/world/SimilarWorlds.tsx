@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useState, type CSSProperties } from 'react';
 import type { LocalizedString, RelatedWorld } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
@@ -34,11 +35,13 @@ type Props = {
   kinDots?: KinDot[];
   /** Barva archetypu tohoto světa (levý kruh znaku příbuznosti). */
   selfAccent?: { light: string; dark: string };
+  /** Pod výřezem Moře: příšery, které svět sdílí se sousedními ostrovy (2026-12-17). */
+  afterSea?: ReactNode;
 };
 
 /** Příbuzenstvo: tři nejbližší světy podle indexu příbuznosti (compare.ts) se slovním stupněm,
  *  pod jménem nejsilnější pouto („Pojí je“) a nejslabší („Dělí je“). */
-export default function SimilarWorlds({ items, sourceId, base = '', chapterAccents = {}, sea = null, seaNarrow = null, kinDots = [], selfAccent }: Props) {
+export default function SimilarWorlds({ items, sourceId, base = '', chapterAccents = {}, sea = null, seaNarrow = null, kinDots = [], selfAccent, afterSea }: Props) {
   const locale = useLocale();
   // telefon (dávka H): řádek ukáže jméno, stupeň a Pojí je; Dělí je a Srovnat až po klepnutí na Víc o dvojici
   const [open, setOpen] = useState<Set<string>>(() => new Set());
@@ -60,6 +63,7 @@ export default function SimilarWorlds({ items, sourceId, base = '', chapterAccen
         ) : null}
       </div>
       {sea && sourceId ? <KinSea sea={sea} narrow={seaNarrow} selfId={sourceId} base={base} /> : null}
+      {afterSea ? <div className="related-worlds__monsters">{afterSea}</div> : null}
       <div className="related-worlds__grid">
         {items.map((item) => {
           const title = t(item.title, locale);

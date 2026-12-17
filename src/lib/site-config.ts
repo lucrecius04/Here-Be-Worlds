@@ -34,3 +34,10 @@ export const CONTACT_LIVE = Boolean(CONTACT_ENDPOINT);
  * samostatné vydání (rozhodnutí o adresách čeká, docs/stav.md); pro práci na překladu stačí přepnout na true.
  */
 export const EN_ENABLED = false;
+
+/**
+ * Podpis pod úvodním textem O atlasu (2026-12-17, majitel: místo „Tým Here Be Worlds“ jméno a země, text
+ * v jednotném čísle). Příjmení doplní majitel; prázdné = podpis jen křestním jménem.
+ */
+export const AUTHOR_NAME = 'Ladislav';
+export const AUTHOR_PLACE = 'Česká republika';

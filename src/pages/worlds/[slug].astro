@@ -1,4 +1,5 @@
 ---
+import { lastEdited, formatEditedCs } from '../../lib/revisions';
 import { timelineMeta } from '../../lib/timeline-axis-data';
 import { actorLinks } from '../../lib/actor-links';
 import { isFresh } from '../../lib/atlas-news';
@@ -81,6 +82,8 @@ const journeys = TRAILS.filter((tr) => tr.members.includes(world.id)).map((tr) =
 
 // Rozměry obrázků kroniky, aby se text při jejich dočtení neposouval (skoky z obsahu).
 const imageSizes = chronicleImageSizes(world.chronicleSlug);
+const editedIso = lastEdited(`content/chronicles/${world.chronicleSlug}.md`);
+const edited = editedIso ? formatEditedCs(editedIso) : undefined;
 const timeline = timelineMeta(world.id);
 
 /* Pozvánka do kroniky: doba čtení a knihy jako zastávky (počítá se při sestavení z markdownu). */
@@ -189,6 +192,7 @@ const memory = kinFacts
     chapterAccents={chapterAccents}
     journeys={journeys}
     imageSizes={imageSizes}
+    edited={edited}
     timeline={timeline}
     memory={memory}
     images={images}

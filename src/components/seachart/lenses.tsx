@@ -572,6 +572,13 @@ export function LensKey({ lens, locale, groups, active, open, onOpen, onHover, o
       {open ? (
         <div className="sc-key__body">
           {!heading && lens !== 'mapa' ? <p className="sc-key__q">{t(def.question, locale)}</p> : null}
+          {!heading && lens === 'mapa' ? (
+            <p className="sc-key__q">
+              {locale === 'cs'
+                ? 'Každý svět je ostrov: blízcí příbuzní leží u sebe, jak jen to plocha mapy dovolí, kraje jsou archetypy a hloubka moře je paměť světa. Pohledy nad mapou ukážou vždy jednu další vrstvu a po putováních se dá vyplout.'
+                : 'Every world is an island: close kin lie together as far as the chart allows, regions are archetypes and the depth of the sea is the memory of its world. The lenses above the chart each show one more layer, and you can set sail along the journeys.'}
+            </p>
+          ) : null}
           {groups.map((g, gi) => (
             <div key={gi} className="sc-key__group">
               {g.title ? <p className="sc-key__h">{g.title}</p> : null}

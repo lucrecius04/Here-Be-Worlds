@@ -729,3 +729,14 @@ html:not([data-theme='dark']) .about-why__ship {
 .about-why {
   scroll-margin-top: var(--site-header-height, 0px);
 }
+
+/* podpis jménem a zemí (2026-12-17, dřív „Tým Here Be Worlds“) */
+.about-page__place {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--color-ink-muted);
+}

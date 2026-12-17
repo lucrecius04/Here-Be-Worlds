@@ -41,6 +41,8 @@ type Props = {
   trail?: { worlds: TrailWorldInfo[]; themes?: { slug: string; label: string }[]; /** Plavba po tomto putování na Moři světů. */ sea?: string };
   /** Stránka stezky bez schválené eseje: bez doby čtení. */
   pending?: boolean;
+  /** Datum poslední úpravy eseje slovy (revisions.ts). */
+  edited?: string;
   /** Obrázek stezky (zatím jen náhled): široký pás pod hlavičkou, nebo na začátku textu. */
   hero?: { src: string; alt: string; dark?: string; ink?: string; inkLight?: string; mask?: string; width?: number; height?: number };
   /** Druhý obrázek stezky (náhled): uprostřed textu, před nadpisem nejblíž polovině. */
@@ -127,7 +129,7 @@ function heroImgProps(h: { ink?: string; inkLight?: string; mask?: string }, ext
   return { style: style as CSSProperties, className: cls || undefined };
 }
 
-export default function EssayPage({ base, markdown, title, kicker, tagline, worlds, trail, pending, hero, hero2, heroMore, heroLive, notes, end }: Props) {
+export default function EssayPage({ base, markdown, title, kicker, tagline, worlds, trail, pending, hero, hero2, heroMore, heroLive, notes, end, edited }: Props) {
   const locale = useLocale();
   const [mainMd, sourcesMd] = useMemo(
     () => (trail ? splitSources(markdown) : [markdown, '']),
@@ -393,6 +395,7 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
             </ReactMarkdown>
           )}
           {/* koncová značka za dlouhým textem (2026-12-15, majitel) */}
+          {edited && !pending ? <p className="essay__edited">{uiT('world.editedOn', locale).replace('{date}', edited)}</p> : null}
           {!pending ? <Finis /> : null}
           {end && trail?.sea && !pending ? (
             <EssayEnd base={base} name={end.name} neighbours={end.neighbours} shelf={end.shelf} voyage={end.voyage} seaHref={trail.sea} />

@@ -182,48 +182,7 @@ export default function WorldCard({
             </div>
           ))}
         </section>
-        {/* Příšera z Moře světů: vytažená z triády (stejný typ hříchu, dilematu nebo tajemství u sousedních ostrovů). */}
-        {monsters.map((monster) => (
-          <a
-            key={monster.id}
-            className="wc-monster"
-            href={`${baseUrl}/more-svetu/?pohled=prisery&jen=${monster.id}`}
-          >
-            <svg className="wc-monster__glyph" viewBox="-22 -22 44 44" aria-hidden="true">
-              <CreatureGlyph kind={monster.creature as Parameters<typeof CreatureGlyph>[0]['kind']} x={0} y={0} size={36} />
-            </svg>
-            <span className="wc-monster__body">
-              <span className="wc-label">{uiT('compare.monsterKicker', locale)}</span>
-              <span className="wc-monster__name">
-                {t(CREATURE_NAMES[monster.creature as keyof typeof CREATURE_NAMES] ?? { en: monster.creature }, locale)}
-                <i> · {t(monster.epithet, locale)}</i>
-              </span>
-              <span className="wc-monster__why">{uiT('card.monsterWhy', locale)}</span>
-              <span className="wc-monster__motif">
-                {uiT(MONSTER_FIELD[monster.kind], locale)}: <b>{t(monster.motif, locale)}</b>
-              </span>
-              {monster.others.length ? (
-                <span className="wc-monster__with">
-                  {uiT('card.monsterWith', locale)}{' '}
-                  {monster.others.map((w, i) => (
-                    <span
-                      key={w.id}
-                      className="wc-monster__world"
-                      style={{ ['--w-light' as string]: w.accent.light, ['--w-dark' as string]: w.accent.dark }}
-                    >
-                      {i ? (i === monster.others.length - 1 ? ` ${uiT('card.and', locale)} ` : ', ') : ''}
-                      <i aria-hidden="true" />
-                      {t(w.title, locale)}
-                    </span>
-                  ))}
-                </span>
-              ) : null}
-            </span>
-            <span className="wc-monster__go" aria-hidden="true">
-              {uiT('compare.seaFind', locale)}
-            </span>
-          </a>
-        ))}
+        {/* Příšera z Moře světů je od 2026-12-17 v Příbuzenstvu u výřezu Moře (MonsterCard, majitel: nahoře trčela). */}
       </div>
 
       <div className="wc-chapter">

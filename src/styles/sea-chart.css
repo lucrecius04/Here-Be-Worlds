@@ -6316,3 +6316,43 @@ html.sc-locked body {
     gap: 0.4rem;
   }
 }
+
+/* Krátký pás Moře (audit Fable 10.10 B, 2026-12-17, majitel): bez znaku lodi, jen nadpis, otázka s odkazem
+   na Srovnání a Jak plout po Moři; vysvětlení ostrovů, krajů a hloubky je v legendě Ostrovy. */
+.sc-head .atlas-page__title,
+.sc-head .atlas-page__lead {
+  padding-right: 0;
+}
+
+.sc-head .sc-head__lead {
+  margin-top: 0.5rem;
+}
+
+.sc-head .sc-head__guide {
+  margin-top: 0.6rem;
+}
+
+/* otázka a odkaz na Srovnání v jednom řádku, na počítači vedle nich vpravo Jak plout po Moři */
+.sc-head .view-q {
+  display: inline;
+  margin: 0;
+  font-size: 1.05em;
+}
+
+@media (min-width: 1001px) {
+  .sc-head.page-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    align-items: baseline;
+  }
+
+  .sc-head .atlas-page__title {
+    grid-column: 1 / -1;
+  }
+
+  .sc-head .sc-head__lead,
+  .sc-head .sc-head__guide {
+    margin-top: 0.35rem;
+  }
+}

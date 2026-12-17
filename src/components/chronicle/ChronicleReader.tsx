@@ -59,6 +59,8 @@ type Props = {
   variant?: Variant;
   scrollToId?: string | null;
   worldId?: string;
+  /** datum poslední úpravy kroniky slovy */
+  edited?: string;
   worldTitle?: LocalizedString;
   resumeOnMount?: boolean;
   /** Rozměry obrázků (`/chronicles/…png` → [šířka, výška]): místo se vyhradí předem. */
@@ -228,6 +230,7 @@ export default function ChronicleReader({
   variant = 'narrative',
   scrollToId = null,
   worldId,
+  edited,
   worldTitle,
   resumeOnMount = false,
   imageSizes,
@@ -730,20 +733,26 @@ export default function ChronicleReader({
             </>
           ) : null}
         </article>
-        {ending}
-        {CONTACT_LIVE && worldId && (variant === 'narrative' || variant === 'appendices') ? (
+        {(edited || CONTACT_LIVE) && worldId && (variant === 'narrative' || variant === 'appendices') ? (
           <p className="chronicle-report">
-            {uiT('world.reportError', locale)}{' '}
-            <a
-              href={withBase(
-                import.meta.env.BASE_URL,
-                `/contact/?tema=oprava&svet=${worldId}&misto=${variant === 'narrative' ? 'kronika' : 'faktografie'}`,
-              )}
-            >
-              {uiT('world.reportErrorLink', locale)}
-            </a>
+            {edited ? <span className="chronicle-report__edited">{uiT('world.editedOn', locale).replace('{date}', edited)}</span> : null}
+            {CONTACT_LIVE ? (
+              <>
+                {edited ? ' ' : null}
+                {uiT('world.reportError', locale)}{' '}
+                <a
+                  href={withBase(
+                    import.meta.env.BASE_URL,
+                    `/contact/?tema=oprava&svet=${worldId}&misto=${variant === 'narrative' ? 'kronika' : 'faktografie'}`,
+                  )}
+                >
+                  {uiT('world.reportErrorLink', locale)}
+                </a>
+              </>
+            ) : null}
           </p>
         ) : null}
+        {ending}
       </div>
       {glossOpen && gloss?.entries.get(glossOpen) ? (
         <GlossSheet entry={gloss.entries.get(glossOpen)!} onClose={() => setGlossOpen(null)} />

@@ -5,6 +5,7 @@
  * čísla atlasu jako odkazy. Kapitoly mají stejný jazyk jako ostatní stránky (tónovaný pás přes celou šířku).
  */
 import { useState, type ReactNode } from 'react';
+import { AUTHOR_NAME, AUTHOR_PLACE } from '../../lib/site-config';
 import { NightChapter } from '../i18n/NightChapter';
 import { uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -156,18 +157,8 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
           <p key={para.slice(0, 48)}>{para}</p>
         ))}
         <p className="about-page__signoff">
-          {tr('about.signoffTpl')
-            .split('{name}')
-            .flatMap((part, i) =>
-              i === 0
-                ? [part]
-                : [
-                    <span className="about-wordmark" key={i}>
-                      Here <em>Be</em> Worlds
-                    </span>,
-                    part,
-                  ],
-            )}
+          {AUTHOR_NAME}
+          <span className="about-page__place">{AUTHOR_PLACE}</span>
         </p>
       </div>
 

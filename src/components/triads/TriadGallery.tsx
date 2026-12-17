@@ -4,7 +4,7 @@ import { NightChapter } from '../i18n/NightChapter';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
-import { DILEMMA_TYPES, SIN_TYPES, WORLD_TRIAD_TYPES, alsoOf, type TriadPart, type TriadType } from '../../lib/triad-types';
+import { DILEMMA_TYPES, MYSTERY_KINDS, SIN_TYPES, WORLD_TRIAD_TYPES, alsoOf, type TriadPart, type TriadType } from '../../lib/triad-types';
 import MysterySection, { MYSTERIES_ID } from './MysterySection';
 import PairMap, { PAIRS_ID } from './PairMap';
 import TriadSheet from './TriadSheet';
@@ -229,6 +229,43 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
         </div>
 
 
+        {/* Stěna typů (audit Fable 10.4, 2026-12-17, majitel: ano): všech 19 typů triády na jedné až dvou obrazovkách,
+            kresba, název, otázka a počet světů; klik skočí na typ a rozbalí ho. Mapy typů v oddílech jsou pryč. */}
+        <section className="tg-wall" aria-label={uiT('triads.wallLabel', locale)}>
+          {[
+            ...SECTIONS.map((s) => ({ id: s.id, part: s.part as TriadPart, title: uiT(s.titleKey, locale), types: s.types.map((ty) => ({ id: ty.id, label: ty.label, q: ty.question ?? ty.desc })) })),
+            { id: MYSTERIES_ID, part: 'mystery' as TriadPart, title: uiT('triads.mysteriesTitle', locale), types: MYSTERY_KINDS.map((k) => ({ id: k.id, label: k.label, q: k.desc })) },
+          ].map((g) => (
+            <div key={g.id} className={`tg-wall__group tg-wall__group--${g.part}`}>
+              <h2 className="tg-wall__h">
+                <a href={`#${g.id}`}>{g.title}</a>
+              </h2>
+              <ol className="tg-wall__list">
+                {g.types.map((ty) => {
+                  const anchor = typeAnchor(g.part, ty.id);
+                  const members = sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.[g.part] === ty.id);
+                  const lit = members.filter((w) => !dim(w));
+                  const art = images[ty.id];
+                  return (
+                    <li key={ty.id} className="tg-wall__item">
+                      <a href={`#${anchor}`} onClick={() => openType(anchor)}>
+                        {art ? <TypeIllustration image={art} className="tg-art tg-art--wall" /> : <span className="tg-wall__blank" aria-hidden="true" />}
+                        <span className="tg-wall__name">{t(ty.label, locale)}</span>
+                        <span className="tg-wall__q">{t(ty.q, locale)}</span>
+                        <span className="tg-wall__n">
+                          {arch
+                            ? fixZ(uiT('triads.ofType', locale).replace('{n}', String(lit.length)).replace('{total}', String(members.length)))
+                            : uiT(members.length === 1 ? 'triads.wallOne' : members.length < 5 ? 'triads.wallFew' : 'triads.wallMany', locale).replace('{n}', String(members.length))}
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ))}
+        </section>
+
         {SECTIONS.map((s) => {
           const membersOf = (typeId: string) => sorted.filter((w) => WORLD_TRIAD_TYPES[w.id]?.[s.part] === typeId);
           return (
@@ -240,40 +277,6 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
                 count={uiT('triads.sectionTypes', locale).replace('{n}', String(s.types.length))}
               />
 
-              {/* mapa typů: celá typologie na jedné obrazovce (na telefonu ji nahrazují sbalené typy) */}
-              <ol
-                className={`tg-tiles tg-tiles--${s.part}${s.types.every((x) => images[x.id]) ? ' has-art' : ''}`}
-                aria-label={uiT('triads.typeMap', locale)}
-              >
-                {s.types.map((type) => {
-                  // obrázky v mapě typů jen když je má celá typologie oddílu, jinak by se mapa rozpadla na dvě podoby
-                  const art = s.types.every((x) => images[x.id]) ? images[type.id] : undefined;
-                  const members = membersOf(type.id);
-                  const lit = members.filter((w) => !dim(w));
-                  return (
-                    <li key={type.id} className="tg-tile">
-                      <a href={`#${type.id}`} onClick={() => openType(type.id)}>
-                        {art ? <TypeIllustration image={art} className="tg-art tg-art--tile" /> : null}
-                        <span className="tg-tile__top">
-                          <span className="tg-tile__n">
-                            {arch ? fixZ(uiT('triads.ofType', locale).replace('{n}', String(lit.length)).replace('{total}', String(members.length))) : members.length}
-                          </span>
-                        </span>
-                        <span className="tg-tile__name">{t(type.label, locale)}</span>
-                        <span className="tg-tile__q">{t(type.question ?? type.desc, locale)}</span>
-                        <span className="tg-tile__worlds">
-                          {members.map((w, i) => (
-                            <span key={w.id} className={dim(w) ? 'is-dim' : undefined}>
-                              {t(w.title, locale)}
-                              {i < members.length - 1 ? (i === members.length - 2 ? ` ${uiT('triads.and', locale)} ` : ', ') : ''}
-                            </span>
-                          ))}
-                        </span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ol>
 
               {s.types.map((type) => {
                 const members = membersOf(type.id);

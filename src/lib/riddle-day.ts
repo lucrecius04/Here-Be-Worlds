@@ -74,6 +74,10 @@ export type Riddle = {
   about?: string;
   /** Po odpovědi odkaz dál (Galerie triád, Hlubina času, srovnání…). */
   more?: { label: LocalizedString; href: string };
+  /** Po odpovědi věta Proč: první věta jádra správného světa (2026-12-17, audit Fable a Gemini). */
+  why?: LocalizedString;
+  /** Po odpovědi Stejně jako: další světy se stejným typem triády (nejvýš tři, mimo volby). */
+  alike?: { label: LocalizedString; worlds: LocalizedString[] };
 };
 
 export const riddleKey = (kind: RiddleKind, index: number) => `${kind}-${index}`;

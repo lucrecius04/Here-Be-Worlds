@@ -677,6 +677,22 @@
     margin-left: 5mm !important;
   }
 
+  /* příšera je od 2026-12-17 v Příbuzenstvu nad příbuznými; v tisku bez věty o vodách */
+  [data-view='card'] .related-worlds__monsters {
+    display: none !important;
+  }
+
+  [data-view='card'] .wc-monster__why,
+  [data-view='card'] .wc-axis__name,
+  [data-view='card'] .wc-read,
+  [data-view='card'] .wc-core-block .wc-read {
+    display: none !important;
+  }
+
+  [data-view='card'] .wc-axes__key {
+    margin: 1mm 0 0 !important;
+  }
+
   /* tři příbuzní v řádku */
   [data-view='card'] .related-worlds {
     margin: 0 !important;

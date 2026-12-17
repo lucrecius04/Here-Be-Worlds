@@ -17,6 +17,7 @@ import { TRAILS, trailSlug } from './trails';
 import { essayFor } from './trail-pages';
 import { WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_TYPES, GALLERY_PATH, alsoOf } from './triad-types';
 import { slugifyChronicleHeading } from './chronicle-toc';
+import { candidates } from './actor-links';
 import { narrTools, techniqueOf, NARR_FAMILIES, familyCounts, OWN_FROM } from './narrative-tools';
 import { RIDDLE_KINDS, riddleKey, type Accent, type Riddle, type RiddleChoice, type RiddleCounts, type RiddleKind } from './riddle-day';
 
@@ -85,10 +86,61 @@ export function redact(text: string, world: World): string {
   return next;
 }
 
-const redactL = (value: LocalizedString, world: World): LocalizedString => ({
-  cs: value.cs ? redact(value.cs, world) : undefined,
-  en: redact(value.en, world),
-});
+/**
+ * Jména z Faktografie (postavy, místa, frakce) prozradí svět stejně jako název hry (audit Fable a Gemini,
+ * 2026-12-17, majitel: hádanku takto rozvinout). Únik měl 141 z 1 189 hádanek. Začerní se všude kromě
+ * hádanky o aktérech, kde jsou jména sama indicií. Jen jména s velkým písmenem, porovnání se zachováním velikosti
+ * (obecné slovo „oheň“ se nezačerní), jednoslovné jméno i s českou koncovkou.
+ */
+const loreNameCache = new Map<string, RegExp[]>();
+function loreNames(world: World): RegExp[] {
+  const hit = loreNameCache.get(world.id);
+  if (hit) return hit;
+  const names = new Set<string>();
+  for (const c of candidates(chronicleOf(world))) {
+    if (!['people', 'places', 'factions'].includes(c.kind)) continue;
+    if (c.alias) {
+      // samotné vlastní jméno z víceslovného hesla postavy (Marika z Královna Marika Věčná)
+      const fold = (w: string) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const word = c.term.split(/[\s,]+/).map((w) => w.replace(/[„“"]/g, '')).find((w) => fold(w) === c.alias);
+      if (word && word.length >= 4 && !/[áýéí]$/.test(word)) names.add(word);
+      continue;
+    }
+    for (const part of c.term.split(/[,/()]|\s(?:a|–|-)\s/)) {
+      const n = part.trim().replace(/^(The|the)\s+/, '');
+      if (n.length >= 4 && /^\p{Lu}/u.test(n) && !GENERIC_UNIVERSE.has(n)) names.add(n);
+    }
+  }
+  const res = [...names]
+    .sort((a, b) => b.length - a.length)
+    .map((n) => {
+      const single = !/\s/.test(n);
+      const stem = single && n.length >= 5 && /[aeiouyáéěíóúůý]$/i.test(n) ? n.slice(0, -1) : n;
+      return new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(stem)}\\p{L}{0,${single ? 4 : 3}}(?![\\p{L}\\p{N}])`, 'gu');
+    });
+  loreNameCache.set(world.id, res);
+  return res;
+}
+
+/** Název hry i jména z Faktografie v textu nahradí „[…]“. */
+export function redactLore(text: string, world: World): string {
+  let next = redact(text, world);
+  for (const re of loreNames(world)) next = next.replace(re, '[…]');
+  return next.replace(/\[…\](?:\s*(?:,|a)?\s*\[…\])+/g, '[…]');
+}
+
+/** Po začernění nezbylo dost slov na hádání (DOOM „od […] po […]“). */
+function tooRedacted(text: string, minWords = 5): boolean {
+  if (!text.includes('[…]')) return false;
+  const words = text.replace(/\[…\]/g, ' ').split(/\s+/).filter((x) => /\p{L}{3,}/u.test(x));
+  const gaps = (text.match(/\[…\]/g) ?? []).length;
+  return words.length < minWords || gaps * 3 > words.length;
+}
+
+const redactL = (value: LocalizedString, world: World, lore = true): LocalizedString => {
+  const f = lore ? redactLore : redact;
+  return { cs: value.cs ? f(value.cs, world) : undefined, en: f(value.en, world) };
+};
 
 /** Prozrazuje text odpověď? (test i stavba: indicie s názvem hry se zahodí) */
 export function leaksTitle(text: string, world: World): boolean {
@@ -132,12 +184,13 @@ function threeWorlds(answer: World, rand: () => number, ok?: (w: World) => boole
 type Builder = (rand: () => number) => Draft[];
 
 /** Hádanka „poznáš svět podle …“ z jednoho textu světa. */
-function identify(prompt: string, pick: (w: World) => LocalizedString | undefined, extra: (w: World) => Partial<Draft> = () => ({})): Builder {
+function identify(prompt: string, pick: (w: World) => LocalizedString | undefined, extra: (w: World) => Partial<Draft> = () => ({}), lore = true): Builder {
   return (rand) =>
     published.flatMap((w) => {
       const raw = pick(w);
       if (!raw?.en) return [];
-      const quote = redactL(raw, w);
+      const quote = redactL(raw, w, lore);
+      if (tooRedacted(quote.cs ?? quote.en)) return [];
       const choices = threeWorlds(w, rand);
       if (!choices) return [];
       return [{ prompt: L(prompt), quote, choices, answer: w.id, about: w.id, ...extra(w) }];
@@ -158,7 +211,7 @@ import { chronicleMottos } from './chronicle-toc';
 const mottos: Builder = (rand) =>
   published.flatMap((w) =>
     chronicleMottos(chronicleOf(w)).flatMap(({ text: raw, heading }) => {
-      const text = redact(raw, w);
+      const text = redactLore(raw, w);
       const choices = threeWorlds(w, rand);
       if (!choices) return [];
       return [
@@ -178,7 +231,8 @@ const covers: Builder = (rand) =>
   published.flatMap((w) => {
     const rawCover = frontmatter(chronicleOf(w), 'coverRange');
     if (!rawCover) return [];
-    const text = redact(rawCover, w);
+    const text = redactLore(rawCover, w);
+    if (tooRedacted(text, 2)) return [];
     const choices = threeWorlds(w, rand);
     if (!choices) return [];
     return [{ prompt: L('riddle.cover'), quote: both(text), choices, answer: w.id, about: w.id }];
@@ -250,7 +304,7 @@ const timeline: Builder = (rand) =>
     const s = summarize(d);
     const reach = deepNote(w);
     if (!reach) return [];
-    const present = redact(d.present.split(' · ')[0], w);
+    const present = redactLore(d.present.split(' · ')[0], w);
     const lines = [
       { label: L('deepTime.present'), text: both(present) },
       { label: L('deepTime.reach'), text: reach },
@@ -507,7 +561,7 @@ const tools: Builder = (rand) => {
     const w = byId.get(tool.world);
     const tech = techniqueOf(tool.technique);
     if (!w || !tech || outside.has(tech.family)) return [];
-    const title = redact(tool.aside ? `${tool.title} (${tool.aside})` : tool.title, w);
+    const title = redactLore(tool.aside ? `${tool.title} (${tool.aside})` : tool.title, w);
     const hasTech = (o: World) => narrTools.some((x) => x.world === o.id && x.technique === tool.technique);
     const choices = threeWorlds(w, rand, (o) => !hasTech(o));
     if (!choices) return [];
@@ -562,7 +616,7 @@ const BUILDERS: Record<RiddleKind, Builder> = {
   sin: identify('riddle.sin', (w) => w.triad.originalSin),
   dilemma: identify('riddle.dilemma', (w) => w.triad.centralDilemma),
   secret: identify('riddle.secret', (w) => w.triad.ultimateMystery),
-  actors: identify('riddle.actors', (w) => w.metadata.keyActors, (w) => ({ axesOf: w.id })),
+  actors: identify('riddle.actors', (w) => w.metadata.keyActors, (w) => ({ axesOf: w.id }), false),
   core: identify('riddle.core', (w) => w.core),
   cover: covers,
   motto: mottos,
@@ -600,6 +654,45 @@ function withMore(kind: RiddleKind, d: Draft): Draft {
   return { ...d, more: make ? make(d.about) : { label: L('riddle.moreWorld'), href: `/worlds/${d.about}/` } };
 }
 
+/** První věta textu (jádra), bez dalších vět. */
+const firstSentence = (text: string | undefined) => (text ? text.split(/(?<=[.!?])\s+/)[0] : undefined);
+
+/** Typ triády, na který se hádanka ptá (Stejně jako). */
+const ALIKE_PART: Partial<Record<RiddleKind, 'sin' | 'dilemma' | 'mystery'>> = {
+  sin: 'sin',
+  dilemma: 'dilemma',
+  secret: 'mystery',
+  sinType: 'sin',
+  dilemmaType: 'dilemma',
+};
+
+/**
+ * Po odpovědi (2026-12-17, audit Fable a Gemini, majitel: ano): věta Proč = první věta jádra správného světa
+ * (bez spoilerů, je na kartě i ve Světě dne), u hádanky na jádro se vynechá (indicie je jádro samo);
+ * Stejně jako = až tři další světy se stejným typem triády, které nejsou mezi volbami.
+ */
+function withWhy(kind: RiddleKind, d: Draft): Draft {
+  const w = byId.get(d.answer);
+  if (!w) return d;
+  const out: Draft = { ...d };
+  if (kind !== 'core') {
+    const cs = firstSentence(w.core.cs);
+    const en = firstSentence(w.core.en);
+    if (en || cs) out.why = { en: en ?? cs ?? '', cs };
+  }
+  const part = ALIKE_PART[kind];
+  const typeId = part ? WORLD_TRIAD_TYPES[w.id]?.[part] : undefined;
+  if (part && typeId) {
+    const chosen = new Set(d.choices.map((c) => c.id));
+    const others = published
+      .filter((o) => o.id !== w.id && !chosen.has(o.id) && WORLD_TRIAD_TYPES[o.id]?.[part] === typeId)
+      .slice(0, 3)
+      .map((o) => o.gameTitle);
+    if (others.length) out.alike = { label: L('riddle.alike'), worlds: others };
+  }
+  return out;
+}
+
 /** Celý zásobník po druzích; pořadí uvnitř druhu je pevné (stejná data = stejné hádanky). */
 export function buildRiddles(): Record<RiddleKind, Riddle[]> {
   const out = {} as Record<RiddleKind, Riddle[]>;
@@ -607,7 +700,7 @@ export function buildRiddles(): Record<RiddleKind, Riddle[]> {
     const rand = mulberry32(1009 * (i + 1));
     out[kind] = BUILDERS[kind](rand)
       .filter((d) => d.choices.length === 3 && d.choices.some((c) => c.id === d.answer))
-      .map((d, n) => ({ key: riddleKey(kind, n), kind, ...withMore(kind, d) }));
+      .map((d, n) => ({ key: riddleKey(kind, n), kind, ...withWhy(kind, withMore(kind, d)) }));
   });
   return out;
 }

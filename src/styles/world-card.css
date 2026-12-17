@@ -4484,3 +4484,12 @@ html body .wc-core-block .wc-read__link {
     display: none;
   }
 }
+
+/* příšera z Moře světů v Příbuzenstvu pod výřezem Moře (2026-12-17, majitel: nahoře u triády trčela) */
+.related-worlds__monsters {
+  margin: 0.75rem 0 1.75rem;
+}
+
+.related-worlds__monsters .wc-monster:first-child {
+  margin-top: 0;
+}

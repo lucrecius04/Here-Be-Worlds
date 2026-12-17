@@ -2896,3 +2896,102 @@ html[data-theme='dark'] .tg-tile a:hover .tg-art img {
   font-style: italic;
   color: var(--color-ink-muted);
 }
+
+/* Stěna typů (audit Fable 10.4, 2026-12-17): všech 19 typů triády nahoře na jedné až dvou obrazovkách.
+   Na telefonu není, tam jsou typy sbalené s malou vinětou. */
+.tg-wall {
+  margin: 2.5rem 0 1rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.tg-wall__h {
+  margin: 0 0 0.85rem;
+  padding-top: 0.6rem;
+  border-top: 3px solid var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.tg-wall__h a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tg-wall__h a:hover {
+  text-decoration: underline solid var(--color-gold-ink) 1px;
+  text-underline-offset: 0.2em;
+}
+
+.tg-wall__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+.tg-wall__item a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.tg-art--wall,
+.tg-wall__blank {
+  display: flex;
+  justify-content: center;
+  height: 7.25rem;
+  margin: 0 0 0.6rem;
+}
+
+.tg-wall__name {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tg-wall__item a:hover .tg-wall__name,
+.tg-wall__item a:focus-visible .tg-wall__name {
+  text-decoration: underline solid var(--color-gold-ink) 1px;
+  text-underline-offset: 0.2em;
+}
+
+.tg-wall__q {
+  margin-top: 0.3rem;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tg-wall__n {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 760px) {
+  .tg-wall {
+    display: none;
+  }
+}
+
+@media print {
+  .tg-wall {
+    display: none;
+  }
+}

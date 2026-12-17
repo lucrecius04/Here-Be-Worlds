@@ -2240,3 +2240,10 @@ html[data-theme='dark'] .atlas-dock__jump {
   color: var(--color-book-link);
   background-size: 100% 2px;
 }
+
+/* Zkouška štíhlé karty (?karta=stihla, audit Fable a Gemini, 2026-12-17): kresba, štítek, název, jádro
+   a nejbližší příbuzní; triáda, paměť a témata jsou na stránce světa a v Rejstříku. */
+.catalog-grid.is-slim .catalog-card__triad > div:not(.catalog-card__kin),
+.catalog-grid.is-slim .catalog-card__themes {
+  display: none;
+}

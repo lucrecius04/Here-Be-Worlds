@@ -130,6 +130,11 @@ export default function AtlasExplorer({
   const chapterBy = useMemo(() => new Map(chapters.map((c) => [c.id, c])), [chapters]);
   const accentOf = (w: World) => chapterBy.get(w.chapterId)?.accent ?? { light: '#888', dark: '#aaa' };
 
+  // zkouška štíhlé karty (audit Fable 10.4, 2026-12-17): ?karta=stihla ukáže jen kresbu, název, jádro a příbuzné
+  const [slim, setSlim] = useState(false);
+  useEffect(() => {
+    setSlim(new URLSearchParams(window.location.search).get('karta') === 'stihla');
+  }, []);
   const [query, setQuery] = useState('');
   const [chapterId, setChapterId] = useState(initialChapter);
   const [filters, setFilters] = useState<Filters>(initialTheme ? { theme: initialTheme } : {});
@@ -442,7 +447,7 @@ export default function AtlasExplorer({
 
   const shownView: ViewKey | null = view;
   const renderCards = (list: World[]) => (
-    <div className="catalog-grid">
+    <div className={`catalog-grid${slim ? ' is-slim' : ''}`}>
       {list.map((world) => (
         <CatalogWorldCard
           key={world.id}

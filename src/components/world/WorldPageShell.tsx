@@ -15,6 +15,7 @@ import WorldCard, { type CardMonster, type TriadPeers } from './WorldCard';
 import ChronicleInvite, { type ChronicleInviteData } from './ChronicleInvite';
 import type { TrailImage } from '../../lib/trail-images';
 import type { DeepBand, KinDot, SeaView } from '../../lib/world-visuals';
+import MonsterCards from './MonsterCards';
 import SimilarWorlds, { type ChapterAccentMap, type RelatedItem } from './SimilarWorlds';
 import WorldJourneys, { CardJourneys, type WorldJourney } from './WorldJourneys';
 import ChronicleReader from '../chronicle/ChronicleReader';
@@ -49,6 +50,8 @@ type Props = {
   journeys?: WorldJourney[];
   /** Rozměry obrázků kroniky (`/chronicles/…png` → [šířka, výška]) z doby sestavení. */
   imageSizes?: Record<string, [number, number]>;
+  /** datum poslední úpravy kroniky slovy (revisions.ts) */
+  edited?: string;
   /** Pozvánka do kroniky: doba čtení a knihy (z doby sestavení). */
   invite?: ChronicleInviteData | null;
   /** Světy se stejným typem hříchu, dilematu a tajemství, od nejbližšího příbuzného. */
@@ -91,6 +94,7 @@ export default function WorldPageShell({
   chronicleRelatives = [],
   fresh = false,
   imageSizes,
+  edited,
   invite = null,
   triadPeers = null,
   monsters = [],
@@ -615,6 +619,7 @@ export default function WorldPageShell({
               seaNarrow={seaNarrow}
               kinDots={kinDots}
               selfAccent={chapterAccent}
+              afterSea={<MonsterCards monsters={monsters} baseUrl={baseUrl} />}
             />
           </div>
         ) : mode === 'journeys' ? (
@@ -628,6 +633,7 @@ export default function WorldPageShell({
         ) : mode === 'chronicle' ? (
           <ChronicleReader
             imageSizes={imageSizes}
+            edited={edited}
             markdown={parts.narrative}
             variant="narrative"
             coverTitle={chronicle.coverTitle}
@@ -658,6 +664,7 @@ export default function WorldPageShell({
           parts.appendices ? (
             <ChronicleReader
               imageSizes={imageSizes}
+            edited={edited}
               markdown={parts.appendices}
               timeline={timeline}
               deepHref={withBase(base, `/hlubina-casu/?svet=${world.id}`)}
@@ -675,6 +682,7 @@ export default function WorldPageShell({
         ) : parts.analysis ? (
           <ChronicleReader
             imageSizes={imageSizes}
+            edited={edited}
             markdown={parts.analysis}
             variant="analysis"
             worldId={world.id}

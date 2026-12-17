@@ -44,7 +44,6 @@ import LensPicker from './LensPicker';
 import { axisPoleLabel } from '../discovery/MiniAxes';
 import axesMeta from '../../../data/meta/axes.json';
 import type { TrailImage } from '../../lib/trail-images';
-import BrandMark from '../i18n/BrandMark';
 
 type Island = {
   id: string;
@@ -3452,15 +3451,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
   return (
     <div className="sc-page">
       <header className="atlas-page__head page-band sc-head is-night">
-        {/* znak atlasu (loď v kruhu) vpravo v hlavičce: tady se pluje (2026-12-15, majitel) */}
-        <BrandMark className="sc-head__ship" />
         <h1 className="atlas-page__title display">{locale === 'cs' ? 'Moře světů' : 'Sea of Worlds'}</h1>
-        <p className="atlas-page__lead">
-          <ViewLead id="sea" base={base}>
-            {locale === 'cs'
-              ? 'Každý svět je ostrov: blízcí příbuzní leží u sebe, jak jen to plocha mapy dovolí, kraje jsou archetypy a hloubka moře je paměť světa. Pohledy nad mapou ukážou vždy jednu další vrstvu a po putováních se dá vyplout.'
-              : 'Every world is an island: close kin lie together as far as the chart allows, regions are archetypes and the depth of the sea is the memory of its world. The lenses above the chart each show one more layer, and you can set sail along the journeys.'}
-          </ViewLead>
+        {/* krátký pás (audit Fable 10.10 B, 2026-12-17, majitel): otázka a odkaz na Srovnání; co znamenají ostrovy,
+            kraje a hloubka, říká legenda Ostrovy; znak lodi v pásu majitel zrušil (opakoval hlavičku webu) */}
+        <p className="atlas-page__lead sc-head__lead">
+          <ViewLead id="sea" base={base}>{null}</ViewLead>
         </p>
         {/* průvodce mapou hned u vstupu: nováček sem přichází (2026-12-04, majitel) */}
         {guide ? (

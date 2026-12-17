@@ -1,3 +1,4 @@
+import { joinList } from '../../lib/list-join';
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
@@ -300,6 +301,20 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
               );
             })}
           </div>
+          {riddle.why || riddle.alike ? (
+            <p className={`hp-mystery__why${answered ? '' : ' is-pending'}`} aria-hidden={!answered}>
+              {riddle.why ? (
+                <>
+                  <b>{uiT('riddle.why', locale)}:</b> {t(riddle.why, locale)}
+                </>
+              ) : null}
+              {riddle.alike ? (
+                <span className="hp-mystery__alike">
+                  {t(riddle.alike.label, locale)}: {joinList(riddle.alike.worlds.map((x) => t(x, locale)), locale)}.
+                </span>
+              ) : null}
+            </p>
+          ) : null}
           {riddle.more ? (
             <p className={`hp-mystery__more${answered ? '' : ' is-pending'}`} aria-hidden={!answered}>
               <a href={withBase(base, riddle.more.href)} tabIndex={answered ? undefined : -1}>

@@ -218,7 +218,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           atlasHref={withBase(base, '/atlas/')}
           browse={uiT('home2.browseAll', locale).replace('{n}', String(worlds.length))}
           title={<>{titleA}{titleEm}{titleB}</>}
-          lead={uiT('home2.lead', locale)}
+          lead={uiT('home2.lead', locale).replace('{n}', String(worlds.length))}
           find={<HeroFind locale={locale} examples={FIND_EXAMPLES[locale] ?? FIND_EXAMPLES.cs} base={base} />}
           random={uiT('home2.random', locale)}
           onRandom={openRandom}
