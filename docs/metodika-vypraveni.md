@@ -194,21 +194,21 @@ Režim říká, **kdo napsal výsledek a kdy**: autor dřív a rozmístil to (**
 
 | Kruh | vložený | inscenovaný | vznikající |
 |---|---|---|---|
-| 1 Slovo a stavba | 7 | 28 | 0 |
+| 1 Slovo a stavba | 6 | 29 | 0 |
 | 2 Obraz a zvuk | 0 | 23 | 0 |
-| 3 Prostor a stopy | 36 | 2 | 0 |
-| 4 Čin | 1 | 20 | 5 |
-| 5 Zákulisí | 2 | 12 | 3 |
-| 6 Hráč | 0 | 15 | 2 |
+| 3 Prostor a stopy | 35 | 3 | 0 |
+| 4 Čin | 1 | 19 | 7 |
+| 5 Zákulisí | 2 | 12 | 2 |
+| 6 Hráč | 0 | 14 | 3 |
 
-Kdo zná kruh, uhodne režim ve 134 ze 156 případů (86 %). U stylu (hudba, výtvarný jazyk) režim nic nerozlišuje. Vznikajících nástrojů je jen 10. To odpovídá Ryanové: většina světů atlasu stojí na předem daném příběhu s variantami a ostrůvky vznikání. Je to fakt o žánru, ne nedostatek.
+(Stav po dávce 4 od Gemini, 2026-12-17; zkouška 2026-11-25 dávala 134 ze 156 a deset vznikajících.) Kdo zná kruh, uhodne režim ve 132 ze 156 případů (85 %). U stylu (hudba, výtvarný jazyk) režim nic nerozlišuje. Vznikajících nástrojů je jen 12. To odpovídá Ryanové: většina světů atlasu stojí na předem daném příběhu s variantami a ostrůvky vznikání. Je to fakt o žánru, ne nedostatek.
 
 **Doporučení:**
 - Na stránce režim jako druhou osu (mřížku 6 × 3) neukazovat.
 - V datech ho u každého nástroje vést, protože pomáhá při rozboru a hlídá zařazení (vložený nástroj v kruhu 4 nebo vznikající v kruhu 1 je signál ke kontrole).
-- Na stránce nanejvýš drobná značka **„vzniká při hraní“** u deseti vznikajících nástrojů. To je jediné rozlišení, které kruh nepředpoví.
+- Na stránce nanejvýš drobná značka **„vzniká při hraní“** u vznikajících nástrojů (dnes dvanáct). To je jediné rozlišení, které kruh nepředpoví.
 
-**Námitka, se kterou metodika počítá.** Aarseth (2012) i Juul (*Half-Real*) kritizují Jenkinsovo vznikající vyprávění jako rozmělnění pojmu. Režim atlasu proto neříká, *že* je něco vyprávěním (to rozhodla kronika), jen *kdo napsal výsledek*. Vznikající je jen to, co nenapsal autor.
+**Námitka, se kterou metodika počítá.** Aarseth (2012) i Juul (*Half-Real*) kritizují Jenkinsovo vznikající vyprávění jako rozmělnění pojmu. Režim atlasu proto neříká, *že* je něco vyprávěním (to rozhodla kronika), jen *kdo napsal výsledek*. Vznikající je jen to, co nenapsal autor. Když autor napsal varianty a hra jednu vybere podle toho, jak hraješ (konce podle chování, reakce na ukládání, sklony v profilu), je to inscenovaný režim (2026-12-17, dávka 4 od Gemini).
 
 ---
 

@@ -15,7 +15,6 @@ export const atmosphereOptions: FieldOption[] = [
   { en: 'Tension', cs: 'Napětí' },
   { en: 'Nostalgia', cs: 'Nostalgie' },
   { en: 'Alienation', cs: 'Odcizení' },
-  { en: 'Sentiment', cs: 'Sentimentálnost' },
   { en: 'Dreamlike', cs: 'Snovost' },
   { en: 'Fear', cs: 'Strach' },
   { en: 'Oppression', cs: 'Tísnivost' },

@@ -320,7 +320,7 @@ Na Moři světů je svět ostrovem: čím jsou si světy příbuznější podobo
 
 ### Charakter světa: hodnoty polí
 
-- **Nálada a estetika**: Absurdita; Cynismus; Dekadence; Fascinace; Grotesknost; Humor; Ironie; Melancholie; Naděje; Napětí; Nostalgie; Odcizení; Sentimentálnost; Snovost; Strach; Tísnivost; Úžas; Vřelost; Vzdor; Vznešenost; Zoufalství
+- **Nálada a estetika**: Absurdita; Cynismus; Dekadence; Fascinace; Grotesknost; Humor; Ironie; Melancholie; Naděje; Napětí; Nostalgie; Odcizení; Snovost; Strach; Tísnivost; Úžas; Vřelost; Vzdor; Vznešenost; Zoufalství
 - **Historická hloubka**: Generační (desetiletí, několik generací); Historická (zaznamenaná staletí); Civilizační (říše a kultury v tisíciletích); Mytická (vznik světa, bohů a prvních civilizací); Kosmická (cykly přesahující jednotlivé civilizace)
 - **Prostorový dosah**: Lokalita; Město; Region; Kontinent; Svět (planeta); Hvězdný systém; Galaxie; Multiverzum a více rovin
 - **Struktura společnosti**: Roztříštěné enklávy po kolapsu; Totalitní a korporátní klec; Umírající svět v troskách; Uzavřený mikrokosmos; Svět ve stínu utajené moci; Zápasící říše a národy
@@ -340,19 +340,20 @@ Na Moři světů je svět ostrovem: čím jsou si světy příbuznější podobo
 
 #### Ústřední dilemata
 
-- **Svoboda, nebo správce**: Patří osud lidem, nebo těm, kdo je řídí – bohům, elitám, strojům? Světy: Baldur's Gate, Diablo, Pathfinder, Xenoblade, Assassin's Creed, BioShock, Deus Ex, Half-Life, Control.
-- **Lidskost, nebo přežití**: Kolik ze sebe smí člověk obětovat, aby vůbec přežil? Světy: Zaklínač, DOOM, StarCraft, Warhammer 40 000, XCOM.
+- **Svoboda, nebo správce**: Patří osud lidem, nebo těm, kdo je řídí – bohům, elitám, strojům? Světy: Baldur's Gate, Diablo, Pathfinder, Xenoblade, Assassin's Creed, BioShock, Cyberpunk 2077, Deus Ex, Half-Life, Control.
+- **Lidskost, nebo přežití**: Kolik ze sebe smí člověk obětovat, aby vůbec přežil? Světy: Zaklínač, DOOM, StarCraft, Warhammer 40 000, XCOM, Death Stranding.
 - **Pravda, nebo mýtus**: Má se bourat lež, na které stojí společenství? Světy: Dragon Age, Elder Scrolls, Pentiment, Pillars of Eternity.
-- **Udržet, nebo nechat skončit**: Držet zhasínající řád, nebo vykročit do neznáma za ním? Světy: Dark Souls, Elden Ring, Cyberpunk 2077, Outer Wilds, Pathologic.
+- **Udržet, nebo nechat skončit**: Držet zhasínající řád, nebo vykročit do neznáma za ním? Světy: Dark Souls, Elden Ring, Outer Wilds, Pathologic.
 - **Zopakuje se to?**: Poučí se svět z katastrofy, nebo ji v novém šatě zopakuje? Světy: Warcraft, Mass Effect, Fallout, Horizon, Metro.
 - **Co je člověk**: Kde začíná osoba, když lze vědomí vyrobit, zkopírovat nebo odhodit? Světy: Halo, NieR: Automata, SOMA, Inscryption, Tides of Numenera.
 - **Moc a laskavost**: Co udělá člověk s mocí, za kterou nikdo nepřijde účtovat? Světy: Path of Exile, Dishonored, Undertale.
-- **Vina a změna**: Dá se unést vlastní vina – a může se člověk doopravdy změnit? Světy: Hades, Death Stranding, Bloodborne, Resident Evil, Silent Hill, Disco Elysium, Planescape: Torment.
+- **Vina a změna**: Dá se unést vlastní vina – a může se člověk doopravdy změnit? Světy: Hades, Silent Hill, Disco Elysium, Planescape: Torment.
+- **Cena poznání**: Kolik ze své lidskosti smí člověk zaplatit za poznání a pokrok, které přepisují jeho přirozenost? Světy: Bloodborne, Resident Evil.
 
 #### Druhy hlavního tajemství
 
-- **Postava bez tváře**: Kdo to je? Světy: Baldur's Gate, Elden Ring, Path of Exile, DOOM, Warhammer 40 000, NieR: Automata, Resident Evil, Assassin's Creed, Cyberpunk 2077, Deus Ex, Dishonored, Half-Life, Control, Planescape: Torment, Undertale.
-- **Síla bez jména**: Co to je? Světy: Dragon Age, Warcraft, Halo, Mass Effect, XCOM, Xenoblade, Horizon, SOMA, Disco Elysium, BioShock, Outer Wilds, Pathologic, Tides of Numenera, Pillars of Eternity.
+- **Postava bez tváře**: Kdo to je? Světy: Baldur's Gate, Elden Ring, DOOM, Warhammer 40 000, NieR: Automata, Resident Evil, Assassin's Creed, Cyberpunk 2077, Deus Ex, Dishonored, Half-Life, Control, Planescape: Torment, Undertale.
+- **Síla bez jména**: Co to je? Světy: Dragon Age, Path of Exile, Warcraft, Halo, Mass Effect, XCOM, Xenoblade, Horizon, SOMA, Disco Elysium, BioShock, Outer Wilds, Pathologic, Tides of Numenera, Pillars of Eternity.
 - **Ztracená událost**: Co se stalo? Světy: Elder Scrolls, Pathfinder, Zaklínač, Fallout, Bloodborne, Pentiment, Inscryption.
 - **Za koncem**: Co přijde – a který konec platí? Světy: Dark Souls, Diablo, Hades, StarCraft, Death Stranding, Metro, Silent Hill.
 

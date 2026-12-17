@@ -6,7 +6,7 @@ const WIDE = new Set(DILEMMA_TYPES.map((x) => x.id));
 
 /**
  * Znaky Galerie triád (2026-12-10, rozbor „Galerie triád — rozbor a návrhy“, dávka 2): tuší kreslené značky
- * pro šest prvotních hříchů, osm ústředních dilemat a čtyři druhy tajemství, a znak tří vrcholů pro celou triádu.
+ * pro šest prvotních hříchů, devět ústředních dilemat (Cena poznání od 2026-12-17) a čtyři druhy tajemství, a znak tří vrcholů pro celou triádu.
  * Nesou tvar, ne barvu (barvy patří archetypům). Dilemata jsou vždy dvojice protilehlých tvarů oddělená
  * šikmou čárkou: „A, nebo B“. Plátno 32 × 32, tah currentColor.
  */
@@ -164,6 +164,15 @@ const ART: Record<string, ReactNode> = {
       <Slash />
       <path d="M20.5 23.5c0-6 1.8-9.2 7.2-11" {...S} />
       <path d="M24.4 11.3l3.3 1.2-1.4 3.2" {...S} />
+    </>
+  ),
+  // oko, nebo drápy (2026-12-17, dávka 4 od Gemini)
+  'cena-poznani': (
+    <>
+      <path d="M3.4 16Q8.5 10 13.6 16Q8.5 22 3.4 16Z" {...S} />
+      <circle cx="8.5" cy="16" r="1.7" {...INK} />
+      <Slash />
+      <path d="M19.4 21.8Q20.8 15.6 24.2 10.4M23 22.6Q24.2 16.6 27.4 11.6M26.4 23.2Q27.2 18.4 29.2 14.6" {...S} />
     </>
   ),
 

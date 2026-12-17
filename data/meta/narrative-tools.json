@@ -536,11 +536,11 @@
     "assassins-creed": [
       { "t": "rozhrani-uvnitr-pribehu", "m": "I" },
       { "t": "postavy-a-rozhovory", "m": "I", "also": "zakulisi" },
-      { "t": "nespolehlive-dejiny", "m": "V" }
+      { "t": "nespolehlive-dejiny", "m": "I" }
     ],
     "baldurs-gate": [
       { "t": "zrcadleni-a-ozveny", "m": "I" },
-      { "t": "rozhrani-uvnitr-pribehu", "m": "E" },
+      { "t": "pravidla-ktera-vypravi", "m": "E" },
       { "t": "vypravec-a-ramec", "m": "I" },
       { "t": "hlasy-mrtvych", "m": "V" }
     ],
@@ -599,14 +599,14 @@
       { "t": "vytvarny-jazyk", "m": "I" }
     ],
     "dishonored": [
-      { "t": "volba-a-nasledky", "m": "I", "also": "prostor-a-stopy" },
+      { "t": "volba-a-nasledky", "m": "E", "also": "prostor-a-stopy" },
       { "t": "hlasy-mrtvych", "m": "V" },
       { "t": "volba-a-nasledky", "m": "I" },
       { "t": "volba-a-nasledky", "m": "I", "also": "prostor-a-stopy" }
     ],
     "doom": [
       { "t": "hrdina-jako-maska", "m": "I" },
-      { "t": "zamena-roli", "m": "I" },
+      { "t": "zamena-roli", "m": "I", "also": "zakulisi" },
       { "t": "krajina-jako-vyraz", "m": "V" },
       { "t": "hudba-a-ticho", "m": "I" }
     ],
@@ -640,7 +640,7 @@
     "half-life": [
       { "t": "hrdina-jako-maska", "m": "I" },
       { "t": "stopy-v-prostoru", "m": "V" },
-      { "t": "nespolehlive-dejiny", "m": "I" },
+      { "t": "nespolehlive-dejiny", "m": "I", "also": "prostor-a-stopy" },
       { "t": "film-a-rezie", "m": "I" },
       { "t": "zrcadleni-a-ozveny", "m": "I" }
     ],
@@ -657,8 +657,8 @@
     ],
     "inscryption": [
       { "t": "rozhrani-uvnitr-pribehu", "m": "I" },
-      { "t": "prunik", "m": "I" },
-      { "t": "zapisky-a-zaznamy", "m": "V", "also": "hrac" }
+      { "t": "prunik", "m": "E" },
+      { "t": "zapisky-a-zaznamy", "m": "I", "also": "hrac" }
     ],
     "mass-effect": [
       { "t": "pamet-hry", "m": "I", "also": "cin" },
@@ -754,7 +754,7 @@
     ],
     "undertale": [
       { "t": "pamet-hry", "m": "I" },
-      { "t": "slovo-jako-cin", "m": "I" },
+      { "t": "pravidla-ktera-vypravi", "m": "I" },
       { "t": "hudba-a-ticho", "m": "I" }
     ],
     "warcraft": [

@@ -336,9 +336,9 @@ describe('příbuznost nad daty atlasu', () => {
   });
 
   it('pojistka: Sourozenci mají aspoň čtyři pilíře s výraznou nebo silnou shodou', () => {
-    /* Death Stranding × Tides of Numenera: bodů na Sourozence dost, ale nesou je jen dva pilíře */
-    const c = W('death-stranding');
-    const d = W('tides-of-numenera');
+    /* Halo × Horizon: bodů na Sourozence dost, ale nesou je jen tři pilíře (do 2026-12-17 Death Stranding × Tides of Numenera) */
+    const c = W('halo');
+    const d = W('horizon');
     expect(affinityPercent(c, d)).toBeGreaterThanOrEqual(KINSHIP_CUTOFFS.percent[0]);
     expect(strongPillarCount(c, d)).toBeLessThan(SIBLING_MIN_STRONG_PILLARS);
     expect(kinshipLevel(c, d)).toBe(4);

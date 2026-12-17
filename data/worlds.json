@@ -1754,7 +1754,8 @@
         "power-and-dominion",
         "civilizational-collapse",
         "survival",
-        "gods"
+        "gods",
+        "cyclical-history"
       ],
       "narration": [
         "books-and-documents",
@@ -2580,8 +2581,8 @@
           "en": "Defiance",
           "cs": "Vzdor",
           "sub": {
-            "en": "secondary: Grotesque, Humor",
-            "cs": "vedlejší: Grotesknost, Humor"
+            "en": "secondary: Grotesque, Irony",
+            "cs": "vedlejší: Grotesknost, Ironie"
           }
         },
         "spatialScope": {
@@ -3299,8 +3300,7 @@
         "guilt-and-redemption",
         "cyclical-history",
         "love-and-relationships",
-        "revenge",
-        "gods"
+        "revenge"
       ],
       "narration": [
         "cinematics",
@@ -3568,6 +3568,7 @@
       "id": "xcom",
       "number": 17,
       "chapterId": "science-fiction",
+      "secondaryChapterId": "dystopia",
       "addedAt": "2026-11-17",
       "gameTitle": {
         "en": "XCOM",
@@ -3679,8 +3680,8 @@
           "en": "Military sci-fi",
           "cs": "Military sci-fi",
           "sub": {
-            "en": "overlap: alien invasion",
-            "cs": "přesah: invaze mimozemšťanů"
+            "en": "overlap: occupation dystopia",
+            "cs": "přesah: okupační dystopie"
           }
         },
         "atmosphere": {
@@ -3724,8 +3725,8 @@
           }
         },
         "protagonistPerspective": {
-          "en": "The player as part of the world",
-          "cs": "Hráč jako součást světa",
+          "en": "Leader and mover of factions",
+          "cs": "Vůdce a hybatel frakcí",
           "sub": {
             "en": "the Commander, whose mind was wired into the network",
             "cs": "Velitel, jehož mysl byla zapojena do sítě"
@@ -3739,7 +3740,8 @@
       "themes": [
         "war",
         "survival",
-        "progress-and-its-costs"
+        "progress-and-its-costs",
+        "power-and-dominion"
       ],
       "narration": [
         "mechanics-as-meaning",
@@ -4187,7 +4189,6 @@
       },
       "themes": [
         "civilizational-collapse",
-        "survival",
         "identity-and-existence",
         "friendship-and-fellowship",
         "cyclical-history",
@@ -4577,8 +4578,8 @@
           "en": "Ecological apocalypse",
           "cs": "Ekologická apokalypsa",
           "sub": {
-            "en": "overlap: tribal society",
-            "cs": "přesah: kmenová společnost"
+            "en": "overlap: science fantasy",
+            "cs": "přesah: science fantasy"
           }
         },
         "atmosphere": {
@@ -4638,7 +4639,8 @@
         "uncovering-the-past",
         "progress-and-its-costs",
         "identity-and-existence",
-        "civilizational-collapse"
+        "civilizational-collapse",
+        "faith"
       ],
       "narration": [
         "recordings-and-logs",
@@ -5082,8 +5084,7 @@
         "war",
         "cyclical-history",
         "love-and-relationships",
-        "death-and-immortality",
-        "civilizational-collapse"
+        "death-and-immortality"
       ],
       "narration": [
         "multiple-playthroughs",
@@ -5963,7 +5964,8 @@
         "identity-and-existence",
         "survival",
         "civilizational-collapse",
-        "death-and-immortality"
+        "death-and-immortality",
+        "progress-and-its-costs"
       ],
       "narration": [
         "recordings-and-logs",
@@ -6184,8 +6186,7 @@
         "conspiracy",
         "power-and-dominion",
         "uncovering-the-past",
-        "revenge",
-        "gods"
+        "revenge"
       ],
       "narration": [
         "cinematics",
@@ -6635,7 +6636,7 @@
           "value": 3
         },
         "knownUnknown": {
-          "value": 3
+          "value": 2
         },
         "intimateEpic": {
           "value": 1
@@ -6871,7 +6872,7 @@
           "value": 3
         },
         "realismMetaphysical": {
-          "value": 2
+          "value": 3
         }
       },
       "triad": {
@@ -7676,8 +7677,8 @@
           "en": "Occupation dystopia",
           "cs": "Okupační dystopie",
           "sub": {
-            "en": "overlap: sci-fi invasion",
-            "cs": "přesah: sci-fi invaze"
+            "en": "overlap: sci-fi horror",
+            "cs": "přesah: sci-fi horor"
           }
         },
         "atmosphere": {
@@ -7747,10 +7748,10 @@
           "value": 3
         },
         "knownUnknown": {
-          "value": 5
+          "value": 4
         },
         "intimateEpic": {
-          "value": 3
+          "value": 4
         },
         "moralClarityAmbiguity": {
           "value": 3
@@ -8840,7 +8841,8 @@
         "guilt-and-redemption",
         "faith",
         "love-and-relationships",
-        "death-and-immortality"
+        "death-and-immortality",
+        "uncovering-the-past"
       ],
       "narration": [
         "dialogue",
@@ -9078,7 +9080,7 @@
           "value": 3
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 4
         },
         "realismMetaphysical": {
           "value": 3
@@ -9299,7 +9301,7 @@
           "value": 1
         },
         "moralClarityAmbiguity": {
-          "value": 2
+          "value": 3
         },
         "realismMetaphysical": {
           "value": 4

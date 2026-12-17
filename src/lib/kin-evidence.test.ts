@@ -26,13 +26,15 @@ describe('pouta v Příbuzenstvu (kin-evidence.ts)', () => {
   });
 
   it('nejsilnější pouto není slabší než kterýkoli jiný pilíř', () => {
-    const a = kinCharted.find((w) => w.id === 'dark-souls')!;
+    const a = kinCharted.find((w) => w.id === 'elden-ring')!;
     const b = kinCharted.find((w) => w.id === 'path-of-exile')!;
     const score = affinityBreakdown(a, b);
     const best = Math.max(...PILLARS.map((p) => score[p.key] / p.max));
-    /* Dark Souls × Path of Exile: plný počet má archetyp i poetika, přednost má výmluvnější poetika */
-    expect(ratio('dark-souls', 'path-of-exile', 'narration')).toBe(best);
-    expect(relatedBonds('dark-souls', 'path-of-exile')!.bond.label.cs).toBe('Poetika');
+    /* Elden Ring × Path of Exile: plný počet má archetyp i poetika, přednost má výmluvnější poetika
+       (do 2026-12-17 Dark Souls × Path of Exile; ti po dávce 4 sdílejí i tři témata) */
+    expect(ratio('elden-ring', 'path-of-exile', 'archetype')).toBe(best);
+    expect(ratio('elden-ring', 'path-of-exile', 'narration')).toBe(best);
+    expect(relatedBonds('elden-ring', 'path-of-exile')!.bond.label.cs).toBe('Poetika');
   });
 
   it('nejslabší pouto se ukáže, jen když je opravdu slabé, a říká, v čem se světy rozcházejí', () => {

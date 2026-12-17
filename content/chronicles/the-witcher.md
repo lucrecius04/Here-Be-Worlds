@@ -268,7 +268,7 @@ Největší mezerou v kánonu je skutečná podstata Bílé zimy (knihy vs. hry)
 
 ### Možné výklady
 
-**Záhada Ciriiny Zkoušky trav:** V kánonu platilo, že Zkoušku trav nepřežila žádná dívka, že tajemství výroby mutagenů bylo ztraceno a že krev Lary Dorren v Ciriiných žilách reaguje na elixíry výbušně. Odhalení plně zmutované Ciri v Zaklínači IV proto vede k teorii, že po obětování své moci ve věži podstoupila Ciri mutaci v nově objevené severní škole Rysa (nebo pomocí vylepšené laboratorní aparatury profesora Moreaua z Toussaintu), aby nahradila ztracenou magii Starší krve zaklínačskými smysly.
+**Záhada Ciriiny Zkoušky trav:** V knihách zaklínači z Kaer Morhenu Ciri výslovně nezmutovali a umění mutací zaniklo s čaroději, kteří je kdysi vedli. Ve hrách ho připomenou jen ojedinělé pokusy: Salamandra v Zaklínači 1 ukradne z Kaer Morhenu zaklínačské mutageny a Yennefer v Zaklínači 3 zbaví Umu kletby upravenou Zkouškou trav. Odhalení plně zmutované Ciri v Zaklínači IV proto vede k teorii, že po obětování své moci ve věži podstoupila Ciri mutaci v nově objevené severní škole Rysa (nebo pomocí vylepšené laboratorní aparatury profesora Moreaua z Toussaintu), aby nahradila ztracenou magii Starší krve zaklínačskými smysly.
 
 ## 5. Hlavní nástroje vyprávění
 
