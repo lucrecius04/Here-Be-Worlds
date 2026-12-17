@@ -81,7 +81,7 @@ KNIHA ČTVRTÁ
 
 ---
 
-Po staletích klidu řád Horadrimů téměř vymřel a na tajemství pod klášterem v Tristramu se zapomnělo. Když do Khandurasu přišel nový král Leoric se svým rádcem, arcibiskupem Lazarusem, Diablo vycítil příležitost. Ze svého kamene telepaticky zkorumpoval Lazaruse a začal se pokoušet posednout krále Leorica. Leoric měl však příliš silnou vůli. Diablo ho sice dohnal k paranoidnímu šílenství (nechal popravit vlastní poddané i svou ženu a nakonec ho musel zabít jeho vlastní kapitán Lachdanan), ale jeho tělo plně neovládl.
+Po staletích klidu řád Horadrimů téměř vymřel a na tajemství pod klášterem v Tristramu se zapomnělo. Když do Khandurasu přišel nový král Leoric se svým rádcem, arcibiskupem Lazarusem, Diablo vycítil příležitost. Ze svého kamene telepaticky zkorumpoval Lazaruse a začal se pokoušet posednout krále Leorica. Leoric měl však příliš silnou vůli: Diablo ho sice dohnal k paranoidnímu šílenství (nechal popravit vlastní poddané i svou ženu a nakonec ho musel zabít jeho vlastní kapitán Lachdanan), ale jeho tělo plně neovládl.
 
 Lazarus proto unesl Leoricova malého syna, prince Albrechta, odvedl ho do katakomb a vrazil mu Diablův Kámen duše do čela. Diablo měl konečně fyzickou schránku.
 
