@@ -4366,3 +4366,63 @@ html body .wc-read__link {
   font-family: var(--font-label);
   font-style: italic;
 }
+
+/* ---------- Komentáře k souřadnicím (dávka 5 Gemini, 2026-12-17) ----------
+   Jedna až dvě věty pod pruhem: seznámení s tím, jak se na souřadnici svět žije. Na počítači vždy pod pruhem,
+   na telefonu po klepnutí na řádek (průhledné tlačítko přes řádek, název souřadnice tečkovaně podtržený). */
+.wc-axis-row {
+  position: relative;
+}
+
+.wc-axis__toggle {
+  display: none;
+}
+
+.wc-axis__note {
+  margin: 0.45rem 0 0;
+  font: italic 400 0.9375rem/1.45 var(--font-text);
+  color: var(--color-ink-muted);
+  text-wrap: pretty;
+}
+
+@media (max-width: 720px) {
+  .wc-axis__note {
+    display: none;
+    margin-top: 0.5rem;
+    padding-left: 0.65rem;
+    border-left: 2px solid var(--hue);
+    font-size: 0.9375rem;
+  }
+
+  .wc-axis-row.is-open .wc-axis__note {
+    display: block;
+  }
+
+  .wc-axis__toggle {
+    display: block;
+    position: absolute;
+    inset: -0.6rem 0 auto;
+    height: calc(100% + 0.6rem);
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .wc-axis-row.is-open .wc-axis__toggle {
+    height: 2.1rem;
+  }
+
+  .wc-axis-row.has-note .wc-axis__name {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+}
+
+@media print {
+  .wc-axis__note,
+  .wc-axis__toggle {
+    display: none !important;
+  }
+}

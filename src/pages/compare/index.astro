@@ -99,7 +99,7 @@ import AtlasOnward from '../../components/i18n/AtlasOnward';
 >
   <ComparePage
     client:load
-    worlds={kinPublished}
+    worlds={kinPublished.map((w) => ({ ...w, axes: Object.fromEntries(Object.entries(w.axes).map(([k, a]) => [k, { value: a.value }])) as typeof w.axes }))}
     kinLabels={kinLabels}
     trails={trails}
     deep={deep}

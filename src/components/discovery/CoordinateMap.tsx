@@ -637,6 +637,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                                   type="button"
                                   className={[slotOf(w.id) >= 0 ? 'is-pick' : '', w.id === hover ? 'is-hover' : ''].filter(Boolean).join(' ')}
                                   aria-pressed={slotOf(w.id) >= 0}
+                                  title={w.axes[key].comment ? t(w.axes[key].comment!, locale) || undefined : undefined}
                                   onClick={() => togglePick(w.id)}
                                 >
                                   {name(w)}

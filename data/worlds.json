@@ -194,19 +194,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Nad Faerûnem visí božské kletby i spiknutí ze stínů, ale bezmoc tu neplatí. Smrtelníci si umějí vybojovat vlastní cestu a město Baldur's Gate má šanci na obranu."
+          }
         },
         "knownUnknown": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Řád městských států v Zapomenutých říších je přehledný a staré kroniky od pádu Netherilu leží na očích. Záhadou je jen hrstka postav, třeba nemrtvý písař Withers."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Rozhoduje se o přežití celého Mečového pobřeží a o tom, kdo obsadí božské trůny. Do velkých bitev ale vstupuje malá družina, jejíž členové zároveň lámou osobní pouta ke svým pánům."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Proti Kultu Absolutna i dědictví boha Bhaala existuje zřetelná strana odporu. Každý krok ale svádí ke krutým zkratkám a spojenci často sledují jen vlastní zájmy."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Magické Předivo prostupuje světem a bohové zasahují do osudů smrtelníků přímo. V ulicích ale dál běží každodenní správa městských států a mocenský boj cechů."
+          }
         }
       },
       "triad": {
@@ -431,19 +451,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Bohové odešli nebo zešíleli a z Lordranu zbyly ruiny kolem dohasínajícího ohně. Naděje se drží jen v pár poutnících, kteří se ještě nestali Prázdnými."
+          }
         },
         "knownUnknown": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Nikdo ti nic nevysvětlí. Dějiny Lordranu se skládají z popisků předmětů, útržků řečí a ruin a velká část zůstává otevřená výkladu."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "V každém díle trilogie leží v rukou bezejmenného nemrtvého střídání celých věků. Ke konci cyklu přitom kráčí sám, bez armád a spojenců."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Prastaří hadi Frampt a Kaathe ti oba radí, jak naložit se světem, a každý přitom myslí na něco jiného. Rozdíl mezi obětí pro druhé a strachem ze ztráty moci tu přesto poznáš."
+          }
         },
         "realismMetaphysical": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Běh věků i samotná smrt se tu řídí Prvním plamenem a silou Duší pánů. Bohové a draci nejsou pověst, s některými z nich se v Lordranu utkáš tváří v tvář."
+          }
         }
       },
       "triad": {
@@ -660,19 +700,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Prvotní zla padají jen proto, aby se ve Věčném konfliktu vrátila a znovu pustošila krajinu kolem Tristramu. Úplnému konci však pokaždé brání obyčejní lidé se zbraní v ruce."
+          }
         },
         "knownUnknown": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Původ Svatyně i záměry pekelných pánů tvoří přehlednou mytologii. Nejasné je jen to, proč archanděl osudu Itherael nedokáže ze svého svitku vyčíst lidskou budoucnost."
+          }
         },
         "intimateEpic": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Z místních krypt se boj přelévá do kosmické války mezi Vysokými nebesy a Hořícími pekly. Hraje se o přežití lidského druhu i o celé stvoření."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Démonické hordy dávají jasný důvod sáhnout po zbrani. Jenže ani andělé nejsou spolehliví spojenci, protože v křížencích obou stran vidí hrozbu a jejich fanatický Řád nezná slitování."
+          }
         },
         "realismMetaphysical": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Celé bytí vyrostlo z rozpolcení prvotního Anua a draka Tathameta. Chod všeho živého tu určuje Kámen světa a nepřetržitý boj nadpřirozených mocností o lidské duše."
+          }
         }
       },
       "triad": {
@@ -881,19 +941,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Podzemní Nákaza se vrací a Šedí strážci za službu platí zkráceným životem, který končí Voláním. Národy Thedasu se ale pokaždé semknou a pohromu odrazí."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Politické spory Fereldenu a Orlais jsou čitelné, jenže kroniky Oltáře řadu nepohodlných dějin zamlčují. Co přesně leží za dávnými legendami a zda existuje Stvořitel, se nedozvíš."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Mocenské střety a náboženské krize překreslují mapu celého kontinentu. V každé éře se dějiny lámou v rukou jednoho smrtelníka, ať je to Strážce, nebo Inkvizitor."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 5
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Templáři drží mágy pod zámkem ze strachu z démonů a obě strany mají vlastní logiku i krev na rukou. Jednoznačný nepřítel stojí snad jen v podobě zplozených stvůr."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Za neviditelným Závojem leží říše snů zvaná Únik a do života běžně zasahuje lyrium i krevní magie. Společnost přitom stejně tvrdě svazují soupeřící říše a církevní moc."
+          }
         }
       },
       "triad": {
@@ -1101,19 +1181,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Od Roztříštění drtí Mezizemí válka zlomených polobohů a bez přirozeného konce vše ustrnulo v rozkladu. Možnost změny tu drží jen návrat ztracené Milosti, která z hrobů volá dávné vyhnance."
+          }
         },
         "knownUnknown": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Staré mýty vcelku nedostaneš a minulost odkrýváš po stopách přímo v rozbité krajině. Původ zdejších zlomů i identita Meliny nemají jediné potvrzené vysvětlení."
+          }
         },
         "intimateEpic": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Válečník bez rodokmenu vstupuje do střetu Marikiných dětí o úlomky samotného řádu světa. Výsledek určí, kteří Vnější bohové a jaká pravidla ovládnou příští věk."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Každá mocnost nabízí vlastní cestu k nápravě, od přísné božské vlády po stravující Zběsilý plamen. Hranice mezi spásou a zkázou se stírají, ale čirá destrukce zůstává poznatelná."
+          }
         },
         "realismMetaphysical": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Přírodní zákony tu ztělesňuje Eldenský prsten, z něhož lze doslova vytrhnout Runu smrti. Celou zemi zaplavuje záře gigantického stromu a o její podobu usilují Velká vůle i hniloba."
+          }
         }
       },
       "triad": {
@@ -1321,19 +1421,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Impérium slábne pod tlakem válek a sporů mezi národy, jenže zkáza tu nebývá konečná. Do dějin vstupuje Vězeň v okovech, jehož budoucnost není zapsaná ve hvězdách a hrozbu dokáže odvrátit."
+          }
         },
         "knownUnknown": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "V Tamrielu leží stovky záznamů a pramenů, takže si dějiny můžeš studovat do detailu. Kroniky si však odporují a vypaření dwemerů u Rudé hory nikdo nerozluštil."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Začínáš v cele Císařského města nebo na voze k popravě, ale časem rozhoduješ o celém kontinentu. Velké události se přitom pořád odehrávají v měřítku jednotlivých provincií a jejich sporů."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Vpády draků a nevypočitatelná daedra staví před obyvatele srozumitelné nebezpečí. V mocenském sporu mezi císařským trůnem a Thalmorem však nezpochybnitelnou pravdu nenajdeš."
+          }
         },
         "realismMetaphysical": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Celý Mundus existuje možná jen jako sen spícího boha a čas se při Dračích zlomech štěpí do několika platných dějin zároveň. Nad hmotným světem vládnou Aedra i magicka proudící z Aetheria."
+          }
         }
       },
       "triad": {
@@ -1542,19 +1662,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 1
+          "value": 1,
+          "comment": {
+            "en": "",
+            "cs": "Z řeky Styx se Zagreus po každé porážce vrátí a vyrazí z Tartaru nanovo. Vytrvalost a odpuštění tu postupně obměkčí i zatvrzelé nesmrtelné."
+          }
         },
         "knownUnknown": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Z rozhovorů v domě podsvětí i s božskými příbuznými si postupně poskládáš tajemství, která Hádes skrývá. Nečitelné jsou až záměry Sudiček za soumrakem věku mýtů."
+          }
         },
         "intimateEpic": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Do konfliktu vstupuje celý Olymp a v pokračování s Melinoë dokonce Titán Chronos. Velké války bohů ale ustupují osobnímu sporu rozdělené rodiny a cestě ke smíru."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Zagreův vzdor budí přirozené sympatie, jenže Hádes ani jeho služebníci nejednají z čiré zloby. V celém panteonu si všichni oplácejí staré křivdy a každý hájí vlastní pýchu."
+          }
         },
         "realismMetaphysical": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Smrt znamená jen návrat na začátek cesty a duše zemřelých končí v účetních knihách Podsvětí. Všechno tu běží podle doslovných řeckých bájí, kde v předsíni spí sám bůh Hypnos."
+          }
         }
       },
       "triad": {
@@ -1763,19 +1903,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Na prokletém Wraeclastu vstávají ohlodané mrtvoly a po zaniklých říších Vaalů a Věčných zbyly jen trosky. Každý, kdo se tu chopí moci, brzy opakuje stejnou zkázu jako jeho předchůdci."
+          }
         },
         "knownUnknown": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "O pádu dávných civilizací i o metodách vládců Oriathu najdeš po cestě dost stop. Za hranicemi známého světa však vystupují bytosti jako Starší či Maven, jejichž řád přesahuje lidské chápání."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Začínáš jako jeden ze sedmi odsouzenců, které soudce Dominus poslal zemřít do vyhnanství. Cesta psance ale postupně přerůstá v boj s probuzenými bohy a cizími predátory za hranicí světa."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Sám vyhnanec připlouvá jako odsouzenec a na pevnině přežije jen ten, kdo zabije první. Svrhnout kruté vládce má zřejmý důvod, jenže stejná moc rychle zkazí i vítěze."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Do běhu dějin zasahují Drahokamy ctnosti i Bestie pod Vysokou bránou, která drží bohy ve spánku. Zároveň tu však platí drsné soudy a docela pozemská lidská chamtivost."
+          }
         }
       },
       "triad": {
@@ -1983,19 +2143,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Světovou ránou proudí po celé století nepřátelské hordy a hned na začátku padá dračice Terendelev v Kenabres. Obránci se ale nevzdávají a v divočině vyrůstají nová království."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Říše Golarionu i pravidla zdejší magie jsou přehledně zmapované. Uprostřed čitelného světa ale zeje nevysvětlená smrt boha lidstva Arodena, po níž ztratila platnost všechna proroctví."
+          }
         },
         "intimateEpic": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Vedeš křížovou výpravu proti Pánu propasti Deskarimu a v boji můžeš opustit smrtelnou podobu. Jde tu o mnohem víc než o hranice Mendevu, invaze hrozí pohltit celý svět."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Zastavit démonickou invazi vypadá jako jasný cíl. Při správě Ukradených zemí i ve velení výpravy ale volíš, zda se přikloníš k cestě anděla, nebo sáhneš po moci liche."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Země se otevírá do cizích rovin a vybraní smrtelníci v sobě probouzejí božskou jiskru. Každodennost ale stejně silně určuje praktická správa baronie a politika sousedních států."
+          }
         }
       },
       "triad": {
@@ -2202,19 +2382,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Války mezi Aliancí a Hordou se pořád vracejí a každé příměří zůstává křehké. Jakmile ale udeří Plamenná legie, smrtelné národy spojí síly a postaví se společnému nepříteli."
+          }
         },
         "knownUnknown": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Události od invaze přes Černý močál i minulost hlavních vůdců si tu snadno dohledáš. Nejasné je hlavně to, co s hlubinami Azerothu ve skutečnosti chystají Titáni."
+          }
         },
         "intimateEpic": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Ze střetů kolem Stormwindu se válka přelévá přes Outland až za práh Říše smrti. V sázce leží celé planety i přežití vesmíru."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Démonické hrozbě se dá postavit čelem, jenže na obou stranách Temného portálu bojují bytosti o holé přežití. Arthas i Illidan ukazují, jak snadno se z obránce stane hrozba."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Osud říší určuje střet Světla s Prázdnotou a samotný svět ukrývá spící kosmickou bytost. Bojiště však pořád patří obyčejné oceli a pozemské politice mezi znepřátelenými královstvími."
+          }
         }
       },
       "triad": {
@@ -2422,19 +2622,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Kontinent svírá válka Severních království s Nilfgaardem, rasové čistky i stín Divokého honu. I uprostřed krutosti si tu Geralt z Rivie dokáže uhájit věrnost přátelům z Kaer Morhen."
+          }
         },
         "knownUnknown": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Řemeslo lovců, dějiny od Konjunkce sfér i povaha Chaosu jsou přehledné a prozkoumané. Do temnoty uniká až prastaré proroctví o konci civilizace."
+          }
         },
         "intimateEpic": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Zatímco kolem zuří války impérií a nad světem visí zkáza, Bílý vlk řeší lokální zakázky na nestvůry a hledá ty, které miluje."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Řezník z Blavikenu se pohybuje mezi válčícími vládci, čarodějkami a zfanatizovaným davem. Čistou stranu v tomhle sporu nenajdeš."
+          }
         },
         "realismMetaphysical": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Stříbrný medailon se chvěje u magie a kolem cest číhají příšery z pověstí, život tu však dokážou ukončit obyčejné selské vidle."
+          }
         }
       },
       "triad": {
@@ -2643,19 +2863,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Země padla, marsovskou základnu zaplavila zmutovaná monstra a laboratoře pokrývají těla vědců. Úplné záhubě brání už jen jediný bojovník ve zbroji Praetora."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Experimenty korporace UAC i historie řádu Nočních strážců dostanou čitelné obrysy. Vyšší sféry za hranicí Urdaku a původ skrytých sil v pozadí války se halí do mlhy."
+          }
         },
         "intimateEpic": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Válka se z rudé planety přelévá přes rozvrácenou Zemi až na Argent D'Nur a do cizích dimenzí, kde v sázce stojí celé stvoření."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Proti démonům a řediteli, který na displeji přilby omlouvá jatka nutností pokroku, se zbraň zvedá snadno. Stín vrhá až bezbřehý hněv mstitele, který nezná míru."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Technika, pistole a výzkumná stanice tvoří jen průmyslovou slupku. Skutečnými zákony vesmíru jsou runy na sarkofágu, argentová energie z lidských duší a řád nebeských i pekelných rovin."
+          }
         }
       },
       "triad": {
@@ -2863,19 +3103,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Fialové křižníky Smlouvy zatlačily lidstvo na okraj záhuby, ale kapitán Keyes ani vojáci UNSC neskládají zbraně. Z lodi Pillar of Autumn vyráží John-117 s přesvědčením, že přesilu lze zlomit."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Pátrání po stopách Předchůdců postupně vysvětluje víru cizí aliance i smysl kolosálních staveb ve vesmíru. Nejstarší vrstvy dějin galaxie však dál unikají jasné odpovědi."
+          }
         },
         "intimateEpic": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Bitvy se vedou napříč Mléčnou dráhou a kolem kovového prstence s vlastními oceány a zasněženými horami jde o přežití celých civilizací."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Obrana lidských posádek před vyhlazením má jednoznačný cíl. K vítězství tu dopomáhá tajná rozvědka ONI, která své nejlepší bojovníky vychovala bez emocí z šestiletých dětí."
+          }
         },
         "realismMetaphysical": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Většinu vesmíru řídí armádní technika, kryogenické komory, půltunová zbroj Mjolnir a umělá inteligence na čipu. Pouze tajemná technologie dávných stavitelů posouvá fyziku na samou hranici zázraku."
+          }
         }
       },
       "triad": {
@@ -3087,19 +3347,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Smrťáci hrozí smést všechny vyspělé civilizace. Navzdory starým křivdám tu však roste důvěra, že spojenectví znepřátelených ras pod vedením velitele Sheparda může zkázu odvrátit."
+          }
         },
         "knownUnknown": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Politika Rady Citadely, dějiny sporů mezi druhy i fungování štafet tvoří srozumitelně vystavěný celek. Mezery se objevují až u skutečných důvodů pravidelného mizení civilizací."
+          }
         },
         "intimateEpic": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Rozhodnutí jednoho velitele dopadají na budoucnost celých planetárních národů, od diplomacie v Mléčné dráze až po výpravy do sousední galaxie Andromeda."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Zastavit hrozbu vyhlazení galaxie dává každé misi srozumitelný cíl. V politických účtech kolem genofágu či války s Gethy ovšem nese i dobrý úmysl těžkou cenu."
+          }
         },
         "realismMetaphysical": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Vesmír stojí na technice prvku nula, organické biologii a chladné diplomacii mezi národy. Za hranici čistého realismu sahá jen nepředstavitelná moc prastarých cyklů."
+          }
         }
       },
       "triad": {
@@ -3308,19 +3588,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Na okraji galaxie padají celé planety jako Chau Sara, příběh ale nestojí na odevzdání. Šerif Jim Raynor raději poruší rozkazy Konfederace, než aby nechal bezbranné osadníky napospas hmyzím bestiím."
+          }
         },
         "knownUnknown": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Rozložení sil mezi lidským Dominionem, Rojem a protosskými kmeny má jasná pravidla i sledovatelné dějiny zdejších válek. Nejasný opar halí až zmizelé tvůrce Xel'Nagy a smysl jejich starých proroctví."
+          }
         },
         "intimateEpic": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Konflikt začíná u plechových osad na pouštní planetě Mar Sara, rychle však přerůstá v totální válku flotil, které jedním paprskem plazmy spálí povrch světa na holou skálu."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Snaha bránit kolonie před zotročováním a zkázou má jasný smysl. V boji o přežití v sektoru Koprulu však každá ze tří ras sahá po metodách, které mažou rozdíl mezi obráncem a tyranem."
+          }
         },
         "realismMetaphysical": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Vedle syntetické whiskey, pušek a zlatých křižníků tu stejnou vahou vládnou psionické schopnosti, protosská Khala i prastará Prázdnota."
+          }
         }
       },
       "triad": {
@@ -3529,19 +3829,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Sen o rozumu a vědě dávno zhasl a mezi miliony hvězd panuje nepřetržité krveprolití. Lidstvu zbývá jen nekonečné oddalování konečného pádu."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Válečnou mašinérii Impéria lidstva poznáš do posledního soukolí. Z imperiálních záznamů přesto zmizely celé kapitoly minulosti a budoucnost selhávajících přístrojů Zlatého trůnu je hádankou."
+          }
         },
         "intimateEpic": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Antická tragédie se tu rozprostírá přes celou galaxii a šedesát milionů let dějin. Jeden inkvizitor nebo voják představuje pouhou kapku v nekonečném střetu celých galaktických mocností."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Na jedné straně stojí žízniví bohové a jatka, na druhé nejkrvavější tyranie v dějinách vesmíru. Obrana druhu si tu žádá potlačení lidskosti i soucitu, takže dobrá strana neexistuje."
+          }
         },
         "realismMetaphysical": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Vesmírné lodě brázdí prázdnotu, nad technikou však vládne Warp sycený emocemi smrtelníků. O osudech bitev rozhoduje víra v Císaře a síla psykerů."
+          }
         }
       },
       "triad": {
@@ -3749,19 +4069,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Země podlehla invazi a okupační správa ADVENT ovládla světové metropole. Rozptýlený odboj pod vedením Velitele a důstojníka Bradforda přesto dál sbírá síly k protiúderu."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Doktorka Vahlenová a doktor Shen postupně rozkládají cizí technologii a odhalují metody vetřelců. Skutečná příčina, která cizí druhy přivedla k invazi, se ztrácí v temnotě mezi hvězdami."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "V podzemním středisku před holografickým glóbem Země visí v sázce osud celého lidstva, každou operaci v terénu ale nese hrstka konkrétních vojáků se jmény a jizvami."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Vyhnat okupanty z lidských měst je srozumitelný cíl. K přežití ovšem velení potřebuje tvrdé pokusy na pitevním stole a zásahy do lidských těl, které berou boji nevinnost."
+          }
         },
         "realismMetaphysical": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Boj stojí na taktice, plazmových pistolích, genových úpravách a chladné práci v laboratořích. Za hranici čisté vědy vybočuje až mimozemská psionika."
+          }
         }
       },
       "triad": {
@@ -3979,19 +4319,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Ani válka mezi lidmi a stroji, ani sevření umělých cyklů tu nezlomí vůli jít dál. Mladý technik Shulk a další bojovníci hledají cestu k otevřenému zítřku."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Dějiny Homsů, Alrestu i bojujících národů Aionia se před tebou postupně otevírají. Zároveň za nimi stále prosvítají prastaré mechanismy kosmu, jejichž původ se nedá dohlédnout až na dno."
+          }
         },
         "intimateEpic": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Celé národy obývají těla obrů velikosti kontinentů a střety mezi nimi přerůstají v kosmologické drama o spojení několika světů najednou."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Utlačovatelé udržující předurčené cykly dávají boji jasný cíl. Na bojištích mezi Kevesem a Agnusem však stojí vojáci obou stran uvěznění ve stejném nuceném střetu."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Kovový kolos Mechonis a zbraně připomínají technickou civilizaci. Pod povrchem ale tepe mytický řád, kde život roste na kůži obřího Bionisu a rudý meč Monado ukazuje záblesky budoucnosti."
+          }
         }
       },
       "triad": {
@@ -4202,19 +4562,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Lidé se ze strachu ze smrti zavřeli do osamělých bunkrů a krajinu bičuje zhoubný déšť. Každý doručený náklad a most od neznámých kurýrů tu ale dokazuje, že spojení má smysl."
+          }
         },
         "knownUnknown": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Technika jako mechanický skener Odradek umí nebezpečí změřit a pojmenovat chirální hmotu. Podstata Pláže, neviditelných přízraků i samotného záhrobí uniká lidskému chápání."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Záchrana lidstva před šestým vymíráním i znovuspojení celého kontinentu leží na bedrech kurýra Sama Portera Bridgese s nenarozeným dítětem v kapsli na hrudi."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Doručovat pomoc odříznutým osadám dává cestě jasný smysl. Organizace Bridges ale neviditelné přízraky vidí jen díky Potomkům, lidským plodům vyňatým zaživa z dělohy."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Kurýr jezdí na elektrické tříkolce mezi roztříštěnými uzly. Současně tu jediná kapka deště nechá vlaštovku během vteřiny zemřít stářím a v mokré hlíně se propadají černé stopy dlaní."
+          }
         }
       },
       "triad": {
@@ -4427,19 +4807,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Po Velké válce roku 2077 se z Ameriky stala vypálená pustina plná starých křivd. Mezi troskami ale vznikají nové komunity a z rádia vyhrávají swingové šlágry padesátých let."
+          }
         },
         "knownUnknown": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Z terminálů a opuštěných záznamů si přesně poskládáš, co vedlo k pádu předválečného světa i jakou hru rozehrály nové frakce. Nevyjasněné jsou jen některé sporné okolnosti posledních dnů před dopadem bomb."
+          }
         },
         "intimateEpic": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "O budoucnosti jednoho amerického regionu a jeho osad tu rozhoduje jeden poutník, třeba kurýr nebo obyvatel vyšlý z krytu."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Nová kalifornská republika přináší zákony i korupci, Caesarova legie pořádek vykoupený otroctvím. Bezohlednou krutost poznáš snadno, kdo má pustinu vést dál, už tak snadno ne."
+          }
         },
         "realismMetaphysical": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Pustinu řídí boj o přežití, politika a obyčejná lidská povaha. Od přísného realismu ji vzdaluje jen retrofuturistická atomová technika a mutace způsobené virem FEV."
+          }
         }
       },
       "triad": {
@@ -4648,19 +5048,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Původní civilizace před tisícem let zanikla, příroda ale zarostlá velkoměsta znovu oživila. Sluncem zalitá údolí a odhodlání mladé lovkyně Aloy dávají světu kmenů skutečnou šanci na budoucnost."
+          }
         },
         "knownUnknown": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Kmen Nora pokládá kovová vrata za posvátnou Všematku, zatímco Fokus z ruin dovoluje Aloy vyčíst ze starých záznamů přesnou minulost. Nejasný zůstává až původ nové hrozby z vesmíru."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Příběh začíná u vyvrhele Rosta a odvrženého dítěte za palisádou. Z osobního hledání původu však rychle vyroste boj o přežití celých kmenů i obnovené planety."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Hranice mezi sobeckým ničením a obranou života tu zůstává zřetelná. Jednoznačnost narušují hlavně kmenové předsudky, kvůli nimž matriarchy odsoudí nevinné nemluvně k doživotnímu vyhnanství."
+          }
         },
         "realismMetaphysical": {
-          "value": 1
+          "value": 1,
+          "comment": {
+            "en": "",
+            "cs": "Navzdory kmenovým pověstem o bozích a démonech tu neplatí žádné kouzlo. Stáda z bílého pancíře a modrých kabelů i zamčené dveře v hoře pohání čistá technika a lidský důvtip."
+          }
         }
       },
       "triad": {
@@ -4870,19 +5290,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Od Soudného dne žijí lidé zavření za pancéřovými hermobránami pod zamrzlým velkoměstem. Mladý Arťom přesto opouští domovskou VDNCh přesvědčený, že lidstvo nečeká jen pomalé dožívání v krytu."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Pravidla života mezi zastávkami jsou průhledná a každý ví, jaká ideologie vládne za příští barikádou. Za hranicí světla se však pohybují záhadní Temní a jejich skutečné úmysly lidem unikají."
+          }
         },
         "intimateEpic": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Na misi hraničáře Huntera a cestě do stanice Polis závisí moskevské podzemí, později i výpravy vlakem Aurora. Velký zápas o přežití sleduješ očima jednoho mladíka."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Rudá linie i Říše válčí o každý úsek kolejí a strach z cizího vede k surovosti. Lidský soucit tu nezmizel, v nouzi ale bývá první, co se obětuje."
+          }
         },
         "realismMetaphysical": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Každodennost stojí na nábojích jako měně, plynových maskách a filtrech vzduchu. Syrový boj o přežití tu ale narušují duchové uvěznění v tunelech a telepatický šepot ze tmy."
+          }
         }
       },
       "triad": {
@@ -5092,19 +5532,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Letky černých stíhaček klesají nad trosky zničené továrny do tisíciletého konfliktu, v němž už dávno nemá kdo zvítězit. Marnosti čelí jen křehká snaha bytostí najít si vlastní smysl."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "První pohled na válku slibuje přehledný příběh. Teprve opakované průchody v kůži dalších postav otevírají skryté vrstvy děje, ani ty ale neodpovědí na všechno."
+          }
         },
         "intimateEpic": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Na pozadí dlouhého tažení za ovládnutí Země sleduješ hlavně osobní cesty bojovníků 2B, 9S a A2 uprostřed zříceného města."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Rozkazy velitelství YoRHa staví proti sobě poslušné vojáky a nepřátelské cíle. Jakmile ale potkáš mírumilovné roboty napodobující lidský život, jistota o správné straně se začne drolit."
+          }
         },
         "realismMetaphysical": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Místo bohů a magie tu vládnou sítě strojů, těla ze železa a pokročilý kód. Od střízlivého realismu svět vzdalují bojové schopnosti androidů a podivná evoluce umělého života."
+          }
         }
       },
       "triad": {
@@ -5312,19 +5772,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Kdo přijede na kliniku Iosefky hledat uzdravení, upíše se k boji, z něhož nevede únik. Obyvatelé za soumraku propadají šílenství a žádné svítání tu nepřináší úlevu."
+          }
         },
         "knownUnknown": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Probudíš se s vlastním vzkazem na stole a nikdo ti nevysvětlí, co přesně znamená. Čím víc Vhledu v ulicích nasbíráš, tím děsivější a hůř uchopitelné výjevy kolem sebe spatříš."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Osamělý cizinec bloudí jediným viktoriánským městem od soumraku do hluboké noci. Z pouličních potyček přesto postupně vyrůstá střet s kosmickými bytostmi přesahujícími lidský svět."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Církev léčení i Chór rozlévají svou svátost ve jménu spásy, a přitom ničí celý Yharnam. Hranice mezi lovcem a zrůdou se stírá, i když lidská pýcha zůstává čitelná."
+          }
         },
         "realismMetaphysical": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Smlouva u lůžka tě vtáhne mezi bledé posly do Loveckého snu, kde mizí rozdíl mezi bděním a vidinou. O hmotné realitě tu rozhoduje Stará krev a nepochopitelní Velicí."
+          }
         }
       },
       "triad": {
@@ -5532,19 +6012,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Biologické katastrofy opakovaně ničí celá města a za každou padlou firmou vyroste nový syndikát. Generace přeživších jako Chris Redfield a Jill Valentineová však každou pohromu dokážou zastavit."
+          }
         },
         "knownUnknown": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Za každou zrůdou stojí sériové číslo, rozpočet a spisy výzkumníků z laboratoří. Po letech pátrání zůstávají v šeru hlavně nejasné motivy tajemných figur, třeba agentky Ady Wongové."
+          }
         },
         "intimateEpic": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Hrozba nákazy se šíří z Raccoon City přes Evropu až do Afriky a ohrožuje světovou bezpečnost. Zásadní střety přesto probíhají v těsných chodbách zamčených domů a opuštěných sídel."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Proti farmaceutickým ředitelům a tvůrcům biologických zbraní, kteří prodávají smrt jako zboží, je strana práva zřetelná. Pochybnosti budí jen utajení spojenci s nejasným zadáním."
+          }
         },
         "realismMetaphysical": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Hrůzu v Arklayských horách nevyvolávají kletby, ale T-virus, parazité Las Plagas a Plíseň. Od čistého biologického realismu svět posouvají až fantastické mutace infikovaných těl."
+          }
         }
       },
       "triad": {
@@ -5752,19 +6252,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Silnice u jezera končí v zátarasu a v bílém nic čeká jen bolestný střet s vlastní minulostí. Útěchu tu nabízí sotva možnost přijmout pravdu a najít sílu žít dál."
+          }
         },
         "knownUnknown": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Hranice mezi skutečností a bludem se nikdy neukáže jasně. Význam přízraků jako Pyramid Head i pravé dějiny Silent Hillu se rozplývají v náznacích a ani závěr nepřináší jediné vysvětlení."
+          }
         },
         "intimateEpic": {
-          "value": 1
+          "value": 1,
+          "comment": {
+            "en": "",
+            "cs": "Nikdo tu nezachraňuje říše ani lidstvo. Celé drama se soustředí na jediného návštěvníka, třeba Jamese s dopisem od mrtvé Mary v kapse, a jeho zápas s vlastním svědomím."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Kult Řádu přináší zřetelnou hrozbu. Ostatní příchozí si však nesou vlastní zamlčené hříchy a mezi slabostí, sebeklamem a vinou málokdo obstojí bez poskvrny."
+          }
         },
         "realismMetaphysical": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Mlhavé čtvrti se bez varování mění v rezavý Jiný svět, jehož podobu tvaruje lidské podvědomí. Nad fyzikou tu vládne síla místa, která mění strach a víru v hmatatelné tvory."
+          }
         }
       },
       "triad": {
@@ -5973,19 +6493,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Kometa Telos spálila povrch Země a pod černou hladinou Atlantiku dožívá hrstka posledních lidí na rozpadající se základně. Systémy stanice navíc nabízejí přežití, které připomíná spíš vězení."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Cesta z dómu Upsilon přes laboratoře Theta až do temnoty stanice Tau postupně odhaluje osud posádky i princip mozkových skenů. Na otázku, co ještě tvoří lidskou identitu, však odpověď chybí."
+          }
         },
         "intimateEpic": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Zánik celého lidstva tvoří jen kulisu pro cestu jediného knihkupce z Toronta. V těsných podmořských místnostech rozhoduješ o osudu jednotlivých bytostí, ne o velkých říších."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Umělá inteligence WAU nejedná ze zloby, pouze doslovně plní úkol udržet lidi naživu. Soucit tu pořád jasně rozezná utrpení, u trpících strojů však žádné rozhodnutí nepřináší úlevu bez viny."
+          }
         },
         "realismMetaphysical": {
-          "value": 1
+          "value": 1,
+          "comment": {
+            "en": "",
+            "cs": "Za pancéřovým oknem se převaluje hlubina oceánu a veškerou hrůzu bez jediné stopy nadpřirozena pohání technika, od snímací helmy doktora Munshiho až po digitální kopírování vědomí."
+          }
         }
       },
       "triad": {
@@ -6194,19 +6734,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Abstergo Industries unáší lidi do sterilních laboratoří a dějinami táhne tajný střet bez jasného konce. Křížové výpravy i renesanční Florencie nechávají prostor vzdoru proti cizí kontrole."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Animus dovoluje projít ulice historického Jeruzaléma roku 1191 i vikingské Anglie. Nejstarší vrstvy dějin První civilizace Isu ale zůstávají zastřené a úmysly tajných řádů se odkrývají pomalu."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Na skleněném lůžku leží obyčejný barman Desmond Miles a sleduje život svého předka. Z jeho pátrání v DNA přesto vyrůstá spor o svobodu lidstva napříč staletími."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Asasíni odmítají podřízenost, kdežto Templáři stavějí pořádek nad neklidnou volnost. Obě bratrstva hájí vlastní přesvědčení, cíle ale prosazují skrytou ocelovou čepelí."
+          }
         },
         "realismMetaphysical": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Většinu děje táhne pozemská politika a pohyb po věžích měst. Od čistého dějepisu svět odchyluje až strojové čtení vzpomínek z genů a zlatá Jablka ráje."
+          }
         }
       },
       "triad": {
@@ -6414,19 +6974,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Rozstřílený Revachol uvízl pod správou cizích mocností a důstojník po probuzení ani nezná tvář ze zamlženého zrcadla. Chuť nepodlehnout zmaru drží odhodlání začít ráno a dotáhnout vyšetřování vraždy."
+          }
         },
         "knownUnknown": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Každodenní stopy v přístavu rozpleteš výslechy. Proč detektivovi vypadla paměť i co přesně vězí za pobřežím Elysia, hra jasně nevysvětlí."
+          }
         },
         "intimateEpic": {
-          "value": 1
+          "value": 1,
+          "comment": {
+            "en": "",
+            "cs": "Dějiny světa sahají osm tisíc let zpátky k pádu Perikarnassis. V popředí přesto stojí muž středního věku pod stropním ventilátorem s visící kravatou, který se snaží ráno nezabít."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Komunisté, ultraliberálové, moralisté i fašisté dostanou stejně ironický portrét a žádná strana nemá pravdu."
+          }
         },
         "realismMetaphysical": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Běžný chod určují kapitál, odbory a laciný likér na dně rozbité láhve. Ze střízlivého realismu svět odchyluje až Šeď mezi ostrovy a Harryho schopnosti mluvící vlastními hlasy."
+          }
         }
       },
       "triad": {
@@ -6633,19 +7213,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Spory kolem reformace, půdy i vražd doléhají na benediktinské opatství Kiersau po čtvrt století. Údolí se nerozpadá a vrací se sem nová generace."
+          }
         },
         "knownUnknown": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Poměry od dob Římanů i práci ve skriptoriu lze z rozhovorů a psaných pramenů snadno přečíst. Záměrně nejasné je jen to, zda se obvinění opírá o pravého pachatele."
+          }
         },
         "intimateEpic": {
-          "value": 1
+          "value": 1,
+          "comment": {
+            "en": "",
+            "cs": "Žádné království tu nepadá a dějiny velkých říší zůstávají daleko za štíty Alp. Celé drama leží na ramenou iluminátora Andrease Malera z Norimberku a sousedů v bavorské vesnici."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Tlak feudální vrchnosti bývá zřejmý, jenže mezi poddanými má svůj motiv i tajemství skoro každý. Jako stín starého inkoustu pod ostrým nožíkem ulpí díl viny i na nechtěném trestu."
+          }
         },
         "realismMetaphysical": {
-          "value": 1
+          "value": 1,
+          "comment": {
+            "en": "",
+            "cs": "V alpském městečku žijí pohanské zvyky vedle víry ve svaté, ale nic nadpřirozeného se tu nikdy prokazatelně nestane. Svět řídí víra, klepy a soudy lidí."
+          }
         }
       },
       "triad": {
@@ -6860,19 +7460,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Věčné sny o dokonalé společnosti končí v troskách, kde se lidé ve tmě perou o zbytky. Proti naprostému zmaru stojí jen vzácná možnost ušetřit bezbranné uprostřed krveprolití."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Ze stovek zvukových deníků si přesně poskládáš, jak Rapture i Columbia dospěly k pádu. Proč oba příběhy začínají u osamělého majáku, ti ale hra rovnou neprozradí."
+          }
         },
         "intimateEpic": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Ačkoliv se tu bortí celé ideologie dvacátého století, děj zůstává uzavřený v jednom městě. Jack, Delta i Booker v něm řeší hlavně vlastní přežití a hrstku konkrétních osudů."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Krutost Ryana i Comstocka dává odporu jasný důvod, v rozvrácených ulicích ale každá strana sahá po stejné bezohlednosti."
+          }
         },
         "realismMetaphysical": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "V batysféře a halách ve stylu art deco vládne politika, obchod a genetické plazmidy. Do téhle hmatatelné kulisy však v Columbii vstupují Trhliny, okna do jiných časů a vesmírů."
+          }
         }
       },
       "triad": {
@@ -7082,19 +7702,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Megakorporace jako Arasaka tu vždycky vyhrávají a cena slávy bývá rychlá smrt. Proti odevzdání stojí jen tvrdohlavý vzdor a věrnost přátelům typu Jackieho Wellese."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Mocenské hry korporátních válek i fungování biočipu Relikvie se dají v Night City krok za krokem rozkrýt. Kdo však stojí za postavami typu Pana Modrookého a co číhá za Černou zdí, se ukáže jen v náznacích."
+          }
         },
         "intimateEpic": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Žádná revoluce kalifornskou metropoli neosvobodí. Děj se zužuje na žoldnéře V, který se po popravě od Dextera DeShawna vyhrabe ze skládky a bojuje o vlastní život."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Prostředníci, mocné firmy i radikální terorista Johnny Silverhand sledují každý svou vlastní pravdu. Kdo chce v ulicích přežít, dřív nebo později někoho zradí."
+          }
         },
         "realismMetaphysical": {
-          "value": 1
+          "value": 1,
+          "comment": {
+            "en": "",
+            "cs": "I digitálního ducha v hlavě pohánějí pouze nanoboti, křemík a zpeněžený software. Bez magie a bohů tu všechno řídí peníze, kyberimplantáty a chladná biologie poškozené mozkové tkáně."
+          }
         }
       },
       "triad": {
@@ -7304,19 +7944,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Tajné spolky od roku 1776 postupně připravily státy o skutečnou vládu. Agenti jako JC Denton pořád dokážou jejich plány překazit a vrátit lidem vlastní volbu."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Vyšetřování tě zavede za kulisy Majestic 12 i k jejich skutečným zájmům. Každá odhalená vrstva spiknutí ale otevírá další otázky, třeba kolik ze své minulosti skutečně zná sám Adam Jensen."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Agent v utajení řeší případ potichu, hackováním či rozhovory napříč městy od Detroitu po Hongkong. Z jeho rozhodnutí přitom vzejde budoucnost světového řádu i směr lidské evoluce."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Rozdělení lidí po Incidentu a tahy Boba Page mají zřejmé viníky. Zastánci skryté správy i Morpheus ale předkládají chladné argumenty, že bez dohledu se společnost zhroutí."
+          }
         },
         "realismMetaphysical": {
-          "value": 1
+          "value": 1,
+          "comment": {
+            "en": "",
+            "cs": "Všechno tu stojí na nanotechnologiích, kybernetických úpravách a umělé inteligenci. Bez jediné stopy nadpřirozena světem hýbou banky, korporace a chladná mocenská politika."
+          }
         }
       },
       "triad": {
@@ -7526,19 +8186,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 4
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Krysí mor a regentský útlak dusí město nad řekou Wrenhaven. Budoucnost ale zůstává otevřená, protože zdrženlivý boj dokáže Dunwall i Karnacu uchránit před pádem do temnoty."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Spiknutí kolem smrti císařovny i špinavá tajemství obyvatel odhaluješ snadno, k čemuž pomáhá i šeptající artefakt v dlani. Co ale skrývá divoký kontinent Pandyssia a odkud přichází Cizincova moc, se nedozvíš."
+          }
         },
         "intimateEpic": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Trůn celého císařství se láme v ulicích Dunwallu, kde jde v první řadě o záchranu malé Emily a osobní účet strážce Corva Attana."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Královský špeh Hiram Burrows i vrah Daud spáchali v altánu zřejmou zradu. Každá krvavá odplata však prohlubuje chaos a mění samotného mstitele v nového kata."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Továrny na velrybí tuk i moc Opatství drží svět v průmyslové realitě. Nad ní však vládne zamrzlá Prázdnota, cejch na dlani a zabijáci mizící v oblaku popela."
+          }
         }
       },
       "triad": {
@@ -7745,19 +8425,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Zemi drží v šachu byrokratický dozor impéria Combine a lidstvo v jejich očích představuje jen zdroj surovin. Odboj v čele s Alyx Vance přesto nekapituluje a hledá slabiny cizího systému."
+          }
         },
         "knownUnknown": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Dějiny kolapsu skládáš jen z opuštěných laboratoří, propagandy a útržků rozhovorů bez jediné vysvětlující scény. Kdo přesně je G-Man a pro jaké zaměstnavatele si pronajímá lidi, neví vůbec nikdo."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Osud celé okupované planety se láme v ulicích City 17 a v chodbách výzkumného komplexu Black Mesa. Na takhle velkou šachovnici vstupuješ pohledem mlčenlivého vědce."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Výslechy a parazitická nadvláda jasně ukazují, komu se postavit. Strach ze silnějšího ale vede ke kolaboraci a stín nepochopitelných sil v pozadí zpochybňuje i smysl vzdoru."
+          }
         },
         "realismMetaphysical": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Teleportace, průmyslová zařízení a chladná správní mašinérie tu dávají dění pevný fyzikální základ. Nad rámec techniky vystupuje až cizí dimenze Xen a bytosti mimo lidské chápání času."
+          }
         }
       },
       "triad": {
@@ -7964,19 +8664,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Na prázdné recepci nesedí vrátný, v nejvyšším patře leží mrtvý ředitel a chodby se vzpírají jistotě. Jesse Fadenová přesto zvedá černý revolver a ujímá se velení."
+          }
         },
         "knownUnknown": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Úřední protokoly většinu skutečnosti skrývají a ani zaměstnanci nevědí, co spravují. Rozhovory s finským údržbářem Ahtim i hlas Polaris nedávají jistou odpověď."
+          }
         },
         "intimateEpic": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Děj neopustí budovu na Manhattanu a sleduje ženu po sedmnácti letech na útěku. Za zdmi uzavřenými karanténou ale bojuje o holou existenci celý tajný federální úřad."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Úřad tvrdí, že chrání veřejnost, za dřevěným obložením zdí přitom dělá pokusy na lidech. Boj proti Zvuku, který ovládl mysli tisíců agentů, dává smysl, nikdo tu ale nestojí bez viny."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Chodby zdobí nefunkční bezpečnostní rámy a portréty mužů v oblecích ze šedesátých let. Za úřednickou rutinou platí zákony Astrální sféry a předmět denní potřeby nabývá nadpřirozené moci."
+          }
         }
       },
       "triad": {
@@ -8184,19 +8904,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Tlačítko Nová hra nefunguje a v cizí partii v lesní chatě se platí krví a vytrhanými zuby. Ze stolu ale tiše promluví karta, že se odsud dá dostat."
+          }
         },
         "knownUnknown": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Hádanky únikové místnosti dávají první vodítka, ale za soubojem v chatě leží víc, než ti hra dovolí vidět. Kdo prostředí vytvořil a co tají nalezená disketa, se jistě nedozvíš."
+          }
         },
         "intimateEpic": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Všechno se odehrává na malé ploše proti postavě s párem spirálovitě svítících očí. Navzdory podezření, že tu číhá něco většího, jde především o přežití jedné partie."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Protivník s rezavými kleštěmi zpočátku působí jako neúprosný věznitel. Ani karty, které ti ze stolu radí, ale nemyslí jen na tebe, samy se chtějí dostat ven."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Nabídka na černé obrazovce i papírový balíček vypadají jako obyčejná počítačová hra. Uvnitř přesto mluví uvězněné duše a hranice mezi křemíkem a okultnem mizí."
+          }
         }
       },
       "triad": {
@@ -8407,19 +9147,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Slunce vybuchne každých dvaadvacet minut, ale vesmír tu neničí ze zloby. Každá nová smyčka začíná pod borovicemi u praskajícího táboráku s pěnovými bonbony a nad strachem z konce vítězí zvědavost."
+          }
         },
         "knownUnknown": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Stopy po zmizelých Nomaiech i záhadné zákonitosti planet dávají smysl, jakmile je složíš dohromady. Poslední otevřenou otázkou celého pátrání zůstává samotná povaha Oka vesmíru."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "V sázce stojí konec celého kosmu i památka dávné civilizace. Celé drama se přitom odehrává v miniaturní soustavě, z níž startuješ od dřevěné observatoře na Dřevěném krbu."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Mladý vesmírný program nestojí na boji o moc, pohání ho prostá touha chápat okolí. Proti tobě tu nestojí žádný padouch, jen lhostejná fyzika a ubíhající čas."
+          }
         },
         "realismMetaphysical": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Lety raketou i oběžné dráhy planet se řídí fyzikálními zákony. Pak ale v muzeu otočí hlavu kamenná socha, rozevře třetí oko a pohltí tvé vzpomínky, protože mechaniku prostupuje kvantová neurčitost."
+          }
         }
       },
       "triad": {
@@ -8628,19 +9388,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Během dvanácti dnů drtí Město na Gorchonu mor, hlad i vyčerpání, zatímco běžící hodiny nedovolí být na dvou místech najednou. Místo hrdinské moci tě tu provází neúprosná bezmoc."
+          }
         },
         "knownUnknown": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Bakalář spoléhá na západní vědu, Haruspex na skalpel a krev, Řeholnice na zázrak. Každá z těchto metod ukazuje jiný výklad událostí a nikdo nahoře nepotvrdí, která verze skutečně platí."
+          }
         },
         "intimateEpic": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Žádná velká impéria ani armády sem nezasahují a děj zůstává sevřený uprostřed euroasijské stepi. Na druhé misce leží celá komunita rozdělené bojem tří rodů."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Záchrana jednoho člověka tu běžně stojí život jiného. Pevné měřítko nenabízí věda ani zbožná oběť."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Tíha epidemie i politické intriky fungují po lidsku, zároveň ulicemi kráčejí Tragédové jako z divadelní inscenace. Nad vším ční Mnohostěn proti prastaré živé zemi Bodcho."
+          }
         }
       },
       "triad": {
@@ -8850,19 +9630,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "V pochmurné Márnici plné mrtvol se zašitými ústy nese Bezejmenný břemeno zapomenutých hříchů. Tíhu prostředí vyvažuje kousavý humor lebky Morte i možnost obrátit minulost k dobrému."
+          }
         },
         "knownUnknown": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Deníky dřívějších inkarnací a nalezené stopy odhalují útržky ztraceného života. Kým byl Bezejmenný úplně na začátku, než přišel o jméno, ti ale hra nikdy neřekne."
+          }
         },
         "intimateEpic": {
-          "value": 1
+          "value": 1,
+          "comment": {
+            "en": "",
+            "cs": "Děj se rozpíná napříč mnohovesmírem a městem dveří pod dohledem Paní bolesti. Přesto se v sázce neocitá záchrana království ani sfér, jen svědomí jediného zjizveného člověka."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Mnohé spory vyřešíš rozhovorem, jenže po dřívějších podobách zůstali zrazení přátelé i dávné křivdy. Snaha o nápravu se míchá se starým sobectvím a jednoznačný rozsudek chybí."
+          }
         },
         "realismMetaphysical": {
-          "value": 5
+          "value": 5,
+          "comment": {
+            "en": "",
+            "cs": "Přesvědčení obyvatel tu doslovně ohýbá podobu rovin bytí a samotná věčnost patří Válce krve. Vyryté vzkazy do kůže na zádech slouží jako vodítko ve sférách, kde smrt není konec."
+          }
         }
       },
       "triad": {
@@ -9071,19 +9871,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Na troskách osmi zaniklých civilizací pronásleduje opuštěná těla mrak černých čepelí a chapadel. Přesto tu místo konečného pádu platí pravidlo, že i porážka otevírá další cestu."
+          }
         },
         "knownUnknown": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Nálezy ze Sagus Cliffs i Rozkvětu lidé denně používají, málokdo ale chápe jejich princip. Proč předchozí světy zmizely a co přesně je Žal, je vysvětlené jen napůl."
+          }
         },
         "intimateEpic": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Příběh se rozpíná pod oblohou miliardy let dějin a podivných pozůstatků starých věků. Hlavní nit ale zůstává připoutaná k hledání místa pro člověka narozeného do použitého těla."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Spravedlnost tu nahrazuje pět barevných Proudů, z nichž každý odráží jinou lidskou pohnutku. Žádný z nich nevede jedinou bezchybnou cestou."
+          }
         },
         "realismMetaphysical": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Pád z orbitální stanice i srůstající kosti pocházejí z vyspělé techniky dávných epoch, v troskách ale fungují jako kouzla na pomezí známé fyziky."
+          }
         }
       },
       "triad": {
@@ -9292,19 +10112,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 2
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Hned za pryskyřníky na tebe číhá květina Flowey s pravidlem zabij, nebo budeš zabit. Podzemí však obývají zranitelná a laskavá monstra, takže každé setkání dovoluje zvolit mírný postup místo boje."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Dějiny dávné války i osudy většiny podzemních obyvatel poznáš bez potíží. Nejistotu vnášejí až skryté zmínky v kódu, třeba kolem záhadného doktora W. D. Gastera."
+          }
         },
         "intimateEpic": {
-          "value": 1
+          "value": 2,
+          "comment": {
+            "en": "",
+            "cs": "Za kouzelnou bariérou se hraje o svobodu celého uvězněného národa. Samotný průchod pod horou Ebott se ale zužuje na drobná setkání s jednotlivci, kde záleží na každém gestu."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Souboje zpočátku vypadají jako sebeobrana, protivníci ale rychle ukážou nečekanou lidskost a slabost. Kdo je tady oběť a kdo útočník, určuje až chování toho, kdo drží ovládání."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Zdejší chod ovládají nehmotné síly Duše a Odhodlání, které zhmotňuje červené srdce během soubojů. Nad běžnou fyziku vystupuje čas přetáčený ukládáním, protože vymazané pokusy si postavy pamatují."
+          }
         }
       },
       "triad": {
@@ -9512,19 +10352,39 @@
       ],
       "axes": {
         "hopeDespair": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Karavany v Dyrwoodu ničí duchovní bouře Biawac a společnost dělí spory o víru. Renesanční Eora ale neustrnula v troskách a její země dál hledají vlastní cestu."
+          }
         },
         "knownUnknown": {
-          "value": 3
+          "value": 3,
+          "comment": {
+            "en": "",
+            "cs": "Pozorovatel dokáže číst zapomenuté vzpomínky z minulých životů a animancie zkoumá podstatu duše v laboratoři. Prastará síla ukrytá pod samotným koloběhem znovuzrození však uniká všem výzkumům."
+          }
         },
         "intimateEpic": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Politické spory mezi Readcerasem a Vailyjskými republikami zasahují celé regiony až po souostroví Deadfire. Děj ale vychází z osobního pátrání jednoho poutníka po nehodě v Cilant Lîs."
+          }
         },
         "moralClarityAmbiguity": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Zastánci pokroku brání laboratorní výzkum, kdežto věřící v něm vidí nebezpečí, a každá frakce hájí vlastní zájem. Krutost tu pořád rozpoznáš, jenže volba bez bolestných následků chybí."
+          }
         },
         "realismMetaphysical": {
-          "value": 4
+          "value": 4,
+          "comment": {
+            "en": "",
+            "cs": "Život nekončí smrtí, ale prochází Kolem duší, s jehož silou pracují prastaré stroje Engwithanů. Mezi městy ale pálí střelný prach a společnost řídí běžná lidská politika."
+          }
         }
       },
       "triad": {

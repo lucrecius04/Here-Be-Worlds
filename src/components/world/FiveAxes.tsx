@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { World } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -19,6 +20,8 @@ const fmt = (v: number, locale: string) => (locale === 'cs' ? String(v).replace(
 /** Profil světa: pět os po pěti dílcích, zvýrazněný dílek v barvě archetypu. */
 export default function FiveAxes({ world, notesHref, mapHref, average = null, averageTitle }: Props) {
   const locale = useLocale();
+  // komentář k souřadnici (dávka 5 Gemini, 2026-12-17): na počítači pod pruhem, na telefonu po klepnutí
+  const [open, setOpen] = useState<string | null>(null);
 
   return (
     <section className="wc-block wc-axes" aria-label={uiT('card.axesAria', locale)}>
@@ -53,10 +56,12 @@ export default function FiveAxes({ world, notesHref, mapHref, average = null, av
           const name = uiT(`map.name${axis.id[0].toUpperCase()}${axis.id.slice(1)}`, locale);
           const avg = average?.[axis.id];
           const avgNote = avg != null ? `${uiT('world.archetypeAvg', locale)}${averageTitle ? ` ${averageTitle}` : ''}: ${fmt(avg, locale)}` : '';
+          const note = world.axes[key].comment ? t(world.axes[key].comment!, locale) : '';
+          const isOpen = open === axis.id;
           return (
+            <div className={`wc-axis-row${note ? ' has-note' : ''}${isOpen ? ' is-open' : ''}`} key={axis.id}>
             <div
               className="wc-axis"
-              key={axis.id}
               role="img"
               aria-label={`${name}: ${left} ${value} / 5 ${right}${avgNote ? `; ${avgNote}` : ''}`}
               title={avgNote ? `${t(axis.help, locale)}\n\n${avgNote[0].toUpperCase()}${avgNote.slice(1)}` : t(axis.help, locale)}
@@ -74,6 +79,22 @@ export default function FiveAxes({ world, notesHref, mapHref, average = null, av
               <span className={`wc-axis__pole wc-axis__pole--right${lean === 'right' ? ' is-lean' : ''}`}>
                 <PoleText long={right} short={rightShort} />
               </span>
+            </div>
+            {note ? (
+              <>
+                <button
+                  type="button"
+                  className="wc-axis__toggle"
+                  aria-expanded={isOpen}
+                  aria-controls={`wc-note-${axis.id}`}
+                  aria-label={`${uiT('card.axisNote', locale)}: ${name}`}
+                  onClick={() => setOpen(isOpen ? null : axis.id)}
+                />
+                <p className="wc-axis__note" id={`wc-note-${axis.id}`}>
+                  {note}
+                </p>
+              </>
+            ) : null}
             </div>
           );
         })}
