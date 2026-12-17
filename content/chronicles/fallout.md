@@ -29,7 +29,7 @@ Abychom pochopili Fallout, musíme se vrátit na konec druhé světové války. 
 
 Ve světě Falloutu však tranzistor vynalezen nebyl (přinejmenším ne v podobě, která by změnila svět). Věda se místo miniaturizace vydala cestou štěpení jádra a vakuových elektronek.
 
-Výsledkem byl zvláštní hybrid: svět až do konce 21. století uvízl v estetice, kultuře, oblékání a bezbřehém optimismu amerických 50. let, ale disponoval neuvěřitelnou jadernou technologií. V domácnostech bzučeli levitující robotičtí sluhové Mister Handy, po dálnicích se proháněla chromovaná auta s jaderným reaktorem pod kapotou a lidstvo stavělo kolosální sálové počítače na děrné štítky. Byl to svět amerického snu z dob studené války, nafouknutý do groteskních rozměrů.
+Výsledkem byl zvláštní hybrid: svět až do konce 21. století uvízl v estetice, kultuře, oblékání a bezbřehém optimismu amerických 50. let, ale disponoval pokročilou jadernou technologií. V domácnostech bzučeli levitující robotičtí sluhové Mister Handy, po dálnicích se proháněla chromovaná auta s jaderným reaktorem pod kapotou a lidstvo stavělo kolosální sálové počítače na děrné štítky. Byl to svět amerického snu z dob studené války, nafouknutý do groteskních rozměrů.
 
 Jenže tento sen měl háček. I když jaderná energie poháněla auta a topila v domech, průmysl, výroba plastů a zemědělství stále zoufale závisely na ropě a uranu. A v polovině 21. století začaly obojí docházet.
 
@@ -353,13 +353,13 @@ Prvotním hříchem vesmíru Falloutu není individuální selhání jednotlivce
 
 Největším narativním zvratem celé franšízy není odhalení konkrétního záporáka, ale postupné odkrývání skutečného účelu krytů a původců jaderné zkázy:
 
-**Pravda o Vault-Tec a zničení Shady Sands (Zjištění z Falloutu 4 a seriálu):** Původní hry z dílny Black Isle / Interplay (Fallout 1 a 2) stavěly na tom, že jaderná válka byla tragickým výsledkem globálního geopolitického konfliktu mezi USA a Čínou. Moderní kánon (zejména seriál z roku 2024) však tento děj podstatně přepisuje a prohlubuje: odhaluje, že předválečná korporátní elita (Vault-Tec) sama aktivně tlačila na eskalaci konfliktu a podnítila (či přímo spustila) první jaderný úder, protože mír by znamenal konec jejich moci a zkrachování jejich podzemního impéria.
+**Pravda o Vault-Tec a zničení Shady Sands (Zjištění z Falloutu 4 a seriálu):** Původní hry z dílny Black Isle / Interplay (Fallout 1 a 2) stavěly na tom, že jaderná válka byla tragickým výsledkem globálního geopolitického konfliktu mezi USA a Čínou. Moderní kánon (zejména seriál z roku 2024) však tento děj zásadně přepisuje a prohlubuje: odhaluje, že předválečná korporátní elita (Vault-Tec) sama aktivně tlačila na eskalaci konfliktu a podnítila (či přímo spustila) první jaderný úder, protože mír by znamenal konec jejich moci a zkrachování jejich podzemního impéria.
 
 **Zničení Shady Sands jako cyklický posun:** Když v seriálu vyjde najevo, že nově vzniklou civilizaci NCR (Nové kalifornské republiky) nenechali zničit divocí nájezdníci z Pustiny, ale předválečný manažer Vault-Tec v krytu (Hank MacLean) pomocí atomové bomby, zcela to přepisuje perspektivu dosavadních her. Ukazuje se, že největším nepřítelem obnovy lidstva není zmutovaná příroda ani divoši, ale nesmrtelná, parazitická předválečná korporace, která odmítá připustit, že by lidstvo mohlo vybudovat lepší svět bez její kontroly.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
-Sága Falloutu v sobě nese několik velkých narativních neznámých, nad nimiž fanoušci a autoři debatují:
+Sága Falloutu v sobě nese několik zásadních narativních neznámých, nad nimiž fanoušci a autoři debatují:
 
 ### Možné výklady
 
@@ -387,7 +387,7 @@ Přestože má Fallout obrovskou fanouškovskou základnu, jeho narativní vývo
 
 **Syndrom „200 let starého nepořádku“ (Stagnace světa):** Kritici poukazují na to, že v hrách jako Fallout 3 nebo Fallout 4 (odehrávajících se více než dvě stě let po jaderné válce) lidé stále žijí v rozbořených plechových boudách, jedí pochybné konzervy (Cram) a kolem jejich osad se volně potulují hordy ghúlů a raiderských tlup. Zatímco na západním pobřeží vyrostla plnohodnotná republika (NCR), východní pobřeží působí, jako by bomby spadly před deseti lety, a lidé se za dvě století nenaučili uklidit sutiny ani postavit novou střechu.
 
-**Předvídatelná hlavní zápletka („Hledání rodinného příslušníka“):** Jak Fallout 3 (hledání otce), tak Fallout 4 (hledání uneseného syna) využívají totožnou, melodramatickou výchozí zápletku: hlavní hrdina opouští bezpečí Vaultu, aby našel pokrevního příbuzného. Kritici tomuto motivu vyčítají, že omezuje hráčovu svobodu v budování vlastní roleplayingové identity (postava v úvodu působí nepřiměřeně úzkostlivě a fixovaně) a opakuje stejnou emoční šablonu.
+**Předvídatelná hlavní zápletka („Hledání rodinného příslušníka“):** Jak Fallout 3 (hledání otce), tak Fallout 4 (hledání uneseného syna) využívají totožnou, melodramatickou výchozí zápletku, v níž hlavní hrdina opouští bezpečí Vaultu, aby našel pokrevního příbuzného. Kritici tomuto motivu vyčítají, že omezuje hráčovu svobodu v budování vlastní roleplayingové identity (postava v úvodu působí nepřiměřeně úzkostlivě a fixovaně) a opakuje stejnou emoční šablonu.
 
 ## Zdroje a literatura
 

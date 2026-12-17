@@ -56,6 +56,18 @@ Poučení z průchodu esejí a ze čtení Gemini (2026-12-17):
 - **Dobrý text nechat.** Zasahovat jen tam, kde neduh bije do očí. Pestrost vznikne i z toho, že část textů zůstane.
 - **Fakta, jména, čísla, citace, názvy a markdown** (odkazy, tučné, kurzíva, anglické názvy v závorce) zůstávají přesně.
 
+Druhé čtení Gemini po průchodu kronik (2026-12-17, vzorek Elden Ring a Mass Effect; první verze průchodu byla „jen napůl lepší“):
+
+- **Odstraňovat jen dramatické pomlčky před pointou.** Vsuvka, která má uvnitř čárky nebo závorky, si pomlčky nechá, nebo se věta rozdělí. Nikdy z ní nedělat řetěz čárek ani závorku v závorce.
+- **Dvě samostatné věty nespojovat čárkou** (vzniká nečitelný řetěz). Tečka, dvojtečka, nebo spojka.
+- **Za tučným štítkem bodu** („**Název:** …“) už v řádku nesmí být druhá dvojtečka. Vysvětlení se připojí tečkou nebo vedlejší větou.
+- **Hodnoticí slovo nahradit konkrétní vlastností, nebo škrtnout.** Nevyměňovat ho za synonymum (geniální → skvělý, naprostý → bezvadný, rozsáhlý, výborný, strašlivý, znepokojivý, kultovní, přelomový, ultimátní, bezprecedentní, grandiózní jsou stejný neduh).
+- **Pojmy uvnitř světa zůstávají**, i když zní jako hodnocení: božská dokonalost, dokonalé tělo, dokonalý dědic. Hodnotí je svět, ne autor.
+- **Magazínové superlativy pryč** („jedna z nejlepších her všech dob“, „nejikoničtější“, „skvělé DLC“, „kultovní status“). Kde je fakt (ocenění, prodeje), nechat fakt.
+- **Věty nad zhruba 45 slov, které nesou dvě a více dějů, rozdělit** na normálně dlouhé věty (ne do staccata). Výčet nebo jeden děj s přívlastky smí zůstat delší.
+- **Po úpravě přečíst celou větu znovu**: opakovaný kořen („pro studio … pro studio“), chybějící mezera za tečkou, zdvojená věta. Zjevné chyby originálu (překlep, zdvojená věta) opravit hned.
+- **Neutrální funkční slova a tučná záhlaví bodů nechat**: zásadní, klíčový, výrazný nejsou neduh. Kosmetická výměna (zásadní → velký, klíčový → důležitý) text nezlepší.
+
 ## 5. Druhy textů
 
 ### Kroniky (`content/chronicles/*.md`)

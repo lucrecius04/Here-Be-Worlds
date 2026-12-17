@@ -35,7 +35,7 @@ Na blízko obíhajících Dvojčatech přesýpacích hodin (Hourglass Twins) pro
 
 Obří oceánskou planetu Obrův hluboký oceán (Giant’s Deep) bičují cyklóny vymršťující celé ostrovy na oběžnou dráhu. Na samém okraji soustavy dlí Temný trn (Dark Bramble), planeta roztrhaná zevnitř gigantickou mezidimenzionální rostlinou, v jejíž mlze jsou vnitřní prostory větší než vnější a kde ve tmě číhají obří slepí ďasové.
 
-Rodnou planetou hlavního hrdiny (označovaného pouze jako Nováček neboli Hatchling) je zmíněný Dřevěný krb, domov rasy Krbanů (Hearthians). Tito čtyřocí obojživelníci, kteří se vyvinuli z vodních tvorů teprve nedávno, připomínají vesmírné táborníky: jejich skafandry jsou sešité z plátna a záplat, rakety drží pohromadě dřevěné vzpěry a lepicí páska a po celé soustavě sedí na nejnebezpečnějších místech v klidu u ohňů jednotliví členové průzkumného programu Outer Wilds Ventures, hrající na banjo, harmoniku či flétnu, zatímco kolem nich umírá svět.
+Rodnou planetou hlavního hrdiny (označovaného pouze jako Nováček neboli Hatchling) je zmíněný Dřevěný krb, domov rasy Krbanů (Hearthians). Tito čtyřocí obojživelníci, kteří se vyvinuli z vodních tvorů teprve nedávno, připomínají vesmírné táborníky: jejich skafandry jsou sešité z plátna a záplat a rakety drží pohromadě dřevěné vzpěry a lepicí páska. Po celé soustavě sedí na nejnebezpečnějších místech v klidu u ohňů jednotliví členové průzkumného programu Outer Wilds Ventures a hrají na banjo, harmoniku či flétnu, zatímco kolem nich umírá svět.
 
 ![Schéma 1: Sluneční soustava a to, co se v ní děje během jedné smyčky.](/chronicles/outer-wilds/fig_soustava.png)
 
@@ -50,7 +50,7 @@ Rodnou planetou hlavního hrdiny (označovaného pouze jako Nováček neboli Hat
 
 *„Nejkrutější vězení si nestavíme z kamene, ale z přeludů o tom, jak krásný býval náš domov, než jsme ho zničili.“*
 
-Dávno předtím, než se Krbané vůbec vyplazili z tůní na souš, zachytil podivný signál z této soustavy jiný, prastarý národ (Echoes of the Eye). Rasa vysokých, parohatých bytostí připomínajících sovy a jeleny zachytila ze své daleké soustavy volání objektu, který je starší než samotný vesmír: Oka vesmíru (Eye of the Universe). Uchváceni příslibem posvátného poznání neváhali tito Obyvatelé (Inhabitants) obětovat doslova vše: do posledního zdroje vytěžili svůj domovský svět, proměnili ho v holou pustinu a postavili gigantickou prstencovou generační loď zvanou Cizinec (The Stranger), v jejímž vnitřním válci si vybudovali umělou řeku a dřevěná města, a vydali se ke zdroji signálu.
+Dávno předtím, než se Krbané vůbec vyplazili z tůní na souš, zachytil podivný signál z této soustavy jiný, prastarý národ (Echoes of the Eye). Rasa vysokých, parohatých bytostí připomínajících sovy a jeleny zachytila ze své daleké soustavy volání objektu, který je starší než samotný vesmír: Oka vesmíru (Eye of the Universe). Uchváceni příslibem posvátného poznání neváhali tito Obyvatelé (Inhabitants) obětovat doslova vše. Do posledního zdroje vytěžili svůj domovský svět, proměnili ho v holou pustinu a postavili gigantickou prstencovou generační loď zvanou Cizinec (The Stranger), v jejímž vnitřním válci si vybudovali umělou řeku a dřevěná města. Pak se vydali ke zdroji signálu.
 
 Když však do soustavy dorazili a pomocí svých přístrojů naskenovali podstatu Oka vesmíru, místo božského požehnání spatřili ve vizi hrůzu: zjistili, že vstup pozorovatele do Oka způsobí okamžitý zánik celého stávajícího vesmíru a v záblesku Velkého třesku zrodí vesmír nový, přičemž jejich vlastní civilizace shoří na prach.
 
@@ -119,7 +119,7 @@ Postava Solanum – jediné žijící Nomaiky v celé hře, kterou lze potkat na
 
 Se znalostí souřadnic Oka vesmíru ze zříceného řídicího modulu děla v hlubinách Obrova oceánu se Nováček v poslední smyčce vydává do samého nitra planety Popelavé dvojče. Zde, uprostřed otáčejících se prstenců prastarého stroje, učiní nejtěžší rozhodnutí: vlastníma rukama vytáhne z Projektu Popelavého dvojčete pokročilé warpové jádro. Tímto činem okamžitě vypne časovou smyčku. Od této chvíle už neexistuje žádná záchranná síť: pokud astronaut zemře, nebo pokud mu vyprší dvaadvacet minut, je konec definitivní.
 
-S bijícím srdcem proletí Nováček s jádrem v náručí do mlžného pekla Temného trnu, proplíží se kolem tlam gigantických slepých ďasů až k vraku prastarého nomaiského Plavidla, vloží funkční jádro do zrezivělého motoru, zadá třímístný geometrický symbol souřadnic a v okamžiku, kdy v dálce vybuchuje slunce, přenese loď k Oku vesmíru.
+S bijícím srdcem proletí Nováček s jádrem v náručí do mlžného pekla Temného trnu a proplíží se kolem tlam gigantických slepých ďasů až k vraku prastarého nomaiského Plavidla. Vloží funkční jádro do zrezivělého motoru, zadá třímístný geometrický symbol souřadnic a v okamžiku, kdy v dálce vybuchuje slunce, přenese loď k Oku vesmíru.
 
 Oko vesmíru není planeta, ale vířící kvantový trychtýř z černo-fialového kamene a blesků, kde neplatí zákony příčiny a následku. Když Nováček seskočí přímo do jeho středu, ocitne se v surreálném temném lese, kde nad jeho hlavou postupně pohasínají poslední galaxie umírajícího vesmíru jako sfouknuté svíčky.
 
@@ -251,7 +251,7 @@ Největší mezerou je samotná podstata Oka vesmíru a povaha jeho „volání�
 
 **Mechanická frustrace vs. epifanie:** I když hráč bystře odhalí řešení hádanky, musí často provést obtížný letecký či skákací manévr; jediná chyba (pád do černé díry v Křehké hlubině nebo pozdní přílet k pískem zaplavené chodbě) znamená nutnost čekat na další dvacetiminutovou smyčku.
 
-**Úzká hrdla v dedukci:** Některé důležité hádanky (zejména způsob teleportace do nitra Popelavého dvojčete pod pískovým sloupem a odhalení komorních chyb v simulaci Echoes of the Eye) jsou natolik neintuitivní, že na nich část hráčů uvízne bez další stopy a musí sáhnout po nápovědě.
+**Úzká hrdla v dedukci:** Některé klíčové hádanky (zejména způsob teleportace do nitra Popelavého dvojčete pod pískovým sloupem a odhalení komorních chyb v simulaci Echoes of the Eye) jsou natolik neintuitivní, že na nich část hráčů uvízne bez další stopy a musí sáhnout po nápovědě.
 
 **Chlad textových stěn:** Pro hráče, kteří nevyhledávají čtení, mohou vřelost a humor Nomaiů zaniknout v záplavě přepisovaných spirálových textů bez dabingu.
 

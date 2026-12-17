@@ -16,7 +16,7 @@ coverRange: "od Iluminátů po Helios"
 
 Těmito slovy promlouvá v prvním Deus Ex umělá inteligence Morpheus k JC Dentonovi a skrývá se v nich celý vesmír Deus Ex.
 
-Zatímco Mass Effect řeší vesmírné civilizace a Fallout jaderný popel, Deus Ex je nejdůslednějším cyberpunkovým thrillerem v dějinách her. Místo neonových ulic a punkové vzpoury (jako v Cyberpunk 2077) nabízí chladnou intelektuální detektivku o globálních konspiracích, tajných společnostech, proměně lidské identity skrze kybernetické augmentace a o otázce, zda má lidstvo právo řídit vlastní evoluci, nebo zda je pouze loutkou v rukou neviditelných elit.
+Zatímco Mass Effect řeší vesmírné civilizace a Fallout jaderný popel, Deus Ex je nejdůslednějším cyberpunkovým thrillerem v dějinách her. Místo neonových ulic a punkové vzpoury (jako v Cyberpunk 2077) nabízí intelektuální detektivku o globálních konspiracích, tajných společnostech, proměně lidské identity skrze kybernetické augmentace a o otázce, zda má lidstvo právo řídit vlastní evoluci, nebo zda je pouze loutkou v rukou neviditelných elit.
 
 Otevřeme si kroniku světa Deus Ex, od tajných společností osvícenské doby až po digitální apokalypsu 21. století.
 
@@ -116,7 +116,7 @@ KNIHA ČTVRTÁ
 
 ---
 
-Předchozí dvě hry byly prequelem. Nyní se posouváme k původní kultovní hře z roku 2000, která se odehrává v roce 2052.
+Předchozí dvě hry byly prequelem. Nyní se posouváme k původní hře z roku 2000, která se odehrává v roce 2052.
 
 Svět je v úplném rozvratu. Na Zemi vypukla pandemie neznámé, vysoce nakažlivé a neléčitelné nemoci zvané Šedá smrt (Grey Death). Vlády a korporace kontrolují dodávky jediného účinného léku, Ambrosie. Jenže Ambrosie je tak drahá, že si ji mohou dovolit jen ti nejbohatší politici a špičky byznysu. Obyčejní lidé, dělníci a chudí lidé na ulicích umírají po milionech, což vede k masivním nepokojům a vzniku teroristické organizace NSF (National Secessionist Forces).
 
@@ -345,7 +345,7 @@ Vzhledem k tomu, že Eidos Montreal po vydání Mankind Divided (2016) nedokonč
 
 Přestože původní Deus Ex (2000) a Human Revolution (2011) patří do zlatého fondu herní historie, narativní stránka série trpí několika známými slabinami:
 
-**Useknutý konec Mankind Divided a zmrazení značky:** Největší frustrace celé komunity. Deus Ex: Mankind Divided (2016) má výborně vybudovaný svět (zejména Prahu roku 2029 a vedlejší detektivní příběhy), ale hlavní dějová linka skončí přesně v okamžiku, kdy se má rozjet skutečné střetnutí s Ilumináty, jako by knize někdo vytrhl poslední třetinu. Protože vydavatel Square Enix (a později Embracer Group v roce 2024) vývoj pokračování zrušil, zůstal příběh Adama Jensena dodnes nedovyprávěný.
+**Useknutý konec Mankind Divided a zmrazení značky:** Největší frustrace celé komunity. Deus Ex: Mankind Divided (2016) má propracovaný svět (zejména Prahu roku 2029 a vedlejší detektivní příběhy), ale hlavní dějová linka skončí přesně v okamžiku, kdy se má rozjet skutečné střetnutí s Ilumináty, jako by knize někdo vytrhl poslední třetinu. Protože vydavatel Square Enix (a později Embracer Group v roce 2024) vývoj pokračování zrušil, zůstal příběh Adama Jensena dodnes nedovyprávěný.
 
 **Mechanická redukce závěru na „Tlačítkomat“ v Human Revolution:** Stejně jako o rok později Mass Effect 3, i závěr Human Revolution na stanici Panchaea schytal kritiku za to, že po desítkách hodin nuancovaného rozhodování postaví hráče do jedné místnosti se čtyřmi tlačítky (čtyřmi vysílacími pulty), kde si hráč jen vybere, jaké předpřipravené video s Adamovým monologem si pustí, bez ohledu na to, jak se choval po zbytek hry.
 

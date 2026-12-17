@@ -16,9 +16,9 @@ coverRange: "svět, který sní sám sebe"
 
 Dřevěná paluba vězeňské lodi skřípe pod náporem vln Vnitřního moře, o pár let později se v temné cele Císařského města ozývají kroky císařovy osobní stráže a o dvě století později kodrcá dřevěný vůz zamrzlým průsmykem přímo k popravčímu špalku. Muž či žena na palubě nemá minulost, nemá rodokmen zapsaný v kronikách a strážní znají jen jeho přestupek. Je to Vězeň (The Prisoner). V okamžiku, kdy mu z rukou spadnou pouta, se však stává jedinou bytostí v celém vesmíru, jejíž cesta není předem vytesána do hvězd.
 
-Takto se otevírá téměř každá hlavní kapitola ságy The Elder Scrolls, rozsáhlého fantasy cyklu od společnosti Bethesda, který započal v roce 1994 hrou Arena a přes přelomové díly Daggerfall (1996), Morrowind (2002), Oblivion (2006) a Skyrim (2011) vyrostl v jeden z nejpropracovanějších fiktivních světů populární kultury. Na první pohled připomíná klasické rytířské eposy plné draků, elfů a dávných kobek. Pod tímto povrchem však dříme překvapivě divoká, gnostická a metafyzická mytologie, v níž je samotná realita možná jen křehkým snem, bohové umírají či šílí a dějiny se někdy rozbijí na několik neslučitelných pravd najednou.
+Takto se otevírá téměř každá hlavní kapitola ságy The Elder Scrolls, fantasy cyklu od společnosti Bethesda, který započal v roce 1994 hrou Arena a přes díly Daggerfall (1996), Morrowind (2002), Oblivion (2006) a Skyrim (2011) vyrostl v jeden z nejpropracovanějších fiktivních světů populární kultury. Na první pohled připomíná klasické rytířské eposy plné draků, elfů a dávných kobek. Pod tímto povrchem však dříme překvapivě divoká, gnostická a metafyzická mytologie, v níž je samotná realita možná jen křehkým snem, bohové umírají či šílí a dějiny se někdy rozbijí na několik neslučitelných pravd najednou.
 
-Následující kronika mapuje zrození tohoto vesmíru, staleté sváry mezi lidmi a elfy i osudové krize, které postupně rozvrátily Císařství. Upozorňujeme čtenáře, že text slouží jako kompletní průvodce mytologií světa a bez obalu vyzrazuje hlavní dějové zvraty i rozuzlení jednotlivých her.
+Následující kronika mapuje zrození tohoto vesmíru, staleté sváry mezi lidmi a elfy i osudové krize, které postupně rozvrátily Císařství. Upozorňujeme čtenáře, že text slouží jako kompletní průvodce mytologií světa a bez obalu vyzrazuje klíčové dějové zvraty i rozuzlení jednotlivých her.
 
 ČÁST PRVNÍ · KAPITOLA PRVNÍ
 
@@ -79,7 +79,7 @@ V roce 427 Třetího věku však přísaha dochází naplnění. V kráteru Rud�
 
 ### Možné výklady
 
-Jedním z nejzajímavějších prvků Morrowindu je hluboká nejednoznačnost toho, zda je hlavní hrdina skutečným vtělením dávného vojevůdce, nebo jen schopným agentem císařské rozvědky (Blades), který se do role spasitele umně vpasoval. V Jeskyni vtělených (Cavern of the Incarnate) se Nerevarine setkává s duchy desítek předchozích neúspěšných kandidátů. Hra tím naznačuje, že člověk se v tomto světě nerodí jako vyvolený: stává se jím teprve tehdy, když svými činy projde všemi zkouškami a donutí samotný osud, aby mu uvěřil.
+Jedním z nejzajímavějších prvků Morrowindu je zásadní nejednoznačnost toho, zda je hlavní hrdina skutečným vtělením dávného vojevůdce, nebo jen schopným agentem císařské rozvědky (Blades), který se do role spasitele umně vpasoval. V Jeskyni vtělených (Cavern of the Incarnate) se Nerevarine setkává s duchy desítek předchozích neúspěšných kandidátů. Hra tím naznačuje, že člověk se v tomto světě nerodí jako vyvolený: stává se jím teprve tehdy, když svými činy projde všemi zkouškami a donutí samotný osud, aby mu uvěřil.
 
 ČÁST TŘETÍ · KAPITOLA ČTVRTÁ
 
@@ -94,7 +94,7 @@ Zatímco na východě vyhasla moc Tribunálu, o šest let později udeří krize
 
 Smrt císaře má pro celý svět katastrofální následky. Po tisíce let platila mezi smrtelníky a bohem Akatoshem mystická úmluva: dokud na trůně sedí panovník s dračí krví Septimů a v chrámu Císařského města hoří Dračí ohně (Dragonfires), tvoří kolem světa neprostupnou bariéru, která brání hordám ze Zapomnění v invazi. S vyhasnutím ohňů bariéra padá. Po celém Tamrielu se začínají v rudém blesku otevírat Brány Zapomnění (Oblivion Gates), z nichž se valí démonické legie dremorů a spalují celá města, počínaje pevností Kvatch.
 
-Vězeň, později oslavovaný jako Šampion Cyrodiilu, nachází Martina Septima jako skromného kněze, jenž se v mládí zřekl temné magie. Na rozdíl od jiných příběhů zde hráč nepředstavuje prorokovaného zachránce světa, tím je Martin. Úkolem hrdiny je v roli neúnavného pobočníka probojovat se skrz pekelné sféry Mehrunese Dagona, získat zpět ukradený Amulet králů z rituálního „Ráje“ vůdce kultu Mankara Camorana a dovést Martina k trůnu.
+Vězeň, později oslavovaný jako Šampion Cyrodiilu, nachází Martina Septima jako skromného kněze, jenž se v mládí zřekl temné magie. Na rozdíl od jiných příběhů zde hráč nepředstavuje prorokovaného zachránce světa. Tím je Martin. Úkolem hrdiny je v roli neúnavného pobočníka probojovat se skrz pekelné sféry Mehrunese Dagona, získat zpět ukradený Amulet králů z rituálního „Ráje“ vůdce kultu Mankara Camorana a dovést Martina k trůnu.
 
 Když se však oba probijí do Císařského města, je již pozdě na běžnou korunovaci: samotný čtyřruký bůh Mehrunes Dagon v plné, gigantické podobě vkročil do ulic metropole. V chrámu Jediného učiní Martin Septim poslední oběť. Rozdrtí Amulet králů ve svých dlaních, smísí svou královskou krev s dušemi všech předchozích císařů a promění se v živoucího avatara samotného dračího boha Akatoshe. Ohnivý drak v titánském souboji svrhne Dagona zpět do propasti Zapomnění a vzápětí na místě zkamení. Hranice mezi světy je tím navždy zpečetěna a žádná další daedrická invaze již není možná, avšak za cenu toho, že rod Septimů vymřel po meči a Tamriel zůstal bez císaře.
 
@@ -109,7 +109,7 @@ Když se však oba probijí do Císařského města, je již pozdě na běžnou 
 
 Dvě stě let po Martinově oběti, ve Čtvrtém věku, je Císařství jen stínem své někdejší slávy (The Elder Scrolls V: Skyrim). V mocenském vakuu po zániku dynastie Septimů povstal na jihozápadních ostrovech Summerset radikální elfský režim zvaný Aldmerské dominium, řízený supremacistickou frakcí Thalmor. Tito vznešení elfové (Altmerové) pohrdají lidmi a především nesnesou představu, že by se obyčejný člověk – Tiber Septim – mohl stát bohem Talosem. Po zničující Velké válce donutili oslabeného císaře Tita Medea II. podepsat potupný Bělozlatý konkordát, který pod trestem smrti zakázal uctívání Talose v celé říši.
 
-Tento zákaz rozvrátil severní provincii Skyrim, tradiční kolébku lidské říše. Hrdí Nordové se rozdělili do krvavé občanské války: zatímco císařská legie pod velením generála Tullia se snaží udržet provincii v svazku s Říší, aby společně nabrali síly na další válku s elfy, vzbouřenecké Bouřné hávy (Stormcloaks) vedené jarlem Ulfrikem Bouřným hávem bojují za plnou nezávislost a svobodu víry, přičemž svou neústupností nevědomky hrají přímo do karet intrikám Thalmoru.
+Tento zákaz rozvrátil severní provincii Skyrim, tradiční kolébku lidské říše. Hrdí Nordové se rozdělili do krvavé občanské války. Císařská legie pod velením generála Tullia se snaží udržet provincii v svazku s Říší, aby společně nabrali síly na další válku s elfy. Vzbouřenecké Bouřné hávy (Stormcloaks) vedené jarlem Ulfrikem Bouřným hávem bojují za plnou nezávislost a svobodu víry a svou neústupností nevědomky hrají přímo do karet intrikám Thalmoru.
 
 Zrovna v okamžiku, kdy má být Ulfrik spolu s náhodným vězněm popraven v pohraniční pevnosti Helgen, snese se z oblohy černý stín a osadu srovná se zemí. Vrátil se Alduin, Požírač světů, prvorozený syn boha Akatoshe v podobě černého draka, jehož kosmickým úkolem je na konci každého časového cyklu (zvaného kalpa) doslova pozřet svět, aby se mohl zrodit nový. Dávní severští hrdinové Alduina nedokázali zabít, a tak ho pomocí prastarého Svitku (Elder Scroll) vystřelili proudem času do budoucnosti. Nyní se drak vynořil v přítomnosti a začal po celém Skyrimu křísit své padlé bratry z mohyl.
 
@@ -145,7 +145,7 @@ Když v roce 1994 studio Bethesda Softworks vydalo první díl Arena, šlo půvo
 
 Následující Oblivion (2006) a především Skyrim (2011), doprovázené symfonickou hudbou Jeremyho Soulea, posunuly značku mezi komerčně nejúspěšnější díla v dějinách zábavního průmyslu s desítkami milionů prodaných kopií a vytrvalou komunitou tvůrců modifikací, kteří hry udržují při životě celé dekády. Od roku 2014 pak prázdnotu mezi hlavními díly vyplňuje masivní online hra The Elder Scrolls Online od ZeniMax Online Studios, která zmapovala Druhý věk a umožnila hráčům navštívit téměř všechny provincie Tamrielu.
 
-Po akvizici mateřské společnosti ZeniMax Media korporací Microsoft v roce 2021 a vydání vesmírného RPG Starfield v roce 2023 se plná pozornost Bethesdy pod vedením Todda Howarda konečně obrátila k dalšímu hlavnímu pokračování. The Elder Scrolls VI, poprvé ohlášené krátkou upoutávkou již v roce 2018, vstoupilo v roce 2023 (po dokončení Starfieldu) do plné produkce a v současnosti (v roce 2026) je podle Todda Howarda už hratelné a míjí důležitý interní milník, k vydání má však stále daleko, přičemž fanouškovské analýzy nejčastěji ukazují na hornaté a pouštní pobřeží provincií Hammerfell a High Rock. Kdekoliv se však příští kapitola otevře, jedno je jisté: začne v temnotě, v okovech a s otázkou, kdo vlastně jste.
+Po akvizici mateřské společnosti ZeniMax Media korporací Microsoft v roce 2021 a vydání vesmírného RPG Starfield v roce 2023 se plná pozornost Bethesdy pod vedením Todda Howarda konečně obrátila k dalšímu hlavnímu pokračování. The Elder Scrolls VI, poprvé ohlášené krátkou upoutávkou již v roce 2018, vstoupilo v roce 2023 (po dokončení Starfieldu) do plné produkce. V současnosti (v roce 2026) je podle Todda Howarda už hratelné a míjí důležitý interní milník, k vydání má však stále daleko; fanouškovské analýzy nejčastěji ukazují na hornaté a pouštní pobřeží provincií Hammerfell a High Rock. Kdekoliv se však příští kapitola otevře, jedno je jisté: začne v temnotě, v okovech a s otázkou, kdo vlastně jste.
 
 ## Přílohy
 
@@ -242,7 +242,7 @@ Po akvizici mateřské společnosti ZeniMax Media korporací Microsoft v roce 20
 
 ## 1. Ústřední otázka světa
 
-Co je vůbec historická a náboženská „pravda“ ve světě, který je jen křehkým snem spícího boha, kde vítězové přepisují kroniky, bohové lhali u svého zrození a samotný čas se v rozhodujících okamžicích rozpadá do protichůdných paralelních realit, z nichž každá platí současně?
+Co je vůbec historická a náboženská „pravda“ ve světě, který je jen křehkým snem spícího boha, kde vítězové přepisují kroniky, bohové lhali u svého zrození a samotný čas se v klíčových okamžicích rozpadá do protichůdných paralelních realit, z nichž každá platí současně?
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
@@ -280,7 +280,7 @@ Největší mezerou v kánonu jsou dvě záhady: náhlé zmizení celé rasy trp
 
 **Postupné „zplošťování“ a komercializace mytologie (Morrowind vs. Skyrim):** Nejčastější výtkou veteránů je opuštění surreálné, cizorodé a hluboce filozofické mytologie z dob Morrowindu (kde lidé jezdili na obřích blechách v houbových lesích a bohové psali hermaphroditní poezii) ve prospěch mnohem konvenčnější, zjednodušené hollywoodské fantasy v Oblivionu a Skyrimu.
 
-**Syndrom „Mistra všech cechů bez následků“:** Ve Skyrimu může tentýž hráč během jednoho týdne vést Cech zlodějů, stát se arcimágem Univerzity v Ledohradu (aniž by uměl jediné pokročilé kouzlo), šéfovat nájemným vrahům Temného bratrstva a zabít císaře, a svět na to téměř nereaguje: stráže vás oslovují jako řadového pěšáka a jednotlivé příběhové linky o sobě navzájem vůbec nevědí.
+**Syndrom „Mistra všech cechů bez následků“:** Ve Skyrimu může tentýž hráč během jednoho týdne vést Cech zlodějů, stát se arcimágem Univerzity v Ledohradu (aniž by uměl jediné pokročilé kouzlo), šéfovat nájemným vrahům Temného bratrstva a zabít císaře, a svět na to téměř nereaguje. Stráže vás oslovují jako řadového pěšáka a jednotlivé příběhové linky o sobě navzájem vůbec nevědí.
 
 **Iluzorní měřítko velkých událostí:** Zatímco v knihách a dialozích se mluví o epických občanských válkách s desetitisícovými armádami a metropolích plných intrik, kvůli technickým limitům enginu vypadá „rozhodující bitva o hlavní město Skyrimu“ jako potyčka dvanácti vojáků na malém dvorku s pěti dřevěnými chalupami.
 

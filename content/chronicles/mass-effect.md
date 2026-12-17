@@ -24,7 +24,7 @@ Tito syntetici si dříve či později uvědomili sami sebe, vzbouřili se proti
 
 Mrtvé rasy pak nemohly odvádět Leviathanům daň.
 
-Leviathani ve své nekonečné pýše dospěli k závěru, že tento problém vyřeší jednou provždy. Sestrojili proto ultimátní umělou inteligenci (známou jako Katalyzátor neboli Catalyst) a dali jí jediný základní příkaz: „Uchovej život za každou cenu.“
+Leviathani ve své nekonečné pýše dospěli k závěru, že tento problém vyřeší jednou provždy. Sestrojili proto nadřazenou umělou inteligenci (známou jako Katalyzátor neboli Catalyst) a dali jí jediný základní příkaz: „Uchovej život za každou cenu.“
 
 Katalyzátor analyzoval galaxii miliony let a došel k děsivě chladnému, strojovému závěru:
 
@@ -53,7 +53,7 @@ Fyzikálním základem tohoto světa je efekt hmotnosti (Mass Effect): při prů
 
 **Jak fungovala past Smrťáků:** Když nová primitivní rasa vyletěla do vesmíru, dříve či později našla Hmotnostní vysílače a Citadelu. Místo aby vyvíjela vlastní technologie, začala používat ty „nalezené“. Tím se její technologický vývoj vydal přesně po kolejích, které Smrťáci naplánovali. A z Citadely se stalo hlavní město galaxie, kde měly všechny rasy svou vládu, ekonomiku a záznamy.
 
-Každých 50 000 let, když vyspělé civilizace dosáhly vrcholu, vyslali Smrťáci z temného mezigalaktického prostoru signál do Citadely. Citadela totiž nebyla jen stanice, byl to obří Hmotnostní vysílač. Signál ho otevřel, flotila Smrťáků se v jedné vteřině vynořila přímo v hlavním městě galaxie, zničila vedení, odpojila síť vysílačů (čímž izolovala jednotlivé hvězdné soustavy) a během několika staletí systematicky zlikvidovala veškerý vyspělý život. Primitivní rasy (jako třeba tehdejší jeskynní lidi na Zemi) nechali na pokoji, zahladili stopy a vrátili se spát do temného prostoru na dalších 50 000 let.
+Každých 50 000 let, když vyspělé civilizace dosáhly vrcholu, vyslali Smrťáci z temného mezigalaktického prostoru signál do Citadely. Citadela totiž nebyla jen stanice, ale obří Hmotnostní vysílač. Signál ho otevřel, flotila Smrťáků se v jedné vteřině vynořila přímo v hlavním městě galaxie, zničila vedení, odpojila síť vysílačů (čímž izolovala jednotlivé hvězdné soustavy) a během několika staletí systematicky zlikvidovala veškerý vyspělý život. Primitivní rasy (jako třeba tehdejší jeskynní lidi na Zemi) nechali na pokoji, zahladili stopy a vrátili se spát do temného prostoru na dalších 50 000 let.
 
 ![Schéma 2: Past Smrťáků. Jak probíhal každý padesátitisíciletý cyklus.](/chronicles/mass-effect/fig_cyklus.png)
 
@@ -78,7 +78,7 @@ Po odchodu Smrťáků před 50 000 lety začaly v galaxii vzkvétat nové rasy, 
 
 **Asarijky:** Dlouhověká (žijí 1000 let), jednopohlavní rasa přirozených biotiček, diplomatky a filozofky, které našly Citadelu jako první.
 
-**Salariané:** Hyperaktivní obojživelníci s extrémně rychlým metabolismem (dožívají se jen 40 let), skvělí vědci a špioni.
+**Salariané:** Hyperaktivní obojživelníci s extrémně rychlým metabolismem (dožívají se jen 40 let), vynalézaví vědci a špioni.
 
 **Turiané:** Čestná, militaristická ptačí rasa s přísnou disciplínou, která tvoří páteř obranných flotil galaxie.
 
@@ -90,7 +90,7 @@ Když galaxii ohrožovala agresivní hmyzí rasa Rachni, Salariané geneticky po
 
 *Graf 1: Genofág. Z tisíce kroganských těhotenství přežije jediné dítě.*
 
-Rasa technicky nadaných Quarianů porušila nejvyšší zákon Citadely a stvořila síťoví AI dělníky zvané Gethové. Když se první Geth zeptal své stvořitelky: „Má tato jednotka duši?“, Quariané zpanikařili a pokusili se Gethy vypnout. Vypukla Ranní válka, Gethové své stvořitele vyhnali z domovské planety Rannoch a z Quarianů se stali vesmírní kočovníci žijící v hermetických oblecích na Migrační flotile čítající 50 000 lodí.
+Rasa technicky nadaných Quarianů porušila nejvyšší zákon Citadely a stvořila síťové AI dělníky zvané Gethové. Když se první Geth zeptal své stvořitelky: „Má tato jednotka duši?“, Quariané zpanikařili a pokusili se Gethy vypnout. Vypukla Ranní válka, Gethové své stvořitele vyhnali z domovské planety Rannoch a z Quarianů se stali vesmírní kočovníci žijící v hermetických oblecích na Migrační flotile čítající 50 000 lodí.
 
 ## Příchod lidí (2148–2157)
 
@@ -105,7 +105,7 @@ KNIHA ČTVRTÁ
 
 ---
 
-Píše se rok 2183. Smrťák Sovereign (Vládce), který zůstal v Mléčné dráze jako pozorovatel, se už několik století pokouší poslat signál do Citadely, aby probudil své bratry v temném prostoru. Jenže díky dávné sabotáži protheanských vědců se nic neděje, Správci signál ignorují.
+Píše se rok 2183. Smrťák Sovereign (Vládce), který zůstal v Mléčné dráze jako pozorovatel, se už několik století pokouší poslat signál do Citadely, aby probudil své bratry v temném prostoru. Jenže díky dávné sabotáži protheanských vědců se nic neděje: Správci signál ignorují.
 
 Vládce proto zjistí, co se stalo, a zmanipuluje elitního turianského agenta (Spektru) jménem Saren Arterius, slíbí mu přežití a pošle ho s armádou zfanatizovaných Gethů najít Conduit (protheanský zadní vchod na Citadelu), aby mohl stanici otevřít ručně.
 
@@ -113,7 +113,7 @@ Do hry vstupuje velitel(ka) Shepard(ová), elitní lidský voják z programu N7.
 
 **Průběh:** Rada Citadely Shepardovi nevěří. Považuje Smrťáky za mýtus a myslí si, že si to Saren vymyslel, aby svedl vinu ze sebe. Přesto jmenuje Sheparda první lidskou Spektrou (agentem s neomezenou pravomocí stojícím nad zákonem) a svěří mu nejmodernější fregatu Normandy SR-1.
 
-**Zvrat na Virmire:** Shepard se svou posádkou (Turian Garrus, Krogan Wrex, Quarianka Tali, Asarijka Liara a lidé Ashley s Kaidanem) pronásleduje Sarena. Na planetě Virmire poprvé promluví přímo se samotným Vládcem a v jedné z nejikoničtějších scén herní historie Shepard zjistí, že Sarenova obří vlajková loď není loď, ale živý Smrťák: „Vy existujete, protože my to dovolíme. A skončíte, protože my to vyžadujeme.“
+**Zvrat na Virmire:** Shepard se svou posádkou (Turian Garrus, Krogan Wrex, Quarianka Tali, Asarijka Liara a lidé Ashley s Kaidanem) pronásleduje Sarena. Na planetě Virmire poprvé promluví přímo s Vládcem a zjistí, že Sarenova obří vlajková loď není loď, ale živý Smrťák: „Vy existujete, protože my to dovolíme. A skončíte, protože my to vyžadujeme.“
 
 **Finále:** Shepard najde planetu Ilos, promluví s posledním hologramem protheanského počítače Vigila, proskočí zadním vchodem na Citadelu a v posledním zlomku vteřiny zastaví Sarena a s pomocí lidské flotily zničí Vládce. Brána do temného prostoru zůstane zavřená. Smrťáci se však v prázdnotě probudí a vydají se k Mléčné dráze běžným nadsvětelným pohonem.
 
@@ -128,9 +128,9 @@ Jen měsíc po bitvě o Citadelu hlídkuje Normandy SR-1 v odlehlém sektoru, kd
 
 O dva roky později (2185) se Shepard probouzí na operačním stole. Lidská pro-teroristická a šovinistická organizace Cerberus, vedená tajemným Záhadným mužem (Illusive Man), utratila miliardy kreditů v Projektu Lazarus, posbírala Shepardovy ostatky a doslova ho znovu složila a oživila.
 
-**Hrozba Kolektorů:** Z okraje galaxie mizí celé lidské kolonie, statisíce lidí se prostě vypaří beze stopy. Rada Citadely to ignoruje, a tak Záhadný muž postaví pro Sheparda novou, větší loď Normandy SR-2 a pošle ho zjistit pravdu.
+**Hrozba Kolektorů:** Z okraje galaxie mizí celé lidské kolonie a statisíce lidí se ztrácejí beze stopy. Rada Citadely to ignoruje, a tak Záhadný muž postaví pro Sheparda novou, větší loď Normandy SR-2 a pošle ho zjistit pravdu.
 
-**Kdo jsou Kolektoři:** Shepard zjistí, že únosci jsou Kolektoři (Collectors), hmyzí rasa žijící za neprostupným vysílačem Omega-4 v samotném jádru galaxie (kolem supermasivní černé díry). Genetická analýza odhalí strašlivou pravdu: Kolektoři nejsou nový druh. Jsou to zmutovaní, geneticky přepsaní a lobotomizovaní Protheané, ze kterých Smrťáci před 50 000 lety udělali své bezduché loutky ovládané na dálku Smrťákem Harbingerem.
+**Kdo jsou Kolektoři:** Shepard zjistí, že únosci jsou Kolektoři (Collectors), hmyzí rasa žijící za neprostupným vysílačem Omega-4 v samotném jádru galaxie (kolem supermasivní černé díry). Genetická analýza odhalí, že Kolektoři nejsou nový druh, ale zmutovaní, geneticky přepsaní a lobotomizovaní Protheané, ze kterých Smrťáci před 50 000 lety udělali své bezduché loutky ovládané na dálku Smrťákem Harbingerem.
 
 **Sebevražedná mise:** Shepard naverbuje tým dvanácti nejlepších zabijáků, vědců a vyvrhelů v galaxii (včetně Salariana Mordina, který dříve upravoval Genofág, nebo přátelského Getha jménem Legion). Proletí vysílačem Omega-4 na základnu Kolektorů a odhalí, jak se Smrťáci rozmnožují: Kolektoři unášeli miliony lidí, zaživa je rozpouštěli na genetickou pastu a tu pumpovali do kostry nového, lidského Smrťáka. Shepard nedokončeného kolosa i základnu Kolektorů zničí a v DLC Arrival je nucen odpálit celý Hmotnostní vysílač v soustavě Bahak, čímž vymaže 300 000 příslušníků rasy Batarianů, aby zbrzdil blížící se flotilu Smrťáků o několik posledních měsíců.
 
@@ -151,19 +151,19 @@ V průběhu Mass Effectu 3 vrcholí všechny historické konflikty galaxie, kter
 
 **Mír mezi Quariany a Gethy (Rannoch):** Quariané zahájí sebevražednou válku o znovudobytí své planety Rannoch, což hrozí vyhlazením obou ras. Geth Legion se obětuje, aby nahrál pokročilý kód do všech Gethů a dal každému z nich plné individuální vědomí, čímž dokáže, že syntetici a organici mohou žít v míru (pokud to Shepard dokáže diplomaticky uhrát).
 
-**Zrada Cerberu:** Záhadný muž se mezitím nechal nenápadně indoktrinovat (ovládnout) Smrťáky. Myslí si, že dokáže Smrťáky ovládnout a zajistit nadvládu lidstva, ale ve skutečnosti jim slouží. V nejhorší chvíli prozradí Smrťákům, k čemu slouží Citadela, a Smrťáci ji obsadí a přetáhnou na oběžnou dráhu Země.
+**Zrada Cerberu:** Záhadný muž se mezitím nechal nenápadně indoktrinovat (ovládnout) Smrťáky. Myslí si, že dokáže Smrťáky ovládnout a zajistit nadvládu lidstva, ale ve skutečnosti jim slouží. V nejhorší chvíli prozradí Smrťákům, k čemu slouží Citadela. Ti ji obsadí a přetáhnou na oběžnou dráhu Země.
 
 ## Závěrečná bitva o Zemi a Katalyzátor
 
 Spojená flotila všech ras galaxie zaútočí na Smrťáky u Země a připojí dokončený Crucible k Citadele. Těžce zraněný Shepard se dostane dovnitř, přiměje Záhadného muže čelit pravdě a následně je vyzdvižen do nejvyšší komory Citadely, kde potká samotného Katalyzátora, prastarou inteligenci stvořenou Leviathany (která na sebe vezme podobu malého chlapce, jehož smrt Shepard viděl při pádu Země).
 
-Katalyzátor Shepardovi vysvětlí celý smysl Cyklu, ale přizná, že tím, že se Shepard jako první organická bytost v dějinách dostal až sem a propojil Crucible s Citadelou, ukázal, že staré řešení (Sklizeň) už nefunguje. Dá proto Shepardovi na výběr ze tří cest (plus čtvrté, pokud ho Shepard odmítne), jak naložit s uvolněnou energií Crucible:
+Katalyzátor Shepardovi vysvětlí celý smysl Cyklu, ale přizná, že staré řešení (Sklizeň) už nefunguje: dokázal to sám Shepard, když se jako první organická bytost v dějinách dostal až sem a propojil Crucible s Citadelou. Dá proto Shepardovi na výběr ze tří cest (plus čtvrté, pokud ho Shepard odmítne), jak naložit s uvolněnou energií Crucible:
 
-**Zničení (Destroy, Červená cesta):** Energie Crucible zničí všechny Smrťáky v galaxii, ale zároveň vypálí veškerý pokročilý syntetický život (včetně spřátelených Gethů a umělé inteligence Normandy, EDI). Organický život přežije bez cizího zásahu, i když Katalyzátor varuje, že si lidé jednou opět postaví stroje, které je zničí. (Pokud má hráč maximální připravenost galaxie, je to jediný konec, ve kterém je v poslední vteřině vidět, jak se Shepard v troskách nadechne).
+**Zničení (Destroy – Červená cesta):** Energie Crucible zničí všechny Smrťáky v galaxii, ale zároveň vypálí veškerý pokročilý syntetický život (včetně spřátelených Gethů a umělé inteligence Normandy, EDI). Organický život přežije bez cizího zásahu, i když Katalyzátor varuje, že si lidé jednou opět postaví stroje, které je zničí. (Pokud má hráč maximální připravenost galaxie, je to jediný konec, ve kterém je v poslední vteřině vidět, jak se Shepard v troskách nadechne).
 
-**Kontrola (Control, Modrá cesta):** Shepardovo tělo se rozpadne, jeho vědomí se nahraje do sítě Smrťáků a nahradí samotného Katalyzátora. Shepard se stane nesmrtelným digitálním strážcem galaxie, který pomocí Smrťáků udrží mír.
+**Kontrola (Control – Modrá cesta):** Shepardovo tělo se rozpadne, jeho vědomí se nahraje do sítě Smrťáků a nahradí samotného Katalyzátora. Shepard se stane nesmrtelným digitálním strážcem galaxie, který pomocí Smrťáků udrží mír.
 
-**Syntéza (Synthesis, Zelená cesta):** Shepard skočí přímo do paprsku energie, jeho DNA se rozloží a vlna přepíše podstatu všeho života v galaxii. Organici a syntetici splynou v novou, hybridní formu života, čímž jednou provždy zanikne důvod k válce mezi stvořiteli a stvořenými.
+**Syntéza (Synthesis – Zelená cesta):** Shepard skočí přímo do paprsku energie, jeho DNA se rozloží a vlna přepíše podstatu všeho života v galaxii. Organici a syntetici splynou v novou, hybridní formu života, čímž jednou provždy zanikne důvod k válce mezi stvořiteli a stvořenými.
 
 KNIHA SEDMÁ
 
@@ -180,7 +180,7 @@ Planety vytipované k životu zničil podivný mrak temné energie zvaný Scourg
 
 Hvězdokupě vládne nábožensko-vojenské impérium Kettů, kteří se nerozmnožují přirozeně, ale pomocí genetického procesu zvaného Povýšení (Exaltation) unášejí místní druhy (např. rasu Angarů) a přepisují jejich DNA na nové Ketty.
 
-Pod povrchem planet však dřímají gigantické terasformační stroje záhadné rasy Jardaanů, kteří dokázali doslova vyrábět život na míru, než je neznámý nepřítel vyhnal pomocí zbraně Scourge.
+Pod povrchem planet však dřímají gigantické teraformační stroje záhadné rasy Jardaanů, kteří dokázali doslova vyrábět život na míru, než je neznámý nepřítel vyhnal pomocí zbraně Scourge.
 
 ## Epilog
 
@@ -352,7 +352,7 @@ Vesmír Mass Effectu obsahuje tři obří interpretační mezery, o kterých kom
 
 ### Možné výklady
 
-**Teorie indoktrinace (Indoctrination Theory):** Nejslavnější fanouškovská interpretace herní historie. Protože je závěr Mass Effectu 3 od momentu, kdy Sheparda zasáhne paprsek Harbingera, plný snových nelogičností (bezedné propasti na Citadele, chlapec ze snů jako Katalyzátor, nekonečná munice, převrácené barvy voleb: modrá pro volbu Záhadného muže, červená pro volbu admirála Andersona), vznikl výklad, že celých posledních 20 minut hry se odehrává jen v Shepardově hlavě. Smrťáci se ho na zemi v Londýně pokoušejí indoktrinovat: volby Kontrola a Syntéza znamenají podlehnutí klamu Smrťáků, a teprve volba Zničení znamená, že Shepard mentálnímu útoku odolal (proto se pouze v tomto konci probere v troskách na Zemi). Tvůrci teorii později odmítli jako nezamýšlenou, ale do struktury vyprávění zapadá až znepokojivě přesně.
+**Teorie indoktrinace (Indoctrination Theory):** Nejslavnější fanouškovská interpretace herní historie. Závěr Mass Effectu 3 je od momentu, kdy Sheparda zasáhne paprsek Harbingera, plný snových nelogičností: bezedných propastí na Citadele, chlapce ze snů jako Katalyzátora, nekonečné munice i převrácených barev voleb (modrá pro Záhadného muže, červená pro admirála Andersona). Vznikl proto výklad, že celých posledních 20 minut hry se odehrává jen v Shepardově hlavě. Smrťáci se ho na zemi v Londýně pokoušejí indoktrinovat: volby Kontrola a Syntéza znamenají podlehnutí klamu Smrťáků, a teprve volba Zničení znamená, že Shepard mentálnímu útoku odolal (proto se pouze v tomto konci probere v troskách na Zemi). Tvůrci teorii později odmítli jako nezamýšlenou, ale do struktury vyprávění zapadá až nápadně přesně.
 
 ### Možné výklady
 
@@ -376,15 +376,15 @@ Vesmír Mass Effectu obsahuje tři obří interpretační mezery, o kterých kom
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-Přestože je původní trilogie považována za jedno z nejlepších vyprávění všech dob, trpí několika výraznými jizvami:
+Původní trilogie má i přes svůj věhlas několik výrazných slabin:
 
-**Kontroverzní závěr Mass Effectu 3 („Tři barvy“):** Největší bouře v dějinách herní narace. Po sto hodinách budování světa, kde záleželo na každém rozhodnutí, dostali hráči v původní verzi konce z března 2012 na poslední desetiminutovce novou postavu (hvězdného chlapce / Katalyzátora), která jim nabídla tři tlačítka lišící se prakticky jen barvou výbuchu (červená, modrá, zelená), přičemž předchozí rozhodnutí neměla na samotnou animaci téměř žádný vliv. Ačkoliv bezplatné DLC Extended Cut a skvělé DLC Leviathan zpětně doplnily kontext a epilogy, pachuť z deus ex machina v podobě zbraně Crucible zůstala.
+**Kontroverzní závěr Mass Effectu 3 („Tři barvy“):** Největší bouře v dějinách herní narace. Po sto hodinách budování světa, kde záleželo na každém rozhodnutí, dostali hráči v původní verzi konce z března 2012 v posledních deseti minutách novou postavu (hvězdného chlapce / Katalyzátora). Ta jim nabídla tři tlačítka lišící se prakticky jen barvou výbuchu (červená, modrá, zelená), přičemž předchozí rozhodnutí neměla na samotnou animaci téměř žádný vliv. Ačkoliv bezplatné DLC Extended Cut a rozšíření Leviathan zpětně doplnily kontext a epilogy, pachuť z deus ex machina v podobě zbraně Crucible zůstala.
 
-**Syndrom „prostředního dílu“ u Mass Effectu 2:** Z hlediska čistého posunu hlavního děje je Mass Effect 2 v podstatě obří odbočkou. Na začátku ME2 jsou Smrťáci na cestě z temného prostoru a na konci ME2 jsou... stále na cestě z temného prostoru. Hra je výbornou sbírkou dvanácti povídek o členech posádky, ale hlavní dějovou linku o přípravě galaxie na invazi téměř neposunula, což pak donutilo scenáristy Mass Effectu 3 řešit celou válku i hledání zbraně ve spěchu během jediného dílu.
+**Syndrom „prostředního dílu“ u Mass Effectu 2:** Z hlediska čistého posunu hlavního děje je Mass Effect 2 v podstatě obří odbočkou. Na začátku ME2 jsou Smrťáci na cestě z temného prostoru a na konci ME2 jsou... stále na cestě z temného prostoru. Hra funguje spíš jako sbírka dvanácti povídek o členech posádky, ale hlavní dějovou linku o přípravě galaxie na invazi téměř neposunula. Scenáristy Mass Effectu 3 to pak donutilo Mass Effectu 3 řešit celou válku i hledání zbraně ve spěchu během jediného dílu.
 
-**Nucené spojenectví s Cerberem a loutka Kai Leng:** V prvním díle je Cerberus vykreslen jako banda neschopných šílených vědců; ve druhém díle je z nich najednou všemocná organizace s neomezeným rozpočtem a hráč je nucen pro ně pracovat bez možnosti odejít k Alianci. Ve třetím díle se pak z Cerberu stává regulérní armáda schopná dobýt i Citadelu a do příběhu je vnořen zabiják Kai Leng, postava s „neprůstřelným scénářem“ (plot armor), u níž hra v cutscénách uměle bere hráči kontrolu a dělá ze Sheparda neschopného amatéra.
+**Nucené spojenectví s Cerberem a loutka Kai Leng:** V prvním díle je Cerberus vykreslen jako banda neschopných šílených vědců; ve druhém díle je z nich najednou všemocná organizace s neomezeným rozpočtem a hráč je nucen pro ně pracovat bez možnosti odejít k Alianci. Ve třetím díle už má Cerberus regulérní armádu schopnou dobýt i Citadelu. Do příběhu zároveň vstupuje zabiják Kai Leng, postava s „neprůstřelným scénářem“ (plot armor), u níž hra v cutscénách uměle bere hráči kontrolu a dělá ze Sheparda neschopného amatéra.
 
-**Zamknutí důležitého lore do placených DLC:** Ze základních her byly vyříznuty a zvlášť prodávány postavy a informace podstatné pro pochopení celého příběhu. Patří mezi ně Javik (jediný žijící Prothean v ME3, který byl na disku v den vydání), původ samotných Smrťáků (Leviathan) a dějový most k invazi Smrťáků (Arrival pro ME2). Hráč bez DLC tak dostal neúplný příběh.
+**Zamknutí klíčového lore do placených DLC:** Ze základních her byly vyříznuty a zvlášť prodávány postavy a informace podstatné pro pochopení celého příběhu. Patří mezi ně Javik (jediný žijící Prothean v ME3, který byl na disku v den vydání), původ samotných Smrťáků (Leviathan) a dějový most k invazi Smrťáků (Arrival pro ME2). Hráč bez DLC tak dostal neúplný příběh.
 
 ## Zdroje a literatura
 

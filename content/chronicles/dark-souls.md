@@ -126,7 +126,7 @@ Do rozpadajícího se království přichází Nositel prokletí (Bearer of the 
 
 Poslední díl zachycuje svět v posledním stadiu vyčerpání. Cyklus propojování se opakoval tolikrát, že se hroutí geografie i čas. Království z různých věků se k sobě přitahují a vrší se kolem hradu Lothric. První plamen je tak slabý, že ho nedokáže udržet ani oběť obyčejného hrdiny.
 
-Královská rodina Lothricu po generace šlechtila bezvadného dědice, prince Lothrika, aby se stal novým Pánem popela. Neduživý princ se ale podíval na zubožený svět kolem sebe a rozhodl se k tiché vzpouře. Odmítl se upálit. Usadil se ve své věži po boku zmrzačeného staršího bratra Loriana a rozhodl se nechat oheň zemřít. Fanoušci spekulují, že ho tak vedl jeho tajemný učitel, podle některých samotný Aldia.
+Královská rodina Lothricu po generace šlechtila dokonalého dědice, prince Lothrika, aby se stal novým Pánem popela. Neduživý princ se ale podíval na zubožený svět kolem sebe a rozhodl se k tiché vzpouře. Odmítl se upálit. Usadil se ve své věži po boku zmrzačeného staršího bratra Loriana a rozhodl se nechat oheň zemřít. Fanoušci spekulují, že ho tak vedl jeho tajemný učitel, podle některých samotný Aldia.
 
 V panice ze zhasínajícího světa zazní zvon, který probudí předchozí Pány popela: Strážce propasti z Farronu, lidožravého světce Aldricha, obra Yhorma a kováře Ludletha. Mají oheň propojit znovu. Jenže kromě drobného Ludletha všichni odmítli. Po zkušenosti s bolestí prvního upálení opustili trůny a vrátili se do svých rozpadlých domovů čekat na konec.
 
@@ -152,7 +152,7 @@ Skutečným epilogem celé ságy je rozšíření The Ringed City. Hrdina se dos
 
 Když v roce 2011 vyšel Dark Souls, duchovní nástupce staršího Demon's Souls z roku 2009, působil jako zjevení z jiného vesmíru. V době, kdy hry vedly hráče za ruku šipkami na obrazovce, nabídl Mijazaki propojený labyrint bez mapy, v němž je smrt přirozenou součástí učení. Hra dala vzniknout celému žánru zvanému soulslike a obrovské komunitě vykladačů v čele s tvůrci jako VaatiVidya, kteří z útržků textů zrekonstruovali stovky stran historie.
 
-Ještě během trilogie natočil Mijazaki gotický horor Bloodborne (2015). Po uzavření Dark Souls v roce 2017 se FromSoftware k Lordranu už nevrátilo, jen v roce 2018 vydalo Dark Souls Remastered. Jeho témata ale rozvíjí dál: ve feudálním Sekiro: Shadows Die Twice (2019) a hlavně v monumentálním Elden Ringu (2022), na jehož mytologii spolupracoval George R. R. Martin. Následovalo rozšíření Shadow of the Erdtree (2024) a kooperativní odbočka Nightreign (2025). Další projekt, The Duskbloods pro Nintendo Switch 2, studio v říjnu 2026 odložilo na rok 2027.
+Ještě během trilogie natočil Mijazaki gotický horor Bloodborne (2015). Po uzavření Dark Souls v roce 2017 se FromSoftware k Lordranu už nevrátilo, jen v roce 2018 vydalo Dark Souls Remastered. Jeho témata ale rozvíjí dál: ve feudálním Sekiro: Shadows Die Twice (2019) a hlavně v Elden Ringu (2022), na jehož mytologii spolupracoval George R. R. Martin. Následovalo rozšíření Shadow of the Erdtree (2024) a kooperativní odbočka Nightreign (2025). Další projekt, The Duskbloods pro Nintendo Switch 2, studio v říjnu 2026 odložilo na rok 2027.
 
 Trilogie Dark Souls zůstává uzavřeným kánonem, tichým pomníkem světa, který nás naučil, že nejkrásnější příběhy jsou ty, které vyhasnou dřív, než ztratí smysl.
 

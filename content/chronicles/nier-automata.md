@@ -130,11 +130,11 @@ Když je poslední jméno v titulcích rozstříleno, Podové posbírají zniče
 
 ---
 
-Když NieR: Automata v únoru 2017 vyšlo, očekávalo vydavatelství Square Enix jen skromný kultovní počin, který by navázal na okrajový úspěch prvního NieRu z roku 2010. Namísto toho se zrodil celosvětový fenomén. Hra, jejíž autor Jóko Taro vystupuje na veřejnosti výhradně v groteskní kulaté masce postavy Emila a neváhá smíchávat existenciální depresi s absurdním humorem, prodala přes deset milionů kopií (k únoru 2026), zachránila studio PlatinumGames před úpadkem a dokázala, že příběh v nitru videohry může fungovat způsobem, který nedokáže napodobit kniha ani film.
+Když NieR: Automata v únoru 2017 vyšlo, očekávalo vydavatelství Square Enix jen skromný kultovní počin, který by navázal na okrajový úspěch prvního NieRu z roku 2010. Namísto toho se zrodil celosvětový fenomén. Autor hry Jóko Taro vystupuje na veřejnosti výhradně v groteskní kulaté masce postavy Emila a neváhá smíchávat existenciální depresi s absurdním humorem. Jeho hra prodala přes deset milionů kopií (k únoru 2026), zachránila studio PlatinumGames před úpadkem a dokázala, že příběh v nitru videohry může fungovat způsobem, který nedokáže napodobit kniha ani film.
 
-Úspěch Automaty odstartoval nebývalou renesanci celého univerza. V roce 2021 vyšla kompletně přepracovaná verze původní hry pod názvem NieR Replicant ver.1.22474487139..., která západním hráčům plně zpřístupnila počátek pádu lidstva, doprovázená mobilním a příběhově plnohodnotným pokračováním NieR Re[in]carnation (2021–2024, jehož servery po oficiálním uzavření začali fanoušci v roce 2026 neoficiálně obnovovat do offline podoby), divadelními hrami (jako YoRHa popisující minulost A2), koncertními turné i knižními povídkami. V letech 2023 až 2024 pak příběh Automaty převyprávěla a o nové úhly pohledu obohatila dvacetičtyřdílná anime adaptace NieR:Automata Ver1.1a od studia A-1 Pictures, na jejímž scénáři se přímo podílel sám Jóko Taro.
+Úspěch Automaty odstartoval nebývalou renesanci celého univerza. V roce 2021 vyšla kompletně přepracovaná verze původní hry pod názvem NieR Replicant ver.1.22474487139..., která západním hráčům plně zpřístupnila počátek pádu lidstva. Doprovázelo ji mobilní a příběhově plnohodnotné pokračování NieR Re[in]carnation (2021–2024, jehož servery po oficiálním uzavření začali fanoušci v roce 2026 neoficiálně obnovovat do offline podoby), divadelní hry (jako YoRHa popisující minulost A2), koncertní turné i knižní povídky. V letech 2023 až 2024 pak příběh Automaty převyprávěla a o nové úhly pohledu obohatila dvacetičtyřdílná anime adaptace NieR:Automata Ver1.1a od studia A-1 Pictures, na jejímž scénáři se přímo podílel sám Jóko Taro.
 
-V současnosti (v roce 2026) zůstává budoucnost série zahalena v typické mlze jejího stvořitele: zatímco producent Jósuke Saitó opakovaně potvrdil, že značka NieR bude pokračovat, dokud bude Jóko Taro naživu, sám Taro na počátku roku 2026 prozradil, že několik jeho rozpracovaných projektů bylo v průběhu vývoje v tichosti zrušeno a že se před blížícím se desátým výročím Automaty v roce 2027 soustředí na klidnější tempo. Ať už však příští kapitola ponese jakékoliv jméno, poselství závěrečného konce E zůstává v herní historii nesmazatelné.
+V současnosti (v roce 2026) zůstává budoucnost série zahalena v typické mlze jejího stvořitele. Producent Jósuke Saitó opakovaně potvrdil, že značka NieR bude pokračovat, dokud bude Jóko Taro naživu; sám Taro však na počátku roku 2026 prozradil, že několik jeho rozpracovaných projektů bylo v průběhu vývoje v tichosti zrušeno a že se před blížícím se desátým výročím Automaty v roce 2027 soustředí na klidnější tempo. Ať už však příští kapitola ponese jakékoliv jméno, poselství závěrečného konce E zůstává v herní historii nesmazatelné.
 
 ## Přílohy
 
@@ -231,7 +231,7 @@ Hra obsahuje kaskádu tří drtivých zvratů rozložených do průchodů B a C.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
-Největší mezerou v kánonu je existence neviditelné kletby (proč se 2B a 9S zacyklili ve vraždění), původ Červených dívek (N2) a osud hrdinů po Konci E. Zatímco doprovodné divadelní hry a novely Jóka Taroa (Farewell) potvrdily, že se 2B a 9S po Konci E podařilo v opravených tělech znovu probudit se zachovanými vzpomínkami, v samotném jádru mytologie existují dva hlavní výklady:
+Největší mezerou v kánonu je existence neviditelné kletby (proč se 2B a 9S zacyklili ve vraždění), původ Červených dívek (N2) a osud hrdinů po Konci E. Zatímco doprovodné divadelní hry a novely Jóka Taroa (Farewell) potvrdily, že se 2B a 9S po Konci E podařilo v opravených tělech znovu probudit se zachovanými vzpomínkami, v samotném jádru mytologie existují dva klíčové výklady:
 
 ### Možné výklady
 
@@ -253,11 +253,11 @@ Největší mezerou v kánonu je existence neviditelné kletby (proč se 2B a 9S
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-**Repetitivní povinnost projít Průchod B:** Ačkoliv Průchod B za 9S obsahuje důležitá příběhová odhalení v hackerských sekvencích, přibližně sedmdesát procent jeho náplně tvoří opakování stejných lokací a úkolů z Průchodu A s méně zábavným bojovým stylem (neustálé minihry s hackováním), což část hráčů odradí dříve, než se vůbec dostanou k přelomovému Průchodu C.
+**Repetitivní povinnost projít Průchod B:** Ačkoliv Průchod B za 9S obsahuje klíčová příběhová odhalení v hackerských sekvencích, přibližně sedmdesát procent jeho náplně tvoří opakování stejných lokací a úkolů z Průchodu A s méně zábavným bojovým stylem (neustálé minihry s hackováním), což část hráčů odradí dříve, než se vůbec dostanou k přelomovému Průchodu C.
 
 **Propast mezi hloubkou témat a chudobou prostředí:** Kvůli nízkému rozpočtu působí samotný otevřený svět (Zničené město, Poušť, Továrna) vizuálně fádně, šedivě a prázdně, plný neviditelných zdí a jednoduchých poslíčkových vedlejších úkolů, které ostře kontrastují s filozofickou hloubkou scénáře a hudbou Keiičiho Okabeho.
 
-**Roztříštěnost podstatného loru do japonských divadelních her a koncertů:** Podobně jako u jiných děl Jóka Taroa není celá minulost postav (např. příběh vzpoury A2 na hoře Ka'ala, zrada Čísla 9 při vzniku projektu YoRHa nebo to, co se s 2B a 9S stalo po Konci E) obsažena přímo ve hře, ale v japonských divadelních hrách (YoRHa Ver.1.2), koncertních čteních a románech, ke kterým se západní hráč dostane jen obtížně.
+**Roztříštěnost zásadního loru do japonských divadelních her a koncertů:** Podobně jako u jiných děl Jóka Taroa není celá minulost postav (např. příběh vzpoury A2 na hoře Ka'ala, zrada Čísla 9 při vzniku projektu YoRHa nebo to, co se s 2B a 9S stalo po Konci E) obsažena přímo ve hře, ale v japonských divadelních hrách (YoRHa Ver.1.2), koncertních čteních a románech, ke kterým se západní hráč dostane jen obtížně.
 
 ## Zdroje a literatura
 

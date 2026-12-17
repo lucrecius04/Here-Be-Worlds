@@ -126,7 +126,7 @@ Proč chtěl hrdinu? Irenicus nehledal moc kvůli nadvládě, hledal náhradní 
 
 Hrdina, kterému nyní v hrudi místo duše zeje jen prázdná propast, kvůli níž se v záchvatech hněvu mění v děsivé monstrum Bhaala (Zabijáka / The Slayer), pronásleduje Irenica přes Temné říše (Underdark) až na korunu Stromu života. Zabije Irenica, ale protože má Irenicus stále hrdinovu duši, jsou po smrti oba vtaženi do Pekla, kde svedou finální souboj. Hrdina získává svou duši zpět a Irenicus padá do pekelných plamenů.
 
-**Throne of Bhaal (Trůn Bhaala):** Sága vrcholí válkou posledních pěti nejmocnějších Bhaalových dětí (tzv. Pětice), mezi nimiž je ohnivý obr Yaga-Shura nebo drak Abazigal. Hrdina (jemuž z Pekla přijde na pomoc dokonce i oživený duch bratra Sarevoka!) je jednoho po druhém porazí, až zjistí, že jeho spojenkyně – kněžka Amelyssan – byla ve skutečnosti nejvyšší velekněžkou Bhaala, která Bhaalovi kdysi přísahala, že ho vzkřísí, ale místo toho se rozhodla ukrást veškerou nashromážděnou krev jeho dětí v Trůnu krve pro sebe.
+**Throne of Bhaal (Trůn Bhaala):** Sága vrcholí válkou posledních pěti nejmocnějších Bhaalových dětí (tzv. Pětice), mezi nimiž je ohnivý obr Yaga-Shura nebo drak Abazigal. Hrdina (jemuž z Pekla přijde na pomoc dokonce i oživený duch bratra Sarevoka!) je jednoho po druhém porazí. Pak zjistí, že jeho spojenkyně – kněžka Amelyssan – byla ve skutečnosti nejvyšší velekněžkou Bhaala. Kdysi mu přísahala, že ho vzkřísí, ale místo toho se rozhodla ukrást veškerou nashromážděnou krev jeho dětí v Trůnu krve pro sebe.
 
 Hrdina Amelyssan v propasti porazí a andělská bytost Solar mu nabídne konečnou volbu: buď přijme otcovo dědictví a vystoupá na nebesa jako nový bůh, nebo se své božské krve dobrovolně vzdá, nechá ji rozplynout a odejde žít jako obyčejný smrtelník. V kánonu světa se hrdina (Abdel Adrian) božství vzdal, vrátil se do Baldur's Gate a po více než sto let chránil město jako velitel městské stráže Ohnivá pěst a nakonec jako vážený velkovévoda.
 
@@ -172,15 +172,15 @@ Geniální podvod jménem „Absolutno“: Díky Karsově koruně a třem Nether
 
 Plán měl však trhlinu. Královna Githyanki Vlaakith se dozvěděla o existenci Astrálního hranolu, artefaktu, v němž je uvězněn princ Orpheus (který dokáže psionický hlas Absolutna zablokovat). Mladá klerička temné bohyně Shar jménem Shadowheart dostala za úkol tento hranol Githyanki ukrást.
 
-Při návratu však Shadowheart i s hranolem unesl Nautiloid Mozkožroutů, který zároveň nad městem nabíral další oběti: mezi nimi upířího zloděje Astariona, ctižádostivého mága Galea (který má v hrudi tikající časovanou bombu z netherilské magie), pekelnou bojovnici Karlach s pekelným motorem místo srdce, šlechtice Wyllla, bojovnici Githyanki Lae'zel a samotného hlavního hrdinu (ať už hraješ za vlastní postavu, nebo za zrazeného Bhaalova syna Dark Urge).
+Při návratu však Shadowheart i s hranolem unesl Nautiloid Mozkožroutů, který zároveň nad městem nabíral další oběti. Byli mezi nimi upíří zloděj Astarion, ctižádostivý mág Gale (který má v hrudi tikající časovanou bombu z netherilské magie), pekelná bojovnice Karlach s pekelným motorem místo srdce, šlechtic Wyll, bojovnice Githyanki Lae'zel a samotný hlavní hrdina (ať už hraješ za vlastní postavu, nebo za zrazeného Bhaalova syna Dark Urge).
 
 Všem vložil Mozkožrout na palubě do oka parazita. Jenže než se stačili proměnit v otroky Absolutna, na loď zaútočili Githyanki na rudých dracích, Nautiloid ztroskotal na břehu řeky Chionthar a záhadná síla vycházející z Astrálního hranolu v rukou Shadowheart ochránila mysl celé družiny před hlasem Absolutna.
 
-Zbytek hry je pak dechberoucí jízdou za záchranou vlastního mozku i celého světa, během níž se k družině přidávají i staří známí z prvních dvou dílů, o sto let starší Jaheira a hraničář Minsc (který přežil sto let jen proto, že byl proměněn v kamennou sochu na náměstí!).
+Zbytek hry je pak honbou za záchranou vlastního mozku i celého světa, během níž se k družině přidávají i staří známí z prvních dvou dílů, o sto let starší Jaheira a hraničář Minsc (který přežil sto let jen proto, že byl proměněn v kamennou sochu na náměstí!).
 
 V samém závěru, když družina porazí Ketherica, Gortashe i Orin a získá všechny tři Netherilské kameny, vyjde najevo poslední zvrat: Starší mozek (Netherbrain) ve skutečnosti celou dobu vodil Mrtvou trojici za nos. Sám totiž přesně vypočítal a zmanipuloval jejich krádež Karsovy koruny i příchod hrdinů, aby za něj zabili jeho věznitele!
 
-Zbavený okovů se gigantický mozek s Karsovou korunou na hlavě vznese přímo nad hořící Baldur's Gate, aby zahájil Velký plán: okamžitou proměnu milionů infikovaných lidí po celém světě v armádu Mozkožroutů. Aby ho bylo možné zastavit, musí se jeden z hrdinů (nebo osvobozený princ Orpheus či jejich spojenec Císař – Mozkožrout, který se kdysi vyprostil z nadvlády mozku a v minulosti nebyl nikým jiným než samotným Balduranem, legendárním mořeplavcem, který město Baldur's Gate před staletími založil!) obětovat, ovládnout kameny a rozhodnout, zda Starší mozek nadobro zničí, nebo si Karsovu korunu nasadí na vlastní hlavu a stane se novým Bohem Absolutna.
+Zbavený okovů se gigantický mozek s Karsovou korunou na hlavě vznese přímo nad hořící Baldur's Gate, aby zahájil Velký plán: okamžitou proměnu milionů infikovaných lidí po celém světě v armádu Mozkožroutů. Aby ho bylo možné zastavit, musí se jeden z hrdinů obětovat, ovládnout kameny a rozhodnout, zda Starší mozek nadobro zničí, nebo si Karsovu korunu nasadí na vlastní hlavu a stane se novým Bohem Absolutna. Oběť může podstoupit i osvobozený princ Orpheus nebo jejich spojenec Císař – Mozkožrout, který se kdysi vyprostil z nadvlády mozku a v minulosti nebyl nikým jiným než samotným Balduranem, legendárním mořeplavcem, jenž město Baldur's Gate před staletími založil.
 
 ## Epilog
 
@@ -314,9 +314,9 @@ Vesmír Baldur's Gate vyrůstá ze dvou zrcadlících se prvotních hříchů, z
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Sága staví v obou svých érách (původní BioWare duologie i třetí díl od Larianu) na totožném, pečlivě vystavěném narativním obratu, odhalení původu hlavního hrdiny:
+Sága staví v obou svých érách (původní BioWare duologie i třetí díl od Larianu) na totožném narativním obratu, odhalení původu hlavního hrdiny:
 
-**Odhalení v Candlekeepu (Baldur's Gate I, „Ty jsi ten netvor“):** Po pět kapitol putuje hráč po Mečovém pobřeží jako osiřelý chovanec moudrého mága Goriona, snaží se přežít útoky vrahů a vyšetřuje spiknutí Železného trůnu. Odhalení, že hrdina není náhodným cílem, ale vlastním synem mrtvého boha vraždy Bhaala a pokrevním bratrem hlavního záporáka Sarevoka, zpětně přepisuje celý dosavadní průchod hrou. Každý bandita, kterého hráč cestou zabil, a každá násilná volba v dialozích náhle nejsou běžnou herní mechanikou RPG, ale projevem probouzejícího se vražedného pudu v jeho krvi.
+**Odhalení v Candlekeepu (Baldur's Gate I – „Ty jsi ten netvor“):** Po pět kapitol putuje hráč po Mečovém pobřeží jako osiřelý chovanec moudrého mága Goriona, snaží se přežít útoky vrahů a vyšetřuje spiknutí Železného trůnu. Odhalení, že hrdina není náhodným cílem, ale vlastním synem mrtvého boha vraždy Bhaala a pokrevním bratrem hlavního záporáka Sarevoka, zpětně přepisuje celý dosavadní průchod hrou. Každý bandita, kterého hráč cestou zabil, a každá násilná volba v dialozích náhle nejsou běžnou herní mechanikou RPG, ale projevem probouzejícího se vražedného pudu v jeho krvi.
 
 **Odhalení Císaře, Temného nutkání a Staršího mozku (Baldur's Gate 3):** Třetí díl vrství tento zvrat hned třikrát:
 
@@ -324,7 +324,7 @@ Sága staví v obou svých érách (původní BioWare duologie i třetí díl od
 
 **Původ Temného nutkání (Dark Urge):** Pokud hráč hraje za Dark Urge, trpí amnézií a myslí si, že je jen další náhodnou obětí únosu, která bojuje s temnými hlasy. Ve 3. aktu však zjistí, že on sám celé spiknutí Absolutna vymyslel, osobně ukradl Karsovu korunu v Pekle a na loď Mozkožroutů se dostal jen proto, že ho zradila jeho sestra Orin. Hráč tak celou hru uklízí apokalypsu, kterou sám před ztrátou paměti naplánoval.
 
-**Loutkář pod korunou:** V závěru vyjde najevo, že ani Mrtvá trojice nebyla pánem situace: Starší mozek nechal Gortashe, Ketherica a Orin věřit, že ho ovládají, a sám zmanipuloval události tak, aby ho hráčova družina zbavila jeho věznitelů.
+**Loutkář pod korunou:** V závěru vyjde najevo, že ani Mrtvá trojice nebyla pánem situace. Starší mozek nechal Gortashe, Ketherica a Orin věřit, že ho ovládají, a sám zmanipuloval události tak, aby ho hráčova družina zbavila jeho věznitelů.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
@@ -336,7 +336,7 @@ V kánonu Baldur's Gate zůstávají tři výrazná bílá místa, která nabíz
 
 ### Možné výklady
 
-**Má Císař (Balduran) ještě duši, nebo je to jen obratný manipulátor?** Ústřední interpretační spor BG3. Když se Balduran proměnil v Mozkožrouta, přestal být z teologického hlediska člověkem (Illithidé nemají apoštolskou duši). Existují dva zcela odlišné výklady jeho chování:
+**Má Císař (Balduran) ještě duši, nebo je to jen dokonalý manipulátor?** Ústřední interpretační spor BG3. Když se Balduran proměnil v Mozkožrouta, přestal být z teologického hlediska člověkem (Illithidé nemají apoštolskou duši). Existují dva zcela odlišné výklady jeho chování:
 
 ### Možné výklady
 
@@ -356,7 +356,7 @@ V kánonu Baldur's Gate zůstávají tři výrazná bílá místa, která nabíz
 
 **Viditelný hod kostkou a vypravěčský hlas (Meta-mechanika D&D):** V Baldur's Gate 3 není herní systém skrytý pod kapotou. Když se hráč pokusí někoho obelhat nebo zlomit pouto parazita, přímo na obrazovce se objeví dvacetistěnná kostka (d20) a všudypřítomný hlas Vypravěčky (Amelia Tyler) komentuje hráčovy vnitřní pochody ve druhé osobě („Cítíš, jak se ti autorita podvoluje...“). Neúspěšný hod přitom neznamená Game Over, ale otevře novou, často ještě zajímavější větev příběhu.
 
-**Sny jako bojiště o duši:** V celé sáze slouží spánek a odpočinek jako důležitý narativní rámec. V BG1 a BG2 prožívá hrdina ve snech symbolické zkoušky se svým vnitřním démonem (v podobě mrtvého pěstouna Goriona či Imoen), v BG3 vstupuje do jeho snů Strážce z Astrálního hranolu nebo noční můry Temného nutkání.
+**Sny jako bojiště o duši:** V celé sáze slouží spánek a odpočinek jako klíčový narativní rámec. V BG1 a BG2 prožívá hrdina ve snech symbolické zkoušky se svým vnitřním démonem (v podobě mrtvého pěstouna Goriona či Imoen), v BG3 vstupuje do jeho snů Strážce z Astrálního hranolu nebo noční můry Temného nutkání.
 
 **Mluvení s mrtvými a se zvířaty (Rozšířená perspektiva prostoru):** Kouzla Speak with Dead a Speak with Animals proměňují každou mrtvolu a každého potkana či veverku v plnohodnotného svědka. Hráč tak může vyslechnout oběť vraždy přímo z úst jejího mrtvého těla (které ale odmítne mluvit se svým vrahem, pokud se hráč nezamaskuje).
 

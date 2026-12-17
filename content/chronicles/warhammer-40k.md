@@ -77,7 +77,7 @@ Na zpustošené Terře v té chvíli vystoupil ze stínů Císař. Už nemohl je
 
 Císařova vize byla radikální: žádné náboženství, žádní bohové, žádné pověry. Pouze čistá věda, rozum a logika. Císař totiž věděl děsivé tajemství, které před všemi zatajil: Bohové Chaosu ve Warpu žijí z víry, uctívání a emocí smrtelníků. Věřil, že pokud lidstvo odnaučí věřit v bohy a přesune ho do bezpečí staré eldarské Pavučiny, Bohové Chaosu doslova vyhladoví.
 
-Aby během několika staletí znovu sjednotil ztracené lidské světy po celé galaxii, vytvořil Císař ve své laboratoři dvacet Primarchů. Byli to nesmrtelní polobohové ukovaní z jeho vlastní DNA (a z tajné moci, kterou Císař kdysi ukradl samotným Bohům Chaosu). Každý z dvaceti synů ztělesňoval jednu část Císařovy osobnosti: jeden byl skvělý stratég, druhý stavitel pevností, třetí mistr magie, čtvrtý okřídlený anděl. Z genetického materiálu každého Primarchy pak Císař vytvořil dvacet legií Vesmírných mariňáků (Adeptus Astartes), nadlidských, geneticky vylepšených válečníků v těžkých energozbrojích.
+Aby během několika staletí znovu sjednotil ztracené lidské světy po celé galaxii, vytvořil Císař ve své laboratoři dvacet Primarchů. Byli to nesmrtelní polobohové ukovaní z jeho vlastní DNA (a z tajné moci, kterou Císař kdysi ukradl samotným Bohům Chaosu). Každý z dvaceti synů ztělesňoval jednu část Císařovy osobnosti: jeden byl stratég, druhý stavitel pevností, třetí mistr magie, čtvrtý okřídlený anděl. Z genetického materiálu každého Primarchy pak Císař vytvořil dvacet legií Vesmírných mariňáků (Adeptus Astartes), nadlidských, geneticky vylepšených válečníků v těžkých energozbrojích.
 
 Bohové Chaosu však vycítili Císařův plán. Pronikli přes ochranná pole jeho laboratoře na Terře, otevřeli vír ve Warpu a všech dvacet inkubátorů s malými Primarchy rozházeli po celé galaxii.
 
@@ -324,9 +324,9 @@ Svatá bible současného Impéria (Lectitio Divinitatus), za jejíž zpochybně
 
 Tvůrci z Games Workshopu záměrně udržují v základech světa několik obřích bílých míst, která nemají jednoznačné rozuzlení:
 
-**Dva vymazaní Primarchové (II. a XI. legie):** Ze 20 Primarchů známe pouze 18. Dva z nich – označovaní jako Zapomenutý (The Forgotten) a Očištěný (The Purged) – byli ještě před Horovým kacířstvím kompletně vymazáni ze všech imperiálních záznamů a jejich legie zmizely (údajně za účasti Leman Russe a s tichým přispěním Robouta Guillimana). Původně šlo o autorský nástroj, aby si hráči mohli vytvářet vlastní armády, ale v příběhu to funguje jako znepokojivá připomínka, že Císař spáchal na vlastních synech činy ještě temnější než během samotné občanské války.
+**Dva vymazaní Primarchové (II. a XI. legie):** Ze 20 Primarchů známe pouze 18. Dva z nich – označovaní jako Zapomenutý (The Forgotten) a Očištěný (The Purged) – byli ještě před Horovým kacířstvím kompletně vymazáni ze všech imperiálních záznamů a jejich legie zmizely (údajně za účasti Leman Russe a s tichým přispěním Robouta Guillimana). Původně šlo o autorský nástroj, aby si hráči mohli vytvářet vlastní armády, ale v příběhu to funguje jako připomínka, že Císař spáchal na vlastních synech činy ještě temnější než během samotné občanské války.
 
-**Konec vteřinu před půlnocí: Co se stane, až Zlatý trůn selže?** Přístroje Zlatého trůnu po deseti tisících letech selhávají a nikdo je už neumí opravit. Existují tři protichůdné výklady toho, co nastane v okamžiku, kdy Císařovo tělo definitivně zemře:
+**Konec vteřinu před půlnocí – Co se stane, až Zlatý trůn selže?** Přístroje Zlatého trůnu po deseti tisících letech selhávají a nikdo je už neumí opravit. Existují tři protichůdné výklady toho, co nastane v okamžiku, kdy Císařovo tělo definitivně zemře:
 
 ### Možné výklady
 

@@ -14,7 +14,7 @@ coverRange: "co dokáže změnit povahu člověka?"
 
 *„Smrt je výsada těch, kteří si dokážou zapamatovat vlastní jméno.“*
 
-Na chladném pitevním stole uprostřed rozlehlé Márnice (Mortuary) otevírá oči muž, který by měl být mrtvý. Jeho kůže má barvu starého popela a tělo pokrývá hustá síť jizev, hrubých stehů a cizích tetování, jako by ho kdosi po staletí trhal na kusy a znovu sešíval dohromady. Kolem něj se tiše šourají oživené mrtvoly se zašitými ústy a ve vzduchu páchne formaldehyd a starý prach. Muž neví, kým je, nepamatuje si, jak zemřel, a netuší ani to, proč jeho srdce znovu bije. Jediným vodítkem je drzá vznášející se lebka jménem Morte, která mu s kousavým humorem přečte vzkaz vyrytý přímo do kůže na jeho vlastních zádech: „Mezi tvými věcmi je deník, který do věci vnese trochu světla. Pharod ti poví zbytek.“ Tak začíná Planescape: Torment, kultovní RPG od studia Black Isle Studios z roku 1999 pod vedením hlavního designéra Chrise Avellonea. Namísto tradiční výpravy za záchranou světa před prastarým zlem předkládá hra komorní, filozofickou odyseu skrz bizarní mnohovesmír. Hlavní hrdina, známý pouze jako Bezejmenný (The Nameless One), zde nebojuje o osud království, ale o právo na vlastní konec. Je to příběh o vině, která přežije tisíc životů, a o ústřední otázce, která prostupuje každou kapitolou: Co dokáže změnit povahu člověka?
+Na chladném pitevním stole uprostřed rozlehlé Márnice (Mortuary) otevírá oči muž, který by měl být mrtvý. Jeho kůže má barvu starého popela a tělo pokrývá hustá síť jizev, hrubých stehů a cizích tetování, jako by ho kdosi po staletí trhal na kusy a znovu sešíval dohromady. Kolem něj se tiše šourají oživené mrtvoly se zašitými ústy a ve vzduchu páchne formaldehyd a starý prach. Muž neví, kým je, nepamatuje si, jak zemřel, a netuší ani to, proč jeho srdce znovu bije. Jediným vodítkem je drzá vznášející se lebka jménem Morte, která mu s kousavým humorem přečte vzkaz vyrytý přímo do kůže na jeho vlastních zádech: „Mezi tvými věcmi je deník, který do věci vnese trochu světla. Pharod ti poví zbytek.“ Tak začíná Planescape: Torment, RPG od studia Black Isle Studios z roku 1999 pod vedením hlavního designéra Chrise Avellonea. Namísto tradiční výpravy za záchranou světa před prastarým zlem předkládá hra komorní, filozofickou odyseu skrz bizarní mnohovesmír. Hlavní hrdina, známý pouze jako Bezejmenný (The Nameless One), zde nebojuje o osud království, ale o právo na vlastní konec. Je to příběh o vině, která přežije tisíc životů, a o ústřední otázce, která prostupuje každou kapitolou: Co dokáže změnit povahu člověka?
 
 Následující text představuje ucelenou kroniku tohoto mnohovrstevnatého světa a pouti Bezejmenného. Upozorňujeme čtenáře, že tato brožura slouží jako kompletní průvodce příběhem a bez obalu vyzrazuje veškerá dějová tajemství, původ hrdinovy nesmrtelnosti i samotný závěr jeho cesty.
 
@@ -75,7 +75,7 @@ Cesta k pravdě vede přes vrakoviště jeho vlastních minulých životů. Beze
 
 ### Možné výklady
 
-Postava Praktické inkarnace bývá vnímána jako bystrá dekonstrukce samotného hráče RPG her. Tento předchůdce Bezejmenného totiž jednal přesně tak, jak se chová běžný hráč snažící se optimalizovat průchod hrou: lhal každému, aby získal maximální odměnu, bral své společníky jen jako užitečné nástroje do boje a svět kolem sebe vnímal jako skládačku, kterou je třeba pokořit bez ohledu na morální následky. Současný Bezejmenný tak v podstatě uklízí spoušť po svém vlastním bezohledném „hráčském“ já.
+Postava Praktické inkarnace bývá vnímána jako dekonstrukce samotného hráče RPG her. Tento předchůdce Bezejmenného totiž jednal přesně tak, jak se chová běžný hráč snažící se optimalizovat průchod hrou: lhal každému, aby získal maximální odměnu, bral své společníky jen jako užitečné nástroje do boje a svět kolem sebe vnímal jako skládačku, kterou je třeba pokořit bez ohledu na morální následky. Současný Bezejmenný tak v podstatě uklízí spoušť po svém vlastním bezohledném „hráčském“ já.
 
 ČÁST DRUHÁ · KAPITOLA ČTVRTÁ
 
@@ -134,7 +134,7 @@ Tímto nepřítelem není nikdo jiný než Transcendentní (The Transcendent One
 
 V temných sálech pevnosti dochází k dvojí konfrontaci. Nejprve se Bezejmenný ocitá v křišťálové síni, kde musí čelit zhmotněným ozvěnám svých vlastních minulých inkarnací: Dobré (která byla samotnou První inkarnací), Šílené a chladné Praktické. Teprve když dokáže tato rozštěpená já vstřebat zpět do svého vědomí a přijmout plnou odpovědnost za vše, co kdy spáchal, získá zpět své skutečné jméno.
 
-Následně předstoupí před samotného Transcendentního, obří přízračnou bytost sešívanou ze tmy. Závěr příběhu se zde láme podle toho, jakou cestou se Bezejmenný vydal: může svou smrtelnost srazit na kolena v brutálním souboji, může ji přimět k ústupu silou své nově nabyté vůle a znalosti vlastního jména, nebo ji může porazit prostou logikou a pohrůžkou, že zničí své vlastní nesmrtelné tělo zde v pevnosti, čímž zahubí oba. V nejhlubším vyvrcholení se oba polocelky konečně spojí v jedinou bytost. Bezejmenný je znovu celistvý, a tedy znovu smrtelný.
+Následně předstoupí před samotného Transcendentního, obří přízračnou bytost sešívanou ze tmy. Závěr příběhu se zde láme podle toho, jakou cestou se Bezejmenný vydal. Může svou smrtelnost srazit na kolena v brutálním souboji nebo ji přimět k ústupu silou své nově nabyté vůle a znalosti vlastního jména. Může ji také porazit prostou logikou a pohrůžkou, že zničí své vlastní nesmrtelné tělo zde v pevnosti, čímž zahubí oba. V nejhlubším vyvrcholení se oba polocelky konečně spojí v jedinou bytost. Bezejmenný je znovu celistvý, a tedy znovu smrtelný.
 
 V ten samý okamžik je však starý dluh splacen. Podlaha pevnosti puká a otvírá se brána do Nižších sfér. Muž, který po tisíce let unikal spravedlnosti, beze slova přijímá svůj ortel, naposledy se rozloučí se svými přáteli a klesá do dýmajících plamenů Války krve. Na zkrvaveném bojišti mezi hordami démonů pomalu zvedá ze země těžkou válečnou palici a vykročí vstříc nekonečné bitvě, konečně připraven nést následky toho, kým byl.
 
@@ -274,7 +274,7 @@ Největší záměrnou mezerou v kánonu, kterou Chris Avellone odmítl kdykoliv
 
 ### Možné výklady
 
-**Metanarativní výklad pravého jména:** Pravé jméno z Bronzové koule se nikdy nezobrazí na obrazovce proto, že tím jménem je jméno samotného hráče: v okamžiku přijetí plné odpovědnosti za všechny minulé průchody a činy splývá Bezejmenný s člověkem u klávesnice.
+**Metanarativní výklad pravého jména:** Pravé jméno z Bronzové koule se nikdy nezobrazí na obrazovce proto, že tím jménem je jméno samotného hráče. V okamžiku přijetí plné odpovědnosti za všechny minulé průchody a činy splývá Bezejmenný s člověkem u klávesnice.
 
 ## 5. Hlavní nástroje vyprávění
 
@@ -286,7 +286,7 @@ Největší záměrnou mezerou v kánonu, kterou Chris Avellone odmítl kdykoliv
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 
-**Těžkopádný a rušivý soubojový systém:** Na rozdíl od vynikajících dialogů jsou běžné souboje v enginu Infinity všeobecně považovány za nejslabší článek hry: jsou pomalé, nepřehledné, postrádají taktickou hloubku sesterského Baldur’s Gate a působí jako otravná překážka mezi dvěma rozhovory.
+**Těžkopádný a rušivý soubojový systém:** Na rozdíl od dialogů jsou běžné souboje v enginu Infinity všeobecně považovány za nejslabší článek hry, protože jsou pomalé, nepřehledné, postrádají taktickou hloubku sesterského Baldur’s Gate a působí jako otravná překážka mezi dvěma rozhovory.
 
 **Výrazný úpadek designu v poslední třetině hry (Curst a Carceri):** Zatímco první dvě třetiny hry v ulicích Sigilu (Úl a Úřednická čtvrť) nabízejí hustou síť dialogů a vedlejších úkolů, po odchodu ze Sigilu do vězeňského města Curst, Baatoru a Carceri je patrné, že vývojářům docházel čas a peníze. Rozhovorů prudce ubude a hra sklouzne k dlouhému, úmornému probíjení se stovkami řadových nepřátel.
 

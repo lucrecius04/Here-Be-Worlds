@@ -14,7 +14,7 @@ KNIHA PRVNÍ
 
 ---
 
-Na počátku neexistovalo nic než prázdnota a jedna bezvadná bytost jménem Anu. Anu v sobě nesl veškeré dobro i zlo, světlo i temnotu. Toužil však po úplné čistotě, a tak ze sebe vyrval veškerou svou temnotu a zášť.
+Na počátku neexistovalo nic než prázdnota a jedna dokonalá bytost jménem Anu. Anu v sobě nesl veškeré dobro i zlo, světlo i temnotu. Toužil však po úplné čistotě, a tak ze sebe vyrval veškerou svou temnotu a zášť.
 
 Tato odvržená temnota však nezmizela, ale zhmotnila se do podoby sedmihlavého draka jménem Tathamet. Anu a Tathamet spolu svedli nekonečný souboj v perleťové prázdnotě, který skončil tím, že se navzájem zabili v jedné obří kosmické explozi:
 
@@ -43,7 +43,7 @@ Po věcích nekonečného zabíjení začali být někteří andělé i démoni 
 
 **Zrození Nephalem:** Ve Svatyni spolu andělé a démoni zplodili potomky, Nephalem, prapředky lidstva (mezi prvními byli například Bul-Kathos nebo Rathma). Protože v sobě Nephalem spojovali esenci obou polovin původního boha Anua, ukázalo se, že jsou potenciálně mnohem mocnější než andělé i démoni.
 
-**Rozkol mezi rodiči:** Inarius se této moci zděsil. Chtěl, aby Svatyně zůstala tichým úkrytem, a uvažoval o tom, že Nephalem raději vyhubí. Lilith v nich naopak viděla ultimátní zbraň, se kterou by mohla dobýt Peklo i Nebe a ukončit Věčný konflikt jednou provždy. Když zjistila, že andělé a démoni chtějí její „děti“ zabít, zešílela vzteky a vyvraždila všechny ostatní renegáty kromě Inaria.
+**Rozkol mezi rodiči:** Inarius se této moci zděsil. Chtěl, aby Svatyně zůstala tichým úkrytem, a uvažoval o tom, že Nephalem raději vyhubí. Lilith v nich naopak viděla zbraň, se kterou by mohla dobýt Peklo i Nebe a ukončit Věčný konflikt jednou provždy. Když zjistila, že andělé a démoni chtějí její „děti“ zabít, zešílela vzteky a vyvraždila všechny ostatní renegáty kromě Inaria.
 
 **Vyhoštění a oslabení lidstva:** Inarius nedokázal svou milenku zabít, a tak ji vykázal do nicoty (Prázdnoty). Poté upravil Kámen světa tak, aby z Nephalem postupně vysával jejich božskou sílu. Z polobohů se tak během několika generací stali obyčejní, smrtelní a křehcí lidé.
 
@@ -102,7 +102,7 @@ Aidanův pokus byl od počátku odsouzen k záhubě, protože přesně to Diablo
 
 **Akt III & IV (Sjednocení bratrů a pád Diabla):** Diablo a Baal zamířili do Kurastu, kde už Mephisto dávno zkorumpoval celou církev Zakarum. Bratři se po staletích znovu setkali, otevřeli bránu do Pekla a Aidanovo tělo se definitivně rozplynulo v plné formě Pána teroru. Hrdinové však pronikli do Kurastu, zabili Mephista, prošli bránou do samotného Pekla, v kovárně Hellforge roztříštili Mephistův Kámen duše a Diabla v jeho citadele zabili.
 
-**Akt V (Lord of Destruction, Zkáza Kamene světa):** Zbýval však ještě Baal, který lstí získal od Maria svůj Kámen duše zpět. Baal vytáhl se svou armádou na horu Arreat, posvátnou horu barbarů, v jejímž nitru byl ukryt samotný Kámen světa. Hrdinové Baala sice v trůnním sále porazili, ale příliš pozdě: Baal stihl do Kamene světa vtisknout svou zkaženou pekelnou esenci.
+**Akt V (Lord of Destruction – Zkáza Kamene světa):** Zbýval však ještě Baal, který lstí získal od Maria svůj Kámen duše zpět. Baal vytáhl se svou armádou na horu Arreat, posvátnou horu barbarů, v jejímž nitru byl ukryt samotný Kámen světa. Hrdinové Baala sice v trůnním sále porazili, ale příliš pozdě: Baal stihl do Kamene světa vtisknout svou zkaženou pekelnou esenci.
 
 Tehdy na scénu vstoupil Tyrael. Zjistil, že Kámen světa je skrz naskrz prohnilý; pokud by zůstal v tomto stavu, celé lidstvo by propadlo Peklu a Svatyně by se stala součástí pekelných plání. Tyrael tak učinil nejradikálnější rozhodnutí v dějinách světa: mrštil svým mečem El'druinem do Kamene světa a roztříštil ho. Exploze vymazala horu Arreat z mapy. Svět byl zachráněn, ale bariéra chránící Svatyni před Nebem a Peklem přestala existovat, a co víc, nic už nadále nepotlačovalo spící božskou moc Nephalem v lidech.
 
@@ -132,9 +132,9 @@ S pomocí Leiny matky Adrie nalezli Černý kámen duše (Black Soulstone), arte
 
 Tehdy však sklapla past, kterou Diablo chystal přes dvacet let:
 
-**Zrada Adrie:** Adria nikdy nebyla spojencem lidí, od samého počátku sloužila Diablovi. Když s ní Aidan (už posedlý Diablem) před 20 lety zplodil Leu, Diablo do dítěte zasel část své esence.
+**Zrada Adrie:** Adria nikdy nebyla spojencem lidí, ale od samého počátku sloužila Diablovi. Když s ní Aidan (už posedlý Diablem) před 20 lety zplodil Leu, Diablo do dítěte zasel část své esence.
 
-**Zrození Prvotního Zla:** Adria použila Černý kámen duše, přenesla esenci všech sedmi Pánů pekel do těla své dcery Ley a přeměnila ji v Diabla v podobě ultimátního Prvotního Zla (The Prime Evil), bytosti slučující moc všech sedmi hlav prapůvodního draka Tathameta.
+**Zrození Prvotního Zla:** Adria použila Černý kámen duše, přenesla esenci všech sedmi Pánů pekel do těla své dcery Ley a přeměnila ji v Diabla v podobě Prvotního Zla (The Prime Evil), bytosti slučující moc všech sedmi hlav prapůvodního draka Tathameta.
 
 **Útok na Nebesa:** Diablo zaútočil přímo na Nejvyšší nebesa, porazil Imperia a málem zničil samotný Křišťálový oblouk. Zastavil ho až smrtelník, Nephalem, jehož probuzená moc už převyšovala jak anděly, tak spojené Pány pekel. Diablo byl svržen z Nebes a Černý kámen duše zůstal zdánlivě v bezpečí.
 
@@ -165,7 +165,7 @@ Lilith přichází s vlastním plánem: ví, že Prvotní Zla (Diablo, Baal a Me
 
 ## Vessel of Hatred (Nádoba nenávisti)
 
-Neyrelle se po bitvě rozhodne sama odejít s Mephistovým Kamenem duše na jih do džunglí Nahantu (Kurastu), aby našla způsob, jak Pána nenávisti definitivně zničit, a neohrozila přitom své přátele. Mephisto ji však skrze kámen pomalu rozkládá zevnitř. V Nahantu mezitím povstává znovuzrozená církev Světla vedená zfanatizovaným Urivarem a prorokem Akaratem (zakladatelem víry Zakarum, jehož duch přebývá v duchovní říši). Hrdina spolu s žoldnéřem Eruem pomůže Neyrelle v říši duchů oddělit se od vlivu kamene, ale v rozhodující chvíli je Eru zradí: uzavře s Mephistem dohodu, aby zachránil Nahantu před okamžitou zkázou, a předá Mephistovi nejcennější kořist, posvátné, neporušené tělo samotného proroka Akarata. Mephisto tak získává bezvadnou fyzickou schránku falšující čisté světlo a připravuje se na svůj velký návrat.
+Neyrelle se po bitvě rozhodne sama odejít s Mephistovým Kamenem duše na jih do džunglí Nahantu (Kurastu), aby našla způsob, jak Pána nenávisti definitivně zničit, a neohrozila přitom své přátele. Mephisto ji však skrze kámen pomalu rozkládá zevnitř. V Nahantu mezitím povstává znovuzrozená církev Světla vedená zfanatizovaným Urivarem a prorokem Akaratem (zakladatelem víry Zakarum, jehož duch přebývá v duchovní říši). Hrdina spolu s žoldnéřem Eruem pomůže Neyrelle v říši duchů oddělit se od vlivu kamene, ale v rozhodující chvíli je Eru zradí: uzavře s Mephistem dohodu, aby zachránil Nahantu před okamžitou zkázou, a předá Mephistovi nejcennější kořist, posvátné, neporušené tělo samotného proroka Akarata. Mephisto tak získává dokonalou fyzickou schránku falšující čisté světlo a připravuje se na svůj velký návrat.
 
 ## Epilog
 
@@ -317,9 +317,9 @@ Vesmír Diabla stojí na dvojitém prvotním hříchu, který se zrcadlí z kosm
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Sága staví na dvou velkých narativních obratech, které zpětně mění význam hráčova snažení:
+Sága staví na dvou zásadních narativních obratech, které zpětně mění význam hráčova snažení:
 
-**Sebeoběť jako trojský kůň (Konec Diabla I a odhalení Temného vyhnanství):** Když si princ Aidan v závěru prvního dílu vrazí rudý Kámen duše do čela, vypadá to jako ultimátní hrdinská oběť po vzoru Tal Rashy. Diablo II (a následně Diablo III) však tento akt kompletně přepisuje: odhaluje, že celá událost Temného vyhnanství i samotné Kameny duší (které Horadrimům předal Tyrael, ale o jejichž vadách věděl zkorumpovaný Izual) byly od počátku součástí promyšleného plánu Prvotních Zel. Hrdinovo vítězství v prvním díle tak zpětně vůbec nebylo vítězstvím: hráč celou dobu jen vyráběl a čistil pro Diabla dokonalou tělesnou schránku, skrze niž pak Pán teroru osvobodil své bratry a v šachové partii trvající dvacet let zplodil s čarodějnicí Adrií schránku pro své ultimátní zrození (Leu).
+**Sebeoběť jako trojský kůň (Konec Diabla I a odhalení Temného vyhnanství):** Když si princ Aidan v závěru prvního dílu vrazí rudý Kámen duše do čela, vypadá to jako ultimátní hrdinská oběť po vzoru Tal Rashy. Diablo II (a následně Diablo III) však tento akt kompletně přepisuje: odhaluje, že celá událost Temného vyhnanství i samotné Kameny duší (které Horadrimům předal Tyrael, ale o jejichž vadách věděl zkorumpovaný Izual) byly od počátku součástí promyšleného plánu Prvotních Zel. Hrdinovo vítězství v prvním díle tak zpětně vůbec nebylo vítězstvím: hráč celou dobu jen vyráběl a čistil pro Diabla dokonalou tělesnou schránku, skrze niž pak Pán teroru osvobodil své bratry a v šachové partii trvající dvacet let zplodil s čarodějnicí Adrií schránku pro své konečné zrození (Leu).
 
 **Zničení Kamene světa (Konec Diabla II):** Tyraelovo roztříštění kontaminovaného Kamene světa na konci Lord of Destruction přepisuje žánrová pravidla celého světa. Do té chvíle šlo o gotický horor o bezmocných smrtelnících; zničením kamene se ruší Inariova pojistka, probouzí se krev Nephalem a ze smrtelníka se stává nejobávanější síla vesmíru, ze které mají hrůzu i samotní archandělé (což přímo motivuje Malthaelovu genocidu v Reaper of Souls).
 
@@ -351,7 +351,7 @@ Největší záměrnou mezerou v mytologii Svatyně je skutečná povaha svobodn
 
 **Nespolehlivý vypravěč a kronikářský rámec:** Velká část historie světa nám není ukázána přímo, ale je filtrována skrze deníky, svitky a knihy starců, v čele s Deckardem Cainem, Mariem, Abbelem či Lorathem Nahrenem. Tyto postavy mají omezený rozhled, trpí traumaty, vinou či alkoholismem (Lorath) nebo šílenstvím (Marius v sanatoriu v Diablu II), což dodává světu patinu středověké kroniky, kde se fakta mísí s pověrami.
 
-**Paralelní filmové vyprávění (Cinematic framing):** Od Diabla II sága dovedně využívá kontrast mezi herní perspektivou (izometrický pohled shora, kde je hráč strojem na zabíjení) a předrenderovanými filmečky mezi akty, které jsou vyprávěny z pohledu slabých, zlomených pěšáků (Marius, Leah, Neyrelle). Hráč tak zažívá mocenský pocit z boje, ale příběhové cutscény mu připomínají lidskou křehkost a bezmoc.
+**Paralelní filmové vyprávění (Cinematic framing):** Od Diabla II sága využívá kontrast mezi herní perspektivou (izometrický pohled shora, kde je hráč strojem na zabíjení) a předrenderovanými filmečky mezi akty, které jsou vyprávěny z pohledu slabých, zlomených pěšáků (Marius, Leah, Neyrelle). Hráč tak zažívá mocenský pocit z boje, ale příběhové cutscény mu připomínají lidskou křehkost a bezmoc.
 
 **Cyklické opakování (Tragická smyčka):** Motiv řešení, které se stane příčinou ještě horší katastrofy, se opakuje v každém díle. Horadrimové uvězní Zla do kamenů → kameny zkorumpují své strážce (Tal Rasha, Zakarum). Aidan uvězní Diabla v sobě → stane se Temným poutníkem. Leah a hrdina posbírají duše démonů do Černého kamene → stvoří jedno spojené Prvotní Zlo. Neyrelle v Diablu IV uteče s kamenem Mephista sama → zopakuje chybu Aidana a Maria.
 
@@ -359,7 +359,7 @@ Největší záměrnou mezerou v mytologii Svatyně je skutečná povaha svobodn
 
 Navzdory kultovnímu statusu čelí vyprávění ságy (zejména od třetího dílu dál) ostré a oprávněné kritice:
 
-**Komiksová degradace záporáků v Diablu III:** Zatímco v D1 a D2 byli Páni pekel tichými, mystickými silami v pozadí, ze kterých šel strach i proto, že s hráčem téměř nemluvili, v Diablu III se Azmodan (údajně nejschopnější stratég Pekla) a Diablo chovají jako záporáci ze sobotního ranního animáku: každých deset minut se hráčovi zjeví jako hologram a vyslepičí mu svůj další krok („Nikdy neubráníte bránu! Dobře, ubránili jste bránu, ale nikdy nezničíte mé katapulty!“).
+**Komiksová degradace záporáků v Diablu III:** Zatímco v D1 a D2 byli Páni pekel tichými, mystickými silami v pozadí, ze kterých šel strach i proto, že s hráčem téměř nemluvili, v Diablu III se Azmodan (údajně nejschopnější stratég Pekla) a Diablo chovají jako záporáci ze sobotního ranního animáku. Každých deset minut se hráčovi zjeví jako hologram a vyslepičí mu svůj další krok („Nikdy neubráníte bránu! Dobře, ubránili jste bránu, ale nikdy nezničíte mé katapulty!“).
 
 **Nedůstojná smrt Deckarda Caina a průhlednost Ley:** Zabití nejikoničtější postavy série (Deckarda Caina) v Diablu III vedlejší, nově představenou „motýlí čarodějnicí“ Magdou v laciné herní cutscéně považují hráči dodnes za největší narativní prohřešek série. Stejně tak byla od prvního aktu snadno čitelná zrada Adrie.
 
