@@ -18,7 +18,7 @@ Tma ustupuje pomalu, lepkavá jako zbytek laciného likéru na dně rozbité lá
 
 Tento okamžik úplného lidského bankrotu otevírá Disco Elysium, RPG od estonského kolektivu ZA/UM, které po svém vydání v roce 2019 a rozšíření The Final Cut v roce 2021 posunulo hranice vyprávění ve videohrách. Místo vyvoleného hrdiny, který zachrání svět před prastarým zlem, přináší hra lidskou studii muže středního věku. Ten se v rozbombardovaném, cizími mocnostmi spravovaném městě snaží vyšetřit jednu vraždu a přitom se nezabít. Svět kolem něj, zvaný Elysium, zrcadlí jeho vlastní rozklad. Je vybudovaný na troskách poražených revolucí, ztracených lásek a dějin, které nikam nevedou.
 
-Následující text představuje ucelenou kroniku tohoto světa, jeho geografie, politiky i samotného případu v přístavní čtvrti Martinaise. Upozorňujeme čtenáře, že tato brožura slouží jako kompletní průvodce příběhem i mytologií světa a bez obalu vyzrazuje veškerá dějová tajemství, identitu vraha i samotné rozuzlení osudu hlavního hrdiny.
+Následující text představuje ucelenou kroniku tohoto světa, jeho geografie, politiky i samotného případu v přístavní čtvrti Martinaise. Upozorňujeme čtenáře, že tato kronika slouží jako kompletní průvodce příběhem i mytologií světa a bez obalu vyzrazuje veškerá dějová tajemství, identitu vraha i samotné rozuzlení osudu hlavního hrdiny.
 
 ČÁST PRVNÍ · KAPITOLA PRVNÍ
 

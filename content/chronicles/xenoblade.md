@@ -18,7 +18,7 @@ Před věky neexistovalo nic než nekonečné, bezbřehé moře a prázdná oblo
 
 Takto začíná sága Xenoblade Chronicles (2010–2023), vědeckofantastické a fantasy RPG od japonského studia Monolith Soft a jeho tvůrčího ředitele Tecuji Takahašiho (Tetsuya Takahashi). To, co v prvním díle začíná jako dobrodružný příběh o válce mezi lidmi z masa a kostí a stroji ze sousedního titána, postupně napříč trilogií narůstá v kosmologické drama o svobodné vůli, gnosticismu a lidské obavě z nejisté budoucnosti. Je to kronika dvou paralelních vesmírů zrozených z jednoho osudového hříchu lidské pýchy.
 
-Následující text mapuje celou takzvanou Klausovu ságu, od meče na Bionisu přes Moře mraků v Alrestu až po věčnou válku ve světě Aionios. Upozorňujeme čtenáře, že tato brožura slouží jako kompletní průvodce mytologií světa a bez obalu vyzrazuje všechna dějová tajemství, vědecký původ vesmíru i závěrečné rozuzlení celé trilogie včetně rozšíření Future Redeemed.
+Následující text mapuje celou takzvanou Klausovu ságu, od meče na Bionisu přes Moře mraků v Alrestu až po věčnou válku ve světě Aionios. Upozorňujeme čtenáře, že tato kronika slouží jako kompletní průvodce mytologií světa a bez obalu vyzrazuje všechna dějová tajemství, vědecký původ vesmíru i závěrečné rozuzlení celé trilogie včetně rozšíření Future Redeemed.
 
 ČÁST PRVNÍ · KAPITOLA PRVNÍ
 

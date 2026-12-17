@@ -4426,3 +4426,15 @@ html body .wc-read__link {
     display: none !important;
   }
 }
+
+/* Telefon: všech pět záložek na jeden řádek (audit Fable S-9, 2026-12-17: Putování bylo mimo obrazovku).
+   Krátký popisek Fakta, menší mezery; při 360 px se poslední záložka vejde, jinak lišta jede do strany jako dřív. */
+@media (max-width: 720px) {
+  .wp-tabs__list {
+    gap: 0.8rem;
+  }
+
+  .wp-tab {
+    font-size: 0.875rem;
+  }
+}

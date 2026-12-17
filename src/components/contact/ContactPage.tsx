@@ -3,7 +3,7 @@ import { withBase } from '../../lib/base-url';
 import { uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import '../../styles/contact.css';
-import { CONTACT_EMAIL } from '../../lib/site-config';
+import { CONTACT_EMAIL, CONTACT_ENDPOINT, CONTACT_KEY, CONTACT_LIVE } from '../../lib/site-config';
 
 type Topic = 'fact' | 'world' | 'collab' | 'other';
 type Props = { base: string; worldNames: Record<string, { cs: string; en: string }> };
@@ -15,13 +15,6 @@ const TOPICS: { id: Topic; label: string; ph: string; tip: string; slug: string 
   { id: 'other', label: 'contact.topicOther', ph: 'contact.messagePlaceholder', tip: 'contact.tipOther', slug: 'jine' },
 ];
 
-/**
- * Odesílání (zapojí se až na konci, po angličtině; docs/stav.md): adresa služby pro formuláře (Web3Forms, Formspree)
- * a její klíč. Dokud je adresa prázdná, formulář nic neposílá a jen ukáže potvrzení (majitel 2026-12-14:
- * „plně funkční to bude, až to půjde ven“).
- */
-const CONTACT_ENDPOINT = '';
-const CONTACT_KEY = '';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -77,7 +70,8 @@ export default function ContactPage({ base, worldNames }: Props) {
     data.set('topic', uiT(current.label, 'cs'));
     if (worldName) data.set('world', placeLabel ? `${worldName} (${placeLabel})` : worldName);
     data.set('subject', [uiT('contact.mailSubject', 'cs'), uiT(current.label, 'cs'), worldName].filter(Boolean).join(' · '));
-    if (CONTACT_ENDPOINT) {
+    if (!CONTACT_LIVE) return;
+    {
       if (CONTACT_KEY) data.set('access_key', CONTACT_KEY);
       setStatus('sending');
       try {
@@ -209,8 +203,13 @@ export default function ContactPage({ base, worldNames }: Props) {
                 ) : null}
               </label>
 
+              {CONTACT_LIVE ? null : (
+                <p className="contact-form__closed" role="note">
+                  {tr('closed')}
+                </p>
+              )}
               <div className="contact-form__foot">
-                <button className="contact-form__submit" type="submit" disabled={status === 'sending'}>
+                <button className="contact-form__submit" type="submit" disabled={!CONTACT_LIVE || status === 'sending'}>
                   {status === 'sending' ? tr('sending') : tr('submit')}
                 </button>
                 <p className="contact-form__privacy">{tr('privacy')}</p>

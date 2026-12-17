@@ -4175,7 +4175,8 @@ html[data-theme='dark'] .nv-compass__list li {
   text-underline-offset: 3px;
 }
 
-@media (max-width: 1000px) {
+/* tři pole a Zrušit se vejdou na řádek až od 1240 px (audit Fable PO-2: při 1024 px vyčnívala vlevo) */
+@media (max-width: 1240px) {
   .nv-controls {
     flex-wrap: wrap;
   }

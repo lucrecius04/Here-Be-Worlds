@@ -18,7 +18,7 @@ Všechno, co žije, je navrženo tak, aby skončilo. Jsme navěky uvězněni v n
 
 Takto začíná NieR: Automata, akční RPG z roku 2017, v němž se spojila výstřední, existenciální vize japonského režiséra a scenáristy Jóka Taroa (Yoko Taro) s vybroušeným soubojovým designem studia PlatinumGames a éterickou hudbou Keiichiho Okabeho. Na první pohled jde o vědeckofantastický příběh o válce půvabných androidů s armádou nemotorných plechových robotů. Pod touto slupkou se však skrývá drtivá filozofická kronika o hledání smyslu v prázdném vesmíru, o tom, co z nás dělá lidi, když lidstvo samotné dávno vyhynulo, a o tom, zda může soucit přežít i v těle z čistého kovu.
 
-Následující text mapuje jak tisíciletou historii světa NieR, tak samotnou tragédii jednotek YoRHa. Upozorňujeme čtenáře, že tato brožura slouží jako kompletní průvodce příběhem a bez obalu vyzrazuje všechna dějová tajemství, povahu projektu YoRHa i všech pět hlavních konců hry (označovaných písmeny A až E).
+Následující text mapuje jak tisíciletou historii světa NieR, tak samotnou tragédii jednotek YoRHa. Upozorňujeme čtenáře, že tato kronika slouží jako kompletní průvodce příběhem a bez obalu vyzrazuje všechna dějová tajemství, povahu projektu YoRHa i všech pět hlavních konců hry (označovaných písmeny A až E).
 
 ČÁST PRVNÍ · KAPITOLA PRVNÍ
 

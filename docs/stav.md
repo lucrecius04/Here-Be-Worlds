@@ -4,6 +4,15 @@ Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje
 
 Naposledy aktualizováno: 2026-12-17.
 
+## Audit Fable 5.2 (2026-12-17)
+
+- Strukturální audit celého webu (Fable 5.2 v novém chatu, zadání `docs/pro-fable/zadani-audit-webu.md`, příloha `AUDIT_CONTEXT.md`), dokument v Claude Docs „Here Be Worlds — strukturální audit (Fable 5.2)“ (majitel ho poslal jako .docx). Claude nejzávažnější nálezy ověřil měřením, sedí.
+- **Opraveno (2026-12-17):** přetékání do šířky (A-1, A-2, C-1, C-2, PO-2, AR-2), patička na stránce světa (S-2), pět záložek na telefonu (S-9, krátký popisek Fakta), dvojí nadpis Příbuzenstvo pro čtečky (S-13), poctivý formulář (O-1), skrytý přepínač EN (X-1), Vzorky bez indexování (O-7), Prozkoumat Moře světů při 1024 px (T-7), jména krajů na mapě titulní strany (T-8), „brožura“ a „Jak se to vykládá“ v kronikách, jména vesmíru v hádankách (T-6, jen část), písma u nás místo Google Fonts (X-8). Souhrn v CLAUDE.md („Audit Fable 5.2“).
+- **Druhé kolo s Fable čeká:** majitel mu poslal reakci (kontext rozhodnutí, nesouhlas s body 1–3 odvážných doporučení, prosba o směry řešení ke 12 bodům: anglické vydání a adresy, záložky v adrese, podíl AI a autorství, tři podoby odkazů, titulní strana pro nováčka, hádanka, Moře pro nováčka, dlouhé stránky na počítači, drobný text v grafech, slovník a výklad pojmů v místě, výzva ke čtení kroniky na stránce světa, otázky pohledů). Pak společně s Gemini a teprve potom strukturální změny.
+- **Hádanky:** skrývají se i vlastní jména vesmíru (Lordran, Rapture…), ne ale jiná jména z textu (Revachol, Harry v hádance o Disco Elysium). Celé řešení (odhalení po odpovědi, jména) čeká na druhé kolo s Fable (T-6, N-6).
+- **Formulář:** až bude adresa služby, vyplnit `CONTACT_ENDPOINT` (a klíč) v `src/lib/site-config.ts`; tím zmizí věta, že formulář neodesílá, a vrátí se výzvy „Napiš nám“ pod kronikou.
+- **Angličtina:** přepínač zapne `EN_ENABLED` v `site-config.ts`.
+
 ## Revize s Gemini (od 2026-12-16)
 
 - **Dávka 1 (posouzení webu) je hotová a zapracovaná**, vyhodnocení v Claude Docs „Dávka 1 od Gemini — vyhodnocení posouzení webu“ (https://claude.ai/artifact/ScEtWp5K49pWnnRdf7Qc3P), co se změnilo je v CLAUDE.md (oddíl Estetika, „Dávka 1 od Gemini“).
@@ -271,7 +280,8 @@ Rozbor a 24 návrhů v Claude Docs „Detail světa — rozbor a návrhy“ (htt
 
 - **Náhled:** `npm run build`, pak `npx astro preview --port 4321` na pozadí, adresa `http://localhost:4321/Here-Be-Worlds/`.
 - **Kontrola v prohlížeči:** Playwright, skripty si psát do `/tmp`. V repozitáři Playwright není: nainstalovat ho do `/tmp/pw` (`npm i playwright`) a spouštět předinstalovaný Chromium přes `chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome' })`, protože stahování prohlížečů proxy nepustí (číslo verze ve složce se může lišit, `ls /opt/pw-browsers`). Živý web jde z cloudu otevřít jen přes cloudový prohlížeč, ne z příkazové řádky.
-- **Karty pro sdílení:** Google Fonts v cloudu nejsou, postup s `HBW_OG_FONT_CSS` je v `CLAUDE.md`. Balíčky fontsource se instalují `npm i --no-save` a v nové relaci je potřeba je nainstalovat znovu.
+- **Karty pro sdílení:** Google Fonts v cloudu nejsou, postup s `HBW_OG_FONT_CSS` je v `CLAUDE.md`. Balíčky fontsource jsou od 2026-12-17 v závislostech (web z nich bere písma); Cinzel a Plex Mono `@fontsource/…`, Brygada, Source Serif a Public Sans `@fontsource-variable/…`.
+- **Pozor:** `npm install` s ukládáním smaže balíčky instalované `--no-save` (Playwright); potom `npm i --no-save playwright` znovu.
 - **Commit a push:** commit s podpisem podle aktuální relace, pak `git pull --rebase` a `git push origin main`. Push spustí nasazení na GitHub Pages (`gh run list -R lucrecius04/Here-Be-Worlds`).
 
 ## Náhled obrázků k putováním (2026-11-23, dočasné)

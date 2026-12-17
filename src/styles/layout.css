@@ -236,6 +236,9 @@ html[data-theme='dark'] .theme-switch__btn[data-theme-pick='dark'] {
   padding: var(--frame-pad-y) var(--frame-pad-x) var(--frame-pad-bottom);
   /* Bez „rámu v rámu“: stránka je přímo papír, oddíly dělí linky a vzduch. */
   background: transparent;
+  /* pojistka proti přetékání do šířky (audit Fable A-1, C-1, C-2, PO-2): skrytý popisek nebo pás u okraje
+     nesmí rozšířit stránku; clip nedělá posuvný kontejner, takže lepivé prvky dál fungují */
+  overflow-x: clip;
 }
 
 @media (max-width: 720px) {
@@ -273,10 +276,6 @@ body:has(.world-card--page) .site-main {
   box-shadow: none;
   background: transparent;
   background-image: none;
-}
-
-body:has(.world-card--page) .site-footer {
-  display: none;
 }
 
 /* Stránka světa se posouvá celá, ne ve vnitřním okénku (na telefonu od 2026-11-21, na počítači
@@ -1650,10 +1649,11 @@ a:focus-visible > .ship-mark {
   content: '';
   position: absolute;
   top: 0;
-  left: -100vmax;
-  right: -100vmax;
+  left: 0;
+  right: 0;
   height: 3px;
-  background: var(--chapter-hue-d);
+  /* do stran přesahem border-image, ne zápornými okraji: ty rozšiřovaly posuvnou plochu stránky (audit Fable A-1) */
+  border-image: linear-gradient(var(--chapter-hue-d), var(--chapter-hue-d)) fill 0 / 0 / 0 100vw;
 }
 
 @media (max-width: 720px) {

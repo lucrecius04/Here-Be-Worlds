@@ -1444,6 +1444,8 @@ html[data-theme='dark'] .cmp-slot__option {
 
   .cmp-slots[data-cols='3'] .cmp-slot__tools {
     flex-direction: column;
+    /* bez zalomení: sloupec se zalamoval do dalšího sloupce vpravo mimo kartu (audit Fable C-1) */
+    flex-wrap: nowrap;
     align-items: flex-start;
     gap: 0.35rem;
   }
@@ -3381,7 +3383,8 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
   position: absolute;
   z-index: 6;
   top: calc(100% + 0.45rem);
-  left: 50%;
+  /* od pravého kraje „+N“ doleva: „+N“ stojí na konci důkazu, vystředěný popisek vyčníval z okna (audit C-2) */
+  right: -0.5rem;
   width: max-content;
   max-width: min(26rem, 80vw);
   padding: 0.45rem 0.85rem 0.5rem;
@@ -3398,7 +3401,7 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
   color: var(--color-ink);
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, -0.25rem);
+  transform: translateY(-0.25rem);
   transition:
     opacity 0.18s ease,
     transform 0.18s ease;
@@ -3407,7 +3410,7 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
 .cmp-thread:hover .cmp-thread__rest,
 .cmp-thread:focus-visible .cmp-thread__rest {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translateY(0);
 }
 
 .cmp-thread:hover .cmp-thread__more,
@@ -3796,7 +3799,9 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
 /* Dávka 1 Gemini (2026-12-16): Vyměnit a Odebrat na telefonu s větším odstupem a dotykovou plochou */
 @media (max-width: 720px) {
   .cmp-slot__btns {
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    max-width: 100%;
   }
 
   .cmp-slot__btns .cmp-textbtn {

@@ -18,7 +18,7 @@ Ruka svírající malý, ostrý nožík pomalu přejíždí po drsném telecím 
 
 Takto se otevírá Pentiment (2022), historická a detektivní hra od studia Obsidian Entertainment a jejího režiséra i hlavního scenáristy Joshe Sawyera. Samotný název vychází z malířského termínu pentimento (z italského slova pro „pokání“ či „lítost“), jevu, kdy pod vrchní vrstvou přemalovaného obrazu začnou po staletích prosvítat obrysy původní skici, kterou se autor pokusil zakrýt. V tomto světě neexistují draci, magie ani nadpřirozené příšery; přesto je Tassing šestnáctého století místem stejně hlubokého tajemství jako Sigil nebo Revachol. Je to kronika čtvrtstoletí jednoho alpského údolí, stojícího na prahu reformace, knihtisku a krvavých selských válek, v němž se malíř stává nedobrovolným soudcem nad životem a smrtí svých sousedů.
 
-Následující text mapuje vrstvy dějin pod opatstvím Kiersau, tři osudová dějství v letech 1518 až 1543 i identitu Nitkaře, který z pozadí tahá za nitky vražd. Upozorňujeme čtenáře, že tato brožura slouží jako kompletní průvodce příběhem a bez obalu vyzrazuje všechna dějová tajemství, možné viníky i závěrečné rozuzlení hry.
+Následující text mapuje vrstvy dějin pod opatstvím Kiersau, tři osudová dějství v letech 1518 až 1543 i identitu Nitkaře, který z pozadí tahá za nitky vražd. Upozorňujeme čtenáře, že tato kronika slouží jako kompletní průvodce příběhem a bez obalu vyzrazuje všechna dějová tajemství, možné viníky i závěrečné rozuzlení hry.
 
 ČÁST PRVNÍ · KAPITOLA PRVNÍ
 

@@ -18,7 +18,7 @@ Noční oblohu nad lesy Dyrwoodu rozetne nepřirozený fialový blesk. Karavana 
 
 Takto začíná sága Pillars of Eternity (2015) a její pokračování Pillars of Eternity II: Deadfire (2018) od studia Obsidian Entertainment pod vedením režiséra Joshe Sawyera. Duchovní nástupce klasik jako Baldur’s Gate a Planescape: Torment nepředkládá čtenáři černobílý svět ušlechtilých rytířů, ale drsnou, renesančně laděnou kroniku světa Eora, v němž se vynález střelného prachu střetává s prastarou metafyzikou. Je to příběh o tom, zda lze lidskou duši změřit, spoutat a zneužít jako průmyslovou surovinu, a o děsivém odhalení, které otřese samotnými nebesy: co když jsou bohové, k nimž se celé národy modlí, jen umělou lží?
 
-Následující text mapuje zákony koloběhu duší ve světě Eora, tragédii Dyrwoodu i honbu za kráčejícím bohem v souostroví Mrtvého ohně. Upozorňujeme čtenáře, že tato brožura slouží jako kompletní průvodce mytologií světa a bez obalu vyzrazuje všechna dějová tajemství, původ bohů i konečné rozuzlení obou her.
+Následující text mapuje zákony koloběhu duší ve světě Eora, tragédii Dyrwoodu i honbu za kráčejícím bohem v souostroví Mrtvého ohně. Upozorňujeme čtenáře, že tato kronika slouží jako kompletní průvodce mytologií světa a bez obalu vyzrazuje všechna dějová tajemství, původ bohů i konečné rozuzlení obou her.
 
 ČÁST PRVNÍ · KAPITOLA PRVNÍ
 

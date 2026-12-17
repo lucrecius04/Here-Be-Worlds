@@ -47,8 +47,22 @@ const worldChoice = (w: World, extra: Partial<RiddleChoice> = {}): RiddleChoice 
 
 /* ---------- skrytí názvu hry v indicii ---------- */
 
+/** Obecná jména vesmírů, která svět neprozradí (Země je ve víc světech). */
+const GENERIC_UNIVERSE = new Set(['Země', 'Kontinent', 'Podzemí', 'Svatyně', 'Andromeda']);
+
+/**
+ * Vlastní jména vesmíru (Lordran, Rapture, Night City…) prozradí svět stejně jako název hry
+ * (audit Fable T-6, 2026-12-17), proto se skrývají taky. Jen jména z velkých písmen, bez obecných.
+ */
+function universeNames(world: World): string[] {
+  return (world.universe ?? [])
+    .flatMap((u) => [u.cs, u.en])
+    .filter((n): n is string => Boolean(n))
+    .filter((n) => n.split(/\s+/).every((part) => /^\p{Lu}/u.test(part)) && !GENERIC_UNIVERSE.has(n));
+}
+
 function titleNames(world: World): string[] {
-  return [world.gameTitle.cs, world.gameTitle.en].filter((n): n is string => Boolean(n));
+  return [world.gameTitle.cs, world.gameTitle.en, ...universeNames(world)].filter((n): n is string => Boolean(n));
 }
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -78,9 +92,11 @@ const redactL = (value: LocalizedString, world: World): LocalizedString => ({
 
 /** Prozrazuje text odpověď? (test i stavba: indicie s názvem hry se zahodí) */
 export function leaksTitle(text: string, world: World): boolean {
-  return titleNames(world).some((name) =>
-    new RegExp(`(?<![\\p{L}\\p{N}])${namePattern(name)}(?![\\p{L}\\p{N}])`, 'iu').test(text),
-  );
+  // stejně jako redact: jednoslovné jméno i s českou koncovkou (Lordranu, Rapturu)
+  return titleNames(world).some((name) => {
+    const tail = /\s/.test(name) || name.length < 5 ? '' : '\\p{L}*';
+    return new RegExp(`(?<![\\p{L}\\p{N}])${namePattern(name)}${tail}(?![\\p{L}\\p{N}])`, 'iu').test(text);
+  });
 }
 
 /* ---------- výběr špatných odpovědí ---------- */
@@ -141,8 +157,8 @@ import { chronicleMottos } from './chronicle-toc';
 
 const mottos: Builder = (rand) =>
   published.flatMap((w) =>
-    chronicleMottos(chronicleOf(w)).flatMap(({ text, heading }) => {
-      if (leaksTitle(text, w)) return [];
+    chronicleMottos(chronicleOf(w)).flatMap(({ text: raw, heading }) => {
+      const text = redact(raw, w);
       const choices = threeWorlds(w, rand);
       if (!choices) return [];
       return [
@@ -160,8 +176,9 @@ const mottos: Builder = (rand) =>
 
 const covers: Builder = (rand) =>
   published.flatMap((w) => {
-    const text = frontmatter(chronicleOf(w), 'coverRange');
-    if (!text || leaksTitle(text, w)) return [];
+    const rawCover = frontmatter(chronicleOf(w), 'coverRange');
+    if (!rawCover) return [];
+    const text = redact(rawCover, w);
     const choices = threeWorlds(w, rand);
     if (!choices) return [];
     return [{ prompt: L('riddle.cover'), quote: both(text), choices, answer: w.id, about: w.id }];
@@ -233,8 +250,7 @@ const timeline: Builder = (rand) =>
     const s = summarize(d);
     const reach = deepNote(w);
     if (!reach) return [];
-    const present = d.present.split(' · ')[0];
-    if (leaksTitle(present, w)) return [];
+    const present = redact(d.present.split(' · ')[0], w);
     const lines = [
       { label: L('deepTime.present'), text: both(present) },
       { label: L('deepTime.reach'), text: reach },
@@ -491,8 +507,7 @@ const tools: Builder = (rand) => {
     const w = byId.get(tool.world);
     const tech = techniqueOf(tool.technique);
     if (!w || !tech || outside.has(tech.family)) return [];
-    const title = tool.aside ? `${tool.title} (${tool.aside})` : tool.title;
-    if (leaksTitle(title, w)) return [];
+    const title = redact(tool.aside ? `${tool.title} (${tool.aside})` : tool.title, w);
     const hasTech = (o: World) => narrTools.some((x) => x.world === o.id && x.technique === tool.technique);
     const choices = threeWorlds(w, rand, (o) => !hasTech(o));
     if (!choices) return [];

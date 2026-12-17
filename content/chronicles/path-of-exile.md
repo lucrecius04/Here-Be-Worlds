@@ -18,7 +18,7 @@ V podpalubí vězeňské lodi skřípou dubové trámy pod náporem bouře a vzd
 
 Takto se v říjnu 2013 otevřel Path of Exile (a v prosinci 2024 v předběžném přístupu jeho přímé pokračování Path of Exile 2) od novozélandského nezávislého studia Grinding Gear Games, založeného v garáži v Aucklandu trojicí vývojářů Chrisem Wilsonem, Jonathanem Rogersem a Erikem Olofssonem. Hra, která vznikla jako duchovní nástupce temného Diabla II, si získala celosvětový věhlas svými drtivě komplexními herními mechanikami a nekonečným stromem dovedností. Pod touto matematickou slupkou se však skrývá jedna z nejtemnějších, nejkrvavějších a nejdůmyslněji vystavěných mytologií moderní fantastiky, sepsaná hlavními scenáristy Edwinem McRaem a Mattem Dymerskim. Je to kronika kontinentu, který třikrát po sobě spálila lidská pýcha, touha po nesmrtelnosti a parazitování na spící bytosti pod horami, a kde se zachránci světa se železnou pravidelností mění v jeho příští tyrany.
 
-Následující text mapuje dějiny prvních civilizací Wraeclastu, krvavý pád Vaalů a Věčného impéria, zrození i zkázu Bestie, šílenství v nekonečném Atlasu světů i návrat Zkázy o dvacet let později. Upozorňujeme čtenáře, že tato brožura slouží jako kompletní průvodce mytologií světa a bez obalu vyzrazuje všechna dějová tajemství, identitu Hříchu, původ drahokamů i závěrečná rozuzlení obou her.
+Následující text mapuje dějiny prvních civilizací Wraeclastu, krvavý pád Vaalů a Věčného impéria, zrození i zkázu Bestie, šílenství v nekonečném Atlasu světů i návrat Zkázy o dvacet let později. Upozorňujeme čtenáře, že tato kronika slouží jako kompletní průvodce mytologií světa a bez obalu vyzrazuje všechna dějová tajemství, identitu Hříchu, původ drahokamů i závěrečná rozuzlení obou her.
 
 ČÁST PRVNÍ · KAPITOLA PRVNÍ
 

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { applyDomI18n, type Locale } from './i18n';
+import { EN_ENABLED } from './site-config';
 
 export const LOCALE_STORAGE_KEY = 'hbw_lang';
 export const LOCALE_EVENT = 'hbw:locale';
@@ -8,6 +9,7 @@ export const DEFAULT_LOCALE: Locale = 'cs';
 
 function readStoredLocale(): Locale {
   if (typeof window === 'undefined') return DEFAULT_LOCALE;
+  if (!EN_ENABLED) return DEFAULT_LOCALE;
   const stored = localStorage.getItem(LOCALE_STORAGE_KEY);
   if (stored === 'en' || stored === 'cs') return stored;
   return DEFAULT_LOCALE;

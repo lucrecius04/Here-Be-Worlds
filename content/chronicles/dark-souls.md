@@ -19,9 +19,9 @@ V chladné cele Severního azylu nemrtvých sedí postava se scvrklou šedivou k
 
 Tak začíná trilogie Dark Souls (2011–2016) japonského studia FromSoftware, za níž stojí především režisér Hidetaka Mijazaki. Série proslula nekompromisní obtížností, ale pod povrchem tepe mytologický epos o konečnosti, strachu ze změny a lidské pýše. Mijazaki svůj svět nevypráví dlouhými filmovými scénami, ale metodou připomínající archeologii. Hráč prochází troskami padlých civilizací a skládá tragédii světa z architektury chrámů, polohy mrtvých těl a popisků zapomenutých zbraní.
 
-Kronika propojuje celou trilogii, od zrození Prvního plamene v Lordranu přes zapomenuté království Drangleic až po konec věků v Lothricu. Teorie a výklady, kterých je u této série víc než kde jinde, jsou v orámovaných blocích „Jak se to vykládá“.
+Kronika propojuje celou trilogii, od zrození Prvního plamene v Lordranu přes zapomenuté království Drangleic až po konec věků v Lothricu. Teorie a výklady, kterých je u této série víc než kde jinde, jsou v orámovaných blocích „Možné výklady“.
 
-Upozornění: brožura vyzradí osudy bohů i konce všech tří her.
+Upozornění: kronika vyzradí osudy bohů i konce všech tří her.
 
 ČÁST PRVNÍ · KAPITOLA PRVNÍ
 

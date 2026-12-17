@@ -328,7 +328,7 @@ export default function WorldPageShell({
   const tabs: { id: ViewMode; labelKey: string; shortKey?: string }[] = [
     { id: 'card', labelKey: 'world.viewCard', shortKey: 'world.viewCardShort' },
     { id: 'chronicle', labelKey: 'world.viewChronicle' },
-    { id: 'appendices', labelKey: 'world.viewAppendices' },
+    { id: 'appendices', labelKey: 'world.viewAppendices', shortKey: 'world.viewAppendicesShort' },
     { id: 'analysis', labelKey: 'world.viewAnalysis', shortKey: 'world.viewAnalysisShort' },
     ...(journeys.length ? [{ id: 'journeys' as ViewMode, labelKey: 'world.viewJourneys' }] : []),
   ];
@@ -533,7 +533,8 @@ export default function WorldPageShell({
               <span>{pageUrl}</span>
             </p>
             {related.length ? (
-              <div className="wc-chapter wc-chapter--kin">
+              // čtečka slyší nadpis jen jednou: nese ho blok Příbuzenstva pod pásem (audit Fable S-13)
+              <div className="wc-chapter wc-chapter--kin" aria-hidden="true">
                 <h2 className="wc-chapter__title">{uiT('world.similarWorlds', locale)}</h2>
               </div>
             ) : null}

@@ -17,3 +17,20 @@ export const BUTTONDOWN = '';
  * řádek „Raději e-mailem?“ ukáže tuhle adresu. Prázdná = řádek se neukáže. Adresu doplní majitel.
  */
 export const CONTACT_EMAIL = '';
+
+/**
+ * Odesílání formuláře Kontaktu (zapojí se při spuštění, docs/stav.md): adresa služby pro formuláře
+ * (Web3Forms, Formspree) a její klíč. Dokud je adresa prázdná, formulář nic neodesílá a říká to otevřeně
+ * (audit Fable O-1, 2026-12-17: dřív hlásil „Zpráva byla úspěšně odeslána“) a výzvy „Našel jsi v textu
+ * chybu? Napiš nám“ pod kronikou se neukazují.
+ */
+export const CONTACT_ENDPOINT = '';
+export const CONTACT_KEY = '';
+export const CONTACT_LIVE = Boolean(CONTACT_ENDPOINT);
+
+/**
+ * Přepínač jazyka v hlavičce (audit Fable X-1, 2026-12-17): dokud anglická verze není hotová, přepínač
+ * není vidět a web je vždy česky, i když si čtenář dřív uložil angličtinu. Anglická verze vznikne jako
+ * samostatné vydání (rozhodnutí o adresách čeká, docs/stav.md); pro práci na překladu stačí přepnout na true.
+ */
+export const EN_ENABLED = false;

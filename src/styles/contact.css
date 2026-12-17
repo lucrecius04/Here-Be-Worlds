@@ -501,3 +501,25 @@ html[data-theme='dark'] .contact-page {
   font: italic 400 1rem/1.5 var(--font-text);
   color: var(--color-ink-muted);
 }
+
+/* Formulář zatím neodesílá (audit Fable O-1, 2026-12-17): říká to otevřeně nad tlačítkem, tlačítko je vypnuté.
+   Zmizí samo, až bude v site-config.ts adresa služby (CONTACT_ENDPOINT). */
+.contact-form__closed {
+  margin: 0;
+  padding: 0.6rem 0 0.6rem 0.9rem;
+  border-left: 3px solid var(--color-ink);
+  font: italic 400 1rem/1.45 var(--font-label);
+  color: var(--color-ink);
+}
+
+.contact-form__submit:disabled:not(:hover) {
+  cursor: not-allowed;
+}
+
+.contact-form__submit:disabled,
+.contact-form__submit:disabled:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  opacity: 0.45;
+  cursor: not-allowed;
+}

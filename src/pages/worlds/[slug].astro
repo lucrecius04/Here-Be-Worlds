@@ -172,6 +172,7 @@ const memory = kinFacts
 <BaseLayout
   title={pageTitle}
   description={t(world.core, 'cs')}
+  noindex={Boolean(world.draft)}
   ogImage={world.draft ? undefined : `/og/worlds/${world.id}.jpg`}
   ogImageAlt={world.draft ? undefined : `${t(world.gameTitle, 'cs')} – stránka světa v atlasu Here Be Worlds`}
 >

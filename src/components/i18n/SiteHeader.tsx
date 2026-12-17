@@ -3,6 +3,7 @@ import { useLocale } from '../../lib/locale-store';
 import { uiT } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import LanguageSwitcher from './LanguageSwitcher';
+import { EN_ENABLED } from '../../lib/site-config';
 import ThemeSwitcher from './ThemeSwitcher';
 import SiteSearch from './SiteSearch';
 import BrandMark, { Wordmark } from './BrandMark';
@@ -236,7 +237,7 @@ export default function SiteHeader({ base, path = '/' }: Props) {
             {views('menu')}
             {method('menu')}
           </div>
-          <LanguageSwitcher />
+          {EN_ENABLED ? <LanguageSwitcher /> : null}
         </div>
         <SiteSearch base={base} />
         <ThemeSwitcher />

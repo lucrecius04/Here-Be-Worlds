@@ -32,31 +32,47 @@ const PROPS = [
 /** Kolik jednotek plakátu odpovídá jednomu pixelu tahu „non-scaling“ (mapa na počítači při celém pohledu). */
 const UNITS_PER_PX = 1.3;
 
-const FONT_CSS =
-  'https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=Public+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Cinzel+Decorative&display=swap';
-
 let fontCache: Promise<string> | null = null;
 
-/** @font-face písem plakátu s daty přímo v textu (jen latinka a rozšířená latinka kvůli češtině). */
+/** @font-face písem webu z jeho vlastních stylů (fonts.css): rodina, řez a adresa souboru na našem webu. */
+function siteFontFaces(): { css: string; url: string }[] {
+  const out: { css: string; url: string }[] = [];
+  for (const sheet of Array.from(document.styleSheets)) {
+    let rules: CSSRuleList;
+    try {
+      rules = sheet.cssRules;
+    } catch {
+      continue;
+    }
+    for (const rule of Array.from(rules)) {
+      if (!(rule instanceof CSSFontFaceRule)) continue;
+      const src = rule.style.getPropertyValue('src');
+      const url = src.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+      if (url) out.push({ css: rule.cssText, url: new URL(url, sheet.href ?? location.href).href });
+    }
+  }
+  return out;
+}
+
+/**
+ * @font-face písem plakátu s daty přímo v textu. Písma bere z našeho webu (audit Fable X-8, 2026-12-17:
+ * dřív z Google Fonts), stejné řezy, jaké má stránka.
+ */
 export function embeddedFonts(): Promise<string> {
   fontCache ??= (async () => {
     try {
-      const css = await (await fetch(FONT_CSS)).text();
-      const blocks = css.split(/(?=\/\*\s*[\w-]+\s*\*\/)/).filter((b) => /\/\*\s*(latin|latin-ext)\s*\*\//.test(b));
       const out = await Promise.all(
-        blocks.map(async (b) => {
-          const url = b.match(/url\(([^)]+)\)/)?.[1];
-          if (!url) return '';
+        siteFontFaces().map(async ({ css, url }) => {
           const buf = await (await fetch(url)).arrayBuffer();
           let bin = '';
           const bytes = new Uint8Array(buf);
           for (let k = 0; k < bytes.length; k += 0x8000) bin += String.fromCharCode(...bytes.subarray(k, k + 0x8000));
-          return b.replace(/\/\*[^*]*\*\//, '').replace(url, `data:font/woff2;base64,${btoa(bin)}`);
+          return css.replace(/url\([^)]+\)/, `url(data:font/woff2;base64,${btoa(bin)})`);
         }),
       );
       return out.join('\n');
     } catch {
-      return ''; // bez písem z internetu: obrázek dostane náhradní písma prohlížeče
+      return ''; // bez písem: obrázek dostane náhradní písma prohlížeče
     }
   })();
   return fontCache;

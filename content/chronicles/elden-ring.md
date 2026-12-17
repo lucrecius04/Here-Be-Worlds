@@ -18,7 +18,7 @@ V temné, větrem bičované kapli na skalním útesu leží na kamenné dlažb�
 
 Takto se otevírá Elden Ring (2022, završený datadiskem Shadow of the Erdtree v roce 2024) od japonského studia FromSoftware. Režisér Hidetaka Mijazaki zde spojil svou charakteristickou metodu environmentální archeologie s mytologickým základem, který pro hru sepsal americký spisovatel George R. R. Martin. Namísto pochmurného dohasínání ohně z Dark Souls předkládá Elden Ring oslnivou, avšak zevnitř prohnilou shakespearovskou rodinnou tragédii polobohů. Je to kronika světa, jehož věčná královna vymazala ze zákonů vesmíru samotnou smrt, aby udržela své impérium navždy zlaté, a odsoudila tím vše živé k nekonečnému hnití zaživa.
 
-Následující text mapuje kosmologii Vnějších bohů, krvavý zrod Zlatého řádu, Noc černých nožů i tajemství Země stínu. Upozorňujeme čtenáře, že tato brožura slouží jako kompletní průvodce mytologií světa a bez obalu vyzrazuje všechna dějová tajemství, podvojnou identitu královny Mariky i závěrečné rozuzlení celé ságy.
+Následující text mapuje kosmologii Vnějších bohů, krvavý zrod Zlatého řádu, Noc černých nožů i tajemství Země stínu. Upozorňujeme čtenáře, že tato kronika slouží jako kompletní průvodce mytologií světa a bez obalu vyzrazuje všechna dějová tajemství, podvojnou identitu královny Mariky i závěrečné rozuzlení celé ságy.
 
 ČÁST PRVNÍ · KAPITOLA PRVNÍ
 

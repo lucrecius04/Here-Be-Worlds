@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { CONTACT_LIVE } from '../../lib/site-config';
 import '../../styles/chronicle.css';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -730,7 +731,7 @@ export default function ChronicleReader({
           ) : null}
         </article>
         {ending}
-        {worldId && (variant === 'narrative' || variant === 'appendices') ? (
+        {CONTACT_LIVE && worldId && (variant === 'narrative' || variant === 'appendices') ? (
           <p className="chronicle-report">
             {uiT('world.reportError', locale)}{' '}
             <a

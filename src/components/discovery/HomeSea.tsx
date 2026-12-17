@@ -803,6 +803,10 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
             {regions.map((r) => {
               const lines = locale === 'cs' ? r.linesCs : r.linesEn;
               const ch = chapterById.get(r.id);
+              // jméno kraje celé uvnitř výřezu (audit Fable T-8: na telefonu větším písmem přetékalo okraj mapy);
+              // odhad šířky pro Cinzel 30 px s prostrkáním 0,2 em
+              const half = (Math.max(...lines.map((l) => l.length)) * 25) / 2 + 10;
+              const rx = Math.min(Math.max(r.x, VB.x + half), VB.x + VB.w - half);
               return (
                 <a
                   key={r.id}
@@ -815,9 +819,9 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
                   onFocus={() => setLitRegion(r.id)}
                   onBlur={() => setLitRegion(null)}
                 >
-                  <text x={r.x} y={r.y - ((lines.length - 1) * REGION * 1.25) / 2 + REGION * 0.36}>
+                  <text x={rx} y={r.y - ((lines.length - 1) * REGION * 1.25) / 2 + REGION * 0.36}>
                     {lines.map((l, k) => (
-                      <tspan key={k} x={r.x} dy={k === 0 ? 0 : REGION * 1.25}>
+                      <tspan key={k} x={rx} dy={k === 0 ? 0 : REGION * 1.25}>
                         {l}
                       </tspan>
                     ))}
@@ -927,7 +931,7 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
         {lantern ? <div className="hs-beam" style={{ left: pct(lantern.x, 'x'), top: pct(lantern.y, 'y') }} aria-hidden="true" /> : null}
         <div className="hs-lamp" aria-hidden="true" />
         {go ? (
-          <a className="hs-go" href={go.href} style={{ left: pct(rose[0], 'x'), top: pct(rose[1] + 78, 'y') }}>
+          <a className="hs-go" href={go.href} style={{ left: `max(${pct(rose[0], 'x')}, 7.5rem)`, top: pct(rose[1] + 78, 'y') }}>
             {go.label}
           </a>
         ) : null}
