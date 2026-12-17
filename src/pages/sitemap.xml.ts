@@ -6,7 +6,7 @@ import { sitemapPaths } from '../lib/sitemap';
 
 export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const origin = (site ?? new URL('https://lucrecius04.github.io')).origin;
+  const origin = (site ?? new URL('https://herebeworlds.org')).origin;
   const urls = sitemapPaths()
     .map((path) => `  <url><loc>${origin}${base}${path}</loc></url>`)
     .join('\n');

@@ -7,7 +7,7 @@ const repoBase = process.env.HBW_BASE ?? '/Here-Be-Worlds';
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.HBW_SITE ?? 'https://lucrecius04.github.io',
+  site: process.env.HBW_SITE ?? 'https://herebeworlds.org',
   base: repoBase,
   integrations: [react()],
   vite: {
