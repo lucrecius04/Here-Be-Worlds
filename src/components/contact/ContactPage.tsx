@@ -73,10 +73,14 @@ export default function ContactPage({ base, worldNames }: Props) {
     if (!CONTACT_LIVE) return;
     {
       if (CONTACT_KEY) data.set('access_key', CONTACT_KEY);
+      data.set('from_name', 'Here Be Worlds – Kontakt');
+      data.delete('topicChoice');
       setStatus('sending');
       try {
         const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
+        const body = (await res.json().catch(() => null)) as { success?: boolean } | null;
+        if (body && body.success === false) throw new Error('rejected');
       } catch {
         setStatus('error');
         return;
@@ -123,6 +127,8 @@ export default function ContactPage({ base, worldNames }: Props) {
             </div>
           ) : (
             <form ref={formRef} className="contact-form" onSubmit={onSubmit} noValidate>
+              {/* Past na roboty (Web3Forms botcheck): člověk políčko nevidí, robot ho zaškrtne a zprávu služba zahodí. */}
+              <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
               <div className="contact-form__row">
                 <label className="contact-field">
                   {label(tr('name'))}

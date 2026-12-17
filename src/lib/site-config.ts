@@ -13,19 +13,22 @@ export const GOATCOUNTER = '';
 export const BUTTONDOWN = '';
 
 /**
- * Adresa pro přímý e-mail pod formulářem Kontaktu (dávka 1 Gemini, 2026-12-16): dokud formulář nic neodesílá,
- * řádek „Raději e-mailem?“ ukáže tuhle adresu. Prázdná = řádek se neukáže. Adresu doplní majitel.
+ * Adresa pro přímý e-mail pod formulářem Kontaktu (dávka 1 Gemini, 2026-12-16; od 2026-12-18 nastavená):
+ * řádek „Raději e-mailem?“ ukáže tuhle adresu. Prázdná = řádek se neukáže. Pošta na ni jde přes
+ * Cloudflare Email Routing (doména herebeworlds.org) do schránky atlasu herebeworlds@gmail.com.
  */
-export const CONTACT_EMAIL = '';
+export const CONTACT_EMAIL = 'contact@herebeworlds.org';
 
 /**
- * Odesílání formuláře Kontaktu (zapojí se při spuštění, docs/stav.md): adresa služby pro formuláře
- * (Web3Forms, Formspree) a její klíč. Dokud je adresa prázdná, formulář nic neodesílá a říká to otevřeně
+ * Odesílání formuláře Kontaktu (od 2026-12-18 Web3Forms, zdarma 250 zpráv měsíčně): adresa služby
+ * pro formuláře a její klíč. Dokud je adresa prázdná, formulář nic neodesílá a říká to otevřeně
  * (audit Fable O-1, 2026-12-17: dřív hlásil „Zpráva byla úspěšně odeslána“) a výzvy „Našel jsi v textu
  * chybu? Napiš nám“ pod kronikou se neukazují.
  */
-export const CONTACT_ENDPOINT = '';
-export const CONTACT_KEY = '';
+export const CONTACT_ENDPOINT = 'https://api.web3forms.com/submit';
+/** Veřejný klíč formuláře Web3Forms (účet herebeworlds@gmail.com, formulář „Here Be Worlds – Kontakt“,
+ *  zprávy chodí na contact@herebeworlds.org). Klíč je veřejný schválně: umí jen poslat zprávu na tu adresu. */
+export const CONTACT_KEY = 'bf4b36bd-8aeb-4a0e-8205-942fb1070e50';
 export const CONTACT_LIVE = Boolean(CONTACT_ENDPOINT);
 
 /**
