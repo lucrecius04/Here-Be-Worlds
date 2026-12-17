@@ -236,8 +236,13 @@ html[data-theme='dark'] .theme-switch__btn[data-theme-pick='dark'] {
   padding: var(--frame-pad-y) var(--frame-pad-x) var(--frame-pad-bottom);
   /* Bez „rámu v rámu“: stránka je přímo papír, oddíly dělí linky a vzduch. */
   background: transparent;
-  /* pojistka proti přetékání do šířky (audit Fable A-1, C-1, C-2, PO-2): skrytý popisek nebo pás u okraje
-     nesmí rozšířit stránku; clip nedělá posuvný kontejner, takže lepivé prvky dál fungují */
+}
+
+/* pojistka proti přetékání do šířky (audit Fable A-1, C-1, C-2, PO-2): skrytý popisek nebo pás u okraje
+   nesmí rozšířit stránku. Leží na html, ne na .site-main: .site-main má omezenou šířku a clip na něm
+   ořezával noční a tónované pásy přes celou šířku okna (2026-12-18). clip nedělá posuvný kontejner,
+   takže lepivé prvky dál fungují. */
+html {
   overflow-x: clip;
 }
 
