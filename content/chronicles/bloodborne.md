@@ -71,7 +71,7 @@ Nejkrutějším rysem Moru bestií je úměra mezi vírou a zrůdností. Běžn�
 
 *„Nevidíte bohy na střechách kostelů ne proto, že by tam nebyli, ale proto, že váš mozek je příliš milosrdný.“*
 
-Během své pouti nočním Yharnamem prochází náš bezejmenný Lovec dvěma odlišnými světy, které od sebe dělí jediný okamžik. Kdykoliv Lovec v reálném světě zemře, probudí se v Lovcově snu (Hunter’s Dream), klidné, květinami zarostlé zahradě s replikou staré dílny na kopci nad nekonečným mořem mlhy. Zde o něj pečuje oživlá porculánová Panna (The Doll) a rady mu udílí starý jednonohý Gehrman na invalidním vozíku. Dokud je Lovec vázán smlouvou k tomuto Snu, nemůže skutečně zemřít: krev padlých nepřátel (Krvavé ozvěny) jej posiluje a Sen ho po každé smrti posílá zpět do ulic s banálním pokynem: „Jdi ven a zabij pár bestií, je to pro tvé vlastní dobro.“
+Během své pouti nočním Yharnamem prochází náš bezejmenný Lovec dvěma odlišnými světy, které od sebe dělí jediný okamžik. Kdykoliv Lovec v reálném světě zemře, probudí se v Lovcově snu (Hunter’s Dream), klidné, květinami zarostlé zahradě s replikou staré dílny na kopci nad nekonečným mořem mlhy. Zde o něj pečuje oživlá porculánová Panna (The Doll) a rady mu udílí starý jednonohý Gehrman na invalidním vozíku. Dokud je Lovec vázán smlouvou k tomuto Snu, nemůže skutečně zemřít. Krev padlých nepřátel (Krvavé ozvěny) jej posiluje a Sen ho po každé smrti posílá zpět do ulic s banálním pokynem: „Jdi ven a zabij pár bestií, je to pro tvé vlastní dobro.“
 
 Jak však Lovec sbírá po městě střípky zakázaného vědění a jeho vnitřní Vhled narůstá, začíná se jeho vnímání města měnit. Hlas pláče, který slyší v dálce, nepatří větru.
 
@@ -136,7 +136,7 @@ Zde se osud Lovce láme do tří různých konců, z nichž každý odhaluje hlu
 
 ---
 
-Když Bloodborne v březnu 2015 vyšlo jako vlajkový titul pro konzoli PlayStation 4 (vzniklý ve spolupráci FromSoftware a již zrušeného Sony Japan Studio), okamžitě si získalo postavení jedné z nejvlivnějších videoher své generace. Hidetaka Mijazaki zde odhodil opatrný boj za štítem ze série Dark Souls a nahradil ho dravým, agresivním tancem na ostří nože, v němž ztracené zdraví nezískáváte ústupem, ale okamžitým protiútokem do krvácejícího nepřítele. Ještě větší obdiv však sklidila bezchybná architektonická a tematická sevřenost světa: způsob, jakým hra v tichosti přejde z viktoriánského vlkodlačího hororu do lovecraftovského kosmického šílenství, aniž by na toto téma upozornila jediným reklamním plakátem před vydáním, nemá v herní historii obdoby.
+Když Bloodborne v březnu 2015 vyšlo jako vlajkový titul pro konzoli PlayStation 4 (vzniklý ve spolupráci FromSoftware a již zrušeného Sony Japan Studio), okamžitě si získalo postavení jedné z nejvlivnějších videoher své generace. Hidetaka Mijazaki zde odhodil opatrný boj za štítem ze série Dark Souls a nahradil ho dravým, agresivním tancem na ostří nože, v němž hráč ztracené zdraví nezískává zpět ústupem, ale okamžitým protiútokem do krvácejícího nepřítele. Ještě větší obdiv však sklidila bezchybná architektonická a tematická sevřenost světa: způsob, jakým hra v tichosti přejde z viktoriánského vlkodlačího hororu do lovecraftovského kosmického šílenství, aniž by na toto téma upozornila jediným reklamním plakátem před vydáním, nemá v herní historii obdoby.
 
 V následujících deseti letech se kolem Bloodborne zformovala nejoddanější komunita v dějinách žánru (od stovek stran rozborů, jako je slavná esej The Paleblood Hunt od Redgravea, až po demake verze v grafice prvního PlayStationu a stolní či karetní hry). Zároveň se však hra stala symbolem největší záhady herního průmyslu: navzdory celosvětovým prosbám milionů hráčů a více než sedmi milionům prodaných kopií společnost Sony (která jako jediná vlastní plná autorská práva na značku) po více než dekádu nevydala ani vylepšenou verzi pro PlayStation 5 se šedesáti snímky za vteřinu, ani verzi pro osobní počítače.
 
@@ -206,7 +206,7 @@ V letech 2024 až 2026 tak museli iniciativu převzít sami fanoušci, jimž se 
 | Oedon, Beztvarý | Nejmocnější z Velikých, který nemá žádné fyzické tělo a existuje pouze jako hlas a podstata v tekoucí krvi; podle převládajícího výkladu otec mrtvého Merga a dítěte nevěstky Arianny. |
 | Ebrietas, Dcera kosmu | Opuštěný Veliký nalezený v labyrintu a držený v podzemí katedrály Chórem, který z jejího těla čerpal kosmickou krev a učil se volat ke hvězdám. |
 | Rom, Tupý pavouk | Bývalá lidská studentka Byrgenwerthu, která získala vnitřní oči; jako neškodný polobůh pod jezerem drží bariéru zakrývající Rudý měsíc. |
-| Královna Yharnam | Tragická pthumerská panovnice v zakrvácených svatebních šatech s spoutanýma rukama, jejíž duch pláče pod Rudým měsícem pro své vyrvané dítě Merga. |
+| Královna Yharnam | Tragická pthumerská panovnice v zakrvácených svatebních šatech se spoutanýma rukama, jejíž duch pláče pod Rudým měsícem pro své vyrvané dítě Merga. |
 
 ### Slovníček pojmů světa
 

@@ -229,7 +229,7 @@ Zlom přinesl až přelom let 2022 a 2023. Do křesla výkonného kreativního �
 | Světlo a Naaru | V Warcraftu posvátná kosmická síla reagující na neochvějnou víru v morální spravedlnost nositele (proto může Světlo používat i fanatik z Šarlatové křížové výpravy, pokud věří, že koná dobro). |
 | Mrazivý smutek a Přilba nadvlády | Prokletý runový meč a koruna Krále lichů ukované v Říši stínů pomocí magie Dominance; meč požírá duše zabitých a přilba telepaticky ovládá nemrtvou Pohromu. |
 | Smaragdový sen (Emerald Dream) | Paralelní, nedotčená zelená dimenze představující původní „nákres“ přírody Azerothu před zásahem civilizace, jíž procházejí spící druidové. |
-| Kletba masa (Curse of Flesh) | Duchovní nákaza vypuštěná Starými bohy na kamenné a kovové služebníky Titánů (vrykulové, hlinění, mechagnómové), která je oslabila a změnila v smrtelné lidi, trpaslíky a gnómy z masa a kostí. |
+| Kletba masa (Curse of Flesh) | Duchovní nákaza vypuštěná Starými bohy na kamenné a kovové služebníky Titánů (vrykulové, hlinění, mechagnómové), která je oslabila a změnila ve smrtelné lidi, trpaslíky a gnómy z masa a kostí. |
 
 ## Rozbor vyprávění
 

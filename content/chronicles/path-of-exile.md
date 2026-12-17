@@ -134,7 +134,7 @@ O několik měsíců později se z prázdnoty zpět do skutečného světa vyno�
 
 ### Možné výklady
 
-Příběhová linka Dobyvatelů Atlasu (z rozšíření Conquerors of the Atlas) je v kánonu Path of Exile přímou a velmi ostrou metanarativní obžalobou samotného hráče akčních RPG. Pětice Dobyvatelů (Baran, Veritania, Drox, Al-Hezmin a Sirus) nepředstavuje náhodné NPC postavy: ve fikčním světě jde o vyhnance, které Zana najala, aby udělali přesně totéž, co hráči v předchozích letech dělali v lince se Starším! Zana tyto „bývalé hráče“ v slzách sleduje a s hrůzou zjišťuje, že ten, kdo tisíckrát po sobě otevírá mapy a vraždí statisíce obyvatel snových světů jen proto, aby mu z nich vypadl o procento lepší meč nebo bota, se nevyhnutelně odlidští a promění v psychopata. Když Zana v denících píše: „Stále se vraceli do map, znovu a znovu. Proč prostě nemohli odejít?“, mluví přímo k člověku sedícímu u monitoru.
+Příběhová linka Dobyvatelů Atlasu (z rozšíření Conquerors of the Atlas) je v kánonu Path of Exile přímou a velmi ostrou metanarativní obžalobou samotného hráče akčních RPG. Pětice Dobyvatelů (Baran, Veritania, Drox, Al-Hezmin a Sirus) nepředstavuje náhodné NPC postavy: ve fikčním světě jde o vyhnance, které Zana najala, aby udělali přesně totéž, co hráči v předchozích letech dělali v lince se Starším! Zana tyto „bývalé hráče“ ve slzách sleduje a s hrůzou zjišťuje, že ten, kdo tisíckrát po sobě otevírá mapy a vraždí statisíce obyvatel snových světů jen proto, aby mu z nich vypadl o procento lepší meč nebo bota, se nevyhnutelně odlidští a promění v psychopata. Když Zana v denících píše: „Stále se vraceli do map, znovu a znovu. Proč prostě nemohli odejít?“, mluví přímo k člověku sedícímu u monitoru.
 
 ČÁST ČTVRTÁ · KAPITOLA PÁTÁ
 
@@ -282,7 +282,7 @@ Největší mezerou celého univerza je identita prastarého Chaosu (Trialmaster
 
 ### Možné výklady
 
-**Zanina příprava na válku proti hráči:** Na konci linky se Sirusem Zana v slzách odešla do neznáma, protože pochopila, že samotný Mapový přístroj a „hráč“ jsou pro svět největší hrozbou. V plném vyvrcholení Path of Exile 2 komunita očekává její návrat, tentokrát už jako někoho, kdo se namísto spojenectví pokusí zastavit samotného Vyhnance.
+**Zanina příprava na válku proti hráči:** Na konci linky se Sirusem Zana ve slzách odešla do neznáma, protože pochopila, že samotný Mapový přístroj a „hráč“ jsou pro svět největší hrozbou. V plném vyvrcholení Path of Exile 2 komunita očekává její návrat, tentokrát už jako někoho, kdo se namísto spojenectví pokusí zastavit samotného Vyhnance.
 
 ## 5. Hlavní nástroje vyprávění
 

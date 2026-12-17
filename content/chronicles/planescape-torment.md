@@ -280,9 +280,9 @@ Největší záměrnou mezerou v kánonu, kterou Chris Avellone odmítl kdykoliv
 
 **Mechanika zapomínání a těla jako zápisníku (Memento před Mementem):** Protože Bezejmenný ztrácel s každou smrtí paměť (až do začátku hry), slouží jeho vlastní zjizvené tělo jako archeologické naleziště. Hrdina si čte vzkazy vytetované na vlastních zádech, nalézá ve svých vnitřnostech ukryté předměty, které spolkly jeho minulé verze, a vyměňuje si vlastní oční bulvy, aby viděl vzpomínky svých předchůdců.
 
-**Subverze všech klišé stolního Dungeons & Dragons:** Každý tradiční prvek fantasy je zde převrácen. Místo draků a skřetů bojujete s filozofickými koncepty. Nevěstinec v Sigilu nabízí platonické debaty bez tělesného sexu a nejlepší „zbraní“ ve hře není meč, ale vysoká hodnota Moudrosti, Inteligence a Charismatu, která odemyká větvené dialogové stromy.
+**Subverze všech klišé stolního Dungeons & Dragons:** Každý tradiční prvek fantasy je zde převrácen. Místo draků a skřetů bojuje hráč s filozofickými koncepty. Nevěstinec v Sigilu nabízí platonické debaty bez tělesného sexu a nejlepší „zbraní“ ve hře není meč, ale vysoká hodnota Moudrosti, Inteligence a Charismatu, která odemyká větvené dialogové stromy.
 
-**Víra měnící fyzikální realitu v přímém přenosu:** V Sigilu platí, že čemu dostatečně silně věříte, to se stane skutečností. Pokud Bezejmenný v rozhovorech opakovaně zalže, že zná muže jménem Adahn, samotná síla jeho lži způsobí, že se v hospodě zhmotní skutečný živý muž jménem Adahn, který je zmatený z toho, kde se vzal. V souboji s Triasem či Transcendentním pak může hrdina nepřítele doslova vymazat ze světa tím, že ho argumenty donutí pochybovat o jeho vlastní existenci.
+**Víra měnící fyzikální realitu v přímém přenosu:** V Sigilu platí, že čemu člověk dostatečně silně věří, to se stane skutečností. Pokud Bezejmenný v rozhovorech opakovaně zalže, že zná muže jménem Adahn, samotná síla jeho lži způsobí, že se v hospodě zhmotní skutečný živý muž jménem Adahn, který je zmatený z toho, kde se vzal. V souboji s Triasem či Transcendentním pak může hrdina nepřítele doslova vymazat ze světa tím, že ho argumenty donutí pochybovat o jeho vlastní existenci.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 

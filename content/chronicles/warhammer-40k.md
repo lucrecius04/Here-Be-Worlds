@@ -122,7 +122,7 @@ Když o chvíli později vstoupil do sálu Císař, našel Hora stát nad zohave
 
 V té chvíli do trůnního sálu vstoupil osamělý voják (v mýtech známý jako Ollanius Pius) a postavil se mezi poloboha Hora a umírajícího Císaře. Horus se jen zasmál a jediným pohledem člověka vymazal z existence. Teprve tehdy, když Císař viděl tuto bezmeznou krutost vůči obyčejnému člověku, kterého měl Horus chránit, pochopil, že jeho syn je definitivně pryč.
 
-Císař sebral poslední zbytky své božské síly a vystřelil paprsek čisté energie, který Hora nejen zabil, ale doslova vymazal jeho duši z vesmíru, aby ho Bohové Chaosu už nikdy nemohli oživit. V poslední vteřině před smrtí z Hora vyprchala mlha Chaosu, v očích se mu zalesklo poznání toho, co provedl, a zhebnul v slzách.
+Císař sebral poslední zbytky své božské síly a vystřelil paprsek čisté energie, který Hora nejen zabil, ale doslova vymazal jeho duši z vesmíru, aby ho Bohové Chaosu už nikdy nemohli oživit. V poslední vteřině před smrtí z Hora vyprchala mlha Chaosu, v očích se mu zalesklo poznání toho, co provedl, a zhebnul ve slzách.
 
 Rogal Dorn našel v sále už jen mračna popela a umírající, zmrzačené tělo svého otce. Odnesl Císaře zpět na Terru a dle jeho posledních zašeptaných pokynů ho navždy připojil k mechanismům Zlatého trůnu.
 

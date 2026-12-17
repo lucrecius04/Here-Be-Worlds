@@ -112,7 +112,7 @@ Zlom nastane, když se na bojišti střetne šestice mladých vojáků z obou zn
 
 V nekonečném koloběhu klonování se totiž Noah a Mio v předchozích životech potkali, zamilovali se do sebe a pokusili se Moebius svrhnout už nespočetněkrát. Pokaždé však zemřeli v náručí toho druhého, když Mio vypršel její desetiletý čas. Jedna z minulých verzí Noaha dokonce v zoufalství ze ztráty Mio podlehla svodům Zeda, přijala nesmrtelnost a stala se konzulem N. Tento muž ve zlaté masce zradil své vlastní potomky i město svobodných lidí, jen aby mohl se svou oživenou Mio (konzulkou M) zůstat navždy v zamrzlém přítomném okamžiku.
 
-Současný Noah s Mio však v závěrečném střetu uvnitř Originu svodům věčnosti odolají, přijmou své stíny N a M zpět do svých duší a za pomoci osvobozených královen Melie a Niy zničí samotného Zeda, zhmotněný strach lidstva ze zítřka. S porážkou Moebia se zmrazený čas konečně rozběhne. Aby Origin mohl oba světy bezpečně přetvořit, musí se Aionios rozplynout a oba původní světy se od sebe opět oddělí. Noah z Kevesu a Mio z Agnu si vymění své flétny a v slzách se rozběhnou každý ke svému vzdalujícímu se světu s tichým slibem, že k sobě jednoho dne znovu najdou cestu.
+Současný Noah s Mio však v závěrečném střetu uvnitř Originu svodům věčnosti odolají, přijmou své stíny N a M zpět do svých duší a za pomoci osvobozených královen Melie a Niy zničí samotného Zeda, zhmotněný strach lidstva ze zítřka. S porážkou Moebia se zmrazený čas konečně rozběhne. Aby Origin mohl oba světy bezpečně přetvořit, musí se Aionios rozplynout a oba původní světy se od sebe opět oddělí. Noah z Kevesu a Mio z Agnu si vymění své flétny a ve slzách se rozběhnou každý ke svému vzdalujícímu se světu s tichým slibem, že k sobě jednoho dne znovu najdou cestu.
 
 ### Možné výklady
 
@@ -208,7 +208,7 @@ V současnosti (v roce 2026) stojí Monolith Soft, který se souběžně stal kl
 | Lidožrout a Čepeložrout (Flesh Eater / Blade Eater) | Dva druhy zakázaného splynutí ve 2. díle: Čepel, do níž byly implantovány lidské buňky, takže získala smrtelnost a stálou paměť (Jin, Nia), a člověk s voperovaným krystalem Čepele (Amalthus, Mikhail, Rex). |
 | Conduit (Zohar) | Prastarý, mnohorozměrný artefakt ve tvaru zlatého kříže objevený na Zemi, který slouží jako brána k nekonečné energii vyšších dimenzí. |
 | Plamenné hodiny (Flame Clock) | Velký kovový kotouč na přídi Ferronisu každé kolonie v Aioniosu (vojáci jej mohou zobrazit i ve své duhovce), který měří množství životní energie vysáté ze zabitých nepřátel. |
-| Návrat (Homecoming) | Posvátný obřad v Aioniosu, při němž voják, který přežil plných deset let války, předstoupí před královnu a za zvuku fléten se v zlatém světle rozplyne v prach. |
+| Návrat (Homecoming) | Posvátný obřad v Aioniosu, při němž voják, který přežil plných deset let války, předstoupí před královnu a za zvuku fléten se ve zlatém světle rozplyne v prach. |
 | Ouroboros a Interlink | Dávná síla vytvořená královnou Niou, která umožňuje dvojici vojáků z Kevesu a Agnu dočasně splynout v jednu neporazitelnou bytost mimo kontrolu Moebia. |
 | Telethia a Mlžná monstra (Fogbeasts) | Dva druhy apokalyptických stvůr: čistokrevní High Entia proměněni přívalem éteru v bezduché strážce Bionisu (Telethia) a přízračná monstra z trhlin mezi srážejícími se vesmíry (Fogbeasts). |
 

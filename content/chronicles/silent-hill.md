@@ -260,7 +260,7 @@ Největší mezerou v kánonu (zejména kolem Silent Hillu 2) je otázka skuteč
 
 **Práce s tichem, mlhou a šumem rádia (Akira Jamaoka):** Původně technické omezení výkonu prvního PlayStationu (který nedokázal vykreslit vzdálené budovy, a tak je autoři zahalili do mlhy a tmy) se stalo nejsilnějším vypravěčským prvkem. Hráč nevidí na pět metrů dopředu a přítomnost zla mu oznamuje pouze praskání statické elektřiny v kapesním rádiu a kovový industriální hluk.
 
-**Skrytý psychologický profil hráče (Neviditelné volby):** V Silent Hillu 2 neurčují konec hry žádné dialogové volby „A nebo B“. Hra v tichosti na pozadí sleduje chování hráče: zda si v inventáři opakovaně prohlížíte fotografii mrtvé Mary, zda v kapse zkoumáte ostří Angelina sebevražedného nože, zda chodíte s nízkým zdravím na pokraji smrti, nebo zda posloucháte celý monolog v chodbě až do konce.
+**Skrytý psychologický profil hráče (Neviditelné volby):** V Silent Hillu 2 neurčují konec hry žádné dialogové volby „A nebo B“. Hra v tichosti na pozadí sleduje chování hráče: zda si v inventáři opakovaně prohlíží fotografii mrtvé Mary, zda v kapse zkoumá ostří Angelina sebevražedného nože, zda chodí s nízkým zdravím na pokraji smrti, nebo zda poslouchá celý monolog v chodbě až do konce.
 
 **Proměna prostředí v Jiný svět (Rez a krev):** Zvuk sirény a oloupání stěn z běžné omítky na zrezivělé pletivo a krvácející rošty nad bezednou propastí slouží jako vizuální metafora přechodu z vědomého popírání (Mlha) do nejhlubšího podvědomí (Jiný svět).
 

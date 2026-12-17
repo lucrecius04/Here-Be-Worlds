@@ -119,7 +119,7 @@ Skutečné rozuzlení proto přichází skrze sny, paměť a spojení s bratrem 
 
 Když Melinoë na vrcholu Olympu definitivně rozmetá monstrum Týfóna a dole v Tartaru porazí Chrona naposledy, nepoužije zaklínadlo k jeho popravě. Místo toho Zagreus v minulosti vyhledá Chrona ve chvíli, kdy se teprve skládá z rozsekaných kusů a je slabý, a nabídne mu milost výměnou za to, že přestane ohrožovat rodinu. Tím se otevře celý alternativní život, který Chronos jako pán času spatří: desítky let, v nichž po svém probuzení na rodinu nezaútočil, ale smířil se se svými syny a díval se, jak vyrůstá jeho malá vnučka Melinoë.
 
-Když se Chronos probere na kolenou, svírá si hlavu v slzách. Ví, že tento láskyplný život se v jeho časové linii nikdy nestal, ale prožitek dědečkovské lásky k Melinoë je v jeho mysli tak živý a bolestný, že nedokáže ve své válce pokračovat. Chronos dobrovolně kapituluje, propouští Háda, Persefonu i Zagrea ze zmrazeného času a uvolňuje trůn.
+Když se Chronos probere na kolenou, svírá si hlavu ve slzách. Ví, že tento láskyplný život se v jeho časové linii nikdy nestal, ale prožitek dědečkovské lásky k Melinoë je v jeho mysli tak živý a bolestný, že nedokáže ve své válce pokračovat. Chronos dobrovolně kapituluje, propouští Háda, Persefonu i Zagrea ze zmrazeného času a uvolňuje trůn.
 
 Namísto návratu k pohodlnému životu princezny v paláci se však Melinoë rozhodne zůstat se svou učitelkou Hekaté na Rozcestí. Protože hrozba časových trhlin a dozvuků Chronovy války ve světě nadále přetrvává, přijímá Melinoë spolu s napraveným Chronem novou roli strážkyně nočních stezek: každou noc vyráží z Rozcestí opravovat předivo reality, aby bohové i konečně svobodní smrtelníci mohli klidně spát.
 
@@ -243,7 +243,7 @@ Největší mezerou celého univerza je skutečný úmysl tří Moir (Sudiček) 
 
 **Kontextuální prioritní databáze dialogů:** Hra obsahuje desítky tisíc namluvených replik a řídí je algoritmus. Pamatuje si každou zbraň, každého bosse, který Zagrea zabil, i každé požehnání v kapse. Postavy tak přirozeně komentují přesně to, co hráč před minutou zažil.
 
-**Hudební vyprávění (Audio-narrative):** Zpěv v podsvětí patří přímo postavám ve světě (Orfeus, Eurydika, v 2. díle trio mořských sirén Scylla and the Sirens, které během souboje zpívají rockovou píseň vysmívající se přímo Melinoë). Utichnutí kytary či bicích v písni přitom závisí na tom, kterou ze členek kapely v boji zrovna omráčíte.
+**Hudební vyprávění (Audio-narrative):** Zpěv v podsvětí patří přímo postavám ve světě (Orfeus, Eurydika, v 2. díle trio mořských sirén Scylla and the Sirens, které během souboje zpívají rockovou píseň vysmívající se přímo Melinoë). Utichnutí kytary či bicích v písni přitom závisí na tom, kterou ze členek kapely hráč v boji zrovna omráčí.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 

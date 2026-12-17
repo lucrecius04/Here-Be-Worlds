@@ -223,7 +223,7 @@ Prvotním hříchem sluneční soustavy (odhaleným v datadisku Echoes of the Ey
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Hlavní zvrat přichází na Sluneční stanici. První dvě třetiny hry žije hráč v klasickém hrdinském paradigmatu: věří, že slunce vybuchuje kvůli porouchané zbrani Nomaiů a že jeho úkolem je stroj vypnout a zachránit svět. Na stanici však zjistí, že zbraň nikdy nefungovala, slunce umírá přirozeným stářím a spolu s ním umírají i všechny ostatní hvězdy ve vesmíru. Tento zvrat v jediné vteřině mění žánr hry: z příběhu o záchraně světa se stane příběh o přijetí smrti (paliativní péči o vesmír), v němž smyčka není prokletím, které je třeba zlomit pro návrat domů, ale posledním darem času k dokončení cizího díla.
+Hlavní zvrat přichází na Sluneční stanici. První dvě třetiny hry žije hráč v klasickém hrdinském paradigmatu: věří, že slunce vybuchuje kvůli porouchané zbrani Nomaiů a že jeho úkolem je stroj vypnout a zachránit svět. Na stanici však zjistí, že zbraň nikdy nefungovala, slunce umírá přirozeným stářím a spolu s ním umírají i všechny ostatní hvězdy ve vesmíru. Tento zvrat v jediné vteřině mění žánr hry: příběh o záchraně světa se mění v příběh o přijetí smrti (paliativní péči o vesmír), v němž smyčka není prokletím, které je třeba zlomit pro návrat domů, ale posledním darem času k dokončení cizího díla.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 

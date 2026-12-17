@@ -109,7 +109,7 @@ V hlubinách stanice Theta objeví Simon záznamy o vlně sebevražd, která ot�
 
 Simon sestoupí do černočerné propasti, kde v absolutní tmě bloudí zmutované hlubokomořské ryby, a v lůně stanice Alfa najde tepající, nádorovité srdce samotné WAU (které se může rozhodnout otrávit čistým gelem, ačkoliv tím na Zemi už nikoho nezachrání). Pak dorazí se zbytkem Archy na konečnou odpalovací stanici Phi.
 
-Zde leží obří vesmírné dělo Omega. Simon vloží kufřík s Archou do projektilu, posadí se do odpalovacího křesla a připojí čip s Catherine k řídicímu pultu. Plán je prostý: Catherine na poslední vteřinu naskenuje jejich obě mysli přímo do letící Archy a vzápětí zmáčkne tlačítko výstřelu, takže se oba probudí v slunečném digitálním ráji mezi hvězdami.
+Zde leží obří vesmírné dělo Omega. Simon vloží kufřík s Archou do projektilu, posadí se do odpalovacího křesla a připojí čip s Catherine k řídicímu pultu. Plán je prostý: Catherine na poslední vteřinu naskenuje jejich obě mysli přímo do letící Archy a vzápětí zmáčkne tlačítko výstřelu, takže se oba probudí ve slunečném digitálním ráji mezi hvězdami.
 
 Odpočet běží. Skener bzučí. Projektil s Archou je v ohlušujícím dunění vystřelen hlavní děla vzhůru skrze kilometry vody k obloze. Záblesk.
 
@@ -260,7 +260,7 @@ Největší filozofickou mezerou, kolem níž komunita vede spory už deset let,
 
 **Tupost hlavního hrdiny (Simonova nechápavost v závěru):** Catherine mu princip kopírování mozků na stanici Omicron polopaticky vysvětlila a Simon sám viděl svého předchozího dvojníka sedět ve vedlejším křesle. Přesto je v závěru hry při odpálení satelitu ARK náhle šokován a zuřivě křičí na Catherine, proč „zůstal na křesle a nebyl přenesen do Archy“. Mnoha hráčům, kteří princip kopírování pochopili o pět hodin dříve, připadala tato Simonova slepota (či extrémní psychologické vytěsnění) až příliš naivní.
 
-**Absence mechanických větvení příběhu:** Navzdory tomu, že hra předkládá hráči jedny z nejtěžších morálních dilemat v dějinách média (zda zabít Robin Bassovou, zda ušetřit Simona-2, zda otrávit srdce WAU), ani jedno z těchto rozhodnutí nezmění jediné slovo v závěrečné scéně. V pojetí autorů totiž SOMA netestuje, jak změníte svět, ale jak se díváte sami na sebe v zrcadle, když už svět změnit nelze.
+**Absence mechanických větvení příběhu:** Navzdory tomu, že hra předkládá hráči jedny z nejtěžších morálních dilemat v dějinách média (zda zabít Robin Bassovou, zda ušetřit Simona-2, zda otrávit srdce WAU), ani jedno z těchto rozhodnutí nezmění jediné slovo v závěrečné scéně. V pojetí autorů totiž SOMA netestuje, jak hráč změní svět, ale jak se dívá sám na sebe v zrcadle, když už svět změnit nelze.
 
 ## Zdroje a literatura
 

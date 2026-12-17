@@ -277,7 +277,7 @@ Dnes je dědictví Revacholu roztříštěno do několika proudů. Původní spo
 | Jean Vicquemare | Důstojník 41. okrsku a Harryho stálý parťák, který do Martinaise přijíždí zhodnotit Harryho stav. |
 | Judit Minot | Důstojnice 41. okrsku, která jako jedna z mála projevuje vůči Harrymu trpělivost a starostlivost. |
 | Cuno (Kuuno de Ruyter) | Dvanáctiletý agresivní chlapec závislý na drogách, žijící v rozpadlém činžáku s umírajícím násilnickým otcem. |
-| Cunoesse | Děsivá, divoká dívka s temnou minulostí, která se skrývá za plotem u Cuna a podněcuje ho k krutosti. |
+| Cunoesse | Děsivá, divoká dívka s temnou minulostí, která se skrývá za plotem u Cuna a podněcuje ho ke krutosti. |
 | Garte | Unavený a sarkastický správce hostince Whirling-in-Rags a několika dalších podniků v okolí. |
 | Lena | Laskavá žena na invalidním vozíku, manželka kryptozoologa Morella, která věří v existenci neviděných tvorů. |
 | Raoul Kortenaer | Lelyho nevlastní bratr, sadistický žoldnéř, který vede útok během Tribunálu před hostincem. |

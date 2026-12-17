@@ -240,7 +240,7 @@ Největší mezerou v kánonu Devátého světa (navrženého Montem Cookem) je 
 
 ## 5. Hlavní nástroje vyprávění
 
-**Systém pěti Proudů (The Tides) místo tradiční morálky:** Hra nahrazuje dobro a zlo pěti neviditelnými silami lidského odkazu, označenými barvami. Jsou to Modrý (moudrost, mystika), Červený (vášeň, krev, okamžitý čin), Indigový (spravedlnost, kompromis, větší dobro za každou cenu), Zlatý (soucit, sebeoběť, empatie) a Stříbrný (sláva, pýcha, touha po moci a památníku). Hráč netuší, jakou barvu která odpověď nese. Proudy tiše měří, proč jednáte, nikoliv jen co děláte, a určují, jaké posmrtné dědictví za sebou zanecháte.
+**Systém pěti Proudů (The Tides) místo tradiční morálky:** Hra nahrazuje dobro a zlo pěti neviditelnými silami lidského odkazu, označenými barvami. Jsou to Modrý (moudrost, mystika), Červený (vášeň, krev, okamžitý čin), Indigový (spravedlnost, kompromis, větší dobro za každou cenu), Zlatý (soucit, sebeoběť, empatie) a Stříbrný (sláva, pýcha, touha po moci a památníku). Hráč netuší, jakou barvu která odpověď nese. Proudy tiše měří, proč hráč jedná, nikoliv jen co dělá, a určují, jaké posmrtné dědictví za sebou zanechá.
 
 **Krize (Crises) jako přeměna souboje v dialog a hádanku:** Protože čisté souboje v původním Planescape: Torment patřily k nejslabším místům, v Numeneře probíhá celá hra v necelé dvacítce ručně navržených tahových Krizí. V drtivé většině z nich hráč vůbec nemusí vytáhnout zbraň: uprostřed tahového boje může přemlouvat nepřátele, zapínat prastaré stroje v místnosti, hackovat terminály nebo se krýt a ukrást předmět bez jediného zabití.
 

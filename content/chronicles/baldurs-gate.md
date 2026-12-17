@@ -154,7 +154,7 @@ KNIHA ŠESTÁ
 
 A tím se dostáváme k událostem Baldur's Gate 3, kde se všechny tři prastaré nitky z našeho prologu (Mozkožrouti, Karsova koruna z Netherilu a Mrtvá trojice) splétají do jednoho uzlu.
 
-Bohové Mrtvé trojice (Bane, Myrkul a Bhaal) se po svém návratu rozhodli pro nejodvážnější tah v dějinách. Bohové totiž potřebují ke své moci duše věřících; pokud ale někoho proměníte v Mozkožrouta, jeho apoštolská duše zmizí, takže ostatní bohové přijdou o své ovečky. Mrtvá trojice proto vybrala své tři šampiony, Vyvolené:
+Bohové Mrtvé trojice (Bane, Myrkul a Bhaal) se po svém návratu rozhodli pro nejodvážnější tah v dějinách. Bohové totiž potřebují ke své moci duše věřících; pokud se ale z někoho stane Mozkožrout, jeho apoštolská duše zmizí, takže ostatní bohové přijdou o své ovečky. Mrtvá trojice proto vybrala své tři šampiony, Vyvolené:
 
 Enver Gortash (Vyvolený Banea, boha tyranie): bystrý politik a vynálezce v Baldur's Gate, který z pekelného kovu sestrojil nezničitelné mechanické strážce (Ocelovou hlídku / Steel Watch).
 
@@ -164,7 +164,7 @@ Temné nutkání / The Dark Urge (původní Vyvolený Bhaala): bytost, kterou Bh
 
 Tito tři Vyvolení společně pronikli do Pekla do trezoru arcďábla Mefistofela, ukradli prastarou Karsovu korunu z padlého Netherilu a nasadili ji přímo na Starší mozek (Elder Brain) Mozkožroutů ukrytý pod Moonrise Towers!
 
-Podvod jménem „Absolutno“: Díky Karsově koruně a třem Netherilským kamenům v rukou Gortashe, Ketherica a Orin získali tito tři smrtelníci plnou kontrolu nad Starším mozkem. Pomocí netherilské magie upravili parazitické pulce Mozkožroutů: když teď někomu vložíte pulce do oka, oběť se nepromění okamžitě v monstrum. Místo toho začne v hlavě slyšet božský hlas Staršího mozku, kterému říká Absolutno (The Absolute), a stane se fanaticky poslušným pěšákem Kultu Absolutna. Až armáda kultistů potáhne na Baldur's Gate, Gortash vystoupí jako „zachránce“ města se svou Ocelovou hlídkou, nechá se jmenovat absolutním vládcem a ovládne celé Mečové pobřeží.
+Podvod jménem „Absolutno“: Díky Karsově koruně a třem Netherilským kamenům v rukou Gortashe, Ketherica a Orin získali tito tři smrtelníci plnou kontrolu nad Starším mozkem. Pomocí netherilské magie upravili parazitické pulce Mozkožroutů: když teď někdo dostane pulce do oka, nepromění se okamžitě v monstrum. Místo toho začne v hlavě slyšet božský hlas Staršího mozku, kterému říká Absolutno (The Absolute), a stane se fanaticky poslušným pěšákem Kultu Absolutna. Až armáda kultistů potáhne na Baldur's Gate, Gortash vystoupí jako „zachránce“ města se svou Ocelovou hlídkou, nechá se jmenovat absolutním vládcem a ovládne celé Mečové pobřeží.
 
 ![Schéma 3: Jak funguje spiknutí Absolutna](/chronicles/baldurs-gate/fig_absolutno.png)
 

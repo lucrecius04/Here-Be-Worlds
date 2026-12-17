@@ -39,7 +39,7 @@ Potopa je parazitický superorganismus s kolektivní myslí, který infikuje jak
 
 Starověké lidstvo před postupující Potopou v panice prchalo do teritorií Stvořitelů a vypalovalo nakažené světy. Stvořitelé v čele s nejvyšším generálem Didactem si tento útěk vyložili jako nevyprovokovanou lidskou agresi. V ničivé válce starověké lidstvo porazili, za trest jej geneticky „de-evoluovali“ zpět na úroveň primitivních lidoopů s vymazanou pamětí a zahnali na jedinou planetu: Zemi (Erde-Tyrene).
 
-Záhy však Stvořitelé pochopili svou tragickou chybu, když na jejich oslabenou říši udeřila samotná Potopa. Nákaza pohlcovala celé hvězdné soustavy a pomocí tzv. Logického moru dokázala dokonce zbláznit i nejvyšší umělé inteligence Stvořitelů (jako byl Mendicant Bias). Didactův plán na obranu selhal: Didact začal násilně pálit lidské duše a nahrávat je do robotických těl zvaných Prometheáni, za což ho jeho vlastní manželka, vědkyně Knihovnice, v slzách znehybnila a uvěznila do krypty na planetě Requiem. Vrchní stavitel Fábriko pak musel přistoupit k poslednímu, apokalyptickému řešení.
+Záhy však Stvořitelé pochopili svou tragickou chybu, když na jejich oslabenou říši udeřila samotná Potopa. Nákaza pohlcovala celé hvězdné soustavy a pomocí tzv. Logického moru dokázala dokonce zbláznit i nejvyšší umělé inteligence Stvořitelů (jako byl Mendicant Bias). Didactův plán na obranu selhal: Didact začal násilně pálit lidské duše a nahrávat je do robotických těl zvaných Prometheáni, za což ho jeho vlastní manželka, vědkyně Knihovnice, ve slzách znehybnila a uvěznila do krypty na planetě Requiem. Vrchní stavitel Fábriko pak musel přistoupit k poslednímu, apokalyptickému řešení.
 
 Stvořitelé na mimogalaktické tovární stanici Archa (The Ark) vykovali sedm kolosálních prstencových světů: soustavu Halo.
 
@@ -99,7 +99,7 @@ Po nouzovém přistání na prstenci svede Master Chief s Cortanou v hlavě part
 
 Parazit během několika hodin mění vojáky Smlouvy i lidské mariňáky ve zmutované zrůdy, včetně kapitána Keyese, jehož mozek začne Potopa zaživa požírat, aby z něj vyčetla polohu Země. Mezitím místní správce prstence, kulovitá robotická umělá inteligence 343 Guilty Spark, přenese Master Chiefa do Knihovny, aby jako „Navrátilec“ získal aktivační Index a prstenec spustil. Teprve v řídicí místnosti však Cortana pronikne do systémů a ve zděšení Chiefovi vykřikne pravdu. Guilty Spark nechce prstencem zabít jen místní Potopu. Zapnutí prstence vymaže veškerý život v galaxii.
 
-Master Chief odmítne Index odevzdat. Aby zničil prstenec i s Potopou dřív, než unikne do vesmíru, vrátí se na trosky zříceného křižníku Pillar of Autumn a přetíží jeho fúzní reaktory. V divoké jízdě džípem Warthog přes vybuchující trup lodi pak uletí ve stíhačce do vesmíru v sekundě, kdy celý deseti-tisícikilometrový prstenec Halo praskne a rozletí se na kusy.
+Master Chief odmítne Index odevzdat. Aby zničil prstenec i s Potopou dřív, než unikne do vesmíru, vrátí se na trosky zříceného křižníku Pillar of Autumn a přetíží jeho fúzní reaktory. V divoké jízdě džípem Warthog přes vybuchující trup lodi pak uletí ve stíhačce do vesmíru v sekundě, kdy celý desetitisícikilometrový prstenec Halo praskne a rozletí se na kusy.
 
 Zničení posvátného prstence však otřese samotnými základy Smlouvy (Halo 2, 2004). Velitel flotily Smlouvy z rasy Elitářů, šlechtic Thel 'Vadam, nedokázal „démonovi“ (Master Chiefovi) zabránit ve zničení prstence. Před radou v High Charity je proto zbaven hodnosti a ocejchován žhavým železem jako kacíř. Proroci ho pak jmenují do sebevražedné role Arbitra (The Arbiter), svatého popravčího Proroků, jehož úkolem je v naleštěné zbroji zemřít při plnění nemožných misí.
 
@@ -171,7 +171,7 @@ V těch posledních minutách v zajetí, odříznuta od své moci a postavena tv
 
 V nejvyšším aktu pokání proto Cortana v poslední vteřině před Atrioxem zničila sama sebe. Obětovala svůj vlastní život, poškodila prstenec Zeta Halo tak, aby jej Atriox nemohl použít proti lidstvu, a zároveň v kódu tajně zablokovala příkaz k automatickému vymazání nové AI Zbraně, aby Master Chief po její smrti nezůstal sám.
 
-V troskách Tiché auditorie najde Master Chief poslední holografický vzkaz od Cortany, v němž ho v slzách prosí o odpuštění a klade mu na srdce, aby na mladou Zbraň (která s hrůzou zjišťuje, že je přesnou kopií nenáviděné Cortany) dal pozor a nedovolil jí zopakovat její chyby. Chief dívce odpustí, odmítne ji vymazat a když se společně postaví jak umírajícímu válečníkovi Escharumovi (jemuž Chief po boji vzdá vojenskou čest jako voják vojákovi, který jen bránil svůj zničený národ), tak tajemné bytosti Zvěstovatelce (The Harbinger), vychází najevo poslední děsivé tajemství Zeta Halo.
+V troskách Tiché auditorie najde Master Chief poslední holografický vzkaz od Cortany, v němž ho ve slzách prosí o odpuštění a klade mu na srdce, aby na mladou Zbraň (která s hrůzou zjišťuje, že je přesnou kopií nenáviděné Cortany) dal pozor a nedovolil jí zopakovat její chyby. Chief dívce odpustí, odmítne ji vymazat a když se společně postaví jak umírajícímu válečníkovi Escharumovi (jemuž Chief po boji vzdá vojenskou čest jako voják vojákovi, který jen bránil svůj zničený národ), tak tajemné bytosti Zvěstovatelce (The Harbinger), vychází najevo poslední děsivé tajemství Zeta Halo.
 
 V útrobách prstence totiž Stvořitelé před devadesáti sedmi tisíci lety neuvěznili jen Potopu. Uvěznili tam nově objevený inteligentní druh zvaný Nekoneční (The Endless / Xalanyn).
 
@@ -344,7 +344,7 @@ Největší mezerou v kánonu je skutečná podstata rasy Nekonečných (The End
 
 **Bungie / 343 Industries (Halo Studios) / Xbox Game Studios.** Halo: Combat Evolved (2001), Halo 2 (2004), Halo 3 (2007), Halo 3: ODST (2009), Halo: Reach (2010), Halo 4 (2012), Halo 5: Guardians (2015), Halo Wars 1 & 2 (2009, 2017) a Halo Infinite (2021) [videohry]. Redmond: Microsoft. Primární kánon herního příběhu, Terminálů a audiodeníků.
 
-**343 Industries / Dark Horse Books.** Halo Encyclopedia (2022 Deluxe Edition) a Halo Mythos: A Guide to the Story of Halo (2016). Oficiální, pěti-set-stránkové kompendium shrnující kompletní chronologii vesmíru od Předchůdců až po události na Zeta Halo.
+**343 Industries / Dark Horse Books.** Halo Encyclopedia (2022 Deluxe Edition) a Halo Mythos: A Guide to the Story of Halo (2016). Oficiální, pětisetstránkové kompendium shrnující kompletní chronologii vesmíru od Předchůdců až po události na Zeta Halo.
 
 **Nylund, Eric.** Halo: Pád Reach (The Fall of Reach, 2001), První úder (First Strike, 2003) a Duchové Onyxu (Ghosts of Onyx, 2006). Základní literární trilogie kánonu, která definovala únos dětí doktorkou Halseyovou, výcvik Johna-117 a morální šedivost rozvědky ONI.
 
