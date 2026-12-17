@@ -140,7 +140,7 @@ V pozadí této tabulky pracují tři odlišné modely správy minulosti, které
 
 **Kronika rozbitá do protichůdných hlasů.** Elder Scrolls a Dragon Age berou hráčům jistotu jednoho vypravěče a přecházejí k tomu, čemu Doležel říká stupňovitá autentizace: co tvrdí knihy, církevní spisy i sám Varric, zůstává ve virtuální doméně nepotvrzených verzí. Tady žije [řízená mezera](/anatomie-herniho-lore/#rizena-mezera): zmizení Dwemerů, existence Stvořitele, dva vymazaní Primarchové nebo skutečný vrah v Tassingu. Svět vám dá dost stop k přemýšlení, ale odmítne vynést definitivní rozsudek za vás.
 
-**Zápis přepisovaný hráčem.** Pentiment, a v kosmickém měřítku i Vězeň v Elder Scrolls, obrací tok autority. Hráč tu nezůstává jen cestovatelem Pausaniem, o němž píše Assmannová, tedy badatelem procházejícím zpustlé stopy minulosti. Ve chvíli, kdy Magdalene míchá barvy na radniční fresku nebo kdy Vězeň vystoupí z předurčení Svitků, přebírá sám odpovědnost za to, jakou verzi minulosti svět ponese dál.
+**Zápis přepisovaný hráčem.** Pentiment (a v kosmickém měřítku i Vězeň v Elder Scrolls) obrací tok autority. Hráč tu nezůstává jen cestovatelem Pausaniem, o němž píše Assmannová, tedy badatelem procházejícím zpustlé stopy minulosti. Ve chvíli, kdy Magdalene míchá barvy na radniční fresku nebo kdy Vězeň vystoupí z předurčení Svitků, přebírá sám odpovědnost za to, jakou verzi minulosti svět ponese dál.
 
 > **Na stránce světa**
 >

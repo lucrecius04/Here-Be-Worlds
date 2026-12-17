@@ -127,7 +127,7 @@ Když všech pět světů položíme vedle sebe, ukáže se, že „hlasy mrtvý
 
 **Svědectví proti živé lži.** V BioShocku nahrávky slouží k rozbití klamu, který řídí přítomnost. Český literární teoretik Lubomír Doležel v knize *Heterocosmica* (1998) rozlišuje mezi tím, co text potvrdí jako fakt světa (**autentizace**), a tím, co patří pouze do řeči a představ postav (**virtuální doména**). BioShock s tímto rozdílem mistrně pracuje: Atlasův hlas v rádiu si hráč přirozeně splete s autoritativním vypravěčem hry, zatímco rozházené pásky mrtvých postupně skládají důkazy, které jeho verzi rozbijí.
 
-**Záznam povýšený na osobu.** SOMA, a v biologické podobě také Megamycete v Resident Evil, ruší bezpečnou hranici mezi archivem a člověkem. Záznam tu už není věcí uloženou v Bachelardově šuplíku; sám trpí, prosí nebo věří, že má ruce a nohy. Člověk, který archivy čte, už nestojí nad nimi jako badatel, protože v zrcadle zjišťuje, že sám je jedním z nich.
+**Záznam povýšený na osobu.** SOMA (a v biologické podobě také Megamycete v Resident Evil) ruší bezpečnou hranici mezi archivem a člověkem. Záznam tu už není věcí uloženou v Bachelardově šuplíku; sám trpí, prosí nebo věří, že má ruce a nohy. Člověk, který archivy čte, už nestojí nad nimi jako badatel, protože v zrcadle zjišťuje, že sám je jedním z nich.
 
 **Pochodeň předaná přes propast.** Horizon a Outer Wilds naplňují v našem čtení pojem, který literární kritik John Clute v *Encyklopedii fantasy* (1997) nazval **instaurační fantasy** (*instauration fantasy*): příběh o nahrazení falešného obrazu světa pravým, který však nepřináší snadnou útěchu, protože obnovu je třeba se naučit, ne ji dostat darem.
 

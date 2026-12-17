@@ -49,7 +49,7 @@ V eseji *Válka, kterou nikdo nevyhraje* jsme už rozebrali lež Neviditelných 
 >
 > Největší napětí světa Metra leží podle výkladového oddílu kroniky v rozkolu mezi knihou a hrou. V románu *Metro 2035* se Arťom po zničení rušičky vrátí do stanic a křičí pravdu, že venku žije svět a lidé mohou odejít na svobodu. Zmanipulovaní obyvatelé mu však odmítnou uvěřit, zbijí ho jako zrádce a raději zůstanou ve svých známých, špinavých klecích; Arťom s Annou odjíždějí pryč sami. Hra *Metro Exodus* tuto beznaděj zmírní a postaví proti nehybnému podzemí pojízdný domov: parní lokomotivu Aurora, která posádku po roční pouti doveze až k čistému Bajkalskému jezeru.
 
-Metro tak ukazuje první způsob, jak útočiště ztvrdne ve vězení: strach z vnějšku promění obranu v zvyk, až si vězni nakonec hlídají zamčené dveře sami.
+Metro tak ukazuje první způsob, jak útočiště ztvrdne ve vězení: strach z vnějšku promění obranu ve zvyk, až si vězni nakonec hlídají zamčené dveře sami.
 
 ### Resident Evil: sídlo postavené jako past
 
@@ -69,7 +69,7 @@ O devatenáct let později v ději série, roku 2017 v *Resident Evil 7: Biohaza
 
 V Inscryption se dům zavře dřív, než vůbec začnete hrát. Úvodní nabídka neexistující videohry má zašedlé, mrtvé tlačítko „Nová hra“; jedinou cestou je vstoupit do cizího uloženého souboru. Ze tmy dřevěné chaty se nad hrubým stolem vynoří dvojice svítících očí a karta hranostaje na plátně zašeptá: „Udělej chybu. Musíme se odsud dostat.“
 
-Leshyho fotoaparát a karty smrti z předchozích vyzývatelů už rozebraly eseje *Hra ví, že ji hraješ* a *Smích nad propastí*. V tomto putování nás zajímá samotná chata jako úniková místnost a to, koho v ní její pán zamkl. Dříve než hráč spustil hru, vládl světu na disketě křehký řád čtyř Písařů: Leshyho (Písaře šelem), Grimory (Písařky mrtvých), Magnificuse (Písaře mágů) a robota P03 (Písaře technologie). Leshy však provedl převrat, přetvořil celý herní svět ve svou temnou srubovou chatu a své tři sourozence uvěznil do podoby tří mluvících karet ve vašem balíčku: Hranostaje, Smraďocha a Zakrslého vlka.
+Leshyho fotoaparát a karty smrti z předchozích vyzývatelů už rozebraly eseje *Hra ví, že ji hraješ* a *Smích nad propastí*. V tomto putování nás zajímá samotná chata jako úniková místnost a to, koho v ní její pán zamkl. Dříve než hráč spustil hru, vládl světu na disketě křehký řád čtyř Písařů: Leshyho (Písaře šelem), Grimory (Písařky mrtvých), Magnificuse (Písaře mágů) a robota P03 (Písaře technologie). Leshy však provedl převrat, přetvořil celý herní svět ve svou temnou srubovou chatu a své tři sourozence uvěznil do podoby tří mluvících karet v hráčově balíčku: Hranostaje, Smraďocha a Zakrslého vlka.
 
 Chata je tak vrstveným vězením: vy jste zavřeni za stolem v místnosti plné skříněk, zámků a hádanek, ale i vaši jediní spojenci jsou zamčeni v papíru. Ven z chaty nevedou dveře do lesa. Jedinou cestou ven je vypáčit ze skříněk roli náhradního filmu, porazit Leshyho a zmocnit se tlačítka „Nová hra“. Bachelard napsal, že zámek a zavřená schránka drží tajemství a že v zavřené truhličce je vždy víc než v otevřené. Inscryption z toho dělá krutou lekci. Čím dychtivěji otevíráte skříňky v chatě, tím horší svět vypouštíte ven.
 
@@ -99,7 +99,7 @@ Když po incidentu v laboratořích Black Mesa zaplavily Zemi portálové bouře
 
 Město 17 čteme v atlasu jako téměř učebnicové Foucaultovo karcerální město. Obyvatelé v jednotných modrých kombinézách procházejí nádražími pod obušky Civilní ochrany, šeptají si, že z kohoutkové vody ztrácejí paměť, a z každého koutu k nim promlouvá Breen na obřích obrazovkách s klidnou pseudovědeckou řečí o nezbytnosti kolaborace. Nad střechami se tyčí do mraků Citadela, svislá věž Panoptikonu, kterou je vidět z každé ulice, i když občané nevidí dovnitř. A nad celým prostorem leží ještě hlubší zámek než zdi: Potlačovací pole, které po téměř dvacet let brání vývoji lidského embrya. Dětská hřiště zejí prázdnotou; vězení tu neuzavírá jen pohyb prostorem, ale samotný čas příštích generací.
 
-Kdo se pokusí najít útočiště mimo očíslovaný sektor, narazí na výstrahu. Hornické městečko Ravenholm sloužilo uprchlíkům jako skrýš, dokud jej Combine nezasypal dělostřeleckými granáty s krabohlavy a neproměnil je v mrtvou past, kde přežil jen kněz otec Grigori. Pro neposlušné pak na pobřeží stojí věznice Nova Prospekt, továrna, v níž Combine tělesně přeměňuje lidi ve vojáky Overwatch a zmrzačené dělníky Slídily. Foucaultova „poslušná těla“ tu už nevznikají drezurou a rozvrhem, ale chirurgickým řezem na výrobní lince.
+Kdo se pokusí najít útočiště mimo očíslovaný sektor, narazí na výstrahu. Hornické městečko Ravenholm sloužilo uprchlíkům jako skrýš, dokud jej Combine nezasypal dělostřeleckými granáty s krabohlavy a neproměnil je v mrtvou past, kde přežil jen kněz otec Grigori. Pro neposlušné pak na pobřeží stojí věznice Nova Prospekt: továrna, v níž Combine tělesně přeměňuje lidi ve vojáky Overwatch a zmrzačené dělníky Slídily. Foucaultova „poslušná těla“ tu už nevznikají drezurou a rozvrhem, ale chirurgickým řezem na výrobní lince.
 
 > **Spoiler · Klec pro věznitele a bezčasá stáze**
 >
