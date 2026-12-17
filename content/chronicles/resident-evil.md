@@ -254,7 +254,7 @@ Největší mezerou v kánonu je skutečná identita, původ a cíle Ady Wongov�
 
 **Dvojí perspektiva průchodu (Scénáře A / B a Zapping systém):** Zejména v původním druhém díle (1998) vyprávěla hra jeden příběh ze dvou zrcadlových úhlů pohledu (Leon a Claire). To, co hráč v prvním průchodu vzal ze skříňky nebo kterého bosse zabil, v druhém průchodu za druhou postavu přímo změnilo stav chodeb a dialogů.
 
-**Videokazety nalezených záznamů (RE 7):** V sedmém díle posouvá příběh kupředu nacházení starých VHS kazet. Když kazetu vložíte do přehrávače, nepřehraje se jen pasivní film, ale vy sami v kůži kameramana předchozí oběti interaktivně odehrajete její poslední minuty před smrtí, což vám v přítomnosti odhalí skryté pasti v téže místnosti.
+**Videokazety nalezených záznamů (RE 7):** V sedmém díle posouvá příběh kupředu nacházení starých VHS kazet. Když hráč kazetu vloží do přehrávače, nepřehraje se jen pasivní film, ale on sám v kůži kameramana předchozí oběti interaktivně odehraje její poslední minuty před smrtí, což mu v přítomnosti odhalí skryté pasti v téže místnosti.
 
 ## 6. Co na vyprávění kritici a hráči vytýkají
 

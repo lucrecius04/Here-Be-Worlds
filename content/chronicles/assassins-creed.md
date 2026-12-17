@@ -41,7 +41,7 @@ Když sluneční bouře kolem roku 75 000 př. n. l. udeřila, spálila civiliza
 
 ### Možné výklady
 
-Nejgeniálnějším prvkem panteonu Isu je mechanismus sedmé metody záchrany, který plně odhalily díly Valhalla a Mirage. Zatímco vědkyně Minerva se s koncem smířila a zanechala v chrámech jen holografická varování pro budoucnost, bezohledný vládce severských Isu Ódin (Havi) a zrádný Loki spolu se skupinou svých věrných použili zakázaný stroj Yggdrasil. Tento stroj nahrál jejich kompletní vědomí a genetický kód do lidského genofondu jako spící virus. Tisíce let po katastrofě se tak tito Isu rodí v běžných lidských tělech jako tzv. reinkarnace (podobně jako Mudrcové, v nichž se znovu rodí Junonin manžel Aita). Zpočátku žijí jako obyčejní lidé, ale v dospělosti se v jejich hlavě začnou probouzet vzpomínky původního boha, které se začnou prát s jejich lidskou duší o kontrolu nad tělem.
+Nejvíc o panteonu Isu prozrazuje mechanismus sedmé metody záchrany, který plně odhalily díly Valhalla a Mirage. Zatímco vědkyně Minerva se s koncem smířila a zanechala v chrámech jen holografická varování pro budoucnost, bezohledný vládce severských Isu Ódin (Havi) a zrádný Loki spolu se skupinou svých věrných použili zakázaný stroj Yggdrasil. Tento stroj nahrál jejich kompletní vědomí a genetický kód do lidského genofondu jako spící virus. Tisíce let po katastrofě se tak tito Isu rodí v běžných lidských tělech jako tzv. reinkarnace (podobně jako Mudrcové, v nichž se znovu rodí Junonin manžel Aita). Zpočátku žijí jako obyčejní lidé, ale v dospělosti se v jejich hlavě začnou probouzet vzpomínky původního boha, které se začnou prát s jejich lidskou duší o kontrolu nad tělem.
 
 ČÁST PRVNÍ · KAPITOLA DRUHÁ
 
@@ -261,7 +261,7 @@ Největší současnou mezerou celého univerza je skutečný konečný plán vz
 
 ## 5. Hlavní nástroje vyprávění
 
-**Diegetizace veškerého herního rozhraní (Rámec Animu):** Assassin’s Creed je učebnicovým příkladem hry, kde žádný herní prvek není „jen hrou“. Ukazatel zdraví není zdraví, ale míra Synchronizace s pamětí předka; když zabijete nevinného civilistu, hra vám napíše, že „Ezio civilisty nezabíjel“, a rozpadne obraz. Načítací obrazovka je čekárnou procesoru Animu, neviditelné zdi na kraji mapy jsou místa, kam si předek v daném roce ještě nepamatoval cestu, a softwarové chyby (glitche) jsou vysvětleny jako poškozené sekvence DNA.
+**Diegetizace veškerého herního rozhraní (Rámec Animu):** Assassin’s Creed je učebnicovým příkladem hry, kde žádný herní prvek není „jen hrou“. Ukazatel zdraví není zdraví, ale míra Synchronizace s pamětí předka; když hráč zabije nevinného civilistu, hra mu napíše, že „Ezio civilisty nezabíjel“, a rozpadne obraz. Načítací obrazovka je čekárnou procesoru Animu, neviditelné zdi na kraji mapy jsou místa, kam si předek v daném roce ještě nepamatoval cestu, a softwarové chyby (glitche) jsou vysvětleny jako poškozené sekvence DNA.
 
 **Bílá komora zpovědi (Memory Corridor):** Okamžik po zavraždění každého hlavního templářského cíle, kdy okolní ulice zmizí v mlze Animu a asasín vede s umírající obětí tichý ideologický dialog mezi čtyřma očima. V těchto scénách se nejčastěji obrací morální perspektiva: umírající Templáři zde často předloží natolik racionální a lidské důvody pro své činy, že znejistí samotného vraha.
 

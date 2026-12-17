@@ -88,9 +88,9 @@ Ve Vodopádu velí Královské stráži Undyne, jednooká, vášnivá rybí vál
 
 Před vstupem do trůnního sálu krále Asgora musí každé dítě projít Poslední chodbou (Last Corridor), obří síní zalitou zlatým světlem zapadajícího slunce, kde na něj čeká kostlivec Sans. V tomto okamžiku proběhne slavný soud, který odhalí skutečný význam základních herních zkratek.
 
-Sans klidným hlasem vysvětlí, že celá desetiletí žil hráč v omylu: zkratka EXP neznamená Experience Points (body zkušeností), ale Execution Points (body poprav, krutý výčet toho, kolik živých bytostí jste zabili). A zkratka LV / LOVE neznamená lásku, ale Level of Violence (Úroveň násilí, měřítko toho, jak moc jste v sobě otupili soucit a jak snadno dokážete ubližovat druhým).
+Sans klidným hlasem vysvětlí, že jste celá desetiletí žili v omylu: zkratka EXP neznamená Experience Points (body zkušeností), ale Execution Points (body poprav, krutý výčet toho, kolik živých bytostí jste zabili). A zkratka LV / LOVE neznamená lásku, ale Level of Violence (Úroveň násilí, měřítko toho, jak moc jste v sobě otupili soucit a jak snadno dokážete ubližovat druhým).
 
-Pokud prošel hráč Podzemím jako běžný hráč RPG a občas někoho zabil (Neutrální cesta), střetne se v trůnním sále s králem Asgorem, unaveným, zlomeným otcem. Asgore během boje ani nedokáže zvednout zrak k vaší tváři a jako první v úvodu bitvy svým trojzubcem rozbije vaše tlačítko „Slitování“ (MERCY), protože věří, že si za vraždy šesti dětí žádné odpuštění nezaslouží. Když ho srazíte na kolena, ze země se vynoří Flowey, dorazí krále, ukradne šest lidských duší, přepíše samotný ukládací soubor hry a v groteskní fotomontážní podobě Omega Floweyho s vámi svede boj na pokraji pádu samotného programu, dokud se šest lidských duší uvnitř něj nevzbouří na vaši obranu.
+Pokud jste prošli Podzemím jako běžný hráč RPG a občas někoho zabili (Neutrální cesta), střetne se v trůnním sále s králem Asgorem, unaveným, zlomeným otcem. Asgore během boje ani nedokáže zvednout zrak k vaší tváři a jako první v úvodu bitvy svým trojzubcem rozbije vaše tlačítko „Slitování“ (MERCY), protože věří, že si za vraždy šesti dětí žádné odpuštění nezaslouží. Když ho srazíte na kolena, ze země se vynoří Flowey, dorazí krále, ukradne šest lidských duší, přepíše samotný ukládací soubor hry a v groteskní fotomontážní podobě Omega Floweyho s vámi svede boj na pokraji pádu samotného programu, dokud se šest lidských duší uvnitř něj nevzbouří na vaši obranu.
 
 Skutečné vykoupení a pravý konec hry (True Pacifist Route) však nastane pouze tehdy, pokud hráč nezabil jediného tvora (má 0 EXP a LV 1), spřátelil se s Papyrem, Undyne i Alphys a v hlubinách Pravé laboratoře odhalil pravdu o vzniku Floweyho a Slitků.
 
@@ -102,7 +102,7 @@ V ten moment vyjde najevo pravda, kterou hra celou dobu tajila: dítě v pruhova
 
 Vy hrajete za zcela jiné, osmé dítě, které má své vlastní jméno: Frisk. Asriel si ve své zaslepenosti a osamělosti celou dobu projektoval do Friska svého dávno mrtvého sourozence Charu. Když mu Frisk odpustí a naposledy ho obejme, promění se božský Asriel zpět v malého, plačícího kozlíka. Těsně předtím, než v sobě uvolní všechny duše a vrátí se do podoby bezcitné květiny, použije Asriel vypůjčenou moc k tomu, aby jedním úderem roztříštil Bariéru.
 
-Cesta na povrch je volná. Frisk a osvobozená monstra stoupají z hory Ebott vstříc skutečnému východu slunce a hráč, který hru vypne, dostane při příštím spuštění prosbu od samotného Floweyho: neresetujte prosím hru a nechte Friska a jeho přátele žít jejich šťastný život bez vašeho zasahování.
+Cesta na povrch je volná. Frisk a osvobozená monstra stoupají z hory Ebott vstříc skutečnému východu slunce a když hru vypnete, dostanete při příštím spuštění prosbu od samotného Floweyho: neresetujte prosím hru a nechte Friska a jeho přátele žít jejich šťastný život bez vašeho zasahování.
 
 ![Schéma 2: Tři cesty a jejich konce.](/chronicles/undertale/fig_cesty.png)
 
@@ -123,7 +123,7 @@ Svět se během této cesty promění v horor. Veselá hudba v oblastech se zpom
 
 Poslední hrází v Poslední chodbě zůstane líný kostlivec Sans. Sans ví, že i když vás zabije, vy si jednoduše nahrajete uloženou pozici a přijdete znovu, a proto celý život propadl nihilismu a lenosti. Nyní však zjistil, že na konci vaší cesty nečeká další reset, ale úplné a trvalé vymazání celého časoprostoru. V nejtěžším souboji celé hry proto Sans porušuje všechna pravidla tahového RPG. Uhýbá vašim úderům, útočí na vás přímo v menu, mění gravitaci a v posledním zoufalém pokusu prostě odmítne ukončit svůj vlastní tah, aby vás uvěznil ve věčném patu, dokud ve vyčerpání neusne a vy ho napodruhé konečně nezasáhnete.
 
-V trůnním sále pak Flowey sám dorazí krále Asgora, aby si u vás koupil přízeň, a postava bez zásahu hráče rozseká i k smrti vyděšeného Floweyho, který s pláčem prosí o život.
+V trůnním sále pak Flowey sám dorazí krále Asgora, aby si u vás koupil přízeň, a postava bez vašeho zásahu rozseká i k smrti vyděšeného Floweyho, který s pláčem prosí o život.
 
 A v následné černočerné prázdnotě předstoupí před obrazovku samotné Chara, ono první dítě v zeleném pruhovaném svetru, které jste na začátku hry pojmenovali svým jménem.
 
@@ -133,7 +133,7 @@ Bez ohledu na to, co odpovíte, Chara jedním drtivým sekem rozsekne samotné o
 
 ### Možné výklady
 
-Nejrozšířenější (byť hrou přímo nepotvrzená) teorie komunity, známá jako Narrachara (Chara jako vypravěč), mění pohled na postavu prvního dítěte. Chara totiž nepromlouvá k hráči jen na konci Genocidní cesty; jeho hlasem jsou psány veškeré bílé popisné texty v celé hře („Navzdory všemu jsi to pořád ty“, vtipné komentáře ke kaktusům i špagetám). Chara je jako duch připoutáno k Friskovi na všech cestách: pokud hrajete jako pacifista, roste spolu s vámi v laskavého, vtipného průvodce a pomáhá vám zachránit svého bratra Asriela; teprve když ho hráč nakrmí dvaceti úrovněmi násilí (LV 20), promění se v bezcitného démona. Zlo v Undertale tak nepochází z mrtvého dítěte, ale čistě z prstů hráče na klávesnici.
+Nejrozšířenější (byť hrou přímo nepotvrzená) teorie komunity, známá jako Narrachara (Chara jako vypravěč), mění pohled na postavu prvního dítěte. Chara totiž nepromlouvá k vám jen na konci Genocidní cesty; jeho hlasem jsou psány veškeré bílé popisné texty v celé hře („Navzdory všemu jsi to pořád ty“, vtipné komentáře ke kaktusům i špagetám). Chara je jako duch připoutáno k Friskovi na všech cestách: pokud hrajete jako pacifista, roste spolu s vámi v laskavého, vtipného průvodce a pomáhá vám zachránit svého bratra Asriela; teprve když ho nakrmíte dvaceti úrovněmi násilí (LV 20), promění se v bezcitného démona. Zlo v Undertale tak nepochází z mrtvého dítěte, ale čistě z vašich prstů na klávesnici.
 
 ## Epilog
 
@@ -223,7 +223,7 @@ Po bezplatném vydání prvních dvou kapitol v letech 2018 a 2021 vydal Toby Fo
 
 ## 1. Ústřední otázka světa
 
-Když vám fiktivní svět poskytne absolutní, božskou moc nad časem a nad životem a smrtí bezbranných bytostí bez jakýchkoliv reálných následků, rozhodnete se být laskaví, anebo svět vyvraždíte jen z chladné zvědavosti, abyste viděli všechen obsah, za který jste si zaplatili?
+Když fiktivní svět poskytne hráči absolutní, božskou moc nad časem a nad životem a smrtí bezbranných bytostí bez jakýchkoliv reálných následků, rozhodne se být laskavý, anebo svět vyvraždí jen z chladné zvědavosti, aby viděl všechen obsah, za který si zaplatil?
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
@@ -251,9 +251,9 @@ Největší a nejslavnější mezerou celého univerza Tobyho Foxe je postava do
 
 ## 5. Hlavní nástroje vyprávění
 
-**Diegetické uložení a nahrání pozice (Meta-mechanika času):** Ukládací hvězdičky ve světě nejsou neviditelnou pomůckou v menu, ale skutečným fyzikálním jevem uvnitř příběhu. Pokud vás Toriel omylem zabije a vy si nahrajete pozici, podívá se na vás s děsem v očích a zeptá se, zda jste právě neviděli ducha. Flowey si zase pamatuje, že jste v prvním průchodu zabili Toriel, pak jste dostali výčitky svědomí, nahráli pozici a ušetřili ji, a na místě se vám vysměje za vaše pokrytectví.
+**Diegetické uložení a nahrání pozice (Meta-mechanika času):** Ukládací hvězdičky ve světě nejsou neviditelnou pomůckou v menu, ale skutečným fyzikálním jevem uvnitř příběhu. Pokud Toriel hráče omylem zabije a on si nahraje pozici, podívá se na něj s děsem v očích a zeptá se, zda právě neviděl ducha. Flowey si zase pamatuje, že hráč v prvním průchodu zabil Toriel, pak dostal výčitky svědomí, nahrál pozici a ušetřil ji, a na místě se mu vysměje za jeho pokrytectví.
 
-**Bojové rozhraní jako psychologický dialog:** Každé monstrum vyjadřuje své emoce tvarem a pohybem svých střel na malém čtvercovém bojišti (např. plačící příšera střílí slzy, které se vám vyhýbají; unavený Asgore útočí pomalu a neochotně; šílený Flowey rozbije samotný rámeček okna).
+**Bojové rozhraní jako psychologický dialog:** Každé monstrum vyjadřuje své emoce tvarem a pohybem svých střel na malém čtvercovém bojišti (např. plačící příšera střílí slzy, které se hráči vyhýbají; unavený Asgore útočí pomalu a neochotně; šílený Flowey rozbije samotný rámeček okna).
 
 **Hudební leitmotivy jako vypravěč spojitostí:** Toby Fox zkomponoval celý soundtrack z několika desítek vzájemně provázaných melodií. To, že bezcitný kvítek Flowey je ve skutečnosti princ Asriel, prozrazuje hudba dávno před textem: Floweyho úvodní znělka (Your Best Friend) je zrychlenou a pokřivenou verzí Asrielovy dětské ukolébavky (Memory a His Theme).
 

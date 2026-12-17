@@ -265,9 +265,9 @@ Největší současnou mezerou celého univerza, kolem níž je vystavěna prob�
 
 ## 5. Hlavní nástroje vyprávění
 
-**Dvojí perspektiva a přepínání stran:** Od počátku série nutí hra hráče hrát střídavě za obě znepřátelené strany. Ve Warcraftu III v jedné kampani bráníte lidské a elfské země, jen abyste v další kampani za nemrtvého Arthase tato stejná města a hrdiny, které jste před hodinou budovali, vlastníma rukama rozdrtili na prach.
+**Dvojí perspektiva a přepínání stran:** Od počátku série nutí hra hráče hrát střídavě za obě znepřátelené strany. Ve Warcraftu III hráč v jedné kampani brání lidské a elfské země, jen aby v další kampani za nemrtvého Arthase tato stejná města a hrdiny, které před hodinou budoval, vlastníma rukama rozdrtil na prach.
 
-**Proměna žánru z ptačí perspektivy do žitého prostoru:** Přechod ze strategických map (RTS) do masivního online světa (MMORPG) umožnil vyprávět dějiny skrze samotnou geografii. Místa, která jste jako generál ve Warcraftu III zničili shora (např. jizva Mrtvé brázdy, kudy Arthas táhl na Sluneční studnu, nebo trosky trůnního sálu v Lordaeronu, kde na zemi v prachu dodnes leží krvavá skvrna po koruně krále Terenase a ve větru zní ozvěna zvonů), můžete o roky později ve World of Warcraft projít pěšky z pohledu vlastního poutníka.
+**Proměna žánru z ptačí perspektivy do žitého prostoru:** Přechod ze strategických map (RTS) do masivního online světa (MMORPG) umožnil vyprávět dějiny skrze samotnou geografii. Místa, která hráč jako generál ve Warcraftu III zničil shora (např. jizva Mrtvé brázdy, kudy Arthas táhl na Sluneční studnu, nebo trosky trůnního sálu v Lordaeronu, kde na zemi v prachu dodnes leží krvavá skvrna po koruně krále Terenase a ve větru zní ozvěna zvonů), může o roky později ve World of Warcraft projít pěšky z pohledu vlastního poutníka.
 
 **Multimediální transmediální přenos:** Příběh není uzavřen jen ve hře; klíčové emocionální mosty vypráví Blizzard přes předrenderované krátké filmy (série Harbingers, Warbringers s požárem Teldrassilu nebo Afterlives s Utherovou rozdělenou duší), zvukové hry a romány.
 

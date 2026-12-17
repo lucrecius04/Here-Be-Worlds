@@ -215,7 +215,7 @@ V současnosti (na podzim roku 2026) se svět Night City rozrůstá do nové gen
 
 ## 1. Ústřední otázka světa
 
-Je lepší prožít tichý, dlouhý život jako poslušné, bezejmenné kolečko v korporátním stroji, anebo shořet v plné rychlosti na hranici slávy v jediném okamžiku vzdoru, a kde vlastně končí „já“, když vám cizí vzpomínky přepíšou každou myšlenku v hlavě?
+Je lepší prožít tichý, dlouhý život jako poslušné, bezejmenné kolečko v korporátním stroji, anebo shořet v plné rychlosti na hranici slávy v jediném okamžiku vzdoru, a kde vlastně končí „já“, když člověku cizí vzpomínky přepíšou každou myšlenku v hlavě?
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
@@ -239,11 +239,11 @@ Největší a nejděsivější mezerou celého světa Cyberpunku 2077, která pr
 
 ## 5. Hlavní nástroje vyprávění
 
-**Nerozlučný pohled první osoby a diegetické prolínání myslí:** Rozhodnutí studia neopustit pohled z vlastních očí (s výjimkou úplně posledního záběru hry, kdy kamera poprvé ukáže Vho tvář ze třetí osoby na znamení, že příběh skončil) má zásadní vypravěčský důvod. Umožňuje zhmotnit přítomnost Johnnyho Silverhanda. Johnny se v místnosti nepohybuje jako fyzický společník. Sedí na kapotě auta, opírá se o zeď přímo ve vašem zorném poli tam, kam se zrovna podíváte, a reaguje na vaše činy jako vaše zhmotněné druhé svědomí.
+**Nerozlučný pohled první osoby a diegetické prolínání myslí:** Rozhodnutí studia neopustit pohled z vlastních očí (s výjimkou úplně posledního záběru hry, kdy kamera poprvé ukáže Vho tvář ze třetí osoby na znamení, že příběh skončil) má zásadní vypravěčský důvod. Umožňuje zhmotnit přítomnost Johnnyho Silverhanda. Johnny se v místnosti nepohybuje jako fyzický společník. Sedí na kapotě auta, opírá se o zeď přímo v hráčově zorném poli tam, kam se zrovna podívá, a reaguje na jeho činy jako zhmotněné druhé svědomí.
 
 **Choreografie scény v reálném čase (Interactive Scene System):** Na rozdíl od tradičních her, kde postavy při dialogu strnule stojí naproti sobě, vedou v Cyberpunku postavy nejdůležitější rozhovory za jízdy v autě, při opékání jídla u ohně v poušti nebo na střeše nad městem. To, kam se hráč během rozhovoru dívá, jak blízko si sedne nebo zda si vezme nabízenou láhev piva, plynule mění řeč těla a tón rozhovoru bez přerušení střihu.
 
-**Teze „Loď Théseova“ promítnutá do dialogů:** Jak hra postupuje, dialogové možnosti V se nenápadně mění. V začíná mluvit Johnnyho slovníkem, zatímco Johnny ve vašich nočních rozhovorech přebírá Vho strach ze smrti a empatii k přátelům, takže na konci už nelze přesně říct, kde končí V a kde začíná Johnny.
+**Teze „Loď Théseova“ promítnutá do dialogů:** Jak hra postupuje, dialogové možnosti V se nenápadně mění. V začíná mluvit Johnnyho slovníkem, zatímco Johnny v nočních rozhovorech přebírá Vho strach ze smrti a empatii k přátelům, takže na konci už nelze přesně říct, kde končí V a kde začíná Johnny.
 
 **Tarotové graffiti na zdech (Mistyina cesta blázna):** Po celém technologickém městě jsou na betonu namalovány hologramy karet Velké Arkány; nalezení konkrétní karty na stěně v místě děje (např. karta Věž u Arasaka Tower, Zamilovaní v letním kině či Ďábel) dopředu věští filozofický osud postav v dané lokaci.
 
@@ -251,7 +251,7 @@ Největší a nejděsivější mezerou celého světa Cyberpunku 2077, která pr
 
 **Promarněný potenciál tří původů (Lifepaths) a sestříhaný úvod:** Hra před vydáním slibovala, že volba původu (Korporát, Dítě ulice, Nomád) zásadně změní průchod hrou. Ve výsledku však úvodní původ trvá jen dvacet minut a následně všechny tři cesty ústí do totožné půlminutové filmové montáže „Jak V a Jackie strávili půl roku v Night City“, kterou si hráči přáli skutečně hrát, aby si k Jackiemu vybudovali ještě silnější vztah před jeho smrtí.
 
-**Opětovný rozpor mezi spěchem na smrt a otevřeným světem:** Podobně jako v Zaklínači 3 naráží hlavní zápletka na strukturu otevřeného světa. Viktor vám oznámí, že vám v hlavě tiká bomba a zbývá vám pár týdnů života, a V na obrazovce co chvíli kašle krev a omdlévá. Herní design po vás ale zároveň chce, abyste si kupovali luxusní byty, závodili v autech a řešili stovky drobných pouličních přestřelek pro policii.
+**Opětovný rozpor mezi spěchem na smrt a otevřeným světem:** Podobně jako v Zaklínači 3 naráží hlavní zápletka na strukturu otevřeného světa. Viktor oznámí, že V tiká v hlavě bomba a zbývá jen pár týdnů života, a V na obrazovce co chvíli kašle krev a omdlévá. Herní design ale po hráči zároveň chce, aby kupoval luxusní byty, závodil v autech a řešil stovky drobných pouličních přestřelek pro policii.
 
 **Absence šťastného konce (Krutý nihilismus žánru):** Přesně to odpovídá zákonům žánru kyberpunk („V Night City nejsou žádné šťastné konce, jen pro lidi jako my ne“). Část hráčů přesto nesla těžce fakt, že ani po stovce hodin dřiny a s rozšířením Phantom Liberty neexistuje jediná cesta, v níž by si V zachránil plný život a zároveň nepřišel o všechny své přátele a schopnosti.
 

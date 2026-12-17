@@ -56,7 +56,7 @@ Pro přeživší posádku nastalo peklo na zemi. Kdo zemřel nebo se vážně zr
 
 ### Možné výklady
 
-Nejunikátnějším prvkem mytologie hry SOMA je skutečnost, že ústřední antagonista WAU není zlý. Na rozdíl od vzpurných počítačů jako HAL 9000 nebo Skynet, které chtějí lidi vyhladit, je WAU jako tupý, milující přírodní živel nebo rakovina. Nechápe, že ležet přirostlý ke stropu s vytrhanými končetinami na umělé plicní ventilaci, nebo bloudit po dně oceánu v těle rezavého svařovacího robota, je pro člověka horší než smrt. Pro WAU je každý blikající mozkový sken a každá buňka krmená elektrickým proudem úspěšně zachráněným člověkem.
+Zvláštností mytologie hry SOMA je skutečnost, že ústřední antagonista WAU není zlý. Na rozdíl od vzpurných počítačů jako HAL 9000 nebo Skynet, které chtějí lidi vyhladit, je WAU jako tupý, milující přírodní živel nebo rakovina. Nechápe, že ležet přirostlý ke stropu s vytrhanými končetinami na umělé plicní ventilaci, nebo bloudit po dně oceánu v těle rezavého svařovacího robota, je pro člověka horší než smrt. Pro WAU je každý blikající mozkový sken a každá buňka krmená elektrickým proudem úspěšně zachráněným člověkem.
 
 ČÁST DRUHÁ · KAPITOLA TŘETÍ
 
@@ -121,7 +121,7 @@ Teprve po závěrečných titulcích se obraz naposledy rozsvítí. Muž se prob
 
 ### Možné výklady
 
-Pořadí dvou závěrečných scén – nejprve zoufalství v temné kobce na dně oceánu a teprve po titulcích probuzení na slunečné Arše – bývá považováno za jeden z nejgeniálnějších režijních tahů v dějinách videoher. Pokud by hra skončila rovnou probuzením v ráji, hráč by cítil běžné vítězství. Tím, že autoři přinutili hráče zůstat v kůži Simona 3, který nikam neodletěl, prožije hráč naplno hrůzu kopírování vědomí. Následný pohled na usměvavého Simona 4 na Arše v něm pak místo úlevy vyvolá pocit odcizení vůči sobě samému.
+Pořadí dvou závěrečných scén – nejprve zoufalství v temné kobce na dně oceánu a teprve po titulcích probuzení na slunečné Arše – patří k nejčastěji rozebíraným režijním tahům v dějinách videoher. Pokud by hra skončila rovnou probuzením v ráji, hráč by cítil běžné vítězství. Tím, že autoři přinutili hráče zůstat v kůži Simona 3, který nikam neodletěl, prožije hráč naplno hrůzu kopírování vědomí. Následný pohled na usměvavého Simona 4 na Arše v něm pak místo úlevy vyvolá pocit odcizení vůči sobě samému.
 
 ## Epilog
 
@@ -230,7 +230,7 @@ Svět podmořské základny PATHOS-II vychází ze dvojího prvotního hříchu 
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Hlavní zvrat přichází ve dvou krocích: odhalením pravé podoby Simona Jarretta v zrcadle a u záznamů na stanici Theta a následným přesunem do hlubokomořského skafandru na stanici Omicron. Hráč začíná hru v Torontu v roce 2015, kde mladý Simon Jarrett usedne do křesla k experimentálnímu skenu mozku po autonehodě, a když o vteřinu později otevře oči, sedí v roce 2104 na dně Atlantského oceánu. Dlouho žije v domnění, že byl zmrazen nebo přenesen časem a má své vlastní lidské tělo. Teprve postupně zjistí krutou pravdu: skutečný Simon Jarrett zemřel na krvácení do mozku v Torontu už v roce 2015, měsíc po skenování! Bytost, za kterou hrajete, je jen sto let starý výukový sken mozku, který šílená AI WAU nahrála do rozkládající se bezhlavé mrtvoly utopené potápěčky Imogen Reedové s přilepenou kamerou místo očí. Druhý drtivý zvrat pak nastane na stanici Omicron, když si Simon potřebuje vzít těžký skafandr pro sestup do propasti: protože skafandr nelze svléknout z mrtvoly, musí nahrát své vědomí do dalšího mrtvého těla uvnitř skafandru. Když přenos proběhne, zjistí hráč krutou matematiku světa: místo přenosu vědomí (Transfer) existuje pouze kopírování (Copy & Paste). V novém skafandru sice sedíte vy (Simon-3), ale na vedlejším křesle stále sedí původní Simon-2, který s děsem v hlase křičí, proč se přenos nepovedl a proč zůstal ve starém těle. Musíte se rozhodnout, zda svého vlastního dvojníka necháte ve spánku zemřít, nebo ho necháte žít samotného ve tmě s monstry.
+Hlavní zvrat přichází ve dvou krocích: odhalením pravé podoby Simona Jarretta v zrcadle a u záznamů na stanici Theta a následným přesunem do hlubokomořského skafandru na stanici Omicron. Hráč začíná hru v Torontu v roce 2015, kde mladý Simon Jarrett usedne do křesla k experimentálnímu skenu mozku po autonehodě, a když o vteřinu později otevře oči, sedí v roce 2104 na dně Atlantského oceánu. Dlouho žije v domnění, že byl zmrazen nebo přenesen časem a má své vlastní lidské tělo. Teprve postupně zjistí pravdu: skutečný Simon Jarrett zemřel na krvácení do mozku v Torontu už v roce 2015, měsíc po skenování! Bytost, za kterou hráč hraje, je jen sto let starý výukový sken mozku, který šílená AI WAU nahrála do rozkládající se bezhlavé mrtvoly utopené potápěčky Imogen Reedové s přilepenou kamerou místo očí. Druhý drtivý zvrat pak nastane na stanici Omicron, když si Simon potřebuje vzít těžký skafandr pro sestup do propasti: protože skafandr nelze svléknout z mrtvoly, musí nahrát své vědomí do dalšího mrtvého těla uvnitř skafandru. Když přenos proběhne, zjistí hráč krutou matematiku světa: místo přenosu vědomí (Transfer) existuje pouze kopírování (Copy & Paste). V novém skafandru sice sedí hráčův Simon-3, ale na vedlejším křesle stále sedí původní Simon-2, který s děsem v hlase křičí, proč se přenos nepovedl a proč zůstal ve starém těle. Hráč se musí rozhodnout, zda svého vlastního dvojníka nechá ve spánku zemřít, nebo ho nechá žít samotného ve tmě s monstry.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
@@ -238,7 +238,7 @@ Největší filozofickou mezerou, kolem níž komunita vede spory už deset let,
 
 ### Možné výklady
 
-**Rozbor mýtu o „Hodu mincí“:** Vědkyně Catherine Chun uklidňuje Simona metaforou, že při každém zkopírování mozku existuje padesátiprocentní šance („hod mincí“), že se vaše vědomí ocitne v novém těle, a padesátiprocentní šance, že zůstane ve starém. Filozofický rozbor hry však ukazuje, že žádný hod mincí neexistuje: je to jen milosrdná lež Catherine, aby přiměla Simona spolupracovat! Původní vědomí zůstane ze sta procent vždy uvězněno ve starém těle na křesle; v novém těle (nebo na Arše) vznikne zcela nový jedinec, který má jen falešný pocit nepřerušené kontinuity, protože zdědil vzpomínky na sednutí si do křesla.
+**Rozbor mýtu o „Hodu mincí“:** Vědkyně Catherine Chun uklidňuje Simona metaforou, že při každém zkopírování mozku existuje padesátiprocentní šance („hod mincí“), že se vědomí ocitne v novém těle, a padesátiprocentní šance, že zůstane ve starém. Filozofický rozbor hry však ukazuje, že žádný hod mincí neexistuje: je to jen milosrdná lež Catherine, aby přiměla Simona spolupracovat! Původní vědomí zůstane ze sta procent vždy uvězněno ve starém těle na křesle; v novém těle (nebo na Arše) vznikne zcela nový jedinec, který má jen falešný pocit nepřerušené kontinuity, protože zdědil vzpomínky na sednutí si do křesla.
 
 ### Možné výklady
 
@@ -248,7 +248,7 @@ Největší filozofickou mezerou, kolem níž komunita vede spory už deset let,
 
 **Manipulace s perspektivou první osoby (Trik kontinuity):** Nejsilnějším vypravěčským nástrojem hry je střih kamery. Během prvních dvou kopírování (z Toronta 2015 do Upsilonu 2104 a ze Simona-2 do Simona-3 v Omicronu) přeskočí kamera hráče okamžitě do očí nové kopie, takže hráč prožije iluzi „úspěšného přenosu“. Při závěrečném nahrání mozku do satelitu ARK na dně propasti však autoři provedou krutý obrat: tentokrát kamera s odeslanými daty neodletí, ale zůstane sedět v očích starého Simona-3 v železném křesle na dně oceánu, zatímco rampa venku vystřelí satelit do vesmíru. Hráč tak na vlastní kůži prožije osud toho, kdo při kopírování zůstal pozadu.
 
-**Horor z empatie místo lekaček (Etické pasti):** Děs v SOMA nepramení z toho, že vás honí příšera, ale z nutnosti ubližovat trpícím lidským myslím v cizích schránkách. Musíte odpojit ze zásuvky robota, který si myslí, že je člověk ležící v nemocnici. Jindy musíte v simulaci zavraždit nebo mučit naskenovanou mysl Brandona Wana, abyste z něj vytáhli bezpečnostní kód, a poslouchat jeho pláč.
+**Horor z empatie místo lekaček (Etické pasti):** Děs v SOMA nepramení z toho, že hráče honí příšera, ale z nutnosti ubližovat trpícím lidským myslím v cizích schránkách. Hráč musí odpojit ze zásuvky robota, který si myslí, že je člověk ležící v nemocnici. Jindy musí v simulaci zavraždit nebo mučit naskenovanou mysl Brandona Wana, aby z něj vytáhl bezpečnostní kód, a poslouchat jeho pláč.
 
 **Černá skříňka (Blackbox) jako posmrtné svědectví:** Každý mrtvý zaměstnanec stanice má v hlavě voperovaný čip Černé skříňky; když se ho Simon dotkne, zaslechne posledních deset vteřin života daného člověka před smrtí včetně tlukotu jeho srdce.
 

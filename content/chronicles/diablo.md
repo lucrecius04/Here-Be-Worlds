@@ -361,7 +361,7 @@ Navzdory oblibě čelí vyprávění ságy (zejména od třetího dílu dál) os
 
 **Komiksová degradace záporáků v Diablu III:** V D1 a D2 byli Páni pekel tichými, mystickými silami v pozadí, ze kterých šel strach i proto, že s hráčem téměř nemluvili. V Diablu III se naopak Azmodan (údajně nejschopnější stratég Pekla) a Diablo chovají jako záporáci ze sobotního ranního animáku. Každých deset minut se hráčovi zjeví jako hologram a vyslepičí mu svůj další krok („Nikdy neubráníte bránu! Dobře, ubránili jste bránu, ale nikdy nezničíte mé katapulty!“).
 
-**Nedůstojná smrt Deckarda Caina a průhlednost Ley:** Zabití nejikoničtější postavy série (Deckarda Caina) v Diablu III vedlejší, nově představenou „motýlí čarodějnicí“ Magdou v laciné herní cutscéně považují hráči dodnes za největší narativní prohřešek série. Stejně tak byla od prvního aktu snadno čitelná zrada Adrie.
+**Nedůstojná smrt Deckarda Caina a průhlednost Ley:** Zabití nejznámější postavy série (Deckarda Caina) v Diablu III vedlejší, nově představenou „motýlí čarodějnicí“ Magdou v laciné herní cutscéně považují hráči dodnes za největší narativní prohřešek série. Stejně tak byla od prvního aktu snadno čitelná zrada Adrie.
 
 **Retcony a inflace moci (Power Creep):** Zpětné přepisování historie (např. proměna bezejmenného válečníka z D1 v králova syna Aidana v D3) a zavedení konceptu všemocných Nephalem narušilo původní komorní, gotickou a bezvýchodnou atmosféru prvních dvou dílů. Když je hrdina silnější než bůh, mizí hororové napětí.
 

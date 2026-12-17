@@ -73,7 +73,7 @@ Barevná odlišnost Zagreových očí (heterochromie) i jeho hořící chodidla 
 
 Vyzbrojen Pekelnými zbraněmi (Infernal Arms), kterými kdysi Hádes a jeho bratři porazili Titány, a trénován svým věrným učitelem Achilleem, se Zagreus probíjí skrze všechna patra Podsvětí až na zasněžený povrch Řecka, kde na větrném mysu čeká samotný Hádes v plné zbroji. Když Zagreus v titánském souboji v závějích svého otce poprvé srazí na kolena a projde kolem něj k moři, odhalí záblesk jarního slunce i první trpkou ironii jeho pouti.
 
-Zagreus najde v malé pobřežní zahradě svou matku Persefonu. Dojemné shledání matky se synem, o němž si myslela, že zemřel při porodu, však trvá jen několik minut. Jakmile totiž Zagreus překročil hranici Podsvětí, začalo jeho tělo rychle slábnout. Protože je skrze Sudičky bytostně svázán s říší mrtvých, nedokáže na povrchu Země přežít. Přímo před očima své matky se Zagreus zhroutí a řeka Styx odnese jeho mrtvé tělo zpět do Domu Háda.
+Zagreus najde v malé pobřežní zahradě svou matku Persefonu. Shledání matky se synem, o němž si myslela, že zemřel při porodu, však trvá jen několik minut. Jakmile totiž Zagreus překročil hranici Podsvětí, začalo jeho tělo rychle slábnout. Protože je skrze Sudičky bytostně svázán s říší mrtvých, nedokáže na povrchu Země přežít. Přímo před očima své matky se Zagreus zhroutí a řeka Styx odnese jeho mrtvé tělo zpět do Domu Háda.
 
 Aby mohl s matkou mluvit a přesvědčit ji k návratu, musí Zagreus celý smrtící výstup zopakovat ještě devětkrát: pokaždé se probít celým peklem, porazit otce a získat pár drahocenných minut rozhovoru v zahradě, než ho povrch znovu zabije. Postupně odhaluje Persefoně celou pravdu o Nyx i o tom, jak ji Hádes navzdory své zatvrzelosti stále miluje.
 
@@ -136,9 +136,9 @@ Nejhlubší spojnicí mezi Hades I a Hades II je proměna vztahu bohů k obyčej
 
 Když studio Supergiant Games (proslulé už dříve atmosférickými klenoty Bastion, Transistor a Pyre) vydalo v září 2020 po dvou letech předběžného přístupu plnou verzi prvního dílu Hades, přepsalo dějiny nezávislých her. Titul s více než třemi sty tisíci slovy namluvených dialogů se stal celosvětovým úspěchem: posbíral desítky ocenění pro Hru roku (včetně cen BAFTA a DICE) a jako vůbec první videohra v historii získal v roce 2021 prestižní literární cenu Hugo v jednorázově vypsané zvláštní kategorii pro videohry. Ručně kreslené portréty postav od výtvarnice Jen Zee a kytarově-elektronický soundtrack Darrena Korba a zpěvačky Ashley Barrettové proměnily starověké mýty v živý popkulturní fenomén.
 
-Hades II je první pokračování, které studio kdy vytvořilo. Hra vstoupila do předběžného přístupu v květnu 2024 a už v testovací verzi nabídla mimořádně rozsáhlý obsah. Po roce a půl intenzivního ladění ve spolupráci s komunitou vyšla 25. září 2025 plná verze 1.0 pro PC (společně s konzolovou premiérou na zařízeních Nintendo Switch a Nintendo Switch 2). O měsíc později, 31. října 2025, studio na podnět hráčů vydalo velkou aktualizaci rozšiřující a prohlubující závěrečné scény s Chronem a Zagreem.
+Hades II je první pokračování, které studio kdy vytvořilo. Hra vstoupila do předběžného přístupu v květnu 2024 a už v testovací verzi nabídla rozsáhlý obsah. Po roce a půl intenzivního ladění ve spolupráci s komunitou vyšla 25. září 2025 plná verze 1.0 pro PC (společně s konzolovou premiérou na zařízeních Nintendo Switch a Nintendo Switch 2). O měsíc později, 31. října 2025, studio na podnět hráčů vydalo velkou aktualizaci rozšiřující a prohlubující závěrečné scény s Chronem a Zagreem.
 
-V současnosti (v roce 2026) sklízí dokončený Hades II nejvyšší ocenění napříč herním světem a definitivně uzavírá dvoudílnou kroniku Hádova rodu. Supergiant Games tím dokázali zdánlivě nemožné: vzali příběhy staré tři tisíce let, v nichž byl konec každé postavy dávno vytesán do kamene, a vdechli jim napětí a lidskou vřelost, u níž máte pocit, že i ten nejzatvrzelejší bůh se může jednoho rána změnit.
+V současnosti (v roce 2026) sklízí dokončený Hades II nejvyšší ocenění napříč herním světem a definitivně uzavírá dvoudílnou kroniku Hádova rodu. Supergiant Games tím dokázali zdánlivě nemožné: vzali příběhy staré tři tisíce let, v nichž byl konec každé postavy dávno vytesán do kamene, a vdechli jim napětí a lidskou vřelost, u níž má hráč pocit, že i ten nejzatvrzelejší bůh se může jednoho rána změnit.
 
 ## Přílohy
 
@@ -241,7 +241,7 @@ Největší mezerou celého univerza je skutečný úmysl tří Moir (Sudiček) 
 
 **Narativizace herní smyčky (Diegetic Roguelike Loop):** Smrt není selháním hry (Game Over), ale hlavním motorem vyprávění. Pouze tehdy, když hráč zemře a vyplave z bazénu krve v Domě Háda (nebo na Rozcestí), může mluvit s postavami, posouvat desítky vedlejších dějových linek a budovat vztahy; vyhrát příliš brzy by paradoxně znamenalo přijít o příběh.
 
-**Kontextuální prioritní databáze dialogů:** Hra obsahuje desítky tisíc namluvených replik a řídí je algoritmus. Pamatuje si každou zbraň, každého bosse, který vás zabil, i každé požehnání v kapse. Postavy tak přirozeně komentují přesně to, co jste před minutou zažili.
+**Kontextuální prioritní databáze dialogů:** Hra obsahuje desítky tisíc namluvených replik a řídí je algoritmus. Pamatuje si každou zbraň, každého bosse, který Zagrea zabil, i každé požehnání v kapse. Postavy tak přirozeně komentují přesně to, co hráč před minutou zažil.
 
 **Hudební vyprávění (Audio-narrative):** Zpěv v podsvětí patří přímo postavám ve světě (Orfeus, Eurydika, v 2. díle trio mořských sirén Scylla and the Sirens, které během souboje zpívají rockovou píseň vysmívající se přímo Melinoë). Utichnutí kytary či bicích v písni přitom závisí na tom, kterou ze členek kapely v boji zrovna omráčíte.
 

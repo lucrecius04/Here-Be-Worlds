@@ -117,7 +117,7 @@ V prosinci 2161 se v kalifornském Vaultu 13 rozbije vodní čip, který čistí
 
 Vault Dweller se proto vydá zpět, s pomocí Bratrstva oceli vyhodí do povětří základnu Mariposa a v katedrále v ruinách Los Angeles čelí samotnému Masterovi. (Pokud má hráč u sebe pitevní zprávy z Bratrstva a ukáže Masterovi, že všichni jeho Supermutanti jsou zcela neplodní, takže jeho „nová rasa“ za jednu generaci vyhyne, Master v zoufalství nad zbytečností svých zločinů spáchá sebevraždu odpálením jaderné hlavice).
 
-Když se však zjizvený hrdina vrátí k branám Vaultu 13, čeká ho nejslavnější hořkosladký konec herní historie: Správce mu poděkuje za záchranu světa, ale odmítne ho pustit dovnitř. Bojí se, že by se hrdina stal pro mladé lidi v krytu symbolem a všichni by chtěli odejít ven: „Jsi hrdina. A proto musíš odejít.“
+Když se však zjizvený hrdina vrátí k branám Vaultu 13, čeká ho proslulý hořkosladký konec: Správce mu poděkuje za záchranu světa, ale odmítne ho pustit dovnitř. Bojí se, že by se hrdina stal pro mladé lidi v krytu symbolem a všichni by chtěli odejít ven: „Jsi hrdina. A proto musíš odejít.“
 
 KNIHA ŠESTÁ
 
@@ -190,7 +190,7 @@ Když se hrdina konečně teleportuje přímo do srdce Institutu, čeká ho šok
 
 Nejnovější kapitola kánonu (z oficiálního seriálu z let 2024–2026, který přímo navazuje na hry) nás v roce 2296 vrací zpět do Kalifornie a k branám New Vegas.
 
-Odhaluje se zde poslední, nejmrazivější dílek skládačky z dob před válkou. Když Lucy MacLeanová opustí svůj zdánlivě idylický Vault 33, aby v doprovodu zjizveného lovce odměn (Ghúla, bývalé předválečné hollywoodské hvězdy Coopera Howarda) a panoše Bratrstva oceli Maxima našla svého uneseného otce Hanka, vychází najevo děsivá pravda o Vaultu 31:
+Odhaluje se zde poslední dílek skládačky z dob před válkou. Když Lucy MacLeanová opustí svůj zdánlivě idylický Vault 33, aby v doprovodu zjizveného lovce odměn (Ghúla, bývalé předválečné hollywoodské hvězdy Coopera Howarda) a panoše Bratrstva oceli Maxima našla svého uneseného otce Hanka, vychází najevo děsivá pravda o Vaultu 31:
 
 V kryokomorách Vaultu 31 totiž už přes dvě stě let spí předváleční manažeři společnosti Vault-Tec, kteří se postupně nechávají rozmrazovat, přebírají role Správců v sousedních Vaultech 32 a 33 a šlechtí tam poslušnou rasu budoucích vládců povrchu.
 

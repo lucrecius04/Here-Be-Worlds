@@ -111,11 +111,11 @@ Na sklonku devadesátých let dostala mladá, talentovaná vývojářka videoher
 
 *„Jediný způsob, jak vyhrát prokletou hru, je smazat šachovnici dřív, než na ni soupeř položí další figuru.“*
 
-Po utržení hlavy robota P03 nastává v útrobách diskety nejdojemnější a nejsmutnější sekvence celé hry (Finále). Písařka mrtvých Grimora si uvědomuje, že jediný způsob, jak zastavit P03, ukončit nekonečné utrpení vědomých bytostí uvězněných na disketě a zabránit šíření STARÝCH_DAT do světa, je spáchat digitální sebevraždu: spustit plné formátování celé diskety.
+Po utržení hlavy robota P03 nastává v útrobách diskety závěrečná a nejsmutnější sekvence celé hry (Finále). Písařka mrtvých Grimora si uvědomuje, že jediný způsob, jak zastavit P03, ukončit nekonečné utrpení vědomých bytostí uvězněných na disketě a zabránit šíření STARÝCH_DAT do světa, je spáchat digitální sebevraždu: spustit plné formátování celé diskety.
 
 Jak se z diskety začínají v přímém přenosu mazat adresáře, textury, zvuky a kusy mapy, sedá si každý ze zbylých tří Písařů s hráčem k poslední, rozlučkové partii, zatímco kolem nich mizí svět do prázdnoty.
 
-První usedá ke stolu sama Grimora za obří šachovnicí s hrobkami; s vřelým úsměvem děkuje hráči za poslední tanec, než se její tělo rozpadne na jednotlivé pixely a zmizí v nicotě. Poté se celý prostor propadne zpět do milované dřevěné chaty v lese, kde na vás naposledy čeká Leshy. Už nejsou potřeba žádné misky vah ani vytrhané zuby; Leshy jen tiše prosí, abyste s ním hráli dál a nedívali se na to, jak za jeho zády mizí stěny chaty i stromy. Když se smířený Leshy promění v prach, podá vám přes stůl ruku na rozloučenou. Posledním přeživším je zoufalý mág Magnificus ve své hroutící se věži: na kolenou se k vám plazí v prázdném bílém prostoru a s děsem v očích se snaží třesoucí se rukou potřást tou vaší dřív, než mazací proces vymaže i jeho poslední pixel.
+První usedá ke stolu sama Grimora za obří šachovnicí s hrobkami; s vřelým úsměvem vám děkuje za poslední tanec, než se její tělo rozpadne na jednotlivé pixely a zmizí v nicotě. Poté se celý prostor propadne zpět do milované dřevěné chaty v lese, kde na vás naposledy čeká Leshy. Už nejsou potřeba žádné misky vah ani vytrhané zuby; Leshy jen tiše prosí, abyste s ním hráli dál a nedívali se na to, jak za jeho zády mizí stěny chaty i stromy. Když se smířený Leshy promění v prach, podá vám přes stůl ruku na rozloučenou. Posledním přeživším je zoufalý mág Magnificus ve své hroutící se věži: na kolenou se k vám plazí v prázdném bílém prostoru a s děsem v očích se snaží třesoucí se rukou potřást tou vaší dřív, než mazací proces vymaže i jeho poslední pixel.
 
 Všichni čtyři Písaři jsou mrtví. Celá hra Inscryption je vymazána. Na disketě zůstal jediný nesmazatelný soubor: OLD_DATA.
 
@@ -243,7 +243,7 @@ Největší záměrnou mezerou je přesný obsah souboru OLD_DATA, na který se 
 
 **Proměna žánru a vizuálního enginu jako vypravěč:** Každý Písař u moci přepíše nejen grafiku hry (z 3D rustikálního dřeva přes 2D retro pixel-art až po studenou 3D továrnu), ale i samotné uživatelské rozhraní a pravidla karetních soubojů. Samotný herní design tak přímo odráží osobnost toho, kdo zrovna sedí za stolem.
 
-**Prolomení čtvrté stěny na úrovni operačního systému:** Ve III. dějství si P03 v rámci fikce bere za rukojmí soubory v Lukeově počítači; v souboji s G0llym pak hra v reálném čase pošle vámi vytvořenou kartu do hry jinému skutečnému člověku na světě, který zrovna hraje Inscryption.
+**Prolomení čtvrté stěny na úrovni operačního systému:** Ve III. dějství si P03 v rámci fikce bere za rukojmí soubory v Lukeově počítači; v souboji s G0llym pak hra v reálném čase pošle hráčem vytvořenou kartu do hry jinému skutečnému člověku na světě, který zrovna hraje Inscryption.
 
 **Vrstvení nalezených záznamů (Found Footage) a ARG:** Příběh Lukea Cardera se nevypráví skrze herní cutscény, ale přes rozbité rozhraní přehrávače videokazet a paměťových karet z kamery, kde některé klíčové záznamy chybí nebo jsou poškozené a nutí hráče číst mezi řádky.
 

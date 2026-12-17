@@ -240,7 +240,7 @@ Největší záměrnou mezerou celého univerza Tecuji Takahašiho je skutečný
 
 ## 5. Hlavní nástroje vyprávění
 
-**Geografie jako živé tělo (Anatomický worldbuilding):** Svět není mrtvou skálou. Celá civilizace žije přímo na tělech kolosálních bytostí. V prvním díle vidíte při pohledu z Bionisova kolena na obloze zamrzlé ostří meče druhého Titána; názvy lokací (Bionis' Leg, Gaur Plain, Valak Mountain na paži či Fallen Arm) neustále připomínají, že města jsou jen parazity na kůži spících obrů.
+**Geografie jako živé tělo (Anatomický worldbuilding):** Svět není mrtvou skálou. Celá civilizace žije přímo na tělech kolosálních bytostí. V prvním díle je při pohledu z Bionisova kolena vidět na obloze zamrzlé ostří meče druhého Titána; názvy lokací (Bionis' Leg, Gaur Plain, Valak Mountain na paži či Fallen Arm) neustále připomínají, že města jsou jen parazity na kůži spících obrů.
 
 **Mechanika vizí budoucnosti jako sjednocení příběhu a boje:** V prvním díle není Shulkova schopnost vidět budoucnost skrze meč Monado jen prvkem v cutscénách. Uprostřed běžného souboje se obraz náhle zastaví, zešedne a hráči se přehraje krátká vize toho, jak nepřítel za dvanáct vteřin zabije člena družiny, a hráč má reálných dvanáct vteřin na to, aby vizi přepsal (hozením štítu, varováním přítele). Téma „vzpoury proti předurčenému osudu“ tak přímo tvoří herní smyčku.
 

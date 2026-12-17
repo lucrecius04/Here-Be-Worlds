@@ -19,7 +19,7 @@ V chladné cele Severního azylu nemrtvých sedí postava se scvrklou šedivou k
 
 Tak začíná trilogie Dark Souls (2011–2016) japonského studia FromSoftware, za níž stojí především režisér Hidetaka Mijazaki. Série proslula nekompromisní obtížností, ale pod povrchem tepe mytologický epos o konečnosti, strachu ze změny a lidské pýše. Mijazaki svůj svět nevypráví dlouhými filmovými scénami, ale metodou připomínající archeologii. Hráč prochází troskami padlých civilizací a skládá tragédii světa z architektury chrámů, polohy mrtvých těl a popisků zapomenutých zbraní.
 
-Kronika propojuje celou trilogii, od zrození Prvního plamene v Lordranu přes zapomenuté království Drangleic až po konec věků v Lothricu. Teorie a výklady, kterých je u této série víc než kde jinde, najdete v orámovaných blocích „Jak se to vykládá“.
+Kronika propojuje celou trilogii, od zrození Prvního plamene v Lordranu přes zapomenuté království Drangleic až po konec věků v Lothricu. Teorie a výklady, kterých je u této série víc než kde jinde, jsou v orámovaných blocích „Jak se to vykládá“.
 
 Upozornění: brožura vyzradí osudy bohů i konce všech tří her.
 
@@ -154,7 +154,7 @@ Když v roce 2011 vyšel Dark Souls, duchovní nástupce staršího Demon's Soul
 
 Ještě během trilogie natočil Mijazaki gotický horor Bloodborne (2015). Po uzavření Dark Souls v roce 2017 se FromSoftware k Lordranu už nevrátilo, jen v roce 2018 vydalo Dark Souls Remastered. Jeho témata ale rozvíjí dál: ve feudálním Sekiro: Shadows Die Twice (2019) a hlavně v Elden Ringu (2022), na jehož mytologii spolupracoval George R. R. Martin. Následovalo rozšíření Shadow of the Erdtree (2024) a kooperativní odbočka Nightreign (2025). Další projekt, The Duskbloods pro Nintendo Switch 2, studio v říjnu 2026 odložilo na rok 2027.
 
-Trilogie Dark Souls zůstává uzavřeným kánonem, tichým pomníkem světa, který nás naučil, že nejkrásnější příběhy jsou ty, které vyhasnou dřív, než ztratí smysl.
+Trilogie Dark Souls zůstává uzavřeným kánonem: příběhem světa, který vyhasl dřív, než ztratil smysl.
 
 ## Přílohy
 
@@ -245,7 +245,7 @@ Celá trilogie vyvěrá z jednoho konkrétního, doslova pojmenovaného činu, k
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Hlavní zvrat přichází v prvním díle ve dvou fázích: rozbitím sluneční iluze v Anor Londu (a odhalením hada Kaatheho v Propasti), které vrcholí samotným vstupem do Výhně Prvního plamene ke Gwynovi. První polovinu hry prochází hráč klasickou hrdinskou výpravou: zvoní na zvony, přijde do zlatem zalitého města bohů Anor Londo a od obří princezny Gwynevere dostane posvátný úkol vystřídat velkého krále Gwyna a zachránit svět před kletbou. Pokud však do princezny střelí (nebo promluví s hadem Kaathem), zjistí, že bohové z města už dávno zbaběle utekli, slunce nad hradem je jen laciný přelud a celé „proroctví o Vyvoleném nemrtvém“ je cynická past, která má přimět lidi, aby sami sebe házeli do pece jako dříví pro cizí bohy. Když pak na konci otevřete dveře ke Gwynovi, místo očekávaného mocného boha s blesky a chorálem na vás v popelu za doprovodu tichého, smutného klavíru zaútočí vyhaslá, nemyslící spálená troska. Z triumfálního boje o trůn se v jediné vteřině stává milosrdné utracení starce.
+Hlavní zvrat přichází v prvním díle ve dvou fázích: rozbitím sluneční iluze v Anor Londu (a odhalením hada Kaatheho v Propasti), které vrcholí samotným vstupem do Výhně Prvního plamene ke Gwynovi. První polovinu hry prochází hráč klasickou hrdinskou výpravou: zvoní na zvony, přijde do zlatem zalitého města bohů Anor Londo a od obří princezny Gwynevere dostane posvátný úkol vystřídat velkého krále Gwyna a zachránit svět před kletbou. Pokud však do princezny střelí (nebo promluví s hadem Kaathem), zjistí, že bohové z města už dávno zbaběle utekli, slunce nad hradem je jen laciný přelud a celé „proroctví o Vyvoleném nemrtvém“ je cynická past, která má přimět lidi, aby sami sebe házeli do pece jako dříví pro cizí bohy. Když pak na konci otevře dveře ke Gwynovi, místo očekávaného mocného boha s blesky a chorálem na něj v popelu za doprovodu tichého, smutného klavíru zaútočí vyhaslá, nemyslící spálená troska. Z triumfálního boje o trůn se v jediné vteřině stává milosrdné utracení starce.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 
@@ -273,7 +273,7 @@ Největší mezerou v kánonu je skutečná podoba Věku tmy (Age of Dark), prav
 
 **Ztráta příběhu pro běžného hráče (Závislost na komunitních vykladačích):** Běžný hráč, který dohraje Dark Souls bez čtení popisů v inventáři na obrazovkách načítání, často netuší ani to, proč vlastně zabíjel jednotlivé bosse, kdo byl Gwyn a co znamená závěrečná animace. Příběh je natolik schovaný, že pro miliony lidí existuje jen zprostředkovaně přes videa tvůrců jako VaatiVidya.
 
-**Tragická statičnost vedlejších postav:** Protože se svět nachází po apokalypse, téměř každá přátelská postava, které v dobré víře pomůžete posunout její příběhovou linku (Solaire, Siegmeyer z Catariny, Lucatiel), skončí tím, že najde svůj cíl, ztratí smysl života, zešílí (Goes Hollow) a vy ji musíte vlastníma rukama zabít. Po čase se toto schéma stává předvídatelným.
+**Tragická statičnost vedlejších postav:** Protože se svět nachází po apokalypse, téměř každá přátelská postava, které hráč v dobré víře pomůže posunout její příběhovou linku (Solaire, Siegmeyer z Catariny, Lucatiel), skončí tím, že najde svůj cíl, ztratí smysl života, zešílí (Goes Hollow) a on ji musí vlastníma rukama zabít. Po čase se toto schéma stává předvídatelným.
 
 **Únava z opakování motivů ve třetím díle:** Dark Souls II se pokusil vyprávět osobitý příběh o osobní ztrátě paměti a prokletí krále Vendricka. Dark Souls III naopak část kritiky vytýkala přílišný návrat k fan-servisu a přímým citacím prvního dílu (návrat Anor Londa, Andreho či Siegwarda), které místy působily jako recyklace vlastního mýtu.
 
@@ -285,6 +285,6 @@ Největší mezerou v kánonu je skutečná podoba Věku tmy (Age of Dark), prav
 
 **Keza MacDonald – Jason Killingsworth.** You Died: The Dark Souls Companion. Londýn: Back Page Press, 2016. Publicistická a analytická studie vývoje prvního dílu, jeho vypravěčských metod a kulturního dopadu.
 
-**Lokey.** The Abyssal Archive: The Mythology of Dark Souls. Tune & Fairweather, 2022. Monumentální dvoudílná badatelská práce analyzující původní japonský skript hry (který se v některých nuancích liší od anglického překladu společnosti Frognation) a rekonstruující kompletní kosmologii a genealogii Lordranu.
+**Lokey.** The Abyssal Archive: The Mythology of Dark Souls. Tune & Fairweather, 2022. Dvoudílná badatelská práce analyzující původní japonský skript hry (který se v některých nuancích liší od anglického překladu společnosti Frognation) a rekonstruující kompletní kosmologii a genealogii Lordranu.
 
 **VaatiVidya (Michael Samuels).** Prepare to Cry [dokumentární videoeseje]. 2012–2021. Nejznámější komunitní rozbory jednotlivých příběhových linek (Artorias, Solaire, Vendrick, Gael) postavené na křížové analýze herních dat a popisů předmětů.

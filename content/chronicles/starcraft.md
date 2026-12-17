@@ -268,9 +268,9 @@ Největší mezerou celého univerza je závěrečná scéna v baru na Mar Saře
 
 ## 5. Hlavní nástroje vyprávění
 
-**Vyprávění uprostřed strategické bitvy (In-mission storytelling):** Blizzard zdokonalil metodu, kdy se klíčové dialogy, zrady a charakterové zlomy neodehrávají jen v předrenderovaných filmech mezi misemi, ale přímo v malých portrétech v rohu obrazovky uprostřed probíhající bitvy. Příkladem je okamžik, kdy za vámi na Tarsonu běží miliardy Zergů a Mengsk v přímém přenosu vypne vysílačku Kerriganové.
+**Vyprávění uprostřed strategické bitvy (In-mission storytelling):** Blizzard zdokonalil metodu, kdy se klíčové dialogy, zrady a charakterové zlomy neodehrávají jen v předrenderovaných filmech mezi misemi, ale přímo v malých portrétech v rohu obrazovky uprostřed probíhající bitvy. Příkladem je okamžik, kdy za hráčovými jednotkami na Tarsonu běží miliardy Zergů a Mengsk v přímém přenosu vypne vysílačku Kerriganové.
 
-**Asymetrie ras promítnutá do interiéru základen (SC II):** Ve druhém díle mezi misemi procházíte třemi zcela odlišnými velitelskými palubami, které odrážejí duši každé rasy. Je to zadýmaná kantýna na Hyperionu s televizními zprávami UNN (které lživou propagandou překrucují vaši poslední misi), biologická líheň Leviatanu, kde mluvíte s evolučními parazity, a vznešený můstek archy Oštěp Adunův.
+**Asymetrie ras promítnutá do interiéru základen (SC II):** Ve druhém díle mezi misemi prochází hráč třemi zcela odlišnými velitelskými palubami, které odrážejí duši každé rasy. Je to zadýmaná kantýna na Hyperionu s televizními zprávami UNN (které lživou propagandou překrucují jeho poslední misi), biologická líheň Leviatanu, kde mluví s evolučními parazity, a vznešený můstek archy Oštěp Adunův.
 
 **Kontrast lidského humoru a kosmického patosu:** Tónina série stojí na střetu tří jazykových registrů. Zatímco Protossové hovoří v archaických, shakespearovských verších o cti a Zergové v syčivých biologických imperativech, Terrané mluví jazykem amerického Jihu, vězeňského slangu, filmů o Vietnamu a vojenské sci-fi (Vetřelci, Hvězdná pěchota).
 

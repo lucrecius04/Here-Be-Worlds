@@ -249,7 +249,7 @@ Největší mezerou v příběhu je otázka, nakolik jsou Jesse Fadenová a jej�
 
 ## 5. Hlavní nástroje vyprávění
 
-**Kontrast byrokratického chladu a surrealismu (Bureaucratic New Weird):** Nejsilnějším vypravěčským nástrojem jsou stovky úředních dokumentů a oběžníků s černě začerněnými (cenzurovanými) slovy. Když si hráč čte ledově klidné úřední hlášení o tom, kolik formulářů je potřeba vyplnit při přesunu vraždící ledničky nebo proč nesmí zaměstnanci nosit do práce lepicí lístečky (protože se samovolně množí a požírají kanceláře), vzniká zvláštní směs černého humoru a mrazivého neklidu.
+**Kontrast byrokratického chladu a surrealismu (Bureaucratic New Weird):** Nejsilnějším vypravěčským nástrojem jsou stovky úředních dokumentů a oběžníků s černě začerněnými (cenzurovanými) slovy. Když si hráč čte ledově klidné úřední hlášení o tom, kolik formulářů je potřeba vyplnit při přesunu vraždící ledničky nebo proč nesmí zaměstnanci nosit do práce lepicí lístečky (protože se samovolně množí a požírají kanceláře), vzniká zvláštní směs černého humoru a neklidu.
 
 **Multimediální vrstvení (Live-action, loutky a vnitřní monolog):** Remedy kombinuje herní engine s hranými videi, jako jsou nadšené vědecké přednášky doktora Darlinga (Matthew Porretta) na filmových pásech, znepokojivý dětský loutkový seriál Threshold Kids (pomocí něhož se Úřad neohrabaně pokoušel vysvětlit paranormální zákony malému Dylanovi) a průsvitné siluety ředitele Trenche na Horké lince. Samotná Jesse navíc vede uprostřed dialogů s lidmi tiché vnitřní rozhovory s Polaris (a tedy i s hráčem).
 
@@ -267,7 +267,7 @@ Největší mezerou v příběhu je otázka, nakolik jsou Jesse Fadenová a jej�
 
 **Remedy Entertainment / 505 Games.** Control (2019), rozšíření The Foundation (2020) a AWE (2020) [videohry]. Espoo: Remedy Entertainment. Primární kánon příběhu, cenzurovaných spisů FBC, přednášek doktora Darlinga a záznamů Horké linky.
 
-**Future Press / Remedy Entertainment.** The Art and Making of Control. Hamburk: Future Press, 2021. Monumentální monografie obsahující kompletní rozbor architektury Nejstaršího domu (inspirované skutečnou budovou bez oken AT&T Long Lines Building na adrese 33 Thomas Street v New Yorku), rozhovory s tvůrci včetně Sama Lakea a výtvarného ředitele Janne Pulkkinena.
+**Future Press / Remedy Entertainment.** The Art and Making of Control. Hamburk: Future Press, 2021. Obsáhlá monografie obsahující kompletní rozbor architektury Nejstaršího domu (inspirované skutečnou budovou bez oken AT&T Long Lines Building na adrese 33 Thomas Street v New Yorku), rozhovory s tvůrci včetně Sama Lakea a výtvarného ředitele Janne Pulkkinena.
 
 **VanderMeer, Jeff.** Jižní zóna (Anihilace, Autorita, Acceptance) (2014) a Danielewski, Mark Z. Dům listů (House of Leaves) (2000). Dvě literární spříznění (Jižní zónu tvůrci výslovně uvádějí mezi inspiracemi, Danielewského román bývá s hrou spojován): VanderMeerova vládní agentura Southern Reach zkoumající nepochopitelnou anomálii a Danielewského román o domě, který je uvnitř větší než zvenčí.
 

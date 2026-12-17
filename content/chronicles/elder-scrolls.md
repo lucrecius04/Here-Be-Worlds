@@ -145,7 +145,7 @@ Když v roce 1994 studio Bethesda Softworks vydalo první díl Arena, šlo půvo
 
 Následující Oblivion (2006) a především Skyrim (2011), doprovázené symfonickou hudbou Jeremyho Soulea, posunuly značku mezi komerčně nejúspěšnější díla v dějinách zábavního průmyslu s desítkami milionů prodaných kopií a vytrvalou komunitou tvůrců modifikací, kteří hry udržují při životě celé dekády. Od roku 2014 pak prázdnotu mezi hlavními díly vyplňuje masivní online hra The Elder Scrolls Online od ZeniMax Online Studios, která zmapovala Druhý věk a umožnila hráčům navštívit téměř všechny provincie Tamrielu.
 
-Po akvizici mateřské společnosti ZeniMax Media korporací Microsoft v roce 2021 a vydání vesmírného RPG Starfield v roce 2023 se plná pozornost Bethesdy pod vedením Todda Howarda konečně obrátila k dalšímu hlavnímu pokračování. The Elder Scrolls VI, poprvé ohlášené krátkou upoutávkou již v roce 2018, vstoupilo v roce 2023 (po dokončení Starfieldu) do plné produkce. V současnosti (v roce 2026) je podle Todda Howarda už hratelné a míjí důležitý interní milník, k vydání má však stále daleko; fanouškovské analýzy nejčastěji ukazují na hornaté a pouštní pobřeží provincií Hammerfell a High Rock. Kdekoliv se však příští kapitola otevře, jedno je jisté: začne v temnotě, v okovech a s otázkou, kdo vlastně jste.
+Po akvizici mateřské společnosti ZeniMax Media korporací Microsoft v roce 2021 a vydání vesmírného RPG Starfield v roce 2023 se plná pozornost Bethesdy pod vedením Todda Howarda konečně obrátila k dalšímu hlavnímu pokračování. The Elder Scrolls VI, poprvé ohlášené krátkou upoutávkou již v roce 2018, vstoupilo v roce 2023 (po dokončení Starfieldu) do plné produkce. V současnosti (v roce 2026) je podle Todda Howarda už hratelné a míjí důležitý interní milník, k vydání má však stále daleko; fanouškovské analýzy nejčastěji ukazují na hornaté a pouštní pobřeží provincií Hammerfell a High Rock. Kdekoliv se však příští kapitola otevře, jedno je jisté: začne v temnotě, v okovech a s otázkou, kým hráč vlastně je.
 
 ## Přílohy
 
@@ -270,7 +270,7 @@ Největší mezerou v kánonu jsou dvě záhady: náhlé zmizení celé rasy trp
 
 ## 5. Hlavní nástroje vyprávění
 
-**Doktrína nespolehlivého vypravěče (Vnitroherní knihovny):** The Elder Scrolls nemá žádný objektivní „Boží hlas“ v kodexu. Veškerý lore se hráč dozvídá ze stovek fyzických knih ležících na policích ve světě, přičemž každou knihu napsal konkrétní zaujatý autor uvnitř světa: císařský propagandista, rasistický elf nebo šílený kultista. O jedné a téže bitvě si tak můžete přečíst tři knihy, které si v základních faktech odporují.
+**Doktrína nespolehlivého vypravěče (Vnitroherní knihovny):** The Elder Scrolls nemá žádný objektivní „Boží hlas“ v kodexu. Veškerý lore se hráč dozvídá ze stovek fyzických knih ležících na policích ve světě, přičemž každou knihu napsal konkrétní zaujatý autor uvnitř světa: císařský propagandista, rasistický elf nebo šílený kultista. O jedné a téže bitvě si tak hráč může přečíst tři knihy, které si v základních faktech odporují.
 
 **Dračí zlom (Dragon Break) jako kanonizace všech průchodů:** Aby studio v Daggerfallu (který měl šest zcela protichůdných konců) nemuselo prohlásit pět hráčských voleb za neplatné, vymyslelo koncept Dračího zlomu. Při aktivaci kovového boha Numidia se bůh času Akatosh „rozbil“, časová osa se rozštěpila do šesti paralelních větví a po jejich opětném spojení v historii platilo všech šest protichůdných výsledků současně (tzv. Zázrak míru).
 
@@ -280,7 +280,7 @@ Největší mezerou v kánonu jsou dvě záhady: náhlé zmizení celé rasy trp
 
 **Postupné „zplošťování“ a komercializace mytologie (Morrowind vs. Skyrim):** Nejčastější výtkou veteránů je opuštění surreálné, cizorodé a hluboce filozofické mytologie z dob Morrowindu (kde lidé jezdili na obřích blechách v houbových lesích a bohové psali hermaphroditní poezii) ve prospěch mnohem konvenčnější, zjednodušené hollywoodské fantasy v Oblivionu a Skyrimu.
 
-**Syndrom „Mistra všech cechů bez následků“:** Ve Skyrimu může tentýž hráč během jednoho týdne vést Cech zlodějů, stát se arcimágem Univerzity v Ledohradu (aniž by uměl jediné pokročilé kouzlo), šéfovat nájemným vrahům Temného bratrstva a zabít císaře, a svět na to téměř nereaguje. Stráže vás oslovují jako řadového pěšáka a jednotlivé příběhové linky o sobě navzájem vůbec nevědí.
+**Syndrom „Mistra všech cechů bez následků“:** Ve Skyrimu může tentýž hráč během jednoho týdne vést Cech zlodějů, stát se arcimágem Univerzity v Ledohradu (aniž by uměl jediné pokročilé kouzlo), šéfovat nájemným vrahům Temného bratrstva a zabít císaře, a svět na to téměř nereaguje. Stráže ho dál oslovují jako řadového pěšáka a jednotlivé příběhové linky o sobě navzájem vůbec nevědí.
 
 **Iluzorní měřítko velkých událostí:** Zatímco v knihách a dialozích se mluví o občanských válkách s desetitisícovými armádami a metropolích plných intrik, kvůli technickým limitům enginu vypadá „rozhodující bitva o hlavní město Skyrimu“ jako potyčka dvanácti vojáků na malém dvorku s pěti dřevěnými chalupami.
 

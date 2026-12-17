@@ -250,7 +250,7 @@ Ačkoliv studio Black Isle v roce 2003 zaniklo kvůli finančnímu kolapsu vydav
 
 ## 1. Ústřední otázka světa
 
-Co dokáže změnit povahu člověka, a může upřímná lítost v posledním okamžiku vyvážit tisíc let sobectví, lží a zničených životů, které jsme za sebou v touze po přežití zanechali?
+Co dokáže změnit povahu člověka, a může upřímná lítost v posledním okamžiku vyvážit tisíc let sobectví, lží a zničených životů, které za sebou někdo v touze po přežití zanechal?
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
@@ -258,7 +258,7 @@ Celý příběh Bezejmenného vyrůstá z dvojího prvotního hříchu První in
 
 ## 3. Hlavní zvrat a jak přepisuje předchozí děj
 
-Hlavní zvrat přichází v závěrečné třetině hry (od rozhovoru s Ravel v bludišti až po konfrontaci v Pevnosti lítosti). Záhadný úhlavní nepřítel, který vás celou hru pronásleduje a posílá na vás Stíny, je vaše vlastní odtržená Smrtelnost (Transcendentní), a zdaleka nejhorším monstrem v příběhu nebyl on, ale vy sami ve svých předchozích inkarnacích (zejména v podobě chladné Praktické inkarnace). Hráč padesát hodin pátrá po zloději, který mu ukradl paměť a jméno, v domnění, že je nevinnou obětí kletby. Nesmrtelnost jste si vynutili sami ze strachu a v minulých životech jste chladnokrevně zotročili Dak'kona, dohnali k šílenství Ignuse, obětovali milující Deionarru a zavinili smrt tisíců lidí proměněných ve Stíny. Toto zjištění obrací celý žánr RPG naruby: výprava za záchranou hrdinova života se mění ve výpravu za hrdinovou popravou, v níž je jediným morálním vítězstvím získat zpět právo zemřít a jít do pekla.
+Hlavní zvrat přichází v závěrečné třetině hry (od rozhovoru s Ravel v bludišti až po konfrontaci v Pevnosti lítosti). Záhadný úhlavní nepřítel, který Bezejmenného celou hru pronásleduje a posílá na něj Stíny, je jeho vlastní odtržená Smrtelnost (Transcendentní), a zdaleka nejhorším monstrem v příběhu nebyl on, ale Bezejmenný sám ve svých předchozích inkarnacích (zejména v podobě chladné Praktické inkarnace). Hráč padesát hodin pátrá po zloději, který mu ukradl paměť a jméno, v domnění, že je nevinnou obětí kletby. Bezejmenný si nesmrtelnost vynutil sám ze strachu a v minulých životech chladnokrevně zotročil Dak'kona, dohnal k šílenství Ignuse, obětoval milující Deionarru a zavinil smrt tisíců lidí proměněných ve Stíny. Toto zjištění obrací celý žánr RPG naruby: výprava za záchranou hrdinova života se mění ve výpravu za hrdinovou popravou, v níž je jediným morálním vítězstvím získat zpět právo zemřít a jít do pekla.
 
 ## 4. Nosná mezera (co zůstává otevřené a výklady)
 

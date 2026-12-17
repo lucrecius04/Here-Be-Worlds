@@ -219,7 +219,7 @@ V současnosti (v roce 2026) zůstává budoucnost série zahalena v typické ml
 
 ## 1. Ústřední otázka světa
 
-Pokud byli vaši bohové i stvořitelé dávno mrtví, celá vaše válka byla naprogramovanou lží a život nemá vůbec žádný vrozený účel, dokážete v sobě přesto najít odvahu stvořit si smysl vlastní skrze lásku a oběť pro někoho druhého?
+Pokud byli bohové i stvořitelé dávno mrtví, celá válka byla naprogramovanou lží a život nemá vůbec žádný vrozený účel, dokáže v sobě bytost přesto najít odvahu stvořit si smysl vlastní skrze lásku a oběť pro někoho druhého?
 
 ## 2. Prvotní hřích, z něhož svět vychází
 
@@ -243,7 +243,7 @@ Největší mezerou v kánonu je existence neviditelné kletby (proč se 2B a 9S
 
 ## 5. Hlavní nástroje vyprávění
 
-**Falešný konec jako konec prvního dějství (Struktura cest A–E):** Závěrečné titulky po deseti hodinách (Konec A) nejsou koncem hry, ale teprve třetinou příběhu. Průchod B převypráví tytéž události očima 9S a ukáže, že „bezduché stroje“, které jste v prvním průchodu bez mrknutí oka rozsekali, měly vlastní rodiny, strach ze smrti a pocity; teprve průchod C pak po dalších dvaceti hodinách přinese skutečnou druhou polovinu děje.
+**Falešný konec jako konec prvního dějství (Struktura cest A–E):** Závěrečné titulky po deseti hodinách (Konec A) nejsou koncem hry, ale teprve třetinou příběhu. Průchod B převypráví tytéž události očima 9S a ukáže, že „bezduché stroje“, které hráč v prvním průchodu bez mrknutí oka rozsekal, měly vlastní rodiny, strach ze smrti a pocity; teprve průchod C pak po dalších dvaceti hodinách přinese skutečnou druhou polovinu děje.
 
 **Uživatelské rozhraní (UI) jako fyzické součástky mozku:** Zobrazení zdraví, minimapy, zvuku i ukládání pozic na obrazovce není herní abstrakcí, ale sadou čipů nainstalovaných v mozku androida. Hráč může uprostřed boje vytáhnout z hlavy svůj vlastní operační systém (čip OS) a okamžitě zemřít. Když je 2B na začátku průchodu C nakažena logickým virem, hráči postupně vypadává obraz na černobílý, přestává fungovat zvuk i ovládání nohou a postava se za kvílení systémových chyb plazí k vlastní smrti.
 

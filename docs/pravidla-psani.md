@@ -69,8 +69,10 @@ Druhé čtení Gemini po průchodu kronik (2026-12-17, vzorek Elden Ring a Mass 
 - **Po rozdělení věty hlídat hranici:** nová věta potřebuje jasný podmět, když v předchozí vystupují dvě postavy („V rozhodující chvíli malý Temný vnikne…“, „Na podzim vlak vjíždí…“); stejné jméno přes tečku nahradit zájmenem („Chána. Ten…“); souběžné děje nechat se „zatímco“ nebo „přičemž“, ne s holým „a“.
 - **Nic nepřidávat ani neubírat mimochodem:** omezující „jen“ do věty, kde v originále nebylo, mění význam; určení, která nesou kontrast („jediný dokonalý syn“) nebo příklad („jako rohaté děti“), musí zůstat.
 - **Jedna perspektiva v odstavci:** v dějových kapitolách nepřeskakovat z postavy na „hráče“, v Rozboru vyprávění nestřídat „hráč“ a „vy“ v jedné větě.
+- **Rozbor vyprávění a otázka v oddílu 1 ve třetí osobě** („hráč“, „člověk“), ne „vy / jste / můžete“ ani míchání „milujeme … vás“. Druhá osoba zůstává jen v kapitolách kronik Undertale a Inscryption, kde hry oslovují přímo hráče; tam pak celý odstavec ve druhé osobě. „Náš svět“, „naše realita“ = skutečný svět, ten zůstává.
+- **Výčet po rozdělení věty dostane spojku** („gryfové a wyverny“), sousední věty nezačínají stejným slovesem („Rozhoduje … Rozhoduje i to“). Po vedlejší větě s jiným podmětem („Jak ukázala upoutávka…“) vrátit do hlavní věty podmět („Ciri prošla…“).
 - **Rozbor vyprávění stejně přísně jako kapitoly** (dlouhé věty, superlativy jako ikonický, kultovní, nejrevoluční, unikát, virální senzace).
-- **Strojová kontrola po každé redakci:** vokalizace předložek (ve spotřební, se žoldnéřem, ke kolejím), dvojtvary uvnitř textu (kanonický, ne kánonický), zdvojená slova, chybějící mezera za tečkou.
+- **Strojová kontrola po každé redakci:** vokalizace předložek (ve spotřební, se žoldnéřem, ke kolejím, ve slzách), dvojtvary uvnitř textu (kanonický, ne kánonický), zdvojená slova, chybějící mezera za tečkou. Hodnoticí kořeny hledat bez ohledu na velikost písmen a s předponou nej- (Nejgeniálnější, nejmrazivější, nejslavnější v herní historii), i v oddílu Zdroje a literatura (brilantní překlad, monumentální monografie).
 - **Neutrální funkční slova a tučná záhlaví bodů nechat**: zásadní, klíčový, výrazný nejsou neduh. Kosmetická výměna (zásadní → velký, klíčový → důležitý) text nezlepší.
 
 ## 5. Druhy textů
