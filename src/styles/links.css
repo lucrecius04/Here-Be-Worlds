@@ -195,6 +195,15 @@ html body :is(.cm-random, .atlas-controls__random) {
   border-bottom: 0;
 }
 
+/* Náhodný svět na titulní straně (Gemini, dávka 6): akce, linka se ukáže až při najetí */
+html body .hp-hero__random-label {
+  border-bottom-color: transparent;
+}
+
+html body .hp-hero__random:is(:hover, :focus-visible) .hp-hero__random-label {
+  border-bottom: 1px solid var(--mark-glow, #e5be7e);
+}
+
 html body .catalog-card__more-themes {
   font: 500 0.8125rem/1.4 var(--font-sans);
   font-style: normal;
