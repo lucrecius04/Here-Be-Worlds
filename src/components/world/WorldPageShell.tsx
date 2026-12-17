@@ -30,6 +30,8 @@ import { BAR_HIDES_QUERY, useMediaQuery, usePageFlow } from '../../lib/page-flow
 import { Finis } from '../i18n/ShipMark';
 
 type ViewMode = 'card' | 'chronicle' | 'appendices' | 'analysis' | 'journeys';
+const isViewMode = (v: string | null): v is ViewMode =>
+  v === 'card' || v === 'chronicle' || v === 'appendices' || v === 'analysis' || v === 'journeys';
 
 type Props = {
   base: string;
@@ -106,6 +108,8 @@ export default function WorldPageShell({
   const worldImage = useWorldImage(images);
   const [mode, setMode] = useState<ViewMode>('card');
   const [chronicle, setChronicle] = useState<ChronicleDoc | null>(null);
+  const chronicleRef = useRef<ChronicleDoc | null>(null);
+  chronicleRef.current = chronicle;
   const [chronicleLoading, setChronicleLoading] = useState(false);
   const [analysisAnchor, setAnalysisAnchor] = useState<TriadAnchor | null>(null);
   const [resume, setResume] = useState(false);
@@ -122,9 +126,8 @@ export default function WorldPageShell({
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const view = params.get('view');
-    if (view === 'chronicle' || view === 'appendices' || view === 'analysis' || view === 'journeys') {
-      setMode(view);
-    }
+    if (isViewMode(view)) setMode(view);
+    history.replaceState({ ...(history.state ?? {}), hbwView: isViewMode(view) ? view : 'card' }, '');
     if (params.get('resume') === '1') setResume(true);
     const readHash = () => {
       const id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
@@ -134,6 +137,73 @@ export default function WorldPageShell({
     window.addEventListener('hashchange', readHash);
     return () => window.removeEventListener('hashchange', readHash);
   }, []);
+
+  /* Záložka je v adrese a v historii prohlížeče (audit Fable S-1, 10.5, 2026-12-17): klik na záložku
+     zapíše ?view=, tlačítko Zpět a Vpřed přepínají záložky a vracejí čtenáře na výšku, kde byl. */
+  const pendingY = useRef<number | null>(null);
+  const goView = (view: ViewMode, target: string | null = null) => {
+    // výška, ze které čtenář odchází, patří záznamu, který právě opouští
+    history.replaceState({ ...(history.state ?? {}), hbwView: mode, y: window.scrollY }, '');
+    const params = new URLSearchParams(window.location.search);
+    params.delete('resume');
+    if (view === 'card') params.delete('view');
+    else params.set('view', view);
+    const query = params.toString();
+    const url = window.location.pathname + (query ? `?${query}` : '') + (target ? `#${encodeURIComponent(target)}` : '');
+    history.pushState({ hbwView: view, y: 0 }, '', url);
+    setMode(view);
+  };
+
+  useEffect(() => {
+    const onPop = (event: PopStateEvent) => {
+      const view = new URLSearchParams(window.location.search).get('view');
+      const next: ViewMode = isViewMode(view) ? view : 'card';
+      if (next !== 'card' && next !== 'journeys') setChronicleLoading((loading) => loading || chronicleRef.current === null);
+      setAnalysisAnchor(null);
+      setHashTarget(null);
+      setMode(next);
+      pendingY.current = typeof event.state?.y === 'number' ? event.state.y : 0;
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  /* návrat na výšku po Zpět: obsah záložky (hlavně kronika) se vykresluje postupně, proto se zkouší
+     chvíli znovu, dokud stránka na danou výšku nedosáhne */
+  useEffect(() => {
+    const y = pendingY.current;
+    if (y === null) return;
+    let tries = 0;
+    let timer = 0;
+    const attempt = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo({ top: Math.min(y, Math.max(0, max)) });
+      tries += 1;
+      if (max < y && tries < 25) timer = window.setTimeout(attempt, 80);
+      else pendingY.current = null;
+    };
+    timer = window.setTimeout(attempt, 0);
+    return () => window.clearTimeout(timer);
+  }, [mode, chronicle]);
+
+  /* titulek okna podle záložky: „Dark Souls: Kronika Popela — Here Be Worlds“ */
+  const baseTitle = useRef<string | null>(null);
+  useEffect(() => {
+    baseTitle.current ??= document.title;
+    const site = baseTitle.current.includes(' — ') ? baseTitle.current.slice(baseTitle.current.lastIndexOf(' — ')) : '';
+    const name = t(world.gameTitle, locale);
+    const part =
+      mode === 'chronicle'
+        ? t(world.subtitlePoetic, locale)
+        : mode === 'appendices'
+          ? uiT('world.viewAppendices', locale)
+          : mode === 'analysis'
+            ? uiT('world.viewAnalysis', locale)
+            : mode === 'journeys'
+              ? uiT('world.viewJourneys', locale)
+              : null;
+    document.title = part ? `${name}: ${part}${site}` : baseTitle.current;
+  }, [mode, locale, world.gameTitle, world.subtitlePoetic]);
 
   useEffect(() => {
     touchRecent(world.id, world.gameTitle);
@@ -410,7 +480,7 @@ export default function WorldPageShell({
     setAnalysisAnchor(null);
     if (view !== 'card' && view !== 'journeys' && chronicle === null) setChronicleLoading(true);
     setHashTarget(target);
-    setMode(view);
+    goView(view, target);
     window.scrollTo({ top: 0 });
   };
 
@@ -454,12 +524,10 @@ export default function WorldPageShell({
                     onClick={() => {
                       setAnalysisAnchor(null);
                       // kotva z odkazu platí jen pro první otevření, ne pro přepnutí záložky
-                      if (hashTarget) {
-                        setHashTarget(null);
-                        history.replaceState(null, '', window.location.pathname + window.location.search);
-                      }
+                      if (hashTarget) setHashTarget(null);
+                      if (tab.id === mode) return;
                       if (tab.id !== 'card' && tab.id !== 'journeys' && chronicle === null) setChronicleLoading(true);
-                      setMode(tab.id);
+                      goView(tab.id);
                       if (pageFlow) window.scrollTo({ top: 0 });
                     }}
                   >
@@ -512,7 +580,7 @@ export default function WorldPageShell({
               onOpenAnalysis={(anchor) => {
                 if (chronicle === null) setChronicleLoading(true);
                 setAnalysisAnchor(anchor);
-                setMode('analysis');
+                goView('analysis');
               }}
             />
             <div className="wc-chapter">

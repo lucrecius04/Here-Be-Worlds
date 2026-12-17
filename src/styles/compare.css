@@ -3809,3 +3809,13 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
     padding: 0.4rem 0.25rem;
   }
 }
+
+/* Drobné písmo (audit Fable 10.12, 2026-12-17): meze skutečně vykreslené velikosti: text, na který se klepe, 13 px,
+   slova nutná ke čtení 12 px, čísla a rysky stupnic 11 px, nic pod 10 px. */
+.cmp-thread .cmp-thread__gloss {
+  font-size: 12px;
+}
+
+.cmp-deep .cmp-deep__tick {
+  font-size: 11px;
+}

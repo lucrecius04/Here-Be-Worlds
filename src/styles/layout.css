@@ -1811,3 +1811,26 @@ a:focus-visible > .ship-mark {
     mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
   }
 }
+
+/* Úvod pohledu napříč atlasem (audit Fable 10.1, 2026-12-17, `ViewLead.tsx`): otázka na začátku úvodu kurzívou
+   písma nadpisů, odkaz na sousední pohled na konci jako knižní odkaz (`atlas-page__lead-link` v links.css). */
+.view-q {
+  display: block;
+  margin-bottom: 0.35em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.12em;
+  line-height: 1.3;
+}
+
+/* úvod, který je sám kurzívou (Archetypy světů): otázka stojí rovně, aby se od něj odlišila */
+.th-head__question .view-q {
+  font-style: normal;
+}
+
+/* Drobné písmo (audit Fable 10.12, 2026-12-17): meze skutečně vykreslené velikosti: text, na který se klepe, 13 px,
+   slova nutná ke čtení 12 px, čísla a rysky stupnic 11 px, nic pod 10 px. */
+.site-footer .site-footer__tagline {
+  font-size: 12px;
+}

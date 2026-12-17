@@ -116,17 +116,18 @@ export type LensId = 'mapa' | 'pocasi' | 'moc' | 'rad' | 'tajemstvi' | 'vody' | 
  * Pořadí a `group` (2026-12-02, majitel): 0 základ · 1 nad ostrovem (moc, společnost) · 2 souřadnice
  * (vyhlídka, morálka, realita; Počasí sem patří od 2026-12-03) · 3 mezi ostrovy (témata) · 4 pod hladinou (co se stalo, co se neví, o čem se šeptá).
  */
-export const LENSES: Array<{ id: LensId; group: number; label: LocalizedString; question: LocalizedString; measures: LocalizedString | null }> = [
-  { id: 'mapa', group: 0, label: { cs: 'Ostrovy', en: 'Islands' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' }, measures: null },
-  { id: 'moc', group: 1, label: { cs: 'Moc', en: 'Power' }, question: { cs: 'Odkud se bere moc?', en: 'Where does power come from?' }, measures: { cs: 'původ moci', en: 'source of power' } },
-  { id: 'rad', group: 1, label: { cs: 'Řád', en: 'Order' }, question: { cs: 'Jak je společnost uspořádaná?', en: 'How is society ordered?' }, measures: { cs: 'struktura společnosti', en: 'societal order' } },
-  { id: 'pocasi', group: 2, label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Svítá na ostrově naděje, nebo zoufalství?', en: 'Does hope dawn on the island, or despair?' }, measures: { cs: 'vyhlídka', en: 'outlook' } },
-  { id: 'vody', group: 2, label: { cs: 'Vody', en: 'Waters' }, question: { cs: 'Jak jednoznačná je morálka?', en: 'How clear-cut is morality?' }, measures: { cs: 'morálka', en: 'morality' } },
-  { id: 'kompas', group: 2, label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' }, measures: { cs: 'realita', en: 'reality' } },
-  { id: 'proudy', group: 3, label: { cs: 'Proudy', en: 'Currents' }, question: { cs: 'Které téma světy spojuje?', en: 'Which theme joins the worlds?' }, measures: { cs: 'témata', en: 'themes' } },
-  { id: 'vraky', group: 4, label: { cs: 'Vraky', en: 'Wrecks' }, question: { cs: 'Co stojí v základech světa?', en: 'What lies in the foundations of the world?' }, measures: { cs: 'fundamentální události', en: 'fundamental events' } },
-  { id: 'tajemstvi', group: 4, label: { cs: 'Tajemství', en: 'Mystery' }, question: { cs: 'Co svět nikdy neřekne?', en: 'What will the world never tell?' }, measures: { cs: 'co svět neřekne', en: 'what the world withholds' } },
-  { id: 'prisery', group: 4, label: { cs: 'Příšery', en: 'Monsters' }, question: { cs: 'Co si sousední světy vyprávějí podobně?', en: 'What story do neighbouring worlds share?' }, measures: { cs: 'společný motiv', en: 'shared motif' } },
+/** `tag`: věcné slovo pod jménem pohledu v liště (audit Fable 10.10, 2026-12-17: obrazná jména se jinak zkoušela naslepo) */
+export const LENSES: Array<{ id: LensId; group: number; label: LocalizedString; question: LocalizedString; measures: LocalizedString | null; tag: LocalizedString }> = [
+  { id: 'mapa', group: 0, label: { cs: 'Ostrovy', en: 'Islands' }, question: { cs: 'Kde co leží a jak je to blízko?', en: 'Where does everything lie, and how near?' }, measures: null, tag: { cs: 'příbuznost', en: 'kinship' } },
+  { id: 'moc', group: 1, label: { cs: 'Moc', en: 'Power' }, question: { cs: 'Odkud se bere moc?', en: 'Where does power come from?' }, measures: { cs: 'původ moci', en: 'source of power' }, tag: { cs: 'původ moci', en: 'source of power' } },
+  { id: 'rad', group: 1, label: { cs: 'Řád', en: 'Order' }, question: { cs: 'Jak je společnost uspořádaná?', en: 'How is society ordered?' }, measures: { cs: 'struktura společnosti', en: 'societal order' }, tag: { cs: 'společnost', en: 'society' } },
+  { id: 'pocasi', group: 2, label: { cs: 'Počasí', en: 'Weather' }, question: { cs: 'Svítá na ostrově naděje, nebo zoufalství?', en: 'Does hope dawn on the island, or despair?' }, measures: { cs: 'vyhlídka', en: 'outlook' }, tag: { cs: 'vyhlídka', en: 'outlook' } },
+  { id: 'vody', group: 2, label: { cs: 'Vody', en: 'Waters' }, question: { cs: 'Jak jednoznačná je morálka?', en: 'How clear-cut is morality?' }, measures: { cs: 'morálka', en: 'morality' }, tag: { cs: 'morálka', en: 'morality' } },
+  { id: 'kompas', group: 2, label: { cs: 'Kompas', en: 'Compass' }, question: { cs: 'Jak pevná je realita?', en: 'How firm is reality?' }, measures: { cs: 'realita', en: 'reality' }, tag: { cs: 'realita', en: 'reality' } },
+  { id: 'proudy', group: 3, label: { cs: 'Proudy', en: 'Currents' }, question: { cs: 'Které téma světy spojuje?', en: 'Which theme joins the worlds?' }, measures: { cs: 'témata', en: 'themes' }, tag: { cs: 'témata', en: 'themes' } },
+  { id: 'vraky', group: 4, label: { cs: 'Vraky', en: 'Wrecks' }, question: { cs: 'Co stojí v základech světa?', en: 'What lies in the foundations of the world?' }, measures: { cs: 'fundamentální události', en: 'fundamental events' }, tag: { cs: 'zlomy dějin', en: 'breaks in history' } },
+  { id: 'tajemstvi', group: 4, label: { cs: 'Tajemství', en: 'Mystery' }, question: { cs: 'Co svět nikdy neřekne?', en: 'What will the world never tell?' }, measures: { cs: 'co svět neřekne', en: 'what the world withholds' }, tag: { cs: 'co svět neřekne', en: 'what it withholds' } },
+  { id: 'prisery', group: 4, label: { cs: 'Příšery', en: 'Monsters' }, question: { cs: 'Co si sousední světy vyprávějí podobně?', en: 'What story do neighbouring worlds share?' }, measures: { cs: 'společný motiv', en: 'shared motif' }, tag: { cs: 'společné motivy', en: 'shared motifs' } },
 ];
 
 /** Nadpisy skupin pohledů v liště (2026-12-03, majitel): čtenář hned vidí, že pohledy mají logiku. */

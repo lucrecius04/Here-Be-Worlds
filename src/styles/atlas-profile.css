@@ -276,3 +276,15 @@
     display: none;
   }
 }
+
+/* Drobné písmo (audit Fable 10.12, 2026-12-17): meze skutečně vykreslené velikosti: text, na který se klepe, 13 px,
+   slova nutná ke čtení 12 px, čísla a rysky stupnic 11 px, nic pod 10 px. */
+.atlas-profile .atlas-profile__tick i {
+  font-size: 11px;
+}
+
+@media (max-width: 560px) {
+  .atlas-profile .atlas-profile__pole {
+    font-size: 12px;
+  }
+}

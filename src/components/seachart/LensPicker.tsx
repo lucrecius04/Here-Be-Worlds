@@ -75,7 +75,7 @@ export default function LensPicker({
                   >
                     <LensIcon id={l.id} />
                     <span className="sc-lens-pick__name">{t(l.label, locale)}</span>
-                    {l.measures ? <span className="sc-lens-pick__measures">{t(l.measures, locale)}</span> : null}
+                    <span className="sc-lens-pick__measures">{t(l.tag, locale)}</span>
                   </button>
                 ))}
             </div>

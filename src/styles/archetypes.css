@@ -1997,3 +1997,11 @@ html[data-theme='dark'] .ar-kin__swatches i {
     color: var(--color-ink);
   }
 }
+
+/* Drobné písmo (audit Fable 10.12, 2026-12-17): meze skutečně vykreslené velikosti: text, na který se klepe, 13 px,
+   slova nutná ke čtení 12 px, čísla a rysky stupnic 11 px, nic pod 10 px. */
+@media (max-width: 720px) {
+  .ar-kin .ar-kin__rowname {
+    font-size: 12px;
+  }
+}

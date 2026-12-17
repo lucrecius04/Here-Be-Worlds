@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import ViewLead from '../i18n/ViewLead';
 import { NightChapter } from '../i18n/NightChapter';
 import { joinList } from '../../lib/list-join';
 import type { LocalizedString } from '../../schemas/world';
@@ -982,7 +983,9 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
       <header className="atlas-page__head page-band nv-head is-night">
         <div className="nv-head__text">
           <h1 className="atlas-page__title display">{uiT('narrPage.title', locale)}</h1>
-          <p className="atlas-page__lead">{uiT('narrPage.lead', locale)}</p>
+          <p className="atlas-page__lead">
+            <ViewLead id="poetics" base={base}>{uiT('narrPage.lead', locale)}</ViewLead>
+          </p>
           <p className="nv-head__meta">
             {toolsLabel(ringToolCount, locale)}, {worldCountLabel(worlds.length, locale)}, {ringLabel(rings.length, locale)}{' '}
             {locale === 'cs' ? 'a' : 'and'} {techLabel(techniques.filter((x) => x.family !== outside.id).length, locale)}

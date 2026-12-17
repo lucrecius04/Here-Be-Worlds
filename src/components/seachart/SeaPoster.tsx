@@ -116,7 +116,7 @@ export default function SeaPoster({ islands, regions, rose, empty, stamp, url }:
         Herní světy jako ostrovy: blízcí příbuzní leží u sebe, kraje jsou archetypy, hloubka moře je paměť světa.
       </text>
       <text className="sc-poster__kicker" x={CHART_W - 22} y={-62}>
-        Here Be Worlds · Atlas herních vesmírů
+        Here Be Worlds · Atlas herních světů
       </text>
       <text className="sc-poster__kicker sc-poster__kicker--soft" x={CHART_W - 22} y={-26}>
         {url}

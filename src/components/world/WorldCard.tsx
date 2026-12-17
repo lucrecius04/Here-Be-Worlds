@@ -68,6 +68,12 @@ type Props = {
 /** Téma je vzácné, když ho mají nejvýš čtyři světy atlasu. */
 const RARE_THEME = 4;
 
+/** „Kronika Popela“ → „Číst Kroniku Popela“ (všechny kroniky se jmenují „Kronika …“). */
+function readLabel(title: string, locale: string) {
+  if (locale !== 'cs') return `Read ${title}`;
+  return `Číst ${title.replace(/^Kronika /, 'Kroniku ')}`;
+}
+
 export default function WorldCard({
   world,
   image = null,
@@ -113,19 +119,21 @@ export default function WorldCard({
       <div className="wc-act wc-act--essence">
         <div className={`wc-top${image ? ' has-image' : ''}`}>
           {image ? <WorldImage image={image} className="wc-image" /> : null}
-          <p className="wc-core">
-            {t(world.core, locale)}
+          <div className="wc-core-block">
+            <p className="wc-core">{t(world.core, locale)}</p>
+            {/* Výzva ke čtení na vlastním řádku se slovesem (audit Fable 10.2, 2026-12-17; dřív visela na konci jádra
+                jako popisek „Kronika Popela na 11 min čtení") */}
             {chronicleLink && world.chronicleTitle ? (
-              <span className="wc-read">
+              <p className="wc-read">
                 <button type="button" className="wc-read__link" onClick={chronicleLink.onOpen}>
-                  {t(world.chronicleTitle, locale)}
+                  {readLabel(t(world.chronicleTitle, locale), locale)}
                 </button>
                 {chronicleLink.minutes ? (
-                  <span className="wc-read__min"> {uiT('card.readMinutes', locale).replace('{m}', String(chronicleLink.minutes))}</span>
+                  <span className="wc-read__min">{uiT('card.readMinutesShort', locale).replace('{m}', String(chronicleLink.minutes))}</span>
                 ) : null}
-              </span>
+              </p>
             ) : null}
-          </p>
+          </div>
           <div className="wc-profile">
             <FiveAxes
               world={world}

@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import ViewLead from '../i18n/ViewLead';
 import { joinList } from '../../lib/list-join';
 import { t, uiT, worldsCountLabel, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -105,6 +106,20 @@ function useCompact() {
   return compact;
 }
 
+/** Střední šířka okna (761–1239 px, audit Fable 10.12, 2026-12-17): graf by se zmenšil pod čitelné písmo (9–10 px),
+ *  proto zůstává v plné velikosti a posouvá se do stran ve vlastním rámu; naše časová osa bere podobu telefonu. */
+function useMid() {
+  const [mid, setMid] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 761px) and (max-width: 1239px)');
+    const on = () => setMid(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return mid;
+}
+
 /** Šířka jména v jednotkách grafu (odhad podle počtu znaků, Public Sans). */
 const nameLen = (name: string, size: number) => name.length * size * 0.56;
 
@@ -135,6 +150,7 @@ function KindMark({ kind }: { kind: DeepKind }) {
 export default function DeepTime({ base, worlds, chapters, now }: Props) {
   const locale = useLocale();
   const compact = useCompact();
+  const mid = useMid();
   const [sort, setSort] = useState<Sort>('depth');
   // Na telefonu: jen jeden archetyp, aby byly vrty širší a se jmény.
   const [only, setOnly] = useState<string | null>(null);
@@ -349,7 +365,9 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
     <div className="dt-page">
       <header className="atlas-page__head page-band dt-head is-night">
         <h1 className="atlas-page__title display">{uiT('deepTime.title', locale)}</h1>
-        <p className="atlas-page__lead">{uiT('deepTime.lead', locale)}</p>
+        <p className="atlas-page__lead">
+          <ViewLead id="deep" base={base}>{uiT('deepTime.lead', locale)}</ViewLead>
+        </p>
       </header>
 
       <dl className="dt-records">
@@ -456,7 +474,9 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
             noDatesLabel={uiT('deepTime.noDatesShort', locale)}
           />
         ) : (
-        <div className={`dt-scroll${compact && !focusOn ? ' is-wide' : ''}`}>
+        <>
+        {mid ? <p className="dt-ours__hint dt-chart-hint">{uiT('deepTime.chartSwipe', locale)}</p> : null}
+        <div className={`dt-scroll${compact && !focusOn ? ' is-wide' : ''}${mid ? ' is-mid' : ''}`}>
         <figure
           className="dt-chart"
           ref={figRef}
@@ -850,9 +870,10 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
           ) : null}
         </figure>
         </div>
+        </>
         )}
         <PlayedShare items={items} locale={locale} compact={compact} picked={picked} hover={hover} onPick={setPicked} onHover={setHover} />
-        <OurTimeline worlds={items} chapterOrder={sort === 'archetype' ? chapterOrder : undefined} now={now} locale={locale} compact={compact} picked={picked} onPick={setPicked} hover={hover} onHover={setHover} />
+        <OurTimeline worlds={items} chapterOrder={sort === 'archetype' ? chapterOrder : undefined} now={now} locale={locale} compact={compact || mid} picked={picked} onPick={setPicked} hover={hover} onHover={setHover} />
         </div>
 
         <aside className="dt-panel" aria-live="polite" ref={panelRef}>

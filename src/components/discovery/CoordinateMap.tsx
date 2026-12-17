@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import ViewLead from '../i18n/ViewLead';
 import { NightChapter } from '../i18n/NightChapter';
 import type { LocalizedString, World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
@@ -402,7 +403,9 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
       <header className="atlas-page__head page-band cm-head is-night">
         <div className="cm-head__text">
           <h1 className="atlas-page__title display">{uiT('map.title', locale)}</h1>
-          <p className="atlas-page__lead">{fill(uiT('map.leadAll', locale), { n: worlds.length })}</p>
+          <p className="atlas-page__lead">
+            <ViewLead id="map" base={base}>{fill(uiT('map.leadAll', locale), { n: worlds.length })}</ViewLead>
+          </p>
         </div>
       </header>
 

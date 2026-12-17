@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import ViewLead from '../i18n/ViewLead';
 import { NightChapter } from '../i18n/NightChapter';
 import type { LocalizedString } from '../../schemas/world';
 import { countWord, t, uiT, worldsCountLabel } from '../../lib/i18n';
@@ -162,11 +163,8 @@ export default function ThemesIndex({ base, themes, matrix, together, chapters, 
       <header className="page-band th-head th-head--index is-night">
         <div className="th-head__text">
           <h1 className="doc-title">{uiT('themesPage.title', locale)}</h1>
-          <p className="th-head__lead">{uiT('themesPage.lead', locale)}</p>
-          <p className="th-head__go">
-            <a href={withBase(base, '/more-svetu/?pohled=proudy')}>
-              {uiT('themesPage.seaGo', locale)}
-            </a>
+          <p className="th-head__lead">
+            <ViewLead id="themes" base={base}>{uiT('themesPage.lead', locale)}</ViewLead>
           </p>
         </div>
         {day ? (

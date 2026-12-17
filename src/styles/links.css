@@ -145,3 +145,70 @@ html body .is-night :is(a:not([class*='btn']):not([class*='tab'])) {
     text-decoration: none;
   }
 }
+
+/* ---------- Tečky jen pro pojmy (audit Fable 10.7, 2026-12-17) ----------
+   Tři podoby: knižní odkaz vede jinam, tečkovaná linka patří pojmu s výkladem, akce na stránce je bezpatková
+   bez linky. Odkazy, které dřív nesly tečkovanou nebo šedou linku, a přitom vedou jinam, berou knižní barvu
+   a zlatou linku; písmo zůstává (jsou v kartě nebo v řádku údajů). */
+html body :is(
+  .catalog-card__triad a, .catalog-card__kin a, .catalog-card__memory a,
+  .atlas-day__facts a, .atlas-questions__latest a, .hp-day__facts a, .hp-plan__foot a,
+  .wp-head__fact-link, .wc-meta__jump, .wc-triad__peers a, .wc-triad__type, .wc-lex__link,
+  .tg-typelink, .tg-bridge__far, .th-apart a
+) {
+  color: var(--color-book-link);
+  text-decoration: none;
+  border-bottom: 0;
+  padding-bottom: 1px;
+  background-image: linear-gradient(var(--color-gold-ink), var(--color-gold-ink));
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  transition: background-size 0.18s ease, color 0.18s ease;
+}
+
+html body :is(
+  .catalog-card__triad a, .catalog-card__kin a, .catalog-card__memory a,
+  .atlas-day__facts a, .atlas-questions__latest a, .hp-day__facts a, .hp-plan__foot a,
+  .wp-head__fact-link, .wc-meta__jump, .wc-triad__peers a, .wc-triad__type, .wc-lex__link,
+  .tg-typelink, .tg-bridge__far, .th-apart a
+):is(:hover, :focus-visible) {
+  color: var(--color-book-link);
+  background-size: 100% 2px;
+}
+
+/* témata na kartě atlasu vedou na stránku tématu: knižní barva, zlatá linka (dřív šedý text bez značení) */
+html body .catalog-card__themes a {
+  color: var(--color-book-link);
+  text-decoration: underline solid var(--color-gold-ink) 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* Dál v atlasu: zlatá linka už je, tečkovaná pod ní byla navíc */
+html body :is(.onward a, .th-end a, .tg-end a, .ch-end a, .cm-end a, .ar-end a) {
+  border-bottom: 0;
+}
+
+/* akce na této stránce: bezpatkově, bez linky (Náhodný svět, rozbalení témat) */
+html body :is(.cm-random, .atlas-controls__random) {
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+html body .catalog-card__more-themes {
+  font: 500 0.8125rem/1.4 var(--font-sans);
+  font-style: normal;
+  text-decoration: none;
+  color: var(--color-ink-muted);
+}
+
+html body .catalog-card__more-themes:is(:hover, :focus-visible) {
+  color: var(--color-ink);
+  text-decoration: underline solid currentColor 1px;
+}
+
+/* na noci (titulní list stránky světa, Svět dne na titulní straně) krémově se zlatou linkou ze znaku */
+html body .is-night :is(.wp-head__fact-link, .hp-day__facts a, .atlas-day__facts a) {
+  --color-book-link: var(--color-night-ink, #ece8e0);
+  --color-gold-ink: var(--mark-glow);
+}

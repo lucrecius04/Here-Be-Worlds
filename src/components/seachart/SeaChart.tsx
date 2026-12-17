@@ -11,6 +11,7 @@
  * Ovládání: tah myší nebo prstem, kolečko / dva prsty, tlačítka + − ⤢, šipky, + − 0, Esc.
  */
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState , type ReactNode } from 'react';
+import ViewLead from '../i18n/ViewLead';
 import { flushSync } from 'react-dom';
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
 import type { LocalizedString } from '../../schemas/world';
@@ -2293,6 +2294,37 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     [size, clamp],
   );
 
+  /* Legenda a ovládání vpravo dole drží roh viditelné části mapy (audit Fable 10.10, varianta A, 2026-12-17):
+     mapa bývá vyšší než okno, takže „vpravo dole“ znamenalo roh mapy pod obrazovkou. Rám mapy má overflow hidden,
+     proto sticky nejde; skript posune spodní okraj ovládání o to, co z mapy leží pod oknem (nejvýš tak, aby
+     ovládání zbylo aspoň 20 rem výšky). */
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const hidden = Math.max(0, r.bottom - window.innerHeight);
+      const room = Math.max(0, r.height - 320);
+      el.style.setProperty('--sc-vis-bottom', `${Math.round(Math.min(hidden, room))}px`);
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    const ro = new ResizeObserver(queue);
+    ro.observe(el);
+    return () => {
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+      ro.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   const enterImmersive = useCallback(() => {
     setImmersive(true);
     const el = stageRef.current;
@@ -3424,9 +3456,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         <BrandMark className="sc-head__ship" />
         <h1 className="atlas-page__title display">{locale === 'cs' ? 'Moře světů' : 'Sea of Worlds'}</h1>
         <p className="atlas-page__lead">
-          {locale === 'cs'
-            ? 'Každý svět je ostrov: blízcí příbuzní leží u sebe, jak jen to plocha mapy dovolí, kraje jsou archetypy a hloubka moře je paměť světa. Pohledy nad mapou ukážou vždy jednu další vrstvu a po putováních se dá vyplout.'
-            : 'Every world is an island: close kin lie together as far as the chart allows, regions are archetypes and the depth of the sea is the memory of its world. The lenses above the chart each show one more layer, and you can set sail along the journeys.'}
+          <ViewLead id="sea" base={base}>
+            {locale === 'cs'
+              ? 'Každý svět je ostrov: blízcí příbuzní leží u sebe, jak jen to plocha mapy dovolí, kraje jsou archetypy a hloubka moře je paměť světa. Pohledy nad mapou ukážou vždy jednu další vrstvu a po putováních se dá vyplout.'
+              : 'Every world is an island: close kin lie together as far as the chart allows, regions are archetypes and the depth of the sea is the memory of its world. The lenses above the chart each show one more layer, and you can set sail along the journeys.'}
+          </ViewLead>
         </p>
         {/* průvodce mapou hned u vstupu: nováček sem přichází (2026-12-04, majitel) */}
         {guide ? (
@@ -3476,7 +3510,10 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                         title={t(l.question, locale)}
                       >
                         <LensIcon id={l.id} />
-                        {t(l.label, locale)}
+                        <span className="sc-lens__text">
+                          {t(l.label, locale)}
+                          <span className="sc-lens__tag">{t(l.tag, locale)}</span>
+                        </span>
                       </button>
                     ))}
                 </div>

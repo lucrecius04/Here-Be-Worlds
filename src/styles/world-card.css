@@ -2769,7 +2769,7 @@ html[data-theme='dark'] .wc-image .world-image__dark {
   row-gap: 2.75rem;
   background: var(--color-paper);
 }
-.wc-top.has-image > .wc-core { grid-column: 1; grid-row: 1; align-self: start; }
+.wc-top.has-image > .wc-core-block { grid-column: 1; grid-row: 1; align-self: start; }
 .wc-top.has-image > .wc-profile { grid-column: 1; grid-row: 2; align-self: start; }
 .wc-top.has-image > .wc-image {
   grid-column: 2;
@@ -4436,5 +4436,51 @@ html body .wc-read__link {
 
   .wp-tab {
     font-size: 0.875rem;
+  }
+}
+
+/* Drobné písmo (audit Fable 10.12, 2026-12-17): meze skutečně vykreslené velikosti: text, na který se klepe, 13 px,
+   slova nutná ke čtení 12 px, čísla a rysky stupnic 11 px, nic pod 10 px. */
+.wd .wd__scale span,
+.wd .wd__scale .wd__scale-myth,
+.wd .wd__scale .wd__scale-now {
+  font-size: 11px;
+}
+
+/* Výzva ke čtení a menší jádro (audit Fable 10.2, 2026-12-17): jádro 31 px na počítači a 23 px na telefonu (dřív 42
+   a 28), pod ním na vlastním řádku knižní odkaz „Číst Kroniku …“ (25 a 21 px) a drobně bezpatkově doba čtení. */
+.wc-core-block {
+  min-width: 0;
+}
+
+.wc-top .wc-core {
+  font-size: clamp(1.4375rem, 2.2vw, 1.9375rem);
+}
+
+.wc-core-block .wc-read {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.9rem;
+  margin: 1.35rem 0 0;
+  font-style: normal;
+}
+
+html body .wc-core-block .wc-read__link {
+  font-size: clamp(1.3125rem, 1.8vw, 1.5625rem);
+  line-height: 1.25;
+  text-align: left;
+}
+
+.wc-core-block .wc-read__min {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-style: normal;
+  color: var(--color-ink-muted);
+}
+
+@media print {
+  .wc-core-block .wc-read {
+    display: none;
   }
 }

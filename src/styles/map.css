@@ -2455,3 +2455,12 @@ html[data-theme='dark'] .cm {
     background: var(--color-paper);
   }
 }
+
+/* Drobné písmo (audit Fable 10.12, 2026-12-17): meze skutečně vykreslené velikosti: text, na který se klepe, 13 px,
+   slova nutná ke čtení 12 px, čísla a rysky stupnic 11 px, nic pod 10 px. */
+@media (max-width: 720px) {
+  .cm-prof__head .cm-prof__head button,
+  .cm-prof__table .cm-prof__head button {
+    font-size: 13px;
+  }
+}

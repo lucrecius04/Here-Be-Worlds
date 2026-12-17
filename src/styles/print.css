@@ -581,9 +581,12 @@
     break-inside: avoid;
   }
 
-  [data-view='card'] .wc-top > .wc-core {
+  [data-view='card'] .wc-top > .wc-core-block {
     grid-column: 1;
     grid-row: 1;
+  }
+
+  [data-view='card'] .wc-top .wc-core {
     font-size: 15pt !important;
   }
 

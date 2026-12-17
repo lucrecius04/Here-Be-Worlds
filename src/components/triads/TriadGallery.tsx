@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import ViewLead from '../i18n/ViewLead';
 import { NightChapter } from '../i18n/NightChapter';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -195,7 +196,9 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
         <header className="atlas-page__head page-band tg-head is-night">
           <div className="tg-head__text">
             <h1 className="atlas-page__title display">{uiT('triads.title', locale)}</h1>
-            <p className="atlas-page__lead">{uiT('triads.lead', locale)}</p>
+            <p className="atlas-page__lead">
+              <ViewLead id="triads" base={base}>{uiT('triads.lead', locale)}</ViewLead>
+            </p>
             <p className="tg-head__links">
               <a href={withBase(base, '/notes/#triada')}>{uiT('triads.method', locale)}</a>
             </p>

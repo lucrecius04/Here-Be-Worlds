@@ -7,6 +7,7 @@
  * Jazyk oddílů sdílí se stránkami tématu a archetypu (třídy `th-*`), vlastní styly `ar-*` v archetypes.css.
  */
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import ViewLead from '../i18n/ViewLead';
 import { NightChapter } from '../i18n/NightChapter';
 import { t, uiT, worldsCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
@@ -425,7 +426,9 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
       <header className="page-band th-head ar-head is-night">
         <div className="th-head__text">
           <h1 className="doc-title">{uiT('archetypesPage.title', locale)}</h1>
-          <p className="th-head__question">{uiT('archetypesPage.intro', locale)}</p>
+          <p className="th-head__question">
+            <ViewLead id="archetypes" base={base}>{uiT('archetypesPage.intro', locale)}</ViewLead>
+          </p>
           <p className="th-head__stats">{fill('archetypesPage.stats', { w: total, c: cards.length, o: data.overlaps.length })}</p>
           {/* telefon: místo mapy řádek sedmi archetypů v jejich barvách */}
           <p className="ar-head__regions">

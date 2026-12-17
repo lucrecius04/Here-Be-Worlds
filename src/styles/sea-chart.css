@@ -952,7 +952,8 @@
      Příšer bývala vyšší než mapa a nadpis jí ujel nahoru (2026-12-16, rozbor Moře světů) */
   top: 1.25rem;
   right: 1.25rem;
-  bottom: 1.25rem;
+  /* --sc-vis-bottom: kolik mapy leží pod oknem (SeaChart), ovládání drží roh viditelné části */
+  bottom: calc(1.25rem + var(--sc-vis-bottom, 0px));
   z-index: 4;
   display: flex;
   align-items: flex-end;
@@ -1674,7 +1675,7 @@
   .sc-controls {
     top: 0.75rem;
     right: 0.75rem;
-    bottom: 0.75rem;
+    bottom: calc(0.75rem + var(--sc-vis-bottom, 0px));
   }
 
   /* na telefonu nahoře: dole leží legenda a ovládání (2026-12-04) */
@@ -6258,5 +6259,60 @@ html.sc-locked body {
 @media (max-width: 720px) {
   .sc-stage:not(.is-immersive) .sc-full-ctl {
     display: none;
+  }
+}
+
+/* Věcné slovo pod jménem pohledu v liště (audit Fable 10.10, 2026-12-17): obrazné jméno zůstává, pod ním drobně,
+   co pohled ukazuje (`tag` v `LENSES`). */
+.sc-lens__text {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.sc-lens__tag {
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--sc-muted);
+  white-space: nowrap;
+}
+
+.sc-lens.is-active .sc-lens__tag {
+  color: var(--sc-ink);
+}
+
+/* Drobné písmo (audit Fable 10.12, 2026-12-17): meze skutečně vykreslené velikosti: text, na který se klepe, 13 px,
+   slova nutná ke čtení 12 px, čísla a rysky stupnic 11 px, nic pod 10 px. */
+.sc-frame .sc-hint {
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .sc-frame .sc-hint {
+    white-space: normal;
+    text-align: center;
+    width: max-content;
+  }
+
+  .sc-stage:not(.is-immersive) .sc-voyage-pick__label,
+  .sc-stage .sc-voyage-pick__label {
+    font-size: 12px;
+  }
+}
+
+/* lišta pohledů s věcnými slovy zůstává na počítači v jednom řádku: hustší mezery */
+@media (min-width: 1100px) {
+  .sc-lensband .sc-lenses {
+    --sc-lg-pad: 1.05rem;
+  }
+
+  .sc-lensband .sc-lens-group__items {
+    gap: 0 0.95rem;
+  }
+
+  .sc-lensband .sc-lens {
+    gap: 0.4rem;
   }
 }

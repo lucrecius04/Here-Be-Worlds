@@ -2155,3 +2155,14 @@ html[data-theme='dark'] .dt-share__row.is-focus {
     mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
   }
 }
+
+/* Střední šířka okna (audit Fable 10.12, 2026-12-17): hlavní graf v plné velikosti (písmo 12 px a víc), posuvný
+   do stran ve vlastním rámu; naše časová osa má podobu telefonu (useMid v DeepTime.tsx). */
+.dt-scroll.is-mid {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.dt-scroll.is-mid .dt-chart {
+  min-width: 1240px;
+}
