@@ -1,49 +1,14 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ChapterPage from '../../components/discovery/ChapterPage';
-import { chapters, worlds } from '../../lib/worlds';
-import { NARR_RINGS, OWN_FROM, narrTools, techniqueOf } from '../../lib/narrative-tools';
-import { archetypePoetics, atlasShares } from '../../lib/archetype-poetics';
-import { atlasMemoryMedian, chapterPageData } from '../../lib/chapter-pages';
+// Stará adresa (dávka 4, 2026-12-18): stránka archetypu je na /archetypy/<id>/.
+import RedirectPage from '../../layouts/RedirectPage.astro';
+import { chapters } from '../../lib/worlds';
+import { chapterPath } from '../../lib/paths';
 
 export function getStaticPaths() {
   return chapters.map((c) => ({ params: { id: c.id } }));
 }
 
 const { id } = Astro.params;
-const chapter = chapters.find((c) => c.id === id);
-if (!chapter) throw new Error(`Unknown chapter: ${id}`);
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const data = chapterPageData(chapter.id, base);
-
-// Poetika archetypu (druhé kolo rozboru Poetiky, C3): nástroje světů archetypu po šesti kruzích.
-const ringOfTool = narrTools.map((x) => ({ world: x.world, ring: techniqueOf(x.technique)?.family ?? '' }));
-const worldChapter = new Map(worlds.filter((w) => !w.draft).map((w) => [w.id, w.chapterId]));
-const allPoetics = archetypePoetics(ringOfTool, (w) => worldChapter.get(w), NARR_RINGS.map((r) => r.id), chapters.map((c) => c.id));
-const poeticsData = allPoetics.find((p) => p.id === chapter.id);
-// znak kreslí rozdíl proti celému atlasu (2026-12-13, majitel: půlkruhy byly u všech archetypů skoro stejné)
-const poetics = poeticsData ? { ...poeticsData, own: OWN_FROM, rings: NARR_RINGS.map((r) => r.label), atlas: atlasShares(allPoetics) } : undefined;
-const short = (chapter as { short?: { cs?: string; en: string } }).short ?? chapter.title;
-const label = chapter.title.cs ?? chapter.title.en;
-const names = data.worlds.slice(0, 4).map((w) => w.title.cs ?? w.title.en).join(', ');
 ---
 
-<BaseLayout
-  title={`${label} · Archetyp · Here Be Worlds`}
-  description={`${chapter.thesis.cs ?? chapter.thesis.en} ${label} v atlasu herních světů: ${names}${data.worlds.length > 4 ? ' a další' : ''}.`}
-  ogImage={`/og/archetypy/${chapter.id}.jpg`}
->
-  <ChapterPage
-    client:load
-    id={chapter.id}
-    title={chapter.title}
-    short={short}
-    thesis={chapter.thesis}
-    lead={chapter.lead}
-    accent={chapter.accent}
-    data={data}
-    atlasMedian={atlasMemoryMedian}
-    poetics={poetics}
-    base={base}
-  />
-</BaseLayout>
+<RedirectPage to={chapterPath(id!)} />

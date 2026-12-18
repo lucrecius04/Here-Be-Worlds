@@ -44,6 +44,7 @@ import {
   type ViewKey,
 } from '../../lib/atlas-filters';
 import '../../styles/atlas.css';
+import { worldPath } from '../../lib/paths';
 
 /** Krátká jména archetypů pro záložky (jako v rejstříku na titulní straně). */
 const SHORT_NAME: Record<string, string> = {
@@ -359,7 +360,7 @@ export default function AtlasExplorer({
   const randomFrom = () => {
     if (!filtered.length) return;
     const w = filtered[Math.floor(Math.random() * filtered.length)];
-    window.location.href = withBase(baseUrl, `/worlds/${w.id}/`);
+    window.location.href = withBase(baseUrl, worldPath(w.id));
   };
 
   const titleOf = (id: string) => {
@@ -490,7 +491,7 @@ export default function AtlasExplorer({
           <a href={withBase(baseUrl, '/hlubina-casu/')}>{uiT('deepTime.title', locale)}</a>
           <a href={withBase(baseUrl, '/galerie-triad/')}>{uiT('triads.title', locale)}</a>
           <a href={withBase(baseUrl, '/poetika-svetu/')}>{uiT('narrPage.title', locale)}</a>
-          <a href={withBase(baseUrl, '/map/')}>{uiT('nav.map', locale)}</a>
+          <a href={withBase(baseUrl, '/mapa-souradnic/')}>{uiT('nav.map', locale)}</a>
         </nav>
         <AtlasImprint worlds={worlds} chapters={chapters} shortName={shortName} lit={litIds} featuredId={featuredId} base={baseUrl} locale={locale} onJump={jumpTo} />
       </header>
@@ -643,7 +644,7 @@ export default function AtlasExplorer({
         {activeChapter ? (
           <p className="atlas-note" style={{ '--chapter-hue-light': activeChapter.accent.light, '--chapter-hue-dark': activeChapter.accent.dark } as CSSProperties}>
             <span className="atlas-note__text">{t(activeChapter.thesis, locale)}</span>{' '}
-            <a href={withBase(baseUrl, `/chapters/${activeChapter.id}/`)}>
+            <a href={withBase(baseUrl, `/archetypy/${activeChapter.id}/`)}>
               {uiT('atlasPage.chapterLink', locale).replace('{name}', t(activeChapter.short ?? activeChapter.title, locale))}
             </a>
           </p>
@@ -711,7 +712,7 @@ export default function AtlasExplorer({
                       data={{ chapter: group.chapter.id }}
                       hue={group.chapter.accent}
                       title={
-                        <a href={withBase(baseUrl, `/chapters/${group.chapter.id}/`)} title={uiT('atlasPage.chapterLink', locale).replace('{name}', t(group.chapter.title, locale))}>
+                        <a href={withBase(baseUrl, `/archetypy/${group.chapter.id}/`)} title={uiT('atlasPage.chapterLink', locale).replace('{name}', t(group.chapter.title, locale))}>
                           {t(group.chapter.short ?? group.chapter.title, locale)}
                         </a>
                       }

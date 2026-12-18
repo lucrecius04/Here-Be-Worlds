@@ -15,6 +15,7 @@ import { withBase } from '../../lib/base-url';
 import { depthReach, islandShape, type IslandShape } from '../../lib/sea-chart';
 import type { VoyagesChart } from '../../lib/trail-end';
 import { ShipMark } from '../i18n/ShipMark';
+import { worldPath } from '../../lib/paths';
 
 type Props = {
   base: string;
@@ -283,7 +284,7 @@ export default function TrailsSea({ base, chart, groups, initial }: Props) {
                   </li>
                 ))}
               </ul>
-              <a className="tsea__menu-world" href={withBase(base, `/worlds/${menuIsle.id}/`)}>
+              <a className="tsea__menu-world" href={withBase(base, worldPath(menuIsle.id))}>
                 {uiT('trailsPage.seaWorld', locale)}
               </a>
             </div>

@@ -24,6 +24,7 @@ import { overRings } from '../../lib/archetype-poetics';
 import ArchSea from './ArchSea';
 import '../../styles/themes.css';
 import '../../styles/archetypes.css';
+import { worldPath } from '../../lib/paths';
 
 type AxisKey = (typeof AXIS_KEYS)[number];
 type Props = { base: string; data: ArchetypesPageData; ownFrom: number };
@@ -221,8 +222,8 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
     setField((lastField.current[g] as typeof field) ?? data.character.find((f) => f.group === g)!.field);
   };
   const groupHelp: Record<string, [string, string]> = {
-    character: ['/notes/#charakter', 'archetypesPage.characterHelp'],
-    core: ['/notes/#triada', 'archetypesPage.coreHelp'],
+    character: ['/vysvetlivky/#charakter', 'archetypesPage.characterHelp'],
+    core: ['/vysvetlivky/#triada', 'archetypesPage.coreHelp'],
     themes: ['/temata/', 'archetypesPage.themesHelp'],
   };
   /** pořadí hodnot: přirozené (hloubka a dosah od nejmenšího, ostatní pole abecedně) nebo podle počtu světů */
@@ -355,13 +356,13 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
       ) : null}
       {!cell ? <p className="ar-kin__default">{uiT('archetypesPage.glanceNearest', locale)}</p> : null}
       <p className="ar-kin__names">
-        <a href={withBase(base, `/chapters/${shown.a}/`)} style={hueVars(byId.get(shown.a)!.accent)}>
+        <a href={withBase(base, `/archetypy/${shown.a}/`)} style={hueVars(byId.get(shown.a)!.accent)}>
           {shortOf(shown.a)}
         </a>
         {shown.a !== shown.b ? (
           <>
             {' × '}
-            <a href={withBase(base, `/chapters/${shown.b}/`)} style={hueVars(byId.get(shown.b)!.accent)}>
+            <a href={withBase(base, `/archetypy/${shown.b}/`)} style={hueVars(byId.get(shown.b)!.accent)}>
               {shortOf(shown.b)}
             </a>
           </>
@@ -391,7 +392,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
           <>
             <dt>{uiT('archetypesPage.kinBest', locale)}</dt>
             <dd>
-              <a href={withBase(base, `/compare/?w=${shown.best.a.id},${shown.best.b.id}`)}>
+              <a href={withBase(base, `/srovnani/?w=${shown.best.a.id},${shown.best.b.id}`)}>
                 {joinList([t(shown.best.a.title, locale), t(shown.best.b.title, locale)], locale)}
               </a>
               <span className="ar-kin__level">{levelWord(shown.best.level)}</span>
@@ -411,7 +412,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                     {list.map((o, k) => (
                       <Fragment key={o.id}>
                         {k ? ', ' : ''}
-                        <a href={withBase(base, `/worlds/${o.id}/`)}>{t(o.title, locale)}</a>
+                        <a href={withBase(base, worldPath(o.id))}>{t(o.title, locale)}</a>
                       </Fragment>
                     ))}
                   </dd>
@@ -440,7 +441,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
           {/* telefon: místo mapy řádek sedmi archetypů v jejich barvách */}
           <p className="ar-head__regions">
             {cards.map((c) => (
-              <a key={c.id} href={withBase(base, `/chapters/${c.id}/`)} style={hueVars(c.accent)}>
+              <a key={c.id} href={withBase(base, `/archetypy/${c.id}/`)} style={hueVars(c.accent)}>
                 {shortOf(c.id)}
               </a>
             ))}
@@ -525,7 +526,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
           title={uiT('archetypesPage.all', locale)}
           side={
             <>
-            <a className="ar-band__go" href={withBase(base, '/notes/#charakter')}>
+            <a className="ar-band__go" href={withBase(base, '/vysvetlivky/#charakter')}>
               {uiT('archetypesPage.allHelp', locale)}
             </a>
             </>
@@ -541,13 +542,13 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
               onMouseLeave={() => setActive(null)}
             >
               <h3 className="ar-card__name">
-                <a href={withBase(base, `/chapters/${c.id}/`)}>{t(c.title, locale)}</a>
+                <a href={withBase(base, `/archetypy/${c.id}/`)}>{t(c.title, locale)}</a>
               </h3>
               <p className="ar-card__thesis">{t(c.thesis, locale)}</p>
               <p className="ar-card__print">
                 <span className="ar-card__cells">
                   {c.worlds.map((w) => (
-                    <a key={w.id} href={withBase(base, `/worlds/${w.id}/`)} data-name={t(w.title, locale)} aria-label={t(w.title, locale)} />
+                    <a key={w.id} href={withBase(base, worldPath(w.id))} data-name={t(w.title, locale)} aria-label={t(w.title, locale)} />
                   ))}
                 </span>
                 <span className="ar-card__n">{worldsCountLabel(c.worlds.length, locale)}</span>
@@ -629,7 +630,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
           title={uiT('archetypesPage.axes', locale)}
           side={
             <>
-            <a className="ar-band__go" href={withBase(base, '/notes/#stupnice')}>
+            <a className="ar-band__go" href={withBase(base, '/vysvetlivky/#stupnice')}>
               {uiT('themesPage.coordinatesHelp', locale)}
             </a>
             </>
@@ -678,7 +679,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
           {axisRows.map((c) => (
             <div key={c.id} className={`ar-axes__row${active === c.id ? ' is-on' : ''}`} role="row" style={hueVars(c.accent)} onMouseEnter={() => setActive(c.id)} onMouseLeave={() => setActive(null)}>
               <span role="rowheader" className="ar-axes__name">
-                <a href={withBase(base, `/chapters/${c.id}/`)}>{shortOf(c.id)}</a>
+                <a href={withBase(base, `/archetypy/${c.id}/`)}>{shortOf(c.id)}</a>
                 <span className="ar-axes__n">{c.worlds.length}</span>
               </span>
               {AXIS_KEYS.map((k) => {
@@ -742,7 +743,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                     const lean = leanOf(k, sp.mean);
                     return (
                       <p key={c.id} className="ar-axes-phone__row" style={hueVars(c.accent)}>
-                        <a href={withBase(base, `/chapters/${c.id}/`)}>{shortOf(c.id)}</a>
+                        <a href={withBase(base, `/archetypy/${c.id}/`)}>{shortOf(c.id)}</a>
                         <AxisCell mean={sp.mean} min={sp.min} max={sp.max} atlas={data.atlasMean[k]} />
                         <span className={`ar-axes__lean${lean?.side === 'right' ? ' is-right' : ''}`}>{lean?.label ?? ''}</span>
                       </p>
@@ -806,7 +807,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
             <span role="columnheader"><span className="visually-hidden">{locale === 'cs' ? 'Archetyp' : 'Archetype'}</span></span>
             {cards.map((c) => (
               <span key={c.id} role="columnheader" className="ar-char__arch" style={hueVars(c.accent)}>
-                <a href={withBase(base, `/chapters/${c.id}/`)} title={shortOf(c.id)}>
+                <a href={withBase(base, `/archetypy/${c.id}/`)} title={shortOf(c.id)}>
                   <span className="ar-char__archname">{shortOf(c.id)}</span>
                 </a>
               </span>
@@ -823,7 +824,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                 return (
                   <span key={c.id} role="cell" className={`ar-char__cell${leadOf.get(c.id) === v.label.en ? ' is-lead' : ''}`} style={hueVars(c.accent)}>
                     {list.map((w) => (
-                      <a key={w.id} href={withBase(base, `/worlds/${w.id}/`)} data-name={t(w.title, locale)} aria-label={t(w.title, locale)} />
+                      <a key={w.id} href={withBase(base, worldPath(w.id))} data-name={t(w.title, locale)} aria-label={t(w.title, locale)} />
                     ))}
                   </span>
                 );
@@ -851,7 +852,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
           side={
             <>
             <span className="ar-band__links">
-              <a className="ar-band__go" href={withBase(base, '/notes/#hlubina')}>
+              <a className="ar-band__go" href={withBase(base, '/vysvetlivky/#hlubina')}>
                 {uiT('archetypesPage.memoryHelp', locale)}
               </a>
               <a className="ar-band__go" href={withBase(base, '/hlubina-casu/')}>
@@ -924,7 +925,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                 onClick={(e) => {
                   const x = e.clientX - e.currentTarget.getBoundingClientRect().left;
                   const ids = memNear(c.memory, x);
-                  if (ids.length === 1) window.location.href = withBase(base, `/worlds/${ids[0]}/`);
+                  if (ids.length === 1) window.location.href = withBase(base, worldPath(ids[0]));
                   else if (ids.length > 1) setMemPick({ row: c.id, ids, x });
                 }}
               >
@@ -935,12 +936,12 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                 <line className="ar-mem__atlas" x1={mx(data.atlasMedian)} x2={mx(data.atlasMedian)} y1={0} y2={44} />
                 {c.memory.map((m) =>
                   m.years > 0 ? (
-                    <a key={m.id} href={withBase(base, `/worlds/${m.id}/`)} onFocus={() => setMemHover({ row: c.id, ids: [m.id] })} onBlur={() => setMemHover(null)}>
+                    <a key={m.id} href={withBase(base, worldPath(m.id))} onFocus={() => setMemHover({ row: c.id, ids: [m.id] })} onBlur={() => setMemHover(null)}>
                       <title>{`${t(m.title, locale)}: ${t(m.label, locale)}`}</title>
                       <line className={`ar-mem__world${near.includes(m.id) ? ' is-on' : ''}`} x1={mx(m.years)} x2={mx(m.years)} y1={6} y2={28} />
                     </a>
                   ) : (
-                    <a key={m.id} href={withBase(base, `/worlds/${m.id}/`)} onFocus={() => setMemHover({ row: c.id, ids: [m.id] })} onBlur={() => setMemHover(null)}>
+                    <a key={m.id} href={withBase(base, worldPath(m.id))} onFocus={() => setMemHover({ row: c.id, ids: [m.id] })} onBlur={() => setMemHover(null)}>
                       <title>{`${t(m.title, locale)}: ${uiT('archetypesPage.memoryMyth', locale)}`}</title>
                       <circle className={`ar-mem__myth${near.includes(m.id) ? ' is-on' : ''}`} cx={mythPad / 2 - 2} cy={17} r={5.5} />
                     </a>
@@ -956,7 +957,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                   {c.memory
                     .filter((m) => picked.ids.includes(m.id))
                     .map((m) => (
-                      <a key={m.id} href={withBase(base, `/worlds/${m.id}/`)}>
+                      <a key={m.id} href={withBase(base, worldPath(m.id))}>
                         <span>{t(m.title, locale)}</span>
                         <span className="ar-mem__pickyears">{m.years > 0 ? t(m.label, locale) : uiT('archetypesPage.memoryMyth', locale)}</span>
                       </a>
@@ -985,7 +986,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
           title={uiT('archetypesPage.kin', locale)}
           side={
             <>
-            <a className="ar-band__go" href={withBase(base, '/notes/#pribuznost')}>
+            <a className="ar-band__go" href={withBase(base, '/vysvetlivky/#pribuznost')}>
               {uiT('archetypesPage.kinHelp', locale)}
             </a>
             </>

@@ -1,213 +1,56 @@
 ---
-import { lastEdited, formatEditedCs } from '../../lib/revisions';
-import { timelineMeta } from '../../lib/timeline-axis-data';
-import { actorLinks } from '../../lib/actor-links';
-import { isFresh } from '../../lib/atlas-news';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import WorldPageShell from '../../components/world/WorldPageShell';
-import {
-  worlds,
-  getWorldById,
-  getChapterById,
-  chapters,
-  themeTaxonomy,
-  resolveRelatedWorlds,
-} from '../../lib/worlds';
-import { kinWorlds, relatedBonds } from '../../lib/kin-worlds';
-import { scheduledWorlds } from '../../lib/worlds';
+/**
+ * Stará adresa stránky světa (/worlds/<id>/?view=…) od dávky 4 (2026-12-18) jen přesměruje na novou:
+ * Charakter světa /svety/<id>/, Kronika /svety/<id>/kronika/, Faktografie …/faktografie/, Anatomie vyprávění
+ * …/anatomie-vypraveni/; záložka Putování (?view=journeys) vede na oddíl Putování na kartě (#putovani).
+ * Bez skriptu nabídne odkazy na všechny čtyři části.
+ */
+import { worldPageParams } from '../../lib/world-page-data';
+import { getWorldById } from '../../lib/worlds';
 import { t } from '../../lib/i18n';
-import { TRAILS, trailSlug } from '../../lib/trails';
-import { publishedEssayFor } from '../../lib/trail-pages';
-import { trailImages } from '../../lib/trail-images';
-import { chronicleImageSizes } from '../../lib/chronicle-images';
-import { formatDuration } from '../../lib/deep-time';
-import { kinshipRanking } from '../../lib/compare';
-import { kinPublished } from '../../lib/kin-worlds';
-import { WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_TYPES, MYSTERY_KINDS } from '../../lib/triad-types';
-import { chronicleStats, chronicleMottos, chronicleStopMinutes, extractChronicleToc, splitChronicleMarkdown } from '../../lib/chronicle-toc';
-import seaLegends from '../../../data/meta/sea-legends.json';
-import { seaExcerpt, deepBand, kinRow } from '../../lib/world-visuals';
-import { worldImages } from '../../lib/world-images';
+import { JOURNEYS_ANCHOR, WORLD_PART_SLUGS, worldPath } from '../../lib/paths';
 
 export function getStaticPaths() {
-  // svět, který čeká na odkrytí (publishAt v budoucnosti), stránku ještě nemá; drafty a vzorky ano (náhled)
-  const waiting = new Set(scheduledWorlds.map((w) => w.id));
-  return worlds.filter((w) => !waiting.has(w.id)).map((w) => ({ params: { slug: w.id } }));
+  return worldPageParams();
 }
 
-const { slug } = Astro.params;
-const world = getWorldById(slug!);
-if (!world) throw new Error(`Unknown world: ${slug}`);
-
-const base = import.meta.env.BASE_URL;
-const chapter = getChapterById(world.chapterId);
-/* přesah do druhého archetypu (krátký název do drobečků) */
-const overlapChapter = world.secondaryChapterId ? getChapterById(world.secondaryChapterId) : undefined;
-const themeLabels = Object.fromEntries(themeTaxonomy.map((th) => [th.slug, th.label]));
-const baseUrl = base.replace(/\/$/, '');
-// Příbuzenstvo počítá compare.ts nad světy doplněnými o triádu, vyprávění a paměť (kin-worlds.ts).
-/* Příbuzenstvo: tři nejbližší světy podle indexu a u každého nejsilnější a nejslabší pouto (kin-evidence.ts). */
-const related = resolveRelatedWorlds(world, kinWorlds, themeLabels, baseUrl).map((item) => ({
-  ...item,
-  ...(item.id ? relatedBonds(world.id, item.id) ?? {} : {}),
-}));
-// Kam dál (závěr kroniky): tři nejbližší příbuzní s názvy jejich kronik
-const chronicleRelatives = related.flatMap((r) => {
-  const w = r.id && r.level ? kinWorlds.find((k) => k.id === r.id) : undefined;
-  if (!w) return [];
-  const accent = chapters.find((c) => c.id === w.chapterId)?.accent ?? { light: 'currentColor', dark: 'currentColor' };
-  return [{ id: w.id, title: w.gameTitle, chronicle: w.chronicleTitle, level: r.level as number, accent }];
-}).slice(0, 3);
-const chapterAccents = Object.fromEntries(chapters.map((c) => [c.id, { ...c.accent, title: c.title, short: c.short }]));
-
-// Putování, kterými svět prochází (záložka Putování): trasa světů v barvách archetypů.
-const accentOf = (id: string) => chapters.find((c) => c.id === id)?.accent ?? { light: 'currentColor', dark: 'currentColor' };
-const journeys = TRAILS.filter((tr) => tr.members.includes(world.id)).map((tr) => {
-  const essay = publishedEssayFor(tr.id);
-  return {
-    id: tr.id,
-    slug: trailSlug(tr.id),
-    nameKey: tr.nameKey,
-    descKey: tr.descKey,
-    tagline: essay?.tagline,
-    minutes: essay?.minutes ?? null,
-    members: tr.members
-      .map((id) => worlds.find((w) => w.id === id))
-      .filter((w): w is NonNullable<typeof w> => Boolean(w && !w.draft))
-      .map((w) => ({ id: w.id, title: w.gameTitle, accent: accentOf(w.chapterId) })),
-    // první kresba putování jako náhled (obrázky se ukazují jen u schválené eseje)
-    image: essay ? trailImages(base, tr.id)[0] : undefined,
-  };
-});
-
-// Rozměry obrázků kroniky, aby se text při jejich dočtení neposouval (skoky z obsahu).
-const imageSizes = chronicleImageSizes(world.chronicleSlug);
-const editedIso = lastEdited(`content/chronicles/${world.chronicleSlug}.md`);
-const edited = editedIso ? formatEditedCs(editedIso) : undefined;
-const timeline = timelineMeta(world.id);
-
-/* Pozvánka do kroniky: doba čtení a knihy jako zastávky (počítá se při sestavení z markdownu). */
-const CHRONICLES = import.meta.glob('../../../content/chronicles/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const chronicleRaw = (CHRONICLES[`../../../content/chronicles/${world.chronicleSlug}.md`] ?? '').replace(/^---\r?\n[\s\S]*?\r?\n---\s*/, '');
-// klíčoví aktéři jako odkazy na hesla Faktografie (dávka C, bod 10)
-const actors = chronicleRaw ? actorLinks(world, chronicleRaw) : null;
-const narrativeRaw = chronicleRaw ? splitChronicleMarkdown(chronicleRaw).narrative : '';
-// dávka J (2026-12-09): u každé knihy doba čtení (obsah kroniky) a motto, kterým kronika začíná (hlas kroniky v pozvánce)
-const stopMinutes = narrativeRaw ? chronicleStopMinutes(narrativeRaw) : {};
-const invite = chronicleRaw
-  ? {
-      minutes: chronicleStats(chronicleRaw).minutes,
-      stops: extractChronicleToc(narrativeRaw).map((e) => ({ id: e.id, label: e.title ?? e.label, minutes: stopMinutes[e.id] })),
-      motto: chronicleMottos(narrativeRaw)[0]?.text ?? null,
-    }
-  : null;
-
-/* Světy podle příbuznosti (od nejbližšího): pořadí pro „také: …“ pod typy triády. */
-const kinSelf = kinWorlds.find((w) => w.id === world.id) ?? world;
-const kinOrder = world.draft ? [] : kinshipRanking(kinSelf, kinPublished, kinPublished.length).map((r) => r.world);
-const myTypes = WORLD_TRIAD_TYPES[world.id];
-const peersBy = (pick: (id: string) => string | undefined) => {
-  const mine = pick(world.id);
-  return mine ? kinOrder.filter((w) => pick(w.id) === mine).slice(0, 3).map((w) => ({ id: w.id, title: w.gameTitle })) : [];
-};
-const triadPeers = myTypes
-  ? {
-      originalSin: peersBy((id) => WORLD_TRIAD_TYPES[id]?.sin),
-      centralDilemma: peersBy((id) => WORLD_TRIAD_TYPES[id]?.dilemma),
-      ultimateMystery: peersBy((id) => WORLD_TRIAD_TYPES[id]?.mystery),
-    }
-  : null;
-
-/* Příšery z Moře světů: motiv sdílený se sousedními ostrovy, vytažený z triády (jen schválené a se všemi světy zveřejněnými). */
-type Legend = { id: string; approved?: boolean; worlds: string[]; creature: string; epithet: { cs: string; en: string }; motif: { kind: string; type: string } };
-const published = new Set(kinPublished.map((w) => w.id));
-const typeLabel = (kind: string, id: string) =>
-  (kind === 'sin' ? SIN_TYPES : kind === 'dilemma' ? DILEMMA_TYPES : MYSTERY_KINDS).find((x) => x.id === id)?.label ?? { en: id };
-const monsters = (seaLegends as unknown as { legends: Legend[] }).legends
-  .filter((l) => l.approved && l.worlds.includes(world.id) && l.worlds.every((id) => published.has(id)))
-  .map((l) => ({
-    id: l.id,
-    creature: l.creature,
-    epithet: l.epithet,
-    kind: l.motif.kind as 'sin' | 'dilemma' | 'mystery',
-    motif: typeLabel(l.motif.kind, l.motif.type),
-    others: l.worlds
-      .filter((id) => id !== world.id)
-      .map((id) => worlds.find((w) => w.id === id)!)
-      .map((w) => ({ id: w.id, title: w.gameTitle, accent: accentOf(w.chapterId) })),
-  }));
-
-/* Obrazy z dat (dávka B): výřez Moře s příbuznými, pás Hlubiny, řada všech příbuzných. */
-const relLevels = related.filter((r) => r.id && r.level).map((r) => ({ id: r.id!, level: r.level as 1 | 2 | 3 | 4 | 5 }));
-const sea = world.draft ? null : seaExcerpt(kinSelf, relLevels, kinPublished);
-/* na telefonu vyšší výřez, jinak by ostrovy byly drobné */
-const seaNarrow = world.draft ? null : seaExcerpt(kinSelf, relLevels, kinPublished, 1.45, 300);
-const deep = deepBand(world);
-const kinDots = world.draft ? [] : kinRow(kinSelf, kinPublished);
-
-/* Dávka I (2026-12-09): kontext z dat. Průměr archetypu na každé souřadnici (prázdný kosočtvereček v Profilu světa)
-   a počet zveřejněných světů s každým tématem světa (vzácné téma, nejvýš čtyři světy, dostane na kartě počet). */
-const archetypeWorlds = kinPublished.filter((w) => w.chapterId === world.chapterId);
-const archetypeAvg =
-  archetypeWorlds.length > 1
-    ? Object.fromEntries(
-        (Object.keys(world.axes) as Array<keyof typeof world.axes>).map((k) => [
-          k,
-          Math.round((archetypeWorlds.reduce((sum, w) => sum + w.axes[k].value, 0) / archetypeWorlds.length) * 10) / 10,
-        ]),
-      )
-    : null;
-const themeCounts = Object.fromEntries(world.themes.map((slug) => [slug, kinPublished.filter((w) => w.themes.includes(slug)).length]));
-
-const pageTitle = `${t(world.gameTitle, 'cs')} — Here Be Worlds`;
-
-// Paměť světa (Hlubina času) do hlavičky spisu: jak hluboko sahají dějiny světa
-const kinFacts = kinWorlds.find((w) => w.id === world.id)?.kin;
-const images = worldImages(base, world.id);
-const memory = kinFacts
-  ? {
-      span: kinFacts.memory ? { cs: formatDuration(kinFacts.memory, 'cs'), en: formatDuration(kinFacts.memory, 'en') } : null,
-      myth: Boolean(kinFacts.myth),
-    }
-  : null;
+const world = getWorldById(Astro.params.slug!)!;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const card = `${base}${worldPath(world.id)}`;
+const slugs = WORLD_PART_SLUGS.cs;
+const absolute = new URL(card, Astro.site ?? 'https://herebeworlds.org').href;
+const name = t(world.gameTitle, 'cs');
+const parts = [
+  [worldPath(world.id), 'Charakter světa'],
+  [worldPath(world.id, 'chronicle'), t(world.chronicleTitle, 'cs')],
+  [worldPath(world.id, 'appendices'), 'Faktografie'],
+  [worldPath(world.id, 'analysis'), 'Anatomie vyprávění'],
+] as const;
 ---
 
-<BaseLayout
-  title={pageTitle}
-  description={t(world.core, 'cs')}
-  noindex={Boolean(world.draft)}
-  ogImage={world.draft ? undefined : `/og/worlds/${world.id}.jpg`}
-  ogImageAlt={world.draft ? undefined : `${t(world.gameTitle, 'cs')} – stránka světa v atlasu Here Be Worlds`}
->
-  <WorldPageShell
-    client:load
-    base={base}
-    baseUrl={baseUrl}
-    world={world}
-    chapterTitle={chapter?.title}
-    overlapTitle={overlapChapter ? overlapChapter.short ?? overlapChapter.title : undefined}
-    chapterAccent={chapter?.accent}
-    themeLabels={themeLabels}
-    related={related}
-    chapterAccents={chapterAccents}
-    journeys={journeys}
-    imageSizes={imageSizes}
-    edited={edited}
-    timeline={timeline}
-    memory={memory}
-    images={images}
-    invite={invite}
-    actors={actors}
-    triadPeers={triadPeers}
-    monsters={monsters}
-    sea={sea}
-    seaNarrow={seaNarrow}
-    deep={deep}
-    kinDots={kinDots}
-    chronicleRelatives={chronicleRelatives}
-    fresh={isFresh(world)}
-    archetypeAvg={archetypeAvg}
-    archetypeShort={chapter ? (('short' in chapter ? chapter.short : undefined) ?? chapter.title) : undefined}
-    themeCounts={themeCounts}
-  />
-</BaseLayout>
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <title>{name} — Here Be Worlds</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={absolute} />
+    <script is:inline define:vars={{ card, slugs, journeys: JOURNEYS_ANCHOR }}>
+      var q = new URLSearchParams(location.search);
+      var view = q.get('view');
+      var path = card;
+      var hash = location.hash;
+      if (view === 'chronicle' || view === 'appendices' || view === 'analysis') path += slugs[view] + '/';
+      else if (view === 'journeys' && !hash) hash = '#' + journeys;
+      var resume = view === 'chronicle' && q.get('resume') === '1' ? '?resume=1' : '';
+      location.replace(path + resume + hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${card}`} /></noscript>
+  </head>
+  <body>
+    <p>{name} v atlasu Here Be Worlds:</p>
+    <ul>
+      {parts.map(([href, label]) => <li><a href={`${base}${href}`}>{label}</a></li>)}
+    </ul>
+  </body>
+</html>

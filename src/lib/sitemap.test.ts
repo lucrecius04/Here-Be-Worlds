@@ -11,7 +11,12 @@ describe('mapa webu', () => {
       const src = p === '/' ? 'src/pages/index.astro' : null;
       if (src) expect(existsSync(src)).toBe(true);
     }
-    expect(paths).toContain('/worlds/dark-souls/');
+    expect(paths).toContain('/svety/dark-souls/');
+    expect(paths).toContain('/svety/dark-souls/kronika/');
+    expect(paths).toContain('/svety/dark-souls/faktografie/');
+    expect(paths).toContain('/svety/dark-souls/anatomie-vypraveni/');
+    // staré anglické adresy jsou jen přesměrování
+    expect(paths.some((p) => /^\/(worlds|compare|map|notes|about|contact|chapters)\//.test(p))).toBe(false);
     expect(paths.some((p) => p.includes('navrh') || p.includes('/stezky/') || p.includes('/ostrov/'))).toBe(false);
   });
 });

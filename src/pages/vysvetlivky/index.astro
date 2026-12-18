@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AtlasOnward from '../../components/i18n/AtlasOnward';
+import NotesPage, { type NoteValue, type NoteTypeGroup } from '../../components/notes/NotesPage';
+import { NARR_RINGS } from '../../lib/narrative-taxonomy';
+import { worlds, chapters, themeTaxonomy } from '../../lib/worlds';
+import { filterDefs, type FilterKey } from '../../lib/atlas-filters';
+import { atlasTriadOptions, atlasWorlds } from '../../lib/atlas-facts';
+import { themePath } from '../../lib/themes';
+import { noteIndex } from '../../lib/notes-index';
+import { valueGloss, type NoteValues } from '../../../data/meta/notes';
+import { DILEMMA_TYPES, MYSTERY_HOLDERS, MYSTERY_KINDS, SIN_TYPES, WORLD_TRIAD_TYPES } from '../../lib/triad-types';
+
+const base = import.meta.env.BASE_URL;
+const published = worlds.filter((w) => !w.draft).sort((a, b) => a.number - b.number);
+const nameOf = (id: string) => {
+  const w = published.find((x) => x.id === id);
+  return w ? { cs: w.gameTitle.cs ?? w.gameTitle.en, en: w.gameTitle.en } : null;
+};
+
+// Šest kruhů vyprávění: jen texty, zařazení nástrojů do prohlížeče neposíláme.
+const rings = NARR_RINGS.map(({ id, label, kin, question, desc }) => ({ id, label, kin, question, desc }));
+
+// Hodnoty polí charakteru jako odkazy do atlasu s počtem světů (stejné filtry jako katalog).
+const themeLabels = Object.fromEntries(themeTaxonomy.map((t) => [t.slug, t.label]));
+const defs = filterDefs(themeLabels, atlasTriadOptions);
+const facts = atlasWorlds(base, published);
+const FIELD: Partial<Record<NoteValues, FilterKey>> = {
+  atmosphere: 'atmosphere',
+  historicalDepth: 'historicalDepth',
+  spatialScope: 'spatialScope',
+  societalOrder: 'societalOrder',
+  sourceOfPower: 'sourceOfPower',
+  perspective: 'perspective',
+};
+const values: Record<string, NoteValue[]> = {};
+for (const [kind, key] of Object.entries(FIELD)) {
+  const def = defs.find((d) => d.key === key)!;
+  const list = def.options.map((o) => ({
+    label: { cs: o.label.cs ?? o.label.en, en: o.label.en },
+    gloss: valueGloss[o.label.cs ?? ''],
+    href: `/atlas/?${def.param}=${o.value}`,
+    count: published.filter((w) => def.test(w, facts[w.id], o.value)).length,
+  }));
+  // hodnoty bez jediného světa se nevypisují (v atlasu jsou ztlumené)
+  const shown = list.filter((v) => v.count > 0);
+  values[kind] = def.sort ? shown.sort((a, b) => a.label.cs.localeCompare(b.label.cs, 'cs')) : shown;
+}
+values.archetypes = chapters.map((c) => ({
+  label: { cs: c.title.cs ?? c.title.en, en: c.title.en },
+  href: `/archetypy/${c.id}/`,
+  count: published.filter((w) => w.chapterId === c.id).length,
+  hue: c.accent,
+}));
+values.themes = themeTaxonomy
+  .map((t) => ({
+    label: { cs: t.label.cs ?? t.label.en, en: t.label.en },
+    href: themePath(t.slug),
+    count: published.filter((w) => w.themes.includes(t.slug)).length,
+  }))
+  .sort((a, b) => a.label.cs.localeCompare(b.label.cs, 'cs'));
+
+// Typy triády jen názvem a příkladem (výklad je v Galerii triád, majitel 2026-12-14).
+const groupOf = (
+  part: 'sin' | 'dilemma' | 'mystery' | 'holder',
+  list: { id: string; label: { en: string; cs?: string } }[],
+  anchor: (id: string) => string,
+): NoteTypeGroup['types'] =>
+  list.map((type) => {
+    const ids = published.filter((w) => WORLD_TRIAD_TYPES[w.id]?.[part] === type.id).map((w) => w.id);
+    return {
+      id: type.id,
+      label: { cs: type.label.cs ?? type.label.en, en: type.label.en },
+      href: `/galerie-triad/#${anchor(type.id)}`,
+      count: ids.length,
+      examples: ids.slice(0, 3).map(nameOf).filter(Boolean) as { cs: string; en: string }[],
+    };
+  });
+const typeGroups: NoteTypeGroup[] = [
+  { id: 'sin', title: { cs: 'Prvotní hříchy', en: 'Original sins' }, types: groupOf('sin', SIN_TYPES, (id) => id) },
+  { id: 'dilemma', title: { cs: 'Ústřední dilemata', en: 'Central dilemmas' }, types: groupOf('dilemma', DILEMMA_TYPES, (id) => id) },
+  { id: 'mystery', title: { cs: 'Druhy tajemství', en: 'Kinds of mystery' }, types: groupOf('mystery', MYSTERY_KINDS, (id) => `druh-${id}`) },
+  { id: 'holder', title: { cs: 'Kdo drží mezeru', en: 'Who keeps the gap' }, types: groupOf('holder', MYSTERY_HOLDERS, () => 'hlavni-tajemstvi') },
+];
+
+// Rejstřík A–Z: všechna hesla s kotvou, česky i anglicky (řadí prohlížeč podle jazyka).
+const index = noteIndex();
+const hues = Object.fromEntries(chapters.map((c) => [c.id, c.accent]));
+---
+
+<BaseLayout
+  title="Vysvětlivky — Here Be Worlds"
+  description="Co znamenají pojmy, značky a stupnice atlasu Here Be Worlds: souřadnice, triáda, charakter světa, Hlubina času, poetika, příbuznost a Moře světů."
+>
+  <NotesPage client:load base={base} rings={rings} values={values} typeGroups={typeGroups} index={index} hues={hues} />
+  <AtlasOnward
+    client:visible
+    base={base}
+    current="/vysvetlivky/"
+    links={[
+      { to: '/anatomie-herniho-lore/', cs: 'Anatomie herního lore', en: 'Anatomy of game lore' },
+      { to: '/teoreticke-zazemi/', cs: 'Teoretické zázemí', en: 'Theoretical background' },
+      { to: '/o-atlasu/', cs: 'O atlasu', en: 'About the atlas' },
+    ]}
+  />
+</BaseLayout>

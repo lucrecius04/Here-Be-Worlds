@@ -9,6 +9,7 @@ import { useEffect, useLayoutEffect, type MouseEvent, type ReactNode, type RefOb
 import { uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import type { Candidate } from '../../lib/glossary-match';
+import { WORLD_PART_SLUGS } from '../../lib/paths';
 
 export type GlossEntry = { id: string; term: string; note: string; kind: Candidate['kind'] };
 
@@ -28,7 +29,8 @@ export function glossEntries(cands: Candidate[]): Map<string, GlossEntry> {
   return out;
 }
 
-export const glossHref = (id: string) => `?view=appendices#${id}`;
+/** Heslo ve Faktografii: kronika je od dávky 4 vlastní stránka vedle Faktografie (/svety/<id>/kronika/). */
+export const glossHref = (id: string) => `../${WORLD_PART_SLUGS.cs.appendices}/#${id}`;
 
 /** Jak daleko pod svým jménem smí poznámka stát (px); dál by se k němu už nevztahovala. */
 const MAX_DRIFT = 200;

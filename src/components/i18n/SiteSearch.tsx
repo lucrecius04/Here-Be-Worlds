@@ -186,7 +186,7 @@ export default function SiteSearch({ base }: Props) {
         out.push({
           key: 'compare',
           group: 'action',
-          href: `/compare/?w=${pair[0].id},${pair[1].id}`,
+          href: `/srovnani/?w=${pair[0].id},${pair[1].id}`,
           label: (
             <>
               {uiT('siteSearch.compare', locale)} <span className="ss-item__strong">{pick(pair[0].title, locale)}</span> ×{' '}

@@ -15,20 +15,21 @@ export type AppendixQuery = {
   hits: Map<string, number>;
   /** hesla s první zmínkou v kronice a otevření kroniky na ní (odkaz „V kronice“, dávka J) */
   mentions?: Set<string>;
-  onMention?: (entryId: string) => void;
+  /** adresa první zmínky v kronice (od dávky 4 vlastní stránka) */
+  mentionHref?: (entryId: string) => string;
 };
 
 export const AppendixContext = createContext<AppendixQuery>({ q: '', hits: new Map() });
 
 /** „V kronice“: z hesla zpět na první zmínku v příběhu (opak marginálií). */
 function MentionLink({ id }: { id: string }) {
-  const { mentions, onMention } = useAppendixQuery();
+  const { mentions, mentionHref } = useAppendixQuery();
   const locale = useLocale();
-  if (!mentions?.has(id) || !onMention) return null;
+  if (!mentions?.has(id) || !mentionHref) return null;
   return (
-    <button type="button" className="ix-mention" title={uiT('world.inChronicleHint', locale)} onClick={() => onMention(id)}>
+    <a className="ix-mention" title={uiT('world.inChronicleHint', locale)} href={mentionHref(id)}>
       {uiT('world.inChronicle', locale)}
-    </button>
+    </a>
   );
 }
 export const useAppendixQuery = () => useContext(AppendixContext);

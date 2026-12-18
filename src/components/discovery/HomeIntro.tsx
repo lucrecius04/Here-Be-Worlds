@@ -19,6 +19,7 @@ import { ShipMark } from '../i18n/ShipMark';
 import { NightChapter } from '../i18n/NightChapter';
 import HeroFind from './HeroFind';
 import NewsSignup from './NewsSignup';
+import { worldPath } from '../../lib/paths';
 
 export type ChapterCardData = {
   id: string;
@@ -168,7 +169,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
   const openRandom = () => {
     if (worlds.length === 0) return;
     const pick = worlds[Math.floor(Math.random() * worlds.length)];
-    window.location.href = withBase(base, `/worlds/${pick.id}/`);
+    window.location.href = withBase(base, worldPath(pick.id));
   };
 
   const [titleA, titleEm, titleB] = uiT('home2.title', locale).split('|');
@@ -199,7 +200,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
     featured && featuredTrail && today
       ? uiT(key, locale).split(/(\{world\}|\{trail\})/).map((part, i) =>
             part === '{world}' ? (
-              <a key={i} href={withBase(base, `/worlds/${featured.id}/`)}>{t(featured.gameTitle, locale)}</a>
+              <a key={i} href={withBase(base, worldPath(featured.id))}>{t(featured.gameTitle, locale)}</a>
             ) : part === '{trail}' ? (
               <a key={i} href={withBase(base, `/putovani/${trailSlug(featuredTrail.trail.id)}/`)}>{uiT(featuredTrail.trail.nameKey, locale)}</a>
             ) : (
@@ -232,7 +233,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           random={uiT('home2.random', locale)}
           onRandom={openRandom}
           about={uiT('footer.aboutProject', locale)}
-          aboutHref={withBase(base, '/about/')}
+          aboutHref={withBase(base, '/o-atlasu/')}
           newcomer={{ lead: uiT('home2.newcomerLead', locale), link: uiT('home2.newcomerLink', locale), href: withBase(base, '/putovani/') }}
         />
 
@@ -287,7 +288,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                 <a
                   key={star.id}
                   className={`hp-star${star.set === phase % (groupSets[star.chapterId]?.sets ?? 1) || star.isNew ? ' is-named' : ''}${star.isNew ? ' is-new' : ''}${litGroup === star.chapterId || routeIds.has(star.id) ? ' is-lit' : ''}${routeIds.has(star.id) ? ' is-route' : ''}`}
-                  href={withBase(base, `/worlds/${star.id}/`)}
+                  href={withBase(base, worldPath(star.id))}
                   style={{
                     left: `${star.x / 10}%`,
                     top: `${(star.y / sky.height) * 100}%`,
@@ -340,7 +341,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             {latest ? (
               <span>
                 {uiT('home2.latest', locale)}:{' '}
-                <a href={withBase(base, `/worlds/${latest.id}/`)}>
+                <a href={withBase(base, worldPath(latest.id))}>
                   {t(latest.gameTitle, locale)}
                 </a>
               </span>
@@ -448,7 +449,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                   <ol className="hp-route" aria-label={uiT('home2.routeAria', locale)}>
                     {featuredTrail.members.map((w, i, all) => (
                       <li key={w.id} style={routeVars(chapterById[w.chapterId]?.accent, chapterById[all[i + 1]?.chapterId]?.accent)}>
-                        <a href={withBase(base, `/worlds/${w.id}/`)}>
+                        <a href={withBase(base, worldPath(w.id))}>
                           <i aria-hidden="true" />
                           <span>{t(w.gameTitle, locale).replace(/(\d) (\d{3})/g, '$1\u00a0$2')}</span>
                         </a>
@@ -541,7 +542,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               {uiT('home2.startHere', locale)}{' '}
               {joinNodes(
                 startWorlds.map((w) => (
-                  <a key={w.id} href={withBase(base, `/worlds/${w.id}/`)}>
+                  <a key={w.id} href={withBase(base, worldPath(w.id))}>
                     {t(w.gameTitle, locale)}
                   </a>
                 )),
@@ -576,7 +577,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               label: 'home2.planWorldsLabel',
               items: [
                 { to: '/atlas/', name: 'nav.atlas', desc: 'home2.planAtlas', n: worlds.filter((w) => !w.draft).length },
-                { to: '/compare/', name: 'nav.compare', desc: 'home2.planCompare' },
+                { to: '/srovnani/', name: 'nav.compare', desc: 'home2.planCompare' },
               ],
             },
             {
@@ -616,9 +617,9 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           </div>
           <p className="hp-plan__foot">
             {uiT('home2.planFoot', locale)}{' '}
-            <a href={withBase(base, '/about/')}>{uiT('footer.aboutProject', locale)}</a>{' '}
+            <a href={withBase(base, '/o-atlasu/')}>{uiT('footer.aboutProject', locale)}</a>{' '}
             {uiT('home2.planFootAnd', locale)}{' '}
-            <a href={withBase(base, '/notes/')}>{uiT('footer.method', locale)}</a>.
+            <a href={withBase(base, '/vysvetlivky/')}>{uiT('footer.method', locale)}</a>.
           </p>
           </div>
         </section>
@@ -739,7 +740,7 @@ function FeaturedDesk({
   locale: Locale;
   base: string;
 }) {
-  const href = withBase(base, `/worlds/${world.id}/`);
+  const href = withBase(base, worldPath(world.id));
   return (
     <article className={`hp-day${facts?.image ? ' has-image' : ''}`} style={hueVars(chapter?.accent)}>
       <WorldTone />
@@ -779,7 +780,7 @@ function FeaturedDesk({
               <dd>
                 {joinNodes(
                   facts.kin.map((id) => (
-                    <a key={id} href={withBase(base, `/worlds/${id}/`)}>
+                    <a key={id} href={withBase(base, worldPath(id))}>
                       {titleOf(id)}
                     </a>
                   )),
@@ -795,7 +796,7 @@ function FeaturedDesk({
           </a>
           {/* odkaz a doba čtení spolu: na telefonu stojí doba čtení pod odkazem, ne osiřelá na dalším řádku */}
           <span className="hp-day__read">
-            <a href={withBase(base, `/worlds/${world.id}/?view=chronicle`)}>{uiT('home.readChronicle', locale).replace(/\s*→$/, '')}</a>
+            <a href={withBase(base, worldPath(world.id, 'chronicle'))}>{uiT('home.readChronicle', locale).replace(/\s*→$/, '')}</a>
             {facts?.minutes ? <span className="hp-day__minutes">{uiT('home2.dayMinutes', locale).replace('{m}', String(facts.minutes))}</span> : null}
           </span>
         </p>
@@ -962,7 +963,7 @@ function Shelf({
             style={{ ...hueVars(chapter.accent), '--n': Math.max(items.length, chapter.total ?? 0) } as CSSProperties}
           >
             <p className="hp-shelf__head">
-              <a className="hp-shelf__name" href={withBase(base, `/chapters/${chapter.id}/`)}>
+              <a className="hp-shelf__name" href={withBase(base, `/archetypy/${chapter.id}/`)}>
                 {t(chapter.short ?? chapter.title, locale)}
               </a>
               <span className="hp-shelf__count">{items.length}</span>
@@ -971,7 +972,7 @@ function Shelf({
             <ul className="hp-shelf__items">
               {items.map((w) => {
                 const f = facts[w.id];
-                const href = withBase(base, `/worlds/${w.id}/`);
+                const href = withBase(base, worldPath(w.id));
                 return (
                   <li key={w.id}>
                     <a

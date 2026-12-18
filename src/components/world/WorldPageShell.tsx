@@ -6,9 +6,11 @@ import type { ActorSegments } from '../../lib/actor-links';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import type { ChapterAccent } from '../../lib/worlds';
-import { loadChronicleMarkdown, type ChronicleDoc } from '../../lib/chronicles';
-import { findAnalysisHeadingId, splitChronicleMarkdown, type TriadAnchor } from '../../lib/chronicle-toc';
+import type { TriadAnchor } from '../../lib/chronicle-toc';
+import { worldPath, type WorldPart } from '../../lib/paths';
+import type { Candidate } from '../../lib/glossary-match';
 import WorldPageMasthead from './WorldPageMasthead';
+import '../../styles/view-transition.css';
 import WorldActions from './WorldActions';
 import { useWorldImage } from './WorldImage';
 import WorldCard, { type CardMonster, type TriadPeers } from './WorldCard';
@@ -17,11 +19,9 @@ import type { TrailImage } from '../../lib/trail-images';
 import type { DeepBand, KinDot, SeaView } from '../../lib/world-visuals';
 import MonsterCards from './MonsterCards';
 import SimilarWorlds, { type ChapterAccentMap, type RelatedItem } from './SimilarWorlds';
-import WorldJourneys, { CardJourneys, type WorldJourney } from './WorldJourneys';
+import { CardJourneys, type WorldJourney } from './WorldJourneys';
 import ChronicleReader from '../chronicle/ChronicleReader';
 import ChronicleEnd, { type ChronicleRelative } from '../chronicle/ChronicleEnd';
-import '../../styles/view-transition.css';
-import { chronicleGlossary } from '../../lib/actor-links';
 import { mentionId } from '../../lib/remark-glossary';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import { axisPoleLabel } from '../discovery/MiniAxes';
@@ -31,11 +31,10 @@ import { BAR_HIDES_QUERY, useMediaQuery, usePageFlow } from '../../lib/page-flow
 import { Finis } from '../i18n/ShipMark';
 import { safeHash } from '../../lib/safe-hash';
 
-type ViewMode = 'card' | 'chronicle' | 'appendices' | 'analysis' | 'journeys';
-const isViewMode = (v: string | null): v is ViewMode =>
-  v === 'card' || v === 'chronicle' || v === 'appendices' || v === 'analysis' || v === 'journeys';
 
 type Props = {
+  /** Která část stránky světa se ukazuje: každá je od dávky 4 (2026-12-18) vlastní stránka s vlastní adresou. */
+  part: WorldPart;
   base: string;
   baseUrl: string;
   world: World;
@@ -45,7 +44,7 @@ type Props = {
   /** Obrázek světa (world-images.ts): první vybraný, další zkušební varianty. */
   images?: TrailImage[];
   chapterAccent?: ChapterAccent;
-  themeLabels: Record<string, LocalizedString>;
+  themeLabels?: Record<string, LocalizedString>;
   related?: RelatedItem[];
   chapterAccents?: ChapterAccentMap;
   journeys?: WorldJourney[];
@@ -77,9 +76,19 @@ type Props = {
   archetypeShort?: LocalizedString;
   /** Počet zveřejněných světů s každým tématem světa (vzácné téma dostane počet, dávka I). */
   themeCounts?: Record<string, number>;
+  /** Kotvy oddílů Anatomie vyprávění k polím triády. */
+  triadAnchors?: Record<TriadAnchor, string | null> | null;
+  /** Stránky ke čtení: jejich část kroniky (markdown) a obálka kroniky. */
+  markdown?: string;
+  cover?: { title?: string; tagline?: string; range?: string };
+  /** Kronika: hesla Faktografie pro marginálie (skládají se při sestavení). */
+  glossary?: Candidate[];
+  /** Faktografie: hesla s první zmínkou v kronice. */
+  mentionIds?: string[];
 };
 
 export default function WorldPageShell({
+  part,
   base,
   baseUrl,
   world,
@@ -88,7 +97,7 @@ export default function WorldPageShell({
   memory = null,
   images = [],
   chapterAccent,
-  themeLabels,
+  themeLabels = {},
   related = [],
   chapterAccents = {},
   journeys = [],
@@ -108,17 +117,17 @@ export default function WorldPageShell({
   archetypeAvg = null,
   archetypeShort,
   themeCounts = {},
+  triadAnchors = null,
+  markdown = '',
+  cover = {},
+  glossary = [],
+  mentionIds = [],
 }: Props) {
   const locale = useLocale();
   const worldImage = useWorldImage(images);
-  const [mode, setMode] = useState<ViewMode>('card');
-  const [chronicle, setChronicle] = useState<ChronicleDoc | null>(null);
-  const chronicleRef = useRef<ChronicleDoc | null>(null);
-  chronicleRef.current = chronicle;
-  const [chronicleLoading, setChronicleLoading] = useState(false);
-  const [analysisAnchor, setAnalysisAnchor] = useState<TriadAnchor | null>(null);
+  const mode = part;
   const [resume, setResume] = useState(false);
-  // Kotva z adresy (#kapitola) — odkaz z hledání vede přímo na oddíl kroniky.
+  // Kotva z adresy (#kapitola, #heslo-…) — odkaz z hledání nebo z karty vede přímo na místo.
   const [hashTarget, setHashTarget] = useState<string | null>(null);
   const pageFlow = usePageFlow();
   const barHides = useMediaQuery(BAR_HIDES_QUERY);
@@ -130,9 +139,6 @@ export default function WorldPageShell({
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const view = params.get('view');
-    if (isViewMode(view)) setMode(view);
-    history.replaceState({ ...(history.state ?? {}), hbwView: isViewMode(view) ? view : 'card' }, '');
     if (params.get('resume') === '1') setResume(true);
     const readHash = () => {
       const id = safeHash(window.location.hash);
@@ -142,73 +148,6 @@ export default function WorldPageShell({
     window.addEventListener('hashchange', readHash);
     return () => window.removeEventListener('hashchange', readHash);
   }, []);
-
-  /* Záložka je v adrese a v historii prohlížeče (audit Fable S-1, 10.5, 2026-12-17): klik na záložku
-     zapíše ?view=, tlačítko Zpět a Vpřed přepínají záložky a vracejí čtenáře na výšku, kde byl. */
-  const pendingY = useRef<number | null>(null);
-  const goView = (view: ViewMode, target: string | null = null) => {
-    // výška, ze které čtenář odchází, patří záznamu, který právě opouští
-    history.replaceState({ ...(history.state ?? {}), hbwView: mode, y: window.scrollY }, '');
-    const params = new URLSearchParams(window.location.search);
-    params.delete('resume');
-    if (view === 'card') params.delete('view');
-    else params.set('view', view);
-    const query = params.toString();
-    const url = window.location.pathname + (query ? `?${query}` : '') + (target ? `#${encodeURIComponent(target)}` : '');
-    history.pushState({ hbwView: view, y: 0 }, '', url);
-    setMode(view);
-  };
-
-  useEffect(() => {
-    const onPop = (event: PopStateEvent) => {
-      const view = new URLSearchParams(window.location.search).get('view');
-      const next: ViewMode = isViewMode(view) ? view : 'card';
-      if (next !== 'card' && next !== 'journeys') setChronicleLoading((loading) => loading || chronicleRef.current === null);
-      setAnalysisAnchor(null);
-      setHashTarget(null);
-      setMode(next);
-      pendingY.current = typeof event.state?.y === 'number' ? event.state.y : 0;
-    };
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
-  }, []);
-
-  /* návrat na výšku po Zpět: obsah záložky (hlavně kronika) se vykresluje postupně, proto se zkouší
-     chvíli znovu, dokud stránka na danou výšku nedosáhne */
-  useEffect(() => {
-    const y = pendingY.current;
-    if (y === null) return;
-    let tries = 0;
-    let timer = 0;
-    const attempt = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      window.scrollTo({ top: Math.min(y, Math.max(0, max)) });
-      tries += 1;
-      if (max < y && tries < 25) timer = window.setTimeout(attempt, 80);
-      else pendingY.current = null;
-    };
-    timer = window.setTimeout(attempt, 0);
-    return () => window.clearTimeout(timer);
-  }, [mode, chronicle]);
-
-  /* titulek okna podle záložky: „Dark Souls: Kronika Popela — Here Be Worlds“ */
-  const baseTitle = useRef<string | null>(null);
-  useEffect(() => {
-    baseTitle.current ??= document.title;
-    const site = baseTitle.current.includes(' — ') ? baseTitle.current.slice(baseTitle.current.lastIndexOf(' — ')) : '';
-    const name = t(world.gameTitle, locale);
-    const part =
-      mode === 'chronicle'
-        ? t(world.subtitlePoetic, locale)
-        : mode === 'appendices'
-          ? uiT('world.viewAppendices', locale)
-          : mode === 'analysis'
-            ? uiT('world.viewAnalysis', locale)
-            : mode === 'journeys'
-              ? uiT('world.viewJourneys', locale)
-              : null;
-    document.title = part ? `${name}: ${part}${site}` : baseTitle.current;
-  }, [mode, locale, world.gameTitle, world.subtitlePoetic]);
 
   useEffect(() => {
     touchRecent(world.id, world.gameTitle);
@@ -243,8 +182,6 @@ export default function WorldPageShell({
       window.removeEventListener('resize', mark);
     };
   }, [mode]);
-
-  const needsChronicle = mode === 'chronicle' || mode === 'appendices' || mode === 'analysis';
 
   /* Posouvá se celá stránka. Jakmile plná hlavička světa odjede, vrátí se jako stažený pruh
      (název a záložky). Na telefonu při čtení dolů zajede a při posunu nahoru se ukáže; nastupuje
@@ -354,44 +291,6 @@ export default function WorldPageShell({
     };
   }, [pageFlow, barHides]);
 
-  useEffect(() => {
-    if (!needsChronicle) return;
-    let cancelled = false;
-    setChronicleLoading(true);
-    loadChronicleMarkdown(world.chronicleSlug)
-      .then((doc) => {
-        if (!cancelled) setChronicle(doc);
-      })
-      .catch(() => {
-        if (!cancelled) setChronicle({ markdown: '' });
-      })
-      .finally(() => {
-        if (!cancelled) setChronicleLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [needsChronicle, world.chronicleSlug]);
-
-  const parts = useMemo(
-    () => splitChronicleMarkdown(chronicle?.markdown ?? ''),
-    [chronicle?.markdown],
-  );
-
-  // marginálie kroniky: hesla Faktografie se složí v prohlížeči z už načtené kroniky (stránka je nenese dvakrát);
-  // ve Faktografii podle nich hesla nabídnou „V kronice“ (první zmínka, dávka J)
-  const glossary = useMemo(
-    () =>
-      (mode === 'chronicle' || mode === 'appendices') && chronicle?.markdown
-        ? chronicleGlossary(chronicle.markdown, [world.gameTitle.cs ?? '', world.gameTitle.en])
-        : [],
-    [mode === 'chronicle' || mode === 'appendices', chronicle?.markdown],
-  );
-  const mentionSource = useMemo(
-    () => (mode === 'appendices' && glossary.length ? { narrative: parts.narrative, glossary } : null),
-    [mode, glossary, parts.narrative],
-  );
-
   const chapterVars = chapterAccent
     ? ({
         '--chapter-hue-light': chapterAccent.light,
@@ -399,23 +298,22 @@ export default function WorldPageShell({
       } as CSSProperties)
     : undefined;
 
-  // krátké popisky záložek na telefonu (dávka H): Charakter · Kronika · Faktografie · Anatomie · Putování
-  const tabs: { id: ViewMode; labelKey: string; shortKey?: string }[] = [
+  // krátké popisky záložek na telefonu (dávka H): Charakter · Kronika · Faktografie · Anatomie
+  const tabs: { id: WorldPart; labelKey: string; shortKey?: string }[] = [
     { id: 'card', labelKey: 'world.viewCard', shortKey: 'world.viewCardShort' },
     { id: 'chronicle', labelKey: 'world.viewChronicle' },
     { id: 'appendices', labelKey: 'world.viewAppendices', shortKey: 'world.viewAppendicesShort' },
     { id: 'analysis', labelKey: 'world.viewAnalysis', shortKey: 'world.viewAnalysisShort' },
-    ...(journeys.length ? [{ id: 'journeys' as ViewMode, labelKey: 'world.viewJourneys' }] : []),
   ];
+  const partHref = (id: WorldPart, hash?: string | null) => withBase(base, worldPath(world.id, id, { hash }));
 
   /* Sdílet: systémové sdílení, jinak zkopírovat adresu. Odkaz nese záložku a kapitolu, kterou čtenář
      právě čte (audit Astra S-101, 2026-12-18), ostatní parametry (resume) ne. */
   const [shared, setShared] = useState(false);
   const shareUrl = () => {
-    const view = new URLSearchParams(window.location.search).get('view');
-    const query = isViewMode(view) && view !== 'card' ? `?view=${view}` : '';
+    // adresa sama říká, která část to je; nese ještě místo, které čtenář čte (ne ?resume)
     let anchor = '';
-    if (query && view !== 'journeys') {
+    if (mode !== 'card') {
       /* přesný cíl, se kterým čtenář přišel (třeba heslo Faktografie), má přednost, dokud je ještě
          na obrazovce; jinak kapitola, kterou čtenář právě čte (audit Astra S-201) */
       const entry = hashTarget ? document.getElementById(hashTarget) : null;
@@ -427,7 +325,7 @@ export default function WorldPageShell({
         anchor = current?.getAttribute('href') ?? window.location.hash;
       }
     }
-    return window.location.origin + window.location.pathname + query + anchor;
+    return window.location.origin + window.location.pathname + anchor;
   };
   const share = async () => {
     const url = shareUrl();
@@ -504,15 +402,6 @@ export default function WorldPageShell({
     }
   };
 
-  /* Přepnutí záložky z obsahu stránky (pozvánka do kroniky): případně rovnou na knihu kroniky. */
-  const openView = (view: ViewMode, target: string | null = null) => {
-    setAnalysisAnchor(null);
-    if (view !== 'card' && view !== 'journeys' && chronicle === null) setChronicleLoading(true);
-    setHashTarget(target);
-    goView(view, target);
-    window.scrollTo({ top: 0 });
-  };
-
   const missing = (
     <p>
       {uiT('world.chronicleMissing', locale)} <code>npm run import:chronicle</code>.
@@ -540,61 +429,32 @@ export default function WorldPageShell({
             memory={memory}
             actions={<WorldActions base={base} worldId={world.id} variant="icons" onShare={share} shared={shared} onImage={saveCard} imageBusy={cardBusy} />}
           />
-          <nav ref={tabsRef} className="wp-tabs" aria-label={uiT('world.tabsAria', locale)}>
+          <nav ref={tabsRef} className="wp-tabs" aria-label={uiT('world.tabsNavAria', locale)}>
             {/* Záložky jako jeden ovládací prvek (audit Astra S-8 a K-11, 2026-12-18): do řady vede jedna zastávka
                 tabulátoru, šipky vlevo a vpravo, Home a End přepínají záložky, panel pod nimi je jejich tabpanel. */}
-            <div
-              className="wp-tabs__list"
-              role="tablist"
-              onKeyDown={(e) => {
-                const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
-                // Alt, Ctrl a Meta patří prohlížeči: Alt+šipka je Zpět a Vpřed (audit Astra S-202)
-                if (!keys.includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
-                const list = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-                const at = list.indexOf(document.activeElement as HTMLButtonElement);
-                if (at < 0) return;
-                e.preventDefault();
-                const next =
-                  e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : (at + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length;
-                list[next].focus();
-                list[next].click();
-              }}
-            >
-              {tabs.map((tab) => {
-                return (
-                  <button
-                    key={tab.id}
+            {/* Části stránky světa jsou od dávky 4 (2026-12-18) vlastní stránky: záložky jsou odkazy, aktuální
+                stránka má aria-current. Obyčejné odkazy znají Zpět, nová karta, čtečky i vyhledávače. */}
+            <ul className="wp-tabs__list">
+              {tabs.map((tab) => (
+                <li key={tab.id}>
+                  <a
                     id={`wp-tab-${tab.id}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={mode === tab.id}
-                    aria-controls="wp-panel"
-                    tabIndex={mode === tab.id ? 0 : -1}
+                    href={partHref(tab.id)}
+                    aria-current={mode === tab.id ? 'page' : undefined}
                     className={`wp-tab${mode === tab.id ? ' is-active' : ''}`}
-                    onClick={() => {
-                      setAnalysisAnchor(null);
-                      // kotva z odkazu platí jen pro první otevření, ne pro přepnutí záložky
-                      if (hashTarget) setHashTarget(null);
-                      if (tab.id === mode) return;
-                      if (tab.id !== 'card' && tab.id !== 'journeys' && chronicle === null) setChronicleLoading(true);
-                      goView(tab.id);
-                      if (pageFlow) window.scrollTo({ top: 0 });
-                    }}
                   >
                     {tab.shortKey ? (
                       <>
                         <span className="wp-tab__label wp-tab__label--long">{uiT(tab.labelKey, locale)}</span>
-                        <span className="wp-tab__label wp-tab__label--short">
-                          {uiT(tab.shortKey, locale)}
-                        </span>
+                        <span className="wp-tab__label wp-tab__label--short">{uiT(tab.shortKey, locale)}</span>
                       </>
                     ) : (
                       <span className="wp-tab__label">{uiT(tab.labelKey, locale)}</span>
                     )}
-                  </button>
-                );
-              })}
-            </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
             {/* Srovnat = rovnou stránka srovnání s tímto světem v prvním okénku (2026-11-28, majitel; dřívější zásobník
                 srovnání byl neintuitivní). Sdílení odkazu, obrázek světa a tisk jsou od dávky H (2026-12-09) v jedné
                 nabídce Sdílet; na telefonu jsou obě akce ikonami u názvu světa (WorldPageMasthead). */}
@@ -609,7 +469,7 @@ export default function WorldPageShell({
       </div>
       {floating ? <div className="world-page__masthead-spacer" style={{ height: spacer }} aria-hidden="true" /> : null}
 
-      <div className="world-page__pane" id="wp-panel" role="tabpanel" aria-labelledby={`wp-tab-${mode}`}>
+      <div className="world-page__pane" id="wp-panel">
         {mode === 'card' ? (
           <div className="world-page__pane-scroll">
             <WorldCard
@@ -625,27 +485,14 @@ export default function WorldPageShell({
               archetypeAvg={archetypeAvg}
               archetypeTitle={archetypeShort ?? chapterTitle}
               themeCounts={themeCounts}
-              chronicleLink={invite ? { minutes: invite.minutes, onOpen: () => openView('chronicle') } : null}
-              onOpenDeep={(view, anchor) => openView(view, anchor)}
-              onOpenAnalysis={(anchor) => {
-                if (chronicle === null) setChronicleLoading(true);
-                setAnalysisAnchor(anchor);
-                goView('analysis');
-              }}
+              chronicleLink={invite ? { minutes: invite.minutes } : null}
+              triadAnchors={triadAnchors}
             />
             <div className="wc-chapter">
               <h2 className="wc-chapter__title">{uiT('card.actRead', locale)}</h2>
             </div>
-            {invite && world.chronicleTitle ? (
-              <ChronicleInvite
-                world={world}
-                data={invite}
-                onOpen={(target) => openView('chronicle', target)}
-                onOpenAppendices={() => openView('appendices')}
-                onOpenAnalysis={() => openView('analysis')}
-              />
-            ) : null}
-            <CardJourneys journeys={journeys} base={base} />
+            {invite && world.chronicleTitle ? <ChronicleInvite world={world} data={invite} base={base} /> : null}
+            <CardJourneys journeys={journeys} base={base} worldId={world.id} />
             <p className="wp-print-foot" aria-hidden="true">
               <span>Here Be Worlds · {uiT('world.printFoot', locale)}</span>
               <span>{pageUrl}</span>
@@ -668,24 +515,17 @@ export default function WorldPageShell({
               afterSea={<MonsterCards monsters={monsters} baseUrl={baseUrl} />}
             />
           </div>
-        ) : mode === 'journeys' ? (
-          <div className="world-page__pane-scroll">
-            <WorldJourneys worldId={world.id} journeys={journeys} base={base} />
-          </div>
-        ) : chronicleLoading || chronicle === null ? (
-          // kronika ještě nedorazila: místo krátkého „chybí“ drží místo načítání (audit Astra K-7)
-          <p className="world-chronicle-loading">{uiT('world.chronicleLoading', locale)}</p>
-        ) : chronicle.markdown.length === 0 ? (
+        ) : !markdown ? (
           missing
         ) : mode === 'chronicle' ? (
           <ChronicleReader
             imageSizes={imageSizes}
             edited={edited}
-            markdown={parts.narrative}
+            markdown={markdown}
             variant="narrative"
-            coverTitle={chronicle.coverTitle}
-            coverTagline={chronicle.coverTagline}
-            coverRange={chronicle.coverRange}
+            coverTitle={cover.title}
+            coverTagline={cover.tagline}
+            coverRange={cover.range}
             worldId={world.id}
             worldTitle={world.gameTitle}
             resumeOnMount={resume && !hashTarget}
@@ -693,54 +533,45 @@ export default function WorldPageShell({
             glossary={glossary}
             ending={
               <>
-              <Finis />
-              <ChronicleEnd
-                base={base}
-                worldId={world.id}
-                scope={world.metadata.spatialScope.en}
-                chronicleTitle={world.chronicleTitle}
-                journeys={journeys.filter((j) => j.image).slice(0, 2)}
-                relatives={chronicleRelatives}
-                selfAccent={chapterAccent}
-                onOpen={(view) => openView(view)}
-              />
+                <Finis />
+                <ChronicleEnd
+                  base={base}
+                  worldId={world.id}
+                  scope={world.metadata.spatialScope.en}
+                  chronicleTitle={world.chronicleTitle}
+                  journeys={journeys}
+                  relatives={chronicleRelatives}
+                  selfAccent={chapterAccent}
+                />
               </>
             }
           />
         ) : mode === 'appendices' ? (
-          parts.appendices ? (
-            <ChronicleReader
-              imageSizes={imageSizes}
-            edited={edited}
-              markdown={parts.appendices}
-              timeline={timeline}
-              deepHref={withBase(base, `/hlubina-casu/?svet=${world.id}`)}
-              mentionSource={mentionSource}
-              onMention={(entryId) => openView('chronicle', mentionId(entryId))}
-              variant="appendices"
-              worldId={world.id}
-              showToc={false}
-              showCover={false}
-              scrollToId={hashTarget}
-            />
-          ) : (
-            missing
-          )
-        ) : parts.analysis ? (
           <ChronicleReader
             imageSizes={imageSizes}
             edited={edited}
-            markdown={parts.analysis}
+            markdown={markdown}
+            timeline={timeline}
+            deepHref={withBase(base, `/hlubina-casu/?svet=${world.id}`)}
+            mentionIds={mentionIds}
+            mentionHref={(entryId) => partHref('chronicle', mentionId(entryId))}
+            variant="appendices"
+            worldId={world.id}
+            showToc={false}
+            showCover={false}
+            scrollToId={hashTarget}
+          />
+        ) : (
+          <ChronicleReader
+            imageSizes={imageSizes}
+            edited={edited}
+            markdown={markdown}
             variant="analysis"
             worldId={world.id}
             showToc
             showCover={false}
-            scrollToId={
-              analysisAnchor ? findAnalysisHeadingId(parts.analysis, analysisAnchor) : hashTarget
-            }
+            scrollToId={hashTarget}
           />
-        ) : (
-          missing
         )}
       </div>
     </article>

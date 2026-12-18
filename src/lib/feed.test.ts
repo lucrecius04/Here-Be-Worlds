@@ -31,7 +31,7 @@ describe('kanál novinek (RSS)', () => {
   it('je řazený od nejnovějšího a XML má platné odkazy', () => {
     for (let k = 1; k < items.length; k += 1) expect(items[k - 1].date >= items[k].date).toBe(true);
     const xml = renderFeed('https://example.org/hbw', items);
-    expect(xml).toContain('<link>https://example.org/hbw/worlds/');
+    expect(xml).toContain('<link>https://example.org/hbw/svety/');
     expect(xml).not.toMatch(/&(?!amp;|lt;|gt;|quot;)/);
   });
 

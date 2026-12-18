@@ -9,6 +9,7 @@ import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import { AlsoReach, PART_LABEL, TypeLink, WorldLink, useGallery } from './parts';
 import { TriadGlyph } from './glyphs';
 import { hueVars } from './shared';
+import { worldPath } from '../../lib/paths';
 
 /**
  * List triády jednoho světa (dávka 1 rozboru Galerie triád): tři části triády pohromadě, s typy a hraničními
@@ -42,7 +43,7 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
   const monsters = legends.filter((l) => l.worlds.includes(id));
   const holder = MYSTERY_HOLDERS.find((h) => h.id === tt.holder);
   const sub = MYSTERY_SUBTYPES.find((x) => x.id === tt.mysterySub);
-  const analysis = (anchor?: string | null) => withBase(base, `/worlds/${id}/?view=analysis${anchor ? `#${anchor}` : ''}`);
+  const analysis = (anchor?: string | null) => withBase(base, worldPath(id, 'analysis', { hash: anchor }));
 
   const parts: { part: TriadPart; text: typeof world.originalSin; type: string; anchor?: string | null }[] = [
     { part: 'sin', text: world.originalSin, type: tt.sin, anchor: world.sinAnchor },
@@ -152,7 +153,7 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
           ) : null}
 
           <p className="ts-go">
-            <a className="ts-go__world" href={withBase(base, `/worlds/${id}/`)}>
+            <a className="ts-go__world" href={withBase(base, worldPath(id))}>
               {uiT('triads.sheetWorld', locale)}
             </a>
             <a href={withBase(base, `/more-svetu/?ostrov=${id}`)}>{uiT('triads.sheetSea', locale)}</a>

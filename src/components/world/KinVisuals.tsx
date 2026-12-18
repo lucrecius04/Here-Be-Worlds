@@ -6,6 +6,7 @@ import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { useRoving } from '../../lib/use-roving';
 import type { KinDot, SeaView } from '../../lib/world-visuals';
+import { worldPath } from '../../lib/paths';
 
 type Accent = { light: string; dark: string };
 const hue = (a: Accent | undefined, k: string) => (a ? ({ [`--${k}-l`]: a.light, [`--${k}-d`]: a.dark } as CSSProperties) : {});
@@ -114,7 +115,7 @@ function SeaSvg({ sea, selfId, base, className }: { sea: SeaView; selfId: string
         {sea.islands
           .filter((i) => i.rank === null)
           .map((i) => (
-            <a key={i.id} href={withBase(base, `/worlds/${i.id}/`)} className="kin-sea__other" style={hue(i.accent, 'hue')}>
+            <a key={i.id} href={withBase(base, worldPath(i.id))} className="kin-sea__other" style={hue(i.accent, 'hue')}>
               <title>{t(i.title, locale)}</title>
               <path d={shapes.get(i.id)!.coast} />
               {labels.other.has(i.id) ? (
@@ -145,7 +146,7 @@ function SeaSvg({ sea, selfId, base, className }: { sea: SeaView; selfId: string
                 {body}
               </g>
             ) : (
-              <a key={i.id} href={withBase(base, `/worlds/${i.id}/`)} className="kin-sea__kin" style={hue(i.accent, 'hue')}>
+              <a key={i.id} href={withBase(base, worldPath(i.id))} className="kin-sea__kin" style={hue(i.accent, 'hue')}>
                 {body}
               </a>
             );
@@ -193,7 +194,7 @@ export function KinRow({ dots, selfId, base, accents }: { dots: KinDot[]; selfId
           return (
             <a
               key={d.id}
-              href={withBase(base, `/compare/?w=${selfId},${d.id}`)}
+              href={withBase(base, `/srovnani/?w=${selfId},${d.id}`)}
               className={`kin-row__dot is-l${d.level}${peek === d.id ? ' is-peek' : ''}`}
               style={{ ...hue(accents[d.ch], 'hue'), '--i': i } as CSSProperties}
               aria-label={`${uiT('world.kinCompareWith', locale)} ${name} · ${uiT(`compare.kinLevel${d.level}`, locale)}`}
@@ -228,7 +229,7 @@ export function KinRow({ dots, selfId, base, accents }: { dots: KinDot[]; selfId
                 <i style={hue(accents[d.ch], 'hue') as CSSProperties} aria-hidden="true" />
                 <b>{t(d.title, locale)}</b>
                 <span>{uiT(`compare.kinLevel${d.level}`, locale)}</span>
-                <a href={withBase(base, `/compare/?w=${selfId},${d.id}`)}>{uiT('compare.compareWith', locale)}</a>
+                <a href={withBase(base, `/srovnani/?w=${selfId},${d.id}`)}>{uiT('compare.compareWith', locale)}</a>
               </>
             ) : null}
           </p>

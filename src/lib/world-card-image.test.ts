@@ -10,7 +10,7 @@ const data = {
   axesLabel: 'Profil světa',
   axes: [1, 2, 3, 4, 5].map((value) => ({ left: 'A & B', right: 'C', value })),
   monster: { kicker: 'Příšera', name: 'Drak <ohnivý>', motif: 'Ústřední dilema: Udržet, nebo nechat skončit' },
-  url: 'example.org/worlds/dark-souls/',
+  url: 'example.org/svety/dark-souls/',
 };
 
 describe('karta světa jako obrázek', () => {

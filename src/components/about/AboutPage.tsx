@@ -102,7 +102,7 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
       links: [
         ['/atlas/', 'about.goAtlas', 'about.goAtlasNote'],
         ['/archetypy/', 'about.goArchetypes', 'about.goArchetypesNote'],
-        ['/compare/', 'about.goCompare', 'about.goCompareNote'],
+        ['/srovnani/', 'about.goCompare', 'about.goCompareNote'],
       ],
     },
     {
@@ -114,7 +114,7 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
         ['/hlubina-casu/', 'about.goDeep', 'about.goDeepNote'],
         ['/poetika-svetu/', 'about.goPoetics', 'about.goPoeticsNote'],
         ['/galerie-triad/', 'about.goTriads', 'about.goTriadsNote'],
-        ['/map/', 'about.goMap', 'about.goMapNote'],
+        ['/mapa-souradnic/', 'about.goMap', 'about.goMapNote'],
         ['/temata/', 'about.goThemes', 'about.goThemesNote'],
       ],
     },
@@ -188,7 +188,7 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
         <aside className="about-note">
           <h3 className="about-note__title">{tr('about.noteTitle')}</h3>
           <p>
-            {withSiteName(tr('about.note').trim())} <a href={href('/contact/')}>{tr('about.noteLink').trim()}</a>
+            {withSiteName(tr('about.note').trim())} <a href={href('/kontakt/')}>{tr('about.noteLink').trim()}</a>
           </p>
         </aside>
       </section>
@@ -316,11 +316,11 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
 
       <nav className="about-end" aria-label={tr('about.more')}>
         <span className="about-end__label">{tr('about.more')}</span>
-        <a href={href('/notes/')}>{tr('notes.title')}</a>
+        <a href={href('/vysvetlivky/')}>{tr('notes.title')}</a>
         <a href={href('/anatomie-herniho-lore/')}>{tr('footer.essay')}</a>
         <a href={href('/teoreticke-zazemi/')}>{tr('footer.theory')}</a>
         <a href={href('/putovani/')}>{tr('about.goJourneys')}</a>
-        <a href={href('/contact/')}>{tr('contact.title')}</a>
+        <a href={href('/kontakt/')}>{tr('contact.title')}</a>
       </nav>
     </article>
   );

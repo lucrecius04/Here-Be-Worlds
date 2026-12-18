@@ -13,6 +13,7 @@ import { joinList } from '../../lib/list-join';
 import { depthReach, islandShape, type IslandShape } from '../../lib/sea-chart';
 import type { TrailNeighbour, TrailShelfBook, TrailVoyageChart } from '../../lib/trail-end';
 import { ShipMark } from '../i18n/ShipMark';
+import { worldPath } from '../../lib/paths';
 
 type Props = {
   base: string;
@@ -203,7 +204,7 @@ export default function EssayEnd({ base, name, neighbours, shelf, voyage, seaHre
             <ol className="ee__books">
               {shelf.map((b) => (
                 <li key={b.id} style={hueVars(b.accent)}>
-                  <a className="ee__book" href={withBase(base, `/worlds/${b.id}/?view=chronicle`)}>
+                  <a className="ee__book" href={withBase(base, worldPath(b.id, 'chronicle'))}>
                     <span className="ee__book-name">{t(b.chronicle, locale)}</span>
                     <span className="ee__book-game">{t(b.title, locale).replace(/(\d) (\d)/g, '$1\u00a0$2')}</span>
                     <span className="ee__book-min">{uiT('essay.endMinutes', locale).replace('{n}', String(b.minutes))}</span>

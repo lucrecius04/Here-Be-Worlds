@@ -73,7 +73,7 @@ export default function SimilarWorlds({ items, sourceId, base = '', chapterAccen
             ? ({ '--hue-l': accent.light, '--hue-d': accent.dark } as CSSProperties)
             : undefined;
           const compareHref =
-            sourceId && item.id && item.href ? withBase(base, `/compare/?w=${sourceId},${item.id}`) : null;
+            sourceId && item.id && item.href ? withBase(base, `/srovnani/?w=${sourceId},${item.id}`) : null;
           const inner = (
             <>
               <span className="related-worlds__meta">

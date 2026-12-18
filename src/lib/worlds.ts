@@ -6,6 +6,7 @@ import narrationData from '../../data/meta/narration-taxonomy.json';
 import { worldsFileSchema, type LocalizedString, type RelatedWorld, type World } from '../schemas/world';
 import { kinshipRanking, type KinshipLevel } from './compare';
 import { applyReveal, scheduledOf } from './reveal';
+import { worldPath } from './paths';
 
 const parsed = worldsFileSchema.parse(worldsData);
 
@@ -38,7 +39,7 @@ export function resolveRelatedWorlds(
 ): Array<RelatedWorld & { href?: string; level?: KinshipLevel; number?: number; chapterId?: string }> {
   const prefix = baseUrl.replace(/\/$/, '');
   const hrefFor = (id?: string) =>
-    id && catalog.some((w) => w.id === id) ? `${prefix}/worlds/${id}/` : undefined;
+    id && catalog.some((w) => w.id === id) ? `${prefix}${worldPath(id)}` : undefined;
 
   const extras = (id?: string) => {
     const match = id ? catalog.find((item) => item.id === id) : undefined;

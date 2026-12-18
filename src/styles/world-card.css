@@ -4500,3 +4500,118 @@ html body .wc-core-block .wc-read__link {
   min-height: 100vh;
   min-height: 100dvh;
 }
+
+/* Dávka 4 (2026-12-18): kronika, Faktografie a Anatomie vyprávění jsou vlastní stránky, odkazy místo tlačítek.
+   Odkaz přebírá podobu dřívějšího tlačítka. */
+a.wc-triad__text--jump,
+a.wc-invite__more,
+a.wc-invite__start,
+a.wd__tip-go,
+.wc-invite__stop a {
+  color: inherit;
+  text-decoration: none;
+}
+a.wc-invite__start {
+  display: inline-block;
+  color: var(--color-night);
+}
+a.wc-invite__more,
+a.wd__tip-go {
+  color: var(--color-accent);
+}
+a.wd__tip-go {
+  display: inline-block;
+}
+.wc-invite__stop a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0 0.75rem 0 0;
+  color: var(--color-ink);
+}
+.wc-invite__stop a:hover .wc-invite__name,
+.wc-invite__stop a:focus-visible .wc-invite__name {
+  color: var(--color-accent);
+}
+.wc-invite__stop a:hover .wc-invite__dot,
+.wc-invite__stop a:focus-visible .wc-invite__dot {
+  transform: scale(1.35);
+}
+.wc-invite__stop a:focus-visible {
+  outline: none;
+}
+
+/* Kudy cesta vede: pod každým putováním na kartě rozbalovací trasa a plavba (dřív záložka Putování) */
+.wc-journey__more {
+  margin-top: 0.75rem;
+}
+.wc-journey__more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  list-style: none;
+}
+.wc-journey__more > summary::-webkit-details-marker {
+  display: none;
+}
+.wc-journey__more > summary::before {
+  content: '';
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background:
+    linear-gradient(currentColor, currentColor) center / 0.5rem 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 0.5rem no-repeat;
+}
+.wc-journey__more[open] > summary::before {
+  background: linear-gradient(currentColor, currentColor) center / 0.5rem 1px no-repeat;
+}
+.wc-journey__more > summary:hover,
+.wc-journey__more > summary:focus-visible {
+  color: var(--color-accent);
+}
+.wc-journey__route {
+  margin-top: 0.85rem;
+}
+.wc-journey__sea {
+  display: inline-flex;
+  margin-top: 0.85rem;
+}
+@media (max-width: 720px) {
+  .wc-journey__more {
+    margin: 0 0 1rem;
+  }
+}
+@media print {
+  .wc-journey__more {
+    display: none;
+  }
+}
+
+/* Záložky stránky světa jsou od dávky 4 odkazy v seznamu (každá část má vlastní adresu) */
+ul.wp-tabs__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wp-tabs__list > li {
+  display: flex;
+}
+a.wp-tab {
+  display: block;
+  text-decoration: none;
+}
+/* otevřená trasa jednoho putování nesmí posunout ostatní v řadě */
+.wc-journeys__list {
+  align-items: start;
+}

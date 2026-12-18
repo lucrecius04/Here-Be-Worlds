@@ -11,6 +11,7 @@ import { LENS_HUES } from '../../lib/sea-signs';
 import type { LocalizedString } from '../../schemas/world';
 import { CREATURE_NAMES, CreatureGlyph, ShrineGlyph, WreckGlyph } from './glyphs';
 import type { Legend, LensIsland, WreckMark } from './lenses';
+import { worldPath } from '../../lib/paths';
 
 type Locale = 'cs' | 'en';
 
@@ -148,7 +149,7 @@ export function WreckNote({ island: i, wreck: w, locale, base, at, frame, island
       ? { left, top, maxHeight: Math.max(160, frame.h - top - 8) }
       : { left, bottom, maxHeight: Math.max(160, frame.h - bottom - 8) };
   const appendix = w.source === 'faktografie';
-  const chronicle = withBase(base, `/worlds/${i.id}/?view=${appendix ? 'appendices' : 'chronicle'}${w.anchor ? `#${w.anchor}` : ''}`);
+  const chronicle = withBase(base, worldPath(i.id, appendix ? 'appendices' : 'chronicle', { hash: w.anchor }));
   return (
     <aside className={`sc-note sc-wnote${below ? ' is-below' : ''}${narrow ? ' is-sheet' : ''}`} style={{ ...style, ...tone(w.band) }} aria-live="polite">
       <button type="button" className="sc-note__close" onClick={onClose} aria-label={cs ? 'Zavřít' : 'Close'}>
@@ -343,7 +344,7 @@ export function TalePanel({ legend: l, islands, hues, locale, base, draft, onIsl
         <a href={withBase(base, l.motif.href)}>
           {t(l.motif.kind, locale)}: {t(l.motif.label, locale)}
         </a>
-        <a href={withBase(base, `/compare/?w=${l.worlds.join(',')}`)}>{l.worlds.length === 2 ? (cs ? 'Srovnat tyto dva světy' : 'Compare these two worlds') : cs ? 'Srovnat tyto tři světy' : 'Compare these three worlds'}</a>
+        <a href={withBase(base, `/srovnani/?w=${l.worlds.join(',')}`)}>{l.worlds.length === 2 ? (cs ? 'Srovnat tyto dva světy' : 'Compare these two worlds') : cs ? 'Srovnat tyto tři světy' : 'Compare these three worlds'}</a>
       </div>
     </aside>
   );

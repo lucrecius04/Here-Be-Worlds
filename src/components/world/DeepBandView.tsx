@@ -3,6 +3,8 @@ import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { useRoving } from '../../lib/use-roving';
 import type { DeepBand, DeepMark } from '../../lib/world-visuals';
+import { worldPath } from '../../lib/paths';
+import { withBase } from '../../lib/base-url';
 
 /** Kolik šířky pásu patří měřitelné stupnici (vpravo, hladina na pravém okraji); vlevo za mezerou mýtický čas. */
 const MEASURED = 86;
@@ -14,8 +16,6 @@ type Props = {
   depth?: string;
   worldId: string;
   base: string;
-  /** Otevře kroniku nebo Faktografii na kotvě (vrak z Moře světů). */
-  onOpen?: (view: 'chronicle' | 'appendices', anchor: string) => void;
 };
 
 /**
@@ -24,7 +24,7 @@ type Props = {
  * s ryskami dílů, tušové zlomy fundamentálních událostí, šrafovaný odhad, mýtický čas za mezerou.
  * Najetí na značku ukáže událost; u fundamentální události výňatek z kroniky a odkaz na místo v kronice.
  */
-export default function DeepBandView({ band, depth, worldId, base, onOpen }: Props) {
+export default function DeepBandView({ band, depth, worldId, base }: Props) {
   const locale = useLocale();
   const [open, setOpen] = useState<string | null>(null);
   const [pinned, setPinned] = useState(false);
@@ -296,14 +296,10 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
           </p>
           <p className="wd__tip-when">{current.m.wreck?.title ?? current.m.when}</p>
           <p className="wd__tip-text">{current.m.wreck?.excerpt || current.m.text}</p>
-          {current.m.wreck && onOpen ? (
-            <button
-              type="button"
-              className="wd__tip-go"
-              onClick={() => onOpen(current.m.wreck!.view, current.m.wreck!.anchor)}
-            >
+          {current.m.wreck ? (
+            <a className="wd__tip-go" href={withBase(base, worldPath(worldId, current.m.wreck.view, { hash: current.m.wreck.anchor }))}>
               {uiT(current.m.wreck.view === 'appendices' ? 'world.deepToTimeline' : 'world.deepToChronicle', locale)}
-            </button>
+            </a>
           ) : null}
         </div>
       ) : null}

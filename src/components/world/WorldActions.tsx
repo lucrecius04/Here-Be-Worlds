@@ -52,7 +52,7 @@ export default function WorldActions({ base, worldId, variant, onShare, shared, 
     };
   }, [open]);
 
-  const compareHref = withBase(base, `/compare/?w=${worldId}`);
+  const compareHref = withBase(base, `/srovnani/?w=${worldId}`);
   const compareLabel = uiT('home.compareAdd', locale);
   const shareLabel = uiT('world.actionShare', locale);
   const run = (fn: () => void) => () => {

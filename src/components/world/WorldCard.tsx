@@ -18,6 +18,8 @@ import type { ActorSegments } from '../../lib/actor-links';
 /** „Poetika světa“: způsoby podle nástrojů kroniky, stejné jako na stránce Poetika světů a ve filtru atlasu. */
 const NARRATION_LABELS: Record<string, LocalizedString> = Object.fromEntries(NARR_TECHNIQUES.map((t) => [t.id, t.label]));
 import '../../styles/world-card.css';
+import { pagePath, worldPath } from '../../lib/paths';
+import { withBase } from '../../lib/base-url';
 
 type MetadataField = World['metadata'][keyof World['metadata']];
 
@@ -48,12 +50,12 @@ type Props = {
   themeLabels?: Record<string, LocalizedString>;
   baseUrl?: string;
   hideHeader?: boolean;
-  onOpenAnalysis?: (anchor: TriadAnchor) => void;
+  /** Kotvy oddílů Anatomie vyprávění k polím triády (text triády vede na svůj oddíl rozboru). */
+  triadAnchors?: Record<TriadAnchor, string | null> | null;
   triadPeers?: TriadPeers | null;
   monsters?: CardMonster[];
   /** Pás Hlubiny světa (pod šesti údaji, navázaný na Historickou hloubku). */
   deep?: DeepBand | null;
-  onOpenDeep?: (view: 'chronicle' | 'appendices', anchor: string) => void;
   /** Klíčoví aktéři rozdělení na text a odkazy na hesla Faktografie (české znění; dávka C, bod 10). */
   actorLinks?: ActorSegments[] | null;
   /** Průměr archetypu na souřadnicích (dávka I): prázdný kosočtvereček v Profilu světa. */
@@ -62,7 +64,7 @@ type Props = {
   /** Kolik zveřejněných světů má každé téma světa; u nejvýš čtyř stojí za tématem počet (dávka I). */
   themeCounts?: Record<string, number>;
   /** Řádek s kronikou hned pod jádrem (dávka 1 Gemini, 2026-12-16): kronika je hlavní obsah a pozvánka je až dole. */
-  chronicleLink?: { minutes: number; onOpen: () => void } | null;
+  chronicleLink?: { minutes: number } | null;
 };
 
 /** Téma je vzácné, když ho mají nejvýš čtyři světy atlasu. */
@@ -80,11 +82,10 @@ export default function WorldCard({
   themeLabels = {},
   baseUrl = '',
   hideHeader = false,
-  onOpenAnalysis,
+  triadAnchors = null,
   triadPeers = null,
   monsters = [],
   deep = null,
-  onOpenDeep,
   actorLinks = null,
   archetypeAvg = null,
   archetypeTitle,
@@ -125,9 +126,9 @@ export default function WorldCard({
                 jako popisek „Kronika Popela na 11 min čtení") */}
             {chronicleLink && world.chronicleTitle ? (
               <p className="wc-read">
-                <button type="button" className="wc-read__link" onClick={chronicleLink.onOpen}>
+                <a className="wc-read__link" href={withBase(baseUrl, worldPath(world.id, 'chronicle'))}>
                   {readLabel(t(world.chronicleTitle, locale), locale)}
-                </button>
+                </a>
                 {chronicleLink.minutes ? (
                   <span className="wc-read__min">{uiT('card.readMinutesShort', locale).replace('{m}', String(chronicleLink.minutes))}</span>
                 ) : null}
@@ -137,8 +138,8 @@ export default function WorldCard({
           <div className="wc-profile">
             <FiveAxes
               world={world}
-              notesHref={baseUrl ? `${baseUrl}/notes/` : undefined}
-              mapHref={baseUrl ? `${baseUrl}/map/?svet=${world.id}` : undefined}
+              notesHref={withBase(baseUrl, pagePath('notes'))}
+              mapHref={withBase(baseUrl, pagePath('map', { query: `svet=${world.id}` }))}
               average={archetypeAvg}
               averageTitle={archetypeTitle ? t(archetypeTitle, locale) : undefined}
             />
@@ -146,7 +147,7 @@ export default function WorldCard({
         </div>
         <section className="wc-triad" aria-label={uiT('card.triadAria', locale)}>
           <h2 className="wc-triad__title">{uiT('card.triadTitle', locale)}</h2>
-          <a className="wc-triad__help" href={`${baseUrl}/notes/#triada`}>
+          <a className="wc-triad__help" href={withBase(baseUrl, pagePath('notes', { hash: 'triada' }))}>
             {uiT('compare.triadWhat', locale)}
           </a>
           {(
@@ -160,10 +161,10 @@ export default function WorldCard({
               <h3 className="wc-triad__label" title={uiT(helpKey, locale)}>
                 {uiT(labelKey, locale)}
               </h3>
-              {onOpenAnalysis ? (
-                <button type="button" className="wc-triad__text wc-triad__text--jump" onClick={() => onOpenAnalysis(key)}>
+              {triadAnchors ? (
+                <a className="wc-triad__text wc-triad__text--jump" href={withBase(baseUrl, worldPath(world.id, 'analysis', { hash: triadAnchors[key] }))}>
                   {t(world.triad[key], locale)}
-                </button>
+                </a>
               ) : (
                 <p className="wc-triad__text">{t(world.triad[key], locale)}</p>
               )}
@@ -174,7 +175,7 @@ export default function WorldCard({
                   {triadPeers[key].map((peer, i) => (
                     <span key={peer.id}>
                       {i ? (i === triadPeers[key].length - 1 ? (locale === 'en' ? ' and ' : ' a ') : ', ') : ''}
-                      <a href={`${baseUrl}/worlds/${peer.id}/`}>{t(peer.title, locale)}</a>
+                      <a href={withBase(baseUrl ?? '', worldPath(peer.id))}>{t(peer.title, locale)}</a>
                     </span>
                   ))}
                 </p>
@@ -223,7 +224,6 @@ export default function WorldCard({
             band={deep}
             worldId={world.id}
             base={baseUrl}
-            onOpen={onOpenDeep}
           />
         ) : null}
         <div className="wc-lexicon">
@@ -318,13 +318,8 @@ export default function WorldCard({
                                 <a
                                   key={k}
                                   className="wc-lex__link wc-actor"
-                                  href={`?view=appendices#${p.id}`}
+                                  href={withBase(baseUrl, worldPath(world.id, 'appendices', { hash: p.id }))}
                                   aria-label={p.note ? `${p.text} — ${p.note}` : undefined}
-                                  onClick={(e) => {
-                                    if (!onOpenDeep || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-                                    e.preventDefault();
-                                    onOpenDeep('appendices', p.id);
-                                  }}
                                 >
                                   {p.text}
                                   {p.note ? (

@@ -1,6 +1,7 @@
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import { SHOW_READING_PROGRESS, clearReaderDesk, isChronicleInProgress, useReaderDesk } from '../../lib/reader-desk';
+import { worldPath } from '../../lib/paths';
 
 type Props = {
   locale: Locale;
@@ -14,7 +15,7 @@ export default function ReaderDesk({ locale, base }: Props) {
     desk.chronicle && isChronicleInProgress(desk.chronicle.scrollPercent) ? desk.chronicle : null;
   if (!chronicle || !SHOW_READING_PROGRESS) return null;
 
-  const resumeHref = withBase(base, `/worlds/${chronicle.id}/?view=chronicle&resume=1`);
+  const resumeHref = withBase(base, worldPath(chronicle.id, 'chronicle', { resume: true }));
 
   return (
     <aside className="reader-desk" aria-label={uiT('home.deskTitle', locale)}>

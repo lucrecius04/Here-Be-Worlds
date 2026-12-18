@@ -321,7 +321,7 @@ export function TypeHead({
             <p className="tg-sec__label">
               {uiT(part === 'sin' ? 'triads.farSin' : part === 'dilemma' ? 'triads.farDilemma' : 'triads.farMystery', locale)}
             </p>
-            <a className="tg-bridge__far" href={withBase(base, `/compare/?w=${fact.far.a},${fact.far.b}`)}>
+            <a className="tg-bridge__far" href={withBase(base, `/srovnani/?w=${fact.far.a},${fact.far.b}`)}>
               {joinList([titleOf(fact.far.a), titleOf(fact.far.b)], locale)} <i>{uiT('triads.farCompare', locale)}</i>
             </a>
           </section>

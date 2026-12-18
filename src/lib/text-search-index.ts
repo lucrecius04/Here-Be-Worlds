@@ -16,6 +16,7 @@ import { withGamesList } from './games-list';
 import { parseBookLabel, slugifyChronicleHeading, splitChronicleMarkdown } from './chronicle-toc';
 import type { TextDoc, TextMeta, TextPart, TextSection } from './text-search';
 import { uiT } from './i18n';
+import { worldPath } from './paths';
 
 const chronicleFiles = import.meta.glob('../../content/chronicles/*.md', {
   query: '?raw',
@@ -172,7 +173,7 @@ export function buildTextIndex(): TextIndexBuild {
         key: `c-${w.id}`,
         kind: 'chronicle',
         title: { cs: w.gameTitle.cs ?? w.gameTitle.en, en: w.gameTitle.en },
-        href: `/worlds/${w.id}/`,
+        href: worldPath(w.id),
         hue: chapterById.get(w.chapterId)?.accent,
       },
       [

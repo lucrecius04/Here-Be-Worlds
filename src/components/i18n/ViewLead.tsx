@@ -12,13 +12,13 @@ import { withBase } from '../../lib/base-url';
 export type ViewId = 'archetypes' | 'map' | 'themes' | 'deep' | 'triads' | 'poetics' | 'sea';
 
 const NEXT: Record<ViewId, string> = {
-  archetypes: '/map/',
+  archetypes: '/mapa-souradnic/',
   map: '/archetypy/',
   themes: '/galerie-triad/',
   deep: '/more-svetu/',
   triads: '/poetika-svetu/',
   poetics: '/galerie-triad/',
-  sea: '/compare/',
+  sea: '/srovnani/',
 };
 
 export default function ViewLead({ id, base, children }: { id: ViewId; base: string; children: ReactNode }) {

@@ -4,6 +4,7 @@ import { joinList } from '../../lib/list-join';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
+import { worldPath } from '../../lib/paths';
 
 type Props = {
   base: string;
@@ -35,7 +36,7 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
       ? {
           label: uiT('world.memory', locale),
           value: [memory.span ? t(memory.span, locale) : '', memory.myth ? uiT('world.memoryMyth', locale) : ''].filter(Boolean).join(', '),
-          href: withBase(base, `/worlds/${world.id}/#hlubina-sveta`),
+          href: withBase(base, worldPath(world.id, 'card', { hash: 'hlubina-sveta' })),
         }
       : null,
   ].filter((item): item is { label: string; value: string; href?: string } => Boolean(item && item.value));
@@ -50,7 +51,7 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
         {archetype ? (
           <>
             <span aria-hidden="true">/</span>
-            <a href={withBase(base, `/chapters/${world.chapterId}/`)} title={uiT('world.genreLine', locale)}>
+            <a href={withBase(base, `/archetypy/${world.chapterId}/`)} title={uiT('world.genreLine', locale)}>
               {archetype}
             </a>
           </>
@@ -61,7 +62,7 @@ export default function WorldPageMasthead({ base, world, chapterTitle, overlapTi
             <span aria-hidden="true">·</span>
             <span>
               {uiT('world.overlap', locale)}{' '}
-              <a href={withBase(base, `/chapters/${world.secondaryChapterId}/`)}>{t(overlapTitle, locale)}</a>
+              <a href={withBase(base, `/archetypy/${world.secondaryChapterId}/`)}>{t(overlapTitle, locale)}</a>
             </span>
           </>
         ) : null}

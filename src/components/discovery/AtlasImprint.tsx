@@ -10,6 +10,7 @@ import type { World } from '../../schemas/world';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import type { ChapterInfo } from './AtlasExplorer';
+import { worldPath } from '../../lib/paths';
 
 type Props = {
   worlds: World[];
@@ -48,7 +49,7 @@ export default function AtlasImprint({ worlds, chapters, shortName, lit, feature
               {list.map((w) => (
                 <a
                   key={w.id}
-                  href={withBase(base, `/worlds/${w.id}/`)}
+                  href={withBase(base, worldPath(w.id))}
                   className={`atlas-imprint__cell${lit.has(w.id) ? '' : ' is-dim'}${featuredId === w.id ? ' is-day' : ''}${hover?.id === w.id ? ' is-hover' : ''}`}
                   aria-label={featuredId === w.id ? `${t(w.gameTitle, locale)}, ${uiT('atlasPage.worldOfDay', locale)}` : t(w.gameTitle, locale)}
                   onMouseEnter={() => setHover(w)}

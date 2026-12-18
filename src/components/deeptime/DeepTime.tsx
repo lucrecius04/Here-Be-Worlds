@@ -34,6 +34,7 @@ import AnatomyKey from './AnatomyKey';
 import DeepIndex from './DeepIndex';
 import PlayedShare from './PlayedShare';
 import '../../styles/deep-time.css';
+import { worldPath } from '../../lib/paths';
 
 type Props = { base: string; worlds: DeepTimeWorld[]; chapters: ThemeChapter[]; now: number };
 type Sort = 'depth' | 'archetype';
@@ -1015,7 +1016,7 @@ function WorldPanel({
           {wr ? (
             <>
               <span className="dt-ev__excerpt">{wr.excerpt}</span>
-              <a className="dt-ev__go" href={withBase(base, `/worlds/${world.id}/?view=${wr.view}${wr.anchor ? `#${wr.anchor}` : ''}`)}>
+              <a className="dt-ev__go" href={withBase(base, worldPath(world.id, wr.view, { hash: wr.anchor }))}>
                 {uiT(wr.view === 'appendices' ? 'world.deepToTimeline' : 'world.deepToChronicle', locale)}
               </a>
             </>
@@ -1036,7 +1037,7 @@ function WorldPanel({
         ) : null}
       </div>
       <h2 className="dt-world__name">
-        <a href={withBase(base, `/worlds/${world.id}/`)}>{t(world.title, locale)}</a>
+        <a href={withBase(base, worldPath(world.id))}>{t(world.title, locale)}</a>
       </h2>
       <dl className="dt-world__facts">
         <div>
@@ -1079,10 +1080,10 @@ function WorldPanel({
       <ol className="dt-events">{down.map(row)}</ol>
       <ul className="dt-world__more">
         <li>
-          <a href={withBase(base, `/worlds/${world.id}/`)}>{uiT('deepTime.toWorld', locale)}</a>
+          <a href={withBase(base, worldPath(world.id))}>{uiT('deepTime.toWorld', locale)}</a>
         </li>
         <li>
-          <a href={withBase(base, `/worlds/${world.id}/?view=appendices${world.anchor ? `#${world.anchor}` : ''}`)}>
+          <a href={withBase(base, worldPath(world.id, 'appendices', { hash: world.anchor }))}>
             {uiT('deepTime.full', locale)}
           </a>
         </li>

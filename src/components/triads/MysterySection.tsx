@@ -10,6 +10,7 @@ import { SectionMark } from './glyphs';
 import { AlsoBox, AlsoMain, AlsoReach, TypeClose, TypeHead, TypeIllustration, WorldLink, WorldsLabel, typeAnchor, useGallery } from './parts';
 import '../../styles/triads.css';
 import { fixZ } from '../../lib/cz-prep';
+import { worldPath } from '../../lib/paths';
 
 /**
  * Hlavní tajemství (dřív samostatná Mapa neznáma, od 2026-11-25 třetí oddíl Galerie triád):
@@ -42,7 +43,7 @@ export default function MysterySection({ sorted, arch, title, open, onToggle }: 
     const tt = WORLD_TRIAD_TYPES[w.id];
     const isAlso = tt.mystery !== kind;
     const h = tt.holder;
-    const analysis = withBase(base, `/worlds/${w.id}/?view=analysis${w.mysteryAnchor ? `#${w.mysteryAnchor}` : ''}`);
+    const analysis = withBase(base, worldPath(w.id, 'analysis', { hash: w.mysteryAnchor }));
     return (
       <li
         key={`${isAlso ? 'a-' : ''}${w.id}`}

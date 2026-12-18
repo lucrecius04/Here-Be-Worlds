@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CoordinateMap from '../../components/discovery/CoordinateMap';
+import { chapters, worlds } from '../../lib/worlds';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const published = worlds.filter((world) => !world.draft);
+const chapterLite = chapters.map((chapter) => ({
+  id: chapter.id,
+  title: chapter.title,
+  short: 'short' in chapter ? chapter.short : undefined,
+  accent: chapter.accent,
+}));
+---
+
+<BaseLayout title="Mapa souřadnic — Here Be Worlds" description="Každý svět atlasu má své místo na pěti souřadnicích, od naděje po zoufalství, od poznání po záhadu.">
+  <CoordinateMap client:load worlds={published} chapters={chapterLite} base={base} />
+</BaseLayout>

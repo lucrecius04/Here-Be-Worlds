@@ -15,20 +15,20 @@ export type ExploreView = {
 const starts = (...prefixes: string[]) => (path: string) => prefixes.some((p) => path.startsWith(p));
 
 export const EXPLORE_VIEWS: ExploreView[] = [
-  { id: 'archetypes', to: '/archetypy/', title: 'archetypesPage.title', desc: 'nav.descArchetypes', match: starts('/archetypy/', '/chapters/') },
+  { id: 'archetypes', to: '/archetypy/', title: 'archetypesPage.title', desc: 'nav.descArchetypes', match: starts('/archetypy/') },
   { id: 'themes', to: '/temata/', title: 'footer.themes', desc: 'nav.descThemes', match: starts('/temata/') },
   { id: 'deep', to: '/hlubina-casu/', title: 'footer.deepTime', desc: 'nav.descDeep', match: starts('/hlubina-casu/') },
   { id: 'triads', to: '/galerie-triad/', title: 'triads.title', desc: 'nav.descTriads', match: starts('/galerie-triad/', '/mapa-neznama/') },
   { id: 'poetics', to: '/poetika-svetu/', title: 'narrPage.title', desc: 'nav.descPoetics', match: starts('/poetika-svetu/') },
-  { id: 'map', to: '/map/', title: 'nav.map', desc: 'nav.descMap', match: starts('/map/') },
+  { id: 'map', to: '/mapa-souradnic/', title: 'nav.map', desc: 'nav.descMap', match: starts('/mapa-souradnic/') },
 ];
 
 /** Oddíl hlavní navigace, ke kterému adresa patří (bez základu webu). */
 export function navSection(path: string): NavSection | null {
-  if (path.startsWith('/atlas/') || path.startsWith('/worlds/')) return 'atlas';
+  if (path.startsWith('/atlas/') || path.startsWith('/svety/')) return 'atlas';
   if (path.startsWith('/putovani/') || path.startsWith('/stezky/')) return 'trails';
   if (path.startsWith('/more-svetu/')) return 'sea';
-  if (path.startsWith('/compare/')) return 'compare';
+  if (path.startsWith('/srovnani/')) return 'compare';
   if (EXPLORE_VIEWS.some((view) => view.match(path))) return 'explore';
   return null;
 }

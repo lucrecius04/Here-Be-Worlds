@@ -10,6 +10,7 @@ import { withBase } from '../../lib/base-url';
 import type { AtlasWorld } from '../../lib/atlas-facts';
 import type { SortKey } from '../../lib/atlas-filters';
 import { CompareIcon, FeaturedMark, NewStar } from './CatalogWorldCard';
+import { worldPath } from '../../lib/paths';
 
 type Props = {
   worlds: World[];
@@ -71,7 +72,7 @@ export default function AtlasRows({ worlds, facts, accentOf, newIds, featuredId,
               className={`atlas-row${featuredId === w.id ? ' is-featured' : ''}`}
               style={{ '--chapter-hue-light': accent.light, '--chapter-hue-dark': accent.dark } as CSSProperties}
             >
-              <a className="atlas-row__link" href={withBase(base, `/worlds/${w.id}/`)}>
+              <a className="atlas-row__link" href={withBase(base, worldPath(w.id))}>
                 <span className="atlas-row__cell atlas-row__cell--world">
                   {f?.image ? (
                     <span className="atlas-row__art" aria-hidden="true">
@@ -99,7 +100,7 @@ export default function AtlasRows({ worlds, facts, accentOf, newIds, featuredId,
               </a>
               <a
                 className="atlas-row__compare"
-                href={withBase(base, `/compare/?w=${w.id}`)}
+                href={withBase(base, `/srovnani/?w=${w.id}`)}
                 title={`${uiT('home.compareAdd', locale)}: ${title}`}
                 aria-label={`${uiT('home.compareAdd', locale)}: ${title}`}
               >

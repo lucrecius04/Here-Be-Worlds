@@ -14,6 +14,7 @@ import theoryRaw from '../../content/essays/teoreticke-zazemi.md?raw';
 import { theoryPath } from './theory-paths';
 import { slugifyChronicleHeading } from './chronicle-toc';
 import type { LocalizedString } from '../schemas/world';
+import { worldPath } from './paths';
 
 type Accent = { light: string; dark: string };
 const published = worlds.filter((w) => !w.draft);
@@ -244,7 +245,7 @@ export const worldNotes: EssayNote[] = published
       forms: titles,
       kicker: `${ARCHETYPE_SHORT[w.chapterId] ?? ''} · ${w.metadata.genreProfile.cs ?? w.metadata.genreProfile.en}`,
       term: w.gameTitle.cs ?? w.gameTitle.en,
-      href: `/worlds/${w.id}/`,
+      href: worldPath(w.id),
       text: firstSentence(w.core.cs ?? w.core.en, 160),
       accent: accentOf(w.chapterId),
     };

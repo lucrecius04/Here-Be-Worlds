@@ -14,7 +14,7 @@ const MAIN: { to: string; key: string }[] = [
   { to: '/atlas/', key: 'nav.atlas' },
   { to: '/putovani/', key: 'nav.trails' },
   { to: '/more-svetu/', key: 'nav.sea' },
-  { to: '/compare/', key: 'nav.compare' },
+  { to: '/srovnani/', key: 'nav.compare' },
   ...EXPLORE_VIEWS.map((view) => ({ to: view.to, key: view.title })),
 ];
 

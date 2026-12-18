@@ -37,6 +37,8 @@ jobs:
         env:
           HBW_BASE: /Here-Be-Worlds/
           HBW_SITE: https://lucrecius04.github.io
+      # každý vnitřní odkaz musí vést na existující stránku (dávka 4, 2026-12-18)
+      - run: node scripts/check-links.mjs dist /Here-Be-Worlds/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

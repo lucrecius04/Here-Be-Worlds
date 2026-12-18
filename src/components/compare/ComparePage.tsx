@@ -48,6 +48,7 @@ import { OWN_FROM, poeticsPath } from '../../lib/narrative-taxonomy';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import '../../styles/compare.css';
 import { safeDecode } from '../../lib/safe-hash';
+import { worldPath } from '../../lib/paths';
 
 type ChapterInfo = {
   id: string;
@@ -1614,7 +1615,7 @@ export default function ComparePage({
             icon="axes"
             title={uiT('compare.axesTitle', locale)}
             tools={
-              <a className="cmp-textlink" href={withBase(base, '/notes/#stupnice')}>
+              <a className="cmp-textlink" href={withBase(base, '/vysvetlivky/#stupnice')}>
                 {uiT('compare.axesWhat', locale)}
               </a>
             }
@@ -1654,7 +1655,7 @@ export default function ComparePage({
               icon="deep"
               title={uiT('compare.deepTitle', locale)}
               tools={
-                <a className="cmp-textlink" href={withBase(base, '/notes/#hlubina')}>
+                <a className="cmp-textlink" href={withBase(base, '/vysvetlivky/#hlubina')}>
                   {uiT('compare.deepWhat', locale)}
                 </a>
               }
@@ -1710,7 +1711,7 @@ export default function ComparePage({
             icon="triad"
             title={uiT('compare.triadTitle', locale)}
             tools={
-              <a className="cmp-textlink" href={withBase(base, '/notes/#triada')}>
+              <a className="cmp-textlink" href={withBase(base, '/vysvetlivky/#triada')}>
                 {uiT('compare.triadWhat', locale)}
               </a>
             }
@@ -1753,7 +1754,7 @@ export default function ComparePage({
               icon="poetics"
               title={uiT('compare.narrationTitle', locale)}
               tools={
-                <a className="cmp-textlink" href={withBase(base, '/notes/#poetika')}>
+                <a className="cmp-textlink" href={withBase(base, '/vysvetlivky/#poetika')}>
                   {uiT('compare.narrationWhat', locale)}
                 </a>
               }
@@ -2216,7 +2217,7 @@ function WorldSlot({
           <span className="cmp-kicker__sub"> · {t(selected.metadata.genreProfile, locale)}</span>
         </p>
         <h2 className="cmp-slot__title display">
-          <a href={withBase(base, `/worlds/${selected.id}/`)}>{t(selected.gameTitle, locale)}</a>
+          <a href={withBase(base, worldPath(selected.id))}>{t(selected.gameTitle, locale)}</a>
         </h2>
         <p className="cmp-slot__years">
           {selected.studios.join(', ')}, {selected.yearRange}
@@ -2225,7 +2226,7 @@ function WorldSlot({
         <div className="cmp-slot__tools">
             {/* na stránku světa vede název nahoře, tady jen kronika */}
             {/* odkaz nese název kroniky (podtitul), ne obecné „Kronika“ */}
-            {[{ href: `/worlds/${selected.id}/?view=chronicle`, label: t(selected.subtitlePoetic, locale) }].map((link) => (
+            {[{ href: worldPath(selected.id, 'chronicle'), label: t(selected.subtitlePoetic, locale) }].map((link) => (
               <a key={link.href} className="cmp-go" href={withBase(base, link.href)}>
                 <span className="cmp-go__dot" aria-hidden="true" />
                 <span className="cmp-go__label">{link.label}</span>

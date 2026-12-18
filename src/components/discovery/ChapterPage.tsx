@@ -26,6 +26,7 @@ import { overRings, zPrep } from '../../lib/archetype-poetics';
 import type { TrailImage } from '../../lib/trail-images';
 import '../../styles/themes.css';
 import '../../styles/deep-time.css';
+import { worldPath } from '../../lib/paths';
 
 type Props = {
   id: string;
@@ -119,8 +120,8 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
     poetics: 'themesPage.overPoetics',
   };
   const groupHelp: Record<'character' | 'core' | 'themes', [string, string]> = {
-    character: ['/notes/#charakter', 'archetypesPage.characterHelp'],
-    core: ['/notes/#triada', 'archetypesPage.coreHelp'],
+    character: ['/vysvetlivky/#charakter', 'archetypesPage.characterHelp'],
+    core: ['/vysvetlivky/#triada', 'archetypesPage.coreHelp'],
     themes: ['/temata/', 'archetypesPage.themesHelp'],
   };
   // témata: napoprvé ta, která má aspoň dva světy archetypu (u malých archetypů aspoň pět řádků)
@@ -141,7 +142,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
             ].map(([key, pair]) =>
               pair && typeof pair === 'object' ? (
                 <li key={key as string}>
-                  <a className="th-tile th-tile--far" href={withBase(base, `/compare/?w=${pair.a},${pair.b}`)}>
+                  <a className="th-tile th-tile--far" href={withBase(base, `/srovnani/?w=${pair.a},${pair.b}`)}>
                     <span className="th-tile__label">{uiT(key === 'near' ? 'chapterPage.nearTitle' : 'chapterPage.farTitle', locale)}</span>
                     <span className="th-tile__name">{joinList([nameOf(pair.a), nameOf(pair.b)], locale)}</span>
                     <span className="th-tile__count">{levelWord(pair.level)}</span>
@@ -255,7 +256,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
               <div>
                 <h3 className="th-sub">
                   {uiT('themesPage.coordinates', locale)}
-                  <a className="th-sub__help" href={withBase(base, '/notes/#stupnice')}>
+                  <a className="th-sub__help" href={withBase(base, '/vysvetlivky/#stupnice')}>
                     {uiT('themesPage.coordinatesHelp', locale)}
                   </a>
                 </h3>
@@ -441,7 +442,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
             side={
               <>
               <span className="ch-band__links">
-                <a className="ch-band__go" href={withBase(base, '/notes/#hlubina')}>
+                <a className="ch-band__go" href={withBase(base, '/vysvetlivky/#hlubina')}>
                   {uiT('archetypesPage.memoryHelp', locale)}
                 </a>
                 <a className="ch-band__go" href={withBase(base, `/hlubina-casu/?archetyp=${id}`)}>
@@ -463,7 +464,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
           title={uiT('chapterPage.kin', locale)}
           side={
             <>
-            <a className="ch-band__go" href={withBase(base, '/notes/#pribuznost')}>
+            <a className="ch-band__go" href={withBase(base, '/vysvetlivky/#pribuznost')}>
               {uiT('chapterPage.kinHelp', locale)}
             </a>
             </>
@@ -488,12 +489,12 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
             <ul className={`ch-kin__rows${allKin ? ' is-all' : ''}`}>
               {kin.rows.map((r, k) => (
                 <li key={r.id} className={k >= kinFirst ? 'is-extra' : undefined}>
-                  <a href={withBase(base, `/worlds/${r.id}/`)}>{t(r.title, locale)}</a>
+                  <a href={withBase(base, worldPath(r.id))}>{t(r.title, locale)}</a>
                   <span className="ch-kin__dots">
                     {r.rel.map((d) => (
                       <a
                         key={d.id}
-                        href={withBase(base, `/compare/?w=${r.id},${d.id}`)}
+                        href={withBase(base, `/srovnani/?w=${r.id},${d.id}`)}
                         className={d.chapterId === id ? 'is-home' : undefined}
                         style={hueVars(d.accent)}
                         data-name={t(d.title, locale)}
@@ -517,11 +518,11 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
             <ol className={`ch-nb${allNb ? ' is-all' : ''}`}>
               {kin.neighbours.map((n, k) => (
                 <li key={n.id} style={{ ...hueVars(n.accent), '--tone': `${n.tone}%` } as CSSProperties} className={k >= 3 ? 'is-extra' : undefined}>
-                  <a className="ch-nb__name" href={withBase(base, `/chapters/${n.id}/`)}>
+                  <a className="ch-nb__name" href={withBase(base, `/archetypy/${n.id}/`)}>
                     <i className="ch-nb__tone" aria-hidden="true" />
                     {t(n.short, locale)}
                   </a>
-                  <a className="ch-nb__bridge" href={withBase(base, `/compare/?w=${n.bridge.a.id},${n.bridge.b.id}`)}>
+                  <a className="ch-nb__bridge" href={withBase(base, `/srovnani/?w=${n.bridge.a.id},${n.bridge.b.id}`)}>
                     {joinList([t(n.bridge.a.title, locale), t(n.bridge.b.title, locale)], locale)}
                   </a>
                 </li>
@@ -567,7 +568,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
                     <ul>
                       {(all ? items : items.slice(0, OVER_FIRST)).map((x) => (
                         <li key={x.id} style={hueVars(x.accent)}>
-                          <a href={withBase(base, `/worlds/${x.id}/`)}>{t(x.title, locale)}</a>
+                          <a href={withBase(base, worldPath(x.id))}>{t(x.title, locale)}</a>
                           <span>{t(x.short, locale)}</span>
                         </li>
                       ))}
@@ -611,7 +612,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
           {data.worlds.map((w, k) => {
             const groupStart = data.groups && (k === 0 || data.worlds[k - 1].genre.en !== w.genre.en);
             const groupSize = data.worlds.filter((x) => x.genre.en === w.genre.en).length;
-            const href = withBase(base, `/worlds/${w.id}/`);
+            const href = withBase(base, worldPath(w.id));
             return [
               groupStart ? (
                 <li key={`g-${w.genre.en}`} className="ch-rows__group">
@@ -639,7 +640,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
         </ul>
         {(() => {
           const card = (w: (typeof data.worlds)[number], k: number) => {
-            const href = withBase(base, `/worlds/${w.id}/`);
+            const href = withBase(base, worldPath(w.id));
             return (
               <li
                 key={w.id}
@@ -739,7 +740,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
                     <ol className="th-route">
                       {j.members.map((m) => (
                         <li key={m.id} style={hueVars(m.accent)} className={data.worlds.some((w) => w.id === m.id) ? 'is-own' : undefined}>
-                          <a href={withBase(base, `/worlds/${m.id}/`)}>{t(m.title, locale)}</a>
+                          <a href={withBase(base, worldPath(m.id))}>{t(m.title, locale)}</a>
                         </li>
                       ))}
                     </ol>
@@ -822,11 +823,11 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
           </li>
         </ul>
         <p className="th-end__steps">
-          <a href={withBase(base, `/chapters/${data.prev.id}/`)} rel="prev">
+          <a href={withBase(base, `/archetypy/${data.prev.id}/`)} rel="prev">
             <span aria-hidden="true">‹ </span>
             {fill('chapterPage.prev', { t: t(data.prev.short, locale) })}
           </a>
-          <a href={withBase(base, `/chapters/${data.next.id}/`)} rel="next">
+          <a href={withBase(base, `/archetypy/${data.next.id}/`)} rel="next">
             {fill('chapterPage.next', { t: t(data.next.short, locale) })}
             <span aria-hidden="true"> ›</span>
           </a>

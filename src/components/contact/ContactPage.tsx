@@ -275,7 +275,7 @@ export default function ContactPage({ base, worldNames }: Props) {
                   {x.id === 'world' ? (
                     <>
                       {' '}
-                      <a href={withBase(base, '/about/#jak-atlas-vznika')}>{tr('tipWorldLink')}</a>.
+                      <a href={withBase(base, '/o-atlasu/#jak-atlas-vznika')}>{tr('tipWorldLink')}</a>.
                     </>
                   ) : null}
                 </dd>

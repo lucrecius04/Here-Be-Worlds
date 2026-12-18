@@ -1,7 +1,7 @@
 import type { LocalizedString } from '../../src/schemas/world';
 
 /**
- * Vysvětlivky (/notes/) jako legenda atlasu (2026-12-14, rozbor „Vysvětlivky — rozbor a návrhy“ v Claude Docs,
+ * Vysvětlivky (/vysvetlivky/) jako legenda atlasu (2026-12-14, rozbor „Vysvětlivky — rozbor a návrhy“ v Claude Docs,
  * odpovědi majitele: stručně, ať se čtenář neutopí). Oddíly jdou v pořadí, jak čtenář věci potkává na stránce
  * světa; každé heslo má vlastní kotvu (`id`), volitelně značku (`mark`, kreslí `NoteMark.tsx`) a hodnoty, které
  * vedou do atlasu (`values`, počty a odkazy skládá stránka při sestavení).
@@ -53,7 +53,7 @@ export type NoteValues =
   | 'themes';
 
 export type NoteTerm = {
-  /** kotva hesla (`/notes/#<id>`) */
+  /** kotva hesla (`/vysvetlivky/#<id>`) */
   id: string;
   term: LocalizedString;
   help: LocalizedString;
@@ -215,7 +215,7 @@ export const NOTE_SECTIONS: NoteSection[] = [
         ],
       },
     ],
-    foot: [{ href: '/map/', label: { cs: 'Mapa souřadnic', en: 'Coordinate map' } }],
+    foot: [{ href: '/mapa-souradnic/', label: { cs: 'Mapa souřadnic', en: 'Coordinate map' } }],
   },
   {
     id: 'triada',
@@ -642,7 +642,7 @@ export const NOTE_SECTIONS: NoteSection[] = [
         ],
       },
     ],
-    foot: [{ href: '/compare/', label: { cs: 'Srovnání', en: 'Compare' } }],
+    foot: [{ href: '/srovnani/', label: { cs: 'Srovnání', en: 'Compare' } }],
   },
   {
     id: 'more',

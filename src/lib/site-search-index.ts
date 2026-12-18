@@ -13,6 +13,7 @@ import { themePath } from './themes';
 import { NARR_FAMILIES, NARR_RINGS, NARR_TECHNIQUES, narrTools } from './narrative-tools';
 import { poeticsPath, ringPath } from './narrative-taxonomy';
 import type { SearchEntry } from './site-search';
+import { worldPath } from './paths';
 
 const both = (key: string) => ({ cs: uiT(key, 'cs'), en: uiT(key, 'en') });
 const loc = (value: { en: string; cs?: string } | undefined) =>
@@ -32,7 +33,7 @@ export function buildSearchEntries(): SearchEntry[] {
       id: w.id,
       title: loc(w.gameTitle)!,
       sub: loc(meta.genreProfile),
-      href: `/worlds/${w.id}/`,
+      href: worldPath(w.id),
       hue: chapter?.accent,
       keys: [
         w.gameTitle.en,
@@ -140,7 +141,7 @@ export function buildSearchEntries(): SearchEntry[] {
       id: c.id,
       title: loc(c.title)!,
       sub: loc(c.thesis),
-      href: `/chapters/${c.id}/`,
+      href: `/archetypy/${c.id}/`,
       hue: c.accent,
       keys: [c.title.en, c.title.cs, chapterAliases[c.id], 'archetyp archetype'].filter(Boolean).join(' · '),
     });
@@ -149,7 +150,7 @@ export function buildSearchEntries(): SearchEntry[] {
   // Pojmy z Vysvětlivek: vedou na oddíl, kde je výklad.
   const notes = both('notes.title');
   const term = (id: string, title: { cs: string; en: string }, anchor: string, keys = '') =>
-    entries.push({ kind: 'term', id, title, sub: notes, href: `/notes/#${anchor}`, keys });
+    entries.push({ kind: 'term', id, title, sub: notes, href: `/vysvetlivky/#${anchor}`, keys });
   // každé heslo vede přímo na svou kotvu (2026-12-14)
   for (const e of noteIndex()) term(`note-${e.id}`, loc(e.term)!, e.id);
   term('coordinates', both('home.axesTitle'), 'stupnice', 'souřadnice coordinates profil světa world profile');
@@ -165,9 +166,9 @@ export function buildSearchEntries(): SearchEntry[] {
     entries.push({ kind: 'page', id, title, href, keys });
   page('atlas', both('atlasPage.title'), '/atlas/', 'atlas katalog catalog světy worlds');
   page('trails', both('trailsPage.title'), '/putovani/', 'putování journeys stezky eseje');
-  page('compare', both('compare.title'), '/compare/', 'srovnání compare porovnat příbuznost');
+  page('compare', both('compare.title'), '/srovnani/', 'srovnání compare porovnat příbuznost');
   page('sea', both('nav.sea'), '/more-svetu/', 'moře světů sea of worlds mapa ostrovy islands plavba voyage lodní deník počasí moc tajemství vody kompas proudy');
-  page('map', both('nav.map'), '/map/', 'mapa souřadnic coordinate map');
+  page('map', both('nav.map'), '/mapa-souradnic/', 'mapa souřadnic coordinate map');
   page('archetypes', both('archetypesPage.title'), '/archetypy/', 'archetypy archetypes srovnání archetypů kraje fantasy sci-fi horor dystopie postapokalypsa');
   page('themes', both('themesPage.title'), '/temata/', 'témata themes otázky');
   page('deep-time', both('deepTime.title'), '/hlubina-casu/', 'hlubina času deep time časová osa timeline dějiny stáří světa');
@@ -176,9 +177,9 @@ export function buildSearchEntries(): SearchEntry[] {
   page('unknown', both('triads.mysteriesTitle'), '/galerie-triad/#hlavni-tajemstvi', 'hlavní tajemství mapa neznáma tajemstvi záhady nosná mezera řízená mezera mystery unknown');
   page('essay', { cs: 'Anatomie herního lore', en: 'Anatomy of game lore' }, '/anatomie-herniho-lore/', 'esej essay metoda method');
   page('theory', both('footer.theory'), '/teoreticke-zazemi/', 'prameny literatura sources teorie theory');
-  page('notes', notes, '/notes/', 'vysvětlivky notes metoda pojmy glossary');
-  page('about', both('about.title'), '/about/', 'o atlasu o projektu about');
-  page('contact', both('contact.title'), '/contact/', 'kontakt contact napiš');
+  page('notes', notes, '/vysvetlivky/', 'vysvětlivky notes metoda pojmy glossary');
+  page('about', both('about.title'), '/o-atlasu/', 'o atlasu o projektu about');
+  page('contact', both('contact.title'), '/kontakt/', 'kontakt contact napiš');
 
   return entries;
 }

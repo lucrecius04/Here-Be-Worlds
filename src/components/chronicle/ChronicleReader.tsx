@@ -32,9 +32,7 @@ import TimelineAxis from './TimelineAxis';
 import { AppendixContext, IndexBar, IndexTable, SectionWrap } from './AppendixIndex';
 import { SectionNote, SignatureNote, ToolNote, anatomyAssignments, toolLines } from './AnatomyNotes';
 import { GlossRef, GlossSheet, glossEntries, useMarginFit } from './Marginalia';
-import { glossaryMentions, remarkGlossary } from '../../lib/remark-glossary';
-import { unified } from 'unified';
-import remarkParse from 'remark-parse';
+import { remarkGlossary } from '../../lib/remark-glossary';
 import type { Candidate } from '../../lib/glossary-match';
 import { matchesQuery, sectionTables, splitAppendix, timelineSearch, type IndexTableData } from '../../lib/appendix-index';
 
@@ -73,9 +71,9 @@ type Props = {
   glossary?: Candidate[];
   /** Kronika: závěr za posledním oddílem (Dočteno, dávka E, bod 17). */
   ending?: ReactNode;
-  /** Faktografie: text kroniky a hesla, podle kterých se u hesla nabídne „V kronice“ (první zmínka, dávka J). */
-  mentionSource?: { narrative: string; glossary: Candidate[] } | null;
-  onMention?: (entryId: string) => void;
+  /** Faktografie: hesla s první zmínkou v kronice (spočtená při sestavení) a adresa té zmínky (dávka J, dávka 4). */
+  mentionIds?: string[] | null;
+  mentionHref?: (entryId: string) => string;
 };
 
 /** Zvýraznění v obsahu je během skoku zamčené na cíli (jinak by při dorovnávání blikalo). */
@@ -238,8 +236,8 @@ export default function ChronicleReader({
   deepHref,
   glossary,
   ending,
-  mentionSource = null,
-  onMention,
+  mentionIds = null,
+  mentionHref,
 }: Props) {
   const locale = useLocale();
   const desk = useReaderDesk();
@@ -497,22 +495,14 @@ export default function ChronicleReader({
   const indexByLine = appendix?.indexByLine;
   const [query, setQuery] = useState('');
   // hesla s první zmínkou v kronice: kronika se složí stejně jako ve čtečce (formát, GFM) a projde pravidly marginálií
-  const mentions = useMemo(() => {
-    if (variant !== 'appendices' || !mentionSource?.glossary.length || !mentionSource.narrative) return undefined;
-    try {
-      const tree = unified().use(remarkParse).use(remarkGfm).parse(formatChronicleMarkdown(mentionSource.narrative));
-      return glossaryMentions(tree, mentionSource.glossary);
-    } catch {
-      return undefined;
-    }
-  }, [variant, mentionSource]);
+  const mentions = useMemo(() => (variant === 'appendices' && mentionIds?.length ? new Set(mentionIds) : undefined), [variant, mentionIds]);
   const appendixCtx = useMemo(() => {
     const hits = new Map<string, number>();
     if (appendix && query.trim()) {
       for (const [id, list] of appendix.searchOf) hits.set(id, list.filter((t) => matchesQuery(t, query)).length);
     }
-    return { q: query.trim(), hits, mentions, onMention };
-  }, [appendix, query, mentions, onMention]);
+    return { q: query.trim(), hits, mentions, mentionHref };
+  }, [appendix, query, mentions, mentionHref]);
   const totals = useMemo(() => {
     if (!appendix) return { total: 0, found: 0 };
     let total = 0;
@@ -743,7 +733,7 @@ export default function ChronicleReader({
                 <a
                   href={withBase(
                     import.meta.env.BASE_URL,
-                    `/contact/?tema=oprava&svet=${worldId}&misto=${variant === 'narrative' ? 'kronika' : 'faktografie'}${edited ? `&verze=${encodeURIComponent(edited)}` : ''}`,
+                    `/kontakt/?tema=oprava&svet=${worldId}&misto=${variant === 'narrative' ? 'kronika' : 'faktografie'}${edited ? `&verze=${encodeURIComponent(edited)}` : ''}`,
                   )}
                 >
                   {uiT('world.reportErrorLink', locale)}

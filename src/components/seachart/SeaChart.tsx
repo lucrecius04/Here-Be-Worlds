@@ -44,6 +44,7 @@ import LensPicker from './LensPicker';
 import { axisPoleLabel } from '../discovery/MiniAxes';
 import axesMeta from '../../../data/meta/axes.json';
 import type { TrailImage } from '../../lib/trail-images';
+import { worldPath } from '../../lib/paths';
 
 type Island = {
   id: string;
@@ -723,7 +724,7 @@ function SceneView({
           <cite>
             {page.motto.world && byId.get(page.motto.world) ? (
               // zdroj motta vede na kroniku: „Kronika Pláže“ sama o sobě čtenáři nic neřekne
-              <a href={withBase(base, `/worlds/${page.motto.world}/?view=chronicle`)}>
+              <a href={withBase(base, worldPath(page.motto.world, 'chronicle'))}>
                 {(() => {
                   // „Kronika Xenoblade · Xenoblade“: jméno světa, které už stojí v názvu kroniky, se neopakuje
                   const world = t(byId.get(page.motto.world)!.title, locale);
@@ -799,7 +800,7 @@ function SceneView({
             </a>
           ) : null}
           {world && page.kind === 'island' ? (
-            <a href={withBase(base, `/worlds/${world.id}/?view=chronicle`)}>
+            <a href={withBase(base, worldPath(world.id, 'chronicle'))}>
               {cs ? 'Kronika' : 'Chronicle'}
             </a>
           ) : null}
@@ -4197,8 +4198,8 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
             themes={themes}
             current={current}
             mysteryHref={withBase(base, `/galerie-triad/#t-${noted.id}`)}
-            themesHelpHref={withBase(base, '/notes/#temata')}
-            axesHelpHref={withBase(base, '/notes/#stupnice')}
+            themesHelpHref={withBase(base, '/vysvetlivky/#temata')}
+            axesHelpHref={withBase(base, '/vysvetlivky/#stupnice')}
             onTheme={startCurrent}
             onCard={() => pick(noted.id)}
             onClose={() => setNote(null)}
@@ -4483,7 +4484,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
                   </svg>
                 </dt>
                 <dd>
-                  <a className="sc-legend__term" href={withBase(base, '/notes/#pribuznost')}>
+                  <a className="sc-legend__term" href={withBase(base, '/vysvetlivky/#pribuznost')}>
                     {locale === 'cs' ? 'Linky k příbuzným' : 'Lines to kin'}
                   </a>
                   {locale === 'cs' ? ': silná Sourozenci, plná Blízcí příbuzní, čárkovaná Spříznění.' : ': thick siblings, solid close kin, dashed kindred.'}
@@ -4495,11 +4496,11 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
               {/* název pohledu vede na stránku nebo do Vysvětlivek, kde je pojem vyložený (2026-12-04, majitel) */}
               {(
                 [
-                  ['moc', '/notes/#charakter', 'Moc', 'původ moci.', 'Power', 'source of power.'],
-                  ['rad', '/notes/#charakter', 'Řád', 'struktura společnosti.', 'Order', 'societal order.'],
-                  ['pocasi', '/notes/#stupnice', 'Počasí', 'vyhlídka, od slunce (naděje) po bouři (zoufalství).', 'Weather', 'outlook, from sun (hope) to storm (despair).'],
-                  ['vody', '/notes/#stupnice', 'Vody', 'morálka, od hladké (jednoznačná) po víry (komplexní).', 'Waters', 'morality, from smooth (clear-cut) to whirlpools (complex).'],
-                  ['kompas', '/notes/#stupnice', 'Kompas', 'realita, od pevné střelky (realismus) po bloudící (metafyzično).', 'Compass', 'reality, from a steady needle (realism) to a wandering one (metaphysical).'],
+                  ['moc', '/vysvetlivky/#charakter', 'Moc', 'původ moci.', 'Power', 'source of power.'],
+                  ['rad', '/vysvetlivky/#charakter', 'Řád', 'struktura společnosti.', 'Order', 'societal order.'],
+                  ['pocasi', '/vysvetlivky/#stupnice', 'Počasí', 'vyhlídka, od slunce (naděje) po bouři (zoufalství).', 'Weather', 'outlook, from sun (hope) to storm (despair).'],
+                  ['vody', '/vysvetlivky/#stupnice', 'Vody', 'morálka, od hladké (jednoznačná) po víry (komplexní).', 'Waters', 'morality, from smooth (clear-cut) to whirlpools (complex).'],
+                  ['kompas', '/vysvetlivky/#stupnice', 'Kompas', 'realita, od pevné střelky (realismus) po bloudící (metafyzično).', 'Compass', 'reality, from a steady needle (realism) to a wandering one (metaphysical).'],
                   ['proudy', '/temata/', 'Proudy', 'témata.', 'Currents', 'themes.'],
                   ['vraky', '/hlubina-casu/', 'Vraky', 'fundamentální události. Čím hlouběji, tím dávněji; svatyně = mýtický čas.', 'Wrecks', 'fundamental events. The deeper, the older; a shrine = mythic time.'],
                   ['tajemstvi', '/galerie-triad/#hlavni-tajemstvi', 'Tajemství', 'co svět neřekne. Znak = druh tajemství, okraj koule = kdo drží klíč.', 'Mystery', 'what the world never tells. Sign = kind, rim of the orb = who holds the key.'],
@@ -4735,7 +4736,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
               </div>
             ) : null}
             <div className="sc-card__acts">
-              <a className="sc-card__go" href={withBase(base, `/worlds/${sel.id}/`)}>
+              <a className="sc-card__go" href={withBase(base, worldPath(sel.id))}>
                 {locale === 'cs' ? 'Prozkoumat svět' : 'Explore the world'}
               </a>
               <button type="button" className="sc-card__share" onClick={() => shareIsland(sel.id, t(sel.title, locale))} aria-live="polite">
@@ -4760,7 +4761,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
         <div className="hp-index__grid">
           {regions.map((r) => (
             <div key={r.id} className="hp-index__col" style={hueStyle(r.light, r.dark)}>
-              <a className="hp-tab" href={withBase(base, `/chapters/${r.id}/`)}>
+              <a className="hp-tab" href={withBase(base, `/archetypy/${r.id}/`)}>
                 {t(r.short ?? r.title, locale)} · {r.count}
               </a>
               <div className="hp-index__body">

@@ -21,6 +21,7 @@ import { candidates } from './actor-links';
 import { narrTools, techniqueOf, NARR_FAMILIES, familyCounts, OWN_FROM } from './narrative-tools';
 import { poeticsPath } from './narrative-taxonomy';
 import { RIDDLE_KINDS, riddleKey, type Accent, type Riddle, type RiddleChoice, type RiddleCounts, type RiddleKind } from './riddle-day';
+import { worldPath } from './paths';
 
 type Draft = Omit<Riddle, 'key' | 'kind'>;
 
@@ -43,7 +44,7 @@ function accentOf(world: World): Accent {
 const worldChoice = (w: World, extra: Partial<RiddleChoice> = {}): RiddleChoice => ({
   id: w.id,
   label: w.gameTitle,
-  href: `/worlds/${w.id}/`,
+  href: worldPath(w.id),
   ...extra,
 });
 
@@ -222,7 +223,7 @@ const mottos: Builder = (rand) =>
           choices,
           answer: w.id,
           about: w.id,
-          more: { label: L('riddle.moreChapter'), href: `/worlds/${w.id}/?view=chronicle#${slugifyChronicleHeading(heading)}` },
+          more: { label: L('riddle.moreChapter'), href: worldPath(w.id, 'chronicle', { hash: slugifyChronicleHeading(heading) }) },
         },
       ];
     }),
@@ -336,7 +337,7 @@ const axis: Builder = (rand) =>
               choices: shuffle([w, ...wrong], rand).map((o) => worldChoice(o, { value: o.axes[key].value })),
               answer: w.id,
               about: w.id,
-              more: { label: L('riddle.moreMap'), href: `/map/?svet=${w.id}` },
+              more: { label: L('riddle.moreMap'), href: `/mapa-souradnic/?svet=${w.id}` },
             },
           ];
         });
@@ -436,7 +437,7 @@ const kin: Builder = (rand) =>
         choices: shuffle([top.world, ...wrong], rand).map((o) => worldChoice(o, { note: level(o) })),
         answer: top.world.id,
         about: x.id,
-        more: { label: L('riddle.moreCompare'), href: `/compare/?w=${x.id},${top.world.id}` },
+        more: { label: L('riddle.moreCompare'), href: `/srovnani/?w=${x.id},${top.world.id}` },
       },
     ];
   });
@@ -644,15 +645,15 @@ const FALLBACK_MORE: Partial<Record<RiddleKind, (id: string) => { label: Localiz
   sin: (id) => ({ label: L('riddle.moreTriad'), href: `${GALLERY_PATH}?svet=${id}` }),
   dilemma: (id) => ({ label: L('riddle.moreTriad'), href: `${GALLERY_PATH}?svet=${id}` }),
   secret: (id) => ({ label: L('riddle.moreTriad'), href: `${GALLERY_PATH}?svet=${id}` }),
-  core: (id) => ({ label: L('riddle.moreChronicle'), href: `/worlds/${id}/?view=chronicle` }),
-  cover: (id) => ({ label: L('riddle.moreChronicle'), href: `/worlds/${id}/?view=chronicle` }),
-  actors: (id) => ({ label: L('riddle.moreFacts'), href: `/worlds/${id}/?view=appendices` }),
+  core: (id) => ({ label: L('riddle.moreChronicle'), href: worldPath(id, 'chronicle') }),
+  cover: (id) => ({ label: L('riddle.moreChronicle'), href: worldPath(id, 'chronicle') }),
+  actors: (id) => ({ label: L('riddle.moreFacts'), href: worldPath(id, 'appendices') }),
 };
 
 function withMore(kind: RiddleKind, d: Draft): Draft {
   if (d.more || !d.about) return d;
   const make = FALLBACK_MORE[kind];
-  return { ...d, more: make ? make(d.about) : { label: L('riddle.moreWorld'), href: `/worlds/${d.about}/` } };
+  return { ...d, more: make ? make(d.about) : { label: L('riddle.moreWorld'), href: worldPath(d.about) } };
 }
 
 /** První věta textu (jádra), bez dalších vět. */

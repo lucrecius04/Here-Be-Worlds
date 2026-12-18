@@ -12,6 +12,7 @@ import { t, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import { depthReach, islandShape, type IslandShape } from '../../lib/sea-chart';
 import type { ThemeSeaData } from '../../lib/theme-pages';
+import { worldPath } from '../../lib/paths';
 
 type Props = {
   sea: ThemeSeaData;
@@ -292,7 +293,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
             {over.map((i) => (
               <a
                 key={i.id}
-                href={withBase(base, `/worlds/${i.id}/`)}
+                href={withBase(base, worldPath(i.id))}
                 className={`th-sea__isle th-sea__isle--over${highlight.has(i.id) ? ' is-hover' : ''}`}
                 style={hue(i.accent)}
                 onMouseEnter={() => onHover(i.id)}
@@ -335,7 +336,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
               return (
                 <a
                   key={i.id}
-                  href={withBase(base, `/worlds/${i.id}/`)}
+                  href={withBase(base, worldPath(i.id))}
                   className={`th-sea__isle${highlight.has(i.id) ? ' is-hover' : ''}`}
                   style={hue(i.accent)}
                   onPointerDown={(e) => {

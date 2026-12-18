@@ -7,6 +7,7 @@
 import { withBase } from './base-url';
 import { matchRanges } from './site-search';
 import { czStem } from './cz-stem';
+import { WORLD_PART_SLUGS } from './paths';
 
 export type TextPart = 'chronicle' | 'appendices' | 'analysis' | 'essay';
 
@@ -34,10 +35,11 @@ export type TextHit = {
 
 export type TextResult = { total: number; hits: TextHit[] };
 
+// část stránky světa je od dávky 4 (2026-12-18) samostatná stránka: /svety/<id>/kronika/
 const PART_VIEW: Record<TextPart, string> = {
-  chronicle: '?view=chronicle',
-  appendices: '?view=appendices',
-  analysis: '?view=analysis',
+  chronicle: `${WORLD_PART_SLUGS.cs.chronicle}/`,
+  appendices: `${WORLD_PART_SLUGS.cs.appendices}/`,
+  analysis: `${WORLD_PART_SLUGS.cs.analysis}/`,
   essay: '',
 };
 

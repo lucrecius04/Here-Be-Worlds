@@ -5,6 +5,7 @@ import { AXIS_KEYS } from '../../lib/axes';
 import axesMeta from '../../../data/meta/axes.json';
 import { axisPoleLabel } from '../discovery/MiniAxes';
 import type { TrailWorldInfo } from './EssayPage';
+import { worldPath } from '../../lib/paths';
 
 export const TRAIL_WORLDS_ID = 'svety-stezky';
 
@@ -93,11 +94,11 @@ export default function TrailWorlds({ worlds, base, locale, withList = true }: P
               <span className="trail-world__tag">{w.archetype}</span>
               {w.genre && w.genre !== w.archetype ? <span className="trail-world__genre">{w.genre}</span> : null}
             </span>
-            <a className="trail-world__title" href={withBase(base, `/worlds/${w.id}/`)}>
+            <a className="trail-world__title" href={withBase(base, worldPath(w.id))}>
               {w.title}
             </a>
             <p className="trail-world__core">{w.core}</p>
-            <a className="trail-world__more" href={withBase(base, `/worlds/${w.id}/?view=chronicle`)}>
+            <a className="trail-world__more" href={withBase(base, worldPath(w.id, 'chronicle'))}>
               {uiT('home.readChronicle', locale)}
             </a>
           </li>
@@ -125,7 +126,7 @@ export function TrailCast({ worlds, base, locale }: Props) {
             {w.archetype}
             {w.genre && w.genre !== w.archetype ? <span> · {w.genre}</span> : null}
           </span>
-          <a className="trail-cast__title" href={withBase(base, `/worlds/${w.id}/`)}>
+          <a className="trail-cast__title" href={withBase(base, worldPath(w.id))}>
             {w.title.replace(/(\d) (\d)/g, '$1\u00a0$2')}
           </a>
         </li>

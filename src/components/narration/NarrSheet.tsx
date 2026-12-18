@@ -8,6 +8,7 @@ import { withBase } from '../../lib/base-url';
 import { RingGlyph, SignatureGlyph } from './glyphs';
 import { downloadPoeticsCard } from '../../lib/poetics-card';
 import type { NarrPageFamily, NarrPageTechnique, NarrPageTool, NarrPageWorld } from './NarrationPage';
+import { worldPath } from '../../lib/paths';
 
 type Props = {
   base: string;
@@ -136,7 +137,7 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
                     <SignatureGlyph counts={w.counts} own={ownFrom} className="nv-sig" />
                     <span>{t(w.title, locale)}</span>
                   </button>
-                  <a className="ns-similar__cmp" href={withBase(base, `/compare/?w=${world.id},${w.id}#cmp-poetika`)}>
+                  <a className="ns-similar__cmp" href={withBase(base, `/srovnani/?w=${world.id},${w.id}#cmp-poetika`)}>
                     {uiT('narrPage.sheetCompare', locale)}
                   </a>
                 </li>
@@ -146,10 +147,10 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
         ) : null}
 
         <p className="ns-go">
-          <a className="ns-go__world" href={withBase(base, `/worlds/${world.id}/`)}>
+          <a className="ns-go__world" href={withBase(base, worldPath(world.id))}>
             {uiT('narrPage.sheetWorld', locale)}
           </a>
-          <a href={withBase(base, `/worlds/${world.id}/?view=analysis#${world.anchor}`)}>{uiT('narrPage.sheetAnalysis', locale)}</a>
+          <a href={withBase(base, worldPath(world.id, 'analysis', { hash: world.anchor }))}>{uiT('narrPage.sheetAnalysis', locale)}</a>
           <button
             type="button"
             className="ns-go__save"

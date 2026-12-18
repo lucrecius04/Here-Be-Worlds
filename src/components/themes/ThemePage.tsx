@@ -15,6 +15,7 @@ import type { TrailImage } from '../../lib/trail-images';
 import ThemeSea from './ThemeSea';
 import '../../styles/themes.css';
 import { fixZ } from '../../lib/cz-prep';
+import { worldPath } from '../../lib/paths';
 
 type Props = {
   base: string;
@@ -177,7 +178,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
               <div>
                 <h3 className="th-sub">
                   {uiT('themesPage.coordinates', locale)}
-                  <a className="th-sub__help" href={withBase(base, '/notes/#stupnice')}>
+                  <a className="th-sub__help" href={withBase(base, '/vysvetlivky/#stupnice')}>
                     {uiT('themesPage.coordinatesHelp', locale)}
                   </a>
                 </h3>
@@ -216,7 +217,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
                 ))}
                 {facts.far ? (
                   <li className="th-tiles__far">
-                    <a className="th-tile th-tile--far" href={withBase(base, `/compare/?w=${facts.far.a},${facts.far.b}`)}>
+                    <a className="th-tile th-tile--far" href={withBase(base, `/srovnani/?w=${facts.far.a},${facts.far.b}`)}>
                       <span className="th-tile__label">{uiT('themesPage.farTitle', locale)}</span>
                       <span className="th-tile__name">{joinList([worldName(facts.far.a), worldName(facts.far.b)], locale)}</span>
                       <span className="th-tile__count th-tile__go">{uiT('themesPage.farCompare', locale)}</span>
@@ -240,7 +241,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
             archetypů, nahoře kresba, linka a štítek v barvě archetypu */}
         <ul className={`th-cards${allWorlds || worlds.length <= WORLDS_FIRST ? ' is-all' : ''}${pickChapter ? ' has-pick' : ''}`}>
           {present.flatMap((c) => worlds.filter((w) => w.chapterId === c.id)).map((w, k) => {
-            const href = withBase(base, `/worlds/${w.id}/`);
+            const href = withBase(base, worldPath(w.id));
             return (
               <li
                 key={w.id}
@@ -326,7 +327,7 @@ export default function ThemePage({ base, theme, worlds, chapters, sea, spread, 
                     <ol className="th-route">
                       {j.members.map((m) => (
                         <li key={m.id} style={hueVars(m.accent)} className={worlds.some((w) => w.id === m.id) ? 'is-own' : undefined}>
-                          <a href={withBase(base, `/worlds/${m.id}/`)}>{t(m.title, locale)}</a>
+                          <a href={withBase(base, worldPath(m.id))}>{t(m.title, locale)}</a>
                         </li>
                       ))}
                     </ol>

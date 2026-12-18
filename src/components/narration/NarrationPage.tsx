@@ -17,6 +17,7 @@ import type { TrailImage } from '../../lib/trail-images';
 import '../../styles/narration.css';
 import { zPrep } from '../../lib/cz-prep';
 import { safeHash } from '../../lib/safe-hash';
+import { worldPath } from '../../lib/paths';
 
 export type NarrPageFamily = {
   id: string;
@@ -685,7 +686,7 @@ export default function NarrationPage({
               <button type="button" className="nv-tool__world-link" onClick={() => openWorld(w.id)}>
                 {fill(uiT('narrPage.openSheet', locale), { name: t(w.title, locale) })}
               </button>
-              <a href={withBase(base, `/worlds/${w.id}/?view=analysis#${w.anchor}`)}>{uiT('narrPage.readAnalysis', locale)}</a>
+              <a href={withBase(base, worldPath(w.id, 'analysis', { hash: w.anchor }))}>{uiT('narrPage.readAnalysis', locale)}</a>
             </p>
           </div>
         </details>
@@ -758,7 +759,7 @@ export default function NarrationPage({
               {fact?.far ? (
                 <section className="nv-sec">
                   <p className="nv-sec__label">{uiT('narrPage.farLabel', locale)}</p>
-                  <a className="nv-bridge" href={withBase(base, `/compare/?w=${fact.far.a},${fact.far.b}`)}>
+                  <a className="nv-bridge" href={withBase(base, `/srovnani/?w=${fact.far.a},${fact.far.b}`)}>
                     {joinList([worldName(fact.far.a), worldName(fact.far.b)], locale)} <i>{uiT('narrPage.farCompare', locale)}</i>
                   </a>
                 </section>
@@ -865,7 +866,7 @@ export default function NarrationPage({
                       <button type="button" className="nv-tool__world-link" onClick={() => openWorld(w.id)}>
                         {fill(uiT('narrPage.openSheet', locale), { name: t(w.title, locale) })}
                       </button>
-                      <a href={withBase(base, `/worlds/${w.id}/?view=analysis#${w.anchor}`)}>{uiT('narrPage.readAnalysis', locale)}</a>
+                      <a href={withBase(base, worldPath(w.id, 'analysis', { hash: w.anchor }))}>{uiT('narrPage.readAnalysis', locale)}</a>
                     </p>
                   </div>
                 </details>
@@ -918,7 +919,7 @@ export default function NarrationPage({
               </button>
             ) : null,
           )}
-          <a className="nv-modes__what" href={withBase(base, '/notes/#rezim')}>
+          <a className="nv-modes__what" href={withBase(base, '/vysvetlivky/#rezim')}>
             {uiT('narrPage.modesWhat', locale)}
           </a>
         </span>
@@ -1160,7 +1161,7 @@ export default function NarrationPage({
             {locale === 'cs' ? 'a' : 'and'} {techLabel(techniques.filter((x) => x.family !== outside.id).length, locale)}
           </p>
           <p className="nv-head__links">
-            <a href={withBase(base, '/notes/#poetika')}>{uiT('narrPage.whatIs', locale)}</a>
+            <a href={withBase(base, '/vysvetlivky/#poetika')}>{uiT('narrPage.whatIs', locale)}</a>
             <span className="nv-head__sep" aria-hidden="true">
               ·
             </span>
@@ -1673,7 +1674,7 @@ export default function NarrationPage({
                       {tool.aside ? <span className="nv-tool__aside"> ({tool.aside})</span> : null}
                     </p>
                     <p className="nv-outside__text">{textOf(tool)}</p>
-                    <a className="nv-outside__read" href={withBase(base, `/worlds/${w.id}/?view=analysis#${w.anchor}`)}>
+                    <a className="nv-outside__read" href={withBase(base, worldPath(w.id, 'analysis', { hash: w.anchor }))}>
                       {uiT('narrPage.readAnalysis', locale)}
                     </a>
                   </li>
@@ -1703,7 +1704,7 @@ export default function NarrationPage({
                 className={`nv-arch${hlArch === a.id ? ' is-active' : ''}${hlArch && hlArch !== a.id ? ' is-faded' : ''}`}
                 style={accent ? hue(accent) : undefined}
               >
-                <a className="nv-arch__name" href={withBase(base, `/chapters/${a.id}/`)}>
+                <a className="nv-arch__name" href={withBase(base, `/archetypy/${a.id}/`)}>
                   {c ? t(c.short ?? c.title, locale) : a.id}
                 </a>
                 <ShareGlyph counts={a.counts} own={ownFrom} titles={titles} atlas={archAtlas} />

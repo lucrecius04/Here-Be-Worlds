@@ -16,6 +16,7 @@ import { publishedEssayFor } from './trail-pages';
 import themesData from '../../data/meta/theme-taxonomy.json';
 import { ATLAS_TODAY } from './reveal';
 import siteNews from '../../data/meta/site-news.json';
+import { worldPath } from './paths';
 
 export type FeedKind = 'world' | 'journey' | 'essay' | 'page';
 
@@ -26,7 +27,7 @@ export type FeedItem = {
   title: string;
   /** Prostý text, bez HTML. */
   description: string;
-  /** Cesta na webu bez base, např. /worlds/halo/. */
+  /** Cesta na webu bez base, např. /svety/halo/. */
   path: string;
   /** YYYY-MM-DD */
   date: string;
@@ -69,7 +70,7 @@ function worldItems(): FeedItem[] {
         kind: 'world' as const,
         title: t(w.gameTitle, 'cs'),
         description: [lead, t(w.core, 'cs')].filter(Boolean).join(' – '),
-        path: `/worlds/${w.id}/`,
+        path: worldPath(w.id),
         date,
         categories: [chapter ? t(chapter.title, 'cs') : '', ...w.themes.map(themeLabel)].filter(Boolean),
       };

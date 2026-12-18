@@ -184,7 +184,7 @@ export default function AnatomyKey({ locale, base, compact, touch, list = false 
         {/* v Rejstříku hlubin graf se stupnicí není, nápověda k řezu by mátla (dávka 1 Gemini) */}
         {list ? null : <p className="dt-key__slice">{uiT(touch ? 'deepTime.keySliceTouch' : 'deepTime.keySlice', locale)}</p>}
         <p className="dt-key__more">
-          <a href={withBase(base, '/notes/#hlubina')}>{uiT('deepTime.keyMore', locale)}</a>
+          <a href={withBase(base, '/vysvetlivky/#hlubina')}>{uiT('deepTime.keyMore', locale)}</a>
         </p>
       </div>
     </section>

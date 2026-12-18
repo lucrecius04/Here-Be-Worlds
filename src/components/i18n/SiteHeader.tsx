@@ -162,8 +162,8 @@ export default function SiteHeader({ base, path = '/' }: Props) {
   const method = (variant: 'panel' | 'menu') => {
     const pages =
       variant === 'panel'
-        ? [['/about/', 'nav.about'], ['/notes/', 'nav.notes'], ['/anatomie-herniho-lore/', 'nav.anatomy']]
-        : [['/about/', 'nav.about'], ['/notes/', 'nav.notes'], ['/contact/', 'nav.contact']];
+        ? [['/o-atlasu/', 'nav.about'], ['/vysvetlivky/', 'nav.notes'], ['/anatomie-herniho-lore/', 'nav.anatomy']]
+        : [['/o-atlasu/', 'nav.about'], ['/vysvetlivky/', 'nav.notes'], ['/kontakt/', 'nav.contact']];
     return (
       <div className={`site-method site-method--${variant}`}>
         <p className="site-method__label">{uiT('nav.method', locale)}</p>
@@ -229,7 +229,7 @@ export default function SiteHeader({ base, path = '/' }: Props) {
                 {method('panel')}
               </div>
             </div>
-            {link('/compare/', 'nav.compare', 'compare')}
+            {link('/srovnani/', 'nav.compare', 'compare')}
           </nav>
           {/* Na telefonu jsou pohledy přímo v menu, bez dalšího rozbalování. */}
           <div className="site-menu__explore">

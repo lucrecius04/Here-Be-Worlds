@@ -5,6 +5,7 @@ import { withBase } from '../../lib/base-url';
 import { themePath } from '../../lib/themes';
 import type { AtlasWorld } from '../../lib/atlas-facts';
 import AxisBars from './AxisBars';
+import { worldPath } from '../../lib/paths';
 
 /**
  * Pruhy souřadnic na kartě katalogu (2026-12-10, majitel: zatím bez, rozhodnutí otevřené).
@@ -87,7 +88,7 @@ export default function CatalogWorldCard({ world, facts, locale, base, themeLabe
   const genre = t(world.metadata.genreProfile, locale);
   const universe = world.universe?.[0] ? t(world.universe[0], locale) : '';
   const tag = [genre, universe].filter(Boolean).join(' · ');
-  const href = withBase(base, `/worlds/${world.id}/`);
+  const href = withBase(base, worldPath(world.id));
   const title = t(world.gameTitle, locale);
   const image = facts?.image;
   const hueVars = accent
@@ -129,7 +130,7 @@ export default function CatalogWorldCard({ world, facts, locale, base, themeLabe
       </a>
       <a
         className="catalog-card__compare"
-        href={withBase(base, `/compare/?w=${world.id}`)}
+        href={withBase(base, `/srovnani/?w=${world.id}`)}
         title={`${uiT('home.compareAdd', locale)}: ${title}`}
         aria-label={`${uiT('home.compareAdd', locale)}: ${title}`}
       >
@@ -157,7 +158,7 @@ export default function CatalogWorldCard({ world, facts, locale, base, themeLabe
             <div className="catalog-card__memory">
               <dt>{uiT('atlasPage.memory', locale)}</dt>
               <dd>
-                <a href={withBase(base, `/worlds/${world.id}/#hlubina-sveta`)}>
+                <a href={withBase(base, worldPath(world.id, 'card', { hash: 'hlubina-sveta' }))}>
                   {facts.memoryLabel ? t(facts.memoryLabel, locale) : uiT('atlasPage.mythOnly', locale)}
                   {facts.memoryLabel && facts.myth ? <span className="catalog-card__myth">{` · ${uiT('atlasPage.mythOnly', locale)}`}</span> : null}
                 </a>
@@ -171,7 +172,7 @@ export default function CatalogWorldCard({ world, facts, locale, base, themeLabe
                 {facts.kin.map((id, i) => (
                   <span key={id}>
                     {i > 0 ? (i === facts.kin.length - 1 ? (locale === 'en' ? ' and ' : ' a ') : ', ') : null}
-                    <a href={withBase(base, `/worlds/${id}/`)}>{titleOf(id)}</a>
+                    <a href={withBase(base, worldPath(id))}>{titleOf(id)}</a>
                   </span>
                 ))}
               </dd>

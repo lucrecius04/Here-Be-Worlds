@@ -12,6 +12,7 @@ import { t, uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import { CHART_H, CHART_W, depthReach, islandShape, type IslandShape } from '../../lib/sea-chart';
 import type { AtlasIsland, AtlasRegion } from '../../lib/atlas-facts';
+import { worldPath } from '../../lib/paths';
 
 export type SeaWorldInfo = { title: LocalizedString; tag: string; core: LocalizedString };
 
@@ -186,7 +187,7 @@ export default function AtlasSea({ islands, regions, lit, info, base, locale, se
               return (
                 <a
                   key={i.id}
-                  href={withBase(base, `/worlds/${i.id}/`)}
+                  href={withBase(base, worldPath(i.id))}
                   className={`atlas-sea__isle${hover === i.id ? ' is-hover' : ''}`}
                   style={hue(i.accent)}
                   aria-label={title}

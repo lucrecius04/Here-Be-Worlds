@@ -24,6 +24,7 @@ import {
 import axesMeta from '../../../data/meta/axes.json';
 import AxisBars from './AxisBars';
 import { axisPoleLabel } from './MiniAxes';
+import { worldPath } from '../../lib/paths';
 
 /**
  * Mapa souřadnic (přestavba 2026-12-13 podle rozboru „Mapa souřadnic — rozbor a návrhy“ v Claude Docs,
@@ -723,7 +724,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                         ))}
                     </dl>
                     <p className="cm-card__go">
-                      <a href={withBase(base, `/worlds/${w.id}/`)}>{uiT('home.openDossier', locale)}</a>
+                      <a href={withBase(base, worldPath(w.id))}>{uiT('home.openDossier', locale)}</a>
                       <button type="button" className="cm-link" onClick={() => togglePick(w.id)}>
                         {uiT('map.unpick', locale)}
                       </button>
@@ -733,7 +734,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
               })}
               {pickedSlots.length === 2 ? (
                 <p className="cm-side__compare">
-                  <a href={withBase(base, `/compare/?w=${picks.join(',')}`)}>{uiT('map.compareTwo', locale)}</a>
+                  <a href={withBase(base, `/srovnani/?w=${picks.join(',')}`)}>{uiT('map.compareTwo', locale)}</a>
                 </p>
               ) : (
                 <p className="cm-side__hint">{uiT('map.pickMore', locale)}</p>
@@ -752,7 +753,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
               <p className="cm-kicker">{uiT('map.readTitle', locale)}</p>
               <ul className="cm-read">
                 <li>
-                  <a href={withBase(base, '/notes/#stupnice')}>{uiT('map.readNotes', locale)}</a>
+                  <a href={withBase(base, '/vysvetlivky/#stupnice')}>{uiT('map.readNotes', locale)}</a>
                 </li>
                 <li>
                   <a href={withBase(base, '/anatomie-herniho-lore/')}>{uiT('map.readEssay', locale)}</a>
@@ -773,14 +774,14 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
               <div className="cm-sheet__row" key={w.id} style={{ '--slot': SLOT_COLORS[slot] } as CSSProperties}>
                 <i aria-hidden="true" />
                 <strong>{name(w)}</strong>
-                <a href={withBase(base, `/worlds/${w.id}/`)}>{uiT('home.openDossier', locale)}</a>
+                <a href={withBase(base, worldPath(w.id))}>{uiT('home.openDossier', locale)}</a>
                 <button type="button" aria-label={uiT('map.unpick', locale)} onClick={() => togglePick(w.id)}>
                   ×
                 </button>
               </div>
             ))}
             {pickedSlots.length === 2 ? (
-              <a className="cm-sheet__compare" href={withBase(base, `/compare/?w=${picks.join(',')}`)}>
+              <a className="cm-sheet__compare" href={withBase(base, `/srovnani/?w=${picks.join(',')}`)}>
                 {uiT('map.compareTwo', locale)}
               </a>
             ) : null}
@@ -804,7 +805,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                   return (
                     <div className={`cm-hit${i === 2 ? ' is-far' : ''}`} key={w.id} style={hueVars(w.chapterId)}>
                       <p className="cm-kicker">{uiT(label, locale)}</p>
-                      <a className="cm-hit__name" href={withBase(base, `/worlds/${w.id}/`)}>
+                      <a className="cm-hit__name" href={withBase(base, worldPath(w.id))}>
                         {name(w)}
                       </a>
                       <p className="cm-kicker cm-kicker--hue">{t(chapterById[w.chapterId]?.title ?? { en: '' }, locale)}</p>
@@ -820,7 +821,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
               </div>
               <p className="cm-you__actions">
                 {youHits.nearest[0] && youHits.antipode ? (
-                  <a href={withBase(base, `/compare/?w=${youHits.nearest[0].world.id},${youHits.antipode.world.id}`)}>
+                  <a href={withBase(base, `/srovnani/?w=${youHits.nearest[0].world.id},${youHits.antipode.world.id}`)}>
                     {uiT('home.compassCompare', locale)}
                   </a>
                 ) : null}
@@ -1104,9 +1105,9 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
         <nav className="cm-end" aria-label={uiT('map.endTitle', locale)}>
           <span className="cm-end__label">{uiT('map.endTitle', locale)}</span>
           <a href={withBase(base, '/archetypy/')}>{uiT('map.endArchetypes', locale)}</a>
-          <a href={withBase(base, '/compare/')}>{uiT('map.endCompare', locale)}</a>
+          <a href={withBase(base, '/srovnani/')}>{uiT('map.endCompare', locale)}</a>
           <a href={withBase(base, '/more-svetu/?pohled=pocasi')}>{uiT('map.endSea', locale)}</a>
-          <a href={withBase(base, '/notes/#stupnice')}>{uiT('map.endNotes', locale)}</a>
+          <a href={withBase(base, '/vysvetlivky/#stupnice')}>{uiT('map.endNotes', locale)}</a>
         </nav>
       </div>
     </article>

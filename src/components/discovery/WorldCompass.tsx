@@ -6,6 +6,7 @@ import { AXIS_KEYS } from '../../lib/axes';
 import { partialImprintNeighbors } from '../../lib/imprint';
 import axesMeta from '../../../data/meta/axes.json';
 import { axisPoleLabel as poleLabel } from './MiniAxes';
+import { worldPath } from '../../lib/paths';
 
 type Props = {
   worlds: World[];
@@ -35,7 +36,7 @@ export default function WorldCompass({ worlds, locale, base, alwaysOpen = false,
   );
   const compareHref =
     nearest[0] && antipode
-      ? withBase(base, `/compare/?w=${nearest[0].world.id},${antipode.world.id}`)
+      ? withBase(base, `/srovnani/?w=${nearest[0].world.id},${antipode.world.id}`)
       : null;
 
   if (controlled && !open) return null;
@@ -106,7 +107,7 @@ export default function WorldCompass({ worlds, locale, base, alwaysOpen = false,
                     <a
                       key={label}
                       className={`compass__card${i === 2 ? ' compass__card--far' : ''}`}
-                      href={withBase(base, `/worlds/${hit.world.id}/`)}
+                      href={withBase(base, worldPath(hit.world.id))}
                     >
                       <span className={`compass__badge${i === 2 ? ' compass__badge--far' : ''}`}>{uiT(label, locale)}</span>
                       <strong className="compass__name">{t(hit.world.gameTitle, locale).replace(/(\d) (\d{3})/g, '$1\u00a0$2')}</strong>
@@ -128,7 +129,7 @@ export default function WorldCompass({ worlds, locale, base, alwaysOpen = false,
                     ) : null}
                     <a
                       className="compass__compare compass__tomap"
-                      href={withBase(base, `/map/?ty=${values.map((v) => v ?? 'x').join('')}#cm-ty`)}
+                      href={withBase(base, `/mapa-souradnic/?ty=${values.map((v) => v ?? 'x').join('')}#cm-ty`)}
                     >
                       {uiT('home.compassToMap', locale)}
                     </a>
@@ -142,7 +143,7 @@ export default function WorldCompass({ worlds, locale, base, alwaysOpen = false,
                   <a
                     key={hit.world.id}
                     className="compass__card"
-                    href={withBase(base, `/worlds/${hit.world.id}/`)}
+                    href={withBase(base, worldPath(hit.world.id))}
                   >
                     <span className="compass__badge">
                       {uiT(index === 0 ? 'home.compassNearest' : 'home.compassSecond', locale)}
@@ -154,7 +155,7 @@ export default function WorldCompass({ worlds, locale, base, alwaysOpen = false,
                 {antipode ? (
                   <a
                     className="compass__card compass__card--far"
-                    href={withBase(base, `/worlds/${antipode.world.id}/`)}
+                    href={withBase(base, worldPath(antipode.world.id))}
                   >
                     <span className="compass__badge compass__badge--far">
                       {uiT('home.compassAntipode', locale)}
@@ -171,7 +172,7 @@ export default function WorldCompass({ worlds, locale, base, alwaysOpen = false,
                 {isSet ? (
                   <a
                     className="compass__compare compass__tomap"
-                    href={withBase(base, `/map/?ty=${values.map((v) => v ?? 'x').join('')}#cm-ty`)}
+                    href={withBase(base, `/mapa-souradnic/?ty=${values.map((v) => v ?? 'x').join('')}#cm-ty`)}
                   >
                     {uiT('home.compassToMap', locale)}
                   </a>

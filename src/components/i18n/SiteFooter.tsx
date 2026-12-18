@@ -36,7 +36,7 @@ export default function SiteFooter({ base, count, chapters }: Props) {
           <a className="site-footer__link" href={withBase(base, '/more-svetu/')}>
             {uiT('nav.sea', locale)}
           </a>
-          <a className="site-footer__link" href={withBase(base, '/compare/')}>
+          <a className="site-footer__link" href={withBase(base, '/srovnani/')}>
             {uiT('nav.compare', locale)}
           </a>
         </nav>
@@ -51,17 +51,17 @@ export default function SiteFooter({ base, count, chapters }: Props) {
         <nav className="site-footer__col" aria-label={uiT('footer.chapters', locale)}>
           <h2 className="site-footer__heading">{uiT('footer.chapters', locale)}</h2>
           {chapters.map((chapter) => (
-            <a key={chapter.id} className="site-footer__link" href={withBase(base, `/chapters/${chapter.id}/`)}>
+            <a key={chapter.id} className="site-footer__link" href={withBase(base, `/archetypy/${chapter.id}/`)}>
               {t(chapter.short ?? chapter.title, locale)}
             </a>
           ))}
         </nav>
         <nav className="site-footer__col" aria-label={uiT('footer.about', locale)}>
           <h2 className="site-footer__heading">{uiT('footer.about', locale)}</h2>
-          <a className="site-footer__link" href={withBase(base, '/about/')}>
+          <a className="site-footer__link" href={withBase(base, '/o-atlasu/')}>
             {uiT('footer.aboutProject', locale)}
           </a>
-          <a className="site-footer__link" href={withBase(base, '/notes/')}>
+          <a className="site-footer__link" href={withBase(base, '/vysvetlivky/')}>
             {uiT('footer.method', locale)}
           </a>
           <a className="site-footer__link" href={withBase(base, '/anatomie-herniho-lore/')}>
@@ -70,7 +70,7 @@ export default function SiteFooter({ base, count, chapters }: Props) {
           <a className="site-footer__link" href={withBase(base, '/teoreticke-zazemi/')}>
             {uiT('footer.theory', locale)}
           </a>
-          <a className="site-footer__link" href={withBase(base, '/contact/')}>
+          <a className="site-footer__link" href={withBase(base, '/kontakt/')}>
             {uiT('footer.contact', locale)}
           </a>
           <a className="site-footer__link" href={withBase(base, '/rss.xml')} type="application/rss+xml">

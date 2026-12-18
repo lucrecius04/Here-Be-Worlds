@@ -23,6 +23,7 @@ import { BOAT_TRANSFORM, FEATHER, HULL, WAVE, WAVE_TRANSFORM } from '../../lib/b
 import { beaconSpot, buoySpot, depthReach, islandShape, type Harbour, type IslandShape } from '../../lib/sea-chart';
 import '../../styles/home-sea.css';
 import '../../styles/view-transition.css';
+import { worldPath } from '../../lib/paths';
 
 export type HomeSeaIsland = {
   id: string;
@@ -596,7 +597,7 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
             <span>{locale === 'cs' ? 'Nejbližší příbuzní' : 'Closest kin'}</span> {joinList(kin.map((k) => t(k.title, locale)), locale)}
           </p>
         ) : null}
-        <a className="hs-card__go" href={withBase(base, `/worlds/${activeIsland.id}/`)} onClick={flyName}>
+        <a className="hs-card__go" href={withBase(base, worldPath(activeIsland.id))} onClick={flyName}>
           {locale === 'cs' ? 'Prozkoumat svět' : 'Explore the world'}
         </a>
       </div>
@@ -765,7 +766,7 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
               return (
                 <a
                   key={i.id}
-                  href={withBase(base, `/worlds/${i.id}/`)}
+                  href={withBase(base, worldPath(i.id))}
                   className={`hs-island${dim(i.id) ? ' is-dim' : ''}${active === i.id ? ' is-active' : ''}${moored === i.id ? ' is-moored' : ''}`}
                   style={{ ...hue(chapterById.get(i.chapterId)?.accent), '--d': delay } as CSSProperties}
                   data-island={i.id}

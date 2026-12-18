@@ -1,6 +1,6 @@
 /**
  * Lístky pojmů (bod 9 auditu Fable a Gemini, 2026-12-17, majitel: na zkoušku).
- * Odkaz do Vysvětlivek s kotvou (`/notes/#triada`, „Co je triáda?“) neodvede čtenáře pryč, ale otevře na místě
+ * Odkaz do Vysvětlivek s kotvou (`/vysvetlivky/#triada`, „Co je triáda?“) neodvede čtenáře pryč, ale otevře na místě
  * lístek: „Pojem atlasu“, název, nejvýš dvě věty hesla a odkaz Celé heslo ve Vysvětlivkách. Na počítači u odkazu,
  * na telefonu zespodu (jako hesla v kronice). Esc, křížek a klik mimo zavřou. Ctrl/⌘/Shift-klik a střední tlačítko
  * dál otevřou Vysvětlivky. Texty skládá při sestavení `/pojmy.json`. Na samotné stránce Vysvětlivek se nespouští.
@@ -100,11 +100,11 @@ function conceptLink(target: EventTarget | null): { link: HTMLAnchorElement; id:
   const link = (target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
   if (!link || link.closest('.concept-sheet')) return null;
   const url = new URL(link.href, location.href);
-  if (url.origin !== location.origin || !/\/notes\/?$/.test(url.pathname) || !url.hash) return null;
+  if (url.origin !== location.origin || !/\/(vysvetlivky|notes)\/?$/.test(url.pathname) || !url.hash) return null;
   return { link, id: safeHash(url.hash) };
 }
 
-if (!/\/notes\/?$/.test(location.pathname)) {
+if (!/\/(vysvetlivky|notes)\/?$/.test(location.pathname)) {
   // data stáhnout při prvním najetí na odkaz do Vysvětlivek
   document.addEventListener(
     'pointerover',

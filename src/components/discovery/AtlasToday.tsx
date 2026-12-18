@@ -15,6 +15,7 @@ import type { Filters } from '../../lib/atlas-filters';
 import type { AtlasQuestion } from '../../lib/atlas-questions';
 import { FeaturedMark } from './CatalogWorldCard';
 import type { ChapterInfo } from './AtlasExplorer';
+import { worldPath } from '../../lib/paths';
 
 const GALLERY_PATH = '/galerie-triad/';
 const PHONE_QUESTIONS = 4;
@@ -34,10 +35,10 @@ type Props = {
 export default function AtlasToday({ world, facts, titleOf, chapter, questions, latest, base, locale, onAsk }: Props) {
   const [allQuestions, setAllQuestions] = useState(false);
   const f = world ? facts[world.id] : undefined;
-  const href = world ? withBase(base, `/worlds/${world.id}/`) : '';
+  const href = world ? withBase(base, worldPath(world.id)) : '';
   const hue = chapter ? ({ '--chapter-hue-light': chapter.accent.light, '--chapter-hue-dark': chapter.accent.dark } as CSSProperties) : undefined;
   const link = (id: string) => (
-    <a key={id} href={withBase(base, `/worlds/${id}/`)}>
+    <a key={id} href={withBase(base, worldPath(id))}>
       {titleOf(id)}
     </a>
   );

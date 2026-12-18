@@ -13,6 +13,7 @@ import { newNotesState, remarkEssayNotes } from '../../lib/remark-essay-notes';
 import type { EssayNote, TrailNeighbour, TrailShelfBook, TrailVoyageChart } from '../../lib/trail-end';
 import '../../styles/essay.css';
 import { Finis, ShipMark } from '../i18n/ShipMark';
+import { worldPath } from '../../lib/paths';
 
 export type EssayWorldLink = { id: string; titles: string[]; accent?: { light: string; dark: string } };
 
@@ -153,7 +154,7 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
 
   const worldHref = useMemo(() => {
     const map = new Map<string, { href: string; accent?: { light: string; dark: string } }>();
-    for (const w of worlds) for (const t of w.titles) map.set(t.toLowerCase(), { href: withBase(base, `/worlds/${w.id}/`), accent: w.accent });
+    for (const w of worlds) for (const t of w.titles) map.set(t.toLowerCase(), { href: withBase(base, worldPath(w.id)), accent: w.accent });
     return map;
   }, [worlds, base]);
 
@@ -473,7 +474,7 @@ function TriadCards({ worlds, base }: { worlds: TrailWorldInfo[]; base: string }
           {rows.map((w) => (
             <tr key={w.id} style={{ '--et-hue-l': w.accent.light, '--et-hue-d': w.accent.dark } as CSSProperties}>
               <th scope="row">
-                <a href={withBase(base, `/worlds/${w.id}/`)}>{w.title.replace(/(\d) (\d)/g, '$1\u00a0$2')}</a>
+                <a href={withBase(base, worldPath(w.id))}>{w.title.replace(/(\d) (\d)/g, '$1\u00a0$2')}</a>
               </th>
               {cols.map((col) => (
                 <td key={col} className={count(col, w.triad![col].id) > 1 ? 'is-shared' : undefined}>

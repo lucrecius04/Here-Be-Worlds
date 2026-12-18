@@ -10,6 +10,7 @@ import type { VoyagesChart } from '../../lib/trail-end';
 import '../../styles/trails.css';
 import { ShipMark } from '../i18n/ShipMark';
 import { fixZ } from '../../lib/cz-prep';
+import { worldPath } from '../../lib/paths';
 
 export type TrailsIndexWorld = {
   id: string;
@@ -233,7 +234,7 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
         const w = byId.get(id);
         return (
           <li key={id}>
-            <a className={`trails-row__world${id === world ? ' is-pick' : ''}`} style={w ? hue(w.accent) : undefined} href={withBase(base, `/worlds/${id}/`)}>
+            <a className={`trails-row__world${id === world ? ' is-pick' : ''}`} style={w ? hue(w.accent) : undefined} href={withBase(base, worldPath(id))}>
               {title(id).replace(/(\d) (\d)/g, '$1\u00a0$2')}
             </a>
           </li>

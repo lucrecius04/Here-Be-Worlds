@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactPage from '../../components/contact/ContactPage';
+import { worlds } from '../../lib/worlds';
+import { uiT } from '../../lib/i18n';
+
+const base = import.meta.env.BASE_URL;
+/** Jména světů pro „Týká se světa“ (odkaz z kroniky a Faktografie: ?tema=oprava&svet=<id>&misto=…). */
+const worldNames = Object.fromEntries(
+  worlds.filter((w) => !w.draft).map((w) => [w.id, { cs: w.gameTitle.cs ?? w.gameTitle.en, en: w.gameTitle.en }]),
+);
+import AtlasOnward from '../../components/i18n/AtlasOnward';
+---
+
+<BaseLayout title="Kontakt — Here Be Worlds" description={uiT('contact.description', 'cs')}>
+  <ContactPage client:load base={base} worldNames={worldNames} />
+  <AtlasOnward
+    client:load
+    base={base}
+    current="/kontakt/"
+    links={[
+      { to: '/o-atlasu/', cs: 'O atlasu', en: 'About the atlas' },
+      { to: '/vysvetlivky/', cs: 'Vysvětlivky', en: 'Notes' },
+    ]}
+  />
+</BaseLayout>

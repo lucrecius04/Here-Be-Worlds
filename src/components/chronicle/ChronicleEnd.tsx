@@ -15,6 +15,7 @@ import type { WorldJourney } from '../world/WorldJourneys';
 import { KinPair } from '../world/KinVisuals';
 import RingsGlyph from '../world/RingsGlyph';
 import { signatureCounts } from './AnatomyNotes';
+import { worldPath } from '../../lib/paths';
 
 type Accent = { light: string; dark: string };
 
@@ -35,7 +36,6 @@ type Props = {
   journeys: WorldJourney[];
   relatives: ChronicleRelative[];
   selfAccent?: Accent;
-  onOpen: (view: 'analysis') => void;
 };
 
 function JourneyImage({ journey }: { journey: WorldJourney }) {
@@ -83,7 +83,7 @@ function IslandGlyph({ id, scope }: { id: string; scope: string }) {
   );
 }
 
-export default function ChronicleEnd({ base, worldId, scope, chronicleTitle, journeys, relatives, selfAccent, onOpen }: Props) {
+export default function ChronicleEnd({ base, worldId, scope, chronicleTitle, journeys, relatives, selfAccent }: Props) {
   const locale = useLocale();
   // všechny kroniky se jmenují „Kronika …“: v otázce 2. pád
   const title =
@@ -130,7 +130,7 @@ export default function ChronicleEnd({ base, worldId, scope, chronicleTitle, jou
             <ol className="ce__books">
               {relatives.map((rel) => (
                 <li key={rel.id} style={{ '--hue-l': rel.accent.light, '--hue-d': rel.accent.dark } as CSSProperties}>
-                  <a className="ce__book" href={withBase(base, `/worlds/${rel.id}/?view=chronicle`)}>
+                  <a className="ce__book" href={withBase(base, worldPath(rel.id, 'chronicle'))}>
                     <span className="ce__name">{t(rel.chronicle, locale)}</span>
                     <span className="ce__game">{t(rel.title, locale)}</span>
                     <span className="ce__kin">
@@ -147,7 +147,7 @@ export default function ChronicleEnd({ base, worldId, scope, chronicleTitle, jou
 
       <div className="ce__night">
         <p className="ce__night-label">{uiT('world.ceStay', locale)}</p>
-        <button type="button" className="ce__stay" onClick={() => onOpen('analysis')}>
+        <a className="ce__stay" href={withBase(base, worldPath(worldId, 'analysis'))}>
           <RingsGlyph counts={signatureCounts(worldId)} />
           <span className="ce__stay-text">
             <span className="ce__stay-name">
@@ -155,7 +155,7 @@ export default function ChronicleEnd({ base, worldId, scope, chronicleTitle, jou
             </span>
             <span className="ce__stay-desc">{uiT('world.ceAnalysisDesc', locale)}</span>
           </span>
-        </button>
+        </a>
         <a className="ce__stay" href={withBase(base, `/more-svetu/?ostrov=${worldId}`)}>
           <IslandGlyph id={worldId} scope={scope} />
           <span className="ce__stay-text">

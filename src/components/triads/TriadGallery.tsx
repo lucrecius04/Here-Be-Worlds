@@ -201,7 +201,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
               <ViewLead id="triads" base={base}>{uiT('triads.lead', locale)}</ViewLead>
             </p>
             <p className="tg-head__links">
-              <a href={withBase(base, '/notes/#triada')}>{uiT('triads.method', locale)}</a>
+              <a href={withBase(base, '/vysvetlivky/#triada')}>{uiT('triads.method', locale)}</a>
             </p>
           </div>
           <TriadFigure targets={{ sin: 'prvotni-hrichy', dilemma: 'ustredni-dilemata', mystery: MYSTERIES_ID }} />
@@ -353,7 +353,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
               <a href={withBase(base, '/poetika-svetu/')}>{uiT('triads.endPoetics', locale)}</a>
             </li>
             <li>
-              <a href={withBase(base, '/notes/#triada')}>{uiT('triads.method', locale)}</a>
+              <a href={withBase(base, '/vysvetlivky/#triada')}>{uiT('triads.method', locale)}</a>
             </li>
           </ul>
         </nav>

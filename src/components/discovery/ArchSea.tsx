@@ -9,6 +9,7 @@ import { t, uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
 import { islandShape, type IslandShape } from '../../lib/sea-chart';
 import type { ArchSeaData } from '../../lib/archetypes-page';
+import { worldPath } from '../../lib/paths';
 
 type Props = {
   sea: ArchSeaData;
@@ -47,7 +48,7 @@ export default function ArchSea({ sea, base, locale, active, onActive }: Props) 
               return (
                 <a
                   key={i.id}
-                  href={withBase(base, `/worlds/${i.id}/`)}
+                  href={withBase(base, worldPath(i.id))}
                   className={`th-sea__isle ar-sea__isle${on ? ' is-on' : ''}`}
                   style={hue(i.accent)}
                   onMouseEnter={() => {
@@ -77,7 +78,7 @@ export default function ArchSea({ sea, base, locale, active, onActive }: Props) 
                 return (
                   <a
                     key={r.id}
-                    href={withBase(base, `/chapters/${r.id}/`)}
+                    href={withBase(base, `/archetypy/${r.id}/`)}
                     className={active === r.id ? 'is-on' : undefined}
                     style={hue(r.accent)}
                     onMouseEnter={() => onActive(r.id)}
