@@ -74,6 +74,7 @@ export default function ContactPage({ base, worldNames }: Props) {
     {
       if (CONTACT_KEY) data.set('access_key', CONTACT_KEY);
       data.set('from_name', 'Here Be Worlds – Kontakt');
+      data.set('replyto', email);
       data.delete('topicChoice');
       setStatus('sending');
       try {
