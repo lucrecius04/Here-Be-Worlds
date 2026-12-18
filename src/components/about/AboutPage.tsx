@@ -4,6 +4,8 @@
  * Co v atlasu najdeš, Čím atlas nechce být, Proč Here Be Worlds (noční pás se znakem) a Co se chystá. Pod hlavičkou
  * čísla atlasu jako odkazy. Kapitoly mají stejný jazyk jako ostatní stránky (tónovaný pás přes celou šířku).
  */
+import { TRIAD_DISPUTES } from '../../lib/triad-disputes';
+import TriadDisputeBox from '../triads/TriadDisputeBox';
 import { useState, type ReactNode } from 'react';
 import { AUTHOR_NAME, AUTHOR_PLACE } from '../../lib/site-config';
 import { NightChapter } from '../i18n/NightChapter';
@@ -185,6 +187,10 @@ export default function AboutPage({ base, stats, news, sea, next, nextReveal = n
             </li>
           ))}
         </ol>
+        {/* ukázka sporu o zařazení, kde může autor prohrát (dávka 7, 2026-12-18) */}
+        {TRIAD_DISPUTES.horizon?.aboutTitle ? (
+          <TriadDisputeBox dispute={TRIAD_DISPUTES.horizon} title={TRIAD_DISPUTES.horizon.aboutTitle} className="about-dispute" />
+        ) : null}
         <aside className="about-note">
           <h3 className="about-note__title">{tr('about.noteTitle')}</h3>
           <p>

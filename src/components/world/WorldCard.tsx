@@ -3,6 +3,8 @@ import type { LocalizedString, World } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
 import type { TriadAnchor } from '../../lib/chronicle-toc';
 import { GALLERY_PATH, UNKNOWN_PATH, mysteryAnchor, triadTypesOf } from '../../lib/triad-types';
+import { disputeFor, disputeTitle } from '../../lib/triad-disputes';
+import TriadDisputeBox from '../triads/TriadDisputeBox';
 import { themePath } from '../../lib/themes';
 import { useLocale } from '../../lib/locale-store';
 import FiveAxes from './FiveAxes';
@@ -169,6 +171,11 @@ export default function WorldCard({
                 <p className="wc-triad__text">{t(world.triad[key], locale)}</p>
               )}
               <TriadTypeLink worldId={world.id} kind={key} baseUrl={baseUrl} />
+              {(() => {
+                /* spor o zařazení „Proč ne …?“ u hraničního typu (dávka 7, 2026-12-18) */
+                const d = disputeFor(world.id, key === 'originalSin' ? 'sin' : key === 'centralDilemma' ? 'dilemma' : 'mystery');
+                return d ? <TriadDisputeBox dispute={d} title={disputeTitle(d, locale === 'en' ? 'en' : 'cs')} /> : null;
+              })()}
               {triadPeers?.[key]?.length ? (
                 <p className="wc-triad__peers">
                   {uiT('card.triadAlso', locale)}{' '}

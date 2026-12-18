@@ -56,6 +56,9 @@ type Props = {
   notes?: EssayNote[];
   /** Konec eseje Kam dál: další putování, kroniky světů a plavba (dávka A, 2026-12-09). */
   end?: { name: string; neighbours: TrailNeighbour[]; shelf: TrailShelfBook[]; voyage: TrailVoyageChart | null };
+  /** Vysvětlivky pro čtenáře, který hry nezná (dávka 7, 2026-12-18): věta pod Úvodem a krátká vysvětlivka
+      pod nadpisem ### každého světa (klíč = nadpis před dvojtečkou). Zapíná je čtenář, adresa `?nehrac=1`. */
+  newcomer?: { intro: string; sections: Record<string, string> };
 };
 
 /** Stabilní kotvy, na které odkazuje triáda na kartě světa. */
@@ -130,7 +133,7 @@ function heroImgProps(h: { ink?: string; inkLight?: string; mask?: string }, ext
   return { style: style as CSSProperties, className: cls || undefined };
 }
 
-export default function EssayPage({ base, markdown, title, kicker, tagline, worlds, trail, pending, hero, hero2, heroMore, heroLive, notes, end, edited }: Props) {
+export default function EssayPage({ base, markdown, title, kicker, tagline, worlds, trail, pending, hero, hero2, heroMore, heroLive, notes, end, edited, newcomer }: Props) {
   const locale = useLocale();
   const [mainMd, sourcesMd] = useMemo(
     () => (trail ? splitSources(markdown) : [markdown, '']),
@@ -149,6 +152,29 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
   const [active, setActive] = useState(toc[0]?.id ?? '');
   const proseRef = useRef<HTMLDivElement>(null);
   const [noteOpen, setNoteOpen] = useState<string | null>(null);
+  /* vysvětlivky pro nehráče: vypnuté, zapne je volba v hlavičce nebo `?nehrac=1` (odkaz z titulní strany) */
+  const [newOn, setNewOn] = useState(false);
+  useEffect(() => {
+    if (newcomer && new URLSearchParams(window.location.search).get('nehrac') === '1') setNewOn(true);
+  }, [newcomer]);
+  const toggleNew = () => {
+    const next = !newOn;
+    setNewOn(next);
+    try {
+      const url = new URL(window.location.href);
+      if (next) url.searchParams.set('nehrac', '1');
+      else url.searchParams.delete('nehrac');
+      window.history.replaceState(window.history.state, '', url);
+    } catch {
+      /* adresa zůstane */
+    }
+  };
+  const newNote = (text: string) => (
+    <aside className="essay-newcomer">
+      <span className="essay-newcomer__label">{uiT('essay.newcomerLabel', locale)}</span>
+      <p>{text}</p>
+    </aside>
+  );
   const noteByKey = useMemo(() => new Map((notes ?? []).map((n) => [n.key, n])), [notes]);
   useNotesFit(proseRef, notes);
 
@@ -235,18 +261,29 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
                 const text = textOf(children);
                 const id = anchorFor(text);
                 const kickerNo = toc.find((h) => h.id === id)?.kicker;
+                const intro = newOn && newcomer && text.trim() === 'Úvodem' ? newcomer.intro : '';
                 return (
-                  <h2 id={id} className="essay-chapter">
-                    {kickerNo ? <span className="essay-chapter__no">{kickerNo}</span> : null}
-                    {children}
-                  </h2>
+                  <>
+                    <h2 id={id} className="essay-chapter">
+                      {kickerNo ? <span className="essay-chapter__no">{kickerNo}</span> : null}
+                      {children}
+                    </h2>
+                    {intro ? newNote(intro) : null}
+                  </>
                 );
               },
-              h3: ({ children }) => (
-                <h3 id={anchorFor(textOf(children))} className="essay-subhead">
-                  {children}
-                </h3>
-              ),
+              h3: ({ children }) => {
+                const text = textOf(children);
+                const note = newOn && newcomer ? newcomer.sections[text.split(':')[0].trim()] : '';
+                return (
+                  <>
+                    <h3 id={anchorFor(text)} className="essay-subhead">
+                      {children}
+                    </h3>
+                    {note ? newNote(note) : null}
+                  </>
+                );
+              },
               a: ({ href = '', children }) => {
                 const internal = href.startsWith('/');
                 /* odkaz v rámci stránky (#kotva) zůstává ve stejném okně (dřív se otevíral v nové záložce) */
@@ -325,6 +362,14 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
             ) : null}
           </p>
         )}
+        {newcomer && !pending ? (
+          <p className="essay__newcomer">
+            <button type="button" className="essay__newcomer-btn" aria-pressed={newOn} onClick={toggleNew}>
+              <span className="essay__newcomer-sign" aria-hidden="true" />
+              {uiT(newOn ? 'essay.newcomerHide' : 'essay.newcomerShow', locale)}
+            </button>
+          </p>
+        ) : null}
       </header>
 
       {trail ? <TrailCast worlds={trail.worlds} base={base} locale={locale} /> : null}

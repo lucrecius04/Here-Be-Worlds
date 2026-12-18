@@ -180,7 +180,17 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           onRandom={openRandom}
           about={uiT('footer.aboutProject', locale)}
           aboutHref={withBase(base, '/o-atlasu/')}
-          newcomer={{ lead: uiT('home2.newcomerLead', locale), link: uiT('home2.newcomerLink', locale), href: withBase(base, '/putovani/') }}
+          newcomer={(() => {
+            /* otázka pro nehráče vede rovnou do eseje Kopie bez originálu se zapnutými vysvětlivkami (dávka 7, 2026-12-18) */
+            const copies = TRAILS.find((x) => x.id === 'copies');
+            const minutes = journeys.find((j) => j.id === 'copies')?.minutes;
+            return {
+              lead: uiT('home2.newcomerLead', locale),
+              link: uiT('home2.newcomerLink', locale),
+              href: withBase(base, `/putovani/${trailSlug('copies')}/?nehrac=1`),
+              essay: copies && minutes ? uiT('home2.newcomerEssay', locale).replace('{title}', uiT(copies.nameKey, locale)).replace('{n}', String(minutes)) : undefined,
+            };
+          })()}
         />
 
         {sea ? (
@@ -859,7 +869,7 @@ function Shelf({
 function IntroCover({
   title, lead, find, random, onRandom, about, aboutHref, todayLine, atlasHref, browse, newcomer,
 }: {
-  newcomer: { lead: string; link: string; href: string };
+  newcomer: { lead: string; link: string; href: string; essay?: string };
   todayLine: ReactNode;
   atlasHref: string;
   browse: string;
@@ -891,6 +901,7 @@ function IntroCover({
         {/* vstup pro čtenáře, který hry nezná (dávka 1 Gemini, 2026-12-16) */}
         <p className="hp-cover__newcomer">
           {newcomer.lead} <a href={newcomer.href}>{newcomer.link}</a>
+          {newcomer.essay ? <span className="hp-cover__newcomer-essay">{newcomer.essay}</span> : null}
         </p>
         {todayLine}
       </div>

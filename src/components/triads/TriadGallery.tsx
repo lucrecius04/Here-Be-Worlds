@@ -9,6 +9,8 @@ import MysterySection, { MYSTERIES_ID } from './MysterySection';
 import PairMap, { PAIRS_ID } from './PairMap';
 import TriadSheet from './TriadSheet';
 import { SectionMark } from './glyphs';
+import { disputeFor, disputeTitle } from '../../lib/triad-disputes';
+import TriadDisputeBox from './TriadDisputeBox';
 import { AlsoBox, AlsoMain, AlsoReach, Gallery, IllustrationTone, TriadFigure, TypeHead, TypeClose, TypeIllustration, WorldLink, WorldsLabel, typeAnchor, type GalleryCtx } from './parts';
 import type { TrailImage } from '../../lib/trail-images';
 import { hueVars, type GalleryLegend, type TriadChapter, type TriadWorld, type TypeFacts } from './shared';
@@ -324,6 +326,11 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
                             <p className="tg-entry__also">
                               <AlsoMain part={s.part} main={WORLD_TRIAD_TYPES[w.id][s.part]} />
                             </p>
+                            {(() => {
+                              /* proč tu svět stojí jen hraničně (dávka 7, 2026-12-18) */
+                              const d = disputeFor(w.id, s.part);
+                              return d && d.alsoId === type.id ? <TriadDisputeBox dispute={d} title={disputeTitle(d, locale === 'en' ? 'en' : 'cs')} /> : null;
+                            })()}
                           </li>
                         ))}
                       </AlsoBox>

@@ -4120,3 +4120,11 @@ html[data-theme='dark'] .hp-today .hp-mystery__days {
   font-size: 14px;
   color: var(--color-ink-muted);
 }
+
+/* Dávka 7 (2026-12-18): pod otázkou pro nehráče název eseje a doba čtení, drobně */
+.hp-cover__newcomer-essay {
+  display: block;
+  margin-top: 0.2rem;
+  font: italic 400 0.875rem/1.4 var(--font-text);
+  color: rgb(244 242 238 / 0.6);
+}

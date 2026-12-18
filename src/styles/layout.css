@@ -1922,3 +1922,93 @@ a:focus-visible > .ship-mark {
 @media print {
   .roving-tip { display: none; }
 }
+
+/* ---------- Spor o zařazení „Proč ne …?“ (dávka 7, 2026-12-18) ----------
+   Rozbalovací řádek pod polem triády na stránce světa, u hraničního případu v Galerii triád a na O atlasu.
+   Nadpis jako knižní odkaz s plusem v kroužku, text textovým písmem s tušovou linkou vlevo. */
+.triad-dispute {
+  margin: 0.6rem 0 0;
+}
+
+.triad-dispute > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+  font: italic 400 1rem/1.35 var(--font-display);
+  color: var(--color-book-link, var(--color-accent));
+}
+
+.triad-dispute > summary::-webkit-details-marker {
+  display: none;
+}
+
+.triad-dispute > summary:hover,
+.triad-dispute > summary:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold-ink);
+  text-underline-offset: 0.2em;
+}
+
+.triad-dispute__sign {
+  position: relative;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.triad-dispute__sign::before,
+.triad-dispute__sign::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.45rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+}
+
+.triad-dispute__sign::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.triad-dispute[open] .triad-dispute__sign::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.triad-dispute__body {
+  margin: 0.6rem 0 0.2rem;
+  padding: 0.1rem 0 0.1rem 0.95rem;
+  border-left: 2px solid var(--color-ink);
+  max-width: 42rem;
+}
+
+.triad-dispute__body p {
+  margin: 0 0 0.6rem;
+  font: 400 0.9375rem/1.55 var(--font-text);
+  color: var(--color-ink);
+}
+
+.triad-dispute__body p:last-child {
+  margin-bottom: 0;
+}
+
+.is-night .triad-dispute > summary {
+  color: #f4f2ee;
+}
+
+.is-night .triad-dispute__body {
+  border-left-color: var(--mark-glow, #c9a24a);
+}
+
+/* list světa A4 zůstává na jednu stranu */
+@media print {
+  .wc-triad .triad-dispute {
+    display: none;
+  }
+}

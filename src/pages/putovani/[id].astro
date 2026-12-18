@@ -2,6 +2,7 @@
 import { lastEdited, formatEditedCs } from '../../lib/revisions';
 import { existsSync } from 'node:fs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import newcomerNotes from '../../../data/meta/newcomer-notes.json';
 import EssayPage from '../../components/essay/EssayPage';
 import { trailBySlug } from '../../lib/trails';
 import { uiT } from '../../lib/i18n';
@@ -77,5 +78,6 @@ const pendingMarkdown = [
     heroLive
     notes={notes}
     end={end}
+    newcomer={essay ? (newcomerNotes as unknown as Record<string, { intro: string; sections: Record<string, string> }>)[id] : undefined}
   />
 </BaseLayout>

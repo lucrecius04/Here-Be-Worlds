@@ -1,0 +1,14 @@
+{
+  "_note": "Vysvětlivky pro čtenáře, který hry nezná (dávka 7 Gemini, 2026-12-18; Gemini napsal, Claude ověřil a upravil). Klíč = slug eseje; sections podle začátku nadpisu ### před dvojtečkou.",
+  "kopie-bez-originalu": {
+    "intro": "Představ si, že si ráno v kuchyni nalévá kávu někdo s tvou tváří a klidně ti převypráví, co se ti v noci zdálo.",
+    "sections": {
+      "Mass Effect": "Ve hře jsi velitel Shepard, kterého po smrti znovu složili z ostatků. Na lodi s tebou létá EDI, původně jen její software, a Legion, jeden Geth ze sítě strojových dělníků. Kdy dostane síť vlastní hlas? A je opravený velitel pořád týž člověk?",
+      "Halo": "Ve zbroji supervojáka Master Chiefa jsi kdysi unesené dítě a v přilbě nosíš umělou inteligenci Cortanu. Obě kopie má na svědomí vědkyně Halseyová. Klon v postýlce měl jen oklamat rodiče, Cortanu stvořila ze skenu vlastního naklonovaného mozku. Co z předlohy v nové mysli přežilo?",
+      "Fallout": "Po dvou staletích v kryospánku vyjdeš do trosek Bostonu hledat uneseného syna a narazíš na syntetiky, umělé lidi, které na ulici nerozeznáš od živých. Podzemní Institut je vyrábí jako otroky, Bratrstvo oceli je chce vyhladit a Železnice osvobodit. Ke komu se přidáš, je na tobě.",
+      "Horizon": "Vědkyně Elisabet Sobecková je tisíc let mrtvá, jenže lovkyně Aloy, za kterou hraješ, je její genetická kopie. Později potká Betu, druhou kopii, vychovanou docela jinak. Tady se hodí Parfitův vztah R z teleportéru v úvodu, tedy návaznost vzpomínek a záměrů. Aloy si musí ujasnit, nakolik má mrtvý originál určovat její život.",
+      "Deus Ex": "Agenti JC a Paul Dentonovi vznikli jako klony na zakázku, ale jsou to dva samostatní lidé a ty vedeš mladšího JC. Umělé inteligence tu mají vlastní příběh ve dvou krocích. Daedalus a Icarus nejdřív splynou v jediného Helia a teprve potom Helios nabídne spojení i JC.",
+      "Cyberpunk 2077": "V hlavě žoldnéře V, za kterého bojuješ o přežití, sedí nezvaný spolubydlící, digitální kopie mrtvého rockového teroristy Johnnyho. Pořídil ji program Duševrah a výsledný záznam se jmenuje Engram. Takové záznamy firma skladuje v úložišti Mikoshi a do lebky ti Johnnyho nastěhoval čip jménem Relikvie."
+    }
+  }
+}
