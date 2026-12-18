@@ -1894,3 +1894,32 @@ a:focus-visible > .ship-mark {
   padding: 1rem 1.25rem calc(1.15rem + env(safe-area-inset-bottom));
 }
 @media print { .concept-sheet { display: none; } }
+
+/* Nápověda ke grafům s šipkami (use-roving.ts, audit Astra X-202): jednou za návštěvu dole na obrazovce */
+.roving-tip {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 120;
+  transform: translate(-50%, 0.5rem);
+  max-width: calc(100vw - 2rem);
+  padding: 0.55rem 0.95rem;
+  background: var(--color-night);
+  color: var(--color-night-ink);
+  border-top: 2px solid var(--color-night-kicker);
+  font-family: var(--font-label);
+  font-size: 0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.roving-tip.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .roving-tip { transition: none; }
+}
+@media print {
+  .roving-tip { display: none; }
+}

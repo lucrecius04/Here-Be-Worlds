@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { t, uiT } from '../../lib/i18n';
 import { useDialogFocus } from '../../lib/use-dialog-focus';
+import { useMediaQuery } from '../../lib/page-flow';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { MYSTERY_HOLDERS, MYSTERY_SUBTYPES, WORLD_TRIAD_TYPES, alsoOf, type TriadPart } from '../../lib/triad-types';
@@ -26,6 +27,8 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
      Na počítači je panel nemodální (stránka pod ním dál žije), na telefonu je to list přes stránku a tabulátor
      zůstane v něm. */
   useDialogFocus(panel, true, { onEscape: onClose, trap: () => window.matchMedia('(max-width: 720px)').matches });
+  // na telefonu list zakryje stránku a je modální i pro čtečky; na počítači stránka pod ním žije (audit Astra X-201)
+  const modal = useMediaQuery('(max-width: 720px)');
   useEffect(() => {
     panel.current?.focus({ preventScroll: true });
     if (body.current) body.current.scrollTop = 0;
@@ -66,6 +69,7 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
         ref={panel}
         className="ts-panel"
         role="dialog"
+        aria-modal={modal ? true : undefined}
         aria-label={uiT('triads.sheetLabel', locale).replace('{name}', t(world.title, locale))}
         tabIndex={-1}
         style={hueVars(world.accent)}

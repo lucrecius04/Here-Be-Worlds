@@ -19,7 +19,7 @@ const TOPICS: { id: Topic; label: string; ph: string; tip: string; slug: string 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Errors = { email?: string; message?: string };
-type Status = 'idle' | 'sending' | 'sent' | 'error';
+type Status = 'idle' | 'sending' | 'sent' | 'error' | 'unsure';
 
 export default function ContactPage({ base, worldNames }: Props) {
   const locale = useLocale();
@@ -84,22 +84,30 @@ export default function ContactPage({ base, worldNames }: Props) {
       data.set('replyto', email);
       data.delete('topicChoice');
       setStatus('sending');
+      // úspěch jen s výslovným potvrzením služby; jinak text zůstane a čtenář může zkusit znovu (audit Astra O-103).
+      // Časový limit platí až do přečtení odpovědi, ne jen do příchodu hlaviček (audit Astra O-201).
+      const abort = new AbortController();
+      const timer = window.setTimeout(() => abort.abort(), 20000);
+      let reached = false;
       try {
-        // úspěch jen s výslovným potvrzením služby; jinak text zůstane a čtenář může zkusit znovu (audit Astra O-103)
-        const abort = new AbortController();
-        const timer = window.setTimeout(() => abort.abort(), 20000);
         const res = await fetch(CONTACT_ENDPOINT, {
           method: 'POST',
           body: data,
           headers: { Accept: 'application/json' },
           signal: abort.signal,
-        }).finally(() => window.clearTimeout(timer));
+        });
+        reached = true;
         if (!res.ok) throw new Error(String(res.status));
-        const body = (await res.json().catch(() => null)) as { success?: boolean } | null;
+        // čtení těla hlídá tentýž limit; zrušení požadavku ho přeruší i tam, kde prohlížeč proud sám nezavře
+        const stop = new Promise<never>((_, reject) => abort.signal.addEventListener('abort', () => reject(new Error('timeout'))));
+        const body = (await Promise.race([res.json().catch(() => null), stop])) as { success?: boolean } | null;
         if (body?.success !== true) throw new Error('rejected');
       } catch {
-        setStatus('error');
+        // služba odpověděla, ale potvrzení nedorazilo: zpráva už mohla odejít
+        setStatus(reached && abort.signal.aborted ? 'unsure' : 'error');
         return;
+      } finally {
+        window.clearTimeout(timer);
       }
     }
     setSentTo(email);
@@ -236,11 +244,13 @@ export default function ContactPage({ base, worldNames }: Props) {
                 <button className="contact-form__submit" type="submit" disabled={!ready || !CONTACT_LIVE || status === 'sending'}>
                   {status === 'sending' ? tr('sending') : tr('submit')}
                 </button>
-                <p className="contact-form__privacy">{tr('privacy')}</p>
+                <p className="contact-form__privacy">
+                  {tr('privacy')} {CONTACT_LIVE ? tr('delivery') : null}
+                </p>
               </div>
-              {status === 'error' ? (
+              {status === 'error' || status === 'unsure' ? (
                 <p className="contact-form__fail" role="alert">
-                  {tr('errSend')}
+                  {tr(status === 'unsure' ? 'errUnsure' : 'errSend')}
                 </p>
               ) : null}
             </form>

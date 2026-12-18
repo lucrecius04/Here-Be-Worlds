@@ -416,8 +416,16 @@ export default function WorldPageShell({
     const query = isViewMode(view) && view !== 'card' ? `?view=${view}` : '';
     let anchor = '';
     if (query && view !== 'journeys') {
-      const current = document.querySelector<HTMLAnchorElement>('a[aria-current="location"][href^="#"]');
-      anchor = current?.getAttribute('href') ?? window.location.hash;
+      /* přesný cíl, se kterým čtenář přišel (třeba heslo Faktografie), má přednost, dokud je ještě
+         na obrazovce; jinak kapitola, kterou čtenář právě čte (audit Astra S-201) */
+      const entry = hashTarget ? document.getElementById(hashTarget) : null;
+      const box = entry?.getBoundingClientRect();
+      if (entry && box && box.bottom > 0 && box.top < window.innerHeight) {
+        anchor = `#${encodeURIComponent(hashTarget!)}`;
+      } else {
+        const current = document.querySelector<HTMLAnchorElement>('a[aria-current="location"][href^="#"]');
+        anchor = current?.getAttribute('href') ?? window.location.hash;
+      }
     }
     return window.location.origin + window.location.pathname + query + anchor;
   };
@@ -540,7 +548,8 @@ export default function WorldPageShell({
               role="tablist"
               onKeyDown={(e) => {
                 const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
-                if (!keys.includes(e.key)) return;
+                // Alt, Ctrl a Meta patří prohlížeči: Alt+šipka je Zpět a Vpřed (audit Astra S-202)
+                if (!keys.includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
                 const list = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
                 const at = list.indexOf(document.activeElement as HTMLButtonElement);
                 if (at < 0) return;

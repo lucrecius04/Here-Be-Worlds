@@ -44,6 +44,25 @@ export function writeCompareQuery(ids: string[]): void {
   url.searchParams.delete('worlds');
   if (cleaned.length === 0) url.searchParams.delete('w');
   else url.searchParams.set('w', cleaned.join(','));
+  // vybraná dvojice trojice platí jen pro světy, které ve výběru zůstaly
+  const pair = parseComparePair(url.search, new Set(cleaned));
+  if (!pair || cleaned.length < 3) url.searchParams.delete('pair');
+  history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+}
+
+/* Vybraná dvojice u srovnání tří světů je v adrese jako ?pair=a,b, aby ji sdílený odkaz otevřel stejně
+   (audit Astra C-201). Neplatná dvojice (svět mimo výběr, dvakrát týž svět) se nečte. */
+export function parseComparePair(search: string, selected: Set<string>): [string, string] | null {
+  const raw = new URLSearchParams(search).get('pair') ?? '';
+  const [a, b] = raw.split(',').map((id) => id.trim());
+  if (!a || !b || a === b || !selected.has(a) || !selected.has(b)) return null;
+  return [a, b];
+}
+
+export function writeComparePair(pair: [string, string] | null): void {
+  const url = new URL(window.location.href);
+  if (pair) url.searchParams.set('pair', pair.join(','));
+  else url.searchParams.delete('pair');
   history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
 }
 

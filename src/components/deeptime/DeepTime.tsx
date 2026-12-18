@@ -611,6 +611,9 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
               const cracks = bounds.filter((b) => b > frameEnd + 0.5);
               const heights = laterHeights(w.later.map((l) => l.after), g.lz, g.ring);
               const marks: PartMark[] = [
+                // mýtické události ukazuje stejný popisek jako díly; vnořený <title> by čtečce přidal text
+                // do jména sloupce (audit Astra H-101)
+                ...myths.map((e, i) => markOf(`m${i}`, mythY(i), e, false)),
                 ...w.parts.map((p, i) => markOf(`p${i}`, p.ago > 0 ? Y(p.ago) : g.top, p.e, false)),
                 ...w.later.map((l, i) => markOf(`l${i}`, g.top - heights[i], l.e, true)),
               ];
@@ -714,10 +717,8 @@ export default function DeepTime({ base, worlds, chapters, now }: Props) {
                       y2={myths.length ? mythY(0) - 4 : g.top + MYTH_TOP - 4}
                     />
                   ) : null}
-                  {myths.map((e, i) => (
-                    <circle key={`m${i}`} className="dt-myth" cx={g.col / 2} cy={mythY(i)} r={compact ? 2.2 : 3.4}>
-                      <title>{e.text}</title>
-                    </circle>
+                  {myths.map((_e, i) => (
+                    <circle key={`m${i}`} className="dt-myth" cx={g.col / 2} cy={mythY(i)} r={(compact ? 2.2 : 3.4) + (tipKeys.includes(`m${i}`) ? 1 : 0)} />
                   ))}
                   {/* cyklus */}
                   {w.deep.cycle ? (

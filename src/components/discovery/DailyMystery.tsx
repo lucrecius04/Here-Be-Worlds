@@ -13,6 +13,8 @@ type Props = {
   locale: Locale;
   base: string;
   today: Date;
+  /** Hádanka dne sestavení z HTML; prohlížeč ji podle svého data ověří a případně vymění. */
+  initial?: Riddle | null;
 };
 
 const STORAGE_KEY = 'hbw_mystery';
@@ -91,9 +93,9 @@ async function riddleFor(base: string, counts: RiddleCounts, date: Date, avoid: 
 const hue = (accent: { light: string; dark: string }) =>
   ({ '--hm-hue-l': accent.light, '--hm-hue-d': accent.dark }) as CSSProperties;
 
-export default function DailyMystery({ catalog, counts, locale, base, today }: Props) {
+export default function DailyMystery({ catalog, counts, locale, base, today, initial = null }: Props) {
   const [offset, setOffset] = useState(0);
-  const [riddle, setRiddle] = useState<Riddle | null>(null);
+  const [riddle, setRiddle] = useState<Riddle | null>(initial);
   const [failed, setFailed] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [week, setWeek] = useState<(boolean | null)[]>([]);

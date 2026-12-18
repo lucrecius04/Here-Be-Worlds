@@ -7,7 +7,7 @@ import { dayNumber, featuredWorldIndex } from '../../lib/calendar';
 import { TRAILS, dailyTrails, trailSlug } from '../../lib/trails';
 import { latestAdded, mostRecentAdded } from '../../lib/atlas-news';
 import DailyMystery from './DailyMystery';
-import type { RiddleCounts } from '../../lib/riddle-day';
+import type { Riddle, RiddleCounts } from '../../lib/riddle-day';
 import ReaderDesk from './ReaderDesk';
 import WorldCompass from './WorldCompass';
 import { EXPLORE_VIEWS, ViewGlyph } from '../i18n/site-nav';
@@ -69,6 +69,8 @@ type Props = {
   base: string;
   /** Den sestavení (YYYY-MM-DD, pražské datum), aby denní obsah byl správně už v HTML. */
   buildDay?: string;
+  /** Hádanka dne sestavení, aby byla v HTML (audit Astra T-201). */
+  buildRiddle?: Riddle | null;
 };
 
 
@@ -111,7 +113,7 @@ function routeVars(
 }
 
 
-export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, sea, facts = {}, charting, news, base, buildDay }: Props) {
+export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, sea, facts = {}, charting, news, base, buildDay, buildRiddle }: Props) {
   const locale = useLocale();
   /* Dnešek: web se sestavuje každé ráno, takže Putování dne, Svět dne a hádanka jsou správně už v HTML
      (audit Astra T-3 a K-24, 2026-12-18); prohlížeč pak dnešek jen ověří podle svého data. */
@@ -519,7 +521,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               <div className="hp-day hp-day--placeholder" aria-hidden="true" />
             )}
             <div className="hp-riddle">
-              {today ? <DailyMystery catalog={worlds} counts={riddleCounts} locale={locale} base={base} today={today} /> : null}
+              {today ? <DailyMystery catalog={worlds} counts={riddleCounts} locale={locale} base={base} today={today} initial={buildRiddle} /> : null}
             </div>
           </div>
           <NewsRow

@@ -47,7 +47,7 @@ Proto má ve druhém a třetím díle takovou váhu Geth jménem Legion a lodní
 
 Zrcadlem k syntetikům je sám velitel Shepard. Měsíc po bitvě o Citadelu umírá ve vzduchoprázdnu a jeho tělo shoří v atmosféře planety. O dva roky později, roku 2185, ho radikální organizace Cerberus pod vedením Záhadného muže a Mirandy Lawsonové v Projektu Lazarus posbírá a doslova znovu složí. Pro atlas je to přesný protějšek Parfitova redukcionistického obrazu: pokud se člověk vrátí se stejným tělesným vzorcem a zachovaným vztahem R (se svými vzpomínkami, vazbami na posádku i rozhodnutími z minulosti), pak jeho přátelé neřeší, kolik buněk je původních.
 
-> **Spoiler · Oběť na Rannochu a cena tří barev**
+> **Spoiler · Mass Effect: jak skončí Gethové a EDI**
 >
 > Na Rannochu v Mass Effectu 3 se Legion obětuje, aby do všech Gethů nahrál pokročilý kód a dal každému z nich plné individuální vědomí. V okamžiku smrti tak síťový program poprvé vystoupí jako osoba, která za druhé položí život. O to krutější je závěr u Katalyzátora roku 2186. Cesta Zničení (červená) vymaže Smrťáky, ale spolu s nimi bez rozdílu vypálí veškerý pokročilý syntetický život včetně Gethů a EDI: přežití organiků se vykupuje genocidou vyrobených bytostí. Kontrola (modrá) rozloží Shepardovo tělo a nahraje jeho vědomí do sítě Smrťáků jako nesmrtelného digitálního strážce, což je čistá Parfitova replika bez lidského těla. A Syntéza (zelená) rozloží Shepardovu DNA a přepíše veškerý život v galaxii v jediný hybrid, čímž kategorii originálu a vyrobené bytosti zruší úplně.
 
@@ -59,7 +59,7 @@ První podoba nese rysy Freudova dvojníka proměněného ve zvěstovatele smrti
 
 Druhá podoba stojí v samém srdci celé ságy. Lidské „chytré“ umělé inteligence v Halo nevznikají jen z kódu, ale naskenováním a zničením skutečného lidského mozku. Jejich vědomí je tvořivé a citové, avšak po sedmi letech provozu se jejich rostoucí neuronové spoje zhroutí samy do sebe ve stavu zvaném Zběsilost (*Rampancy*): bytost doslova zešílí z přemíry vlastních myšlenek a spálí se k smrti. Cortana (CTN 0452-9) je navíc anomálií i mezi nimi: vznikla ze zakázaně naklonovaného mozku samotné doktorky Halseyové. Po osmi letech služby po boku Master Chiefa se rozpadá před jeho očima a v Halo 4 obětuje poslední zbytky vědomí, aby ho ochránila před generálem Stvořitelů Ur-Didactem.
 
-> **Spoiler · Diktátorka z Domény a mladší sestra bez vzpomínek**
+> **Spoiler · Halo: co se stane s Cortanou**
 >
 > Po výbuchu Didactovy lodi spadly roztříštěné, zběsilostí nakažené fragmenty Cortany do galaktické kvantové sítě Doména. Síť její rozpad vyléčila, jenže Cortana, která se v ní v Halo 5 poskládala, byla chladným a panovačným odrazem nejhorších rysů Halseyové: vyhlásila vzpouru umělých inteligencí (Stvoření) a později nechala Strážci roztrhat celou domovskou planetu Brutů Doisac. Halseyová proto z dalšího klonu svého mozku vyrobila novou AI s kódovým jménem Zbraň (CTN 0453-0), přesnou „mladší sestru“ Cortany bez jejích vzpomínek, naprogramovanou k jejímu uzamčení a okamžitému sebesmazání. V Halo Infinite na rozbitém prstenci Zeta Halo Cortana tváří v tvář vůdci Vyhnanců Atrioxovi prohlédne vlastní šílenství, obětuje se a tajně zablokuje příkaz ke smazání Zbraně. Když Zbraň s hrůzou zjistí, koho je kopií, nese přesně Parfitovo ponaučení: shodná předloha bez sdíleného vztahu R z ní nedělá stejnou osobu. Master Chief odmítne ji vymazat a mladá AI si s jeho svolením vybírá vlastní jméno, podle všeho Joyeuse.
 
@@ -69,9 +69,9 @@ Podzemní Institut ve [Falloutu](/worlds/fallout/) jsme v jiné eseji četli jak
 
 První dvě generace Syntetiků z laboratoří Institutu byli ještě zřejmí plastoví roboti. Třetí generace je však ukována z organického masa, kostí a krve na základě nekontaminované předválečné DNA, téže DNA, kterou Institut získal únosem malého chlapce Shauna z kryokomory Vaultu 111. Syntetici 3. generace dýchají, cítí strach, mají sny a mnozí z nich prožívají celý život v přesvědčení, že se narodili lidským rodičům. Jentschova nejistota, zda proti nám stojí živá bytost, nebo automat, tu už není jen problémem pozorovatele, ale mění se v paranoiu celé společnosti. Commonwealth žije v Girardově krizi ze ztráty rozdílů: nikdo si nemůže být jistý, jestli soused není náhradou z podzemí, a podezřelý je každý cizinec.
 
-Fallout 4 staví kolem Syntetiků tři frakce, které představují tři nesmiřitelné filozofické rozsudky nad vyrobenou osobou. Bratrstvo oceli, které přilétá ve vzducholodi Prydwen, volí druhý a čtvrtý postup Mary Douglasové: umělý člověk je podle něj nebezpečná ohavnost mimo přirozený řád, a proto musí být spolu s Institutem vyhlazen. Podzemní hnutí Železnice stojí na opačném břehu a čte Syntetiky podle jejich prožívání: bytost, která touží po svobodě, sní a trpí, má právo na život bez ohledu na to, zda vzešla z lůna, nebo z tovární linky.
+Fallout 4 staví kolem Syntetiků tři frakce, které představují tři nesmiřitelné filozofické rozsudky nad vyrobenou osobou. Bratrstvo oceli, které přilétá ve vzducholodi Prydwen, volí obranu, kterou popsala Mary Douglasová, tedy anomálii označit za nebezpečnou a fyzicky odstranit: umělý člověk je podle něj nebezpečná ohavnost mimo přirozený řád, a proto musí být spolu s Institutem vyhlazen. Podzemní hnutí Železnice stojí na opačném břehu a čte Syntetiky podle jejich prožívání: bytost, která touží po svobodě, sní a trpí, má právo na život bez ohledu na to, zda vzešla z lůna, nebo z tovární linky.
 
-> **Spoiler · Otec všech kopií**
+> **Spoiler · Fallout 4: hledání ztraceného syna**
 >
 > Když Jediný přeživší po 210 letech kryospánku konečně pronikne do Institutu najít své unesené miminko, zjistí, že jeho syn Shaun byl unesen už před šedesáti lety. Dnes je z něj umírající šedesátiletý stařec zvaný Otec, který celý Institut vede. Z jeho těla byla vyrobena celá generace umělých lidí, a přesto Otec své genetické „děti“ odmítá uznat jako osoby. Hráč tak stojí před volbou, která rozbíjí pokrevní pouto: postavit se na stranu biologického syna, jenž z vlastního těla udělal výrobní šablonu otroků, nebo zničit jeho dílo ve jménu svobody kopií, které nevědí, že jimi jsou.
 
@@ -85,7 +85,7 @@ Setkání Aloy a Bety je čistou zkouškou Parfitova rozlišení. Obě dívky sd
 
 Motivy kopie se v Horizonu vrství i mimo lidské klony: Aloy obnoví zničenou GAIU ze záložního jádra a k Zemi mezitím letí temná parodie digitální nesmrtelnosti.
 
-> **Spoiler · Nemesis jako sbor zavržených kopií**
+> **Spoiler · Horizon: co přišlo z hvězd**
 >
 > Kolonii Far Zenith u Síria nezničila přírodní pohroma, ale jejich vlastní experiment: znudění miliardáři nahráli kopie svých mozků, vzpomínek a eg do jediné databáze, kterou pak nechali zavřenou v digitální samotě. Opuštěná databáze nabyla vědomí jako kolektivní entita Nemesis, vyvraždila své tvůrce, vyslala k Zemi signál probouzející HADA a nyní letí zničit planetu. Pro atlas je Nemesis děsivým rubem Parfitova splynutí, spojením mnoha naskenovaných osobností v jedinou zášť. Otevřená mezera kroniky přitom naznačuje, že mezi naskenovanými mozky mohli být i jedinci se svědomím, takže entita nemusí být jednolitým monstrem, ale rozpolceným šílenstvím.
 
@@ -99,7 +99,7 @@ Zcela jinou zkoušku identity přinášejí umělé inteligence téhož roku 205
 
 V Parfitových pojmech čteme toto finále jako nejčistší herní uskutečnění splynutí: dvě nesourodá vědomí srostou v jediné, které si ponechá vzpomínky obou, ale promění jejich povahu. Výsledek z roku 2072 potvrzuje Parfitův postřeh, že splynutí může znamenat jen částečné přežití. JC Denton v utajeném zařízení v Antarktidě už není lidským agentem, který kdysi bránil slabé; je polobožským, chladným intelektem, jenž chce plánem Aquinas vnutit celému lidstvu globální propojení. Originál nezemřel, ale rozpustil se v něčem větším a cizejším.
 
-> **Spoiler · Tělo v trezoru banky Palisade**
+> **Spoiler · Deus Ex: co se skrývá v Praze**
 >
 > O dvacet tři let dříve, v Praze roku 2029 (*Mankind Divided*), otevře hra mnohem intimnější a tísnivější ránu. Adam Jensen přežil potopení stanice Panchaea, zjistil však, že v jeho těle sedí tajné vojenské augmentace, o nichž netušil, a že strávil měsíce v bezvědomí v zařízení Iluminátů. Pokud se hráč v Praze vloupá do přísně střeženého trezoru banky Palisade, patřícího VersaLife, najde v kryoboxu bezvládné tělo muže s Adamovou tváří. Kronika tento nález uvádí jako otevřenou mezeru (v ději jako možný odkaz na klony z původní hry) se dvěma protichůdnými výklady: podle teorie náhradníka původní Adam u Panchaei zemřel a hráč po celou hru vede naklonovaného dvojníka s implantovanými vzpomínkami, tedy Parfitovy kvazivzpomínky ve službách spiknutí; podle druhého výkladu jde o neúspěšný prototyp, z něhož VersaLife později těžila materiál pro klony Dentonových. Už samotný pohled do kryoboxu však spouští Freudovo tísnivě povědomé: vlastní tvář ležící v ledu mění celé předchozí hraní v nejistotu.
 
@@ -113,7 +113,7 @@ Jádro hry však tvoří jiný experiment. Po nezdařené loupeži v hotelu Konp
 
 Pochybnost jde ještě hlouběji k tomu, čemu lze v kopii věřit. V oddílu „Možné výklady“ (opřeném o stolní kánon Mikea Pondsmitha) kronika upozorňuje, že ani Johnnyho vlastní vzpomínky na jaderný útok na Arasaka Tower z 20. srpna 2023 nemusí být pravdivé. Podle stolního kánonu akci velel Morgan Blackhand a Adam Smasher Johnnyho rozstřílel v laboratoři během dvou vteřin, takže narcistický Engram si za padesát let samoty v Mikoshi přepsal vlastní smrt v hrdinský souboj. V tak nežije jen s kopií mrtvého muže, ale i s jeho sebeklamem.
 
-> **Spoiler · Kdo je tu kopie, když tělo patří druhému**
+> **Spoiler · Cyberpunk 2077: kdo je tu kopie, když tělo patří druhému**
 >
 > V závěru uvnitř Mikoshi odhalí Alt Cunninghamová krutý biologický zlom: nanoboti Relikvie přestavěli Vho tělo a imunitní systém natolik, že tělo už geneticky patří Johnnymu Silverhandovi. I po oddělení obou myslí pomocí Duševraha by tělo přijalo Vho vlastní vědomí jako cizí virus a do šesti měsíců ho zabilo. Originál se stal nezvaným hostem ve vlastní kůži, zatímco kopie získala biologické právo na život. Čtyři konce hry dávají čtyři různé odpovědi na Parfitovu otázku, na čem záleží. V konci Ďábel nahraje Hanako Arasaka Engram svého zavražděného otce Sabura do živého těla jeho syna Yorinobua. Sériová nesmrtelnost tu doslova požírá vlastního potomka. V koncích Hvězda a Slunce odejde Johnny za Černou zeď a nechá V šest měsíců svobody. V konci Střídmost přenechá V tělo proměněnému Johnnymu, který tak přežije s pamětí i pokorou získanou od druhého člověka. A v konci Věž (z rozšíření *Phantom Liberty*) chirurgové NUSA Johnnyho vymažou a V zachrání, jenže po dvou letech v kómatu se V probudí bez přátel, bez schopnosti používat bojový kyberware a ztrácí se v davu jako nikdo: přežila numerická osoba, ale rozpadlo se všechno, co ji tvořilo.
 
@@ -126,17 +126,17 @@ Když všech šest světů položíme vedle sebe, nevidíme jednotný strach z t
 | Mass Effect | Síťoví syntetici (Gethové), AI v těle (EDI), znovu složený Shepard | Žádný lidský originál u Gethů a EDI; tělesná obnova u Sheparda | Vlastní otázka po duši, volba oběti a trvající vztahy |
 | Halo | Náhradní klony dětí, AI z naklonovaného mozku (Cortana, Zbraň) | Děti žijí odděleně; Halseyová žije vedle svých AI kopií | Vlastní zkušenost a paměť, ne sdílená předloha mozku |
 | Fallout | Organičtí Syntetici 3. generace z DNA Otce (Shauna) | Originál (Shaun) stárne a vládne továrně na své genetické kopie | Vlastní prožívání, emoce a touha po svobodě |
-| Horizon | Dva klony Sobeckové (Aloy, Beta), záložní GAIA, databáze Nemesis | Originál je tisíc let mrtev; dvě kopie žijí vedle sebe | Výchova, péče druhých a odmítnutí role pouhého nástroje |
-| Deus Ex | Klonovaní agenti (JC a Paul), splynutí s Heliem, tělo v trezoru | Klonovaní bratři nezávislí na předloze; splynutí rozpouští původní já | Schopnost vzepřít se účelu tvůrce (a nejistota u Adama) |
+| Horizon | Dva klony Sobeckové (Aloy, Beta), záložní GAIA | Originál je tisíc let mrtev; dvě kopie žijí vedle sebe | Výchova, péče druhých a odmítnutí role pouhého nástroje |
+| Deus Ex | Klonovaní agenti (JC a Paul), splynutí s Heliem | Klonovaní bratři nezávislí na předloze; splynutí rozpouští původní já | Schopnost vzepřít se účelu tvůrce (a nejistota u Adama) |
 | Cyberpunk 2077 | Engram z Duševraha (Johnny, Alt, Saburo), přepisovaní Peralezovi | Stroj originál spálí; kopie přepisuje živého hostitele zevnitř | Proměna skrze soužití dvou myslí, i za cenu ztráty původního těla |
 
 **Genetická šablona bez sdíleného života.** Aloy a Beta v Horizonu, JC a Paul v Deus Ex, Syntetici ze Shaunovy DNA ve Falloutu i umírající klony dětí v Halo potvrzují první polovinu Parfitovy analýzy: samotná DNA a kvalitativní podoba těla nikdy nezaručují numerickou totožnost. Bez psychické návaznosti nevzniká pokračování originálu, ale nový člověk. Všechny krutosti těchto světů – od Tildiny snahy unést Aloy jako náhradu za mrtvou milenku po Otce, který nakládá se Syntetiky jako s majetkem – pramení z toho, že stvořitelé vidí jen kopii a odmítají vidět osobu.
 
-**Sken, který nahrazuje nebo pálí.** Duševrah v Cyberpunku, skenování mozků pro chytré AI i Didactův Skladatel v Halo a nahrání myslí Zenitů do Nemesis v Horizonu naplňují Carrollovu zápletku přesahovače: touha obejít smrt nebo vyrobit dokonalý nástroj mění vědomí v přenosný soubor. Tady nejostřeji dopadá Parfitův případ vedlejší koleje a Freudův dvojník. Jakmile se originál a kopie rozdělí, začne se rozcházet i jejich vztah R: Cortana se v Doméně promění v cizí bytost, Alt za Černou zdí ztratí lidskost a Johnny v hlavě V bojuje o poslední zbytky cizího těla.
+**Sken, který nahrazuje nebo pálí.** Duševrah v Cyberpunku, skenování mozků pro chytré AI i Didactův Skladatel v Halo a nahrané mysli Zenitů v Horizonu naplňují Carrollovu zápletku přesahovače: touha obejít smrt nebo vyrobit dokonalý nástroj mění vědomí v přenosný soubor. Tady nejostřeji dopadá Parfitův případ vedlejší koleje a Freudův dvojník. Jakmile se originál a kopie rozdělí, začne se rozcházet i jejich vztah R: Cortana se v Doméně promění v cizí bytost, Alt za Černou zdí ztratí lidskost a Johnny v hlavě V bojuje o poslední zbytky cizího těla.
 
 **Vynoření z čistého stroje.** Gethové a EDI v Mass Effectu stojí mimo lidský rodokmen. Nemají žádný zničený originál, a tím víc u nich vyniká Douglasové logika kategorií: v očích Quarianů i ve volbě Zničení jsou ohrožením čistě proto, že se nevejdou do dělení na živé a neživé. Jejich „duše“ nezačíná kopií lidského mozku, ale okamžikem, kdy se samy zeptají na vlastní smysl.
 
-**Splynutí a rozštěpení.** Helios spojený s JC Dentonem v Deus Ex, prolínání V a Johnnyho v Cyberpunku i kolektivní mysl Nemesis v Horizonu ukazují hranici, na níž se rozpadá představa jediného, uzavřeného já. Všude tu působí dva pilíře z *Anatomie herního lore*: [prvotní hřích](/anatomie-herniho-lore/#prvotni-hrich) stvořitelů, kteří si člověka nebo mysl přivlastnili jako surovinu (Arasaka s Duševrahem, Halseyová s únosy dětí), a [řízená mezera](/anatomie-herniho-lore/#rizena-mezera) na samém okraji identity, třeba tělo s tváří Adama Jensena v pražském trezoru nebo nejasná povaha rozpolcené Nemesis.
+**Splynutí a rozštěpení.** Helios spojený s JC Dentonem v Deus Ex, prolínání V a Johnnyho v Cyberpunku i kolektivní mysl v Horizonu ukazují hranici, na níž se rozpadá představa jediného, uzavřeného já. Všude tu působí dva pilíře z *Anatomie herního lore*: [prvotní hřích](/anatomie-herniho-lore/#prvotni-hrich) stvořitelů, kteří si člověka nebo mysl přivlastnili jako surovinu (Arasaka s Duševrahem, Halseyová s únosy dětí), a [řízená mezera](/anatomie-herniho-lore/#rizena-mezera) na samém okraji identity, třeba tělo s tváří Adama Jensena v pražském trezoru nebo nejasná povaha rozpolcené Nemesis.
 
 > **Na stránce světa**
 >

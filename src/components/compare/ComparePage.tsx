@@ -29,6 +29,8 @@ import {
   themeCoverage,
   valueFrequencies,
   writeCompareQuery,
+  parseComparePair,
+  writeComparePair,
 } from '../../lib/compare';
 import {
   PILLAR_LABEL,
@@ -1087,6 +1089,21 @@ export default function ComparePage({
   const coverage = ready ? themeCoverage(selected) : [];
   const pairScores = ready ? kinshipPairs(selected) : [];
   const pairKey = (pair: { left: number; right: number }) => `${pair.left}-${pair.right}`;
+  // dvojice ze sdíleného odkazu (?pair=a,b) se vybere po načtení světů
+  const pairRead = useRef(false);
+  useEffect(() => {
+    if (pairRead.current || selected.length < 3) return;
+    pairRead.current = true;
+    const ids = selected.map((world) => world.id);
+    const pair = parseComparePair(window.location.search, new Set(ids));
+    if (!pair) return;
+    const [i, j] = pair.map((id) => ids.indexOf(id)).sort((x, y) => x - y);
+    setActivePairKey(`${i}-${j}`);
+  }, [selected]);
+  const choosePair = (pair: { left: number; right: number }) => {
+    setActivePairKey(pairKey(pair));
+    writeComparePair([selected[pair.left].id, selected[pair.right].id]);
+  };
   const resolvedPairKey =
     activePairKey && pairScores.some((pair) => pairKey(pair) === activePairKey)
       ? activePairKey
@@ -1451,7 +1468,7 @@ export default function ComparePage({
                             type="button"
                             className={`cmp-pair${on ? ' is-on' : ''}`}
                             aria-pressed={on}
-                            onClick={() => setActivePairKey(key)}
+                            onClick={() => choosePair(pair)}
                           >
                             <KinEmblem level={level} hueA={hues[pair.left]} hueB={hues[pair.right]} size="sm" />
                             <span className="cmp-pair__names">

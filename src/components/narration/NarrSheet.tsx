@@ -2,6 +2,7 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 import type { LocalizedString } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
 import { useDialogFocus } from '../../lib/use-dialog-focus';
+import { useMediaQuery } from '../../lib/page-flow';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { RingGlyph, SignatureGlyph } from './glyphs';
@@ -42,6 +43,8 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
      Na počítači je panel nemodální (stránka pod ním dál žije), na telefonu je to list přes stránku a tabulátor
      zůstane v něm. */
   useDialogFocus(panel, true, { onEscape: onClose, trap: () => window.matchMedia('(max-width: 720px)').matches });
+  // na telefonu list zakryje stránku a je modální i pro čtečky; na počítači stránka pod ním žije (audit Astra X-201)
+  const modal = useMediaQuery('(max-width: 720px)');
   useEffect(() => {
     panel.current?.focus({ preventScroll: true });
     body.current?.scrollTo({ top: 0 });
@@ -64,6 +67,7 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
         ref={panel}
         className="ns-panel"
         role="dialog"
+        aria-modal={modal ? true : undefined}
         aria-label={uiT('narrPage.sheetLabel', locale).replace('{name}', t(world.title, locale))}
         tabIndex={-1}
         style={hue(world.accent)}

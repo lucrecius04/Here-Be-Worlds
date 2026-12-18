@@ -9,11 +9,51 @@ import { useEffect, type RefObject } from 'react';
  */
 type Box = HTMLElement | SVGElement;
 
+/* Nápověda, jak se v grafu chodí (audit Astra X-202): čtečka ji slyší jako popis bodu, na kterém je zastávka,
+   a kdo do grafu vstoupí klávesnicí, ji jednou za návštěvu stránky uvidí dole na obrazovce. */
+const HINT_ID = 'roving-hint';
+const HINTS: Record<string, string> = {
+  cs: 'Mezi body přejdeš šipkami, Tab pokračuje dál.',
+  en: 'Move between points with the arrow keys; Tab moves on.',
+};
+let tipShown = false;
+
+function hintText(): string {
+  return HINTS[document.documentElement.lang?.slice(0, 2)] ?? HINTS.cs;
+}
+
+function ensureHint(): void {
+  if (document.getElementById(HINT_ID)) return;
+  const hint = document.createElement('span');
+  hint.id = HINT_ID;
+  hint.className = 'visually-hidden';
+  hint.textContent = hintText();
+  document.body.append(hint);
+}
+
+function showTip(): void {
+  if (tipShown) return;
+  tipShown = true;
+  const tip = document.createElement('div');
+  tip.className = 'roving-tip';
+  tip.setAttribute('aria-hidden', 'true');
+  tip.textContent = hintText();
+  document.body.append(tip);
+  requestAnimationFrame(() => tip.classList.add('is-on'));
+  window.setTimeout(() => {
+    tip.classList.remove('is-on');
+    window.setTimeout(() => tip.remove(), 400);
+  }, 4200);
+}
+
 function setStop(items: Element[], at: number): void {
+  ensureHint();
   items.forEach((el, i) => {
     const node = el as HTMLElement;
     node.tabIndex = i === at ? 0 : -1;
     node.dataset.roving = i === at ? 'on' : 'off';
+    if (i === at) node.setAttribute('aria-describedby', HINT_ID);
+    else if (node.getAttribute('aria-describedby') === HINT_ID) node.removeAttribute('aria-describedby');
   });
 }
 
@@ -60,7 +100,9 @@ export function useRoving(ref: RefObject<Box | null>, selector: string, group?: 
       if (!g) return;
       const items = [...g.querySelectorAll(selector)];
       const at = items.indexOf(target);
-      if (at >= 0) setStop(items, at);
+      if (at < 0) return;
+      setStop(items, at);
+      if (items.length > 1 && target.matches(':focus-visible')) showTip();
     };
     root.addEventListener('keydown', onKey);
     root.addEventListener('focusin', onFocus);

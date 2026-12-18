@@ -6,6 +6,7 @@
  * Paměť světů (každý svět ryskou na jedné stupnici) a Příbuznost a přesahy (mřížka 7 × 7 s tečkami přesahů).
  * Jazyk oddílů sdílí se stránkami tématu a archetypu (třídy `th-*`), vlastní styly `ar-*` v archetypes.css.
  */
+import { onTablistKey } from '../../lib/tablist-keys';
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import ViewLead from '../i18n/ViewLead';
 import { NightChapter } from '../i18n/NightChapter';
@@ -716,9 +717,9 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
         {/* telefon: souřadnice pod sebou, v každé sedm archetypů (rozbor, Rozcestník) */}
         <div className="ar-axes-phone">
           {/* telefon: souřadnice jako záložky (2026-12-13, majitel), jedna souřadnice se sedmi archetypy */}
-          <div className="ar-axes-phone__tabs" role="tablist" aria-label={uiT('archetypesPage.axes', locale)}>
+          <div className="ar-axes-phone__tabs" role="tablist" aria-label={uiT('archetypesPage.axes', locale)} onKeyDown={onTablistKey}>
             {AXIS_KEYS.map((k) => (
-              <button key={k} type="button" role="tab" aria-selected={phoneAxis === k} className={phoneAxis === k ? 'is-on' : undefined} onClick={() => setPhoneAxis(k)}>
+              <button key={k} type="button" role="tab" aria-selected={phoneAxis === k} tabIndex={phoneAxis === k ? 0 : -1} className={phoneAxis === k ? 'is-on' : undefined} onClick={() => setPhoneAxis(k)}>
                 {uiT(AXIS_NAME[k], locale)}
               </button>
             ))}
@@ -783,9 +784,9 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
             ))}
           </div>
           {group !== 'themes' ? (
-          <div className="ar-char__tabs" role="tablist" aria-label={uiT('archetypesPage.characterField', locale)}>
+          <div className="ar-char__tabs" role="tablist" aria-label={uiT('archetypesPage.characterField', locale)} onKeyDown={onTablistKey}>
             {data.character.filter((f) => f.group === group).map((f) => (
-              <button key={f.field} type="button" role="tab" aria-selected={f.field === field} className={f.field === field ? 'is-on' : undefined} onClick={() => setField(f.field)}>
+              <button key={f.field} type="button" role="tab" aria-selected={f.field === field} tabIndex={f.field === field ? 0 : -1} className={f.field === field ? 'is-on' : undefined} onClick={() => setField(f.field)}>
                 {uiT(f.label, locale)}
               </button>
             ))}

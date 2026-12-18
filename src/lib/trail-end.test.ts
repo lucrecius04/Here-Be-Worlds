@@ -21,7 +21,8 @@ describe('konec eseje a marginálie putování', () => {
       expect(chart, trail.id).not.toBeNull();
       expect(chart!.route.length, trail.id).toBe(chart!.stops.length - 1);
     }
-  });
+    // průchod všemi putováními počítá Moře a sousedy; na pomalejším stroji přesáhne výchozích 5 s (audit Astra K-201)
+  }, 30000);
 
   it('prameny mají kotvu v Teoretickém zázemí a poznámku', () => {
     expect(sourceNotes.length).toBeGreaterThan(30);

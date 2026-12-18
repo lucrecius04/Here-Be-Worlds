@@ -23,6 +23,8 @@ export default function WorldActions({ base, worldId, variant, onShare, shared, 
   const [open, setOpen] = useState(false);
   const [touch, setTouch] = useState(false);
   const boxRef = useRef<HTMLSpanElement>(null);
+  const menuRef = useRef<HTMLSpanElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setTouch(window.matchMedia('(hover: none)').matches && typeof navigator.share === 'function');
@@ -34,8 +36,14 @@ export default function WorldActions({ base, worldId, variant, onShare, shared, 
       if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false);
     };
     const esc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key !== 'Escape') return;
+      // zaměření se vrátí na Sdílet, ne na začátek stránky (audit Astra K-11)
+      const inside = boxRef.current?.contains(document.activeElement);
+      setOpen(false);
+      if (inside) triggerRef.current?.focus();
     };
+    // po otevření stojí zaměření na první položce nabídky
+    menuRef.current?.querySelector<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')?.focus();
     document.addEventListener('pointerdown', away);
     document.addEventListener('keydown', esc);
     return () => {
@@ -50,11 +58,32 @@ export default function WorldActions({ base, worldId, variant, onShare, shared, 
   const run = (fn: () => void) => () => {
     fn();
     // po zkopírování odkazu nabídka chvíli zůstane, aby bylo vidět „Adresa zkopírována“
-    if (fn !== onShare || touch) setOpen(false);
+    if (fn !== onShare || touch) {
+      setOpen(false);
+      triggerRef.current?.focus();
+    }
   };
 
   const menu = open ? (
-    <span className="wp-share__menu" role="menu">
+    <span
+      className="wp-share__menu"
+      role="menu"
+      ref={menuRef}
+      onKeyDown={(e) => {
+        // šipky nahoru a dolů, Home a End mezi položkami; Tab nabídku zavře
+        if (e.key === 'Tab') {
+          setOpen(false);
+          return;
+        }
+        if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+        const items = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')];
+        const at = items.indexOf(document.activeElement as HTMLButtonElement);
+        e.preventDefault();
+        const next =
+          e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items[next]?.focus();
+      }}
+    >
       <button type="button" role="menuitem" className="wp-share__item" onClick={run(onShare)}>
         {shared ? uiT('world.actionShared', locale) : uiT(touch ? 'world.actionShareLink' : 'world.actionCopy', locale)}
       </button>
@@ -79,6 +108,7 @@ export default function WorldActions({ base, worldId, variant, onShare, shared, 
         </a>
         <span className="wp-share">
           <button
+            ref={triggerRef}
             type="button"
             className={`wp-icon${open ? ' is-open' : ''}`}
             aria-label={uiT('world.actionMenuAria', locale)}
@@ -106,6 +136,7 @@ export default function WorldActions({ base, worldId, variant, onShare, shared, 
       </a>
       <span className="wp-share">
         <button
+          ref={triggerRef}
           type="button"
           className={`wp-tabs__compare wp-actions__more${open ? ' is-open' : ''}`}
           aria-haspopup="menu"

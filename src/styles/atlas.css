@@ -2248,3 +2248,11 @@ html[data-theme='dark'] .atlas-dock__jump {
 .catalog-grid.is-slim .catalog-card__themes {
   display: none;
 }
+
+/* Tablet 721–1100 px (audit Astra A-8, 2026-12-18): po načtení písma Public Sans přepadla poslední záložka
+   archetypu na další řádek a stránka poskočila; s užšími mezerami se řada vejde i s konečným písmem. */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .atlas-console .atlas-tabs {
+    column-gap: 0.75rem;
+  }
+}
