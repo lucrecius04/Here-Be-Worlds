@@ -17,6 +17,8 @@ export type SearchEntry = {
   id: string;
   title: Pair;
   sub?: Pair;
+  /** Svět: věta z obálky kroniky („svět, který se bál tmy“), ukáže se místo žánru u přesné shody názvu. */
+  tagline?: Pair;
   href: string;
   /** Téma: druhý odkaz na putování k tématu. */
   altHref?: string;
@@ -162,4 +164,13 @@ export function comparePair(index: SiteIndex, query: string): [SearchEntry, Sear
   }
   named.sort((x, y) => x.at - y.at);
   return named.length >= 2 ? [named[0].entry, named[1].entry] : null;
+}
+
+/** Dotaz je přesně název světa (bez ohledu na diakritiku a velikost písmen): pak se pod jménem ukáže věta z kroniky. */
+export function exactTagline(e: SearchEntry, query: string, locale: 'cs' | 'en'): string | null {
+  if (e.kind !== 'world' || !e.tagline) return null;
+  const q = fold(query).trim();
+  if (!q || (q !== fold(e.title.cs).trim() && q !== fold(e.title.en).trim())) return null;
+  const text = e.tagline[locale] || e.tagline.cs;
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : null;
 }

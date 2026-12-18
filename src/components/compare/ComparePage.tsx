@@ -74,6 +74,8 @@ type TrailInfo = {
   minutes: number | null;
   /** První kresba putování (jen u schválené eseje). */
   image?: { src: string; ink?: string; inkLight?: string; mask: string } | null;
+  /** Otázka eseje (česky). */
+  tagline?: string | null;
 };
 
 /** Hlubina času v malém: polohy jako podíl celé hloubky stupnice (0 = hladina). */
@@ -1850,7 +1852,9 @@ export default function ComparePage({
                     <a className="cmp-trails__name display" href={withBase(base, `/putovani/${trail.slug}/`)}>
                       {uiT(trail.nameKey, locale)}
                     </a>
-                    <p className="cmp-trails__desc">{uiT(trail.descKey, locale)}</p>
+                    <p className={`cmp-trails__desc${locale === 'cs' && trail.tagline ? ' is-question' : ''}`}>
+                      {locale === 'cs' && trail.tagline ? trail.tagline : uiT(trail.descKey, locale)}
+                    </p>
                     <p className="cmp-trails__meta">
                       <span className="cmp-trails__who">
                         {inside.map((item) => (

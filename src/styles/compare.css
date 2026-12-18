@@ -3850,3 +3850,11 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
     opacity: 0;
   }
 }
+
+/* Společná putování: otázka eseje kurzívou Brygady místo obecného popisu (dávka 10) */
+.cmp-trails__desc.is-question {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.0625rem;
+  color: var(--color-ink);
+}

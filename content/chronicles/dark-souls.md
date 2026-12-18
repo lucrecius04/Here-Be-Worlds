@@ -152,7 +152,7 @@ Skutečným epilogem celé ságy je rozšíření The Ringed City. Hrdina se dos
 
 Když v roce 2011 vyšel Dark Souls, duchovní nástupce staršího Demon's Souls z roku 2009, působil jako zjevení z jiného vesmíru. V době, kdy hry vedly hráče za ruku šipkami na obrazovce, nabídl Mijazaki propojený labyrint bez mapy, v němž je smrt přirozenou součástí učení. Hra dala vzniknout celému žánru zvanému soulslike a obrovské komunitě vykladačů v čele s tvůrci jako VaatiVidya, kteří z útržků textů zrekonstruovali stovky stran historie.
 
-Ještě během trilogie natočil Mijazaki gotický horor Bloodborne (2015). Po uzavření Dark Souls v roce 2017 se FromSoftware k Lordranu už nevrátilo, jen v roce 2018 vydalo Dark Souls Remastered. Jeho témata ale rozvíjí dál: ve feudálním Sekiro: Shadows Die Twice (2019) a hlavně v Elden Ringu (2022), na jehož mytologii spolupracoval George R. R. Martin. Následovalo rozšíření Shadow of the Erdtree (2024) a kooperativní odbočka Nightreign (2025). Další projekt, The Duskbloods pro Nintendo Switch 2, studio v říjnu 2026 odložilo na rok 2027.
+Ještě během trilogie natočil Mijazaki gotický horor Bloodborne (2015). Po uzavření Dark Souls v roce 2017 se FromSoftware k Lordranu už nevrátilo, jen v roce 2018 vydalo Dark Souls Remastered. Jeho témata ale rozvíjí dál: ve feudálním Sekiro: Shadows Die Twice (2019) a hlavně v Elden Ringu (2022), na jehož mytologii spolupracoval George R. R. Martin. Následovalo rozšíření Shadow of the Erdtree (2024) a kooperativní odbočka Nightreign (2025).
 
 Trilogie Dark Souls zůstává uzavřeným kánonem: příběhem světa, který vyhasl dřív, než ztratil smysl.
 

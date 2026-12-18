@@ -29,6 +29,8 @@ const trails = TRAILS.map((tr) => ({
   members: tr.members,
   minutes: publishedEssayFor(tr.id)?.minutes ?? null,
   image: publishedEssayFor(tr.id) ? (thumbs[tr.id] ?? null) : null,
+  // otázka eseje místo obecného popisu (dávka 10, třetí průchod Astry)
+  tagline: publishedEssayFor(tr.id)?.tagline ?? null,
 }));
 
 /* Hlubina času v malém (dávka 3, 2026-12-04): poloha na společné stupnici jako podíl celé hloubky (0 = hladina). */

@@ -39,6 +39,32 @@ import type { World } from '../schemas/world';
 import { WORLD_PART_SLUGS, type WorldPart } from './paths';
 
 /** Světy, které mají stránku: zveřejněné, drafty a vzorky (náhled); čekající na odkrytí ne. */
+/**
+ * Společný hlavní typ ústředního dilematu a prvotního hříchu dvou světů (dávka 10). Druh tajemství se nepočítá,
+ * jsou jen čtyři a sdílí je skoro každá dvojice.
+ */
+function triadBond(aId: string, bId: string): { label: { cs: string; en: string }; text: { cs: string; en: string } } | null {
+  const a = WORLD_TRIAD_TYPES[aId];
+  const b = WORLD_TRIAD_TYPES[bId];
+  if (!a || !b) return null;
+  const dilemma = a.dilemma === b.dilemma ? DILEMMA_TYPES.find((x) => x.id === a.dilemma) : undefined;
+  const sin = a.sin === b.sin ? SIN_TYPES.find((x) => x.id === a.sin) : undefined;
+  if (!dilemma && !sin) return null;
+  const label = dilemma && sin
+    ? { cs: 'Ústřední dilema a prvotní hřích', en: 'Central dilemma and original sin' }
+    : dilemma
+      ? { cs: 'Ústřední dilema', en: 'Central dilemma' }
+      : { cs: 'Prvotní hřích', en: 'Original sin' };
+  const names = [dilemma, sin].filter((x): x is NonNullable<typeof x> => Boolean(x));
+  return {
+    label,
+    text: {
+      cs: names.map((x) => x.label.cs ?? x.label.en).join('; '),
+      en: names.map((x) => x.label.en).join('; '),
+    },
+  };
+}
+
 export function worldPageParams() {
   const waiting = new Set(scheduledWorlds.map((w) => w.id));
   return worlds.filter((w) => !waiting.has(w.id)).map((w) => ({ params: { slug: w.id } }));
@@ -221,6 +247,10 @@ export async function worldReadingData(world: World, base: string, part: Reading
       // u nejbližšího příbuzného jeden důvod, proč otevřít jeho kroniku (Astra D7); archetyp je vidět sám, ten důvodem není
       .map((rel, i) => {
         if (i > 0) return rel;
+        // nejdřív společný typ triády (dávka 10, třetí průchod Astry): po dočtení připomene volbu příběhu líp
+        // než výčet témat, která sdílí spousta světů; bez společného typu nejsilnější pouto příbuznosti
+        const triad = triadBond(world.id, rel.id);
+        if (triad) return { ...rel, bond: triad };
         const bond = relatedBonds(world.id, rel.id)?.bond;
         return bond && bond.label.en !== 'Archetype' ? { ...rel, bond } : rel;
       });

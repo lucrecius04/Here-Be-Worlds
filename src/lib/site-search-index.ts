@@ -15,6 +15,14 @@ import { poeticsPath, ringPath } from './narrative-taxonomy';
 import type { SearchEntry } from './site-search';
 import { worldPath } from './paths';
 
+const CHRONICLES = import.meta.glob('../../content/chronicles/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+/** Věta z obálky kroniky (coverRange ve frontmatteru). */
+const coverRange = (slug: string) => {
+  const md = CHRONICLES[`../../content/chronicles/${slug}.md`] ?? '';
+  const head = /^---\n([\s\S]*?)\n---/.exec(md.replace(/\r\n/g, '\n'))?.[1] ?? '';
+  return /^coverRange:\s*"?(.+?)"?\s*$/m.exec(head)?.[1];
+};
+
 const both = (key: string) => ({ cs: uiT(key, 'cs'), en: uiT(key, 'en') });
 const loc = (value: { en: string; cs?: string } | undefined) =>
   value ? { cs: value.cs ?? value.en, en: value.en } : undefined;
@@ -33,6 +41,7 @@ export function buildSearchEntries(): SearchEntry[] {
       id: w.id,
       title: loc(w.gameTitle)!,
       sub: loc(meta.genreProfile),
+      ...(coverRange(w.chronicleSlug) ? { tagline: { cs: coverRange(w.chronicleSlug)!, en: '' } } : {}),
       href: worldPath(w.id),
       hue: chapter?.accent,
       keys: [

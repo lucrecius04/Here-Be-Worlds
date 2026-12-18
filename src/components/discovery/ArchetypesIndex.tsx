@@ -217,7 +217,14 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
 
   // ---------- Souřadnice: řazení podle sloupce (klik znovu vrátí pořadí atlasu)
   const [sortAxis, setSortAxis] = useState<AxisKey | null>(null);
-  const [phoneAxis, setPhoneAxis] = useState<AxisKey>(AXIS_KEYS[0]);
+  // telefon začíná souřadnicí, ve které se průměry archetypů liší nejvíc (dávka 11; u Vyhlídky se tísní kolem středu)
+  const [phoneAxis, setPhoneAxis] = useState<AxisKey>(() => {
+    const spread = (k: AxisKey) => {
+      const means = cards.filter((c) => c.spread).map((c) => c.spread![k].mean);
+      return means.length ? Math.max(...means) - Math.min(...means) : 0;
+    };
+    return [...AXIS_KEYS].sort((x, y) => spread(y) - spread(x))[0];
+  });
   const axisRows = useMemo(() => {
     const list = cards.filter((c) => c.spread);
     return sortAxis ? [...list].sort((a, b) => b.spread![sortAxis].mean - a.spread![sortAxis].mean) : list;
@@ -538,112 +545,9 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
         </ul>
       </section>
 
-      {/* Sedm archetypů: rozcestník */}
-      <section className="th-section th-section--first ar-cards-wrap" aria-labelledby="ar-all">
-        <NightChapter
-          titleId="ar-all"
-          title={uiT('archetypesPage.all', locale)}
-          side={
-            <>
-            <a className="ar-band__go" href={withBase(base, '/vysvetlivky/#charakter')}>
-              {uiT('archetypesPage.allHelp', locale)}
-            </a>
-            </>
-          }
-        />
-        <ul className="ar-cards">
-          {cards.map((c) => (
-            <li
-              key={c.id}
-              className={`ar-card${active === c.id ? ' is-on' : ''}${openCards.has(c.id) ? ' is-open' : ''}`}
-              style={hueVars(c.accent)}
-              onMouseEnter={() => setActive(c.id)}
-              onMouseLeave={() => setActive(null)}
-            >
-              <h3 className="ar-card__name">
-                <a href={withBase(base, `/archetypy/${c.id}/`)}>{t(c.title, locale)}</a>
-              </h3>
-              <p className="ar-card__thesis">{t(c.thesis, locale)}</p>
-              <p className="ar-card__print">
-                <span className="ar-card__cells">
-                  {c.worlds.map((w) => (
-                    <a key={w.id} href={withBase(base, worldPath(w.id))} data-name={t(w.title, locale)} aria-label={t(w.title, locale)} />
-                  ))}
-                </span>
-                <span className="ar-card__n">{worldsCountLabel(c.worlds.length, locale)}</span>
-              </p>
-              {/* telefon: poetika a typické až po klepnutí (2026-12-13, majitel: úsporné karty) */}
-              <button
-                type="button"
-                className="ar-card__more"
-                aria-expanded={openCards.has(c.id)}
-                onClick={() =>
-                  setOpenCards((s) => {
-                    const n = new Set(s);
-                    if (n.has(c.id)) n.delete(c.id);
-                    else n.add(c.id);
-                    return n;
-                  })
-                }
-              >
-                <span className="ar-card__plus" aria-hidden="true" />
-                {uiT(openCards.has(c.id) ? 'archetypesPage.cardLess' : 'archetypesPage.cardMore', locale)}
-              </button>
-              <div className="ar-card__foot">
-                {c.poetics ? (
-                  <a className="ar-card__poetics" href={withBase(base, `/poetika-svetu/?archetyp=${c.id}#od-slova-k-hraci`)} >
-                    <span className="visually-hidden">{`${uiT('chapterPage.poeticsGo', locale)}: ${t(c.title, locale)}`}</span>
-                    <span aria-hidden="true">
-                    <ShareGlyph
-                      counts={c.poetics}
-                      own={ownFrom}
-                      atlas={data.poeticsAtlas}
-                      className="ar-card__glyph"
-                      titles={data.rings.map((r, k) => `${t(r, locale)}: ${c.poetics![k]}`)}
-                    />
-                    </span>
-                  </a>
-                ) : null}
-                <div className="ar-card__facts">
-                {c.poetics ? (
-                  <p className="ar-card__typical">
-                    {(() => {
-                      const over = overRings(c.poetics, data.poeticsAtlas);
-                      if (!over.length) return <span className="ar-card__plain">{uiT('archetypesPage.poeticsNone', locale)}</span>;
-                      return (
-                        <>
-                          <span className="ar-card__label">{uiT(over.length > 1 ? 'archetypesPage.poeticsOverMany' : 'archetypesPage.poeticsOver', locale)}</span>
-                          {joinList(over.map((k) => t(data.rings[k], locale)), locale)}
-                        </>
-                      );
-                    })()}
-                  </p>
-                ) : null}
-                {/* Typické po druzích: Typické téma, Typické dilema… (2026-12-13, majitel) */}
-                {(['theme', 'sin', 'dilemma', 'mystery', 'poetics'] as const).map((part) => {
-                  const items = c.typical.filter((o) => o.part === part);
-                  if (!items.length) return null;
-                  return (
-                    <p key={part} className="ar-card__typical">
-                      <span className="ar-card__label">{uiT(`archetypesPage.typical_${part}${items.length > 1 ? 's' : ''}`, locale)}</span>
-                      {items.map((o, k) => (
-                        <Fragment key={o.href}>
-                          {k ? <span aria-hidden="true">, </span> : null}
-                          <a href={withBase(base, o.href)}>{t(o.label, locale)}</a>
-                        </Fragment>
-                      ))}
-                    </p>
-                  );
-                })}
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Souřadnice: archetyp na řádku, pět stupnic */}
-      <section className="th-section ar-axes-wrap" aria-labelledby="ar-axes">
+      {/* Souřadnice: archetyp na řádku, pět stupnic; od dávky 11 (2026-12-18) první oddíl stránky, nejlíp odpovídá
+          na otázku, čím se archetypy liší (třetí průchod Astry) */}
+      <section className="th-section th-section--first ar-axes-wrap" aria-labelledby="ar-axes">
         <NightChapter
           titleId="ar-axes"
           title={uiT('archetypesPage.axes', locale)}
@@ -780,6 +684,110 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
             );
           })}
         </div>
+      </section>
+
+      {/* Sedm archetypů: rozcestník */}
+      <section className="th-section ar-cards-wrap" aria-labelledby="ar-all">
+        <NightChapter
+          titleId="ar-all"
+          title={uiT('archetypesPage.all', locale)}
+          side={
+            <>
+            <a className="ar-band__go" href={withBase(base, '/vysvetlivky/#charakter')}>
+              {uiT('archetypesPage.allHelp', locale)}
+            </a>
+            </>
+          }
+        />
+        <ul className="ar-cards">
+          {cards.map((c) => (
+            <li
+              key={c.id}
+              className={`ar-card${active === c.id ? ' is-on' : ''}${openCards.has(c.id) ? ' is-open' : ''}`}
+              style={hueVars(c.accent)}
+              onMouseEnter={() => setActive(c.id)}
+              onMouseLeave={() => setActive(null)}
+            >
+              <h3 className="ar-card__name">
+                <a href={withBase(base, `/archetypy/${c.id}/`)}>{t(c.title, locale)}</a>
+              </h3>
+              <p className="ar-card__thesis">{t(c.thesis, locale)}</p>
+              <p className="ar-card__print">
+                <span className="ar-card__cells">
+                  {c.worlds.map((w) => (
+                    <a key={w.id} href={withBase(base, worldPath(w.id))} data-name={t(w.title, locale)} aria-label={t(w.title, locale)} />
+                  ))}
+                </span>
+                <span className="ar-card__n">{worldsCountLabel(c.worlds.length, locale)}</span>
+              </p>
+              {/* telefon: poetika a typické až po klepnutí (2026-12-13, majitel: úsporné karty) */}
+              <button
+                type="button"
+                className="ar-card__more"
+                aria-expanded={openCards.has(c.id)}
+                onClick={() =>
+                  setOpenCards((s) => {
+                    const n = new Set(s);
+                    if (n.has(c.id)) n.delete(c.id);
+                    else n.add(c.id);
+                    return n;
+                  })
+                }
+              >
+                <span className="ar-card__plus" aria-hidden="true" />
+                {uiT(openCards.has(c.id) ? 'archetypesPage.cardLess' : 'archetypesPage.cardMore', locale)}
+              </button>
+              <div className="ar-card__foot">
+                {c.poetics ? (
+                  <a className="ar-card__poetics" href={withBase(base, `/poetika-svetu/?archetyp=${c.id}#od-slova-k-hraci`)} >
+                    <span className="visually-hidden">{`${uiT('chapterPage.poeticsGo', locale)}: ${t(c.title, locale)}`}</span>
+                    <span aria-hidden="true">
+                    <ShareGlyph
+                      counts={c.poetics}
+                      own={ownFrom}
+                      atlas={data.poeticsAtlas}
+                      className="ar-card__glyph"
+                      titles={data.rings.map((r, k) => `${t(r, locale)}: ${c.poetics![k]}`)}
+                    />
+                    </span>
+                  </a>
+                ) : null}
+                <div className="ar-card__facts">
+                {c.poetics ? (
+                  <p className="ar-card__typical">
+                    {(() => {
+                      const over = overRings(c.poetics, data.poeticsAtlas);
+                      if (!over.length) return <span className="ar-card__plain">{uiT('archetypesPage.poeticsNone', locale)}</span>;
+                      return (
+                        <>
+                          <span className="ar-card__label">{uiT(over.length > 1 ? 'archetypesPage.poeticsOverMany' : 'archetypesPage.poeticsOver', locale)}</span>
+                          {joinList(over.map((k) => t(data.rings[k], locale)), locale)}
+                        </>
+                      );
+                    })()}
+                  </p>
+                ) : null}
+                {/* Typické po druzích: Typické téma, Typické dilema… (2026-12-13, majitel) */}
+                {(['theme', 'sin', 'dilemma', 'mystery', 'poetics'] as const).map((part) => {
+                  const items = c.typical.filter((o) => o.part === part);
+                  if (!items.length) return null;
+                  return (
+                    <p key={part} className="ar-card__typical">
+                      <span className="ar-card__label">{uiT(`archetypesPage.typical_${part}${items.length > 1 ? 's' : ''}`, locale)}</span>
+                      {items.map((o, k) => (
+                        <Fragment key={o.href}>
+                          {k ? <span aria-hidden="true">, </span> : null}
+                          <a href={withBase(base, o.href)}>{t(o.label, locale)}</a>
+                        </Fragment>
+                      ))}
+                    </p>
+                  );
+                })}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Charakter světů: vybrané pole, hodnoty × archetypy */}

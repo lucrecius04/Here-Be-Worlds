@@ -8,6 +8,7 @@ import { readReaderDesk } from '../../lib/reader-desk';
 import { loadSiteIndex as loadIndex } from '../../lib/site-search-load';
 import {
   comparePair,
+  exactTagline,
   matchRanges,
   searchSite,
   type SearchEntry,
@@ -262,6 +263,9 @@ export default function SiteSearch({ base }: Props) {
 
   const subOf = (e: SearchEntry) => {
     if (e.kind === 'theme') return e.count ? worldsCountLabel(e.count, locale) : '';
+    // přesná shoda názvu světa: místo žánru věta z obálky kroniky (dávka 10)
+    const exact = exactTagline(e, query, locale);
+    if (exact) return exact;
     if (e.kind === 'trail' || e.kind === 'world' || e.kind === 'term' || e.kind === 'chapter' || e.kind === 'poetics') return pick(e.sub, locale);
     return '';
   };

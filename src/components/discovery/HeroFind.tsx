@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
-import { matchRanges, searchSite, type SearchEntry } from '../../lib/site-search';
+import { exactTagline, matchRanges, searchSite, type SearchEntry } from '../../lib/site-search';
 import { loadSiteIndex, type LoadedIndex } from '../../lib/site-search-load';
 
 /**
@@ -169,7 +169,7 @@ export default function HeroFind({ locale, examples, base }: { locale: Locale; e
           {hits.map((hit, i) => {
             const e = hit.entry;
             const hue = e.hue ? ({ '--hue-l': e.hue.light, '--hue-d': e.hue.dark } as CSSProperties) : undefined;
-            const sub = e.kind === 'world' || e.kind === 'chapter' || e.kind === 'term' ? pick(e.sub, locale) : '';
+            const sub = exactTagline(e, q, locale) ?? (e.kind === 'world' || e.kind === 'chapter' || e.kind === 'term' ? pick(e.sub, locale) : '');
             return (
               <div key={`${e.kind}:${e.id}`} className="hp-find__row">
                 {hit.first ? <p className="hp-find__group">{uiT(`siteSearch.groups.${hit.group}`, locale)}</p> : null}
