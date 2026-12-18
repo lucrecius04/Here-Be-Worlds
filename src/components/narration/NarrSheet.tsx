@@ -1,6 +1,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import type { LocalizedString } from '../../schemas/world';
 import { t, uiT } from '../../lib/i18n';
+import { useDialogFocus } from '../../lib/use-dialog-focus';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { RingGlyph, SignatureGlyph } from './glyphs';
@@ -37,15 +38,14 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
   const panel = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
 
+  /* Esc zavře a zaměření se vrátí na jméno světa, ze kterého čtenář list otevřel (audit Astra G-101, PO-101).
+     Na počítači je panel nemodální (stránka pod ním dál žije), na telefonu je to list přes stránku a tabulátor
+     zůstane v něm. */
+  useDialogFocus(panel, true, { onEscape: onClose, trap: () => window.matchMedia('(max-width: 720px)').matches });
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
     panel.current?.focus({ preventScroll: true });
     body.current?.scrollTo({ top: 0 });
-    return () => window.removeEventListener('keydown', onKey);
-  }, [world.id, onClose]);
+  }, [world.id]);
 
   const groups: { family: NarrPageFamily; k: number | null; list: NarrPageTool[] }[] = [
     ...rings.map((family, k) => ({ family, k: k as number | null, list: tools.filter((x) => x.ring === family.id) })),

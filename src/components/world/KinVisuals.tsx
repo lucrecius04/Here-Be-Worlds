@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react';
 import { islandShape } from '../../lib/sea-chart';
 import { t, uiT } from '../../lib/i18n';
 import { joinList } from '../../lib/list-join';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
+import { useRoving } from '../../lib/use-roving';
 import type { KinDot, SeaView } from '../../lib/world-visuals';
 
 type Accent = { light: string; dark: string };
@@ -169,6 +170,9 @@ export function KinRow({ dots, selfId, base, accents }: { dots: KinDot[]; selfId
     document.addEventListener('pointerdown', close);
     return () => document.removeEventListener('pointerdown', close);
   }, [peek]);
+  // řada je jedna zastávka tabulátoru, mezi světy se chodí šipkami (audit Astra S-11)
+  const line = useRef<HTMLDivElement>(null);
+  useRoving(line, '.kin-row__dot');
   if (!dots.length) return null;
   const last = Math.max(1, dots.length - 1);
   const onTap = (id: string) => (e: ReactMouseEvent<HTMLAnchorElement>) => {
@@ -181,7 +185,7 @@ export function KinRow({ dots, selfId, base, accents }: { dots: KinDot[]; selfId
   return (
     <div className="kin-row">
       <p className="wc-label">{uiT('world.kinAll', locale)}</p>
-      <div className="kin-row__line">
+      <div ref={line} className="kin-row__line" role="group" aria-label={uiT('world.kinRowAria', locale)}>
         {dots.map((d, i) => {
           const name = t(d.title, locale);
           const pos = i / last;

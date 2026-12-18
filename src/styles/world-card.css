@@ -4493,3 +4493,10 @@ html body .wc-core-block .wc-read__link {
 .related-worlds__monsters .wc-monster:first-child {
   margin-top: 0;
 }
+
+/* Načítání kroniky drží výšku obrazovky, aby patička nevyskočila doprostřed a pak zase neodjela
+   (audit Astra K-7: přímý odkaz na Kroniku na telefonu posouval stránku o celou patičku) */
+.world-page__pane > .world-chronicle-loading {
+  min-height: 100vh;
+  min-height: 100dvh;
+}

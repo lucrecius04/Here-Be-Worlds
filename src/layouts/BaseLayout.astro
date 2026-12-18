@@ -3,6 +3,12 @@ import { EN_ENABLED, SITE_HIDDEN } from '../lib/site-config';
 import '../styles/fonts.css';
 import fontDisplay from '@fontsource-variable/brygada-1918/files/brygada-1918-latin-wght-normal.woff2?url';
 import fontText from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
+// čeština potřebuje i rozšířenou latinku (č, ř, ů…) a ovládání stojí na Public Sans: přednačtení zkrátí
+// výměnu písma, při které se stránka po načtení posouvala (audit Astra A-8, O-104 a K-17, 2026-12-18)
+import fontDisplayExt from '@fontsource-variable/brygada-1918/files/brygada-1918-latin-ext-wght-normal.woff2?url';
+import fontTextExt from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-ext-opsz-normal.woff2?url';
+import fontSans from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url';
+import fontSansExt from '@fontsource-variable/public-sans/files/public-sans-latin-ext-wght-normal.woff2?url';
 import '../styles/tokens.css';
 import '../styles/typography.css';
 import '../styles/layout.css';
@@ -75,6 +81,10 @@ const published = worlds
     {/* písma jsou u nás (audit Fable X-8), dvě hlavní se načítají hned */}
     <link rel="preload" href={fontDisplay} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontText} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontDisplayExt} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontTextExt} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontSans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontSansExt} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <script is:inline define:vars={{ enOn: EN_ENABLED }}>
       (function () {

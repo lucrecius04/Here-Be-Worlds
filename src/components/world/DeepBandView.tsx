@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
+import { useRoving } from '../../lib/use-roving';
 import type { DeepBand, DeepMark } from '../../lib/world-visuals';
 
 /** Kolik šířky pásu patří měřitelné stupnici (vpravo, hladina na pravém okraji); vlevo za mezerou mýtický čas. */
@@ -30,6 +31,8 @@ export default function DeepBandView({ band, depth, worldId, base, onOpen }: Pro
   // hra pod kurzorem v řádku her: její ryska na pásu se rozsvítí (dávka I)
   const [litGame, setLitGame] = useState<number | null>(null);
   const ref = useRef<HTMLElement>(null);
+  // značky pásu jsou jedna zastávka tabulátoru, mezi událostmi se chodí šipkami (audit Astra K-12)
+  useRoving(ref, '.wd__hit');
   // zavření popisku s malým zpožděním, aby šlo myší přejet z pásu na popisek (odkaz do kroniky)
   const timer = useRef<number | null>(null);
   const show = (key: string) => {

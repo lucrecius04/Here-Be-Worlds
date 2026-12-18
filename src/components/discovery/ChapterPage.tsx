@@ -6,11 +6,12 @@
  * archetypy, přesahy), Světy, Putování, Příšery z Moře a Dál v atlasu. Jazyk oddílů sdílí se stránkou tématu
  * (třídy `th-*` v themes.css), vlastní jen `ch-*` v chapter.css.
  */
-import { useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { NightChapter } from '../i18n/NightChapter';
 import type { LocalizedString } from '../../schemas/world';
 import { t, uiT, worldCountLabel, worldsCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
+import { useRoving } from '../../lib/use-roving';
 import { withBase } from '../../lib/base-url';
 import { joinList } from '../../lib/list-join';
 import { AXIS_KEYS } from '../../lib/axes';
@@ -81,6 +82,9 @@ function ArtImage({ image }: { image: TrailImage }) {
 }
 
 export default function ChapterPage({ id, title, short, thesis, lead, accent, data, atlasMedian, poetics, base }: Props) {
+  // tečky příbuzných jsou jedna zastávka tabulátoru, mezi nimi se chodí šipkami (audit Astra K-12)
+  const pageRef = useRef<HTMLElement>(null);
+  useRoving(pageRef, '.ch-kin__dots > a', '.ch-kin__rows');
   const locale = useLocale();
   const [active, setActive] = useState<string | null>(null);
   const [allWorlds, setAllWorlds] = useState(false);
@@ -155,7 +159,7 @@ export default function ChapterPage({ id, title, short, thesis, lead, accent, da
   };
 
   return (
-    <article className="th-page ch-page" data-chapter={id} style={pageVars}>
+    <article ref={pageRef} className="th-page ch-page" data-chapter={id} style={pageVars}>
       <header className="page-band th-head ch-head is-night">
         <div className="th-head__text">
           <p className="doc-kicker">

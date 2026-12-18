@@ -14,6 +14,7 @@ import { NightChapter } from '../i18n/NightChapter';
 import type { World } from '../../schemas/world';
 import type { LocalizedString } from '../../schemas/world';
 import { createWorldIndex, searchWorldIds } from '../../lib/search';
+import { useDialogFocus } from '../../lib/use-dialog-focus';
 import { useLocale } from '../../lib/locale-store';
 import { countWord, t, uiT, worldCountLabel, type Locale } from '../../lib/i18n';
 import CatalogWorldCard from './CatalogWorldCard';
@@ -142,6 +143,7 @@ export default function AtlasExplorer({
   const [view, setView] = useState<ViewKey | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const sheetRef = useRef<HTMLDivElement>(null);
   const ready = useRef(false);
   // Svět dne jako na titulní straně (počítá se v prohlížeči podle dnešního dne, stejné pořadí světů)
   // (dávka A 2026-12-11: první výpočet už při sestavení, aby deska Světa dne neposkočila; prohlížeč přepočítá dnešek)
@@ -234,14 +236,16 @@ export default function AtlasExplorer({
   // list zespodu na telefonu: Esc zavře, stránka pod ním se neposouvá
   useEffect(() => {
     if (!sheetOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSheetOpen(false);
-    document.addEventListener('keydown', onKey);
     document.documentElement.classList.add('atlas-sheet-open');
+    // zaměření přejde do listu na tlačítko Zavřít (audit Astra A-101)
+    const frame = requestAnimationFrame(() => sheetRef.current?.querySelector<HTMLElement>('.atlas-filters__close')?.focus());
     return () => {
-      document.removeEventListener('keydown', onKey);
+      cancelAnimationFrame(frame);
       document.documentElement.classList.remove('atlas-sheet-open');
     };
   }, [sheetOpen]);
+  // list je modální: tabulátor zůstane uvnitř, Esc zavře, zaměření se vrátí na Upřesnit
+  useDialogFocus(sheetRef, sheetOpen, { onEscape: () => setSheetOpen(false) });
 
   const setFilter = (key: FilterKey, value: string) => setFilters((f) => ({ ...f, [key]: value || undefined }));
 
@@ -542,7 +546,7 @@ export default function AtlasExplorer({
             </button>
           </div>
 
-          <div className={`atlas-filters${sheetOpen ? ' is-open' : ''}`} id="atlas-filters" role={sheetOpen ? 'dialog' : undefined} aria-modal={sheetOpen || undefined} aria-label={uiT('atlasPage.refine', locale)}>
+          <div ref={sheetRef} className={`atlas-filters${sheetOpen ? ' is-open' : ''}`} id="atlas-filters" role={sheetOpen ? 'dialog' : undefined} aria-modal={sheetOpen || undefined} aria-label={uiT('atlasPage.refine', locale)}>
             <div className="atlas-filters__head">
               <span>{uiT('atlasPage.refine', locale)}</span>
               <button type="button" className="atlas-filters__close" onClick={() => setSheetOpen(false)} aria-label={uiT('atlasPage.closeSheet', locale)}>

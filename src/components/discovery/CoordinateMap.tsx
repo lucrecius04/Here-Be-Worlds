@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useRoving } from '../../lib/use-roving';
 import ViewLead from '../i18n/ViewLead';
 import { NightChapter } from '../i18n/NightChapter';
 import type { LocalizedString, World } from '../../schemas/world';
@@ -83,6 +84,12 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
   const locale = useLocale();
   const [slots, setSlots] = useState<(string | null)[]>([null, null]);
   const [hover, setHover] = useState<string | null>(null);
+  // pás každé souřadnice i mřížka Souvislostí jsou jedna zastávka tabulátoru, mezi světy se chodí šipkami
+  // (audit Astra MS-101 a K-12, 2026-12-18; dřív přes 250 zastávek)
+  const bandsRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  useRoving(bandsRef, '.cm-dot', '.cm-strip');
+  useRoving(gridRef, '.cm-sq');
   const [tip, setTip] = useState<{ id: string; x: number; y: number } | null>(null);
   const [focus, setFocus] = useState('');
   const [pairKey, setPairKey] = useState<[number, number] | null>(null);
@@ -462,7 +469,7 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
           title={uiT('map.bandAxes', locale)}
         />
         <div className="cm-top">
-        <section className="cm-bands" id="cm-souradnice" aria-labelledby="cm-souradnice-title">
+        <section ref={bandsRef} className="cm-bands" id="cm-souradnice" aria-labelledby="cm-souradnice-title">
           <div className="cm-tools">
             {legend}
             <div className="cm-picks">
@@ -905,9 +912,9 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                   <b>{axisName(ay, locale)}</b>
                   <span>→ {pole(ay, 'right', locale)}</span>
                 </div>
-                <div className="cm-grid" role="grid" aria-label={`${axisName(ax, locale)} × ${axisName(ay, locale)}`}>
+                <div ref={gridRef} className="cm-grid" role="group" aria-label={`${axisName(ax, locale)} × ${axisName(ay, locale)}`}>
                   {[4, 3, 2, 1, 0].map((y) => (
-                    <div className="cm-row" role="row" key={y}>
+                    <div className="cm-row" key={y}>
                       <span className="cm-tick">{y + 1}</span>
                       {[0, 1, 2, 3, 4].map((x) => {
                         const list = cells[x][y];
@@ -915,7 +922,6 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                         const mine = you[pair.i] === x + 1 && you[pair.j] === y + 1;
                         return (
                           <div
-                            role="gridcell"
                             key={x}
                             className={`cm-cell${list.length ? '' : ' is-empty'}${open ? ' is-open' : ''}${open && cell?.pinned ? ' is-pinned' : ''}`}
                             onMouseEnter={() => list.length && setCell((cur) => (cur?.pinned ? cur : { x, y, pinned: false }))}

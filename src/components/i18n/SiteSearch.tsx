@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useDialogFocus } from '../../lib/use-dialog-focus';
 import { useLocale } from '../../lib/locale-store';
 import { uiT, worldsCountLabel, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
@@ -95,8 +96,11 @@ export default function SiteSearch({ base }: Props) {
 
   const close = useCallback(() => {
     setOpen(false);
-    buttonRef.current?.focus({ preventScroll: true });
   }, []);
+  // panel je modální: tabulátor zůstane uvnitř, Esc mimo pole zavře, po zavření se zaměření vrátí,
+  // odkud čtenář hledání otevřel (lupa, pole na titulní straně, klávesa /)
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(panelRef, open, { onEscape: close });
 
   // Pole hledání jinde na stránce (titulní strana) otevře tenhle panel s tím, co čtenář napsal.
   useEffect(() => {
@@ -284,7 +288,7 @@ export default function SiteSearch({ base }: Props) {
   const panel = open ? (
     <div className="ss" style={{ '--ss-top': `${top}px` } as CSSProperties}>
       <div className="ss__backdrop" onClick={close} aria-hidden="true" />
-      <div className="ss__panel is-night" role="dialog" aria-modal="true" aria-label={uiT('siteSearch.label', locale)}>
+      <div ref={panelRef} className="ss__panel is-night" role="dialog" aria-modal="true" aria-label={uiT('siteSearch.label', locale)}>
         <div className="ss__inner">
           <div className="ss__field">
             <SearchIcon className="ss__icon" />

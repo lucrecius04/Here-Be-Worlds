@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useRoving } from '../../lib/use-roving';
 import ViewLead from '../i18n/ViewLead';
 import { NightChapter } from '../i18n/NightChapter';
 import { joinList } from '../../lib/list-join';
@@ -524,6 +525,9 @@ export default function NarrationPage({
   const flatPlaced = useMemo(() => placed.flatMap((ring, k) => ring.tools.map((p) => ({ ...p, k }))), [placed]);
   const [focusIdx, setFocusIdx] = useState(0);
   const mapRef = useRef<SVGSVGElement>(null);
+  // tabulka Podpis světů je jedna zastávka tabulátoru, mezi nástroji se chodí šipkami (audit Astra K-12)
+  const matrixRef = useRef<HTMLTableElement>(null);
+  useRoving(matrixRef, '.nv-matrix__mark');
   const moveFocus = (i: number) => {
     const n = flatPlaced.length;
     const next = ((i % n) + n) % n;
@@ -1343,8 +1347,8 @@ export default function NarrationPage({
                   <path className="nv-map__band" d={bandPath(k)} />
                   <text className="nv-map__label">
                     <textPath href={`#nv-arc-${r.id}`} startOffset="50%" textAnchor="middle">
-                      {t(r.label, locale)}
-                      <tspan className="nv-map__n" dx="7">
+                      {t(r.label, locale)}{' '}
+                      <tspan className="nv-map__n" dx="3">
                         {familyTools(r.id).length}
                       </tspan>
                     </textPath>
@@ -1774,7 +1778,7 @@ export default function NarrationPage({
           })}
         </ul>
 
-        <table className="nv-matrix">
+        <table ref={matrixRef} className="nv-matrix">
           <colgroup>
             <col className="nv-matrix__c-world" />
             <col className="nv-matrix__c-sig" />

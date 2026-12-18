@@ -16,6 +16,7 @@
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { t, uiT, type Locale } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
+import { useRoving } from '../../lib/use-roving';
 import type { LocalizedString } from '../../schemas/world';
 import { joinList } from '../../lib/list-join';
 import { BOAT_TRANSFORM, FEATHER, HULL, WAVE, WAVE_TRANSFORM } from '../../lib/brand-mark';
@@ -330,6 +331,9 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
   useEffect(() => setMounted(true), []);
   // Telefon: mapa je širší než displej a dá se posouvat do stran; začíná uprostřed. Karta ostrova je pod mapou.
   const scrollRef = useRef<HTMLDivElement>(null);
+  // mapa je jedna zastávka tabulátoru, mezi ostrovy a kraji se chodí šipkami (audit Astra T-4)
+  const svgRef = useRef<SVGSVGElement>(null);
+  useRoving(svgRef, '.hs-island, .hs-region');
   const [narrow, setNarrow] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 720px)');
@@ -676,10 +680,11 @@ export default function HomeSea({ sea, chapters, locale, base, featuredId, newId
       <div className="hs-stage" style={{ aspectRatio: `${VB.w} / ${VB.h}` }}>
         {mounted ? <Waves waves={waves} /> : null}
         <svg
+          ref={svgRef}
           className="hs-svg"
           viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`}
           role="group"
-          aria-label={locale === 'cs' ? 'Moře světů: každý ostrov je jeden herní svět, čím jsou si světy příbuznější, tím blíž leží, a kraje jsou archetypy' : 'Sea of Worlds: every island is one game world, close kin lie together and regions are archetypes'}
+          aria-label={locale === 'cs' ? 'Moře světů: každý ostrov je jeden herní svět, čím jsou si světy příbuznější, tím blíž leží, a kraje jsou archetypy. Mezi ostrovy se chodí šipkami.' : 'Sea of Worlds: every island is one game world, close kin lie together and regions are archetypes. Use the arrow keys to move between islands.'}
         >
           <defs>
             {/* plocha moře pod ostrovy kopíruje měsíční svit pozadí (.hs-stage), aby vnitřky linek hloubky

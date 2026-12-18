@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { t, uiT } from '../../lib/i18n';
+import { useDialogFocus } from '../../lib/use-dialog-focus';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { MYSTERY_HOLDERS, MYSTERY_SUBTYPES, WORLD_TRIAD_TYPES, alsoOf, type TriadPart } from '../../lib/triad-types';
@@ -21,15 +22,14 @@ export default function TriadSheet({ id, onClose }: { id: string; onClose: () =>
   const world = worlds.find((w) => w.id === id);
   const tt = WORLD_TRIAD_TYPES[id];
 
+  /* Esc zavře a zaměření se vrátí na jméno světa, ze kterého čtenář list otevřel (audit Astra G-101, PO-101).
+     Na počítači je panel nemodální (stránka pod ním dál žije), na telefonu je to list přes stránku a tabulátor
+     zůstane v něm. */
+  useDialogFocus(panel, true, { onEscape: onClose, trap: () => window.matchMedia('(max-width: 720px)').matches });
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
     panel.current?.focus({ preventScroll: true });
     if (body.current) body.current.scrollTop = 0;
-    return () => window.removeEventListener('keydown', onKey);
-  }, [id, onClose]);
+  }, [id]);
 
   if (!world || !tt) return null;
   const chapter = chapters.find((c) => c.id === world.chapterId);

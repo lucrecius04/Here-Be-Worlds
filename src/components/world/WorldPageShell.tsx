@@ -533,14 +533,34 @@ export default function WorldPageShell({
             actions={<WorldActions base={base} worldId={world.id} variant="icons" onShare={share} shared={shared} onImage={saveCard} imageBusy={cardBusy} />}
           />
           <nav ref={tabsRef} className="wp-tabs" aria-label={uiT('world.tabsAria', locale)}>
-            <div className="wp-tabs__list" role="tablist">
+            {/* Záložky jako jeden ovládací prvek (audit Astra S-8 a K-11, 2026-12-18): do řady vede jedna zastávka
+                tabulátoru, šipky vlevo a vpravo, Home a End přepínají záložky, panel pod nimi je jejich tabpanel. */}
+            <div
+              className="wp-tabs__list"
+              role="tablist"
+              onKeyDown={(e) => {
+                const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+                if (!keys.includes(e.key)) return;
+                const list = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+                const at = list.indexOf(document.activeElement as HTMLButtonElement);
+                if (at < 0) return;
+                e.preventDefault();
+                const next =
+                  e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : (at + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length;
+                list[next].focus();
+                list[next].click();
+              }}
+            >
               {tabs.map((tab) => {
                 return (
                   <button
                     key={tab.id}
+                    id={`wp-tab-${tab.id}`}
                     type="button"
                     role="tab"
                     aria-selected={mode === tab.id}
+                    aria-controls="wp-panel"
+                    tabIndex={mode === tab.id ? 0 : -1}
                     className={`wp-tab${mode === tab.id ? ' is-active' : ''}`}
                     onClick={() => {
                       setAnalysisAnchor(null);
@@ -580,7 +600,7 @@ export default function WorldPageShell({
       </div>
       {floating ? <div className="world-page__masthead-spacer" style={{ height: spacer }} aria-hidden="true" /> : null}
 
-      <div className="world-page__pane">
+      <div className="world-page__pane" id="wp-panel" role="tabpanel" aria-labelledby={`wp-tab-${mode}`}>
         {mode === 'card' ? (
           <div className="world-page__pane-scroll">
             <WorldCard
@@ -643,9 +663,10 @@ export default function WorldPageShell({
           <div className="world-page__pane-scroll">
             <WorldJourneys worldId={world.id} journeys={journeys} base={base} />
           </div>
-        ) : chronicleLoading ? (
+        ) : chronicleLoading || chronicle === null ? (
+          // kronika ještě nedorazila: místo krátkého „chybí“ drží místo načítání (audit Astra K-7)
           <p className="world-chronicle-loading">{uiT('world.chronicleLoading', locale)}</p>
-        ) : !chronicle || chronicle.markdown.length === 0 ? (
+        ) : chronicle.markdown.length === 0 ? (
           missing
         ) : mode === 'chronicle' ? (
           <ChronicleReader

@@ -1726,3 +1726,13 @@ html[data-theme='dark'] .ch-row__art img {
 .ch-deep__len {
   white-space: nowrap;
 }
+
+/* Sousední archetypy a odkazy v pásu: aspoň 24 px na výšku, aby se nesbíhaly pod prstem
+   (audit Astra K-12, 2026-12-18) */
+.ch-nb__name,
+.ch-nb__bridge,
+.ch-band__go {
+  display: inline-block;
+  min-height: 1.5rem;
+  line-height: 1.5rem;
+}

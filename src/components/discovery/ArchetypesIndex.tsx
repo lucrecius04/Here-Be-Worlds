@@ -11,6 +11,7 @@ import ViewLead from '../i18n/ViewLead';
 import { NightChapter } from '../i18n/NightChapter';
 import { t, uiT, worldsCountLabel } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
+import { useRoving } from '../../lib/use-roving';
 import { withBase } from '../../lib/base-url';
 import { joinList } from '../../lib/list-join';
 import { AXIS_KEYS } from '../../lib/axes';
@@ -177,6 +178,11 @@ function AxisAtlas({ atlas, label }: { atlas: number; label: string }) {
 
 export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
   const locale = useLocale();
+  // čtverečky světů na kartách a v matici Charakteru jsou po skupinách jedna zastávka tabulátoru, mezi světy
+  // se chodí šipkami (audit Astra AR-101, 2026-12-18)
+  const pageRef = useRef<HTMLElement>(null);
+  useRoving(pageRef, '.ar-card__cells > a', '.ar-card__cells');
+  useRoving(pageRef, '.ar-char__cell > a', '.ar-char');
   const fill = (key: string, vars: Record<string, string | number>) =>
     Object.entries(vars).reduce((acc, [k, v]) => acc.replaceAll(`{${k}}`, String(v)), uiT(key, locale));
   const nf = (v: number) => v.toLocaleString(locale === 'cs' ? 'cs-CZ' : 'en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -422,7 +428,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
   const total = data.worlds;
 
   return (
-    <article className={`th-page ar-page${active ? ' has-active' : ''}`}>
+    <article ref={pageRef} className={`th-page ar-page${active ? ' has-active' : ''}`}>
       <header className="page-band th-head ar-head is-night">
         <div className="th-head__text">
           <h1 className="doc-title">{uiT('archetypesPage.title', locale)}</h1>
@@ -564,7 +570,8 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
               </button>
               <div className="ar-card__foot">
                 {c.poetics ? (
-                  <a className="ar-card__poetics" href={withBase(base, `/poetika-svetu/?archetyp=${c.id}#od-slova-k-hraci`)} aria-label={`${uiT('chapterPage.poeticsGo', locale)}: ${t(c.title, locale)}`}>
+                  <a className="ar-card__poetics" href={withBase(base, `/poetika-svetu/?archetyp=${c.id}#od-slova-k-hraci`)} >
+                    <span className="visually-hidden">{`${uiT('chapterPage.poeticsGo', locale)}: ${t(c.title, locale)}`}</span>
                     <span aria-hidden="true">
                     <ShareGlyph
                       counts={c.poetics}

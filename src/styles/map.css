@@ -618,7 +618,8 @@ html[data-theme='dark'] .cm [style*='--c-l'] {
   right: 0.55rem;
   font: 500 0.6875rem var(--font-mono);
   color: var(--color-ink-muted);
-  opacity: 0.7;
+  /* 0,7 dávalo kontrast 4,48 : 1 (audit Astra MS-101) */
+  opacity: 0.86;
 }
 
 .cm-cell__list {
