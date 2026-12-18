@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import AtlasOnward from '../../components/i18n/AtlasOnward';
 import SourcesPage from '../../components/essay/SourcesPage';
 import { notesFor } from '../../lib/trail-end';
+import { theoryRedirectData } from '../../lib/theory-paths';
 import {
   meta,
   sourceAreas,
@@ -20,19 +21,31 @@ import {
 const base = import.meta.env.BASE_URL;
 const title = meta('title') ?? 'Teoretické zázemí';
 
-// Rejstřík pramenů (2026-12-14): text z content/essays/teoreticke-zazemi.md, údaje k heslům z data/meta/sources.json.
+// Rozcestník (od 2026-12-18): úvod, Jak s prameny pracujeme, tabule devíti oblastí, Prameny v putováních a Literatura.
+// Hesla leží na stránkách oblastí (/teoreticke-zazemi/<oblast>/), rozcestník jejich výklad nenese.
+const areas = sourceAreas.map((a) => ({ ...a, entries: a.entries.map((e) => ({ ...e, body: '' })) }));
 // Světy jen jako odkazy v textu, bez poznámek na okraji (2026-12-10, majitel).
-const allText = [sourceIntro, ...sourceEntries.map((e) => e.body)].join('\n\n');
-const notes = notesFor(allText, { sources: false, inlineWorlds: true });
+const notes = notesFor(sourceIntro, { sources: false, inlineWorlds: true });
+// staré kotvy hesel a oblastí (#doleze-…, #fantastika) vedou na stránku oblasti
+const redirect = { ...theoryRedirectData(), base };
 ---
 
 <BaseLayout title={`${title} — Here Be Worlds`} description={meta('description')} ogImage="/og/teoreticke-zazemi.jpg">
+  <script is:inline define:vars={{ redirect }}>
+    (function () {
+      var h = decodeURIComponent(location.hash.slice(1));
+      if (!h) return;
+      var area = redirect.A.indexOf(h) >= 0 ? h : redirect.E[h];
+      if (!area) return;
+      location.replace(redirect.base.replace(/\/?$/, '/') + 'teoreticke-zazemi/' + area + '/' + location.search + (area === h ? '' : location.hash));
+    })();
+  </script>
   <SourcesPage
     client:load
     base={base}
     title={title}
     kicker={meta('kicker')}
-    areas={sourceAreas}
+    areas={areas}
     intro={sourceIntro}
     method={sourceMethod}
     biblio={sourceBiblio}

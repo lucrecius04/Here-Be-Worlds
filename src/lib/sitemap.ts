@@ -1,9 +1,10 @@
-/* Adresy pro mapu webu (sitemap.xml): hlavní stránky, světy, archetypy, témata, putování a kruhy Poetiky světů.
+/* Adresy pro mapu webu (sitemap.xml): hlavní stránky, světy, archetypy, témata, putování, kruhy Poetiky světů a oblasti Teoretického zázemí.
    Bez přesměrování, náhledů (`navrh`), sdílecích adres ostrovů a plakátu. Jen při sestavení. */
 import { worlds, chapters } from './worlds';
 import { THEMES, themePageSlug } from './themes';
 import { trailPages } from './trail-pages';
 import { NARR_RINGS, ringPath } from './narrative-taxonomy';
+import { THEORY_AREAS, theoryPath } from './theory-paths';
 
 const MAIN = [
   '/',
@@ -35,5 +36,6 @@ export function sitemapPaths(): string[] {
     ),
     ...trailPages.map(({ slug }) => `/putovani/${slug}/`),
     ...NARR_RINGS.map((r) => ringPath(r.id)),
+    ...THEORY_AREAS.map((a) => theoryPath(a)),
   ];
 }

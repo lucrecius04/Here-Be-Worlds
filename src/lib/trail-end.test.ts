@@ -26,7 +26,7 @@ describe('konec eseje a marginálie putování', () => {
   it('prameny mají kotvu v Teoretickém zázemí a poznámku', () => {
     expect(sourceNotes.length).toBeGreaterThan(30);
     for (const n of sourceNotes) {
-      expect(n.href, n.term).toMatch(/^\/teoreticke-zazemi\/#[a-z0-9-]+$/);
+      expect(n.href, n.term).toMatch(/^\/teoreticke-zazemi\/[a-z0-9-]+\/#[a-z0-9-]+$/);
       expect(n.text.length, n.term).toBeGreaterThan(20);
       expect(n.text.length, n.term).toBeLessThan(175);
     }

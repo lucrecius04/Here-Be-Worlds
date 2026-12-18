@@ -11,6 +11,7 @@ import { seaGeo, seaIslandBase, seaPlan } from './sea-geo';
 import { seaVoyages } from './sea-voyages';
 import { voyageLegs, depthReach } from './sea-chart';
 import theoryRaw from '../../content/essays/teoreticke-zazemi.md?raw';
+import { theoryPath } from './theory-paths';
 import { slugifyChronicleHeading } from './chronicle-toc';
 import type { LocalizedString } from '../schemas/world';
 
@@ -226,7 +227,7 @@ export const sourceNotes: EssayNote[] = [...theoryRaw.matchAll(/^### (.+)\n\n(.+
       forms,
       kicker: 'Pramen atlasu',
       term: heading,
-      href: `/teoreticke-zazemi/#${slugifyChronicleHeading(heading)}`,
+      href: theoryPath(slugifyChronicleHeading(heading)),
       text: firstSentence(m[2], 170),
     };
   })

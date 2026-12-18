@@ -109,6 +109,8 @@ const ringLabel = (n: number, locale: Locale) => plural(n, locale, 'ringOne', 'r
 
 const SPECTRUM_ID = 'od-slova-k-hraci';
 const RINGS_ID = 'kruhy';
+/** Telefon: kolik chvil, které nikdo nenapsal, ukázat napoprvé. */
+const MOMENTS_FIRST = 3;
 const WORLDS_ID = 'svety';
 const ARCH_ID = 'archetypy';
 const PHONE_QUERY = '(max-width: 720px)';
@@ -1057,9 +1059,6 @@ export default function NarrationPage({
             </li>
           ))}
         </ul>
-        <a className="nv-rcard__go" href={href}>
-          {fill(uiT('narrPage.openRing', locale), { ring: t(f.label, locale) })}
-        </a>
       </li>
     );
   };
@@ -1164,7 +1163,7 @@ export default function NarrationPage({
             <span className="nv-head__sep" aria-hidden="true">
               ·
             </span>
-            <a href={withBase(base, '/teoreticke-zazemi/#herni-vypraveni-sest-kruhu')}>{uiT('narrPage.theory', locale)}</a>
+            <a href={withBase(base, '/teoreticke-zazemi/herni-studia/#herni-vypraveni-sest-kruhu')}>{uiT('narrPage.theory', locale)}</a>
           </p>
         </div>
 
@@ -1602,7 +1601,7 @@ export default function NarrationPage({
           <p className="nv-threshold__sub">{uiT('narrPage.thresholdSub', locale)}</p>
           <ol className="nv-rcards__list">{rings.slice(ownFrom).map((f, i) => renderRingCard(f, i + ownFrom))}</ol>
               {moments.length ? (
-                <div className="nv-moments">
+                <div className={`nv-moments${folds.has('moments') ? ' is-open' : ''}`}>
                   <p className="nv-moments__title">{uiT('narrPage.momentsTitle', locale)}</p>
                   <ul className="nv-moments__list">
                     {moments.map((tool) => {
@@ -1618,6 +1617,14 @@ export default function NarrationPage({
                       );
                     })}
                   </ul>
+                  {/* telefon: napoprvé tři chvíle, ostatní po rozbalení */}
+                  {moments.length > MOMENTS_FIRST ? (
+                    <button type="button" className="nv-moments__more" aria-expanded={folds.has('moments')} onClick={() => toggleFold('moments')}>
+                      {folds.has('moments')
+                        ? uiT('narrPage.collapse', locale)
+                        : fill(uiT('narrPage.momentsAll', locale), { n: String(moments.length) })}
+                    </button>
+                  ) : null}
                 </div>
               ) : null}
         </div>

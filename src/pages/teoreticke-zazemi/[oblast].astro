@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AtlasOnward from '../../components/i18n/AtlasOnward';
+import SourcesPage from '../../components/essay/SourcesPage';
+import { notesFor } from '../../lib/trail-end';
+import { meta, sourceAreas } from '../../lib/sources-page';
+
+// Stránka jedné oblasti Teoretického zázemí (od 2026-12-18): hesla oblasti s výkladem, sousední oblasti.
+// Adresa podle názvu oblasti bez diakritiky (/teoreticke-zazemi/herni-studia/), kotvy hesel beze změny.
+export function getStaticPaths() {
+  return sourceAreas.map((a) => ({ params: { oblast: a.id }, props: { areaId: a.id } }));
+}
+
+const { areaId } = Astro.props as { areaId: string };
+const base = import.meta.env.BASE_URL;
+const title = meta('title') ?? 'Teoretické zázemí';
+const area = sourceAreas.find((a) => a.id === areaId)!;
+// výklad nese jen tahle oblast; ostatní hesla stačí jménem (obsah a odkazy mezi oblastmi)
+const areas = sourceAreas.map((a) => (a.id === areaId ? a : { ...a, entries: a.entries.map((e) => ({ ...e, body: '' })) }));
+const notes = notesFor(area.entries.map((e) => e.body).join('\n\n'), { sources: false, inlineWorlds: true });
+const who = area.entries.map((e) => e.who).join(', ');
+---
+
+<BaseLayout
+  title={`${area.title} · ${title} · Here Be Worlds`}
+  description={`${area.title}: ${area.question || area.lead} Prameny atlasu: ${who}.`}
+  ogImage="/og/teoreticke-zazemi.jpg"
+>
+  <SourcesPage
+    client:load
+    base={base}
+    title={title}
+    areas={areas}
+    intro=""
+    method=""
+    biblio=""
+    authors={[]}
+    terms={[]}
+    nums={{ entries: 0, areas: 0, terms: 0, trails: 0 }}
+    matrix={{ cols: [], rows: [] }}
+    notes={notes}
+    area={areaId}
+  />
+  <AtlasOnward
+    client:visible
+    base={base}
+    current="/teoreticke-zazemi/"
+    links={[
+      { to: '/teoreticke-zazemi/', cs: 'Teoretické zázemí: všech devět oblastí', en: 'Theoretical background: all nine areas' },
+      { to: '/teoreticke-zazemi/#zdroje', cs: 'Literatura', en: 'Literature' },
+      { to: '/anatomie-herniho-lore/', cs: 'Anatomie herního lore', en: 'Anatomy of game lore' },
+    ]}
+  />
+</BaseLayout>

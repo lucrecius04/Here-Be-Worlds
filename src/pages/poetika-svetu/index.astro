@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AtlasOnward from '../../components/i18n/AtlasOnward';
+import { theoryPath } from '../../lib/theory-paths';
 import NarrationPage from '../../components/narration/NarrationPage';
 import { poeticsPageProps, poeticsRedirectData } from '../../lib/narration-pages';
 
@@ -41,7 +42,7 @@ const redirect = { ...poeticsRedirectData(), base: `${base}/` };
     current="/poetika-svetu/"
     links={[
       { to: '/anatomie-herniho-lore/#poetika-svetu', cs: 'Poetika světů v Anatomii herního lore', en: 'Poetics in the Anatomy of game lore' },
-      { to: '/teoreticke-zazemi/#herni-vypraveni-sest-kruhu', cs: 'Šest kruhů v Teoretickém zázemí', en: 'Six circles in the Theoretical background' },
+      { to: theoryPath('herni-vypraveni-sest-kruhu'), cs: 'Šest kruhů v Teoretickém zázemí', en: 'Six circles in the Theoretical background' },
       { to: '/notes/#poetika', cs: 'Co je poetika světa?', en: 'What are the poetics of a world?' },
     ]}
   />

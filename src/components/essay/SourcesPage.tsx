@@ -36,13 +36,30 @@ type Props = {
   nums: { entries: number; areas: number; terms: number; trails: number };
   matrix: Matrix;
   notes: EssayNote[];
+  /** Stránka oblasti (id oblasti), nebo rozcestník (null). Od 2026-12-18 má každá oblast vlastní stránku. */
+  area?: string | null;
 };
 
 /** Výklad delší než tolik slov je na počítači sbalený na začátek (asi šest řádků). */
 const LONG_WORDS = 110;
 
-export default function SourcesPage({ base, title, kicker, areas, intro, method, biblio, authors, terms, nums, matrix, notes }: Props) {
+export default function SourcesPage({ base, title, kicker, areas, intro, method, biblio, authors, terms, nums, matrix, notes, area: pageArea = null }: Props) {
   const locale = useLocale();
+  const isHub = !pageArea;
+  const areaK = pageArea ? areas.findIndex((a) => a.id === pageArea) : -1;
+  const pageAreaData = areaK >= 0 ? areas[areaK] : null;
+
+  /* ---------- adresy: rozcestník, stránky oblastí a hesla na nich ---------- */
+  const hubPath = '/teoreticke-zazemi/';
+  const hubHref = (anchor = '') => withBase(base, hubPath) + (anchor ? `#${anchor}` : '');
+  const areaHref = (id: string) => withBase(base, `${hubPath}${id}/`);
+  const areaOfEntry = useMemo(() => new Map(areas.flatMap((a) => a.entries.map((e) => [e.id, a.id] as const))), [areas]);
+  /** Heslo: na stránce jeho oblasti jen kotva, jinak stránka oblasti s kotvou. */
+  const entryHref = (id: string) => {
+    const a = areaOfEntry.get(id);
+    if (!a) return isHub ? `#${id}` : hubHref(id);
+    return a === pageArea ? `#${id}` : `${areaHref(a)}#${id}`;
+  };
   const tr = (k: string) => uiT(`sources.${k}`, locale);
   const [azMode, setAzMode] = useState<'authors' | 'terms'>('authors');
   const [azOpen, setAzOpen] = useState(false);
@@ -87,9 +104,10 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
   }, []);
 
   // obsah: zvýrazní oblast, kterou čteš
-  const tocIds = useMemo(() => ['uvodem', ...areas.map((a) => a.id), 'v-putovanich', 'zdroje'], [areas]);
+  const tocIds = useMemo(() => (isHub ? ['uvodem', 'oblasti', 'v-putovanich', 'zdroje'] : []), [isHub]);
   useEffect(() => {
     let frame = 0;
+    if (!tocIds.length) return;
     const update = () => {
       const line = window.innerHeight * 0.3;
       let cur = '';
@@ -125,8 +143,9 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
     a: ({ href = '', children }) => {
       const internal = href.startsWith('/');
       const local = href.startsWith('#');
+      const to = local ? entryHref(href.slice(1)) : internal ? withBase(base, href) : href;
       return (
-        <a href={internal ? withBase(base, href) : href} {...(internal || local ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+        <a href={to} {...(internal || local ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
           {children}
         </a>
       );
@@ -252,8 +271,86 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
     );
   };
 
+  /* ---------- obsah: rozcestník a stránky oblastí; na stránce oblasti je vybraná oblast podtržená ---------- */
+  const toc = (
+    <nav className="notes-toc src-toc" aria-label={uiT(isHub ? 'essay.toc' : 'sources.pagesLabel', locale)}>
+      {isHub ? (
+        <a href="#uvodem" aria-current={current === 'uvodem' ? 'location' : undefined}>{tr('tocIntro')}</a>
+      ) : (
+        <a href={hubHref()}>{title}</a>
+      )}
+      {areas.map((a) => (
+        <a key={a.id} href={areaHref(a.id)} aria-current={a.id === pageArea ? 'page' : undefined}>
+          {shortArea(a.title)}
+        </a>
+      ))}
+      {isHub ? (
+        <a href="#zdroje" aria-current={current === 'zdroje' ? 'location' : undefined}>{tr('tocBiblio')}</a>
+      ) : (
+        <a href={hubHref('zdroje')}>{tr('tocBiblio')}</a>
+      )}
+    </nav>
+  );
+
+  if (pageAreaData) {
+    const a = pageAreaData;
+    const step = (j: number, dir: 'prev' | 'next') => {
+      const o = areas[j];
+      if (!o) return <span className={`src-areanav__${dir} is-empty`} />;
+      return (
+        <a className={`src-areanav__${dir}`} href={areaHref(o.id)}>
+          <span className="src-areanav__label">{tr(dir === 'prev' ? 'prevArea' : 'nextArea')}</span>
+          <span className="src-areanav__name">{o.title}</span>
+          {o.question ? <span className="src-areanav__q">{o.question}</span> : null}
+        </a>
+      );
+    };
+    return (
+      <article className="doc notes-page sources-page is-area">
+        <header className="doc-head page-band notes-head src-head src-areahead is-night">
+          <div className="notes-head__main">
+            <p className="doc-kicker">
+              <a href={hubHref()}>{title}</a>
+            </p>
+            <h1 className="doc-title">{a.title}</h1>
+            {a.lead ? <p className="doc-lead">{a.lead}</p> : null}
+          </div>
+          {/* hesla oblasti jako obsah stránky: jméno a pojem */}
+          <ol className="src-areahead__list" aria-label={tr('inArea')}>
+            {a.entries.map((e) => (
+              <li key={e.id}>
+                <a href={`#${e.id}`}>
+                  <span className="src-areahead__who">{e.name}</span>
+                  {e.concept && !e.model ? <span className="src-areahead__concept">{e.concept}</span> : null}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </header>
+
+        {toc}
+
+        <section className="notes-section src-section" id={a.id} aria-labelledby={`${a.id}-h`}>
+          <h2 className="visually-hidden" id={`${a.id}-h`}>
+            {`${a.entries.length} ${tr(a.entries.length === 1 ? 'entries1' : a.entries.length < 5 ? 'entries2' : 'entries5')}`}
+          </h2>
+          <dl className="notes-list src-list">
+            {a.entries.map((e) => (
+              <Entry key={e.id} e={e} />
+            ))}
+          </dl>
+        </section>
+
+        <nav className="src-areanav" aria-label={tr('areaNavLabel')}>
+          {step(areaK - 1, 'prev')}
+          {step(areaK + 1, 'next')}
+        </nav>
+      </article>
+    );
+  }
+
   return (
-    <article className="doc notes-page sources-page">
+    <article className="doc notes-page sources-page is-hub">
       <header className="doc-head page-band notes-head src-head is-night">
         <div className="notes-head__main">
           {kicker ? <p className="doc-kicker">{kicker}</p> : null}
@@ -284,7 +381,7 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
                 <b>{g.letter}</b>
                 {g.items.map((item, k) => (
                   <span key={`${item.label}-${item.id}`}>
-                    <a href={`#${item.id}`}>{item.label}</a>
+                    <a href={entryHref(item.id)}>{item.label}</a>
                     {k < g.items.length - 1 ? ', ' : ''}
                   </span>
                 ))}
@@ -294,15 +391,7 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
         </div>
       </header>
 
-      <nav className="notes-toc" aria-label={uiT('essay.toc', locale)}>
-        <a href="#uvodem" aria-current={current === 'uvodem' ? 'location' : undefined}>{tr('tocIntro')}</a>
-        {areas.map((a) => (
-          <a key={a.id} href={`#${a.id}`} aria-current={current === a.id ? 'location' : undefined}>
-            {shortArea(a.title)}
-          </a>
-        ))}
-        <a href="#zdroje" aria-current={current === 'zdroje' ? 'location' : undefined}>{tr('tocBiblio')}</a>
-      </nav>
+      {toc}
 
       <section className="src-intro" id="uvodem">
         <div className="src-intro__text">
@@ -314,19 +403,19 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
         </aside>
       </section>
 
-      <section className="src-areas" aria-label={tr('areasTitle')}>
+      <section className="src-areas" id="oblasti" aria-label={tr('areasTitle')}>
         <h2 className="src-areas__title">{tr('areasTitle')}</h2>
         <ul className="src-areas__grid">
           {areas.map((a) => (
             <li key={a.id} className="src-area">
-              <a className="src-area__name" href={`#${a.id}`}>
+              <a className="src-area__name" href={areaHref(a.id)}>
                 <span className="src-area__title">{a.title}</span>
                 <span className="src-area__count">{a.entries.length}</span>
               </a>
               <p className="src-area__q">{a.question}</p>
               <p className="src-area__who">
                 {a.entries.map((e) => (
-                  <a key={e.id} href={`#${e.id}`}>
+                  <a key={e.id} href={entryHref(e.id)}>
                     {e.model ? tr('model') : e.who === 'Drobnější prameny k mýtu' ? tr('minorMyth') : e.who === 'Vizní dokument Planescape' ? 'Planescape' : e.who}
                   </a>
                 ))}
@@ -335,21 +424,6 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
           ))}
         </ul>
       </section>
-
-      {areas.map((a) => (
-        <section key={a.id} className="notes-section src-section" id={a.id}>
-          <NightChapter
-            title={a.title}
-            count={`${a.entries.length} ${tr(a.entries.length === 1 ? 'entries1' : a.entries.length < 5 ? 'entries2' : 'entries5')}`}
-            sub={a.lead}
-          />
-          <dl className="notes-list src-list">
-            {a.entries.map((e) => (
-              <Entry key={e.id} e={e} />
-            ))}
-          </dl>
-        </section>
-      ))}
 
       {matrix.rows.length ? (
         <section className="notes-section src-section src-matrix-sec" id="v-putovanich">
@@ -384,7 +458,7 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
                 {matrix.rows.map((r) => (
                   <tr key={r.id}>
                     <th scope="row">
-                      <a href={`#${r.id}`}>{r.label}</a>
+                      <a href={entryHref(r.id)}>{r.label}</a>
                     </th>
                     {matrix.cols.map((c) =>
                       c.trails.map((t, i) => (
@@ -417,4 +491,3 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
     </article>
   );
 }
-

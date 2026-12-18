@@ -4713,13 +4713,6 @@ html .nv-page .nv-rcard.is-own .nv-art img.has-ink {
   color: var(--color-ink-muted);
 }
 
-.nv-rcard__go {
-  align-self: flex-start;
-  justify-self: start;
-  margin-top: auto;
-  padding-top: 1.1rem;
-}
-
 /* tři kruhy z hraní na nočním pásu Odtud vypráví hraní; obsah pásu drží šířku stránky */
 .nv-rcards__own {
   margin-top: 3.5rem;
@@ -4845,8 +4838,7 @@ html .nv-page .nv-rcard.is-own .nv-art img.has-ink {
   }
 
   .nv-rcard__techs,
-  .nv-rcard__count,
-  .nv-rcard__go {
+  .nv-rcard__count {
     grid-column: 1 / -1 !important;
   }
 
@@ -4902,5 +4894,43 @@ html .nv-page .nv-rcard.is-own .nv-art img.has-ink {
 
   .nv-ringnav__name {
     font-size: 1.375rem;
+  }
+}
+
+/* ---------- Rozcestník na telefonu sevřenější (2026-12-18, majitel) ----------
+   Mapa se na telefonu nekreslí a seznam kruhů pod ní opakoval karty kruhů: pryč i s nadpisem mapy,
+   zůstává ovládání. Chvíle, které nikdo nenapsal: napoprvé tři. */
+.nv-moments__more {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .nv-page.is-hub .nv-ringlist,
+  .nv-page.is-hub .nv-rings__title {
+    display: none;
+  }
+
+  .nv-page.is-hub .nv-rings {
+    margin-top: 1rem;
+  }
+
+  .nv-moments:not(.is-open) .nv-moments__list > li:nth-child(n + 4) {
+    display: none;
+  }
+
+  .nv-moments__more {
+    display: inline-flex;
+    margin-top: 0.9rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.0625rem;
+    color: var(--color-night-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--mark-glow);
+    text-underline-offset: 0.22em;
+    cursor: pointer;
   }
 }

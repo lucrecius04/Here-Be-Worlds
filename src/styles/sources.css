@@ -1214,3 +1214,194 @@ html[data-theme='dark'] .src-trail img {
     transform: translate(-50%, -50%) rotate(90deg);
   }
 }
+
+/* ---------- Rozcestník a devět stránek oblastí (2026-12-18, majitel: „obdobně jako u Poetiky“) ----------
+   Rozcestník nese úvod, tabuli oblastí, prameny v putováních a literaturu; oblast má vlastní stránku s nočním
+   titulním listem (štítek Teoretické zázemí jako odkaz zpět, název, otázka, úvod, jména pramenů), hesly
+   a sousedními oblastmi na konci. */
+.src-toc a[aria-current='page'] {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-ink);
+}
+
+.src-areahead .doc-kicker a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.src-areahead .doc-kicker a:hover,
+.src-areahead .doc-kicker a:focus-visible {
+  border-bottom-color: currentColor;
+}
+
+/* titulní list oblasti: vlevo název a úvod, vpravo hesla oblasti jako obsah (jméno a pojem) */
+.src-areahead.src-head {
+  align-items: end;
+}
+
+.src-areahead__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.src-areahead__list li {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.src-areahead__list a {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 0.15rem 1.25rem;
+  align-items: baseline;
+  padding: 0.45rem 0;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.src-areahead__who {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.src-areahead__concept {
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--color-ink-muted);
+}
+
+.src-areahead__list a:hover .src-areahead__who,
+.src-areahead__list a:focus-visible .src-areahead__who {
+  text-decoration: underline;
+  text-decoration-color: var(--mark-glow);
+  text-underline-offset: 0.2em;
+}
+
+/* telefon: hesla oblasti jen jmény v řádku, pojem ukáže samo heslo */
+@media (max-width: 760px) {
+  .src-areahead__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+  }
+
+  .src-areahead__list li {
+    border: 0;
+  }
+
+  .src-areahead__list a {
+    display: inline;
+    padding: 0;
+  }
+
+  .src-areahead__who {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--mark-glow);
+    text-underline-offset: 0.2em;
+  }
+
+  .src-areahead__concept {
+    display: none;
+  }
+}
+
+.sources-page.is-area .src-list {
+  margin-top: 0.5rem;
+}
+
+/* sousední oblasti na konci stránky oblasti */
+.src-areanav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 3.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 3px solid var(--color-ink);
+  box-shadow: inset 0 4px 0 var(--color-paper), inset 0 5px 0 var(--color-ink);
+}
+
+.src-areanav a {
+  display: grid;
+  gap: 0.15rem;
+  align-content: start;
+  padding: 0.6rem 0;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.src-areanav__next {
+  justify-self: end;
+  text-align: right;
+}
+
+.src-areanav__label {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.src-areanav__name {
+  justify-self: start;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  color: var(--color-book-link);
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.src-areanav__next .src-areanav__name {
+  justify-self: end;
+}
+
+.src-areanav a:hover .src-areanav__name,
+.src-areanav a:focus-visible .src-areanav__name {
+  text-decoration-thickness: 2px;
+}
+
+.src-areanav__q {
+  max-width: 28rem;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
+.src-areanav__next .src-areanav__q {
+  justify-self: end;
+}
+
+@media (max-width: 760px) {
+  .src-areanav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .src-areanav__next {
+    justify-self: stretch;
+  }
+
+  .src-areanav__name {
+    font-size: 1.375rem;
+  }
+}
+
+@media (min-width: 1101px) {
+  .src-areahead.notes-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}

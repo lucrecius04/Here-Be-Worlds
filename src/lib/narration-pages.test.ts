@@ -76,3 +76,15 @@ describe('Poetika světů: podklady stránky', () => {
     }
   });
 });
+
+describe('Teoretické zázemí: adresy oblastí a hesel', async () => {
+  const { THEORY_AREAS, theoryPath, theoryAreaOf } = await import('./theory-paths');
+  it('devět oblastí, heslo leží na stránce své oblasti', () => {
+    expect(THEORY_AREAS).toHaveLength(9);
+    expect(theoryPath()).toBe('/teoreticke-zazemi/');
+    expect(theoryPath('herni-studia')).toBe('/teoreticke-zazemi/herni-studia/');
+    expect(theoryPath('herni-vypraveni-sest-kruhu')).toBe('/teoreticke-zazemi/herni-studia/#herni-vypraveni-sest-kruhu');
+    expect(theoryAreaOf('uvodem')).toBeNull();
+    expect(theoryPath('zdroje')).toBe('/teoreticke-zazemi/#zdroje');
+  });
+});
