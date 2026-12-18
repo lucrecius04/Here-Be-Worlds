@@ -4,6 +4,16 @@ Předávka mezi konverzacemi s Claudem. Co je hotové a jak to funguje, popisuje
 
 Naposledy aktualizováno: 2026-12-18.
 
+## Další kroky (domluveno 2026-12-18, začni tady)
+
+Pořadí, které Claude navrhl majiteli na konci konverzace 2026-12-18 (majitel se přesunul do nového chatu, než odpověděl):
+1. **Rozhodnutí majitele** (nabídnout snímky před a po vedle sebe): štíhlá karta Atlasu `?karta=stihla` jako výchozí?; lístky pojmů (zkouška) nechat?; pohled Na Moři v Atlasu a pruhy souřadnic na kartě Atlasu (`CATALOG_AXES`) otevřené; smazat skrytou oblohu (`?obloha`, `sky.ts`, `ThemeSky`, hvězdy v `HomeIntro.tsx`, texty `skyAria` atd.)?
+2. **Zadání pro Gemini k tématům:** revize zařazení témat čistě podle skutečnosti (dopad na příbuznost předložit majiteli) a asi 200 vět svět × téma pro stránky témat.
+3. **Příprava na angličtinu:** české adresy (`/svety/`, `/srovnani/`, `/archetypy/<id>/`…) se starými přesměrovanými; přepočet celého Moře (`npm run sea-chart -- --all`, pak karty `npm run og -- site more ostrovy archetypy archetypy-index` a věty o zeměpisu v plavbách); pohled Poetika na Moři a plakát půlkruhu; lehčí Moře (asi 1 MB HTML).
+4. **Angličtina** (texty, kroniky, eseje, adresy `/en/…`, rozdělit `i18n.ts`), **pak spuštění** (postup v CLAUDE.md u GitHub Pages a domény; GoatCounter a Buttondown volitelně).
+- Mimo pořadí: majitel zapne dvoufázové ověření na herebeworlds@gmail.com. S nízkou prioritou: sjednotit výčet her ve Faktografii, překreslit schémata kronik, zrušit „také: Hráč“ u Warcraftu.
+- Poslední práce 2026-12-18: Poetika světů a Teoretické zázemí rozdělené na rozcestníky a podstránky (majitel spokojený, titulní listy oblastí stejně vysoké), Kontakt zapojený (Web3Forms, contact@herebeworlds.org), Moře světů v celé obrazovce bez Fullscreen API.
+
 ## Audit Fable 5.2 (2026-12-17)
 
 - Strukturální audit celého webu (Fable 5.2 v novém chatu, zadání `docs/pro-fable/zadani-audit-webu.md`, příloha `AUDIT_CONTEXT.md`), dokument v Claude Docs „Here Be Worlds — strukturální audit (Fable 5.2)“ (majitel ho poslal jako .docx). Claude nejzávažnější nálezy ověřil měřením, sedí.
@@ -102,7 +112,7 @@ Rozbor „Témata — rozbor a návrhy“ v Claude Docs (https://claude.ai/artif
 
 ## Poetika světů: rozcestník a stránky kruhů (2026-12-18)
 
-- Rozděleno na `/poetika-svetu/` a šest stránek kruhů (popis v CLAUDE.md, řádek Poetiky); majitel spokojený, Projít kruh zrušen, telefon zkrácený, vlastní karty pro sdílení kruhů nechce. Stejně rozdělené Teoretické zázemí na rozcestník a devět stránek oblastí (2026-12-18, čeká na reakci majitele).
+- Rozděleno na `/poetika-svetu/` a šest stránek kruhů (popis v CLAUDE.md, řádek Poetiky); majitel spokojený, Projít kruh zrušen, telefon zkrácený, vlastní karty pro sdílení kruhů nechce. Stejně rozdělené Teoretické zázemí na rozcestník a devět stránek oblastí (2026-12-18, majitel spokojený; titulní listy oblastí stejně vysoké).
 
 ## Poetika světů: hotovo (2026-12-12)
 
