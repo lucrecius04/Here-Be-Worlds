@@ -9,7 +9,7 @@ import { t, uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { GALLERY_PATH, UNKNOWN_PATH, mysteryAnchor, triadTypesOf } from '../../lib/triad-types';
-import { NARR_ASSIGNMENTS, NARR_FAMILIES, NARR_RINGS, familyIndex, techniqueOf, type NarrAssignment } from '../../lib/narrative-taxonomy';
+import { NARR_ASSIGNMENTS, NARR_FAMILIES, NARR_RINGS, familyIndex, poeticsPath, techniqueOf, type NarrAssignment } from '../../lib/narrative-taxonomy';
 import { HolderIcon } from '../triads/HolderIcon';
 import RingsGlyph from '../world/RingsGlyph';
 export { toolLines } from '../../lib/anatomy-notes';
@@ -117,7 +117,7 @@ export function ToolNote({ a }: { a: NarrAssignment }) {
         {ring >= 0 ? <RingsGlyph counts={NARR_RINGS.map((_, k) => (k === ring ? 1 : 0))} mark /> : null}
         {fam ? t(ring >= 0 ? fam.label : fam.short, locale) : null}
       </span>
-      <a className="an-note__link" href={href(`/poetika-svetu/#${tech.id}`)}>
+      <a className="an-note__link" href={href(poeticsPath(tech.id))}>
         {t(tech.label, locale)}
         <span className="an-note__where">
           {uiT('world.anInPoetics', locale)}

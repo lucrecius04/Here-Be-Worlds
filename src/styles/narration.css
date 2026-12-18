@@ -4377,3 +4377,530 @@ html[data-theme='dark'] .nv-compass__list li {
     transform: translate(-50%, -50%) rotate(90deg);
   }
 }
+
+/* ---------- Rozcestník a šest stránek kruhů (2026-12-18, majitel: stránka byla na 26 obrazovek) ----------
+   Rozcestník /poetika-svetu/: úvod, mapa, karty šesti kruhů (tři z tradičních umění na papíře, tři z hraní
+   na noci), Mimo kruhy, Poetika archetypů, Podpis světů a kompas. Kruh má vlastní stránku s nočním titulním
+   listem, ovládáním na vlastní ploše, způsoby a sousedními kruhy na konci. */
+
+/* lepivý pruh: na stránce kruhu je vybraný kruh podtržený, na rozcestníku blok kruhů při čtení karet */
+.nv-jump a[aria-current='page'] {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-ink);
+}
+
+.nv-jump__group.is-current {
+  box-shadow: inset 0 -2px 0 var(--color-ink);
+}
+
+/* titulní list kruhu: viněta, název a otázka, vpravo znak kruhu, popis, počty a režimy */
+.nv-ringhead {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  column-gap: 3rem;
+  align-items: center;
+}
+
+.nv-ringhead.has-art {
+  grid-template-columns: auto minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.nv-ringhead .nv-art {
+  height: 13.5rem;
+  margin: -0.75rem 0 -0.5rem;
+}
+
+.nv-ringhead__kicker,
+.nv-rcard__kicker {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-ink-muted);
+}
+
+.nv-ringhead__kin::before {
+  content: '·';
+  margin: 0 0.45em;
+}
+
+.nv-ringhead.is-own .nv-ringhead__kin,
+.nv-rcard.is-own .nv-ringhead__kin {
+  color: var(--color-gold-ink);
+}
+
+.nv-ringhead__title {
+  margin: 0;
+  font-size: clamp(2.5rem, 4.2vw, 3.5rem);
+}
+
+.nv-ringhead__question {
+  margin: 0.75rem 0 0;
+  max-width: 30rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--color-ink-muted);
+}
+
+.nv-ringhead__aside {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1.25rem;
+  align-items: start;
+}
+
+.nv-ringhead__aside .nv-glyph {
+  grid-row: 1 / span 3;
+  width: 4.5rem;
+}
+
+.nv-ringhead__aside .nv-family__desc {
+  font-size: 1.125rem;
+}
+
+.nv-ringhead__aside .nv-family__desc,
+.nv-ringhead__aside .nv-family__count,
+.nv-ringhead__aside .nv-modes {
+  grid-column: 2;
+}
+
+/* viněta na noci: v obou motivech celá kresba s okraji mlhou do ztracena (jako v tmavém motivu) */
+html .nv-page .nv-ringhead .nv-art img,
+html .nv-page .nv-ringhead .nv-art img.has-ink,
+html .nv-page .nv-rcard.is-own .nv-art img,
+html .nv-page .nv-rcard.is-own .nv-art img.has-ink {
+  mix-blend-mode: normal;
+  filter: brightness(0.82);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+    radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  mask-composite: intersect, intersect;
+}
+
+/* ovládání stránky kruhu na vlastní ploše pod lepivým pruhem */
+.nv-console {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 2.5rem;
+  margin: 2rem 0 0;
+  padding: 1rem 1.5rem 1.1rem;
+  background: var(--desk-light);
+  border: 1px solid var(--desk-light-line);
+  border-top: 3px solid var(--color-ink);
+}
+
+.nv-console .nv-controls {
+  justify-content: flex-start;
+  margin: 0;
+}
+
+.nv-console .nv-controls--view {
+  margin: 0;
+}
+
+.nv-family--page {
+  margin-top: 2.25rem;
+}
+
+.nv-family--page > .nv-tech:first-child,
+.nv-family--page > .nv-ix:first-child {
+  border-top: 0;
+}
+
+/* předchozí a další kruh na konci stránky kruhu */
+.nv-ringnav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 4.5rem 0 0;
+  padding-top: 1.75rem;
+  border-top: 3px solid var(--color-ink);
+  box-shadow: inset 0 4px 0 var(--color-paper), inset 0 5px 0 var(--color-ink);
+}
+
+.nv-ringnav a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.75rem 0;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.nv-ringnav__next {
+  justify-self: end;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  text-align: right;
+}
+
+.nv-ringnav__next .nv-art {
+  order: 2;
+}
+
+.nv-ringnav .nv-art {
+  height: 6.5rem;
+}
+
+.nv-ringnav__text {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.nv-ringnav__label {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.nv-ringnav__name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  color: var(--color-book-link);
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.nv-ringnav a:hover .nv-ringnav__name,
+.nv-ringnav a:focus-visible .nv-ringnav__name {
+  text-decoration-thickness: 2px;
+}
+
+.nv-ringnav__q {
+  max-width: 26rem;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
+.nv-ringnav__next .nv-ringnav__q {
+  justify-self: end;
+}
+
+/* rozcestník: šest kruhů jako karty */
+.nv-rcards {
+  margin-top: 4.5rem;
+  scroll-margin-top: var(--nv-scroll);
+}
+
+.nv-rcards__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-rcard {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem 1.4rem;
+  background: var(--desk-light);
+  border: 1px solid var(--desk-light-line);
+  border-top: 3px solid var(--color-ink);
+  text-align: left;
+  scroll-margin-top: var(--nv-scroll);
+}
+
+.nv-rcard__art {
+  display: flex;
+  justify-content: center;
+  height: 11.5rem;
+  margin: -0.25rem 0 0.9rem;
+}
+
+.nv-rcard__art .nv-art {
+  height: 100%;
+}
+
+.nv-rcard__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.nv-rcard__name a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.nv-rcard__name a:hover,
+.nv-rcard__name a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold-ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.nv-rcard__q {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  color: var(--color-ink-muted);
+}
+
+.nv-rcard__count {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.nv-rcard__count .nv-tech__squares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-bottom: 0.4rem;
+}
+
+.nv-rcard__techs {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.nv-rcard__techs li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.nv-rcard__techs a {
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.nv-rcard__techs a:hover,
+.nv-rcard__techs a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold-ink);
+  text-underline-offset: 0.2em;
+}
+
+.nv-rcard__n {
+  font: 500 0.8125rem var(--font-mono);
+  color: var(--color-ink-muted);
+}
+
+.nv-rcard__go {
+  align-self: flex-start;
+  justify-self: start;
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+
+/* tři kruhy z hraní na nočním pásu Odtud vypráví hraní; obsah pásu drží šířku stránky */
+.nv-rcards__own {
+  margin-top: 3.5rem;
+  padding-left: calc(50vw - 50%);
+  padding-right: calc(50vw - 50%);
+}
+
+.nv-rcards__own .nv-rcards__list {
+  margin-bottom: 0.5rem;
+}
+
+.nv-rcard.is-own {
+  --color-ink: var(--color-night-ink);
+  --color-ink-muted: #a3aabb;
+  --color-line: color-mix(in srgb, var(--color-night-ink) 16%, var(--color-night));
+  --color-book-link: var(--color-night-ink);
+  --color-gold-ink: var(--mark-glow);
+  background: color-mix(in srgb, var(--color-night-ink) 6%, var(--color-night));
+  border-color: color-mix(in srgb, var(--color-night-ink) 14%, var(--color-night));
+  border-top-color: color-mix(in srgb, var(--color-night-ink) 70%, var(--color-night));
+  color: var(--color-ink);
+}
+
+.nv-rcards__own .nv-moments {
+  text-align: left;
+}
+
+@media (max-width: 1100px) {
+  .nv-ringhead.has-art {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 1.25rem;
+  }
+
+  .nv-ringhead.has-art .nv-ringhead__aside {
+    grid-column: 1 / -1;
+  }
+
+  .nv-ringhead .nv-art {
+    height: 10.5rem;
+  }
+
+  .nv-rcards__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  /* telefon: viněta malá vpravo vedle názvu, znak kruhu odpadá (2026-12-18) */
+  .nv-ringhead,
+  .nv-ringhead.has-art {
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+    column-gap: 0.75rem;
+    row-gap: 0.9rem;
+  }
+
+  .nv-ringhead .nv-art {
+    grid-column: 2;
+    grid-row: 1;
+    height: 6.5rem;
+    margin: 0;
+    align-self: start;
+  }
+
+  .nv-ringhead__lead {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .nv-ringhead.has-art .nv-ringhead__aside {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nv-ringhead__aside .nv-glyph {
+    display: none;
+  }
+
+  .nv-ringhead__aside .nv-family__desc,
+  .nv-ringhead__aside .nv-family__count,
+  .nv-ringhead__aside .nv-modes {
+    grid-column: 1;
+  }
+
+  .nv-ringhead__title {
+    font-size: 2.25rem;
+  }
+
+  .nv-ringhead__kicker {
+    font-size: 0.9375rem;
+  }
+
+  .nv-ringhead__question {
+    font-size: 1.1875rem;
+  }
+
+  .nv-console {
+    margin: 1.25rem calc(-1 * var(--gutter)) 0;
+    padding: 0.85rem var(--gutter) 1rem;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .nv-rcards__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .nv-rcard {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    padding: 1rem 1rem 1.1rem;
+  }
+
+  .nv-rcard > :not(.nv-rcard__art) {
+    grid-column: 2;
+  }
+
+  .nv-rcard__art {
+    grid-row: 1 / span 3;
+    height: 5.5rem;
+    margin: 0;
+  }
+
+  .nv-rcard__techs,
+  .nv-rcard__count,
+  .nv-rcard__go {
+    grid-column: 1 / -1 !important;
+  }
+
+  .nv-rcard__name {
+    font-size: 1.5rem;
+  }
+
+  /* způsoby kruhu jako tichý řádek odkazů, bez počtů */
+  .nv-rcard__techs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.1rem;
+    padding-top: 0.6rem;
+  }
+
+  .nv-rcard__techs li {
+    padding: 0;
+    border: 0;
+  }
+
+  .nv-rcard__techs a {
+    font-size: 1rem;
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-underline-offset: 0.2em;
+  }
+
+  .nv-rcard__n {
+    display: none;
+  }
+
+  .nv-ringhead__aside .nv-family__desc {
+    font-size: 1.0625rem;
+  }
+
+  .nv-rcard__q {
+    font-size: 1.0625rem;
+  }
+
+  .nv-ringnav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    margin-top: 3rem;
+  }
+
+  .nv-ringnav__next {
+    justify-self: stretch;
+  }
+
+  .nv-ringnav .nv-art {
+    height: 4.5rem;
+  }
+
+  .nv-ringnav__name {
+    font-size: 1.375rem;
+  }
+}

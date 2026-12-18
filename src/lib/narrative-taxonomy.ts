@@ -59,6 +59,49 @@ const isRingTechnique = (id: string) => {
   return Boolean(fam && !fam.outside);
 };
 
+/* ---------- adresy: rozcestník a šest stránek kruhů (2026-12-18) ---------- */
+
+/** Rozcestník Poetiky světů. */
+export const POETICS_PATH = '/poetika-svetu/';
+
+/** Adresa kruhu podle jeho českého názvu bez diakritiky (Slovo a stavba → slovo-a-stavba). */
+export function ringSlug(ringId: string): string {
+  const ring = NARR_RINGS.find((f) => f.id === ringId);
+  const name = ring ? ring.label.cs ?? ring.label.en : ringId;
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+/** Stránka kruhu, např. /poetika-svetu/cin-a-pravidla/. */
+export const ringPath = (ringId: string) => `${POETICS_PATH}${ringSlug(ringId)}/`;
+
+/** Kruh (nebo skupina mimo kruhy), do kterého patří kotva: kruh, způsob nebo nástroj `n-<svět>-<pořadí>`. */
+export function poeticsFamilyOf(anchor: string): string | null {
+  if (NARR_FAMILIES.some((f) => f.id === anchor)) return anchor;
+  const tech = techniqueOf(anchor);
+  if (tech) return tech.family;
+  const m = /^n-(.+)-(\d+)$/.exec(anchor);
+  const assigned = m ? NARR_ASSIGNMENTS[m[1]]?.[Number(m[2])] : undefined;
+  return assigned ? (techniqueOf(assigned.t)?.family ?? null) : null;
+}
+
+/**
+ * Adresa místa v Poetice světů (bez základu webu): kruh vede na svou stránku, způsob a nástroj na stránku svého
+ * kruhu s kotvou; vlastnosti světa (mimo kruhy) a oddíly rozcestníku (#svety, #archetypy…) zůstávají na rozcestníku.
+ */
+export function poeticsPath(anchor = ''): string {
+  if (!anchor) return POETICS_PATH;
+  const family = poeticsFamilyOf(anchor);
+  const ring = family ? NARR_RINGS.find((f) => f.id === family) : undefined;
+  if (ring && anchor === ring.id) return ringPath(ring.id);
+  if (ring) return `${ringPath(ring.id)}#${anchor}`;
+  return `${POETICS_PATH}#${anchor}`;
+}
+
 /** Způsoby, kterými svět vypráví (podle nástrojů jeho kroniky), bez opakování, v pořadí stránky; bez vlastností světa. */
 export function worldTechniques(worldId: string): string[] {
   const own = new Set((NARR_ASSIGNMENTS[worldId] ?? []).map((a) => a.t).filter(isRingTechnique));

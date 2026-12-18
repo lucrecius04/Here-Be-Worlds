@@ -42,7 +42,7 @@ import {
 import AxisOverlay from './AxisOverlay';
 import { readRecent, rememberRecent } from '../../lib/compare-recent';
 import { islandShape } from '../../lib/sea-chart';
-import { OWN_FROM } from '../../lib/narrative-taxonomy';
+import { OWN_FROM, poeticsPath } from '../../lib/narrative-taxonomy';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import '../../styles/compare.css';
 
@@ -1759,7 +1759,7 @@ export default function ComparePage({
                       key: row.id,
                       owners: row.owners,
                       label: info ? t(info.label, locale) : row.id,
-                      href: withBase(base, `/poetika-svetu/#${row.id}`),
+                      href: withBase(base, poeticsPath(row.id)),
                       note: info && kinLabels.ring[info.ring] ? t(kinLabels.ring[info.ring], locale) : undefined,
                     };
                   })}
@@ -1771,7 +1771,7 @@ export default function ComparePage({
                     const info = kinLabels.technique[row.id];
                     return (
                       <div key={row.id} className={`cmp-grid cmp-row${all ? ' is-shared' : ''}`}>
-                        <a className="cmp-grid__label cmp-themes__name" href={withBase(base, `/poetika-svetu/#${row.id}`)}>
+                        <a className="cmp-grid__label cmp-themes__name" href={withBase(base, poeticsPath(row.id))}>
                           {info ? t(info.label, locale) : row.id}
                           {info && kinLabels.ring[info.ring] ? (
                             <span className="cmp-narr__ring">{t(kinLabels.ring[info.ring], locale)}</span>

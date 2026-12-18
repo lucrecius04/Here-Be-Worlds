@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AtlasOnward from '../../components/i18n/AtlasOnward';
+import NarrationPage from '../../components/narration/NarrationPage';
+import { NARR_RINGS, ringSlug } from '../../lib/narrative-taxonomy';
+import { poeticsPageProps } from '../../lib/narration-pages';
+
+// Stránka jednoho kruhu Poetiky světů (od 2026-12-18): způsoby s ukázkou a nástroji, hraniční nástroje,
+// předchozí a další kruh. Adresa podle názvu kruhu bez diakritiky (/poetika-svetu/cin-a-pravidla/).
+export function getStaticPaths() {
+  return NARR_RINGS.map((ring) => ({ params: { kruh: ringSlug(ring.id) }, props: { ringId: ring.id } }));
+}
+
+const { ringId } = Astro.props as { ringId: string };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const props = poeticsPageProps(base, ringId);
+const ring = NARR_RINGS.find((r) => r.id === ringId)!;
+const label = ring.label.cs ?? ring.label.en;
+---
+
+<BaseLayout
+  ogImage="/og/poetika.jpg"
+  title={`${label} · Poetika světů · Here Be Worlds`}
+  description={`${label}, kruh Poetiky světů. ${ring.question.cs ?? ring.question.en} ${ring.desc.cs ?? ring.desc.en}`}
+>
+  <NarrationPage client:load {...props} />
+  <AtlasOnward
+    client:visible
+    base={base}
+    current="/poetika-svetu/"
+    links={[
+      { to: '/poetika-svetu/', cs: 'Poetika světů: všech šest kruhů', en: 'Poetics of worlds: all six rings' },
+      { to: '/notes/#poetika', cs: 'Co je poetika světa?', en: 'What are the poetics of a world?' },
+      { to: '/teoreticke-zazemi/#herni-vypraveni-sest-kruhu', cs: 'Šest kruhů v Teoretickém zázemí', en: 'Six circles in the Theoretical background' },
+    ]}
+  />
+</BaseLayout>

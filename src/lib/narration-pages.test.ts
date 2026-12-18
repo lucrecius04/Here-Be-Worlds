@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { NARR_FAMILIES, NARR_TECHNIQUES, narrTools } from './narrative-tools';
-import { RING_IDS, leadSentence, narrPageTools, narrSamples, narrTechFacts, ringTexts, toolKey } from './narration-pages';
+import { RING_IDS, leadSentence, narrPageTools, narrSamples, narrTechFacts, pageTools, toolKey } from './narration-pages';
+import { NARR_ASSIGNMENTS, NARR_RINGS, poeticsFamilyOf, poeticsPath, ringPath, ringSlug } from './narrative-taxonomy';
 
 const outside = new Set(NARR_FAMILIES.filter((f) => f.outside).map((f) => f.id));
 const ringTechniques = NARR_TECHNIQUES.filter((t) => !outside.has(t.family));
@@ -32,14 +33,30 @@ describe('Poetika světů: podklady stránky', () => {
     );
   });
 
-  it('celý text je ve stránce jen u ukázek a vlastností světa, ostatní se stáhnou po kruzích', () => {
-    const samples = new Set(Object.values(narrSamples));
-    const loaded = Object.assign({}, ...RING_IDS.map((id) => ringTexts(id))) as Record<string, string>;
-    for (const tool of narrPageTools) {
-      const inline = outside.has(tool.ring) || samples.has(toolKey(tool));
-      expect(Boolean(tool.text), toolKey(tool)).toBe(inline);
-      if (!outside.has(tool.ring)) expect(loaded[`n-${tool.world}-${tool.index}`], toolKey(tool)).toBeTruthy();
+  it('celý text má jen stránka, která nástroj ukazuje: kruh své nástroje, rozcestník vlastnosti světa', () => {
+    for (const ring of [null, ...RING_IDS]) {
+      for (const tool of pageTools(ring)) {
+        const shown = ring ? tool.ring === ring : outside.has(tool.ring);
+        expect(Boolean(tool.text), `${ring}: ${toolKey(tool)}`).toBe(shown);
+      }
     }
+  });
+
+  it('adresy: kruh má vlastní stránku, způsob a nástroj vedou na stránku svého kruhu', () => {
+    expect(NARR_RINGS.map((r) => ringSlug(r.id))).toEqual(['slovo-a-stavba', 'obraz-a-zvuk', 'prostor-a-stopy', 'cin-a-pravidla', 'zakulisi', 'hrac']);
+    expect(poeticsPath()).toBe('/poetika-svetu/');
+    expect(poeticsPath('cin')).toBe('/poetika-svetu/cin-a-pravidla/');
+    expect(poeticsPath('volba-a-nasledky')).toBe('/poetika-svetu/cin-a-pravidla/#volba-a-nasledky');
+    expect(poeticsPath('zakony-sveta')).toBe('/poetika-svetu/#zakony-sveta');
+    expect(poeticsPath('svety')).toBe('/poetika-svetu/#svety');
+    for (const tool of narrTools) {
+      const anchor = `n-${tool.world}-${tool.index}`;
+      const family = NARR_TECHNIQUES.find((t) => t.id === tool.technique)!.family;
+      expect(poeticsFamilyOf(anchor), anchor).toBe(family);
+      expect(poeticsPath(anchor)).toBe(outside.has(family) ? `/poetika-svetu/#${anchor}` : `${ringPath(family)}#${anchor}`);
+    }
+    // kotva nástroje se počítá ze zařazení (pořadí od nuly), ne z textu kroniky
+    expect(Object.keys(NARR_ASSIGNMENTS).length).toBeGreaterThan(40);
   });
 
   it('věty z dat a nejvzdálenější dvojice drží prahy', () => {

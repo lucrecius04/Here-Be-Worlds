@@ -15,7 +15,7 @@ import { THEMES, meetScore, themeMatrix, themeMeetings, themePageSlug, type Them
 import { kinPublished } from './kin-worlds';
 import { affinityPercent } from './compare';
 import { SIN_TYPES, DILEMMA_TYPES } from './triad-types';
-import { NARR_FAMILIES, techniqueOf } from './narrative-taxonomy';
+import { NARR_FAMILIES, poeticsPath, techniqueOf } from './narrative-taxonomy';
 import { seaIslandBase, currentLegs } from './sea-geo';
 import { depthReach, regionLines, CHART_W, CHART_H } from './sea-chart';
 import chart from '../../data/meta/sea-chart.json';
@@ -264,7 +264,7 @@ export function themeFacts(own: World[]): ThemeFacts {
           n,
           a: top.a,
           total: kinPublished.length,
-          href: `/poetika-svetu/#${top.id}`,
+          href: poeticsPath(top.id),
           ...(ring ? { ring: ring.label } : {}),
         });
     } else {

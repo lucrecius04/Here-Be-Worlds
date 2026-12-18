@@ -18,7 +18,7 @@ import { THEMES, themePageSlug } from './themes';
 import { DILEMMA_TYPES, GALLERY_PATH, MYSTERY_KINDS, SIN_TYPES, WORLD_TRIAD_TYPES } from './triad-types';
 import { kinCells, kinTone, median } from './archetype-kin';
 import { formatDuration } from './deep-time';
-import { NARR_FAMILIES, techniqueOf } from './narrative-taxonomy';
+import { NARR_FAMILIES, poeticsPath, techniqueOf } from './narrative-taxonomy';
 import { DEEP_TIME } from './deep-time';
 import { seaIslandBase } from './sea-geo';
 import { depthReach, regionLines, CHART_W, CHART_H } from './sea-chart';
@@ -235,7 +235,7 @@ function overItems(own: World[]): OverItem[] {
   if (way) {
     const tech = techniqueOf(way.id);
     const ring = tech ? NARR_FAMILIES.find((f) => f.id === tech.family) : undefined;
-    if (tech) out.push({ part: 'poetics', id: way.id, label: tech.label, c: way.c, n, a: way.a, total, href: `/poetika-svetu/#${way.id}`, ...(ring ? { ring: ring.label } : {}) });
+    if (tech) out.push({ part: 'poetics', id: way.id, label: tech.label, c: way.c, n, a: way.a, total, href: poeticsPath(way.id), ...(ring ? { ring: ring.label } : {}) });
   }
   return out.sort((a, b) => b.c / b.n - a.c / a.n || b.c - a.c).slice(0, 6);
 }

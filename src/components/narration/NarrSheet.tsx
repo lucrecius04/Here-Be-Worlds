@@ -20,6 +20,8 @@ type Props = {
   onClose: () => void;
   onOpenWorld: (id: string) => void;
   onGo: (anchor: string) => void;
+  /** Adresa kotvy: na této stránce jen kotva, jinak stránka kruhu nebo rozcestník. */
+  hrefOf: (anchor: string) => string;
 };
 
 const hue = (accent: { light: string; dark: string }) =>
@@ -30,7 +32,7 @@ const hue = (accent: { light: string; dark: string }) =>
  * jednoho světa po kruzích od slova k hráči, s první větou z kroniky, podpis světa a světy s podobným
  * podpisem. Na počítači panel vpravo, který nic neblokuje, na telefonu list zespodu. Esc zavře.
  */
-export default function NarrSheet({ base, world, chapterName, tools, rings, outside, ownFrom, techById, similar, onClose, onOpenWorld, onGo }: Props) {
+export default function NarrSheet({ base, world, chapterName, tools, rings, outside, ownFrom, techById, similar, onClose, onOpenWorld, onGo, hrefOf }: Props) {
   const locale = useLocale();
   const panel = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -85,7 +87,7 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
           <section key={family.id} className={`ns-ring${family.own ? ' is-own' : ''}${k === null ? ' is-outside' : ''}`}>
             <h3 className="ns-ring__name">
               {k !== null ? <RingGlyph active={k} own={ownFrom} className="nv-glyph ns-ring__glyph" /> : null}
-              <a href={`#${family.id}`} onClick={go(family.id)}>
+              <a href={hrefOf(family.id)} onClick={go(family.id)}>
                 {t(family.label, locale)}
               </a>
             </h3>
@@ -96,7 +98,7 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
                 return (
                   <li key={anchor} className="ns-tool">
                     <p className="ns-tool__tech">
-                      <a href={`#${tool.technique}`} onClick={go(tool.technique)}>
+                      <a href={hrefOf(tool.technique)} onClick={go(tool.technique)}>
                         {label(tech?.label)}
                       </a>
                       {tool.mode === 'E' ? (
@@ -110,7 +112,7 @@ export default function NarrSheet({ base, world, chapterName, tools, rings, outs
                       {tool.aside ? <span className="nv-tool__aside"> ({tool.aside})</span> : null}
                     </p>
                     <p className="ns-tool__lead">{tool.lead}</p>
-                    <a className="ns-tool__more" href={`#${anchor}`} onClick={go(anchor)}>
+                    <a className="ns-tool__more" href={hrefOf(anchor)} onClick={go(anchor)}>
                       {uiT('narrPage.sheetTool', locale)}
                     </a>
                   </li>

@@ -1,10 +1,16 @@
 /**
  * Podklady stránky Poetika světů při sestavení (rozbor „Poetika světů — rozbor a návrhy“, 2026-12-11):
  * první věta každého nástroje (list světa, Nástroj dne), ukázka u každého způsobu, věty z dat a mosty jinam
- * (nejvzdálenější dvojice světů se stejným způsobem podle indexu příbuznosti) a texty nástrojů po kruzích,
- * které si prohlížeč stáhne až při rozbalení (/poetika-svetu/texty/<kruh>.json).
+ * (nejvzdálenější dvojice světů se stejným způsobem podle indexu příbuznosti) a nástroje s celým textem
+ * pro rozcestník a stránky kruhů (`pageTools`).
  */
-import { NARR_FAMILIES, NARR_RINGS, NARR_TECHNIQUES, narrTools, narrWorlds, type NarrTool } from './narrative-tools';
+import { NARR_FAMILIES, NARR_RINGS, NARR_TECHNIQUES, OWN_FROM, familyCounts, narrChapters, narrTools, narrWorlds, type NarrTool } from './narrative-tools';
+import { NARR_ASSIGNMENTS, ringSlug } from './narrative-taxonomy';
+import { featuredWorldIndex } from './calendar';
+import { folderImages } from './triad-images';
+import { TRAILS, trailSlug } from './trails';
+import { uiT } from './i18n';
+import { dayList } from './narr-day';
 import { kinPublished } from './kin-worlds';
 import { affinityPercent } from './compare';
 
@@ -48,24 +54,21 @@ export function sampleKey(techniqueId: string, tools: NarrTool[] = narrTools): s
   return own[0] ? toolKey(own[0]) : null;
 }
 
-const SAMPLES = new Set(NARR_TECHNIQUES.map((t) => sampleKey(t.id)).filter(Boolean) as string[]);
-
 /**
- * Nástroje pro stránku: první věta u všech, celý text jen u ukázek a vlastností světa (ty jsou na stránce vždy
- * rozbalené); ostatní texty se stáhnou až při rozbalení po kruzích.
+ * Nástroje pro stránky Poetiky světů (od 2026-12-18 rozcestník a šest stránek kruhů): první věta u všech
+ * (list poetiky světa, Nástroj dne, mapa), celý odstavec jen u nástrojů, které stránka ukazuje: stránka kruhu
+ * u nástrojů svého kruhu, rozcestník u vlastností světa (Mimo kruhy).
  */
-export const narrPageTools = narrTools.map((tool) => {
-  const family = familyOfTech.get(tool.technique) ?? '';
-  const inline = family === OUTSIDE_FAMILY || SAMPLES.has(toolKey(tool));
-  return { ...tool, ring: family, lead: leadSentence(tool.text), text: inline ? tool.text : '' };
-});
-
-/** Celé texty nástrojů jednoho kruhu pro /poetika-svetu/texty/<kruh>.json (klíč `n-<svět>-<pořadí>`). */
-export function ringTexts(ringId: string): Record<string, string> {
-  return Object.fromEntries(
-    narrTools.filter((tool) => familyOfTech.get(tool.technique) === ringId).map((tool) => [`n-${tool.world}-${tool.index}`, tool.text]),
-  );
+export function pageTools(ring: string | null) {
+  const shown = ring ?? OUTSIDE_FAMILY;
+  return narrTools.map((tool) => {
+    const family = familyOfTech.get(tool.technique) ?? '';
+    return { ...tool, ring: family, lead: leadSentence(tool.text), text: family === shown ? tool.text : '' };
+  });
 }
+
+/** Nástroje rozcestníku (počty na stránce O atlasu, Nástroj dne). */
+export const narrPageTools = pageTools(null);
 
 export const RING_IDS = NARR_RINGS.map((r) => r.id);
 
@@ -144,3 +147,69 @@ export const narrTechFacts: Record<string, NarrTechFacts> = Object.fromEntries(
 export const narrSamples: Record<string, string> = Object.fromEntries(
   NARR_TECHNIQUES.map((t) => [t.id, sampleKey(t.id)]).filter((e): e is [string, string] => Boolean(e[1])),
 );
+
+/* ---------- podklady pro rozcestník a stránky kruhů (2026-12-18) ---------- */
+
+/**
+ * Všechno, co komponenta NarrationPage potřebuje, pro rozcestník (`ring` = null) nebo stránku kruhu.
+ * Celé texty nese jen stránka, která nástroje ukazuje; věty z dat jen pro způsoby té stránky.
+ */
+export function poeticsPageProps(base: string, ring: string | null) {
+  const rings = NARR_RINGS.map((f, i) => ({ ...f, own: i >= OWN_FROM }));
+  const outsideFamily = NARR_FAMILIES.find((f) => f.outside)!;
+  const techniques = NARR_TECHNIQUES.map(({ sample: _sample, ...tech }) => {
+    const trail = tech.trail ? TRAILS.find((x) => x.id === tech.trail) : undefined;
+    return {
+      ...tech,
+      trail: trail ? { slug: trailSlug(trail.id), label: { cs: uiT(trail.nameKey, 'cs'), en: uiT(trail.nameKey, 'en') } } : undefined,
+    };
+  });
+  const tools = pageTools(ring);
+  const facts = ring
+    ? Object.fromEntries(Object.entries(narrTechFacts).filter(([id]) => familyOfTech.get(id) === ring))
+    : {};
+  return {
+    base,
+    rings,
+    outside: { ...outsideFamily, own: false },
+    techniques,
+    tools,
+    worlds: narrWorlds.map((w) => ({ id: w.id, title: w.title, chapterId: w.chapterId, accent: w.accent, anchor: w.anchor, counts: familyCounts(w.id) })),
+    chapters: narrChapters,
+    facts,
+    samples: narrSamples,
+    // Nástroj dne v den sestavení; prohlížeč stejným výpočtem přepočítá dnešek.
+    dayIndex: featuredWorldIndex(dayList(tools, RING_IDS).length),
+    // Viněty kruhů (public/kruhy-obrazky/<kruh>.jpg, 2026-12-11)
+    ringImages: folderImages(base, 'kruhy-obrazky'),
+    ring,
+    ringSlugs: Object.fromEntries(NARR_RINGS.map((r) => [r.id, ringSlug(r.id)])),
+  };
+}
+
+/**
+ * Přesměrování starých kotev rozcestníku (#volba-a-nasledky, #n-hades-2, #cin) na stránku kruhu: data pro
+ * malý skript v hlavičce rozcestníku. S = slugy kruhů, T = způsob → kruh, R = kruh → kruh,
+ * W = svět → kruh každého nástroje v pořadí kroniky (číslice, „-“ = mimo kruhy).
+ */
+export function poeticsRedirectData() {
+  const ringIdx = new Map(NARR_RINGS.map((r, i) => [r.id, i]));
+  const T: Record<string, number> = {};
+  for (const tech of NARR_TECHNIQUES) {
+    const k = ringIdx.get(tech.family);
+    if (k !== undefined) T[tech.id] = k;
+  }
+  const W: Record<string, string> = {};
+  for (const [world, list] of Object.entries(NARR_ASSIGNMENTS)) {
+    W[world] = list.map((a) => {
+      const k = ringIdx.get(familyOfTech.get(a.t) ?? '');
+      return k === undefined ? '-' : String(k);
+    }).join('');
+  }
+  return {
+    S: NARR_RINGS.map((r) => ringSlug(r.id)),
+    T,
+    R: Object.fromEntries(NARR_RINGS.map((r, i) => [r.id, i])),
+    W,
+  };
+}

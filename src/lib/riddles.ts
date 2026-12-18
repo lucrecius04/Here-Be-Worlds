@@ -19,6 +19,7 @@ import { WORLD_TRIAD_TYPES, SIN_TYPES, DILEMMA_TYPES, GALLERY_PATH, alsoOf } fro
 import { slugifyChronicleHeading } from './chronicle-toc';
 import { candidates } from './actor-links';
 import { narrTools, techniqueOf, NARR_FAMILIES, familyCounts, OWN_FROM } from './narrative-tools';
+import { poeticsPath } from './narrative-taxonomy';
 import { RIDDLE_KINDS, riddleKey, type Accent, type Riddle, type RiddleChoice, type RiddleCounts, type RiddleKind } from './riddle-day';
 
 type Draft = Omit<Riddle, 'key' | 'kind'>;
@@ -573,7 +574,7 @@ const tools: Builder = (rand) => {
         choices,
         answer: w.id,
         about: w.id,
-        more: { label: L('riddle.moreTool'), href: `/poetika-svetu/#n-${tool.world}-${tool.index}` },
+        more: { label: L('riddle.moreTool'), href: poeticsPath(`n-${tool.world}-${tool.index}`) },
       },
     ];
   });

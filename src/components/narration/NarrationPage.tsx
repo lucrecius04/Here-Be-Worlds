@@ -7,6 +7,7 @@ import { t, uiT, worldCountLabel, type Locale } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { withBase } from '../../lib/base-url';
 import { featuredWorldIndex } from '../../lib/calendar';
+import { dayList } from '../../lib/narr-day';
 import { RingGlyph, ShareGlyph, SignatureGlyph } from './glyphs';
 import { archetypePoetics, atlasShares, overRings } from '../../lib/archetype-poetics';
 import NarrSheet from './NarrSheet';
@@ -81,6 +82,10 @@ type Props = {
   dayIndex: number;
   /** Viněty kruhů (id kruhu → obrázek), jen kruhy, které obrázek mají. */
   ringImages?: Record<string, TrailImage>;
+  /** Stránka kruhu (id kruhu), nebo rozcestník (null). Od 2026-12-18 má každý kruh vlastní stránku. */
+  ring?: string | null;
+  /** Adresy stránek kruhů (id kruhu → slug, např. cin → cin-a-pravidla). */
+  ringSlugs: Record<string, string>;
 };
 
 type Sort = 'archetype' | 'alpha' | number;
@@ -103,19 +108,13 @@ const ringLabel = (n: number, locale: Locale) => plural(n, locale, 'ringOne', 'r
 // z / ze před číslem: sdílené pravidlo celého webu (cz-prep.ts)
 
 const SPECTRUM_ID = 'od-slova-k-hraci';
+const RINGS_ID = 'kruhy';
 const WORLDS_ID = 'svety';
 const ARCH_ID = 'archetypy';
 const PHONE_QUERY = '(max-width: 720px)';
 const toolId = (tool: { world: string; index: number }) => `n-${tool.world}-${tool.index}`;
 const toolKey = (tool: { world: string; index: number }) => `${tool.world}:${tool.index}`;
 const fill = (s: string, values: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => values[k] ?? '');
-
-/** Seznam pro Nástroj dne: jen nástroje v kruzích, v pořadí nezávislém na jazyce (stejně při sestavení i v prohlížeči). */
-export function dayList<T extends { world: string; index: number; ring: string }>(tools: T[], ringIds: string[]): T[] {
-  return tools
-    .filter((x) => ringIds.includes(x.ring))
-    .sort((a, b) => (a.world < b.world ? -1 : a.world > b.world ? 1 : a.index - b.index));
-}
 
 /* ---------- geometrie mapy kruhů ---------- */
 const W = 1000;
@@ -232,8 +231,23 @@ function RingArt({ image }: { image: TrailImage }) {
 
 type Tip = { x: number; y: number; below?: boolean } & ({ kind: 'tool'; tool: NarrPageTool } | { kind: 'ring'; ring: string });
 
-export default function NarrationPage({ base, rings, outside, techniques, tools, worlds, chapters, facts, samples, dayIndex, ringImages = {} }: Props) {
+export default function NarrationPage({
+  base,
+  rings,
+  outside,
+  techniques,
+  tools,
+  worlds,
+  chapters,
+  facts,
+  samples,
+  dayIndex,
+  ringImages = {},
+  ring: pageRing = null,
+  ringSlugs,
+}: Props) {
   const locale = useLocale();
+  const isHub = !pageRing;
   const byWorld = useMemo(() => new Map(worlds.map((w) => [w.id, w])), [worlds]);
   const techById = useMemo(() => new Map(techniques.map((x) => [x.id, x])), [techniques]);
   const chapterOrder = useMemo(() => new Map(chapters.map((c, i) => [c.id, i])), [chapters]);
@@ -278,21 +292,46 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
   const worldsInFamily = (familyId: string) => new Set(familyTools(familyId).map((x) => x.world)).size;
   const ringToolCount = rings.reduce((n, r) => n + familyTools(r.id).length, 0);
 
-  /* ---------- texty nástrojů: celé odstavce se stahují po kruzích až při rozbalení ---------- */
-  const [texts, setTexts] = useState<Record<string, string>>({});
-  const requested = useRef(new Set<string>());
-  const ensureRing = useCallback(
-    (ring: string) => {
-      if (!ring || requested.current.has(ring)) return;
-      requested.current.add(ring);
-      fetch(withBase(base, `/poetika-svetu/texty/${ring}.json`))
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-        .then((data: Record<string, string>) => setTexts((prev) => ({ ...prev, ...data })))
-        .catch(() => requested.current.delete(ring));
-    },
-    [base],
-  );
-  const textOf = (tool: NarrPageTool) => tool.text || texts[toolId(tool)] || '';
+  // celé odstavce nese stránka kruhu (u svých nástrojů) a rozcestník (u vlastností světa)
+  const textOf = (tool: NarrPageTool) => tool.text;
+
+  /* ---------- kam vede kotva: stránka kruhu, nebo rozcestník (od 2026-12-18) ---------- */
+  const hubPath = '/poetika-svetu/';
+  const ringPathOf = (id: string) => `${hubPath}${ringSlugs[id] ?? id}/`;
+  /** Kruh, do kterého kotva patří (kruh, způsob nebo nástroj); u ostatních kotev null. */
+  const familyOf = (anchor: string): string | null => {
+    if (anchor === outside.id || rings.some((r) => r.id === anchor)) return anchor;
+    const tech = techById.get(anchor);
+    if (tech) return tech.family;
+    return tools.find((x) => toolId(x) === anchor)?.ring ?? null;
+  };
+  /** Leží kotva na této stránce? Stránka kruhu nese svůj kruh, rozcestník všechno ostatní. */
+  const isLocal = (anchor: string) => {
+    const fam = familyOf(anchor);
+    if (pageRing) return fam === pageRing;
+    return !fam || fam === outside.id;
+  };
+  /** Zvýraznění a podoba se nesou mezi stránkami Poetiky. */
+  const carry = (keepView = true) => {
+    const q = new URLSearchParams();
+    if (hlArch) q.set('archetyp', hlArch);
+    if (hlMode) q.set('rezim', MODE_SLUG[hlMode]);
+    if (keepView && view) q.set('zobrazeni', view);
+    const qs = q.toString();
+    return qs ? `?${qs}` : '';
+  };
+  const pathOf = (anchor: string) => {
+    const fam = familyOf(anchor);
+    if (fam && fam !== outside.id) return anchor === fam ? ringPathOf(fam) : `${ringPathOf(fam)}#${anchor}`;
+    return `${hubPath}#${anchor}`;
+  };
+  /** Odkaz na kotvu: na této stránce jen kotva, jinak celá adresa se zvýrazněním. */
+  const hrefOf = (anchor: string) => {
+    if (isLocal(anchor)) return `#${anchor}`;
+    const [path, hash] = pathOf(anchor).split('#');
+    return withBase(base, path) + carry() + (hash ? `#${hash}` : '');
+  };
+  const hubHref = (anchor = '') => withBase(base, hubPath) + carry(false) + (anchor ? `#${anchor}` : '');
 
   /* ---------- telefon: sbalené bloky (hraniční nástroje, vlastnosti světa) ---------- */
   const [folds, setFolds] = useState<Set<string>>(new Set());
@@ -338,10 +377,6 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
     const opening = open !== id;
     setOpen(opening ? id : null);
     if (opening && open) settleOn(id);
-    if (opening) {
-      const tech = techById.get(id);
-      if (tech) ensureRing(tech.family);
-    }
   };
 
   /* ---------- zvýraznit archetyp a režim (druhé kolo rozboru, A2 a A3): ztlumí ostatní, nic neskryje ---------- */
@@ -396,9 +431,13 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
   /** Skok na kruh, způsob nebo nástroj: na telefonu rozbalí způsob, nástroj se rozbalí a dočte. */
   const goTo = useCallback(
     (id: string, behavior: ScrollBehavior = 'auto') => {
+      // kruh, způsob nebo nástroj jiného kruhu: na jeho stránku
+      if (!isLocal(id)) {
+        window.location.assign(hrefOf(id));
+        return;
+      }
       const tool = tools.find((x) => toolId(x) === id);
       const techId = tool ? tool.technique : techById.has(id) ? id : null;
-      if (tool) ensureRing(tool.ring);
       if (tool) setRestOpen((cur) => (cur.has(tool.technique) ? cur : new Set(cur).add(tool.technique)));
       if (techId) setOpen(techId);
       if (tool || techId) {
@@ -422,7 +461,8 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
         }),
       );
     },
-    [tools, techById, ensureRing],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [tools, techById, pageRing, hlArch, hlMode, view],
   );
 
   // adresa: ?svet= otevře list světa, kotva na způsob (#postavy-a-rozhovory z karty světa) nebo nástroj (#n-svet-2)
@@ -525,10 +565,11 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
   const litWorld = hover?.world ?? (hoverRing ? null : sheet);
 
   // Oddíl, který právě čteš: zvýrazní se v lepivém pruhu.
-  const jumpIds = useMemo(() => [SPECTRUM_ID, ...rings.map((f) => f.id), outside.id, ARCH_ID, WORLDS_ID], [rings, outside]);
+  const jumpIds = useMemo(() => (isHub ? [SPECTRUM_ID, RINGS_ID, outside.id, ARCH_ID, WORLDS_ID] : []), [isHub, outside]);
   const [current, setCurrent] = useState(SPECTRUM_ID);
   useEffect(() => {
     const els = jumpIds.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (!els.length) return;
     const onScroll = () => {
       const line = window.innerHeight * 0.3;
       let id = els[0]?.id ?? SPECTRUM_ID;
@@ -596,7 +637,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
     return (
       <>
         {before}
-        <a href={`#${ins.technique}`} onClick={(e) => (e.preventDefault(), goTo(ins.technique, 'smooth'))}>
+        <a href={hrefOf(ins.technique)} onClick={(e) => (e.preventDefault(), goTo(ins.technique, 'smooth'))}>
           {techName(ins.technique)}
         </a>
         {after.replace('{c}', worldCountLabel(ins.c, locale))}
@@ -611,13 +652,8 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
     const text = textOf(tool);
     return (
       <li key={toolId(tool)} id={toolId(tool)} className={`nv-tool${isSample ? ' is-sample' : ''}${fade(tool)}`} style={hue(w.accent)}>
-        <details
-          open={isSample || undefined}
-          onToggle={(e) => {
-            if ((e.currentTarget as HTMLDetailsElement).open) ensureRing(tool.ring);
-          }}
-        >
-          <summary onMouseEnter={() => ensureRing(tool.ring)} onFocus={() => ensureRing(tool.ring)}>
+        <details open={isSample || undefined}>
+          <summary>
             <span className="nv-tool__world">
               <i className="nv-tool__dot" aria-hidden="true" />
               <span className="nv-tool__name">{t(w.title, locale)}</span>
@@ -797,12 +833,8 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
             const text = textOf(tool);
             return (
               <li key={toolId(tool)} id={toolId(tool)} className={`nv-ix__row${fade(tool)}`} style={hue(w.accent)}>
-                <details
-                  onToggle={(e) => {
-                    if ((e.currentTarget as HTMLDetailsElement).open) ensureRing(tool.ring);
-                  }}
-                >
-                  <summary onMouseEnter={() => ensureRing(tool.ring)} onFocus={() => ensureRing(tool.ring)}>
+                <details>
+                  <summary>
                     <span className="nv-ix__world">
                       <i className="nv-tool__dot" aria-hidden="true" />
                       {t(w.title, locale)}
@@ -854,66 +886,81 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
     );
   };
 
-  const renderFamily = (f: NarrPageFamily, k: number) => {
+  /** Režim nástrojů v kruhu: kdo napsal výsledek a kdy (pomocná značka, ne druhá osa); klik zvýrazní režim. */
+  const renderModes = (familyId: string) => {
+    const own = familyTools(familyId);
+    const counts = MODES.map((m) => own.filter((x) => x.mode === m).length);
+    return (
+      <div className="nv-modes">
+        <span className="nv-modes__bar" aria-hidden="true">
+          {MODES.map((m, i) => (counts[i] ? <i key={m} className={`is-${m}`} style={{ flexGrow: counts[i] }} /> : null))}
+        </span>
+        <span className="nv-modes__keys">
+          {MODES.map((m, i) =>
+            counts[i] ? (
+              <button
+                key={m}
+                type="button"
+                className={`nv-modes__key is-${m}`}
+                aria-pressed={hlMode === m}
+                title={modeHelp(m)}
+                onClick={() => setHighlight(hlArch, hlMode === m ? null : m)}
+              >
+                <i aria-hidden="true" />
+                {modeLabel(m)} <b>{counts[i]}</b>
+              </button>
+            ) : null,
+          )}
+          <a className="nv-modes__what" href={withBase(base, '/notes/#rezim')}>
+            {uiT('narrPage.modesWhat', locale)}
+          </a>
+        </span>
+      </div>
+    );
+  };
+
+  /** Počty kruhu: nástroje, světy a způsoby. */
+  const ringCounts = (familyId: string) => {
+    const n = techniques.filter((x) => x.family === familyId).length;
+    return joinList(
+      [toolsLabel(familyTools(familyId).length, locale), worldCountLabel(worldsInFamily(familyId), locale), n > 1 ? techLabel(n, locale) : null],
+      locale,
+    );
+  };
+
+  /* ---------- stránka kruhu: noční titulní list s vinětou, způsoby a hraniční nástroje ---------- */
+  const renderRingHead = (f: NarrPageFamily, k: number) => (
+    <header
+      id={f.id}
+      className={`atlas-page__head page-band is-night nv-ringhead${f.own ? ' is-own' : ''}${ringImages[f.id] ? ' has-art' : ''}`}
+      aria-labelledby={`${f.id}-h`}
+    >
+      {ringImages[f.id] ? <RingArt image={ringImages[f.id]} /> : null}
+      <div className="nv-ringhead__lead">
+        <p className="nv-ringhead__kicker">
+          <span>{uiT(`narrPage.ordinal${k + 1}`, locale)}</span>
+          <span className="nv-ringhead__kin">{t(f.kin, locale)}</span>
+        </p>
+        <h1 className="atlas-page__title display nv-ringhead__title" id={`${f.id}-h`}>
+          {t(f.label, locale)}
+        </h1>
+        {t(f.question, locale) ? <p className="nv-ringhead__question">{t(f.question, locale)}</p> : null}
+      </div>
+      <div className="nv-ringhead__aside">
+        <RingGlyph active={k} own={ownFrom} />
+        <p className="nv-family__desc">{t(f.desc, locale)}</p>
+        <p className="nv-family__count">{ringCounts(f.id)}</p>
+        {renderModes(f.id)}
+      </div>
+    </header>
+  );
+
+  const renderRingBody = (f: NarrPageFamily) => {
     const famTechniques = techniques.filter((x) => x.family === f.id);
-    const count = familyTools(f.id).length;
-    // hraniční nástroje z jiných kruhů, které sahají i sem
+    // hraniční nástroje z jiných kruhů, které sahají i sem (vedou na stránku svého kruhu)
     const reach = orderedTools.filter((tool) => tool.also === f.id);
     return (
-      <section key={f.id} className={`nv-family${f.own ? ' is-own' : ''}`} id={f.id} aria-labelledby={`${f.id}-h`}>
-        <header className={`nv-family__head${ringImages[f.id] ? ' has-art' : ''}`}>
-          {ringImages[f.id] ? <RingArt image={ringImages[f.id]} /> : null}
-          <div className="nv-family__lead">
-            <p className="nv-family__kin">{`${uiT(`narrPage.ordinal${k + 1}`, locale)} · ${t(f.kin, locale)}`}</p>
-            <h2 className="nv-family__name" id={`${f.id}-h`}>
-              {t(f.label, locale)}
-            </h2>
-            {t(f.question, locale) ? <p className="nv-family__question">{t(f.question, locale)}</p> : null}
-          </div>
-          <div className="nv-family__aside">
-            <RingGlyph active={k} own={ownFrom} />
-            <p className="nv-family__desc">{t(f.desc, locale)}</p>
-            <p className="nv-family__count">
-              {joinList(
-                [toolsLabel(count, locale), worldCountLabel(worldsInFamily(f.id), locale), famTechniques.length > 1 ? techLabel(famTechniques.length, locale) : null],
-                locale,
-              )}
-            </p>
-            {/* režim nástrojů v kruhu: kdo napsal výsledek a kdy (pomocná značka, ne druhá osa) */}
-            {(() => {
-              const own = familyTools(f.id);
-              const counts = MODES.map((m) => own.filter((x) => x.mode === m).length);
-              return (
-                <div className="nv-modes">
-                  <span className="nv-modes__bar" aria-hidden="true">
-                    {MODES.map((m, i) => (counts[i] ? <i key={m} className={`is-${m}`} style={{ flexGrow: counts[i] }} /> : null))}
-                  </span>
-                  <span className="nv-modes__keys">
-                    {MODES.map((m, i) =>
-                      counts[i] ? (
-                        <button
-                          key={m}
-                          type="button"
-                          className={`nv-modes__key is-${m}`}
-                          aria-pressed={hlMode === m}
-                          title={modeHelp(m)}
-                          onClick={() => setHighlight(hlArch, hlMode === m ? null : m)}
-                        >
-                          <i aria-hidden="true" />
-                          {modeLabel(m)} <b>{counts[i]}</b>
-                        </button>
-                      ) : null,
-                    )}
-                    <a className="nv-modes__what" href={withBase(base, '/notes/#rezim')}>
-                      {uiT('narrPage.modesWhat', locale)}
-                    </a>
-                  </span>
-                </div>
-              );
-            })()}
-          </div>
-        </header>
-
+      <section className={`nv-family nv-family--page${f.own ? ' is-own' : ''}`} aria-labelledby={`${f.id}-h`}>
         {famTechniques.map(indexView ? renderTechniqueIndex : renderTechnique)}
 
         {reach.length ? (
@@ -931,7 +978,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                 if (!w) return null;
                 return (
                   <li key={toolId(tool)} className={fade(tool) || undefined} style={hue(w.accent)}>
-                    <a href={`#${toolId(tool)}`} onClick={(e) => (e.preventDefault(), goTo(toolId(tool), 'smooth'))}>
+                    <a href={hrefOf(toolId(tool))} onClick={(e) => (e.preventDefault(), goTo(toolId(tool), 'smooth'))}>
                       <span className="nv-reach__world">{t(w.title, locale)}</span>
                       <span className="nv-reach__tool">{tool.title}</span>
                       <span className="nv-reach__where">
@@ -945,6 +992,75 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
           </div>
         ) : null}
       </section>
+    );
+  };
+
+  /** Předchozí a další kruh na konci stránky kruhu (od slova k hráči). */
+  const renderRingNav = (k: number) => {
+    const step = (j: number, dir: 'prev' | 'next') => {
+      const r = rings[j];
+      if (!r) return <span className={`nv-ringnav__${dir} is-empty`} />;
+      return (
+        <a className={`nv-ringnav__${dir}${r.own ? ' is-own' : ''}`} href={withBase(base, ringPathOf(r.id)) + carry()}>
+          {ringImages[r.id] ? <RingArt image={ringImages[r.id]} /> : null}
+          <span className="nv-ringnav__text">
+            <span className="nv-ringnav__label">{uiT(dir === 'prev' ? 'narrPage.prevRing' : 'narrPage.nextRing', locale)}</span>
+            <span className="nv-ringnav__name">{t(r.label, locale)}</span>
+            <span className="nv-ringnav__q">{t(r.question, locale)}</span>
+          </span>
+        </a>
+      );
+    };
+    return (
+      <nav className="nv-ringnav" aria-label={uiT('narrPage.ringNavLabel', locale)}>
+        {step(k - 1, 'prev')}
+        {step(k + 1, 'next')}
+      </nav>
+    );
+  };
+
+  /* ---------- rozcestník: šest kruhů jako karty, tři z tradičních umění na papíře, tři z hraní na noci ---------- */
+  const renderRingCard = (f: NarrPageFamily, k: number) => {
+    const list = familyTools(f.id);
+    const famTechniques = techniques.filter((x) => x.family === f.id);
+    const href = withBase(base, ringPathOf(f.id)) + carry();
+    return (
+      <li key={f.id} id={`kruh-${f.id}`} className={`nv-rcard${f.own ? ' is-own' : ''}`}>
+        {ringImages[f.id] ? (
+          <a className="nv-rcard__art" href={href} tabIndex={-1} aria-hidden="true">
+            <RingArt image={ringImages[f.id]} />
+          </a>
+        ) : null}
+        <p className="nv-rcard__kicker">
+          <span>{uiT(`narrPage.ordinal${k + 1}`, locale)}</span>
+          <span className="nv-ringhead__kin">{t(f.kin, locale)}</span>
+        </p>
+        <h3 className="nv-rcard__name">
+          <a href={href}>{t(f.label, locale)}</a>
+        </h3>
+        {t(f.question, locale) ? <p className="nv-rcard__q">{t(f.question, locale)}</p> : null}
+        <p className="nv-rcard__count">
+          <span className="nv-tech__squares" aria-hidden="true">
+            {list.map((tool) => {
+              const w = byWorld.get(tool.world);
+              return w ? <i key={toolId(tool)} className={fade(tool) || undefined} style={hue(w.accent)} /> : null;
+            })}
+          </span>
+          {ringCounts(f.id)}
+          {filtering ? <span className="nv-tech__hl">{fill(uiT('narrPage.hlCount', locale), { n: String(list.filter(matches).length) })}</span> : null}
+        </p>
+        <ul className="nv-rcard__techs">
+          {famTechniques.map((tech) => (
+            <li key={tech.id}>
+              <a href={hrefOf(tech.id)}>{t(tech.label, locale)}</a>
+              <span className="nv-rcard__n">{orderedTools.filter((tool) => tool.technique === tech.id).length}</span>
+            </li>
+          ))}
+        </ul>
+        <a className="nv-rcard__go" href={href}>
+          {fill(uiT('narrPage.openRing', locale), { ring: t(f.label, locale) })}
+        </a>
+      </li>
     );
   };
 
@@ -969,8 +1085,56 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
   const dayWorld = dayTool ? byWorld.get(dayTool.world) : undefined;
   const sheetWorld = sheet ? byWorld.get(sheet) : undefined;
 
+  /* ---------- lepivý pruh: rozcestník, šest stránek kruhů a oddíly rozcestníku ---------- */
+  const jumpLink = (anchor: string, label: string, here: boolean) =>
+    isHub ? (
+      <a href={`#${anchor}`} aria-current={current === anchor ? 'location' : undefined}>
+        {label}
+      </a>
+    ) : (
+      <a href={hubHref(anchor)} aria-current={here ? 'page' : undefined}>
+        {label}
+      </a>
+    );
+  const sticky = (
+    <div className="nv-sticky">
+      <nav className="nv-jump" aria-label={uiT(isHub ? 'narrPage.onPage' : 'narrPage.pagesLabel', locale)}>
+        {isHub ? jumpLink(SPECTRUM_ID, uiT('narrPage.spectrumTitle', locale), false) : (
+          <a href={hubHref()}>{uiT('narrPage.title', locale)}</a>
+        )}
+        {/* šest kruhů jako jeden blok na tónu pásu, uvnitř hranice před Činem; každý vede na svou stránku */}
+        <span className={`nv-jump__group${isHub && current === RINGS_ID ? ' is-current' : ''}`}>
+          {rings.map((f, i) => (
+            <a
+              key={f.id}
+              href={withBase(base, ringPathOf(f.id)) + carry()}
+              className={i === ownFrom ? 'is-own-start' : undefined}
+              aria-current={pageRing === f.id ? 'page' : undefined}
+            >
+              {t(f.short, locale)}
+            </a>
+          ))}
+        </span>
+        <span className="nv-jump__tail">
+          {jumpLink(outside.id, uiT('narrPage.outsideJump', locale), false)}
+          {jumpLink(ARCH_ID, uiT('narrPage.archsJump', locale), false)}
+          {jumpLink(WORLDS_ID, uiT('narrPage.worldsJump', locale), false)}
+        </span>
+        {filtering ? (
+          <button type="button" className="nv-jump__hl" onClick={() => setHighlight(null, null)} aria-label={uiT('narrPage.hlClear', locale)}>
+            {joinList([hlArch ? chapterName(hlArch) : null, hlMode ? modeLabel(hlMode) : null].filter(Boolean) as string[], locale)}
+            <span aria-hidden="true"> ×</span>
+          </button>
+        ) : null}
+      </nav>
+    </div>
+  );
+
+  const ringK = pageRing ? rings.findIndex((r) => r.id === pageRing) : -1;
+  const pageFamily = ringK >= 0 ? rings[ringK] : null;
+
   return (
-    <div className={`nv-page${filtering ? ' has-hl' : ''}${indexView ? ' is-index' : ''}`}>
+    <div className={`nv-page${isHub ? ' is-hub' : ' is-ring'}${filtering ? ' has-hl' : ''}${indexView ? ' is-index' : ''}`}>
       <svg className="nv-art-tone" focusable="false" aria-hidden="true">
         <filter id="nv-art-tone" colorInterpolationFilters="sRGB">
           <feComponentTransfer>
@@ -980,6 +1144,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
           </feComponentTransfer>
         </filter>
       </svg>
+      {pageFamily ? renderRingHead(pageFamily, ringK) : (
       <header className="atlas-page__head page-band nv-head is-night">
         <div className="nv-head__text">
           <h1 className="atlas-page__title display">{uiT('narrPage.title', locale)}</h1>
@@ -1016,7 +1181,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
             </p>
             {/* název nástroje je sám odkazem na celý nástroj (tlačítko Celý nástroj zvedalo pás, majitel 2026-12-11) */}
             <p className="nv-day__title">
-              <a href={`#${toolId(dayTool)}`} onClick={(e) => (e.preventDefault(), goTo(toolId(dayTool), 'smooth'))}>
+              <a href={hrefOf(toolId(dayTool))} onClick={(e) => (e.preventDefault(), goTo(toolId(dayTool), 'smooth'))}>
                 {dayTool.title}
               </a>
               {dayTool.aside ? <span className="nv-tool__aside"> ({dayTool.aside})</span> : null}
@@ -1026,7 +1191,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               <div>
                 <dt>{uiT('narrPage.dayRing', locale)}</dt>
                 <dd>
-                  <a href={`#${dayTool.ring}`} onClick={(e) => (e.preventDefault(), goTo(dayTool.ring, 'smooth'))}>
+                  <a href={hrefOf(dayTool.ring)} onClick={(e) => (e.preventDefault(), goTo(dayTool.ring, 'smooth'))}>
                     {ringName(dayTool.ring)}
                   </a>
                 </dd>
@@ -1034,7 +1199,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               <div>
                 <dt>{uiT('narrPage.dayTechnique', locale)}</dt>
                 <dd>
-                  <a href={`#${dayTool.technique}`} onClick={(e) => (e.preventDefault(), goTo(dayTool.technique, 'smooth'))}>
+                  <a href={hrefOf(dayTool.technique)} onClick={(e) => (e.preventDefault(), goTo(dayTool.technique, 'smooth'))}>
                     {techName(dayTool.technique)}
                   </a>
                 </dd>
@@ -1049,45 +1214,82 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
           </aside>
         ) : null}
       </header>
+      )}
 
-      <div className="nv-sticky">
-        <nav className="nv-jump" aria-label={uiT('narrPage.onPage', locale)}>
-          <a href={`#${SPECTRUM_ID}`} aria-current={current === SPECTRUM_ID ? 'location' : undefined}>
-            {uiT('narrPage.spectrumTitle', locale)}
-          </a>
-          {/* šest kruhů jako jeden blok na tónu pásu, uvnitř hranice před Činem */}
-          <span className="nv-jump__group">
-            {rings.map((f, i) => (
-              <a
-                key={f.id}
-                href={`#${f.id}`}
-                className={i === ownFrom ? 'is-own-start' : undefined}
-                aria-current={current === f.id ? 'location' : undefined}
+      {sticky}
+
+      {pageFamily ? (
+        <>
+          {/* ovládání na vlastní ploše: vybrat svět, zvýraznit archetyp a režim, podoba stránky */}
+          <div className="nv-console">
+        {/* ovládání pod mapou: vybrat svět, zvýraznit archetyp a režim */}
+        <div className="nv-controls">
+          <label className={`nv-pick${sheetWorld ? ' is-active' : ''}`} style={sheetWorld ? hue(sheetWorld.accent) : undefined}>
+            <span className="nv-pick__label">{uiT('narrPage.pickWorld', locale)}</span>
+            <select value={sheet ?? ''} onChange={(e) => (e.target.value ? openWorld(e.target.value) : closeSheet())}>
+              <option value="">{uiT('narrPage.pickWorldNone', locale)}</option>
+              {[...worlds]
+                .sort((a, b) => t(a.title, locale).localeCompare(t(b.title, locale), locale))
+                .map((w) => (
+                  <option key={w.id} value={w.id}>
+                    {t(w.title, locale)}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <label className={`nv-pick${hlArch ? ' is-active' : ''}`}>
+            <span className="nv-pick__label">{uiT('narrPage.hlArch', locale)}</span>
+            <select value={hlArch ?? ''} onChange={(e) => setHighlight(e.target.value || null, hlMode)}>
+              <option value="">{uiT('narrPage.hlArchNone', locale)}</option>
+              {chapters.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {t(c.short ?? c.title, locale)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className={`nv-pick${hlMode ? ' is-active' : ''}`}>
+            <span className="nv-pick__label">{uiT('narrPage.hlMode', locale)}</span>
+            <select value={hlMode ?? ''} onChange={(e) => setHighlight(hlArch, (e.target.value || null) as Mode | null)}>
+              <option value="">{uiT('narrPage.hlModeNone', locale)}</option>
+              {MODES.map((m) => (
+                <option key={m} value={m}>
+                  {modeLabel(m)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            className="nv-controls__clear"
+            onClick={() => setHighlight(null, null)}
+            hidden={!filtering}
+          >
+            {uiT('narrPage.hlClear', locale)}
+          </button>
+        </div>
+        {/* podoba stránky na vlastním řádku pod filtrem, aby neposkakovala */}
+        <div className="nv-controls nv-controls--view">
+          <div className="nv-view" role="group" aria-label={uiT('narrPage.viewLabel', locale)}>
+            {(['obrazy', 'rejstrik'] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                className={`nv-view__btn${(v === 'rejstrik') === indexView ? ' is-on' : ''}`}
+                aria-pressed={(v === 'rejstrik') === indexView}
+                onClick={() => setView(v)}
               >
-                {t(f.short, locale)}
-              </a>
+                {uiT(v === 'obrazy' ? 'narrPage.viewCards' : 'narrPage.viewIndex', locale)}
+              </button>
             ))}
-          </span>
-          <span className="nv-jump__tail">
-            <a href={`#${outside.id}`} aria-current={current === outside.id ? 'location' : undefined}>
-              {uiT('narrPage.outsideJump', locale)}
-            </a>
-            <a href={`#${ARCH_ID}`} aria-current={current === ARCH_ID ? 'location' : undefined}>
-              {uiT('narrPage.archsJump', locale)}
-            </a>
-            <a href={`#${WORLDS_ID}`} aria-current={current === WORLDS_ID ? 'location' : undefined}>
-              {uiT('narrPage.worldsJump', locale)}
-            </a>
-          </span>
-          {filtering ? (
-            <button type="button" className="nv-jump__hl" onClick={() => setHighlight(null, null)} aria-label={uiT('narrPage.hlClear', locale)}>
-              {joinList([hlArch ? chapterName(hlArch) : null, hlMode ? modeLabel(hlMode) : null].filter(Boolean) as string[], locale)}
-              <span aria-hidden="true"> ×</span>
-            </button>
-          ) : null}
-        </nav>
-      </div>
-
+          </div>
+        </div>
+          </div>
+          {renderRingBody(pageFamily)}
+          {renderRingNav(ringK)}
+        </>
+      ) : (
+        <>
       {/* ---------- Od slova k hráči: mapa šesti kruhů ---------- */}
       <section className="nv-rings" id={SPECTRUM_ID} aria-labelledby={`${SPECTRUM_ID}-h`}>
         <h2 className="nv-rings__title" id={`${SPECTRUM_ID}-h`}>
@@ -1095,7 +1297,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
         </h2>
 
         <figure className="nv-rings__figure" ref={figure}>
-          <a className="nv-skip" href={`#${rings[0]?.id}`} onClick={(e) => (e.preventDefault(), goTo(rings[0]?.id ?? '', 'auto'))}>
+          <a className="nv-skip" href={`#${RINGS_ID}`} onClick={(e) => (e.preventDefault(), goTo(RINGS_ID, 'auto'))}>
             {uiT('narrPage.skipMap', locale)}
           </a>
           <svg
@@ -1122,7 +1324,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
               return (
                 <a
                   key={r.id}
-                  href={`#${r.id}`}
+                  href={hrefOf(r.id)}
                   className={`nv-map__ring${r.own ? ' is-own' : ''}${hoverRing === r.id ? ' is-hover' : ''}`}
                   data-k={k}
                   onMouseEnter={() => {
@@ -1198,7 +1400,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                 return (
                   <a
                     key={toolId(tool)}
-                    href={`#${toolId(tool)}`}
+                    href={hrefOf(toolId(tool))}
                     className={`nv-map__tool${k >= ownFrom ? ' is-own' : ''}${isHover ? ' is-hover' : ''}${dim ? ' is-dim' : ''}${off ? ' is-off' : ''}${litWorld && !isHover && litWorld === tool.world ? ' is-kin' : ''}${fade(tool)}`}
                     style={hue(w.accent)}
                     tabIndex={idx === focusIdx ? 0 : -1}
@@ -1327,7 +1529,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
             const list = familyTools(r.id);
             return (
               <li key={r.id} className={`${r.own ? 'is-own' : ''}${k === ownFrom ? ' is-own-start' : ''}`}>
-                <a href={`#${r.id}`} onClick={(e) => (e.preventDefault(), goTo(r.id))}>
+                <a href={hrefOf(r.id)}>
                   <span className="nv-ringlist__kin">{t(r.kin, locale)}</span>
                   <span className="nv-ringlist__name">{t(r.label, locale)}</span>
                   <span className="nv-ringlist__n">{list.length}</span>
@@ -1389,31 +1591,16 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
             {uiT('narrPage.hlClear', locale)}
           </button>
         </div>
-        {/* podoba stránky na vlastním řádku pod filtrem, aby neposkakovala */}
-        <div className="nv-controls nv-controls--view">
-          <div className="nv-view" role="group" aria-label={uiT('narrPage.viewLabel', locale)}>
-            {(['obrazy', 'rejstrik'] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                className={`nv-view__btn${(v === 'rejstrik') === indexView ? ' is-on' : ''}`}
-                aria-pressed={(v === 'rejstrik') === indexView}
-                onClick={() => setView(v)}
-              >
-                {uiT(v === 'obrazy' ? 'narrPage.viewCards' : 'narrPage.viewIndex', locale)}
-              </button>
-            ))}
-          </div>
-        </div>
       </section>
 
-      {/* ---------- Kruhy ---------- */}
-      {rings.map((f, k) => (
-        <div key={f.id} className="nv-ring-wrap">
-          {k === ownFrom ? (
-            <div className="nv-threshold">
-              <p className="nv-threshold__title">{uiT('narrPage.threshold', locale)}</p>
-              <p className="nv-threshold__sub">{uiT('narrPage.thresholdSub', locale)}</p>
+      {/* ---------- Šest kruhů: rozcestník na stránky kruhů ---------- */}
+      <section className="nv-rcards" id={RINGS_ID} aria-labelledby={`${RINGS_ID}-h`}>
+        <NightChapter titleId={`${RINGS_ID}-h`} title={uiT('narrPage.ringsTitle', locale)} sub={uiT('narrPage.ringsSub', locale)} />
+        <ol className="nv-rcards__list">{rings.slice(0, ownFrom).map((f, i) => renderRingCard(f, i))}</ol>
+        <div className="nv-threshold nv-rcards__own">
+          <p className="nv-threshold__title">{uiT('narrPage.threshold', locale)}</p>
+          <p className="nv-threshold__sub">{uiT('narrPage.thresholdSub', locale)}</p>
+          <ol className="nv-rcards__list">{rings.slice(ownFrom).map((f, i) => renderRingCard(f, i + ownFrom))}</ol>
               {moments.length ? (
                 <div className="nv-moments">
                   <p className="nv-moments__title">{uiT('narrPage.momentsTitle', locale)}</p>
@@ -1423,7 +1610,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                       if (!w) return null;
                       return (
                         <li key={toolId(tool)} className={fade(tool) || undefined} style={hue(w.accent)}>
-                          <a href={`#${toolId(tool)}`} onClick={(e) => (e.preventDefault(), goTo(toolId(tool), 'smooth'))}>
+                          <a href={hrefOf(toolId(tool))} onClick={(e) => (e.preventDefault(), goTo(toolId(tool), 'smooth'))}>
                             <span className="nv-moments__world">{t(w.title, locale)}</span>
                             <span className="nv-moments__tool">{tool.title}</span>
                           </a>
@@ -1433,11 +1620,8 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                   </ul>
                 </div>
               ) : null}
-            </div>
-          ) : null}
-          {renderFamily(f, k)}
         </div>
-      ))}
+      </section>
 
       {/* ---------- Mimo kruhy: vlastní pás ---------- */}
       <section className="nv-outside" id={outside.id} aria-labelledby={`${outside.id}-h`}>
@@ -1667,7 +1851,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
                             {(worldRingTools.get(`${w.id}|${f.id}`) ?? []).map((tool) => (
                               <a
                                 key={toolId(tool)}
-                                href={`#${toolId(tool)}`}
+                                href={hrefOf(toolId(tool))}
                                 className={`nv-matrix__mark${hlMode && tool.mode !== hlMode ? ' is-faded' : ''}`}
                                 onClick={(e) => (e.preventDefault(), goTo(toolId(tool), 'smooth'))}
                                 aria-label={`${tool.title} (${uiT('narrPage.tipTechnique', locale)}: ${techName(tool.technique)})`}
@@ -1706,6 +1890,9 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
         onOpenWorld={openWorld}
       />
 
+        </>
+      )}
+
       {sheetWorld ? (
         <NarrSheet
           base={base}
@@ -1719,6 +1906,7 @@ export default function NarrationPage({ base, rings, outside, techniques, tools,
           similar={similarTo(sheetWorld.id)}
           onClose={closeSheet}
           onOpenWorld={openWorld}
+          hrefOf={hrefOf}
           onGo={(anchor) => {
             // nástroj leží pod listem: list se zavře, aby byl nástroj vidět
             if (anchor.startsWith('n-')) closeSheet();

@@ -10,7 +10,8 @@ import { uiT } from './i18n';
 import { noteIndex } from './notes-index';
 import { MYSTERY_HOLDERS, MYSTERY_KINDS } from './triad-types';
 import { themePath } from './themes';
-import { NARR_FAMILIES, NARR_TECHNIQUES, narrTools } from './narrative-tools';
+import { NARR_FAMILIES, NARR_RINGS, NARR_TECHNIQUES, narrTools } from './narrative-tools';
+import { poeticsPath, ringPath } from './narrative-taxonomy';
 import type { SearchEntry } from './site-search';
 
 const both = (key: string) => ({ cs: uiT(key, 'cs'), en: uiT(key, 'en') });
@@ -85,15 +86,25 @@ export function buildSearchEntries(): SearchEntry[] {
     });
   }
 
-  // Poetika světů (druhé kolo rozboru, C1): způsoby vedou na svůj oddíl, nástroje přímo na nástroj.
+  // Poetika světů (druhé kolo rozboru, C1): kruhy na svou stránku (od 2026-12-18), způsoby na svůj oddíl, nástroje přímo na nástroj.
   const familyLabel = new Map(NARR_FAMILIES.map((f) => [f.id, f.label]));
+  for (const ring of NARR_RINGS) {
+    entries.push({
+      kind: 'poetics',
+      id: ring.id,
+      title: loc(ring.label)!,
+      sub: { cs: 'Kruh Poetiky světů', en: 'Ring of the Poetics of worlds' },
+      href: ringPath(ring.id),
+      keys: [ring.label.cs, ring.label.en, ring.short.cs, ring.short.en, 'kruh poetika'].filter(Boolean).join(' · '),
+    });
+  }
   for (const tech of NARR_TECHNIQUES) {
     entries.push({
       kind: 'poetics',
       id: tech.id,
       title: loc(tech.label)!,
       sub: loc(familyLabel.get(tech.family)),
-      href: `/poetika-svetu/#${tech.id}`,
+      href: poeticsPath(tech.id),
       keys: [tech.label.cs, tech.label.en, 'způsob poetika'].filter(Boolean).join(' · '),
     });
   }
@@ -107,7 +118,7 @@ export function buildSearchEntries(): SearchEntry[] {
       id: `n-${tool.world}-${tool.index}`,
       title: { cs: tool.title, en: tool.title },
       sub: { cs: `${w.gameTitle.cs ?? w.gameTitle.en} · ${tech?.cs ?? tech?.en ?? ''}`, en: `${w.gameTitle.en} · ${tech?.en ?? ''}` },
-      href: `/poetika-svetu/#n-${tool.world}-${tool.index}`,
+      href: poeticsPath(`n-${tool.world}-${tool.index}`),
       hue: chapterById.get(w.chapterId)?.accent,
       keys: [tool.title, tool.aside, tech?.cs, tech?.en].filter(Boolean).join(' · '),
     });

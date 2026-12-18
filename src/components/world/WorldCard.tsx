@@ -8,7 +8,7 @@ import { useLocale } from '../../lib/locale-store';
 import FiveAxes from './FiveAxes';
 import WorldImage from './WorldImage';
 import type { TrailImage } from '../../lib/trail-images';
-import { NARR_ASSIGNMENTS, NARR_RINGS, NARR_TECHNIQUES, familyIndex, techniqueOf, worldTechniques } from '../../lib/narrative-taxonomy';
+import { NARR_ASSIGNMENTS, NARR_RINGS, NARR_TECHNIQUES, familyIndex, poeticsPath, techniqueOf, worldTechniques } from '../../lib/narrative-taxonomy';
 import RingsGlyph from './RingsGlyph';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import DeepBandView from './DeepBandView';
@@ -281,7 +281,7 @@ export default function WorldCard({
                       <span className="wc-ring" title={ring >= 0 ? t(NARR_RINGS[ring].label, locale) : undefined}>
                         <RingsGlyph counts={NARR_RINGS.map((_, k) => (k === ring ? 1 : 0))} mark />
                       </span>
-                      <a className="wc-lex__link" href={`${baseUrl}/poetika-svetu/#${slug}`}>
+                      <a className="wc-lex__link" href={`${baseUrl}${poeticsPath(slug)}`}>
                         {NARRATION_LABELS[slug] ? t(NARRATION_LABELS[slug], locale) : slug}
                       </a>
                       {emergent.has(slug) ? (
