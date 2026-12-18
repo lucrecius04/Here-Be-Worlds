@@ -176,8 +176,8 @@ export const NOTE_SECTIONS: NoteSection[] = [
     title: { cs: 'Profil světa: pět souřadnic', en: 'World profile: five coordinates' },
     short: { cs: 'Souřadnice', en: 'Coordinates' },
     intro: {
-      cs: 'Pět stupnic od 1 do 5, na kterých má místo každý svět. Na stránce světa je to pětidílný pruh: zvýrazněný dílek ukazuje, ke kterému pólu se svět kloní.',
-      en: 'Five scales from 1 to 5 on which every world has its place. On the world page it is a five-part bar: the highlighted part shows which pole the world leans to.',
+      cs: 'Každý svět má své místo na pěti stupnicích od 1 do 5. Na stránce světa je každá stupnice pětidílný pruh a zvýrazněný dílek ukazuje, ke kterému pólu se svět kloní.',
+      en: 'Every world has its place on five scales from 1 to 5. On the world page each scale is a five-part bar, and the highlighted part shows which pole the world leans to.',
     },
     blocks: [
       { kind: 'axes' },
@@ -221,8 +221,8 @@ export const NOTE_SECTIONS: NoteSection[] = [
     id: 'triada',
     title: { cs: 'Triáda', en: 'Triad' },
     intro: {
-      cs: 'Jádro příběhu ve třech větách: co se stalo na počátku, jakou otázku svět klade a co zůstane otevřené. Typy jsou výklad atlasu, ne kánon her; hraniční svět může patřit i k druhému typu.',
-      en: 'The story core in three sentences: what happened at the beginning, what question the world asks and what stays open. The types are the atlas’s reading, not the games’ canon; a borderline world may belong to a second type too.',
+      cs: 'Triáda vypráví jádro příběhu ve třech větách. Říká, co se ve světě stalo na počátku, jakou otázku svět klade a co v něm zůstane otevřené. Typy, do kterých atlas triády řadí, jsou jeho výklad, ne kánon her, a hraniční svět může patřit i k druhému typu.',
+      en: 'The triad tells the story core in three sentences. It says what happened in the world at the beginning, what question the world asks and what stays open in it. The types the atlas sorts triads into are its own reading, not the games’ canon, and a borderline world may belong to a second type too.',
     },
     blocks: [
       {
@@ -395,8 +395,8 @@ export const NOTE_SECTIONS: NoteSection[] = [
     id: 'hlubina',
     title: { cs: 'Hlubina času', en: 'Deep time' },
     intro: {
-      cs: 'Hlubina času převádí časové osy z Faktografie kronik na hloubku v letech. Každý svět je jeden sloupec: čím hlouběji sahá, tím starší událost si jeho dějiny pamatují.',
-      en: 'Deep time turns the timelines from the chronicles’ Factography into depth in years. Each world is one column: the deeper it reaches, the older the event its history remembers.',
+      cs: 'Hlubina času převádí časové osy z Faktografie kronik na hloubku v letech. Každý svět je jeden sloupec. Čím hlouběji sahá, tím starší událost si jeho dějiny pamatují.',
+      en: 'Deep time turns the timelines from the chronicles’ Factography into depth in years. Each world is one column. The deeper it reaches, the older the event its history remembers.',
     },
     blocks: [
       {
@@ -649,8 +649,8 @@ export const NOTE_SECTIONS: NoteSection[] = [
     title: { cs: 'Moře světů a putování', en: 'Sea of Worlds and journeys' },
     short: { cs: 'Moře a putování', en: 'Sea and journeys' },
     intro: {
-      cs: 'Na Moři světů je svět ostrovem: čím jsou si světy příbuznější podobou i povahou, tím blíž leží.',
-      en: 'On the Sea of Worlds a world is an island: the more akin two worlds are in look and nature, the closer they lie.',
+      cs: 'Na Moři světů je každý svět ostrovem. Čím jsou si světy příbuznější podobou i povahou, tím blíž u sebe leží.',
+      en: 'On the Sea of Worlds every world is an island. The more akin two worlds are in look and nature, the closer together they lie.',
     },
     blocks: [
       {
