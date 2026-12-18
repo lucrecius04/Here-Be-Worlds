@@ -2010,7 +2010,7 @@ html[data-theme='dark'] .kin-sea__self {
 .kin-sea__other text {
   font-family: var(--font-display);
   fill: var(--color-ink-muted);
-  opacity: 0.8;
+  /* bez průhlednosti: na vodě noci vycházel kontrast 4,1 : 1 (dávka 9) */
 }
 
 .kin-sea__other:hover path,
@@ -4494,4 +4494,18 @@ a.wp-tab {
 /* otevřená trasa jednoho putování nesmí posunout ostatní v řadě */
 .wc-journeys__list {
   align-items: start;
+}
+
+/* Dávka 9, čitelnost (2026-12-18): na telefonu zbyly z popisků stupnice Hlubiny světa jen tři (100 000 let, 1 000 let,
+   10 let) a nešlo poznat, kde se mění řád. Popisky, které se vedle sebe nevejdou, stojí o řádek níž
+   (u světů s naším letopočtem, kde pod popiskem stojí rok, zůstávají schované). */
+@media (max-width: 720px) {
+  .wd__scale:not(:has(.wd__scale-year)) span.is-phone-hidden {
+    display: block;
+    top: 1.05rem;
+  }
+
+  .wd .wd__scale:not(:has(.wd__scale-year)):has(span.is-phone-hidden) {
+    min-height: 2.4rem;
+  }
 }

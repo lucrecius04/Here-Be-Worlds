@@ -1917,3 +1917,39 @@ html:not([data-theme='dark']) .ee-sea__names text {
     display: none;
   }
 }
+
+/* Dávka 9, čitelnost (2026-12-18): na telefonu měla jména v mapce plavby 8 px. Do 720 px se v mapce neukazují
+   a zastávky stojí slovy pod popisem plavby. */
+.ee__night-stops {
+  display: none;
+}
+@media (max-width: 720px) {
+  .ee-sea__names {
+    display: none;
+  }
+  .ee__night-stops {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--color-night-ink);
+  }
+  html:not([data-theme='dark']) .ee__night-stops {
+    color: var(--color-ink);
+  }
+}
+
+/* Světy putování: otázka každé souřadnice pod jejím názvem (dávka 9; dřív jen v popisku po najetí myší) */
+.trail-axis__name {
+  margin-bottom: 0.1rem !important;
+}
+
+.trail-axis__help {
+  margin: 0 0 0.5rem !important;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}

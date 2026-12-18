@@ -42,8 +42,10 @@ export default function TrailWorlds({ worlds, base, locale, withList = true }: P
         {AXIS_KEYS.map((key) => {
           const meta = axesMeta.axes.find((a) => a.id === key) ?? axesMeta.axes[0];
           return (
-            <div key={key} className="trail-axis" title={t(meta.help, locale)}>
+            <div key={key} className="trail-axis">
               <p className="trail-axis__name">{uiT(AXIS_NAME[key] ?? '', locale)}</p>
+              {/* otázka souřadnice viditelně, dřív jen v popisku po najetí myší (dávka 9, 2026-12-18) */}
+              <p className="trail-axis__help">{t(meta.help, locale)}</p>
               <div className="trail-axis__row">
                 <span className="trail-axis__pole">{axisPoleLabel(meta, 'left', locale)}</span>
                 <div className="trail-axis__track">

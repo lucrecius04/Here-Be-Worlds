@@ -150,6 +150,25 @@ function OverlapArcs({
   );
 }
 
+/**
+ * Pod stupnicí pól, ke kterému se archetyp kloní, a na druhé straně průměr a rozpětí číslem (dávka 9, 2026-12-18:
+ * čísla byla jen v popisku po najetí myší, na dotyku nedostupná).
+ */
+function AxisUnder({ lean, mean, min, max }: { lean: { side: string; label: string } | null | undefined; mean: string; min: number; max: number }) {
+  return (
+    <span className={`ar-axes__under${lean?.side === 'right' ? ' is-right' : ''}`}>
+      <span className="ar-axes__lean">{lean?.label ?? ''}</span>
+      <span className="ar-axes__val">
+        {mean}
+        <span className="ar-axes__span">
+          {' '}
+          ({min === max ? min : `${min}–${max}`})
+        </span>
+      </span>
+    </span>
+  );
+}
+
 /** Čísla 1 a 5 na koncích stupnice (pata souřadnic). */
 function AxisEnds() {
   const x = (v: number) => 8 + ((v - 1) / 4) * 104;
@@ -689,7 +708,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                   <span key={k} role="cell" className="ar-axes__cell" title={`${shortOf(c.id)}, ${uiT(AXIS_NAME[k], locale)}: ${nf(s.mean)} (${s.min}–${s.max})`}>
                     <span className="ar-axes__phone-name">{uiT(AXIS_NAME[k], locale)}</span>
                     <AxisCell mean={s.mean} min={s.min} max={s.max} atlas={data.atlasMean[k]} />
-                    <span className={`ar-axes__lean${lean?.side === 'right' ? ' is-right' : ''}`}>{lean?.label ?? ''}</span>
+                    <AxisUnder lean={lean} mean={nf(s.mean)} min={s.min} max={s.max} />
                   </span>
                 );
               })}
@@ -745,7 +764,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
                       <p key={c.id} className="ar-axes-phone__row" style={hueVars(c.accent)}>
                         <a href={withBase(base, `/archetypy/${c.id}/`)}>{shortOf(c.id)}</a>
                         <AxisCell mean={sp.mean} min={sp.min} max={sp.max} atlas={data.atlasMean[k]} />
-                        <span className={`ar-axes__lean${lean?.side === 'right' ? ' is-right' : ''}`}>{lean?.label ?? ''}</span>
+                        <AxisUnder lean={lean} mean={nf(sp.mean)} min={sp.min} max={sp.max} />
                       </p>
                     );
                   })}

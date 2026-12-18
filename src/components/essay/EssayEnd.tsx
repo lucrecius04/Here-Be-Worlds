@@ -14,6 +14,7 @@ import { depthReach, islandShape, type IslandShape } from '../../lib/sea-chart';
 import type { TrailNeighbour, TrailShelfBook, TrailVoyageChart } from '../../lib/trail-end';
 import { ShipMark } from '../i18n/ShipMark';
 import { worldPath } from '../../lib/paths';
+import { fitFont, useSvgScale } from '../../lib/use-svg-scale';
 
 type Props = {
   base: string;
@@ -58,6 +59,9 @@ function VoyageChart({ chart, label }: { chart: TrailVoyageChart; label: string 
   const [vx, vy, vw, vh] = chart.view;
   // jednotky mapy na pixel při běžné šířce výřezu (~520 px)
   const u = vw / 620;
+  // písmo jmen aspoň 11 px na obrazovce (dávka 9; při 1024 px mělo 8 px, víc se do mapky nevejde)
+  const [svgRef, k] = useSvgScale<SVGSVGElement>(vw);
+  const nameSize = fitFont(14 * u, k, 11);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const shapes = useMemo(
@@ -77,7 +81,7 @@ function VoyageChart({ chart, label }: { chart: TrailVoyageChart; label: string 
   const names = useMemo(() => {
     const out = new Map<string, { x: number; y: number; anchor: 'middle' | 'start' | 'end' }>();
     if (!mounted) return out;
-    const size = 14 * u;
+    const size = nameSize;
     const boxes: Array<[number, number, number, number]> = [];
     const hit = (b: [number, number, number, number]) =>
       boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) ||
@@ -109,10 +113,10 @@ function VoyageChart({ chart, label }: { chart: TrailVoyageChart; label: string 
         out.set(i.id, { x: fx(pick.x), y: fx(pick.y), anchor: pick.anchor });
       });
     return out;
-  }, [mounted, lit, chart.islands, shapes, u, locale, vx, vy, vw, vh]);
+  }, [mounted, lit, chart.islands, shapes, u, nameSize, locale, vx, vy, vw, vh]);
 
   return (
-    <svg className="ee-sea" viewBox={`${vx} ${vy} ${vw} ${vh}`} role="img" aria-label={label} style={{ '--u': u } as CSSProperties}>
+    <svg ref={svgRef} className="ee-sea" viewBox={`${vx} ${vy} ${vw} ${vh}`} role="img" aria-label={label} style={{ '--u': u } as CSSProperties}>
       {mounted ? (
         <>
           <g className="ee-sea__others" aria-hidden="true">
@@ -145,7 +149,7 @@ function VoyageChart({ chart, label }: { chart: TrailVoyageChart; label: string 
                 key={i.id}
                 x={names.get(i.id)?.x ?? i.x}
                 y={names.get(i.id)?.y ?? i.y}
-                style={{ fontSize: `${14 * u}px`, strokeWidth: `${3.6 * u}px`, textAnchor: names.get(i.id)?.anchor ?? 'middle' }}
+                style={{ fontSize: `${nameSize}px`, strokeWidth: `${(3.6 * nameSize) / 14}px`, textAnchor: names.get(i.id)?.anchor ?? 'middle' }}
               >
                 {t(i.title, locale)}
               </text>
@@ -225,6 +229,16 @@ export default function EssayEnd({ base, name, neighbours, shelf, voyage, seaHre
               {uiT('trails.sailOnSea', locale)}
             </span>
             <span className="ee__night-desc">{uiT(voyage.stops.length <= 4 ? 'essay.endSeaDescFew' : 'essay.endSeaDesc', locale).replace('{n}', String(voyage.stops.length))}</span>
+            {/* na telefonu jsou jména v mapce moc malá: zastávky vypsané slovy (dávka 9) */}
+            <span className="ee__night-stops">
+              {joinList(
+                [...new Set(voyage.stops)].map((id) => {
+                  const i = voyage.islands.find((x) => x.id === id);
+                  return i ? t(i.title, locale) : null;
+                }),
+                locale,
+              )}
+            </span>
           </span>
           <VoyageChart chart={voyage} label={uiT('essay.endSeaAria', locale).replace('{name}', name)} />
         </a>

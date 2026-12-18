@@ -40,7 +40,7 @@ export const LANTERN = 0.72;
 
 /* ---------- věž (rytá kresba, souřadnice v násobcích výšky, pata v 0,0) ---------- */
 
-export function LighthouseGlyph({ x, y, h, label }: { x: number; y: number; h: number; label?: string }) {
+export function LighthouseGlyph({ x, y, h, label, minFont = 0 }: { x: number; y: number; h: number; label?: string; minFont?: number }) {
   return (
     <>
       <g className="sc-beacon" transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${h.toFixed(3)})`} aria-hidden="true">
@@ -60,7 +60,7 @@ export function LighthouseGlyph({ x, y, h, label }: { x: number; y: number; h: n
       {/* Štítek stojí mimo zvětšenou skupinu, v jednotkách mapy: text uvnitř skupiny se `scale()` po přiblížení
           rozdělil vrchní vrstvu mapy na dvě skládané vrstvy (B29 v dokumentu mapy). */}
       {label ? (
-        <text className="sc-beacon__label" x={x} y={y - 1.12 * h} textAnchor="middle" style={{ fontSize: 0.36 * h, strokeWidth: 0.12 * h }}>
+        <text className="sc-beacon__label" x={x} y={y - 1.12 * h} textAnchor="middle" style={{ fontSize: Math.max(0.36 * h, minFont), strokeWidth: 0.12 * Math.max(h, minFont / 0.36) }}>
           {label}
         </text>
       ) : null}

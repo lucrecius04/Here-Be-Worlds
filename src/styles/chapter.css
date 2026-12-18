@@ -149,18 +149,47 @@ html[data-theme='dark'] .ch-page {
   stroke-width: 1;
 }
 
+/* Dávka 9 (2026-12-18): popisky stupnice v HTML nad ryskami, písmo drží velikost i na telefonu
+   (v SVG se zmenšovaly na 5–8 px). */
+.ch-deep__scale {
+  display: grid;
+  align-content: end;
+}
+
+.ch-deep__labels {
+  position: relative;
+  height: 1.15rem;
+}
+
 .ch-deep__ticklabel {
-  font: 400 8.5px var(--font-mono);
-  text-anchor: middle;
-  fill: var(--color-ink-muted);
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  font: 400 0.75rem/1 var(--font-mono);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.ch-deep__ticklabel.is-end {
+  transform: translateX(-100%);
+}
+
+.ch-deep__ticklabel.is-start {
+  transform: none;
 }
 
 .ch-deep__ticklabel.is-now {
-  text-anchor: end;
+  transform: translateX(-100%);
   font-family: var(--font-label);
   font-style: italic;
-  font-size: 9.5px;
-  fill: var(--color-ink);
+  font-size: 0.8125rem;
+  color: var(--color-ink);
+}
+
+.ch-deep__strip--ticks {
+  display: block;
+  width: 100%;
+  height: 7px;
 }
 
 .ch-deep__median {
@@ -311,12 +340,12 @@ html[data-theme='dark'] .ch-legend__worlds span {
     grid-row: 2;
   }
 
-  .ch-deep__row--head span {
+  .ch-deep__row--head > span {
     display: none;
   }
 
-  .ch-deep__ticklabel {
-    font-size: 13px;
+  .ch-deep__row--head .ch-deep__scale {
+    grid-column: 1 / -1;
   }
 
   .ch-deep__ticklabel:not(.is-now):nth-of-type(even) {
@@ -1735,4 +1764,11 @@ html[data-theme='dark'] .ch-row__art img {
   display: inline-block;
   min-height: 1.5rem;
   line-height: 1.5rem;
+}
+
+/* telefon: popisek „1 rok“ by se srazil s „teď“ (dávka 9) */
+@media (max-width: 760px) {
+  .ch-deep__labels .ch-deep__ticklabel:nth-last-child(2) {
+    display: none;
+  }
 }

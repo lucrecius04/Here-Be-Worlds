@@ -1706,3 +1706,23 @@ html body .trails-row .trails-row__sea {
     transform: translate(-50%, -50%) rotate(90deg);
   }
 }
+
+/* Dávka 9, čitelnost (2026-12-18): na telefonu měla jména ostrovů v mapě plaveb 5–6 px. Do 620 px se v mapě
+   neukazují (jméno nese nabídka po klepnutí na ostrov) a zastávky plavby stojí pod názvem putování. */
+.tsea__caption-stops {
+  display: none;
+}
+@media (max-width: 620px) {
+  .tsea__names {
+    display: none;
+  }
+  .tsea__caption-stops {
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+  html[data-theme='dark'] .tsea__caption-stops {
+    color: var(--color-night-ink);
+  }
+}

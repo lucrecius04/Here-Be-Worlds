@@ -214,6 +214,47 @@ const published = worlds
         new MutationObserver(later).observe(document.querySelector('.site-main') || document.body, { childList: true, subtree: true });
       })();
     </script>
+    <script is:inline>
+      /* Čitelnost textu v kresbách (dávka 9, 2026-12-18): SVG s viewBoxem zmenšuje písmo spolu s kresbou,
+         na telefonu až na 5 px. Každé kresbě s textem dáme --svg-k (kolik obrazových bodů připadá na jednotku
+         kresby); styly pak drží písmo na obrazovce aspoň na 11–12 px: font-size: max(9px, calc(12px / var(--svg-k, 1))).
+         Moře světů má vlastní přiblížení, proto ho vynechá. */
+      (function () {
+        var seen = new WeakSet();
+        var ro = 'ResizeObserver' in window ? new ResizeObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) fit(entries[i].target);
+        }) : null;
+        function fit(svg) {
+          var vb = svg.viewBox && svg.viewBox.baseVal;
+          if (!vb || !vb.width || !vb.height) return;
+          var r = svg.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var par = (svg.getAttribute('preserveAspectRatio') || '').indexOf('slice') >= 0;
+          var k = par ? Math.max(r.width / vb.width, r.height / vb.height) : Math.min(r.width / vb.width, r.height / vb.height);
+          var v = k.toFixed(3);
+          if (svg.style.getPropertyValue('--svg-k') !== v) svg.style.setProperty('--svg-k', v);
+        }
+        function scan() {
+          var all = document.querySelectorAll('svg[viewBox]');
+          for (var i = 0; i < all.length; i++) {
+            var svg = all[i];
+            if (seen.has(svg) || svg.closest('.sc-stage') || !svg.querySelector('text')) continue;
+            seen.add(svg);
+            fit(svg);
+            if (ro) ro.observe(svg);
+          }
+        }
+        var t = 0;
+        function later() {
+          clearTimeout(t);
+          t = setTimeout(scan, 60);
+        }
+        scan();
+        document.addEventListener('DOMContentLoaded', scan);
+        window.addEventListener('load', scan);
+        new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true });
+      })();
+    </script>
     {Object.keys(engravings).length ? (
       <script type="application/json" id="hbw-rytina" set:html={JSON.stringify(engravings)} />
     ) : null}

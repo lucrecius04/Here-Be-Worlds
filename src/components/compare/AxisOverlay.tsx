@@ -52,23 +52,37 @@ export default function AxisOverlay({ worlds, hues, axes, locale }: Props) {
                 {max > min ? (
                   <span className="cmp-axis__span" style={{ left: pos(min), width: `${((max - min) / 4) * 100}%` }} />
                 ) : null}
-                {marks.map((mark, index) => {
-                  const same = marks.filter((other) => other.value === mark.value);
-                  const order = same.findIndex((other) => other.id === mark.id);
-                  const shift = (order - (same.length - 1) / 2) * 0.85;
+                {/* Shodné hodnoty stojí nad sebou na stejném místě stupnice (dřív vedle sebe, a vypadaly jako rozdíl)
+                    a pod stupnicí je hodnota číslem (dávka 9, 2026-12-18). */}
+                {[...new Set(values)].map((v) => (
+                  <span key={`v${v}`} className="cmp-axis__val" style={{ left: pos(v) }}>
+                    {v}
+                  </span>
+                ))}
+                {/* Shodná hodnota dvou nebo tří světů je jeden kosočtverec rozdělený jejich barvami (vedle sebe
+                    posunuté kosočtverce vypadaly jako rozdíl, dávka 9) */}
+                {[...new Set(values)].map((v, index) => {
+                  const same = marks.filter((mark) => mark.value === v);
+                  const n = same.length;
+                  const fill =
+                    n === 1
+                      ? same[0].hue
+                      : `linear-gradient(to top right, ${same
+                          .map((mark, k) => `${mark.hue} ${(k / n) * 100}% ${((k + 1) / n) * 100}%`)
+                          .join(', ')})`;
                   return (
                     <span
-                      key={mark.id}
-                      className="cmp-axis__mark"
+                      key={v}
+                      className={`cmp-axis__mark${n > 1 ? ' is-shared' : ''}`}
                       style={
                         {
-                          left: pos(mark.value),
-                          '--slot-hue': mark.hue,
-                          '--shift': `${shift}rem`,
+                          left: pos(v),
+                          '--slot-hue': same[0].hue,
+                          background: fill,
                           zIndex: 3 + index,
                         } as CSSProperties
                       }
-                      title={`${mark.title}: ${mark.value}/5`}
+                      title={same.map((mark) => `${mark.title}: ${mark.value}/5`).join(', ')}
                     />
                   );
                 })}

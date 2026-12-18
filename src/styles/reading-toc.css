@@ -197,3 +197,8 @@
 .rtoc__item.is-active .rtoc__min {
   color: var(--color-ink-muted);
 }
+
+/* Dávka 9, čitelnost (2026-12-18): štítek knihy nad kapitolou v obsahu kroniky měl 10 px */
+.rtoc--stacked .rtoc__kicker {
+  font-size: 0.75rem;
+}

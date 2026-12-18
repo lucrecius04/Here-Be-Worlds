@@ -3694,7 +3694,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
           {inLayer(rose[0] - 125, rose[1] - 130, rose[0] + 125, rose[1] + 125) ? <Rose at={rose} /> : null}
 
           {inLayer(empty[0] - 130, empty[1] - 30, empty[0] + 130, empty[1] + 15) ? (
-            <text className="sc-empty" x={empty[0]} y={empty[1]} aria-hidden="true">
+            <text className="sc-empty" x={empty[0]} y={empty[1]} aria-hidden="true" style={{ fontSize: Math.max(19, 13 * upp) }}>
               {locale === 'cs' ? 'zde budou světy' : 'here be worlds'}
             </text>
           ) : null}
@@ -3793,10 +3793,10 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
               </tspan>{' '}
               Worlds
             </text>
-            <text x={244} y={890} className="sc-cartouche__sub">
+            <text x={244} y={890} className="sc-cartouche__sub" style={{ fontSize: Math.max(17, 13 * upp) }}>
               {locale === 'cs' ? 'Mapa známých světů' : 'Chart of known worlds'}
             </text>
-            <text x={244} y={917} className="sc-cartouche__meta">
+            <text x={244} y={917 + Math.max(0, 12.5 * upp - 13) * 0.6} className="sc-cartouche__meta" style={{ fontSize: Math.max(13, 12.5 * upp) }}>
               {locale === 'cs' ? `${total} světů · stav k ${stamp}` : `${total} worlds · as of ${stamp}`}
             </text>
           </g>
@@ -3808,15 +3808,14 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
               <rect key={k} x={1270 + k * 44} y={874} width={44} height={6} className={k % 2 ? 'sc-scale__light' : 'sc-scale__dark'} />
             ))}
             {/* „blízko“ začíná s prvním dílkem, „daleko“ s posledním (majitel 2026-12-01; text-anchor drží CSS na start) */}
-            <text x={1270} y={898} className="sc-scale__lab">
+            {/* písmo aspoň 12,5 px na obrazovce (dávka 9; při 1024 px mělo 7,7 px) */}
+            <text x={1270} y={898 + Math.max(0, 12.5 * upp - 13) * 0.8} className="sc-scale__lab" style={{ fontSize: Math.max(13, 12.5 * upp) }}>
               {locale === 'cs' ? 'blízko' : 'near'}
             </text>
-            <text x={1270 + 4 * 44} y={898} className="sc-scale__lab">
+            <text x={1270 + 4 * 44} y={898 + Math.max(0, 12.5 * upp - 13) * 0.8} className="sc-scale__lab" style={{ fontSize: Math.max(13, 12.5 * upp) }}>
               {locale === 'cs' ? 'daleko' : 'far'}
             </text>
-            <text x={1270} y={862} className="sc-scale__note">
-              {locale === 'cs' ? 'Poloha je přibližná.' : 'Positions are approximate.'}
-            </text>
+            {/* „Poloha je přibližná.“ je od dávky 9 v legendě: tady ji zakrývala sbalená legenda a na menší ploše měla 6–8 px */}
           </g>
         </svg>
         </div>
@@ -3908,7 +3907,7 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
           ) : null}
 
           {beacon && showBeacon ? (
-            <LighthouseGlyph x={beacon.x} y={beacon.y} h={beaconH} label={locale === 'cs' ? 'Svět dne' : 'World of the day'} />
+            <LighthouseGlyph x={beacon.x} y={beacon.y} h={beaconH} minFont={12.5 * upp} label={locale === 'cs' ? 'Svět dne' : 'World of the day'} />
           ) : null}
 
           {charting && showBeacon ? (

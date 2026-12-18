@@ -204,19 +204,18 @@ export function NoteMark({ id }: { id: NoteMarkId }) {
         <SVG>
           <line className="nm-axis" x1={44} x2={44} y1={4} y2={44} />
           {[
-            [6, '1'],
-            [14, '10'],
-            [22, '100'],
-            [30, '1 000'],
+            [7, '1'],
+            [19, '10'],
+            [31, '100'],
           ].map(([y, label]) => (
             <g key={label}>
               <line className="nm-axis" x1={40} x2={48} y1={Number(y)} y2={Number(y)} />
-              <text className="nm-num" x={52} y={Number(y) + 2.4}>
+              <text className="nm-num" x={52} y={Number(y)} dominantBaseline="central">
                 {label}
               </text>
             </g>
           ))}
-          <path className="nm-break" d="M38 36l3-2 3 2 3-2 3 2M38 40l3-2 3 2 3-2 3 2" />
+          <path className="nm-break" d="M38 39l3-2 3 2 3-2 3 2M38 43l3-2 3 2 3-2 3 2" />
         </SVG>
       );
     case 'deep-ours':

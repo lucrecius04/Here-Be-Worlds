@@ -1957,7 +1957,8 @@ html[data-theme='dark'] .dt-stratum {
   }
 
   .dt-share__scale text {
-    font-size: 19px;
+    /* aspoň 12 px na obrazovce (dávka 9; při 390 px mělo 10 px) */
+    font-size: max(19px, calc(12px / var(--svg-k, 1)));
   }
 
   .dt-share__scale text:not(.is-main):not(.dt-share__edge) {

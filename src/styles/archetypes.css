@@ -2005,3 +2005,67 @@ html[data-theme='dark'] .ar-kin__swatches i {
     font-size: 12px;
   }
 }
+
+/* ---------- Dávka 9, čitelnost (2026-12-18) ----------
+   Pod stupnicí souřadnice pól (kam se archetyp kloní) a na druhé straně průměr a rozpětí číslem; dřív byla čísla
+   jen v popisku po najetí myší. Čísla 1 a 5 v patě, průměr atlasu a jména u oblouků drží aspoň 11–12 px. */
+.ar-axes__under {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+  min-height: 1.1rem;
+}
+
+.ar-axes__under.is-right {
+  flex-direction: row-reverse;
+}
+
+.ar-axes__under .ar-axes__lean {
+  min-height: 0;
+}
+
+.ar-axes__val {
+  flex: none;
+  font: 400 0.75rem/1.1 var(--font-mono);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.ar-axes__span {
+  color: color-mix(in srgb, var(--color-ink-muted) 80%, var(--color-paper));
+}
+
+@media (max-width: 900px) {
+  .ar-axes__lean {
+    font-size: 0.75rem;
+  }
+}
+
+/* na užším počítači se do buňky nevejde pól i rozpětí: rozpětí se ukáže až pod 760 px, kde je stupnice široká */
+@media (min-width: 761px) and (max-width: 1240px) {
+  .ar-axes__span {
+    display: none;
+  }
+}
+
+.ar-axis--ends text {
+  font-size: max(7.5px, calc(11px / var(--svg-k, 1)));
+}
+
+.ar-axis--atlas text {
+  font-size: max(10px, calc(12px / var(--svg-k, 1)));
+}
+
+.ar-arcs__node text {
+  font-size: max(13px, calc(12px / var(--svg-k, 1)));
+}
+
+/* šikmá jména nad sloupci na telefonu: nejdelší („Metafyzické světy“) zasahovalo nad hlavičku do barevné linky */
+@media (max-width: 760px) {
+  .ar-char__arch,
+  .ar-kin__col {
+    min-height: 7.6rem;
+  }
+}

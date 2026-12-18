@@ -673,7 +673,7 @@ html[data-theme='dark'] .th-journey__img img {
 .th-sea__label {
   font-family: var(--font-label);
   font-style: italic;
-  font-size: calc(14px * var(--u));
+  font-size: calc(14px * var(--ut, var(--u)));
   letter-spacing: 0.04em;
   text-anchor: middle;
   fill: var(--proud);
@@ -807,7 +807,8 @@ html[data-theme='dark'] .th-journey__img img {
   .th-sea__names text.is-strong {
     display: inline;
     opacity: 1;
-    font-size: calc(24px * var(--u)) !important;
+    /* aspoň 14 px na obrazovce (dávka 9) */
+    font-size: max(calc(24px * var(--u)), calc(14px / var(--svg-k, 1))) !important;
     stroke-width: calc(6px * var(--u)) !important;
   }
 

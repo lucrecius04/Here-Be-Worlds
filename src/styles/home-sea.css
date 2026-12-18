@@ -1025,3 +1025,14 @@ html.hs-intro .hs-beam {
     stroke-width: 5;
   }
 }
+
+/* ---------- Dávka 9, čitelnost (2026-12-18) ----------
+   Mapa se na užším počítači (1024 px) zmenšuje i s písmem: jména ostrovů měla 9,5 px a štítek lodi 10,5 px.
+   --svg-k (BaseLayout) drží jména aspoň na 11 px na obrazovce (víc by se jména na hustém Moři srážela). */
+.hs-name {
+  font-size: max(13.5px, calc(11px / var(--svg-k, 1)));
+}
+
+.hs-ship-label__text {
+  font-size: max(15px, calc(12.5px / var(--svg-k, 1)));
+}

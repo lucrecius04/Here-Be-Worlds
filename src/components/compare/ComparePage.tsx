@@ -49,6 +49,7 @@ import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import '../../styles/compare.css';
 import { safeDecode } from '../../lib/safe-hash';
 import { worldPath } from '../../lib/paths';
+import { fitFont, useSvgScale } from '../../lib/use-svg-scale';
 
 type ChapterInfo = {
   id: string;
@@ -781,13 +782,17 @@ function SeaExcerpt({
     return { x0, y0, w, h, shapes };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chosen.map((item) => item.world.id).join('|'), islands, narrow]);
+  // písmo jmen aspoň 12 px (okolní) a 13 px (vybrané) na obrazovce (dávka 9)
+  const [svgRef, k] = useSvgScale<SVGSVGElement>(view?.w ?? 0);
   if (!view) return null;
   const fs = view.w / (narrow ? 32 : 70);
+  const fsOther = fitFont(fs * 0.82, k, 12);
+  const fsMine = fitFont(fs * 1.15, k, 13);
   const slotOf = new Map(chosen.map((item) => [item.world.id, item]));
   const lines: Array<{ a: FilledSlot; b: FilledSlot }> = [];
   for (let i = 0; i < chosen.length; i += 1) for (let j = i + 1; j < chosen.length; j += 1) lines.push({ a: chosen[i], b: chosen[j] });
   return (
-    <svg className="cmp-sea" viewBox={`${view.x0} ${view.y0} ${view.w} ${view.h}`} role="group" aria-label={uiT('compare.seaTitle', locale)}>
+    <svg ref={svgRef} className="cmp-sea" viewBox={`${view.x0} ${view.y0} ${view.w} ${view.h}`} role="group" aria-label={uiT('compare.seaTitle', locale)}>
       <rect className="cmp-sea__water" x={view.x0} y={view.y0} width={view.w} height={view.h} />
       {view.shapes
         .filter((s) => !slotOf.has(s.id))
@@ -818,8 +823,8 @@ function SeaExcerpt({
                 </title>
               ) : null}
               <path d={sh.coast} />
-              {names.get(id) && p[0] > view.x0 + view.w * 0.06 && p[0] < view.x0 + view.w * 0.94 && sh.foot + fs * 1.3 < view.y0 + view.h ? (
-                <text x={p[0]} y={sh.foot + fs * 1.05} style={{ fontSize: fs * 0.82 }} textAnchor="middle">
+              {names.get(id) && p[0] > view.x0 + view.w * 0.06 && p[0] < view.x0 + view.w * 0.94 && sh.foot + fsOther * 1.6 < view.y0 + view.h ? (
+                <text x={p[0]} y={sh.foot + fsOther * 1.3} style={{ fontSize: fsOther }} textAnchor="middle">
                   {names.get(id)}
                 </text>
               ) : null}
@@ -850,7 +855,7 @@ function SeaExcerpt({
           return (
             <g key={id} className="cmp-sea__mine" style={{ ...hueStyle(item.index), '--i': item.index } as CSSProperties}>
               <path d={sh.coast} />
-              <text x={p[0]} y={sh.foot + fs * 1.35} style={{ fontSize: fs * 1.15 }} textAnchor="middle">
+              <text x={p[0]} y={sh.foot + fsMine * 1.17} style={{ fontSize: fsMine }} textAnchor="middle">
                 {t(item.world.gameTitle, locale)}
               </text>
             </g>

@@ -16,6 +16,7 @@ import { depthReach, islandShape, type IslandShape } from '../../lib/sea-chart';
 import type { VoyagesChart } from '../../lib/trail-end';
 import { ShipMark } from '../i18n/ShipMark';
 import { worldPath } from '../../lib/paths';
+import { joinList } from '../../lib/list-join';
 
 type Props = {
   base: string;
@@ -296,6 +297,16 @@ export default function TrailsSea({ base, chart, groups, initial }: Props) {
             <>
               <span className="tsea__caption-text">
                 <em>{names.get(route.id)}</em>
+                {/* na telefonu jsou jména v mapě moc malá: zastávky vypsané pod názvem (dávka 9) */}
+                <span className="tsea__caption-stops">
+                  {joinList(
+                    [...new Set(route.stops)].map((id) => {
+                      const i = chart.islands.find((x) => x.id === id);
+                      return i ? t(i.title, locale) : id;
+                    }),
+                    locale,
+                  )}
+                </span>
                 <span className="tsea__caption-hint">{uiT(touch ? 'trailsPage.seaHintTouch' : 'trailsPage.seaHint', locale)}</span>
               </span>
               <span className="tsea__caption-go">

@@ -7,6 +7,7 @@ import { withBase } from '../../lib/base-url';
 import { useRoving } from '../../lib/use-roving';
 import type { KinDot, SeaView } from '../../lib/world-visuals';
 import { worldPath } from '../../lib/paths';
+import { fitFont, useSvgScale } from '../../lib/use-svg-scale';
 
 type Accent = { light: string; dark: string };
 const hue = (a: Accent | undefined, k: string) => (a ? ({ [`--${k}-l`]: a.light, [`--${k}-d`]: a.dark } as CSSProperties) : {});
@@ -59,6 +60,9 @@ function SeaSvg({ sea, selfId, base, className }: { sea: SeaView; selfId: string
   const locale = useLocale();
   const [x, y, w, h] = sea.box;
   const fs = w / (w < 700 ? 30 : 62);
+  // jména okolních ostrovů aspoň 12 px na obrazovce (dávka 9; na telefonu měla 9,5 px)
+  const [svgRef, k] = useSvgScale<SVGSVGElement>(w);
+  const fsOther = fitFont(fs * 0.8, k, 12.5);
   const shapes = useMemo(
     () => new Map(sea.islands.map((i) => [i.id, islandShape(i.id, i.x, i.y, i.r, i.arch)])),
     [sea],
@@ -102,15 +106,15 @@ function SeaSvg({ sea, selfId, base, className }: { sea: SeaView; selfId: string
     const other = new Set<string>();
     for (const i of [...sea.islands].filter((o) => o.rank === null).sort((a, b) => b.r - a.r)) {
       if (!(i.x > x + w * 0.05 && i.x < x + w * 0.95 && shapes.get(i.id)!.foot + fs * 1.3 < y + h)) continue;
-      const bx = boxAt(i, fs * 0.8, shapes.get(i.id)!.foot + fs * 1.05);
+      const bx = boxAt(i, fsOther, shapes.get(i.id)!.foot + fsOther * 1.3);
       if (hit(bx, taken)) continue;
       taken.push(bx);
       other.add(i.id);
     }
     return { kinY, other };
-  }, [sea, shapes, fs, locale, selfId, x, y, w, h]);
+  }, [sea, shapes, fs, fsOther, locale, selfId, x, y, w, h]);
   return (
-      <svg className={className} viewBox={`${x} ${y} ${w} ${h}`} role="group" aria-label={uiT('world.islandOnSea', locale)}>
+      <svg ref={svgRef} className={className} viewBox={`${x} ${y} ${w} ${h}`} role="group" aria-label={uiT('world.islandOnSea', locale)}>
         <rect className="kin-sea__water" x={x} y={y} width={w} height={h} />
         {sea.islands
           .filter((i) => i.rank === null)
@@ -119,7 +123,7 @@ function SeaSvg({ sea, selfId, base, className }: { sea: SeaView; selfId: string
               <title>{t(i.title, locale)}</title>
               <path d={shapes.get(i.id)!.coast} />
               {labels.other.has(i.id) ? (
-                <text x={i.x} y={shapes.get(i.id)!.foot + fs * 1.05} style={{ fontSize: fs * 0.8 }} textAnchor="middle">
+                <text x={i.x} y={shapes.get(i.id)!.foot + fsOther * 1.3} style={{ fontSize: fsOther }} textAnchor="middle">
                   {t(i.title, locale)}
                 </text>
               ) : null}

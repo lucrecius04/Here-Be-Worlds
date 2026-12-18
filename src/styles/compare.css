@@ -3819,3 +3819,34 @@ html[data-theme='dark'] .cmp-kin__verdict.is-meet {
 .cmp-deep .cmp-deep__tick {
   font-size: 11px;
 }
+
+/* ---------- Dávka 9, čitelnost (2026-12-18) ----------
+   Pět souřadnic: shodná hodnota dvou nebo tří světů je jeden větší kosočtverec rozdělený jejich barvami (posunuté
+   kosočtverce vedle sebe vypadaly jako rozdíl) a pod stupnicí je hodnota číslem, aby šla přečíst i bez myši. */
+.cmp-axis__mark.is-shared {
+  width: 1rem;
+  height: 1rem;
+}
+
+.cmp-axis__track {
+  margin-bottom: 0.85rem;
+}
+
+.cmp-axis__val {
+  position: absolute;
+  top: calc(100% + 0.05rem);
+  transform: translateX(-50%);
+  font: 400 0.75rem/1 var(--font-mono);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-ink-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cmp-reveal .cmp-axis__val {
+    transition: opacity 0.6s ease 1s;
+  }
+
+  .cmp-reveal:not(.is-in) .cmp-axis__val {
+    opacity: 0;
+  }
+}

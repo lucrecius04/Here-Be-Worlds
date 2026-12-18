@@ -13,6 +13,7 @@ import { withBase } from '../../lib/base-url';
 import { depthReach, islandShape, type IslandShape } from '../../lib/sea-chart';
 import type { ThemeSeaData } from '../../lib/theme-pages';
 import { worldPath } from '../../lib/paths';
+import { useSvgScale } from '../../lib/use-svg-scale';
 
 type Props = {
   sea: ThemeSeaData;
@@ -83,6 +84,10 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
   const [vx, vy, vw, vh] = sea.view;
   // jednotky mapy na pixel při běžné šířce (~700 px): drží tloušťky a písmo stejně velké u blízkého i celého výřezu
   const u = vw / 700;
+  // písmo: na užší ploše (počítač kolem 1024 px) se jména zmenšovala na 9 px; ut drží jména ostrovů aspoň na 12 px
+  // na obrazovce, tloušťky linek dál podle u (dávka 9, 2026-12-18)
+  const [svgRef, k] = useSvgScale<SVGSVGElement>(vw);
+  const ut = k ? Math.max(u, 12 / 13 / k) : u;
   const [mounted, setMounted] = useState(false);
   // po načtení písem se jména rozmístí znovu podle skutečné šířky
   const [fontsReady, setFontsReady] = useState(0);
@@ -112,12 +117,12 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
     const r = region ? sea.regions.find((x) => x.id === region) : undefined;
     if (!r || !mounted) return null;
     const lines = locale === 'cs' ? r.cs : r.en;
-    const size = Math.min(34, 21 * u);
+    const size = Math.min(34, 21 * u) * (ut / u);
     const w = Math.max(...lines.map((l) => textWidth(l, size, REGION_FONT, size * 0.2)));
     const top = r.y - ((lines.length - 1) * size * 1.25) / 2 - size * 0.64;
     return { r, lines, size, box: [r.x - w / 2, top, r.x + w / 2, top + size * 1.25 * lines.length] as [number, number, number, number] };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [region, sea.regions, mounted, fontsReady, locale, u]);
+  }, [region, sea.regions, mounted, fontsReady, locale, u, ut]);
 
   const strands = useMemo(
     () =>
@@ -132,17 +137,17 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
     const leg = sea.current[sea.labelLeg];
     if (!leg) return '';
     const pts = leg[0][0] <= leg[leg.length - 1][0] ? leg : [...leg].reverse();
-    return smoothD(offsetLine(pts, -13 * u));
-  }, [sea.current, sea.labelLeg, u]);
+    return smoothD(offsetLine(pts, -13 * ut));
+  }, [sea.current, sea.labelLeg, u, ut]);
 
   // kam jméno proudu dosáhne: body podél úseku (překážky pro jména) a zda se vejde celé; nevejde-li se, nekreslí se
   const labelGeo = useMemo(() => {
     const boxes: Array<[number, number, number, number]> = [];
     const leg = sea.current[sea.labelLeg];
     if (!leg || !mounted) return { boxes, fits: false };
-    const pts = offsetLine(leg[0][0] <= leg[leg.length - 1][0] ? leg : [...leg].reverse(), -13 * u);
-    const ls = 14 * u;
-    const lw = textWidth(theme.name, ls, LABEL_FONT, 0.56 * u);
+    const pts = offsetLine(leg[0][0] <= leg[leg.length - 1][0] ? leg : [...leg].reverse(), -13 * ut);
+    const ls = 14 * ut;
+    const lw = textWidth(theme.name, ls, LABEL_FONT, 0.56 * ut);
     const acc = [0];
     for (let k = 1; k < pts.length; k += 1) acc.push(acc[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
     const total = acc[acc.length - 1];
@@ -158,7 +163,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
     }
     return { boxes, fits: true };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sea.current, sea.labelLeg, u, theme.name, mounted, fontsReady]);
+  }, [sea.current, sea.labelLeg, u, ut, theme.name, mounted, fontsReady]);
 
   const one = highlight.size === 1 ? [...highlight][0] : null;
 
@@ -168,7 +173,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
     const out = new Map<string, { x: number; y: number; anchor: 'middle' | 'start' | 'end'; hidden: boolean }>();
     const boxes: Array<[number, number, number, number]> = [];
     if (!mounted) return { names: out, boxes };
-    const size = 13 * u;
+    const size = 13 * ut;
     const pad = 2.5 * u;
     // jméno proudu je překážka pro jména ostrovů (2026-12-12, revize Témat: u Objevování se křížilo s Outer Wilds)
     boxes.push(...labelGeo.boxes);
@@ -218,7 +223,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
     });
     return { names: out, boxes };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mounted, fontsReady, lit, over, shapes, u, locale, vx, vy, vw, vh, labelGeo, home]);
+  }, [mounted, fontsReady, lit, over, shapes, u, ut, locale, vx, vy, vw, vh, labelGeo, home]);
 
   // jména krajů jen tlumeně a jen tam, kde se vejdou celá a nepřekryjí ostrov s tématem ani jméno ostrova
   const regionsShown = useMemo(() => {
@@ -227,7 +232,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
     return sea.regions.filter((r) => {
       if (r.id === region) return false;
       const lines = locale === 'cs' ? r.cs : r.en;
-      const size = Math.min(25, 15 * u);
+      const size = Math.min(25, 15 * u) * (ut / u);
       const w = Math.max(...lines.map((l) => textWidth(l, size, REGION_FONT, size * 0.2)));
       const top = r.y - ((lines.length - 1) * size * 1.25) / 2 - size * 0.64;
       const b: [number, number, number, number] = [r.x - w / 2, top, r.x + w / 2, top + size * 1.25 * lines.length];
@@ -241,14 +246,15 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
         return Math.hypot(cx - i.x, cy - i.y) < rr;
       });
     });
-  }, [mounted, names, sea.regions, lit, locale, u, vx, vy, vw, vh, home, region]);
+  }, [mounted, names, sea.regions, lit, locale, u, ut, vx, vy, vw, vh, home, region]);
   const nameAt = (id: string) => names.names.get(id);
 
   const seaHref = go ? go.href : withBase(base, `/more-svetu/?pohled=proudy&jen=${theme.slug}`);
 
   return (
-    <figure className="th-sky th-sea" style={{ '--u': u } as CSSProperties}>
+    <figure className="th-sky th-sea" style={{ '--u': u, '--ut': ut } as CSSProperties}>
       <svg
+        ref={svgRef}
         viewBox={`${vx} ${vy} ${vw} ${vh}`}
         role="group"
         aria-label={label}
@@ -267,7 +273,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
               {regionsShown
                 .map((r) => {
                   const lines = locale === 'cs' ? r.cs : r.en;
-                  const size = Math.min(25, 15 * u);
+                  const size = Math.min(25, 15 * u) * (ut / u);
                   return (
                     <text key={r.id} className={r.lit ? 'is-lit' : undefined} style={{ ...hue(r.accent), fontSize: `${size}px` }} x={r.x} y={r.y - ((lines.length - 1) * size * 1.25) / 2 + size * 0.36}>
                       {lines.map((l, k) => (
@@ -389,7 +395,7 @@ export default function ThemeSea({ sea, base, locale, label, theme, highlight, o
                     x={at?.x ?? i.x}
                     y={at?.y ?? i.y}
                     className={[shown ? 'is-strong' : '', at?.hidden ? 'is-hidden' : ''].filter(Boolean).join(' ') || undefined}
-                    style={{ fontSize: `${13 * u}px`, strokeWidth: `${3.6 * u}px`, textAnchor: at?.anchor ?? 'middle' }}
+                    style={{ fontSize: `${13 * ut}px`, strokeWidth: `${3.6 * ut}px`, textAnchor: at?.anchor ?? 'middle' }}
                   >
                     {t(i.title, locale)}
                   </text>

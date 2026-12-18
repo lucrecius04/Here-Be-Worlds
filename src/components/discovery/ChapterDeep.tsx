@@ -100,28 +100,35 @@ export default function ChapterDeep({ worlds, accent, atlasMedian, ownMedian, ba
     <div className="ch-deep" style={hue}>
       <div className="ch-deep__row ch-deep__row--head" aria-hidden="true">
         <span />
-        <svg className="ch-deep__strip" viewBox={`0 0 ${W} ${H}`}>
-          {medians}
-          {breakMark}
-          {ticks.map((y) => (
-            <g key={y}>
-              {brk && (y === 10 ** SCALE.abyssLog || y === 10 ** SCALE.detailLog) ? null : (
-                <line className="ch-deep__tick" x1={X(y)} x2={X(y)} y1={H - 6} y2={H} />
-              )}
-              <text
-                className="ch-deep__ticklabel"
-                x={brk && y === 10 ** SCALE.abyssLog ? X(y) - 4 : brk && y === 10 ** SCALE.detailLog ? X(y) + 4 : X(y)}
-                style={brk && y === 10 ** SCALE.abyssLog ? { textAnchor: 'end' } : brk && y === 10 ** SCALE.detailLog ? { textAnchor: 'start' } : undefined}
-                y={H - 9}
-              >
-                {tickLabel(y, locale)}
-              </text>
-            </g>
-          ))}
-          <text className="ch-deep__ticklabel is-now" x={R} y={H - 9}>
-            {locale === 'cs' ? 'teď' : 'now'}
-          </text>
-        </svg>
+        <div className="ch-deep__scale">
+          {/* popisky stupnice v HTML, ať drží velikost písma i na telefonu (dávka 9) */}
+          <div className="ch-deep__labels">
+            {ticks.map((y) => {
+              const atA = brk && y === 10 ** SCALE.abyssLog;
+              const atB = brk && y === 10 ** SCALE.detailLog;
+              const x = atA ? X(y) - 4 : atB ? X(y) + 4 : X(y);
+              return (
+                <span
+                  key={y}
+                  className={`ch-deep__ticklabel${atA ? ' is-end' : atB ? ' is-start' : ''}`}
+                  style={{ left: `${(x / W) * 100}%` }}
+                >
+                  {tickLabel(y, locale)}
+                </span>
+              );
+            })}
+            <span className="ch-deep__ticklabel is-now" style={{ left: `${(R / W) * 100}%` }}>
+              {locale === 'cs' ? 'teď' : 'now'}
+            </span>
+          </div>
+          <svg className="ch-deep__strip ch-deep__strip--ticks" viewBox={`0 0 ${W} 8`} preserveAspectRatio="none">
+            {ticks.map((y) =>
+              brk && (y === 10 ** SCALE.abyssLog || y === 10 ** SCALE.detailLog) ? null : (
+                <line key={y} className="ch-deep__tick" x1={X(y)} x2={X(y)} y1={2} y2={8} vectorEffect="non-scaling-stroke" />
+              ),
+            )}
+          </svg>
+        </div>
         <span />
       </div>
       {items.map((w) => {
