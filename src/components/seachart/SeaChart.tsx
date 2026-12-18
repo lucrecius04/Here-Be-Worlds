@@ -2324,15 +2324,12 @@ export default function SeaChart({ base, islands: allIslands, regions, trails: a
     };
   }, []);
 
+  /* Celá obrazovka jen v rámci stránky (mapa přes celé okno, `is-immersive`). Celou obrazovku
+     prohlížeče (Fullscreen API) atlas nežádá: prohlížeč by pokaždé ukázal vlastní hlášku
+     „Ukončete stisknutím Esc“, kterou stránka vypnout nemůže (majitel 2026-12-18: rušivá,
+     hlavně na telefonu). Zavřít a Esc fungují dál. */
   const enterImmersive = useCallback(() => {
     setImmersive(true);
-    const el = stageRef.current;
-    if (el && el.requestFullscreen && !document.fullscreenElement) {
-      nativeFull.current = true;
-      el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {
-        nativeFull.current = false;
-      });
-    }
   }, []);
   const exitImmersive = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
