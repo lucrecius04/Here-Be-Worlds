@@ -1405,3 +1405,71 @@ html[data-theme='dark'] .src-trail img {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   }
 }
+
+/* Stejně vysoké titulní listy oblastí (2026-12-18, majitel: Herní studia s devíti hesly byla
+   dvakrát vyšší než Moc a dohled se dvěma). Hesla v titulním listu jen jménem za sebou, pojem
+   nese samo heslo pod listem; list má stálou výšku podle nejdelšího úvodu. */
+.src-areahead__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  gap: 0.35rem 1.4rem;
+  padding-top: 0.85rem;
+}
+
+.src-areahead__list li {
+  border: 0;
+}
+
+.src-areahead__list a {
+  display: inline;
+  padding: 0;
+}
+
+.src-areahead__who {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.125rem;
+  text-decoration: underline;
+  text-decoration-color: var(--mark-glow);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.src-areahead__list a:hover .src-areahead__who,
+.src-areahead__list a:focus-visible .src-areahead__who {
+  text-decoration-thickness: 2px;
+}
+
+.src-areahead__concept {
+  display: none;
+}
+
+@media (min-width: 1101px) {
+  .src-areahead.notes-head {
+    min-height: 17.25rem;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .src-areahead.notes-head {
+    min-height: 18.75rem;
+    align-content: end;
+  }
+}
+
+@media (max-width: 760px) {
+  .src-areahead.notes-head {
+    min-height: 23.5rem;
+    align-content: end;
+  }
+
+  .src-areahead__list {
+    gap: 0.15rem 0.95rem;
+    padding-top: 0.7rem;
+  }
+
+  .src-areahead__who {
+    font-size: 0.9375rem;
+  }
+}

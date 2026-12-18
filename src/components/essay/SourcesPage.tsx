@@ -319,7 +319,7 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
           <ol className="src-areahead__list" aria-label={tr('inArea')}>
             {a.entries.map((e) => (
               <li key={e.id}>
-                <a href={`#${e.id}`}>
+                <a href={`#${e.id}`} title={e.concept && !e.model ? e.concept : undefined}>
                   <span className="src-areahead__who">{e.name}</span>
                   {e.concept && !e.model ? <span className="src-areahead__concept">{e.concept}</span> : null}
                 </a>
