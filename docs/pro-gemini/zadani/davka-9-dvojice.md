@@ -1,6 +1,11 @@
 # Dávka 9: Překvapivé dvojice světů a věta v úvodu titulní strany
 
-Role B (redakce krátkých textů). Pracuj podle Skillu Here Be Worlds a stylové příručky (`04`).
+Role B (redakce krátkých textů). Pracuj podle Skillu Here Be Worlds. Před psaním si v příloze Skillu (`AUDIT_CONTEXT.md`) znovu přečti dvě části a drž se jich v každé větě:
+
+- **Stylová příručka krátkých textů**, celá.
+- **Pravidla psaní textů Here Be Worlds**, hlavně oddíly 1 (tón a hlas), 3 (neduhy textu od AI), 4 (jak je opravovat, aby nevznikl nový) a 6 (slovník a typografie: české uvozovky „…“, pomlčka s mezerami jen výjimečně, vokalizace předložek, čísla).
+
+Kdyby se něco v tomto zadání s těmi pravidly rozcházelo, platí pravidla. Před odevzdáním si každý text přečti proti seznamu neduhů z oddílu 3.
 
 ## K čemu to je
 

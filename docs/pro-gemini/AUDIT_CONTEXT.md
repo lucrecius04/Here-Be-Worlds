@@ -191,7 +191,7 @@ Vygenerováno z dat atlasu skriptem `npm run gemini`. Texty pojmů jsou ty, kter
 - **Možné výklady**: Rámeček v kronice pro výklady, které kánon nepotvrzuje. Odděluje fakta světa od domýšlení.
 
 #### Profil světa: pět souřadnic
-Pět stupnic od 1 do 5, na kterých má místo každý svět. Na stránce světa je to pětidílný pruh: zvýrazněný dílek ukazuje, ke kterému pólu se svět kloní.
+Každý svět má své místo na pěti stupnicích od 1 do 5. Na stránce světa je každá stupnice pětidílný pruh a zvýrazněný dílek ukazuje, ke kterému pólu se svět kloní.
 
 - **Naděje ↔ Zoufalství**: Základní pohled světa na existenci. Je možná spása? Nebo je úpadek nevyhnutelný?
 - **Poznání ↔ Záhada**: Kolik ze skutečné podstaty světa může hráč odhalit.
@@ -210,7 +210,7 @@ Pět stupnic od 1 do 5, na kterých má místo každý svět. Na stránce světa
 - **Kompas a ladění**: Kompas „Který svět je tvůj?“ na titulní straně, v atlasu i na Mapě souřadnic pracuje jen se souřadnicemi: najde svět nejblíž tvé volbě i ten nejvzdálenější. Příbuznost nepočítá, proto se může lišit od Srovnání.
 
 #### Triáda
-Jádro příběhu ve třech větách: co se stalo na počátku, jakou otázku svět klade a co zůstane otevřené. Typy jsou výklad atlasu, ne kánon her; hraniční svět může patřit i k druhému typu.
+Triáda vypráví jádro příběhu ve třech větách. Říká, co se ve světě stalo na počátku, jakou otázku svět klade a co v něm zůstane otevřené. Typy, do kterých atlas triády řadí, jsou jeho výklad, ne kánon her, a hraniční svět může patřit i k druhému typu.
 
 - **Prvotní hřích**: Dávné provinění proti řádu světa, z něhož vyrůstá všechno ostatní. Svět je jeho důsledkem, ne kulisou.
 - **Ústřední dilema**: Otázka, kterou svět klade svým obyvatelům i hráči a na kterou nemá jednoduchou odpověď. Každá frakce a postava je jednou z možných odpovědí.
@@ -234,7 +234,7 @@ Jádro příběhu ve třech větách: co se stalo na počátku, jakou otázku sv
 - **Typické pro archetyp a téma**: Na stránce archetypu a tématu to, co je tam častější než v celém atlasu: typ triády, téma nebo způsob poetiky. Neznamená to, že to mají všechny jeho světy.
 
 #### Hlubina času
-Hlubina času převádí časové osy z Faktografie kronik na hloubku v letech. Každý svět je jeden sloupec: čím hlouběji sahá, tím starší událost si jeho dějiny pamatují.
+Hlubina času převádí časové osy z Faktografie kronik na hloubku v letech. Každý svět je jeden sloupec. Čím hlouběji sahá, tím starší událost si jeho dějiny pamatují.
 
 - **Paměť světa**: Jak hluboko sahají datované dějiny světa, od přítomnosti po nejstarší událost s letopočtem. U odhadu se počítá jeho horní mez. Svět, který zná jen mýtický čas, paměť v letech nemá.
 - **Sloupec a hladina**: Hladina je přítomnost světa, tedy poslední díl hlavní linie. Od ní se měří hloubka dolů k nejstarší události, o které kronika ví. Díly, které se odehrávají později, stojí nad hladinou.
@@ -277,7 +277,7 @@ Příbuznost počítá atlas jen ze svých údajů, v šesti pilířích. Stupň
 - **Poetika** (povaha): Společné způsoby poetiky. Počítá se jen to, co světy sdílejí: chybějící nástroj nic neznamená.
 
 #### Moře světů a putování
-Na Moři světů je svět ostrovem: čím jsou si světy příbuznější podobou i povahou, tím blíž leží.
+Na Moři světů je každý svět ostrovem. Čím jsou si světy příbuznější podobou i povahou, tím blíž u sebe leží.
 
 - **Ostrov**: Jeden svět. Velikost ostrova odpovídá prostorovému dosahu světa.
 - **Souostroví**: Svět, který se odehrává na víc rovinách skutečnosti.
