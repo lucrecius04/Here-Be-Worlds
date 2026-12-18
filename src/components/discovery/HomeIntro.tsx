@@ -9,7 +9,7 @@ import { latestAdded } from '../../lib/atlas-news';
 import DailyMystery from './DailyMystery';
 import type { Riddle, RiddleCounts } from '../../lib/riddle-day';
 import ReaderDesk from './ReaderDesk';
-import WorldCompass from './WorldCompass';
+import SurprisePairs, { type PairCard } from './SurprisePairs';
 import { EXPLORE_VIEWS, ViewGlyph } from '../i18n/site-nav';
 import HomeSea, { type HomeSeaData } from './HomeSea';
 import { FEATHER, HULL, WAVE, BOAT_TRANSFORM, WAVE_TRANSFORM, SAIL_VIEWBOX } from '../../lib/brand-mark';
@@ -18,7 +18,7 @@ import { ShipMark } from '../i18n/ShipMark';
 import { NightChapter } from '../i18n/NightChapter';
 import HeroFind from './HeroFind';
 import NewsSignup from './NewsSignup';
-import { worldPath } from '../../lib/paths';
+import { pagePath, worldPath } from '../../lib/paths';
 import { scenesLabel } from '../../lib/scenes-label';
 
 export type ChapterCardData = {
@@ -74,6 +74,9 @@ type Props = {
   buildDay?: string;
   /** Hádanka dne sestavení, aby byla v HTML (audit Astra T-201). */
   buildRiddle?: Riddle | null;
+  /** Překvapivé dvojice světů (surprise-pairs.ts) a kolik takových dvojic je v atlasu celkem. */
+  pairs?: PairCard[];
+  pairsTotal?: number;
 };
 
 
@@ -102,7 +105,7 @@ function routeVars(
 }
 
 
-export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, sea, facts = {}, charting, news, base, buildDay, buildRiddle }: Props) {
+export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, sea, facts = {}, charting, news, base, buildDay, buildRiddle, pairs = [], pairsTotal = 0 }: Props) {
   const locale = useLocale();
   /* Dnešek: web se sestavuje každé ráno, takže Putování dne, Svět dne a hádanka jsou správně už v HTML
      (audit Astra T-3 a K-24, 2026-12-18); prohlížeč pak dnešek jen ověří podle svého data. */
@@ -175,6 +178,17 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           browse={uiT('home2.browseAll', locale).replace('{n}', String(worlds.length))}
           title={<>{titleA}{titleEm}{titleB}</>}
           lead={uiT('home2.lead', locale).replace('{n}', String(worlds.length))}
+          leadMore={(() => {
+            /* druhá věta úvodu (2026-12-19, majitel): odkaz rovnou na srovnání první překvapivé dvojice */
+            const [before, after] = uiT('home2.leadMore', locale).split('{link}');
+            return (
+              <>
+                {before}
+                <a href={withBase(base, pagePath('compare', { query: 'w=dark-souls,outer-wilds' }))}>{uiT('home2.leadLink', locale)}</a>
+                {after}
+              </>
+            );
+          })()}
           find={<HeroFind locale={locale} examples={FIND_EXAMPLES[locale] ?? FIND_EXAMPLES.cs} base={base} />}
           random={uiT('home2.random', locale)}
           onRandom={openRandom}
@@ -378,6 +392,10 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           />
         </section>
 
+        {/* ---------- Překvapivé dvojice světů (2026-12-19, majitel: místo kompasu, ten zůstává v atlasu a na Mapě
+            souřadnic): na pohled cizí světy, které si jsou blízko tím, o čem a čím vyprávějí ---------- */}
+        <SurprisePairs pairs={pairs} total={pairsTotal} locale={locale} base={base} buildDay={buildDay} />
+
         {/* ---------- Zmapované světy: polička kreseb po archetypech ---------- */}
         <section className="hp-index" aria-labelledby="hp-index-title">
           <NightChapter titleId="hp-index-title" title={uiT('home2.index', locale)} sub={uiT('home2.indexSub', locale).replace('{n}', String(worlds.length))} />
@@ -402,12 +420,6 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
             <a href={withBase(base, '/archetypy/')}>{uiT('home2.indexCompare', locale)}</a>
             <a href={withBase(base, '/atlas/')}>{uiT('home2.indexAll', locale)}</a>
           </p>
-        </section>
-
-        {/* ---------- Který svět je tvůj? ---------- */}
-        <section className="hp-compass" aria-labelledby="hp-compass-title">
-          <NightChapter titleId="hp-compass-title" title={uiT('home2.compassTitle', locale)} sub={uiT('home.compassLead', locale)} />
-          <WorldCompass worlds={worlds} locale={locale} base={base} alwaysOpen bare />
         </section>
 
         {/* Plánek atlasu (rozbor titulní strany 2026-12-14): od 2026-12-15 v noci na konci nad esejí (majitel), od
@@ -867,7 +879,7 @@ function Shelf({
 
 /** Úvod titulní strany: nápis, první věta úvodu, hledání a tři tiché odkazy, pod nimi živý řádek (jen na telefonu). */
 function IntroCover({
-  title, lead, find, random, onRandom, about, aboutHref, todayLine, atlasHref, browse, newcomer,
+  title, lead, leadMore, find, random, onRandom, about, aboutHref, todayLine, atlasHref, browse, newcomer,
 }: {
   newcomer: { lead: string; link: string; href: string; essay?: string };
   todayLine: ReactNode;
@@ -875,6 +887,7 @@ function IntroCover({
   browse: string;
   title: ReactNode;
   lead: string;
+  leadMore?: ReactNode;
   find: ReactNode;
   random: string;
   onRandom: () => void;
@@ -886,7 +899,10 @@ function IntroCover({
     <div className="hp-wrap hp-cover hp-cover--c">
       <div className="hp-cover__main">
         <h1 id="hp-title" className="hp-cover__title">{title}</h1>
-        <p className="hp-cover__lead">{short}</p>
+        <p className="hp-cover__lead">
+          {short}
+          {leadMore ? <span className="hp-cover__lead-more"> {leadMore}</span> : null}
+        </p>
       </div>
       <div className="hp-cover__find">
         {find}

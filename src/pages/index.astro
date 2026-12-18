@@ -21,6 +21,7 @@ import upcoming from '../../data/meta/upcoming.json';
 import { atlasWorlds, atlasSlimWorld } from '../lib/atlas-facts';
 import { feedItems, pageGlyph } from '../lib/feed';
 import { chronicleStats } from '../lib/chronicle-toc';
+import { surprisePairs, surprisingCount } from '../lib/surprise-pairs';
 
 const base = import.meta.env.BASE_URL;
 
@@ -83,6 +84,15 @@ const homeWorlds = published.map((w) => {
   const { searchText: _drop, ...slim } = atlasSlimWorld(w) as typeof w & { searchText?: string };
   return slim as typeof w;
 });
+/* Překvapivé dvojice světů (2026-12-19): oba světy s kresbou a krátkým jménem archetypu, stupeň příbuznosti
+   celkem a zvlášť podobou a povahou; počet všech takových dvojic v atlasu pro větu pod oddílem. */
+const pairWorld = (id: string) => {
+  const w = published.find((x) => x.id === id)!;
+  const c = chapterCards.find((x) => x.id === w.chapterId)!;
+  return { id, title: w.gameTitle, chapter: c.short ?? c.title, accent: c.accent, image: facts[id]?.image ?? null };
+};
+const pairs = surprisePairs().map((p) => ({ ...p, a: pairWorld(p.a), b: pairWorld(p.b) }));
+const pairsTotal = surprisingCount();
 const charting = { writing: upcoming.next || null, reveal: scheduledWorlds[0]?.publishAt ?? null };
 
 /* Nově v atlasu (2026-12-15, majitel): tři poslední novinky z kanálu RSS, nejen světy; u stejného dne
@@ -238,5 +248,5 @@ const buildRiddle: Riddle | null = (() => {
       if (/[?&](theme|trail)=/.test(q)) location.replace(atlasUrl + q + location.hash);
     })();
   </script>
-  <HomeIntro client:load chapters={chapterCards} worlds={homeWorlds} journeys={journeys} riddleCounts={riddleCounts()} essayImage={anatomyImage(base)} sea={seaHero} facts={facts} charting={charting} news={news} base={base.replace(/\/$/, '')} buildDay={ATLAS_TODAY} buildRiddle={buildRiddle} />
+  <HomeIntro client:load chapters={chapterCards} worlds={homeWorlds} journeys={journeys} riddleCounts={riddleCounts()} essayImage={anatomyImage(base)} sea={seaHero} facts={facts} charting={charting} news={news} base={base.replace(/\/$/, '')} buildDay={ATLAS_TODAY} buildRiddle={buildRiddle} pairs={pairs} pairsTotal={pairsTotal} />
 </BaseLayout>

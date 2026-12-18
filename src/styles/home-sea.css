@@ -1036,3 +1036,15 @@ html.hs-intro .hs-beam {
 .hs-ship-label__text {
   font-size: max(15px, calc(12.5px / var(--svg-k, 1)));
 }
+
+/* štítek Nově zmapováno u bóje (2026-12-19, kontrola čitelnosti: při 1024 px měl 9,5 px) */
+.hs-buoy__label,
+.hs-charting__label {
+  font-size: max(13.5px, calc(12px / var(--svg-k, 1)));
+}
+
+@media (max-width: 1000px) {
+  .hs-buoy__label {
+    font-size: max(19px, calc(12px / var(--svg-k, 1)));
+  }
+}

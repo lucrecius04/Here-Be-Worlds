@@ -28,7 +28,8 @@ html body :is(
   .cmp-cell__type a, .cmp-go, .cmp-help, .cmp-kin__help, .cmp-section__help, .cmp-textlink,
   .src-more, .wc-invite__more, .th-sea__go a, .hs-go,
   .night-chapter__side a,
-  .wc-read__link, .contact-mail a
+  .wc-read__link, .contact-mail a,
+  .hp-pair__go, .hp-pairs__note a, .hp-pairs__more
 ) {
   font-family: var(--font-display);
   font-style: italic;
@@ -68,7 +69,8 @@ html body :is(
   .cmp-cell__type a, .cmp-go, .cmp-help, .cmp-kin__help, .cmp-section__help, .cmp-textlink,
   .src-more, .wc-invite__more, .th-sea__go a,
   .night-chapter__side a,
-  .wc-read__link, .contact-mail a
+  .wc-read__link, .contact-mail a,
+  .hp-pair__go, .hp-pairs__note a, .hp-pairs__more
 ):is(:hover, :focus-visible) {
   color: var(--color-book-link);
   text-decoration: none;
