@@ -4308,7 +4308,7 @@
       "themes": [
         "free-will-and-fate",
         "identity-and-existence",
-        "faith",
+        "love-and-relationships",
         "gods",
         "cyclical-history",
         "friendship-and-fellowship"
@@ -6482,10 +6482,10 @@
       },
       "themes": [
         "identity-and-existence",
-        "survival",
         "civilizational-collapse",
         "death-and-immortality",
-        "progress-and-its-costs"
+        "progress-and-its-costs",
+        "uncovering-the-past"
       ],
       "narration": [
         "recordings-and-logs",
@@ -7451,7 +7451,8 @@
         "free-will-and-fate",
         "faith",
         "progress-and-its-costs",
-        "cyclical-history"
+        "cyclical-history",
+        "love-and-relationships"
       ],
       "narration": [
         "recordings-and-logs",
