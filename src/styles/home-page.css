@@ -4527,7 +4527,7 @@ html body .hp-pairs__more {
 }
 
 /* Druhá věta úvodu (2026-12-19): odkaz na srovnání první překvapivé dvojice, písmo textu, krémově se zlatou
-   linkou jako ostatní odkazy úvodu. Na telefonu skrytá, první obrazovka zůstává sevřená (úvod C, 2026-12-15). */
+   linkou jako ostatní odkazy úvodu. Na telefonu kratší znění „Zjisti, proč …“ (majitel: posuď sám, 2026-12-19). */
 .hp-cover--c .hp-cover__lead {
   max-width: 41rem;
 }
@@ -4545,8 +4545,16 @@ html body .hp-pairs__more {
   background-size: 100% 2px;
 }
 
+.hp-cover__lead-short {
+  display: none;
+}
+
 @media (max-width: 720px) {
-  .hp-cover__lead-more {
+  .hp-cover__lead-long {
     display: none;
+  }
+
+  .hp-cover__lead-short {
+    display: inline;
   }
 }

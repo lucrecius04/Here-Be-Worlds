@@ -180,12 +180,22 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           lead={uiT('home2.lead', locale).replace('{n}', String(worlds.length))}
           leadMore={(() => {
             /* druhá věta úvodu (2026-12-19, majitel): odkaz rovnou na srovnání první překvapivé dvojice */
-            const [before, after] = uiT('home2.leadMore', locale).split('{link}');
+            /* na telefonu kratší znění, aby první obrazovka zůstala sevřená (2026-12-19) */
+            const href = withBase(base, pagePath('compare', { query: 'w=dark-souls,outer-wilds' }));
+            const part = (key: string, cls: string) => {
+              const [before, after] = uiT(key, locale).split('{link}');
+              return (
+                <span className={cls}>
+                  {before}
+                  <a href={href}>{uiT('home2.leadLink', locale)}</a>
+                  {after}
+                </span>
+              );
+            };
             return (
               <>
-                {before}
-                <a href={withBase(base, pagePath('compare', { query: 'w=dark-souls,outer-wilds' }))}>{uiT('home2.leadLink', locale)}</a>
-                {after}
+                {part('home2.leadMore', 'hp-cover__lead-long')}
+                {part('home2.leadMoreShort', 'hp-cover__lead-short')}
               </>
             );
           })()}
