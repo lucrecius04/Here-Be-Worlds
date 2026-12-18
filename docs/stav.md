@@ -7,7 +7,7 @@ Naposledy aktualizováno: 2026-12-18.
 ## Další kroky (domluveno 2026-12-18, začni tady)
 
 Pořadí, které Claude navrhl majiteli na konci konverzace 2026-12-18 (majitel se přesunul do nového chatu, než odpověděl):
-1. **Rozhodnutí majitele** (nabídnout snímky před a po vedle sebe): štíhlá karta Atlasu `?karta=stihla` jako výchozí?; lístky pojmů (zkouška) nechat?; pohled Na Moři v Atlasu a pruhy souřadnic na kartě Atlasu (`CATALOG_AXES`) otevřené; smazat skrytou oblohu (`?obloha`, `sky.ts`, `ThemeSky`, hvězdy v `HomeIntro.tsx`, texty `skyAria` atd.)?
+1. **Už rozhodnuto, neotvírat znovu** (majitel 2026-12-18: „tyhle věci už sme řešili“): lístky pojmů zůstávají (nápad dobrý, texty úvodů Vysvětlivek přepsané bez dvojteček a středníků), štíhlá karta Atlasu `?karta=stihla` dostala paměť světa a zůstává zkouškou vedle výchozí karty, pohled Na Moři v Atlasu zůstává, pruhy souřadnic na kartě ne (`CATALOG_AXES = false`). Otevřené jen: smazat skrytou oblohu (`?obloha`, `sky.ts`, `ThemeSky`, hvězdy v `HomeIntro.tsx`, texty `skyAria`)?
 2. **Zadání pro Gemini k tématům:** revize zařazení témat čistě podle skutečnosti (dopad na příbuznost předložit majiteli) a asi 200 vět svět × téma pro stránky témat.
 3. **Příprava na angličtinu:** české adresy (`/svety/`, `/srovnani/`, `/archetypy/<id>/`…) se starými přesměrovanými; přepočet celého Moře (`npm run sea-chart -- --all`, pak karty `npm run og -- site more ostrovy archetypy archetypy-index` a věty o zeměpisu v plavbách); pohled Poetika na Moři a plakát půlkruhu; lehčí Moře (asi 1 MB HTML).
 4. **Angličtina** (texty, kroniky, eseje, adresy `/en/…`, rozdělit `i18n.ts`), **pak spuštění** (postup v CLAUDE.md u GitHub Pages a domény; GoatCounter a Buttondown volitelně).
