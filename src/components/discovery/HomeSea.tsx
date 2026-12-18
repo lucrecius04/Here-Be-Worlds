@@ -11,7 +11,6 @@
  * nejbližším příbuzným (příbuznost počítá jen `compare.ts`, sem jde hotové pořadí). Tři poznámky kartografa
  * vysvětlí, jak mapě rozumět; při prvním najetí na ostrov ustoupí.
  *
- * Obloha (`buildSky`) zůstává v kódu skrytá, ukáže ji `?obloha` (HomeIntro).
  */
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { t, uiT, type Locale } from '../../lib/i18n';
@@ -64,7 +63,7 @@ type Props = {
   dailyVoyage?: string;
   /** Jméno Putování dne: plave s lodí jako štítek pod ní (2026-12-15 večer, místo živého řádku na počítači). */
   dailyVoyageName?: string;
-  shownVoyage: string | null;
+  shownVoyage?: string | null;
   /** Cesta na velké Moře světů: tichý odkaz pod růžicí (na počítači; na telefonu stojí pod mapou). */
   go?: { href: string; label: string };
 };

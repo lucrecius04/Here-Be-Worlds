@@ -86,15 +86,6 @@
 }
 
 /* jméno atlasu stejně jako v hlavičce webu: Brygada 700, „Be“ rovně 400 */
-.about-wordmark {
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.about-wordmark em {
-  font-style: normal;
-  font-weight: 400;
-}
 
 /* ---------- kapitoly: tónovaný pás přes celou šířku se silnou linkou ---------- */
 .about-chapter {

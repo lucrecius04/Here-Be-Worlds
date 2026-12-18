@@ -94,6 +94,12 @@ export const VOYAGES: Record<string, RawVoyage & { slug: string }> = Object.from
   Object.entries(FILES).map(([path, v]) => [v.trail, { ...v, slug: path.replace(/^.*\/|\.json$/g, '') }]),
 );
 
+/** Počet scén schválené plavby po putování (u výzvy Proplout, Astra D8); bez schváleného scénáře null. */
+export function voyageScenes(trailId: string): number | null {
+  const v = VOYAGES[trailId];
+  return v && v.approved ? v.scenes.length : null;
+}
+
 /** Ostrovy v pořadí plavby: jak je scénář navštěvuje. */
 function stopsOf(v: RawVoyage): string[] {
   const out: string[] = [];

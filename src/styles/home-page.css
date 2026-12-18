@@ -69,287 +69,14 @@
 
 /* ---------- Obloha světů ---------- */
 
-.hp-sky-scroll {
-  margin-top: 2.25rem;
-}
-
-.hp-sky {
-  position: relative;
-  width: 100%;
-  aspect-ratio: var(--sky-ratio);
-  container-type: inline-size;
-}
-
-.hp-sky__legend {
-  display: none;
-}
-
-.hp-sky__lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.hp-sky__lines line {
-  stroke: var(--color-sky-line);
-  stroke-width: 1;
-  transition: opacity 0.15s ease;
-}
-
-.hp-sky__lines line.is-lit {
-  stroke: color-mix(in srgb, var(--hue-d, #fff) 55%, transparent);
-}
-
 /* Název souhvězdí je ovladač: najetí rozsvítí jména jeho světů, klepnutí skočí do rejstříku. */
-.hp-sky__group {
-  position: absolute;
-  z-index: 2;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.55em;
-  padding: 0.3rem 0.5rem 0.3rem 0;
-  transform: translateY(-0.3rem);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--hue-d);
-  text-decoration: underline dotted color-mix(in srgb, var(--hue-d) 60%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.45em;
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-}
-
-.hp-sky__group:hover,
-.hp-sky__group:focus-visible,
-.hp-sky__group.is-lit {
-  text-decoration-style: solid;
-  text-decoration-color: var(--hue-d);
-}
-
-.hp-sky.has-lit .hp-sky__group:not(.is-lit),
-.hp-sky.has-lit .hp-star:not(.is-lit),
-.hp-sky.has-lit .hp-sky__lines line:not(.is-lit) {
-  opacity: 0.25;
-}
-
-.hp-star {
-  transition: opacity 0.15s ease;
-}
-
-.hp-star {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  height: var(--s);
-  /* bod hvězdy sedí přesně na souřadnici */
-  transform: translate(calc(var(--s) / -2), calc(var(--s) / -2));
-  text-decoration: none;
-  z-index: 1;
-}
-
-.hp-star::before {
-  /* větší cíl pro myš a dotyk */
-  content: '';
-  position: absolute;
-  left: calc(var(--s) / 2 - 11px);
-  top: calc(var(--s) / 2 - 11px);
-  width: 22px;
-  height: 22px;
-}
-
-.hp-star__dot {
-  display: block;
-  flex: none;
-  width: var(--s);
-  height: var(--s);
-  border-radius: 50%;
-  background: var(--hue-d);
-  box-shadow: 0 0 calc(var(--s) + 6px) var(--hue-d);
-  /* pomalé rozsvícení při střídání popsaných světů, souhvězdí po sobě jako vlna */
-  transition: transform 0.9s ease var(--wave, 0ms);
-}
-
-.hp-star.is-named .hp-star__dot {
-  transform: scale(1.4);
-}
-
-.hp-star__name {
-  /* jméno stojí vždy pod hvězdou: při střídání jen zhasne, neposkočí */
-  position: absolute;
-  top: calc(var(--s) + 0.35rem);
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 8em;
-  padding: 0 0.2rem;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(11px, 1.05cqw, 13.5px);
-  line-height: 1.2;
-  white-space: normal;
-  text-align: center;
-  color: #e4e7ee;
-  text-shadow: 0 0 6px var(--color-night), 0 0 2px var(--color-night);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.9s ease var(--wave, 0ms);
-}
-
-.hp-star:hover .hp-star__dot,
-.hp-star:hover .hp-star__name,
-.hp-star:focus-visible .hp-star__name,
-.hp-star.is-lit .hp-star__name,
-.hp-sky.has-lit .hp-star__name {
-  transition-duration: 0.15s;
-  transition-delay: 0ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hp-star__dot,
-  .hp-star__name {
-    transition: none;
-  }
-}
-
-.hp-star:hover,
-.hp-star:focus-visible {
-  z-index: 3;
-  outline: none;
-}
-
-.hp-star:hover .hp-star__dot,
-.hp-star:focus-visible .hp-star__dot {
-  transform: scale(1.5);
-}
-
-.hp-star:hover .hp-star__name,
-.hp-star:focus-visible .hp-star__name {
-  opacity: 1;
-  z-index: 3;
-}
-
-.hp-star:focus-visible .hp-star__name {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
 
 /* Popsané hvězdy a rozsvícené souhvězdí: jméno svítí. */
-.hp-star.is-named .hp-star__name,
-.hp-star.is-lit .hp-star__name {
-  opacity: 1;
-}
 
 /* Jemné měřítko mapy na spodním okraji oblohy: dílek po 2 %, hlavní po 10 %. */
-.hp-sky__scale {
-  height: 9px;
-  margin-top: 0.5rem;
-  border-right: 1px solid var(--color-sky-tick);
-  background-image:
-    linear-gradient(to right, var(--color-sky-tick) 1px, transparent 1px),
-    linear-gradient(to right, var(--color-sky-line) 1px, transparent 1px);
-  background-size:
-    10% 9px,
-    2% 4px;
-  background-position:
-    0 100%,
-    0 100%;
-  background-repeat: repeat-x;
-}
-
-.hp-sky__caption {
-  margin: 0;
-  padding: 0.875rem 0 1.375rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.625rem 1.5rem;
-  border-top: 1px solid var(--color-night-line);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #7d869c;
-}
-
-.hp-sky__caption a {
-  color: var(--color-night-soft);
-  text-decoration: none;
-}
-
-.hp-sky__caption a:hover,
-.hp-sky__caption a:focus-visible {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
 
 /* Dotyk a úzký displej: obloha je obraz na šířku displeje. Jména světů nese rejstřík pod ní,
    název souhvězdí do něj skočí. */
-@media (hover: none), (max-width: 760px) {
-  .hp-star__name,
-  .hp-star.is-named .hp-star__name {
-    display: none;
-  }
-
-  .hp-sky.has-lit .hp-sky__group:not(.is-lit),
-  .hp-sky.has-lit .hp-star:not(.is-lit),
-  .hp-sky.has-lit .hp-sky__lines line:not(.is-lit) {
-    opacity: 1;
-  }
-}
-
-@media (max-width: 760px) {
-  .hp-sky-scroll {
-    margin-top: 1.75rem;
-  }
-
-  /* Na úzké obloze se názvy nevejdou mezi hvězdy: obloha je vyšší a souhvězdí nese řádek pod ní. */
-  .hp-sky {
-    aspect-ratio: var(--sky-ratio-narrow);
-  }
-
-  .hp-sky__group {
-    display: none;
-  }
-
-  .hp-sky__legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.1rem;
-    padding: 0.75rem 0 0.25rem;
-  }
-
-  .hp-sky__legend a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45em;
-    padding: 0.45rem 0;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--hue-d);
-    text-decoration: none;
-  }
-
-  .hp-sky__legend i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--hue-d);
-    box-shadow: 0 0 8px var(--hue-d);
-  }
-
-  
-}
 
 /* ---------- Tělo stránky ---------- */
 
@@ -945,40 +672,6 @@ html[data-theme='dark'] .hp-essay__img img {
    Jediný tónovaný pás titulní strany se přesunul sem, hned pod noc: putování je hlavní pozvánka. */
 
 /* Trasa putování přes oblohu: přerušovaná zlatá linka mezi hvězdami jeho světů. */
-.hp-sky__route {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.hp-sky__route polyline {
-  fill: none;
-  stroke: var(--mark-glow, #e5be7e);
-  stroke-width: 1.25;
-  stroke-dasharray: 5 6;
-  stroke-linejoin: round;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.hp-sky.has-route .hp-sky__route polyline {
-  opacity: 0.95;
-}
-
-.hp-star.is-route .hp-star__dot {
-  transform: scale(1.5);
-}
-
-.hp-sky__caption {
-  justify-content: space-between;
-}
-
-.hp-sky__routes-set {
-  animation: hp-routes-in 0.9s ease;
-}
 
 @keyframes hp-routes-in {
   from {
@@ -987,16 +680,6 @@ html[data-theme='dark'] .hp-essay__img img {
   to {
     opacity: 1;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hp-sky__routes-set {
-    animation: none;
-  }
-}
-
-.hp-sky__routes a.is-on {
-  color: var(--mark-glow, #e5be7e);
 }
 
 .hp-journeys {
@@ -1380,9 +1063,7 @@ html[data-theme='dark'] .hp-journey__img img {
     gap: 0.875rem;
   }
 
-  .hp-sky__routes {
-    display: none;
-  }
+  
 }
 
 /* Náhodný svět jako tichý odkaz pod dvěma tlačítky. */
@@ -1467,16 +1148,8 @@ html[data-theme='dark'] .hp-journey__img img {
 }
 
 /* Na telefonu a dotyku obloha bez trasy (řádek Trasy oblohou tam není). */
-@media (max-width: 760px), (hover: none) {
-  .hp-sky__route {
-    display: none;
-  }
-}
 
 /* Nově zmapované světy: hvězda pulzuje, na počítači nad ní svítí štítek. */
-.hp-star.is-new .hp-star__dot {
-  animation: hp-new-pulse 2.4s ease-in-out infinite;
-}
 
 @keyframes hp-new-pulse {
   0%, 100% {
@@ -1486,38 +1159,6 @@ html[data-theme='dark'] .hp-journey__img img {
   50% {
     transform: scale(2.1);
     box-shadow: 0 0 calc(var(--s) + 18px) var(--hue-d), 0 0 0 6px color-mix(in srgb, var(--hue-d) 25%, transparent);
-  }
-}
-
-.hp-star__new {
-  position: absolute;
-  bottom: calc(var(--s) + 0.6rem);
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--mark-glow, #e5be7e);
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hp-star.is-new .hp-star__dot {
-    animation: none;
-    transform: scale(1.6);
-  }
-}
-
-@media (max-width: 760px), (hover: none) {
-  .hp-star__new {
-    display: none;
-  }
-
-  /* Na telefonu jsou hvězdy větší, pulz proto skromnější. */
-  .hp-star.is-new .hp-star__dot {
-    animation-name: hp-new-pulse-small;
   }
 }
 
@@ -1535,14 +1176,11 @@ html[data-theme='dark'] .hp-journey__img img {
    verzálky patkovým písmem); mono jen pro čísla. Úvod bez štítku nad nadpisem, jedno zlaté tlačítko
    a pod ním tiché odkazy Otevřít atlas a Náhodný svět. */
 .hp-kicker,
-.hp-sky__caption,
-.hp-sky__legend a,
 .hp-mystery__lines dt,
 .hp-mystery__note,
 .hp-tab,
 .atlas-page__more-label,
-.hp-journey__quote cite,
-.hp-star__new {
+.hp-journey__quote cite {
   font-family: var(--font-label);
   font-style: italic;
   font-weight: 400;
@@ -1556,22 +1194,10 @@ html[data-theme='dark'] .hp-journey__img img {
   font-size: 1rem;
 }
 
-.hp-sky__caption,
-.hp-sky__legend a,
 .hp-mystery__lines dt,
 .hp-mystery__note,
 .hp-journey__quote cite {
   font-size: 0.9375rem;
-}
-
-.hp-star__new {
-  font-size: 0.8125rem;
-}
-
-.hp-sky__group {
-  font-family: var(--font-text);
-  font-weight: 400;
-  letter-spacing: 0.22em;
 }
 
 .hp-journey__meta,

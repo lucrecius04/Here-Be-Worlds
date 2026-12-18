@@ -57,7 +57,8 @@ function setStop(items: Element[], at: number): void {
   });
 }
 
-export function useRoving(ref: RefObject<Box | null>, selector: string, group?: string): void {
+/** `cols`: body tvoří mřížku po řádcích o `cols` sloupcích; šipky nahoru a dolů pak jdou o řádek (Mapa souřadnic). */
+export function useRoving(ref: RefObject<Box | null>, selector: string, group?: string, cols?: number): void {
   const groupsOf = (root: Box): Element[] => (group ? [...root.querySelectorAll(group)] : [root]);
 
   // po každém vykreslení: v každé skupině právě jedna zastávka (nové body dostanou -1)
@@ -88,7 +89,12 @@ export function useRoving(ref: RefObject<Box | null>, selector: string, group?: 
       const at = items.indexOf(target);
       if (at < 0) return;
       k.preventDefault();
-      const step = k.key === 'ArrowRight' || k.key === 'ArrowDown' ? 1 : -1;
+      const vertical = k.key === 'ArrowDown' || k.key === 'ArrowUp';
+      const step = (k.key === 'ArrowRight' || k.key === 'ArrowDown' ? 1 : -1) * (cols && vertical ? cols : 1);
+      if (cols && vertical && (at + step < 0 || at + step >= items.length)) {
+        k.preventDefault();
+        return;
+      }
       const next = k.key === 'Home' ? 0 : k.key === 'End' ? items.length - 1 : Math.min(items.length - 1, Math.max(0, at + step));
       setStop(items, next);
       (items[next] as HTMLElement).focus();
@@ -110,5 +116,5 @@ export function useRoving(ref: RefObject<Box | null>, selector: string, group?: 
       root.removeEventListener('keydown', onKey);
       root.removeEventListener('focusin', onFocus);
     };
-  }, [ref, selector, group]);
+  }, [ref, selector, group, cols]);
 }

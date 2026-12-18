@@ -217,7 +217,13 @@ export async function worldReadingData(world: World, base: string, part: Reading
         if (!w) return [];
         return [{ id: w.id, title: w.gameTitle, chronicle: w.chronicleTitle, level: r.level as number, accent: accentOf(w.chapterId) }];
       })
-      .slice(0, 3);
+      .slice(0, 3)
+      // u nejbližšího příbuzného jeden důvod, proč otevřít jeho kroniku (Astra D7); archetyp je vidět sám, ten důvodem není
+      .map((rel, i) => {
+        if (i > 0) return rel;
+        const bond = relatedBonds(world.id, rel.id)?.bond;
+        return bond && bond.label.en !== 'Archetype' ? { ...rel, bond } : rel;
+      });
     return {
       ...common,
       markdown: parts.narrative,

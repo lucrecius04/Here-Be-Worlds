@@ -1,4 +1,5 @@
 ---
+import { voyageScenes } from '../../lib/voyage-scenes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TrailsIndex from '../../components/trails/TrailsIndex';
 import { trailThumbs } from '../../lib/trail-images';
@@ -19,6 +20,7 @@ const trails = TRAILS.map((tr) => ({
   members: tr.members,
   themes: tr.themes,
   essayMinutes: publishedEssayFor(tr.id)?.minutes ?? null,
+  scenes: voyageScenes(tr.id),
   tagline: publishedEssayFor(tr.id)?.tagline,
 }));
 /* Putování dne podle dne sestavení (web se sestavuje každé ráno), stejná trojice jako na titulní straně */

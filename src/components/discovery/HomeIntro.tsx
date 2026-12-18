@@ -5,13 +5,12 @@ import { withBase } from '../../lib/base-url';
 import type { LocalizedString, World } from '../../schemas/world';
 import { dayNumber, featuredWorldIndex } from '../../lib/calendar';
 import { TRAILS, dailyTrails, trailSlug } from '../../lib/trails';
-import { latestAdded, mostRecentAdded } from '../../lib/atlas-news';
+import { latestAdded } from '../../lib/atlas-news';
 import DailyMystery from './DailyMystery';
 import type { Riddle, RiddleCounts } from '../../lib/riddle-day';
 import ReaderDesk from './ReaderDesk';
 import WorldCompass from './WorldCompass';
 import { EXPLORE_VIEWS, ViewGlyph } from '../i18n/site-nav';
-import { buildSky, windingPath } from '../../lib/sky';
 import HomeSea, { type HomeSeaData } from './HomeSea';
 import { FEATHER, HULL, WAVE, BOAT_TRANSFORM, WAVE_TRANSFORM, SAIL_VIEWBOX } from '../../lib/brand-mark';
 import type { TrailImage } from '../../lib/trail-images';
@@ -20,6 +19,7 @@ import { NightChapter } from '../i18n/NightChapter';
 import HeroFind from './HeroFind';
 import NewsSignup from './NewsSignup';
 import { worldPath } from '../../lib/paths';
+import { scenesLabel } from '../../lib/scenes-label';
 
 export type ChapterCardData = {
   id: string;
@@ -36,6 +36,8 @@ export type JourneyInfo = {
   id: string;
   tagline?: string;
   minutes?: number;
+  /** počet scén plavby po Moři světů */
+  scenes?: number;
   quote?: string;
   quoteSource?: string;
   image?: { src: string; ink?: string; inkLight?: string; mask: string };
@@ -75,17 +77,6 @@ type Props = {
 };
 
 
-/** Krátký název souhvězdí na obloze (i18n klíč podle archetypu). */
-const SKY_NAME: Record<string, string> = {
-  fantasy: 'home2.skyFantasy',
-  'science-fiction': 'home2.skyScienceFiction',
-  'post-apocalypse': 'home2.skyPostApocalypse',
-  horror: 'home2.skyHorror',
-  historical: 'home2.skyHistorical',
-  dystopia: 'home2.skyDystopia',
-  metaphysical: 'home2.skyMetaphysical',
-};
-
 /** Příklady, které se vypisují v poli hledání v úvodu (všechny v rejstříku lupy něco najdou). */
 const FIND_EXAMPLES: Record<string, string[]> = {
   cs: ['Zaklínač', 'pomsta', 'Fallout', 'nesmrtelnost', 'Mass Effect', 'cyklické dějiny', 'Rapture', 'bohové'],
@@ -94,9 +85,6 @@ const FIND_EXAMPLES: Record<string, string[]> = {
 
 /** Kde začít: světy, které zná skoro každý (nezveřejněný se vynechá). */
 const START_WORLDS = ['the-witcher', 'dark-souls', 'mass-effect'];
-
-/** Jak často se na obloze vymění popsané světy (ms). */
-const ROTATE_MS = 5000;
 
 
 function hueVars(accent?: { light: string; dark: string }): CSSProperties | undefined {
@@ -122,47 +110,15 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
     const m = buildDay?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : null;
   });
-  const [litGroup, setLitGroup] = useState<string | null>(null);
-  const [phase, setPhase] = useState(0);
-  // Putování, jehož trasa je právě nakreslená přes oblohu (najetí na jeho název pod oblohou).
-  const [route, setRoute] = useState<string | null>(null);
-  // Trasy oblohou: při každém načtení stránky jiná trojice putování (jiná než Putování dne).
-  const [skyPick, setSkyPick] = useState<string[] | null>(null);
-  // Obloha je od 2026-12-08 skrytá (majitel: jeden jazyk, svět je všude ostrov); `?obloha` ji ukáže pro srovnání.
-  const [showSky, setShowSky] = useState(false);
-
-  // Popsané světy se po skupinkách střídají pořád; stojí jen při rozsvíceném souhvězdí (kurzor na
-  // názvu archetypu), na kartě v pozadí a u čtenáře, který nechce pohyb. Na úzkém a dotykovém
-  // displeji jména nejsou, takže se nestřídá.
-  useEffect(() => {
-    if (litGroup || route) return undefined;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce), (hover: none), (max-width: 760px)');
-    if (still.matches) return undefined;
-    const timer = window.setInterval(() => {
-      if (!document.hidden) setPhase((value) => value + 1);
-    }, ROTATE_MS);
-    return () => window.clearInterval(timer);
-  }, [litGroup, route]);
 
   useEffect(() => {
     const now = new Date();
     setToday((prev) => (prev && prev.toDateString() === now.toDateString() ? prev : now));
-    const daily = new Set(dailyTrails(dayNumber(now)).map((tr) => tr.id));
-    const pool = TRAILS.filter((tr) => !daily.has(tr.id)).map((tr) => tr.id);
-    for (let i = pool.length - 1; i > 0; i -= 1) {
-      const k = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[k]] = [pool[k], pool[i]];
-    }
-    setSkyPick(pool.slice(0, 3));
-    setShowSky(/[?&]obloha\b/.test(window.location.search) || !sea);
-  }, [sea]);
+  }, []);
 
   const chapterById = useMemo(() => Object.fromEntries(chapters.map((c, i) => [c.id, { ...c, index: i }])), [chapters]);
-  // Dva naposledy zmapované světy na obloze pulzují a na počítači mají trvale jméno se štítkem.
+  // Dva naposledy zmapované světy mají na Moři bóji se štítkem Nově zmapováno.
   const newIds = useMemo(() => new Set(latestAdded(worlds, 2).map((w) => w.id)), [worlds]);
-  const sky = useMemo(() => buildSky(worlds, chapters, newIds), [worlds, chapters, newIds]);
-  const groupSets = useMemo(() => Object.fromEntries(sky.groups.map((g) => [g.chapterId, g])), [sky]);
-  const latest = mostRecentAdded(worlds);
   const featured = today && worlds.length > 0 ? worlds[featuredWorldIndex(worlds.length, today)] : undefined;
   const featuredChapter = featured ? chapterById[featured.chapterId] : undefined;
 
@@ -181,16 +137,6 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
     info: journeyInfo.get(trail.id),
     members: trail.members.map((id) => byId.get(id)).filter((w): w is (typeof worlds)[number] => Boolean(w)),
   }));
-  const skyRoutes = (skyPick ?? []).map((id) => TRAILS.find((tr) => tr.id === id)).filter((tr): tr is (typeof TRAILS)[number] => Boolean(tr));
-  // Trasa putování přes oblohu jen při najetí: hvězdy jeho světů v pořadí, v jakém je putování prochází.
-  const shownRoute = route;
-  const routeTrail = TRAILS.find((tr) => tr.id === shownRoute);
-  const routeMembers = routeTrail
-    ? routeTrail.members.map((id) => sky.stars.find((st) => st.id === id)).filter((st): st is (typeof sky.stars)[number] => Boolean(st))
-    : [];
-  // Trasa vede nejkratší cestou mezi hvězdami světů putování, ne v pořadí seznamu.
-  const routeStars = windingPath(routeMembers.map((st) => [st.x, st.y] as [number, number])).map((k) => routeMembers[k]);
-  const routeIds = new Set(route ? routeStars.map((st) => st.id) : []);
   const [featuredTrail, ...otherTrails] = trails;
   const startWorlds = START_WORLDS.map((id) => byId.get(id)).filter((w): w is World => Boolean(w));
   // Putování, po kterém loď popluje zítra (jen v prohlížeči, den se zná až tam).
@@ -237,118 +183,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
           newcomer={{ lead: uiT('home2.newcomerLead', locale), link: uiT('home2.newcomerLink', locale), href: withBase(base, '/putovani/') }}
         />
 
-        {showSky ? (
-        <div className="hp-wrap">
-          <div className="hp-sky-scroll">
-          <div
-            className={`hp-sky${litGroup || route ? ' has-lit' : ''}${route ? ' has-route' : ''}`}
-            role="group"
-            aria-label={uiT('home2.skyAria', locale)}
-            style={{
-              ['--sky-ratio' as string]: `1000 / ${sky.height}`,
-              ['--sky-ratio-narrow' as string]: `1000 / ${Math.round(sky.height * 1.35)}`,
-            }}
-          >
-            <svg className="hp-sky__lines" viewBox={`0 0 1000 ${sky.height}`} preserveAspectRatio="none" aria-hidden="true">
-              {sky.lines.map((line, i) => (
-                <line
-                  key={`l${i}`}
-                  className={litGroup === line.chapterId ? 'is-lit' : undefined}
-                  x1={line.x1}
-                  y1={line.y1}
-                  x2={line.x2}
-                  y2={line.y2}
-                  vectorEffect="non-scaling-stroke"
-                  style={hueVars(chapterById[line.chapterId]?.accent)}
-                />
-              ))}
-            </svg>
-            {routeStars.length > 1 ? (
-              <svg className="hp-sky__route" viewBox={`0 0 1000 ${sky.height}`} preserveAspectRatio="none" aria-hidden="true">
-                <polyline points={routeStars.map((st) => `${st.x},${st.y}`).join(' ')} vectorEffect="non-scaling-stroke" />
-              </svg>
-            ) : null}
-            {sky.groups.map((group) => (
-              <a
-                key={group.chapterId}
-                className={`hp-sky__group${litGroup === group.chapterId ? ' is-lit' : ''}`}
-                href={`#rejstrik-${group.chapterId}`}
-                onMouseEnter={() => setLitGroup(group.chapterId)}
-                onMouseLeave={() => setLitGroup(null)}
-                onFocus={() => setLitGroup(group.chapterId)}
-                onBlur={() => setLitGroup(null)}
-                style={{ left: `${group.x / 10}%`, top: `${(group.y / sky.height) * 100}%`, ...hueVars(chapterById[group.chapterId]?.accent) }}
-              >
-                {uiT(SKY_NAME[group.chapterId] ?? '', locale)}
-              </a>
-            ))}
-            {sky.stars.map((star) => {
-              const world = worlds.find((w) => w.id === star.id);
-              return (
-                <a
-                  key={star.id}
-                  className={`hp-star${star.set === phase % (groupSets[star.chapterId]?.sets ?? 1) || star.isNew ? ' is-named' : ''}${star.isNew ? ' is-new' : ''}${litGroup === star.chapterId || routeIds.has(star.id) ? ' is-lit' : ''}${routeIds.has(star.id) ? ' is-route' : ''}`}
-                  href={withBase(base, worldPath(star.id))}
-                  style={{
-                    left: `${star.x / 10}%`,
-                    top: `${(star.y / sky.height) * 100}%`,
-                    ...hueVars(chapterById[star.chapterId]?.accent),
-                    ['--s' as string]: `${star.size}px`,
-                    ['--wave' as string]: `${(groupSets[star.chapterId]?.order ?? 0) * 180}ms`,
-                  }}
-                >
-                  <i className="hp-star__dot" aria-hidden="true" />
-                  {star.isNew ? <span className="hp-star__new">{uiT('home2.newWorld', locale)}</span> : null}
-                  <span className="hp-star__name">{(world ? t(world.gameTitle, locale) : star.title).replace(/(\d) (\d)/g, '$1\u00a0$2')}</span>
-                </a>
-              );
-            })}
-          </div>
-          <div className="hp-sky__scale" aria-hidden="true" />
-          </div>
-          <nav className="hp-sky__legend" aria-label={uiT('home.realms', locale)}>
-            {sky.groups.map((group) => (
-              <a key={group.chapterId} href={`#rejstrik-${group.chapterId}`} style={hueVars(chapterById[group.chapterId]?.accent)}>
-                <i aria-hidden="true" />
-                {uiT(SKY_NAME[group.chapterId] ?? '', locale)}
-              </a>
-            ))}
-          </nav>
-          <p className="hp-sky__caption">
-            <span className="hp-sky__routes">
-              {uiT('home2.skyRoutes', locale)}:{' '}
-              <span className="hp-sky__routes-set">
-              {skyRoutes.map((trail, i) => (
-                <span key={trail.id}>
-                  {/* názvy putování obsahují čárky, proto v uvozovkách a výčtem jako ve větě (Vlastní hlas 2026-12-08) */}
-                  {i > 0 ? (i === skyRoutes.length - 1 ? (locale === 'en' ? ' and ' : ' a ') : ', ') : ''}
-                  {locale === 'en' ? '“' : '„'}
-                  <a
-                    href={withBase(base, `/putovani/${trailSlug(trail.id)}/`)}
-                    className={shownRoute === trail.id ? 'is-on' : undefined}
-                    onMouseEnter={() => setRoute(trail.id)}
-                    onMouseLeave={() => setRoute(null)}
-                    onFocus={() => setRoute(trail.id)}
-                    onBlur={() => setRoute(null)}
-                  >
-                    {uiT(trail.nameKey, locale)}
-                  </a>
-                  {locale === 'en' ? '”' : '“'}
-                </span>
-              ))}
-              </span>
-            </span>
-            {latest ? (
-              <span>
-                {uiT('home2.latest', locale)}:{' '}
-                <a href={withBase(base, worldPath(latest.id))}>
-                  {t(latest.gameTitle, locale)}
-                </a>
-              </span>
-            ) : null}
-          </p>
-        </div>
-        ) : sea ? (
+        {sea ? (
           <>
             <HomeSea
               sea={sea}
@@ -359,7 +194,6 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
               newIds={[...newIds]}
               dailyVoyage={today ? featuredTrail?.trail.id : undefined}
               dailyVoyageName={featuredTrail ? uiT(featuredTrail.trail.nameKey, locale) : undefined}
-              shownVoyage={route}
               go={{ href: withBase(base, '/more-svetu/'), label: locale === 'cs' ? 'Prozkoumat Moře světů' : 'Explore the Sea of Worlds' }}
             />
             {/* pod mapou cesta na Moře jen na telefonu; na počítači stojí pod růžicí (2026-12-15 v noci) */}
@@ -468,6 +302,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
                       <ShipMark />
                       {uiT('trails.sailOnSea', locale)}
                     </a>
+                    {featuredTrail.info?.scenes ? <span className="hp-journey__meta">{scenesLabel(featuredTrail.info.scenes, locale)}</span> : null}
                   </p>
                 </article>
                 <div className="hp-journeys__more">

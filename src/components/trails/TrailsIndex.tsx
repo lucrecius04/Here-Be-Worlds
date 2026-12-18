@@ -11,6 +11,7 @@ import '../../styles/trails.css';
 import { ShipMark } from '../i18n/ShipMark';
 import { fixZ } from '../../lib/cz-prep';
 import { worldPath } from '../../lib/paths';
+import { scenesLabel } from '../../lib/scenes-label';
 
 export type TrailsIndexWorld = {
   id: string;
@@ -29,6 +30,8 @@ export type TrailsIndexTrail = {
   themes: string[];
   /** Doba čtení schválené eseje v minutách; null = esej se teprve píše. */
   essayMinutes: number | null;
+  /** Počet scén plavby po Moři světů (null = bez schváleného scénáře). */
+  scenes?: number | null;
   /** Otázka eseje (frontmatter `tagline`); na kartě místo popisu (dávka B, 2026-12-09). */
   tagline?: string;
 };
@@ -279,6 +282,7 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
                     <ShipMark />
                     {uiT('trailsPage.sailTitle', locale)}
                   </a>
+                  {dailyItems[0].scenes ? <span className="trails-daily__min">{scenesLabel(dailyItems[0].scenes, locale)}</span> : null}
                 </p>
               </div>
             </article>
@@ -402,10 +406,13 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
                           ) : (
                             <span className="trails-row__essay is-pending">{uiT('trailsPage.essayPending', locale)}</span>
                           )}
-                          <a className="trails-row__sea" href={sea(tr)} title={uiT('trailsPage.sailTitle', locale)}>
-                            <ShipMark />
-                            {uiT('trailsPage.sail', locale)}
-                          </a>
+                          <span className="trails-row__sail">
+                            <a className="trails-row__sea" href={sea(tr)} title={uiT('trailsPage.sailTitle', locale)}>
+                              <ShipMark />
+                              {uiT('trailsPage.sail', locale)}
+                            </a>
+                            {tr.scenes ? <span className="trails-row__min"> {scenesLabel(tr.scenes, locale)}</span> : null}
+                          </span>
                         </p>
                       </div>
                     </li>

@@ -15,7 +15,7 @@ import type { WorldJourney } from '../world/WorldJourneys';
 import { KinPair } from '../world/KinVisuals';
 import RingsGlyph from '../world/RingsGlyph';
 import { signatureCounts } from './AnatomyNotes';
-import { worldPath } from '../../lib/paths';
+import { pagePath, worldPath } from '../../lib/paths';
 
 type Accent = { light: string; dark: string };
 
@@ -25,6 +25,8 @@ export type ChronicleRelative = {
   chronicle: LocalizedString;
   level: number;
   accent: Accent;
+  /** Jen u nejbližšího: co oba světy pojí (nejsilnější pouto z kin-evidence), Astra D7. */
+  bond?: { label: LocalizedString; text: LocalizedString } | null;
 };
 
 type Props = {
@@ -138,6 +140,16 @@ export default function ChronicleEnd({ base, worldId, scope, chronicleTitle, jou
                       <span>{uiT(`compare.kinLevel${rel.level}`, locale)}</span>
                     </span>
                   </a>
+                  {rel.bond ? (
+                    <p className="ce__why">
+                      <span className="ce__why-text">
+                        {uiT('world.kinBond', locale)}: <b>{t(rel.bond.label, locale)}</b> ({t(rel.bond.text, locale)})
+                      </span>
+                      <a className="ce__why-go" href={withBase(base, pagePath('compare', { query: `w=${worldId},${rel.id}` }))}>
+                        {uiT('riddle.moreCompare', locale)}
+                      </a>
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ol>

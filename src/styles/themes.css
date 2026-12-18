@@ -1683,22 +1683,6 @@ html[data-theme='dark'] .th-meetlist__cells i {
   max-width: 46ch;
 }
 
-.th-head__go {
-  margin: 1.1rem 0 0;
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-}
-
-.th-head__go a {
-  color: var(--color-accent);
-  text-decoration: none;
-}
-
-.th-head__go a:hover,
-.th-head__go a:focus-visible {
-  text-decoration: underline;
-}
-
 /* rejstřík: dva sloupce, každé téma se silnou linkou nahoře */
 .th-entry {
   display: block;

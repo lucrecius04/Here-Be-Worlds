@@ -90,7 +90,10 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
   const bandsRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   useRoving(bandsRef, '.cm-dot', '.cm-strip');
-  useRoving(gridRef, '.cm-sq');
+  // mřížka Souvislostí: zastávka na políčku, šipky po řádcích i sloupcích, Enter otevře výpis jmen (Astra D6)
+  useRoving(gridRef, '.cm-cell', undefined, 5);
+  const celloutRef = useRef<HTMLDivElement>(null);
+  const focusList = useRef(false);
   const [tip, setTip] = useState<{ id: string; x: number; y: number } | null>(null);
   const [focus, setFocus] = useState('');
   const [pairKey, setPairKey] = useState<[number, number] | null>(null);
@@ -155,6 +158,11 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
   }, [slots, pairKey, ax, ay, you]);
 
   useEffect(() => setCell(null), [pair]);
+  useEffect(() => {
+    if (!focusList.current || !cell?.pinned) return;
+    focusList.current = false;
+    celloutRef.current?.querySelector<HTMLElement>('.cm-gw')?.focus();
+  }, [cell]);
 
   /* Klik na svět: vybraný zruší, jinak zaplní první volné místo; plná obě → vymění Svět 2. */
   const togglePick = (id: string) =>
@@ -925,26 +933,40 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                           <div
                             key={x}
                             className={`cm-cell${list.length ? '' : ' is-empty'}${open ? ' is-open' : ''}${open && cell?.pinned ? ' is-pinned' : ''}`}
+                            data-cell={`${x}-${y}`}
+                            role="button"
+                            aria-label={`${fill(uiT('map.cell', locale), { a: axisName(ax, locale), x: x + 1, b: axisName(ay, locale), y: y + 1 })}: ${
+                              list.length ? list.map(name).join(', ') : uiT('map.cellEmpty', locale)
+                            }`}
+                            aria-expanded={list.length ? Boolean(open && cell?.pinned) : undefined}
+                            aria-disabled={list.length ? undefined : true}
                             onMouseEnter={() => list.length && setCell((cur) => (cur?.pinned ? cur : { x, y, pinned: false }))}
                             onMouseLeave={() => setCell((cur) => (cur?.pinned ? cur : null))}
                             onClick={() =>
                               list.length && setCell((cur) => (cur?.pinned && cur.x === x && cur.y === y ? null : { x, y, pinned: true }))
                             }
+                            onKeyDown={(e) => {
+                              if ((e.key !== 'Enter' && e.key !== ' ') || !list.length) return;
+                              e.preventDefault();
+                              focusList.current = true;
+                              setCell({ x, y, pinned: true });
+                            }}
                           >
                             {list.length ? <span className="cm-cell__n">{list.length}</span> : null}
                             <div className="cm-cell__list">
                               {list.map((w) => {
                                 const slot = slotOf(w.id);
                                 return (
-                                  <button
+                                  // čtvereček není samostatný ovládací prvek (políčko je tlačítko); myší ho jde vybrat přímo
+                                  <span
                                     key={w.id}
-                                    type="button"
                                     className={['cm-sq', slot >= 0 ? 'is-pick' : '', isDim(w) ? 'is-dim' : ''].filter(Boolean).join(' ')}
                                     style={worldVars(w)}
                                     title={name(w)}
-                                    aria-label={name(w)}
-                                    aria-pressed={slot >= 0}
+                                    aria-hidden="true"
                                     onClick={(e) => {
+                                      // na dotyku je čtvereček malý cíl: klepnutí otevře výpis políčka s celými jmény (Astra D6)
+                                      if (window.matchMedia('(hover: none)').matches) return;
                                       e.stopPropagation();
                                       togglePick(w.id);
                                     }}
@@ -973,13 +995,33 @@ export default function CoordinateMap({ worlds, chapters, base }: Props) {
                   </div>
                 </div>
               </div>
-              <div className="cm-cellout" aria-live="polite">
+              <div
+                className="cm-cellout"
+                aria-live="polite"
+                ref={celloutRef}
+                onKeyDown={(e) => {
+                  if (e.key !== 'Escape' || !cell?.pinned) return;
+                  e.stopPropagation();
+                  const back = gridRef.current?.querySelector<HTMLElement>(`[data-cell="${cell.x}-${cell.y}"]`);
+                  setCell(null);
+                  back?.focus();
+                }}
+              >
                 {cell && cellList.length ? (
                   <>
                     <p className="cm-kicker">
                       {fill(uiT('map.cell', locale), { a: axisName(ax, locale), x: cell.x + 1, b: axisName(ay, locale), y: cell.y + 1 })}
                       {cell.pinned ? (
-                        <button type="button" className="cm-cellout__close" aria-label={uiT('map.close', locale)} onClick={() => setCell(null)}>
+                        <button
+                          type="button"
+                          className="cm-cellout__close"
+                          aria-label={uiT('map.close', locale)}
+                          onClick={() => {
+                            const back = gridRef.current?.querySelector<HTMLElement>(`[data-cell="${cell.x}-${cell.y}"]`);
+                            setCell(null);
+                            if (back && back.tabIndex === 0) back.focus();
+                          }}
+                        >
                           ×
                         </button>
                       ) : null}

@@ -8,6 +8,7 @@ import ReadingToc from '../reading/ReadingToc';
 import { usePageFlow } from '../../lib/page-flow';
 import { uiT } from '../../lib/i18n';
 import { withBase } from '../../lib/base-url';
+import { worldPath } from '../../lib/paths';
 import type { LocalizedString } from '../../schemas/world';
 import {
   isChronicleInProgress,
@@ -723,12 +724,19 @@ export default function ChronicleReader({
             </>
           ) : null}
         </article>
-        {(edited || CONTACT_LIVE) && worldId && (variant === 'narrative' || variant === 'appendices') ? (
+        {worldId && (variant === 'narrative' || variant === 'appendices') ? (
           <p className="chronicle-report">
             {edited ? <span className="chronicle-report__edited">{uiT('world.editedOn', locale).replace('{date}', edited)}</span> : null}
+            {/* zdroje vedle data a hlášení chyby (Astra, druhé kolo, D3): všech 43 kronik má v Anatomii oddíl Zdroje a literatura */}
+            {edited ? ' ' : null}
+            {uiT('world.sourcesLead', locale)}{' '}
+            <a href={withBase(import.meta.env.BASE_URL, worldPath(worldId, 'analysis', { hash: 'zdroje-a-literatura' }))}>
+              {uiT('world.sourcesLink', locale)}
+            </a>
+            .
             {CONTACT_LIVE ? (
               <>
-                {edited ? ' ' : null}
+                {' '}
                 {uiT('world.reportError', locale)}{' '}
                 <a
                   href={withBase(

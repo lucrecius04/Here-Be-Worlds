@@ -1,4 +1,5 @@
 ---
+import { voyageScenes } from '../lib/voyage-scenes';
 import { ATLAS_TODAY } from '../lib/reveal';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeIntro from '../components/discovery/HomeIntro';
@@ -52,6 +53,7 @@ const journeys = TRAILS.map((trail) => {
     id: trail.id,
     tagline: approved ? essay?.tagline : undefined,
     minutes: approved ? essay?.minutes : undefined,
+    scenes: voyageScenes(trail.id) ?? undefined,
     quote: quote?.text,
     quoteSource: quote?.source,
     // první kresba putování jako náhled v Putování dne (jen u schválené eseje)
@@ -117,8 +119,8 @@ const news = feedItems()
     };
   });
 
-/* Moře světů na titulní straně (2026-12-08, majitel: jeden jazyk, svět je všude ostrov; obloha zůstává v kódu
-   skrytá, ukáže ji ?obloha). Polohy, pobřeží, linky hloubky a trasy plaveb jsou stejné jako na Moři světů:
+/* Moře světů na titulní straně (2026-12-08, majitel: jeden jazyk, svět je všude ostrov; obloha byla 2026-12-18
+   smazána). Polohy, pobřeží, linky hloubky a trasy plaveb jsou stejné jako na Moři světů:
    pobřeží si komponenta spočítá ze semínka id, trasy plaveb (voyageLegs) se složí tady. */
 const voyageList = seaVoyages(base).filter((v) => v.script);
 const seaIslands = kinPub.map((w, k) => ({
@@ -221,7 +223,6 @@ const buildRiddle: Riddle | null = (() => {
     // (HomeSea ji po vynoření odstraní; pojistka ji smaže po 7 s).
     (function () {
       try {
-        if (/[?&]obloha\b/.test(location.search)) return;
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (sessionStorage.getItem('hbw_home_sea')) return;
         var el = document.documentElement;
