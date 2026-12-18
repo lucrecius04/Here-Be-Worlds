@@ -27,7 +27,7 @@ describe('překvapivé dvojice', () => {
       expect(words, p.title.cs).toBeGreaterThanOrEqual(35);
       expect(words, p.title.cs).toBeLessThanOrEqual(58);
       expect(p.title.cs.split(/\s+/).length, p.title.cs).toBeLessThanOrEqual(6);
-      expect(p.text.cs, p.title.cs).not.toMatch(/ – |nýbrž|navíc/);
+      expect(p.text.cs, p.title.cs).not.toMatch(/ – |nýbrž|navíc|\bpt(á|ají) se\b|\bobě hry\b|\boba světy\b/i);
     }
   });
 

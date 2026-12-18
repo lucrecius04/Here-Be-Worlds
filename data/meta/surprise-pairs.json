@@ -4,72 +4,96 @@
     {
       "a": "dark-souls",
       "b": "outer-wilds",
-      "title": { "cs": "Umění nechat oheň vyhasnout", "en": "" },
+      "title": {
+        "cs": "Umění nechat oheň vyhasnout",
+        "en": ""
+      },
       "text": {
-        "cs": "Popelavá království nemrtvých a sluneční soustava, která každých dvaadvacet minut shoří v supernově. Dark Souls a Outer Wilds jsou na pohled cizí světy. Oba ale stojí na stejné vině, protože kdosi kdysi odmítl nechat věci skončit. A obě hry se nakonec ptají tebe, jestli ten konec dovolíš.",
+        "cs": "Popelavá království nemrtvých a sluneční soustava, která každých dvaadvacet minut shoří v supernově. Dark Souls a Outer Wilds přesto stojí na stejné vině. Kdosi kdysi nedovolil, aby svět skončil, a na konci rozhoduješ ty, jestli konec přijde.",
         "en": ""
       }
     },
     {
       "a": "baldurs-gate",
       "b": "cyberpunk-2077",
-      "title": { "cs": "Cizí nájemník v hlavě", "en": "" },
+      "title": {
+        "cs": "Cizí nájemník v hlavě",
+        "en": ""
+      },
       "text": {
-        "cs": "Na Mečovém pobřeží se lidem dostane do oka pulec Mozkožrouta, v neonovém Night City se žoldákovi usadí v hlavě cizí vědomí z ukradeného biočipu. Baldur's Gate i Cyberpunk 2077 vyprávějí o tom, jak si uhájit sám sebe proti mocným, kteří s lidmi zacházejí jako s majetkem. Bez přátel se v nich daleko nedostaneš.",
+        "cs": "Na Mečovém pobřeží se lidem dostane do oka pulec Mozkožrouta, v neonovém Night City se žoldákovi usadí v hlavě cizí vědomí z ukradeného biočipu. Baldur's Gate i Cyberpunk 2077 vyprávějí, jak si uhájit sám sebe proti mocným, kteří s lidmi zacházejí jako s majetkem. Bez přátel se daleko nedostaneš.",
         "en": ""
       }
     },
     {
       "a": "soma",
       "b": "pillars-of-eternity",
-      "title": { "cs": "Hlasy, které přežily tělo", "en": "" },
+      "title": {
+        "cs": "Hlasy, které přežily tělo",
+        "en": ""
+      },
       "text": {
-        "cs": "Výzkumná stanice na dně Atlantiku a říše, kde se duše po smrti rodí znovu. SOMA a Pillars of Eternity by vedle sebe v knihovně nestály. Obě hry tě přitom nechají skládat minulost z hlasů mrtvých a obě se ptají, co z člověka zbude, když vědomí přežije tělo.",
+        "cs": "Výzkumná stanice na dně Atlantiku a říše, kde se duše po smrti rodí znovu. SOMA a Pillars of Eternity by vedle sebe v knihovně nestály. V obou ale skládáš minulost z hlasů mrtvých a v obou vědomí přežívá tělo, ve kterém vzniklo.",
         "en": ""
       }
     },
     {
       "a": "dragon-age",
       "b": "pentiment",
-      "title": { "cs": "Smí pravda zbořit mýtus?", "en": "" },
+      "title": {
+        "cs": "Smí pravda zbořit mýtus?",
+        "en": ""
+      },
       "text": {
-        "cs": "Thedas má mágy pod dozorem templářů a nákazu, která vylézá z podzemí. V bavorském městečku z Pentimentu nikdo nekouzlí. Obě hry tě přesto nechají kopat v minulosti, na které stojí místní víra, a pak se ptají, jestli smíš historickou pravdou zbořit to, co lidi drží pohromadě.",
+        "cs": "Thedas má mágy pod dozorem templářů a nákazu, která vylézá z podzemí. V bavorském městečku z Pentimentu nikdo nekouzlí. Dragon Age i Pentiment tě přesto nechají kopat v minulosti, na které stojí místní víra, a to, co vykopeš, může zbořit, co drží lidi pohromadě.",
         "en": ""
       }
     },
     {
       "a": "xenoblade",
       "b": "bioshock",
-      "title": { "cs": "Útěk z předurčeného kruhu", "en": "" },
+      "title": {
+        "cs": "Útěk z předurčeného kruhu",
+        "en": ""
+      },
       "text": {
-        "cs": "V Xenoblade rostou lesy a města na tělech dvou mrtvých Titánů, BioShock zavírá svou utopii pod hladinu Atlantiku. Postavy obou světů přesto narážejí na stejnou zeď. Kdosi jim dávno předepsal, jak se dějiny budou opakovat, a opřít se mohou jen o člověka, kterého mají rádi.",
+        "cs": "V Xenoblade rostou lesy a města na tělech dvou mrtvých Titánů, BioShock zavírá utopii pod hladinu Atlantiku. Postavy v obou světech narážejí na stejnou zeď. Kdosi jim dávno předepsal, jak se dějiny budou opakovat, a opřít se mohou jen o člověka, kterého mají rádi.",
         "en": ""
       }
     },
     {
       "a": "elder-scrolls",
       "b": "nier-automata",
-      "title": { "cs": "Kroniky, kterým nejde věřit", "en": "" },
+      "title": {
+        "cs": "Kroniky, kterým nejde věřit",
+        "en": ""
+      },
       "text": {
-        "cs": "Elder Scrolls posílá hráče mezi draky a elfy, NieR: Automata mezi androidy se zavázanýma očima v rezavých troskách Země. Obě hry ti ale postupně ukážou totéž. Víra, rozkazy a kroniky, na kterých obyvatelé staví, nemusí mluvit pravdu, a dějiny se pořád vracejí do stejného kruhu.",
+        "cs": "Draci a elfové v Tamrielu, androidi se zavázanýma očima v rezavých troskách Země. V Elder Scrolls i v NieR: Automata časem zjistíš, že víra, rozkazy a kroniky, na kterých obyvatelé staví, nemusí mluvit pravdu. A dějiny se tam pořád vracejí do stejného kruhu.",
         "en": ""
       }
     },
     {
       "a": "deus-ex",
       "b": "inscryption",
-      "title": { "cs": "Ilumináti u karetního stolu", "en": "" },
+      "title": {
+        "cs": "Ilumináti u karetního stolu",
+        "en": ""
+      },
       "text": {
-        "cs": "Kyberneticky vylepšený agent v síti korporací a karetní partie se zlověstným hostitelem v dřevěné chatě. Deus Ex a Inscryption mají každý jinou masku, pod ní ale oba pohání honba za mocí a ziskem, ukrytá za spiknutím. Pravdu si v nich skládáš z cizích zápisků a nalezených záznamů.",
+        "cs": "Kyberneticky vylepšený agent v síti korporací a karetní partie se zlověstným hostitelem v dřevěné chatě. Pod tak odlišnou maskou pohání Deus Ex i Inscryption tatáž honba za mocí a ziskem, schovaná za spiknutím. Pravdu si skládáš z cizích zápisků a nalezených záznamů.",
         "en": ""
       }
     },
     {
       "a": "hades",
       "b": "silent-hill",
-      "title": { "cs": "Dvě cesty vlastním peklem", "en": "" },
+      "title": {
+        "cs": "Dvě cesty vlastním peklem",
+        "en": ""
+      },
       "text": {
-        "cs": "Zagreus se se vzdorem probíjí z řeckého podsvětí, do mlhy Silent Hillu vchází zlomený muž s dopisem od mrtvé ženy. Obě hry vyprávějí o vině, se kterou se postavy dlouho nechtěly vyrovnat, a o tom, jestli se ještě dokážou změnit. V obou je to láska, co je táhne dál.",
+        "cs": "Zagreus se se vzdorem probíjí z řeckého podsvětí, do mlhy Silent Hillu vchází zlomený muž s dopisem od mrtvé ženy. Hades i Silent Hill vyprávějí o vině, se kterou se postavy dlouho nechtěly vyrovnat, a o tom, jestli se ještě dokážou změnit. Dál je v obou táhne láska.",
         "en": ""
       }
     }

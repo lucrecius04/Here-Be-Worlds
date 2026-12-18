@@ -24,6 +24,8 @@ PATTERNS = [
     ('nejde-o', r'\b([Nn]ejde (jen |pouze |tu |už |o ))|\b[Nn]ení to (jen|pouze|příběh|hra)|\bnejen\b'),
     ('stava-se', r'\bpřestáv\w* být\b|\bstáv\w* se\b|\bse stáv\w*\b'),
     ('spociva', r'spočívá v tom'),
+    ('pta-se', r'\b[Pp]t(á|ají) se\b|\b[Kk]ladou otázku\b|\bse ptá\b'),
+    ('obe-hry', r'\b[Oo]bě hry\b|\b[Oo]ba světy\b'),
     ('eval', EVAL),
 ]
 SKIP_SECTIONS = r'Přílohy|Zdroje|Literatura|Prameny'

@@ -40,6 +40,8 @@ Seřazeno podle toho, jak často je v našich textech potkáváme.
 11. **Jednotvárný rytmus a dlouhé věty.** Čtyři stejně dlouhé věty po sobě zní jako stroj. Věta nad 40–45 slov se vsuvkami ve vsuvkách se rozdělí.
 12. **Stejný začátek vět** v odstavci („Hra…“, „Hra…“, „Hra…“).
 
+- **„Ptá se / ptají se“ a „obě hry“** (2026-12-19, majitel u Překvapivých dvojic): hra ani svět se neptají, to je rámec textu od AI. Napiš rovnou, co hráč dělá nebo co svět nese. „Obě hry / oba světy“ nejvýš jednou na několik textů, jinak jmenovat hry nebo „v obou“. Kontrola `text-tics.py` (`pta-se`, `obe-hry`).
+
 ## 4. Jak neduhy opravovat (aby nevznikl nový)
 
 Poučení z průchodu esejí a ze čtení Gemini (2026-12-17):
