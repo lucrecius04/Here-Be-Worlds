@@ -7,7 +7,7 @@ import { sectionTables, splitAppendix } from './appendix-index';
 import { gamesEntry, withGamesList } from './games-list';
 
 const charted = worlds.filter((w) => !w.id.startsWith('vzorek'));
-const raw = (slug: string) => readFileSync(`content/chronicles/${slug}.md`, 'utf8');
+const raw = (slug: string) => readFileSync(`content/chronicles/${slug}.md`, 'utf8').replace(/\r\n?/g, '\n');
 const works = (md: string) =>
   splitAppendix(formatChronicleMarkdown(splitChronicleMarkdown(md).appendices), 'cs').sections.filter((s) => s.kind === 'works');
 

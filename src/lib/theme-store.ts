@@ -7,10 +7,28 @@ export type Theme = 'light' | 'dark';
 
 export const DEFAULT_THEME: Theme = 'dark';
 
+/* Úložiště může být zakázané (přísné soukromí, některá vložená okna): čtení i zápis nesmí shodit
+   načtení stránky, volba pak platí jen do zavření (audit Astra K-6, 2026-12-18). */
+function storageGet(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function storageSet(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* volba se jen neuloží */
+  }
+}
+
 /** Uložená volba čtenáře; bez ní systémové nastavení (prefers-color-scheme). */
 function readStoredTheme(): Theme {
   if (typeof window === 'undefined') return DEFAULT_THEME;
-  const stored = localStorage.getItem(THEME_STORAGE_KEY);
+  const stored = storageGet(THEME_STORAGE_KEY);
   if (stored === 'light' || stored === 'dark') return stored;
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
@@ -31,7 +49,7 @@ export function getTheme(): Theme {
 export function setTheme(theme: Theme): void {
   if (theme === snapshot) return;
   snapshot = theme;
-  localStorage.setItem(THEME_STORAGE_KEY, theme);
+  storageSet(THEME_STORAGE_KEY, theme);
   applyTheme(theme);
   window.dispatchEvent(new CustomEvent(THEME_EVENT, { detail: theme }));
   listeners.forEach((fn) => fn());

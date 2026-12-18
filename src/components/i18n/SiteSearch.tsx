@@ -306,7 +306,7 @@ export default function SiteSearch({ base }: Props) {
             <button type="button" className="ss__close" onClick={close}>
               <span className="ss__close-x" aria-hidden="true">×</span>
               <span className="ss__close-word">{uiT('siteSearch.close', locale)}</span>
-              <kbd className="ss__close-key" aria-hidden="true">Esc</kbd>
+              {query ? null : <kbd className="ss__close-key" aria-hidden="true">Esc</kbd>}
             </button>
           </div>
 
@@ -434,7 +434,7 @@ export default function SiteSearch({ base }: Props) {
           </div>
 
           <p className="ss__hint" aria-hidden="true">
-            {uiT('siteSearch.hint', locale)}
+            {uiT(query ? 'siteSearch.hintFilled' : 'siteSearch.hint', locale)}
           </p>
         </div>
       </div>

@@ -14,6 +14,7 @@ import type { TrailImage } from '../../lib/trail-images';
 import { hueVars, type GalleryLegend, type TriadChapter, type TriadWorld, type TypeFacts } from './shared';
 import '../../styles/triads.css';
 import { fixZ } from '../../lib/cz-prep';
+import { safeHash } from '../../lib/safe-hash';
 
 export type { TriadChapter, TriadWorld };
 
@@ -144,7 +145,7 @@ export default function TriadGallery({ base, worlds, chapters, legends, facts, i
     const a = new URLSearchParams(window.location.search).get('archetyp');
     if (a && chapters.some((c) => c.id === a)) setArch(a);
     const fromHash = () => {
-      const hash = decodeURIComponent(window.location.hash.slice(1));
+      const hash = safeHash(window.location.hash);
       if (!hash) return;
       // kotva tajemství světa (#t-<svět>) otevře jeho druh tajemství
       const kind = hash.startsWith('t-') ? WORLD_TRIAD_TYPES[hash.slice(2)]?.mystery : undefined;

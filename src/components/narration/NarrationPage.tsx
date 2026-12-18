@@ -15,6 +15,7 @@ import PoeticsCompass from './PoeticsCompass';
 import type { TrailImage } from '../../lib/trail-images';
 import '../../styles/narration.css';
 import { zPrep } from '../../lib/cz-prep';
+import { safeHash } from '../../lib/safe-hash';
 
 export type NarrPageFamily = {
   id: string;
@@ -479,7 +480,7 @@ export default function NarrationPage({
       setHlMode(mode);
     }
     const fromHash = () => {
-      const hash = decodeURIComponent(window.location.hash.slice(1));
+      const hash = safeHash(window.location.hash);
       if (hash) goTo(hash);
     };
     fromHash();

@@ -3194,6 +3194,8 @@ html[data-theme='dark'] .hp-find__list {
 
 .hp-mystery__step {
   align-self: stretch;
+  /* šipka dne má aspoň 28 px pro klik (audit Astra T-102, dřív asi 17 px) */
+  min-width: 1.75rem;
   padding: 0 0.35rem 0.4rem;
   border: 0;
   background: none;

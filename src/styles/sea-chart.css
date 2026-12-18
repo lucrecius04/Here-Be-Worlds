@@ -1068,8 +1068,9 @@
   top: 1.25rem;
   right: 1.25rem;
   width: 23rem;
-  /* karta končí nad ovládáním v rohu */
-  max-height: calc(100% - 2.5rem - 9.85rem - 0.75rem);
+  /* karta končí nad ovládáním v rohu; když část mapy leží pod oknem, ovládání se zvedne (--sc-vis-bottom)
+     a karta se zkrátí s ním, jinak legenda překryla spodek karty (audit Astra M-101, 2026-12-18) */
+  max-height: calc(100% - 2.5rem - 9.85rem - 0.75rem - var(--sc-vis-bottom, 0px));
   overflow: auto;
   padding: 1.35rem 1.4rem 1.25rem;
   background: var(--color-tile);

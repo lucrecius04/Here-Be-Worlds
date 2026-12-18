@@ -407,11 +407,13 @@ type IslandsProps = {
   rising?: boolean;
   /** Pohled Vraky: linky hloubky, na kterých leží vrak (ostrov → linka → barva pásma stáří). */
   wreckLines?: Map<string, Map<number, CSSProperties>> | null;
+  /** Nehybná mapa (plakát): ostrovy nejsou ovládací prvky ani zastávky tabulátoru (audit Astra M-103). */
+  still?: boolean;
 };
 
 /* Základní mapa je čistá: ostrov, linky hloubky a mýtický čas. Všechno ostatní (počasí, dominanta, tajemství,
    vody, kompas) patří pohledům a kreslí se ve vrchní vrstvě (`LensMarks`). */
-export const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds, selected, hovered, labels, onPick, onHover, emerging, rising, wreckLines }: IslandsProps) {
+export const Islands = memo(function Islands({ islands, shapes, styles, toned, focusIds, selected, hovered, labels, onPick, onHover, emerging, rising, wreckLines, still }: IslandsProps) {
   const dimmed = (id: string) => (focusIds ? !focusIds.has(id) : false);
   const em = (id: string) => (emerging?.has(id) ? (rising ? ' is-emerging is-rising' : ' is-emerging') : '');
   // Moře mělčích ostrovů se kreslí přes moře hlubších, takže se linky sousedů nekříží.
@@ -447,10 +449,10 @@ export const Islands = memo(function Islands({ islands, shapes, styles, toned, f
               key={i.id}
               className={cls}
               style={styles.get(i.id)}
-              tabIndex={0}
-              role="button"
-              aria-label={labels[i.id]}
-              aria-pressed={selected === i.id}
+              tabIndex={still ? undefined : 0}
+              role={still ? undefined : 'button'}
+              aria-label={still ? undefined : labels[i.id]}
+              aria-pressed={still ? undefined : selected === i.id}
               data-island={i.id}
               onPointerEnter={() => onHover(i.id)}
               onPointerLeave={() => onHover(null)}

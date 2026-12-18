@@ -33,7 +33,8 @@ const redirect = { ...theoryRedirectData(), base };
 <BaseLayout title={`${title} — Here Be Worlds`} description={meta('description')} ogImage="/og/teoreticke-zazemi.jpg">
   <script is:inline define:vars={{ redirect }}>
     (function () {
-      var h = decodeURIComponent(location.hash.slice(1));
+      var h;
+      try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
       if (!h) return;
       var area = redirect.A.indexOf(h) >= 0 ? h : redirect.E[h];
       if (!area) return;

@@ -15,6 +15,7 @@ import { PartArt } from './glyphs';
 import { typeInsights, zPrep, type Insight } from './insight';
 import type { TrailImage } from '../../lib/trail-images';
 import type { GalleryLegend, TriadChapter, TriadWorld, TypeFacts } from './shared';
+import { safeHash } from '../../lib/safe-hash';
 
 /* ---------- společný kontext galerie ---------- */
 export type GalleryCtx = {
@@ -354,7 +355,7 @@ export function AlsoBox({ children, list = 'ul' }: { children: ReactNode; list?:
   const n = Children.toArray(children).filter(Boolean).length;
   useEffect(() => {
     const openIfTarget = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
+      const id = safeHash(window.location.hash);
       if (id && ref.current?.querySelector(`[id="${CSS.escape(id)}"]`)) ref.current.open = true;
     };
     openIfTarget();

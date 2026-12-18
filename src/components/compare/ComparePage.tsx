@@ -45,6 +45,7 @@ import { islandShape } from '../../lib/sea-chart';
 import { OWN_FROM, poeticsPath } from '../../lib/narrative-taxonomy';
 import { CREATURE_NAMES, CreatureGlyph } from '../seachart/glyphs';
 import '../../styles/compare.css';
+import { safeDecode } from '../../lib/safe-hash';
 
 type ChapterInfo = {
   id: string;
@@ -1044,7 +1045,7 @@ export default function ComparePage({
   const selectedKey = selected.map((w) => w.id).join(',');
   useEffect(() => {
     setRecent(ready ? rememberRecent(selected.map((w) => w.id)) : readRecent());
-    setPageUrl(decodeURIComponent(window.location.href).replace(/^https?:\/\//, ''));
+    setPageUrl(safeDecode(window.location.href, window.location.href).replace(/^https?:\/\//, ''));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedKey]);
   const recentSets = recent
@@ -1111,7 +1112,7 @@ export default function ComparePage({
           worlds: selected.map((_, i) => mk(i)),
           pair: { a: mk(activePair.left), b: mk(activePair.right), level, levelWord: uiT(`compare.kinLevel${level}`, locale), gap: EMBLEM_GAP[level] },
           reading: kinReading(halves, locale),
-          url: decodeURIComponent(window.location.href).replace(/^https?:\/\//, ''),
+          url: safeDecode(window.location.href, window.location.href).replace(/^https?:\/\//, ''),
           halves:
             selected.length === 2
               ? (['look', 'nature'] as const).map((half) => ({
@@ -1139,6 +1140,7 @@ export default function ComparePage({
                 })
               : undefined,
           pairsTitle: uiT('compare.cardPairs', locale),
+          pairLabel: uiT('compare.cardPairChosen', locale),
         },
         `srovnani-${selected.map((w) => w.id).join('-')}.png`,
       );

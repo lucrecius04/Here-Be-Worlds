@@ -22,6 +22,8 @@ export type CompareCardData = {
   halves?: CardHalf[];
   pairs?: CardPair[];
   pairsTitle?: string;
+  /** u tří světů štítek nad jmény vybrané dvojice */
+  pairLabel?: string;
   url: string;
 };
 
@@ -110,30 +112,31 @@ export function compareCardSvg(data: CompareCardData): string {
     `<text x="${W - 56}" y="68" text-anchor="end" font-family="${MONO}" font-size="13" letter-spacing="2.4" fill="${GOLD}">${esc(data.kicker.toUpperCase())}</text>`,
   );
 
-  /* vlevo: jména pod sebou */
+  /* vlevo: jména dvojice, ke které patří verdikt pod nimi. U tří světů jen vybraná dvojice, všechny tři
+     světy nesou dvojice vpravo (audit Astra C-101: velké „Sourozenci“ pod jmény všech tří vypadalo jako
+     verdikt pro celou trojici). */
   const left = 60;
+  const three = data.worlds.length > 2;
   let y = 150;
-  for (const w of data.worlds) {
+  if (three) {
+    parts.push(
+      `<text x="${left}" y="${y - 30}" font-family="${MONO}" font-size="12.5" font-weight="500" letter-spacing="2.4" fill="${GOLD}">${esc((data.pairLabel ?? '').toUpperCase())}</text>`,
+    );
+    y += 8;
+  }
+  for (const w of three ? [pair.a, pair.b] : data.worlds) {
     parts.push(`<rect x="${left}" y="${y - 15}" width="14" height="14" fill="${w.hue}"/>`);
     parts.push(
-      `<text x="${left + 26}" y="${y}" font-family="${DISPLAY}" font-size="${data.worlds.length > 2 ? 28 : 32}" font-weight="600" fill="${INK}">${esc(cut(w.name, 26))}</text>`,
+      `<text x="${left + 26}" y="${y}" font-family="${DISPLAY}" font-size="32" font-weight="600" fill="${INK}">${esc(cut(w.name, 26))}</text>`,
     );
-    y += data.worlds.length > 2 ? 40 : 46;
+    y += 46;
   }
 
-  /* znak příbuznosti, stupeň, pruh a věta; u tří světů nad stupněm jména dvojice, ke které verdikt patří */
-  const three = data.worlds.length > 2;
-  const emY = three ? 296 : 330;
-  const emR = three ? 46 : 58;
+  /* znak příbuznosti, stupeň, pruh a věta */
+  const emY = 330;
+  const emR = 58;
   parts.push(emblem(left + 80, emY, emR, pair));
-  let gy = emY + 128;
-  if (three) {
-    const ny = emY + emR + 40;
-    parts.push(
-      `<text x="${left}" y="${ny}" font-family="${SANS}" font-size="17" font-weight="500" fill="${INK}"><tspan fill="${pair.a.hue}">■</tspan> ${esc(cut(pair.a.name, 22))}<tspan fill="${MUTED}">  ×  </tspan><tspan fill="${pair.b.hue}">■</tspan> ${esc(cut(pair.b.name, 22))}</text>`,
-    );
-    gy = ny + 58;
-  }
+  const gy = emY + 128;
   parts.push(
     `<text x="${left}" y="${gy}" font-family="${DISPLAY}" font-size="${pair.levelWord.length > 14 ? 50 : 60}" font-weight="700" fill="${INK}">${esc(pair.levelWord)}</text>`,
   );

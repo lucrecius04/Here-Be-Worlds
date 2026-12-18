@@ -29,6 +29,7 @@ import axesMeta from '../../../data/meta/axes.json';
 import { touchRecent } from '../../lib/reader-desk';
 import { BAR_HIDES_QUERY, useMediaQuery, usePageFlow } from '../../lib/page-flow';
 import { Finis } from '../i18n/ShipMark';
+import { safeHash } from '../../lib/safe-hash';
 
 type ViewMode = 'card' | 'chronicle' | 'appendices' | 'analysis' | 'journeys';
 const isViewMode = (v: string | null): v is ViewMode =>
@@ -134,7 +135,7 @@ export default function WorldPageShell({
     history.replaceState({ ...(history.state ?? {}), hbwView: isViewMode(view) ? view : 'card' }, '');
     if (params.get('resume') === '1') setResume(true);
     const readHash = () => {
-      const id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      const id = safeHash(window.location.hash);
       setHashTarget(id || null);
     };
     readHash();
@@ -407,21 +408,37 @@ export default function WorldPageShell({
     ...(journeys.length ? [{ id: 'journeys' as ViewMode, labelKey: 'world.viewJourneys' }] : []),
   ];
 
-  /* Sdílet: systémové sdílení, jinak zkopírovat adresu (bez parametrů záložky) */
+  /* Sdílet: systémové sdílení, jinak zkopírovat adresu. Odkaz nese záložku a kapitolu, kterou čtenář
+     právě čte (audit Astra S-101, 2026-12-18), ostatní parametry (resume) ne. */
   const [shared, setShared] = useState(false);
+  const shareUrl = () => {
+    const view = new URLSearchParams(window.location.search).get('view');
+    const query = isViewMode(view) && view !== 'card' ? `?view=${view}` : '';
+    let anchor = '';
+    if (query && view !== 'journeys') {
+      const current = document.querySelector<HTMLAnchorElement>('a[aria-current="location"][href^="#"]');
+      anchor = current?.getAttribute('href') ?? window.location.hash;
+    }
+    return window.location.origin + window.location.pathname + query + anchor;
+  };
   const share = async () => {
-    const url = window.location.origin + window.location.pathname;
+    const url = shareUrl();
     const title = `${t(world.gameTitle, locale)} — Here Be Worlds`;
-    try {
-      if (navigator.share && window.matchMedia('(hover: none)').matches) {
+    if (navigator.share && window.matchMedia('(hover: none)').matches) {
+      try {
         await navigator.share({ title, url });
-        return;
+      } catch {
+        /* sdílení zrušené */
       }
+      return;
+    }
+    try {
       await navigator.clipboard.writeText(url);
       setShared(true);
       window.setTimeout(() => setShared(false), 2200);
     } catch {
-      /* sdílení zrušené */
+      // schránka zakázaná: adresu ukážeme k ručnímu zkopírování (audit Astra S-103)
+      window.prompt(uiT('world.shareCopyManual', locale), url);
     }
   };
 

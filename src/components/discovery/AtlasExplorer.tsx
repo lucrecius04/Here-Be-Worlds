@@ -224,10 +224,12 @@ export default function AtlasExplorer({
   // výběr do adresy, aby šel poslat a uložit (bez nového záznamu v historii)
   useEffect(() => {
     if (!ready.current) return;
-    const next = writeParams({ query, chapter: chapterId, filters, sort, view }, defs);
+    let next = writeParams({ query, chapter: chapterId, filters, sort, view }, defs);
+    // zkouška štíhlé karty zůstává v adrese i po změně filtru (audit Astra A-102)
+    if (slim) next = next ? `${next}&karta=stihla` : '?karta=stihla';
     const url = `${window.location.pathname}${next}${window.location.hash}`;
     if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(null, '', url);
-  }, [query, chapterId, filters, sort, view, defs]);
+  }, [query, chapterId, filters, sort, view, defs, slim]);
 
   // list zespodu na telefonu: Esc zavře, stránka pod ním se neposouvá
   useEffect(() => {
@@ -683,7 +685,7 @@ export default function AtlasExplorer({
                 <span>{uiT('atlasPage.emptyHint', locale)}</span>
                 {rescue.map((c) => (
                   <button key={c.id} type="button" className="atlas-chip" onClick={c.clear}>
-                    {uiT('atlasPage.without', locale).replace('{name}', c.label)} ({worldCountLabel(c.count, locale)})
+                    {uiT(c.id === 'q' ? 'atlasPage.withoutQuery' : 'atlasPage.without', locale).replace('{name}', c.label)} ({worldCountLabel(c.count, locale)})
                   </button>
                 ))}
               </div>

@@ -564,7 +564,7 @@ export default function ArchetypesIndex({ base, data, ownFrom }: Props) {
               </button>
               <div className="ar-card__foot">
                 {c.poetics ? (
-                  <a className="ar-card__poetics" href={withBase(base, `/poetika-svetu/?archetyp=${c.id}#od-slova-k-hraci`)} aria-label={uiT('chapterPage.poeticsGo', locale)}>
+                  <a className="ar-card__poetics" href={withBase(base, `/poetika-svetu/?archetyp=${c.id}#od-slova-k-hraci`)} aria-label={`${uiT('chapterPage.poeticsGo', locale)}: ${t(c.title, locale)}`}>
                     <span aria-hidden="true">
                     <ShareGlyph
                       counts={c.poetics}

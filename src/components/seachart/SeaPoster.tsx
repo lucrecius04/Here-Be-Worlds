@@ -157,6 +157,7 @@ export default function SeaPoster({ islands, regions, rose, empty, stamp, url }:
         labels={Object.fromEntries(islands.map((i) => [i.id, i.title]))}
         onPick={noop}
         onHover={noop}
+        still
       />
       <g className="sc-names" style={{ fontSize: NAME }}>
         {names.map((n) => (

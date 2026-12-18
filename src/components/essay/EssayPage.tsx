@@ -260,7 +260,8 @@ export default function EssayPage({ base, markdown, title, kicker, tagline, worl
                 );
               },
               table: ({ children }) => (
-                <div className="essay-table">
+                // široká tabulka se na telefonu posouvá do strany: oblast jde zaměřit a posouvat šipkami (audit Astra O-105)
+                <div className="essay-table" tabIndex={0} role="region" aria-label={uiT('essay.tableRegion', locale)}>
                   <table>{children}</table>
                 </div>
               ),

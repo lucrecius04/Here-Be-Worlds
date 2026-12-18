@@ -4934,3 +4934,12 @@ html .nv-page .nv-rcard.is-own .nv-art img.has-ink {
     cursor: pointer;
   }
 }
+
+/* Popisek u čtverečku v posledním kruhu (Hráč) se otevírá doleva, aby nepřesáhl okraj okna
+   (audit Astra PO-102, 2026-12-18). */
+.nv-matrix td:last-child .nv-matrix__tip {
+  left: auto;
+  right: 0;
+  transform: scale(calc(1 / 1.35));
+  transform-origin: bottom right;
+}

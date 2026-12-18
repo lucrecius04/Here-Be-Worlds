@@ -78,10 +78,12 @@ const published = worlds
     <title>{title}</title>
     <script is:inline define:vars={{ enOn: EN_ENABLED }}>
       (function () {
-        var l = enOn ? localStorage.getItem('hbw_lang') : 'cs';
+        // úložiště může být zakázané (přísné soukromí); pak jen systémový motiv (audit Astra K-6)
+        function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        var l = enOn ? read('hbw_lang') : 'cs';
         document.documentElement.lang = l === 'en' || l === 'cs' ? l : 'cs';
         // Bez uložené volby se web řídí nastavením systému čtenáře.
-        var th = localStorage.getItem('hbw_theme');
+        var th = read('hbw_theme');
         if (th !== 'light' && th !== 'dark') {
           th = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }

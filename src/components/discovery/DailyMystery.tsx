@@ -172,7 +172,7 @@ export default function DailyMystery({ catalog, counts, locale, base, today }: P
               className={`hp-mystery__day${off === offset ? ' is-on' : ''}${state === true ? ' is-won' : state === false ? ' is-lost' : ''}`}
               aria-pressed={off === offset}
               title={formatMysteryKicker(date, locale)}
-              aria-label={`${formatMysteryKicker(date, locale)}${state === true ? `, ${uiT('home.mysteryRight', locale)}` : state === false ? `, ${uiT('home.mysteryWrong', locale)}` : ''}`}
+              aria-label={`${name}, ${formatMysteryKicker(date, locale)}${state === true ? `, ${uiT('home.mysteryRight', locale)}` : state === false ? `, ${uiT('home.mysteryWrong', locale)}` : ''}`}
               onClick={() => setOffset(off)}
             >
               <i aria-hidden="true">{state === true ? '✓' : state === false ? '✗' : ''}</i>

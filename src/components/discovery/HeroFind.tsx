@@ -165,7 +165,7 @@ export default function HeroFind({ locale, examples, base }: { locale: Locale; e
 
       {showList ? (
         <div className="hp-find__list is-night" id="hp-find-list" role="listbox">
-          {hits.length === 0 ? <p className="hp-find__none">{uiT('siteSearch.empty', locale)}</p> : null}
+          {hits.length === 0 ? <p className="hp-find__none">{uiT('home2.findNone', locale)}</p> : null}
           {hits.map((hit, i) => {
             const e = hit.entry;
             const hue = e.hue ? ({ '--hue-l': e.hue.light, '--hue-d': e.hue.dark } as CSSProperties) : undefined;

@@ -5,6 +5,8 @@
  * na telefonu zespodu (jako hesla v kronice). Esc, křížek a klik mimo zavřou. Ctrl/⌘/Shift-klik a střední tlačítko
  * dál otevřou Vysvětlivky. Texty skládá při sestavení `/pojmy.json`. Na samotné stránce Vysvětlivek se nespouští.
  */
+import { safeHash } from '../lib/safe-hash';
+
 type Concept = { t: string; x: string };
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -99,7 +101,7 @@ function conceptLink(target: EventTarget | null): { link: HTMLAnchorElement; id:
   if (!link || link.closest('.concept-sheet')) return null;
   const url = new URL(link.href, location.href);
   if (url.origin !== location.origin || !/\/notes\/?$/.test(url.pathname) || !url.hash) return null;
-  return { link, id: decodeURIComponent(url.hash.slice(1)) };
+  return { link, id: safeHash(url.hash) };
 }
 
 if (!/\/notes\/?$/.test(location.pathname)) {

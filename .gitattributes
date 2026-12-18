@@ -1,0 +1,10 @@
+# Texty a kód vždy s konci řádků LF, i na Windows (audit Astra K-1, 2026-12-18).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary

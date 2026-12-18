@@ -85,7 +85,11 @@ export function isChronicleInProgress(percent: number): boolean {
 
 export function readReaderDesk(): ReaderDesk {
   if (typeof window === 'undefined') return EMPTY;
-  return parse(window.localStorage.getItem(KEY));
+  try {
+    return parse(window.localStorage.getItem(KEY));
+  } catch {
+    return EMPTY;
+  }
 }
 
 export function writeReaderDesk(desk: ReaderDesk): ReaderDesk {
@@ -93,7 +97,11 @@ export function writeReaderDesk(desk: ReaderDesk): ReaderDesk {
     recent: desk.recent.slice(0, MAX_RECENT),
     chronicle: desk.chronicle,
   };
-  window.localStorage.setItem(KEY, JSON.stringify(next));
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    /* zakázané úložiště: četba se jen nezapamatuje */
+  }
   window.dispatchEvent(new Event(EVENT));
   return next;
 }

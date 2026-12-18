@@ -21,7 +21,8 @@ const redirect = { ...poeticsRedirectData(), base: `${base}/` };
 >
   <script is:inline define:vars={{ redirect }}>
     (function () {
-      var h = decodeURIComponent(location.hash.slice(1));
+      var h;
+      try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
       if (!h) return;
       var k = redirect.T[h];
       var ring = redirect.R[h] !== undefined;

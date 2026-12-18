@@ -7,10 +7,28 @@ export const LOCALE_EVENT = 'hbw:locale';
 
 export const DEFAULT_LOCALE: Locale = 'cs';
 
+/* Úložiště může být zakázané (přísné soukromí, některá vložená okna): čtení i zápis nesmí shodit
+   načtení stránky, volba pak platí jen do zavření (audit Astra K-6, 2026-12-18). */
+function storageGet(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function storageSet(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* volba se jen neuloží */
+  }
+}
+
 function readStoredLocale(): Locale {
   if (typeof window === 'undefined') return DEFAULT_LOCALE;
   if (!EN_ENABLED) return DEFAULT_LOCALE;
-  const stored = localStorage.getItem(LOCALE_STORAGE_KEY);
+  const stored = storageGet(LOCALE_STORAGE_KEY);
   if (stored === 'en' || stored === 'cs') return stored;
   return DEFAULT_LOCALE;
 }
@@ -26,7 +44,7 @@ export function getLocale(): Locale {
 export function setLocale(locale: Locale): void {
   if (locale === snapshot) return;
   snapshot = locale;
-  localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+  storageSet(LOCALE_STORAGE_KEY, locale);
   document.documentElement.lang = locale;
   window.dispatchEvent(new CustomEvent(LOCALE_EVENT, { detail: locale }));
   applyDomI18n(locale);

@@ -1,4 +1,5 @@
 ---
+import { ATLAS_TODAY } from '../lib/reveal';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeIntro from '../components/discovery/HomeIntro';
 import { worlds, chapters } from '../lib/worlds';
@@ -214,5 +215,5 @@ const seaHero = {
       if (/[?&](theme|trail)=/.test(q)) location.replace(atlasUrl + q + location.hash);
     })();
   </script>
-  <HomeIntro client:load chapters={chapterCards} worlds={homeWorlds} journeys={journeys} riddleCounts={riddleCounts()} essayImage={anatomyImage(base)} sea={seaHero} facts={facts} charting={charting} news={news} base={base.replace(/\/$/, '')} />
+  <HomeIntro client:load chapters={chapterCards} worlds={homeWorlds} journeys={journeys} riddleCounts={riddleCounts()} essayImage={anatomyImage(base)} sea={seaHero} facts={facts} charting={charting} news={news} base={base.replace(/\/$/, '')} buildDay={ATLAS_TODAY} />
 </BaseLayout>

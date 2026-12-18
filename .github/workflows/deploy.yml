@@ -31,6 +31,8 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      # bez prošlých testů se web nenasadí (audit Astra K-2, 2026-12-18)
+      - run: npm test
       - run: npm run build
         env:
           HBW_BASE: /Here-Be-Worlds/

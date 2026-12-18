@@ -743,7 +743,7 @@ export default function ChronicleReader({
                 <a
                   href={withBase(
                     import.meta.env.BASE_URL,
-                    `/contact/?tema=oprava&svet=${worldId}&misto=${variant === 'narrative' ? 'kronika' : 'faktografie'}`,
+                    `/contact/?tema=oprava&svet=${worldId}&misto=${variant === 'narrative' ? 'kronika' : 'faktografie'}${edited ? `&verze=${encodeURIComponent(edited)}` : ''}`,
                   )}
                 >
                   {uiT('world.reportErrorLink', locale)}

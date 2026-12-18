@@ -27,14 +27,18 @@ export default function ContactPage({ base, worldNames }: Props) {
   const [topic, setTopic] = useState<Topic>('fact');
   const [world, setWorld] = useState<string>('');
   const [place, setPlace] = useState<string>('');
+  const [version, setVersion] = useState<string>('');
+  // formulář jde odeslat až s obsluhou: bez skriptu by prohlížeč poslal zprávu do adresy stránky (audit Astra O-101)
+  const [ready, setReady] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>('idle');
   const [sentTo, setSentTo] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
   const sentRef = useRef<HTMLHeadingElement>(null);
 
-  // odkaz z kroniky nebo Faktografie: ?tema=oprava&svet=<id>&misto=kronika|faktografie
+  // odkaz z kroniky nebo Faktografie: ?tema=oprava&svet=<id>&misto=kronika|faktografie&verze=<datum úpravy>
   useEffect(() => {
+    setReady(true);
     const q = new URLSearchParams(location.search);
     const t = TOPICS.find((x) => x.slug === q.get('tema'));
     if (t) setTopic(t.id);
@@ -42,6 +46,8 @@ export default function ContactPage({ base, worldNames }: Props) {
     if (worldNames[w]) setWorld(w);
     const m = q.get('misto');
     if (m === 'kronika' || m === 'faktografie') setPlace(m);
+    const v = (q.get('verze') ?? '').slice(0, 40);
+    if (v && /^[\p{L}\d .]+$/u.test(v)) setVersion(v);
   }, [worldNames]);
 
   useEffect(() => {
@@ -50,7 +56,8 @@ export default function ContactPage({ base, worldNames }: Props) {
 
   const current = TOPICS.find((x) => x.id === topic)!;
   const worldName = world ? worldNames[world]?.[locale] ?? worldNames[world]?.cs : '';
-  const placeLabel = place === 'kronika' ? tr('placeChronicle') : place === 'faktografie' ? tr('placeAppendices') : '';
+  const placeName = place === 'kronika' ? tr('placeChronicle') : place === 'faktografie' ? tr('placeAppendices') : '';
+  const placeLabel = placeName && version ? `${placeName}, ${tr('placeVersion').replace('{date}', version)}` : placeName;
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -78,10 +85,18 @@ export default function ContactPage({ base, worldNames }: Props) {
       data.delete('topicChoice');
       setStatus('sending');
       try {
-        const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        // úspěch jen s výslovným potvrzením služby; jinak text zůstane a čtenář může zkusit znovu (audit Astra O-103)
+        const abort = new AbortController();
+        const timer = window.setTimeout(() => abort.abort(), 20000);
+        const res = await fetch(CONTACT_ENDPOINT, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+          signal: abort.signal,
+        }).finally(() => window.clearTimeout(timer));
         if (!res.ok) throw new Error(String(res.status));
         const body = (await res.json().catch(() => null)) as { success?: boolean } | null;
-        if (body && body.success === false) throw new Error('rejected');
+        if (body?.success !== true) throw new Error('rejected');
       } catch {
         setStatus('error');
         return;
@@ -97,6 +112,7 @@ export default function ContactPage({ base, worldNames }: Props) {
     setErrors({});
     setWorld('');
     setPlace('');
+    setVersion('');
   };
 
   const label = (text: string, required?: boolean) => (
@@ -127,7 +143,7 @@ export default function ContactPage({ base, worldNames }: Props) {
               </button>
             </div>
           ) : (
-            <form ref={formRef} className="contact-form" onSubmit={onSubmit} noValidate>
+            <form ref={formRef} className="contact-form" method="post" onSubmit={onSubmit} noValidate>
               {/* Past na roboty (Web3Forms botcheck): člověk políčko nevidí, robot ho zaškrtne a zprávu služba zahodí. */}
               <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
               <div className="contact-form__row">
@@ -185,6 +201,7 @@ export default function ContactPage({ base, worldNames }: Props) {
                     onClick={() => {
                       setWorld('');
                       setPlace('');
+                      setVersion('');
                     }}
                   >
                     ×
@@ -216,7 +233,7 @@ export default function ContactPage({ base, worldNames }: Props) {
                 </p>
               )}
               <div className="contact-form__foot">
-                <button className="contact-form__submit" type="submit" disabled={!CONTACT_LIVE || status === 'sending'}>
+                <button className="contact-form__submit" type="submit" disabled={!ready || !CONTACT_LIVE || status === 'sending'}>
                   {status === 'sending' ? tr('sending') : tr('submit')}
                 </button>
                 <p className="contact-form__privacy">{tr('privacy')}</p>

@@ -1758,7 +1758,8 @@ html:not([data-theme='dark']) .ee__night {
   color: var(--color-ink);
 }
 html:not([data-theme='dark']) .ee__night-label {
-  color: var(--color-gold-ink);
+  /* štítek leží na tónu stolu Moře, ne na papíře: tmavší zlato kvůli kontrastu (audit Astra P-101) */
+  color: color-mix(in srgb, var(--color-gold-ink) 70%, var(--color-ink));
 }
 html:not([data-theme='dark']) .ee__night-name {
   color: var(--color-ink);

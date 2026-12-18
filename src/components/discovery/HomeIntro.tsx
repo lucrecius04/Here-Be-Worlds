@@ -67,6 +67,8 @@ type Props = {
   /** Tři poslední novinky atlasu (světy, putování, eseje). */
   news?: HomeNewsItem[];
   base: string;
+  /** Den sestavení (YYYY-MM-DD, pražské datum), aby denní obsah byl správně už v HTML. */
+  buildDay?: string;
 };
 
 
@@ -109,9 +111,14 @@ function routeVars(
 }
 
 
-export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, sea, facts = {}, charting, news, base }: Props) {
+export default function HomeIntro({ chapters, worlds = [], journeys = [], riddleCounts = {}, essayImage, sea, facts = {}, charting, news, base, buildDay }: Props) {
   const locale = useLocale();
-  const [today, setToday] = useState<Date | null>(null);
+  /* Dnešek: web se sestavuje každé ráno, takže Putování dne, Svět dne a hádanka jsou správně už v HTML
+     (audit Astra T-3 a K-24, 2026-12-18); prohlížeč pak dnešek jen ověří podle svého data. */
+  const [today, setToday] = useState<Date | null>(() => {
+    const m = buildDay?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : null;
+  });
   const [litGroup, setLitGroup] = useState<string | null>(null);
   const [phase, setPhase] = useState(0);
   // Putování, jehož trasa je právě nakreslená přes oblohu (najetí na jeho název pod oblohou).
@@ -136,7 +143,7 @@ export default function HomeIntro({ chapters, worlds = [], journeys = [], riddle
 
   useEffect(() => {
     const now = new Date();
-    setToday(now);
+    setToday((prev) => (prev && prev.toDateString() === now.toDateString() ? prev : now));
     const daily = new Set(dailyTrails(dayNumber(now)).map((tr) => tr.id));
     const pool = TRAILS.filter((tr) => !daily.has(tr.id)).map((tr) => tr.id);
     for (let i = pool.length - 1; i > 0; i -= 1) {

@@ -6,7 +6,7 @@ import { formatChronicleMarkdown } from './chronicle-format';
 import { matchTimeline, splitRow, timelineTables } from './timeline-axis';
 import { TIMELINE_ROWS, refIndex, timelineMeta } from './timeline-axis-data';
 
-const chronicle = (slug: string) => readFileSync(`content/chronicles/${slug}.md`, 'utf8');
+const chronicle = (slug: string) => readFileSync(`content/chronicles/${slug}.md`, 'utf8').replace(/\r\n?/g, '\n');
 // každý svět s Hlubinou času (i čekající na odkrytí), bez vzorových šablon
 const charted = worlds.filter((w) => DEEP_TIME[w.id] && !w.id.startsWith('vzorek'));
 

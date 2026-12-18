@@ -17,6 +17,7 @@ import { EssayNoteRef } from './EssayNotes';
 import '../../styles/essay.css';
 import '../../styles/notes.css';
 import '../../styles/sources.css';
+import { safeHash } from '../../lib/safe-hash';
 
 type Matrix = {
   cols: { id: string; label: string; trails: { slug: string; title: string }[] }[];
@@ -95,7 +96,7 @@ export default function SourcesPage({ base, title, kicker, areas, intro, method,
   // příchod z odkazu (marginálie eseje, rejstřík, lupa): heslo se rozbalí
   useEffect(() => {
     const onHash = () => {
-      const id = decodeURIComponent(location.hash.slice(1));
+      const id = safeHash(location.hash);
       if (id) setOpen((cur) => (isPhone() ? new Set([id]) : new Set(cur).add(id)));
     };
     onHash();

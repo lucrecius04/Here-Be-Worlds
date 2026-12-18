@@ -5,6 +5,7 @@ import { uiT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale-store';
 import { matchesQuery, normText, type AppendixSection, type IndexEntry, type IndexKind, type IndexTableData } from '../../lib/appendix-index';
 import { zPrep } from '../../lib/cz-prep';
+import { safeHash } from '../../lib/safe-hash';
 
 /* ---------- hledání v rejstříku: dotaz a počty shod pro oddíly ---------- */
 
@@ -358,7 +359,7 @@ export function IndexTable({ data }: { data: IndexTableData }) {
   const listRef = useRef<HTMLElement | null>(null);
   const [all, setAll] = useState(() => {
     if (typeof window === 'undefined') return false;
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    const id = safeHash(window.location.hash);
     const at = id ? data.entries.findIndex((e) => e.id === id) : -1;
     return at >= PHONE_FIRST;
   });
