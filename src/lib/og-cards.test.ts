@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { chapters, scheduledWorlds, worlds } from './worlds';
 import { ALL_TRAILS, TRAIL_SLUGS } from './trails';
 import chart from '../../data/meta/sea-chart.json';
+import { THEMES, themePageSlug } from './themes';
 
 // Karty pro sdílení se negenerují při buildu, ale skriptem `npm run og` a commitují se.
 // Tento test hlídá, aby nový publikovaný svět nezůstal bez karty. Světy, které čekají na odkrytí (publishAt),
@@ -38,6 +39,15 @@ describe('karty pro sdílení (public/og)', () => {
     );
     expect(missing).toEqual([]);
     expect(existsSync(join(process.cwd(), 'public/og/putovani.jpg'))).toBe(true);
+  });
+
+  it('stránky pohledů mají vlastní kartu – po změně dat spusť `npm run og -- temata hlubina-casu galerie-triad mapa-souradnic vysvetlivky`', () => {
+    for (const f of ['temata', 'hlubina-casu', 'galerie-triad', 'mapa-souradnic', 'vysvetlivky', 'anatomie-herniho-lore', 'kontakt'])
+      expect(existsSync(join(process.cwd(), 'public/og', `${f}.jpg`)), f).toBe(true);
+    const missing = THEMES.filter((th) => shown.some((w) => w.themes.includes(th.slug)))
+      .map((th) => themePageSlug(th.slug))
+      .filter((slug) => !existsSync(join(process.cwd(), 'public/og/temata', `${slug}.jpg`)));
+    expect(missing).toEqual([]);
   });
 
   it('každý ostrov na Moři světů má kartu – po přidání světa nebo přepočtu mapy spusť `npm run og -- ostrovy`', () => {

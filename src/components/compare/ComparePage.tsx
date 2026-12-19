@@ -144,6 +144,16 @@ const PILLAR_ANCHOR: Record<PillarKey, string> = {
   narration: 'cmp-poetika',
 };
 
+/** Kotva jednotlivého vlákna (`/srovnani/?w=a,b#vlakno-triada`, Astra 2026-12-19): odkaz otevře srovnání přímo na vlákně. */
+const THREAD_ANCHOR: Record<PillarKey, string> = {
+  archetype: 'vlakno-archetyp',
+  axes: 'vlakno-souradnice',
+  character: 'vlakno-charakter',
+  themes: 'vlakno-temata',
+  triad: 'vlakno-triada',
+  narration: 'vlakno-poetika',
+};
+
 function hueStyle(index: number): CSSProperties {
   return { '--slot-hue': slotHue(index) } as CSSProperties;
 }
@@ -353,6 +363,30 @@ function Threads({
   const ctx = evidenceCtx(locale, chapterById, themeLabels, kinLabels);
   /* rozbalený důkaz: klepnutí na „+N“ ukáže zbytek přímo ve vlákně (na dotyku jediná cesta, myš má i popisek) */
   const [opened, setOpened] = useState<Set<string>>(() => new Set());
+  /* vlákno z kotvy v adrese: srovnání se kreslí až v prohlížeči, proto na vlákno sjede až po vykreslení a krátce ho podbarví */
+  const [target, setTarget] = useState<string | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (!Object.values(THREAD_ANCHOR).includes(hash)) return undefined;
+    const node = document.getElementById(hash);
+    if (!node) return undefined;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    node.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    setTarget(hash);
+    const timer = window.setTimeout(() => setTarget(null), 2600);
+    return () => window.clearTimeout(timer);
+  }, []);
+  const copyLink = async (anchor: string) => {
+    const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${anchor}`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      window.history.replaceState(window.history.state, '', `#${anchor}`);
+    }
+    setCopied(anchor);
+    window.setTimeout(() => setCopied((c) => (c === anchor ? null : c)), 1800);
+  };
   const group = (half: KinHalf) => PILLARS.filter((pillar) => pillar.half === half);
   let order = 0;
   return (
@@ -375,7 +409,8 @@ function Threads({
             return (
               <a
                 key={pillar.key}
-                className={`cmp-thread is-${strength.toLowerCase()}${at === 0 ? ' has-ends' : ''}`}
+                id={THREAD_ANCHOR[pillar.key]}
+                className={`cmp-thread is-${strength.toLowerCase()}${at === 0 ? ' has-ends' : ''}${target === THREAD_ANCHOR[pillar.key] ? ' is-target' : ''}`}
                 href={`#${PILLAR_ANCHOR[pillar.key]}`}
                 style={{ '--i': index } as CSSProperties}
               >
@@ -385,6 +420,28 @@ function Threads({
                     {pillar.key === 'triad' ? <span className="cmp-thread__gloss"> {uiT('compare.pillarTriadGloss', locale)}</span> : null}
                   </span>
                   <span className="cmp-thread__strength">{uiT(`compare.strength${strength}`, locale)}</span>
+                  {/* odkaz na toto vlákno (zkopíruje adresu s kotvou); jen myší, při najetí na vlákno */}
+                  <span
+                    className={`cmp-thread__link${copied === THREAD_ANCHOR[pillar.key] ? ' is-done' : ''}`}
+                    role="button"
+                    tabIndex={0}
+                    title={uiT('compare.threadLink', locale)}
+                    aria-label={uiT('compare.threadLink', locale)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      void copyLink(THREAD_ANCHOR[pillar.key]);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        void copyLink(THREAD_ANCHOR[pillar.key]);
+                      }
+                    }}
+                  >
+                    {copied === THREAD_ANCHOR[pillar.key] ? uiT('compare.threadLinkDone', locale) : uiT('compare.threadLinkShort', locale)}
+                  </span>
                 </span>
                 <span className="cmp-thread__line">
                   {/* jména světů stojí na koncích prvního vlákna každé trojice (dřív samostatný řádek) */}

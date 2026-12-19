@@ -5,6 +5,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AtlasOnward from '../components/i18n/AtlasOnward';
 import { withBase } from '../lib/base-url';
 import { ShipMark } from '../components/i18n/ShipMark';
+import HeroFind from '../components/discovery/HeroFind';
+
+/* příklady nápověd v poli hledání (stejné jako na titulní straně) */
+const examples = ['Zaklínač', 'pomsta', 'Fallout', 'nesmrtelnost', 'Mass Effect', 'Rapture'];
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -23,12 +27,15 @@ const base = import.meta.env.BASE_URL;
       <p class="doc-kicker">Chyba 404</p>
       <h1 class="doc-title">Tady mapa končí</h1>
       <p class="doc-lead">
-        Stránka, kterou hledáš, na mapě atlasu není. Možná se přestěhovala, nebo je v adrese překlep.
+        Stránka, kterou hledáš, na mapě atlasu není. Možná se přestěhovala, nebo je v adrese překlep. Zkus ji najít:
       </p>
+      <!-- pole hledání přímo na stránce (Fable O-6, 2026-12-19); slovo z neznámé adresy se do něj předvyplní -->
+      <div class="nf-find">
+        <HeroFind client:load locale="cs" examples={examples} base={base} seedFromPath />
+      </div>
     </header>
     <p class="nf-help">
-      Zkus <a href={withBase(base, '/atlas/')}>atlas světů</a>, nebo hledání: lupa nahoře v hlavičce<span class="nf-key">, nebo klávesa
-      <kbd>/</kbd></span>. Na <a href={withBase(base, '/')}>titulní straně</a> začíná všechno znovu.
+      Nebo začni na <a href={withBase(base, '/')}>titulní straně</a> či v <a href={withBase(base, '/atlas/')}>atlasu světů</a>.
     </p>
   </article>
   <AtlasOnward
@@ -44,11 +51,16 @@ const base = import.meta.env.BASE_URL;
 </BaseLayout>
 
 <style>
-  /* klávesa / nemá na dotykovém displeji smysl (dávka 1 Gemini) */
-  @media (hover: none), (max-width: 720px) {
-    .nf-key {
-      display: none;
-    }
+  .nf-find {
+    position: relative;
+    z-index: 2;
+    max-width: 30rem;
+    margin-top: 1.6rem;
+  }
+
+  .nf-find :global(.hp-find__input),
+  .nf-find :global(.hp-find__hint) {
+    font-size: 1.2rem;
   }
 
   .nf-head {
@@ -58,7 +70,7 @@ const base = import.meta.env.BASE_URL;
   .nf-sea {
     position: absolute;
     right: 0;
-    bottom: 1.5rem;
+    top: 3rem;
     width: 15rem;
     pointer-events: none;
   }
@@ -106,11 +118,5 @@ const base = import.meta.env.BASE_URL;
     font-size: 1.125rem;
     line-height: 1.55;
     color: var(--color-ink-muted);
-  }
-
-  .nf-help kbd {
-    padding: 0.05rem 0.35rem;
-    border: 1px solid var(--color-line);
-    font: 0.875rem var(--font-mono);
   }
 </style>

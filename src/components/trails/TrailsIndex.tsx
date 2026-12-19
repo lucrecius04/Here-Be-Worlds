@@ -268,6 +268,8 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
       <header className="atlas-page__head page-band is-night">
         <h1 className="atlas-page__title display">{uiT('trailsPage.title', locale)}</h1>
         <p className="atlas-page__lead">{uiT('trailsPage.lead', locale)}</p>
+        {/* co je putování a čím se liší Číst a Proplout (Fable P-1, P-2; 2026-12-19) */}
+        <p className="atlas-page__lead trails-page__how">{uiT('trailsPage.how', locale)}</p>
       </header>
 
       {/* Putování dne: stejná trojice jako na titulní straně, vstup do rejstříku (dávka B, 2026-12-09) */}

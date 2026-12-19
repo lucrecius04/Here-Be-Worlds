@@ -34,7 +34,37 @@ function Highlight({ text, query }: { text: string; query: string }) {
 
 type Hit = { entry: SearchEntry; group: string; first: boolean };
 
-export default function HeroFind({ locale, examples, base }: { locale: Locale; examples: string[]; base: string }) {
+/** Části adresy, které o hledaném nic neřeknou (stránka 404 hledá podle zbytku adresy). */
+const PATH_NOISE = new Set(['svety', 'worlds', 'kronika', 'faktografie', 'anatomie-vypraveni', 'temata', 'putovani', 'archetypy', 'chapters', 'navrh', 'en', 'index.html']);
+
+/** Slovo z adresy, kterou web nezná (/svety/zaklinacc/ → „zaklinacc“), nebo prázdný řetězec. */
+function wordFromPath(base: string): string {
+  const b = base.replace(/\/$/, '');
+  let path = window.location.pathname;
+  if (b && path.startsWith(b)) path = path.slice(b.length);
+  const parts = path.split('/').filter((x) => x && !PATH_NOISE.has(x.toLowerCase()));
+  let word = parts.at(-1) ?? '';
+  try {
+    word = decodeURIComponent(word);
+  } catch {
+    return '';
+  }
+  word = word.replace(/\.html?$/i, '').replace(/[-_+.]+/g, ' ').trim();
+  return word.length >= 3 && word.length <= 60 ? word : '';
+}
+
+export default function HeroFind({
+  locale,
+  examples,
+  base,
+  seedFromPath = false,
+}: {
+  locale: Locale;
+  examples: string[];
+  base: string;
+  /** Stránka 404: předvyplní pole slovem z neznámé adresy a rovnou ukáže, co se k němu našlo. */
+  seedFromPath?: boolean;
+}) {
   const [value, setValue] = useState('');
   const [data, setData] = useState<LoadedIndex | null>(null);
   const [open, setOpen] = useState(false);
@@ -53,6 +83,21 @@ export default function HeroFind({ locale, examples, base }: { locale: Locale; e
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     setStill(reduce.matches || examples.length === 0);
   }, [examples.length]);
+
+  useEffect(() => {
+    if (!seedFromPath) return;
+    const word = wordFromPath(base);
+    if (!word) return;
+    loadSiteIndex(base)
+      .then((loaded) => {
+        setData(loaded);
+        // předvyplní se jen slovo, ke kterému rejstřík něco najde; náhodná adresa nechá pole prázdné
+        if (!searchSite(loaded.index, word).some((g) => g.items.length > 0)) return;
+        setValue(word);
+        setOpen(true);
+      })
+      .catch(() => undefined);
+  }, [seedFromPath, base]);
 
   const prefetch = () => {
     if (data) return;

@@ -1820,3 +1820,20 @@ html body .trails-row .trails-row__sea {
     padding-top: 0.2rem;
   }
 }
+
+/* Loď u odkazu Proplout pod mapou plaveb: pravidlo pro mapu (.tsea__map svg, celá šířka a maska) ji
+   roztahovalo na velkou černou loď přes pravý dolní roh (Fable P-4, Astra; oprava 2026-12-19). */
+.tsea__map .ship-mark {
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* druhá věta úvodu: co je putování, Číst a Proplout (2026-12-19) */
+.atlas-page__lead.trails-page__how {
+  margin-top: 0.6rem;
+  font-size: 1.125rem;
+  font-style: italic;
+}

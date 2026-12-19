@@ -91,6 +91,8 @@ const hues = Object.fromEntries(chapters.map((c) => [c.id, c.accent]));
 <BaseLayout
   title="Vysvětlivky — Here Be Worlds"
   description="Co znamenají pojmy, značky a stupnice atlasu Here Be Worlds: souřadnice, triáda, charakter světa, Hlubina času, poetika, příbuznost a Moře světů."
+  ogImage="/og/vysvetlivky.jpg"
+  ogImageAlt="Vysvětlivky – legenda atlasu Here Be Worlds"
 >
   <NotesPage client:load base={base} rings={rings} values={values} typeGroups={typeGroups} index={index} hues={hues} />
   <AtlasOnward

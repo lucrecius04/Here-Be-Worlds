@@ -35,10 +35,10 @@ Stavy: **hotovo** · **otevřené (ověřeno 2026-12-18)** · **neověřeno, nej
 | S-11 | Pruh „Mezi všemi světy“ tvoří 42 teček o průměru zhruba 6 až 14 px. Každá je odkaz do Srovnání a zastávka tabulátoru. | otevřené (ověřeno 2026-12-18) | 42 zastávek tabulátoru v řadě Mezi všemi světy |
 | S-12 | Tisk Charakteru světa má dvě strany. Druhá obsahuje jen tři jména příbuzných, oddíly od Čím je svět charakteristický po Putování chybí. | hotovo | list A4 na jednu stranu u všech 43 světů |
 | S-13 | Nadpis Příbuzenstvo je ve stromu nadpisů dvakrát za sebou (pás i oddíl). | hotovo |  |
-| P-1 | Putování se dá „Číst“ jako esej a „Proplout“ po Moři světů. Nikde není řečeno, čím se ty dvě cesty liší. | neověřeno, nejspíš otevřené |  |
-| P-2 | Esej nevysvětlí, co je putování. Nadřádek „Putování atlasem“ je odkaz na rejstřík. | neověřeno, nejspíš otevřené |  |
+| P-1 | Putování se dá „Číst“ jako esej a „Proplout“ po Moři světů. Nikde není řečeno, čím se ty dvě cesty liší. | hotovo 2026-12-19 | druhá věta úvodu stránky Putování říká, čím se liší Číst a Proplout |
+| P-2 | Esej nevysvětlí, co je putování. Nadřádek „Putování atlasem“ je odkaz na rejstřík. | částečně 2026-12-19 | co je putování říká úvod rejstříku; esej sama ne |
 | P-3 | 23 obrázkových odkazů v rejstříku nemá přístupné jméno. | otevřené (ověřeno 2026-12-18) | 23 odkazů bez přístupného jména (obrázky mají záměrně prázdný alt, chybí jméno odkazu) |
-| P-4 | V mapě „Plavby po Moři světů“ na rejstříku je v pravém dolním rohu velký znak lodi (odhadem 150 px). | neověřeno, nejspíš otevřené |  |
+| P-4 | V mapě „Plavby po Moři světů“ na rejstříku je v pravém dolním rohu velký znak lodi (odhadem 150 px). | hotovo 2026-12-19 | chyba stylu: loď u odkazu Proplout zdědila pravidlo mapy, má zase velikost písma |
 | M-1 | Deset pohledů má obrazná jména (Moc, Řád, Počasí, Vody, Kompas, Proudy, Vraky, Tajemství, Příšery). Co který ukazuje, se čtenář dozví až po kliknutí z legendy („Počasí · vyhlídka“). | hotovo | drobné věcné slovo pod jménem pohledu |
 | M-2 | Legenda je ve výchozím pohledu Ostrovy sbalená do tlačítka v rohu. | rozhodnuto majitelem, nechat | legenda začíná sbalená (rozhodnutí B32) |
 | M-3 | Při 1440 × 900 zabere úvodní pás a lišta pohledů horních 450 px a z mapy je vidět polovina. | hotovo | krátký pás Moře, mapa začíná výš |
@@ -62,7 +62,7 @@ Stavy: **hotovo** · **otevřené (ověřeno 2026-12-18)** · **neověřeno, nej
 | G-3 | 54 obrázkových odkazů nemá přístupné jméno. | otevřené (ověřeno 2026-12-18) | 54 odkazů bez přístupného jména |
 | PO-1 | Stránka má 25,8 obrazovky při 1440 px, 33 při 1024 px a 19,7 při 390 px. | hotovo | 2026-12-18 rozděleno na rozcestník a šest stránek kruhů |
 | PO-2 | Popisek filtru vyčnívá vlevo za okraj (začíná na −59 px) a stránka je široká 1083 px. | hotovo |  |
-| PO-3 | Filtr se jmenuje „Zvýraznit režim“. Slovo režim ve Vysvětlivkách není, jsou tam jen jeho hodnoty (Leží ve světě, Předvede ho hra, Vzniká až hraním). | otevřené (ověřeno 2026-12-18) | filtr se dál jmenuje „Zvýraznit režim“ |
+| PO-3 | Filtr se jmenuje „Zvýraznit režim“. Slovo režim ve Vysvětlivkách není, jsou tam jen jeho hodnoty (Leží ve světě, Předvede ho hra, Vzniká až hraním). | hotovo 2026-12-19 | heslo Režim nástroje ve Vysvětlivkách (#rezim) |
 | MS-1 | Název Mapa souřadnic slibuje mapu. Stránka je sada bodových grafů a tabulka profilů. Skutečná mapa je Moře světů. | rozhodnuto majitelem, nechat | název zatím zůstává (ve hře Souřadnice světů) |
 | MS-2 | Po načtení poposkočí řádek výběru světů (posun rozvržení 0,12, v jednom měření 0,39). | otevřené (ověřeno 2026-12-18) | posun rozvržení 0,39 při 1440 px |
 | MS-3 | Světy jsou čtverečky 10 až 12 px, na stránce je jich přes 300 jako samostatné cíle. | neověřeno, nejspíš otevřené |  |
@@ -71,7 +71,7 @@ Stavy: **hotovo** · **otevřené (ověřeno 2026-12-18)** · **neověřeno, nej
 | O-3 | Vysvětlivky mají 15 obrazovek při 1440 px a 25 při 390 px. Čtenář se k nim dostane odkazy „Co je triáda?“, ale vysvětlení není v místě, kde pojem potká. | hotovo | lístky pojmů na místě |
 | O-4 | Anatomie herního lore má 25 obrazovek při 1440 px a 37 při 390 px. 43 odkazů v ní nemá přístupné jméno. | otevřené (ověřeno 2026-12-18) | 43 odkazů bez přístupného jména |
 | O-5 | Teoretické zázemí má na počítači 12 500 slov na jedné stránce (27 obrazovek). Na telefonu jsou hesla zkrácená na 3 300 viditelných slov, stránka má ale pořád 27 obrazovek (upřesněno ve druhém kole, viz 10.11). | hotovo | 2026-12-18 rozděleno na rozcestník a devět stránek oblastí |
-| O-6 | Stránka 404 radí použít lupu v hlavičce, ale sama pole hledání nemá. | otevřené (ověřeno 2026-12-18) | 404 dál bez vlastního pole hledání |
+| O-6 | Stránka 404 radí použít lupu v hlavičce, ale sama pole hledání nemá. | hotovo 2026-12-19 | pole hledání na 404, předvyplní slovo z adresy |
 | O-7 | Sedm stránek „Vzorek · Fantasy“ až „Vzorek · Metafyzické světy“ (/worlds/vzorek-…/) je veřejně dostupných a nemají zákaz indexování. | hotovo |  |
 | O-8 | Odkaz „Kraje na Moři světů“ v mapě na O atlasu je bezpatkový s obyčejným podtržením. | neověřeno, nejspíš otevřené |  |
 | X-1 | Přepínač EN v hlavičce už funguje a přepíná jazyk na stejné adrese. Anglicky je rozhraní a krátké texty, česky zůstávají kroniky, eseje a titulek stránky. Anglická jádra jsou starší verze než česká (Dark Souls: „A world where … | hotovo | přepínač skrytý (`EN_ENABLED = false`) |
@@ -83,7 +83,7 @@ Stavy: **hotovo** · **otevřené (ověřeno 2026-12-18)** · **neověřeno, nej
 | X-7 | Opraveno ve druhém kole (10.0). Stupnice v CSS je čistá: do 19 px jen celé pixely. Výjimkou je devět míst s textem 10 až 11 px a dvě velikosti mimo stupnici (14,52 a 14,62 px). Základní text má podle stránky 15, 16, 17 nebo 18 … | hotovo |  |
 | X-8 | Písma se načítají z Google Fonts, pět rodin: Brygada 1918, Source Serif 4, Public Sans, IBM Plex Mono a Cinzel Decorative. | hotovo | písma z @fontsource |
 | X-9 | Obsah po načtení poposkočí na Mapě souřadnic, v Atlasu a ve Vysvětlivkách (posun rozvržení 0,07 až 0,12). Denní prvky se přepíšou až skriptem (T-3), záložka světa také (S-3). | otevřené (ověřeno 2026-12-18) | Mapa souřadnic 0,39; atlas a Vysvětlivky dnes 0,00 |
-| X-10 | Sdílecí karty jsou čistě typografické a bez kresby. Osm stránek (Témata, Hlubina času, Galerie triád, Mapa souřadnic, Vysvětlivky, Anatomie, Kontakt, stránky témat) sdílí obecnou kartu webu. | neověřeno, nejspíš otevřené |  |
+| X-10 | Sdílecí karty jsou čistě typografické a bez kresby. Osm stránek (Témata, Hlubina času, Galerie triád, Mapa souřadnic, Vysvětlivky, Anatomie, Kontakt, stránky témat) sdílí obecnou kartu webu. | hotovo 2026-12-19 | vlastní karty všech osmi (u témat 20 karet) |
 | X-12 | V tmavém motivu mají kresby kolem sebe viditelný světlejší obdélníkový závoj. Přepínač vzhledu se na stránkách Kontakt a 404 ve stromu stránky hlásil jako stisknutý, i když stránka byla světlá. | neověřeno, nejspíš otevřené |  |
 | N-1 | Tři vstupy podle čtenáře hned pod úvodem titulní strany, jako tři řádky textu s knižními odkazy: „Znáš hry: najdi svůj svět a jeho příbuzné. Hry neznáš: začni putováním. Máš pět minut: svět dne a hádanka.“ | hotovo | částečně: „Hry neznáš? Začni putováním“ v úvodu |
 | N-2 | Pojem vysvětlený na okraji. První výskyt pojmu na stránce (triáda, přesah, paměť světa) dostane tečkované podtržení a po kliknutí krátkou poznámku na okraji, stejnou formou jako hesla v kronice. Text se bere z Vysvětlivek. | hotovo | lístky pojmů (zkouška schválená) |

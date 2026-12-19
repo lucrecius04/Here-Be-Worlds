@@ -12,7 +12,7 @@ const worldNames = Object.fromEntries(
 import AtlasOnward from '../../components/i18n/AtlasOnward';
 ---
 
-<BaseLayout title="Kontakt — Here Be Worlds" description={uiT('contact.description', 'cs')}>
+<BaseLayout title="Kontakt — Here Be Worlds" description={uiT('contact.description', 'cs')} ogImage="/og/kontakt.jpg" ogImageAlt="Kontakt – napiš autorovi atlasu Here Be Worlds">
   <ContactPage client:load base={base} worldNames={worldNames} />
   <AtlasOnward
     client:load

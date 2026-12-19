@@ -526,11 +526,13 @@ export const NOTE_SECTIONS: NoteSection[] = [
           },
           {
             id: 'rezim',
-            term: { cs: 'Leží ve světě, Předvede ho hra', en: 'Lies in the world, The game shows it' },
+            /* heslo pod slovem, které nese filtr Poetiky „Zvýraznit režim“ (Fable PO-3, 2026-12-19); dřív jen „Leží ve světě, Předvede ho hra“ */
+            term: { cs: 'Režim nástroje', en: 'Mode of a tool' },
+            sub: { cs: 'Leží ve světě, Předvede ho hra, Vzniká až hraním', en: 'Lies in the world, The game shows it, Arises in play' },
             mark: 'modes',
             help: {
-              cs: 'Kdo rozhoduje, kdy se s nástrojem setkáš. Leží ve světě: deník, popisek nebo stopa, na kterou narazíš, když se vydáš tím směrem. Předvede ho hra: rozhovor, scénu nebo hudbu ti hra ukáže sama.',
-              en: 'Who decides when you meet a tool. Lies in the world: a diary, a description or a trace you find when you go that way. The game shows it: the game itself shows you a conversation, a scene or music.',
+              cs: 'Kdo rozhoduje, kdy se s nástrojem setkáš: ty, nebo hra. Leží ve světě: deník, popisek nebo stopa, na kterou narazíš, když se vydáš tím směrem. Předvede ho hra: rozhovor, scénu nebo hudbu ti hra ukáže sama. Třetí režim, Vzniká až hraním, má vlastní heslo.',
+              en: 'Who decides when you meet a tool: you, or the game. Lies in the world: a diary, a description or a trace you find when you go that way. The game shows it: the game itself shows you a conversation, a scene or music. The third mode, Arises in play, has its own entry.',
             },
           },
           {

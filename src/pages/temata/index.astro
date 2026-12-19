@@ -14,6 +14,8 @@ import AtlasOnward from '../../components/i18n/AtlasOnward';
 <BaseLayout
   title="Témata · Here Be Worlds"
   description={`${themes.length} témat, ke kterým se herní světy vracejí: bohové, vina a vykoupení, smrt a nesmrtelnost, cyklické dějiny… Ke každému světy, putování a podoba tématu.`}
+  ogImage="/og/temata.jpg"
+  ogImageAlt="Témata herních světů a místa, kde se potkávají"
 >
   <ThemesIndex client:load base={base} themes={themes} matrix={matrix} together={together} chapters={chapters} dayIndex={dayIndex} />
   <AtlasOnward

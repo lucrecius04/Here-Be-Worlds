@@ -9,6 +9,10 @@
  *   public/og/archetypy/<id>.jpg  karta archetypu (noční, název a teze, kraj na Moři světů)
  *   public/og/poetika.jpg         karta Poetiky světů (noční, půlkruh šesti kruhů s nástroji v barvách archetypů)
  *   public/og/putovani.jpg        karta rejstříku putování (papír, čtyři kresby jako tabule atlasu)
+ *   public/og/temata.jpg          rejstřík témat (papír, trojúhelník, kde se témata potkávají)
+ *   public/og/temata/<slug>.jpg   karta každého tématu (noc, ostrovy světů s tématem a zlatý proud)
+ *   public/og/hlubina-casu.jpg, galerie-triad.jpg, mapa-souradnic.jpg, vysvetlivky.jpg,
+ *   anatomie-herniho-lore.jpg, kontakt.jpg   karty pohledů a stránek (2026-12-19, `npm run og -- <jméno>`)
  *   public/og/putovani/<slug>.jpg karta každého putování: kresba (když je v READY), název, otázka eseje
  *                                 a trasa světů jako na titulní straně; bez kresby čistě typografická
  *
@@ -777,6 +781,314 @@ ${parts.map((p) => p.squares + p.label).join('')}
 </div></div>`;
 }
 
+/* --- stránky bez vlastní karty (dávka A po auditech, 2026-12-19; Fable X-10) ---------------------- */
+
+const plural = (n, one, few, many) => `${n} ${n === 1 ? one : n >= 2 && n <= 4 ? few : many}`;
+const nightBrand = (size = 34) =>
+  `<div style="display:flex;align-items:center;gap:16px">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', Math.round(size * 1.35))}<span class="word" style="font-size:${size}px;color:#F4F1EA">Here <em>Be</em> Worlds</span></div>`;
+const paperFoot = (left, right = 'Atlas herních světů') =>
+  `<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #D6D1C8;display:flex;justify-content:space-between;font-size:19px;color:#57534D"><span>${esc(left)}</span><span>${esc(right)}</span></p>`;
+const nightFoot = (left, right = 'Atlas herních světů') =>
+  `<p class="mono" style="position:absolute;left:80px;right:80px;bottom:44px;margin:0;padding-top:14px;border-top:1px solid #1C2540;display:flex;justify-content:space-between;font-size:19px;color:#8E97AD"><span>${esc(left)}</span><span>${esc(right)}</span></p>`;
+/** Levý sloupec papírové karty: popisek, nadpis a věta. */
+const paperHead = (kicker, title, line, { top = 168, width = 440, size = 80 } = {}) =>
+  `<div style="position:absolute;left:80px;top:56px">${brand()}</div>
+<div style="position:absolute;left:80px;top:${top}px;width:${width}px">
+${kicker ? `<p class="mono" style="margin:0;font-size:22px;color:#57534D">${esc(kicker)}</p>` : ''}
+<h1 style="margin:${kicker ? 14 : 0}px 0 0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:${size}px;line-height:.96;letter-spacing:-.025em">${esc(title)}</h1>
+<p style="margin:24px 0 0;font-family:'Brygada 1918',Georgia,serif;font-style:italic;font-size:27px;line-height:1.3;color:#2B2A2E">${esc(line)}</p>
+</div>`;
+const lightHue = (chapterId) => chapters.find((c) => c.id === chapterId)?.accent?.light ?? '#57534D';
+const darkHue = (chapterId) => chapters.find((c) => c.id === chapterId)?.accent?.dark ?? '#9DB0FF';
+const chapterOrder = new Map(chapters.map((c, i) => [c.id, i]));
+const byChapter = (a, b) => (chapterOrder.get(a.chapterId) ?? 0) - (chapterOrder.get(b.chapterId) ?? 0) || cs(a.gameTitle).localeCompare(cs(b.gameTitle), 'cs');
+const THEMES_TAX = JSON.parse(readFileSync(join(root, 'data/meta/theme-taxonomy.json'), 'utf8')).themes;
+const themedWorlds = (slug) => worlds.filter((w) => (w.themes ?? []).includes(slug));
+
+/** Rejstřík témat: papír, vpravo trojúhelník, kde se témata potkávají (tón = podíl sdílených světů). */
+function themesIndexHtml() {
+  const list = THEMES_TAX.filter((t) => themedWorlds(t.slug).length > 0);
+  const sets = list.map((t) => new Set(themedWorlds(t.slug).map((w) => w.id)));
+  const n = list.length;
+  const share = (i, j) => {
+    let c = 0;
+    for (const id of sets[i]) if (sets[j].has(id)) c++;
+    const u = sets[i].size + sets[j].size - c;
+    return u ? c / u : 0;
+  };
+  let max = 0;
+  for (let i = 1; i < n; i++) for (let j = 0; j < i; j++) max = Math.max(max, share(i, j));
+  const cell = 21;
+  const step = 23;
+  let cells = '';
+  for (let i = 1; i < n; i++)
+    for (let j = 0; j < i; j++) {
+      const v = share(i, j);
+      const x = j * step;
+      const y = (i - 1) * step;
+      cells += v
+        ? `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="color-mix(in srgb, #2B44C9 ${Math.round(10 + (60 * v) / max)}%, #F4F2EE)"/>`
+        : `<rect x="${x + 0.5}" y="${y + 0.5}" width="${cell - 1}" height="${cell - 1}" fill="none" stroke="#D6D1C8"/>`;
+    }
+  const side = (n - 1) * step;
+  return `<div class="card" style="background:#F4F2EE;color:#17161A">
+<svg width="${side}" height="${side}" viewBox="0 0 ${side} ${side}" style="position:absolute;right:86px;top:62px">${cells}</svg>
+${paperHead(plural(n, 'téma', 'témata', 'témat'), 'Témata', 'Otázky, ke kterým se herní světy vracejí, a místa, kde se potkávají.', { top: 176, width: 470, size: 92 })}
+${paperFoot(`${plural(worlds.length, 'svět', 'světy', 'světů')} a ${plural(n, 'téma', 'témata', 'témat')}`)}
+</div>`;
+}
+
+/** Ostrovy na nočním moři: vybrané světy v barvě archetypu, mezi nimi zlatý proud, ostatní tlumeně. */
+function seaFocus(ids, { box = { x: 650, y: 40, w: 500, h: 460 }, names = true } = {}) {
+  const chart = JSON.parse(readFileSync(join(root, 'data/meta/sea-chart.json'), 'utf8'));
+  const pos = chart.worlds;
+  const kin = new Map(kinWorlds.map((w) => [w.id, w]));
+  const isl = worlds
+    .filter((w) => pos[w.id])
+    .map((w) => {
+      const [x, y] = pos[w.id];
+      const scope = w.metadata.spatialScope.en;
+      return { id: w.id, x, y, r: seaLib.islandRadius(scope), arch: seaLib.isArchipelago(scope), chapterId: w.chapterId, title: cs(w.gameTitle), depth: seaLib.depthLines(kin.get(w.id)?.kin?.memory ?? null), myth: Boolean(kin.get(w.id)?.kin?.myth) };
+    });
+  const members = ids.filter((id) => pos[id]);
+  const stops = members.length > 1 ? windingPath(members.map((id) => pos[id])).map((k) => members[k]) : members;
+  const voyage = { id: 'proud', stops };
+  const plan = stops.length > 1 ? seaLib.harbourPlan(isl, [voyage]) : {};
+  const legs = stops.length > 1 ? seaLib.voyageLegs(voyage, isl, plan) : [];
+  const shapes = new Map(isl.map((i) => [i.id, seaLib.islandShape(i.id, i.x, i.y, i.r, i.arch, { depth: i.depth, myth: i.myth })]));
+  const pts = members.map((id) => pos[id]);
+  const pad = 80;
+  const x0 = Math.min(...pts.map((p) => p[0])) - pad;
+  const x1 = Math.max(...pts.map((p) => p[0])) + pad;
+  const y0 = Math.min(...pts.map((p) => p[1])) - pad;
+  const y1 = Math.max(...pts.map((p) => p[1])) + pad;
+  const PW = 1200;
+  const PH = 630;
+  const k = Math.min(1.7, box.w / (x1 - x0), box.h / (y1 - y0));
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2;
+  const left = cx - (box.x + box.w / 2) / k;
+  const top = cy - (box.y + box.h / 2) / k;
+  const vb = `${left.toFixed(1)} ${top.toFixed(1)} ${(PW / k).toFixed(1)} ${(PH / k).toFixed(1)}`;
+  const u = 1 / k;
+  const NIGHT = '#0D1324';
+  const own = new Set(members);
+  const seas = [...isl]
+    .sort((a, b) => b.depth - a.depth)
+    .map((i) => {
+      const sh = shapes.get(i.id);
+      const mine = own.has(i.id);
+      const base = mine ? 0.5 : 0.16;
+      const lines = sh.depths
+        .map((d, n) => `<path d="${d}" fill="${NIGHT}" stroke="${darkHue(i.chapterId)}" stroke-opacity="${Math.max(0.06, base - (mine ? 0.04 : 0.02) * n).toFixed(2)}" stroke-width="${(1.1 * u).toFixed(2)}"/>`)
+        .reverse()
+        .join('');
+      return lines;
+    })
+    .join('');
+  const land = isl
+    .map((i) => {
+      const h = darkHue(i.chapterId);
+      const mine = own.has(i.id);
+      return `<path d="${shapes.get(i.id).coast}" fill="color-mix(in srgb, ${h} ${mine ? 32 : 9}%, ${NIGHT})" stroke="${h}" stroke-opacity="${mine ? 1 : 0.34}" stroke-width="${((mine ? 1.9 : 1.1) * u).toFixed(2)}" stroke-linejoin="round"/>`;
+    })
+    .join('');
+  const label = names && members.length <= 8;
+  const nameTags = isl
+    .filter((i) => label && own.has(i.id))
+    .map((i) => `<text x="${i.x}" y="${(shapes.get(i.id).foot + 17 * u).toFixed(1)}" text-anchor="middle" font-family="'Brygada 1918', Georgia, serif" font-style="italic" font-size="${(17 * u).toFixed(1)}" fill="#ECE8E0" stroke="${NIGHT}" stroke-width="${(5 * u).toFixed(1)}" paint-order="stroke">${esc(i.title)}</text>`)
+    .join('');
+  const current = legs
+    .map((leg) => `<path d="${leg.d}" fill="none" stroke="#E5BE7E" stroke-width="${(3 * u).toFixed(2)}" stroke-linecap="round" stroke-dasharray="${(0.01 * u).toFixed(3)} ${(7 * u).toFixed(2)}"/>`)
+    .join('');
+  const [rx, ry] = chart.rose ?? [1480, 160];
+  const rays = Array.from({ length: 16 }, (_, n) => {
+    const a = (n / 16) * Math.PI * 2;
+    return `<line x1="${rx}" y1="${ry}" x2="${rx + Math.cos(a) * 3000}" y2="${ry + Math.sin(a) * 3000}" stroke="#1F2943" stroke-width="${u.toFixed(2)}"/>`;
+  }).join('');
+  const map = `<svg width="${PW}" height="${PH}" viewBox="${vb}" style="position:absolute;right:0;top:0">${rays}${seas}${land}${current}${nameTags}</svg>`;
+  const fade = `<div style="position:absolute;inset:0;background:linear-gradient(to right, ${NIGHT} 0, ${NIGHT} 44%, rgba(13,19,36,.82) 50%, rgba(13,19,36,0) 62%),linear-gradient(to top, ${NIGHT} 0, ${NIGHT} 11%, rgba(13,19,36,0) 22%)"></div>`;
+  return map + fade;
+}
+
+/** Stránka tématu: noc, vlevo téma a jeho otázka, vpravo ostrovy světů s tématem a zlatý proud mezi nimi. */
+function themeHtml(theme) {
+  const list = themedWorlds(theme.slug);
+  return `<div class="card" style="background:#0D1324;color:#ECE8E0">${seaFocus(list.map((w) => w.id))}
+<div style="position:absolute;left:80px;top:64px">${nightBrand()}</div>
+<div style="position:absolute;left:80px;top:178px;width:540px">
+<p class="mono" style="margin:0;font-size:22px;color:#E5BE7E">Téma</p>
+<h1 id="it" style="margin:14px 0 0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:84px;line-height:.98;letter-spacing:-.025em;color:#F4F1EA">${esc(cs(theme.label))}</h1>
+<p id="in" style="margin:24px 0 0;font-family:'Brygada 1918',Georgia,serif;font-style:italic;font-size:27px;line-height:1.32;color:#C9CEDA">${esc(cs(theme.question))}</p>
+</div>
+${nightFoot(`Proud na Moři světů, ${plural(list.length, 'svět', 'světy', 'světů')}`)}
+</div>`;
+}
+
+/** Hlubina času: noc, vpravo sloupce všech světů od hladiny do hloubky paměti (logaritmicky), plná část = období her. */
+function deepHtml(deep) {
+  const rows = worlds
+    .map((w) => ({ w, d: deep.DEEP_TIME[w.id] }))
+    .filter((r) => r.d)
+    .map((r) => ({ ...r, s: deep.summarize(r.d) }))
+    .sort((a, b) => b.s.deepestMid - a.s.deepestMid);
+  const X0 = 690;
+  const X1 = 1150;
+  const TOP = 92;
+  const H = 400;
+  const step = (X1 - X0) / rows.length;
+  const bw = Math.max(4, step - 3.2);
+  const y = (years) => TOP + (H * Math.min(9.3, Math.log10(1 + Math.max(0, years)))) / 9.3;
+  const NIGHT = '#0D1324';
+  const ticks = [
+    [1000, 'tisíc let'],
+    [1e6, 'milion let'],
+    [1e9, 'miliarda let'],
+  ]
+    .map(([v, t]) => `<line x1="${X0 - 6}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="#1F2943" stroke-width="1"/><text x="${X0 - 14}" y="${y(v) + 5}" text-anchor="end" font-family="'Source Serif 4',Georgia,serif" font-style="italic" font-size="16" fill="#8E97AD">${t}</text>`)
+    .join('');
+  const cols = rows
+    .map((r, i) => {
+      const x = X0 + i * step + (step - bw) / 2;
+      const h = darkHue(r.w.chapterId);
+      const deepY = y(r.s.deepest);
+      const playY = y(r.s.played);
+      const myth = r.s.hasMyth
+        ? `<line x1="${x + bw / 2}" x2="${x + bw / 2}" y1="${deepY + 3}" y2="${TOP + H + 22}" stroke="${h}" stroke-width="1.4" stroke-dasharray="0.1 5" stroke-linecap="round" opacity=".8"/><circle cx="${x + bw / 2}" cy="${TOP + H + 28}" r="3.6" fill="none" stroke="${h}" stroke-width="1.4"/>`
+        : '';
+      return `${myth}<rect x="${x.toFixed(1)}" y="${TOP}" width="${bw.toFixed(1)}" height="${Math.max(2, deepY - TOP).toFixed(1)}" fill="color-mix(in srgb, ${h} 36%, ${NIGHT})"/><rect x="${x.toFixed(1)}" y="${TOP}" width="${bw.toFixed(1)}" height="${Math.max(2, playY - TOP).toFixed(1)}" fill="${h}"/>`;
+    })
+    .join('');
+  const svg = `<svg width="1200" height="630" style="position:absolute;left:0;top:0">${ticks}<line x1="${X0 - 6}" x2="${X1}" y1="${TOP}" y2="${TOP}" stroke="#ECE8E0" stroke-opacity=".7" stroke-width="1.5"/><text x="${X0 - 14}" y="${TOP + 5}" text-anchor="end" font-family="'Source Serif 4',Georgia,serif" font-style="italic" font-size="16" fill="#C9CEDA">teď</text>${cols}</svg>`;
+  const deepest = rows[0];
+  const shallow = rows.filter((r) => r.s.deepest > 0).at(-1);
+  return `<div class="card" style="background:${NIGHT};color:#ECE8E0">${svg}
+<div style="position:absolute;left:80px;top:64px">${nightBrand()}</div>
+<div style="position:absolute;left:80px;top:182px;width:450px">
+<h1 style="margin:0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:84px;line-height:.98;letter-spacing:-.025em;color:#F4F1EA">Hlubina času</h1>
+<p style="margin:24px 0 0;font-family:'Brygada 1918',Georgia,serif;font-style:italic;font-size:27px;line-height:1.32;color:#C9CEDA">Jak hluboko do minulosti sahá paměť každého světa.</p>
+</div>
+${nightFoot(`Od ${deep.formatDuration(shallow.s.deepest, 'cs')} po ${deep.formatDuration(deepest.s.deepest, 'cs')}`)}
+</div>`;
+}
+
+/** Galerie triád: papír, vpravo tři viněty (prvotní hřích, ústřední dilema, hlavní tajemství). */
+function triadsHtml(jpegSize) {
+  const tt = JSON.parse(readFileSync(join(root, 'data/meta/triad-types.json'), 'utf8'));
+  const DIR = join(root, 'public/triady-obrazky');
+  const name = (list, id) => cs((Array.isArray(list) ? list : Object.values(list)).find((x) => x.id === id)?.label ?? (Array.isArray(list) ? undefined : list[id]?.label));
+  const picks = [
+    ['Prvotní hřích', 'krev-v-zakladech', name(tt.sinTypes, 'krev-v-zakladech')],
+    ['Ústřední dilema', 'udrzet-nebo-skoncit', name(tt.dilemmaTypes, 'udrzet-nebo-skoncit')],
+    ['Hlavní tajemství', 'postava-bez-tvare', name(tt.mysteryKinds, 'postava-bez-tvare')],
+  ];
+  const BOX = 186;
+  const cells = picks
+    .map(([part, id, label]) => {
+      const img = join(DIR, `${id}.jpg`);
+      const mask = join(DIR, 'maska', `${id}-light.png`);
+      const s = jpegSize(img) ?? { width: 1, height: 1 };
+      const f = Math.min(BOX / s.width, 230 / s.height);
+      const w = Math.round(s.width * f);
+      const h = Math.round(s.height * f);
+      const m = existsSync(mask) ? `-webkit-mask-image:url(${dataUrl(mask, 'image/png')});-webkit-mask-size:100% 100%;` : '';
+      return `<div style="width:${BOX}px;display:flex;flex-direction:column;align-items:center">
+<div style="height:236px;display:flex;align-items:flex-end;justify-content:center"><img src="${dataUrl(img, 'image/jpeg')}" style="width:${w}px;height:${h}px;mix-blend-mode:multiply;filter:brightness(1.06) saturate(.8);${m}"></div>
+<p class="mono" style="margin:18px 0 0;padding-top:10px;border-top:3px solid #17161A;width:100%;text-align:center;font-size:18px;color:#57534D">${esc(part)}</p>
+<p style="margin:6px 0 0;text-align:center;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:21px;line-height:1.15">${esc(label ?? '')}</p>
+</div>`;
+    })
+    .join('');
+  const kinds = (x) => (Array.isArray(x) ? x.length : Object.keys(x).length);
+  return `<div class="card" style="background:#F4F2EE;color:#17161A">
+<div style="position:absolute;right:64px;top:70px;display:flex;gap:22px">${cells}</div>
+${paperHead('', 'Galerie triád', 'Co se stalo na počátku, jakou otázku svět klade a co zůstane nevysvětleno.', { top: 176, width: 410, size: 80 })}
+${paperFoot(`${kinds(tt.sinTypes)} prvotních hříchů, ${kinds(tt.dilemmaTypes)} dilemat a ${kinds(tt.mysteryKinds)} druhy tajemství`)}
+</div>`;
+}
+
+/** Mapa souřadnic: papír, vpravo pět stupnic, v přihrádkách 1–5 světy jako čtverečky v barvě archetypu. */
+function coordsHtml() {
+  const axes = JSON.parse(readFileSync(join(root, 'data/meta/axes.json'), 'utf8')).axes;
+  const NAMES = { hopeDespair: 'Vyhlídka', knownUnknown: 'Poznatelnost', intimateEpic: 'Měřítko', moralClarityAmbiguity: 'Morálka', realismMetaphysical: 'Realita' };
+  const sorted = [...worlds].sort(byChapter);
+  const BIN = 98;
+  const GAP = 4;
+  const SQ = 9;
+  const PER = 9;
+  const rows = axes
+    .map((ax) => {
+      const bins = [1, 2, 3, 4, 5]
+        .map((v) => {
+          const inBin = sorted.filter((w) => w.axes?.[ax.id]?.value === v);
+          const sq = inBin
+            .map((w, i) => `<span style="position:absolute;left:${(i % PER) * (SQ + 2)}px;top:${Math.floor(i / PER) * (SQ + 2)}px;width:${SQ}px;height:${SQ}px;background:${lightHue(w.chapterId)}"></span>`)
+            .join('');
+          return `<div style="position:relative;width:${BIN}px;height:34px;border-bottom:1px solid #B9B3A8">${sq}</div>`;
+        })
+        .join('');
+      return `<div style="margin-bottom:9px">
+<p style="margin:0 0 5px;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:20px;line-height:1.15">${esc(NAMES[ax.id] ?? ax.id)}</p>
+<div style="display:flex;gap:${GAP}px">${bins}</div>
+<p class="mono" style="margin:3px 0 0;display:flex;justify-content:space-between;font-size:14px;line-height:1.2;color:#57534D"><span>${esc(cs(ax.left))}</span><span>${esc(cs(ax.right))}</span></p>
+</div>`;
+    })
+    .join('');
+  return `<div class="card" style="background:#F4F2EE;color:#17161A">
+<div style="position:absolute;right:76px;top:46px;width:${5 * BIN + 4 * GAP}px">${rows}</div>
+${paperHead('', 'Mapa souřadnic', 'Kde leží všechny světy atlasu na pěti souřadnicích, od naděje po zoufalství.', { top: 176, width: 430, size: 80 })}
+${paperFoot(`${plural(worlds.length, 'svět', 'světy', 'světů')} na pěti souřadnicích`)}
+</div>`;
+}
+
+/** Vysvětlivky: papír, vpravo obsah legendy atlasu po oddílech. */
+function notesHtml(sections, terms) {
+  const items = sections
+    .map((s, i) => `<div style="display:flex;align-items:baseline;gap:18px;padding:9px 0 10px;border-top:1px solid #D6D1C8"><span style="width:22px;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#57534D">${i + 1}</span><span style="font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:23px;line-height:1.1">${esc(cs(s.short ?? s.title))}</span></div>`)
+    .join('');
+  return `<div class="card" style="background:#F4F2EE;color:#17161A">
+<div style="position:absolute;right:86px;top:64px;width:440px;border-bottom:1px solid #D6D1C8;border-top:3px solid #17161A">${items}</div>
+${paperHead('Metoda atlasu', 'Vysvětlivky', 'Co znamenají pojmy, značky a stupnice, které v atlasu potkáš.', { top: 168, width: 470, size: 84 })}
+${paperFoot(`${plural(terms, 'heslo', 'hesla', 'hesel')} od A do Z`)}
+</div>`;
+}
+
+/** Anatomie herního lore: papír, kresba kalamáře přes masku, název a otázka eseje. */
+function anatomyHtml() {
+  const raw = readFileSync(join(root, 'content/essays/anatomie-herniho-lore.md'), 'utf8');
+  const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\s*/);
+  const meta = (key) => (fm ? new RegExp(`^${key}:\\s*(.+?)\\s*$`, 'm').exec(fm[1])?.[1]?.trim() : undefined);
+  const body = fm ? raw.slice(fm[0].length) : raw;
+  const minutes = Math.max(1, Math.round(body.replace(/[#>*_`|[\]()-]+/g, ' ').split(/\s+/).filter(Boolean).length / 200));
+  const img = join(IMG_DIR, 'anatomie-herniho-lore-1.jpg');
+  const mask = join(IMG_DIR, 'maska', 'anatomie-herniho-lore-1-light.png');
+  const m = existsSync(mask) ? `-webkit-mask-image:url(${dataUrl(mask, 'image/png')});-webkit-mask-size:100% 100%;` : '';
+  return `<div class="card" style="background:#F4F2EE;color:#17161A">
+<img src="${dataUrl(img, 'image/jpeg')}" style="position:absolute;right:-6px;top:26px;width:760px;height:470px;object-fit:cover;mix-blend-mode:multiply;filter:brightness(1.06) saturate(.8);${m}">
+<div style="position:absolute;left:80px;top:56px">${brand()}</div>
+<div style="position:absolute;left:80px;top:160px;width:430px">
+<p class="mono" style="margin:0;font-size:20px;color:#57534D">${esc(`${meta('kicker') ?? 'Esej'} · ${minutes} min čtení`)}</p>
+<h1 style="margin:18px 0 0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:72px;line-height:.98;letter-spacing:-.025em">${esc(meta('title') ?? 'Anatomie herního lore')}</h1>
+<p style="margin:22px 0 0;font-family:'Brygada 1918',Georgia,serif;font-style:italic;font-size:26px;line-height:1.3;color:#2B2A2E">${esc(meta('tagline') ?? '')}</p>
+</div>
+${paperFoot(`Rozbor ${plural(worlds.length, 'herního světa', 'herních světů', 'herních světů')} a teorie, na které atlas stojí`)}
+</div>`;
+}
+
+/** Kontakt: noc, vlevo výzva, vpravo velký znak lodi. */
+function contactHtml() {
+  return `<div class="card" style="background:#0D1324;color:#ECE8E0">
+<div style="position:absolute;right:96px;top:92px;opacity:.96">${mark('#F4F1EA', '#E5BE7E', '#AEB3BE', 270)}</div>
+<div style="position:absolute;left:80px;top:84px;width:640px">
+${nightBrand(32)}
+<p class="mono" style="margin:56px 0 0;font-size:22px;color:#E5BE7E">Kontakt</p>
+<h1 style="margin:12px 0 0;font-family:'Brygada 1918',Georgia,serif;font-weight:600;font-size:96px;line-height:.95;letter-spacing:-.025em;color:#F4F1EA">Napiš mi</h1>
+<p style="margin:24px 0 0;font-family:'Brygada 1918',Georgia,serif;font-style:italic;font-size:30px;line-height:1.32;color:#C9CEDA;max-width:560px">Našel jsi chybu, chybí ti v atlasu svět, nebo máš nápad?</p>
+</div>
+${nightFoot('Oprava faktu, návrh světa, spolupráce')}
+</div>`;
+}
+
 async function main() {
   const outDir = join(root, 'public/og');
   mkdirSync(join(outDir, 'worlds'), { recursive: true });
@@ -836,6 +1148,46 @@ async function main() {
   for (const w of worlds) {
     if (!want(w.id)) continue;
     await render(worldHtml(w), join(outDir, 'worlds', `${w.id}.jpg`));
+    done++;
+  }
+  // stránky bez vlastní karty (dávka A po auditech, 2026-12-19)
+  if (want('temata')) {
+    await render(themesIndexHtml(), join(outDir, 'temata.jpg'));
+    done++;
+  }
+  mkdirSync(join(outDir, 'temata'), { recursive: true });
+  const { themePageSlug } = await import('../src/lib/themes.ts');
+  for (const theme of THEMES_TAX) {
+    const pageSlug = themePageSlug(theme.slug);
+    if ((!want('temata') && !want(pageSlug)) || themedWorlds(theme.slug).length === 0) continue;
+    await render(themeHtml(theme), join(outDir, 'temata', `${pageSlug}.jpg`));
+    done++;
+  }
+  if (want('hlubina-casu')) {
+    await render(deepHtml(await import('../src/lib/deep-time.ts')), join(outDir, 'hlubina-casu.jpg'));
+    done++;
+  }
+  if (want('galerie-triad')) {
+    const { jpegSize } = await import('../src/lib/triad-images.ts');
+    await render(triadsHtml(jpegSize), join(outDir, 'galerie-triad.jpg'));
+    done++;
+  }
+  if (want('mapa-souradnic')) {
+    await render(coordsHtml(), join(outDir, 'mapa-souradnic.jpg'));
+    done++;
+  }
+  if (want('vysvetlivky')) {
+    const { NOTE_SECTIONS } = await import('../data/meta/notes.ts');
+    const { noteIndex } = await import('../src/lib/notes-index.ts');
+    await render(notesHtml(NOTE_SECTIONS, noteIndex().length), join(outDir, 'vysvetlivky.jpg'));
+    done++;
+  }
+  if (want('anatomie-herniho-lore')) {
+    await render(anatomyHtml(), join(outDir, 'anatomie-herniho-lore.jpg'));
+    done++;
+  }
+  if (want('kontakt')) {
+    await render(contactHtml(), join(outDir, 'kontakt.jpg'));
     done++;
   }
   if (want('poetika')) {
