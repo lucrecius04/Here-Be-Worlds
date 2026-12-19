@@ -252,7 +252,7 @@ Poetika světa je soubor nástrojů, kterými svět vypráví a kterými při to
 - **Způsob**: Typ nástroje, který se opakuje aspoň u dvou světů, například Postavy a rozhovory nebo Stopy v prostoru. Způsoby vidíš na stránce světa, ve filtru atlasu a ve Srovnání.
 - **Kruh**: Jedna ze šesti skupin způsobů. Neříká, jak dobře svět vypráví, ale co by muselo zůstat, aby nástroj přežil převyprávění: text, obraz, místo, pravidla, zákulisí hry, nebo ty sám.
 - **Z tradičních umění a z hraní**: První tři kruhy vycházejí z literatury, filmu, architektury a archivu. Další tři stojí na tom, že hraješ, a převyprávěné by přišly o pointu.
-- **Leží ve světě, Předvede ho hra**: Kdo rozhoduje, kdy se s nástrojem setkáš. Leží ve světě: deník, popisek nebo stopa, na kterou narazíš, když se vydáš tím směrem. Předvede ho hra: rozhovor, scénu nebo hudbu ti hra ukáže sama.
+- **Režim nástroje** (Leží ve světě, Předvede ho hra, Vzniká až hraním): Kdo rozhoduje, kdy se s nástrojem setkáš: ty, nebo hra. Leží ve světě: deník, popisek nebo stopa, na kterou narazíš, když se vydáš tím směrem. Předvede ho hra: rozhovor, scénu nebo hudbu ti hra ukáže sama. Třetí režim, Vzniká až hraním, má vlastní heslo.
 - **Vzniká až hraním**: Nástroj, jehož chvíle nikdo předem nenapsal. Vznikají z pravidel a z toho, jak hraješ: smrt a návrat v Hades, vzkazy cizích hráčů v Death Stranding, padlí vojáci v XCOM.
 - **Mimo kruhy**: Zákony světa, jeho fyzika a metafyzika. Kronika je vyzdvihla, ale nevyprávějí: jsou tím, co se vypráví. Mezi způsoby se nepočítají.
 - **Podpis světa**: Šest půlkruhů, ve kterých svět má nástroje: čím víc nástrojů v kruhu, tím silnější oblouk.
