@@ -47,7 +47,7 @@
       "kind": "frame",
       "title": "Úložná paměť",
       "section": "Co zůstane, když zmizí živí",
-      "text": "Literární vědkyně Aleida Assmannová rozlišuje dva způsoby, jak si kultura pamatuje. Funkční paměť je výběrová: slouží živé skupině, tvoří její identitu a dodává moci původ. Vedle ní však leží úložná paměť – archiv zapomenutých textů, slepých uliček a nevyužitých možností, které přítomnost zrovna nepotřebuje. Na mapě tento rozsah zviditelňují linky hloubky kolem ostrovů. Čím víc linek, tím hlubší archiv, od necelého století u BioShocku a SOMA přes tisíciletí v Horizonu až po statisíce let a mýtický čas v Outer Wilds.",
+      "text": "Literární vědkyně Aleida Assmannová rozlišuje dva způsoby, jak si kultura pamatuje. Funkční paměť je výběrová. Slouží živé skupině, tvoří její identitu a dodává moci původ. Vedle ní však leží úložná paměť, archiv zapomenutých textů, slepých uliček a nevyužitých možností, které přítomnost zrovna nepotřebuje. Na mapě tento rozsah ukazují linky hloubky kolem ostrovů. Čím víc linek, tím hlubší archiv, od necelého století u BioShocku a SOMA přes tisíciletí v Horizonu až po statisíce let a mýtický čas v Outer Wilds.",
       "quote": "Úložná paměť sama identitu nevytváří, ale plní nenahraditelnou službu. Je zásobárnou pro budoucnost a měřítkem, jímž lze opravit oficiální verzi dějin."
     },
     {
@@ -57,7 +57,7 @@
       "section": "BioShock: nahrávky v utopii a hlas, který lže",
       "lens": "vraky",
       "wreck": "Silvestr v Rapture",
-      "text": "Na dně severního Atlantiku leží podmořské velkoměsto Rapture, které průmyslový magnát Andrew Ryan začal roku 1946 budovat jako utopii radikálního individualismu bez daní, cenzury a morálních brzd. Když sem roku 1960 po pádu letadla sestoupí Jack, nachází zatopenou ruinu: pod plakáty ve stylu art deco leží zakrvácené masky ze silvestrovského plesu roku 1958, kdy útok povstalců rozpoutal občanskou válku. Anatomii pádu – od genetické látky ADAM až po proměnu občanů v šílené Splicery – skládají stovky rozházených zvukových deníků podkreslených šelestem gramofonových desek, zatímco Jacka vysílačkou provází a manipuluje revolucionář Atlas.",
+      "text": "Na dně severního Atlantiku leží podmořské velkoměsto Rapture, které průmyslový magnát Andrew Ryan začal roku 1946 budovat jako utopii radikálního individualismu bez daní, cenzury a morálních brzd. Když sem roku 1960 po pádu letadla sestoupí Jack, nachází zatopenou ruinu. Pod plakáty ve stylu art deco leží zakrvácené masky ze silvestrovského plesu roku 1958, kdy útok povstalců rozpoutal občanskou válku. Anatomii pádu (od genetické látky ADAM až po proměnu občanů v šílené Splicery) skládají stovky rozházených zvukových deníků podkreslených šelestem gramofonových desek, zatímco Jacka vysílačkou provází revolucionář Atlas a manipuluje jím.",
       "quote": "BioShock staví živého posluchače před znepokojivé zjištění: hlasy mrtvých na páskách jsou jediné, které od vás nic nechtějí, a tak jim lze věřit víc než živému hlasu v rádiu."
     },
     {
@@ -66,7 +66,7 @@
       "title": "Archiv, který dýchá",
       "section": "SOMA: když se archiv probudí a myslí si, že dýchá",
       "lens": "vody",
-      "text": "Když roku 2103 zničí povrch Země kometa Telos, zůstane podmořský komplex PATHOS-II útočištěm zhruba padesáti zaměstnanců. V květnu 2104 jím prochází Simon Jarrett. Čipy Černé skříňky v šíji mrtvých přehrávají posledních deset vteřin života včetně tlukotu srdce, jenže umělá inteligence WAU ve snaze udržet posádku naživu nahrává Strukturním gelem mozkové skeny do robotů a mrtvol. Takoví Posměváčci jako Carl Semken na stanici Upsilon dál věří, že jsou lidmi. Kolem ostrova se vzdouvá nejrozbouřenější voda ze všech pěti: na stanici Theta musí Simon kvůli kódům v simulaci opakovaně obelhávat a mučit sken Brandona Wana.",
+      "text": "Když roku 2103 zničí povrch Země kometa Telos, zůstane podmořský komplex PATHOS-II útočištěm zhruba padesáti zaměstnanců. V květnu 2104 jím prochází Simon Jarrett. Čipy Černé skříňky v šíji mrtvých přehrávají posledních deset vteřin života včetně tlukotu srdce, jenže umělá inteligence WAU ve snaze udržet posádku naživu nahrává Strukturním gelem mozkové skeny do robotů a mrtvol. Takoví Posměváčci jako Carl Semken na stanici Upsilon dál věří, že jsou lidmi. Kolem ostrova se vzdouvá nejrozbouřenější voda ze všech pěti. Na stanici Theta musí Simon kvůli kódům v simulaci opakovaně obelhávat a mučit sken Brandona Wana.",
       "quote": "V SOMA tedy archivy neosvobozují živé. Přinášejí poznání, které živé připraví i o poslední iluzi, že stojí na opačné straně než hlasy v záznamech."
     },
     {
@@ -75,7 +75,7 @@
       "title": "Kmeny bez dějin",
       "section": "Horizon: vymazaná knihovna a kmeny bez dějin",
       "lens": "rad",
-      "text": "V jednatřicátém století žijí lidé na bývalém americkém západě na úrovni doby bronzové uprostřed ruin a mechanických zvířat. Starou civilizaci smetl roku 2064 Farův mor – roj bojových robotů požírajících veškerý život – a kdosi poté úmyslně vymazal dějiny. Za tisíciletou propastí zapomnění vyrostly z trosek kmenové mýty: Nora uctívají horu jako bohyni Všematku a vstup do ruin zakazují jako hřích, Tenakthové napodobují poškozené vojenské hologramy v muzejním bunkru a Quen vzývají korporátní šéfy jako „Živoucí předky“. Teprve lovkyně Aloy skládá pomocí neuronového sluchátka Fokus podzemní hologramy a stará data.",
+      "text": "V jednatřicátém století žijí lidé na bývalém americkém západě na úrovni doby bronzové uprostřed ruin a mechanických zvířat. Starou civilizaci smetl roku 2064 Farův mor (roj bojových robotů požírajících veškerý život) a kdosi poté úmyslně vymazal dějiny. Za tisíciletou propastí zapomnění vyrostly z trosek kmenové mýty: Nora uctívají horu jako bohyni Všematku a vstup do ruin zakazují jako hřích, Tenakthové napodobují poškozené vojenské hologramy v muzejním bunkru a Quen vzývají korporátní šéfy jako „Živoucí předky“. Teprve lovkyně Aloy skládá pomocí neuronového sluchátka Fokus podzemní hologramy a stará data.",
       "quote": "V Horizonu je hlas mrtvých především korektivem lži a nevědomosti."
     },
     {
@@ -84,7 +84,7 @@
       "title": "Debata na stěně",
       "section": "Outer Wilds: debata na stěně a tiché diapozitivy",
       "lens": "moc",
-      "text": "Na zalesněné planetě Dřevěný krb se mladý astronaut z rasy Krbanů, přezdívaný Nováček, probouzí v den svého prvního letu – o dvaadvacet minut později vybuchne slunce a smyčka začne znovu. Soustavu pokrývají stopy dvou zaniklých civilizací přivedených signálem záhadného Oka vesmíru. Vědci Nomaiové, kteří před zhruba 280 000 lety uvízli v Temném trnu, psali po generace na stěny ruin živé vědecké debaty, dokud je nevyhubila Duchovní hmota z puklé komety Vetřelec. Ještě starší Obyvatelé naproti tomu signál Oka zablokovali a promlouvají pouze němými promítanými diapozitivy.",
+      "text": "Na zalesněné planetě Dřevěný krb se mladý astronaut z rasy Krbanů, přezdívaný Nováček, probouzí v den svého prvního letu. O dvaadvacet minut později vybuchne slunce a smyčka začne znovu. Soustavu pokrývají stopy dvou zaniklých civilizací přivedených signálem záhadného Oka vesmíru. Vědci Nomaiové, kteří před zhruba 280 000 lety uvízli v Temném trnu, psali po generace na stěny ruin živé vědecké debaty, dokud je nevyhubila Duchovní hmota z puklé komety Vetřelec. Ještě starší Obyvatelé naproti tomu signál Oka zablokovali a promlouvají pouze němými promítanými diapozitivy.",
       "quote": "Hlasy mrtvých v Outer Wilds neukazují, jak odvrátit zkázu. Učí živé opustit iluzi spásy a dokončit cestu, kterou za ně začali jiní."
     },
     {
@@ -102,7 +102,7 @@
       "section": "Resident Evil: deník rozkladu, hratelná kazeta a plíseň, která pamatuje",
       "lens": "vraky",
       "wreck": "Megamycete",
-      "text": "Od podzemních laboratoří pod Spencerovým sídlem a zkázy Raccoon City roku 1998 mluví svět Resident Evil nejprve z papíru. Deník ošetřovatele zachycuje rozpad rozumu v přímém přenosu až k poslednímu řádku „4. Svědí. Chutná.“, zatímco spisy usvědčují Umbrellu z jedenatřiceti let pokusů na Lise Trevorové. Na farmě rodiny Bakerových se posmrtným médiem stávají videokazety VHS, na nichž lze projít poslední minuty oběti a odhalit pasti v téže místnosti. Pod východoevropskou vesnicí se pak archiv proměňuje v organismus: plíseň Megamycete, objevená roku 1919 Matkou Mirandou, ukládá DNA i vědomí mrtvých z údolí.",
+      "text": "Od podzemních laboratoří pod Spencerovým sídlem a zkázy Raccoon City roku 1998 mluví svět Resident Evil nejprve z papíru. Deník ošetřovatele zachycuje rozpad rozumu v přímém přenosu až k poslednímu řádku „4. Svědí. Chutná.“, zatímco spisy usvědčují Umbrellu z jedenatřiceti let pokusů na Lise Trevorové. Na farmě rodiny Bakerových slouží videokazety VHS jako posmrtné médium. Lze na nich projít poslední minuty oběti a odhalit pasti v téže místnosti. Pod východoevropskou vesnicí se pak archiv mění v organismus. Plíseň Megamycete, objevená roku 1919 Matkou Mirandou, ukládá DNA i vědomí mrtvých z údolí.",
       "quote": "Jenže i tady nakonec prosákne podezření, že kdo se do archivu smrti ponoří příliš hluboko, sám se stane jeho součástí."
     },
     {
@@ -144,7 +144,7 @@
       "title": "Kam záznam nedosáhne",
       "section": "Čtyři podoby posmrtného svědectví",
       "lens": "tajemstvi",
-      "text": "Nad všemi pěti ostrovy se na mapě drží stejná tma s bloudícími obrysy výkladů. Teoretik imaginárních světů Mark J. P. Wolf v takových místech vidí katalyzátory spekulace: dost stop pro víc výkladů, ale ne pro důkaz. Otevřené zůstává, jak funguje mnohovesmír, co čeká WAU, co je Nemesis, zda má Oko vesmíru vědomí a kým je Ada Wongová. Archivy přitom dokážou odhalit konkrétní lidské rozhodnutí – od proměny lidského kódu ve zboží v Rapture přes svěření posádky stroji WAU až po zločiny zakladatelů Umbrelly.",
+      "text": "Nad všemi pěti ostrovy se na mapě drží stejná tma s bloudícími obrysy výkladů. Teoretik imaginárních světů Mark J. P. Wolf v takových místech vidí katalyzátory spekulace, kde je dost stop pro víc výkladů, ale ne pro důkaz. Otevřené zůstává, jak funguje mnohovesmír, co čeká WAU, co je Nemesis v Horizonu, zda má Oko vesmíru vědomí a kým je Ada Wongová. Archivy přitom dokážou odhalit konkrétní lidské rozhodnutí, od proměny lidského kódu ve zboží v Rapture přes svěření posádky stroji WAU až po zločiny zakladatelů Umbrelly.",
       "quote": "A zároveň žádný z těchto archivů neřekne všechno."
     },
     {
@@ -156,7 +156,7 @@
         "label": "Poetika světů: Zápisky a záznamy",
         "href": "/poetika-svetu/prostor-a-stopy/#zapisky-a-zaznamy"
       },
-      "text": "Dopis v lahvi nebo rukopis v truhle zná literatura dávno, čtenář je však vždy dostane v pořadí určeném autorem. V herním světě je třeba zlomky nejprve vyhledat a spojit vlastním úsilím. Teoretik Espen Aarseth v tom vidí střídání dlouhého bloudění ve slepé uličce a chvíle, kdy jediný detail otevře celek – nejčistěji v Outer Wilds. Gordon Calleja k tomu přidává pojem taženého příběhu, rozloženého prostorem namísto hotové filmové scény.",
+      "text": "Dopis v lahvi nebo rukopis v truhle zná literatura dávno, čtenář je však vždy dostane v pořadí určeném autorem. V herním světě je třeba zlomky nejprve vyhledat a spojit vlastním úsilím. Teoretik Espen Aarseth v tom vidí střídání dlouhého bloudění ve slepé uličce a chvíle, kdy jediný detail otevře celek. Nejčistěji ho nachází v Outer Wilds. Gordon Calleja k tomu přidává pojem taženého příběhu, rozloženého prostorem namísto hotové filmové scény.",
       "quote": "Kdo se pro pásku skloní v rohu zaplaveného sálu nebo odbočí k bočnímu terminálu, má k nalezené větě jiný vztah než divák, kterému ji vysvětlil vypravěč na začátku filmu."
     },
     {
@@ -165,7 +165,7 @@
       "section": "K čemu je živým pravda po mrtvých",
       "lens": "pocasi",
       "orderBy": "hopeDespair",
-      "text": "Souřadnice Vyhlídka a Měřítko jdou u všech pěti světů ruku v ruce. Na mapě nad ostrovy naděje – Horizon a Outer Wilds – slunce proráží mraky, nad BioShockem leží dusno a nad SOMA bouře; oba jsou sevřené pod oceánem u pólu zoufalství. Uprostřed v mlze stojí rozlehlý Resident Evil, jehož síť korporací a laboratoří se táhne napříč kontinenty: odhalené spisy tu opakovaně zachraňují životy, ale pokaždé se objeví nový sklep. Sama o sobě však pravda utopené město nevzkřísí.",
+      "text": "Souřadnice Vyhlídka a Měřítko jdou u všech pěti světů ruku v ruce. Na mapě nad ostrovy naděje (Horizon a Outer Wilds) slunce proráží mraky, nad BioShockem leží dusno a nad SOMA bouře. Oba ostrovy jsou sevřené pod oceánem u pólu zoufalství. Uprostřed v mlze stojí rozlehlý Resident Evil, jehož síť korporací a laboratoří se táhne napříč kontinenty. Odhalené spisy tu opakovaně zachraňují životy, ale pokaždé se objeví nový sklep. Sama o sobě však pravda utopené město nevzkřísí.",
       "quote": "Její cena se ukáže až podle toho, zda po mrtvých zůstal svět dost velký na to, aby jejich zprávu někdo přijal a nesl dál."
     },
     {
