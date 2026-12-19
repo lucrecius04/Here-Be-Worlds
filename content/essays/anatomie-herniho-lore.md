@@ -37,7 +37,7 @@ Nejčastější chybou amatérského worldbuildingu je soustředit se jen na prv
 
 Všechny rozebrané světy se opírají o stejných sedm pilířů. Nejsilnější z nich (Planescape: Torment, Disco Elysium, NieR, SOMA) splňují všech sedm. Slabší místa vždy chybí alespoň v jednom.
 
-1. **Jedna ústřední otázka.** Planescape se ptá, co může změnit povahu člověka. Tides of Numenera se ptá, jakou váhu má jeden život. SOMA řeší, co je já, když lze vědomí zkopírovat. Každá postava, frakce a místo je pak jednou možnou odpovědí.
+1. **Jedna ústřední otázka.** Planescape hledá, co může změnit povahu člověka. V Tides of Numenera jde o to, jakou váhu má jeden život. SOMA řeší, co je já, když lze vědomí zkopírovat. Každá postava, frakce a místo je pak jednou možnou odpovědí.
 2. **Svět jako zhmotněná idea.** Pravidla kosmologie jsou tematická tvrzení. V Sigilu víra doslova přetváří realitu. V Aioniu strach zastaví čas. V Silent Hillu město zhmotňuje vinu toho, kdo do něj vejde.
 3. **Hluboký čas a ruiny.** Téměř každý svět je světem po katastrofě: po Velké válce (Fallout), po věku ohně (Dark Souls), po osmi civilizacích (Numenera), po Klausově pokusu (Xenoblade). Hráč přichází pozdě a dějiny čte jako archeolog.
 4. **Hrdina jako klíč k tajemství světa.** Bezejmenný, Poslední odvržený, Jack z BioShocku, Simon ze SOMY, James ze Silent Hillu. Odhalit pravdu o světě znamená odhalit pravdu o sobě.
@@ -49,7 +49,7 @@ První dva pilíře jsou nejdůležitější a všechny ostatní z nich vyrůsta
 
 ## Ústřední otázka
 
-Silný svět bere metaforu doslova a dělá z ní fyzikální zákon. Literární věda má pro tento princip pojem objektivní korelativ (T. S. Eliot): vnější objekt nese vnitřní stav. Hry ho navíc umožňují projít.
+Silný svět bere metaforu doslova a dělá z ní fyzikální zákon. Literární věda má pro tento princip pojem objektivní korelativ (T. S. Eliot), vnější objekt, který nese vnitřní stav. Ve hře se jím dá i projít.
 
 > **Na stránce světa**
 >
@@ -59,7 +59,7 @@ Silný svět bere metaforu doslova a dělá z ní fyzikální zákon. Literárn�
 
 - **Psychologický:** svět je zrcadlem jedné mysli. Silent Hill zhmotňuje Jamesovu vinu, mlha je popírání a Pyramid Head trest, který si sám přivolal. V Disco Elysium je Harryho rozpadlá osobnost rozpadlým městem.
 - **Společenský:** svět je zrcadlem ideologie. Rapture je objektivismus dotlačený do důsledků, Vaulty ve Falloutu jsou pokusy korporace na vlastních zákaznících. Revachol nese ve fasádách šrámy po prohrané revoluci.
-- **Metafyzický:** svět je zrcadlem lidské podmínky. V Dark Souls je oheň život a jeho prodlužování hnije. V Elder Scrolls je celý svět sen a prohlédnutí snu (CHIM) dává moc. Pillars of Eternity se ptá, co se stane, když se ukáže, že bohové jsou umělí.
+- **Metafyzický:** svět je zrcadlem lidské podmínky. V Dark Souls je oheň život a jeho prodlužování hnije. V Elder Scrolls je celý svět sen a prohlédnutí snu (CHIM) dává moc. Pillars of Eternity zkoumá, co se stane, když se ukáže, že bohové jsou umělí.
 
 Nejlepší světy pracují na více stupních najednou. Planescape je psychologický (Bezejmenný a jeho vina), společenský (frakce Sigilu jako filozofické školy) i metafyzický (víra tvaruje roviny).
 
@@ -73,15 +73,15 @@ Z jednoho předpokladu pak plynou otázky, etická dilemata i zápletka. Svět s
 
 ### Test ústřední otázky
 
-Otázka funguje, když splňuje tři podmínky. Nemá jednoduchou odpověď. Každá hlavní postava na ni odpovídá jinak. A hráč na ni může odpovědět činem, ne jen výběrem z dialogu. V Planescape je odpovědí na otázku, co mění povahu člověka, sama hra: každý hráč ji dává jinou.
+Otázka funguje, když splňuje tři podmínky. Nemá jednoduchou odpověď. Každá hlavní postava na ni odpovídá jinak. A hráč na ni může odpovědět činem, ne jen výběrem z dialogu. V Planescape je odpovědí na otázku, co mění povahu člověka, sama hra. Každý hráč ji dává jinou.
 
 ## Prvotní hřích
 
 Téměř každý rozebraný svět stojí na jednom dávném provinění proti řádu. Bezejmenný si nechal oddělit smrtelnost. Měnící se bůh uniká smrti. Gwyn prodlužuje věk ohně. Klaus stiskne tlačítko. Black Mesa vloží vzorek do paprsku. Svět je pak důsledkem, ne kulisou. Hráč v té vině žije a často ji může odpykat, nebo zopakovat.
 
-Elden Ring dotahuje prvotní hřích do metafyziky: bohyně doslova vyjme smrt ze zákonů vesmíru a svět začne hnít. Pentiment ukazuje opačný pól: prvotním hříchem je tu historický podvod, přepsání pohanských kořenů na křesťanské světce, a ochrana té lži krví. Cyberpunk 2077 má hřích technologický, Resident Evil korporátní. Funguje to stejně: všechny tragédie příběhu z nich vycházejí.
+Elden Ring dotahuje prvotní hřích do metafyziky. Bohyně v něm doslova vyjme smrt ze zákonů vesmíru a svět začne hnít. Na opačném pólu stojí Pentiment, kde je prvotním hříchem historický podvod, přepsání pohanských kořenů na křesťanské světce, a ochrana té lži krví. Cyberpunk 2077 má hřích technologický, Resident Evil korporátní. Funguje to stejně a všechny tragédie příběhu z nich vycházejí.
 
-Ze světů, které běží desítky let, plyne jedno pravidlo. **Původcem viny má být někdo, kdo se rozhodl, ne další, ještě starší loutkovodič.** StarCraft II zpětně připsal stvoření Zergů padlému bohu Amonovi a Kerriganová přestala být aktérkou tragédie a stala se obětí. Warcraft udělal totéž, když Shadowlands připsaly pád Krále lichů dosud nezmíněnému Vězniteli. Resident Evil Requiem naopak Spencerovi vinu nebere, ale dává mu pokání, a jeho postavu tím prohlubuje. Doležel by řekl, že pokračování, které mělo svět rozšířit, ho ve skutečnosti přepsalo: z doplnění mezery (expanze) se stala jiná verze, která původní svět popírá (dislokace).
+Ze světů, které běží desítky let, plyne jedno pravidlo. **Původcem viny má být někdo, kdo se rozhodl, ne další, ještě starší loutkovodič.** StarCraft II zpětně připsal stvoření Zergů padlému bohu Amonovi a Kerriganová přestala být aktérkou tragédie a stala se obětí. Warcraft udělal totéž, když Shadowlands připsaly pád Krále lichů dosud nezmíněnému Vězniteli. Resident Evil Requiem naopak Spencerovi vinu nebere, ale dává mu pokání, a jeho postavu tím prohlubuje. Doležel by řekl, že pokračování, které mělo svět rozšířit, ho ve skutečnosti přepsalo. Z doplnění mezery (expanze) se stala jiná verze, která původní svět popírá (dislokace).
 
 > **Na stránce světa**
 >
@@ -89,7 +89,7 @@ Ze světů, které běží desítky let, plyne jedno pravidlo. **Původcem viny 
 
 ## Architektura pravdy
 
-Velké světy nemají jedno tajemství, ale tři až čtyři vrstvy pravdy a každá přepisuje tu předchozí. Aristotelés to nazývá peripetie (zvrat) a anagnórize (poznání). Hra je navíc musí rozložit do desítek hodin hraní.
+Velké světy nemají jedno tajemství, ale tři až čtyři vrstvy pravdy a každá přepisuje tu předchozí. Aristotelés to nazývá peripetie (zvrat) a anagnórize (poznání). Hra je přitom musí rozložit do desítek hodin hraní.
 
 1. **Povrch:** konflikt, jak se jeví.
 2. **Převrácení:** nepřítel není nepřítel.
@@ -109,7 +109,7 @@ Velké světy nemají jedno tajemství, ale tři až čtyři vrstvy pravdy a ka�
 
 Zvrat neslouží k překvapení, ale k tomu, aby se všechno předchozí dalo přečíst jinak. Slavná věta „Would you kindly“ v BioShocku funguje proto, že zazněla už desítkykrát a hráč ji nevnímal. Silent Hill 2 má stopy po Mariině smrti rozeseté od začátku. Dobrý zvrat je po odhalení nevyhnutelný, i když ho předtím nikdo nečekal.
 
-Nejčistším příkladem je Bloodborne. Bytosti na katedrálách visely od začátku, jen je hráč neviděl, a proč je neviděl, vysvětluje sama fikce statistikou Vhled. Dragon Age ukazuje, že zpětné odhalení může vinu prohloubit: Solas prochází celou Inquisition jako přítel, a když se ukáže, kým je, stopy v kodexech, rozhovorech a legendách najednou dávají nový smysl. Nejsilnější zvrat je ten, který byl celou dobu na očích v postavě, kterou má hráč rád.
+Nejčistším příkladem je Bloodborne. Bytosti na katedrálách visely od začátku, jen je hráč neviděl, a proč je neviděl, vysvětluje sama fikce statistikou Vhled. Dragon Age ukazuje, že zpětné odhalení může vinu prohloubit. Solas prochází celou Inquisition jako přítel, a když se ukáže, kým je, stopy v kodexech, rozhovorech a legendách najednou dávají nový smysl. Nejsilnější zvrat je ten, který byl celou dobu na očích v postavě, kterou má hráč rád.
 
 ### Tři typy zvratu
 
@@ -125,15 +125,15 @@ Hra má dva protagonisty: postavu a hráče. Nejsilnější světy z té dvojice
 
 ### Amnézie jako synchronizace vědění
 
-Hrdina ví tolik co hráč, tedy nic: Planescape, Numenera, Disco Elysium, částečně SOMA. Je to klišé, ale funguje, protože zapomenutá minulost je morálně zatížená. Bezejmenný zjistí, že jeho dřívější inkarnace zničily životy jeho společníků. Harry zjistí, že se zničil sám. Farah Mendlesohn by v tom viděla portálovou fantasy převlečenou za ponořenou: amnézie udělá z obyvatele světa cizince, kterému se svět smí vysvětlovat. Amnézie má smysl jen tehdy, když to zapomenuté bolí.
+Hrdina ví tolik co hráč, tedy nic: Planescape, Numenera, Disco Elysium, částečně SOMA. Je to klišé, ale funguje, protože zapomenutá minulost je morálně zatížená. Bezejmenný zjistí, že jeho dřívější inkarnace zničily životy jeho společníků. Harry zjistí, že se zničil sám. Farah Mendlesohn by v tom viděla portálovou fantasy převlečenou za ponořenou. Amnézie udělá z obyvatele světa cizince, kterému se svět smí vysvětlovat. Amnézie má smysl jen tehdy, když to zapomenuté bolí.
 
 ### Spoluvina hráče
 
-Hra přivede hráče k činu a pak mu ukáže jeho význam. BioShock odhalí, že poslušnost pokynům byla zápletka. NieR nechá hráče zabíjet stroje a teprve pak ukáže, že cítily. Warcraft III nechá hráče v jedné kampani vlastníma rukama zničit to, co v předchozí bránil. Tohle literatura umí jen omezeně: čtenář nikdy nic neudělal.
+Hra přivede hráče k činu a pak mu ukáže jeho význam. BioShock odhalí, že poslušnost pokynům byla zápletka. NieR nechá hráče zabíjet stroje a teprve pak ukáže, že cítily. Warcraft III nechá hráče v jedné kampani vlastníma rukama zničit to, co v předchozí bránil. Tohle literatura umí jen omezeně, protože čtenář nikdy nic neudělal.
 
 ### Nádoba, nebo osobnost
 
-Němý hrdina (Gordon Freeman, Vyvolený nemrtvý z Dark Souls) je nádoba pro hráče a svět vypráví místo něj. Ozvučený hrdina (Shepard, Harry Du Bois, James) je postava s vlastní vůlí a hráč ji vede. Disco Elysium má třetí cestu: hrdina je celý sbor vnitřních hlasů, které se přou o to, kým bude. Bachtin by mluvil o polyfonii. Cyberpunk 2077 přidává čtvrtou: druhý hlas přímo v hlavě hrdiny, který je zároveň společníkem, protivníkem i nespolehlivým svědkem vlastní minulosti.
+Němý hrdina (Gordon Freeman, Vyvolený nemrtvý z Dark Souls) je nádoba pro hráče a svět vypráví místo něj. Ozvučený hrdina (Shepard, Harry Du Bois, James) je postava s vlastní vůlí a hráč ji vede. Disco Elysium jde třetí cestou. Hrdina je v něm celý sbor vnitřních hlasů, které se přou o to, kým bude. Bachtin by mluvil o polyfonii. Cyberpunk 2077 přidává čtvrtou, druhý hlas přímo v hlavě hrdiny, který je zároveň společníkem, protivníkem i nespolehlivým svědkem vlastní minulosti.
 
 > **Na stránce světa**
 >
@@ -141,7 +141,7 @@ Němý hrdina (Gordon Freeman, Vyvolený nemrtvý z Dark Souls) je nádoba pro h
 
 ### Volba jako odpověď, nebo osud jako tragédie
 
-Západní CRPG dávají hráči volbu, která je odpovědí na ústřední otázku: Proudy v Numeneře, konce Planescape, frakce Falloutu. Japonská škola často pracuje s osudem: v NieR a Dark Souls je volba zúžena na přijetí, nebo odmítnutí cyklu, a v tom je její síla. Slabé jsou obě varianty, když je volba binární bodovací systém bez tematického obsahu.
+Západní CRPG dávají hráči volbu, která je odpovědí na ústřední otázku: Proudy v Numeneře, konce Planescape, frakce Falloutu. Japonská škola často pracuje s osudem. V NieR a Dark Souls je volba zúžena na přijetí, nebo odmítnutí cyklu, a v tom je její síla. Slabé jsou obě varianty, když je volba binární bodovací systém bez tematického obsahu.
 
 ### Společníci jako argumenty
 
@@ -163,7 +163,7 @@ Hra nemůže příběh jen vykládat, musí ho rozložit do prostoru a do činno
 | Filmové scény | Příběh nesou režírované scény mezi hraním | Halo, Xenoblade, StarCraft, Diablo | Hráč se dívá, místo aby hrál |
 | Mechanika jako význam | Pravidla hry sama nesou téma | Undertale, NieR, BioShock, Pathologic | Když mechanika tématu odporuje, vzniká nesoulad |
 
-Tabulka ukazuje nejčastější nástroje, ne jejich hranice. Soubor nástrojů, kterými svět vypráví a kterými při tom vyniká, nazýváme jeho **poetikou**. Na stránce [Poetika světů](/poetika-svetu/) řadíme všechny nástroje z kronik do **šesti kruhů** podle toho, co z hraní potřebují, aby přežily převyprávění. Uprostřed stojí **Slovo a stavba**, které vychází z literatury, kolem něj **Obraz a zvuk** z filmu a **Prostor a stopy** z architektury a archivu. Další tři kruhy vycházejí z hraní: **Čin a pravidla** stojí na hráčově jednání podle pravidel, **Zákulisí** na herních konvencích, které se staly příběhem (smrt a návrat, uložení, rozhraní), a **Hráč** na tom, kdo sedí u ovladače. Odpovídají třem věcem, bez kterých se podle testu převyprávění Jespera Juula musí obejít popis hry, aby obstál jako děj ve fikčním světě: pravidlům, herním rekvizitám a skutečné situaci hraní. Juul testem zkouší soudržnost celého světa, my ho volně přenášíme na jednotlivé nástroje. Archeologii mezer v Dark Souls kniha unese, Vyhasínání, které postihne nemrtvého ve chvíli, kdy to vzdá hráč u ovladače, ne. Ze 156 nástrojů, kterými světy v kronikách vynikají, leží 96 v kruzích z tradičních umění a 60 v kruzích z hraní: i herní světy si velkou část svých nejvýraznějších nástrojů půjčují.
+Tabulka ukazuje nejčastější nástroje, ne jejich hranice. Soubor nástrojů, kterými svět vypráví a kterými při tom vyniká, nazýváme jeho **poetikou**. Na stránce [Poetika světů](/poetika-svetu/) řadíme všechny nástroje z kronik do **šesti kruhů** podle toho, co z hraní potřebují, aby přežily převyprávění. Uprostřed stojí **Slovo a stavba**, které vychází z literatury, kolem něj **Obraz a zvuk** z filmu a **Prostor a stopy** z architektury a archivu. Další tři kruhy vycházejí z hraní: **Čin a pravidla** stojí na hráčově jednání podle pravidel, **Zákulisí** na herních konvencích, které se staly příběhem (smrt a návrat, uložení, rozhraní), a **Hráč** na tom, kdo sedí u ovladače. Odpovídají třem věcem, bez kterých se podle testu převyprávění Jespera Juula musí obejít popis hry, aby obstál jako děj ve fikčním světě: pravidlům, herním rekvizitám a skutečné situaci hraní. Juul testem zkouší soudržnost celého světa, my ho volně přenášíme na jednotlivé nástroje. Archeologii mezer v Dark Souls kniha unese, Vyhasínání, které postihne nemrtvého ve chvíli, kdy to vzdá hráč u ovladače, ne. Ze 156 nástrojů, kterými světy v kronikách vynikají, leží 96 v kruzích z tradičních umění a 60 v kruzích z hraní. I herní světy si tedy velkou část svých nejvýraznějších nástrojů půjčují.
 
 > **Na stránce světa**
 >
@@ -171,7 +171,7 @@ Tabulka ukazuje nejčastější nástroje, ne jejich hranice. Soubor nástrojů,
 
 ### Dramaturgie odhalování
 
-Ve všech silných dílech platí stejné pravidlo: pravdu si hráč musí zasloužit. Informace přichází jako odměna za průzkum, rozhovor nebo riziko, ne jako úvodní výklad. Dark Souls nevysvětlí nic, dokud hráč nehledá. Outer Wilds jde do krajnosti: ve hře není jediný předmět ani schopnost, které by hráče pustily dál, otevírá ji jen pochopení. Control naopak dokazuje, že i dokumenty mohou být zážitkem: ledově klidný úřední tón a začerněná slova jsou řízenou mezerou, kterou je vidět přímo na stránce.
+Ve všech silných dílech si hráč musí pravdu zasloužit. Informace přichází jako odměna za průzkum, rozhovor nebo riziko, ne jako úvodní výklad. Dark Souls nevysvětlí nic, dokud hráč nehledá. Outer Wilds jde do krajnosti. Ve hře není jediný předmět ani schopnost, které by hráče pustily dál, otevírá ji jen pochopení. Control naopak dokazuje, že i dokumenty mohou být zážitkem. Ledově klidný úřední tón a začerněná slova jsou v něm řízenou mezerou, kterou je vidět přímo na stránce.
 
 ### Čas jako struktura
 
@@ -179,7 +179,7 @@ Některé světy vyprávějí tlakem času. Pathologic má dvanáct dní a hrá�
 
 ### Opakování jako význam
 
-NieR, Dark Souls, Xenoblade 3 i Planescape pracují s opakováním: smrt, nový průchod, nová inkarnace. Opakování je tu tématem, ne technickým řešením. Hades ho obrací od tragédie ke smíření: každá smrt je návrat domů a spouští nové rozhovory. Herní médium má opakování v DNA a velká díla z toho dělají filozofii. Mircea Eliade ukázal, že pro tradiční společnosti bylo opakování způsobem, jak obnovit svět: každý Nový rok se vracel k chaosu a stvoření začínalo znovu. Herní cykly s tím mohou pracovat oběma směry, jako s obnovou, nebo jako s ritualizovaným odkladem konce.
+NieR, Dark Souls, Xenoblade 3 i Planescape pracují s opakováním: smrt, nový průchod, nová inkarnace. Opakování je tu tématem, ne technickým řešením. Hades ho obrací od tragédie ke smíření, protože každá smrt je v něm návrat domů a spouští nové rozhovory. Herní médium má opakování v DNA a velká díla z toho dělají filozofii. Mircea Eliade ukázal, že pro tradiční společnosti bylo opakování způsobem, jak obnovit svět. Každý Nový rok se vracel k chaosu a stvoření začínalo znovu. Herní cykly s tím mohou pracovat oběma směry, jako s obnovou, nebo jako s ritualizovaným odkladem konce.
 
 ### Atmosféra a hudba
 
@@ -187,9 +187,9 @@ Silent Hill a NieR vyprávějí z velké části zvukem: mlha, šum rádia, zpě
 
 ## Řízená mezera
 
-Nedořečenost je nástroj, ne náhoda. Wolfgang Iser ji v estetice recepce nazývá prázdná místa: text vyzve čtenáře, aby je vyplnil, a tím ho vtáhne. Herní komunity z těchto míst dělají celé žánry videoesejí a teorií.
+Nedořečenost je nástroj, ne náhoda. Wolfgang Iser ji v estetice recepce nazývá prázdná místa. Text podle něj vyzve čtenáře, aby je vyplnil, a tím ho vtáhne. Herní komunity z těchto míst dělají celé žánry videoesejí a teorií.
 
-Český teoretik Lubomír Doležel v knize *Heterocosmica* (1998) Iserův pojem zpřesňuje a zároveň s ním polemizuje. Rozlišuje, co text řekne přímo, co nechá vyvodit ze stop (implicitní textura) a o čem mlčí docela (nulová textura). Jen to poslední je skutečná mezera: na otázku, kolik dětí měla lady Macbethová, odpověď neexistuje, protože ve světě není nic ke zjištění. Iser podle Doležela dovoluje čtenáři doplňovat mezery podle vlastní zkušenosti, a tím do fikce zadními dveřmi vrací skutečný svět. Sám Iser ale v knize *Der implizite Leser* (1972) zdůrazňuje, že prázdná místa řídí pokyny textu a čtenář volí jen uvnitř rámce, který mu text nastaví. Pro herní lore z toho plyne užitečné rozlišení: silná mezera bývá implicitní, stopy ve hře k výkladu vedou a autor pravdu zná. Prázdné místo bez stop je jen pozvánka k libovůli.
+Český teoretik Lubomír Doležel v knize *Heterocosmica* (1998) Iserův pojem zpřesňuje a zároveň s ním polemizuje. Rozlišuje, co text řekne přímo, co nechá vyvodit ze stop (implicitní textura) a o čem mlčí docela (nulová textura). Jen to poslední je skutečná mezera. Na otázku, kolik dětí měla lady Macbethová, odpověď neexistuje, protože ve světě není nic ke zjištění. Iser podle Doležela dovoluje čtenáři doplňovat mezery podle vlastní zkušenosti, a tím do fikce zadními dveřmi vrací skutečný svět. Sám Iser ale v knize *Der implizite Leser* (1972) zdůrazňuje, že prázdná místa řídí pokyny textu a čtenář volí jen uvnitř rámce, který mu text nastaví. Pro herní lore z toho plyne, že silná mezera bývá implicitní, stopy ve hře k výkladu vedou a autor pravdu zná. Prázdné místo bez stop je jen pozvánka k libovůli.
 
 > **Na stránce světa**
 >
@@ -199,7 +199,7 @@ Nedořečenost je nástroj, ne náhoda. Wolfgang Iser ji v estetice recepce naz�
 
 **Dobrá mezera** má omezený počet soudržných výkladů a každý se opírá o stopy ve hře. Konce Silent Hillu 2 čtou hráči jako výpověď o Jamesově stavu. Dračí zlomy v Elder Scrolls vysvětlují, proč si kroniky odporují. Temný věk v Dark Souls může být zkáza i návrat přirozeného řádu a hra dává důkazy pro obojí. Tajemství Velikých v Bloodborne hra nikdy nevysvětlí, a proto po letech žije dál.
 
-**Špatná mezera** je nedotaženost. Half-Life 2: Episode Three nikdy nevyšel a děj zůstal viset na útesu. Deus Ex: Mankind Divided skončil v polovině příběhu a pokračování se nekonalo. Tady nejde o pozvánku k výkladu, ale o přerušenou větu. Podobně dopadne mezera, která leží mimo hru: nejtajnější vrstva Inscryption je ukrytá v šifrované pátrací hře (ARG) mimo samotnou hru, takže ji běžný hráč nikdy neuvidí.
+**Špatná mezera** je nedotaženost. Half-Life 2: Episode Three nikdy nevyšel a děj zůstal viset na útesu. Deus Ex: Mankind Divided skončil v polovině příběhu a pokračování se nekonalo. Tady nejde o pozvánku k výkladu, ale o přerušenou větu. Podobně dopadne mezera, která leží mimo hru. Nejtajnější vrstva Inscryption je ukrytá v šifrované pátrací hře (ARG) mimo samotnou hru, takže ji běžný hráč nikdy neuvidí.
 
 ### Pravidla mezery
 
@@ -217,7 +217,7 @@ Tato kapitola je redakční pohled, ne verdikt. I mezi světy, které atlas obdi
 1. **Konec, který popře téma.** Mass Effect 3 stavěl tři díly na tom, že volby hráče mají váhu. Konec je zredukoval na výběr ze tří možností, který předložila nová bytost bez přípravy, a vlna nevole donutila BioWare vydat Extended Cut. Konec musí být odpovědí na otázku, kterou dílo celou dobu kladlo.
 2. **Příliš vysvětlené tajemství.** Smrťáci byli v prvním Mass Effectu kosmickým hororem, neuchopitelným starším řádem. Vysvětlení jejich účelu je zmenšilo. Ne všechno, co lze vysvětlit, se má vysvětlit.
 3. **Inflace hrozby.** Diablo musí v každém díle přinést větší zlo: Prvotní zla, pak anděla smrti, pak Lilith. Eskalace vyčerpá váhu a svět se mění v žebříček moci. Silnější je prohlubovat než zvětšovat.
-4. **Lore oddělené od hraní.** Elder Scrolls mají jednu z nejhlubších mytologií, ale hlavní děje her z ní využívají jen zlomek. Elden Ring ukazuje podobné riziko v otevřeném světě: dějiny jsou bohatší než hra a běžný hráč je bez wiki nesloží. Když hráč může lore přeskočit bez ztráty, není to vyprávění, ale příloha.
+4. **Lore oddělené od hraní.** Elder Scrolls mají jednu z nejhlubších mytologií, ale hlavní děje her z ní využívají jen zlomek. Elden Ring ukazuje podobné riziko v otevřeném světě. Jeho dějiny jsou bohatší než hra a běžný hráč je bez wiki nesloží. Když hráč může lore přeskočit bez ztráty, není to vyprávění, ale příloha.
 5. **Kodexová skládka.** Desítky vlastních jmen v první hodině, encyklopedické výklady místo scén. Kritika Pillars of Eternity často mířila právě sem. Jméno si hráč zapamatuje, až když k němu patří emoce nebo čin.
 6. **Binární morálka v šedém světě.** BioShock kritizuje egoismus i poslušnost, ale volba nad Sestřičkami je jednoduché dobro proti zlu. Systém Paragon a Renegade v Mass Effectu sbírá body místo dilemat. Mechanika tu říká něco jednoduššího než příběh.
 
