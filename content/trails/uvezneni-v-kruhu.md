@@ -4,7 +4,7 @@ approved: true
 published: 2026-11-22
 trail: loops
 kicker: Putování atlasem
-tagline: Co drží čas v kruhu – a jakou cenu musí svět zaplatit, aby se znovu rozběhl?
+tagline: Co drží čas v kruhu a jakou cenu musí svět zaplatit, aby se znovu rozběhl?
 description: Outer Wilds, Hades, Undertale, Dark Souls, NieR: Automata, Xenoblade a Mass Effect vyprávějí o smyčkách, cyklech a věcích, které se opakují. Esej o tom, co čas zavírá do kruhu a co přežije jeho přerušení.
 ---
 
@@ -17,7 +17,7 @@ Lidé si dlouho představovali kruh jako ochranu před zánikem. Jaro se vrací 
 
 Toto putování atlasu spojuje sedm světů, v nichž se věky, dny i životy vracejí na začátek. V **Outer Wilds** vybuchuje slunce každých dvaadvacet minut a jedinou věcí, která smyčku přežije, je paměť astronauta. V **Hades** vrací řeka Styx prince podsvětí po každé smrti zpět do otcova domu, aby se rozhovor po rozhovoru přiblížil smíření. V **Undertale** je moc ukládat a vracet čas skutečnou silou světa, která v rukou osamělé bytosti mění soucit v chladnou zvědavost. V **Dark Souls** se zhasínající oheň za cenu lidského popela prodlužuje věk za věkem, dokud se nerozpadne samotný čas. V **NieR: Automata** udržují dvě opuštěné armády nekonečnou válku a hráč musí tentýž příběh projít znovu jinýma očima, aby prohlédl past. V **Xenoblade** mizí lidem i nesmrtelným zbraním vzpomínky v cyklech zrození a války, které mají zastavit strach ze zítřka. A v **Mass Effectu** sklízí prastarý stroj galaktické civilizace každých padesát tisíc let po předem položených kolejích.
 
-Sedm světů od intimní pohádky pod horou po galaktickou válku spojuje jedna otázka: **Co drží čas v kruhu – a jakou cenu musí svět zaplatit, aby se znovu rozběhl?**
+Sedm světů od intimní pohádky pod horou po galaktickou válku spojuje jedna otázka: **Co drží čas v kruhu a jakou cenu musí svět zaplatit, aby se znovu rozběhl?**
 
 > **Upozornění**
 >
@@ -167,7 +167,7 @@ Naproti tomu souřadnice **Měřítko** a **Realita** se rozprostírají praktic
 
 Zvláštní místo má souřadnice **Poznatelnost**. Šest světů leží na hodnotách 2 a 3: smyčka se v nich dá prohlédnout, její stroj jde najít a pojmenovat. Jediný *Dark Souls* stojí na nejvyšší hodnotě 5. Tam, kde svět tají i to, zda za zhasnutým ohněm nečeká další jiskra, je samotné hledání východu nejtěžší.
 
-Můžeme tedy odpovědět na otázku z úvodu: **Co drží čas v kruhu – a jakou cenu musí svět zaplatit, aby se znovu rozběhl?** Čas v kruhu drží odmítnutí konce: jednou jako strach z neznámého zítřka, podruhé jako chladný příkaz stroje, potřetí jako pohodlná moc bez následků. A cena za jeho rozběhnutí je vždy stejná, ať se platí jádrem časového stroje, rozplynutím zamrzlého světa, odložením ovladače, nebo koncem starého řádu: **vzdát se záchranné sítě**.
+Můžeme tedy odpovědět na otázku z úvodu: **Co drží čas v kruhu a jakou cenu musí svět zaplatit, aby se znovu rozběhl?** Čas v kruhu drží odmítnutí konce: jednou jako strach z neznámého zítřka, podruhé jako chladný příkaz stroje, potřetí jako pohodlná moc bez následků. A cena za jeho rozběhnutí je vždy stejná, ať se platí jádrem časového stroje, rozplynutím zamrzlého světa, odložením ovladače, nebo koncem starého řádu: **vzdát se záchranné sítě**.
 
 Dokud lze všechno vrátit zpět, nebolí žádná ztráta naplno, ale nic také nemůže skutečně začít. Teprve ve chvíli, kdy hrdina vytáhne warpové jádro, odmítne znovu přiložit do pece nebo nechá přátele vyjít ze hry na slunce, získají minuty zase svou váhu. Kruh chrání před smrtí jen tím, že zakáže život.
 

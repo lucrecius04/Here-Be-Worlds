@@ -4,7 +4,7 @@ approved: true
 published: 2026-11-22
 trail: failed-paradise
 kicker: Putování atlasem
-tagline: Proč se sen o dokonalé společnosti v herních světech obrací proti lidem, které měl zachránit – a co ze světa zbude, když jeho zdi prasknou?
+tagline: Proč se sen o dokonalé společnosti v herních světech obrací proti lidem, které měl zachránit?
 description: BioShock, Fallout, Disco Elysium a Pathologic zkoumají utopie, které se změnily v klec. Esej o ceně dokonalého řádu, nostalgii po zmařené budoucnosti a troskách, v nichž se musí žít dál.
 ---
 
@@ -17,7 +17,7 @@ Stavitelé ráje málokdy mluví o moci. Mluví o záchraně, rozumu, čistotě 
 
 Toto putování atlasu spojuje čtyři světy, v nichž se záchranný plán proměnil v past. V **BioShocku** se podmořské město absolutní svobody i létající město božské vyvolenosti rozpadnou ve chvíli, kdy se ukáže, na čích zádech jejich slib stojí. Ve **Falloutu** uvízla celá civilizace v atomovém optimismu padesátých let a protiatomové kryty, které měly lidstvo uchovat, se ukázaly být zvrhlou laboratoří předválečných elit. V **Disco Elysium** koaliční vzducholodě rozstřílely komunu dřív, než stihla zestárnout, a nechaly město Revachol žít ve čtyřicetiletém bezčasí mezi troskami velkých slov. A v **Pathologic** vztyčili místní myslitelé uprostřed stepi nemožnou věž proti smrti, jejíž základový sloup probodl živou zemi a vyvolal mor.
 
-Každý z těch světů má jiný žánr: politickou dystopii, postjadernou satiru, noirovou detektivku a surrealistickou tragédii. Spojuje je ale jediná otázka: **Proč se sen o dokonalé společnosti v herních světech obrací proti lidem, které měl zachránit – a co ze světa zbude, když jeho zdi prasknou?** Odpověď leží v samotné stavbě ráje, ne v jediné zlé ideologii. Každý plán, který chce lidstvo opravit jednou provždy, začne dříve či později zacházet se živými lidmi jako se stavebním materiálem.
+Každý z těch světů má jiný žánr: politickou dystopii, postjadernou satiru, noirovou detektivku a surrealistickou tragédii. Spojuje je ale jediná otázka: **Proč se sen o dokonalé společnosti v herních světech obrací proti lidem, které měl zachránit?** Odpověď leží v samotné stavbě ráje, ne v jediné zlé ideologii. Každý plán, který chce lidstvo opravit jednou provždy, začne dříve či později zacházet se živými lidmi jako se stavebním materiálem.
 
 > **Upozornění**
 >
@@ -140,7 +140,7 @@ Na souřadnici **Morálka** se světy drží v horní polovině stupnice: BioSho
 
 Nakonec je tu **Vyhlídka**: Fallout leží přesně uprostřed na hodnotě 3, BioShock a Disco Elysium na hodnotě 4 a Pathologic na nejvyšším Zoufalství 5. Ani jediný svět tohoto putování se nekloní k Naději. Fallout zůstává uprostřed nejspíš proto, že navzdory cynismu předválečných korporací se v jeho Pustině lidé znovu a znovu pokoušejí zakládat osady a společenství, i když nad nimi visí stín starého světa. V BioShocku a Disco Elysium zbývá prostor nanejvýš pro soukromé vykoupení či každodenní solidaritu v troskách. V Pathologicu stojí i ta nejlepší záchrana život zázraku, nebo život města.
 
-Můžeme se vrátit k otázce z úvodu: **Proč se sen o dokonalé společnosti v herních světech obrací proti lidem, které měl zachránit – a co ze světa zbude, když jeho zdi prasknou?** Obrací se proti nim proto, že zaměňuje péči za nadvládu a řád za cíl. Jakmile plán nepřipouští chybu, stárnutí, patinu ani nesouhlas, nejsou už lidé účelem stavby, ale jejím materiálem, nebo překážkou, kterou je nutné zamknout, přepsat či vymazat, aby vzorec vyšel.
+Můžeme se vrátit k otázce z úvodu: **Proč se sen o dokonalé společnosti v herních světech obrací proti lidem, které měl zachránit?** Obrací se proti nim proto, že zaměňuje péči za nadvládu a řád za cíl. Jakmile plán nepřipouští chybu, stárnutí, patinu ani nesouhlas, nejsou už lidé účelem stavby, ale jejím materiálem, nebo překážkou, kterou je nutné zamknout, přepsat či vymazat, aby vzorec vyšel.
 
 A co zbude, když zdi konečně prasknou? Nezbude nový dokonalý plán. Zbude to, s čím stavitelé ráje nikdy nepočítali: drobné, nedokonalé a zranitelné vztahy, které přežily pod sutinami. Malé sestřičky, s nimiž se Jack v nejlepším konci vrátí na povrch, osada postavená mimo kontrolu krytů, tiché přátelství dvou vyčerpaných policistů v promrzlém Martinaise a hudba v kostele kolem trhliny, nebo obyčejný lidský soucit uprostřed dvanácti dnů moru. Zpět k Clutovu pojmu uzdravení (*healing*): žádný z těchto světů neslibuje návrat do ztraceného zlatého věku. Naděje v nich nezačíná postavením dalšího majáku na obzoru, ale chvílí, kdy lidé opustí dokonalou klec a odváží se žít v neuspořádaném, smrtelném světě bez záruk.
 

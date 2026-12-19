@@ -4,7 +4,7 @@ approved: true
 published: 2026-11-22
 trail: house
 kicker: Putování atlasem
-tagline: Kdy se prostor, který měl člověka chránit, změní ve vězení – a kdo v tu chvíli drží klíče?
+tagline: Kdy se prostor, který měl člověka chránit, změní ve vězení?
 description: Metro, Resident Evil, Inscryption, Control, Half-Life a XCOM ukazují, kdy se kryt, sídlo, chata, úřad, město či planeta promění v klec. Esej o útočišti, dohledu a tom, kdo zavírá dveře.
 ---
 
@@ -17,7 +17,7 @@ Mezi útočištěm a vězením nebývá architektonický rozdíl. Obojí má sil
 
 Toto putování atlasu prochází šest světů od podzemního krytu po okupovanou planetu. V **Metru** se moskevské podzemí po jaderném úderu uzavřelo za metr tlustými vraty a proměnilo se v labyrint znesvářených mini-států, z něhož část obyvatel nechce odejít. V **Resident Evil** prchá policejní jednotka před zmutovanými psy do gotického sídla, které bylo od prvního výkresu navrženo jako past, a v novější éře se v klec mění i rodinná farma v bažinách. V **Inscryption** začíná hra zašedlým tlačítkem „Nová hra“ v temné lesní chatě, jejíž pán uvěznil vlastní sourozence do karet a z níž útěk vede do ještě těsnějšího sevření. V **Control** sídlí vládní úřad v mrakodrapu, který je uvnitř větší než zvenčí, přestavuje si chodby a zavřel do betonové izolace desetileté dítě. V **Half-Life** se přeživší stáhli z neobyvatelného venkova do očíslovaného velkoměsta pod dohledem věže, kde se dvacet let nesmějí rodit děti. A v **XCOM** dostala celá poražená planeta nablýskanou masku bezplatných klinik, zatímco její nejlepší stratég dvacet let vyhrával válku v uzavřeném sarkofágu vlastní hlavy.
 
-Těchto šest světů spojuje přežití, moc i konspirace, především ale jedna otázka, která míří na samu hranici mezi bezpečím a nesvobodou: **Kdy se prostor, který měl člověka chránit, změní ve vězení – a kdo v tu chvíli drží klíče?**
+Těchto šest světů spojuje přežití, moc i konspirace, především ale jedna otázka, která míří na samu hranici mezi bezpečím a nesvobodou: **Kdy se prostor, který měl člověka chránit, změní ve vězení?**
 
 > **Upozornění**
 >

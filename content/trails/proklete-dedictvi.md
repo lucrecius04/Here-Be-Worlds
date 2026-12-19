@@ -4,7 +4,7 @@ approved: true
 published: 2026-11-22
 trail: cursed-legacy
 kicker: Putování atlasem
-tagline: Kdy se dá dávný hřích předků vůbec splatit – a kdy každá záchrana světa dluh jen prohloubí?
+tagline: Kdy se dá dávný hřích předků vůbec splatit a kdy každá záchrana světa dluh jen prohloubí?
 description: Bloodborne, Dragon Age, Horizon, Assassin's Creed, Path of Exile a NieR: Automata ukazují světy, které dodnes splácejí dávný hřích předků. Esej o dědičné vině, demystifikaci bohů, přepisování paměti a o tom, kdy lze starý účet uzavřít.
 ---
 
@@ -17,7 +17,7 @@ Klasický hrdina přichází do světa, který rozvrátil cizí vetřelec: stač
 
 Toto putování atlasu spojuje šest světů, v nichž minulost odmítá zůstat mrtvá. V **Bloodborne** kráčí Yharnam po stopách tří padlých civilizací a noc Honu jen odsouvá dluh za zneužitou krev bohů. V **Dragon Age** stojí celý kontinent na řetězci tří dávných „oprav“, z nichž každá roztrhla svět hlouběji než ta předchozí. V **Horizonu** se nesmrtelní viníci z jednadvacátého století vracejí z hvězd i z podzemních bunkrů přímo proti genetické dědičce ženy, která po nich uklízela planetu. V **Assassin's Creed** se otrocký původ lidstva předává v lidské DNA a každý pokus zachránit přítomnost otevírá dveře dávným stvořitelům. V **Path of Exile** se tři říše po sobě spálí o tentýž pramen moci a zabití příšery pod horou jen odemkne klec starých bohů. A v **NieR: Automata** vedou stroje i androidi válku za dávno vyhynulé pány, zatímco dvě sestry v táboře odboje nesou v kódu naprogramovanou vinu za hřích starý osm tisíc let.
 
-Na první pohled jde o pět různých žánrů, od kosmického hororu a temné fantasy až po postapokalyptické sci-fi a alternativní dějiny. Všechny ale krouží kolem jedné otázky: **Kdy se dá dávný hřích předků vůbec splatit – a kdy každá záchrana světa dluh jen prohloubí?**
+Na první pohled jde o pět různých žánrů, od kosmického hororu a temné fantasy až po postapokalyptické sci-fi a alternativní dějiny. Všechny ale krouží kolem jedné otázky: **Kdy se dá dávný hřích předků vůbec splatit a kdy každá záchrana světa dluh jen prohloubí?**
 
 > **Upozornění**
 >
@@ -142,7 +142,7 @@ Neméně výmluvná je **Morálka**. Jedině Horizon leží u jednoznačného p�
 
 Souřadnice **Realita** pak rozděluje putování přesně napůl. Na jedné straně stojí světy, kde jsou předkové a jejich hřích čistě technologické (Horizon 1, Assassin's Creed 2, NieR: Automata 2), na druhé světy, kde dědictví prorůstá s božskými či kosmickými silami (Dragon Age 4, Path of Exile 4, Bloodborne 5). A na souřadnici **Měřítko** se všechny drží vysoko (hodnota 4 u pěti světů, hodnota 3 u NieR: Automata): účet předků nikdy nezůstane v jedné rodině, ale propíše se do dějin celých civilizací. Přitom rozpětí Reality potvrzuje, že mechanismus prokletého dědictví nezávisí na kouzlech ani na bozích. Funguje stejně přes roboty a DNA jako přes krev Velikých a Závoj.
 
-Můžeme se tedy vrátit k otázce z úvodu: **Kdy se dá dávný hřích předků vůbec splatit – a kdy každá záchrana světa dluh jen prohloubí?** Každá záchrana dluh prohloubí ve chvíli, kdy se dědicové snaží předky přemoct jejich vlastními prostředky: léčit se Starou krví, zatloukat do těla Drahokamy ctnosti, spoléhat na stroje Isu nebo strhnout Závoj, aby se svět vrátil do ztraceného včerejška. Kdo bere do ruky nástroj starého hříchu, nesplácí účet, ale podepisuje další splátku.
+Můžeme se tedy vrátit k otázce z úvodu: **Kdy se dá dávný hřích předků vůbec splatit a kdy každá záchrana světa dluh jen prohloubí?** Každá záchrana dluh prohloubí ve chvíli, kdy se dědicové snaží předky přemoct jejich vlastními prostředky: léčit se Starou krví, zatloukat do těla Drahokamy ctnosti, spoléhat na stroje Isu nebo strhnout Závoj, aby se svět vrátil do ztraceného včerejška. Kdo bere do ruky nástroj starého hříchu, nesplácí účet, ale podepisuje další splátku.
 
 Splatit – anebo alespoň zastavit – se dávný dluh dá teprve tehdy, když dostane pravé jméno a přestane se vydávat za nezměnitelný osud. Někdy k tomu stačí vynést na světlo zatajený archiv a přijmout odpovědnost bez nároku na božství, jindy je nutné rozbít samotná pravidla hry, v níž měl dědic jen tiše trpět. Teprve v okamžiku, kdy živí odmítnou být pouhým pokračováním cizí chyby, přestane být minulost rozsudkem a změní se znovu v dějiny.
 

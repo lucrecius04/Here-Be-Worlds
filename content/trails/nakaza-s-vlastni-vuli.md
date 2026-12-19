@@ -4,7 +4,7 @@ approved: true
 published: 2026-11-22
 trail: contagion
 kicker: Putování atlasem
-tagline: Co z člověka a ze světa zbude, když nákaza nebere jen těla, ale i paměť a vůli – a za jakou cenu se dá zastavit?
+tagline: Co z člověka a ze světa zbude, když nákaza nebere jen těla, ale i paměť a vůli?
 description: Halo, StarCraft, Warcraft, Diablo, Elden Ring a Pathfinder ukazují nákazu, za níž stojí cizí vůle. Esej o pohlcené paměti, hranicích těla, moci z propasti a ceně, kterou si žádá lék.
 ---
 
@@ -17,7 +17,7 @@ Obyčejná nemoc nic nechce. Šíří se slepě, zabíjí bez záměru a nakonec
 
 Toto putování atlasu spojuje šest světů, v nichž má nákaza inteligenci, cíl nebo pána. V **Halo** parazitický superorganismus Potopa pohlcuje vzpomínky svých obětí a staví z mrtvol kolektivní mozek, proti němuž lze bojovat jen vyhlazením veškeré potravy v galaxii. Ve **StarCraftu** zergský Roj vstřebává genetický kód cizích druhů pod jediným Nadvědomím a padlý bůh promění posvátné telepatické pouto Protossů v řetěz. Ve **Warcraftu** telepaticky řízená Pohroma mění mrtvé v poslušné šiky, ale jiná nákaza v téže kosmologii kdysi proměnila kamenné služebníky v živé smrtelníky. V **Diablu** démoni promění samotné vězení Kamenů duší v trojského koně, který rozkládá mysli králů, kněží i hrdinů zevnitř. V **Elden Ringu** božská Šarlatová hniloba i mrtvé tělo poloboha pod kořeny Stromu světa přetvářejí krajinu i rozum v hnijící masu. A v **Pathfinderu** trhlina mezi světy chrlí po celé století démony a jediná síla schopná ji zavřít vyrostla z téže propasti.
 
-Přes rozpětí od vojenské sci-fi po mytickou fantasy klade všech šest světů jedinou otázku: **Co z člověka a ze světa zbude, když nákaza nebere jen těla, ale i paměť a vůli – a za jakou cenu se dá zastavit?** Odpovědi se neliší jen podle povahy choroby, ale hlavně podle toho, čeho jsou živí ochotni se vzdát, aby přežili.
+Přes rozpětí od vojenské sci-fi po mytickou fantasy klade všech šest světů jedinou otázku: **Co z člověka a ze světa zbude, když nákaza nebere jen těla, ale i paměť a vůli?** Odpovědi se neliší jen podle povahy choroby, ale hlavně podle toho, čeho jsou živí ochotni se vzdát, aby přežili.
 
 > **Upozornění**
 >
@@ -152,7 +152,7 @@ Rozhodující dělicí čára však prochází souřadnicí **Vyhlídka**, tedy 
 
 Na opačné straně stojí Diablo (Vyhlídka 4, Poznatelnost 2) a Elden Ring (Vyhlídka 4, Poznatelnost 5). V Diablu sice pravidla konfliktu známe, jenže Páni pekel se ve Věčném konfliktu stále vracejí a každé řešení jen otevírá další smyčku zkázy. V Elden Ringu leží svět zcela v Záhadě (5) a sama podstata řádu je prohnilá od vytržení Runy smrti, takže náprava znamená starý svět zapálit. Uprostřed stojí Pathfinder (Vyhlídka 3, Poznatelnost 3): Světovou ránu lze zavřít a Golarion uzdravit, ale jen za cenu vlastní duše, vymazání dějin nebo překročení hranice smrtelnosti.
 
-Můžeme tedy odpovědět na otázku z úvodu: **Co z člověka a ze světa zbude, když nákaza nebere jen těla, ale i paměť a vůli – a za jakou cenu se dá zastavit?** Z člověka zbude buď prázdná schránka a cizí vzpomínka v kolektivní mysli, anebo bytost, která si musela část sebe sama odříznout: Protossové svou Khalu, Melina vlastní život, Velitel svou nevinnost. A ze světa zbude krajina poznamenaná lékem skoro stejně hluboko jako nemocí: kráter po hoře Arreat, spálený Strom světa, ticho po výstřelu prstenců Halo.
+Můžeme tedy odpovědět na otázku z úvodu: **Co z člověka a ze světa zbude, když nákaza nebere jen těla, ale i paměť a vůli?** Z člověka zbude buď prázdná schránka a cizí vzpomínka v kolektivní mysli, anebo bytost, která si musela část sebe sama odříznout: Protossové svou Khalu, Melina vlastní život, Velitel svou nevinnost. A ze světa zbude krajina poznamenaná lékem skoro stejně hluboko jako nemocí: kráter po hoře Arreat, spálený Strom světa, ticho po výstřelu prstenců Halo.
 
 Nejtěžší poznání tohoto putování je prosté. Nákazu s vlastní vůlí nelze porazit čistýma rukama. Buď zaplatíte kusem toho, co jste bránili, nebo musíte kousek jedu vzít do vlastních žil a naučit se ho ovládnout. Skutečnou prohrou není nést jizvu po nákaze, ale zapomenout, kde jste skončili vy a kde začal hlas, který vám šeptá zevnitř.
 

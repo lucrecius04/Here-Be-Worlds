@@ -4,7 +4,7 @@ approved: true
 published: 2026-11-22
 trail: chronicle-keepers
 kicker: Putování atlasem
-tagline: Kdo smí rozhodnout, která verze minulosti platí – a co se stane s tím, kdo nahlédne za vrchní zápis?
+tagline: Kdo smí rozhodnout, která verze minulosti platí?
 description: Pentiment, Elder Scrolls, Dragon Age, Warhammer 40 000, DOOM a Pillars of Eternity ukazují, že o zápis minulosti se bojuje stejně tvrdě jako o trůn. Esej o kánonu, cenzuře, archivech a o tom, proč hry vkládají pero do rukou hráče.
 ---
 
@@ -17,7 +17,7 @@ Pergamen byl drahý, a tak když starý text přestal vyhovovat, písař vzal os
 
 Toto putování atlasu spojuje šest světů, v nichž se o zápis minulosti bojuje stejně tvrdě jako o trůn. V **Pentiment** přepisuje bavorské údolí vlastní dějiny od pergamenu ve skriptoriu až po fresku na zdi radnice, o jejíž podobě nakonec rozhodne sám hráč. V **Elder Scrolls** se kosmické svitky uzamknou do jediné skutečnosti až pohledem čtenáře, který za vhled zaplatí zrakem, a zaujaté knihovny si odporují dokonce i v tom, jak skončila válka. V **Dragon Age** opravuje vyšetřovatelka výpověď spisovatele uprostřed vyprávění, zatímco církevní kodexy i paměť hrdiny selhávají pod tíhou dávné občanské války. Ve **Warhammeru 40 000** mizí ze záznamů celé legie a státní církev uctívá text, jejž napsal muž, který rozvrátil říši. V **DOOM** přepsali andělští uzurpátoři samu kosmogonii, takže jedinou upřímnou kroniku hrdiny tesají do kamene zděšení démoni. A v **Pillars of Eternity** hlídá dva tisíce let tajný řád archiv minulosti mečem, zatímco hrdina dokáže číst minulé životy přímo z duší, až na hranici šílenství.
 
-V jiných putováních atlasu jsme už viděli, že zakládající mýty bývají vystavěny na lži. Tady se ptáme jinak: **Kdo smí rozhodnout, která verze minulosti platí – a co se stane s tím, kdo nahlédne za vrchní zápis?** Odpověď těchto šesti světů totiž nekončí u odhalení podvodu; začíná ve chvíli, kdy zůstanete s otevřeným archivem v rukou.
+V jiných putováních atlasu jsme už viděli, že zakládající mýty bývají vystavěny na lži. Tady se ptáme jinak: **Kdo smí rozhodnout, která verze minulosti platí?** Odpověď těchto šesti světů totiž nekončí u odhalení podvodu; začíná ve chvíli, kdy zůstanete s otevřeným archivem v rukou.
 
 > **Upozornění**
 >
@@ -166,7 +166,7 @@ Opak vidíme na souřadnicích **Měřítko** (Intimita 1 ↔ Epičnost 5) a **R
 
 Nejdůležitější předěl ale leží mezi **Morálkou** a **Vyhlídkou**. Čtyři světy s vysokou morální komplexností – Dragon Age (Morálka 5, Vyhlídka 3), Warhammer 40 000 (5, 5), Pentiment (4, 3) a Pillars of Eternity (4, 3) – ukazují, že strážci archivu nebývají karikaturou zla. Otec Thomas i Thaos brání stabilitu, bez níž se podle nich společenství rozpadne, a proto samo odhalení pravdy ještě neznamená spásu. Oproti tomu DOOM (Morálka 2, Vyhlídka 4) staví na přímočarém vzdoru proti každé lži, která omlouvá utrpení, aniž by světu sliboval lehký mír. A podíváme-li se na **Vyhlídku** (Naděje 1 ↔ Zoufalství 5), leží oba krajní póly na opačných koncích práce s archivem. Nejblíž k Naději stojí Elder Scrolls (Vyhlídka 2, Morálka 3), svět, kde si knihy odporují, čas se láme a žádná moc neudrží jedinou verzi pravdy, takže Vězeň smí napsat další řádek po svém. Na dně Zoufalství leží Warhammer 40 000 (Vyhlídka 5), kde cenzura a zapomnění proměnily říši v bezvýchodnou parodii jejího zakladatele.
 
-Můžeme tedy odpovědět na otázku z úvodu: **Kdo smí rozhodnout, která verze minulosti platí – a co se stane s tím, kdo nahlédne za vrchní zápis?** Minulost zprvu patří tomu, kdo ovládne kánon, archiv a právo trestat pochybnost, ať je to církev, inkvizice, vítězný panteon nebo korporace. Kdo nahlédne pod vrchní vrstvu, nikdy neodejde bez šrámu: přijde o zrak jako Kněží můr, o klid mysli jako Pozorovatel, o víru jako národy Thedasu nebo o iluzi neviny jako malíř v Tassingu.
+Můžeme tedy odpovědět na otázku z úvodu: **Kdo smí rozhodnout, která verze minulosti platí?** Minulost zprvu patří tomu, kdo ovládne kánon, archiv a právo trestat pochybnost, ať je to církev, inkvizice, vítězný panteon nebo korporace. Kdo nahlédne pod vrchní vrstvu, nikdy neodejde bez šrámu: přijde o zrak jako Kněží můr, o klid mysli jako Pozorovatel, o víru jako národy Thedasu nebo o iluzi neviny jako malíř v Tassingu.
 
 Jenže jakmile se ukáže, že pod každou malbou prosvítá jiná, ztrácí vrchní zápis svou nedotknutelnost. Naděje těchto světů nezačíná tam, kde najdeme neomylnou kroniku bez škrtů. Začíná ve chvíli, kdy se archiv znovu otevře a nikdo už nemůže předstírat, že jeho verze byla jediná.
 

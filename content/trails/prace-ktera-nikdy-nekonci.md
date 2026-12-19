@@ -4,7 +4,7 @@ approved: true
 published: 2026-11-22
 trail: endless-work
 kicker: Putování atlasem
-tagline: Kdy je práce smyslem a kdy trestem – a co z ní zbude, když nikdy neskončí?
+tagline: Kdy je práce smyslem a kdy trestem?
 description: Death Stranding, Pentiment, Disco Elysium, Half-Life a Dark Souls zkoumají, kdy je dřina poutem mezi lidmi a kdy trestem. Esej o sisyfovské práci, disciplíně dílny a tom, co z úsilí zůstane bez konečného cíle.
 ---
 
@@ -17,7 +17,7 @@ Máloco rozděluje lidskou zkušenost tak ostře jako činnost bez viditelného 
 
 Toto putování atlasu spojuje pět světů, v nichž směna nekončí. V **Death Stranding** přenáší pěší kurýr náklad rozbitou Amerikou, aby spojil lidi uzavřené v podzemních bunkrech. V **Pentiment** sledujeme zánik písařské práce v klášterním skriptoriu pod tlakem knihtisku i vzpouru sedláků proti robotě a poplatkům za mletí. V **Disco Elysium** paralyzuje přístav Martinaise stávka dělníků žádajících podíl na řízení firmy, zatímco dva unavení policisté vyšetřují vraždu ve městě bez budoucnosti. V **Half-Life** se běžný laboratorní úkol změní v pád lidstva do nucené práce pod cizím impériem a hrdina mlčky přijímá pracovní smlouvu tajemného zprostředkovatele. A v **Dark Souls** je třeba znovu a znovu vstupovat do pece jako palivo pro slábnoucí oheň, až na konci času zůstane jen poutník nesoucí barvu pro nový svět.
 
-Jde o pět různých archetypů, od historického realismu po temnou fantasy. Všechny ale míří k jedné otázce: **Kdy je práce smyslem a kdy trestem – a co z ní zbude, když nikdy neskončí?** Mýtus i filozofie znají obraz marné dřiny tisíce let. Videohry k němu přidávají to, co kniha neumí: vloží balvan přímo do rukou hráče.
+Jde o pět různých archetypů, od historického realismu po temnou fantasy. Všechny ale míří k jedné otázce: **Kdy je práce smyslem a kdy trestem?** Mýtus i filozofie znají obraz marné dřiny tisíce let. Videohry k němu přidávají to, co kniha neumí: vloží balvan přímo do rukou hráče.
 
 > **Upozornění**
 >
@@ -151,7 +151,7 @@ Rozdělené je **Měřítko**: Pentiment a Disco Elysium (oba 1) svírají dřin
 
 Nejblíž Naději stojí Death Stranding (2). Ne proto, že by hrozba vymírání zmizela, ale proto, že práce v něm spojuje živé a předává se dál jako svobodný dar. Uprostřed leží Pentiment a Half-Life (oba 3): staré řády i cizí smlouvy v nich padají, budoucnost zůstává nejistá, ale práce se může vrátit do vlastních rukou. Nejblíž Zoufalství stojí Disco Elysium a Dark Souls (oba 4), světy pod tlakem nezadržitelného rozkladu. Přesto ani tady dřina nekončí prázdnotou: v Revacholu drží křehké přátelství a v Dark Souls dokáže alespoň na okraji času namíchat barvu pro nový obraz.
 
-Můžeme tedy odpovědět na otázku z úvodu: **Kdy je práce smyslem a kdy trestem – a co z ní zbude, když nikdy neskončí?**
+Můžeme tedy odpovědět na otázku z úvodu: **Kdy je práce smyslem a kdy trestem?**
 
 Práce je trestem, jakmile člověku vezme vědomí a cíl a udělá z něj palivo, nástroj nebo položku ve smlouvě. Trestem je i tehdy, když se obrátí v prázdný návyk či útěk před bolestí. Smyslem je naopak tam, kde ji člověk přijme při plném vědomí její nedokonalosti a otevře ji směrem k druhému: ne jako camusovský „skok“ do slibu konečného ráje bez námahy, ale jako každodenní gesto, kterým se odmítá rozpad.
 

@@ -4,7 +4,7 @@ approved: true
 published: 2026-11-22
 trail: true-names
 kicker: Putování atlasem
-tagline: Proč má jméno moc nad tím, kdo ho nese – a co se stane, když zazní, skryje se za maskou či číslem, nebo se úplně ztratí?
+tagline: Proč má jméno moc nad tím, kdo ho nese?
 description: Dishonored, Undertale, Dragon Age, Elder Scrolls, Control a Tides of Numenera zkoumají moc pravých jmen, ztracené identity a slov, která mění svět. Esej o magii slova, úředních kódech i hrdinech beze jména.
 ---
 
@@ -17,7 +17,7 @@ V pohádkách stačí vyslovit jméno skřítka a kletba spadne. Ve starých mý
 
 Toto putování spojuje šest světů, které s touhle mocí zacházejí z různých stran. V **Dishonored** zlomí čtyřtisícileté prokletí boha jediné lidské jméno pošeptané místo rány nožem. V **Undertale** zadá jméno sám hráč, každé monstrum má vlastní jméno a závěr zlomí jediné oslovení. V **Dragon Age** kryje skromné jméno přítele boha zrady, zatímco celá civilizace osobní jméno ruší ve prospěch role. V **Elder Scrolls** dračí slova mění fyzikální realitu a hrdina vstupuje do světa jako bezejmenný vězeň vyňatý z osudu. V **Control** stojí soukromé jméno dívky proti úřednímu označení agentury, která z dětí dělá očíslované kandidáty a čelí nákaze šířící se mluvenou mantrou. A v **Tides of Numenera** se hrdina probudí bez vlastního jména v použitém těle, jehož tvář si svět pamatuje pod jménem jiného.
 
-Všech šest světů krouží kolem jedné otázky: **Proč má jméno moc nad tím, kdo ho nese – a co se stane, když pravé jméno zazní, skryje se za maskou či číslem, nebo se úplně ztratí?** Odpověď neleží ve zvuku slova, ale v tom, kdo je vyslovuje a komu dovolí zůstat sám sebou.
+Všech šest světů krouží kolem jedné otázky: **Proč má jméno moc nad tím, kdo ho nese?** Odpověď neleží ve zvuku slova, ale v tom, kdo je vyslovuje a komu dovolí zůstat sám sebou.
 
 > **Upozornění**
 >
@@ -152,7 +152,7 @@ Nejzajímavějším rozdílem je však **Morálka**, rozprostřená od hodnoty 2
 
 **Vyhlídka** se rozprostírá od 2 do 4. Nejblíž naději stojí Undertale (2) a Elder Scrolls (2): vyslovené jméno uzdraví ztraceného syna a bezejmennost Vězně prolomí osud. Uprostřed na hodnotě 3 leží Dragon Age, Control a Tides of Numenera, světy, kde jméno samo nespasí, ale dovolí nepodlehnout cizí kleci. Nejblíž zoufalství zůstává Dishonored (4), kde vysvobození chlapce nechá svět napospas osiřelé Prázdnotě.
 
-Vraťme se k otázce z úvodu: **Proč má jméno moc nad tím, kdo ho nese – a co se stane, když pravé jméno zazní, skryje se za maskou či číslem, nebo se úplně ztratí?** Jméno má moc proto, že neurčuje jen věc, ale vztah. Vymezuje, komu bytost patří, jaký příběh o sobě vypráví a jak se k ní smí chovat ostatní. Skryté za maskou, rolí nebo číslem mění člověka v nástroj cizí vůle: v Kandidáta P6, v člena Qunu, ve věřícího cizí lži. Ztracené úplně zanechá buď těžké dědictví cizí tváře, nebo vzácný prostor svobody mimo předepsaný osud.
+Vraťme se k otázce z úvodu: **Proč má jméno moc nad tím, kdo ho nese?** Jméno má moc proto, že neurčuje jen věc, ale vztah. Vymezuje, komu bytost patří, jaký příběh o sobě vypráví a jak se k ní smí chovat ostatní. Skryté za maskou, rolí nebo číslem mění člověka v nástroj cizí vůle: v Kandidáta P6, v člena Qunu, ve věřícího cizí lži. Ztracené úplně zanechá buď těžké dědictví cizí tváře, nebo vzácný prostor svobody mimo předepsaný osud.
 
 A když pravé jméno zazní, nikdy nenechá svět beze změny. Vždycky něco rozbije: jednou čtyřtisíciletou kletbu, podruhé důvěru, potřetí hráz, která držela chaos za dveřmi. Proto se hry ke jménům vracejí: připomínají, že dávno předtím, než tasíte zbraň, rozhoduje už to, jak druhému říkáte.
 

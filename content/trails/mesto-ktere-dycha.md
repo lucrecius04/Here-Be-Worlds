@@ -4,7 +4,7 @@ approved: true
 published: 2026-11-22
 trail: living-city
 kicker: Putování atlasem
-tagline: Kdy přestává být město pouhou kulisou a stává se živou postavou – a co to udělá s člověkem, který uvnitř ní žije?
+tagline: Kdy přestává být město pouhou kulisou a stává se živou postavou?
 description: Disco Elysium, Cyberpunk 2077, Dishonored, Pathologic, Silent Hill, BioShock a Planescape: Torment staví města s vlastní pamětí, nemocí a vůlí. Esej o tom, kdy ulice přestanou být kulisou a stanou se protihráčem.
 ---
 
@@ -17,7 +17,7 @@ Většina vyprávění zachází s městem jako s malovaným plátnem za zády h
 
 Toto putování atlasu spojuje sedm světů, jejichž skutečným středem není žádný hrdina, ale město samotné. V **Disco Elysium** mluví k troskám policisty zjizvený Revachol, město uvízlé po prohrané revoluci pod dohledem cizího kapitálu. V **Cyberpunku 2077** drtí Night City své obyvatele mezi věžemi korporací a betonovými Megabudovami a přeměňuje lidská těla i duše v oběživo. V **Dishonored** reagují Dunwall a Karnaca na každé prolité hrdlo roji krys, mračením oblohy i přestavbou vlastních domů. V **Pathologic** stojí Město na Gorchonu jako anatomický řez býčím tělem v otevřeném sporu mezi stepí a nemožnou věží. V **Silent Hill** se letovisko nad jezerem Toluca loupe do zrezivělých vrstev podle viny toho, kdo do něj vejde. V **BioShocku** se dvě protikladné utopie, podmořské Rapture a nebeská Columbia, chovají jako uzavřené organismy, které polykají vlastní tvůrce. A v **Planescape: Torment** se prstencové město Sigil vznáší na jehle uprostřed mnohovesmíru a pod jeho oblouky mění lidská víra samotnou hmotu ulic.
 
-Sedm žánrů od noir detektivky po psychologický horor a planární fantasy spojuje jedna otázka: **Kdy přestává být město pouhou kulisou a stává se živou postavou – a co to udělá s člověkem, který uvnitř ní žije?** Odpověď neleží v počtu věží ani v rozloze mapy, ale v tom, jak město uchovává paměť, jak onemocní a jakou vůli dokáže svým obyvatelům vnutit.
+Sedm žánrů od noir detektivky po psychologický horor a planární fantasy spojuje jedna otázka: **Kdy přestává být město pouhou kulisou a stává se živou postavou?** Odpověď neleží v počtu věží ani v rozloze mapy, ale v tom, jak město uchovává paměť, jak onemocní a jakou vůli dokáže svým obyvatelům vnutit.
 
 > **Upozornění**
 >
@@ -187,7 +187,7 @@ Druhé podstatné zjištění leží na souřadnici **Realita**, která pokrýv�
 
 Podobně výmluvná je **Morálka** (hodnoty 3 až 5, průměr 4,3). Jen BioShock zůstává ve středu stupnice (3), všech šest ostatních světů se kloní k vysoké morální komplexnosti (4 a 5). Město s vlastní vůlí se nehodí do černobílé pohádky, protože jeho nemoci bývají spjaty s tím, co ho drží při životě: velrybí olej svítí celému impériu, Mnohostěn chrání děti před smrtí, korporace dávají Night City práci i smrt. A **Vyhlídka** zůstává v celém výběru téměř bez výkyvu tmavá: pět světů leží na hodnotě 4, Pathologic dosahuje až na 5 a pouze Planescape: Torment se zastaví ve středu na 3. Živá města atlasu se kloní k zoufalství, většinou však nepadají až na samé dno. V té trhlině mezi úpadkem a posledním zbytkem lidského odporu pak zůstává důvod jejich ulicemi procházet.
 
-Můžeme tedy odpovědět na otázku z úvodu: **Kdy přestává být město pouhou kulisou a stává se živou postavou – a co to udělá s člověkem, který uvnitř ní žije?** Město ožívá ve chvíli, kdy přestane být neutrálním prostorem pro cizí děj a začne nést vlastní paměť, vlastní zranitelnost a vlastní vůli. Jednou se brání horečkou, jindy přepisuje vzpomínky svých správců nebo si pod nohama poutníků skládá stěny ze zatajené viny.
+Můžeme tedy odpovědět na otázku z úvodu: **Kdy přestává být město pouhou kulisou a stává se živou postavou?** Město ožívá ve chvíli, kdy přestane být neutrálním prostorem pro cizí děj a začne nést vlastní paměť, vlastní zranitelnost a vlastní vůli. Jednou se brání horečkou, jindy přepisuje vzpomínky svých správců nebo si pod nohama poutníků skládá stěny ze zatajené viny.
 
 S člověkem, který uvnitř takového města žije, to udělá jedinou věc: zruší mu iluzi, že stojí venku a může město jen projít. V Revacholu zjistíte, že rozpadlé fasády mluví vaším hlasem. V Night City a Rapture pochopíte, že město dýchá z vašeho těla. V Gorchonu a Sigilu poznáte, že vaše volby přepisují samotnou geografii. Člověk si v takovém světě nevybírá jen to, kým bude – vybírá si, kolik z něj si město smí nechat.
 

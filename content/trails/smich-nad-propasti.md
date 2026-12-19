@@ -4,7 +4,7 @@ approved: true
 published: 2026-11-22
 trail: laughter
 kicker: Putování atlasem
-tagline: K čemu slouží smích v temném světě – a proč po jeho utichnutí bolí víc než čistá vážnost?
+tagline: K čemu slouží smích v temném světě a proč po jeho utichnutí bolí víc než čistá vážnost?
 description: Hades, Disco Elysium, Control, Inscryption, Undertale, Fallout a DOOM dokazují, že nejtemnější herní světy se umějí smát. Esej o černém humoru, absurditě moci, společenství a okamžiku, kdy vtip utichne.
 ---
 
@@ -17,7 +17,7 @@ O temných světech se snadno mluví temným hlasem. Jenže nepřetržitá váž
 
 Toto putování atlasu spojuje sedm světů, které humor používají jako ostří. V **Hades** má řecké podsvětí podobu přetížené rodinné kanceláře, v níž smrt otevírá další rozhovor. V **Disco Elysium** se policista bez paměti probouzí na podlaze pod roztočeným ventilátorem s křiklavou kravatou a snaží se neposmívat vlastnímu pádu. V **Control** eviduje tajný vládní úřad kosmické hrůzy pomocí potrubní pošty, psacích strojů a hlášení o množících se lepicích lístečcích. V **Inscryption** vás lesní duch nutí vytrhávat si kleštěmi vlastní zuby za uštěpačného komentáře mluvících karet. V **Undertale** drží uvězněná monstra při životě dětinské hádanky, nepoživatelné špagety a mizerné slovní hříčky. Ve **Falloutu** se nad spálenou Amerikou dál vesele usmívá blonďatý maskot padesátých let se zdviženým palcem. A v **DOOMu** přerůstá hněv muže mstícího domácího králíčka v přepjatou heavy-metalovou grotesku, uprostřed níž nebe a peklo společně melou lidské duše.
 
-Všech sedm světů krouží kolem téže otázky: **K čemu slouží smích v temném světě – a proč po jeho utichnutí bolí víc než čistá vážnost?** Odpověď se láme na tom, kdo se směje, komu smích patří a co v místnosti zůstane, když dohraje hudba.
+Všech sedm světů krouží kolem téže otázky: **K čemu slouží smích v temném světě a proč po jeho utichnutí bolí víc než čistá vážnost?** Odpověď se láme na tom, kdo se směje, komu smích patří a co v místnosti zůstane, když dohraje hudba.
 
 > **Upozornění**
 >
@@ -173,7 +173,7 @@ Výmluvná je i **Poznatelnost**. Na straně Poznání stojí Hades (2) a Fallou
 
 Jasný řez prochází také **Morálkou** a **Realitou**. Na souřadnici Morálka stojí na hodnotě 2 Undertale a DOOM, dva světy, v nichž je přes všechnu ironii jasno, co je krutost a co odpor, takže jejich smích zůstává morálně čitelný. Nad nimi leží Hades a Inscryption (3), složitější Fallout a Control (4) a na vrcholu morální komplexnosti Disco Elysium (5), kde se každá ctnost i vina okamžitě obrací ve vlastní karikaturu. A souřadnice **Realita** odděluje dva světy zakotvené blízko lidských dějin a politiky – Fallout (2) a Disco Elysium (2) – od pětice posunuté k nadpřirozenu a metafyzice: Control, Inscryption, Undertale a DOOM (všechny 4) až po mytický Hades (5). 
 
-Můžeme se tedy vrátit k otázce z úvodu: **K čemu slouží smích v temném světě – a proč po jeho utichnutí bolí víc než čistá vážnost?** Slouží třem věcem najednou. Chrání křehké společenství před otupěním, usvědčuje aroganci moci skrze její usměvavou masku a ukolébá hráče, aby pak pocítil váhu vlastních činů.
+Můžeme se tedy vrátit k otázce z úvodu: **K čemu slouží smích v temném světě a proč po jeho utichnutí bolí víc než čistá vážnost?** Slouží třem věcem najednou. Chrání křehké společenství před otupěním, usvědčuje aroganci moci skrze její usměvavou masku a ukolébá hráče, aby pak pocítil váhu vlastních činů.
 
 A proč po jeho utichnutí bolí víc než nepřetržitá temnota? Protože svět, který se umí smát, si nejprve získá vaši blízkost. Čistá vážnost si drží odstup. Tragédie v ní vypadá jako osud, kterému jen přihlížíte. Humor ale z postav udělá živé lidi, s nimiž sdílíte stůl, špagety, cigaretu nebo špatný vtip. Když pak hudba náhle ztichne a propast se otevře pod nohama, nespadne do ní abstraktní hrdina, ale někdo, komu jste se před chvílí smáli do očí.
 
