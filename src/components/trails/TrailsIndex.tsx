@@ -55,7 +55,10 @@ type Props = {
   seaChart?: VoyagesChart;
 };
 
-type ViewMode = 'auto' | 'images' | 'list';
+type ViewMode = 'auto' | 'images' | 'list' | 'questions';
+
+// podoba seznamu v adrese: /putovani/?zobrazeni=obrazy|rejstrik|otazky (2026-12-19)
+const VIEW_PARAM: Record<Exclude<ViewMode, 'auto'>, string> = { images: 'obrazy', list: 'rejstrik', questions: 'otazky' };
 
 const hue = (accent: { light: string; dark: string }) =>
   ({ '--tr-hue-l': accent.light, '--tr-hue-d': accent.dark }) as CSSProperties;
@@ -146,6 +149,8 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
     if (fromUrl && counts.has(fromUrl)) setWorld(fromUrl);
     const themeFromUrl = params.get('tema') ?? '';
     if (themeFromUrl && trails.some((tr) => tr.themes.includes(themeFromUrl))) setTheme(themeFromUrl);
+    const viewFromUrl = (Object.keys(VIEW_PARAM) as Exclude<ViewMode, 'auto'>[]).find((m) => VIEW_PARAM[m] === params.get('zobrazeni'));
+    if (viewFromUrl) setView(viewFromUrl);
   }, [counts, trails]);
 
   const syncUrl = (key: string, value: string) => {
@@ -165,6 +170,12 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
     const next = slug === theme ? '' : slug;
     setTheme(next);
     syncUrl('tema', next);
+  };
+
+  const pickView = (mode: Exclude<ViewMode, 'auto'>) => {
+    const next = view === mode ? 'auto' : mode;
+    setView(next);
+    syncUrl('zobrazeni', next === 'auto' ? '' : VIEW_PARAM[next]);
   };
 
   const clearAll = () => {
@@ -202,6 +213,8 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
   // pořadí putování v mřížce křižovatek podle okruhů, první putování okruhu má linku vlevo
   const crossTrails = useMemo(() => sections.flatMap((sec) => sec.items.map((tr, i) => ({ tr, start: i === 0 && sec !== sections[0] }))), [sections]);
   const found = trails.filter(matches).length;
+  // pořadové číslo putování v podobě Otázky: jako obsah sborníku, napříč okruhy
+  const numberOf = useMemo(() => new Map(sections.flatMap((sec) => sec.items).map((tr, i) => [tr.id, i + 1])), [sections]);
 
   const themeSep = <span className="trails-row__sep" aria-hidden="true">, </span>;
   const sea = (tr: TrailsIndexTrail) => withBase(base, `/more-svetu/?plavba=${tr.slug}`);
@@ -340,15 +353,15 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
           </p>
         ) : null}
         <div className="trails-view" role="group" aria-label={uiT('trailsPage.viewLabel', locale)}>
-          {(['images', 'list'] as const).map((mode) => (
+          {(['images', 'list', 'questions'] as const).map((mode) => (
             <button
               key={mode}
               type="button"
               className={`trails-view__btn trails-view__btn--${mode}${view === mode ? ' is-on' : ''}`}
               aria-pressed={view === mode}
-              onClick={() => setView(view === mode ? 'auto' : mode)}
+              onClick={() => pickView(mode)}
             >
-              {uiT(mode === 'images' ? 'trailsPage.viewImages' : 'trailsPage.viewList', locale)}
+              {uiT(mode === 'images' ? 'trailsPage.viewImages' : mode === 'list' ? 'trailsPage.viewList' : 'trailsPage.viewQuestions', locale)}
             </button>
           ))}
         </div>
@@ -367,6 +380,41 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
                   sub={uiT(`trailsPage.group${sec.key[0].toUpperCase()}${sec.key.slice(1)}Q`, locale)}
                 />
               ) : null}
+              {view === 'questions' ? (
+                // Otázky: eseje jako obsah sborníku, otázka je vstupní branou (Astra a Gemini, 2026-12-19)
+                <ol className="trails-qs">
+                  {sec.items.map((tr) => {
+                    const on = filtering && matches(tr);
+                    const href = withBase(base, `${trailHref}${tr.slug}/`);
+                    return (
+                      <li key={tr.id} id={`stezka-${tr.slug}`} className={`trails-q${on ? ' is-on' : ''}`}>
+                        <span className="trails-q__num" aria-hidden="true">
+                          {numberOf.get(tr.id)}
+                        </span>
+                        <p className="trails-q__text">
+                          <a className="trails-q__question" href={href}>
+                            {question(tr)}
+                          </a>
+                          <span className="trails-q__name">
+                            {uiT(tr.nameKey, locale)}
+                            {tr.essayMinutes !== null ? (
+                              <span className="trails-q__min-inline">
+                                {' · '}
+                                {uiT('trailsPage.qMinutes', locale).replace('{m}', String(tr.essayMinutes))}
+                              </span>
+                            ) : null}
+                          </span>
+                        </p>
+                        {tr.essayMinutes !== null ? (
+                          <span className="trails-q__min" aria-hidden="true">
+                            {uiT('trailsPage.qMinutes', locale).replace('{m}', String(tr.essayMinutes))}
+                          </span>
+                        ) : null}
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : (
               <ol className="trails-index">
                 {sec.items.map((tr) => {
                   const on = filtering && matches(tr);
@@ -419,6 +467,7 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
                   );
                 })}
               </ol>
+              )}
             </section>
           );
         })}
