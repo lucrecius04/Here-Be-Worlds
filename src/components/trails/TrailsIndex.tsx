@@ -55,10 +55,13 @@ type Props = {
   seaChart?: VoyagesChart;
 };
 
-type ViewMode = 'auto' | 'images' | 'list' | 'questions';
+type ViewMode = 'images' | 'list' | 'questions';
+
+// výchozí podoba seznamu na všech šířkách: Otázky (2026-12-19, majitel); dřív Obrazy na počítači a Rejstřík na telefonu
+const DEFAULT_VIEW: ViewMode = 'questions';
 
 // podoba seznamu v adrese: /putovani/?zobrazeni=obrazy|rejstrik|otazky (2026-12-19)
-const VIEW_PARAM: Record<Exclude<ViewMode, 'auto'>, string> = { images: 'obrazy', list: 'rejstrik', questions: 'otazky' };
+const VIEW_PARAM: Record<ViewMode, string> = { images: 'obrazy', list: 'rejstrik', questions: 'otazky' };
 
 const hue = (accent: { light: string; dark: string }) =>
   ({ '--tr-hue-l': accent.light, '--tr-hue-d': accent.dark }) as CSSProperties;
@@ -77,7 +80,7 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
   const [theme, setTheme] = useState('');
   const [hoverTrail, setHoverTrail] = useState('');
   const [hoverWorld, setHoverWorld] = useState('');
-  const [view, setView] = useState<ViewMode>('auto');
+  const [view, setView] = useState<ViewMode>(DEFAULT_VIEW);
   // řazení světů v mřížce křižovatek: podle počtu putování (výchozí) nebo podle abecedy
   const [crossSort, setCrossSort] = useState<'count' | 'alpha'>('count');
   const [daily, setDaily] = useState<string[]>(dailyBuild ?? []);
@@ -149,7 +152,7 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
     if (fromUrl && counts.has(fromUrl)) setWorld(fromUrl);
     const themeFromUrl = params.get('tema') ?? '';
     if (themeFromUrl && trails.some((tr) => tr.themes.includes(themeFromUrl))) setTheme(themeFromUrl);
-    const viewFromUrl = (Object.keys(VIEW_PARAM) as Exclude<ViewMode, 'auto'>[]).find((m) => VIEW_PARAM[m] === params.get('zobrazeni'));
+    const viewFromUrl = (Object.keys(VIEW_PARAM) as ViewMode[]).find((m) => VIEW_PARAM[m] === params.get('zobrazeni'));
     if (viewFromUrl) setView(viewFromUrl);
   }, [counts, trails]);
 
@@ -172,10 +175,9 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
     syncUrl('tema', next);
   };
 
-  const pickView = (mode: Exclude<ViewMode, 'auto'>) => {
-    const next = view === mode ? 'auto' : mode;
-    setView(next);
-    syncUrl('zobrazeni', next === 'auto' ? '' : VIEW_PARAM[next]);
+  const pickView = (mode: ViewMode) => {
+    setView(mode);
+    syncUrl('zobrazeni', mode === DEFAULT_VIEW ? '' : VIEW_PARAM[mode]);
   };
 
   const clearAll = () => {

@@ -757,22 +757,6 @@ html[data-theme='dark'] .trails-row__img img.has-ink {
   color: var(--color-ink);
   border-bottom-color: var(--color-ink);
 }
-/* bez volby ukazuje podtržení podoba, kterou okno samo zvolilo (počítač obrazy, telefon rejstřík) */
-.trails-toolbar:not(:has(.trails-view__btn.is-on)) .trails-view__btn--images {
-  color: var(--color-ink);
-  border-bottom-color: var(--color-ink);
-}
-@media (max-width: 720px) {
-  .trails-toolbar:not(:has(.trails-view__btn.is-on)) .trails-view__btn--images {
-    color: var(--color-ink-muted);
-    border-bottom-color: transparent;
-  }
-  .trails-toolbar:not(:has(.trails-view__btn.is-on)) .trails-view__btn--list {
-    color: var(--color-ink);
-    border-bottom-color: var(--color-ink);
-  }
-}
-
 /* okruhy: nadpis písmem nadpisů s dvojitou linkou a otázka kurzívou, pod nimi karty */
 .trails-group + .trails-group {
   margin-top: 3.5rem;
@@ -907,42 +891,41 @@ html[data-theme='dark'] .trails-row__img img.has-ink {
   display: none;
 }
 @media (max-width: 720px) {
-  .trails-groups.is-auto .trails-index,
   .trails-groups.is-list .trails-index {
     grid-template-columns: minmax(0, 1fr);
   }
-  .trails-groups.is-auto .trails-row {
+  .trails-groups.is-list .trails-row {
     display: grid;
     grid-template-columns: 5.5rem minmax(0, 1fr);
     gap: 0 1rem;
     padding: 1rem 0 1.1rem;
   }
-  .trails-groups.is-auto .trails-row__side {
+  .trails-groups.is-list .trails-row__side {
     order: 0;
     margin: 0;
   }
-  .trails-groups.is-auto .trails-row__img img {
+  .trails-groups.is-list .trails-row__img img {
     width: 100%;
     margin: 0;
     aspect-ratio: 1 / 1;
     object-fit: cover;
   }
-  .trails-groups.is-auto .trails-row__name {
+  .trails-groups.is-list .trails-row__name {
     font-size: 1.1875rem;
   }
-  .trails-groups.is-auto .trails-row__desc {
+  .trails-groups.is-list .trails-row__desc {
     margin-bottom: 0.4rem;
     font-size: 1rem;
   }
-  .trails-groups.is-auto .trails-row__worlds {
+  .trails-groups.is-list .trails-row__worlds {
     gap: 0.25rem 0.8rem;
     margin-bottom: 0;
   }
-  .trails-groups.is-auto .trails-row__world {
+  .trails-groups.is-list .trails-row__world {
     padding-top: 0.15rem;
     font-size: 0.8125rem;
   }
-  .trails-groups.is-auto .trails-row__themes {
+  .trails-groups.is-list .trails-row__themes {
     display: none;
   }
   .trails-group__head {
