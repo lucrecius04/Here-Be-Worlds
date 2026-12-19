@@ -31,6 +31,8 @@ Cílem není jiná jednotná šablona, ale pestrost: každý text najde vlastní
 
 ## Styl: populárně naučný časopis
 
+**Nejdřív přečti v Pravidlech psaní oddíl 5, *Jak psát krátký text*:** tři zásady (jeden objev, obraz místo kategorie, konec s pointou), suchý humor, kontrola hotového textu a čtení celé sady najednou. Body níž jsou podrobnosti.
+
 Vzorem tónu je týdeník **Respekt**: věcně, konkrétně, krátké věty, lehká ironie místo patosu. Vážná encyklopedická stavba, ale psaná tak, aby čtenáře chytla a popíchla jeho zvědavost. Čte se plynule a hezky, s hravostí a elegancí.
 
 - **Konkrétní místo obecného.** Jméno, místo, událost nebo číslo nese víc než „temný“, „hluboký“, „fascinující“.
@@ -41,7 +43,7 @@ Vzorem tónu je týdeník **Respekt**: věcně, konkrétně, krátké věty, leh
 - **Šetřit dvojtečkami a pomlčkami.** Pointa má vyplynout ze stavby věty, ne z interpunkce. Zvlášť ne pointa za pomlčkou „… – a …“.
 - **Žádné výčty po třech** („Kdo…, co… a proč…“, tři přívlastky za sebou).
 - **Střídmé přívlastky.** Žádné hodnoticí superlativy (mistrný, geniální, ikonický, epický, nezapomenutelný, unikátní, monumentální).
-- **Řečnická otázka jen tam, kde je žánrem** (otázka putování, otázka tématu, ústřední dilema). Jinde oznamovací věta.
+- **Řečnická otázka jen tam, kde je žánrem** (otázka putování, otázka tématu, ústřední dilema). Jinde oznamovací věta; jako pointa krátkého textu výjimečně, v jedné sadě nejvýš dvakrát.
 - **Tón.** Klidný a sebejistý, solidní jazyk, bez patosu, reklamy a exaltovaného bulvárního slovníku. Vážnost tématu nese obsah, hravost nese pointa.
 - **Bez spoilerů.**
 

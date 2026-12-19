@@ -9,6 +9,7 @@ Když se tu něco změní, změň to tady a ne jen v zadání jedné dávky. Pod
 ## 1. Tón a hlas
 
 - **Vzor tónu je týdeník Respekt.** Věcně, konkrétně, s lehkou ironií místo patosu. Encyklopedická stavba, psaná tak, aby čtenáře chytla. Klidný a sebejistý jazyk, bez reklamy a bez bulvárního vzrušení. Vážnost nese obsah, hravost pointa.
+- **Suchý humor smí.** Nenápadný, z přesné věci na nečekaném místě, nikdy na úkor vážnosti tématu (podrobně v oddílu 5, Jak psát krátký text).
 - **Nemá být poznat autor AI.** To je hlavní měřítko u všech textů. Neduhy, podle kterých se AI pozná, jsou v oddílu 3.
 - **Oslovení:** web čtenáři **tyká** („Nastav si…“, „Poznáš…“), stejně tak O atlasu (od 2026-12-14). **Eseje** putování a Anatomie herního lore píšou v první osobě množného čísla a čtenáři **vykají** („ukážeme“, „všimněte si“). Krátké texty u světů (triáda, rysy) píšou neosobně nebo tykají, nikdy nevykají. **Kroniky** čtenáře neoslovují.
 - **Konkrétní místo obecného.** Jméno, místo, událost nebo číslo nese víc než „temný“, „hluboký“, „fascinující“. Místo „hra pracuje s motivem viny“ napsat, kdo co udělal.
@@ -104,6 +105,32 @@ Druhé čtení Gemini po průchodu kronik (2026-12-17, vzorek Elden Ring a Mass 
 - **Citace plaveb** (`quote` ve `data/meta/voyages/*.json`) jsou doslovné celé věty z esejí, ne ze spoilerů: po úpravě věty srovnat (test `voyage-scenes.test.ts`).
 - Eseje jiných autorů (Gemini) Claude nepřepisuje, jen kontroluje proti kronikám a drobně opravuje.
 
+### Jak psát krátký text
+
+Platí pro všechno, co čtenář přečte jedním pohledem: jádra, upoutávky kronik, dvojice světů na titulní straně, otázky putování, legendy příšer. Vzniklo 2026-12-19 z posudku Astry nad Překvapivými dvojicemi světů.
+
+**Nejdřív psát, potom kontrolovat.** Text se píše jen podle tří zásad níž, jako bys ho vyprávěl někomu, kdo se zeptal. Kontrolní seznam přijde na řadu až u hotového textu a není to recept. Když text splní všechno a přesto se nečte dobře, chyba je v textu, ne ve čtenáři. Potom ho napiš znovu od obrazu, ne po slovech.
+
+Tři zásady:
+
+1. **Jeden objev.** Co čtenáře na věci překvapí? Text nese jen to. Ostatní souvislosti patří na stránku, kam text vede. Kdo do krátkého textu převádí položky srovnání nebo kategorie atlasu, napíše výčet.
+2. **Obraz, ne kategorie.** Začít něčím, co si čtenář představí: předmětem, scénou, člověkem. Dopis, táborák, pulec v oku, město na těle mrtvého obra. Postava místo pojmu („kyberneticky vylepšený agent“, ne „kybernetické augmentace“). Slovník atlasu (síla bez jména, paměť světa, kruhy poetiky, typy triády) do krátkého textu nepatří. Když na věci záleží, řekne se obyčejnými slovy.
+3. **Konec má pointu.** Poslední věta něco otočí: protiklad, paradox, přesný detail, krátké konstatování, výjimečně otázka. Nesmí to být obecná pravda, kterou jde říct o stovce her („Bez přátel se daleko nedostaneš.“). Nejlepší je pointa, kterou si čtenář dovodí sám: „Jednoho žene láska z pekla ven, druhého rovnou do něj.“
+
+**Humor.** Suchý, nečekaný a nízkoprofilový. Vzniká z přesné věci postavené na nečekané místo, ne z vtipu: „V bavorském městečku z Pentimentu nikdo nekouzlí.“; civilizace mizí „přesně podle jízdního řádu“; čtvrť revoluci prohrála „a dodnes nevystřízlivěla“. Bez slovních hříček, vykřičníků, mrkání na čtenáře, herních memů a shazování hry. Ne v každém textu: v sadě osmi textů stačí dva nebo tři úsměvy. Nikdy u smrti dítěte, týrání nebo sebevraždy.
+
+**Kontrola hotového textu:**
+
+- Rozumí mu i ten, kdo zná jen jednu z her, nebo žádnou? Jméno postavy jen tehdy, když samo nese obraz.
+- Sedí na kroniku? Společné nesmí smazat rozdíl (v Outer Wilds slunce vybuchne, protože zestárlo, ne kvůli něčí vině).
+- Dá se něco ubrat? Krátký text se spíš zkracuje než prodlužuje.
+- Krátká věta, pak delší; ve druhé větě raději zopakovat podstatné jméno, než nechat hádat podmět.
+- Strojová kontrola neduhů: `python3 scripts/text-tics.py` (pomlčka s pointou, „nýbrž“, „navíc“, „ptá se“, „obě hry“, hodnoticí slova).
+
+**Sada vcelku.** Texty stejného druhu stojí vedle sebe (osm dvojic, 43 jader), proto se nakonec čtou všechny najednou. Když po čtvrtém tušíš stavbu pátého, je to šablona, i když je každý text zvlášť dobrý. Jednotu nese grafika karet, texty se můžou lišit stavbou: jeden je scéna, druhý dilema, třetí paradox, čtvrtý krátký příběh dvou lidí. V jedné sadě se nejvýš dvakrát objeví „v obou“, „přesto“, „stejný“ a pointa otázkou.
+
+**Redakce cizího textu** (Gemini, Astra): oprav jen to, co porušuje zásady nebo fakta, a každou změnu označ. Když text potřebuje víc, napiš to majiteli a nepřepisuj ho.
+
 ### Krátké texty u světa (`data/worlds.json`)
 
 | Text | Délka | Forma |
@@ -116,7 +143,7 @@ Druhé čtení Gemini po průchodu kronik (2026-12-17, vzorek Elden Ring a Mass 
 | **Hlavní tajemství** | 1 otázka | Bez spoileru. |
 | **Čím je svět charakteristický** (`signatureBullets`) | 4 rysy, 8–16 slov | „Heslo. Vysvětlení.“ (první věta se sází tučně). Bez slova „hrdina“, bez spoilerů, neopakovat jádro, čtyři rysy jednoho světa nezačínají stejně. |
 
-Obecně u krátkých textů: jeden obraz s pointou, která se nevysvětluje; krátká věta, pak delší; ve druhé větě raději zopakovat podstatné jméno, než nechat hádat podmět; řečnická otázka jen tam, kde je žánrem (dilema, tajemství, otázka putování a tématu).
+Jak krátký text psát, je v následujícím oddílu.
 
 ### Další krátké texty
 

@@ -26,6 +26,7 @@ PATTERNS = [
     ('spociva', r'spočívá v tom'),
     ('pta-se', r'\b[Pp]t(á|ají) se\b|\b[Kk]ladou otázku\b|\bse ptá\b'),
     ('obe-hry', r'\b[Oo]bě hry\b|\b[Oo]ba světy\b'),
+    ('navic', r'\b[Nn]avíc\b'),
     ('eval', EVAL),
 ]
 SKIP_SECTIONS = r'Přílohy|Zdroje|Literatura|Prameny'
