@@ -1,6 +1,6 @@
 # Stylová příručka krátkých textů
 
-Krátké texty potřebují víc péče než dlouhé: čte je každý návštěvník a stojí vedle sebe po desítkách, takže šablona hned vynikne. Údaje k 16. 12. 2026 (43 zveřejněných světů).
+Krátké texty potřebují víc péče než dlouhé: čte je každý návštěvník a stojí vedle sebe po desítkách, takže šablona hned vynikne. Údaje k 16. 12. 2026 (43 zveřejněných světů); sloupec „Délka dnes“ ukazuje tehdejší stav, platné délky jsou v Pravidlech psaní, oddíl 5. **Když se tato příručka a Pravidla psaní rozcházejí, platí Pravidla psaní.**
 
 ## Druhy krátkých textů
 
@@ -38,12 +38,12 @@ Vzorem tónu je týdeník **Respekt**: věcně, konkrétně, krátké věty, leh
 - **Konkrétní místo obecného.** Jméno, místo, událost nebo číslo nese víc než „temný“, „hluboký“, „fascinující“.
 - **Podstata na začátku.** První slova říkají, o čem text je.
 - **Jeden obraz s pointou.** Krátký text stojí na jednom obrazu, který nabízí logika světa sama. Pointa se nevysvětluje.
-- **Krátká věta, pak delší.** První věta postaví situaci, druhá ji otočí. Konec na konkrétní věci, ne na abstrakci.
+- **Délku vět střídat podle smyslu.** Žádné pevné pořadí; po dlouhé větě často nejlíp dolehne krátká. Konec na konkrétní věci, ne na abstrakci.
 - **Jasný podmět.** Ve druhé větě raději zopakovat podstatné jméno (nebo ho nahradit jiným označením), než nechat čtenáře hádat, o kom je řeč; opakování navíc přidá důraz.
 - **Šetřit dvojtečkami a pomlčkami.** Pointa má vyplynout ze stavby věty, ne z interpunkce. Zvlášť ne pointa za pomlčkou „… – a …“.
-- **Žádné výčty po třech** („Kdo…, co… a proč…“, tři přívlastky za sebou).
+- **Výčty po třech zvážit** („Kdo…, co… a proč…“, tři přívlastky za sebou): často stačí dva členy, výčet smí zůstat, když má každý člen své místo.
 - **Střídmé přívlastky.** Žádné hodnoticí superlativy (mistrný, geniální, ikonický, epický, nezapomenutelný, unikátní, monumentální).
-- **Řečnická otázka jen tam, kde je žánrem** (otázka putování, otázka tématu, ústřední dilema). Jinde oznamovací věta; jako pointa krátkého textu výjimečně, v jedné sadě nejvýš dvakrát.
+- **Řečnická otázka jen tam, kde je žánrem** (otázka putování, otázka tématu, ústřední dilema). Jinde oznamovací věta; jako pointa krátkého textu výjimečně (opakovaná otázka v sadě je signál k přečtení, ne pevný limit).
 - **Tón.** Klidný a sebejistý, solidní jazyk, bez patosu, reklamy a exaltovaného bulvárního slovníku. Vážnost tématu nese obsah, hravost nese pointa.
 - **Bez spoilerů.**
 
@@ -67,5 +67,5 @@ Jádra Mass Effectu a Outer Wilds majitel považuje za dobrá, jak jsou („Gala
 
 1. Nejdřív si přečti celý soubor textů jednoho druhu pod sebou (všech 43 jader) a všimni si, co se opakuje.
 2. Navrhni pro daný druh textu formu: jak dlouhý, co musí obsahovat, čím začíná, čím končí. Ukaž ji na třech světech.
-3. Teprve po schválení formy navrhuj úpravy ostatních textů. Krátký text smíš podle schválené formy přestavět celý. Do tabulky dávej jen změny; dobré texty vypiš na konec jedním řádkem jako „beze změny“.
+3. Teprve po schválení formy navrhuj úpravy ostatních textů. Krátký text smíš podle schválené formy přestavět celý. Schválený vzorek ukazuje tón, ne začátek a konec každého dalšího textu. Do tabulky dávej jen změny; dobré texty vypiš na konec jedním řádkem jako „beze změny“.
 4. Fakta ber jen z podkladů dávky; nic nepřidávej z vlastních znalostí o hrách. Chybí-li konkrétní detail, nech v návrhu místo „[doplní Claude z kroniky: …]“.

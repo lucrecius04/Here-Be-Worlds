@@ -34,7 +34,7 @@ Seřazeno podle toho, jak často je v našich textech potkáváme.
 4. **„stává se / přestává být“, „přestává být X a stává se Y“.** Raději „stane se“, „změní se v“, „už není…, ale…“, nebo jiné sloveso („vyrůstá“).
 5. **Antiteze jako šablona.** „Nejde o X, ale o Y“, „Není to jen X“, „nejen…, ale i“. Říct rovnou, co to je.
 6. **Hodnoticí přívlastky místo faktu.** Mistrný, geniální, fascinující, monumentální, mrazivý, klíčový, zásadní, naprostý, jedinečný, legendární, ikonický, epický, nezapomenutelný. Škrtnout, nebo ponechat; **nenahrazovat slovem s jiným významem** („mrazivá“ ≠ „chladná“). Zůstává, co popisuje měřítko nebo skutečný status („monumentální scenérie“, „kultovní román“) a co je pojem tématu („dokonalá společnost“ v Ráji, který se nepovedl, Foucaultovo „dokonale spravované město“).
-7. **Výčty po třech.** „Strach, pýcha a touha“, „kdo…, co… a proč…“, tři přívlastky za sebou. Často stačí dva členy nebo jeden konkrétní.
+7. **Výčty po třech.** „Strach, pýcha a touha“, „kdo…, co… a proč…“, tři přívlastky za sebou. Často stačí dva členy nebo jeden konkrétní. Výčet smí zůstat, když má každý člen své místo („Zrod nebes, pekel i lidstva“ u Diabla).
 8. **„spočívá v tom“, „v jádru“, „jinými slovy“.** Říct rovnou.
 9. **„Pro atlas je to…“ několikrát za sebou.** Jednou v oddílu stačí.
 10. **Dvojtečka uprostřed souvislého textu**, kde stačí tečka nebo čárka. Dvě dvojtečky v jednom odstavci už jsou moc.
@@ -107,27 +107,28 @@ Druhé čtení Gemini po průchodu kronik (2026-12-17, vzorek Elden Ring a Mass 
 
 ### Jak psát krátký text
 
-Platí pro všechno, co čtenář přečte jedním pohledem: jádra, upoutávky kronik, dvojice světů na titulní straně, otázky putování, legendy příšer. Vzniklo 2026-12-19 z posudku Astry nad Překvapivými dvojicemi světů.
+Platí pro všechno, co čtenář přečte jedním pohledem: jádra, upoutávky kronik, dvojice světů na titulní straně, otázky putování, legendy příšer. Vzniklo 2026-12-19 z posudku Astry nad Překvapivými dvojicemi světů a upravené podle jejího posudku pravidel. Když se tento oddíl a stylová příručka pro Gemini (`04`) rozcházejí, platí tento oddíl; uvnitř něj rozhoduje účel pole (otázka putování je otázka, dilema zůstává otázkou).
 
 **Nejdřív psát, potom kontrolovat.** Text se píše jen podle tří zásad níž, jako bys ho vyprávěl někomu, kdo se zeptal. Kontrolní seznam přijde na řadu až u hotového textu a není to recept. Když text splní všechno a přesto se nečte dobře, chyba je v textu, ne ve čtenáři. Potom ho napiš znovu od obrazu, ne po slovech.
 
-Tři zásady:
+Tři zásady (pořadí nezáleží, obraz může stát i na konci a sám být pointou: v Resident Evil má „každé monstrum vlastní rozpočet a firemní logo“):
 
 1. **Jeden objev.** Co čtenáře na věci překvapí? Text nese jen to. Ostatní souvislosti patří na stránku, kam text vede. Kdo do krátkého textu převádí položky srovnání nebo kategorie atlasu, napíše výčet.
 2. **Obraz, ne kategorie.** Začít něčím, co si čtenář představí: předmětem, scénou, člověkem. Dopis, táborák, pulec v oku, město na těle mrtvého obra. Postava místo pojmu („kyberneticky vylepšený agent“, ne „kybernetické augmentace“). Slovník atlasu (síla bez jména, paměť světa, kruhy poetiky, typy triády) do krátkého textu nepatří. Když na věci záleží, řekne se obyčejnými slovy.
 3. **Konec má pointu.** Poslední věta něco otočí: protiklad, paradox, přesný detail, krátké konstatování, výjimečně otázka. Nesmí to být obecná pravda, kterou jde říct o stovce her („Bez přátel se daleko nedostaneš.“). Nejlepší je pointa, kterou si čtenář dovodí sám: „Jednoho žene láska z pekla ven, druhého rovnou do něj.“
 
-**Humor.** Suchý, nečekaný a nízkoprofilový. Vzniká z přesné věci postavené na nečekané místo, ne z vtipu: „V bavorském městečku z Pentimentu nikdo nekouzlí.“; civilizace mizí „přesně podle jízdního řádu“; čtvrť revoluci prohrála „a dodnes nevystřízlivěla“. Bez slovních hříček, vykřičníků, mrkání na čtenáře, herních memů a shazování hry. Ne v každém textu: v sadě osmi textů stačí dva nebo tři úsměvy. Nikdy u smrti dítěte, týrání nebo sebevraždy.
+**Humor.** Suchý, nečekaný a nenápadný. Vzniká z přesné věci postavené na nečekané místo, ne z vtipu: „V bavorském městečku z Pentimentu nikdo nekouzlí.“; civilizace mizí „přesně podle jízdního řádu“; čtvrť revoluci prohrála „a dodnes nevystřízlivěla“. Bez slovních hříček, vykřičníků, mrkání na čtenáře, herních memů a shazování hry. Vtip se nedovysvětluje: po „V bavorském městečku z Pentimentu nikdo nekouzlí.“ už nepatří „Ani místní farář.“, to by čtenáři ukazovalo, kde se má smát. Humor není úkol, většina textů ho mít nemusí. Nikdy u smrti dítěte, týrání nebo sebevraždy.
 
 **Kontrola hotového textu:**
 
 - Rozumí mu i ten, kdo zná jen jednu z her, nebo žádnou? Jméno postavy jen tehdy, když samo nese obraz.
 - Sedí na kroniku? Společné nesmí smazat rozdíl (v Outer Wilds slunce vybuchne, protože zestárlo, ne kvůli něčí vině).
 - Dá se něco ubrat? Krátký text se spíš zkracuje než prodlužuje.
-- Krátká věta, pak delší; ve druhé větě raději zopakovat podstatné jméno, než nechat hádat podmět.
+- Neopakuje text, který stojí hned vedle? Jádro, upoutávka kroniky a triáda se čtou spolu a nemají říkat totéž jinými slovy.
+- Ve druhé větě raději zopakovat podstatné jméno, než nechat hádat podmět. Délku vět střídat podle smyslu, žádné pevné pořadí krátká a dlouhá.
 - Strojová kontrola neduhů: `python3 scripts/text-tics.py` (pomlčka s pointou, „nýbrž“, „navíc“, „ptá se“, „obě hry“, hodnoticí slova).
 
-**Sada vcelku.** Texty stejného druhu stojí vedle sebe (osm dvojic, 43 jader), proto se nakonec čtou všechny najednou. Když po čtvrtém tušíš stavbu pátého, je to šablona, i když je každý text zvlášť dobrý. Jednotu nese grafika karet, texty se můžou lišit stavbou: jeden je scéna, druhý dilema, třetí paradox, čtvrtý krátký příběh dvou lidí. V jedné sadě se nejvýš dvakrát objeví „v obou“, „přesto“, „stejný“ a pointa otázkou.
+**Sada vcelku.** Texty stejného druhu stojí vedle sebe (osm dvojic, 43 jader), proto se nakonec čtou všechny najednou. Když po čtvrtém tušíš stavbu pátého, je to šablona, i když je každý text zvlášť dobrý. Jednotu nese grafika karet, texty se můžou lišit stavbou: jeden je scéna, druhý dilema, třetí paradox, čtvrtý krátký příběh dvou lidí. Opakované obraty („v obou“, „přesto“, „stejný“), stejné začátky a pointa otázkou jsou signál k přečtení, ne pevný limit. Záměrný souběh smí zůstat, když staví dvě věci vedle sebe („V Deus Ex… V Inscryption…“).
 
 **Redakce cizího textu** (Gemini, Astra): oprav jen to, co porušuje zásady nebo fakta, a každou změnu označ. Když text potřebuje víc, napiš to majiteli a nepřepisuj ho.
 
@@ -135,7 +136,7 @@ Tři zásady:
 
 | Text | Délka | Forma |
 | --- | --- | --- |
-| **Jádro** (`core`) | 1–2 věty, asi 15–30 slov | Konkrétní obraz světa a jeho napětí. Šablona „Svět, v němž… – a …“ nejvýš u pár světů (dnes Fallout, Mass Effect, Outer Wilds, Resident Evil). Žádné slovo ani obraz ve víc než třech jádrech. |
+| **Jádro** (`core`) | 1–2 věty, asi 15–30 slov | Konkrétní obraz světa a jeho napětí. Šablona „Svět, v němž… – a …“ jen výjimečně (dnes Fallout, Mass Effect, Outer Wilds, Resident Evil). Slovo nebo obraz, který se opakuje ve víc jádrech, je signál ke čtení celé sady. |
 | **Upoutávka kroniky** (`chronicleTeaser`) | 1 věta, 6–16 slov | Proč kroniku číst, ne rozsah dějin. „Od X po Y“ jen výjimečně (dnes Warcraft, XCOM, Xenoblade, DOOM). |
 | **Podtitul kroniky** (`subtitlePoetic`) | 2–3 slova | Je to jméno („Kronika Popela“), neměnit. |
 | **Prvotní hřích** | 11–22 slov, 1–2 věty | Počátek světa, ne jeho rozuzlení. Bez „… – a …“, bez vykání. |
