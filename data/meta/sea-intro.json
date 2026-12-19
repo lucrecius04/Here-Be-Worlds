@@ -14,14 +14,14 @@
       "world": "xenoblade",
       "title": "Velikost a souostroví",
       "lens": "mapa",
-      "text": "Velikost ostrova říká, kam až svět sahá: od jediného místa nebo města po celou galaxii. Xenoblade se rozpadá do souostroví, protože se odehrává na víc rovinách najednou. Klepni na kterýkoli ostrov a otevře se jeho karta s jádrem světa, třemi nejbližšími příbuznými a putováními, která jím vedou; odkaz Prozkoumat svět tě z ní přenese na stránku světa. Od ostrova se k příbuzným natáhnou linky: čím pevnější linka, tím bližší příbuzný."
+      "text": "Velikost ostrova říká, kam až svět sahá, od jediného místa nebo města po celou galaxii. Xenoblade se rozpadá do souostroví, protože se odehrává na víc rovinách najednou. Klepni na kterýkoli ostrov a otevře se jeho karta s jádrem světa, třemi nejbližšími příbuznými a putováními, která jím vedou. Odkaz Prozkoumat svět tě z ní přenese na stránku světa. Od ostrova se k příbuzným natáhnou linky. Čím pevnější linka, tím bližší příbuzný."
     },
     {
       "kind": "island",
       "world": "elder-scrolls",
       "title": "Hloubka moře",
       "lens": "mapa",
-      "text": "Kolem každého ostrova se vlní linky hloubky. Je to paměť světa: linek je tolik, kolik číslic má počet let, kam dějiny sahají. Elder Scrolls jich má čtyři a za nimi ještě tečkovanou linku, protože jeho dějiny ústí do mýtického času, kde se roky nepočítají. Mimo plavbu najdeš u břehů po přiblížení malé kotvy: jsou to přístavy putování a klepnutím na kotvu vyplouváš na plavbu, která ostrovem vede."
+      "text": "Kolem každého ostrova se vlní linky hloubky, které ukazují paměť světa. Linek je tolik, kolik číslic má počet let, kam dějiny sahají. Elder Scrolls jich má čtyři a za nimi ještě tečkovanou linku, protože jeho dějiny ústí do mýtického času, kde se roky nepočítají. Mimo plavbu najdeš u břehů po přiblížení malé kotvy. Jsou to přístavy putování a klepnutím na kotvu vyplouváš na plavbu, která ostrovem vede."
     },
     {
       "kind": "proof",
@@ -29,7 +29,7 @@
       "lens": "pocasi",
       "lensWorlds": ["xenoblade", "elder-scrolls", "dark-souls", "hades", "bloodborne"],
       "orderBy": "hopeDespair",
-      "text": "Nad mapou je deset pohledů a každý ukáže přes všechny ostrovy jednu vrstvu atlasu. Teď je zapnuté Počasí, které kreslí Vyhlídku světa: nad Hades svítí slunce naděje, nad Bloodborne zuří bouře zoufalství. Pohledy jsou v liště ve skupinách: nad ostrovem (moc, řád společnosti), souřadnice (vyhlídka, morálka, realita), mezi ostrovy (témata jako mořské proudy) a pod hladinou. Legenda vpravo dole vysvětlí značky a klepnutím na řádek nechá vidět jen ostrovy s tou hodnotou."
+      "text": "Nad mapou je deset pohledů a každý ukáže přes všechny ostrovy jednu vrstvu atlasu. Teď je zapnuté Počasí, které kreslí Vyhlídku světa. Nad Hades svítí slunce naděje, nad Bloodborne zuří bouře zoufalství. Pohledy jsou v liště ve skupinách: nad ostrovem (moc, řád společnosti), souřadnice (vyhlídka, morálka, realita), mezi ostrovy (témata jako mořské proudy) a pod hladinou. Legenda vpravo dole vysvětlí značky a klepnutím na řádek nechá vidět jen ostrovy s tou hodnotou."
     },
     {
       "kind": "island",
@@ -45,7 +45,7 @@
       "title": "Příšery",
       "lens": "prisery",
       "legend": "zatajena-pravda",
-      "text": "Mezi ostrovy plavou příšery. Každá je legenda o motivu, který sdílejí dva nebo tři sousední světy. Ryba s falešným světlem spojuje Hades s Elder Scrolls a Pillars of Eternity: řád všech tří stojí na zamlčené pravdě. Klepnutím na příšeru se otevře její legenda s větou o každém světě a odkazem na srovnání všech tří."
+      "text": "Mezi ostrovy plavou příšery. Každá je legenda o motivu, který sdílejí dva nebo tři sousední světy. Ryba s falešným světlem spojuje Hades s Elder Scrolls a Pillars of Eternity, protože řád všech tří stojí na zamlčené pravdě. Klepnutím na příšeru se otevře její legenda s větou o každém světě a odkazem na srovnání všech tří."
     },
     {
       "kind": "island",
@@ -57,7 +57,7 @@
     {
       "kind": "epilog",
       "title": "Na volné moře",
-      "text": "Teď už pluješ sám. Nejvíc Moře ukážou plavby po putováních: každá provází jednu esej atlasu ostrov po ostrově a v každé scéně zapne pohled, který její myšlenku dokládá. Najdeš je v rejstříku Plavba v liště. Svět, kraj, téma i třeba bouři najdeš polem Hledat na mapě, celou obrazovku zapneš klávesou F a maják na jednom z ostrovů ukazuje Svět dne."
+      "text": "Teď už pluješ sám. Nejvíc Moře ukážou plavby po putováních. Každá provází jednu esej atlasu ostrov po ostrově a v každé scéně zapne pohled, který její myšlenku dokládá. Otevřeš je v rejstříku Plavba v liště. Svět, kraj, téma i třeba bouři najdeš polem Hledat na mapě, celou obrazovku zapneš klávesou F a maják na jednom z ostrovů ukazuje Svět dne."
     }
   ]
 }

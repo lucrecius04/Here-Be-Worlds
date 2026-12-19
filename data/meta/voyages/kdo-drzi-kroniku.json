@@ -36,7 +36,7 @@
         "source": "Kronika Tassingu",
         "world": "pentiment"
       },
-      "text": "Když ve středověku přestal vyhovovat starý text na drahém pergamenu, písař vzal nožík, seškrabal inkoust a přes staré řádky napsal nové. Takovému palimpsestu se podobají i dějiny: málokdy zmizí docela, spíš přes ně někdo položí novou vrstvu. Šest herních světů, od bavorského údolí a fantasy kontinentů po galaktické impérium a pekelnou krajinu, spojuje boj o zápis minulosti a jediná otázka. Kdo smí rozhodnout, která verze platí, a co se stane s tím, kdo nahlédne za vrchní zápis?",
+      "text": "Když ve středověku přestal vyhovovat starý text na drahém pergamenu, písař vzal nožík, seškrabal inkoust a přes staré řádky napsal nové. Takovému palimpsestu se podobají i dějiny. Málokdy zmizí docela, spíš přes ně někdo položí novou vrstvu. Šest herních světů, od bavorského údolí a fantasy kontinentů po galaktické impérium a pekelnou krajinu, spojuje boj o zápis minulosti a jediná otázka. Kdo smí rozhodnout, která verze platí, a co se stane s tím, kdo nahlédne za vrchní zápis?",
       "quote": "Odpověď těchto šesti světů totiž nekončí u odhalení podvodu; začíná ve chvíli, kdy zůstanete s otevřeným archivem v rukou."
     },
     {
@@ -73,7 +73,7 @@
       "lens": "vraky",
       "wreck": "Velká válka",
       "sailFlow": "faith",
-      "text": "Epická fantasy Elder Scrolls vypráví dějiny kontinentu Tamriel ze stovek zaujatých knih, které si odporují, a ukazuje politickou úpravu paměti. Zákaz uctívání boha Talose po Bělozlatém konkordátu rozvrací Skyrim v občanskou válku a při Dračím zlomu v Daggerfallu platilo šest konců současně. Nad celým děním stojí nezničitelné Prastaré svitky mimo čas, jež obsahují všechny možnosti najednou. Teprve pohled čtenáře proroctví uzamkne – za cenu zraku, jako u slepých Kněží můr –, zatímco tajemného Vězně bez rodokmenu Svitky nesvazují.",
+      "text": "Epická fantasy Elder Scrolls vypráví dějiny kontinentu Tamriel ze stovek zaujatých knih, které si odporují, a ukazuje politickou úpravu paměti. Zákaz uctívání boha Talose po Bělozlatém konkordátu rozvrací Skyrim v občanskou válku a při Dračím zlomu v Daggerfallu platilo šest konců současně. Nad celým děním stojí nezničitelné Prastaré svitky mimo čas, jež obsahují všechny možnosti najednou. Teprve pohled čtenáře proroctví uzamkne (za cenu zraku, jako u slepých Kněží můr), zatímco tajemného Vězně bez rodokmenu Svitky nesvazují.",
       "quote": "Kdo v Tamrielu drží pero, platí očima. Svobodně smí psát jen ten, kdo v kronice dosud nemá řádek."
     },
     {
@@ -83,7 +83,7 @@
       "section": "Dragon Age: výslech vypravěče a církevní kodexy",
       "lens": "rad",
       "sailFlow": "faith",
-      "text": "Druhý díl temné fantasy Dragon Age, odehrávající se na kontinentu Thedas, stojí na Foucaultově napětí moci-vědění: Hledačka pravdy Cassandra Pentaghast vyslýchá trpasličího spisovatele Varrica Tethrase a přerušuje jeho přikrášlenou verzi, kterou hráč skutečně prožívá. Dějiny celého světa podávají jen zaujaté spisy – od Jižního Oltáře s Písní světla po severní církev Černého Božského –, zatímco skryté kodexy odhalují rituální minulost Kirkwallu. A jednu otázku slíbil tvůrce série David Gaider nikdy nepotvrdit ani nevyvrátit: zda vůbec existuje Stvořitel.",
+      "text": "Druhý díl temné fantasy Dragon Age, odehrávající se na kontinentu Thedas, stojí na Foucaultově napětí moci-vědění. Hledačka pravdy Cassandra Pentaghast v něm vyslýchá trpasličího spisovatele Varrica Tethrase a přerušuje jeho přikrášlenou verzi, kterou hráč skutečně prožívá. Dějiny celého světa podávají jen zaujaté spisy od Jižního Oltáře s Písní světla po severní církev Černého Božského, zatímco skryté kodexy odhalují rituální minulost Kirkwallu. A tvůrce série David Gaider slíbil nikdy nepotvrdit ani nevyvrátit, zda vůbec existuje Stvořitel.",
       "quote": "V Thedasu se dá odhalit skoro každá lež v kronice, ale za ní neleží definitivní kniha pravdy, jen další prázdné místo, s nímž se musí žít."
     },
     {
@@ -94,7 +94,7 @@
       "lens": "vraky",
       "wreck": "Věk sváru",
       "sailFlow": "faith",
-      "text": "Válečná space opera Warhammer 40 000 podává všechny kodexy jako nespolehlivé dokumenty uvnitř galaktického Impéria, kde kněží přejmenovali Zlatý věk vědy na Temný věk technologie a Císař kdysi prosazoval ateistickou Imperiální pravdu. Nejvýraznější stopou cenzury jsou jeho synové: z dvaceti stvořených Primarchů a legií zůstalo osmnáct, protože II. a XI. legie – Zapomenutý a Očištěný – zmizely ze všech záznamů.",
+      "text": "Válečná space opera Warhammer 40 000 podává všechny kodexy jako nespolehlivé dokumenty uvnitř galaktického Impéria, kde kněží přejmenovali Zlatý věk vědy na Temný věk technologie a Císař kdysi prosazoval ateistickou Imperiální pravdu. Nejvýraznější stopou cenzury jsou jeho synové. Z dvaceti stvořených Primarchů a legií zůstalo osmnáct, protože II. a XI. legie (Zapomenutý a Očištěný) zmizely ze všech záznamů.",
       "quote": "Prázdné řádky v seznamu dvaceti legií jsou děsivější než jakákoli popsaná zrada: ukazují, že Impérium umělo zabít nejen vlastního syna, ale i vědomí, že kdy existoval."
     },
     {
@@ -103,7 +103,7 @@
       "title": "Kronika psaná strachem",
       "section": "DOOM: přepsaný stvořitel a kronika nepřítele",
       "lens": "vody",
-      "text": "Akční sci-fi sága DOOM staví proti sobě dva naprosto odlišné hlasy mluvící o jediném muži – Doom Slayerovi. Na marťanské základně korporace UAC nabádají satirické hologramy k obětem pro pokrok, démony nazývají „smrtelně znevýhodněnými občany“ a šéf marťanského programu Samuel Hayden z displeje racionálně obhajuje ztráty. V hlubinách Pekla však leží kamenné desky zvané Závěti zabijáka, na nichž zděšený démonický vypravěč varuje před cizincem nesoucím Znamení zabijáka: „Kdo se ho dotkne, propadne zkáze.“",
+      "text": "Akční sci-fi sága DOOM staví proti sobě dva protikladné hlasy mluvící o jediném muži, Doom Slayerovi. Na marťanské základně korporace UAC nabádají satirické hologramy k obětem pro pokrok, démony nazývají „smrtelně znevýhodněnými občany“ a šéf marťanského programu Samuel Hayden z displeje racionálně obhajuje ztráty. V hlubinách Pekla však leží kamenné desky zvané Závěti zabijáka, na nichž zděšený démonický vypravěč varuje před cizincem nesoucím Znamení zabijáka: „Kdo se ho dotkne, propadne zkáze.“",
       "quote": "Tam, kde korporace skutečnost uhlazuje eufemismy, zapisuje ji strach démonů bez příkras."
     },
     {
@@ -125,7 +125,7 @@
         "elder-scrolls",
         "pillars-of-eternity"
       ],
-      "text": "V moři mezi Elder Scrolls a Pillars of Eternity pluje na mapě ryba s falešným světlem – legenda, jíž atlas spojuje oba ostrovy s nepřítomným Hádovým podsvětím v motivu řádu drženého zamlčením, kde bývá odhalení nebezpečnější než samotná lež. Právě v Eoře přitom stojí vedle sebe násilná cenzura a milosrdné zapomnění: kacířka Iovara, mučená a popravená za odmítnutí lži o umělých bozích, a psionička Zarmoutek, jež ze soucitu obalí mysli vesničanů iluzí, že se jejich děti narodily zdravé.",
+      "text": "V moři mezi Elder Scrolls a Pillars of Eternity pluje na mapě ryba s falešným světlem, legenda, jíž atlas spojuje oba ostrovy s nepřítomným Hádovým podsvětím v motivu řádu drženého zamlčením, kde bývá odhalení nebezpečnější než samotná lež. V Eoře přitom stojí vedle sebe násilná cenzura a milosrdné zapomnění: kacířka Iovara, mučená a popravená za odmítnutí lži o umělých bozích, a psionička Zarmoutek, která ze soucitu obalí mysli vesničanů iluzí, že se jejich děti narodily zdravé.",
       "quote": "Eora ukazuje, že nejúčinnější cenzura nespočívá v pálení papíru, ale v tom, komu je dovoleno pamatovat si napříč generacemi."
     },
     {
@@ -169,7 +169,7 @@
         "dragon-age",
         "warhammer-40k"
       ],
-      "text": "Většina ostrovů leží na souřadnici Poznatelnost uprostřed a Elder Scrolls ještě blíž záhadě: v archivu zůstává dost stop k usvědčení lži, ne však k uzavření dějin. Nad Pentimentem, Elder Scrolls, Dragon Age a Warhammerem 40 000 se na mapě zavírají čtyři temné zapečetěné koule, jejichž odpovědi tvůrci zamkli navždy. Archiv tu mlčí i pro autory.",
+      "text": "Většina ostrovů leží na souřadnici Poznatelnost uprostřed a Elder Scrolls ještě blíž záhadě. V archivu zůstává dost stop k usvědčení lži, ne však k uzavření dějin. Nad Pentimentem, Elder Scrolls, Dragon Age a Warhammerem 40 000 se na mapě zavírají čtyři temné zapečetěné koule, jejichž odpovědi tvůrci zamkli navždy. Archiv tu mlčí i pro autory.",
       "quote": "Tady žije řízená mezera: zmizení Dwemerů, existence Stvořitele, dva vymazaní Primarchové nebo skutečný vrah v Tassingu."
     },
     {
@@ -181,7 +181,7 @@
         "label": "Poetika světů: Nespolehlivé dějiny",
         "href": "/poetika-svetu/slovo-a-stavba/#nespolehlive-dejiny"
       },
-      "text": "Nespolehlivého vypravěče zná i literatura, videohry však z pasivního čtenáře dělají aktivního člena archivu. Wolfgang Iser popsal, jak prázdná místa nutí čtenáře skládat smysl z neúplných pohledů – a hry tuto Doleželovu fikční encyklopedii rozhazují do knih na policích Tamrielu, kodexů v Kirkwallu i desek v Pekle. Janet H. Murrayová k tomu přidává kaleidoskopické vyprávění, jaké nabízí Varricův výslech či Dračí zlom, a především dramatické jednání s trvalým důsledkem při volbě písma a radniční fresky v Pentimentu.",
+      "text": "Nespolehlivého vypravěče zná i literatura, videohry však z pasivního čtenáře dělají aktivního člena archivu. Wolfgang Iser popsal, jak prázdná místa nutí čtenáře skládat smysl z neúplných pohledů. Hry tuto Doleželovu fikční encyklopedii rozhazují do knih na policích Tamrielu, kodexů v Kirkwallu i desek v Pekle. Janet H. Murrayová k tomu přidává kaleidoskopické vyprávění, jaké nabízí Varricův výslech či Dračí zlom, a především dramatické jednání s trvalým důsledkem při volbě písma a radniční fresky v Pentimentu.",
       "quote": "Přesně ve chvíli, kdy se čtenář stane kronikářem, pochopí, proč se o pero bojuje stejně nelítostně jako o trůn."
     },
     {
@@ -190,7 +190,7 @@
       "section": "Komu nakonec patří kronika",
       "lens": "kompas",
       "orderBy": "realismMetaphysical",
-      "text": "Na souřadnicích Měřítko i Realita pokrývá šestice světů celé rozpětí atlasu – od jediného historického údolí bez špetky magie až po galaktické války a božské sféry. Na mapě u Pentimentu střelka kompasu pevně stojí, u Dragon Age, Pillars of Eternity a DOOM se kývá a u Elder Scrolls s Warhammerem 40 000 se naplno točí; boj o podobu minulosti však probíhá všude stejně.",
+      "text": "Na souřadnicích Měřítko i Realita pokrývá šestice světů celé rozpětí atlasu, od jediného historického údolí bez špetky magie až po galaktické války a božské sféry. Na mapě u Pentimentu střelka kompasu pevně stojí, u Dragon Age, Pillars of Eternity a DOOM se kývá a u Elder Scrolls s Warhammerem 40 000 se naplno točí. Boj o podobu minulosti však probíhá všude stejně.",
       "quote": "Data atlasu tím potvrzují, že moc nad zápisem nepotřebuje bohy ani hvězdné lodě: stejný mechanismus, který maže legie v daleké budoucnosti, vede nožík po pergamenu v bavorském klášteře."
     },
     {
@@ -199,7 +199,7 @@
       "section": "Komu nakonec patří kronika",
       "lens": "pocasi",
       "orderBy": "hopeDespair",
-      "text": "Na souřadnici Vyhlídka leží oba póly na opačných koncích práce s archivem: nejblíž naději stojí Elder Scrolls, kde žádná moc neudrží jedinou verzi dějin. Počasí na mapě kreslí právě Vyhlídku a tmavne ve stejném sestupu – od slunce za mraky nad Elder Scrolls přes mlhu nad Pentimentem, Dragon Age a Pillars of Eternity a dusno nad DOOM až po bouři.",
+      "text": "Na souřadnici Vyhlídka leží oba póly na opačných koncích práce s archivem. Nejblíž naději stojí Elder Scrolls, kde žádná moc neudrží jedinou verzi dějin. Počasí na mapě kreslí Vyhlídku a tmavne ve stejném sestupu, od slunce za mraky nad Elder Scrolls přes mlhu nad Pentimentem, Dragon Age a Pillars of Eternity a dusno nad DOOM až po bouři.",
       "quote": "Na dně Zoufalství leží Warhammer 40 000 (Vyhlídka 5), kde cenzura a zapomnění proměnily říši v bezvýchodnou parodii jejího zakladatele."
     },
     {

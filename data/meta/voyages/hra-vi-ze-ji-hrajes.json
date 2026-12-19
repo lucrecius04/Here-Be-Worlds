@@ -36,7 +36,7 @@
         "source": "Kronika Písařů",
         "world": "inscryption"
       },
-      "text": "Každá videohra stojí na tiché smlouvě: za bezpečným sklem běží jiný svět a každé selhání lze smazat návratem času. Tuto dohodu však vypovídá pět herních vesmírů od pohádkového podzemí, prokleté diskety a zpustošené Země androidů až po podmořskou dystopii a stepní město v morové zkoušce. Všechny se ptají, co se stane se světem a s hráčem ve chvíli, kdy hra zboří čtvrtou stěnu a obrátí pohled k člověku za obrazovkou.",
+      "text": "Každá videohra stojí na tiché smlouvě, že za bezpečným sklem běží jiný svět a každé selhání lze smazat návratem času. Tuto dohodu však vypovídá pět herních vesmírů od pohádkového podzemí, prokleté diskety a zpustošené Země androidů až po podmořskou dystopii a stepní město v morové zkoušce. Ukazují, co se stane se světem i s hráčem ve chvíli, kdy hra zboří čtvrtou stěnu a obrátí pohled k člověku za obrazovkou.",
       "quote": "Jak ukážeme, pád iluze nemusí vyprávění zničit, ale pokaždé nenávratně změní to, kdo v tomhle vztahu koho hraje."
     },
     {
@@ -70,7 +70,7 @@
       "lens": "vraky",
       "wreck": "STARÁ_DATA",
       "sailFlow": "identity-and-existence",
-      "text": "Karetní horor Inscryption začíná zašedlým tlačítkem Nová hra v temném srubu Písaře šelem Leshyho. Za prohru se tu platí zuby na misce vah i kartou smrti s vlastním jménem, zatímco mluvící karty ukrývají uvězněné Písaře – robota P03, Grimoru a Magnificuse. Po Leshyho porážce však kulisa praskne v záznamy sběratele Lukea Cardera, který v lese vykopal disketu; o její engine pak Písaři bojují od 2D Ostrova Písařů po továrnu Botopia.",
+      "text": "Karetní horor Inscryption začíná zašedlým tlačítkem Nová hra v temném srubu Písaře šelem Leshyho. Za prohru se tu platí zuby na misce vah i kartou smrti s vlastním jménem, zatímco mluvící karty ukrývají uvězněné Písaře: robota P03, Grimoru a Magnificuse. Po Leshyho porážce však kulisa praskne v záznamy sběratele Lukea Cardera, který v lese vykopal disketu. O její engine pak Písaři bojují od 2D Ostrova Písařů po továrnu Botopia.",
       "quote": "Čtvrtá stěna tu má podobu cibule: každá vrstva, kterou považujete za skutečný rám, se ukáže jako další hrací deska."
     },
     {
@@ -85,7 +85,7 @@
         "inscryption"
       ],
       "sailFlow": "identity-and-existence",
-      "text": "Mezi NieR: Automata a Inscryption pluje na mapě Sepie – oba světy se ptají, co je člověk, když lze vědomí vyrobit či uvěznit v kartě. Postapokalyptické sci-fi roku 11945 sleduje válku androidů YoRHa se Stroji, kde rozhraní tvoří čipy v mozku; vyjmutí čipu OS přináší smrt a nákaza 2B bere obraz i zvuk. Konec A je teprve třetinou děje a po nehratelné přestřelce v titulcích se celý uložený postup mění v oběť pro cizího člověka.",
+      "text": "Mezi NieR: Automata a Inscryption pluje na mapě Sepie. V obou se láme hranice člověka tam, kde lze vědomí vyrobit či uvěznit v kartě. Postapokalyptické sci-fi roku 11945 sleduje válku androidů YoRHa se Stroji, kde rozhraní tvoří čipy v mozku. Vyjmutí čipu OS přináší smrt a nákaza 2B bere obraz i zvuk. Konec A je teprve třetinou děje a po nehratelné přestřelce v titulcích se celý uložený postup mění v oběť pro cizího člověka.",
       "quote": "Když před vámi mizí položky menu, bezpečná simulace končí a ze hry je kanál mezi dvěma skutečnými lidmi u různých monitorů."
     },
     {
@@ -104,7 +104,7 @@
       "section": "Pathologic: zkouška v divadle a soucit v pískovišti",
       "lens": "vraky",
       "wreck": "Dvojí smrt",
-      "text": "Metafyzický horor Pathologic zasazuje dvanáctidenní boj s morem do stepního Města na Gorchonu, kde představení od prvního dne otevírá smrt. Nad ulicemi bdí Divadlo režiséra Marka Nesmrtelného s půlnoční pantomimou, zatímco Tragédové v bílých škraboškách a Exekutoři v ptačích maskách komentují hrdinovy chyby. V Pathologic 2 neznamená smrt Haruspexe Artěmije Buracha prosté načtení pozice: vrací ho na prkna jeviště za zkaženou zkoušku s trvalým postihem, z něhož posedmé nabízí výkup jen tajemný Spolucestující.",
+      "text": "Metafyzický horor Pathologic zasazuje dvanáctidenní boj s morem do stepního Města na Gorchonu, kde představení od prvního dne otevírá smrt. Nad ulicemi bdí Divadlo režiséra Marka Nesmrtelného s půlnoční pantomimou, zatímco Tragédové v bílých škraboškách a Exekutoři v ptačích maskách komentují hrdinovy chyby. V Pathologic 2 neznamená smrt Haruspexe Artěmije Buracha prosté načtení pozice, ale návrat na prkna jeviště za zkaženou zkoušku s trvalým postihem, z něhož posedmé nabízí výkup jen tajemný Spolucestující.",
       "quote": "Svět se tu netváří, že existuje nezávisle na vašem pohledu; ustavičně vám připomíná, že sledujete herce v cizím scénáři."
     },
     {
@@ -149,7 +149,7 @@
         "bioshock",
         "pathologic"
       ],
-      "text": "Pětice světů sahá na souřadnici Poznatelnost od středu až po samý pól záhady – od doktora W. D. Gastera přes soubor OLD_DATA a zacyklení androidů až po podstatu moru a zákonitosti mnohovesmíru. Nad ostrovy se na mapě scházejí všechny tři podoby tajemství: jedině u Pathologic mezeru zapečetili sami tvůrci, u Undertale odpověď čeká na pokračování a u Inscryption, NieR: Automata i BioShocku zůstává otevřená výkladu.",
+      "text": "Pětice světů sahá na souřadnici Poznatelnost od středu až po samý pól záhady, od doktora W. D. Gastera přes soubor OLD_DATA a zacyklení androidů až po podstatu moru a zákonitosti mnohovesmíru. Nad ostrovy se na mapě scházejí všechny tři podoby tajemství: jedině u Pathologic mezeru zapečetili sami tvůrci, u Undertale odpověď čeká na pokračování a u Inscryption, NieR: Automata i BioShocku zůstává otevřená výkladu.",
       "quote": "Odhalení umělosti světa tedy nevede k tomu, že by záhada zmizela. V Inscryption ani v Pathologic rozbití iluze neodpoví na hlavní tajemství, naopak otevře hlubší vrstvu nejistoty."
     },
     {
@@ -177,7 +177,7 @@
         "pathologic"
       ],
       "orderBy": "intimateEpic",
-      "text": "Nejzřetelnější shoda celé pětice leží na souřadnici Měřítko, kde se žádný ze světů nekloní k epičnosti – od komorní intimity Undertale přes Inscryption a BioShock až po střední NieR: Automata a Pathologic. Na mapě jim odpovídá pětice malých ostrovů, jejichž velikost ukazuje prostorový dosah, nikoli Měřítko: nejmenší zůstává lokalita Inscryption, BioShock a Pathologic jsou města a ani největší Undertale a NieR: Automata nepřesáhnou velikost regionu.",
+      "text": "Nejzřetelnější shoda celé pětice leží na souřadnici Měřítko, kde se žádný ze světů nekloní k epičnosti, od komorní intimity Undertale přes Inscryption a BioShock až po střední NieR: Automata a Pathologic. Na mapě jim odpovídá pětice malých ostrovů, jejichž velikost ukazuje prostorový dosah, nikoli Měřítko. Nejmenší zůstává lokalita Inscryption, BioShock a Pathologic jsou města a ani největší Undertale a NieR: Automata nepřesáhnou velikost regionu.",
       "quote": "Svět, který chce oslovit jednoho člověka před monitorem, se nerozprostírá přes galaktická impéria."
     },
     {
@@ -193,7 +193,7 @@
         "pathologic"
       ],
       "orderBy": "hopeDespair",
-      "text": "Podobně vyhraněný obraz dává souřadnice Vyhlídka: čtveřice světů Inscryption, NieR: Automata, BioShock i nejtemnější Pathologic míří zřetelně k zoufalství, zatímco na straně naděje stojí jediné Undertale, ačkoliv v něm hráč může zvolit i cestu Genocidy. Počasí na mapě kreslí právě Vyhlídku. Jediné slunce celé plavby svítí nad Undertale, a i to se prodírá těžkým šedým mrakem. Nad Inscryption, NieR: Automata a BioShockem leží dusno, nad Pathologic se žene bouře.",
+      "text": "Podobně vyhraněný obraz dává souřadnice Vyhlídka. Čtveřice světů Inscryption, NieR: Automata, BioShock i nejtemnější Pathologic míří zřetelně k zoufalství, zatímco na straně naděje stojí jediné Undertale, ačkoliv v něm hráč může zvolit i cestu Genocidy. Počasí na mapě kreslí Vyhlídku. Jediné slunce celé plavby svítí nad Undertale, a i to se prodírá těžkým šedým mrakem. Nad Inscryption, NieR: Automata a BioShockem leží dusno, nad Pathologic se žene bouře.",
       "quote": "Jakmile hra zpochybní svobodu, paměť nebo realitu světa, málokdy z toho vzejde pohádka. Undertale si naději drží proto, že vedle Genocidy nabízí cestu, na níž nemusí nikdo zemřít."
     },
     {
@@ -209,7 +209,7 @@
         "pathologic"
       ],
       "orderBy": "realismMetaphysical",
-      "text": "Na souřadnici Realita se pětice dělí do dvou ostrých skupin, což na mapě ukazuje kompas. U NieR: Automata se střelka jen mírně odchyluje a u BioShocku se chvěje – oba světy stojí na kybernetice, genetice a ideologii, a čtvrtou stěnu prolamují přes technologické rozhraní, podmíněný reflex či titulky. U Undertale, Inscryption a Pathologic se naproti tomu střelka kývá směrem k metafyzice, protože jejich zásah leží přímo v zákonech vesmíru: v Odhodlání, zakázaném kódu diskety i divadelním pískovišti.",
+      "text": "Na souřadnici Realita se pětice dělí do dvou ostrých skupin, což na mapě ukazuje kompas. U NieR: Automata se střelka jen mírně odchyluje a u BioShocku se chvěje. Oba stojí na kybernetice, genetice a ideologii a čtvrtou stěnu prolamují přes technologické rozhraní, podmíněný reflex či titulky. U Undertale, Inscryption a Pathologic se naproti tomu střelka kývá směrem k metafyzice, protože jejich zásah leží přímo v zákonech vesmíru: v Odhodlání, zakázaném kódu diskety i divadelním pískovišti.",
       "quote": "K oslovení hráče tedy svět nepotřebuje metafyziku kódu, stačí mu vzít vážně vlastní techniku a pravidla."
     },
     {
