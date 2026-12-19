@@ -153,6 +153,7 @@ const published = worlds
         function check() {
           var h = window.innerHeight;
           var next = document.documentElement.scrollHeight > h * 2.5 && window.scrollY > h;
+          if (on && next) cover();
           if (next === on) return;
           on = next;
           if (on) {
@@ -161,8 +162,31 @@ const published = worlds
           }
           btn.hidden = !on;
         }
-        window.addEventListener('scroll', check, { passive: true });
+        /* Když pod tlačítkem leží něco, na co jde klepnout (křížek výpisu, políčko, pole), tlačítko ustoupí; odkazy v textu ne, aby při čtení neblikalo (2026-12-19). */
+        var HIT = 'button, [role="button"], input, select, textarea, summary';
+        function cover() {
+          var r = btn.getBoundingClientRect();
+          if (!r.width) return;
+          /* mřížka 4 × 4 bodů po 12 px: zachytí i malý křížek, který tlačítko kryje jen zčásti */
+          var pts = [];
+          for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) pts.push([r.left + r.width * (i + 0.5) / 4, r.top + r.height * (j + 0.5) / 4]);
+          var hit = pts.some(function (pt) {
+            return document.elementsFromPoint(pt[0], pt[1]).some(function (el) {
+              return el !== btn && !btn.contains(el) && el.closest && el.closest(HIT);
+            });
+          });
+          btn.classList.toggle('is-covered', hit);
+        }
+        var queued = false;
+        function soon() {
+          if (queued || btn.hidden) return;
+          queued = true;
+          requestAnimationFrame(function () { queued = false; cover(); });
+        }
+        window.addEventListener('scroll', function () { check(); soon(); }, { passive: true });
         window.addEventListener('resize', check);
+        document.addEventListener('click', function () { setTimeout(soon, 60); });
+        document.addEventListener('keyup', function () { setTimeout(soon, 60); });
         btn.addEventListener('click', function () {
           var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });

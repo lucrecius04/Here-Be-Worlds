@@ -132,10 +132,11 @@ export default function AtlasExplorer({
   const chapterBy = useMemo(() => new Map(chapters.map((c) => [c.id, c])), [chapters]);
   const accentOf = (w: World) => chapterBy.get(w.chapterId)?.accent ?? { light: '#888', dark: '#aaa' };
 
-  // zkouška štíhlé karty (audit Fable 10.4, 2026-12-17): ?karta=stihla ukáže jen kresbu, název, jádro a příbuzné
-  const [slim, setSlim] = useState(false);
+  // štíhlá karta (audit Fable 10.4) je od 2026-12-19 výchozí (majitel): kresba, název, jádro, paměť světa a příbuzní;
+  // plnou kartu s triádou a tématy ukáže ?karta=plna
+  const [slim, setSlim] = useState(true);
   useEffect(() => {
-    setSlim(new URLSearchParams(window.location.search).get('karta') === 'stihla');
+    setSlim(new URLSearchParams(window.location.search).get('karta') !== 'plna');
   }, []);
   const [query, setQuery] = useState('');
   const [chapterId, setChapterId] = useState(initialChapter);
@@ -228,8 +229,8 @@ export default function AtlasExplorer({
   useEffect(() => {
     if (!ready.current) return;
     let next = writeParams({ query, chapter: chapterId, filters, sort, view }, defs);
-    // zkouška štíhlé karty zůstává v adrese i po změně filtru (audit Astra A-102)
-    if (slim) next = next ? `${next}&karta=stihla` : '?karta=stihla';
+    // plná karta zůstává v adrese i po změně filtru (audit Astra A-102)
+    if (!slim) next = next ? `${next}&karta=plna` : '?karta=plna';
     const url = `${window.location.pathname}${next}${window.location.hash}`;
     if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(null, '', url);
   }, [query, chapterId, filters, sort, view, defs, slim]);

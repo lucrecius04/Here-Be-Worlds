@@ -2012,3 +2012,10 @@ a:focus-visible > .ship-mark {
     display: none;
   }
 }
+
+/* Zpět nahoru ustoupí, když pod ním leží křížek, odkaz nebo jiný ovládací prvek (2026-12-19) */
+.to-top.is-covered {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}

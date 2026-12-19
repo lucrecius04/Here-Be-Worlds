@@ -35,6 +35,8 @@ html[data-theme='dark'] .ar-page * {
 }
 
 .ar-sea__regions text {
+  /* jména krajů aspoň 12 px na obrazovce (dávka 9; při 1024 px měla 10 px) */
+  font-size: max(calc(var(--rs) * 1px), calc(12px / var(--svg-k, 1)));
   font-family: 'Cinzel Decorative', var(--font-display);
   letter-spacing: 0.16em;
   text-anchor: middle;

@@ -391,6 +391,7 @@ export default function TrailsIndex({ base, trails, worlds, themeLabels, images,
                         <span className="trails-q__num" aria-hidden="true">
                           {numberOf.get(tr.id)}
                         </span>
+                        <span className="trails-q__img">{renderImage(tr)}</span>
                         <p className="trails-q__text">
                           <a className="trails-q__question" href={href}>
                             {question(tr)}

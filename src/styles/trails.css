@@ -1809,3 +1809,31 @@ html body .trails-row .trails-row__sea {
     display: inline;
   }
 }
+
+/* Otázky s náhledem kresby (2026-12-19, majitel) */
+.trails-q {
+  grid-template-columns: 2rem 8.5rem minmax(0, 1fr) auto;
+  align-items: center;
+}
+.trails-q__num {
+  align-self: center;
+}
+.trails-q__img .trails-row__img img {
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.trails-q:hover .trails-row__img img {
+  transform: scale(1.015);
+}
+@media (max-width: 720px) {
+  .trails-q {
+    grid-template-columns: 1.4rem 5.5rem minmax(0, 1fr);
+    align-items: start;
+  }
+  .trails-q__num {
+    align-self: start;
+    padding-top: 0.2rem;
+  }
+}

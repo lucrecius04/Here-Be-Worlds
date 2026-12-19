@@ -86,7 +86,7 @@ export default function ArchSea({ sea, base, locale, active, onActive }: Props) 
                     onFocus={() => onActive(r.id)}
                     onBlur={() => onActive(null)}
                   >
-                    <text x={r.x} y={r.y - ((lines.length - 1) * regionSize * 1.25) / 2 + regionSize * 0.36} style={{ fontSize: `${regionSize}px` }}>
+                    <text x={r.x} y={r.y - ((lines.length - 1) * regionSize * 1.25) / 2 + regionSize * 0.36} style={{ '--rs': regionSize } as CSSProperties}>
                       {lines.map((l, k) => (
                         <tspan key={k} x={r.x} dy={k === 0 ? 0 : regionSize * 1.25}>
                           {l}
